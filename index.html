@@ -7874,6 +7874,9 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
     if(sameEdit&&ge20CanCoalesce(c,before)&&!o.blockId&&o.type!=='block'&&!record(c)?.visualObjects?.some(x=>x.geAutoLayout?.reactive)){
       saved=ge20Coalesce(c,before);
     }else saved=commit(c,before,false);
+    if(!saved&&k==='name'&&liveElement?.isConnected){
+      const restored=resolvedObject(c,token);if(restored)liveElement.value=restored.name||'';
+    }
     if(saved&&!liveElement&&o.type==='text'&&c.type==='page'&&!catalogContext(c)&&
        ['w','h','fontSize','fontFamily','textAlign','direction','verticalAlign'].includes(k))
       V.textFlow?.schedule?.(c,o.id);
