@@ -5377,15 +5377,21 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
   }
   function expandBlocks(c,tokens){
     const doc=documentFor(c),local=doc.objects.filter(o=>ownObject(c,o)),selected=new Set(tokens),queue=local.filter(o=>selected.has(objectToken(o)));
+    const {children}=ge13DocGraph(c,doc);
+    const loose=local.filter(item=>item.type!=='block'&&!item.blockId);
     for(let i=0;i<queue.length;i++){
       const region=queue[i];if(region.type!=='block')continue;
-      for(const item of local){
-        if(item.id===region.id||selected.has(objectToken(item)))continue;
-        // Preserve the legacy single-level visual membership rule only for a
-        // non-nested Region. Explicit trees never adopt by visual coincidence.
-        const legacy=!region.blockId&&!local.some(o=>o.type==='block'&&o.blockId===region.id)&&
-          item.type!=='block'&&!item.blockId&&v98BoundsValid(c,doc,{...item,blockId:region.id},region);
-        if(item.blockId===region.id||legacy){selected.add(objectToken(item));queue.push(item);}
+      const direct=children.get(region.id)||[];
+      const include=item=>{
+        const token=objectToken(item);if(item.id===region.id||selected.has(token))return;
+        selected.add(token);queue.push(item);
+      };
+      direct.forEach(include);
+      // Only an un-nested legacy Region may include unbound objects by geometry.
+      if(!region.blockId&&!direct.some(item=>item.type==='block')){
+        for(const item of loose){
+          if(!selected.has(objectToken(item))&&v98BoundsValid(c,doc,{...item,blockId:region.id},region))include(item);
+        }
       }
     }
     return doc.objects.filter(o=>selected.has(objectToken(o))).map(objectToken);
