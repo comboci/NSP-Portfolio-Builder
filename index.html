@@ -451,18 +451,21 @@ header.app-header #v13-save-status{flex:1 1 240px!important;direction:rtl;text-a
     return !g?'':g.kind==='linear'?'linear-gradient('+g.angle+'deg,'+g.a+','+g.b+')':
       'radial-gradient(ellipse at center,'+g.a+','+g.b+')';
   }
-  function gradientSvg(value){
+  function gradientSvg(value,viewport){
     const g=graphicGradient(value),id='nsp-vector-paint-'+(++serial);
     if(!g)return {defs:'',paint:''};
     const rad=g.angle*Math.PI/180,dx=Math.sin(rad)/2,dy=-Math.cos(rad)/2;
     const tag=g.kind==='linear'?'linearGradient':'radialGradient';
     const axes=g.kind==='linear'?' x1="'+(.5-dx)+'" y1="'+(.5-dy)+'" x2="'+(.5+dx)+'" y2="'+(.5+dy)+'"':'';
-    return {defs:'<'+tag+' id="'+id+'"'+axes+'><stop offset="0" stop-color="'+g.a+'"/><stop offset="1" stop-color="'+g.b+'"/></'+tag+'>',paint:'url(#'+id+')'};
+    // A horizontal or vertical stroked path has a zero-area bounding box.
+    // Reference its validated viewBox instead so the SVG paint server still paints the stroke.
+    const space=g.channel==='stroke'&&viewport?' gradientUnits="userSpaceOnUse" gradientTransform="scale('+viewport.pathWidth+' '+viewport.pathHeight+')"':'';
+    return {defs:'<'+tag+' id="'+id+'"'+space+axes+'><stop offset="0" stop-color="'+g.a+'"/><stop offset="1" stop-color="'+g.b+'"/></'+tag+'>',paint:'url(#'+id+')'};
   }
   function vectorMarkup(o) {
     validate(o); const c=clipDefs(o.vectorClipEnabled===false?[]:o.vectorClips,o.pathWidth,o.pathHeight);
     const color=(s,other)=>/^#[a-f0-9]{3,8}$/i.test(s||'')?s:other;
-    const gradient=gradientSvg(o.gePaint);
+    const gradient=gradientSvg(o.gePaint,o);
     return '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 '+o.pathWidth+' '+o.pathHeight+'" preserveAspectRatio="none" style="display:block;overflow:hidden;pointer-events:none"><defs>'+c.defs+gradient.defs+'</defs>'+c.open+'<path d="'+esc(o.pathData)+'" fill="'+(o.pathFill?o.gePaint?.channel==='fill'?gradient.paint:color(o.background,'#f7931e'):'none')+'" fill-rule="'+o.pathRule+'" fill-opacity="'+(o.pathFillOpacity??1)+'" stroke="'+(o.pathStroke?o.gePaint?.channel==='stroke'?gradient.paint:color(o.strokeColor,'#000000'):'none')+'" stroke-width="'+(Number(o.strokeWidth)||0)+'" stroke-opacity="'+(o.pathStrokeOpacity??1)+'" stroke-linecap="'+(o.pathCap||'butt')+'" stroke-linejoin="'+(o.pathJoin||'miter')+'" stroke-dasharray="'+(o.pathDash||[]).join(' ')+'" stroke-dashoffset="'+(o.pathDashOffset||0)+'"/>'+c.close+'</svg>';
   }
   function textMarkup(o) {
@@ -10728,6 +10731,19 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
   root.id='v37-print-snapshot';root.className='print-zone';
   root.setAttribute('aria-hidden','true');root.inert=true;
   root.innerHTML=markup??pages.map((page,index)=>renderScopedPrintPage(page,index+1,ctx)).join('');
+  // Frozen Preview markup is reused for print. Keep fragment references inside
+  // the frozen snapshot rather than pointing to hidden preview SVG definitions.
+  const printPaintIds=new Map();
+  for(const node of root.querySelectorAll('svg defs [id]')){
+   if(!/^nsp-vector-paint-/.test(node.id))continue;
+   const id=node.id;node.id='v37-print-'+id;printPaintIds.set(id,node.id);
+  }
+  for(const path of root.querySelectorAll('svg [fill], svg [stroke]')){
+   for(const name of ['fill','stroke']){
+    const original=path.getAttribute(name),id=original?.match(/^url\(#(nsp-vector-paint-[0-9]+)\)$/)?.[1];
+    if(id&&printPaintIds.has(id))path.setAttribute(name,'url(#'+printPaintIds.get(id)+')');
+   }
+  }
   frozenContexts.set(root,ctx);
   document.body.appendChild(root);
   return root;
