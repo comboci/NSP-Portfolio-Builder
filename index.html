@@ -6335,8 +6335,12 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
     const prior=E.propertyEdit,same=!!liveElement&&prior&&prior.element===liveElement&&prior.context===key(c)&&prior.objectId==='@layer:'+token&&prior.property===property;
     E.propertyEdit=liveElement?{element:liveElement,context:key(c),objectId:'@layer:'+token,property,epoch:E.epoch}:null;
     if(JSON.stringify(before)===JSON.stringify(objectSnapshot(c)))return true;
-    if(same&&ge20CanCoalesce(c,before))return ge20Coalesce(c,before);
-    return commit(c,before,reset?true:false);
+    const saved=same&&ge20CanCoalesce(c,before)?ge20Coalesce(c,before):commit(c,before,reset?true:false);
+    // A rejected name must not stay in the focused input and be replayed by its later change event.
+    if(!saved&&liveElement?.isConnected){
+      const restored=resolveLayer(c,token);if(restored)liveElement.value=restored.name;
+    }
+    return saved;
   }
   function toggleObjectVisible(c,token){
     const o=resolvedObject(c,token);if(!o||locked(c))return;
