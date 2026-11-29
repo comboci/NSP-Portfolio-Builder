@@ -451,18 +451,21 @@ header.app-header #v13-save-status{flex:1 1 240px!important;direction:rtl;text-a
     return !g?'':g.kind==='linear'?'linear-gradient('+g.angle+'deg,'+g.a+','+g.b+')':
       'radial-gradient(ellipse at center,'+g.a+','+g.b+')';
   }
-  function gradientSvg(value){
+  function gradientSvg(value,viewport){
     const g=graphicGradient(value),id='nsp-vector-paint-'+(++serial);
     if(!g)return {defs:'',paint:''};
     const rad=g.angle*Math.PI/180,dx=Math.sin(rad)/2,dy=-Math.cos(rad)/2;
     const tag=g.kind==='linear'?'linearGradient':'radialGradient';
     const axes=g.kind==='linear'?' x1="'+(.5-dx)+'" y1="'+(.5-dy)+'" x2="'+(.5+dx)+'" y2="'+(.5+dy)+'"':'';
-    return {defs:'<'+tag+' id="'+id+'"'+axes+'><stop offset="0" stop-color="'+g.a+'"/><stop offset="1" stop-color="'+g.b+'"/></'+tag+'>',paint:'url(#'+id+')'};
+    // A horizontal or vertical stroked path has a zero-area bounding box.
+    // Reference its validated viewBox instead so the SVG paint server still paints the stroke.
+    const space=g.channel==='stroke'&&viewport?' gradientUnits="userSpaceOnUse" gradientTransform="scale('+viewport.pathWidth+' '+viewport.pathHeight+')"':'';
+    return {defs:'<'+tag+' id="'+id+'"'+space+axes+'><stop offset="0" stop-color="'+g.a+'"/><stop offset="1" stop-color="'+g.b+'"/></'+tag+'>',paint:'url(#'+id+')'};
   }
   function vectorMarkup(o) {
     validate(o); const c=clipDefs(o.vectorClipEnabled===false?[]:o.vectorClips,o.pathWidth,o.pathHeight);
     const color=(s,other)=>/^#[a-f0-9]{3,8}$/i.test(s||'')?s:other;
-    const gradient=gradientSvg(o.gePaint);
+    const gradient=gradientSvg(o.gePaint,o);
     return '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 '+o.pathWidth+' '+o.pathHeight+'" preserveAspectRatio="none" style="display:block;overflow:hidden;pointer-events:none"><defs>'+c.defs+gradient.defs+'</defs>'+c.open+'<path d="'+esc(o.pathData)+'" fill="'+(o.pathFill?o.gePaint?.channel==='fill'?gradient.paint:color(o.background,'#f7931e'):'none')+'" fill-rule="'+o.pathRule+'" fill-opacity="'+(o.pathFillOpacity??1)+'" stroke="'+(o.pathStroke?o.gePaint?.channel==='stroke'?gradient.paint:color(o.strokeColor,'#000000'):'none')+'" stroke-width="'+(Number(o.strokeWidth)||0)+'" stroke-opacity="'+(o.pathStrokeOpacity??1)+'" stroke-linecap="'+(o.pathCap||'butt')+'" stroke-linejoin="'+(o.pathJoin||'miter')+'" stroke-dasharray="'+(o.pathDash||[]).join(' ')+'" stroke-dashoffset="'+(o.pathDashOffset||0)+'"/>'+c.close+'</svg>';
   }
   function textMarkup(o) {
@@ -960,7 +963,7 @@ function isIndependentPage(p){return p?.designMode==='independent';}
 let state=v13NormalizeProject(initialProjectData());let tab='dashboard';let selected=state.pages[0]?.id;
 window.V13.lastSavedAt=state.savedAt||null;
 function v13SyncPages(){const p=state.portfolios?.find(x=>x.id===state.activePortfolioId);if(p&&Array.isArray(state.pages))p.pages=state.pages;}
-function v13UpdateSaveStatus(){let el=document.getElementById('v13-save-status');if(!el){el=document.createElement('div');el.id='v13-save-status';el.className='no-print';el.setAttribute('role','status');el.style.cssText='font-size:12px;flex-basis:100%;color:#d1e0e6';document.querySelector('header')?.appendChild(el)}const v=window.V13;let label=v.saveError?'ذخیره انجام نشد؛ فایل پروژه را دریافت کنید.':v.persistencePending?'در حال ثبت تغییرات در پایگاه داده…':(v.dirty||window.V13.editor?.hasDrafts?.())?'تغییرات ذخیره‌نشده':'';if(v.startupNotice)label+=(label?' — ':'')+v.startupNotice;el.textContent=label;el.hidden=!label;el.style.color=v.saveError?'#ffd2c9':'#d1e0e6';}
+function v13UpdateSaveStatus(){let el=document.getElementById('v13-save-status');if(!el){el=document.createElement('div');el.id='v13-save-status';el.className='no-print';el.setAttribute('role','status');el.style.cssText='font-size:12px;flex-basis:100%;color:#d1e0e6';document.querySelector('header')?.appendChild(el)}const v=window.V13;let label=v.saveBlocked?'وضعیت ذخیره نیاز به بررسی دارد؛ پیش از بارگذاری مجدد از داده‌ها نسخه بگیرید.':v.saveError?'ذخیره انجام نشد؛ فایل پروژه را دریافت کنید.':v.persistencePending?'در حال ثبت تغییرات در پایگاه داده…':(v.dirty||window.V13.editor?.hasDrafts?.())?'تغییرات ذخیره‌نشده':'';if(v.startupNotice)label+=(label?' — ':'')+v.startupNotice;el.textContent=label;el.hidden=!label;el.style.color=v.saveBlocked||v.saveError?'#ffd2c9':'#d1e0e6';}
 let save=()=>false; // The IndexedDB adapter installs the writer before opening the workspace.
 function v13ResetEditorContext(discardDrafts=false){visualSelected=null;visualHistory={past:[],future:[]};visualDrag=null;if(discardDrafts){window.V13.editor?.resetAll?.()}else{window.V13.editor?.resetSelection?.()}}
 function v13SelectPage(id){if(!state.pages.some(p=>p.id===id))return;v13ResetEditorContext();selected=id;render();}
@@ -1965,10 +1968,12 @@ async function ge13ReflowLayoutStyle(id){
    for(const task of tasks){
      if(!current()||V.saveBlocked||V.saveError||V.persistencePending)break;
      if(!owner.portfolios.includes(task.portfolio)||task.portfolio.pages.filter(p=>p.id===task.id).length!==1){blocked++;continue;}
-     const status=V.geLayout.applyStylePage({type:'page',portfolioId:task.portfolio.id,id:task.id},id);
+     const status=await V.geLayout.applyStylePage({type:'page',portfolioId:task.portfolio.id,id:task.id},id);
      if(status==='blocked'){blocked++;continue;}
      if(status==='unchanged'){unchanged++;continue;}
-     try{await V.flushStorage();done++;}catch{unconfirmed++;break;}
+     if(status!=='committed'){unconfirmed++;break;}
+     done++;
+     try{await V.flushStorage();}catch{break;}
    }
  }finally{
    if(vGeStyleBatch===run)vGeStyleBatch=null;
@@ -2276,18 +2281,19 @@ async function v77Persist(undo){
  }finally{v290OptimisticBusy=false;}
 }
 async function v77AddPortfolio(id){
- const data=v77Data(id);if(!data)return;
+ const owner=state,data=v77Data(id);if(!data)return;
  const name=prompt('نام پورتفولیوی جدید:',v230NextName('پورتفولیو',(data.portfolios||[]).map(p=>p.name)));if(!name?.trim())return;
  const p={id:uid(),name:name.trim(),createdBy:id===state.activeWorkspaceId?(state.activeWorkspaceCreator||v225CurrentAuthor()):(state.projectWorkspaces.find(p=>p.id===id)?.createdBy||v225CurrentAuthor()),createdAt:new Date().toISOString(),pages:[]};
  const empty=data.portfolios.length===0,oldId=data.activePortfolioId,oldPages=data.pages;
  data.portfolios.push(p);if(empty){data.activePortfolioId=p.id;data.pages=p.pages;}
  if(!await v77Persist(()=>{data.portfolios.pop();if(empty){data.activePortfolioId=oldId;data.pages=oldPages;}}))return;
- v77ExpandedProjects.add(id);render();
+ return v329AfterCommit(owner,()=>{v77ExpandedProjects.add(id);render();});
 }
 async function v77RenamePortfolio(id,pid){
- const p=v77Data(id)?.portfolios.find(x=>x.id===pid);if(!p)return;
+ const owner=state,p=v77Data(id)?.portfolios.find(x=>x.id===pid);if(!p)return;
  const name=prompt('تغییر نام پورتفولیو:',p.name);if(!name?.trim())return;
- const old=p.name;p.name=name.trim();if(await v77Persist(()=>{p.name=old;}))render();
+ const old=p.name;p.name=name.trim();if(!await v77Persist(()=>{p.name=old;}))return false;
+ return v329AfterCommit(owner,()=>render());
 }
 /* Clone local page identities while retaining references to shared assets. */
 function v100CloneScene(source,preserveFlow=false){
@@ -2395,11 +2401,12 @@ function v100ClonePortfolio(source){
  return clone;
 }
 async function v77CopyPortfolio(id,pid){
- const data=v77Data(id),source=data?.portfolios.find(x=>x.id===pid);if(!source)return;
+ const owner=state,data=v77Data(id),source=data?.portfolios.find(x=>x.id===pid);if(!source)return;
  let copy;
  try{copy=v100ClonePortfolio(source);}catch(e){alert('کپی پورتفولیو انجام نشد: '+e.message);return;}
  data.portfolios.push(copy);
- if(await v77Persist(()=>data.portfolios.pop())){v77ExpandedProjects.add(id);render();}
+ if(!await v77Persist(()=>data.portfolios.pop()))return false;
+ return v329AfterCommit(owner,()=>{v77ExpandedProjects.add(id);render();});
 }
 async function v77DeletePortfolio(id,pid){
  if(!v329CanMutate()||!v76ValidateCanSwitch())return false;
@@ -2447,21 +2454,25 @@ async function v285EditPortfolioCore(id,pid,pageId){
  }
  if(id!==state.activeWorkspaceId&&!(await v76SwitchProject(id,false)))return false;
  if(!await v8SelectPortfolio(pid))return false;
- if(state.activeWorkspaceId!==id||state.activePortfolioId!==pid)return false;
- V.pageEditScope='project';
- const target=pageId?state.pages.find(p=>p.id===pageId):state.pages[0];
- if(pageId&&!target)return false;
- if(target){
-  if(visualOpenPage(target.id)===false)return false;
-  // The editor, selected row and URL route must all refer to the same page.
-  const active=tab==='visual'&&selected===target.id&&state.activePortfolioId===pid;
-  if(!active)return false;
-  document.querySelectorAll('.v85-page-item[data-v85-page]').forEach(row=>{
-   if(row.dataset.v85Page===target.id)row.scrollIntoView({block:'nearest',inline:'nearest'});
-  });
-  return true;
- }
- await go('visual');return tab==='visual';
+ // Portfolio selection has already been persisted. A later editor failure
+ // must not report that the operation failed to save or leave writes enabled.
+ return v329AfterCommit(state,async()=>{
+  if(state.activeWorkspaceId!==id||state.activePortfolioId!==pid)return false;
+  V.pageEditScope='project';
+  const target=pageId?state.pages.find(p=>p.id===pageId):state.pages[0];
+  if(pageId&&!target)return false;
+  if(target){
+   if(await visualOpenPage(target.id)===false)return false;
+   // The editor, selected row and URL route must all refer to the same page.
+   const active=tab==='visual'&&selected===target.id&&state.activePortfolioId===pid;
+   if(!active)return false;
+   document.querySelectorAll('.v85-page-item[data-v85-page]').forEach(row=>{
+    if(row.dataset.v85Page===target.id)row.scrollIntoView({block:'nearest',inline:'nearest'});
+   });
+   return true;
+  }
+  return await go('visual')!==false&&tab==='visual';
+ });
 }
 // Pages, layers, components and private assets are workspace-local. Keep those
 // IDs so their cross-references survive, but retire the old portfolio identity.
@@ -2643,18 +2654,21 @@ function v111RebindImages(value,ids,insideTiles=false,seen=new WeakSet()){
  }
  return value;
 }
-function backupScenes(portfolios,components,templates=[]){
- const out=[],seen=new WeakSet();
- function visit(value){
-  if(!value||typeof value!=='object'||seen.has(value))return;
-  seen.add(value);
-  if(Array.isArray(value)){value.forEach(visit);return;}
-  if(typeof value.type==='string')out.push(value);
+function backupScenes(portfolios,components,templates=[],archivedOnly=false){
+ const out=[],seen=new WeakSet(),seenArchived=new WeakSet();
+ function visit(value,archived=false){
+  if(!value||typeof value!=='object')return;
+  const visited=archivedOnly&&archived?seenArchived:seen;
+  if(visited.has(value))return;
+  visited.add(value);
+  if(Array.isArray(value)){value.forEach(item=>visit(item,archived));return;}
+  if(typeof value.type==='string'&&(!archivedOnly||archived))out.push(value);
   // Archive/pin closure IDs are local; only shared style/image references are remapped.
-  for(const key of ['visualObjects','objects','snapshot','definitions','geCommonPin','geCommonRevisions','pin','nspRevisions','nspSlots'])visit(value[key]);
+  for(const key of ['visualObjects','objects','snapshot','definitions','geCommonPin','geCommonRevisions','pin','nspRevisions','nspSlots'])
+   visit(value[key],archived||key==='geCommonPin'||key==='geCommonRevisions'||key==='nspRevisions');
  }
  for(const p of portfolios)for(const pg of p.pages||[])visit(pg);
- components.forEach(visit);templates.forEach(visit);
+ components.forEach(value=>visit(value));templates.forEach(value=>visit(value));
  return out;
 }
 // Check portable dependency identity in the SOURCE catalog, never in the destination.
@@ -4235,18 +4249,19 @@ const v13StateRender=render;render=function(){v13StateRender();v13UpdateSaveStat
     const token=String(value||'').trim().match(/^("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|[^,]+)/)?.[0]?.trim()||'';
     return token.replace(/^(['"])(.*)\1$/,'$2');
   }
+  function matchesFontDescriptors(face,style){
+    const fontWeight=value=>Number(value==='bold'?700:value==='normal'?400:value);
+    const requested=fontWeight(style.fontWeight),weights=String(face.weight||'normal').trim().split(/\s+/).map(fontWeight);
+    return String(face.style||'normal')===String(style.fontStyle||'normal')&&Number.isFinite(requested)&&
+      weights.every(Number.isFinite)&&requested>=weights[0]&&requested<=(weights[1]??weights[0]);
+  }
   function ge13FontEvidence(style,text){
     const family=primaryFont(style.fontFamily),lower=family.toLowerCase(),fonts=document.fonts;
     if(!family||!fonts)return false;
     if(genericFamilies.has(lower))return true;
     const faces=Array.from(fonts).filter(f=>primaryFont(f.family).toLowerCase()===lower);
     if(faces.length){
-      const requested=Number(style.fontWeight==='bold'?700:style.fontWeight==='normal'?400:style.fontWeight);
-      return faces.some(f=>{
-        if(f.status!=='loaded'||String(f.style||'normal')!==String(style.fontStyle||'normal'))return false;
-        const weights=String(f.weight||'normal').split(/\s+/).map(w=>Number(w==='normal'?400:w==='bold'?700:w));
-        return Number.isFinite(requested)&&weights.every(Number.isFinite)&&requested>=weights[0]&&requested<=(weights[1]??weights[0]);
-      });
+      return faces.some(face=>face.status==='loaded'&&matchesFontDescriptors(face,style));
     }
     const ctx=document.createElement('canvas').getContext('2d');if(!ctx)return false;
     const quoted='"'+family.replace(/["\\\r\n\x00-\x1f]/g,ch=>'\\'+ch.charCodeAt(0).toString(16)+' ')+'"';
@@ -4271,11 +4286,13 @@ const v13StateRender=render;render=function(){v13StateRender();v13UpdateSaveStat
     const sample=fontSample(text),faceSpec=style.fontStyle+' '+style.fontWeight+' 48px '+quoted;
     const faces=document.fonts;
     if(!faces?.load)return result('unverified','api-unavailable');
-    const declared=Array.from(faces).some(face=>primaryFont(face.family).toLowerCase()===lower);
-    if(declared){
+    const declared=Array.from(faces).filter(face=>primaryFont(face.family).toLowerCase()===lower);
+    if(declared.length){
+      // FontFaceSet.load may return the closest face, including a synthetic bold or italic fallback.
+      if(!declared.some(face=>matchesFontDescriptors(face,style)))return result('unverified','no-matching-face');
       try{
         const loaded=await faces.load(faceSpec,sample);
-        if(loaded.some(face=>face.status==='loaded'&&primaryFont(face.family).toLowerCase()===lower))
+        if(loaded.some(face=>face.status==='loaded'&&declared.includes(face)&&matchesFontDescriptors(face,style)))
           return result('available','registered-face'); // Availability does not prove coverage of every glyph.
         return result('unverified','no-matching-face');
       }catch{return result('fallback','face-load-failed');}
@@ -4507,10 +4524,10 @@ let libraryOwner=state;
 function syncHistory(){if(libraryOwner!==state){past=[];future=[];libraryOwner=state;}}
 M.clearLibraryHistory=function(){past=[];future=[];libraryOwner=state;};
  // V335-LIB-01: queue admission is not a transaction receipt. Only move history after commit.
- async function commitPrivateLibrary(owner,before,applyHistory,refresh=true,after=null){
+ async function commitPrivateLibrary(owner,before,applyHistory,refresh=true,after=null,undoExtra=null){
   syncHistory();
   const priorPast=past,priorFuture=future;
-  if(!await v329PersistChange(owner,()=>{owner.imageLibrary=before;}))return false;
+  if(!await v329PersistChange(owner,()=>{owner.imageLibrary=before;undoExtra?.();}))return false;
   return v329AfterCommit(owner,()=>{
    if(libraryOwner!==owner||past!==priorPast||future!==priorFuture)throw Error('تاریخچهٔ کتابخانه تغییر کرده است.');
    applyHistory();
@@ -4528,6 +4545,13 @@ M.clearLibraryHistory=function(){past=[];future=[];libraryOwner=state;};
   const from=redo?future:past,to=redo?past:future;
   if(!from.length)return false;
   const owner=state,before=clone(list()),next=from[from.length-1];
+  // Library history writes the whole workspace. Unlike the conservative reference
+  // count below, this guard must distinguish unknown dependencies from known uses.
+  try{v111AssetIds([owner,V.mediaContext?.references?.()]);}
+  catch(error){
+   alert('بررسی وابستگی تصاویر انجام نشد؛ تاریخچه و کتابخانه تغییر نکرد.\n'+String(error?.message||error));
+   return false;
+  }
   // Never remove an asset still needed by an element, a draft, or element history.
   const keep=before.filter(a=>!next.some(b=>b.id===a.id)&&M.references(a.id)>0);
   busy=true;
@@ -4557,6 +4581,30 @@ M.references=function(id){let count=0;const seen=new WeakSet();function visit(x)
    const ok=await changed(owner,before,{after:()=>window.v77ClearImageSelection?.()});
    if(ok&&blocked.length)alert(blocked.length+' تصویر استفاده‌شده حذف نشد.');
    return ok;
+  }finally{busy=false;}
+ };
+ // Confirm the exact mixed operation before either catalog changes.
+ // Private history still describes only the intentionally reversible private removal.
+ M.bulkRemoveMixed=async function(privateIds,publicIds,clearSelection){
+  if(busy||!v329CanMutate())return false;
+  const owner=state,privateBefore=list(),publicBefore=publicList();
+  const priv=new Set(privateIds),pub=new Set(publicIds);
+  const allowed=privateBefore.filter(asset=>priv.has(asset.id)&&!M.references(asset.id));
+  const protectedCount=privateBefore.filter(asset=>priv.has(asset.id)).length-allowed.length;
+  const publicCount=publicBefore.filter(asset=>pub.has(asset.id)&&!asset.catalogArchived).length;
+  if(!publicCount)return false;
+  const summary=publicCount+' تصویر عمومی فقط از فهرست پنهان می‌شود و اصل آن حفظ می‌شود. '+allowed.length+' تصویر خصوصی حذف می‌شود.'+
+     (protectedCount?' '+protectedCount+' تصویر خصوصیِ در حال استفاده باقی می‌ماند.':'');
+  if(!confirm(summary+' ادامه می‌دهید؟'))return false;
+  if(state!==owner||list()!==privateBefore||publicList()!==publicBefore||!v329CanMutate())return false;
+  const removeIds=new Set(allowed.map(asset=>asset.id));
+  busy=true;
+  try{
+   owner.globalImageLibrary=publicBefore.map(asset=>pub.has(asset.id)&&!asset.catalogArchived?{...asset,catalogArchived:true}:asset);
+   if(removeIds.size)owner.imageLibrary=privateBefore.filter(asset=>!removeIds.has(asset.id));
+   return await commitPrivateLibrary(owner,privateBefore,()=>{
+    if(removeIds.size){past.push(privateBefore);if(past.length>50)past.shift();future=[];}
+   },true,clearSelection,()=>{owner.globalImageLibrary=publicBefore;});
   }finally{busy=false;}
  };
  M.rename=async function(id){
@@ -5358,15 +5406,21 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
   }
   function expandBlocks(c,tokens){
     const doc=documentFor(c),local=doc.objects.filter(o=>ownObject(c,o)),selected=new Set(tokens),queue=local.filter(o=>selected.has(objectToken(o)));
+    const {children}=ge13DocGraph(c,doc);
+    const loose=local.filter(item=>item.type!=='block'&&!item.blockId);
     for(let i=0;i<queue.length;i++){
       const region=queue[i];if(region.type!=='block')continue;
-      for(const item of local){
-        if(item.id===region.id||selected.has(objectToken(item)))continue;
-        // Preserve the legacy single-level visual membership rule only for a
-        // non-nested Region. Explicit trees never adopt by visual coincidence.
-        const legacy=!region.blockId&&!local.some(o=>o.type==='block'&&o.blockId===region.id)&&
-          item.type!=='block'&&!item.blockId&&v98BoundsValid(c,doc,{...item,blockId:region.id},region);
-        if(item.blockId===region.id||legacy){selected.add(objectToken(item));queue.push(item);}
+      const direct=children.get(region.id)||[];
+      const include=item=>{
+        const token=objectToken(item);if(item.id===region.id||selected.has(token))return;
+        selected.add(token);queue.push(item);
+      };
+      direct.forEach(include);
+      // Only an un-nested legacy Region may include unbound objects by geometry.
+      if(!region.blockId&&!direct.some(item=>item.type==='block')){
+        for(const item of loose){
+          if(!selected.has(objectToken(item))&&v98BoundsValid(c,doc,{...item,blockId:region.id},region))include(item);
+        }
       }
     }
     return doc.objects.filter(o=>selected.has(objectToken(o))).map(objectToken);
@@ -6316,8 +6370,12 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
     const prior=E.propertyEdit,same=!!liveElement&&prior&&prior.element===liveElement&&prior.context===key(c)&&prior.objectId==='@layer:'+token&&prior.property===property;
     E.propertyEdit=liveElement?{element:liveElement,context:key(c),objectId:'@layer:'+token,property,epoch:E.epoch}:null;
     if(JSON.stringify(before)===JSON.stringify(objectSnapshot(c)))return true;
-    if(same&&ge20CanCoalesce(c,before))return ge20Coalesce(c,before);
-    return commit(c,before,reset?true:false);
+    const saved=same&&ge20CanCoalesce(c,before)?ge20Coalesce(c,before):commit(c,before,reset?true:false);
+    // A rejected name must not stay in the focused input and be replayed by its later change event.
+    if(!saved&&liveElement?.isConnected){
+      const restored=resolveLayer(c,token);if(restored)liveElement.value=restored.name;
+    }
+    return saved;
   }
   function toggleObjectVisible(c,token){
     const o=resolvedObject(c,token);if(!o||locked(c))return;
@@ -6611,6 +6669,11 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
     const group=o=>!!(o.groupId||o.groupKey);
     const protectedText=o=>o.type==='text'&&(o.flowFullText!=null||o.flowContinuationId!=null||o.flowId!=null||
       (scope?.pages||[]).some(p=>p.flowGenerated?.sourcePageId===page?.id&&p.flowGenerated.sourceObjectId===o.id));
+    // Layout must not plan against the display-clamped Region when the stored
+    // frame would be rejected by the editor's commit-time geometry guard.
+    const rawBlock=page?.visualObjects?.find(o=>o.id===block.id&&o.type==='block');
+    if(rawBlock&&!ge13PaperValid(doc,rawBlock))
+      throw Error('هندسهٔ خام Region از محدودهٔ صفحه خارج است؛ ابتدا موقعیت یا اندازهٔ Region را اصلاح کنید.');
     const advanced=config?.includeRegions===true||config?.fitTextHeight===true;
     if(locked(block)||group(block)||advanced&&(!page||!scope||page.locked||page.contentLocked||V.textFlow?.hasRecovery?.(page)))
       throw Error('Region، مالک صفحه یا رابطهٔ Text Flow برای این چیدمان مجاز نیست.');
@@ -6740,17 +6803,25 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
     }
     return result;
   }
-  V.geLayout.applyStylePage=function(c,id){
-    const p=record(c);
-    if(!p||locked(c)||catalogContext(c)||V.textFlow?.hasRecovery?.(p)||V.saveBlocked||V.saveError||V.persistencePending)return 'blocked';
+  V.geLayout.applyStylePage=async function(c,id){
+    const p=record(c),owner=state;
+    if(!p||locked(c)||catalogContext(c)||V.textFlow?.hasRecovery?.(p)||!v329CanMutate())return 'blocked';
     const before=objectSnapshot(c);
     try{
       ge06Reactive(c,before,id);
       ge13CheckMutation(c,before);
     }catch(error){restoreObjects(c,before);return 'blocked';}
-    if(v91ContentSnapshot(before)===v91ContentSnapshot(objectSnapshot(c)))return 'unchanged';
-    before.__ge06Explicit=true;before.__v96Title='بازآرایی ارتفاع متن با استایل مرکزی';
-    return commit(c,before,null)?'queued':'blocked';
+    const after=objectSnapshot(c);
+    if(v91ContentSnapshot(before)===v91ContentSnapshot(after))return 'unchanged';
+    const pageScope=[owner.activeWorkspaceId,c.portfolioId||owner.activePortfolioId,p];
+    if(!await v329PersistChange(owner,()=>restoreObjects(c,before),{pageScope}))return 'unconfirmed';
+    await v329AfterCommit(owner,()=>{
+      const h=history(c);
+      const entry=ge11HistoryEntry(before,h.past[h.past.length-1],'بازآرایی ارتفاع متن با استایل مرکزی');
+      ge20Remember(entry,after);
+      h.past.push(entry);if(h.past.length>100)h.past.shift();h.future=[];
+    });
+    return 'committed';
   };
   function ge06Preview(c,block,result){
     const surface=document.querySelector('[data-v13-canvas-host] [data-v13-surface]');
@@ -6769,10 +6840,10 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
     if(first.config.includeRegions||block.blockId||children.some(o=>o.type==='block')||documentFor(c).objects.some(o=>o.type==='block'&&o.blockId===block.id&&ownObject(c,o)))
       throw Error('کپی سرریز Region تودرتو مجاز نیست؛ ابتدا چیدمان را در صفحهٔ اصلی تعیین تکلیف کنید.');
     if(first.blocked.length||!first.overflow.size||ge06Busy.has(state)||V.saveBlocked||V.saveError||V.persistencePending)return false;
-    const owner=state,page=record(c),portfolioId=state.activePortfolioId,saved=JSON.stringify(page),
+    const owner=state,page=record(c),portfolio=geOwner(c),portfolioId=state.activePortfolioId,saved=JSON.stringify(page),
       styles=JSON.stringify(owner.styleLibrary||[]),ids=new Set(first.overflow),created=[];
     const belongs=()=>owner===state&&E.current&&key(E.current)===key(c)&&
-      owner.activePortfolioId===portfolioId&&record(c)===page&&JSON.stringify(page)===saved&&JSON.stringify(owner.styleLibrary||[])===styles;
+      owner.activePortfolioId===portfolioId&&geOwner(c)===portfolio&&record(c)===page&&JSON.stringify(page)===saved&&JSON.stringify(owner.styleLibrary||[])===styles;
     if(!page||page.flowGenerated||V.textFlow?.hasRecovery?.(page)||!belongs())return false;
     let pending=children.filter(o=>ids.has(o.id));
     if(pending.some(o=>o.flowFullText!=null||o.flowContinuationId||o.flowId||(geOwner(c)?.pages||[]).some(p=>p.flowGenerated?.sourcePageId===page.id&&p.flowGenerated.sourceObjectId===o.id)))
@@ -6802,7 +6873,7 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
        if(!await V.gePageTxn(c,before,next,'کپی صریح سرریز Auto Layout'))return false;
       // V342: gePageTxn consumed its own durable receipt; later global flush is not that result.
       return v329AfterCommit(owner,()=>{
-        if(owner.activePortfolioId!==portfolioId||owner.pages!==next)throw Error('دامنهٔ صفحات ثبت‌شده تغییر کرده است.');
+        if(owner.activePortfolioId!==portfolioId||geOwner(c)!==portfolio||portfolio.pages!==next||owner.pages!==next)throw Error('دامنهٔ صفحات ثبت‌شده تغییر کرده است.');
         if(owner.pages.some(p=>added.has(p.id)))v275TrackSession(c,true);
         render();
       });
@@ -7279,19 +7350,25 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
       v275TrackSession(c,true);return true;
     });
   }
-  async function v275LeavePage(c){
+  async function v275LeavePage(c,onDiscardCommit){
     if(!c||c.type!=='page'||catalogContext(c))return true;
     if(V.textFlow?.idle)await V.textFlow.idle();
     if(!await v117EnsurePagePersisted(c))return false;
     if(!v275Changed(c))return true;
     const session=v275Session,shown=v275Fingerprint(v275Capture(c));
-    const choice=await v275Choice(record(c)?.title);
+    const portfolio=geOwner(c),pages=portfolio?.pages,source=record(c),epoch=E.epoch;
+    if(!portfolio||state.pages!==pages||!source)return false;
+    const choice=await v275Choice(source.title);
     if(choice==='cancel')return false;
-    if(v275Session!==session||state!==session.owner||v275Fingerprint(v275Capture(c))!==shown){
+    if(v275Session!==session||state!==session.owner||E.current!==c||E.epoch!==epoch||
+       geOwner(c)!==portfolio||state.activePortfolioId!==portfolio.id||portfolio.pages!==pages||
+       state.pages!==pages||record(c)!==source||v275Fingerprint(v275Capture(c))!==shown){
       alert('وضعیت صفحه تغییر کرد؛ دوباره بازگشت را بزنید.');return false;
     }
     if(choice==='save')return v117EnsurePagePersisted(c,true);
-    return v275Discard(c);
+    const discarded=await v275Discard(c);
+    if(discarded)onDiscardCommit?.(session.owner);
+    return discarded;
   }
   let v117PageSavePending=false;
   async function v117EnsurePagePersisted(c,explicitSave=false){
@@ -7531,6 +7608,8 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
   }
   function add(c,type,extra,drop){
     if(!c||locked(c))return false;
+    const durableCustom=type==='custom'&&c.type==='page'&&!catalogContext(c);
+    if(durableCustom&&!v329CanMutate())return false;
     if(extra?.once===true&&(c.type!=='page'||!['text','image'].includes(type)))return false;
     const current=currentObject(c);let parent=!drop&&current?.type==='block'&&ownObject(c,current)?current:null;
     if(parent&&objectLocked(c,parent))return false;
@@ -7575,7 +7654,34 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
         if(v98BoundsValid(c,doc,{...item,blockId:o.id},o))item.blockId=o.id;
       }
     }
-    record(c,true).objectOrder=doc.objects.map(objectToken).concat(ownToken(c,o));setSelection(c,[ownToken(c,o)],ownToken(c,o));const saved=commit(c,before,true);if(saved)openObjectProperties(c);return saved;
+    const target=record(c,true),token=ownToken(c,o);
+    target.objectOrder=doc.objects.map(objectToken).concat(token);
+    if(durableCustom)return commitCustomInsert(c,target,token,before);
+    setSelection(c,[token],token);const saved=commit(c,before,true);if(saved)openObjectProperties(c);return saved;
+  }
+  // A Common Component insertion is successful only on its own durable page receipt.
+  // Draft-only and ordinary toolbox objects retain their existing edit contract.
+  async function commitCustomInsert(c,target,token,before){
+    const owner=state;
+    let relayout;
+    try{
+      ge13CheckMutation(c,before);relayout=ge06Reactive(c,before);ge13CheckMutation(c,before);
+    }catch(error){
+      restoreObjects(c,before);E.propertyEdit=null;render();alert(String(error.message||error));return false;
+    }
+    const after=objectSnapshot(c),pageScope=[owner.activeWorkspaceId,c.portfolioId||owner.activePortfolioId,target];
+    if(!await v329PersistChange(owner,()=>restoreObjects(c,before),{pageScope}))return false;
+    return v329AfterCommit(owner,()=>{
+      const h=history(c),entry=ge11HistoryEntry(before,h.past[h.past.length-1],v91HistoryTitle(before,after));
+      ge20Remember(entry,after);
+      h.past.push(entry);if(h.past.length>100)h.past.shift();h.future=[];
+      const active=E.current&&key(E.current)===key(c);
+      if(active)setSelection(c,[token],token);
+      render();
+      if(active)openObjectProperties(c);
+      relayout.forEach(id=>V.textFlow?.schedule?.(c,id));
+      return true;
+    });
   }
   const toolboxDragType='application/x-nsp-editor-tool';
   const draggableTools=new Set(['text','line','image','pageNumber','shape','circle','block','vectorPath']);
@@ -7781,9 +7887,10 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
       }
     }
     if((k==='w'||k==='h')&&o.aspectRatioLocked===true){
-      const ratio=o.w/Math.max(1,o.h);
-      if(k==='w')values.h=Math.max(1,Math.round(value/ratio));
-      else values.w=Math.max(1,Math.round(value*ratio));
+      // Paired dimensions may be fractional, as in pointer and keyboard scaling.
+      // Rounding before the shared size guard rejects valid proportional edits.
+      if(k==='w')values.h=o.h*(value/o.w);
+      else values.w=o.w*(value/o.h);
     }
     const next=Object.assign({},o,values),geometry=['x','y','w','h','rotation','flipH','flipV','transformPivot'];
     if(geometry.includes(k)&&(!ge13SizeValid(o,next)||!v98BoundsValid(c,doc,next))){
@@ -7803,6 +7910,9 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
     if(sameEdit&&ge20CanCoalesce(c,before)&&!o.blockId&&o.type!=='block'&&!record(c)?.visualObjects?.some(x=>x.geAutoLayout?.reactive)){
       saved=ge20Coalesce(c,before);
     }else saved=commit(c,before,false);
+    if(!saved&&k==='name'&&liveElement?.isConnected){
+      const restored=resolvedObject(c,token);if(restored)liveElement.value=restored.name||'';
+    }
     if(saved&&!liveElement&&o.type==='text'&&c.type==='page'&&!catalogContext(c)&&
        ['w','h','fontSize','fontFamily','textAlign','direction','verticalAlign'].includes(k))
       V.textFlow?.schedule?.(c,o.id);
@@ -7971,10 +8081,14 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
           try{const t=JSON.parse(token);return !Array.isArray(t)||!deleted.has(t[2]);}catch{return true;}
         });
         try{ge13CheckMutation(c,before,changed.visualObjects);}catch(error){alert(String(error.message||error));return false;}
-         const owner=state;
+         const owner=state,next=detached.map(p=>p===page?changed:p);
          return (async()=>{
-           if(!await V.gePageTxn(c,pages,detached.map(p=>p===page?changed:p),'حذف کادر و حفظ ادامه‌ها'))return false;
-           return v329AfterCommit(owner,()=>{clearSelection(c);render();return true;});
+           if(!await V.gePageTxn(c,pages,next,'حذف کادر و حفظ ادامه‌ها'))return false;
+           return v329AfterCommit(owner,()=>{
+             if(owner.activePortfolioId!==portfolio.id||geOwner(c)!==portfolio||owner.pages!==next||portfolio.pages!==next)
+               throw Error('دامنهٔ صفحات ثبت‌شده تغییر کرده است.');
+             clearSelection(c);render();return true;
+           });
          })();
       }
       if(deleted.size){
@@ -9391,10 +9505,10 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
    }
    return add(c,'custom',extra);
   };
-  V.editor.detachCustom=function(){
-   const c=E.current,o=c&&currentObject(c);
+  V.editor.detachCustom=async function(){
+   const c=E.current,o=c&&currentObject(c),owner=state;
    if(!c||c.type!=='page'||locked(c)||!o||o.type!=='custom'||!ownObject(c,o)||objectLocked(c,o))return false;
-   if(V.saveBlocked||V.saveError||V.persistencePending)return false;
+   if(!v329CanMutate())return false;
    const {def,definitions}=vGeCommonScene(o);if(!def)return false;
    // A transported closure can retain old child IDs that now mean unrelated live definitions.
    // Do not infer a live relink from those IDs. Keep the closed parent intact.
@@ -9447,14 +9561,24 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
    if(!children.length||children.some(child=>!v98BoundsValid(c,doc,child,child.blockId?local.get(child.blockId)||doc.objects.find(b=>b.type==='block'&&b.id===child.blockId&&ownObject(c,b)):null))){
      alert('هندسهٔ عناصر مستقل در صفحه یا Region مقصد معتبر نیست.');return false;
    }
-   before.__ge06Explicit=true;before.__v96Title='قطع ارتباط نسخهٔ کامپوننت';
    r.visualObjects=(r.visualObjects||[]).filter(x=>x.id!==o.id).concat(children);
    const instanceToken=ownToken(c,o),tokens=children.map(x=>ownToken(c,x));
    const order=(r.objectOrder||[]).slice(),index=order.indexOf(instanceToken);
    if(index<0)order.push(...tokens);else order.splice(index,1,...tokens);
    r.objectOrder=order;
-   setSelection(c,children.map(x=>ownToken(c,x)),ownToken(c,children[children.length-1]));
-   return commit(c,before,true);
+   try{ge13CheckMutation(c,before);}catch(error){
+     restoreObjects(c,before);render();alert(String(error.message||error));return false;
+   }
+   const after=objectSnapshot(c),pageScope=[owner.activeWorkspaceId,c.portfolioId||owner.activePortfolioId,r];
+   if(!await v329PersistChange(owner,()=>restoreObjects(c,before),{pageScope}))return false;
+   return v329AfterCommit(owner,()=>{
+     const h=history(c),entry=ge11HistoryEntry(before,h.past[h.past.length-1],'قطع ارتباط نسخهٔ کامپوننت');
+     const selection=children.map(x=>ownToken(c,x));
+     if(E.current&&key(E.current)===key(c))setSelection(c,selection,selection[selection.length-1]);
+     ge20Remember(entry,after);
+     h.past.push(entry);if(h.past.length>100)h.past.shift();h.future=[];
+     render();
+   });
   };
   V.editor.componentContextActions=function(){
    const c=E.current,o=c&&currentObject(c);
@@ -9464,10 +9588,12 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
   V.editor.runComponentAction=function(action){
    if(V.editor.componentContextActions()?.[action==='duplicate'?'duplicate':'remove'])mutate(E.current,action);
   };
-  V.editor.selectContextObject=function(token){
+  V.editor.selectContextObject=function(token,keepViewport=false){
    const c=E.current;if(!c||c.type!=='page'||!documentFor(c).objects.some(o=>objectToken(o)===token))return false;
    if(!selectedTokens(c).includes(token))setSelection(c,[token],token);
-   render();return documentFor(c).objects.find(o=>objectToken(o)===token);
+   // A click on the context menu must not rebuild and re-scroll the continuous page stack.
+   if(keepViewport)refresh(c);else render();
+   return documentFor(c).objects.find(o=>objectToken(o)===token);
   };
   const renderBeforePageWorkspace=render;
   render=function(){if(E.inline)finishInline(false,false);E.propertyEdit=null;if(tab!=='visual')v275Session=null;const result=renderBeforePageWorkspace.apply(this,arguments);document.body.classList.toggle('v13-page-screen',tab==='templates'||tab==='visual');return result;};
@@ -9480,6 +9606,7 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
     try{
       finishInline(true,false);
       const originTab=tab,origin=E.current,originPortfolio=state.activePortfolioId,originPage=selected;
+      let discardOwner=null;
       if(originTab==='visual'&&catalogDraft){
         if(V.persistencePending)return false;
         if(catalogChanged()){
@@ -9489,15 +9616,18 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
         }
         V.editor.closeCatalogDraft();
       }else if(originTab==='visual'&&origin?.type==='page'){
-        if(!await v275LeavePage(origin))return false;
+        if(!await v275LeavePage(origin,owner=>{discardOwner=owner;}))return false;
       }
-      // A concurrent page/project switch invalidates this pending navigation.
-      if(tab!==originTab||state.activePortfolioId!==originPortfolio||
-         (origin?.type==='page'&&!catalogContext(origin)&&(selected!==originPage||E.current?.id!==origin.id)))return false;
-      if(destination==='visual'){
-        E.pageMode='list';E.current=null;E.propertyEdit=null;E.epoch++;geRelease(E.drag);
-      }
-      return goBeforePageWorkspace(destination);
+      const navigate=()=>{
+        // A concurrent page/project switch invalidates this pending navigation.
+        if(tab!==originTab||state.activePortfolioId!==originPortfolio||
+           (origin?.type==='page'&&!catalogContext(origin)&&(selected!==originPage||E.current?.id!==origin.id)))return false;
+        if(destination==='visual'){
+          E.pageMode='list';E.current=null;E.propertyEdit=null;E.epoch++;geRelease(E.drag);
+        }
+        return goBeforePageWorkspace(destination);
+      };
+      return discardOwner?await v329AfterCommit(discardOwner,navigate):navigate();
     }finally{v125NavigationPending=false;}
   };
 })();
@@ -10333,7 +10463,10 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
     article.style.getPropertyValue('--v13-paper-height').trim()!==size.heightMm+'mm')throw Error('ابعاد کاغذ نسخهٔ ثابت با طرح فعلی هم‌خوان نیست.');
    if(!color||!plan.settings.bleedMm)throw Error('برای اضافه‌برش فقط پس‌زمینهٔ تخت و مقدار مثبت پذیرفته می‌شود.');
    const probe=document.createElement('span');probe.style.backgroundColor=color;
-   if(probe.style.backgroundColor!==surface.style.backgroundColor||Boolean(surface.style.backgroundImage&&surface.style.backgroundImage!=='none'))throw Error('پس‌زمینهٔ نسخهٔ ثابت با طرح چاپ فعلی هم‌خوان نیست.');
+   // A color-only background shorthand can expose "initial" in inline CSSOM.
+   // Validate the actual surface so non-flat CSS backgrounds still fail closed.
+   const background=getComputedStyle(surface);
+   if(probe.style.backgroundColor!==background.backgroundColor||background.backgroundImage!=='none')throw Error('پس‌زمینهٔ نسخهٔ ثابت با طرح چاپ فعلی هم‌خوان نیست.');
    const {sheet}=plan,b=plan.settings.bleedMm;
    const name=('nsp-bleed-'+sheet.w+'-'+sheet.h).replaceAll('.','_');
    rules.set(name,'@page '+name+'{size:'+sheet.w+'mm '+sheet.h+'mm;margin:0}');
@@ -10641,6 +10774,19 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
   root.id='v37-print-snapshot';root.className='print-zone';
   root.setAttribute('aria-hidden','true');root.inert=true;
   root.innerHTML=markup??pages.map((page,index)=>renderScopedPrintPage(page,index+1,ctx)).join('');
+  // Frozen Preview markup is reused for print. Keep fragment references inside
+  // the frozen snapshot rather than pointing to hidden preview SVG definitions.
+  const printPaintIds=new Map();
+  for(const node of root.querySelectorAll('svg defs [id]')){
+   if(!/^nsp-vector-paint-/.test(node.id))continue;
+   const id=node.id;node.id='v37-print-'+id;printPaintIds.set(id,node.id);
+  }
+  for(const path of root.querySelectorAll('svg [fill], svg [stroke]')){
+   for(const name of ['fill','stroke']){
+    const original=path.getAttribute(name),id=original?.match(/^url\(#(nsp-vector-paint-[0-9]+)\)$/)?.[1];
+    if(id&&printPaintIds.has(id))path.setAttribute(name,'url(#'+printPaintIds.get(id)+')');
+   }
+  }
   frozenContexts.set(root,ctx);
   document.body.appendChild(root);
   return root;
@@ -11415,6 +11561,15 @@ function vGeDownloadRawStorage(payload){
 }
 async function restore(payload,confirmed=false){
  const candidate=normalizeRestoreWorkspace(payload),nextPayload=JSON.stringify(candidate);
+ // Explicit Restore must not install a pinned/archived revision with a dangling style.
+ // Use the backup's own catalog; do not borrow a same-ID style from the current workspace.
+ // Startup and RAW recovery remain able to read historical data without rewriting it.
+ const styles=new Set((candidate.styleLibrary||[]).map(style=>style.id));
+ for(const workspace of [candidate,...candidate.projectWorkspaces.map(project=>project.data)]){
+  const missing=backupScenes(workspace.portfolios||[],workspace.customComponents||[],workspace.templates||[],true)
+   .find(object=>object.styleId&&!styles.has(object.styleId));
+  if(missing)throw Error('استایل وابسته به بازبینی بایگانی‌شده در پشتیبان موجود نیست: '+missing.styleId);
+ }
  if(!ready||V.saveBlocked||V.saveError||V.persistencePending)throw Error('ابتدا ذخیره و تعارض قبلی را تعیین تکلیف کنید؛ بازیابی شروع نشد.');
  if(hasUnsavedTemplateDraft())throw Error('پیش از Restore، پیش‌نویس قالب/صفحه را ذخیره کنید یا از آن خروجی JSON مستقل بگیرید.');
  const owner=state,ownerPayload=JSON.stringify(owner),expectedRevision=browserRevision,expectedWrite=revision;
@@ -11881,7 +12036,7 @@ function showBrowserStorageRecovery(error,readRevision=false){
 @media(max-width:700px){.v96-align-popup{position:fixed;top:auto;left:12px;right:12px;width:auto;max-height:65vh;overflow:auto;z-index:200}}
 @media print{.v96-align-menu{display:none!important}}
 </style>
-<style id="v107-storage-styles">.v13-tools .v107-storage-feedback{font-size:11px;white-space:normal;flex:1 1 180px;line-height:1.6}.v13-tools [data-v107-retry]{font-size:11px;min-height:34px}@media print{.v107-storage-feedback,[data-v107-retry]{display:none!important}}</style>
+<style id="v107-storage-styles">.v13-tools .v107-storage-feedback{font-size:11px;white-space:normal;flex:1 1 180px;line-height:1.6}.v13-tools [data-v107-retry]{font-size:11px;min-height:34px}.v13-tools [data-v107-retry]:disabled{display:none}@media print{.v107-storage-feedback,[data-v107-retry]{display:none!important}}</style>
 
 <script id="v134-thumbnail-virtualization">
 /* TASK-071 / V134: only hydrate nearby portfolio thumbnails. All page edits
@@ -12138,10 +12293,10 @@ function showBrowserStorageRecovery(error,readRevision=false){
    if(!chosen)return alert('گروه معتبر نیست.');
   }
   const created={id:uid(),name:name.trim(),categoryId:chosen.id,createdAt:new Date().toISOString(),...contents};
+  const owner=state;
   templates().push(created);
-  if(await persist(()=>{state.templates=templates().filter(t=>t.id!==created.id);})){
-   filter=chosen.id;expandToGroup(chosen.id);render();return created;
-  }
+  if(!await persist(()=>{owner.templates=owner.templates.filter(t=>t.id!==created.id);}))return;
+  if(await v329AfterCommit(owner,()=>{filter=chosen.id;expandToGroup(chosen.id);return render();}))return created;
  }
  function instantiate(t,p,keepDefaultLayer=false){
   const original=copy(t.objects||[]);
@@ -12290,7 +12445,7 @@ function showBrowserStorageRecovery(error,readRevision=false){
       const undo=()=>{Object.keys(target).forEach(k=>delete target[k]);Object.assign(target,previous);};
       try{writeTemplateToPage(template,target);}catch(error){undo();alert(String(error?.message||error));return;}
       if(await v329PersistChange(owner,undo,{pageScope:[owner.activeWorkspaceId,portfolioId,target]}))
-       await v329AfterCommit(owner,()=>{close();visualOpenPage(pageId);});
+       await v329AfterCommit(owner,()=>{close();return visualOpenPage(pageId);});
      }finally{busy=false;}
    });
    root.addEventListener('input',e=>{
@@ -13220,7 +13375,11 @@ function componentFromSelection(list,name){
     openTemplate(saved.templateId);
    else if(tab==='visual'&&saved.workspaceId===state.activeWorkspaceId&&saved.portfolioId===state.activePortfolioId&&typeof saved.pageId==='string'&&(state.pages||[]).some(p=>p.id===saved.pageId))
     visualOpenPage(saved.pageId);
-   else render();
+   else{
+    // An unresolved page link must not fall through to the editor's first-page default.
+    if(tab==='visual'&&typeof saved.pageId==='string'&&saved.pageId)tab='v76projects';
+    render();
+   }
    if(Number.isFinite(saved.scrollTop)&&saved.scrollTop>0){
     const main=document.querySelector('.shell>main');
     if(main)main.scrollTop=saved.scrollTop;
@@ -13761,7 +13920,7 @@ function componentFromSelection(list,name){
    const pan=bar.querySelector('[data-v92-action="pan"]');
    if(pan)pan.remove();  // Middle mouse dragging remains supported by v92.
    bar.prepend(view);
-   bar.querySelectorAll('.v208-shortcut-tip,[data-v92-guide-slot],.v107-storage-feedback,[data-v107-retry]').forEach(node=>node.remove());
+   bar.querySelectorAll('.v208-shortcut-tip,[data-v92-guide-slot],.v107-storage-feedback').forEach(node=>node.remove());
   }
   const grid=editor.querySelector('.v218-two-sided');
   if(grid){
@@ -14257,12 +14416,16 @@ function componentFromSelection(list,name){
      '</div>'+children('',0,mode,id)+'</div>';
  }
  function card(a){
+   const publicOriginal=shared().includes(a);
+   const grant=(action,label)=>'<button type="button" class="btn" data-v222-grant="'+action+'" data-v222-grant-id="'+H(a.id)+'">'+label+'</button>';
    return '<article class="v222-image-card" data-v222-image-name="'+H(a.name||'')+'">'+
      '<label><input type="checkbox" data-v222-check="'+H(a.id)+'" '+(selected.has(a.id)?'checked':'')+'> انتخاب</label>'+
      '<button class="v222-image-preview" type="button" data-v222-view-image="'+H(a.id)+'">'+
      '<img loading="lazy" src="'+H(imageSrc(a))+'" alt="'+H(a.name||'تصویر')+'"></button>'+
      '<strong>'+H(a.name||'بدون نام')+'</strong>'+
-     '<small>'+Number(a.width||0)+' × '+Number(a.height||0)+'</small></article>';
+     '<small>'+Number(a.width||0)+' × '+Number(a.height||0)+'</small>'+
+     '<div class="toolbar">'+(publicOriginal?grant('addPublicToProject','افزودن به این پروژه')+grant('renamePublic','تغییر نام تصویر عمومی'):
+       grant('renamePrivate','تغییر نام تصویر خصوصی')+grant('shareToProject','اشتراک با پروژه دیگر')+grant('publish','انتشار عمومی'))+'</div></article>';
  }
  function view(){
    checkProject();
@@ -14365,11 +14528,16 @@ function componentFromSelection(list,name){
    const {owner,key:target,scope,record}=request;
    const current=()=>state===owner&&(!target||!!record&&store(scope).includes(record)&&folder(target)?.rawId===record.id);
    if(!current()){input.value='';alert('پوشه یا پروژهٔ مقصد تغییر کرده است.');return false;}
-   const before=new Set((scope==='private'?local():shared()).filter(a=>!a.catalogArchived).map(a=>a.id));
+   // The unified explorer still has typed public folders. Deduplication and
+   // reactivation must use the destination's catalog, not the view's route.
+   const kind=scope==='public'&&record?.catalogKind==='hotel-logo'?'hotel-logo':'images';
+   const activeCatalog=()=> (scope==='private'?local():shared()).filter(a=>!a.catalogArchived&&
+     (scope==='private'||(a.catalogKind||'images')===kind));
+   const before=new Set(activeCatalog().map(a=>a.id));
    if(scope==='private'){if(!await V.media.importFiles(input))return false;}
-   else if(!await V.media.importPublicFiles(input,'images'))return false;
+   else if(!await V.media.importPublicFiles(input,kind))return false;
    if(!current()){alert('تصاویر ثبت شدند، اما مقصد پوشه تغییر کرد؛ عضویت جدید ثبت نشد.');return false;}
-   const added=(scope==='private'?local():shared()).filter(a=>!a.catalogArchived&&!before.has(a.id));
+   const added=activeCatalog().filter(a=>!before.has(a.id));
    if(!target||!added.length)return true;
    try{
      if(typeof V.flushStorage==='function')await V.flushStorage();
@@ -14463,6 +14631,12 @@ function componentFromSelection(list,name){
    if(!confirm(ids.length+' تصویر انتخاب‌شده حذف شود؟ تصاویر در حال استفاده حفظ می‌شوند.'))return;
    const publicIds=ids.filter(id=>shared().some(x=>x.id===id));
    const privateIds=ids.filter(id=>local().some(x=>x.id===id));
+   if(publicIds.length&&privateIds.length){
+    if(writing)return;writing=true;
+    try{await V.media.bulkRemoveMixed(privateIds,publicIds,()=>selected.clear());}
+    finally{writing=false;}
+    return;
+   }
    if(publicIds.length&&!await mutate(()=>{const idsSet=new Set(publicIds);shared().forEach(a=>{if(idsSet.has(a.id))a.catalogArchived=true;});}))return;
     if(privateIds.length&&!await V.media.bulkRemove(privateIds))return;
    selected.clear();render();
@@ -14498,6 +14672,22 @@ function componentFromSelection(list,name){
      if(kind==='none'){selected.clear();render();}
      if(kind==='delete')removeSelected();
      if(kind==='reset')v278ResetImages();
+     return;
+   }
+   const grant=e.target.closest('[data-v222-grant]');
+   if(grant){
+     e.preventDefault();
+     if(viewOwner!==state||projectId!==state.activeWorkspaceId||!root.isConnected)return;
+     const action=grant.dataset.v222Grant,id=grant.dataset.v222GrantId;
+     const record=visibleImages(chosenFolder).find(a=>a.id===id);
+     if(!record)return;
+     if(action==='addPublicToProject'&&shared().includes(record))V.media.addPublicToProject(id);
+     else if(action==='renamePublic'&&shared().includes(record))V.media.renamePublic(id);
+     else if(local().includes(record)){
+       if(action==='renamePrivate')V.media.rename(id);
+       if(action==='shareToProject')V.media.shareToProject(id);
+       if(action==='publish')V.media.publish(id);
+     }
      return;
    }
    const img=e.target.closest('[data-v222-view-image]');if(img)fullImage(img.dataset.v222ViewImage);
@@ -15395,7 +15585,7 @@ body.v225-preview-open{overflow:hidden}
    requests.delete(contextKey({portfolioId:portfolio.id,id:sourceId},objectId));
    if(!await V.gePageTxn(c,pages,next,'حفظ مستقل صفحات ادامه',null,guard))return false;
    return v329AfterCommit(owner,()=>{
-    if(owner.activePortfolioId!==portfolio.id||portfolio.pages!==next||owner.pages!==next)
+    if(owner.activePortfolioId!==portfolio.id||owner.portfolios?.find(p=>p.id===portfolio.id)!==portfolio||portfolio.pages!==next||owner.pages!==next)
      throw Error('دامنهٔ صفحات ثبت‌شده تغییر کرده است.');
     render();
    });
@@ -15592,7 +15782,7 @@ body.v225-preview-open{overflow:hidden}
   const next=[...rest.slice(0,at),master,...continuation,...rest.slice(at)];
    if(!await V.gePageTxn(c,before,next,'تقسیم متن و صفحات ادامه'))return false;
    return v329AfterCommit(owner,()=>{
-    if(owner.activePortfolioId!==portfolio.id||portfolio.pages!==next||owner.pages!==next)
+    if(owner.activePortfolioId!==portfolio.id||owner.portfolios?.find(p=>p.id===portfolio.id)!==portfolio||portfolio.pages!==next||owner.pages!==next)
      throw Error('دامنهٔ صفحات ثبت‌شده تغییر کرده است.');
     render();
    });
@@ -15849,7 +16039,7 @@ function onContext(e){
    btn('data-v13-action="add" data-v13-type="text"','افزودن متن'));
   return;
  }
- const token=node.dataset.v13ObjectToken,obj=V.editor?.selectContextObject?.(token);
+ const token=node.dataset.v13ObjectToken,obj=V.editor?.selectContextObject?.(token,true);
  if(!obj)return;
  const isText=obj.type==='text',region=obj.type==='block',custom=obj.type==='custom';
  const common='<div class="v241-context-title">آبجکت · '+esc(obj.name||obj.type)+'</div>'+
@@ -18845,7 +19035,7 @@ s('hg-year','year','text',260,132,160,22,'سال اجرا'),s('hg-systems','syst
   render();return true;
  }
  async function saveDraft(stay=false,asCopy=false){
-  const pg=current(),c=pg?.nspEditorDraft;if(!c||!allowed())return false;
+  const owner=state,pg=current(),c=pg?.nspEditorDraft;if(!c||!allowed())return false;
   if(!c.creating&&!asCopy&&Number(lookup(c.sourceId)?.nspVersion)!==c.version){alert('نسخه عوض شده است؛ طرح را دوباره باز کنید.');return false;}
   let name=pg.title;
   if(asCopy){name=prompt('نام کامپوننت تازه:',name+' ـ کپی');if(name===null)return false;}
@@ -18854,8 +19044,12 @@ s('hg-year','year','text',260,132,160,22,'سال اجرا'),s('hg-systems','syst
    const previous=(c.creating||asCopy)?null:lookup(c.sourceId);
    const next=revisions.withRevision(shape(def,c.width,c.height,V.resolvePage(pg).objects,name),previous);
    if(!await write(existing().filter(o=>o.id!==def.id).concat(next)))return false;
-   if(stay){pg.title=next.name;Object.assign(c,{creating:false,sourceId:next.id,targetId:next.id,status:next.nspStatus,version:next.nspVersion});V.editor.ackSavedCatalogDraft?.();render();return true;}
-   V.editor.closeCatalogDraft();await go(pane);return true;
+   return await v329AfterCommit(owner,async()=>{
+    if(current()!==pg||pg.nspEditorDraft!==c)return false;
+    if(stay){pg.title=next.name;Object.assign(c,{creating:false,sourceId:next.id,targetId:next.id,status:next.nspStatus,version:next.nspVersion});V.editor.ackSavedCatalogDraft?.();render();return true;}
+    V.editor.closeCatalogDraft();
+    return await go(pane)!==false&&tab===pane;
+   });
   }catch(e){alert(String(e.message||e));return false;}
  }
  const saveLegacy=V.saveCatalogDraft;
