@@ -4249,18 +4249,19 @@ const v13StateRender=render;render=function(){v13StateRender();v13UpdateSaveStat
     const token=String(value||'').trim().match(/^("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|[^,]+)/)?.[0]?.trim()||'';
     return token.replace(/^(['"])(.*)\1$/,'$2');
   }
+  function matchesFontDescriptors(face,style){
+    const fontWeight=value=>Number(value==='bold'?700:value==='normal'?400:value);
+    const requested=fontWeight(style.fontWeight),weights=String(face.weight||'normal').trim().split(/\s+/).map(fontWeight);
+    return String(face.style||'normal')===String(style.fontStyle||'normal')&&Number.isFinite(requested)&&
+      weights.every(Number.isFinite)&&requested>=weights[0]&&requested<=(weights[1]??weights[0]);
+  }
   function ge13FontEvidence(style,text){
     const family=primaryFont(style.fontFamily),lower=family.toLowerCase(),fonts=document.fonts;
     if(!family||!fonts)return false;
     if(genericFamilies.has(lower))return true;
     const faces=Array.from(fonts).filter(f=>primaryFont(f.family).toLowerCase()===lower);
     if(faces.length){
-      const requested=Number(style.fontWeight==='bold'?700:style.fontWeight==='normal'?400:style.fontWeight);
-      return faces.some(f=>{
-        if(f.status!=='loaded'||String(f.style||'normal')!==String(style.fontStyle||'normal'))return false;
-        const weights=String(f.weight||'normal').split(/\s+/).map(w=>Number(w==='normal'?400:w==='bold'?700:w));
-        return Number.isFinite(requested)&&weights.every(Number.isFinite)&&requested>=weights[0]&&requested<=(weights[1]??weights[0]);
-      });
+      return faces.some(face=>face.status==='loaded'&&matchesFontDescriptors(face,style));
     }
     const ctx=document.createElement('canvas').getContext('2d');if(!ctx)return false;
     const quoted='"'+family.replace(/["\\\r\n\x00-\x1f]/g,ch=>'\\'+ch.charCodeAt(0).toString(16)+' ')+'"';
@@ -4285,11 +4286,13 @@ const v13StateRender=render;render=function(){v13StateRender();v13UpdateSaveStat
     const sample=fontSample(text),faceSpec=style.fontStyle+' '+style.fontWeight+' 48px '+quoted;
     const faces=document.fonts;
     if(!faces?.load)return result('unverified','api-unavailable');
-    const declared=Array.from(faces).some(face=>primaryFont(face.family).toLowerCase()===lower);
-    if(declared){
+    const declared=Array.from(faces).filter(face=>primaryFont(face.family).toLowerCase()===lower);
+    if(declared.length){
+      // FontFaceSet.load may return the closest face, including a synthetic bold or italic fallback.
+      if(!declared.some(face=>matchesFontDescriptors(face,style)))return result('unverified','no-matching-face');
       try{
         const loaded=await faces.load(faceSpec,sample);
-        if(loaded.some(face=>face.status==='loaded'&&primaryFont(face.family).toLowerCase()===lower))
+        if(loaded.some(face=>face.status==='loaded'&&declared.includes(face)&&matchesFontDescriptors(face,style)))
           return result('available','registered-face'); // Availability does not prove coverage of every glyph.
         return result('unverified','no-matching-face');
       }catch{return result('fallback','face-load-failed');}
