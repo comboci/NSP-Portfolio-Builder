@@ -4521,10 +4521,10 @@ let libraryOwner=state;
 function syncHistory(){if(libraryOwner!==state){past=[];future=[];libraryOwner=state;}}
 M.clearLibraryHistory=function(){past=[];future=[];libraryOwner=state;};
  // V335-LIB-01: queue admission is not a transaction receipt. Only move history after commit.
- async function commitPrivateLibrary(owner,before,applyHistory,refresh=true,after=null){
+ async function commitPrivateLibrary(owner,before,applyHistory,refresh=true,after=null,undoExtra=null){
   syncHistory();
   const priorPast=past,priorFuture=future;
-  if(!await v329PersistChange(owner,()=>{owner.imageLibrary=before;}))return false;
+  if(!await v329PersistChange(owner,()=>{owner.imageLibrary=before;undoExtra?.();}))return false;
   return v329AfterCommit(owner,()=>{
    if(libraryOwner!==owner||past!==priorPast||future!==priorFuture)throw Error('تاریخچهٔ کتابخانه تغییر کرده است.');
    applyHistory();
@@ -4578,6 +4578,30 @@ M.references=function(id){let count=0;const seen=new WeakSet();function visit(x)
    const ok=await changed(owner,before,{after:()=>window.v77ClearImageSelection?.()});
    if(ok&&blocked.length)alert(blocked.length+' تصویر استفاده‌شده حذف نشد.');
    return ok;
+  }finally{busy=false;}
+ };
+ // Confirm the exact mixed operation before either catalog changes.
+ // Private history still describes only the intentionally reversible private removal.
+ M.bulkRemoveMixed=async function(privateIds,publicIds,clearSelection){
+  if(busy||!v329CanMutate())return false;
+  const owner=state,privateBefore=list(),publicBefore=publicList();
+  const priv=new Set(privateIds),pub=new Set(publicIds);
+  const allowed=privateBefore.filter(asset=>priv.has(asset.id)&&!M.references(asset.id));
+  const protectedCount=privateBefore.filter(asset=>priv.has(asset.id)).length-allowed.length;
+  const publicCount=publicBefore.filter(asset=>pub.has(asset.id)&&!asset.catalogArchived).length;
+  if(!publicCount)return false;
+  const summary=publicCount+' تصویر عمومی فقط از فهرست پنهان می‌شود و اصل آن حفظ می‌شود. '+allowed.length+' تصویر خصوصی حذف می‌شود.'+
+     (protectedCount?' '+protectedCount+' تصویر خصوصیِ در حال استفاده باقی می‌ماند.':'');
+  if(!confirm(summary+' ادامه می‌دهید؟'))return false;
+  if(state!==owner||list()!==privateBefore||publicList()!==publicBefore||!v329CanMutate())return false;
+  const removeIds=new Set(allowed.map(asset=>asset.id));
+  busy=true;
+  try{
+   owner.globalImageLibrary=publicBefore.map(asset=>pub.has(asset.id)&&!asset.catalogArchived?{...asset,catalogArchived:true}:asset);
+   if(removeIds.size)owner.imageLibrary=privateBefore.filter(asset=>!removeIds.has(asset.id));
+   return await commitPrivateLibrary(owner,privateBefore,()=>{
+    if(removeIds.size){past.push(privateBefore);if(past.length>50)past.shift();future=[];}
+   },true,clearSelection,()=>{owner.globalImageLibrary=publicBefore;});
   }finally{busy=false;}
  };
  M.rename=async function(id){
@@ -14599,6 +14623,12 @@ function componentFromSelection(list,name){
    if(!confirm(ids.length+' تصویر انتخاب‌شده حذف شود؟ تصاویر در حال استفاده حفظ می‌شوند.'))return;
    const publicIds=ids.filter(id=>shared().some(x=>x.id===id));
    const privateIds=ids.filter(id=>local().some(x=>x.id===id));
+   if(publicIds.length&&privateIds.length){
+    if(writing)return;writing=true;
+    try{await V.media.bulkRemoveMixed(privateIds,publicIds,()=>selected.clear());}
+    finally{writing=false;}
+    return;
+   }
    if(publicIds.length&&!await mutate(()=>{const idsSet=new Set(publicIds);shared().forEach(a=>{if(idsSet.has(a.id))a.catalogArchived=true;});}))return;
     if(privateIds.length&&!await V.media.bulkRemove(privateIds))return;
    selected.clear();render();
