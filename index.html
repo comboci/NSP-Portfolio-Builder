@@ -13375,7 +13375,11 @@ function componentFromSelection(list,name){
     openTemplate(saved.templateId);
    else if(tab==='visual'&&saved.workspaceId===state.activeWorkspaceId&&saved.portfolioId===state.activePortfolioId&&typeof saved.pageId==='string'&&(state.pages||[]).some(p=>p.id===saved.pageId))
     visualOpenPage(saved.pageId);
-   else render();
+   else{
+    // An unresolved page link must not fall through to the editor's first-page default.
+    if(tab==='visual'&&typeof saved.pageId==='string'&&saved.pageId)tab='v76projects';
+    render();
+   }
    if(Number.isFinite(saved.scrollTop)&&saved.scrollTop>0){
     const main=document.querySelector('.shell>main');
     if(main)main.scrollTop=saved.scrollTop;
