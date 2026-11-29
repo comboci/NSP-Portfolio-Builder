@@ -2290,9 +2290,10 @@ async function v77AddPortfolio(id){
  v77ExpandedProjects.add(id);render();
 }
 async function v77RenamePortfolio(id,pid){
- const p=v77Data(id)?.portfolios.find(x=>x.id===pid);if(!p)return;
+ const owner=state,p=v77Data(id)?.portfolios.find(x=>x.id===pid);if(!p)return;
  const name=prompt('تغییر نام پورتفولیو:',p.name);if(!name?.trim())return;
- const old=p.name;p.name=name.trim();if(await v77Persist(()=>{p.name=old;}))render();
+ const old=p.name;p.name=name.trim();if(!await v77Persist(()=>{p.name=old;}))return false;
+ return v329AfterCommit(owner,()=>render());
 }
 /* Clone local page identities while retaining references to shared assets. */
 function v100CloneScene(source,preserveFlow=false){
