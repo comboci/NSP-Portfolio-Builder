@@ -2567,34 +2567,76 @@ function v290BackupJSONBlob(text,maxBytes=V290_BACKUP_JSON_BYTES){
  if(blob.size>maxBytes)throw Error('حجم JSON بیش از سقف خواندن برنامه (۸۰ MiB) است. ابتدا از مسیر پروژه خروجی ZIP بگیرید؛ برای پیش‌نویس حجم تصاویر را کاهش دهید.');
  return blob;
 }
+let v237BackupSaveBusy=false;
+function v237BackupPickerOptions(filename){
+ return {suggestedName:filename,startIn:'desktop',types:[{description:'فایل JSON پروژه NSP',accept:{'application/json':['.json']}}]};
+}
+async function v237WriteBackup(handle,blob){
+ const writable=await handle.createWritable();
+ try{await writable.write(blob);await writable.close();}
+ catch(error){try{await writable.abort();}catch(_){}throw error;}
+ return true;
+}
+function v237PickerUnavailable(error){return error?.name==='SecurityError'||error?.name==='NotAllowedError';}
+function v237BackupSaveDialog(blob,filename,canPick){
+ return new Promise((resolve,reject)=>{
+  const dialog=document.createElement('dialog');dialog.dir='rtl';dialog.className='no-print';
+  dialog.setAttribute('aria-label','ذخیره خروجی JSON');
+  dialog.style.cssText='width:min(92vw,540px);max-width:92vw;padding:20px;border:1px solid #cbd5e1;border-radius:12px;background:white;color:#122c3a;box-sizing:border-box;';
+  const title=document.createElement('h3');title.textContent='ذخیره خروجی JSON';
+  const file=document.createElement('p');file.textContent=filename;file.dir='auto';file.style.overflowWrap='anywhere';
+  const status=document.createElement('p');status.setAttribute('role','status');
+  const downloadHint='برای انتخاب مسیر در دانلود معمولی، گزینه Ask where to save each file before downloading را در تنظیمات Downloads مرورگر فعال کنید.';
+  status.textContent=canPick?'فایل آماده است. برای باز کردن پنجره انتخاب مسیر ذخیره، دکمه زیر را بزنید.':downloadHint;
+  const actions=document.createElement('div');actions.className='toolbar';
+  const button=(label,primary=false)=>{const b=document.createElement('button');b.type='button';b.className='btn'+(primary?' primary':'');b.textContent=label;actions.appendChild(b);return b;};
+  const pick=button('انتخاب محل ذخیره (Save As)',true),download=button('دانلود JSON',!canPick),cancel=button('انصراف');
+  pick.hidden=!canPick;
+  dialog.append(title,file,status,actions);document.body.appendChild(dialog);
+  let busy=false,settled=false;
+  const finish=(ok,error)=>{if(settled)return;settled=true;if(dialog.open)dialog.close();dialog.remove();if(error)reject(error);else resolve(ok);};
+  const setBusy=value=>{busy=value;pick.disabled=value;download.disabled=value;cancel.disabled=value;};
+  pick.addEventListener('click',async()=>{
+   if(busy||settled)return;setBusy(true);
+   let handle;
+   // Must be called synchronously from this new, trusted user click.
+   try{handle=await window.showSaveFilePicker(v237BackupPickerOptions(filename));}
+   catch(error){
+    if(error?.name==='AbortError'){finish(false);return;}
+    if(v237PickerUnavailable(error)){status.textContent='مرورگر اجازه باز کردن پنجره ذخیره را نداد. '+downloadHint;setBusy(false);return;}
+    finish(false,error);return;
+   }
+   try{finish(await v237WriteBackup(handle,blob));}catch(error){finish(false,error);}
+  });
+  download.addEventListener('click',()=>{if(busy||settled)return;try{v111BackupJSON(null,filename,blob);finish(true);}catch(error){finish(false,error);}});
+  cancel.addEventListener('click',()=>{if(!busy)finish(false);});
+  dialog.addEventListener('cancel',event=>{event.preventDefault();if(!busy)finish(false);});
+  dialog.addEventListener('close',()=>{if(!settled&&!busy)finish(false);});
+  try{dialog.showModal();}catch(error){finish(false,error);}
+ });
+}
 async function v237SaveBackupJSON(data,filename){
- const blob=v290BackupJSONBlob(JSON.stringify(data,null,2));
- const safe=String(filename||'NSP_Project.json').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_');
- if(typeof window.showSaveFilePicker==='function'){
-  let handle;
-  try{
-   handle=await window.showSaveFilePicker({suggestedName:safe,
-    types:[{description:'فایل JSON پروژه NSP',accept:{'application/json':['.json']}}]});
-  }catch(error){if(error?.name==='AbortError')return false;throw error;}
-  const writable=await handle.createWritable();
-  try{await writable.write(blob);await writable.close();}
-  catch(error){try{await writable.abort();}catch(_){}throw error;}
-  return true;
- }
- // Firefox file:// does not expose a force-Save-As web API; browser settings control it.
+ if(v237BackupSaveBusy)return false;
+ v237BackupSaveBusy=true;
  try{
-  const key='nsp-json-firefox-save-as-tip-v237';
-  if(!localStorage.getItem(key)){
-   alert('برای اینکه Firefox محل ذخیرهٔ JSON را هر بار بپرسد:\nSettings → General → Files and Applications → Downloads → Always ask you where to save files\n\nاکنون دانلود شروع می‌شود. انتخاب مسیر در Firefox به تنظیم مرورگر بستگی دارد.');
-   localStorage.setItem(key,'1');
+  const blob=v290BackupJSONBlob(JSON.stringify(data,null,2));
+  const safe=String(filename||'NSP_Project.json').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_');
+  const canPick=typeof window.showSaveFilePicker==='function';
+  if(!canPick||navigator.userActivation?.isActive===false)return await v237BackupSaveDialog(blob,safe,canPick);
+  let handle;
+  try{handle=await window.showSaveFilePicker(v237BackupPickerOptions(safe));}
+  catch(error){
+   if(error?.name==='AbortError')return false;
+   if(v237PickerUnavailable(error))return await v237BackupSaveDialog(blob,safe,true);
+   throw error;
   }
- }catch(error){}
- v111BackupJSON(data,safe,blob);return true;
+  return await v237WriteBackup(handle,blob);
+ }finally{v237BackupSaveBusy=false;}
 }
 function v111BackupJSON(data,filename,blob=v290BackupJSONBlob(JSON.stringify(data,null,2))){
  const url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download=String(filename).replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_');
- a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ try{document.body.appendChild(a);a.click();}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
 }
 function v111ReadBackup(file){
  if(!file)return Promise.resolve(null);
@@ -15038,7 +15080,7 @@ function componentFromSelection(list,name){
   const project=v76ListProjects().find(p=>p.id===projectId);
   if(!project)return alert('پروژه پیدا نشد.');
   if(V.persistencePending||V.saveError||V.saveBlocked)return alert('ابتدا وضعیت ذخیره را مشخص کنید.');
-  if(!confirm('خروجی (Export) پروژهٔ «'+project.name+'» به‌صورت فایل JSON ساخته شود؟'))return;
+  // Save As is the confirmation; avoid a blocking prompt before the browser picker.
   try{
    const data=project.active?v76CoreSnapshot():v13Copy(project.data);
    for(const k of ['activeWorkspaceId','activeWorkspaceName','projectWorkspaces','globalTemplates','globalImageLibrary','globalImageAlbums','styleLibrary','templates','templateCategories'])delete data[k];
