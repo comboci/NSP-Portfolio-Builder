@@ -19231,7 +19231,8 @@ Object.assign(N,{validateDefinitions,validateSlots,applySlots});
    '<div class="toolbar"><label>صفحه <select data-ge09-scan-page '+disabled+'><option value="">همه (تا ۵۰۰ صفحه)</option>'+
    pages.slice(0,500).map((p,i)=>'<option value="'+esc(p.id)+'">'+(i+1)+' · '+esc(p.title||'صفحه')+'</option>').join('')+'</select></label>'+
    '<button type="button" class="btn primary" data-ge09-action="scan" '+disabled+'>بررسی</button>'+
-   '<button type="button" class="btn" data-ge09-action="cancel" disabled>لغو</button></div>'+
+   '<button type="button" class="btn" data-ge09-action="cancel" disabled>لغو</button>'+
+   '<button type="button" class="btn" data-ge09-action="export" disabled>خروجی گزارش JSON</button></div>'+
    '<p data-ge09-status role="status">'+(pages.length?'بررسی هنوز آغاز نشده است.':'ابتدا پورتفولیویی با صفحه باز کنید.')+'</p>'+
    '<div class="toolbar"><label>شدت <select data-ge09-filter="severity">'+selectOptions(core.severities)+'</select></label>'+
    '<label>دسته <select data-ge09-filter="category">'+selectOptions(core.categories)+'</select></label>'+
@@ -19247,7 +19248,32 @@ Object.assign(N,{validateDefinitions,validateSlots,applySlots});
  const setRunning=(host,on)=>{
   host.querySelector('[data-ge09-action="scan"]').disabled=on||!currentPortfolio()?.pages?.length;
   host.querySelector('[data-ge09-action="cancel"]').disabled=!on;
+  host.querySelector('[data-ge09-action="export"]').disabled=on||!active?.report||!isCurrent(active);
  };
+ function exportReport(job){
+  if(!job||!isCurrent(job)||!job.report||!job.reportMeta){
+   alert('گزارش معتبر نیست؛ ابتدا دوباره بررسی کنید.');return;
+  }
+  const payload={
+   kind:'NSP-Graphics-Diagnostics',schemaVersion:1,appVersion:V.appVersion,
+   exportedAt:new Date().toISOString(),
+   workspace:{id:job.projectId,name:state.activeWorkspaceName||state.title||''},
+   portfolio:{id:job.portfolio.id,name:job.portfolio.name||''},
+   scope:job.reportMeta,
+   summary:core.summarize(job.report.issues),
+   reportMeta:{totalInput:job.report.totalInput,invalid:job.report.invalid,duplicates:job.report.duplicates,truncated:job.report.truncated},
+   issues:job.report.issues
+  };
+  let url,a;
+  try{
+   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+   url=URL.createObjectURL(blob);
+   a=document.createElement('a');a.href=url;
+   a.download='NSP_Graphics_Diagnostics_'+payload.exportedAt.replace(/[:.]/g,'-')+'.json';
+   document.body.appendChild(a);a.click();
+  }catch(error){alert('خروجی گزارش انجام نشد: '+String(error?.message||error));}
+  finally{if(a)a.remove();if(url)setTimeout(()=>URL.revokeObjectURL(url),3000);}
+ }
  function rows(job){
   if(!isCurrent(job)||!job.report)return;
   const query=Object.fromEntries(Array.from(job.host.querySelectorAll('[data-ge09-filter]'),el=>[el.dataset.ge09Filter,el.value]));
@@ -19388,6 +19414,10 @@ Object.assign(N,{validateDefinitions,validateSlots,applySlots});
    if(!isCurrent(job))return;
    job.report=core.report(report);
    const total=core.summarize(job.report.issues),skip=selected?0:Math.max(0,pages.length-work.length);
+   job.reportMeta={scannedAt:new Date().toISOString(),selectedPageId:selected||null,portfolioPageCount:pages.length,
+    scannedPageCount:scanned,incompletePageCount:incomplete,unscannedPageCount:Math.max(0,pages.length-scanned),
+    omittedIssueCount:omitted,completeWithinScope:!(incomplete||skip||omitted||job.report.invalid||job.report.truncated),
+    pages:work.map(({page,index})=>({pageId:String(page.id),pageNumber:index+1,title:page.title||''}))};
    summary(host,'بررسی '+scanned+' صفحه: '+total.error+' خطا، '+total.warning+' هشدار، '+total.info+' اطلاع.'+
     (incomplete||skip||omitted||job.report.invalid?' بررسی کامل نیست: '+incomplete+' صفحه با محدودیت، '+skip+' صفحه بررسی‌نشده، '+(omitted+job.report.invalid)+' نتیجه خارج از گزارش.':
      ' این گزارش جایگزین بررسی PDF خروجی نیست.'));
@@ -19401,6 +19431,10 @@ Object.assign(N,{validateDefinitions,validateSlots,applySlots});
   if(!host||b.disabled)return;
   event.preventDefault();event.stopPropagation();
   if(b.dataset.ge09Action==='scan')void scan(host);
+  else if(b.dataset.ge09Action==='export'){
+   if(active?.host===host)exportReport(active);
+   else alert('گزارش معتبر نیست؛ ابتدا دوباره بررسی کنید.');
+  }
   else if(b.dataset.ge09Action==='cancel'){
    generation++;active=null;setRunning(host,false);summary(host,'بررسی لغو شد؛ هیچ تغییر یا نتیجهٔ ناقصی اعمال نشده است.');
   }
