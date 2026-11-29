@@ -7493,6 +7493,53 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
       state.portfolios?.find(p=>p.id===scope.portfolioId)?.pages===scope.pages&&
       scope.pages.includes(scope.page)&&E.epoch===scope.epoch;
   }
+  let v344PageCopyBusy=false;
+  V.duplicatePageAfter=async function(id,clipboardPage=null){
+    if(v344PageCopyBusy)return false;
+    const scope=v342ThumbnailScope(id);
+    if(!scope||!v329CanMutate())return false;
+    if(E.current?.type==='page'&&!V.v287CanActivate?.()){
+      alert('ابتدا ویرایش جاری صفحه را کامل کنید.');return false;
+    }
+    if(v235PendingPageClick){clearTimeout(v235PendingPageClick.timer);v235PendingPageClick=null;}
+    v344PageCopyBusy=true;
+    let dialog;
+    try{
+      dialog=document.createElement('dialog');dialog.className='v285-open-progress no-print';
+      dialog.setAttribute('aria-label','در حال کپی صفحه');
+      dialog.style.cssText='margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;box-sizing:border-box';
+      dialog.innerHTML='<div class="v285-open-progress-card" role="status"><span class="v285-spinner" aria-hidden="true"></span><strong>در حال کپی صفحه…</strong><small>آماده‌سازی، ذخیره و نمایش صفحهٔ جدید</small></div>';
+      dialog.addEventListener('cancel',event=>event.preventDefault());
+      dialog.addEventListener('keydown',event=>event.stopPropagation());
+      document.body.appendChild(dialog);dialog.showModal();
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      if(!v342ThumbnailCurrent(scope))return false;
+      if(V.textFlow?.idle)await V.textFlow.idle();
+      if(!v342ThumbnailCurrent(scope))return false;
+      if(E.current?.type==='page'&&!await v117EnsurePagePersisted(E.current))return false;
+      if(!v342ThumbnailCurrent(scope)||!v329CanMutate())return false;
+      const owner=scope.owner,previous=scope.pages,origin=clipboardPage||scope.page;
+      if(!clipboardPage&&(V.textFlow?.hasRecovery?.(origin)||previous.some(p=>p.flowGenerated?.sourcePageId===id))){
+        alert('پیش از کپی صفحه، رابطهٔ ادامه را از کادر مبدأ مستقل کنید.');return false;
+      }
+      let clone;
+      try{clone=v100CloneScene(origin);}catch(error){alert('کپی صفحه انجام نشد: '+String(error?.message||error));return false;}
+      clone.title=(origin.title||'صفحه')+' — کپی';
+      const position=previous.indexOf(scope.page),oldSelected=selected;
+      const next=previous.slice();next.splice(position+1,0,clone);
+      owner.pages=next;v13SyncPages();
+      if(!await v329PersistChange(owner,()=>{owner.pages=previous;selected=oldSelected;v13SyncPages();}))return false;
+      return await v329AfterCommit(owner,()=>{
+        if(tab!=='visual'||V.pageEditScope!=='project'||owner.activePortfolioId!==scope.portfolioId||owner.pages!==next)return false;
+        if(visualOpenPage(clone.id)===false||selected!==clone.id)return false;
+        V.v288ScrollToPage?.(clone.id);
+        const row=[...document.querySelectorAll('.v85-page-item[data-v85-page]')].find(el=>el.dataset.v85Page===clone.id);
+        row?.scrollIntoView({block:'nearest',inline:'nearest'});
+        return true;
+      });
+    }catch(error){alert('کپی صفحه انجام نشد: '+String(error?.message||error));return false;}
+    finally{if(dialog?.open)dialog.close();dialog?.remove();v344PageCopyBusy=false;}
+  };
   async function v235SelectThumbnailPage(scope){
     if(!v342ThumbnailCurrent(scope))return false;
     const id=scope.page.id;
@@ -9095,17 +9142,7 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
      }
     if(action==='edit-page-design'){if(c?.type==='page'&&c.id!==id&&!await v117EnsurePagePersisted(c))return;visualOpenPage(id);return;}
     if(action==='duplicate-page-design'){
-      if(!v329CanMutate())return;
-      const owner=state,previous=owner.pages,origin=previous.find(p=>p.id===id);if(!origin)return;
-      // V342: respect the same unresolved-flow policy as page copy/cut.
-      if(V.textFlow?.hasRecovery?.(origin)||previous.some(p=>p.flowGenerated?.sourcePageId===id)){
-        alert('پیش از کپی صفحه، رابطهٔ ادامه را از کادر مبدأ مستقل کنید.');return;
-      }
-      let clone;try{clone=v100CloneScene(origin);}catch(e){alert('کپی صفحه انجام نشد: '+e.message);return;}
-      clone.title=(origin.title||'صفحه')+' — کپی';
-      owner.pages=previous.concat(clone);v13SyncPages();
-      if(!await v329PersistChange(owner,()=>{owner.pages=previous;v13SyncPages();}))return;
-      await v329AfterCommit(owner,()=>render());return;
+      event.preventDefault();await V.duplicatePageAfter(id);return;
     }
     if(action==='delete-page-design'){
       event.preventDefault();
@@ -15100,14 +15137,6 @@ function componentFromSelection(list,name){
   const clip=v235PageClipboard;
   return clip?.owner===state&&(portfolioId===undefined||clip.portfolioId===portfolioId)?clip.page:null;
  };
- async function v235StorePageStructure(mutator){
-  if(V.saveBlocked||V.saveError||V.persistencePending)return false;
-   const owner=state,old=owner.pages.slice(),was=selected;
-   const undo=()=>{owner.pages=old;selected=was;v13SyncPages();};
-   try{mutator();v13SyncPages();}catch(error){undo();v329Refresh();alert(String(error?.message||error));return false;}
-   if(!await v329PersistChange(owner,undo))return false;
-   return v329AfterCommit(owner,()=>render());
- }
  document.addEventListener('contextmenu',e=>{
   const card=e.target.closest?.('.v85-page-item[data-v85-page]');
   if(!card||V.pageEditScope!=='project'||!state.pages?.some(p=>p.id===card.dataset.v85Page))return;
@@ -15127,13 +15156,14 @@ function componentFromSelection(list,name){
   menu.innerHTML='<div class="v223-page-context-title">'+html(current?.title||'صفحه')+'</div>'+
    pageAction('rename','تغییر نام صفحه…',disabled)+
    pageAction('template','انتخاب قالب از کتابخانه…')+
+   pageAction('clipboard-copy','کپی برای چسباندن در محل دیگر')+
    '<div class="v244-page-menu-heading">جهت صفحه</div><div class="v283-option-row v283-orientation" role="group" aria-label="جهت صفحه">'+
    [['portrait','عمودی'],['landscape','افقی']].map(([v,label])=>option('orientation',v,label,orientation===v)).join('')+
    '</div><div class="v244-page-menu-heading">اندازه کاغذ</div><div class="v283-option-row v283-paper" role="group" aria-label="اندازه کاغذ">'+
    ['A4','A5','A3'].map(v=>option('paper',v,v,paper===v)).join('')+'</div>'+
    '<div class="v244-page-menu-rule" role="separator"></div>'+
    '<div class="v283-page-shortcuts" role="group" aria-label="عملیات صفحه">'+
-   shortcut('copy','کپی صفحه','کپی','<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>')+
+   shortcut('copy','کپی صفحه در زیر صفحهٔ اصلی','کپی','<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>')+
    shortcut('cut','برش صفحه','برش','<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l12 12M8 16L20 4M14 14l-3-3"/>',disabled)+
    shortcut('paste','چسباندن صفحه بعد از این صفحه','چسباندن','<rect x="7" y="3" width="10" height="4" rx="1"/><path d="M7 5H5a2 2 0 0 0-2 2v13h18V7a2 2 0 0 0-2-2h-2M12 10v7M9 14l3 3 3-3"/>',canPaste?'':'disabled')+
    shortcut('delete','حذف صفحه','حذف','<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>','class="danger"')+'</div>';
@@ -15174,7 +15204,8 @@ function componentFromSelection(list,name){
   if(action==='rename'){V.editor.renamePage(id);return;}
   if(action==='orientation'||action==='paper'){await v244ApplyPageFormat(id,action,btn.dataset.v244Value);return;}
   if(action==='template'){V.templateChooser?.open(id);return;}
-  if(action==='copy'||action==='cut'){
+  if(action==='copy'){await V.duplicatePageAfter(id);return;}
+  if(action==='clipboard-copy'||action==='cut'){
    if(action==='cut'&&(source.locked||source.contentLocked))return alert('ابتدا قفل صفحه را باز کنید.');
    if(V.textFlow?.hasRecovery?.(source)||state.pages.some(p=>p.flowGenerated?.sourcePageId===id))
     return alert('پیش از انتقال صفحه، رابطهٔ ادامه را از کادر مبدأ مستقل کنید.');
@@ -15192,6 +15223,7 @@ function componentFromSelection(list,name){
    if(clip.portfolioId!==owner.activePortfolioId&&
       (clip.page.visualObjects||[]).some(o=>o.nspBinding||o.type==='nspComponent'||o.hotelIds?.length))
     return alert('صفحه به دادهٔ پورتفولیوی مبدأ وابسته است؛ انتقال مستقیم مجاز نیست.');
+   if(!clip.cut){await V.duplicatePageAfter(id,clip.page);return;}
    let clone;
    try{clone=v100CloneScene(clip.page);}catch(error){alert('کپی صفحه نامعتبر است: '+String(error));return;}
    clone.title=clip.cut?String(clip.page.title||'صفحه'):(String(clip.page.title||'صفحه')+' — کپی');
@@ -15216,11 +15248,6 @@ function componentFromSelection(list,name){
     });
     return;
    }
-   const result=await v235StorePageStructure(()=>{
-    const position=state.pages.findIndex(p=>p.id===id);
-    state.pages.splice(position+1,0,clone);
-   });
-   if(result&&state===owner)await v329AfterCommit(owner,()=>visualOpenPage(clone.id));
    return;
   }
   if(action==='delete'){
