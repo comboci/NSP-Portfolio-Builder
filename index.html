@@ -7884,9 +7884,10 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
       }
     }
     if((k==='w'||k==='h')&&o.aspectRatioLocked===true){
-      const ratio=o.w/Math.max(1,o.h);
-      if(k==='w')values.h=Math.max(1,Math.round(value/ratio));
-      else values.w=Math.max(1,Math.round(value*ratio));
+      // Paired dimensions may be fractional, as in pointer and keyboard scaling.
+      // Rounding before the shared size guard rejects valid proportional edits.
+      if(k==='w')values.h=o.h*(value/o.w);
+      else values.w=o.w*(value/o.h);
     }
     const next=Object.assign({},o,values),geometry=['x','y','w','h','rotation','flipH','flipV','transformPivot'];
     if(geometry.includes(k)&&(!ge13SizeValid(o,next)||!v98BoundsValid(c,doc,next))){
