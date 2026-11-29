@@ -18712,7 +18712,7 @@ Object.assign(N,{kinds,fields,roles,fonts,toolDefinitions:definitions,cleanOptio
   for(let i=0;i<limit;i++){
    const row=Math.floor(i/cols),col=i%cols,x=rtl?w-cardW-col*(cardW+gap):col*(cardW+gap);
    const card=bind(o,scope,tools,rs[i],o.id+'-card-'+i,{x,y:row*(cardH+gap),w:cardW,h:cardH},true,i);
-   out.push(...card);if(card.nspIssue)out.nspIssue=card.nspIssue;
+   out.push(...card);if(card.nspIssue)out.nspIssue=[...new Set([out.nspIssue,card.nspIssue].filter(Boolean))].join(' ');
   }
   return out;
  };
