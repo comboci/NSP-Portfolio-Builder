@@ -2281,13 +2281,13 @@ async function v77Persist(undo){
  }finally{v290OptimisticBusy=false;}
 }
 async function v77AddPortfolio(id){
- const data=v77Data(id);if(!data)return;
+ const owner=state,data=v77Data(id);if(!data)return;
  const name=prompt('نام پورتفولیوی جدید:',v230NextName('پورتفولیو',(data.portfolios||[]).map(p=>p.name)));if(!name?.trim())return;
  const p={id:uid(),name:name.trim(),createdBy:id===state.activeWorkspaceId?(state.activeWorkspaceCreator||v225CurrentAuthor()):(state.projectWorkspaces.find(p=>p.id===id)?.createdBy||v225CurrentAuthor()),createdAt:new Date().toISOString(),pages:[]};
  const empty=data.portfolios.length===0,oldId=data.activePortfolioId,oldPages=data.pages;
  data.portfolios.push(p);if(empty){data.activePortfolioId=p.id;data.pages=p.pages;}
  if(!await v77Persist(()=>{data.portfolios.pop();if(empty){data.activePortfolioId=oldId;data.pages=oldPages;}}))return;
- v77ExpandedProjects.add(id);render();
+ return v329AfterCommit(owner,()=>{v77ExpandedProjects.add(id);render();});
 }
 async function v77RenamePortfolio(id,pid){
  const owner=state,p=v77Data(id)?.portfolios.find(x=>x.id===pid);if(!p)return;
@@ -2401,11 +2401,12 @@ function v100ClonePortfolio(source){
  return clone;
 }
 async function v77CopyPortfolio(id,pid){
- const data=v77Data(id),source=data?.portfolios.find(x=>x.id===pid);if(!source)return;
+ const owner=state,data=v77Data(id),source=data?.portfolios.find(x=>x.id===pid);if(!source)return;
  let copy;
  try{copy=v100ClonePortfolio(source);}catch(e){alert('کپی پورتفولیو انجام نشد: '+e.message);return;}
  data.portfolios.push(copy);
- if(await v77Persist(()=>data.portfolios.pop())){v77ExpandedProjects.add(id);render();}
+ if(!await v77Persist(()=>data.portfolios.pop()))return false;
+ return v329AfterCommit(owner,()=>{v77ExpandedProjects.add(id);render();});
 }
 async function v77DeletePortfolio(id,pid){
  if(!v329CanMutate()||!v76ValidateCanSwitch())return false;
