@@ -3394,5 +3394,128 @@
     ],
     "classification_guidance_fa": "الگوی تکرارشونده الزاماً کامپوننت مستقل نیست. ابزار عمومی مانند Table، ترکیب عناصر قابل ویرایش، Variant یک کامپوننت موجود و کامپوننت داده‌محور تخصصی باید جداگانه ارزیابی شوند. Product Specification در گفتگوی مالک به‌عنوان نمونه‌ای برای بررسی این تمایز مطرح شد؛ هیچ تصمیم نهایی درباره ساخت آن ثبت نشده است.",
     "implementation_authorized": false
+  },
+  "recurring_catalog_pattern_classification": {
+    "date": "2026-11-29",
+    "status": "proposed_for_owner_review",
+    "purpose_fa": "تفکیک ماهیت ۱۹ الگوی ثبت‌شده طبق درخواست مالک؛ تصمیم پژوهشی پیشنهادی است، نه تصویب توسعه یا ادعای پیاده‌سازی.",
+    "criterion_fa": "کامپوننت داده‌محور، کامپوننت عمومی با ساختار تکرارپذیر، Variant، ابزار عمومی و ترکیب صفحه جدا شوند. صرف تکرار ظاهر دلیل ساخت کامپوننت مستقل نیست.",
+    "implementation_authorized": false,
+    "results": [
+      {
+        "id": "RP-001",
+        "category": "specialized_component",
+        "target": "Product Text",
+        "reason_fa": "نمایش داده‌محور نام، مدل و شرح محصول؛ قالب متن قابل تنظیم."
+      },
+      {
+        "id": "RP-002",
+        "category": "specialized_component",
+        "target": "Product View",
+        "reason_fa": "اتصال فیلدهای محصول به عکس، مدل، عنوان و ویژگی‌ها در یک تعریف."
+      },
+      {
+        "id": "RP-003",
+        "category": "specialized_component",
+        "target": "Product Grid",
+        "reason_fa": "تکرار رکوردهای محصول با چیدمان و ظرفیت کنترل‌شده."
+      },
+      {
+        "id": "RP-004",
+        "category": "component_variant",
+        "target": "Product Grid",
+        "reason_fa": "تکرار اعضای خانواده و گزینه‌های رنگ، جنس، ابعاد و مدل؛ در صورت نیاز تعریف داده خانواده به Grid افزوده شود."
+      },
+      {
+        "id": "RP-005",
+        "category": "general_tool",
+        "target": "Table",
+        "reason_fa": "جدول مشخصات با ردیف و ستون قابل ویرایش؛ اتصال داده اختیاری، نه کامپوننت تخصصی مستقل."
+      },
+      {
+        "id": "RP-006",
+        "category": "tool_variant",
+        "target": "Table",
+        "reason_fa": "حالت مقایسه چند محصول با ستون‌های محصول و ردیف‌های ویژگی؛ از موتور مشترک جدول استفاده شود."
+      },
+      {
+        "id": "RP-007",
+        "category": "specialized_component",
+        "target": "Solution View",
+        "reason_fa": "رکورد راهکار، مزایا و تجهیزات مرتبط با فیلدهای مشخص."
+      },
+      {
+        "id": "RP-008",
+        "category": "general_component",
+        "target": "Feature Grid",
+        "reason_fa": "رکورد تکرارشونده آیکون، عنوان و توضیح، بدون وابستگی به نوع داده تخصصی."
+      },
+      {
+        "id": "RP-009",
+        "category": "general_component",
+        "target": "KPI View",
+        "reason_fa": "رکورد مقدار، واحد، عنوان و توضیح؛ قابلیت استفاده در انواع صفحات."
+      },
+      {
+        "id": "RP-010",
+        "category": "component_variant",
+        "target": "Solution View",
+        "reason_fa": "نمای کاربرد راهکار در محیط معین؛ تصویر و نشانگرها از ابزار عمومی استفاده کنند."
+      },
+      {
+        "id": "RP-011",
+        "category": "general_tool",
+        "target": "Annotated Image",
+        "reason_fa": "تصویر، نشانگر، خط راهنما و توضیح قابل ویرایش برای هر نوع محتوا."
+      },
+      {
+        "id": "RP-012",
+        "category": "general_tool",
+        "target": "Plan / Placement",
+        "reason_fa": "پس‌زمینه پلان یا تصویر فضا، موقعیت اشیا و نشانگرهای قابل جابجایی."
+      },
+      {
+        "id": "RP-013",
+        "category": "general_tool",
+        "target": "Diagram / Connector",
+        "reason_fa": "گره، اتصال، گروه و برچسب قابل ویرایش؛ توپولوژی سیستم متغیر است."
+      },
+      {
+        "id": "RP-014",
+        "category": "general_component",
+        "target": "Scenario View",
+        "reason_fa": "رکوردهای مرتب مرحله یا وضعیت با عنوان، شرح و نماد؛ دیاگرام آزاد در ابزار عمومی."
+      },
+      {
+        "id": "RP-015",
+        "category": "page_composition",
+        "target": "Page composition",
+        "reason_fa": "ترکیب چند بخش مستقل پروژه، چالش، راهکار و نتیجه؛ الگوی صفحه، نه یک آبجکت واحد."
+      },
+      {
+        "id": "RP-016",
+        "category": "specialized_component",
+        "target": "Partner Grid",
+        "reason_fa": "فهرست داده‌محور برند، شریک و سامانه سازگار با لوگو و نام."
+      },
+      {
+        "id": "RP-017",
+        "category": "general_tool",
+        "target": "Image layout / Mosaic",
+        "reason_fa": "چیدمان و برش تصاویر آزاد؛ بدون قرارداد داده تخصصی."
+      },
+      {
+        "id": "RP-018",
+        "category": "component_variant",
+        "target": "Partner Grid",
+        "reason_fa": "نوار تک‌ردیفه با منبع لوگوی برند یا آیکون خدمات؛ منبع داده باید قابل انتخاب باشد."
+      },
+      {
+        "id": "RP-019",
+        "category": "existing_component_family",
+        "target": "Hotel Text / Hotel View / Hotel Grid",
+        "reason_fa": "خانواده پیش‌تر توافق‌شده؛ نیاز به توسعه مستقل جدید صرفاً به علت این پژوهش ندارد."
+      }
+    ]
   }
 }
