@@ -1,0 +1,81 @@
+name: MIG-004 Real Browser Regression and A-B Benchmark
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'server/tests/mig004-browser.cjs'
+      - '.github/workflows/portfolio-browser-mig004.yml'
+      - 'server/EditorShell.cs'
+      - 'index.html'
+permissions:
+  contents: read
+jobs:
+  browser-sql-ab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SQL_CI_CONTAINER: nsp-portfolio-browser-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium and PDF validation tools
+        run: |
+          npm install --no-save --no-package-lock playwright@1.58.2
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y poppler-utils fonts-noto-core
+      - name: Start isolated SQL Server 2022
+        shell: bash
+        run: |
+          set -euo pipefail
+          SQL_CI_PASSWORD="NspCi_$(openssl rand -hex 16)!aA9"
+          echo "::add-mask::$SQL_CI_PASSWORD"
+          echo "SQL_CI_PASSWORD=$SQL_CI_PASSWORD" >> "$GITHUB_ENV"
+          docker run -d --name "$SQL_CI_CONTAINER" -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD="$SQL_CI_PASSWORD" -p 127.0.0.1:1433:1433 mcr.microsoft.com/mssql/server:2022-latest
+          for n in $(seq 1 90); do
+            if docker exec "$SQL_CI_CONTAINER" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$SQL_CI_PASSWORD" -C -b -Q "SELECT 1" >/dev/null 2>&1; then
+              echo "SQL Server ready"; exit 0
+            fi
+            sleep 2
+          done
+          docker logs "$SQL_CI_CONTAINER"
+          exit 1
+      - name: Apply migrations in dedicated browser CI database
+        shell: bash
+        run: |
+          set -euo pipefail
+          sql() { docker exec "$SQL_CI_CONTAINER" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$SQL_CI_PASSWORD" -C -b "$@"; }
+          sql -Q "CREATE DATABASE NSPPortfolioBrowserCi"
+          for file in server/Sql/00*.sql; do
+            docker cp "$file" "$SQL_CI_CONTAINER:/tmp/$(basename "$file")"
+            sql -d NSPPortfolioBrowserCi -i "/tmp/$(basename "$file")"
+          done
+      - name: Build and execute real browser regression and benchmark
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet build server/NSP.Portfolio.Server.csproj -c Release -warnaserror
+          export ConnectionStrings__Portfolio="Server=127.0.0.1,1433;Database=NSPPortfolioBrowserCi;User ID=sa;Password=$SQL_CI_PASSWORD;Encrypt=True;TrustServerCertificate=True"
+          export Portfolio__DataRoot="$RUNNER_TEMP/nsp-portfolio-data"
+          export Portfolio__AllowAnonymousLoopback=true
+          export ASPNETCORE_URLS=http://127.0.0.1:5098
+          export NSP_QA_OUT="$RUNNER_TEMP/mig004-results"
+          mkdir -p "$NSP_QA_OUT"
+          dotnet server/bin/Release/net10.0/NSP.Portfolio.Server.dll > "$NSP_QA_OUT/server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          node server/tests/mig004-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mig004-browser-evidence
+          path: ${{ runner.temp }}/mig004-results
+          if-no-files-found: warn
+      - name: Stop isolated SQL
+        if: always()
+        shell: bash
+        run: docker rm -f "$SQL_CI_CONTAINER" || true
