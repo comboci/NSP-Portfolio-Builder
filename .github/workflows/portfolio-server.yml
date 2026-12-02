@@ -38,3 +38,27 @@ jobs:
           if (-not (Test-Path $dll)) { throw "Missing application DLL: $dll" }
           if (-not (Test-Path $config)) { throw "Missing IIS web.config: $config" }
           Write-Host "IIS publish artifacts present"
+      - name: HTTP smoke test (no SQL configured)
+        shell: pwsh
+        run: |
+          $dest = Join-Path $env:RUNNER_TEMP 'portfolio-publish'
+          $dll = Join-Path $dest 'NSP.Portfolio.Server.dll'
+          $env:ASPNETCORE_URLS = 'http://127.0.0.1:5098'
+          $process = Start-Process -FilePath 'dotnet' -ArgumentList ('"' + $dll + '"') -PassThru -WindowStyle Hidden
+          try {
+            $ready = $false
+            for ($n=0; $n -lt 30; $n++) {
+              Start-Sleep -Milliseconds 500
+              try {
+                $response = Invoke-WebRequest -Uri 'http://127.0.0.1:5098/' -TimeoutSec 2 -ErrorAction Stop
+                if ($response.StatusCode -eq 200 -and $response.Content -match 'NSP Portfolio Server') { $ready = $true; break }
+              } catch { }
+              if ($process.HasExited) { throw 'Server process terminated during startup' }
+            }
+            if (-not $ready) { throw 'Server startup HTTP smoke failed' }
+            $health = Invoke-WebRequest -Uri 'http://127.0.0.1:5098/api/health' -SkipHttpErrorCheck -TimeoutSec 5
+            if ($health.StatusCode -ne 503) { throw ('Unconfigured DB should return 503, got ' + $health.StatusCode) }
+            Write-Host 'HTTP started correctly; unconfigured database fails closed'
+          } finally {
+            Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
+          }
