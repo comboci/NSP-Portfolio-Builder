@@ -10,5 +10,9 @@
 
 ## تست و گیت
 - CI مرحله MIG-002: PASS (run 46840921215).
-- MIG-003: هشت بررسی mock scoped transport و Syntax ترکیب 56 اسکریپت PASS؛ CI شامل Build، Publish، smoke بدون SQL و تست یکپارچه SQL Server ایزوله، نتیجه به خود GitHub Actions وابسته است.
+- MIG-003: هشت بررسی mock scoped transport و Syntax ترکیب 56 اسکریپت PASS.
+- **CI نهایی PASS**؛ [Run 46843300465](https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/46843300465)، commit `2ccfdc7eca046c87802d72277156d10ebd6cb149`، پایان 2026-12-02 08:40:22 UTC.
+- Windows: Browser source checks V348 PASS؛ Node.js 11/11، 0 fail؛ .NET 10 Release Build 0 warnings / 0 errors؛ Publish IIS و smoke HTTP بدون SQL PASS.
+- Ubuntu: SQL Server 2022 ایزوله واقعی؛ اجرای Migration 001/002/003، Build 0 warnings / 0 errors؛ آزمون HTTP و بررسی مستقیم SQL برای ذخیره مستقل صفحه بدون بازنویسی payload اصلی، تعارض CAS، مالکیت، dedup تصویر و roundtrip، backup، حذف دقیق پروژه، ZIP رفت‌وبرگشت، CRC و فایل نامعتبر PASS. SQL ایزوله پس از تست متوقف شد.
+- این نتیجه پذیرش Browser E2E، دیتابیس مالک، GWD و IIS واقعی را اثبات نمی‌کند؛ هیچ سناریوی اجرا نشده PASS اعلام نشده است.
 - پذیرش مرورگر واقعی (همه امکانات، Undo/Redo، RTL، PDF، ZIP و تصاویر) و IIS/GWD مالک باز است. هیچ دیتابیس واقعی مالک تغییر داده نشده. محدودیت Snapshot و CAS مشترک باقی است؛ GC، مالکیت کاربران، نگهداری SVG اصلی و بهینه‌سازی کامل خواندن صفحات باز هستند. پس از نوشتن schema 3 بازگشت مستقیم به باینری MIG-002 ایمن نیست.
