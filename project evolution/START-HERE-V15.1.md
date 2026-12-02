@@ -1,6 +1,8 @@
 # NSP Portfolio Builder — Project Evolution V15.1
 
-> **وضعیت جاری مهاجرت (2026-12-02):** [MIG-003 — Page/Asset/ZIP](MIG-003-PAGE-ASSET-ZIP-FA.md)، Server 0.3.0 / Schema 3؛ Build/Publish و تست SQL Server ایزوله PASS در [Run 46843300465](https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/46843300465)؛ پذیرش مرورگر واقعی و استقرار مالک باز است.
+> **وضعیت جاری مهاجرت (2026-12-02):** [MIG-004 — Engine & Performance](MIG-004-ENGINE-PERFORMANCE-FA.md)، زیرساخت Benchmark و Regression مرورگر واقعی ثبت شده؛ پذیرش باز؛ هیچ بهینه‌سازی تولیدی بدون داده اعمال نشده. آخرین آزمون [46845764705](https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/46845764705).
+>
+> **مرحله تکمیل‌شده قبلی:** [MIG-003 — Page/Asset/ZIP](MIG-003-PAGE-ASSET-ZIP-FA.md)، Server 0.3.0 / Schema 3؛ Build/Publish و تست SQL Server ایزوله PASS در [Run 46843300465](https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/46843300465)؛ پذیرش مرورگر واقعی و استقرار مالک باز است.
 >
 > **سوابق مرحله قبل:** [MIG-001](MIG-001-SERVER-FOUNDATION-FA.md) → [MIG-002](MIG-002-WORKSPACE-SQL-FA.md). مبنای Editor: Browser V348، Server 0.2.0؛ پذیرش واقعی SQL/IIS/مرورگر باز است. MIG-003 پس از تأیید اتصال. اطلاعات قدیمی زیر، سوابق قبلی هستند.
 
