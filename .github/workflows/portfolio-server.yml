@@ -1,0 +1,40 @@
+name: Portfolio Server .NET 10 Build
+
+on:
+  push:
+    paths:
+      - 'server/**'
+      - '.github/workflows/portfolio-server.yml'
+  pull_request:
+    paths:
+      - 'server/**'
+      - '.github/workflows/portfolio-server.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile-and-publish:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore
+        run: dotnet restore server/NSP.Portfolio.Server.csproj
+      - name: Build (warnings as errors)
+        run: dotnet build server/NSP.Portfolio.Server.csproj -c Release --no-restore -warnaserror
+      - name: Publish for IIS
+        run: dotnet publish server/NSP.Portfolio.Server.csproj -c Release --no-build -o "${{ runner.temp }}/portfolio-publish"
+      - name: Check deployment outputs
+        shell: pwsh
+        run: |
+          $dest = Join-Path $env:RUNNER_TEMP 'portfolio-publish'
+          $dll = Join-Path $dest 'NSP.Portfolio.Server.dll'
+          $config = Join-Path $dest 'web.config'
+          if (-not (Test-Path $dll)) { throw "Missing application DLL: $dll" }
+          if (-not (Test-Path $config)) { throw "Missing IIS web.config: $config" }
+          Write-Host "IIS publish artifacts present"
