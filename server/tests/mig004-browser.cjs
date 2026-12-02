@@ -95,9 +95,10 @@ async function verifyRegression(h,mode){
   const e=await page.evaluate(()=>{
    const host=document.querySelector('[data-v13-canvas-host]');
    const text=host?.querySelector('[data-v13-object-id="qa-text"] .v13-object-text');
-   const image=host?.querySelector('[data-v13-object-id="qa-image"] img');
+   const image=host?.querySelector('[data-v13-object-id="qa-image"] img,[data-v13-object-id="qa-image"] svg image');
+   const imageSrc=image?.getAttribute('href')||image?.getAttribute('src');
    const vector=host?.querySelector('[data-v13-object-id="qa-vector"] svg path');
-   return {page:V13.editor.currentPage(),objects:host?.querySelectorAll('[data-v13-object-id]').length||0,rtl:text?getComputedStyle(text).direction:'',text:text?.textContent,svg:!!vector,image:!!image};
+   return {page:V13.editor.currentPage(),objects:host?.querySelectorAll('[data-v13-object-id]').length||0,rtl:text?getComputedStyle(text).direction:'',text:text?.textContent,svg:!!vector,image:!!image&&imageSrc===state.imageLibrary.find(a=>a.id==='qa-img')?.src};
   });
   assert.equal(e.page.pageId,'qa-page-1');assert.ok(e.objects>=5,JSON.stringify(e));assert.equal(e.rtl,'rtl');assert.ok(e.text.includes('آزمون'));assert.ok(e.svg,JSON.stringify(e));assert.ok(e.image,JSON.stringify(e));
   await page.screenshot({path:path.join(out,mode+'-editor.png')});return {...e,openMs:ms};
@@ -181,7 +182,15 @@ async function renderBench(h){
     const options={editor:true,editableOrigin:'page',selectedIds:ids,showHandles:true};
     const host=document.createElement('div');host.style.cssText='position:fixed;left:-100000px;top:0;width:800px;height:900px;overflow:hidden';host.className='v13-page-surface';document.body.appendChild(host);
     const render=()=>V13.renderObjects(objs,options);
-    let html=render();const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(html)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+    let html=render();
+    // Image viewport IDs are randomly allocated per invocation; preserve each
+    // reference relation but canonicalize these known generated IDs only.
+    const idsByValue=new Map();
+    const canonical=html.replace(/v72clip-[A-Za-z0-9_-]+/g,id=>{
+     if(!idsByValue.has(id))idsByValue.set(id,'v72clip-canonical-'+idsByValue.size);
+     return idsByValue.get(id);
+    });
+    const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(canonical)))].map(x=>x.toString(16).padStart(2,'0')).join('');
     for(let i=0;i<2;i++)render();
     const renderMs=[],domMs=[],heap=[];
     for(let i=0;i<7;i++){
