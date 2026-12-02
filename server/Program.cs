@@ -17,13 +17,12 @@ if(!development&&!string.IsNullOrWhiteSpace(connection)&&
     throw new InvalidOperationException("Production database must be NSPPortfolio; NSPOffice is not a supported target.");
 DeploymentReadiness.ValidateRoot(dataRoot,builder.Environment.ContentRootPath);
 var database=new PortfolioDatabase(builder.Configuration["Portfolio:DatabaseProvider"]??"SqlServer",connection,dataRoot);
-// The branch is a qualification candidate. Production provider selection is
-// unchanged until the installer/manifest and migration gates are accepted.
-if(database.IsSqlite&&!development)
-    throw new InvalidOperationException("SQLite provider is qualification-only; production release is not enabled.");
+// SQLite is explicitly selected by configuration; the legacy SQL default stays
+// compatible with existing installations until provider-aware GWD provisioning.
+// Production still requires the same Windows authorization and validated DataRoot.
 if(initializeSqlite)
 {
-    if(!development)throw new InvalidOperationException("SQLite qualification requires Development environment.");
+    if(!database.IsSqlite)throw new InvalidOperationException("Explicit SQLite provider required for initialization.");
     await database.InitializeSqliteAsync(CancellationToken.None);
     Console.WriteLine("SQLite schema 3 initialized in dedicated DataRoot.");return;
 }

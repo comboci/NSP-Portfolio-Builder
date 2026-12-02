@@ -41,4 +41,28 @@ async function ready(expected=200){
   assert.equal(db.prepare('PRAGMA foreign_key_check').all().length,0);
  }finally{db.close();}
  console.log('PASS MIG-006B SQLite explicit initialization, missing-file fail-closed, shared API contract, concurrent CAS, restart and integrity checks.');
+ // MIG-006C revised scope: fresh SQLite production installation, not data conversion.
+ await stop();
+ env.ASPNETCORE_ENVIRONMENT='Production';env.DOTNET_ENVIRONMENT='Production';
+ env.Portfolio__Access__ManagerUsers__0='CI\\Manager';
+ env.Portfolio__AllowAnonymousLoopback='true'; // must NOT grant Production access.
+ env.Portfolio__DataRoot=path.join(tmp,'production-init');
+ const productionFile=path.join(env.Portfolio__DataRoot,'database','Portfolio.db');
+ start();await ready(503);assert.equal(fs.existsSync(productionFile),false);await stop();
+ execFileSync('dotnet',[dll,'--initialize-sqlite'],{env,stdio:'inherit'});
+ assert.ok(fs.existsSync(productionFile));
+ assert.throws(()=>execFileSync('dotnet',[dll,'--initialize-sqlite'],{env,stdio:'pipe'}));
+ start();await ready();
+ const health=await fetch(root+'health',{redirect:'manual'});
+ const identity=await health.json();assert.equal(identity.schema,3);assert.equal(identity.databaseProvider,'SQLite');assert.equal(identity.protocol,'http');
+ assert.equal(health.headers.get('strict-transport-security'),null);assert.equal(health.headers.get('location'),null);
+ for(const route of ['v1/session','v1/workspace','v1/projects','v1/backups']){
+  assert.equal((await fetch(root+route)).status,401);
+ }
+ assert.equal((await fetch(root+'v1/workspace',{method:'PUT',headers:{'X-NSP-Write':'1','Content-Type':'application/json'},body:'{}'})).status,401);
+ await stop();
+ const fresh=new DatabaseSync(productionFile,{readOnly:true});
+ try{assert.equal(fresh.prepare('SELECT count(*) AS n FROM PB_Workspace').get().n,0);assert.equal(fresh.prepare('PRAGMA integrity_check').get().integrity_check,'ok');}finally{fresh.close();}
+ console.log('PASS MIG-006C explicit Production SQLite initialization, no implicit database creation, health and Windows-auth fail-closed behavior.');
+
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await stop();fs.rmSync(tmp,{recursive:true,force:true});});

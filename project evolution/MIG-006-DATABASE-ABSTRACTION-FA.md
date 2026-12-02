@@ -32,3 +32,9 @@ Provider change is a controlled migration, not merely a connection string change
   `$env:ASPNETCORE_ENVIRONMENT='Development'; $env:Portfolio__DatabaseProvider='SQLite'; $env:Portfolio__DataRoot='D:\\NSPPortfolio-Qualification'; Remove-Item Env:ConnectionStrings__Portfolio -ErrorAction SilentlyContinue; dotnet .\\server\\bin\\Release\\net10.0\\NSP.Portfolio.Server.dll --initialize-sqlite`
   This initializes a NEW empty test DB only. Never point at a live root.
 - Build and runtime results must be taken from CI on this exact commit.
+
+## MIG-006C revised scope — 2026-12-02 (owner decision)
+- Existing Portfolio data is test data. Defer cross-provider data migration tooling; no live-data conversion or deletion. Keep both provider implementations and the provider-neutral API boundary.
+- Permit explicitly configured SQLite in Production, including explicit one-time initialization of a new empty dedicated DataRoot. Normal startup never creates a missing database. SQL Server remains the implicit compatibility default until the new GWD profile explicitly selects SQLite for fresh installs.
+- Add CI Production-mode SQLite tests for missing-file readiness, explicit initialization, overwrite refusal, HTTP health, anonymous access denial (even when the loopback flag is true), and an untouched empty workspace. Development contract and SQL Server tests remain.
+- This is a branch qualification commit, not production release acceptance. Provider-aware IIS/GWD provisioning, consistent backup/restore, server-only editor cleanup, and actual IIS acceptance remain required before rollout. No change to NSPOffice, production databases, or host.
