@@ -73,6 +73,8 @@ jobs:
           echo '127.0.0.1 portfolio-ci.test' | sudo tee -a /etc/hosts >/dev/null
           export NSP_QA_URL=http://portfolio-ci.test:5098/
           export NSP_QA_REQUIRE_INSECURE_ORIGIN=true
+          export NO_PROXY="${NO_PROXY:-},portfolio-ci.test,127.0.0.1"
+          export no_proxy="$NO_PROXY"
           export NSP_QA_OUT="$RUNNER_TEMP/mig004-results"
           mkdir -p "$NSP_QA_OUT"
           dotnet server/bin/Release/net10.0/NSP.Portfolio.Server.dll > "$NSP_QA_OUT/server.log" 2>&1 &

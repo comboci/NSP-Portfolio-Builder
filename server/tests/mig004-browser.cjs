@@ -40,7 +40,7 @@ async function api(route,method='GET',body){
 }
 async function fresh(browser,mode){
  const context=await browser.newContext({viewport:{width:1600,height:1050},deviceScaleFactor:1,locale:'fa-IR',acceptDownloads:true});
- const errors=[],dialogs=[],requests=[];
+ const errors=[],dialogs=[],requests=[],network=[],consoleMessages=[];
  await context.route('**/*',async route=>{
   const req=route.request(),u=new URL(req.url());
   if(u.origin!==new URL(url).origin&&!['data:','blob:'].includes(u.protocol))return route.abort();
@@ -53,12 +53,32 @@ async function fresh(browser,mode){
  context.on('request',r=>requests.push({url:r.url(),method:r.method()}));
  const page=await context.newPage();page.setDefaultTimeout(20000);
  page.on('pageerror',e=>errors.push(String(e?.stack||e)));
+ page.on('console',m=>{if(['error','warning'].includes(m.type()))consoleMessages.push(m.text().slice(0,1000));});
+ page.on('requestfailed',r=>network.push({url:r.url(),error:r.failure()?.errorText}));
+ page.on('response',r=>{if(r.url().includes('/api/')||r.status()>=400)network.push({url:r.url(),status:r.status()});});
  page.on('dialog',async d=>{dialogs.push({type:d.type(),message:d.message()});if(d.type()==='confirm')await d.accept();else if(d.type()==='prompt')await d.accept('MIG004 QA backup');else await d.dismiss();});
  await page.addInitScript(()=>{const start=()=>new MutationObserver(()=>{const save=document.querySelector('.v275-leave-dialog[open] button[value=save]');if(save)save.click();}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});if(document.documentElement)start();else document.addEventListener('DOMContentLoaded',start,{once:true});});
- const t=Date.now();await page.goto(url,{waitUntil:'load'});await ready(page);
+ const t=Date.now();
+ try{
+  const response=await page.goto(url,{waitUntil:'load'});assert.equal(response?.status(),200);
+  await ready(page);
+ }catch(e){
+  const startup=await page.evaluate(()=>({url:location.href,secure:isSecureContext,storage:typeof indexedDB,locks:typeof navigator.locks,
+   state:window.V13?.persistenceState,blocked:window.V13?.saveBlocked,error:window.V13?.saveError,notice:window.V13?.startupNotice,
+   backend:window.V13?.storageBackend,body:document.body?.innerText.slice(0,2500)})).catch(e=>({evaluationError:String(e)}));
+  result.startupFailure={mode,startup,errors,dialogs,network,consoleMessages};save();
+  await page.screenshot({path:path.join(out,'startup-'+mode+'.png')}).catch(()=>{});
+  console.error('STARTUP_DIAGNOSTICS '+JSON.stringify(result.startupFailure));
+  await context.close();throw e;
+ }
  return {context,page,errors,dialogs,requests,loadMs:Date.now()-t};
 }
-async function ready(page){await page.waitForFunction(()=>window.V13?.persistenceState==='saved'&&!V13.persistencePending&&!V13.saveBlocked,undefined,{timeout:45000});}
+async function ready(page){
+ await page.waitForFunction(()=>window.V13?.persistenceState==='saved'&&!V13.persistencePending&&!V13.saveBlocked||
+  ['error','recovery'].includes(window.V13?.persistenceState),undefined,{timeout:45000});
+ const state=await page.evaluate(()=>({state:V13.persistenceState,blocked:V13.saveBlocked,error:V13.saveError,notice:V13.startupNotice}));
+ assert.equal(state.state,'saved',JSON.stringify(state));assert.equal(state.blocked,false,JSON.stringify(state));
+}
 async function flush(page){await page.evaluate(async()=>{await V13.flushStorage();if(V13.saveError||V13.saveBlocked)throw Error(V13.saveError||'blocked');});await ready(page);}
 async function seed(page){
  const fixture=await page.evaluate(()=>{
