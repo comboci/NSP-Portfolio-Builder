@@ -24,7 +24,8 @@ if(mode!=='--native'){
   const launcher=read('index.html');
   assert(launcher.includes('Server Only')&&!/<script\b/i.test(launcher),'Root index.html must not execute any editor code');
   const browser=read('server/Editor/portfolio-editor.html.in');
-  assert(!/indexedDB\.open\s*\(|showDirectoryPicker\s*\(|showSaveFilePicker\s*\(|\.createWritable\s*\(/.test(browser),'Local persistence must be absent in the server editor');
+  assert(!/indexeddb|showDirectoryPicker\s*\(|showSaveFilePicker\s*\(|\.createWritable\s*\(/i.test(browser),'Local persistence must be absent in the server editor');
+  assert(!/indexeddb/i.test(read('native-ui/index.html')),'Legacy native UI must not retain a browser DB fallback');
   const version=browser.match(/<meta name="application-version" content="(\d+)">/)?.[1];
   assert(version&&browser.includes('<title>NSP Portfolio Builder — Version '+version+'</title>')&&
     browser.includes('id="nsp-app-version">Version '+version+'</small>'),'Browser version markers differ');

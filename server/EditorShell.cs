@@ -40,8 +40,8 @@ internal sealed class EditorShell
             "alert('نتیجه جایگزینی تأیید نشد: '+");
         storage=ReplaceOnce(storage,"await write(next,diskOperation);committed=true;",
             "await write(next,diskOperation,page);committed=true;");
-        storage=storage.Replace("IndexedDB","SQL Server",StringComparison.Ordinal)
-            .Replace("'indexeddb'","'sqlserver'",StringComparison.Ordinal)
+        storage=storage.Replace("Server Database","SQL Server",StringComparison.Ordinal)
+            .Replace("'serverdb'","'sqlserver'",StringComparison.Ordinal)
             .Replace("پایگاه مرورگر","پایگاه سرور",StringComparison.Ordinal)
             .Replace("پشتیبان‌های معتبر مرورگر","پشتیبان‌های معتبر سرور",StringComparison.Ordinal)
             .Replace("بکاپ‌های معتبر مرورگر","بکاپ‌های معتبر سرور",StringComparison.Ordinal)

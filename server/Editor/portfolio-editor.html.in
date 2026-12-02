@@ -964,7 +964,7 @@ let state=v13NormalizeProject(initialProjectData());let tab='dashboard';let sele
 window.V13.lastSavedAt=state.savedAt||null;
 function v13SyncPages(){const p=state.portfolios?.find(x=>x.id===state.activePortfolioId);if(p&&Array.isArray(state.pages))p.pages=state.pages;}
 function v13UpdateSaveStatus(){let el=document.getElementById('v13-save-status');if(!el){el=document.createElement('div');el.id='v13-save-status';el.className='no-print';el.setAttribute('role','status');el.style.cssText='font-size:12px;flex-basis:100%;color:#d1e0e6';document.querySelector('header')?.appendChild(el)}const v=window.V13;let label=v.saveBlocked?'وضعیت ذخیره نیاز به بررسی دارد؛ پیش از بارگذاری مجدد از داده‌ها نسخه بگیرید.':v.saveError?'ذخیره انجام نشد؛ فایل پروژه را دریافت کنید.':v.persistencePending?'در حال ثبت تغییرات در پایگاه داده…':(v.dirty||window.V13.editor?.hasDrafts?.())?'تغییرات ذخیره‌نشده':'';if(v.startupNotice)label+=(label?' — ':'')+v.startupNotice;el.textContent=label;el.hidden=!label;el.style.color=v.saveBlocked||v.saveError?'#ffd2c9':'#d1e0e6';}
-let save=()=>false; // The IndexedDB adapter installs the writer before opening the workspace.
+let save=()=>false; // The Server Database adapter installs the writer before opening the workspace.
 function v13ResetEditorContext(discardDrafts=false){visualSelected=null;visualHistory={past:[],future:[]};visualDrag=null;if(discardDrafts){window.V13.editor?.resetAll?.()}else{window.V13.editor?.resetSelection?.()}}
 function v13SelectPage(id){if(!state.pages.some(p=>p.id===id))return;v13ResetEditorContext();selected=id;render();}
 window.V13.normalizeProject=v13NormalizeProject;window.V13.resetEditorContext=v13ResetEditorContext;window.V13.refreshStatus=v13UpdateSaveStatus;
@@ -11069,7 +11069,7 @@ function v136RecordIncident(operation,scope,error,outcome){
  const allowedScopes=['startup','page','project','public-image','browser','backup','restore','storage'];
  const safeScope=allowedScopes.includes(scope)?scope:'storage';
  const revisionNumber=browserRevision;
- storageIncidents.push({at:new Date().toISOString(),backend:'indexeddb',
+ storageIncidents.push({at:new Date().toISOString(),backend:'serverdb',
   operation:['startup','write','retry','backup','restore'].includes(operation)?operation:'write',
   scope:safeScope,revision:Number.isSafeInteger(revisionNumber)?revisionNumber:null,
   code:error?v136ErrorCode(error,operation):'NONE',outcome:outcome==='succeeded'?'succeeded':'failed',
@@ -11085,7 +11085,7 @@ function v136DownloadObject(value,name){
 V.exportStorageDiagnostics=function(){
  const report={kind:'NSP_REDACTED_DIAGNOSTICS_NOT_BACKUP',appVersion:V.appVersion,
   exportedAt:new Date().toISOString(),sourceVersion:'V136',
-  backend:'indexeddb',
+  backend:'serverdb',
   workspaceRevision:Number.isSafeInteger(V.workspaceRevision)?V.workspaceRevision:null,
   startupReady:ready,readOnlyRecovery:!!V.saveBlocked,incidents:storageIncidents.map(x=>({...x}))};
  v136DownloadObject(report,'NSP_Redacted_Diagnostics_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json');
@@ -11133,19 +11133,12 @@ function status(){
  V.persistenceState=V.saveBlocked?'recovery':!ready?'loading':lastError?'error':pending?'saving':'saved';
   V.persistencePending=pending>0;V.dirty=pending>0||!!lastError||!!V.saveBlocked;
   if(lastError)V.saveError=lastError;else if(!pending)V.saveError='';
-  badge.textContent='IndexedDB مرورگر'+': '+({loading:'loading…',recovery:'recovery required',error:'ERROR — retry / JSON backup',saving:'saving…',saved:'saved'}[V.persistenceState]);
+  badge.textContent='Server Database'+': '+({loading:'loading…',recovery:'recovery required',error:'ERROR — retry / JSON backup',saving:'saving…',saved:'saved'}[V.persistenceState]);
   v13UpdateSaveStatus();V.editor?.refreshStorageStatus?.();
 }
 function request(){throw Error('SERVER_TRANSPORT_REQUIRED');}
 function openBrowser(){throw Error('SERVER_TRANSPORT_REQUIRED');}
-function validBrowserRevision(value){
- if(value===undefined)return 0; // Legacy v1 payloads are migrated without rewriting them.
- if(typeof value!=='number'||!Number.isSafeInteger(value)||value<0){
-  const error=Error('BROWSER_REVISION_INVALID: شماره نسخه ذخیره‌سازی مرورگر نامعتبر است؛ پایگاه بازنویسی نشد.');
-  error.code='BROWSER_REVISION_INVALID';throw error;
- }
- return value;
-}
+
 let vGeLegacyFullSaveRequired=false;
 function readBrowserSnapshot(){throw Error('SERVER_TRANSPORT_REQUIRED');}
 function browserCompareAndWriteRaw(){throw Error('SERVER_TRANSPORT_REQUIRED');}
@@ -11166,7 +11159,7 @@ function enqueue(payload,page=null,diskOperation=null,ticket=null){
   label:page?'صفحه '+page.pageId:'ذخیره پروژه '+String(projectId||'')};
  if(ticket){ticket.revision=rev;ticket.payload=payload;ticket.state='QUEUED';}
  pending++;
- // Rendering/status errors are not IndexedDB transaction failures.
+ // Rendering/status errors are not Server Database transaction failures.
  const notify=()=>{try{status();}catch(error){console.warn('[NSP] Storage status UI failed.',error);}};
  let committed=false;
  const attempt=queue.catch(()=>{}).then(async()=>{
@@ -11434,7 +11427,7 @@ function v290RestoreSummary(candidate,current){
 }
 // Raw text is not a portable JSON recovery file. Do not expand it into a JSON wrapper.
 function vGeDownloadRawStorage(payload){
- if(typeof payload!=='string')throw Error('دادهٔ متنی قابل دریافت نیست؛ نسخهٔ IndexedDB را با روش تخصصی حفظ کنید.');
+ if(typeof payload!=='string')throw Error('دادهٔ متنی قابل دریافت نیست؛ نسخهٔ پشتیبان سرور را با مدیر سیستم بررسی کنید.');
  const blob=new Blob([payload],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
  link.href=url;link.download='NSP_Raw_Storage_NOT_RECOVERY_'+new Date().toISOString().replace(/[:.]/g,'-')+'.raw.txt';
  link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
@@ -11573,7 +11566,7 @@ function showBrowserStorageRecovery(error,readRevision=false){
  v136RecordIncident('startup','startup',error,'failed');
  ready=false;V.saveBlocked=true;
  const problem=String(error?.message||error);
- V.startupNotice='IndexedDB بارگذاری نشده و هیچ منبع جانشینی خودکار انتخاب نشد.';
+ V.startupNotice='Server Database بارگذاری نشده و هیچ منبع جانشینی خودکار انتخاب نشد.';
  lastError='BROWSER_STORAGE_UNAVAILABLE: '+problem;
  cover.replaceChildren();cover.style.cssText+=';padding:20px;overflow:auto;direction:rtl';
  const panel=document.createElement('section');panel.setAttribute('role','alertdialog');
@@ -11582,10 +11575,10 @@ function showBrowserStorageRecovery(error,readRevision=false){
  const title=document.createElement('h2');title.textContent='بازیابی منبع ذخیره‌سازی';panel.appendChild(title);
  function paragraph(msg,host=panel){const p=document.createElement('p');p.textContent=msg;p.style.cssText='white-space:pre-wrap;line-height:1.8;font-size:13px';host.appendChild(p);return p;}
  function button(label,fn,host=panel){const b=document.createElement('button');b.type='button';b.className='btn';b.style.cssText='margin:4px;white-space:normal';b.textContent=label;b.onclick=fn;host.appendChild(b);return b;}
- paragraph('وضعیت جاری IndexedDB قابل بارگذاری نیست. ویرایش و ذخیره عادی قفل است. مشاهده و دریافت پشتیبان تغییری ایجاد نمی‌کند؛ بازیابی فقط با تأیید صریح و کنترل نسخه انجام می‌شود.');
+ paragraph('وضعیت جاری Server Database قابل بارگذاری نیست. ویرایش و ذخیره عادی قفل است. مشاهده و دریافت پشتیبان تغییری ایجاد نمی‌کند؛ بازیابی فقط با تأیید صریح و کنترل نسخه انجام می‌شود.');
  paragraph('خطا: '+problem);
  if(db){
-  button('دریافت دادهٔ خام فعلی IndexedDB (نه Recovery)',async()=>{
+  button('دریافت دادهٔ خام فعلی Server Database (نه Recovery)',async()=>{
    try{vGeDownloadRawStorage(await request('projects','get',KEY));}
    catch(error){alert('دریافت دادهٔ خام انجام نشد؛ '+String(error?.message||error));}
   });
@@ -11649,7 +11642,7 @@ function showBrowserStorageRecovery(error,readRevision=false){
  // V336-STARTUP-01: a validated snapshot must not enter the corrupt-storage replacement screen
  // because editor reset, route restoration, dashboard fallback or status rendering throws.
  function showBrowserStartupUiFailure(error){
-  const message='STARTUP_UI_FAILED: دادهٔ IndexedDB خوانده و اعتبارسنجی شد، اما رابط آماده نشد؛ هیچ بازیابی خودکار یا جایگزینی داده انجام نشد.';
+  const message='STARTUP_UI_FAILED: دادهٔ Server Database خوانده و اعتبارسنجی شد، اما رابط آماده نشد؛ هیچ بازیابی خودکار یا جایگزینی داده انجام نشد.';
   V.startupNotice=message;
   V.blockMutationRecovery(message);
   console.warn('[NSP] Startup UI failed after storage validation.',error);
@@ -13132,7 +13125,7 @@ function componentFromSelection(list,name){
  window.addEventListener('resize',v211CloseContext);
  window.addEventListener('scroll',v211CloseContext,true);
  // RR-024: preserve navigation across F5, including local file:// use.
- // IndexedDB remains the single source of project data; this saves only UI location.
+ // The server remains the single source of project data; this saves only UI location.
  const v215ViewKey='nsp-pb-view-v207:'+location.pathname; // read older RR-004 key
  const v215WindowPrefix='NSP_PB_ROUTE_V215:';
  const v215HistoryField='__nspPortfolioBuilderRoute';
@@ -16225,7 +16218,7 @@ window.addEventListener('keydown',e=>{
 (function(){
 'use strict';
 // V265 repository-project format is a disk transport, not a replacement for the
-// app's validated image catalogue and IndexedDB project registry.
+// app's validated image catalogue and server project registry.
 const prefix='../../Image/';
 const maxAsset=24*1024*1024,maxTotal=48*1024*1024;
 const mimeByExt={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',svg:'image/svg+xml'};

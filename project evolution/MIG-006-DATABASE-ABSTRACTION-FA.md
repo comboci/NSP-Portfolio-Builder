@@ -46,3 +46,9 @@ Provider change is a controlled migration, not merely a connection string change
 - Keep both database providers. Display SQLite status when explicitly configured; existing SQL compatibility default and deployment manifest remain unchanged pending GWD changes.
 - Static check now validates the non-executable root and server template. Browser regression rejects any attempted IndexedDB open, directory picker or save-file picker on startup and during saves. Real browser and IIS acceptance remain pending until reported for this commit.
 - Historical native/archive versions remain in repository for reference; no legacy user data is deleted. This commit is not GWD production deployment approval.
+
+## MIG-006D2 — remove remaining browser database fallback and misleading labels
+- Server template has no browser-database identifiers or active calls; diagnostics use the selected server provider. Root launcher is a static notice.
+- Historical Tauri source native-ui now requires native SQLite IPC and fails closed if opened directly. Removed its browser database fallback and alternative localStorage workspace writer; native SQLite IPC retained. No new standalone release is approved.
+- Static guard checks active server and native HTML. Existing release/backups/deliverables/history are historical evidence, not current runtime; no history rewrite or deletion of user/browser data. Tests intentionally retain forbidden-API probes.
+- JavaScript inline syntax checked; real native and browser runtime acceptance pending.
