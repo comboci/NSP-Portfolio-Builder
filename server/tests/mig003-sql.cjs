@@ -60,5 +60,25 @@ function sql(query){
  const central=z.indexOf(Buffer.from([0x50,0x4b,0x01,0x02]));assert.ok(central>=0);corrupt[central+16]^=1;
  await http('v1/transport/zip/import','POST',corrupt,400);
  await http('v1/transport/zip/import','POST',new Uint8Array([0,1,2]),400);
+ // MIG-005: explicit CAS restore preserves a complete pre-restore snapshot.
+ const raw=await http('v1/backups','POST',{name:'raw only',expectedRevision:3,rawOnly:true});
+ const checkpointCount=(await http('v1/backups')).length;
+ await http('v1/backups/'+backup.id+'/restore','POST',{expectedRevision:3,confirm:false},400);
+ await http('v1/backups/'+raw.id+'/restore','POST',{expectedRevision:3,confirm:true},400);
+ await http('v1/backups/'+backup.id+'/restore','POST',{expectedRevision:2,confirm:true},409);
+ assert.equal((await http('v1/backups')).length,checkpointCount);
+ assert.equal((await http('v1/backups/'+backup.id+'/restore','POST',{expectedRevision:3,confirm:true})).revision,4);
+ const restored=await http('v1/workspace');assert.equal(restored.revision,4);
+ assert.equal(JSON.parse(restored.payload).pages[0].title,'new title');
+ assert.equal(JSON.parse(restored.payload).imageLibrary[0].src,image);
+ assert.deepEqual((await http('v1/projects')).map(x=>x.id),['p1','p2']);
+ const protection=(await http('v1/backups')).find(x=>x.name.startsWith('Before restore #'+backup.id));
+ assert.ok(protection);assert.equal(protection.workspaceRevision,3);
+ assert.equal(JSON.parse((await http('v1/backups/'+protection.id)).payload).activeWorkspaceId,'p2');
+ assert.equal((await http('v1/session')).role,'manager');
+ const blocked=await fetch(root+'v1/workspace',{method:'PUT',headers:{'Content-Type':'application/json','X-NSP-Write':'1','Origin':'https://unrelated.invalid'},body:JSON.stringify({expectedRevision:4,payload:restored.payload})});
+ assert.equal(blocked.status,403);assert.equal((await http('v1/workspace')).revision,4);
+ const headers=await fetch(root+'health');assert.equal(headers.headers.get('x-content-type-options'),'nosniff');assert.equal(headers.headers.get('x-frame-options'),'DENY');assert.equal(headers.headers.get('strict-transport-security'),null);
+ console.log('PASS MIG-005 SQL named restore, CAS, raw-only rejection, transactional pre-restore checkpoint, origin and response headers.');
  console.log('PASS real SQL schema 3: independent page, stale CAS, owner isolation, dedup/roundtrip, backups, exact project deletion, server ZIP CRC and corrupt input.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

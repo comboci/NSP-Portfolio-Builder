@@ -11,6 +11,7 @@ public sealed record WorkspaceSnapshot(bool Exists, long Revision, string? Paylo
 public sealed record ProjectSummary(string Id, string Name, int Portfolios, int Pages, int Position);
 public sealed record WorkspaceWrite(long ExpectedRevision, string Payload, string? DiskOperation = null);
 public sealed record BackupWrite(string Name, long ExpectedRevision, bool RawOnly = false);
+public sealed record RestoreWrite(long ExpectedRevision,bool Confirm);
 public sealed record BackupSummary(long Id, string Name, long WorkspaceRevision, DateTime CreatedAtUtc, bool RawOnly);
 public sealed record BackupSnapshot(long Id, string Name, long WorkspaceRevision, DateTime CreatedAtUtc, bool RawOnly, string Payload);
 public sealed class RevisionConflictException(string message) : Exception(message);
@@ -35,7 +36,11 @@ public sealed class PortfolioSqlStore(string connectionString,PortfolioAssets as
  AND COL_LENGTH(N'dbo.PB_Backup',N'RawOnly') IS NOT NULL
  AND COL_LENGTH(N'dbo.PB_Page',N'PagePayload') IS NOT NULL
  AND COL_LENGTH(N'dbo.PB_Page',N'PageRevision') IS NOT NULL
- AND EXISTS(SELECT 1 FROM dbo.PB_Schema WHERE [Version]=3) THEN 1 ELSE 0 END", db);
+ AND OBJECT_ID(N'dbo.PB_Project',N'U') IS NOT NULL
+ AND OBJECT_ID(N'dbo.PB_Portfolio',N'U') IS NOT NULL
+ AND OBJECT_ID(N'dbo.PB_Asset',N'U') IS NOT NULL
+ AND OBJECT_ID(N'dbo.PB_ProjectAsset',N'U') IS NOT NULL
+ AND (SELECT MAX([Version]) FROM dbo.PB_Schema)=3 THEN 1 ELSE 0 END", db);
         return (int)(await cmd.ExecuteScalarAsync(ct) ?? 0) == 1;
     }
 
@@ -123,7 +128,7 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;", db);
         return projects;
     }
 
-    public async Task<long> SaveAsync(WorkspaceWrite update, string actor, CancellationToken ct,string? deleteProjectId=null)
+    public async Task<long> SaveAsync(WorkspaceWrite update, string actor, CancellationToken ct,string? deleteProjectId=null,string? restoreCheckpointName=null)
     {
         if (update.ExpectedRevision < 0 || update.ExpectedRevision >= 9_007_199_254_740_991L)
             throw new ArgumentException("Expected revision is invalid.");
@@ -158,6 +163,21 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;", db);
                 while(await rows.ReadAsync(ct))ids.Add(rows.GetString(0));
             if(!ids.Remove(deleteProjectId)||!ids.SetEquals(projection.Select(p=>p.Id)))
                 throw new ArgumentException("Deletion must remove exactly the requested project, no other project.");
+        }
+        if(restoreCheckpointName is not null)
+        {
+            if(!exists||deleteProjectId is not null||update.DiskOperation is not null)throw new ArgumentException("Invalid restore transaction.");
+            var prior=await ReadLockedAsync(db,tx,ct);
+            if(!prior.Exists||prior.Revision!=current)throw new RevisionConflictException("WRITE_CONFLICT: restore revision changed.");
+            // The complete materialized pre-restore snapshot and replacement
+            // commit together. Old asset files remain immutable.
+            await using var checkpoint=new SqlCommand(
+                "INSERT dbo.PB_Backup(Name,WorkspaceRevision,Payload,CreatedBy,RawOnly) VALUES(@name,@rev,@payload,@actor,0)",db,tx);
+            checkpoint.Parameters.Add("@name",SqlDbType.NVarChar,250).Value=restoreCheckpointName;
+            checkpoint.Parameters.Add("@rev",SqlDbType.BigInt).Value=current;
+            checkpoint.Parameters.Add("@payload",SqlDbType.NVarChar,-1).Value=prior.Payload!;
+            checkpoint.Parameters.Add("@actor",SqlDbType.NVarChar,200).Value=actor[..Math.Min(actor.Length,200)];
+            await checkpoint.ExecuteNonQueryAsync(ct);
         }
         long next = current + 1;
         await using (var cmd = new SqlCommand(exists ?
@@ -224,6 +244,15 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;", db);
         if(!await row.ReadAsync(ct))return null;
         var backup=new BackupSnapshot(row.GetInt64(0),row.GetString(1),row.GetInt64(2),row.GetDateTime(3),row.GetBoolean(4),row.GetString(5));
         return backup with {Payload=await assets.ExpandAsync(backup.Payload,ct)};
+    }
+
+    public async Task<long> RestoreBackupAsync(long id,RestoreWrite input,string actor,CancellationToken ct)
+    {
+        if(!input.Confirm||id<=0||input.ExpectedRevision<1)throw new ArgumentException("Explicit restore confirmation and revision required.");
+        var backup=await ReadBackupAsync(id,ct)??throw new KeyNotFoundException("Backup not found.");
+        if(backup.RawOnly)throw new ArgumentException("Raw-only backup cannot be restored.");
+        return await SaveAsync(new(input.ExpectedRevision,backup.Payload),actor,ct,
+            restoreCheckpointName:"Before restore #"+id+" at "+DateTime.UtcNow.ToString("O"));
     }
 
     private sealed record IndexedPage(string Id,string Title,int Position);

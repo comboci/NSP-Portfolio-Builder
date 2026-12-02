@@ -1,6 +1,8 @@
 # NSP Portfolio Builder — Project Evolution V15.1
 
-> **وضعیت جاری مهاجرت (2026-12-02):** MIG-004؛ Server 0.4.0 / V348 / SQL Schema 3؛ [CI تولیدی PASS](MIG-004-PRODUCTION-46847896963.json)، 14/14 Regression هدفمند و 6/6 تطابق رندر. [گزارش](MIG-004-ENGINE-PERFORMANCE-FA.md). مرحله بعد MIG-005؛ پذیرش کامل مرورگر و استقرار واقعی مالک باز است.
+> **وضعیت جاری مهاجرت (2026-12-02):** [MIG-005 — HTTPS deployment](MIG-005-HTTPS-DEPLOYMENT-FA.md)، Server 0.4.1 / V348 / Schema 3؛ بسته نصب و تست آماده، پذیرش CI و سرور مالک باز است؛ GWD فعلی HTTP-only است و فعال‌سازی HTTPS از آن BLOCKED.
+>
+> **سوابق قبلی:** MIG-004؛ Server 0.4.0 / V348 / SQL Schema 3؛ [CI تولیدی PASS](MIG-004-PRODUCTION-46847896963.json)، 14/14 Regression هدفمند و 6/6 تطابق رندر. [گزارش](MIG-004-ENGINE-PERFORMANCE-FA.md). مرحله بعد MIG-005؛ پذیرش کامل مرورگر و استقرار واقعی مالک باز است.
 >
 > **سوابق قبلی:** [MIG-004 — Engine & Performance](MIG-004-ENGINE-PERFORMANCE-FA.md)، زیرساخت Benchmark و Regression مرورگر واقعی ثبت شده؛ پذیرش باز؛ هیچ بهینه‌سازی تولیدی بدون داده اعمال نشده. آخرین آزمون [46845764705](https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/46845764705).
 >

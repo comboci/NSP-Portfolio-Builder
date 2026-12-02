@@ -1,3 +1,7 @@
+# NSP Portfolio Server 0.4.1 — MIG-005 HTTPS only
+
+See [deployment guide](../deployment/README-FA.md). Production is HTTPS-only, requires authorized Windows manager/reader user or group, exact NSPPortfolio database, external asset path, and verified health. Schema remains 3 and Browser V348. Current GWD is HTTP-only and its activation/rollback must not be used until HTTPS support is verified. Standalone owner deployment and full acceptance remain open. Historical notes below are not current production instructions.
+
 # NSP Portfolio Server 0.3.0 — MIG-003
 
 **Source implementation; runtime acceptance pending.** Apply `Sql/001_baseline.sql`, `002_workspace_receipts.sql`, `003_page_assets.sql` in order to the dedicated NSPPortfolio database. Schema 3 required. Configure a separate non-web-accessible persistent asset directory, outside GWD/IIS rollback folders. Preserve SQL and files together on backup; do not roll back to the schema-2 application after page overlays or compact asset markers have been written without an explicit export/materialization plan.

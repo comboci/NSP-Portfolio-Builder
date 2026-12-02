@@ -6,6 +6,11 @@ on:
       - 'server/tests/mig004-browser.cjs'
       - '.github/workflows/portfolio-browser-mig004.yml'
       - 'server/EditorShell.cs'
+      - 'server/Program.cs'
+      - 'server/PortfolioAccess.cs'
+      - 'server/DeploymentReadiness.cs'
+      - 'server/PortfolioSqlStore.cs'
+      - 'server/NSP.Portfolio.Server.csproj'
       - 'index.html'
 permissions:
   contents: read
@@ -61,7 +66,9 @@ jobs:
           dotnet build server/NSP.Portfolio.Server.csproj -c Release -warnaserror
           export ConnectionStrings__Portfolio="Server=127.0.0.1,1433;Database=NSPPortfolioBrowserCi;User ID=sa;Password=$SQL_CI_PASSWORD;Encrypt=True;TrustServerCertificate=True"
           export Portfolio__DataRoot="$RUNNER_TEMP/nsp-portfolio-data"
+          export ASPNETCORE_ENVIRONMENT=Development
           export Portfolio__AllowAnonymousLoopback=true
+          mkdir -p "$Portfolio__DataRoot/assets"
           export ASPNETCORE_URLS=http://127.0.0.1:5098
           export NSP_QA_OUT="$RUNNER_TEMP/mig004-results"
           mkdir -p "$NSP_QA_OUT"

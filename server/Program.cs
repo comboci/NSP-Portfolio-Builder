@@ -7,8 +7,15 @@ builder.WebHost.ConfigureKestrel(options=>options.Limits.MaxRequestBodySize=64L*
 
 string connection=builder.Configuration.GetConnectionString("Portfolio")??"";
 string dataRoot=builder.Configuration["Portfolio:DataRoot"]??"";
-bool allowLocal=builder.Configuration.GetValue("Portfolio:AllowAnonymousLoopback",false);
-bool requireHttps=builder.Configuration.GetValue("Portfolio:RequireHttpsForRemote",true);
+bool development=builder.Environment.IsDevelopment();
+bool allowLocal=development&&builder.Configuration.GetValue("Portfolio:AllowAnonymousLoopback",false);
+bool requireHttps=!development||builder.Configuration.GetValue("Portfolio:RequireHttpsForRemote",true);
+if(!development&&!string.IsNullOrWhiteSpace(connection)&&
+   !string.Equals(new SqlConnectionStringBuilder(connection).InitialCatalog,"NSPPortfolio",StringComparison.OrdinalIgnoreCase))
+    throw new InvalidOperationException("Production database must be NSPPortfolio; NSPOffice is not a supported target.");
+DeploymentReadiness.ValidateRoot(dataRoot,builder.Environment.ContentRootPath);
+var readiness=new DeploymentReadiness(dataRoot);
+var access=new PortfolioAccess(builder.Configuration);
 var assetStore=new PortfolioAssets(connection,dataRoot);
 builder.Services.AddSingleton(assetStore);
 builder.Services.AddSingleton(new PortfolioSqlStore(connection,assetStore));
@@ -18,21 +25,34 @@ var app=builder.Build();
 var editor=new EditorShell();
 app.Use(async(context,next)=>{
     context.Response.Headers.CacheControl="no-store";
-    if(context.Request.Path=="/api/health"){await next();return;}
-
+    context.Response.Headers["X-Content-Type-Options"]="nosniff";
+    context.Response.Headers["X-Frame-Options"]="DENY";
+    context.Response.Headers["Referrer-Policy"]="no-referrer";
+    context.Response.Headers["Content-Security-Policy"]="frame-ancestors 'none'; base-uri 'self'; object-src 'none'";
+    // No HSTS on a shared IP/hostname: HSTS is host-wide, not port-specific,
+    // and would alter unrelated HTTP sites such as NSPOffice.
     bool loopback=context.Connection.RemoteIpAddress is { } remote&&
         IPAddress.IsLoopback(remote.IsIPv4MappedToIPv6?remote.MapToIPv4():remote);
-    if(requireHttps&&!loopback&&!context.Request.IsHttps)
+    if(requireHttps&&!context.Request.IsHttps&&!(development&&loopback))
     {
         context.Response.StatusCode=StatusCodes.Status403Forbidden;
-        await context.Response.WriteAsync("HTTPS is required for LAN access.");return;
+        await context.Response.WriteAsync("HTTPS is required.");return;
     }
+    if(context.Request.Path=="/api/health"&&(HttpMethods.IsGet(context.Request.Method)||HttpMethods.IsHead(context.Request.Method)))
+    {await next();return;}
     bool authenticated=context.User.Identity?.IsAuthenticated==true;
-    if(!authenticated&&!(allowLocal&&loopback))
+    var role=access.Resolve(context.User,allowLocal&&loopback);
+    if(role==PortfolioRole.None)
     {
-        context.Response.StatusCode=StatusCodes.Status401Unauthorized;
-        await context.Response.WriteAsync("IIS Windows Authentication required.");return;
+        context.Response.StatusCode=authenticated?StatusCodes.Status403Forbidden:StatusCodes.Status401Unauthorized;
+        await context.Response.WriteAsync(authenticated?"Portfolio access denied.":"IIS Windows Authentication required.");return;
     }
+    if(!PortfolioAccess.Allows(role,context.Request.Path,context.Request.Method))
+    {
+        context.Response.StatusCode=StatusCodes.Status403Forbidden;
+        await context.Response.WriteAsync("Portfolio access denied.");return;
+    }
+    context.Items["PortfolioRole"]=role;
     if(!HttpMethods.IsGet(context.Request.Method)&&
        !HttpMethods.IsHead(context.Request.Method)&&
        !HttpMethods.IsOptions(context.Request.Method))
@@ -55,7 +75,13 @@ app.Use(async(context,next)=>{
     await next();
 });
 
-app.MapGet("/",()=>Results.Content(editor.Html,"text/html; charset=utf-8"));
+app.MapGet("/",(HttpContext ctx)=>Results.Content(
+    ctx.Items["PortfolioRole"] is PortfolioRole.Reader?PortfolioAccess.ReaderHtml:editor.Html,"text/html; charset=utf-8"));
+app.MapGet("/api/v1/session",(HttpContext ctx)=>Results.Ok(new{
+    user=ctx.User.Identity?.Name??"loopback-dev",
+    role=ctx.Items["PortfolioRole"] is PortfolioRole.Manager?"manager":"reader",
+    scope="shared-workspace"
+}));
 app.MapGet("/workspace-client.js",()=>Results.Content(editor.ClientScript,"application/javascript; charset=utf-8"));
 app.MapGet("/Portfolio Instruction/{file}",(string file)=>file switch
 {
@@ -67,15 +93,16 @@ app.MapGet("/Portfolio Instruction/{file}",(string file)=>file switch
 app.MapGet("/api/health",async(PortfolioSqlStore store,ILogger<Program> logger,CancellationToken ct)=>{
     try
     {
-        var ready=await store.IsReadyAsync(ct);
+        using var deadline=CancellationTokenSource.CreateLinkedTokenSource(ct);
+        deadline.CancelAfter(TimeSpan.FromSeconds(6));
+        var ready=(access.Configured||allowLocal)&&readiness.StorageReady()&&await store.IsReadyAsync(deadline.Token);
         return ready ? Results.Ok(new {status="ready",service="NSP.Portfolio.Server",schema=3}) :
-            Results.Json(new {status="not-ready",detail="SQL connection or PB tables are not configured"},
-                statusCode:503);
+            Results.Json(new {status="not-ready"},statusCode:503);
     }
     catch(Exception e)
     {
         logger.LogError(e,"Database health check failed");
-        return Results.Json(new {status="not-ready",detail="Database is unavailable"},statusCode:503);
+        return Results.Json(new {status="not-ready"},statusCode:503);
     }
 });
 
@@ -142,6 +169,18 @@ app.MapPost("/api/v1/backups",async(BackupWrite input,HttpContext ctx,
     catch(InvalidOperationException e){return Results.BadRequest(new {error="NO_SNAPSHOT",message=e.Message});}
     catch(Exception e){logger.LogError(e,"Backup failed");return Results.Problem(
         title:"Backup failed",statusCode:503);}
+});
+app.MapPost("/api/v1/backups/{id:long}/restore",async(long id,RestoreWrite input,HttpContext ctx,
+    PortfolioSqlStore store,ILogger<Program> logger,CancellationToken ct)=>{
+    try
+    {
+        var revision=await store.RestoreBackupAsync(id,input,ctx.User.Identity?.Name??"loopback-dev",ct);
+        return Results.Ok(new {revision});
+    }
+    catch(RevisionConflictException e){return Results.Conflict(new {error="WRITE_CONFLICT",message=e.Message});}
+    catch(KeyNotFoundException){return Results.NotFound(new {error="BACKUP_NOT_FOUND"});}
+    catch(ArgumentException e){return Results.BadRequest(new {error="INVALID_RESTORE",message=e.Message});}
+    catch(Exception e){logger.LogError(e,"Backup restore failed");return Results.Problem(title:"Backup restore unavailable",statusCode:503);}
 });
 app.MapPost("/api/v1/assets",async(HttpRequest request,PortfolioAssets store,
     ILogger<Program> logger,CancellationToken ct)=>{

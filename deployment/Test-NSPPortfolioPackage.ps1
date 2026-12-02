@@ -1,0 +1,34 @@
+[CmdletBinding()]
+param([Parameter(Mandatory)][string]$PublishFolder)
+. "$PSScriptRoot\NSPPortfolio.Common.ps1"
+$tests=0
+function Check([bool]$Ok,[string]$Name){if(-not $Ok){throw ('FAIL '+$Name)};$script:tests++;Write-Output ('PASS '+$Name)}
+function MustReject([scriptblock]$Action,[string]$Name){
+    $rejected=$false;try{& $Action | Out-Null}catch{$rejected=$true}
+    Check $rejected $Name
+}
+foreach($file in Get-ChildItem -LiteralPath $PSScriptRoot -Filter '*.ps1'){
+    $tokens=$null;$errors=$null
+    [void][Management.Automation.Language.Parser]::ParseFile($file.FullName,[ref]$tokens,[ref]$errors)
+    Check ($errors.Count -eq 0) ('PowerShell syntax '+$file.Name)
+}
+$release=Read-NspRelease $PublishFolder
+Check ($release.sqlSchema -eq 3 -and $release.browserVersion -eq 348) 'release identity and SHA256 inventory'
+$root=Join-Path ([IO.Path]::GetTempPath()) ('NSPPortfolioTest-'+[guid]::NewGuid().ToString('N'))
+[void](New-Item -ItemType Directory -Path $root)
+try{
+    $one=Join-Path $root 'one';$two=Join-Path $root 'two'
+    Assert-SeparatePaths @($one,$two)
+    Check $true 'disjoint application/data paths'
+    MustReject {Assert-SeparatePaths @($one,(Join-Path $one 'data'))} 'overlapping path rejected'
+    MustReject {Get-SafeLocalPath 'relative'} 'relative target rejected'
+    MustReject {Get-SafeLocalPath ([IO.Path]::GetPathRoot($root))} 'drive-root target rejected'
+    $dest=Copy-NspRelease $PublishFolder $one
+    Check ((Read-NspRelease $dest).commit -ceq $release.commit) 'copy new release verified'
+    Check ((Copy-NspRelease $PublishFolder $one) -ieq $dest) 'same immutable release reused'
+    $file=Join-Path $dest 'EditorSource/index.html'
+    Add-Content -LiteralPath $file -Value 'test-only corruption'
+    MustReject {Read-NspRelease $dest} 'tampered release rejected'
+    MustReject {Copy-NspRelease $PublishFolder $one} 'corrupted retained release not overwritten'
+}finally{Remove-Item -LiteralPath $root -Recurse -Force}
+Write-Output ('PASS deployment package tests: '+$tests+' assertions')
