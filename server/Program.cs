@@ -18,8 +18,8 @@ DeploymentReadiness.ValidateRoot(dataRoot,builder.Environment.ContentRootPath);
 var readiness=new DeploymentReadiness(dataRoot);
 var access=new PortfolioAccess(builder.Configuration);
 var assetStore=new PortfolioAssets(connection,dataRoot);
-builder.Services.AddSingleton(assetStore);
-builder.Services.AddSingleton(new PortfolioSqlStore(connection,assetStore));
+builder.Services.AddSingleton<IPortfolioAssetStore>(assetStore);
+builder.Services.AddSingleton<IPortfolioWorkspaceStore>(new PortfolioSqlStore(connection,assetStore));
 builder.Services.AddProblemDetails();
 
 var app=builder.Build();
@@ -93,7 +93,7 @@ app.MapGet("/Portfolio Instruction/{file}",(string file)=>file switch
     _=>Results.NotFound()
 });
 
-async Task<IResult> Health(PortfolioSqlStore store,ILogger<Program> logger,CancellationToken ct){
+async Task<IResult> Health(IPortfolioWorkspaceStore store,ILogger<Program> logger,CancellationToken ct){
     try
     {
         using var deadline=CancellationTokenSource.CreateLinkedTokenSource(ct);
@@ -111,13 +111,13 @@ async Task<IResult> Health(PortfolioSqlStore store,ILogger<Program> logger,Cance
 app.MapGet("/api/health",Health);
 app.MapGet("/api/v1/health",Health);
 
-app.MapGet("/api/v1/workspace",async(PortfolioSqlStore store,ILogger<Program> logger,CancellationToken ct)=>{
+app.MapGet("/api/v1/workspace",async(IPortfolioWorkspaceStore store,ILogger<Program> logger,CancellationToken ct)=>{
     try{return Results.Ok(await store.ReadAsync(ct));}
     catch(Exception e){logger.LogError(e,"Workspace read failed");return Results.Problem(
         title:"Workspace unavailable",statusCode:503);}
 });
 app.MapPut("/api/v1/workspace",async(WorkspaceWrite update,HttpContext ctx,
-    PortfolioSqlStore store,ILogger<Program> logger,CancellationToken ct)=>{
+    IPortfolioWorkspaceStore store,ILogger<Program> logger,CancellationToken ct)=>{
     try
     {
         var revision=await store.SaveAsync(update,ctx.User.Identity?.Name??"loopback-dev",ct);
@@ -129,14 +129,14 @@ app.MapPut("/api/v1/workspace",async(WorkspaceWrite update,HttpContext ctx,
     catch(Exception e){logger.LogError(e,"Workspace save failed");return Results.Problem(
         title:"Workspace save failed",statusCode:503);}
 });
-app.MapPut("/api/v1/pages",async(PageWrite input,HttpContext ctx,PortfolioSqlStore store,ILogger<Program> logger,CancellationToken ct)=>{
+app.MapPut("/api/v1/pages",async(PageWrite input,HttpContext ctx,IPortfolioWorkspaceStore store,ILogger<Program> logger,CancellationToken ct)=>{
     try{return Results.Ok(new {revision=await store.SavePageAsync(input,ctx.User.Identity?.Name??"loopback-dev",ct)});}
     catch(RevisionConflictException e){return Results.Conflict(new {error="WRITE_CONFLICT",message=e.Message});}
     catch(ArgumentException e){return Results.BadRequest(new {error="INVALID_PAGE",message=e.Message});}
     catch(System.Text.Json.JsonException e){return Results.BadRequest(new {error="INVALID_JSON",message=e.Message});}
     catch(Exception e){logger.LogError(e,"Page save failed");return Results.Problem(title:"Page save unavailable",statusCode:503);}
 });
-app.MapPost("/api/v1/projects/delete",async(ProjectDeleteWrite input,HttpContext ctx,PortfolioSqlStore store,ILogger<Program> logger,CancellationToken ct)=>{
+app.MapPost("/api/v1/projects/delete",async(ProjectDeleteWrite input,HttpContext ctx,IPortfolioWorkspaceStore store,ILogger<Program> logger,CancellationToken ct)=>{
     try
     {
         WorkspaceJson.ValidateId(input.ProjectId);
@@ -147,17 +147,17 @@ app.MapPost("/api/v1/projects/delete",async(ProjectDeleteWrite input,HttpContext
     catch(System.Text.Json.JsonException e){return Results.BadRequest(new {error="INVALID_JSON",message=e.Message});}
     catch(Exception e){logger.LogError(e,"Project deletion failed");return Results.Problem(title:"Project deletion unavailable",statusCode:503);}
 });
-app.MapGet("/api/v1/projects",async(PortfolioSqlStore store,ILogger<Program> logger,CancellationToken ct)=>{
+app.MapGet("/api/v1/projects",async(IPortfolioWorkspaceStore store,ILogger<Program> logger,CancellationToken ct)=>{
     try{return Results.Ok(await store.ProjectsAsync(ct));}
     catch(Exception e){logger.LogError(e,"Project index read failed");return Results.Problem(
         title:"Projects unavailable",statusCode:503);}
 });
-app.MapGet("/api/v1/backups",async(PortfolioSqlStore store,ILogger<Program> logger,CancellationToken ct)=>{
+app.MapGet("/api/v1/backups",async(IPortfolioWorkspaceStore store,ILogger<Program> logger,CancellationToken ct)=>{
     try{return Results.Ok(await store.ListBackupsAsync(ct));}
     catch(Exception e){logger.LogError(e,"Backup list failed");return Results.Problem(
         title:"Backups unavailable",statusCode:503);}
 });
-app.MapGet("/api/v1/backups/{id:long}",async(long id,PortfolioSqlStore store,ILogger<Program> logger,CancellationToken ct)=>{
+app.MapGet("/api/v1/backups/{id:long}",async(long id,IPortfolioWorkspaceStore store,ILogger<Program> logger,CancellationToken ct)=>{
     try
     {
         var row=await store.ReadBackupAsync(id,ct);
@@ -167,7 +167,7 @@ app.MapGet("/api/v1/backups/{id:long}",async(long id,PortfolioSqlStore store,ILo
         title:"Backup unavailable",statusCode:503);}
 });
 app.MapPost("/api/v1/backups",async(BackupWrite input,HttpContext ctx,
-    PortfolioSqlStore store,ILogger<Program> logger,CancellationToken ct)=>{
+    IPortfolioWorkspaceStore store,ILogger<Program> logger,CancellationToken ct)=>{
     try{return Results.Ok(await store.CreateBackupAsync(input,ctx.User.Identity?.Name??"loopback-dev",ct));}
     catch(RevisionConflictException e){return Results.Conflict(new {error="WRITE_CONFLICT",message=e.Message});}
     catch(ArgumentException e){return Results.BadRequest(new {error="INVALID_BACKUP",message=e.Message});}
@@ -176,7 +176,7 @@ app.MapPost("/api/v1/backups",async(BackupWrite input,HttpContext ctx,
         title:"Backup failed",statusCode:503);}
 });
 app.MapPost("/api/v1/backups/{id:long}/restore",async(long id,RestoreWrite input,HttpContext ctx,
-    PortfolioSqlStore store,ILogger<Program> logger,CancellationToken ct)=>{
+    IPortfolioWorkspaceStore store,ILogger<Program> logger,CancellationToken ct)=>{
     try
     {
         var revision=await store.RestoreBackupAsync(id,input,ctx.User.Identity?.Name??"loopback-dev",ct);
@@ -187,7 +187,7 @@ app.MapPost("/api/v1/backups/{id:long}/restore",async(long id,RestoreWrite input
     catch(ArgumentException e){return Results.BadRequest(new {error="INVALID_RESTORE",message=e.Message});}
     catch(Exception e){logger.LogError(e,"Backup restore failed");return Results.Problem(title:"Backup restore unavailable",statusCode:503);}
 });
-app.MapPost("/api/v1/assets",async(HttpRequest request,PortfolioAssets store,
+app.MapPost("/api/v1/assets",async(HttpRequest request,IPortfolioAssetStore store,
     ILogger<Program> logger,CancellationToken ct)=>{
     try
     {
@@ -203,7 +203,7 @@ app.MapPost("/api/v1/assets",async(HttpRequest request,PortfolioAssets store,
     catch(Exception e){logger.LogError(e,"Asset upload failed");return Results.Problem(
         title:"Asset upload failed",statusCode:503);}
 });
-app.MapGet("/api/v1/assets/{digest}",async(string digest,PortfolioAssets store,
+app.MapGet("/api/v1/assets/{digest}",async(string digest,IPortfolioAssetStore store,
     ILogger<Program> logger,CancellationToken ct)=>{
     try
     {

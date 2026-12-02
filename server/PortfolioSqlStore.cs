@@ -16,7 +16,7 @@ public sealed record BackupSummary(long Id, string Name, long WorkspaceRevision,
 public sealed record BackupSnapshot(long Id, string Name, long WorkspaceRevision, DateTime CreatedAtUtc, bool RawOnly, string Payload);
 public sealed class RevisionConflictException(string message) : Exception(message);
 
-public sealed class PortfolioSqlStore(string connectionString,PortfolioAssets assets)
+public sealed class PortfolioSqlStore(string connectionString,PortfolioAssets assets) : IPortfolioWorkspaceStore
 {
     public bool Configured => !string.IsNullOrWhiteSpace(connectionString);
     private SqlConnection Connect()

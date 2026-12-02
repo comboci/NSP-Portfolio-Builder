@@ -9,7 +9,7 @@ namespace NSP.Portfolio.Server;
 public sealed record AssetUploaded(string Sha256,string MediaType,long Bytes,string Url);
 public sealed record AssetLocated(string AbsolutePath,string MediaType);
 
-public sealed partial class PortfolioAssets(string connectionString,string storageRoot)
+public sealed partial class PortfolioAssets(string connectionString,string storageRoot) : IPortfolioAssetStore
 {
     private const int MaxAssetBytes=24*1024*1024;
     private static readonly Dictionary<string,string> Extensions=new(StringComparer.OrdinalIgnoreCase)
