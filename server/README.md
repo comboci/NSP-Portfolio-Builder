@@ -181,3 +181,8 @@ not itself accelerate client-side painting**.
   true progress/events, Project ZIP upload/export with server assets.
 - **MIG-004**: Performance profile and low-risk render optimizations; PDF and
   graphics parity suite; LAN and GWD owner acceptance.
+
+
+## MIG-004 renderer performance (Server 0.4.0)
+
+The deployed editor keeps V348 and Schema 3. EditorShell hoists the existing selection Set outside the per-object loop, exactly as qualified in Actions run 46845764705. The standalone V348 file is untouched; the server fails closed if the source anchors change. The production response carries the nsp-renderer-revision meta marker. See [MIG-004 report](../project%20evolution/MIG-004-ENGINE-PERFORMANCE-FA.md) for numerical qualification, regression and limitations. No alternate Canvas/WebGL/Worker rendering engine is enabled.

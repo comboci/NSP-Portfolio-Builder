@@ -1,0 +1,896 @@
+{
+  "runId": 46845764705,
+  "jobId": 143337514184,
+  "schema": 1,
+  "commit": "a156aa70168f3a5cc08215a0d3decf7d05f7fe0b",
+  "host": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "logicalCpus": 4,
+    "ramMiB": 15984
+  },
+  "regression": [
+    {
+      "mode": "baseline",
+      "name": "SQL-backed startup and validated fixture",
+      "status": "PASS",
+      "detail": {
+        "bytes": 81830,
+        "revision": 2,
+        "loadMs": 252
+      }
+    },
+    {
+      "mode": "baseline",
+      "name": "Page-First editor, real DOM / SVG / RTL / image",
+      "status": "PASS",
+      "detail": {
+        "page": {
+          "projectId": "qa-project",
+          "portfolioId": "qa-pf",
+          "pageId": "qa-page-1"
+        },
+        "objects": 5,
+        "rtl": "rtl",
+        "text": "آزمون فارسی ۱۲۳ – NSP RTL",
+        "svg": true,
+        "image": true,
+        "openMs": 138
+      }
+    },
+    {
+      "mode": "baseline",
+      "name": "real editor add, undo, redo, scoped SQL persistence and reload",
+      "status": "PASS",
+      "detail": {
+        "before": 5,
+        "added": 6,
+        "unchangedSecondPage": 1,
+        "scopedPutCount": 3
+      }
+    },
+    {
+      "mode": "baseline",
+      "name": "100-page thumbnail virtualization and switching",
+      "status": "PASS",
+      "detail": {
+        "openMs": 189,
+        "initial": {
+          "pages": 100,
+          "hydrated": 4
+        },
+        "scrolled": {
+          "pages": 100,
+          "hydrated": 3
+        },
+        "switchMs": {
+          "n": 5,
+          "p50": 183,
+          "p95": 238,
+          "min": 167,
+          "max": 238
+        }
+      }
+    },
+    {
+      "mode": "baseline",
+      "name": "actual Chromium PDF from two-page portfolio",
+      "status": "PASS",
+      "detail": {
+        "pages": 2,
+        "pdfMs": 72,
+        "bytes": 18924,
+        "pageSize": "594.96 x 841.92 pts (A4)",
+        "nativeDialog": "intercepted; actual Chromium PDF bytes"
+      }
+    },
+    {
+      "mode": "baseline",
+      "name": "named SQL backup and browser ZIP export/import",
+      "status": "PASS",
+      "detail": {
+        "zipBytes": 187107,
+        "backups": 1
+      }
+    },
+    {
+      "mode": "baseline",
+      "name": "mobile viewport / persisted data / no page errors",
+      "status": "PASS",
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "dir": "rtl",
+        "workspace": "qa-project"
+      }
+    },
+    {
+      "mode": "candidate",
+      "name": "SQL-backed startup and validated fixture",
+      "status": "PASS",
+      "detail": {
+        "bytes": 81830,
+        "revision": 17,
+        "loadMs": 177
+      }
+    },
+    {
+      "mode": "candidate",
+      "name": "Page-First editor, real DOM / SVG / RTL / image",
+      "status": "PASS",
+      "detail": {
+        "page": {
+          "projectId": "qa-project",
+          "portfolioId": "qa-pf",
+          "pageId": "qa-page-1"
+        },
+        "objects": 5,
+        "rtl": "rtl",
+        "text": "آزمون فارسی ۱۲۳ – NSP RTL",
+        "svg": true,
+        "image": true,
+        "openMs": 121
+      }
+    },
+    {
+      "mode": "candidate",
+      "name": "real editor add, undo, redo, scoped SQL persistence and reload",
+      "status": "PASS",
+      "detail": {
+        "before": 5,
+        "added": 6,
+        "unchangedSecondPage": 1,
+        "scopedPutCount": 3
+      }
+    },
+    {
+      "mode": "candidate",
+      "name": "100-page thumbnail virtualization and switching",
+      "status": "PASS",
+      "detail": {
+        "openMs": 149,
+        "initial": {
+          "pages": 100,
+          "hydrated": 4
+        },
+        "scrolled": {
+          "pages": 100,
+          "hydrated": 3
+        },
+        "switchMs": {
+          "n": 5,
+          "p50": 169,
+          "p95": 493,
+          "min": 152,
+          "max": 493
+        }
+      }
+    },
+    {
+      "mode": "candidate",
+      "name": "actual Chromium PDF from two-page portfolio",
+      "status": "PASS",
+      "detail": {
+        "pages": 2,
+        "pdfMs": 53,
+        "bytes": 18924,
+        "pageSize": "594.96 x 841.92 pts (A4)",
+        "nativeDialog": "intercepted; actual Chromium PDF bytes"
+      }
+    },
+    {
+      "mode": "candidate",
+      "name": "named SQL backup and browser ZIP export/import",
+      "status": "PASS",
+      "detail": {
+        "zipBytes": 187107,
+        "backups": 2
+      }
+    },
+    {
+      "mode": "candidate",
+      "name": "mobile viewport / persisted data / no page errors",
+      "status": "PASS",
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "dir": "rtl",
+        "workspace": "qa-project"
+      }
+    }
+  ],
+  "benchmarks": {
+    "baseline": {
+      "100-single": {
+        "render": {
+          "n": 7,
+          "p50": 1,
+          "p95": 1.5,
+          "min": 0.6,
+          "max": 1.5
+        },
+        "domLayout": {
+          "n": 7,
+          "p50": 4.8,
+          "p95": 5.8,
+          "min": 4.1,
+          "max": 5.8
+        },
+        "renderSamples": [
+          1,
+          1.2000000000698492,
+          1.5,
+          1,
+          0.5999999999767169,
+          0.7999999999301508,
+          0.6999999999534339
+        ],
+        "domSamples": [
+          5.199999999953434,
+          4.900000000023283,
+          4.799999999930151,
+          5.800000000046566,
+          4.700000000069849,
+          4.099999999976717,
+          4.200000000069849
+        ],
+        "heapBeforeMiB": 3.79,
+        "heapAfterMiB": 5.57,
+        "samplePeakHeapMiB": 10.44,
+        "taskCpuMs": 65.07,
+        "hash": "bb5657a7af336451eb06ba846e62adb1c6dca33ac59528def1d977a344e304f1",
+        "counts": {
+          "nodes": 368,
+          "objects": 100,
+          "svg": 40,
+          "selected": 1
+        },
+        "markupBytes": 94543
+      },
+      "100-multi": {
+        "render": {
+          "n": 7,
+          "p50": 1,
+          "p95": 1,
+          "min": 0.7,
+          "max": 1
+        },
+        "domLayout": {
+          "n": 7,
+          "p50": 4.5,
+          "p95": 5.3,
+          "min": 3.9,
+          "max": 5.3
+        },
+        "renderSamples": [
+          1,
+          0.9000000000232831,
+          0.6999999999534339,
+          1,
+          1,
+          1,
+          0.7000000000698492
+        ],
+        "domSamples": [
+          5.299999999930151,
+          4.599999999976717,
+          4.5,
+          4.400000000023283,
+          4.5,
+          3.900000000023283,
+          4.199999999953434
+        ],
+        "heapBeforeMiB": 3.97,
+        "heapAfterMiB": 5.81,
+        "samplePeakHeapMiB": 10.44,
+        "taskCpuMs": 59.7,
+        "hash": "596f16676eabb928900f52b4a8e5d11880ca177b33b2c653addbf31140b7f6e6",
+        "counts": {
+          "nodes": 360,
+          "objects": 100,
+          "svg": 40,
+          "selected": 50
+        },
+        "markupBytes": 94705
+      },
+      "1000-single": {
+        "render": {
+          "n": 7,
+          "p50": 6.5,
+          "p95": 16,
+          "min": 5.9,
+          "max": 16
+        },
+        "domLayout": {
+          "n": 7,
+          "p50": 47.2,
+          "p95": 55.9,
+          "min": 39.2,
+          "max": 55.9
+        },
+        "renderSamples": [
+          5.900000000023283,
+          6.5,
+          9.899999999906868,
+          6,
+          7.099999999976717,
+          5.900000000023283,
+          16
+        ],
+        "domSamples": [
+          55.90000000002328,
+          49,
+          47.20000000006985,
+          44.90000000002328,
+          42.800000000046566,
+          47.699999999953434,
+          39.20000000006985
+        ],
+        "heapBeforeMiB": 3.99,
+        "heapAfterMiB": 13.32,
+        "samplePeakHeapMiB": 23.96,
+        "taskCpuMs": 491.1,
+        "hash": "f511630ce1082e8c6fe30544cf671364c4b277fb1645859382571bfb7cb84acc",
+        "counts": {
+          "nodes": 3608,
+          "objects": 1000,
+          "svg": 400,
+          "selected": 1
+        },
+        "markupBytes": 938218
+      },
+      "1000-multi": {
+        "render": {
+          "n": 7,
+          "p50": 13,
+          "p95": 22.3,
+          "min": 9.7,
+          "max": 22.3
+        },
+        "domLayout": {
+          "n": 7,
+          "p50": 42.9,
+          "p95": 52.5,
+          "min": 38.1,
+          "max": 52.5
+        },
+        "renderSamples": [
+          12.400000000023283,
+          13,
+          13.300000000046566,
+          13.099999999976717,
+          10.900000000023283,
+          9.699999999953434,
+          22.300000000046566
+        ],
+        "domSamples": [
+          52.5,
+          45.90000000002328,
+          42.29999999993015,
+          42.60000000009313,
+          44.199999999953434,
+          42.90000000002328,
+          38.09999999997672
+        ],
+        "heapBeforeMiB": 4,
+        "heapAfterMiB": 23.12,
+        "samplePeakHeapMiB": 35.61,
+        "taskCpuMs": 519.05,
+        "hash": "9fa4af4922a8515afc68c68b6b37232cb114af2fa8be528534f1a67f3be927af",
+        "counts": {
+          "nodes": 3600,
+          "objects": 1000,
+          "svg": 400,
+          "selected": 500
+        },
+        "markupBytes": 950980
+      },
+      "5000-single": {
+        "render": {
+          "n": 7,
+          "p50": 32.7,
+          "p95": 57.2,
+          "min": 22.3,
+          "max": 57.2
+        },
+        "domLayout": {
+          "n": 7,
+          "p50": 225.6,
+          "p95": 336.5,
+          "min": 198.7,
+          "max": 336.5
+        },
+        "renderSamples": [
+          32.699999999953434,
+          46.20000000006985,
+          31.600000000093132,
+          57.20000000006985,
+          22.29999999993015,
+          23.100000000093132,
+          33.5
+        ],
+        "domSamples": [
+          267,
+          225.5,
+          225.59999999997672,
+          201.79999999993015,
+          198.70000000006985,
+          336.5,
+          241.5
+        ],
+        "heapBeforeMiB": 3.92,
+        "heapAfterMiB": 49.57,
+        "samplePeakHeapMiB": 84.95,
+        "taskCpuMs": 2403.05,
+        "hash": "46c5bd843d372d15bfba94f789a1a566d59a1de90ca8671fd9b66272ed06bae4",
+        "counts": {
+          "nodes": 18008,
+          "objects": 5000,
+          "svg": 2000,
+          "selected": 1
+        },
+        "markupBytes": 4699578
+      },
+      "5000-multi": {
+        "render": {
+          "n": 7,
+          "p50": 183.4,
+          "p95": 186.5,
+          "min": 181,
+          "max": 186.5
+        },
+        "domLayout": {
+          "n": 7,
+          "p50": 224.1,
+          "p95": 268.5,
+          "min": 210,
+          "max": 268.5
+        },
+        "renderSamples": [
+          181.79999999993015,
+          184,
+          181.80000000004657,
+          186.5,
+          183.40000000002328,
+          185.90000000002328,
+          181
+        ],
+        "domSamples": [
+          232,
+          268.5,
+          220.09999999997672,
+          224.10000000009313,
+          221.70000000006985,
+          258.9000000000233,
+          210
+        ],
+        "heapBeforeMiB": 3.93,
+        "heapAfterMiB": 45.11,
+        "samplePeakHeapMiB": 114.54,
+        "taskCpuMs": 3923.26,
+        "hash": "3e773caceba7908c8155acd5b07dd94ebaaf839fe6366762fb0aa45db75197ee",
+        "counts": {
+          "nodes": 18000,
+          "objects": 5000,
+          "svg": 2000,
+          "selected": 2500
+        },
+        "markupBytes": 4768340
+      }
+    },
+    "candidate": {
+      "100-single": {
+        "render": {
+          "n": 7,
+          "p50": 0.9,
+          "p95": 1.4,
+          "min": 0.4,
+          "max": 1.4
+        },
+        "domLayout": {
+          "n": 7,
+          "p50": 4.6,
+          "p95": 5.6,
+          "min": 3.8,
+          "max": 5.6
+        },
+        "renderSamples": [
+          0.8999999999068677,
+          1.099999999976717,
+          1.400000000023283,
+          1.2000000000698492,
+          0.40000000002328306,
+          0.7000000000698492,
+          0.5
+        ],
+        "domSamples": [
+          5.300000000046566,
+          4.299999999930151,
+          4.599999999976717,
+          5.599999999976717,
+          4.699999999953434,
+          3.799999999930151,
+          3.900000000023283
+        ],
+        "heapBeforeMiB": 3.79,
+        "heapAfterMiB": 5.54,
+        "samplePeakHeapMiB": 10.99,
+        "taskCpuMs": 60.3,
+        "hash": "bb5657a7af336451eb06ba846e62adb1c6dca33ac59528def1d977a344e304f1",
+        "counts": {
+          "nodes": 368,
+          "objects": 100,
+          "svg": 40,
+          "selected": 1
+        },
+        "markupBytes": 94543
+      },
+      "100-multi": {
+        "render": {
+          "n": 7,
+          "p50": 0.8,
+          "p95": 1,
+          "min": 0.7,
+          "max": 1
+        },
+        "domLayout": {
+          "n": 7,
+          "p50": 4.5,
+          "p95": 4.7,
+          "min": 3.8,
+          "max": 4.7
+        },
+        "renderSamples": [
+          0.8000000000465661,
+          0.9000000000232831,
+          0.7000000000698492,
+          0.7999999999301508,
+          1,
+          0.6999999999534339,
+          0.6999999999534339
+        ],
+        "domSamples": [
+          4.699999999953434,
+          4.200000000069849,
+          4.5,
+          4.5,
+          4.5,
+          3.800000000046566,
+          4.200000000069849
+        ],
+        "heapBeforeMiB": 3.97,
+        "heapAfterMiB": 5.56,
+        "samplePeakHeapMiB": 10.48,
+        "taskCpuMs": 55.85,
+        "hash": "596f16676eabb928900f52b4a8e5d11880ca177b33b2c653addbf31140b7f6e6",
+        "counts": {
+          "nodes": 360,
+          "objects": 100,
+          "svg": 40,
+          "selected": 50
+        },
+        "markupBytes": 94705
+      },
+      "1000-single": {
+        "render": {
+          "n": 7,
+          "p50": 6.4,
+          "p95": 12.8,
+          "min": 5.4,
+          "max": 12.8
+        },
+        "domLayout": {
+          "n": 7,
+          "p50": 42.3,
+          "p95": 53.2,
+          "min": 36.8,
+          "max": 53.2
+        },
+        "renderSamples": [
+          5.400000000023283,
+          6.199999999953434,
+          6.900000000023283,
+          5.800000000046566,
+          6.599999999976717,
+          6.399999999906868,
+          12.800000000046566
+        ],
+        "domSamples": [
+          53.199999999953434,
+          47.09999999997672,
+          42.29999999993015,
+          42.09999999997672,
+          41.699999999953434,
+          48,
+          36.79999999993015
+        ],
+        "heapBeforeMiB": 3.99,
+        "heapAfterMiB": 13.23,
+        "samplePeakHeapMiB": 23.64,
+        "taskCpuMs": 456.02,
+        "hash": "f511630ce1082e8c6fe30544cf671364c4b277fb1645859382571bfb7cb84acc",
+        "counts": {
+          "nodes": 3608,
+          "objects": 1000,
+          "svg": 400,
+          "selected": 1
+        },
+        "markupBytes": 938218
+      },
+      "1000-multi": {
+        "render": {
+          "n": 7,
+          "p50": 5.6,
+          "p95": 6.8,
+          "min": 4.7,
+          "max": 6.8
+        },
+        "domLayout": {
+          "n": 7,
+          "p50": 43.4,
+          "p95": 51.1,
+          "min": 40.8,
+          "max": 51.1
+        },
+        "renderSamples": [
+          5.900000000023283,
+          6.799999999930151,
+          6,
+          4.900000000023283,
+          5.599999999976717,
+          5.199999999953434,
+          4.699999999953434
+        ],
+        "domSamples": [
+          49.40000000002328,
+          45.800000000046566,
+          41.800000000046566,
+          42.09999999997672,
+          40.79999999993015,
+          43.40000000002328,
+          51.09999999997672
+        ],
+        "heapBeforeMiB": 4,
+        "heapAfterMiB": 7.85,
+        "samplePeakHeapMiB": 23.66,
+        "taskCpuMs": 453.11,
+        "hash": "9fa4af4922a8515afc68c68b6b37232cb114af2fa8be528534f1a67f3be927af",
+        "counts": {
+          "nodes": 3600,
+          "objects": 1000,
+          "svg": 400,
+          "selected": 500
+        },
+        "markupBytes": 950980
+      },
+      "5000-single": {
+        "render": {
+          "n": 7,
+          "p50": 27.1,
+          "p95": 45.2,
+          "min": 23.9,
+          "max": 45.2
+        },
+        "domLayout": {
+          "n": 7,
+          "p50": 227.7,
+          "p95": 262,
+          "min": 208.7,
+          "max": 262
+        },
+        "renderSamples": [
+          29.699999999953434,
+          45.199999999953434,
+          27.099999999976717,
+          23.899999999906868,
+          26.79999999993015,
+          26.599999999976717,
+          27.599999999976717
+        ],
+        "domSamples": [
+          251.80000000004657,
+          222.19999999995343,
+          227.70000000006985,
+          262,
+          208.70000000006985,
+          228.80000000004657,
+          224.20000000006985
+        ],
+        "heapBeforeMiB": 3.92,
+        "heapAfterMiB": 73.99,
+        "samplePeakHeapMiB": 83.63,
+        "taskCpuMs": 2271.5,
+        "hash": "46c5bd843d372d15bfba94f789a1a566d59a1de90ca8671fd9b66272ed06bae4",
+        "counts": {
+          "nodes": 18008,
+          "objects": 5000,
+          "svg": 2000,
+          "selected": 1
+        },
+        "markupBytes": 4699578
+      },
+      "5000-multi": {
+        "render": {
+          "n": 7,
+          "p50": 27.3,
+          "p95": 28.8,
+          "min": 22.1,
+          "max": 28.8
+        },
+        "domLayout": {
+          "n": 7,
+          "p50": 241,
+          "p95": 263.9,
+          "min": 204.7,
+          "max": 263.9
+        },
+        "renderSamples": [
+          28.79999999993015,
+          22.099999999976717,
+          27.300000000046566,
+          25.899999999906868,
+          28,
+          28,
+          27.199999999953434
+        ],
+        "domSamples": [
+          241,
+          262.9000000000233,
+          263.9000000000233,
+          221.70000000006985,
+          224.90000000002328,
+          246.20000000006985,
+          204.70000000006985
+        ],
+        "heapBeforeMiB": 3.93,
+        "heapAfterMiB": 49.38,
+        "samplePeakHeapMiB": 83.12,
+        "taskCpuMs": 2326.3,
+        "hash": "3e773caceba7908c8155acd5b07dd94ebaaf839fe6366762fb0aa45db75197ee",
+        "counts": {
+          "nodes": 18000,
+          "objects": 5000,
+          "svg": 2000,
+          "selected": 2500
+        },
+        "markupBytes": 4768340
+      }
+    }
+  },
+  "candidate": {
+    "name": "selection Set hoisted once per render invocation",
+    "productionChanged": false,
+    "eligible": true,
+    "gate": ">=10% p50 improvement for 5000 multi-select; no >10% regression 5000 single-select; exact markup/node parity; both regression suites pass. No automatic source merge."
+  },
+  "browser": "145.0.7632.6",
+  "diagnostics": {
+    "canvasSyntheticMs": {
+      "n": 9,
+      "p50": 0.4,
+      "p95": 1.9,
+      "min": 0.3,
+      "max": 1.9
+    },
+    "imageFirstDecodeMs": 5.299999999930151,
+    "imageWarmDecodeMs": {
+      "n": 9,
+      "p50": 0.2,
+      "p95": 5.2,
+      "min": 0,
+      "max": 5.2
+    },
+    "mainJsonParseMs": {
+      "n": 9,
+      "p50": 0.4,
+      "p95": 0.5,
+      "min": 0.4,
+      "max": 0.5
+    },
+    "workerRoundtripMs": {
+      "n": 9,
+      "p50": 0.9,
+      "p95": 5.4,
+      "min": 0.7,
+      "max": 5.4
+    },
+    "workerParseMs": {
+      "n": 9,
+      "p50": 0.6,
+      "p95": 0.8,
+      "min": 0.5,
+      "max": 0.8
+    },
+    "offscreenCanvasSupported": true,
+    "webgl2Supported": true,
+    "scope": "synthetic browser probes; not production Canvas/Worker engine comparisons"
+  },
+  "comparison": {
+    "100-single": {
+      "renderBeforeMs": 1,
+      "renderAfterMs": 0.9,
+      "renderImprovementPct": 10,
+      "p95BeforeMs": 1.5,
+      "p95AfterMs": 1.4,
+      "domBeforeMs": 4.8,
+      "domAfterMs": 4.6,
+      "heapBeforeMiB": 10.44,
+      "heapAfterMiB": 10.99,
+      "cpuBeforeMs": 65.07,
+      "cpuAfterMs": 60.3,
+      "markupParity": true
+    },
+    "100-multi": {
+      "renderBeforeMs": 1,
+      "renderAfterMs": 0.8,
+      "renderImprovementPct": 20,
+      "p95BeforeMs": 1,
+      "p95AfterMs": 1,
+      "domBeforeMs": 4.5,
+      "domAfterMs": 4.5,
+      "heapBeforeMiB": 10.44,
+      "heapAfterMiB": 10.48,
+      "cpuBeforeMs": 59.7,
+      "cpuAfterMs": 55.85,
+      "markupParity": true
+    },
+    "1000-single": {
+      "renderBeforeMs": 6.5,
+      "renderAfterMs": 6.4,
+      "renderImprovementPct": 1.54,
+      "p95BeforeMs": 16,
+      "p95AfterMs": 12.8,
+      "domBeforeMs": 47.2,
+      "domAfterMs": 42.3,
+      "heapBeforeMiB": 23.96,
+      "heapAfterMiB": 23.64,
+      "cpuBeforeMs": 491.1,
+      "cpuAfterMs": 456.02,
+      "markupParity": true
+    },
+    "1000-multi": {
+      "renderBeforeMs": 13,
+      "renderAfterMs": 5.6,
+      "renderImprovementPct": 56.92,
+      "p95BeforeMs": 22.3,
+      "p95AfterMs": 6.8,
+      "domBeforeMs": 42.9,
+      "domAfterMs": 43.4,
+      "heapBeforeMiB": 35.61,
+      "heapAfterMiB": 23.66,
+      "cpuBeforeMs": 519.05,
+      "cpuAfterMs": 453.11,
+      "markupParity": true
+    },
+    "5000-single": {
+      "renderBeforeMs": 32.7,
+      "renderAfterMs": 27.1,
+      "renderImprovementPct": 17.13,
+      "p95BeforeMs": 57.2,
+      "p95AfterMs": 45.2,
+      "domBeforeMs": 225.6,
+      "domAfterMs": 227.7,
+      "heapBeforeMiB": 84.95,
+      "heapAfterMiB": 83.63,
+      "cpuBeforeMs": 2403.05,
+      "cpuAfterMs": 2271.5,
+      "markupParity": true
+    },
+    "5000-multi": {
+      "renderBeforeMs": 183.4,
+      "renderAfterMs": 27.3,
+      "renderImprovementPct": 85.11,
+      "p95BeforeMs": 186.5,
+      "p95AfterMs": 28.8,
+      "domBeforeMs": 224.1,
+      "domAfterMs": 241,
+      "heapBeforeMiB": 114.54,
+      "heapAfterMiB": 83.12,
+      "cpuBeforeMs": 3923.26,
+      "cpuAfterMs": 2326.3,
+      "markupParity": true
+    }
+  },
+  "status": "PASS"
+}

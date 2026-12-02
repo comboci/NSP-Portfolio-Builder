@@ -3,7 +3,8 @@ using System.Reflection;
 namespace NSP.Portfolio.Server;
 
 // The canonical Browser V348 remains untouched. Publish links its exact source,
-// then this fail-closed adapter binds ONLY its v74 storage closure to SQL.
+// then this fail-closed adapter binds its v74 storage closure to SQL and applies
+// the measured MIG-004 selection-set renderer optimization.
 internal sealed class EditorShell
 {
     private readonly string root = Path.Combine(AppContext.BaseDirectory, "EditorSource");
@@ -51,6 +52,15 @@ internal sealed class EditorShell
             "addZipImportButton();\n"+Resource("repository-bridge.js")+"\n})();");
         Html=ReplaceOnce(Html,"<meta name=\"application-version\" content=\"348\">",
             "<meta name=\"application-version\" content=\"348\"><meta name=\"nsp-persistence-mode\" content=\"sqlserver-mig003\">");
+        // MIG-004: exactly the candidate measured in run 46845764705.
+        // Allocate the selection Set once per render invocation, not per object.
+        // Keep standalone V348 untouched; fail closed if either anchor drifts.
+        const string renderEntry = "  V.renderObjects = function (objects, options) {\n    var opts = options || {};";
+        const string selectionSet = "      var selectedTokens=opts.selectedIds instanceof Set?opts.selectedIds:new Set(Array.isArray(opts.selectedIds)?opts.selectedIds:[]);";
+        Html=ReplaceOnce(Html,selectionSet+"\n","");
+        Html=ReplaceOnce(Html,renderEntry,renderEntry+"\n    "+selectionSet.Trim());
+        Html=ReplaceOnce(Html,"<meta name=\"nsp-persistence-mode\" content=\"sqlserver-mig003\">",
+            "<meta name=\"nsp-persistence-mode\" content=\"sqlserver-mig003\"><meta name=\"nsp-renderer-revision\" content=\"mig004-selection-set\">");
         foreach(var file in new[]{"feature.js","feature.json","SECTIONS_STRUCTURE.json"})
             if(!File.Exists(Catalogue(file)))throw new FileNotFoundException("Missing V348 catalogue asset",Catalogue(file));
     }

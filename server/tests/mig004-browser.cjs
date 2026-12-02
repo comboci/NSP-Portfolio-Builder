@@ -1,13 +1,13 @@
 'use strict';
-// A/B: baseline is server-delivered V348; candidate is isolated HTML source
-// substitution in this test only. No production change before evidence.
+// A/B: candidate is the unmodified production server response. Only the
+// baseline is reconstructed by reversing the one measured renderer change.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),os=require('node:os');
 const url=process.env.NSP_QA_URL||'http://127.0.0.1:5098/';
 const out=path.resolve(process.env.NSP_QA_OUT||'mig004-results');
 fs.mkdirSync(out,{recursive:true});
-const result={schema:1,commit:cp.execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),host:{platform:os.platform(),arch:os.arch(),cpu:os.cpus()[0]?.model,logicalCpus:os.cpus().length,ramMiB:Math.round(os.totalmem()/1048576)},regression:[],benchmarks:{},candidate:{name:'selection Set hoisted once per render invocation',productionChanged:false}};
+const result={schema:1,commit:cp.execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),host:{platform:os.platform(),arch:os.arch(),cpu:os.cpus()[0]?.model,logicalCpus:os.cpus().length,ramMiB:Math.round(os.totalmem()/1048576)},regression:[],benchmarks:{},candidate:{name:'selection Set hoisted once per render invocation',productionChanged:true,source:'unmodified production HTTP response'}};
 const save=()=>fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(result,null,2)+'\n');
 const check=async(mode,name,fn)=>{
  try{const detail=await fn();result.regression.push({mode,name,status:'PASS',detail});save();console.log('PASS',mode,name,JSON.stringify(detail??null));return detail;}
@@ -15,10 +15,21 @@ const check=async(mode,name,fn)=>{
 };
 const anchor="      var selectedTokens=opts.selectedIds instanceof Set?opts.selectedIds:new Set(Array.isArray(opts.selectedIds)?opts.selectedIds:[]);";
 const start="  V.renderObjects = function (objects, options) {\n    var opts = options || {};";
-function patch(html){
- assert.equal(html.split(anchor).length,2,'candidate selection anchor');
- assert.equal(html.split(start).length,2,'candidate renderer entry');
- return html.replace(anchor+'\n','').replace(start,start+'\n    '+anchor.trim());
+const optimizedEntry=start+'\n    '+anchor.trim();
+const objectToken="      var objectToken=V.graphicsCore.scene.key(o);";
+const marker='<meta name="nsp-renderer-revision" content="mig004-selection-set">';
+function assertProduction(html){
+ assert.equal(html.split(marker).length,2,'served MIG-004 marker');
+ assert.equal(html.split(optimizedEntry).length,2,'served optimized renderer entry');
+ assert.equal(html.split(anchor+'\n').length,1,'legacy selection allocation still present');
+ assert.equal(html.split(objectToken).length,2,'renderer object token anchor');
+}
+function baselineSource(html){
+ assertProduction(html);
+ const original=html.replace(optimizedEntry,start).replace(objectToken,objectToken+'\n'+anchor);
+ // Prove the inverse is lossless apart from the one measured hoist.
+ assert.equal(original.replace(anchor+'\n','').replace(start,optimizedEntry),html);
+ return original;
 }
 function quantile(xs,p){const a=[...xs].sort((a,b)=>a-b);return a[Math.max(0,Math.ceil(a.length*p)-1)];}
 const summary=xs=>({n:xs.length,p50:+quantile(xs,.5).toFixed(3),p95:+quantile(xs,.95).toFixed(3),min:+Math.min(...xs).toFixed(3),max:+Math.max(...xs).toFixed(3)});
@@ -33,9 +44,9 @@ async function fresh(browser,mode){
  await context.route('**/*',async route=>{
   const req=route.request(),u=new URL(req.url());
   if(u.origin!==new URL(url).origin&&!['data:','blob:'].includes(u.protocol))return route.abort();
-  if(mode==='candidate'&&req.isNavigationRequest()&&u.pathname===new URL(url).pathname){
+  if(mode==='baseline'&&req.isNavigationRequest()&&u.pathname===new URL(url).pathname){
    const response=await route.fetch(),html=await response.text();
-   return route.fulfill({response,body:patch(html)});
+   return route.fulfill({response,body:baselineSource(html)});
   }
   return route.continue();
  });
@@ -238,6 +249,7 @@ async function diagnosticBench(page){
 (async()=>{
  let browser;try{
   let health=false;for(let i=0;i<90;i++){try{const r=await fetch(new URL('api/health',url));if(r.ok&&(await r.json()).schema===3){health=true;break;}}catch{}await new Promise(r=>setTimeout(r,1000));}assert.ok(health,'SQL schema 3 health');
+  const production=await fetch(url);assert.equal(production.status,200);assertProduction(await production.text());
   browser=await chromium.launch({headless:true,args:['--no-sandbox','--enable-precise-memory-info']});result.browser=browser.version();save();
   const baseline=await fresh(browser,'baseline');
   try{await verifyRegression(baseline,'baseline');await seed(baseline.page);result.benchmarks.baseline=await renderBench(baseline);const d=await diagnosticBench(baseline.page);result.diagnostics={canvasSyntheticMs:summary(d.canvas),imageFirstDecodeMs:d.firstDecodeMs,imageWarmDecodeMs:summary(d.warm),mainJsonParseMs:summary(d.main),workerRoundtripMs:summary(d.workerTimes),workerParseMs:summary(d.workerParse),offscreenCanvasSupported:d.offscreenCanvasSupported,webgl2Supported:d.webgl2Supported,scope:'synthetic browser probes; not production Canvas/Worker engine comparisons'};save();}
@@ -251,9 +263,9 @@ async function diagnosticBench(page){
   }
   result.comparison=comparisons;
   const big=comparisons['5000-multi'],single=comparisons['5000-single'];
-  result.candidate.eligible=big.renderImprovementPct>=10&&single.renderImprovementPct>=-10&&result.regression.every(r=>r.status==='PASS');
-  result.candidate.gate='>=10% p50 improvement for 5000 multi-select; no >10% regression 5000 single-select; exact markup/node parity; both regression suites pass. No automatic source merge.';
-  result.status=result.regression.every(r=>r.status==='PASS')?'PASS':'FAIL';save();console.log('MIG004_REPORT '+JSON.stringify(result));if(result.status==='FAIL')process.exitCode=1;
+  result.candidate.eligible=big.renderImprovementPct>=10&&single.renderImprovementPct>=-10&&result.regression.length===14&&result.regression.every(r=>r.status==='PASS')&&Object.keys(comparisons).length===6;
+  result.candidate.gate='>=10% p50 improvement for 5000 multi-select; no >10% regression 5000 single-select; exact normalized markup/node parity; 14 regression cases and 6 benchmark scenarios; production response tested without rewriting.';
+  result.status=result.candidate.eligible?'PASS':'FAIL';save();console.log('MIG004_REPORT '+JSON.stringify(result));if(result.status==='FAIL')process.exitCode=1;
  }catch(e){result.status='FAIL';result.error=String(e?.stack||e);save();console.error('MIG004_REPORT '+JSON.stringify(result));process.exitCode=1;}
  finally{await browser?.close();}
 })();
