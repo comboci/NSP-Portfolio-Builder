@@ -43,7 +43,7 @@ Manager: ویرایش و مدیریت Workspace مشترک؛ Reader: فقط فه
 HTTP غیرlocalhost Secure Context نیست: Web Crypto subtle و File System Access API ممکن است در دسترس نباشند. سرور برای SHA-256 صحنه و ZIP جایگزین سازگار با HTTP دارد؛ ذخیره SQL و ZIP server-side باقی می‌ماند. انتخاب مستقیم پوشه/نوشتن فیزیکی محلی و بعضی Clipboard APIها تابع محدودیت مرورگرند؛ از Import/Export و دانلود معمولی استفاده شود. این محدودیت پلتفرم است، نه مجوز حذف قابلیت. آزمون واقعی مرورگر با نام میزبان HTTP غیرsecure در CI تعریف شده.
 
 ## GWD
-GWD فعلی HTTP را پشتیبانی می‌کند. توسعه HTTPS لغو شد؛ مخزن و پروفایل‌های GWD/NSPOffice تغییر نکردند. سازگاری پروتکل به‌تنهایی به معنای سازگاری کل Deployment نیست. GWD V299 در prepared publish انتظار wwwroot و قرارداد release marker خاص خود را دارد؛ مسیر GUI عادی SQL provisioning می‌تواند db_owner بدهد و appsettings را بازنویسی کند. این رفتار با provisioning کم‌اختیار و EditorShell اختصاصی Portfolio هنوز تأیید نشده است. تا تأیید یکپارچگی و مسیر حفظ هویت/ACL/داده، فعال‌سازی/rollback را با اسکریپت مستقل بالا انجام دهید؛ HTTP تنها پروتکل لازم است. به هیچ عنوان پروفایل NSPOffice را clone و اجرا نکنید.
+در GWD V304 فقط از مسیر اختصاصی File > NSP Portfolio HTTP (5088) برای این پروژه استفاده کنید؛ نه مسیر عمومی New Project/Auto Deploy. این مسیر برای حفظ SQL کم‌اختیار و Release identity تعریف شده است. پروفایل NSPOffice تغییر نکرده.
 
 ## بکاپ و بازیابی
 - POST /api/v1/backups/{id}/restore با expectedRevision و confirm:true برای Manager؛ raw-only رد می‌شود، snapshot قبل از Restore در همان تراکنش ثبت می‌شود.
@@ -60,6 +60,6 @@ GWD فعلی HTTP را پشتیبانی می‌کند. توسعه HTTPS لغو �
 ## Acceptance واقعی
 قبل/بعد inventory IIS/Binding/Pool و NSPOffice:80، آزمون HTTP 5088 از LAN، عدم redirect و HTTPS listener، firewall، Windows manager/reader/denial، SQL readiness، مرورگر غیرsecure، PDF/ZIP/Undo/Redo، بکاپ/restore drill، و rollback واقعی. CI به معنی نصب روی سرور مالک نیست.
 
-## GWD V302 — dedicated HTTP workflow
+## GWD V304 — dedicated HTTP workflow
 
 از مسیر File > NSP Portfolio HTTP (5088) استفاده کنید؛ این مسیر مستقل از پروفایل عمومی NSPOffice و SQL db_owner است. بسته 0.4.3+ دارای manifest انتخاب شود. ابتدا Validate، سپس Install، InitializeSql، Activate؛ هر عملیات با Check / Plan و سپس Apply. Update و Rollback هم در همان پنجره هستند. Health باید شناسه releaseId و commit دقیق بسته را برگرداند و مسیر IIS مجدداً بررسی می‌شود. بسته‌های قبل از 0.4.3 برای این workflow پذیرفته نمی‌شوند. اگر journal عملیات قبلی ناتمام مانده باشد، retry مسدود است. اجرای واقعی IIS/SQL سرور مالک هنوز باید تأیید شود.
