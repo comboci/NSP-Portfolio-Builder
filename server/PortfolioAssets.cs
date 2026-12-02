@@ -2,14 +2,14 @@ using System.Data;
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Data.SqlClient;
+using System.Data.Common;
 
 namespace NSP.Portfolio.Server;
 
 public sealed record AssetUploaded(string Sha256,string MediaType,long Bytes,string Url);
 public sealed record AssetLocated(string AbsolutePath,string MediaType);
 
-public sealed partial class PortfolioAssets(string connectionString,string storageRoot) : IPortfolioAssetStore
+public sealed partial class PortfolioAssets(PortfolioDatabase database,string storageRoot) : IPortfolioAssetStore
 {
     private const int MaxAssetBytes=24*1024*1024;
     private static readonly Dictionary<string,string> Extensions=new(StringComparer.OrdinalIgnoreCase)
@@ -19,7 +19,7 @@ public sealed partial class PortfolioAssets(string connectionString,string stora
     [GeneratedRegex("^[a-f0-9]{64}$",RegexOptions.CultureInvariant)]
     private static partial Regex DigestRegex();
 
-    public bool Configured => !string.IsNullOrWhiteSpace(connectionString)&&!string.IsNullOrWhiteSpace(storageRoot);
+    public bool Configured => database.Configured&&!string.IsNullOrWhiteSpace(storageRoot);
     private string AssetPath(string digest,string contentType)
     {
         if(!DigestRegex().IsMatch(digest)||!Extensions.TryGetValue(contentType,out var ext))
@@ -71,26 +71,25 @@ public sealed partial class PortfolioAssets(string connectionString,string stora
             }
             finally{if(File.Exists(temp))File.Delete(temp);}
         }
-        await using var db=new SqlConnection(connectionString);
-        await db.OpenAsync(ct);
-        await using var tx=(SqlTransaction)await db.BeginTransactionAsync(IsolationLevel.Serializable,ct);
-        await using(var project=new SqlCommand(
-            "SELECT COUNT(*) FROM dbo.PB_Project WITH (UPDLOCK,HOLDLOCK) WHERE Id=@project",db,tx))
+        await using var db=await database.OpenAsync(ct);
+        await using var tx=await database.BeginAsync(db,ct);
+        await using(var project=database.Command(
+            database.Select("SELECT COUNT(*) FROM dbo.PB_Project WITH (UPDLOCK,HOLDLOCK) WHERE Id=@project","SELECT COUNT(*) FROM PB_Project WHERE Id=@project"),db,tx))
         {
-            project.Parameters.Add("@project",SqlDbType.NVarChar,150).Value=projectId;
+            PortfolioDatabase.Add(project,"@project",DbType.String,150,projectId);
             if(Convert.ToInt32(await project.ExecuteScalarAsync(ct))!=1)
                 throw new KeyNotFoundException("Project not found.");
         }
-        await using(var insert=new SqlCommand(@"
+        await using(var insert=database.Command(database.Select(@"
 IF NOT EXISTS(SELECT 1 FROM dbo.PB_Asset WITH(UPDLOCK,HOLDLOCK) WHERE Sha256=@sha)
  INSERT dbo.PB_Asset(Sha256,MediaType,Bytes) VALUES(@sha,@type,@bytes);
 IF NOT EXISTS(SELECT 1 FROM dbo.PB_ProjectAsset WITH(UPDLOCK,HOLDLOCK) WHERE ProjectId=@project AND AssetSha256=@sha)
- INSERT dbo.PB_ProjectAsset(ProjectId,AssetSha256) VALUES(@project,@sha);",db,tx))
+ INSERT dbo.PB_ProjectAsset(ProjectId,AssetSha256) VALUES(@project,@sha);","INSERT INTO PB_Asset(Sha256,MediaType,Bytes) VALUES(@sha,@type,@bytes) ON CONFLICT(Sha256) DO NOTHING; INSERT INTO PB_ProjectAsset(ProjectId,AssetSha256) VALUES(@project,@sha) ON CONFLICT(ProjectId,AssetSha256) DO NOTHING;"),db,tx))
         {
-            insert.Parameters.Add("@project",SqlDbType.NVarChar,150).Value=projectId;
-            insert.Parameters.Add("@sha",SqlDbType.Char,64).Value=digest;
-            insert.Parameters.Add("@type",SqlDbType.VarChar,40).Value=type;
-            insert.Parameters.Add("@bytes",SqlDbType.BigInt).Value=bytes.LongLength;
+            PortfolioDatabase.Add(insert,"@project",DbType.String,150,projectId);
+            PortfolioDatabase.Add(insert,"@sha",DbType.AnsiStringFixedLength,64,digest);
+            PortfolioDatabase.Add(insert,"@type",DbType.AnsiString,40,type);
+            PortfolioDatabase.Add(insert,"@bytes",DbType.Int64,0,bytes.LongLength);
             await insert.ExecuteNonQueryAsync(ct);
         }
         await tx.CommitAsync(ct);
@@ -100,10 +99,9 @@ IF NOT EXISTS(SELECT 1 FROM dbo.PB_ProjectAsset WITH(UPDLOCK,HOLDLOCK) WHERE Pro
     public async Task<AssetLocated?> FindAsync(string digest,CancellationToken ct)
     {
         if(!Configured||!DigestRegex().IsMatch(digest))return null;
-        await using var db=new SqlConnection(connectionString);
-        await db.OpenAsync(ct);
-        await using var cmd=new SqlCommand("SELECT MediaType FROM dbo.PB_Asset WHERE Sha256=@sha",db);
-        cmd.Parameters.Add("@sha",SqlDbType.Char,64).Value=digest;
+        await using var db=await database.OpenAsync(ct);
+        await using var cmd=database.Command(database.Select("SELECT MediaType FROM dbo.PB_Asset WHERE Sha256=@sha","SELECT MediaType FROM PB_Asset WHERE Sha256=@sha"),db);
+        PortfolioDatabase.Add(cmd,"@sha",DbType.AnsiStringFixedLength,64,digest);
         string? mediaType=(await cmd.ExecuteScalarAsync(ct)) as string;
         if(mediaType is null||!Extensions.ContainsKey(mediaType))return null;
         var path=AssetPath(digest,mediaType);

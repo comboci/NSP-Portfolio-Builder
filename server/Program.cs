@@ -2,7 +2,8 @@ using System.Net;
 using Microsoft.Data.SqlClient;
 using NSP.Portfolio.Server;
 
-var builder=WebApplication.CreateBuilder(args);
+bool initializeSqlite=args.Contains("--initialize-sqlite",StringComparer.Ordinal);
+var builder=WebApplication.CreateBuilder(args.Where(a=>a!="--initialize-sqlite").ToArray());
 builder.WebHost.ConfigureKestrel(options=>options.Limits.MaxRequestBodySize=64L*1024*1024);
 
 string connection=builder.Configuration.GetConnectionString("Portfolio")??"";
@@ -15,11 +16,22 @@ if(!development&&!string.IsNullOrWhiteSpace(connection)&&
    !string.Equals(new SqlConnectionStringBuilder(connection).InitialCatalog,"NSPPortfolio",StringComparison.OrdinalIgnoreCase))
     throw new InvalidOperationException("Production database must be NSPPortfolio; NSPOffice is not a supported target.");
 DeploymentReadiness.ValidateRoot(dataRoot,builder.Environment.ContentRootPath);
+var database=new PortfolioDatabase(builder.Configuration["Portfolio:DatabaseProvider"]??"SqlServer",connection,dataRoot);
+// The branch is a qualification candidate. Production provider selection is
+// unchanged until the installer/manifest and migration gates are accepted.
+if(database.IsSqlite&&!development)
+    throw new InvalidOperationException("SQLite provider is qualification-only; production release is not enabled.");
+if(initializeSqlite)
+{
+    if(!development)throw new InvalidOperationException("SQLite qualification requires Development environment.");
+    await database.InitializeSqliteAsync(CancellationToken.None);
+    Console.WriteLine("SQLite schema 3 initialized in dedicated DataRoot.");return;
+}
 var readiness=new DeploymentReadiness(dataRoot);
 var access=new PortfolioAccess(builder.Configuration);
-var assetStore=new PortfolioAssets(connection,dataRoot);
+var assetStore=new PortfolioAssets(database,dataRoot);
 builder.Services.AddSingleton<IPortfolioAssetStore>(assetStore);
-builder.Services.AddSingleton<IPortfolioWorkspaceStore>(new PortfolioSqlStore(connection,assetStore));
+builder.Services.AddSingleton<IPortfolioWorkspaceStore>(new PortfolioRelationalStore(database,assetStore));
 builder.Services.AddProblemDetails();
 
 var app=builder.Build();
@@ -99,7 +111,7 @@ async Task<IResult> Health(IPortfolioWorkspaceStore store,ILogger<Program> logge
         using var deadline=CancellationTokenSource.CreateLinkedTokenSource(ct);
         deadline.CancelAfter(TimeSpan.FromSeconds(6));
         var ready=(access.Configured||allowLocal)&&readiness.StorageReady()&&await store.IsReadyAsync(deadline.Token);
-        return ready ? Results.Ok(new {status="ready",service="NSP.Portfolio.Server",schema=3,version=release.Version,browserVersion=348,protocol="http",releaseId=release.ReleaseId,commit=release.Commit}) :
+        return ready ? Results.Ok(new {status="ready",service="NSP.Portfolio.Server",schema=3,databaseProvider=database.Provider,version=release.Version,browserVersion=348,protocol="http",releaseId=release.ReleaseId,commit=release.Commit}) :
             Results.Json(new {status="not-ready"},statusCode:503);
     }
     catch(Exception e)

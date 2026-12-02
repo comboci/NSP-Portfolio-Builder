@@ -1,6 +1,6 @@
 using System.Data;
 using System.Text.Json;
-using Microsoft.Data.SqlClient;
+using System.Data.Common;
 
 namespace NSP.Portfolio.Server;
 
@@ -16,22 +16,16 @@ public sealed record BackupSummary(long Id, string Name, long WorkspaceRevision,
 public sealed record BackupSnapshot(long Id, string Name, long WorkspaceRevision, DateTime CreatedAtUtc, bool RawOnly, string Payload);
 public sealed class RevisionConflictException(string message) : Exception(message);
 
-public sealed class PortfolioSqlStore(string connectionString,PortfolioAssets assets) : IPortfolioWorkspaceStore
+public sealed class PortfolioRelationalStore(PortfolioDatabase database,PortfolioAssets assets) : IPortfolioWorkspaceStore
 {
-    public bool Configured => !string.IsNullOrWhiteSpace(connectionString);
-    private SqlConnection Connect()
-    {
-        if (!Configured) throw new InvalidOperationException("ConnectionStrings:Portfolio is not configured.");
-        return new SqlConnection(connectionString);
-    }
+    public bool Configured => database.Configured;
 
     public async Task<bool> IsReadyAsync(CancellationToken ct)
     {
         if (!Configured) return false;
-        await using var db = Connect();
-        await db.OpenAsync(ct);
-        await using var cmd = new SqlCommand(
-            @"SELECT CASE WHEN OBJECT_ID(N'dbo.PB_Workspace',N'U') IS NOT NULL
+        await using var db=await database.OpenAsync(ct);
+        await using var cmd = database.Command(
+            database.Select(@"SELECT CASE WHEN OBJECT_ID(N'dbo.PB_Workspace',N'U') IS NOT NULL
  AND COL_LENGTH(N'dbo.PB_Workspace',N'LastDiskOperation') IS NOT NULL
  AND COL_LENGTH(N'dbo.PB_Backup',N'RawOnly') IS NOT NULL
  AND COL_LENGTH(N'dbo.PB_Page',N'PagePayload') IS NOT NULL
@@ -40,22 +34,22 @@ public sealed class PortfolioSqlStore(string connectionString,PortfolioAssets as
  AND OBJECT_ID(N'dbo.PB_Portfolio',N'U') IS NOT NULL
  AND OBJECT_ID(N'dbo.PB_Asset',N'U') IS NOT NULL
  AND OBJECT_ID(N'dbo.PB_ProjectAsset',N'U') IS NOT NULL
- AND (SELECT MAX([Version]) FROM dbo.PB_Schema)=3 THEN 1 ELSE 0 END", db);
-        return (int)(await cmd.ExecuteScalarAsync(ct) ?? 0) == 1;
+ AND (SELECT MAX([Version]) FROM dbo.PB_Schema)=3 THEN 1 ELSE 0 END","SELECT CASE WHEN (SELECT count(*) FROM sqlite_master WHERE type='table' AND name IN ('PB_Schema','PB_Workspace','PB_Project','PB_Portfolio','PB_Page','PB_Asset','PB_ProjectAsset','PB_Backup'))=8 AND (SELECT count(*) FROM pragma_table_info('PB_Workspace') WHERE name IN ('LastDiskOperation','Revision','Payload'))=3 AND (SELECT count(*) FROM pragma_table_info('PB_Backup') WHERE name='RawOnly')=1 AND (SELECT count(*) FROM pragma_table_info('PB_Page') WHERE name IN ('PagePayload','PageRevision'))=2 AND (SELECT MAX(Version) FROM PB_Schema)=3 THEN 1 ELSE 0 END"), db);
+        return Convert.ToInt32(await cmd.ExecuteScalarAsync(ct) ?? 0) == 1;
     }
 
     // Revision and page overlays share a consistent transaction.
-    private static async Task<WorkspaceSnapshot> ReadLockedAsync(SqlConnection db,SqlTransaction tx,CancellationToken ct)
+    private async Task<WorkspaceSnapshot> ReadLockedAsync(DbConnection db,DbTransaction tx,CancellationToken ct)
     {
         WorkspaceSnapshot snapshot;
-        await using(var cmd=new SqlCommand("SELECT Revision,Payload,LastDiskOperation FROM dbo.PB_Workspace WITH(UPDLOCK,HOLDLOCK) WHERE Id=1",db,tx))
+        await using(var cmd=database.Command(database.Select("SELECT Revision,Payload,LastDiskOperation FROM dbo.PB_Workspace WITH(UPDLOCK,HOLDLOCK) WHERE Id=1","SELECT Revision,Payload,LastDiskOperation FROM PB_Workspace WHERE Id=1"),db,tx))
         await using(var rows=await cmd.ExecuteReaderAsync(ct))
         {
             if(!await rows.ReadAsync(ct))return new(false,0,null,null);
             snapshot=new(true,rows.GetInt64(0),rows.GetString(1),rows.IsDBNull(2)?null:rows.GetString(2));
         }
         var deltas=new List<PageDelta>();
-        await using(var cmd=new SqlCommand("SELECT ProjectId,PortfolioId,Id,PagePayload,PageRevision FROM dbo.PB_Page WHERE PagePayload IS NOT NULL",db,tx))
+        await using(var cmd=database.Command(database.Select("SELECT ProjectId,PortfolioId,Id,PagePayload,PageRevision FROM dbo.PB_Page WHERE PagePayload IS NOT NULL","SELECT ProjectId,PortfolioId,Id,PagePayload,PageRevision FROM PB_Page WHERE PagePayload IS NOT NULL"),db,tx))
         await using(var rows=await cmd.ExecuteReaderAsync(ct))
             while(await rows.ReadAsync(ct))
             {
@@ -68,8 +62,8 @@ public sealed class PortfolioSqlStore(string connectionString,PortfolioAssets as
 
     public async Task<WorkspaceSnapshot> ReadAsync(CancellationToken ct)
     {
-        await using var db=Connect();await db.OpenAsync(ct);
-        await using var tx=(SqlTransaction)await db.BeginTransactionAsync(IsolationLevel.Serializable,ct);
+        await using var db=await database.OpenAsync(ct);
+        await using var tx=await database.BeginAsync(db,ct,readOnly:true);
         var snapshot=await ReadLockedAsync(db,tx,ct);
         await tx.CommitAsync(ct);
         return snapshot.Exists?snapshot with {Payload=await assets.ExpandAsync(snapshot.Payload!,ct)}:snapshot;
@@ -84,29 +78,29 @@ public sealed class PortfolioSqlStore(string connectionString,PortfolioAssets as
         if(WorkspaceJson.Text(page["id"])!=input.PageId)throw new ArgumentException("Page identity mismatch.");
         var title=Title(WorkspaceJson.Text(page["title"])??"","Page");
         var compact=await assets.CompactAsync(input.Payload,ct);
-        await using var db=Connect();await db.OpenAsync(ct);
-        await using var tx=(SqlTransaction)await db.BeginTransactionAsync(IsolationLevel.Serializable,ct);
+        await using var db=await database.OpenAsync(ct);
+        await using var tx=await database.BeginAsync(db,ct);
         long current;
-        await using(var lockRow=new SqlCommand("SELECT Revision FROM dbo.PB_Workspace WITH(UPDLOCK,HOLDLOCK) WHERE Id=1",db,tx))
+        await using(var lockRow=database.Command(database.Select("SELECT Revision FROM dbo.PB_Workspace WITH(UPDLOCK,HOLDLOCK) WHERE Id=1","SELECT Revision FROM PB_Workspace WHERE Id=1"),db,tx))
             current=Convert.ToInt64(await lockRow.ExecuteScalarAsync(ct)??0);
         if(current!=input.ExpectedRevision)throw new RevisionConflictException("WRITE_CONFLICT: workspace revision changed.");
         long next=current+1;
-        await using(var cmd=new SqlCommand(@"
+        await using(var cmd=database.Command(database.Select(@"
 UPDATE dbo.PB_Page SET PagePayload=@payload,PageRevision=@revision,Title=@title
  WHERE ProjectId COLLATE Latin1_General_100_BIN2=@project AND PortfolioId COLLATE Latin1_General_100_BIN2=@portfolio AND Id COLLATE Latin1_General_100_BIN2=@page
  AND DATALENGTH(ProjectId)=DATALENGTH(@project) AND DATALENGTH(PortfolioId)=DATALENGTH(@portfolio) AND DATALENGTH(Id)=DATALENGTH(@page);
-SELECT @@ROWCOUNT;",db,tx))
+SELECT @@ROWCOUNT;","UPDATE PB_Page SET PagePayload=@payload,PageRevision=@revision,Title=@title WHERE ProjectId=@project COLLATE BINARY AND PortfolioId=@portfolio COLLATE BINARY AND Id=@page COLLATE BINARY RETURNING 1"),db,tx))
         {
-            cmd.Parameters.Add("@payload",SqlDbType.NVarChar,-1).Value=compact.Payload;
-            cmd.Parameters.Add("@revision",SqlDbType.BigInt).Value=next;
-            cmd.Parameters.Add("@title",SqlDbType.NVarChar,250).Value=title;
-            cmd.Parameters.Add("@project",SqlDbType.NVarChar,150).Value=input.ProjectId;
-            cmd.Parameters.Add("@portfolio",SqlDbType.NVarChar,150).Value=input.PortfolioId;
-            cmd.Parameters.Add("@page",SqlDbType.NVarChar,150).Value=input.PageId;
+            PortfolioDatabase.Add(cmd,"@payload",DbType.String,-1,compact.Payload);
+            PortfolioDatabase.Add(cmd,"@revision",DbType.Int64,0,next);
+            PortfolioDatabase.Add(cmd,"@title",DbType.String,250,title);
+            PortfolioDatabase.Add(cmd,"@project",DbType.String,150,input.ProjectId);
+            PortfolioDatabase.Add(cmd,"@portfolio",DbType.String,150,input.PortfolioId);
+            PortfolioDatabase.Add(cmd,"@page",DbType.String,150,input.PageId);
             if(Convert.ToInt32(await cmd.ExecuteScalarAsync(ct))!=1)throw new ArgumentException("Page not found in the specified project/portfolio.");
         }
-        await PortfolioAssets.RegisterInlineAsync(db,tx,compact.Images,ct);
-        await ExecuteAsync(db,tx,"UPDATE dbo.PB_Workspace SET Revision=@rev,UpdatedAtUtc=SYSUTCDATETIME(),UpdatedBy=@actor WHERE Id=1",ct,
+        await assets.RegisterInlineAsync(db,tx,compact.Images,ct);
+        await ExecuteAsync(db,tx,database.Select("UPDATE dbo.PB_Workspace SET Revision=@rev,UpdatedAtUtc=SYSUTCDATETIME(),UpdatedBy=@actor WHERE Id=1","UPDATE PB_Workspace SET Revision=@rev,UpdatedAtUtc=strftime('%Y-%m-%d %H:%M:%f','now'),UpdatedBy=@actor WHERE Id=1"),ct,
             ("@rev",next),("@actor",actor[..Math.Min(actor.Length,200)]));
         await tx.CommitAsync(ct);
         return next;
@@ -114,13 +108,12 @@ SELECT @@ROWCOUNT;",db,tx))
 
     public async Task<IReadOnlyList<ProjectSummary>> ProjectsAsync(CancellationToken ct)
     {
-        await using var db = Connect();
-        await db.OpenAsync(ct);
-        await using var cmd = new SqlCommand(@"
+        await using var db=await database.OpenAsync(ct);
+        await using var cmd = database.Command(database.Select(@"
 SELECT p.Id,p.Name,p.Position,
   (SELECT COUNT(*) FROM dbo.PB_Portfolio f WHERE f.ProjectId=p.Id),
   (SELECT COUNT(*) FROM dbo.PB_Page g WHERE g.ProjectId=p.Id)
-FROM dbo.PB_Project p ORDER BY p.Position,p.Id;", db);
+FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Position,\n  (SELECT COUNT(*) FROM PB_Portfolio f WHERE f.ProjectId=p.Id),\n  (SELECT COUNT(*) FROM PB_Page g WHERE g.ProjectId=p.Id)\nFROM PB_Project p ORDER BY p.Position,p.Id;"), db);
         await using var rows = await cmd.ExecuteReaderAsync(ct);
         var projects = new List<ProjectSummary>();
         while (await rows.ReadAsync(ct))
@@ -141,13 +134,12 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;", db);
         List<IndexedProject> projection = BuildIndex(update.Payload);
         if(deleteProjectId is not null)WorkspaceJson.ValidateId(deleteProjectId);
         var compact=await assets.CompactAsync(update.Payload,ct);
-        await using var db = Connect();
-        await db.OpenAsync(ct);
-        await using var tx = (SqlTransaction)await db.BeginTransactionAsync(IsolationLevel.Serializable,ct);
+        await using var db=await database.OpenAsync(ct);
+        await using var tx=await database.BeginAsync(db,ct);
         long current = 0;
         bool exists = false;
-        await using (var read = new SqlCommand(
-            "SELECT Revision FROM dbo.PB_Workspace WITH (UPDLOCK,HOLDLOCK) WHERE Id=1",db,tx))
+        await using (var read = database.Command(
+            database.Select("SELECT Revision FROM dbo.PB_Workspace WITH (UPDLOCK,HOLDLOCK) WHERE Id=1","SELECT Revision FROM PB_Workspace WHERE Id=1"),db,tx))
         {
             var result = await read.ExecuteScalarAsync(ct);
             if (result is not null && result != DBNull.Value) { current = Convert.ToInt64(result); exists = true; }
@@ -158,7 +150,7 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;", db);
         {
             if(!exists||update.DiskOperation is not null)throw new ArgumentException("Invalid server deletion.");
             var ids=new HashSet<string>(StringComparer.Ordinal);
-            await using(var cmd=new SqlCommand("SELECT Id FROM dbo.PB_Project",db,tx))
+            await using(var cmd=database.Command(database.Select("SELECT Id FROM dbo.PB_Project","SELECT Id FROM PB_Project"),db,tx))
             await using(var rows=await cmd.ExecuteReaderAsync(ct))
                 while(await rows.ReadAsync(ct))ids.Add(rows.GetString(0));
             if(!ids.Remove(deleteProjectId)||!ids.SetEquals(projection.Select(p=>p.Id)))
@@ -171,27 +163,27 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;", db);
             if(!prior.Exists||prior.Revision!=current)throw new RevisionConflictException("WRITE_CONFLICT: restore revision changed.");
             // The complete materialized pre-restore snapshot and replacement
             // commit together. Old asset files remain immutable.
-            await using var checkpoint=new SqlCommand(
-                "INSERT dbo.PB_Backup(Name,WorkspaceRevision,Payload,CreatedBy,RawOnly) VALUES(@name,@rev,@payload,@actor,0)",db,tx);
-            checkpoint.Parameters.Add("@name",SqlDbType.NVarChar,250).Value=restoreCheckpointName;
-            checkpoint.Parameters.Add("@rev",SqlDbType.BigInt).Value=current;
-            checkpoint.Parameters.Add("@payload",SqlDbType.NVarChar,-1).Value=prior.Payload!;
-            checkpoint.Parameters.Add("@actor",SqlDbType.NVarChar,200).Value=actor[..Math.Min(actor.Length,200)];
+            await using var checkpoint=database.Command(
+                database.Select("INSERT dbo.PB_Backup(Name,WorkspaceRevision,Payload,CreatedBy,RawOnly) VALUES(@name,@rev,@payload,@actor,0)","INSERT INTO PB_Backup(Name,WorkspaceRevision,Payload,CreatedBy,RawOnly) VALUES(@name,@rev,@payload,@actor,0)"),db,tx);
+            PortfolioDatabase.Add(checkpoint,"@name",DbType.String,250,restoreCheckpointName);
+            PortfolioDatabase.Add(checkpoint,"@rev",DbType.Int64,0,current);
+            PortfolioDatabase.Add(checkpoint,"@payload",DbType.String,-1,prior.Payload!);
+            PortfolioDatabase.Add(checkpoint,"@actor",DbType.String,200,actor[..Math.Min(actor.Length,200)]);
             await checkpoint.ExecuteNonQueryAsync(ct);
         }
         long next = current + 1;
-        await using (var cmd = new SqlCommand(exists ?
-            "UPDATE dbo.PB_Workspace SET Revision=@revision,Payload=@payload,LastDiskOperation=COALESCE(@receipt,LastDiskOperation),UpdatedAtUtc=SYSUTCDATETIME(),UpdatedBy=@actor WHERE Id=1" :
-            "INSERT dbo.PB_Workspace(Id,Revision,Payload,UpdatedBy,LastDiskOperation) VALUES(1,@revision,@payload,@actor,@receipt)",db,tx))
+        await using (var cmd = database.Command(exists ?
+            database.Select("UPDATE dbo.PB_Workspace SET Revision=@revision,Payload=@payload,LastDiskOperation=COALESCE(@receipt,LastDiskOperation),UpdatedAtUtc=SYSUTCDATETIME(),UpdatedBy=@actor WHERE Id=1","UPDATE PB_Workspace SET Revision=@revision,Payload=@payload,LastDiskOperation=COALESCE(@receipt,LastDiskOperation),UpdatedAtUtc=strftime('%Y-%m-%d %H:%M:%f','now'),UpdatedBy=@actor WHERE Id=1") :
+            database.Select("INSERT dbo.PB_Workspace(Id,Revision,Payload,UpdatedBy,LastDiskOperation) VALUES(1,@revision,@payload,@actor,@receipt)","INSERT INTO PB_Workspace(Id,Revision,Payload,UpdatedBy,LastDiskOperation) VALUES(1,@revision,@payload,@actor,@receipt)"),db,tx))
         {
-            cmd.Parameters.Add("@revision",SqlDbType.BigInt).Value = next;
-            cmd.Parameters.Add("@payload",SqlDbType.NVarChar,-1).Value = compact.Payload;
-            cmd.Parameters.Add("@receipt",SqlDbType.NVarChar,150).Value = (object?)update.DiskOperation ?? DBNull.Value;
-            cmd.Parameters.Add("@actor",SqlDbType.NVarChar,200).Value = actor[..Math.Min(actor.Length,200)];
+            PortfolioDatabase.Add(cmd,"@revision",DbType.Int64,0,next);
+            PortfolioDatabase.Add(cmd,"@payload",DbType.String,-1,compact.Payload);
+            PortfolioDatabase.Add(cmd,"@receipt",DbType.String,150,(object?)update.DiskOperation ?? DBNull.Value);
+            PortfolioDatabase.Add(cmd,"@actor",DbType.String,200,actor[..Math.Min(actor.Length,200)]);
             await cmd.ExecuteNonQueryAsync(ct);
         }
         await SyncProjectIndexAsync(db,tx,projection,ct);
-        await PortfolioAssets.RegisterInlineAsync(db,tx,compact.Images,ct);
+        await assets.RegisterInlineAsync(db,tx,compact.Images,ct);
         await tx.CommitAsync(ct);
         return next;
     }
@@ -200,21 +192,21 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;", db);
     {
         string name = (input.Name??"").Trim();
         if (name.Length is < 1 or > 250) throw new ArgumentException("Backup name must contain 1–250 characters.");
-        await using var db = Connect(); await db.OpenAsync(ct);
-        await using var tx = (SqlTransaction)await db.BeginTransactionAsync(IsolationLevel.Serializable,ct);
+        await using var db=await database.OpenAsync(ct);
+        await using var tx=await database.BeginAsync(db,ct);
         var snapshot=await ReadLockedAsync(db,tx,ct);
         if(!snapshot.Exists)throw new InvalidOperationException("No saved workspace to back up.");
         long revision=snapshot.Revision;string payload=snapshot.Payload!;
         if (revision!=input.ExpectedRevision) throw new RevisionConflictException("WRITE_CONFLICT: backup revision changed.");
         long id;
-        await using (var cmd = new SqlCommand(
-            "INSERT dbo.PB_Backup(Name,WorkspaceRevision,Payload,CreatedBy,RawOnly) OUTPUT INSERTED.Id VALUES(@name,@rev,@payload,@actor,@raw)",db,tx))
+        await using (var cmd = database.Command(
+            database.Select("INSERT dbo.PB_Backup(Name,WorkspaceRevision,Payload,CreatedBy,RawOnly) OUTPUT INSERTED.Id VALUES(@name,@rev,@payload,@actor,@raw)","INSERT INTO PB_Backup(Name,WorkspaceRevision,Payload,CreatedBy,RawOnly) VALUES(@name,@rev,@payload,@actor,@raw) RETURNING Id"),db,tx))
         {
-            cmd.Parameters.Add("@name",SqlDbType.NVarChar,250).Value=name;
-            cmd.Parameters.Add("@rev",SqlDbType.BigInt).Value=revision;
-            cmd.Parameters.Add("@payload",SqlDbType.NVarChar,-1).Value=payload;
-            cmd.Parameters.Add("@raw",SqlDbType.Bit).Value=input.RawOnly;
-            cmd.Parameters.Add("@actor",SqlDbType.NVarChar,200).Value=actor[..Math.Min(actor.Length,200)];
+            PortfolioDatabase.Add(cmd,"@name",DbType.String,250,name);
+            PortfolioDatabase.Add(cmd,"@rev",DbType.Int64,0,revision);
+            PortfolioDatabase.Add(cmd,"@payload",DbType.String,-1,payload);
+            PortfolioDatabase.Add(cmd,"@raw",DbType.Boolean,0,input.RawOnly);
+            PortfolioDatabase.Add(cmd,"@actor",DbType.String,200,actor[..Math.Min(actor.Length,200)]);
             id=Convert.ToInt64(await cmd.ExecuteScalarAsync(ct));
         }
         await tx.CommitAsync(ct);
@@ -223,9 +215,9 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;", db);
 
     public async Task<IReadOnlyList<BackupSummary>> ListBackupsAsync(CancellationToken ct)
     {
-        await using var db=Connect();await db.OpenAsync(ct);
-        await using var cmd=new SqlCommand(
-            "SELECT TOP (100) Id,Name,WorkspaceRevision,CreatedAtUtc,RawOnly FROM dbo.PB_Backup ORDER BY Id DESC",db);
+        await using var db=await database.OpenAsync(ct);
+        await using var cmd=database.Command(
+            database.Select("SELECT TOP (100) Id,Name,WorkspaceRevision,CreatedAtUtc,RawOnly FROM dbo.PB_Backup ORDER BY Id DESC","SELECT Id,Name,WorkspaceRevision,CreatedAtUtc,RawOnly FROM PB_Backup ORDER BY Id DESC LIMIT 100"),db);
         await using var reader=await cmd.ExecuteReaderAsync(ct);
         var result=new List<BackupSummary>();
         while(await reader.ReadAsync(ct))
@@ -236,10 +228,10 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;", db);
     public async Task<BackupSnapshot?> ReadBackupAsync(long id,CancellationToken ct)
     {
         if(id<=0)return null;
-        await using var db=Connect();await db.OpenAsync(ct);
-        await using var cmd=new SqlCommand(
-            "SELECT Id,Name,WorkspaceRevision,CreatedAtUtc,RawOnly,Payload FROM dbo.PB_Backup WHERE Id=@id",db);
-        cmd.Parameters.Add("@id",SqlDbType.BigInt).Value=id;
+        await using var db=await database.OpenAsync(ct);
+        await using var cmd=database.Command(
+            database.Select("SELECT Id,Name,WorkspaceRevision,CreatedAtUtc,RawOnly,Payload FROM dbo.PB_Backup WHERE Id=@id","SELECT Id,Name,WorkspaceRevision,CreatedAtUtc,RawOnly,Payload FROM PB_Backup WHERE Id=@id"),db);
+        PortfolioDatabase.Add(cmd,"@id",DbType.Int64,0,id);
         await using var row=await cmd.ExecuteReaderAsync(ct);
         if(!await row.ReadAsync(ct))return null;
         var backup=new BackupSnapshot(row.GetInt64(0),row.GetString(1),row.GetInt64(2),row.GetDateTime(3),row.GetBoolean(4),row.GetString(5));
@@ -332,7 +324,7 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;", db);
         return new(id,name,position,portfolios);
     }
 
-    private static async Task SyncProjectIndexAsync(SqlConnection db,SqlTransaction tx,List<IndexedProject> desired,CancellationToken ct)
+    private async Task SyncProjectIndexAsync(DbConnection db,DbTransaction tx,List<IndexedProject> desired,CancellationToken ct)
     {
         // Upsert order: projects => portfolios => pages; prune reverse order.
         // Every mutation runs under the SAME transaction as PB_Workspace.
@@ -341,26 +333,26 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;", db);
         var wantedPages=new HashSet<string>(StringComparer.Ordinal);
         foreach(var project in desired)
         {
-            await ExecuteAsync(db,tx,@"UPDATE dbo.PB_Project SET Name=@name,Position=@pos,UpdatedAtUtc=SYSUTCDATETIME() WHERE Id=@id;
-IF @@ROWCOUNT=0 INSERT dbo.PB_Project(Id,Name,Position) VALUES(@id,@name,@pos);",
+            await ExecuteAsync(db,tx,database.Select(@"UPDATE dbo.PB_Project SET Name=@name,Position=@pos,UpdatedAtUtc=SYSUTCDATETIME() WHERE Id=@id;
+IF @@ROWCOUNT=0 INSERT dbo.PB_Project(Id,Name,Position) VALUES(@id,@name,@pos);","INSERT INTO PB_Project(Id,Name,Position) VALUES(@id,@name,@pos) ON CONFLICT(Id) DO UPDATE SET Name=excluded.Name,Position=excluded.Position,UpdatedAtUtc=strftime('%Y-%m-%d %H:%M:%f','now')"),
                 ct,("@id",project.Id),("@name",project.Name),("@pos",project.Position));
             foreach(var pf in project.Portfolios)
             {
                 string key=project.Id+"\u001f"+pf.Id;wantedPortfolios.Add(key);
-                await ExecuteAsync(db,tx,@"UPDATE dbo.PB_Portfolio SET Name=@name,Position=@pos WHERE ProjectId=@project AND Id=@id;
-IF @@ROWCOUNT=0 INSERT dbo.PB_Portfolio(ProjectId,Id,Name,Position) VALUES(@project,@id,@name,@pos);",
+                await ExecuteAsync(db,tx,database.Select(@"UPDATE dbo.PB_Portfolio SET Name=@name,Position=@pos WHERE ProjectId=@project AND Id=@id;
+IF @@ROWCOUNT=0 INSERT dbo.PB_Portfolio(ProjectId,Id,Name,Position) VALUES(@project,@id,@name,@pos);","INSERT INTO PB_Portfolio(ProjectId,Id,Name,Position) VALUES(@project,@id,@name,@pos) ON CONFLICT(ProjectId,Id) DO UPDATE SET Name=excluded.Name,Position=excluded.Position"),
                     ct,("@project",project.Id),("@id",pf.Id),("@name",pf.Name),("@pos",pf.Position));
                 foreach(var page in pf.Pages)
                 {
                     wantedPages.Add(key+"\u001f"+page.Id);
-                    await ExecuteAsync(db,tx,@"UPDATE dbo.PB_Page SET Title=@name,Position=@pos,PagePayload=NULL,PageRevision=NULL WHERE ProjectId=@project AND PortfolioId=@portfolio AND Id=@id;
-IF @@ROWCOUNT=0 INSERT dbo.PB_Page(ProjectId,PortfolioId,Id,Title,Position) VALUES(@project,@portfolio,@id,@name,@pos);",
+                    await ExecuteAsync(db,tx,database.Select(@"UPDATE dbo.PB_Page SET Title=@name,Position=@pos,PagePayload=NULL,PageRevision=NULL WHERE ProjectId=@project AND PortfolioId=@portfolio AND Id=@id;
+IF @@ROWCOUNT=0 INSERT dbo.PB_Page(ProjectId,PortfolioId,Id,Title,Position) VALUES(@project,@portfolio,@id,@name,@pos);","INSERT INTO PB_Page(ProjectId,PortfolioId,Id,Title,Position) VALUES(@project,@portfolio,@id,@name,@pos) ON CONFLICT(ProjectId,PortfolioId,Id) DO UPDATE SET Title=excluded.Title,Position=excluded.Position,PagePayload=NULL,PageRevision=NULL"),
                         ct,("@project",project.Id),("@portfolio",pf.Id),("@id",page.Id),("@name",page.Title),("@pos",page.Position));
                 }
             }
         }
         var stalePages=new List<(string,string,string)>();
-        await using(var cmd=new SqlCommand("SELECT ProjectId,PortfolioId,Id FROM dbo.PB_Page",db,tx))
+        await using(var cmd=database.Command(database.Select("SELECT ProjectId,PortfolioId,Id FROM dbo.PB_Page","SELECT ProjectId,PortfolioId,Id FROM PB_Page"),db,tx))
         await using(var rows=await cmd.ExecuteReaderAsync(ct))
             while(await rows.ReadAsync(ct))
             {
@@ -368,10 +360,10 @@ IF @@ROWCOUNT=0 INSERT dbo.PB_Page(ProjectId,PortfolioId,Id,Title,Position) VALU
                 if(!wantedPages.Contains(a+"\u001f"+b+"\u001f"+c))stalePages.Add((a,b,c));
             }
         foreach(var (a,b,c) in stalePages)
-            await ExecuteAsync(db,tx,"DELETE dbo.PB_Page WHERE ProjectId=@project AND PortfolioId=@portfolio AND Id=@id",ct,
+            await ExecuteAsync(db,tx,database.Select("DELETE dbo.PB_Page WHERE ProjectId=@project AND PortfolioId=@portfolio AND Id=@id","DELETE FROM PB_Page WHERE ProjectId=@project AND PortfolioId=@portfolio AND Id=@id"),ct,
                 ("@project",a),("@portfolio",b),("@id",c));
         var stalePortfolios=new List<(string,string)>();
-        await using(var cmd=new SqlCommand("SELECT ProjectId,Id FROM dbo.PB_Portfolio",db,tx))
+        await using(var cmd=database.Command(database.Select("SELECT ProjectId,Id FROM dbo.PB_Portfolio","SELECT ProjectId,Id FROM PB_Portfolio"),db,tx))
         await using(var rows=await cmd.ExecuteReaderAsync(ct))
             while(await rows.ReadAsync(ct))
             {
@@ -379,21 +371,21 @@ IF @@ROWCOUNT=0 INSERT dbo.PB_Page(ProjectId,PortfolioId,Id,Title,Position) VALU
                 if(!wantedPortfolios.Contains(a+"\u001f"+b))stalePortfolios.Add((a,b));
             }
         foreach(var (a,b) in stalePortfolios)
-            await ExecuteAsync(db,tx,"DELETE dbo.PB_Portfolio WHERE ProjectId=@project AND Id=@id",ct,("@project",a),("@id",b));
+            await ExecuteAsync(db,tx,database.Select("DELETE dbo.PB_Portfolio WHERE ProjectId=@project AND Id=@id","DELETE FROM PB_Portfolio WHERE ProjectId=@project AND Id=@id"),ct,("@project",a),("@id",b));
         var staleProjects=new List<string>();
-        await using(var cmd=new SqlCommand("SELECT Id FROM dbo.PB_Project",db,tx))
+        await using(var cmd=database.Command(database.Select("SELECT Id FROM dbo.PB_Project","SELECT Id FROM PB_Project"),db,tx))
         await using(var rows=await cmd.ExecuteReaderAsync(ct))
             while(await rows.ReadAsync(ct))
                 if(!wantedProjects.Contains(rows.GetString(0)))staleProjects.Add(rows.GetString(0));
         foreach(var id in staleProjects)
-            await ExecuteAsync(db,tx,"DELETE dbo.PB_Project WHERE Id=@id",ct,("@id",id));
+            await ExecuteAsync(db,tx,database.Select("DELETE dbo.PB_Project WHERE Id=@id","DELETE FROM PB_Project WHERE Id=@id"),ct,("@id",id));
     }
 
-    private static async Task ExecuteAsync(SqlConnection db,SqlTransaction tx,string statement,
+    private async Task ExecuteAsync(DbConnection db,DbTransaction tx,string statement,
         CancellationToken ct,params (string Name,object Value)[] parameters)
     {
-        await using var cmd=new SqlCommand(statement,db,tx);
-        foreach(var (name,value) in parameters)cmd.Parameters.AddWithValue(name,value);
+        await using var cmd=database.Command(statement,db,tx);
+        foreach(var (name,value) in parameters)PortfolioDatabase.AddInferred(cmd,name,value);
         await cmd.ExecuteNonQueryAsync(ct);
     }
 }

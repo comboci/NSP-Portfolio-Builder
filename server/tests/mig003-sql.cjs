@@ -3,7 +3,8 @@ const assert=require('node:assert/strict');
 const {execFileSync}=require('node:child_process');
 const fs=require('node:fs');
 const path=require('node:path');
-const root='http://127.0.0.1:5098/api/';
+const root=process.env.NSP_TEST_API_ROOT||'http://127.0.0.1:5098/api/';
+const sqlite=process.env.Portfolio__DatabaseProvider==='SQLite';
 const image='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0yQAAAAASUVORK5CYII=';
 const page=(id,title)=>({id,title,visualObjects:[]});
 function project(id,title){const pages=[page('g1',title),page('g2','unchanged')];return {activeWorkspaceId:id,activeWorkspaceName:id,activePortfolioId:'f1',portfolios:[{id:'f1',name:'portfolio',pages}],pages,imageLibrary:[{id:'img',src:image}],customComponents:[]};}
@@ -18,11 +19,16 @@ async function http(route,method='GET',body=null,expected=200){
  return contentType.includes('application/zip')?new Uint8Array(await response.arrayBuffer()):contentType.includes('json')?await response.json():await response.text();
 }
 function sql(query){
+ if(sqlite){
+  const {DatabaseSync}=require('node:sqlite');
+  const db=new DatabaseSync(path.join(process.env.Portfolio__DataRoot,'database','Portfolio.db'),{readOnly:true});
+  try {const row=db.prepare(query.replace(/^SET NOCOUNT ON; /,'').replaceAll('dbo.','')).get();return String(Object.values(row)[0]);}finally{db.close();}
+ }
  return execFileSync('docker',['exec',process.env.SQL_CI_CONTAINER,'/opt/mssql-tools18/bin/sqlcmd','-S','localhost','-U','sa','-P',process.env.SQL_CI_PASSWORD,'-C','-b','-d','NSPPortfolioCi','-h','-1','-W','-Q',query],{encoding:'utf8'}).trim();
 }
 (async()=>{
  let ready=false;
- for(let i=0;i<90;i++){try{const health=await http('health');if(health.schema===3){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,1000));}
+ for(let i=0;i<90;i++){try{const health=await http('health');if(health.schema===3&&health.databaseProvider===(sqlite?'SQLite':'SqlServer')){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,1000));}
  assert.ok(ready,'SQL health schema 3');
  assert.equal((await http('v1/workspace')).exists,false);
  assert.equal((await http('v1/workspace','PUT',{expectedRevision:0,payload:JSON.stringify(first)})).revision,1);
@@ -80,5 +86,6 @@ function sql(query){
  assert.equal(blocked.status,403);assert.equal((await http('v1/workspace')).revision,4);
  const headers=await fetch(root+'health');assert.equal(headers.headers.get('x-content-type-options'),'nosniff');assert.equal(headers.headers.get('x-frame-options'),'DENY');assert.equal(headers.headers.get('strict-transport-security'),null);
  console.log('PASS MIG-005 SQL named restore, CAS, raw-only rejection, transactional pre-restore checkpoint, origin and response headers.');
- console.log('PASS real SQL schema 3: independent page, stale CAS, owner isolation, dedup/roundtrip, backups, exact project deletion, server ZIP CRC and corrupt input.');
+ console.log('PASS '+(sqlite?'SQLite':'SQL Server')+' schema 3: independent page, stale CAS, owner isolation, dedup/roundtrip, backups, exact project deletion, server ZIP CRC and corrupt input.');
+ if(!sqlite)execFileSync(process.execPath,[path.join(__dirname,'mig006-sqlite.cjs')],{stdio:'inherit',env:process.env});
 })().catch(error=>{console.error(error);process.exitCode=1;});

@@ -1,7 +1,7 @@
 using System.Data;
 using System.Security.Cryptography;
 using System.Text.Json.Nodes;
-using Microsoft.Data.SqlClient;
+using System.Data.Common;
 
 namespace NSP.Portfolio.Server;
 
@@ -87,19 +87,28 @@ public sealed partial class PortfolioAssets
             throw new IOException("Asset hash mismatch; existing data not overwritten.");
     }
 
-    internal static async Task RegisterInlineAsync(SqlConnection db,SqlTransaction tx,IReadOnlyList<InlineImage> images,CancellationToken ct)
+    internal async Task RegisterInlineAsync(DbConnection db,DbTransaction tx,IReadOnlyList<InlineImage> images,CancellationToken ct)
     {
         foreach(var image in images)
         {
-            await using var cmd=new SqlCommand(@"
+            await using var cmd=database.Command(database.Select(@"
 IF NOT EXISTS(SELECT 1 FROM dbo.PB_Asset WITH(UPDLOCK,HOLDLOCK) WHERE Sha256=@sha)
  INSERT dbo.PB_Asset(Sha256,MediaType,Bytes) VALUES(@sha,@type,@bytes);
 IF NOT EXISTS(SELECT 1 FROM dbo.PB_Asset WHERE Sha256=@sha AND MediaType=@type AND Bytes=@bytes)
- THROW 51003,'Asset identity mismatch.',1;",db,tx);
-            cmd.Parameters.Add("@sha",SqlDbType.Char,64).Value=image.Digest;
-            cmd.Parameters.Add("@type",SqlDbType.VarChar,40).Value=image.MediaType;
-            cmd.Parameters.Add("@bytes",SqlDbType.BigInt).Value=image.Length;
+ THROW 51003,'Asset identity mismatch.',1;","INSERT INTO PB_Asset(Sha256,MediaType,Bytes) VALUES(@sha,@type,@bytes) ON CONFLICT(Sha256) DO NOTHING;"),db,tx);
+            PortfolioDatabase.Add(cmd,"@sha",DbType.AnsiStringFixedLength,64,image.Digest);
+            PortfolioDatabase.Add(cmd,"@type",DbType.AnsiString,40,image.MediaType);
+            PortfolioDatabase.Add(cmd,"@bytes",DbType.Int64,0,image.Length);
             await cmd.ExecuteNonQueryAsync(ct);
+            if(database.IsSqlite)
+            {
+                await using var verify=database.Command("SELECT COUNT(*) FROM PB_Asset WHERE Sha256=@sha AND MediaType=@type AND Bytes=@bytes",db,tx);
+                PortfolioDatabase.AddInferred(verify,"@sha",image.Digest);
+                PortfolioDatabase.AddInferred(verify,"@type",image.MediaType);
+                PortfolioDatabase.AddInferred(verify,"@bytes",image.Length);
+                if(Convert.ToInt32(await verify.ExecuteScalarAsync(ct))!=1)
+                    throw new InvalidDataException("Asset identity mismatch.");
+            }
         }
     }
 

@@ -1,0 +1,16 @@
+CREATE TABLE PB_Schema(Version INTEGER NOT NULL PRIMARY KEY, AppliedAtUtc TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f','now')));
+CREATE TABLE PB_Workspace(Id INTEGER NOT NULL PRIMARY KEY CHECK(Id=1), Revision INTEGER NOT NULL CHECK(Revision>=1), Payload TEXT NOT NULL CHECK(json_valid(Payload)), UpdatedAtUtc TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f','now')), UpdatedBy TEXT NOT NULL, LastDiskOperation TEXT);
+CREATE TABLE PB_Project(Id TEXT COLLATE BINARY NOT NULL PRIMARY KEY, Name TEXT NOT NULL, Position INTEGER NOT NULL, UpdatedAtUtc TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f','now')));
+CREATE INDEX IX_PB_Project_Position ON PB_Project(Position,Id);
+CREATE TABLE PB_Portfolio(ProjectId TEXT COLLATE BINARY NOT NULL, Id TEXT COLLATE BINARY NOT NULL, Name TEXT NOT NULL, Position INTEGER NOT NULL, PRIMARY KEY(ProjectId,Id), FOREIGN KEY(ProjectId) REFERENCES PB_Project(Id) ON DELETE CASCADE);
+CREATE INDEX IX_PB_Portfolio_Position ON PB_Portfolio(ProjectId,Position,Id);
+CREATE TABLE PB_Page(ProjectId TEXT COLLATE BINARY NOT NULL, PortfolioId TEXT COLLATE BINARY NOT NULL, Id TEXT COLLATE BINARY NOT NULL, Title TEXT NOT NULL, Position INTEGER NOT NULL, PagePayload TEXT CHECK(PagePayload IS NULL OR json_valid(PagePayload)), PageRevision INTEGER CHECK(PageRevision IS NULL OR PageRevision>=1), PRIMARY KEY(ProjectId,PortfolioId,Id), FOREIGN KEY(ProjectId,PortfolioId) REFERENCES PB_Portfolio(ProjectId,Id) ON DELETE CASCADE);
+CREATE INDEX IX_PB_Page_Position ON PB_Page(ProjectId,PortfolioId,Position,Id);
+CREATE TABLE PB_Asset(Sha256 TEXT COLLATE BINARY NOT NULL PRIMARY KEY CHECK(length(Sha256)=64), MediaType TEXT NOT NULL, Bytes INTEGER NOT NULL CHECK(Bytes>0), CreatedAtUtc TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f','now')));
+CREATE TABLE PB_ProjectAsset(ProjectId TEXT COLLATE BINARY NOT NULL, AssetSha256 TEXT COLLATE BINARY NOT NULL, PRIMARY KEY(ProjectId,AssetSha256), FOREIGN KEY(ProjectId) REFERENCES PB_Project(Id) ON DELETE CASCADE, FOREIGN KEY(AssetSha256) REFERENCES PB_Asset(Sha256));
+CREATE INDEX IX_PB_ProjectAsset_Sha ON PB_ProjectAsset(AssetSha256);
+CREATE TABLE PB_Backup(Id INTEGER PRIMARY KEY AUTOINCREMENT, Name TEXT NOT NULL, WorkspaceRevision INTEGER NOT NULL, Payload TEXT NOT NULL CHECK(json_valid(Payload)), CreatedBy TEXT NOT NULL, CreatedAtUtc TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f','now')), RawOnly INTEGER NOT NULL DEFAULT 0 CHECK(RawOnly IN (0,1)));
+CREATE INDEX IX_PB_Backup_Recent ON PB_Backup(CreatedAtUtc DESC,Id DESC);
+INSERT INTO PB_Schema(Version) VALUES(1),(2),(3);
+PRAGMA application_id=1314082896;
+PRAGMA user_version=3;

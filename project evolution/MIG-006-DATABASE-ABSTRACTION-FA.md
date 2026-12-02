@@ -19,3 +19,16 @@ F: run both provider suites, concurrent save and restore tests, crash/restart, I
 G: benchmark modular UI/renderer and server export improvements separately after parity.
 
 Provider change is a controlled migration, not merely a connection string change. No untested stage is marked PASS.
+
+## Phase B: SQLite qualification candidate
+- One shared relational workspace implementation, explicit SQL dialects, common API interfaces; no duplicated business logic.
+- SQLite ADO.NET (Microsoft.Data.Sqlite 10.0.15), same logical schema 3, foreign keys, WAL, FULL synchronous, bounded busy timeout, non-deferred writer transactions for CAS.
+- Fixed server-local database path under DataRoot/database/Portfolio.db; no creation or provider fallback on startup.
+- Initialization is explicit and requires an empty, dedicated DataRoot; SQLite is gated to Development pending deployment and migration qualification.
+- Existing SQL Server provider remains default and its statements/locking are preserved. No new release number or install package approval.
+- Common live contract suite runs against both providers; SQLite additionally checks initialization/refusal, concurrent writes, restart and integrity.
+- The legacy editor shell still displays SQL-oriented labels and retains its local feature paths; phase D will remove these. Do not deploy the candidate as production.
+- Run after Release build (PowerShell example, dedicated empty directory):
+  `$env:ASPNETCORE_ENVIRONMENT='Development'; $env:Portfolio__DatabaseProvider='SQLite'; $env:Portfolio__DataRoot='D:\\NSPPortfolio-Qualification'; Remove-Item Env:ConnectionStrings__Portfolio -ErrorAction SilentlyContinue; dotnet .\\server\\bin\\Release\\net10.0\\NSP.Portfolio.Server.dll --initialize-sqlite`
+  This initializes a NEW empty test DB only. Never point at a live root.
+- Build and runtime results must be taken from CI on this exact commit.
