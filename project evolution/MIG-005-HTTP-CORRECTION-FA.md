@@ -16,3 +16,7 @@ See [deployment guide](../deployment/README-FA.md).
 - [HTTP artifact](https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/46852295992/artifacts/15589601671): NSPPortfolio-HTTP-Schema3, 27,136,489 bytes; verified 56-file manifest. The prior HTTPS artifact is superseded.
 - [Browser run 46852295913](https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/46852295913): in_progress at checkpoint; no final result claimed.
 - Owner IIS and GWD deployment/rollback remain untested; GWD V299 and NSPOffice profiles unchanged. HTTP LAN-only requirement confirmed; no live installation.
+
+## GWD integration correction — 0.4.3
+
+Previous 46852295913 timeout diagnosed by run 46855570921: synthetic route.fulfill baseline navigation in insecure origin lost the actual response address space; Chromium blocked same-origin subresources as loopback private network requests. Separate actual unmodified HTTP nonsecure regression and synthetic A/B on loopback; no browser policy override. GWD V302 dedicated menu uses fixed embedded scripts and a new running release identity gate; no generic db_owner provisioning. Server 0.4.3 requires HTTP manifest releaseId/commit to match active path and Health during activation/rollback. CI and owner acceptance tracked separately.

@@ -1,3 +1,7 @@
+# NSP Portfolio Server 0.4.3 — HTTP only / GWD dedicated workflow
+
+The HTTP package now captures its release manifest identity at startup; /api/health and /api/v1/health report the actual assembly version, releaseId and commit. GWD V302's dedicated workflow requires the verified 0.4.3+ package. Prior HTTP/HTTPS deployment instructions below are historical. See [current deployment guide](../deployment/README-FA.md).
+
 # NSP Portfolio Server 0.4.2 — HTTP only
 
 Owner corrected deployment protocol to HTTP only; see [current guide](../deployment/README-FA.md). Previous HTTPS guidance below is historical and must not be used. Browser V348 / Schema 3 remain. No certificate for web transport; SQL encryption is unchanged. No GWD or NSPOffice changes.

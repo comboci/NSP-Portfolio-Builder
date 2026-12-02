@@ -103,7 +103,7 @@ function Read-NspRelease([string]$Root) {
     $m=Get-Content -LiteralPath (Join-Path $rootPath $script:NspManifest) -Raw | ConvertFrom-Json
     if ($m.contract -ne 2 -or $m.protocol -cne 'http' -or $m.sqlSchema -ne 3 -or $m.browserVersion -ne 348 -or
         [string]$m.commit -notmatch '^[a-f0-9]{40}$' -or [string]$m.releaseId -notmatch '^0\.4\.[0-9]+-[a-f0-9]{12}$' -or
-        [version]$m.serverVersion -lt [version]'0.4.2' -or $m.releaseId -cne ($m.serverVersion+'-'+$m.commit.Substring(0,12))) {
+        [version]$m.serverVersion -lt [version]'0.4.3' -or $m.releaseId -cne ($m.serverVersion+'-'+$m.commit.Substring(0,12))) {
         throw 'Release is not a compatible hardened Schema 3 package.'
     }
     $actualVersion=[Diagnostics.FileVersionInfo]::GetVersionInfo((Join-Path $rootPath 'NSP.Portfolio.Server.dll')).FileVersion
@@ -201,14 +201,18 @@ function Assert-NspHttpHost([string]$HttpHost,[string]$Ip) {
     $addresses=@([Net.Dns]::GetHostAddresses($HttpHost) | ForEach-Object {$_.IPAddressToString} | Select-Object -Unique)
     if ($addresses.Count -ne 1 -or $addresses[0] -ne $Ip) { throw 'HTTP hostname does not resolve uniquely to the selected IPv4 binding.' }
 }
-function Test-NspHttpHealth([string]$HttpHost,[int]$Attempts=12) {
+function Test-NspHttpHealth([string]$HttpHost,[string]$ExpectedReleaseId,[int]$Attempts=12) {
+    if($ExpectedReleaseId -notmatch '^0\.4\.[0-9]+-[a-f0-9]{12}$'){throw 'Expected HTTP release identity is missing.'}
     $url='http://'+$HttpHost+':5088/api/health'
     for ($n=1; $n -le $Attempts; $n++) {
         try {
-            # Do not follow redirects or switch protocol.
             $r=Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 6 -MaximumRedirection 0 -ErrorAction Stop
             $json=$r.Content | ConvertFrom-Json
-            if ($r.StatusCode -eq 200 -and $json.status -eq 'ready' -and $json.service -eq 'NSP.Portfolio.Server' -and $json.schema -eq 3 -and $json.protocol -ceq 'http') { return $true }
+            if ($r.StatusCode -eq 200 -and $json.status -eq 'ready' -and
+               $json.service -eq 'NSP.Portfolio.Server' -and $json.schema -eq 3 -and $json.protocol -ceq 'http' -and
+               $json.browserVersion -eq 348 -and $json.releaseId -ceq $ExpectedReleaseId -and
+               $json.version -ceq $ExpectedReleaseId.Split('-')[0] -and
+               $json.commit -cmatch '^[a-f0-9]{40}$' -and $json.commit.Substring(0,12) -ceq $ExpectedReleaseId.Split('-')[1]) { return $true }
         } catch { }
         Start-Sleep -Seconds 1
     }
@@ -255,4 +259,21 @@ function Set-NspReleasePath([string]$HostingRoot,[string]$Expected,[string]$Next
         $sm.Sites[$script:NspSite].Applications['/'].VirtualDirectories['/'].PhysicalPath=$Next
         $sm.CommitChanges()
     } finally { $sm.Dispose() }
+}
+
+function Assert-NspActiveRelease([string]$HostingRoot,[string]$ExpectedPath,[string]$ExpectedId) {
+    $sm=Open-NspIis
+    try {
+        $actual=Assert-NspSite $sm $HostingRoot
+        if($actual -ine $ExpectedPath -or (Read-NspRelease $actual).releaseId -cne $ExpectedId){
+            throw 'IIS physical path or release identity differs from the intended version.'
+        }
+    }finally{$sm.Dispose()}
+}
+function Assert-NspNoInterruptedActivation([string]$HostingRoot) {
+    foreach($journal in Get-ChildItem -LiteralPath $HostingRoot -Filter 'activation-*.json' -File){
+        if(-not(Test-Path -LiteralPath ($journal.FullName+'.result') -PathType Leaf)){
+            throw ('Unresolved activation journal: '+$journal.FullName+'. Inspect IIS and retain all releases before manual recovery.')
+        }
+    }
 }

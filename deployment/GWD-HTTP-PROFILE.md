@@ -1,16 +1,3 @@
-# GWD — HTTP target profile (planning only)
+# GWD — dedicated HTTP deployment contract
 
-Owner corrected the requirement: HTTP only, no HTTPS. GWD V299 already uses HTTP. No GWD source or existing profile has been modified.
-
-| Field | Target |
-|---|---|
-| Site | NSPPortfolio |
-| Pool | NSPPortfolioPool |
-| Port | 5088 |
-| Scheme | HTTP |
-| HealthPath | /api/health |
-| Database | NSPPortfolio |
-| Browser | V348 |
-| Framework | .NET 10 |
-
-Do not import an NSPOffice profile or deploy with current GWD until the Portfolio-specific prepared package/release-marker contract and externally provisioned least-privilege SQL path have been validated. GWD V299's ordinary SQL preparation grants db_owner to the app-pool principal and its prepared publish requires wwwroot; it expects live GWD-specific release markers. No automatic workaround or privilege expansion. Use the independent HTTP package/scripts documented in README-FA.md.
+Server 0.4.3+ / Browser V348 / Schema 3 / HTTP only :5088. GWD V302 adds File > NSP Portfolio HTTP (5088) with fixed embedded deployment scripts (no execution of scripts from downloaded packages). Select the package's publish directory. Use Check / Plan before Apply: Validate, Install, InitializeSql, Activate; later Update, Rollback, Backup, RestoreDrill. Do not use the generic GWD project/SQL deployment for reserved NSPPortfolio site/pool/database. No NSPOffice profile or port 80 changes. Running release identity must match the verified publish manifest over HTTP. Old HTTPS and pre-identity HTTP packages are rejected for activation. Real owner IIS/SQL and Windows authorization acceptance remains separate. See README-FA.md.

@@ -4,7 +4,7 @@
 
 - سایت NSPPortfolio، App Pool NSPPortfolioPool، یک Binding HTTP روی IPv4 مشخص و پورت 5088. آدرس http://SERVER-IP:5088، بدون HTTPS، گواهی وب، Redirect یا HSTS.
 - NSPOffice و پورت 80، سایر سایت‌ها، App Poolها، سرویس‌های IIS و دیتابیس‌ها تغییر نمی‌کنند. هیچ iisreset، DROP DATABASE یا RESTORE WITH REPLACE در اسکریپت‌ها نیست.
-- Server 0.4.2 / Browser V348 / SQL Schema 3. بسته NSPPortfolio-HTTP-Schema3 با manifest contract 2 و protocol=http؛ rollback به بسته HTTPS 0.4.1 مجاز نیست.
+- Server 0.4.3 / Browser V348 / SQL Schema 3. بسته NSPPortfolio-HTTP-Schema3 با manifest contract 2 و protocol=http؛ rollback به بسته HTTPS 0.4.1 مجاز نیست.
 - HTTP رمزنگاری یا حفاظت شبکه‌ای داده ارائه نمی‌کند. فقط LAN مورد اعتماد، بدون Internet exposure/port forwarding؛ محدودسازی TCP 5088 به subnetهای مجاز توسط IT. Windows Authentication و role allowlist باقی می‌ماند. برای وب گواهی لازم نیست؛ رمزنگاری مستقل اتصال SQL و اعتبارسنجی آن حفظ می‌شود.
 - مسیرهای پیشنهادی: D:\NSPPortfolio (نسخه‌های باینری)، D:\NSPPortfolioData (Asset)، D:\NSPPortfolioBackups (backup). مسیرها مستقل، محلی، بدون junction/symlink و خارج از پوشه تمام سایت‌های دیگر.
 - پیش‌نیازها: .NET 10 Hosting Bundle، IIS Windows Authentication، SQL محلی. هیچ پیش‌نیاز سراسری خودکار نصب نمی‌شود.
@@ -16,7 +16,7 @@ GitHub Actions — Portfolio Server .NET 10 Build، Artifact NSPPortfolio-HTTP-S
 
     dotnet publish .\server\NSP.Portfolio.Server.csproj -c Release -o D:\NSPPortfolioBuild\publish
     $sha = (git rev-parse HEAD).Trim()
-    .\deployment\New-NSPPortfolioManifest.ps1 -PublishFolder D:\NSPPortfolioBuild\publish -SourceCommit $sha -ServerVersion 0.4.2
+    .\deployment\New-NSPPortfolioManifest.ps1 -PublishFolder D:\NSPPortfolioBuild\publish -SourceCommit $sha -ServerVersion 0.4.3
     .\deployment\Test-NSPPortfolioPackage.ps1 -PublishFolder D:\NSPPortfolioBuild\publish
 
 در Windows PowerShell elevated و از پوشه deployment بسته:
@@ -55,7 +55,11 @@ GWD فعلی HTTP را پشتیبانی می‌کند. توسعه HTTPS لغو �
 ## به‌روزرسانی و Rollback باینری
     .\Activate-NSPPortfolioRelease.ps1 -PackageFolder <verified publish> -HttpHost <actual host>
     .\Activate-NSPPortfolioRelease.ps1 -PackageFolder <verified publish> -HttpHost <actual host> -Apply
-فقط سایت/Pool اختصاصی متوقف، مسیر release تغییر و Health HTTP (بدون redirect) بررسی می‌شود؛ در صورت شکست، بازگشت به release قبلی سازگار و حفظ journal. Rollback دستی تنها به release HTTP سازگار (0.4.2+ و manifest contract 2) با -ReleaseId. داده SQL/Asset بازنویسی نمی‌شود.
+فقط سایت/Pool اختصاصی متوقف، مسیر release تغییر و Health HTTP (بدون redirect) بررسی می‌شود؛ در صورت شکست، بازگشت به release قبلی سازگار و حفظ journal. Rollback دستی تنها به release HTTP سازگار (0.4.3+ و manifest contract 2) با -ReleaseId. داده SQL/Asset بازنویسی نمی‌شود.
 
 ## Acceptance واقعی
 قبل/بعد inventory IIS/Binding/Pool و NSPOffice:80، آزمون HTTP 5088 از LAN، عدم redirect و HTTPS listener، firewall، Windows manager/reader/denial، SQL readiness، مرورگر غیرsecure، PDF/ZIP/Undo/Redo، بکاپ/restore drill، و rollback واقعی. CI به معنی نصب روی سرور مالک نیست.
+
+## GWD V302 — dedicated HTTP workflow
+
+از مسیر File > NSP Portfolio HTTP (5088) استفاده کنید؛ این مسیر مستقل از پروفایل عمومی NSPOffice و SQL db_owner است. بسته 0.4.3+ دارای manifest انتخاب شود. ابتدا Validate، سپس Install، InitializeSql، Activate؛ هر عملیات با Check / Plan و سپس Apply. Update و Rollback هم در همان پنجره هستند. Health باید شناسه releaseId و commit دقیق بسته را برگرداند و مسیر IIS مجدداً بررسی می‌شود. بسته‌های قبل از 0.4.3 برای این workflow پذیرفته نمی‌شوند. اگر journal عملیات قبلی ناتمام مانده باشد، retry مسدود است. اجرای واقعی IIS/SQL سرور مالک هنوز باید تأیید شود.

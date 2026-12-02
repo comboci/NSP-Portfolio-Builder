@@ -15,6 +15,7 @@ try {
     $sm=Open-NspIis
     try {
         $previous=Assert-NspSite $sm $HostingRoot
+        Assert-NspNoInterruptedActivation $HostingRoot
         $binding=$sm.Sites[$script:NspSite].Bindings[0].BindingInformation
         $ip=$binding.Substring(0,$binding.IndexOf(':'));Assert-NspHttpHost $HttpHost $ip
         $previousRunning=([string]$sm.Sites[$script:NspSite].State -eq 'Started' -and [string]$sm.ApplicationPools[$script:NspPool].State -eq 'Started')
@@ -42,8 +43,10 @@ try {
     try {
         Stop-NspOnly $HostingRoot
         if ($next -ine $previous) { Set-NspReleasePath $HostingRoot $previous $next }
+        Assert-NspActiveRelease $HostingRoot $next $new.releaseId
         Start-NspOnly $HostingRoot
-        if (-not (Test-NspHttpHealth $HttpHost)) { throw 'HTTP readiness failed.' }
+        if (-not (Test-NspHttpHealth $HttpHost $new.releaseId)) { throw 'HTTP readiness or running release identity failed.' }
+        Assert-NspActiveRelease $HostingRoot $next $new.releaseId
         [pscustomobject]@{status='HEALTHY';old=$previous;next=$next;checkedUtc=[DateTime]::UtcNow.ToString('O')} |
             ConvertTo-Json | Set-Content -LiteralPath ($journal+'.result') -Encoding UTF8
         Write-Output 'HTTP health passed. Owner role/access and real browser acceptance remain separate checks.'
@@ -57,7 +60,8 @@ try {
             if ($actual -ine $next -and $actual -ine $previous) { throw 'Unexpected concurrent path change; manual recovery required.' }
             if ($actual -ine $previous) { [void](Read-NspRelease $previous);Set-NspReleasePath $HostingRoot $actual $previous }
             if ($previousRunning -and $next -ine $previous) {
-                Start-NspOnly $HostingRoot;$recovered=Test-NspHttpHealth $HttpHost
+                Assert-NspActiveRelease $HostingRoot $previous $old.releaseId
+                Start-NspOnly $HostingRoot;$recovered=Test-NspHttpHealth $HttpHost $old.releaseId
                 if(-not $recovered){Stop-NspOnly $HostingRoot}
             }
         } catch { Write-Warning ('Rollback not verified: '+$_.Exception.Message);try{Stop-NspOnly $HostingRoot}catch{Write-Warning 'Could not verify dedicated target stopped.'} }

@@ -24,6 +24,7 @@ builder.Services.AddProblemDetails();
 
 var app=builder.Build();
 var editor=new EditorShell();
+var release=PortfolioRelease.Read();
 app.Use(async(context,next)=>{
     context.Response.Headers.CacheControl="no-store";
     context.Response.Headers["X-Content-Type-Options"]="nosniff";
@@ -98,7 +99,7 @@ async Task<IResult> Health(PortfolioSqlStore store,ILogger<Program> logger,Cance
         using var deadline=CancellationTokenSource.CreateLinkedTokenSource(ct);
         deadline.CancelAfter(TimeSpan.FromSeconds(6));
         var ready=(access.Configured||allowLocal)&&readiness.StorageReady()&&await store.IsReadyAsync(deadline.Token);
-        return ready ? Results.Ok(new {status="ready",service="NSP.Portfolio.Server",schema=3,version="0.4.2",browserVersion=348,protocol="http"}) :
+        return ready ? Results.Ok(new {status="ready",service="NSP.Portfolio.Server",schema=3,version=release.Version,browserVersion=348,protocol="http",releaseId=release.ReleaseId,commit=release.Commit}) :
             Results.Json(new {status="not-ready"},statusCode:503);
     }
     catch(Exception e)

@@ -26,6 +26,12 @@ try{
     $dest=Copy-NspRelease $PublishFolder $one
     Check ((Read-NspRelease $dest).commit -ceq $release.commit) 'copy new release verified'
     Check ((Copy-NspRelease $PublishFolder $one) -ieq $dest) 'same immutable release reused'
+    $journal=Join-Path $one 'activation-test.json'
+    Set-Content -LiteralPath $journal -Value '{}'
+    MustReject {Assert-NspNoInterruptedActivation $one} 'interrupted activation journal blocks retry'
+    Set-Content -LiteralPath ($journal+'.result') -Value '{}'
+    Assert-NspNoInterruptedActivation $one
+    Check $true 'completed journal recognized'
     $file=Join-Path $dest 'EditorSource/index.html'
     Add-Content -LiteralPath $file -Value 'test-only corruption'
     MustReject {Read-NspRelease $dest} 'tampered release rejected'
