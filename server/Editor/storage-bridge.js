@@ -1,7 +1,6 @@
 // MIG-002: install the server transport before V348 starts its storage IIFE.
-// IndexedDB project/backups are NEVER opened in this served editor. The original
-// standalone editor remains unchanged. Optional local file-handle journal is
-// still guarded by V348; its commit receipt lives atomically in SQL.
+// Server storage is authoritative. The template has no browser database or
+// local project folder journal. All writes retain the server CAS contract.
 const serverWorkspaceClient=window.NspWorkspaceApi.createWorkspaceClient();
 V.storageBackend='sqlserver';
 openBrowser=async function(){
@@ -18,7 +17,7 @@ readBrowserSnapshot=async function(){
 browserCompareAndWriteRaw=async function(payload,diskOperation=null){
  const deleteId=V.serverDeleteProjectId;
  if(deleteId)delete V.serverDeleteProjectId;
- if(deleteId&&diskOperation)throw Error('Invalid combined delete and local disk receipt.');
+ if(diskOperation!==null)throw Error('LOCAL_DISK_OPERATION_DISABLED');
  const next=deleteId?await serverWorkspaceClient.deleteProject(browserRevision,deleteId,payload):
   await serverWorkspaceClient.save(browserRevision,payload,diskOperation);
  browserRevision=next;V.workspaceRevision=next;
@@ -34,7 +33,7 @@ request=async function(store,method,...args){
 createBrowserBackup=async function(name,rawOnly=false){
  return serverWorkspaceClient.createBackup(name,browserRevision,rawOnly);
 };
-V.diskWorkspaceReceipt=(id,baseRevision)=>serverWorkspaceClient.diskReceipt(id,baseRevision);
+V.diskWorkspaceReceipt=async()=>{throw Error('LOCAL_DISK_OPERATION_DISABLED');};
 
 // Retain V348 mergeSavedPage validation and queue semantics. A newly appended
 // component dependency requires full save; ordinary page writes are scoped.

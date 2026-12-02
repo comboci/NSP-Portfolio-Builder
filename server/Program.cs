@@ -34,7 +34,7 @@ builder.Services.AddSingleton<IPortfolioWorkspaceStore>(new PortfolioRelationalS
 builder.Services.AddProblemDetails();
 
 var app=builder.Build();
-var editor=new EditorShell();
+var editor=new EditorShell(database.Provider);
 var release=PortfolioRelease.Read();
 app.Use(async(context,next)=>{
     context.Response.Headers.CacheControl="no-store";

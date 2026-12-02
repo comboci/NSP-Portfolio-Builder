@@ -57,11 +57,18 @@ async function fresh(browser,mode){
  page.on('requestfailed',r=>network.push({url:r.url(),error:r.failure()?.errorText}));
  page.on('response',r=>{if(r.url().includes('/api/')||r.status()>=400)network.push({url:r.url(),status:r.status()});});
  page.on('dialog',async d=>{dialogs.push({type:d.type(),message:d.message()});if(d.type()==='confirm')await d.accept();else if(d.type()==='prompt')await d.accept('MIG004 QA backup');else await d.dismiss();});
+ await page.addInitScript(()=>{
+  window.__nspLocalPersistenceAttempts=0;
+  const denied=()=>{window.__nspLocalPersistenceAttempts++;throw Error('Unexpected local persistence API');};
+  if(window.indexedDB)Object.defineProperty(IDBFactory.prototype,'open',{value:denied,configurable:true});
+  for(const name of ['showDirectoryPicker','showSaveFilePicker'])Object.defineProperty(window,name,{value:denied,configurable:true});
+ });
  await page.addInitScript(()=>{const start=()=>new MutationObserver(()=>{const save=document.querySelector('.v275-leave-dialog[open] button[value=save]');if(save)save.click();}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});if(document.documentElement)start();else document.addEventListener('DOMContentLoaded',start,{once:true});});
  const t=Date.now();
  try{
   const response=await page.goto(url,{waitUntil:'load'});assert.equal(response?.status(),200);
   await ready(page);
+  assert.equal(await page.evaluate(()=>window.__nspLocalPersistenceAttempts),0,'Server editor attempted local persistence on startup');
  }catch(e){
   const startup=await page.evaluate(()=>({url:location.href,secure:isSecureContext,storage:typeof indexedDB,locks:typeof navigator.locks,
    state:window.V13?.persistenceState,blocked:window.V13?.saveBlocked,error:window.V13?.saveError,notice:window.V13?.startupNotice,
@@ -79,7 +86,7 @@ async function ready(page){
  const state=await page.evaluate(()=>({state:V13.persistenceState,blocked:V13.saveBlocked,error:V13.saveError,notice:V13.startupNotice}));
  assert.equal(state.state,'saved',JSON.stringify(state));assert.equal(state.blocked,false,JSON.stringify(state));
 }
-async function flush(page){await page.evaluate(async()=>{await V13.flushStorage();if(V13.saveError||V13.saveBlocked)throw Error(V13.saveError||'blocked');});await ready(page);}
+async function flush(page){await page.evaluate(async()=>{await V13.flushStorage();if(V13.saveError||V13.saveBlocked)throw Error(V13.saveError||'blocked');});await ready(page);assert.equal(await page.evaluate(()=>window.__nspLocalPersistenceAttempts),0,'Server editor attempted local persistence');}
 async function seed(page){
  const fixture=await page.evaluate(()=>{
   const c=document.createElement('canvas');c.width=64;c.height=64;const g=c.getContext('2d');g.fillStyle='#336699';g.fillRect(0,0,64,64);g.fillStyle='#fff';g.fillRect(8,8,24,24);
@@ -115,7 +122,7 @@ async function open(page,pf,id){
 async function verifyRegression(h,mode){
  const {page}=h;
  const startup=await check(mode,'SQL-backed startup and validated fixture',async()=>{
-  assert.equal(await page.evaluate(()=>V13.storageBackend),'sqlserver');
+  assert.equal(await page.evaluate(()=>V13.storageBackend),process.env.NSP_QA_PROVIDER==='SQLite'?'sqlite':'sqlserver');
   const data=await seed(page);
   if(process.env.NSP_QA_REQUIRE_INSECURE_ORIGIN==='true'){
    const probe=await page.evaluate(async()=>{

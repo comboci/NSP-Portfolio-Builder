@@ -11,7 +11,7 @@ function createWorkspaceClient(fetcher = globalThis.fetch.bind(globalThis)) {
     headers:{Accept:"application/json",...(write?{"Content-Type":"application/json","X-NSP-Write":"1"}:{})},
     ...(write?{body:JSON.stringify(body)}:{})});
   } catch(error) {
-   throw fail(write?"WRITE_UNCERTAIN":"SERVER_UNAVAILABLE",write?"No definitive server acknowledgement. Export the draft and reload before any further write.":"The SQL workspace API could not be reached.");
+   throw fail(write?"WRITE_UNCERTAIN":"SERVER_UNAVAILABLE",write?"No definitive server acknowledgement. Export the draft and reload before any further write.":"The server workspace API could not be reached.");
   }
   if(!response.ok){
    if(response.status===409)throw fail("WRITE_CONFLICT","The server revision changed. Export the draft and reload; no automatic overwrite.");

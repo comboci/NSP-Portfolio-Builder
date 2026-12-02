@@ -1,5 +1,5 @@
 // Server ZIP/delete paths retain the original V348 project validation and
-// rendering. Explicit local file operations remain available separately.
+// rendering. Explicit portable import/export remains; no project-folder permissions.
 async function serverZipRequest(path,body,contentType=null){
  const headers={'X-NSP-Write':'1'};
  if(contentType)headers['Content-Type']=contentType;

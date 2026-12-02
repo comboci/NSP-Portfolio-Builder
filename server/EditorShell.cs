@@ -2,16 +2,15 @@ using System.Reflection;
 
 namespace NSP.Portfolio.Server;
 
-// The canonical Browser V348 remains untouched. Publish links its exact source,
-// then this fail-closed adapter binds its v74 storage closure to SQL and applies
-// the measured MIG-004 selection-set renderer optimization.
+// Server-only editor template. Bind the shared renderer to the selected server
+// database provider; there is no executable standalone editor entry point.
 internal sealed class EditorShell
 {
     private readonly string root = Path.Combine(AppContext.BaseDirectory, "EditorSource");
     public string Html { get; }
     public string ClientScript { get; }
 
-    public EditorShell()
+    public EditorShell(string databaseProvider)
     {
         ClientScript = Resource("workspace-client.js");
         var html = File.ReadAllText(Path.Combine(root,"index.html")).Replace("\r\n","\n");
@@ -66,6 +65,19 @@ internal sealed class EditorShell
         Html=ReplaceOnce(Html,"async function digest(bytes){\n if(globalThis.crypto?.subtle){\n  const hash=new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',bytes));\n  return [...hash].map(n=>n.toString(16).padStart(2,'0')).join('');\n }\n // Fallback is a filename hint only. Every pre-existing file is compared\n // byte-for-byte before it is reused, never overwritten based on a hash.\n let a=2166136261,b=0x9e3779b9;\n for(const v of bytes){a=Math.imul(a^v,16777619);b=Math.imul(b^v,2246822519)}\n return [a>>>0,b>>>0,bytes.length].map(n=>n.toString(16)).join('-');\n}","async function digest(bytes){return globalThis.NspSha256.hex(bytes);}");
         Html=ReplaceOnce(Html,"<script src=\"./workspace-client.js\"></script>",
             "<script>\n"+Resource("sha256-http.js")+"\n</script>\n<script src=\"./workspace-client.js\"></script>");
+        // Keep SQL Server compatibility markers for SQL deployments; reflect SQLite
+        // accurately when the explicit SQLite provider is selected.
+        if(databaseProvider=="SQLite")
+            Html=Html.Replace("sqlserver-mig003","sqlite-mig006",StringComparison.Ordinal)
+                .Replace("'sqlserver'","'sqlite'",StringComparison.Ordinal)
+                .Replace("SQL Server","SQLite",StringComparison.Ordinal)
+                .Replace("SQL؛","SQLite؛",StringComparison.Ordinal)
+                .Replace("SQL.","SQLite.",StringComparison.Ordinal)
+                .Replace("SQL ","SQLite ",StringComparison.Ordinal);
+        if(Html.Contains("indexedDB.open(",StringComparison.Ordinal)||
+           Html.Contains("showDirectoryPicker(",StringComparison.Ordinal)||
+           Html.Contains("createWritable(",StringComparison.Ordinal))
+            throw new InvalidOperationException("Server-only editor contains a local persistence entry point.");
         foreach(var file in new[]{"feature.js","feature.json","SECTIONS_STRUCTURE.json"})
             if(!File.Exists(Catalogue(file)))throw new FileNotFoundException("Missing V348 catalogue asset",Catalogue(file));
     }
