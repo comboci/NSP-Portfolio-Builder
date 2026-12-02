@@ -16,7 +16,11 @@ readBrowserSnapshot=async function(){
  return snapshot;
 };
 browserCompareAndWriteRaw=async function(payload,diskOperation=null){
- const next=await serverWorkspaceClient.save(browserRevision,payload,diskOperation);
+ const deleteId=V.serverDeleteProjectId;
+ if(deleteId)delete V.serverDeleteProjectId;
+ if(deleteId&&diskOperation)throw Error('Invalid combined delete and local disk receipt.');
+ const next=deleteId?await serverWorkspaceClient.deleteProject(browserRevision,deleteId,payload):
+  await serverWorkspaceClient.save(browserRevision,payload,diskOperation);
  browserRevision=next;V.workspaceRevision=next;
  return next;
 };
@@ -31,3 +35,23 @@ createBrowserBackup=async function(name,rawOnly=false){
  return serverWorkspaceClient.createBackup(name,browserRevision,rawOnly);
 };
 V.diskWorkspaceReceipt=(id,baseRevision)=>serverWorkspaceClient.diskReceipt(id,baseRevision);
+
+// Retain V348 mergeSavedPage validation and queue semantics. A newly appended
+// component dependency requires full save; ordinary page writes are scoped.
+const serverFullWrite=write;
+write=async function(payload,diskOperation=null,pageScope=null){
+ if(!pageScope||diskOperation||V.serverDeleteProjectId)return serverFullWrite(payload,diskOperation);
+ if(V.saveBlocked)throw Error('WRITE_CONFLICT: ذخیره مسدود است.');
+ const {projectId,portfolioId,pageId}=pageScope;
+ const owner=(root)=>root.activeWorkspaceId===projectId?root:root.projectWorkspaces?.find(p=>p.id===projectId)?.data;
+ const prior=owner(JSON.parse(lastPayload)),next=owner(JSON.parse(payload));
+ const currentPage=next?.portfolios?.find(p=>p.id===portfolioId)?.pages?.find(p=>p.id===pageId);
+ if(!prior||!currentPage)throw Error('INVALID_PAGE: مالکیت صفحه تأیید نشد.');
+ if(JSON.stringify(prior.customComponents||[])!==JSON.stringify(next.customComponents||[]))
+  return serverFullWrite(payload,null);
+ return V.guardWorkspaceWrite(null,browserRevision,async()=>{
+  const revision=await serverWorkspaceClient.savePage(browserRevision,projectId,portfolioId,pageId,JSON.stringify(currentPage));
+  browserRevision=revision;V.workspaceRevision=revision;
+  return revision;
+ });
+};

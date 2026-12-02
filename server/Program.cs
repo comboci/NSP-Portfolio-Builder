@@ -9,8 +9,9 @@ string connection=builder.Configuration.GetConnectionString("Portfolio")??"";
 string dataRoot=builder.Configuration["Portfolio:DataRoot"]??"";
 bool allowLocal=builder.Configuration.GetValue("Portfolio:AllowAnonymousLoopback",false);
 bool requireHttps=builder.Configuration.GetValue("Portfolio:RequireHttpsForRemote",true);
-builder.Services.AddSingleton(new PortfolioSqlStore(connection));
-builder.Services.AddSingleton(new PortfolioAssets(connection,dataRoot));
+var assetStore=new PortfolioAssets(connection,dataRoot);
+builder.Services.AddSingleton(assetStore);
+builder.Services.AddSingleton(new PortfolioSqlStore(connection,assetStore));
 builder.Services.AddProblemDetails();
 
 var app=builder.Build();
@@ -67,7 +68,7 @@ app.MapGet("/api/health",async(PortfolioSqlStore store,ILogger<Program> logger,C
     try
     {
         var ready=await store.IsReadyAsync(ct);
-        return ready ? Results.Ok(new {status="ready",service="NSP.Portfolio.Server",schema=2}) :
+        return ready ? Results.Ok(new {status="ready",service="NSP.Portfolio.Server",schema=3}) :
             Results.Json(new {status="not-ready",detail="SQL connection or PB tables are not configured"},
                 statusCode:503);
     }
@@ -95,6 +96,24 @@ app.MapPut("/api/v1/workspace",async(WorkspaceWrite update,HttpContext ctx,
     catch(System.Text.Json.JsonException e){return Results.BadRequest(new {error="INVALID_JSON",message=e.Message});}
     catch(Exception e){logger.LogError(e,"Workspace save failed");return Results.Problem(
         title:"Workspace save failed",statusCode:503);}
+});
+app.MapPut("/api/v1/pages",async(PageWrite input,HttpContext ctx,PortfolioSqlStore store,ILogger<Program> logger,CancellationToken ct)=>{
+    try{return Results.Ok(new {revision=await store.SavePageAsync(input,ctx.User.Identity?.Name??"loopback-dev",ct)});}
+    catch(RevisionConflictException e){return Results.Conflict(new {error="WRITE_CONFLICT",message=e.Message});}
+    catch(ArgumentException e){return Results.BadRequest(new {error="INVALID_PAGE",message=e.Message});}
+    catch(System.Text.Json.JsonException e){return Results.BadRequest(new {error="INVALID_JSON",message=e.Message});}
+    catch(Exception e){logger.LogError(e,"Page save failed");return Results.Problem(title:"Page save unavailable",statusCode:503);}
+});
+app.MapPost("/api/v1/projects/delete",async(ProjectDeleteWrite input,HttpContext ctx,PortfolioSqlStore store,ILogger<Program> logger,CancellationToken ct)=>{
+    try
+    {
+        WorkspaceJson.ValidateId(input.ProjectId);
+        return Results.Ok(new {revision=await store.SaveAsync(new(input.ExpectedRevision,input.Payload),ctx.User.Identity?.Name??"loopback-dev",ct,input.ProjectId)});
+    }
+    catch(RevisionConflictException e){return Results.Conflict(new {error="WRITE_CONFLICT",message=e.Message});}
+    catch(ArgumentException e){return Results.BadRequest(new {error="INVALID_DELETE",message=e.Message});}
+    catch(System.Text.Json.JsonException e){return Results.BadRequest(new {error="INVALID_JSON",message=e.Message});}
+    catch(Exception e){logger.LogError(e,"Project deletion failed");return Results.Problem(title:"Project deletion unavailable",statusCode:503);}
 });
 app.MapGet("/api/v1/projects",async(PortfolioSqlStore store,ILogger<Program> logger,CancellationToken ct)=>{
     try{return Results.Ok(await store.ProjectsAsync(ct));}
@@ -150,5 +169,26 @@ app.MapGet("/api/v1/assets/{digest}",async(string digest,PortfolioAssets store,
     }
     catch(Exception e){logger.LogError(e,"Asset lookup failed");return Results.Problem(
         title:"Asset unavailable",statusCode:503);}
+});
+app.MapPost("/api/v1/transport/zip/import",async(HttpRequest request,ILogger<Program> logger,CancellationToken ct)=>{
+    try
+    {
+        if(request.ContentType?.Split(';')[0]!="application/zip")return Results.BadRequest(new {error="Expected application/zip"});
+        return Results.Ok(await ProjectZip.ImportAsync(request.Body,ct));
+    }
+    catch(Exception e) when(e is InvalidDataException or ArgumentException or System.Text.Json.JsonException or NotSupportedException)
+    {return Results.BadRequest(new {error="INVALID_ZIP",message=e.Message});}
+    catch(Exception e){logger.LogError(e,"ZIP import parsing failed");return Results.Problem(title:"ZIP import unavailable",statusCode:503);}
+});
+app.MapPost("/api/v1/transport/zip/export",async(HttpRequest request,ILogger<Program> logger,CancellationToken ct)=>{
+    try
+    {
+        if(!request.HasFormContentType)return Results.BadRequest(new {error="Expected multipart form"});
+        var bytes=await ProjectZip.ExportAsync(await request.ReadFormAsync(ct),ct);
+        return Results.File(bytes,"application/zip","NSP_Project.zip");
+    }
+    catch(Exception e) when(e is InvalidDataException or ArgumentException or System.Text.Json.JsonException)
+    {return Results.BadRequest(new {error="INVALID_ZIP",message=e.Message});}
+    catch(Exception e){logger.LogError(e,"ZIP export failed");return Results.Problem(title:"ZIP export unavailable",statusCode:503);}
 });
 app.Run();

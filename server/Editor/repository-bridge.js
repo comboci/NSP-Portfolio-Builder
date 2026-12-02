@@ -1,0 +1,137 @@
+// Server ZIP/delete paths retain the original V348 project validation and
+// rendering. Explicit local file operations remain available separately.
+async function serverZipRequest(path,body,contentType=null){
+ const headers={'X-NSP-Write':'1'};
+ if(contentType)headers['Content-Type']=contentType;
+ const response=await fetch('./api/v1/transport/zip/'+path,{method:'POST',credentials:'same-origin',cache:'no-store',headers,body});
+ if(!response.ok)throw Error('ZIP server HTTP '+response.status+'؛ فایل یا تنظیمات سرور را بررسی کنید.');
+ return response;
+}
+async function serverReadZip(file,progress=null){
+ if(!file||file.size<=0||file.size>64*1024*1024)fail('حجم ZIP نامعتبر است.');
+ await progress?.(1);
+ const result=await serverZipRequest('import',file,'application/zip');
+ await progress?.(2);
+ const data=await result.json();
+ if(typeof data.projectJson!=='string'||!data.images||!Number.isInteger(data.entryCount))fail('پاسخ ZIP نامعتبر است.');
+ const raw=JSON.parse(data.projectJson);arrays(raw);
+ await progress?.(2,data.entryCount,data.entryCount);
+ return {raw,readImage:async name=>{
+  imageName(prefix+name);
+  if(!Object.prototype.hasOwnProperty.call(data.images,name))fail('تصویر وابسته موجود نیست: '+name);
+  const encoded=data.images[name];if(typeof encoded!=='string'||encoded.length>maxAsset*4/3+8)fail('تصویر نامعتبر است.');
+  const binary=atob(encoded),bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  return new Blob([bytes]);
+ }};
+}
+async function serverImportZip(file,owner,progress){
+ await vPb03AssertClear();
+ const zip=await serverReadZip(file,progress);
+ await progress?.(3);
+ const hydrated=await hydrate(zip.raw,zip.readImage,decodeImage,progress);
+ await progress?.(4);
+ const plan=v277PrepareOpen(hydrated.payload,owner);
+ if(!plan)return false;
+ await progress?.(5);
+ if(plan.duplicate&&!confirm('پروژه «'+plan.target.activeWorkspaceName+'» از ZIP جایگزین شود؟ پشتیبان‌های قبلی حفظ می‌شوند.'))return false;
+ if(!v277PlanCurrent(plan))fail('Workspace تغییر کرده است.');
+ await progress?.(6);
+ if(!v277PlanCurrent(plan))fail('Workspace تغییر کرده است.');
+ await progress?.(7);
+ const committed=await v277CommitOpen(plan);
+ if(committed)for(const [src,entry] of hydrated.originals)originalImages.set(src,entry);
+ return committed;
+}
+v280ImportStages.splice(0,7,'ارسال فایل ZIP به سرور','دریافت نتیجه استخراج و CRC سرور','آماده‌سازی تصاویر','اعتبارسنجی پروژه و وابستگی‌ها','آماده‌سازی و تأیید جایگزینی','کنترل Revision پیش از ثبت','ثبت تراکنشی SQL و بازگشت به فهرست');
+chooseRepositoryZip=function(){
+ if(busy||!v76ValidateCanSwitch())return;
+ const V=window.V13;
+ if(V.saveBlocked||V.saveError||V.persistencePending){alert('ابتدا وضعیت ذخیره را مشخص کنید.');return;}
+ const owner=state;
+ const input=document.createElement('input');input.type='file';input.accept='.zip,application/zip';input.hidden=true;
+ document.body.appendChild(input);
+ input.addEventListener('change',async()=>{
+  const file=input.files?.[0];input.remove();if(!file)return;
+  let progress=null,error=null,acquired=false;
+  try{
+   if(busy||!canApplyBackupImport(owner))return;
+   busy=true;acquired=true;progress=v280ProgressDialog(file.name);
+   if(await serverImportZip(file,owner,progress.update))await progress.success();
+  }catch(e){error=e;}
+  finally{progress?.close();if(acquired)busy=false;}
+  if(error)alert('ورود ZIP تأیید نشد: '+String(error?.message||error));
+ },{once:true});
+ input.addEventListener('cancel',()=>input.remove(),{once:true});
+ try{input.click();}catch(e){input.remove();alert(String(e?.message||e));}
+};
+window.v268ImportRepositoryZip=chooseRepositoryZip;
+window.V268ZipTransport={readRepositoryZip:serverReadZip,importRepositoryZip:(file,owner,_root,progress)=>serverImportZip(file,owner,progress)};
+v345ExportProjectZip=async function(projectId){
+ const V=window.V13;
+ if(busy||V.persistencePending||V.saveError||V.saveBlocked||V.diskOperationActive)return false;
+ const owner=state,revision=V.workspaceRevision;
+ busy=true;let dialog=null;
+ try{
+  dialog=document.createElement('dialog');dialog.dir='rtl';dialog.className='v280-zip-progress no-print';
+  const title=document.createElement('h3');title.textContent='خروجی پروژه ZIP';
+  const status=document.createElement('p');status.setAttribute('role','status');
+  const bar=document.createElement('progress');bar.max=3;bar.value=0;
+  dialog.append(title,status,bar);dialog.addEventListener('cancel',e=>e.preventDefault());
+  document.body.appendChild(dialog);dialog.showModal();
+  status.textContent='آماده‌سازی پروژه و تصاویر';await v348YieldPaint();
+  const raw=projectPayload(projectId),packed=await pack(raw,originalImages,digest,null,async(_stage,done,total,name)=>{
+   status.textContent='آماده‌سازی تصاویر: '+done+' از '+total+(name?' — '+name:'');await v348YieldPaint();
+  });
+  const unchanged=()=>state===owner&&V.workspaceRevision===revision&&!V.persistencePending&&!V.saveError&&!V.saveBlocked;
+  if(!unchanged())fail('پروژه هنگام تهیه خروجی تغییر کرده است.');
+  if(packed.payload?.manifest?.imageCount!==packed.files.size)fail('تعداد تصاویر نامعتبر است.');
+  const folder=safeFolder(raw.project.name),form=new FormData();
+  form.append('folder',folder);form.append('project',new Blob([packed.json],{type:'application/json'}),'project.json');
+  for(const [name,bytes] of packed.files)form.append('image',new Blob([bytes]),name);
+  bar.value=1;status.textContent='ساخت ZIP روی سرور';await v348YieldPaint();
+  const response=await serverZipRequest('export',form);
+  const blob=await response.blob();
+  if(!blob.size||blob.size>64*1024*1024||!unchanged())fail('ZIP یا Revision خروجی تأیید نشد.');
+  bar.value=2;status.textContent='بسته آماده است؛ شروع دریافت';await v348YieldPaint();
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='NSP_Project_'+folder+'_V'+V.appVersion+'.zip';
+  try{document.body.appendChild(a);a.click();}
+  finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+  bar.value=3;return true;
+ }catch(e){alert('خروجی ZIP تأیید نشد: '+String(e?.message||e));return false;}
+ finally{dialog?.remove();busy=false;}
+};
+window.v345ExportProjectZip=v345ExportProjectZip;
+window.V13.deleteManagedProject=async function(id){
+ const V=window.V13;
+ if(busy||v348DeleteActive||!v76ValidateCanSwitch()||V.persistencePending||V.saveError||V.saveBlocked)return false;
+ const project=v76ListProjects().find(p=>p.id===id);
+ if(!project)return false;
+ const owner=state,revision=V.workspaceRevision,ownerPayload=JSON.stringify(owner);
+ busy=true;v348DeleteActive=true;let progress=null,ok=false;
+ try{
+  progress=v348CreateDeleteProgress();
+  await progress.step(0,'شروع','بررسی وضعیت Workspace سروری.');
+  await vPb03AssertClear();
+  const unchanged=()=>state===owner&&JSON.stringify(owner)===ownerPayload&&revision===V.workspaceRevision&&!V.persistencePending&&!V.saveError&&!V.saveBlocked;
+  if(!unchanged())fail('Workspace تغییر کرده است.');
+  await progress.step(2,'شناسایی پروژه','شناسه پروژه در فهرست بررسی شد. فایل محلی حذف نمی‌شود.');
+  await progress.step(3,'تأیید کاربر','حذف پروژه از SQL؛ تصاویر مشترک و بکاپ‌ها حفظ می‌شوند.');
+  if(!confirm('پروژه «'+project.name+'» و صفحات آن از SQL حذف شوند؟ بکاپ‌ها و فایل‌های Asset مشترک حفظ می‌شوند.')){
+   progress.note('cancelled','کاربر حذف را تأیید نکرد.');return false;
+  }
+  await progress.step(4,'آماده‌سازی','کنترل Revision و ثبت اتمیک حذف در SQL.');
+  if(!unchanged())fail('Workspace تغییر کرده است.');
+  await progress.step(5,'ثبت در SQL Server','در انتظار تأیید تراکنش و CAS؛ این مرحله درصد زمانی ندارد.');
+  if(!unchanged())fail('Workspace تغییر کرده است.');
+  V.serverDeleteProjectId=id;
+  try{ok=await v276DeleteProjectRegistry(id,null,progress);}
+  finally{delete V.serverDeleteProjectId;}
+  if(!ok){progress.note('error','ثبت یا تکمیل رابط تأیید نشد؛ وضعیت ذخیره را بررسی کنید.');return false;}
+  await progress.step(7,'تأیید نهایی','حذف تراکنشی پروژه و بازسازی فهرست تأیید شد.');
+  progress.note('success','پروژه از SQL حذف شد؛ فایل‌های Asset و بکاپ‌ها حفظ شدند.');
+  return true;
+ }catch(e){v348DeleteNotice(progress,'error',String(e?.message||e));return false;}
+ finally{delete V.serverDeleteProjectId;busy=false;v348DeleteActive=false;progress?.finish(ok===true);}
+};

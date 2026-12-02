@@ -35,7 +35,7 @@ jobs:
       - name: Browser source and workspace contract tests
         run: |
           node scripts/static-check.cjs --browser
-          node --test server/Editor/workspace-client.test.cjs
+          node --test server/Editor/workspace-client.test.cjs server/Editor/mig003-client.test.cjs
       - name: Restore
         run: dotnet restore server/NSP.Portfolio.Server.csproj
       - name: Build (warnings as errors)
@@ -65,7 +65,7 @@ jobs:
               Start-Sleep -Milliseconds 500
               try {
                 $response = Invoke-WebRequest -Uri 'http://127.0.0.1:5098/' -TimeoutSec 2 -ErrorAction Stop
-                if ($response.StatusCode -eq 200 -and $response.Content -match 'sqlserver-mig002' -and $response.Content -match 'Version 348') { $ready = $true; break }
+                if ($response.StatusCode -eq 200 -and $response.Content -match 'sqlserver-mig003' -and $response.Content -match 'Version 348') { $ready = $true; break }
               } catch { }
               if ($process.HasExited) { throw 'Server process terminated during startup' }
             }
@@ -86,3 +86,60 @@ jobs:
           } finally {
             Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
           }
+
+  sql-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      SQL_CI_CONTAINER: nsp-portfolio-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Start isolated SQL Server 2022
+        shell: bash
+        run: |
+          set -euo pipefail
+          SQL_CI_PASSWORD="NspCi_$(openssl rand -hex 16)!aA9"
+          echo "::add-mask::$SQL_CI_PASSWORD"
+          echo "SQL_CI_PASSWORD=$SQL_CI_PASSWORD" >> "$GITHUB_ENV"
+          docker run -d --name "$SQL_CI_CONTAINER" -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD="$SQL_CI_PASSWORD" -p 127.0.0.1:1433:1433 mcr.microsoft.com/mssql/server:2022-latest
+          for n in $(seq 1 90); do
+            if docker exec "$SQL_CI_CONTAINER" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$SQL_CI_PASSWORD" -C -b -Q "SELECT 1" >/dev/null 2>&1; then
+              echo "SQL Server ready"; exit 0
+            fi
+            sleep 2
+          done
+          docker logs "$SQL_CI_CONTAINER"
+          exit 1
+      - name: Apply migrations in dedicated CI database
+        shell: bash
+        run: |
+          set -euo pipefail
+          sql() { docker exec "$SQL_CI_CONTAINER" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$SQL_CI_PASSWORD" -C -b "$@"; }
+          sql -Q "CREATE DATABASE NSPPortfolioCi"
+          for file in server/Sql/00*.sql; do
+            docker cp "$file" "$SQL_CI_CONTAINER:/tmp/$(basename "$file")"
+            sql -d NSPPortfolioCi -i "/tmp/$(basename "$file")"
+          done
+      - name: Build and verify live SQL, page isolation, assets, delete and ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet build server/NSP.Portfolio.Server.csproj -c Release -warnaserror
+          export ConnectionStrings__Portfolio="Server=127.0.0.1,1433;Database=NSPPortfolioCi;User ID=sa;Password=$SQL_CI_PASSWORD;Encrypt=True;TrustServerCertificate=True"
+          export Portfolio__DataRoot="$RUNNER_TEMP/nsp-portfolio-data"
+          export Portfolio__AllowAnonymousLoopback=true
+          export ASPNETCORE_URLS=http://127.0.0.1:5098
+          dotnet server/bin/Release/net10.0/NSP.Portfolio.Server.dll > "$RUNNER_TEMP/nsp-portfolio-server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat "$RUNNER_TEMP/nsp-portfolio-server.log"' EXIT
+          node server/tests/mig003-sql.cjs
+      - name: Stop isolated SQL
+        if: always()
+        shell: bash
+        run: docker rm -f "$SQL_CI_CONTAINER" || true

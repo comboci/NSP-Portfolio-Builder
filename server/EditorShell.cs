@@ -38,15 +38,19 @@ internal sealed class EditorShell
             "if(/WRITE_CONFLICT|WRITE_UNCERTAIN/.test(String(error?.message||error))){");
         storage=ReplaceOnce(storage,"alert('داده جایگزین نشد: '+",
             "alert('نتیجه جایگزینی تأیید نشد: '+");
+        storage=ReplaceOnce(storage,"await write(next,diskOperation);committed=true;",
+            "await write(next,diskOperation,page);committed=true;");
         storage=storage.Replace("IndexedDB","SQL Server",StringComparison.Ordinal)
             .Replace("'indexeddb'","'sqlserver'",StringComparison.Ordinal)
             .Replace("پایگاه مرورگر","پایگاه سرور",StringComparison.Ordinal)
             .Replace("پشتیبان‌های معتبر مرورگر","پشتیبان‌های معتبر سرور",StringComparison.Ordinal)
             .Replace("بکاپ‌های معتبر مرورگر","بکاپ‌های معتبر سرور",StringComparison.Ordinal)
-            .Replace("SQL Server مرورگر","SQL Server / MIG-002",StringComparison.Ordinal);
+            .Replace("SQL Server مرورگر","SQL Server / MIG-003",StringComparison.Ordinal);
         Html=html[..start]+"<script src=\"./workspace-client.js\"></script>\n"+storage+html[end..];
+        Html=ReplaceOnce(Html,"addZipImportButton();\n})();",
+            "addZipImportButton();\n"+Resource("repository-bridge.js")+"\n})();");
         Html=ReplaceOnce(Html,"<meta name=\"application-version\" content=\"348\">",
-            "<meta name=\"application-version\" content=\"348\"><meta name=\"nsp-persistence-mode\" content=\"sqlserver-mig002\">");
+            "<meta name=\"application-version\" content=\"348\"><meta name=\"nsp-persistence-mode\" content=\"sqlserver-mig003\">");
         foreach(var file in new[]{"feature.js","feature.json","SECTIONS_STRUCTURE.json"})
             if(!File.Exists(Catalogue(file)))throw new FileNotFoundException("Missing V348 catalogue asset",Catalogue(file));
     }

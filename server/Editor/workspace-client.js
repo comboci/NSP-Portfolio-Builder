@@ -37,6 +37,21 @@ function createWorkspaceClient(fetcher = globalThis.fetch.bind(globalThis)) {
    throw fail("WRITE_UNCERTAIN","The returned revision cannot prove the requested commit.");
   return result.revision;
  }
+ const validId=s=>typeof s==="string"&&s.trim()===s&&s.length>0&&s.length<=150&&!/[\x00-\x1f\x7f]/.test(s);
+ async function scopedWrite(path,method,body){
+  if(!validRevision(body.expectedRevision)||body.expectedRevision<1||body.expectedRevision>=Number.MAX_SAFE_INTEGER||!validId(body.projectId)||typeof body.payload!=="string"||!body.payload)
+   throw fail("INVALID_WORKSPACE","Invalid scoped write.");
+  const result=await request(path,method,body);
+  if(!result||result.revision!==body.expectedRevision+1)throw fail("WRITE_UNCERTAIN","The scoped commit revision is not confirmed.");
+  return result.revision;
+ }
+ async function savePage(expectedRevision,projectId,portfolioId,pageId,payload){
+  if(!validId(portfolioId)||!validId(pageId))throw fail("INVALID_PAGE","Invalid page scope.");
+  return scopedWrite("pages","PUT",{expectedRevision,projectId,portfolioId,pageId,payload});
+ }
+ async function deleteProject(expectedRevision,projectId,payload){
+  return scopedWrite("projects/delete","POST",{expectedRevision,projectId,payload});
+ }
  function checkBackup(row,withPayload=false){
   if(!row||!Number.isSafeInteger(row.id)||row.id<1||typeof row.name!=="string"||!validRevision(row.workspaceRevision)||row.workspaceRevision<1||
       typeof row.createdAtUtc!=="string"||typeof row.rawOnly!=="boolean"||(withPayload&&typeof row.payload!=="string"))
@@ -68,7 +83,7 @@ function createWorkspaceClient(fetcher = globalThis.fetch.bind(globalThis)) {
    throw fail("JOURNAL_REVISION_UNCERTAIN","The exact disk operation transition cannot be attributed; preserve journal and file.");
   return committed;
  }
- return {read,save,listBackups,readBackup,createBackup,diskReceipt};
+ return {read,save,savePage,deleteProject,listBackups,readBackup,createBackup,diskReceipt};
 }
 if(typeof module==='object'&&module.exports)module.exports={createWorkspaceClient};
 else window.NspWorkspaceApi=Object.freeze({createWorkspaceClient});

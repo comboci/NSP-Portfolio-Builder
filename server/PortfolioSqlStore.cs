@@ -15,7 +15,7 @@ public sealed record BackupSummary(long Id, string Name, long WorkspaceRevision,
 public sealed record BackupSnapshot(long Id, string Name, long WorkspaceRevision, DateTime CreatedAtUtc, bool RawOnly, string Payload);
 public sealed class RevisionConflictException(string message) : Exception(message);
 
-public sealed class PortfolioSqlStore(string connectionString)
+public sealed class PortfolioSqlStore(string connectionString,PortfolioAssets assets)
 {
     public bool Configured => !string.IsNullOrWhiteSpace(connectionString);
     private SqlConnection Connect()
@@ -33,19 +33,78 @@ public sealed class PortfolioSqlStore(string connectionString)
             @"SELECT CASE WHEN OBJECT_ID(N'dbo.PB_Workspace',N'U') IS NOT NULL
  AND COL_LENGTH(N'dbo.PB_Workspace',N'LastDiskOperation') IS NOT NULL
  AND COL_LENGTH(N'dbo.PB_Backup',N'RawOnly') IS NOT NULL
- AND EXISTS(SELECT 1 FROM dbo.PB_Schema WHERE [Version]=2) THEN 1 ELSE 0 END", db);
+ AND COL_LENGTH(N'dbo.PB_Page',N'PagePayload') IS NOT NULL
+ AND COL_LENGTH(N'dbo.PB_Page',N'PageRevision') IS NOT NULL
+ AND EXISTS(SELECT 1 FROM dbo.PB_Schema WHERE [Version]=3) THEN 1 ELSE 0 END", db);
         return (int)(await cmd.ExecuteScalarAsync(ct) ?? 0) == 1;
+    }
+
+    // Revision and page overlays share a consistent transaction.
+    private static async Task<WorkspaceSnapshot> ReadLockedAsync(SqlConnection db,SqlTransaction tx,CancellationToken ct)
+    {
+        WorkspaceSnapshot snapshot;
+        await using(var cmd=new SqlCommand("SELECT Revision,Payload,LastDiskOperation FROM dbo.PB_Workspace WITH(UPDLOCK,HOLDLOCK) WHERE Id=1",db,tx))
+        await using(var rows=await cmd.ExecuteReaderAsync(ct))
+        {
+            if(!await rows.ReadAsync(ct))return new(false,0,null,null);
+            snapshot=new(true,rows.GetInt64(0),rows.GetString(1),rows.IsDBNull(2)?null:rows.GetString(2));
+        }
+        var deltas=new List<PageDelta>();
+        await using(var cmd=new SqlCommand("SELECT ProjectId,PortfolioId,Id,PagePayload,PageRevision FROM dbo.PB_Page WHERE PagePayload IS NOT NULL",db,tx))
+        await using(var rows=await cmd.ExecuteReaderAsync(ct))
+            while(await rows.ReadAsync(ct))
+            {
+                if(rows.IsDBNull(4)||rows.GetInt64(4)>snapshot.Revision||rows.GetInt64(4)<1)
+                    throw new InvalidDataException("Invalid page overlay revision.");
+                deltas.Add(new(rows.GetString(0),rows.GetString(1),rows.GetString(2),rows.GetString(3)));
+            }
+        return snapshot with {Payload=WorkspaceJson.Overlay(snapshot.Payload!,deltas)};
     }
 
     public async Task<WorkspaceSnapshot> ReadAsync(CancellationToken ct)
     {
-        await using var db = Connect();
-        await db.OpenAsync(ct);
-        await using var cmd = new SqlCommand(
-            "SELECT Revision,Payload,LastDiskOperation FROM dbo.PB_Workspace WHERE Id=1", db);
-        await using var rows = await cmd.ExecuteReaderAsync(ct);
-        if (!await rows.ReadAsync(ct)) return new(false, 0, null, null);
-        return new(true, rows.GetInt64(0), rows.GetString(1), rows.IsDBNull(2)?null:rows.GetString(2));
+        await using var db=Connect();await db.OpenAsync(ct);
+        await using var tx=(SqlTransaction)await db.BeginTransactionAsync(IsolationLevel.Serializable,ct);
+        var snapshot=await ReadLockedAsync(db,tx,ct);
+        await tx.CommitAsync(ct);
+        return snapshot.Exists?snapshot with {Payload=await assets.ExpandAsync(snapshot.Payload!,ct)}:snapshot;
+    }
+
+    public async Task<long> SavePageAsync(PageWrite input,string actor,CancellationToken ct)
+    {
+        WorkspaceJson.ValidateId(input.ProjectId);WorkspaceJson.ValidateId(input.PortfolioId);WorkspaceJson.ValidateId(input.PageId);
+        if(input.ExpectedRevision<1||input.ExpectedRevision>=9_007_199_254_740_991L||string.IsNullOrWhiteSpace(input.Payload)||input.Payload.Length>16_000_000)
+            throw new ArgumentException("Invalid page write.");
+        var page=WorkspaceJson.Parse(input.Payload) as System.Text.Json.Nodes.JsonObject??throw new ArgumentException("Page must be an object.");
+        if(WorkspaceJson.Text(page["id"])!=input.PageId)throw new ArgumentException("Page identity mismatch.");
+        var title=Title(WorkspaceJson.Text(page["title"])??"","Page");
+        var compact=await assets.CompactAsync(input.Payload,ct);
+        await using var db=Connect();await db.OpenAsync(ct);
+        await using var tx=(SqlTransaction)await db.BeginTransactionAsync(IsolationLevel.Serializable,ct);
+        long current;
+        await using(var lockRow=new SqlCommand("SELECT Revision FROM dbo.PB_Workspace WITH(UPDLOCK,HOLDLOCK) WHERE Id=1",db,tx))
+            current=Convert.ToInt64(await lockRow.ExecuteScalarAsync(ct)??0);
+        if(current!=input.ExpectedRevision)throw new RevisionConflictException("WRITE_CONFLICT: workspace revision changed.");
+        long next=current+1;
+        await using(var cmd=new SqlCommand(@"
+UPDATE dbo.PB_Page SET PagePayload=@payload,PageRevision=@revision,Title=@title
+ WHERE ProjectId COLLATE Latin1_General_100_BIN2=@project AND PortfolioId COLLATE Latin1_General_100_BIN2=@portfolio AND Id COLLATE Latin1_General_100_BIN2=@page
+ AND DATALENGTH(ProjectId)=DATALENGTH(@project) AND DATALENGTH(PortfolioId)=DATALENGTH(@portfolio) AND DATALENGTH(Id)=DATALENGTH(@page);
+SELECT @@ROWCOUNT;",db,tx))
+        {
+            cmd.Parameters.Add("@payload",SqlDbType.NVarChar,-1).Value=compact.Payload;
+            cmd.Parameters.Add("@revision",SqlDbType.BigInt).Value=next;
+            cmd.Parameters.Add("@title",SqlDbType.NVarChar,250).Value=title;
+            cmd.Parameters.Add("@project",SqlDbType.NVarChar,150).Value=input.ProjectId;
+            cmd.Parameters.Add("@portfolio",SqlDbType.NVarChar,150).Value=input.PortfolioId;
+            cmd.Parameters.Add("@page",SqlDbType.NVarChar,150).Value=input.PageId;
+            if(Convert.ToInt32(await cmd.ExecuteScalarAsync(ct))!=1)throw new ArgumentException("Page not found in the specified project/portfolio.");
+        }
+        await PortfolioAssets.RegisterInlineAsync(db,tx,compact.Images,ct);
+        await ExecuteAsync(db,tx,"UPDATE dbo.PB_Workspace SET Revision=@rev,UpdatedAtUtc=SYSUTCDATETIME(),UpdatedBy=@actor WHERE Id=1",ct,
+            ("@rev",next),("@actor",actor[..Math.Min(actor.Length,200)]));
+        await tx.CommitAsync(ct);
+        return next;
     }
 
     public async Task<IReadOnlyList<ProjectSummary>> ProjectsAsync(CancellationToken ct)
@@ -64,7 +123,7 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;", db);
         return projects;
     }
 
-    public async Task<long> SaveAsync(WorkspaceWrite update, string actor, CancellationToken ct)
+    public async Task<long> SaveAsync(WorkspaceWrite update, string actor, CancellationToken ct,string? deleteProjectId=null)
     {
         if (update.ExpectedRevision < 0 || update.ExpectedRevision >= 9_007_199_254_740_991L)
             throw new ArgumentException("Expected revision is invalid.");
@@ -75,6 +134,8 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;", db);
 
         // Do all shape and ownership checks BEFORE opening a write transaction.
         List<IndexedProject> projection = BuildIndex(update.Payload);
+        if(deleteProjectId is not null)WorkspaceJson.ValidateId(deleteProjectId);
+        var compact=await assets.CompactAsync(update.Payload,ct);
         await using var db = Connect();
         await db.OpenAsync(ct);
         await using var tx = (SqlTransaction)await db.BeginTransactionAsync(IsolationLevel.Serializable,ct);
@@ -88,18 +149,29 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;", db);
         }
         if (current != update.ExpectedRevision)
             throw new RevisionConflictException($"WRITE_CONFLICT: expected {update.ExpectedRevision}, actual {current}.");
+        if(deleteProjectId is not null)
+        {
+            if(!exists||update.DiskOperation is not null)throw new ArgumentException("Invalid server deletion.");
+            var ids=new HashSet<string>(StringComparer.Ordinal);
+            await using(var cmd=new SqlCommand("SELECT Id FROM dbo.PB_Project",db,tx))
+            await using(var rows=await cmd.ExecuteReaderAsync(ct))
+                while(await rows.ReadAsync(ct))ids.Add(rows.GetString(0));
+            if(!ids.Remove(deleteProjectId)||!ids.SetEquals(projection.Select(p=>p.Id)))
+                throw new ArgumentException("Deletion must remove exactly the requested project, no other project.");
+        }
         long next = current + 1;
         await using (var cmd = new SqlCommand(exists ?
             "UPDATE dbo.PB_Workspace SET Revision=@revision,Payload=@payload,LastDiskOperation=COALESCE(@receipt,LastDiskOperation),UpdatedAtUtc=SYSUTCDATETIME(),UpdatedBy=@actor WHERE Id=1" :
             "INSERT dbo.PB_Workspace(Id,Revision,Payload,UpdatedBy,LastDiskOperation) VALUES(1,@revision,@payload,@actor,@receipt)",db,tx))
         {
             cmd.Parameters.Add("@revision",SqlDbType.BigInt).Value = next;
-            cmd.Parameters.Add("@payload",SqlDbType.NVarChar,-1).Value = update.Payload;
+            cmd.Parameters.Add("@payload",SqlDbType.NVarChar,-1).Value = compact.Payload;
             cmd.Parameters.Add("@receipt",SqlDbType.NVarChar,150).Value = (object?)update.DiskOperation ?? DBNull.Value;
             cmd.Parameters.Add("@actor",SqlDbType.NVarChar,200).Value = actor[..Math.Min(actor.Length,200)];
             await cmd.ExecuteNonQueryAsync(ct);
         }
         await SyncProjectIndexAsync(db,tx,projection,ct);
+        await PortfolioAssets.RegisterInlineAsync(db,tx,compact.Images,ct);
         await tx.CommitAsync(ct);
         return next;
     }
@@ -110,13 +182,9 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;", db);
         if (name.Length is < 1 or > 250) throw new ArgumentException("Backup name must contain 1–250 characters.");
         await using var db = Connect(); await db.OpenAsync(ct);
         await using var tx = (SqlTransaction)await db.BeginTransactionAsync(IsolationLevel.Serializable,ct);
-        long revision;string payload;
-        await using(var cmd = new SqlCommand("SELECT Revision,Payload FROM dbo.PB_Workspace WITH (UPDLOCK,HOLDLOCK) WHERE Id=1",db,tx))
-        await using(var reader = await cmd.ExecuteReaderAsync(ct))
-        {
-            if (!await reader.ReadAsync(ct)) throw new InvalidOperationException("No saved workspace to back up.");
-            revision=reader.GetInt64(0);payload=reader.GetString(1);
-        }
+        var snapshot=await ReadLockedAsync(db,tx,ct);
+        if(!snapshot.Exists)throw new InvalidOperationException("No saved workspace to back up.");
+        long revision=snapshot.Revision;string payload=snapshot.Payload!;
         if (revision!=input.ExpectedRevision) throw new RevisionConflictException("WRITE_CONFLICT: backup revision changed.");
         long id;
         await using (var cmd = new SqlCommand(
@@ -154,7 +222,8 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;", db);
         cmd.Parameters.Add("@id",SqlDbType.BigInt).Value=id;
         await using var row=await cmd.ExecuteReaderAsync(ct);
         if(!await row.ReadAsync(ct))return null;
-        return new(row.GetInt64(0),row.GetString(1),row.GetInt64(2),row.GetDateTime(3),row.GetBoolean(4),row.GetString(5));
+        var backup=new BackupSnapshot(row.GetInt64(0),row.GetString(1),row.GetInt64(2),row.GetDateTime(3),row.GetBoolean(4),row.GetString(5));
+        return backup with {Payload=await assets.ExpandAsync(backup.Payload,ct)};
     }
 
     private sealed record IndexedPage(string Id,string Title,int Position);
@@ -255,7 +324,7 @@ IF @@ROWCOUNT=0 INSERT dbo.PB_Portfolio(ProjectId,Id,Name,Position) VALUES(@proj
                 foreach(var page in pf.Pages)
                 {
                     wantedPages.Add(key+"\u001f"+page.Id);
-                    await ExecuteAsync(db,tx,@"UPDATE dbo.PB_Page SET Title=@name,Position=@pos WHERE ProjectId=@project AND PortfolioId=@portfolio AND Id=@id;
+                    await ExecuteAsync(db,tx,@"UPDATE dbo.PB_Page SET Title=@name,Position=@pos,PagePayload=NULL,PageRevision=NULL WHERE ProjectId=@project AND PortfolioId=@portfolio AND Id=@id;
 IF @@ROWCOUNT=0 INSERT dbo.PB_Page(ProjectId,PortfolioId,Id,Title,Position) VALUES(@project,@portfolio,@id,@name,@pos);",
                         ct,("@project",project.Id),("@portfolio",pf.Id),("@id",page.Id),("@name",page.Title),("@pos",page.Position));
                 }

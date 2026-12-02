@@ -1,6 +1,8 @@
 # NSP Portfolio Builder — Project Evolution V15.1
 
-> **وضعیت جاری مهاجرت (2026-12-02):** [MIG-001](MIG-001-SERVER-FOUNDATION-FA.md) → [MIG-002](MIG-002-WORKSPACE-SQL-FA.md). مبنای Editor: Browser V348، Server 0.2.0؛ پذیرش واقعی SQL/IIS/مرورگر باز است. MIG-003 پس از تأیید اتصال. اطلاعات قدیمی زیر، سوابق قبلی هستند.
+> **وضعیت جاری مهاجرت (2026-12-02):** [MIG-003 — Page/Asset/ZIP](MIG-003-PAGE-ASSET-ZIP-FA.md)، Server 0.3.0 / Schema 3؛ CI و پذیرش عملی باز هستند.
+>
+> **سوابق مرحله قبل:** [MIG-001](MIG-001-SERVER-FOUNDATION-FA.md) → [MIG-002](MIG-002-WORKSPACE-SQL-FA.md). مبنای Editor: Browser V348، Server 0.2.0؛ پذیرش واقعی SQL/IIS/مرورگر باز است. MIG-003 پس از تأیید اتصال. اطلاعات قدیمی زیر، سوابق قبلی هستند.
 
 ## نقطهٔ شروع تازه
 

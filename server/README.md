@@ -1,3 +1,16 @@
+# NSP Portfolio Server 0.3.0 — MIG-003
+
+**Source implementation; runtime acceptance pending.** Apply `Sql/001_baseline.sql`, `002_workspace_receipts.sql`, `003_page_assets.sql` in order to the dedicated NSPPortfolio database. Schema 3 required. Configure a separate non-web-accessible persistent asset directory, outside GWD/IIS rollback folders. Preserve SQL and files together on backup; do not roll back to the schema-2 application after page overlays or compact asset markers have been written without an explicit export/materialization plan.
+
+- `PUT /api/v1/pages`: exact project/portfolio/page scope and global CAS, writes only the selected page overlay + title + workspace revision. Reads and named backups materialize overlays transactionally; a full save consolidates them. Appending a new component dependency uses full save. This is transitional page-level persistence, not fully normalized page reads or per-page concurrency.
+- Canonical supported raster data URLs at `src` / `thumbnail` become SHA-256 immutable files before SQL commit; SQL records asset metadata transactionally; API rehydrates original data URLs. Noncanonical or unsupported representations are left inline; old MIG-002 snapshot compacts on next full write. A missing/corrupt asset fails closed. Files staged before rejected writes may be orphans; there is deliberately no physical GC or ownership-based file deletion until retained backups and references are audited. Direct upload endpoint remains unchanged.
+- `POST /api/v1/projects/delete`: CAS and exact one-project set removal; cascading relational deletion; existing backups and all asset bytes retained. Server editor uses this without a browser folder picker. Existing explicit local file import/export and journal remain; SQL server path does not delete client files.
+- `POST /api/v1/transport/zip/import` / `export`: server handles ZIP archive parse/build, bounded sizes, strict path and CRC validation; browser keeps V348's project dependency validation, image decoding and scoped import/merge logic. Compatible standard NSP Schema 2 projects. No extra arbitrary files in ZIP; no filesystem extraction. Archive preparation and download progress are phase-based, not time estimates. ZIP import commit is the existing validated full workspace transaction. Original SVG is available for current browser session as in V348; durable original SVG retention not included.
+- The 16M UTF-16 workspace write and 64 MiB HTTP ZIP limits remain. IIS request-filtering limits must be set appropriately in GWD/IIS. The app is a single shared authorized LAN workspace; per-user authorization and full browser acceptance remain open. No legacy IndexedDB migration.
+- Added live SQL integration workflow on an isolated ephemeral SQL container; actual status is in GitHub Actions, not implied by this document.
+
+## Previous migration reference (historical)
+
 # NSP Portfolio Server 0.2.0 — MIG-002
 
 **Source integration, runtime acceptance pending.** Root now serves the unchanged Browser V348 editor with the SQL transport installed inside its storage closure. Standalone `index.html` remains IndexedDB-based and is not published as a raw public file. No legacy workspace data migration.

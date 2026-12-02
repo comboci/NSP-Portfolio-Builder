@@ -1,0 +1,64 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {execFileSync}=require('node:child_process');
+const fs=require('node:fs');
+const path=require('node:path');
+const root='http://127.0.0.1:5098/api/';
+const image='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0yQAAAAASUVORK5CYII=';
+const page=(id,title)=>({id,title,visualObjects:[]});
+function project(id,title){const pages=[page('g1',title),page('g2','unchanged')];return {activeWorkspaceId:id,activeWorkspaceName:id,activePortfolioId:'f1',portfolios:[{id:'f1',name:'portfolio',pages}],pages,imageLibrary:[{id:'img',src:image}],customComponents:[]};}
+const first=project('p1','original'),other=project('p2','other');
+first.projectWorkspaces=[{id:'p2',name:'p2',data:other}];first.globalImageLibrary=[{id:'global',src:image}];
+async function http(route,method='GET',body=null,expected=200){
+ const init={method,headers:{}};
+ if(method!=='GET')init.headers['X-NSP-Write']='1';
+ if(body!==null){if(body instanceof FormData)init.body=body;else if(body instanceof Uint8Array){init.body=body;init.headers['Content-Type']='application/zip';}else{init.body=JSON.stringify(body);init.headers['Content-Type']='application/json';}}
+ const response=await fetch(root+route,init);const contentType=response.headers.get('content-type')||'';
+ if(response.status!==expected)throw Error(route+' expected '+expected+' got '+response.status+': '+(await response.text()).slice(0,500));
+ return contentType.includes('application/zip')?new Uint8Array(await response.arrayBuffer()):contentType.includes('json')?await response.json():await response.text();
+}
+function sql(query){
+ return execFileSync('docker',['exec',process.env.SQL_CI_CONTAINER,'/opt/mssql-tools18/bin/sqlcmd','-S','localhost','-U','sa','-P',process.env.SQL_CI_PASSWORD,'-C','-b','-d','NSPPortfolioCi','-h','-1','-W','-Q',query],{encoding:'utf8'}).trim();
+}
+(async()=>{
+ let ready=false;
+ for(let i=0;i<90;i++){try{const health=await http('health');if(health.schema===3){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,1000));}
+ assert.ok(ready,'SQL health schema 3');
+ assert.equal((await http('v1/workspace')).exists,false);
+ assert.equal((await http('v1/workspace','PUT',{expectedRevision:0,payload:JSON.stringify(first)})).revision,1);
+ assert.equal(JSON.parse((await http('v1/workspace')).payload).globalImageLibrary[0].src,image);
+ assert.match(sql("SET NOCOUNT ON; SELECT COUNT(*) FROM dbo.PB_Asset"),/^1$/);
+ assert.match(sql("SET NOCOUNT ON; SELECT CASE WHEN Payload LIKE '%$nspStoredImageV3%' AND Payload NOT LIKE '%data:image/png;base64,iVBOR%' THEN 1 ELSE 0 END FROM dbo.PB_Workspace"),/^1$/);
+ const files=fs.readdirSync(path.join(process.env.Portfolio__DataRoot,'assets'),{recursive:true}).filter(x=>String(x).endsWith('.png'));assert.equal(files.length,1);
+ const update={expectedRevision:1,projectId:'p1',portfolioId:'f1',pageId:'g1',payload:JSON.stringify(page('g1','new title'))};
+ assert.equal((await http('v1/pages','PUT',update)).revision,2);
+ await http('v1/pages','PUT',update,409);
+ await http('v1/pages','PUT',{...update,expectedRevision:2,pageId:'bad'},400);
+ await http('v1/pages','PUT',{...update,expectedRevision:2,projectId:'P1'},400);
+ const saved=await http('v1/workspace');assert.equal(saved.revision,2);
+ const parsed=JSON.parse(saved.payload);
+ assert.equal(parsed.portfolios[0].pages[0].title,'new title');assert.equal(parsed.pages[0].title,'new title');
+ assert.equal(parsed.portfolios[0].pages[1].title,'unchanged');assert.equal(parsed.projectWorkspaces[0].data.pages[0].title,'other');
+ assert.match(sql("SET NOCOUNT ON; SELECT CASE WHEN Payload LIKE '%original%' AND Payload NOT LIKE '%new title%' THEN 1 ELSE 0 END FROM dbo.PB_Workspace"),/^1$/);
+ assert.match(sql("SET NOCOUNT ON; SELECT COUNT(*) FROM dbo.PB_Page WHERE PagePayload IS NOT NULL AND PageRevision=2"),/^1$/);
+ const backup=await http('v1/backups','POST',{name:'before delete',expectedRevision:2});
+ assert.equal(JSON.parse((await http('v1/backups/'+backup.id)).payload).pages[0].title,'new title');
+ assert.equal(JSON.parse((await http('v1/backups/'+backup.id)).payload).imageLibrary[0].src,image);
+ const candidate={...other,projectWorkspaces:[],globalImageLibrary:first.globalImageLibrary};
+ await http('v1/projects/delete','POST',{expectedRevision:2,projectId:'wrong',payload:JSON.stringify(candidate)},400);
+ assert.equal((await http('v1/projects/delete','POST',{expectedRevision:2,projectId:'p1',payload:JSON.stringify(candidate)})).revision,3);
+ assert.deepEqual((await http('v1/projects')).map(x=>x.id),['p2']);
+ assert.equal(JSON.parse((await http('v1/workspace')).payload).pages[0].title,'other');
+ assert.match(sql("SET NOCOUNT ON; SELECT COUNT(*) FROM dbo.PB_Page WHERE PagePayload IS NOT NULL"),/^0$/);
+ assert.equal(JSON.parse((await http('v1/backups/'+backup.id)).payload).pages[0].title,'new title');
+ assert.match(sql("SET NOCOUNT ON; SELECT COUNT(*) FROM dbo.PB_Asset"),/^1$/);
+ const envelope={app:'NSP Portfolio Builder',kind:'NSP-Project-Backup',schemaVersion:2,project:{name:'Example',data:{portfolios:[],imageLibrary:[{id:'img',path:'../../Image/test.png'}]}}};
+ const form=new FormData();form.append('folder','Example');form.append('project',new Blob([JSON.stringify(envelope)]),'project.json');form.append('image',new Blob([Buffer.from(image.split(',')[1],'base64')]),'test.png');
+ const zip=await http('v1/transport/zip/export','POST',form);assert.ok(zip.length>100);
+ const unpacked=await http('v1/transport/zip/import','POST',zip);assert.deepEqual(JSON.parse(unpacked.projectJson),envelope);assert.equal(unpacked.images['test.png'],image.split(',')[1]);
+ const corrupt=Uint8Array.from(zip);const z=Buffer.from(corrupt.buffer);
+ const central=z.indexOf(Buffer.from([0x50,0x4b,0x01,0x02]));assert.ok(central>=0);corrupt[central+16]^=1;
+ await http('v1/transport/zip/import','POST',corrupt,400);
+ await http('v1/transport/zip/import','POST',new Uint8Array([0,1,2]),400);
+ console.log('PASS real SQL schema 3: independent page, stale CAS, owner isolation, dedup/roundtrip, backups, exact project deletion, server ZIP CRC and corrupt input.');
+})().catch(error=>{console.error(error);process.exitCode=1;});
