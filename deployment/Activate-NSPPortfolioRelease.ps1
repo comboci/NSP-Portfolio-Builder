@@ -1,7 +1,7 @@
 [CmdletBinding(DefaultParameterSetName='Current')]
 param(
     [string]$HostingRoot='D:\NSPPortfolio',
-    [Parameter(Mandatory)][string]$HttpsHost,
+    [Parameter(Mandatory)][string]$HttpHost,
     [Parameter(ParameterSetName='New',Mandatory)][string]$PackageFolder,
     [Parameter(ParameterSetName='Retained',Mandatory)][ValidatePattern('^0\.4\.[0-9]+-[a-f0-9]{12}$')][string]$ReleaseId,
     [switch]$Apply
@@ -16,7 +16,7 @@ try {
     try {
         $previous=Assert-NspSite $sm $HostingRoot
         $binding=$sm.Sites[$script:NspSite].Bindings[0].BindingInformation
-        $ip=$binding.Substring(0,$binding.IndexOf(':'));Assert-NspHttpsHost $HttpsHost $ip
+        $ip=$binding.Substring(0,$binding.IndexOf(':'));Assert-NspHttpHost $HttpHost $ip
         $previousRunning=([string]$sm.Sites[$script:NspSite].State -eq 'Started' -and [string]$sm.ApplicationPools[$script:NspPool].State -eq 'Started')
         $old=Read-NspRelease $previous
         $next=$previous;$new=$old
@@ -30,7 +30,7 @@ try {
             if ($new.releaseId -cne $ReleaseId) { throw 'Retained release identity mismatch.' }
         }
         [pscustomobject]@{mode=if($Apply){'activate'}else{'plan'};site=$script:NspSite;pool=$script:NspPool;
-            old=$old.releaseId;next=$new.releaseId;health=('https://'+$HttpsHost+':5088/api/health');dataRollback=$false} | ConvertTo-Json
+            old=$old.releaseId;next=$new.releaseId;health=('http://'+$HttpHost+':5088/api/health');dataRollback=$false} | ConvertTo-Json
         if(-not $Apply){return}
     } finally { $sm.Dispose() }
     if ($PSCmdlet.ParameterSetName -eq 'New') { $next=Copy-NspRelease $source $HostingRoot }
@@ -43,10 +43,10 @@ try {
         Stop-NspOnly $HostingRoot
         if ($next -ine $previous) { Set-NspReleasePath $HostingRoot $previous $next }
         Start-NspOnly $HostingRoot
-        if (-not (Test-NspHttpsHealth $HttpsHost)) { throw 'HTTPS readiness failed.' }
+        if (-not (Test-NspHttpHealth $HttpHost)) { throw 'HTTP readiness failed.' }
         [pscustomobject]@{status='HEALTHY';old=$previous;next=$next;checkedUtc=[DateTime]::UtcNow.ToString('O')} |
             ConvertTo-Json | Set-Content -LiteralPath ($journal+'.result') -Encoding UTF8
-        Write-Output 'HTTPS health passed. Owner role/access and real browser acceptance remain separate checks.'
+        Write-Output 'HTTP health passed. Owner role/access and real browser acceptance remain separate checks.'
     } catch {
         $original=$_
         $recovered=$false
@@ -57,7 +57,7 @@ try {
             if ($actual -ine $next -and $actual -ine $previous) { throw 'Unexpected concurrent path change; manual recovery required.' }
             if ($actual -ine $previous) { [void](Read-NspRelease $previous);Set-NspReleasePath $HostingRoot $actual $previous }
             if ($previousRunning -and $next -ine $previous) {
-                Start-NspOnly $HostingRoot;$recovered=Test-NspHttpsHealth $HttpsHost
+                Start-NspOnly $HostingRoot;$recovered=Test-NspHttpHealth $HttpHost
                 if(-not $recovered){Stop-NspOnly $HostingRoot}
             }
         } catch { Write-Warning ('Rollback not verified: '+$_.Exception.Message);try{Stop-NspOnly $HostingRoot}catch{Write-Warning 'Could not verify dedicated target stopped.'} }

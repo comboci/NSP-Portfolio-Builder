@@ -61,6 +61,11 @@ internal sealed class EditorShell
         Html=ReplaceOnce(Html,renderEntry,renderEntry+"\n    "+selectionSet.Trim());
         Html=ReplaceOnce(Html,"<meta name=\"nsp-persistence-mode\" content=\"sqlserver-mig003\">",
             "<meta name=\"nsp-persistence-mode\" content=\"sqlserver-mig003\"><meta name=\"nsp-renderer-revision\" content=\"mig004-selection-set\">");
+        // HTTP on a LAN IP is not a secure context; retain SHA-256 content fingerprints.
+        Html=ReplaceOnce(Html,"  if(!globalThis.crypto?.subtle)throw Error('اعتبارسنجی امن صحنه در این محیط مرورگر در دسترس نیست.');\n  const bytes=new TextEncoder().encode(projection);\n  const digest=new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',bytes));\n  return 'v2:'+Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('');","  const bytes=new TextEncoder().encode(projection);\n  return 'v2:'+await globalThis.NspSha256.hex(bytes);");
+        Html=ReplaceOnce(Html,"async function digest(bytes){\n if(globalThis.crypto?.subtle){\n  const hash=new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',bytes));\n  return [...hash].map(n=>n.toString(16).padStart(2,'0')).join('');\n }\n // Fallback is a filename hint only. Every pre-existing file is compared\n // byte-for-byte before it is reused, never overwritten based on a hash.\n let a=2166136261,b=0x9e3779b9;\n for(const v of bytes){a=Math.imul(a^v,16777619);b=Math.imul(b^v,2246822519)}\n return [a>>>0,b>>>0,bytes.length].map(n=>n.toString(16)).join('-');\n}","async function digest(bytes){return globalThis.NspSha256.hex(bytes);}");
+        Html=ReplaceOnce(Html,"<script src=\"./workspace-client.js\"></script>",
+            "<script>\n"+Resource("sha256-http.js")+"\n</script>\n<script src=\"./workspace-client.js\"></script>");
         foreach(var file in new[]{"feature.js","feature.json","SECTIONS_STRUCTURE.json"})
             if(!File.Exists(Catalogue(file)))throw new FileNotFoundException("Missing V348 catalogue asset",Catalogue(file));
     }

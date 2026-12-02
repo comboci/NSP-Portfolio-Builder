@@ -97,6 +97,16 @@ async function verifyRegression(h,mode){
  const startup=await check(mode,'SQL-backed startup and validated fixture',async()=>{
   assert.equal(await page.evaluate(()=>V13.storageBackend),'sqlserver');
   const data=await seed(page);
+  if(process.env.NSP_QA_REQUIRE_INSECURE_ORIGIN==='true'){
+   const probe=await page.evaluate(async()=>{
+    const bytes=new TextEncoder().encode('abc');
+    const page=state.portfolios[0].pages[0];
+    return {secure:isSecureContext,subtle:!!globalThis.crypto?.subtle,hash:await NspSha256.hex(bytes),signature:await V13.textFlow.signature(page)};
+   });
+   assert.equal(probe.secure,false);assert.equal(probe.subtle,false);
+   assert.equal(probe.hash,'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+   assert.match(probe.signature,/^v2:[a-f0-9]{64}$/);result.httpNonSecureContext=probe;
+  }
   const snapshot=await api('workspace');
   assert.equal(JSON.parse(snapshot.payload).activeWorkspaceId,'qa-project');
   return {bytes:Buffer.byteLength(data),revision:snapshot.revision,loadMs:h.loadMs};
@@ -203,7 +213,7 @@ async function renderBench(h){
      if(!idsByValue.has(id))idsByValue.set(id,'v72clip-canonical-'+idsByValue.size);
      return idsByValue.get(id);
     });
-    const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(canonical)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+    const hash=await NspSha256.hex(new TextEncoder().encode(canonical));
     for(let i=0;i<2;i++)render();
     const renderMs=[],domMs=[],heap=[];
     for(let i=0;i<7;i++){

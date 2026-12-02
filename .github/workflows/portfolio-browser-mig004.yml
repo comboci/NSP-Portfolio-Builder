@@ -70,6 +70,9 @@ jobs:
           export Portfolio__AllowAnonymousLoopback=true
           mkdir -p "$Portfolio__DataRoot/assets"
           export ASPNETCORE_URLS=http://127.0.0.1:5098
+          echo '127.0.0.1 portfolio-ci.test' | sudo tee -a /etc/hosts >/dev/null
+          export NSP_QA_URL=http://portfolio-ci.test:5098/
+          export NSP_QA_REQUIRE_INSECURE_ORIGIN=true
           export NSP_QA_OUT="$RUNNER_TEMP/mig004-results"
           mkdir -p "$NSP_QA_OUT"
           dotnet server/bin/Release/net10.0/NSP.Portfolio.Server.dll > "$NSP_QA_OUT/server.log" 2>&1 &

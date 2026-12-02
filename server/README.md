@@ -1,3 +1,7 @@
+# NSP Portfolio Server 0.4.2 — HTTP only
+
+Owner corrected deployment protocol to HTTP only; see [current guide](../deployment/README-FA.md). Previous HTTPS guidance below is historical and must not be used. Browser V348 / Schema 3 remain. No certificate for web transport; SQL encryption is unchanged. No GWD or NSPOffice changes.
+
 # NSP Portfolio Server 0.4.1 — MIG-005 HTTPS only
 
 See [deployment guide](../deployment/README-FA.md). Production is HTTPS-only, requires authorized Windows manager/reader user or group, exact NSPPortfolio database, external asset path, and verified health. Schema remains 3 and Browser V348. Current GWD is HTTP-only and its activation/rollback must not be used until HTTPS support is verified. Standalone owner deployment and full acceptance remain open. Historical notes below are not current production instructions.

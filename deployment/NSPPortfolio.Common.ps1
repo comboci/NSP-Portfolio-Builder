@@ -101,9 +101,9 @@ function Read-NspRelease([string]$Root) {
     $rootPath=Get-SafeLocalPath $Root
     Assert-NspPublishLayout $rootPath
     $m=Get-Content -LiteralPath (Join-Path $rootPath $script:NspManifest) -Raw | ConvertFrom-Json
-    if ($m.contract -ne 1 -or $m.sqlSchema -ne 3 -or $m.browserVersion -ne 348 -or
+    if ($m.contract -ne 2 -or $m.protocol -cne 'http' -or $m.sqlSchema -ne 3 -or $m.browserVersion -ne 348 -or
         [string]$m.commit -notmatch '^[a-f0-9]{40}$' -or [string]$m.releaseId -notmatch '^0\.4\.[0-9]+-[a-f0-9]{12}$' -or
-        [version]$m.serverVersion -lt [version]'0.4.1' -or $m.releaseId -cne ($m.serverVersion+'-'+$m.commit.Substring(0,12))) {
+        [version]$m.serverVersion -lt [version]'0.4.2' -or $m.releaseId -cne ($m.serverVersion+'-'+$m.commit.Substring(0,12))) {
         throw 'Release is not a compatible hardened Schema 3 package.'
     }
     $actualVersion=[Diagnostics.FileVersionInfo]::GetVersionInfo((Join-Path $rootPath 'NSP.Portfolio.Server.dll')).FileVersion
@@ -164,9 +164,9 @@ function Assert-NspSite($Manager,[string]$HostingRoot) {
     if ($null -eq $site -or $null -eq $pool) { throw 'Dedicated Portfolio site and pool must exist.' }
     if ($site.Applications.Count -ne 1 -or $site.Applications['/'].VirtualDirectories.Count -ne 1 -or
         $site.Applications['/'].ApplicationPoolName -ne $script:NspPool -or $site.Bindings.Count -ne 1 -or
-        $site.Bindings[0].Protocol -ne 'https' -or $site.Bindings[0].BindingInformation -notmatch '^[0-9.]+:5088:$' -or
+        $site.Bindings[0].Protocol -ne 'http' -or $site.Bindings[0].BindingInformation -notmatch '^[0-9.]+:5088:$' -or
         $pool.ManagedRuntimeVersion -ne '' -or [string]$pool.ProcessModel.IdentityType -ne 'ApplicationPoolIdentity' -or
-        $pool.ProcessModel.MaxProcesses -ne 1) { throw 'Existing site or pool is not the expected exclusive HTTPS target.' }
+        $pool.ProcessModel.MaxProcesses -ne 1) { throw 'Existing site or pool is not the expected exclusive HTTP target.' }
     $p=Get-SafeLocalPath $site.Applications['/'].VirtualDirectories['/'].PhysicalPath
     $releaseRoot=Get-SafeLocalPath (Join-Path $HostingRoot 'releases')
     if (-not (Test-PathContains $releaseRoot $p) -or $releaseRoot -eq $p -or (Split-Path -Parent $p) -ine $releaseRoot) {
@@ -176,8 +176,8 @@ function Assert-NspSite($Manager,[string]$HostingRoot) {
     $map=@{}
     foreach($entry in $vars){$map[[string]$entry.GetAttributeValue('name')]=[string]$entry.GetAttributeValue('value')}
     if($map['ASPNETCORE_ENVIRONMENT'] -cne 'Production' -or $map['DOTNET_ENVIRONMENT'] -cne 'Production' -or
-       $map['Portfolio__AllowAnonymousLoopback'] -ne 'false' -or $map['Portfolio__RequireHttpsForRemote'] -ne 'true'){
-        throw 'Production HTTPS/access policy drift detected.'
+       $map['Portfolio__AllowAnonymousLoopback'] -ne 'false'){
+        throw 'Production HTTP/access policy drift detected.'
     }
     $data=Get-SafeLocalPath $map['Portfolio__DataRoot']
     Assert-SeparatePaths @($HostingRoot,$data)
@@ -190,25 +190,25 @@ function Assert-NspSite($Manager,[string]$HostingRoot) {
     $windows=$cfg.GetSection('system.webServer/security/authentication/windowsAuthentication',$script:NspSite)
     $ssl=$cfg.GetSection('system.webServer/security/access',$script:NspSite)
     if([bool]$anon.GetAttributeValue('enabled') -or -not [bool]$windows.GetAttributeValue('enabled') -or
-       ([int]$ssl.GetAttributeValue('sslFlags') -band 8) -eq 0){
-        throw 'Unexpected IIS authentication or SSL policy.'
+       [int]$ssl.GetAttributeValue('sslFlags') -ne 0){
+        throw 'Unexpected IIS authentication or HTTP-only policy.'
     }
     Assert-OtherSitePaths $Manager @((Get-SafeLocalPath $HostingRoot),$data)
     return $p
 }
-function Assert-NspHttpsHost([string]$HttpsHost,[string]$Ip) {
-    if ($HttpsHost -notmatch '^[A-Za-z0-9.-]+$') { throw 'Use an IPv4 address or simple DNS hostname.' }
-    $addresses=@([Net.Dns]::GetHostAddresses($HttpsHost) | ForEach-Object {$_.IPAddressToString} | Select-Object -Unique)
-    if ($addresses.Count -ne 1 -or $addresses[0] -ne $Ip) { throw 'HTTPS hostname does not resolve uniquely to the selected IPv4 binding.' }
+function Assert-NspHttpHost([string]$HttpHost,[string]$Ip) {
+    if ($HttpHost -notmatch '^[A-Za-z0-9.-]+$') { throw 'Use an IPv4 address or simple DNS hostname.' }
+    $addresses=@([Net.Dns]::GetHostAddresses($HttpHost) | ForEach-Object {$_.IPAddressToString} | Select-Object -Unique)
+    if ($addresses.Count -ne 1 -or $addresses[0] -ne $Ip) { throw 'HTTP hostname does not resolve uniquely to the selected IPv4 binding.' }
 }
-function Test-NspHttpsHealth([string]$HttpsHost,[int]$Attempts=12) {
-    $url='https://'+$HttpsHost+':5088/api/health'
+function Test-NspHttpHealth([string]$HttpHost,[int]$Attempts=12) {
+    $url='http://'+$HttpHost+':5088/api/health'
     for ($n=1; $n -le $Attempts; $n++) {
         try {
-            # No certificate bypass and no redirect allowed.
+            # Do not follow redirects or switch protocol.
             $r=Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 6 -MaximumRedirection 0 -ErrorAction Stop
             $json=$r.Content | ConvertFrom-Json
-            if ($r.StatusCode -eq 200 -and $json.status -eq 'ready' -and $json.service -eq 'NSP.Portfolio.Server' -and $json.schema -eq 3) { return $true }
+            if ($r.StatusCode -eq 200 -and $json.status -eq 'ready' -and $json.service -eq 'NSP.Portfolio.Server' -and $json.schema -eq 3 -and $json.protocol -ceq 'http') { return $true }
         } catch { }
         Start-Sleep -Seconds 1
     }

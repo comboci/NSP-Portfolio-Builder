@@ -39,7 +39,7 @@ jobs:
       - name: Browser source and workspace contract tests
         run: |
           node scripts/static-check.cjs --browser
-          node --test server/Editor/workspace-client.test.cjs server/Editor/mig003-client.test.cjs
+          node --test server/Editor/workspace-client.test.cjs server/Editor/mig003-client.test.cjs server/Editor/sha256-http.test.cjs
       - name: Authorization and readiness policy tests
         run: dotnet run --project tests/DeploymentPolicy/DeploymentPolicy.csproj -c Release
       - name: Restore
@@ -94,7 +94,7 @@ jobs:
             Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
           }
 
-      - name: Create verified HTTPS deployment package
+      - name: Create verified HTTP deployment package
         shell: pwsh
         run: |
           $dest = Join-Path $env:RUNNER_TEMP 'portfolio-publish'
@@ -108,7 +108,7 @@ jobs:
           Copy-Item -LiteralPath './server/Sql' -Destination (Join-Path $bundle 'deployment/Sql') -Recurse
       - uses: actions/upload-artifact@v4
         with:
-          name: NSPPortfolio-HTTPS-Schema3
+          name: NSPPortfolio-HTTP-Schema3
           path: ${{ runner.temp }}/nsp-portfolio-package
           if-no-files-found: error
 
@@ -167,7 +167,7 @@ jobs:
           trap 'kill "$pid" 2>/dev/null || true; cat "$RUNNER_TEMP/nsp-portfolio-server.log"' EXIT
           node server/tests/mig003-sql.cjs
           node server/tests/mig005-restore-drill.cjs
-      - name: Production HTTPS security smoke (trusted test certificate)
+      - name: Production HTTP-only authorization smoke
         shell: bash
         run: |
           set -euo pipefail
@@ -177,15 +177,6 @@ jobs:
             docker cp "$file" "$SQL_CI_CONTAINER:/tmp/$(basename "$file")"
             sql -d NSPPortfolio -i "/tmp/$(basename "$file")"
           done
-          certdir="$RUNNER_TEMP/portfolio-tls"
-          mkdir -p "$certdir"
-          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -keyout "$certdir/ca.key" -out "$certdir/ca.crt" -subj '/CN=Portfolio CI test CA' -addext 'basicConstraints=critical,CA:TRUE'
-          openssl req -new -newkey rsa:2048 -nodes -keyout "$certdir/server.key" -out "$certdir/server.csr" -subj '/CN=127.0.0.1'
-          printf 'subjectAltName=IP:127.0.0.1\nextendedKeyUsage=serverAuth\n' > "$certdir/extensions"
-          openssl x509 -req -in "$certdir/server.csr" -CA "$certdir/ca.crt" -CAkey "$certdir/ca.key" -CAcreateserial -out "$certdir/server.crt" -days 1 -sha256 -extfile "$certdir/extensions"
-          certpass="$(openssl rand -hex 24)"
-          echo "::add-mask::$certpass"
-          openssl pkcs12 -export -out "$certdir/server.pfx" -inkey "$certdir/server.key" -in "$certdir/server.crt" -certfile "$certdir/ca.crt" -passout "pass:$certpass"
           export ConnectionStrings__Portfolio="Server=127.0.0.1,1433;Database=NSPPortfolio;User ID=sa;Password=$SQL_CI_PASSWORD;Encrypt=True;TrustServerCertificate=True"
           export Portfolio__DataRoot="$RUNNER_TEMP/portfolio-production-data"
           mkdir -p "$Portfolio__DataRoot/assets"
@@ -193,14 +184,11 @@ jobs:
           export DOTNET_ENVIRONMENT=Production
           export Portfolio__Access__ManagerUsers__0='CI\Manager'
           export Portfolio__AllowAnonymousLoopback=true
-          export ASPNETCORE_URLS=https://127.0.0.1:5099
-          export Kestrel__Certificates__Default__Path="$certdir/server.pfx"
-          export Kestrel__Certificates__Default__Password="$certpass"
-          export NODE_EXTRA_CA_CERTS="$certdir/ca.crt"
-          dotnet server/bin/Release/net10.0/NSP.Portfolio.Server.dll > "$RUNNER_TEMP/portfolio-tls.log" 2>&1 &
+          export ASPNETCORE_URLS=http://127.0.0.1:5099
+          dotnet server/bin/Release/net10.0/NSP.Portfolio.Server.dll > "$RUNNER_TEMP/portfolio-http.log" 2>&1 &
           pid=$!
-          trap 'kill "$pid" 2>/dev/null || true; cat "$RUNNER_TEMP/portfolio-tls.log"' EXIT
-          node server/tests/mig005-tls.cjs
+          trap 'kill "$pid" 2>/dev/null || true; cat "$RUNNER_TEMP/portfolio-http.log"' EXIT
+          node server/tests/mig005-http.cjs
       - name: Stop isolated SQL
         if: always()
         shell: bash

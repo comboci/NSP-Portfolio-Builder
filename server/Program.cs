@@ -9,7 +9,8 @@ string connection=builder.Configuration.GetConnectionString("Portfolio")??"";
 string dataRoot=builder.Configuration["Portfolio:DataRoot"]??"";
 bool development=builder.Environment.IsDevelopment();
 bool allowLocal=development&&builder.Configuration.GetValue("Portfolio:AllowAnonymousLoopback",false);
-bool requireHttps=!development||builder.Configuration.GetValue("Portfolio:RequireHttpsForRemote",true);
+// Owner policy: browser/IIS transport is HTTP only on the dedicated LAN site.
+// Keep SQL transport encryption, Windows authorization and CSRF checks separate.
 if(!development&&!string.IsNullOrWhiteSpace(connection)&&
    !string.Equals(new SqlConnectionStringBuilder(connection).InitialCatalog,"NSPPortfolio",StringComparison.OrdinalIgnoreCase))
     throw new InvalidOperationException("Production database must be NSPPortfolio; NSPOffice is not a supported target.");
@@ -33,12 +34,13 @@ app.Use(async(context,next)=>{
     // and would alter unrelated HTTP sites such as NSPOffice.
     bool loopback=context.Connection.RemoteIpAddress is { } remote&&
         IPAddress.IsLoopback(remote.IsIPv4MappedToIPv6?remote.MapToIPv4():remote);
-    if(requireHttps&&!context.Request.IsHttps&&!(development&&loopback))
+    if(context.Request.IsHttps)
     {
         context.Response.StatusCode=StatusCodes.Status403Forbidden;
-        await context.Response.WriteAsync("HTTPS is required.");return;
+        await context.Response.WriteAsync("Portfolio is configured for HTTP only.");return;
     }
-    if(context.Request.Path=="/api/health"&&(HttpMethods.IsGet(context.Request.Method)||HttpMethods.IsHead(context.Request.Method)))
+    if((context.Request.Path=="/api/health"||context.Request.Path=="/api/v1/health")&&
+       (HttpMethods.IsGet(context.Request.Method)||HttpMethods.IsHead(context.Request.Method)))
     {await next();return;}
     bool authenticated=context.User.Identity?.IsAuthenticated==true;
     var role=access.Resolve(context.User,allowLocal&&loopback);
@@ -90,13 +92,13 @@ app.MapGet("/Portfolio Instruction/{file}",(string file)=>file switch
     _=>Results.NotFound()
 });
 
-app.MapGet("/api/health",async(PortfolioSqlStore store,ILogger<Program> logger,CancellationToken ct)=>{
+async Task<IResult> Health(PortfolioSqlStore store,ILogger<Program> logger,CancellationToken ct){
     try
     {
         using var deadline=CancellationTokenSource.CreateLinkedTokenSource(ct);
         deadline.CancelAfter(TimeSpan.FromSeconds(6));
         var ready=(access.Configured||allowLocal)&&readiness.StorageReady()&&await store.IsReadyAsync(deadline.Token);
-        return ready ? Results.Ok(new {status="ready",service="NSP.Portfolio.Server",schema=3}) :
+        return ready ? Results.Ok(new {status="ready",service="NSP.Portfolio.Server",schema=3,version="0.4.2",browserVersion=348,protocol="http"}) :
             Results.Json(new {status="not-ready"},statusCode:503);
     }
     catch(Exception e)
@@ -104,7 +106,9 @@ app.MapGet("/api/health",async(PortfolioSqlStore store,ILogger<Program> logger,C
         logger.LogError(e,"Database health check failed");
         return Results.Json(new {status="not-ready"},statusCode:503);
     }
-});
+}
+app.MapGet("/api/health",Health);
+app.MapGet("/api/v1/health",Health);
 
 app.MapGet("/api/v1/workspace",async(PortfolioSqlStore store,ILogger<Program> logger,CancellationToken ct)=>{
     try{return Results.Ok(await store.ReadAsync(ct));}

@@ -6,8 +6,7 @@ param(
     [string]$BackupRoot='D:\NSPPortfolioBackups',
     [string]$SqlInstance='localhost',
     [Parameter(Mandatory)][string]$IPAddress,
-    [Parameter(Mandatory)][string]$HttpsHost,
-    [Parameter(Mandatory)][ValidatePattern('^[A-Fa-f0-9]{40}$')][string]$CertificateThumbprint,
+    [Parameter(Mandatory)][string]$HttpHost,
     [string[]]$ManagerUsers=@(),
     [string[]]$ManagerGroups=@(),
     [string[]]$ReaderUsers=@(),
@@ -22,9 +21,7 @@ $m=Read-NspRelease $PackageFolder
 $ip=[Net.IPAddress]::Parse($IPAddress)
 if ($ip.AddressFamily -ne [Net.Sockets.AddressFamily]::InterNetwork -or $ip.IPAddressToString -ne $IPAddress -or $IPAddress -eq '0.0.0.0') { throw 'Specify an exact local IPv4, not wildcard.' }
 if (-not @(Get-NetIPAddress -AddressFamily IPv4 -IPAddress $IPAddress -ErrorAction SilentlyContinue).Count) { throw 'Selected IPv4 is not assigned locally.' }
-Assert-NspHttpsHost $HttpsHost $IPAddress
-$cert=Get-Item -LiteralPath ('Cert:\LocalMachine\My\'+$CertificateThumbprint)
-if (-not $cert.HasPrivateKey -or $cert.NotBefore -gt (Get-Date) -or $cert.NotAfter -le (Get-Date)) { throw 'Certificate must have a private key and be currently valid.' }
+Assert-NspHttpHost $HttpHost $IPAddress
 if ($ManagerUsers.Count+$ManagerGroups.Count -eq 0) { throw 'At least one named Windows manager user or group is required.' }
 foreach ($name in @($ManagerUsers+$ManagerGroups+$ReaderUsers+$ReaderGroups)) {
     if ($name -notmatch '^[^\\]+\\[^\\]+$' -or $name.Trim() -cne $name) { throw 'Use an explicit DOMAIN\Name Windows identity.' }
@@ -59,9 +56,9 @@ try {
                 'system.webServer/security/authentication/anonymousAuthentication','system.webServer/security/access',
                 'system.webServer/security/requestFiltering')) { [void]$cfg.GetSection($section) }
         [pscustomobject]@{mode=if($Apply){'provision'}else{'plan'};site=$script:NspSite;pool=$script:NspPool;
-            https=('https://'+$HttpsHost+':5088');release=$m.releaseId;database='NSPPortfolio';hosting=$HostingRoot;
+            http=('http://'+$HttpHost+':5088');release=$m.releaseId;database='NSPPortfolio';hosting=$HostingRoot;
             data=$DataRoot;backups=$BackupRoot;managerUsers=$ManagerUsers;managerGroups=$ManagerGroups;
-            gwd='HTTPS activation blocked by current GWD HTTP-only checks';siteStarts=$false} | ConvertTo-Json -Depth 4
+            gwd='HTTP supported; Portfolio-specific prepared release and external SQL acceptance pending';siteStarts=$false} | ConvertTo-Json -Depth 4
         if (-not $Apply) { return }
         # New directories only; never reset an existing tree ACL.
         foreach ($p in @($HostingRoot,$DataRoot,$BackupRoot)) {
@@ -78,7 +75,7 @@ try {
         $envMap=[ordered]@{
             'ASPNETCORE_ENVIRONMENT'='Production';'DOTNET_ENVIRONMENT'='Production'
             'ConnectionStrings__Portfolio'=$cs.ConnectionString;'Portfolio__DataRoot'=$DataRoot
-            'Portfolio__AllowAnonymousLoopback'='false';'Portfolio__RequireHttpsForRemote'='true'
+            'Portfolio__AllowAnonymousLoopback'='false'
         }
         $access=[ordered]@{ManagerUsers=$ManagerUsers;ManagerGroups=$ManagerGroups;ReaderUsers=$ReaderUsers;ReaderGroups=$ReaderGroups}
         foreach ($role in $access.Keys) {
@@ -87,16 +84,17 @@ try {
         foreach ($key in $envMap.Keys) {
             $entry=$vars.CreateElement('add');$entry.SetAttributeValue('name',$key);$entry.SetAttributeValue('value',[string]$envMap[$key]);$vars.Add($entry)
         }
-        $site=$sm.Sites.Add($script:NspSite,'https',($IPAddress+':5088:'),$release)
+        $site=$sm.Sites.Add($script:NspSite,'http',($IPAddress+':5088:'),$release)
         $site.ServerAutoStart=$false;$site.Applications['/'].ApplicationPoolName=$script:NspPool
-        $site.Bindings[0].CertificateHash=$cert.GetCertHash();$site.Bindings[0].CertificateStoreName='My'
         $cfg.GetSection('system.webServer/security/authentication/anonymousAuthentication',$script:NspSite).SetAttributeValue('enabled',$false)
         $cfg.GetSection('system.webServer/security/authentication/windowsAuthentication',$script:NspSite).SetAttributeValue('enabled',$true)
-        # Exact health location only; application also requires TLS and a read-only health method.
-        $health=$script:NspSite+'/api/health'
-        $cfg.GetSection('system.webServer/security/authentication/anonymousAuthentication',$health).SetAttributeValue('enabled',$true)
-        $cfg.GetSection('system.webServer/security/authentication/windowsAuthentication',$health).SetAttributeValue('enabled',$false)
-        $cfg.GetSection('system.webServer/security/access',$script:NspSite).SetAttributeValue('sslFlags',8)
+        # Exact read-only health locations only. Editor and APIs remain Windows authenticated.
+        foreach($route in @('/api/health','/api/v1/health')){
+            $health=$script:NspSite+$route
+            $cfg.GetSection('system.webServer/security/authentication/anonymousAuthentication',$health).SetAttributeValue('enabled',$true)
+            $cfg.GetSection('system.webServer/security/authentication/windowsAuthentication',$health).SetAttributeValue('enabled',$false)
+        }
+        $cfg.GetSection('system.webServer/security/access',$script:NspSite).SetAttributeValue('sslFlags',0)
         $limits=$cfg.GetSection('system.webServer/security/requestFiltering',$script:NspSite).GetChildElement('requestLimits')
         $limits.SetAttributeValue('maxAllowedContentLength',[uint32](64MB))
         $sm.CommitChanges()
@@ -105,6 +103,6 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Application ACL grant failed; do not activate.' }
         & icacls.exe $DataRoot /grant "IIS AppPool\NSPPortfolioPool:(OI)(CI)M" | Out-Null
         if ($LASTEXITCODE -ne 0) { throw 'Asset ACL grant failed; do not activate.' }
-        Write-Output 'Provisioned only the dedicated site and pool (not started). Apply SQL provisioning, then activate with HTTPS verification.'
+        Write-Output 'Provisioned only the dedicated site and pool (not started). Apply SQL provisioning, then activate with HTTP verification.'
     } finally { $sm.Dispose() }
 } finally { if($locked){$lock.ReleaseMutex()};$lock.Dispose() }
