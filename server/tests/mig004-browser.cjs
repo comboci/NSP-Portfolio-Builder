@@ -11,7 +11,7 @@ const result={schema:1,commit:cp.execFileSync('git',['rev-parse','HEAD'],{encodi
 const save=()=>fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(result,null,2)+'\n');
 const check=async(mode,name,fn)=>{
  try{const detail=await fn();result.regression.push({mode,name,status:'PASS',detail});save();console.log('PASS',mode,name,JSON.stringify(detail??null));return detail;}
- catch(error){result.regression.push({mode,name,status:'FAIL',reason:String(error?.stack||error)});save();console.error('FAIL',mode,name,String(error));throw error;}
+ catch(error){result.regression.push({mode,name,status:'FAIL',reason:String(error?.stack||error)});save();console.error('FAIL',mode,name,String(error));return null;}
 };
 const anchor="      var selectedTokens=opts.selectedIds instanceof Set?opts.selectedIds:new Set(Array.isArray(opts.selectedIds)?opts.selectedIds:[]);";
 const start="  V.renderObjects = function (objects, options) {\n    var opts = options || {};";
@@ -83,13 +83,14 @@ async function open(page,pf,id){
 }
 async function verifyRegression(h,mode){
  const {page}=h;
- await check(mode,'SQL-backed startup and validated fixture',async()=>{
+ const startup=await check(mode,'SQL-backed startup and validated fixture',async()=>{
   assert.equal(await page.evaluate(()=>V13.storageBackend),'sqlserver');
   const data=await seed(page);
   const snapshot=await api('workspace');
   assert.equal(JSON.parse(snapshot.payload).activeWorkspaceId,'qa-project');
   return {bytes:Buffer.byteLength(data),revision:snapshot.revision,loadMs:h.loadMs};
  });
+ if(!startup)throw Error('SQL-backed fixture failed; cannot benchmark an invalid workspace.');
  await check(mode,'Page-First editor, real DOM / SVG / RTL / image',async()=>{
   const ms=await open(page,'qa-pf','qa-page-1');
   const e=await page.evaluate(()=>{
@@ -105,7 +106,8 @@ async function verifyRegression(h,mode){
  });
  await check(mode,'real editor add, undo, redo, scoped SQL persistence and reload',async()=>{
   const before=await page.evaluate(()=>state.pages.find(p=>p.id==='qa-page-1').visualObjects.length);
-  const add=page.locator('[data-v13-action="add"][data-v13-type="text"]').first();
+  await page.evaluate(()=>V13.dock.open('toolbox'));
+  const add=page.locator('[data-v13-action="add"][data-v13-type="text"]:visible').first();
   await add.click();await flush(page);
   const added=await page.evaluate(()=>state.pages.find(p=>p.id==='qa-page-1').visualObjects.length);
   assert.equal(added,before+1);
@@ -238,10 +240,10 @@ async function diagnosticBench(page){
   let health=false;for(let i=0;i<90;i++){try{const r=await fetch(new URL('api/health',url));if(r.ok&&(await r.json()).schema===3){health=true;break;}}catch{}await new Promise(r=>setTimeout(r,1000));}assert.ok(health,'SQL schema 3 health');
   browser=await chromium.launch({headless:true,args:['--no-sandbox','--enable-precise-memory-info']});result.browser=browser.version();save();
   const baseline=await fresh(browser,'baseline');
-  try{await verifyRegression(baseline,'baseline');result.benchmarks.baseline=await renderBench(baseline);const d=await diagnosticBench(baseline.page);result.diagnostics={canvasSyntheticMs:summary(d.canvas),imageFirstDecodeMs:d.firstDecodeMs,imageWarmDecodeMs:summary(d.warm),mainJsonParseMs:summary(d.main),workerRoundtripMs:summary(d.workerTimes),workerParseMs:summary(d.workerParse),offscreenCanvasSupported:d.offscreenCanvasSupported,webgl2Supported:d.webgl2Supported,scope:'synthetic browser probes; not production Canvas/Worker engine comparisons'};save();}
+  try{await verifyRegression(baseline,'baseline');await seed(baseline.page);result.benchmarks.baseline=await renderBench(baseline);const d=await diagnosticBench(baseline.page);result.diagnostics={canvasSyntheticMs:summary(d.canvas),imageFirstDecodeMs:d.firstDecodeMs,imageWarmDecodeMs:summary(d.warm),mainJsonParseMs:summary(d.main),workerRoundtripMs:summary(d.workerTimes),workerParseMs:summary(d.workerParse),offscreenCanvasSupported:d.offscreenCanvasSupported,webgl2Supported:d.webgl2Supported,scope:'synthetic browser probes; not production Canvas/Worker engine comparisons'};save();}
   finally{await baseline.context.close();}
   const candidate=await fresh(browser,'candidate');
-  try{await verifyRegression(candidate,'candidate');result.benchmarks.candidate=await renderBench(candidate);save();}
+  try{await verifyRegression(candidate,'candidate');await seed(candidate.page);result.benchmarks.candidate=await renderBench(candidate);save();}
   finally{await candidate.context.close();}
   const comparisons={};for(const [key,b] of Object.entries(result.benchmarks.baseline)){
    const c=result.benchmarks.candidate[key];assert.equal(c.hash,b.hash,'markup differs '+key);assert.deepEqual(c.counts,b.counts,'node counts differ '+key);
@@ -251,7 +253,7 @@ async function diagnosticBench(page){
   const big=comparisons['5000-multi'],single=comparisons['5000-single'];
   result.candidate.eligible=big.renderImprovementPct>=10&&single.renderImprovementPct>=-10&&result.regression.every(r=>r.status==='PASS');
   result.candidate.gate='>=10% p50 improvement for 5000 multi-select; no >10% regression 5000 single-select; exact markup/node parity; both regression suites pass. No automatic source merge.';
-  result.status='PASS';save();console.log('MIG004_REPORT '+JSON.stringify(result));
+  result.status=result.regression.every(r=>r.status==='PASS')?'PASS':'FAIL';save();console.log('MIG004_REPORT '+JSON.stringify(result));if(result.status==='FAIL')process.exitCode=1;
  }catch(e){result.status='FAIL';result.error=String(e?.stack||e);save();console.error('MIG004_REPORT '+JSON.stringify(result));process.exitCode=1;}
  finally{await browser?.close();}
 })();
