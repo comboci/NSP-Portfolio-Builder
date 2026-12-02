@@ -52,3 +52,8 @@ Provider change is a controlled migration, not merely a connection string change
 - Historical Tauri source native-ui now requires native SQLite IPC and fails closed if opened directly. Removed its browser database fallback and alternative localStorage workspace writer; native SQLite IPC retained. No new standalone release is approved.
 - Static guard checks active server and native HTML. Existing release/backups/deliverables/history are historical evidence, not current runtime; no history rewrite or deletion of user/browser data. Tests intentionally retain forbidden-API probes.
 - JavaScript inline syntax checked; real native and browser runtime acceptance pending.
+## MIG-006D3 — remove root HTML entry point entirely
+- Delete the repository-root index.html, including the previous inert notice. The ASP.NET Core server is the sole supported entry point for the current release. The internal editor template remains under server/Editor and the published package retains its internal EditorSource/index.html; that file is a server resource, not a supported standalone launch path.
+- Static source tests now require the root entry point to be absent.
+- Companion GWD V313 source adapter distinguishes required repository inputs from required published files, and asks for a new SQLite storage location during the fresh Install plan. Existing database or SQL connection is not required for fresh SQLite provisioning. Both server providers remain supported.
+- No database or host changes performed by this commit; historical archive/native files retained. Runtime and GWD IIS acceptance pending.
