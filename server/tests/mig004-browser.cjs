@@ -281,6 +281,19 @@ async function diagnosticBench(page){
   let health=false;for(let i=0;i<90;i++){try{const r=await fetch(new URL('api/health',url));if(r.ok&&(await r.json()).schema===3){health=true;break;}}catch{}await new Promise(r=>setTimeout(r,1000));}assert.ok(health,'SQL schema 3 health');
   const production=await fetch(url);assert.equal(production.status,200);assertProduction(await production.text());
   browser=await chromium.launch({headless:true,args:['--no-sandbox','--enable-precise-memory-info']});result.browser=browser.version();save();
+  // A synthetic route.fulfill navigation loses Chromium's actual response
+  // address-space classification. On an insecure origin this can block even
+  // same-origin JS as a private-network request. Never rewrite a LAN-origin
+  // response. Exercise the real network response independently of the A/B run.
+  if(process.env.NSP_QA_REQUIRE_INSECURE_ORIGIN==='true'){
+   result.testMode='unmodified HTTP non-secure origin';
+   const candidate=await fresh(browser,'candidate');
+   try{await verifyRegression(candidate,'candidate');}
+   finally{await candidate.context.close();}
+   result.status=result.regression.length===7&&result.regression.every(r=>r.status==='PASS')&&
+    result.httpNonSecureContext?.secure===false?'PASS':'FAIL';
+   save();console.log('MIG004_REPORT '+JSON.stringify(result));if(result.status==='FAIL')process.exitCode=1;return;
+  }
   const baseline=await fresh(browser,'baseline');
   try{await verifyRegression(baseline,'baseline');await seed(baseline.page);result.benchmarks.baseline=await renderBench(baseline);const d=await diagnosticBench(baseline.page);result.diagnostics={canvasSyntheticMs:summary(d.canvas),imageFirstDecodeMs:d.firstDecodeMs,imageWarmDecodeMs:summary(d.warm),mainJsonParseMs:summary(d.main),workerRoundtripMs:summary(d.workerTimes),workerParseMs:summary(d.workerParse),offscreenCanvasSupported:d.offscreenCanvasSupported,webgl2Supported:d.webgl2Supported,scope:'synthetic browser probes; not production Canvas/Worker engine comparisons'};save();}
   finally{await baseline.context.close();}

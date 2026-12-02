@@ -71,8 +71,6 @@ jobs:
           mkdir -p "$Portfolio__DataRoot/assets"
           export ASPNETCORE_URLS=http://127.0.0.1:5098
           echo '127.0.0.1 portfolio-ci.test' | sudo tee -a /etc/hosts >/dev/null
-          export NSP_QA_URL=http://portfolio-ci.test:5098/
-          export NSP_QA_REQUIRE_INSECURE_ORIGIN=true
           export NO_PROXY="${NO_PROXY:-},portfolio-ci.test,127.0.0.1"
           export no_proxy="$NO_PROXY"
           export NSP_QA_OUT="$RUNNER_TEMP/mig004-results"
@@ -80,7 +78,11 @@ jobs:
           dotnet server/bin/Release/net10.0/NSP.Portfolio.Server.dll > "$NSP_QA_OUT/server.log" 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
-          node server/tests/mig004-browser.cjs
+          # Actual network navigation first; no interception of its HTML.
+          NSP_QA_URL=http://portfolio-ci.test:5098/ NSP_QA_REQUIRE_INSECURE_ORIGIN=true NSP_QA_OUT="$NSP_QA_OUT/http" node server/tests/mig004-browser.cjs
+          # Separate, unchanged loopback A/B benchmark. The synthetic baseline
+          # is never served into a non-secure origin.
+          NSP_QA_URL=http://127.0.0.1:5098/ NSP_QA_OUT="$NSP_QA_OUT/ab" node server/tests/mig004-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
