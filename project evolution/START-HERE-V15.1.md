@@ -1,6 +1,6 @@
 # NSP Portfolio Builder — Project Evolution V15.1
 
-> **وضعیت جاری مهاجرت (2026-12-02):** اصلاح دستور مالک: [HTTP-only / Server 0.4.2 / V348 / Schema 3](MIG-005-HTTP-CORRECTION-FA.md). HTTPS قبلی لغو شد؛ CI جدید و پذیرش سرور باز است.
+> **وضعیت جاری مهاجرت (2026-12-02):** اصلاح دستور مالک: [HTTP-only / Server 0.4.2 / V348 / Schema 3](MIG-005-HTTP-CORRECTION-FA.md). HTTPS قبلی لغو شد؛ Build/SQL/HTTP CI PASS، بسته HTTP منتشر شد؛ نتیجه مرورگر و پذیرش سرور طبق گزارش.
 >
 > **سوابق قبلی (پیشنهاد HTTPS منسوخ):** [MIG-005 — HTTPS deployment](MIG-005-HTTPS-DEPLOYMENT-FA.md)، Server 0.4.1 / V348 / Schema 3؛ Build/Publish، SQL Restore و HTTPS CI PASS؛ بسته تأییدشده منتشر شد؛ پذیرش مرورگر نهایی و سرور مالک طبق گزارش؛ GWD فعلی HTTP-only است و فعال‌سازی HTTPS از آن BLOCKED.
 >

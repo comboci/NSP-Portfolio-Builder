@@ -9,3 +9,10 @@
 - HTTP unencrypted LAN-only; production user identities and site acceptance remain unverified. New CI results pending.
 
 See [deployment guide](../deployment/README-FA.md).
+
+## Verified checkpoint
+
+- Code commit `57a617cc6a2dffc0e6e2a0ba4a60374472136079`. [CI 46852295992](https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/46852295992): SUCCESS, 0 build warnings/errors, 12/12 Node tests including SHA-256 reference test, 34 access policy and 18 deployment package assertions; SQL integration, isolated restore/CHECKDB/assets and production HTTP-only no-redirect/authorization smoke PASS.
+- [HTTP artifact](https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/46852295992/artifacts/15589601671): NSPPortfolio-HTTP-Schema3, 27,136,489 bytes; verified 56-file manifest. The prior HTTPS artifact is superseded.
+- [Browser run 46852295913](https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/46852295913): in_progress at checkpoint; no final result claimed.
+- Owner IIS and GWD deployment/rollback remain untested; GWD V299 and NSPOffice profiles unchanged. HTTP LAN-only requirement confirmed; no live installation.
