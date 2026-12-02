@@ -1,3 +1,13 @@
+# NSP Portfolio Server 0.2.0 — MIG-002
+
+**Source integration, runtime acceptance pending.** Root now serves the unchanged Browser V348 editor with the SQL transport installed inside its storage closure. Standalone `index.html` remains IndexedDB-based and is not published as a raw public file. No legacy workspace data migration.
+
+Apply `Sql/001_baseline.sql` then `Sql/002_workspace_receipts.sql` against a dedicated NSPPortfolio database. Health schema 2 is required. The server fails closed if SQL/API is unavailable or editor source anchors change. Authentication and HTTPS also protect the editor and its catalogue; no silent IndexedDB fallback. Client-side File System Access settings/journal remain local; its disk receipt is atomic with SQL workspace. CAS protects concurrent writers; an ambiguous write response blocks further saves and requires draft export and reload. Backup list is metadata only; payload fetched by ID; raw-only backups cannot be restored by the UI. No automatic retry of uncertain writes.
+
+The workspace still uses a full JSON snapshot, 16 million UTF-16 characters maximum; independent server page writes, asset extraction and server ZIP/delete belong to MIG-003. The existing owner acceptance (live SQL, browser, IIS/GWD) is not implied by source changes. The original V348 editor and data on owner's computer are untouched.
+
+## MIG-001 foundation and deployment reference (historical)
+
 # NSP Portfolio Builder Server — Migration Foundation (MIG-001)
 
 Status: **SOURCE FOUNDATION ONLY / NO LIVE IIS OR SQL ACCEPTANCE**.

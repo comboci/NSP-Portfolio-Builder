@@ -1,0 +1,46 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {createWorkspaceClient}=require('./workspace-client.js');
+const response=(status,body)=>({ok:status>=200&&status<300,status,json:async()=>body});
+const empty={exists:false,revision:0,payload:null,lastDiskOperation:null};
+const saved={exists:true,revision:7,payload:'{"portfolios":[]}',lastDiskOperation:null};
+const backup={id:1,name:'Backup',workspaceRevision:7,createdAtUtc:'2026-12-02T00:00:00Z',rawOnly:false};
+test('clean server start reads only API',async()=>{
+ const api=createWorkspaceClient(async(url,init)=>{assert.equal(url,'./api/v1/workspace');assert.equal(init.method,'GET');assert.equal(init.credentials,'same-origin');return response(200,empty)});
+ assert.deepEqual(await api.read(),empty);
+});
+test('existing snapshot and invalid snapshot rejection',async()=>{
+ assert.deepEqual(await createWorkspaceClient(async()=>response(200,saved)).read(),saved);
+ await assert.rejects(createWorkspaceClient(async()=>response(200,{...saved,revision:-1})).read(),{code:'INVALID_SERVER_RESPONSE'});
+});
+test('CAS uses exact payload, revision, receipt and anti-CSRF header',async()=>{
+ const api=createWorkspaceClient(async(url,init)=>{assert.equal(url,'./api/v1/workspace');assert.equal(init.method,'PUT');assert.equal(init.headers['X-NSP-Write'],'1');assert.deepEqual(JSON.parse(init.body),{expectedRevision:7,payload:saved.payload,diskOperation:'receipt-1'});return response(200,{revision:8})});
+ assert.equal(await api.save(7,saved.payload,'receipt-1'),8);
+});
+test('conflict and explicit rejection never auto-retry',async()=>{
+ for(const [status,code] of [[409,'WRITE_CONFLICT'],[400,'SERVER_REJECTED'],[413,'SERVER_REJECTED']]){
+  let calls=0;const api=createWorkspaceClient(async()=>{calls++;return response(status,{})});
+  await assert.rejects(api.save(7,saved.payload),{code});assert.equal(calls,1);
+ }
+});
+test('lost acknowledgement, 503, malformed ACK, wrong revision are uncertain',async()=>{
+ for(const fetcher of [async()=>{throw Error('offline')},async()=>response(503,{}),async()=>({ok:true,status:200,json:async()=>{throw Error('bad')}}),async()=>response(200,{revision:9})]){
+  await assert.rejects(createWorkspaceClient(fetcher).save(7,saved.payload),{code:'WRITE_UNCERTAIN'});
+ }
+});
+test('SQL unavailable never creates a fresh local workspace',async()=>{
+ await assert.rejects(createWorkspaceClient(async()=>response(503,{})).read(),{code:'SERVER_REJECTED'});
+ await assert.rejects(createWorkspaceClient(async()=>{throw Error('offline')}).read(),{code:'SERVER_UNAVAILABLE'});
+});
+test('backup metadata, lazy payload read and raw-only classification',async()=>{
+ const calls=[];const api=createWorkspaceClient(async(url,init)=>{calls.push(url);return url.endsWith('/1')?response(200,{...backup,payload:saved.payload}):init.method==='POST'?response(200,{...backup,rawOnly:true}):response(200,[backup])});
+ assert.equal((await api.listBackups())[0].createdAt,backup.createdAtUtc);assert.equal(calls.length,1);
+ assert.equal((await api.readBackup(1)).payload,saved.payload);
+ assert.equal((await api.createBackup('Backup',7,true)).rawOnly,true);
+});
+test('disk receipt accepts only exact revision transition',async()=>{
+ assert.equal(await createWorkspaceClient(async()=>response(200,saved)).diskReceipt('r',7),false);
+ assert.equal(await createWorkspaceClient(async()=>response(200,{...saved,revision:8,lastDiskOperation:'r'})).diskReceipt('r',7),true);
+ await assert.rejects(createWorkspaceClient(async()=>response(200,{...saved,revision:9,lastDiskOperation:'r'})).diskReceipt('r',7),{code:'JOURNAL_REVISION_UNCERTAIN'});
+});

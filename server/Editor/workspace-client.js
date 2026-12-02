@@ -1,0 +1,74 @@
+'use strict';
+function createWorkspaceClient(fetcher = globalThis.fetch.bind(globalThis)) {
+ const fail=(code,message)=>Object.assign(new Error(code+": "+message),{code});
+ const validRevision=n=>Number.isSafeInteger(n)&&n>=0;
+ const validReceipt=s=>s===null||(typeof s==="string"&&s.length>0&&s.length<=150&&!/[\x00-\x1f\x7f]/.test(s));
+ async function request(path,method="GET",body) {
+  const write=method!=="GET";
+  let response;
+  try {
+   response=await fetcher("./api/v1/"+path,{method,credentials:"same-origin",cache:"no-store",
+    headers:{Accept:"application/json",...(write?{"Content-Type":"application/json","X-NSP-Write":"1"}:{})},
+    ...(write?{body:JSON.stringify(body)}:{})});
+  } catch(error) {
+   throw fail(write?"WRITE_UNCERTAIN":"SERVER_UNAVAILABLE",write?"No definitive server acknowledgement. Export the draft and reload before any further write.":"The SQL workspace API could not be reached.");
+  }
+  if(!response.ok){
+   if(response.status===409)throw fail("WRITE_CONFLICT","The server revision changed. Export the draft and reload; no automatic overwrite.");
+   if(write&&![400,401,403,404,413,415,422].includes(response.status))
+    throw fail("WRITE_UNCERTAIN","The server did not confirm the outcome (HTTP "+response.status+").");
+   throw fail("SERVER_REJECTED","HTTP "+response.status+". Check database readiness, authentication, and request size.");
+  }
+  try{return await response.json();}
+  catch(error){throw fail(write?"WRITE_UNCERTAIN":"INVALID_SERVER_RESPONSE","Invalid JSON response; no fallback or automatic retry.");}
+ }
+ function checkSnapshot(value){
+  if(!value||typeof value.exists!=="boolean"||!validRevision(value.revision)||!validReceipt(value.lastDiskOperation)||
+     (value.exists?(value.revision<1||typeof value.payload!=="string"):value.revision!==0||value.payload!==null||value.lastDiskOperation!==null))
+   throw fail("INVALID_SERVER_RESPONSE","Invalid workspace snapshot.");
+  return value;
+ }
+ const read=async()=>checkSnapshot(await request("workspace"));
+ async function save(expectedRevision,payload,receipt=null){
+  if(!validRevision(expectedRevision)||expectedRevision>=Number.MAX_SAFE_INTEGER||typeof payload!=="string"||!payload||!validReceipt(receipt))
+   throw fail("INVALID_WORKSPACE","Invalid local write request.");
+  const result=await request("workspace","PUT",{expectedRevision,payload,diskOperation:receipt});
+  if(!result||result.revision!==expectedRevision+1)
+   throw fail("WRITE_UNCERTAIN","The returned revision cannot prove the requested commit.");
+  return result.revision;
+ }
+ function checkBackup(row,withPayload=false){
+  if(!row||!Number.isSafeInteger(row.id)||row.id<1||typeof row.name!=="string"||!validRevision(row.workspaceRevision)||row.workspaceRevision<1||
+      typeof row.createdAtUtc!=="string"||typeof row.rawOnly!=="boolean"||(withPayload&&typeof row.payload!=="string"))
+   throw fail("INVALID_SERVER_RESPONSE","Invalid backup record.");
+  return {...row,createdAt:row.createdAtUtc};
+ }
+ async function listBackups(){
+  const rows=await request("backups");
+  if(!Array.isArray(rows))throw fail("INVALID_SERVER_RESPONSE","Invalid backup list.");
+  return rows.map(row=>checkBackup(row));
+ }
+ async function readBackup(id){
+  if(!Number.isSafeInteger(id)||id<1)throw fail("INVALID_BACKUP","Invalid backup ID.");
+  return checkBackup(await request("backups/"+id),true);
+ }
+ async function createBackup(name,expectedRevision,rawOnly=false){
+  if(typeof name!=="string"||!name.trim()||!validRevision(expectedRevision)||expectedRevision<1||typeof rawOnly!=="boolean")
+   throw fail("INVALID_BACKUP","Invalid backup request.");
+  const result=await request("backups","POST",{name,expectedRevision,rawOnly});
+  try{const row=checkBackup(result);if(row.workspaceRevision!==expectedRevision||row.rawOnly!==rawOnly)throw Error("Backup revision mismatch");return row;}
+  catch(error){throw fail("WRITE_UNCERTAIN","The server did not return a definitive backup receipt.");}
+ }
+ async function diskReceipt(id,baseRevision){
+  if(typeof id!=="string"||!id||!validRevision(baseRevision)||baseRevision<1||baseRevision>=Number.MAX_SAFE_INTEGER)
+   throw fail("JOURNAL_REVISION_UNCERTAIN","Invalid disk journal base.");
+  const snapshot=await read();
+  const committed=snapshot.lastDiskOperation===id;
+  if(!snapshot.exists||!snapshot.payload||snapshot.revision!==(committed?baseRevision+1:baseRevision))
+   throw fail("JOURNAL_REVISION_UNCERTAIN","The exact disk operation transition cannot be attributed; preserve journal and file.");
+  return committed;
+ }
+ return {read,save,listBackups,readBackup,createBackup,diskReceipt};
+}
+if(typeof module==='object'&&module.exports)module.exports={createWorkspaceClient};
+else window.NspWorkspaceApi=Object.freeze({createWorkspaceClient});

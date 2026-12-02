@@ -7,11 +7,12 @@ namespace NSP.Portfolio.Server;
 // The existing page-first workspace JSON is the canonical snapshot during
 // the first server migration stage. Relational tables are transactional indexes,
 // never an independently editable second source of truth.
-public sealed record WorkspaceSnapshot(bool Exists, long Revision, string? Payload);
+public sealed record WorkspaceSnapshot(bool Exists, long Revision, string? Payload, string? LastDiskOperation);
 public sealed record ProjectSummary(string Id, string Name, int Portfolios, int Pages, int Position);
-public sealed record WorkspaceWrite(long ExpectedRevision, string Payload);
-public sealed record BackupWrite(string Name, long ExpectedRevision);
-public sealed record BackupSummary(long Id, string Name, long WorkspaceRevision, DateTime CreatedAtUtc);
+public sealed record WorkspaceWrite(long ExpectedRevision, string Payload, string? DiskOperation = null);
+public sealed record BackupWrite(string Name, long ExpectedRevision, bool RawOnly = false);
+public sealed record BackupSummary(long Id, string Name, long WorkspaceRevision, DateTime CreatedAtUtc, bool RawOnly);
+public sealed record BackupSnapshot(long Id, string Name, long WorkspaceRevision, DateTime CreatedAtUtc, bool RawOnly, string Payload);
 public sealed class RevisionConflictException(string message) : Exception(message);
 
 public sealed class PortfolioSqlStore(string connectionString)
@@ -29,7 +30,10 @@ public sealed class PortfolioSqlStore(string connectionString)
         await using var db = Connect();
         await db.OpenAsync(ct);
         await using var cmd = new SqlCommand(
-            "SELECT CASE WHEN OBJECT_ID(N'dbo.PB_Workspace',N'U') IS NULL THEN 0 ELSE 1 END", db);
+            @"SELECT CASE WHEN OBJECT_ID(N'dbo.PB_Workspace',N'U') IS NOT NULL
+ AND COL_LENGTH(N'dbo.PB_Workspace',N'LastDiskOperation') IS NOT NULL
+ AND COL_LENGTH(N'dbo.PB_Backup',N'RawOnly') IS NOT NULL
+ AND EXISTS(SELECT 1 FROM dbo.PB_Schema WHERE [Version]=2) THEN 1 ELSE 0 END", db);
         return (int)(await cmd.ExecuteScalarAsync(ct) ?? 0) == 1;
     }
 
@@ -38,10 +42,10 @@ public sealed class PortfolioSqlStore(string connectionString)
         await using var db = Connect();
         await db.OpenAsync(ct);
         await using var cmd = new SqlCommand(
-            "SELECT Revision,Payload FROM dbo.PB_Workspace WHERE Id=1", db);
+            "SELECT Revision,Payload,LastDiskOperation FROM dbo.PB_Workspace WHERE Id=1", db);
         await using var rows = await cmd.ExecuteReaderAsync(ct);
-        if (!await rows.ReadAsync(ct)) return new(false, 0, null);
-        return new(true, rows.GetInt64(0), rows.GetString(1));
+        if (!await rows.ReadAsync(ct)) return new(false, 0, null, null);
+        return new(true, rows.GetInt64(0), rows.GetString(1), rows.IsDBNull(2)?null:rows.GetString(2));
     }
 
     public async Task<IReadOnlyList<ProjectSummary>> ProjectsAsync(CancellationToken ct)
@@ -62,8 +66,10 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;", db);
 
     public async Task<long> SaveAsync(WorkspaceWrite update, string actor, CancellationToken ct)
     {
-        if (update.ExpectedRevision < 0 || update.ExpectedRevision == long.MaxValue)
+        if (update.ExpectedRevision < 0 || update.ExpectedRevision >= 9_007_199_254_740_991L)
             throw new ArgumentException("Expected revision is invalid.");
+        if (update.DiskOperation is { } receipt && (receipt.Length is <1 or >150 || receipt.Any(char.IsControl) || string.IsNullOrWhiteSpace(receipt)))
+            throw new ArgumentException("Disk operation receipt is invalid.");
         if (string.IsNullOrWhiteSpace(update.Payload) || update.Payload.Length > 16_000_000)
             throw new ArgumentException("Workspace must be nonempty and <=16 million UTF-16 characters.");
 
@@ -84,11 +90,12 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;", db);
             throw new RevisionConflictException($"WRITE_CONFLICT: expected {update.ExpectedRevision}, actual {current}.");
         long next = current + 1;
         await using (var cmd = new SqlCommand(exists ?
-            "UPDATE dbo.PB_Workspace SET Revision=@revision,Payload=@payload,UpdatedAtUtc=SYSUTCDATETIME(),UpdatedBy=@actor WHERE Id=1" :
-            "INSERT dbo.PB_Workspace(Id,Revision,Payload,UpdatedBy) VALUES(1,@revision,@payload,@actor)",db,tx))
+            "UPDATE dbo.PB_Workspace SET Revision=@revision,Payload=@payload,LastDiskOperation=COALESCE(@receipt,LastDiskOperation),UpdatedAtUtc=SYSUTCDATETIME(),UpdatedBy=@actor WHERE Id=1" :
+            "INSERT dbo.PB_Workspace(Id,Revision,Payload,UpdatedBy,LastDiskOperation) VALUES(1,@revision,@payload,@actor,@receipt)",db,tx))
         {
             cmd.Parameters.Add("@revision",SqlDbType.BigInt).Value = next;
             cmd.Parameters.Add("@payload",SqlDbType.NVarChar,-1).Value = update.Payload;
+            cmd.Parameters.Add("@receipt",SqlDbType.NVarChar,150).Value = (object?)update.DiskOperation ?? DBNull.Value;
             cmd.Parameters.Add("@actor",SqlDbType.NVarChar,200).Value = actor[..Math.Min(actor.Length,200)];
             await cmd.ExecuteNonQueryAsync(ct);
         }
@@ -113,28 +120,41 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;", db);
         if (revision!=input.ExpectedRevision) throw new RevisionConflictException("WRITE_CONFLICT: backup revision changed.");
         long id;
         await using (var cmd = new SqlCommand(
-            "INSERT dbo.PB_Backup(Name,WorkspaceRevision,Payload,CreatedBy) OUTPUT INSERTED.Id VALUES(@name,@rev,@payload,@actor)",db,tx))
+            "INSERT dbo.PB_Backup(Name,WorkspaceRevision,Payload,CreatedBy,RawOnly) OUTPUT INSERTED.Id VALUES(@name,@rev,@payload,@actor,@raw)",db,tx))
         {
             cmd.Parameters.Add("@name",SqlDbType.NVarChar,250).Value=name;
             cmd.Parameters.Add("@rev",SqlDbType.BigInt).Value=revision;
             cmd.Parameters.Add("@payload",SqlDbType.NVarChar,-1).Value=payload;
+            cmd.Parameters.Add("@raw",SqlDbType.Bit).Value=input.RawOnly;
             cmd.Parameters.Add("@actor",SqlDbType.NVarChar,200).Value=actor[..Math.Min(actor.Length,200)];
             id=Convert.ToInt64(await cmd.ExecuteScalarAsync(ct));
         }
         await tx.CommitAsync(ct);
-        return new(id,name,revision,DateTime.UtcNow);
+        return new(id,name,revision,DateTime.UtcNow,input.RawOnly);
     }
 
     public async Task<IReadOnlyList<BackupSummary>> ListBackupsAsync(CancellationToken ct)
     {
         await using var db=Connect();await db.OpenAsync(ct);
         await using var cmd=new SqlCommand(
-            "SELECT TOP (100) Id,Name,WorkspaceRevision,CreatedAtUtc FROM dbo.PB_Backup ORDER BY Id DESC",db);
+            "SELECT TOP (100) Id,Name,WorkspaceRevision,CreatedAtUtc,RawOnly FROM dbo.PB_Backup ORDER BY Id DESC",db);
         await using var reader=await cmd.ExecuteReaderAsync(ct);
         var result=new List<BackupSummary>();
         while(await reader.ReadAsync(ct))
-            result.Add(new(reader.GetInt64(0),reader.GetString(1),reader.GetInt64(2),reader.GetDateTime(3)));
+            result.Add(new(reader.GetInt64(0),reader.GetString(1),reader.GetInt64(2),reader.GetDateTime(3),reader.GetBoolean(4)));
         return result;
+    }
+
+    public async Task<BackupSnapshot?> ReadBackupAsync(long id,CancellationToken ct)
+    {
+        if(id<=0)return null;
+        await using var db=Connect();await db.OpenAsync(ct);
+        await using var cmd=new SqlCommand(
+            "SELECT Id,Name,WorkspaceRevision,CreatedAtUtc,RawOnly,Payload FROM dbo.PB_Backup WHERE Id=@id",db);
+        cmd.Parameters.Add("@id",SqlDbType.BigInt).Value=id;
+        await using var row=await cmd.ExecuteReaderAsync(ct);
+        if(!await row.ReadAsync(ct))return null;
+        return new(row.GetInt64(0),row.GetString(1),row.GetInt64(2),row.GetDateTime(3),row.GetBoolean(4),row.GetString(5));
     }
 
     private sealed record IndexedPage(string Id,string Title,int Position);

@@ -1,0 +1,68 @@
+using System.Reflection;
+
+namespace NSP.Portfolio.Server;
+
+// The canonical Browser V348 remains untouched. Publish links its exact source,
+// then this fail-closed adapter binds ONLY its v74 storage closure to SQL.
+internal sealed class EditorShell
+{
+    private readonly string root = Path.Combine(AppContext.BaseDirectory, "EditorSource");
+    public string Html { get; }
+    public string ClientScript { get; }
+
+    public EditorShell()
+    {
+        ClientScript = Resource("workspace-client.js");
+        var html = File.ReadAllText(Path.Combine(root,"index.html")).Replace("\r\n","\n");
+        const string marker = "<script id=\"v74-storage\">";
+        int start=html.IndexOf(marker,StringComparison.Ordinal);
+        if(start<0 || html.IndexOf(marker,start+marker.Length,StringComparison.Ordinal)>=0)
+            throw new InvalidOperationException("MIG-002 storage script marker missing or ambiguous.");
+        int end=html.IndexOf("</script>",start,StringComparison.Ordinal);
+        if(end<0)throw new InvalidOperationException("MIG-002 storage script is not closed.");
+        var storage=html[start..end];
+        storage=ReplaceOnce(storage," (async()=>{\n  let readRevision=false,snapshot;",
+            Resource("storage-bridge.js")+"\n (async()=>{\n  let readRevision=false,snapshot;");
+        storage=ReplaceOnce(storage,"  const row=rows[Number(answer)-1];\n  if(!row)return;",
+            "  let row=rows[Number(answer)-1];\n  if(!row)return;\n  row=await request('backups','get',row.id);");
+        storage=ReplaceOnce(storage,"    for(const row of rows){",
+            "    for(const item of rows){\n     const row=await request('backups','get',item.id);");
+        storage=ReplaceOnce(storage,
+            "if(message.includes('WRITE_CONFLICT')||message.includes('JOURNAL_PENDING')||message.includes('JOURNAL_REVISION_UNCERTAIN'))V.saveBlocked=true;",
+            "if(message.includes('WRITE_UNCERTAIN')||message.includes('WRITE_CONFLICT')||message.includes('JOURNAL_PENDING')||message.includes('JOURNAL_REVISION_UNCERTAIN'))V.saveBlocked=true;");
+        storage=ReplaceOnce(storage,
+            "if(ticket){ticket.state='REJECTED';ticket.message=String(error?.message||error);}",
+            "if(ticket){ticket.state=error?.code==='WRITE_UNCERTAIN'?'UNKNOWN':'REJECTED';ticket.message=String(error?.message||error);}");
+        storage=ReplaceOnce(storage,
+            "if(String(error?.message||error).includes('WRITE_CONFLICT')){",
+            "if(/WRITE_CONFLICT|WRITE_UNCERTAIN/.test(String(error?.message||error))){");
+        storage=ReplaceOnce(storage,"alert('داده جایگزین نشد: '+",
+            "alert('نتیجه جایگزینی تأیید نشد: '+");
+        storage=storage.Replace("IndexedDB","SQL Server",StringComparison.Ordinal)
+            .Replace("'indexeddb'","'sqlserver'",StringComparison.Ordinal)
+            .Replace("پایگاه مرورگر","پایگاه سرور",StringComparison.Ordinal)
+            .Replace("پشتیبان‌های معتبر مرورگر","پشتیبان‌های معتبر سرور",StringComparison.Ordinal)
+            .Replace("بکاپ‌های معتبر مرورگر","بکاپ‌های معتبر سرور",StringComparison.Ordinal)
+            .Replace("SQL Server مرورگر","SQL Server / MIG-002",StringComparison.Ordinal);
+        Html=html[..start]+"<script src=\"./workspace-client.js\"></script>\n"+storage+html[end..];
+        Html=ReplaceOnce(Html,"<meta name=\"application-version\" content=\"348\">",
+            "<meta name=\"application-version\" content=\"348\"><meta name=\"nsp-persistence-mode\" content=\"sqlserver-mig002\">");
+        foreach(var file in new[]{"feature.js","feature.json","SECTIONS_STRUCTURE.json"})
+            if(!File.Exists(Catalogue(file)))throw new FileNotFoundException("Missing V348 catalogue asset",Catalogue(file));
+    }
+    public string Catalogue(string file)=>Path.Combine(root,"Portfolio Instruction",file);
+    private static string Resource(string name)
+    {
+        using var stream=typeof(EditorShell).Assembly.GetManifestResourceStream("NSP.Portfolio.Server."+name)
+            ??throw new InvalidOperationException("Missing MIG-002 resource "+name);
+        using var reader=new StreamReader(stream);
+        return reader.ReadToEnd();
+    }
+    private static string ReplaceOnce(string source,string oldValue,string replacement)
+    {
+        int position=source.IndexOf(oldValue,StringComparison.Ordinal);
+        if(position<0||source.IndexOf(oldValue,position+oldValue.Length,StringComparison.Ordinal)>=0)
+            throw new InvalidOperationException("MIG-002 anchor missing or ambiguous: "+oldValue);
+        return source[..position]+replacement+source[(position+oldValue.Length)..];
+    }
+}

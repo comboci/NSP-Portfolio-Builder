@@ -14,11 +14,8 @@ builder.Services.AddSingleton(new PortfolioAssets(connection,dataRoot));
 builder.Services.AddProblemDetails();
 
 var app=builder.Build();
+var editor=new EditorShell();
 app.Use(async(context,next)=>{
-    if(!context.Request.Path.StartsWithSegments("/api"))
-    {
-        await next();return;
-    }
     context.Response.Headers.CacheControl="no-store";
     if(context.Request.Path=="/api/health"){await next();return;}
 
@@ -57,22 +54,20 @@ app.Use(async(context,next)=>{
     await next();
 });
 
-app.MapGet("/",()=>Results.Content("""
-<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8">
-<title>NSP Portfolio Server — API Foundation</title>
-<style>body{font-family:Tahoma,Arial;max-width:780px;margin:6rem auto;line-height:2;color:#152638;padding:0 20px}</style>
-<h1>NSP Portfolio Server — مرحله اولیه</h1>
-<p>این سایت زیرساخت سروری است و هنوز نسخه ویرایشگر Portfolio Builder به API وصل نشده است.</p>
-<p>پیش از استفاده عملی، دیتابیس، احراز هویت، اتصال رابط و تست مالک باید تکمیل شوند.</p>
-<p>سلامت دیتابیس: <a href="/api/health">/api/health</a></p>
-</html>
-""","text/html; charset=utf-8"));
+app.MapGet("/",()=>Results.Content(editor.Html,"text/html; charset=utf-8"));
+app.MapGet("/workspace-client.js",()=>Results.Content(editor.ClientScript,"application/javascript; charset=utf-8"));
+app.MapGet("/Portfolio Instruction/{file}",(string file)=>file switch
+{
+    "feature.js"=>Results.File(editor.Catalogue(file),"application/javascript; charset=utf-8"),
+    "feature.json" or "SECTIONS_STRUCTURE.json"=>Results.File(editor.Catalogue(file),"application/json; charset=utf-8"),
+    _=>Results.NotFound()
+});
 
 app.MapGet("/api/health",async(PortfolioSqlStore store,ILogger<Program> logger,CancellationToken ct)=>{
     try
     {
         var ready=await store.IsReadyAsync(ct);
-        return ready ? Results.Ok(new {status="ready",service="NSP.Portfolio.Server",schema=1}) :
+        return ready ? Results.Ok(new {status="ready",service="NSP.Portfolio.Server",schema=2}) :
             Results.Json(new {status="not-ready",detail="SQL connection or PB tables are not configured"},
                 statusCode:503);
     }
@@ -110,6 +105,15 @@ app.MapGet("/api/v1/backups",async(PortfolioSqlStore store,ILogger<Program> logg
     try{return Results.Ok(await store.ListBackupsAsync(ct));}
     catch(Exception e){logger.LogError(e,"Backup list failed");return Results.Problem(
         title:"Backups unavailable",statusCode:503);}
+});
+app.MapGet("/api/v1/backups/{id:long}",async(long id,PortfolioSqlStore store,ILogger<Program> logger,CancellationToken ct)=>{
+    try
+    {
+        var row=await store.ReadBackupAsync(id,ct);
+        return row is null?Results.NotFound():Results.Ok(row);
+    }
+    catch(Exception e){logger.LogError(e,"Backup read failed");return Results.Problem(
+        title:"Backup unavailable",statusCode:503);}
 });
 app.MapPost("/api/v1/backups",async(BackupWrite input,HttpContext ctx,
     PortfolioSqlStore store,ILogger<Program> logger,CancellationToken ct)=>{

@@ -4,10 +4,16 @@ on:
   push:
     paths:
       - 'server/**'
+      - 'index.html'
+      - 'Portfolio Instruction/**'
+      - 'scripts/static-check.cjs'
       - '.github/workflows/portfolio-server.yml'
   pull_request:
     paths:
       - 'server/**'
+      - 'index.html'
+      - 'Portfolio Instruction/**'
+      - 'scripts/static-check.cjs'
       - '.github/workflows/portfolio-server.yml'
   workflow_dispatch:
 
@@ -23,6 +29,13 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Browser source and workspace contract tests
+        run: |
+          node scripts/static-check.cjs --browser
+          node --test server/Editor/workspace-client.test.cjs
       - name: Restore
         run: dotnet restore server/NSP.Portfolio.Server.csproj
       - name: Build (warnings as errors)
@@ -44,6 +57,7 @@ jobs:
           $dest = Join-Path $env:RUNNER_TEMP 'portfolio-publish'
           $dll = Join-Path $dest 'NSP.Portfolio.Server.dll'
           $env:ASPNETCORE_URLS = 'http://127.0.0.1:5098'
+          $env:Portfolio__AllowAnonymousLoopback = 'true'
           $process = Start-Process -FilePath 'dotnet' -ArgumentList ('"' + $dll + '"') -PassThru -WindowStyle Hidden
           try {
             $ready = $false
@@ -51,14 +65,24 @@ jobs:
               Start-Sleep -Milliseconds 500
               try {
                 $response = Invoke-WebRequest -Uri 'http://127.0.0.1:5098/' -TimeoutSec 2 -ErrorAction Stop
-                if ($response.StatusCode -eq 200 -and $response.Content -match 'NSP Portfolio Server') { $ready = $true; break }
+                if ($response.StatusCode -eq 200 -and $response.Content -match 'sqlserver-mig002' -and $response.Content -match 'Version 348') { $ready = $true; break }
               } catch { }
               if ($process.HasExited) { throw 'Server process terminated during startup' }
             }
             if (-not $ready) { throw 'Server startup HTTP smoke failed' }
             $health = Invoke-WebRequest -Uri 'http://127.0.0.1:5098/api/health' -SkipHttpErrorCheck -TimeoutSec 5
             if ($health.StatusCode -ne 503) { throw ('Unconfigured DB should return 503, got ' + $health.StatusCode) }
-            Write-Host 'HTTP started correctly; unconfigured database fails closed'
+            $api = Invoke-WebRequest -Uri 'http://127.0.0.1:5098/api/v1/workspace' -SkipHttpErrorCheck -TimeoutSec 5
+            if ($api.StatusCode -ne 503) { throw 'Workspace must fail closed with no SQL configured' }
+            $client = Invoke-WebRequest -Uri 'http://127.0.0.1:5098/workspace-client.js' -TimeoutSec 5
+            if ($client.Content -notmatch 'createWorkspaceClient') { throw 'Missing workspace transport' }
+            foreach($asset in @('feature.js','feature.json','SECTIONS_STRUCTURE.json')) {
+              $data = Invoke-WebRequest -Uri ("http://127.0.0.1:5098/Portfolio%20Instruction/" + $asset) -TimeoutSec 15
+              if ($data.StatusCode -ne 200 -or $data.RawContentLength -lt 1000) { throw ("Missing catalogue: " + $asset) }
+            }
+            $blocked = Invoke-WebRequest -Method Put -Uri 'http://127.0.0.1:5098/api/v1/workspace' -ContentType 'application/json' -Body '{}' -SkipHttpErrorCheck
+            if ($blocked.StatusCode -ne 400) { throw 'Write without anti-CSRF header must fail' }
+            Write-Host 'V348 shell, catalogue, transport, write gate, and no-SQL fail-closed behavior verified'
           } finally {
             Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
           }
