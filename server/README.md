@@ -1,0 +1,160 @@
+# NSP Portfolio Builder Server — Migration Foundation (MIG-001)
+
+Status: **SOURCE FOUNDATION ONLY / NO LIVE IIS OR SQL ACCEPTANCE**.
+This folder is additive. The production Browser V348 `index.html` is unchanged.
+
+## Decision and scope
+
+- Host: IIS, **a separate website and application pool** from NSPOffice.
+- Planned port: **5088** (illustrative; verify a free binding on the host). Do not alter port 80.
+- Backend: ASP.NET Core **net10.0** with Microsoft.Data.SqlClient 6.1.8.
+- Database: new **NSPPortfolio** SQL Server database. Never reuse the NSPOffice database.
+- Files: immutable SHA-256 assets under a separate, non-web-accessible directory.
+- Current browser IndexedDB projects are deliberately **not migrated**. Do not copy their values to the server.
+- Preserve the existing Page-First, graphics core, Hotel Text, Photo Layout planning, Undo/Redo, PDF/print, and ZIP export contracts during integration.
+
+## What is actually implemented (MIG-001)
+
+- `GET /api/health`: database and baseline table readiness, intended as GWD health path.
+- `GET /api/v1/workspace`: canonical saved workspace snapshot + CAS revision.
+- `PUT /api/v1/workspace`: compare-and-swap save, transactional projection of
+  project / portfolio / page identities and ordering (not independent writable copies).
+- `GET /api/v1/projects`: SQL-backed project index.
+- `GET /api/v1/backups`, `POST /api/v1/backups`: named server backups.
+- `POST /api/v1/assets`: multipart image upload, 24 MiB limit, signature checks,
+  SHA-256 immutable storage, SQL ownership link.
+- `GET /api/v1/assets/{digest}`: authenticated asset retrieval.
+- Explicit authentication gate, same-origin write header and HTTPS gate for remote IPs.
+
+**Not implemented:** Browser editor ↔ server persistence adapter; migration of its
+project deletion and operations/progress UI; per-page server CAS; server ZIP export/import;
+server-side image compaction from legacy Base64; thumbnail and PDF benchmarking;
+multi-user editing; GWD end-to-end deployment tests. The `/` route intentionally shows
+a **foundation-only notice**, not a deceptive working editor. Do not deploy as a
+replacement for V348 yet.
+
+## SQL provisioning (manual, once, on a dedicated database)
+
+A privileged database administrator provisions the database and applies `Sql/001_baseline.sql`:
+
+```sql
+CREATE DATABASE NSPPortfolio;
+GO
+USE NSPPortfolio;
+GO
+-- Execute the contents of server/Sql/001_baseline.sql.
+```
+
+The schema script only creates missing tables and is additive. It does not wipe
+old content or execute against NSPOffice. In a clean install there is no data
+transfer from IndexedDB. Provision a separate least-privilege application identity
+with SELECT, INSERT, UPDATE, DELETE rights on `dbo.PB_*` tables; **no** schema
+owner or db_owner permissions for the runtime identity.
+
+The `PB_Workspace` row holds the canonical snapshot during this phase;
+`PB_Project`, `PB_Portfolio`, and `PB_Page` are indexes updated within the
+same SQL transaction and MUST NOT be modified independently. This is a safe
+transitional design, not the long-term page-level persistence engine.
+
+## Build & publish
+
+Build machine prerequisites: .NET **10 SDK** and NuGet restore access.
+
+```powershell
+dotnet restore .\server\NSP.Portfolio.Server.csproj
+dotnet build .\server\NSP.Portfolio.Server.csproj -c Release --no-restore
+dotnet publish .\server\NSP.Portfolio.Server.csproj -c Release -o C:\Build\NSPPortfolioPublish
+```
+
+GWD: add a **new project profile** pointed at the `server` folder, or select
+the prepared publish folder. Configure a separate IIS website `NSPPortfolio`,
+app pool `NSPPortfolioPool` with **No Managed Code** and one HTTPS binding on
+the selected port 5088. Supply `/api/health` as the health path. Do not target
+an NSPOffice IIS root, app pool, site or rollback history. Install the .NET 10
+**ASP.NET Core Hosting Bundle** on the IIS machine. Do not overwrite
+`server/appsettings.json` with secrets in source control.
+
+Environment (via IIS / secured deployment configuration, not GitHub):
+
+```text
+ConnectionStrings__Portfolio=Server=localhost;Database=NSPPortfolio;Integrated Security=True;Encrypt=True;TrustServerCertificate=False
+Portfolio__DataRoot=D:\NSPPortfolioData
+Portfolio__AllowAnonymousLoopback=false
+Portfolio__RequireHttpsForRemote=true
+```
+
+Grant the dedicated IIS app pool/service identity filesystem write access to
+`D:\NSPPortfolioData\assets`, and a SQL login with least privilege.
+Only the application's published files go into IIS. SQL files, originals,
+backups and data must not reside in the GWD deployment/rollback folders.
+On Windows with IIS in-process, `HttpContext.User` is populated by Windows
+Authentication when IIS is configured with Windows Authentication enabled.
+This initial server **denies** unauthenticated LAN API requests.
+
+For IP-only access via HTTPS, a valid certificate needs the actual server IP
+in its **IP SAN**, trusted by clients. Prefer an internal DNS name with a trusted
+certificate when possible. HTTP to remote IPs is denied by default; changing
+`RequireHttpsForRemote` is a conscious lab-only security exception.
+
+## Clean-start acceptance gates
+
+1. Confirm existing V348 remains usable and unchanged.
+2. Provision empty `NSPPortfolio`, install `001_baseline.sql`; health = 200.
+3. Verify an anonymous LAN API request receives 401 (or 403 without TLS).
+4. With authorized credentials: GET workspace = exists:false, revision:0.
+5. PUT a **new** valid Page-First workspace with expectedRevision:0; GET revision=1.
+6. Repeating expectedRevision:0 must return 409 and must not change the stored data.
+7. Create two isolated projects and pages; validate the SQL project index.
+8. Upload a test image; validate SHA-256, server-side asset read, and ownership.
+9. Create a named backup and verify revision and saved contents.
+10. Publish/rollback via GWD and verify SQL+assets are unchanged by rollback.
+11. **Only after** the renderer binds to this backend: test designer, history,
+    images, Hotel Text, ZIP, print/PDF and project deletion with progress.
+12. **Do not erase IndexedDB/browser V348 yet**, even though its current data
+    is disposable; leave it for rollback until the new server editor is accepted.
+
+## Render-engine assessment
+
+Current Browser V348 renders graphics through `V.renderObjects` DOM/HTML
+with CSS transforms and a shared graphics-core. Before replacing it, record:
+first usable render, project open/page switch, 100 / 1,000 / 5,000 elements,
+drag latency p50/p95, zoom/pan, image memory, RTL text, vector clip, and
+PDF output parity. Keep the existing Page-First scene data as the contract.
+
+Candidate steps, in decreasing migration risk:
+1. Separate static assets from the 1.4 MB inline HTML; cache JS/CSS, defer
+   inactive library panels, virtualize offscreen element lists and thumbnails.
+2. Render only dirty scene elements; cache image thumbnails and text metrics;
+   batch geometry/reflow into animation frames; isolate parsing/export in workers.
+3. Trial Canvas2D/OffscreenCanvas for thumbnails and previews only; verify RTL,
+   font fallback, vector clipping, hit tests and print parity.
+4. Benchmark WebGL (PixiJS) for image-heavy interactive canvases **only** if
+   real measurements justify it. Do not replace editable text or PDF rendering
+   merely to gain nominal GPU acceleration.
+
+The IIS/server move improves persistence, indexing and I/O control, but **does
+not itself accelerate client-side painting**.
+
+## Risks and rollback
+
+- The entire workspace JSON is currently written in one CAS operation; the
+  relational index is derived on every save. This is correct for initial
+  bootstrapping but can be costly for large documents. Next milestone: scoped
+  page saves with explicit revision and atomic ownership checks.
+- Asset files are immutable and can outlive SQL metadata after interrupted
+  uploads; background orphan collection must be introduced **only after**
+  reference checks and backup retention rules are implemented.
+- Do not expose port 5088 to the public Internet until authentication, HTTPS,
+  backups, upload limits and penetration testing are accepted.
+- No .NET compiler, SQL Server, IIS, GWD or Windows G: drive were available
+  in this assistant runtime; source commits alone do NOT prove build/runtime.
+
+## Next implementation milestones
+
+- **MIG-002**: Server-mode adapter of the existing V348 editor with
+  workspace reads/writes through the SQL API, no IndexedDB primary data,
+  protected reconciliation, and no browser File System Access requirement.
+- **MIG-003**: Page-specific transactions, server-managed project deletion and
+  true progress/events, Project ZIP upload/export with server assets.
+- **MIG-004**: Performance profile and low-risk render optimizations; PDF and
+  graphics parity suite; LAN and GWD owner acceptance.
