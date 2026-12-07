@@ -65,4 +65,29 @@ async function ready(expected=200){
  try{assert.equal(fresh.prepare('SELECT count(*) AS n FROM PB_Workspace').get().n,0);assert.equal(fresh.prepare('PRAGMA integrity_check').get().integrity_check,'ok');}finally{fresh.close();}
  console.log('PASS MIG-006C explicit Production SQLite initialization, no implicit database creation, health and Windows-auth fail-closed behavior.');
 
+ // Generic GWD placement: a named absolute SQLite connection, no explicit
+ // provider or DataRoot override. The app itself consumes the one-time marker.
+ delete env.Portfolio__DatabaseProvider;delete env.Portfolio__DataRoot;
+ const gwdRoot=path.join(tmp,'generic-gwd');
+ const gwdFile=path.join(gwdRoot,'database','Portfolio.db');
+ const marker=gwdFile+'.gwd-initialize',claimed=marker+'.claimed';
+ fs.mkdirSync(path.dirname(gwdFile),{recursive:true});
+ env.ConnectionStrings__PortfolioSqlite='Data Source="'+gwdFile+'";Mode=ReadWriteCreate';
+ start();await ready(503);assert.equal(fs.existsSync(gwdFile),false);await stop();
+ fs.writeFileSync(marker,'GWD-SQLITE-INITIALIZE-V1\n',{flag:'wx'});
+ start();await ready();assert.equal(fs.existsSync(marker),false);assert.ok(fs.existsSync(claimed));assert.ok(fs.existsSync(gwdFile));
+ const genericIdentity=await(await fetch(root+'health')).json();
+ assert.equal(genericIdentity.databaseProvider,'SQLite');assert.equal(genericIdentity.schema,3);
+ assert.equal((await fetch(root+'v1/workspace')).status,401);
+ await stop();start();await ready();await stop();
+ fs.renameSync(gwdFile,gwdFile+'.retained');
+ start();await ready(503);assert.equal(fs.existsSync(gwdFile),false);assert.ok(fs.existsSync(claimed));await stop();
+ fs.renameSync(gwdFile+'.retained',gwdFile);
+ // Refuse to consume another authorization beside existing data.
+ fs.writeFileSync(marker,'GWD-SQLITE-INITIALIZE-V1\n',{flag:'wx'});
+ start();await once(server,'exit');assert.notEqual(server.exitCode,0);server=undefined;
+ assert.ok(fs.existsSync(gwdFile));assert.ok(fs.existsSync(marker));assert.ok(fs.existsSync(claimed));
+ fs.unlinkSync(marker);
+ console.log('PASS generic GWD connection binding, one-time authorization, restart and missing-file refusal.');
+
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await stop();fs.rmSync(tmp,{recursive:true,force:true});});

@@ -16,6 +16,8 @@ public sealed class PortfolioDatabase
     public string Provider => IsSqlite?"SQLite":"SqlServer";
     public bool Configured => IsSqlite?sqlitePath is not null:!string.IsNullOrWhiteSpace(connectionString);
     private const int ApplicationId=1314082896;
+    private const string InitializationMarkerSuffix=".gwd-initialize";
+    private const string InitializationMarkerContents="GWD-SQLITE-INITIALIZE-V1\n";
 
     public PortfolioDatabase(string provider,string sqlConnection,string dataRoot)
     {
@@ -39,8 +41,17 @@ public sealed class PortfolioDatabase
         for(DirectoryInfo? dir=new(Path.GetDirectoryName(path)!);dir is not null;dir=dir.Parent)
             if(dir.Exists&&(dir.Attributes&FileAttributes.ReparsePoint)!=0)throw new IOException("SQLite directory cannot be a reparse point.");
         if(File.Exists(path)&&(File.GetAttributes(path)&FileAttributes.ReparsePoint)!=0)throw new IOException("SQLite file cannot be a reparse point.");
-        foreach(var sidecar in new[]{path+"-wal",path+"-shm",path+"-journal"})
-            if(File.Exists(sidecar)&&(File.GetAttributes(sidecar)&FileAttributes.ReparsePoint)!=0)throw new IOException("SQLite sidecar cannot be a reparse point.");
+        foreach(var sidecar in new[]{path+"-wal",path+"-shm",path+"-journal",
+            path+InitializationMarkerSuffix,path+InitializationMarkerSuffix+".claimed"})
+        {
+            try
+            {
+                if((File.GetAttributes(sidecar)&FileAttributes.ReparsePoint)!=0)
+                    throw new IOException("SQLite sidecar or authorization cannot be a reparse point.");
+            }
+            catch(FileNotFoundException){}
+            catch(DirectoryNotFoundException){}
+        }
     }
 
     private SqliteConnection NewSqliteConnection()
@@ -80,16 +91,48 @@ public sealed class PortfolioDatabase
 
     // Explicit, one-time provisioning on an unused local data root. A normal
     // startup only opens an existing database; a missing file is not empty data.
-    public async Task InitializeSqliteAsync(CancellationToken ct)
+    public Task InitializeSqliteAsync(CancellationToken ct)=>InitializeSqliteCoreAsync(null,ct);
+
+    internal async Task InitializeFromGwdAuthorizationAsync(CancellationToken ct)
     {
         if(!IsSqlite)throw new InvalidOperationException("Explicit SQLite provider required for initialization.");
         ValidateSqlitePath();
+        var marker=sqlitePath!+InitializationMarkerSuffix;
+        FileAttributes attributes;
+        try{attributes=File.GetAttributes(marker);}
+        catch(FileNotFoundException){return;}
+        catch(DirectoryNotFoundException){return;}
+        if((attributes&(FileAttributes.Directory|FileAttributes.ReparsePoint))!=0||
+           new FileInfo(marker).Length!=System.Text.Encoding.UTF8.GetByteCount(InitializationMarkerContents)||
+           File.ReadAllText(marker)!=InitializationMarkerContents)
+            throw new IOException("Invalid SQLite first-install authorization; existing files were not modified.");
+        await InitializeSqliteCoreAsync(marker,ct);
+    }
+
+    private async Task InitializeSqliteCoreAsync(string? marker,CancellationToken ct)
+    {
+        if(!IsSqlite)throw new InvalidOperationException("Explicit SQLite provider required for initialization.");
+        ct.ThrowIfCancellationRequested();
+        ValidateSqlitePath();
         string folder=Path.GetDirectoryName(sqlitePath!)!;
         string root=Path.GetDirectoryName(folder)!;
-        if(Directory.Exists(root)&&Directory.EnumerateFileSystemEntries(root).Any())
-            throw new IOException("SQLite initialization requires an empty dedicated DataRoot. Existing data was not modified.");
+        var comparison=OperatingSystem.IsWindows()?StringComparison.OrdinalIgnoreCase:StringComparison.Ordinal;
+        // An existing empty database parent is necessary for generic placement.
+        // No asset, old database, sidecar or claimed authorization is allowed.
+        if(Directory.Exists(root)&&Directory.EnumerateFileSystemEntries(root).Any(item=>
+           !string.Equals(item,folder,comparison)||!Directory.Exists(item)))
+            throw new IOException("SQLite initialization requires an unused dedicated DataRoot. Existing data was not modified.");
         Directory.CreateDirectory(folder);
         ValidateSqlitePath();
+        if(Directory.EnumerateFileSystemEntries(folder).Any(item=>marker is null||!string.Equals(item,marker,comparison)))
+            throw new IOException("SQLite initialization requires an empty database directory. Existing data was not modified.");
+        if(marker is not null)
+        {
+            // Atomic, non-overwriting claim BEFORE creating the DB. A crash
+            // leaves a durable claimed receipt and never authorizes a retry.
+            File.Move(marker,marker+".claimed",overwrite:false);
+            ValidateSqlitePath();
+        }
         using(var file=new FileStream(sqlitePath!,FileMode.CreateNew,FileAccess.Write,FileShare.None)){}
         await using var db=NewSqliteConnection();
         await db.OpenAsync(ct);

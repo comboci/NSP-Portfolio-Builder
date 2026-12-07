@@ -57,3 +57,9 @@ Provider change is a controlled migration, not merely a connection string change
 - Static source tests now require the root entry point to be absent.
 - Companion GWD V313 source adapter distinguishes required repository inputs from required published files, and asks for a new SQLite storage location during the fresh Install plan. Existing database or SQL connection is not required for fresh SQLite provisioning. Both server providers remain supported.
 - No database or host changes performed by this commit; historical archive/native files retained. Runtime and GWD IIS acceptance pending.
+
+## MIG-006E — generic GWD SQLite installation candidate
+- GWD V390 generic contract (GWD commit 8cc601c49233d8bbc2c91ab8df64f2ac757853ad). Root and published deployment.manifest.json declare startup project, SQLite and PortfolioSqlite; the relative connection template is inactive at runtime.
+- An absolute named SQLite connection selects SQLite explicitly and resolves the exact existing DataRoot/database/Portfolio.db contract. Conflicting SQL and DataRoot settings fail closed. Existing SQL and explicitly configured SQLite installations retain their behavior.
+- GWD first-install marker is consumed atomically before creating the database under the IIS app identity; a durable claimed receipt prevents automatic recreation. Normal missing-file startup remains not-ready. The explicit CLI initializer remains available on clean dedicated storage.
+- HTTP 5088 remains a recommended distinct binding, Windows allowlist remains mandatory, request filtering is scoped to the app (64 MiB). No custom Portfolio route in GWD. No production data or host changes. Coordinated external asset backup/restore and real Windows acceptance remain pending. Assembly version 0.4.3 and Schema 3 unchanged; no release acceptance implied.

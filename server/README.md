@@ -1,6 +1,6 @@
 # Current entry point — server only (MIG-006D3)
 
-The repository root intentionally has **no index.html**. Run the ASP.NET Core application on the server and access its HTTP endpoint. The editor template is internal to the server project. For a fresh SQLite installation, use the reviewed GWD V313-or-later dual-provider workflow, explicitly choose a new persistent data directory, and initialize the schema during Install. Do not select or fabricate a SQL Server connection for SQLite. SQL Server remains an optional provider. Deployment requires successful validation and runtime acceptance; historical versions and instructions below are retained for reference.
+The repository root intentionally has **no index.html**. Run the ASP.NET Core application on the server and access its HTTP endpoint. The editor template is internal to the server project. For a fresh SQLite installation, use the generic GWD V390-or-later workflow candidate described in [GWD-GENERIC-SQLITE.md](../deployment/GWD-GENERIC-SQLITE.md). The root deployment manifest declares SQLite and the named connection PortfolioSqlite. Choose a new dedicated data root, its database/Portfolio.db child, and explicit first-install authorization. Do not select or fabricate a SQL Server connection for SQLite. SQL Server remains an optional provider through the existing explicit configuration. Build and actual IIS acceptance are pending; historical instructions below are retained for reference.
 
 # NSP Portfolio Server 0.4.3 — HTTP only / GWD dedicated workflow
 

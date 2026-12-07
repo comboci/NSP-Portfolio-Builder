@@ -1,5 +1,6 @@
 using System.Net;
 using Microsoft.Data.SqlClient;
+using Microsoft.Data.Sqlite;
 using NSP.Portfolio.Server;
 
 bool initializeSqlite=args.Contains("--initialize-sqlite",StringComparer.Ordinal);
@@ -8,6 +9,35 @@ builder.WebHost.ConfigureKestrel(options=>options.Limits.MaxRequestBodySize=64L*
 
 string connection=builder.Configuration.GetConnectionString("Portfolio")??"";
 string dataRoot=builder.Configuration["Portfolio:DataRoot"]??"";
+string? explicitProvider=builder.Configuration["Portfolio:DatabaseProvider"];
+string provider=explicitProvider??"SqlServer";
+string sqliteSetting=builder.Configuration.GetConnectionString("PortfolioSqlite")??"";
+bool standardSqlite=false;
+// The relative source template is discovery metadata only; it is never used
+// as a database path. GWD supplies an absolute named SQLite connection.
+const string sqliteSourceTemplate="Data Source=Portfolio.db;Mode=ReadWriteCreate";
+if(!string.IsNullOrWhiteSpace(sqliteSetting)&&sqliteSetting!=sqliteSourceTemplate)
+{
+    var local=new SqliteConnectionStringBuilder(sqliteSetting);
+    if(local.Count!=2||local.Mode!=SqliteOpenMode.ReadWriteCreate||
+       !Path.IsPathFullyQualified(local.DataSource))
+        throw new InvalidOperationException("PortfolioSqlite must specify an absolute SQLite file and ReadWriteCreate deployment mode.");
+    if((explicitProvider is not null&&!explicitProvider.Equals("SQLite",StringComparison.OrdinalIgnoreCase))||
+       !string.IsNullOrWhiteSpace(connection))
+        throw new InvalidOperationException("Conflicting SQLite and SQL Server configuration; no implicit provider migration.");
+    string file=Path.GetFullPath(local.DataSource);
+    string folder=Path.GetDirectoryName(file)!;
+    string? root=Path.GetDirectoryName(folder);
+    var comparison=OperatingSystem.IsWindows()?StringComparison.OrdinalIgnoreCase:StringComparison.Ordinal;
+    if(root is null||!Path.GetFileName(file).Equals("Portfolio.db",comparison)||
+       !Path.GetFileName(folder).Equals("database",comparison))
+        throw new InvalidOperationException("PortfolioSqlite must identify DataRoot/database/Portfolio.db.");
+    if(!string.IsNullOrWhiteSpace(dataRoot)&&
+       (!Path.IsPathFullyQualified(dataRoot)||
+        !Path.TrimEndingDirectorySeparator(Path.GetFullPath(dataRoot)).Equals(Path.TrimEndingDirectorySeparator(root),comparison)))
+        throw new InvalidOperationException("PortfolioSqlite and Portfolio:DataRoot refer to different storage roots.");
+    dataRoot=root;provider="SQLite";standardSqlite=true;
+}
 bool development=builder.Environment.IsDevelopment();
 bool allowLocal=development&&builder.Configuration.GetValue("Portfolio:AllowAnonymousLoopback",false);
 // Owner policy: browser/IIS transport is HTTP only on the dedicated LAN site.
@@ -16,16 +46,19 @@ if(!development&&!string.IsNullOrWhiteSpace(connection)&&
    !string.Equals(new SqlConnectionStringBuilder(connection).InitialCatalog,"NSPPortfolio",StringComparison.OrdinalIgnoreCase))
     throw new InvalidOperationException("Production database must be NSPPortfolio; NSPOffice is not a supported target.");
 DeploymentReadiness.ValidateRoot(dataRoot,builder.Environment.ContentRootPath);
-var database=new PortfolioDatabase(builder.Configuration["Portfolio:DatabaseProvider"]??"SqlServer",connection,dataRoot);
-// SQLite is explicitly selected by configuration; the legacy SQL default stays
-// compatible with existing installations until provider-aware GWD provisioning.
-// Production still requires the same Windows authorization and validated DataRoot.
+var database=new PortfolioDatabase(provider,connection,dataRoot);
+// An absolute named SQLite connection explicitly selects the new installation
+// contract. The legacy SQL configuration and explicit SQLite CLI remain valid.
+// Production retains Windows authorization and the validated external DataRoot.
 if(initializeSqlite)
 {
     if(!database.IsSqlite)throw new InvalidOperationException("Explicit SQLite provider required for initialization.");
     await database.InitializeSqliteAsync(CancellationToken.None);
     Console.WriteLine("SQLite schema 3 initialized in dedicated DataRoot.");return;
 }
+// No normal startup may recreate a missing database. Only a fresh marker
+// issued by GWD after explicit first-install approval may be consumed.
+if(standardSqlite)await database.InitializeFromGwdAuthorizationAsync(CancellationToken.None);
 var readiness=new DeploymentReadiness(dataRoot);
 var access=new PortfolioAccess(builder.Configuration);
 var assetStore=new PortfolioAssets(database,dataRoot);

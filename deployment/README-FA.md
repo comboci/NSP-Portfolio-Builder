@@ -1,5 +1,7 @@
 # NSP Portfolio — استقرار مستقل HTTP / اصلاح MIG-005
 
+**نصب جدید SQLite:** مسیر عمومی GWD V390+ طبق [قرارداد جدید](GWD-GENERIC-SQLITE.md) در وضعیت کاندیدای سورس است. دستورهای SQL Server و مسیر اختصاصی قدیمی در ادامه فقط برای نصب صریح SQL Server و سابقه قرارداد نگه داشته شده‌اند؛ برای نصب جدید SQLite اجرا نشوند.
+
 **تصمیم نهایی مالک: HTTP only. این راهنما جایگزین کامل راهنمای HTTPS قبلی است.**
 
 - سایت NSPPortfolio، App Pool NSPPortfolioPool، یک Binding HTTP روی IPv4 مشخص و پورت 5088. آدرس http://SERVER-IP:5088، بدون HTTPS، گواهی وب، Redirect یا HSTS.
