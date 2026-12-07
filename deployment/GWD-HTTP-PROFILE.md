@@ -1,5 +1,5 @@
 # GWD — dedicated HTTP deployment contract
 
-Historical SQL Server deployment contract. Fresh SQLite installations use the generic V390+ candidate in [GWD-GENERIC-SQLITE.md](GWD-GENERIC-SQLITE.md); runtime acceptance remains required.
+Historical SQL Server deployment contract. Fresh SQLite installations use the generic V391+ candidate in [GWD-GENERIC-SQLITE.md](GWD-GENERIC-SQLITE.md); runtime acceptance remains required.
 
 Server 0.4.3+ / Browser V348 / Schema 3 / HTTP only :5088. GWD V304 adds File > NSP Portfolio HTTP (5088) with fixed embedded deployment scripts (no execution of scripts from downloaded packages). Select the package's publish directory. Use Check / Plan before Apply: Validate, Install, InitializeSql, Activate; later Update, Rollback, Backup, RestoreDrill. Do not use the generic GWD project/SQL deployment for reserved NSPPortfolio site/pool/database. No NSPOffice profile or port 80 changes. Running release identity must match the verified publish manifest over HTTP. Old HTTPS and pre-identity HTTP packages are rejected for activation. Real owner IIS/SQL and Windows authorization acceptance remains separate. See README-FA.md.
