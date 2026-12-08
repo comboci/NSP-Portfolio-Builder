@@ -24,6 +24,27 @@ test('conflict and explicit rejection never auto-retry',async()=>{
   await assert.rejects(api.save(7,saved.payload),{code});assert.equal(calls,1);
  }
 });
+test('reauthenticated save retries the original request once with its original revision',async()=>{
+ const requests=[];
+ let logins=0;
+ const api=createWorkspaceClient(async(url,init)=>{
+  requests.push({url,body:init.body,headers:{...init.headers}});
+  return requests.length===1?response(401,{}):response(200,{revision:8});
+ },async()=>{logins++;return true;});
+ assert.equal(await api.save(7,saved.payload),8);
+ assert.equal(logins,1);
+ assert.equal(requests.length,2);
+ assert.deepEqual(requests[0],requests[1]);
+});
+test('a cancelled sign-in or second rejection does not replay another write',async()=>{
+ for(const proceed of [false,true]){
+  let requests=0,logins=0;
+  const api=createWorkspaceClient(async()=>{requests++;return response(401,{});},async()=>{logins++;return proceed;});
+  await assert.rejects(api.save(7,saved.payload),{code:'AUTHENTICATION_REQUIRED'});
+  assert.equal(logins,1);
+  assert.equal(requests,proceed?2:1);
+ }
+});
 test('lost acknowledgement, 503, malformed ACK, wrong revision are uncertain',async()=>{
  for(const fetcher of [async()=>{throw Error('offline')},async()=>response(503,{}),async()=>({ok:true,status:200,json:async()=>{throw Error('bad')}}),async()=>response(200,{revision:9})]){
   await assert.rejects(createWorkspaceClient(fetcher).save(7,saved.payload),{code:'WRITE_UNCERTAIN'});

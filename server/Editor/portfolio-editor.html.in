@@ -2389,6 +2389,7 @@ async function v329PersistChange(owner,undo,{contextChange=false,diskOperation=n
   V.blockMutationRecovery('ثبت یا مالکیت نامطمئن است؛ پیش از بازخوانی داده را حفاظت کنید.');
   if(contextChange&&state===owner){try{v13ResetEditorContext(true);}catch(error){console.warn('[NSP] Context recovery failed.',error);}}
  }
+ outcome.handleAuthRejection?.(rolled && state===owner);
  v329Refresh();
  alert((rolled?'عملیات ثبت نشد؛ فقط تغییر همان عملیات بازگردانده شد.':'نتیجهٔ ثبت قطعی نیست؛ بازگردانی حدسی انجام نشد.')+'\n'+String(outcome.message||''));
  return false;
@@ -7540,22 +7541,21 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
   function v85PageSidebar(){
     const pages=state.pages||[],portfolio=(state.portfolios||[]).find(p=>p.id===state.activePortfolioId);
     return '<aside class="v85-sidebar no-print" aria-label="فهرست صفحات پورتفولیو">'+
-     '<div class="v85-sidebar-head"><strong>صفحات «'+html(portfolio?.name||'پورتفولیو')+'»</strong>'+
-       '<small>'+pages.length+' صفحه · جابه‌جایی با کشیدن یا فلش‌ها</small>'+
-       '<button class="btn primary" type="button" data-v137-action="new-page">+ افزودن صفحه</button></div>'+
+     '<div class="v85-sidebar-head"><div class="v85-sidebar-title"><strong>صفحات «'+html(portfolio?.name||'پورتفولیو')+'»</strong>'+
+       '<button class="btn primary" type="button" data-v137-action="new-page" aria-label="افزودن صفحه" title="افزودن صفحه">+</button></div>'+
+       '<small>'+pages.length+' صفحه · جابه‌جایی با کشیدن یا فلش‌ها</small></div>'+
      '<div class="v85-page-stack">'+pages.map((p,i)=>{
        const style=p.locked&&p.snapshot?.v13?(p.snapshot.style||{}):(p.pageStyleOverrides||{});
        const physical=V.pageSize(style),landscape=style.orientation==='landscape';
        const frameHeight=landscape?110:190,formatLabel=physical.paper+' · '+(landscape?'Landscape / افقی':'Portrait / عمودی');
        // Build only the lightweight row; intersection loading supplies nearby previews.
        return '<div class="v85-page-item '+(selected===p.id?'is-active':'')+'" role="button" tabindex="0" draggable="true" data-v85-page="'+html(p.id)+'" data-v85-index="'+i+'" aria-label="ویرایش صفحه '+(i+1)+'، '+html(p.title||'صفحه')+'">'+
-        '<div class="v85-thumb-meta"><b>'+(i+1)+'. '+html(p.title||'صفحه')+'</b><small class="v223-page-template">قالب: '+html((state.templates||[]).find(t=>t.id===p.pageTemplateId)?.name||'بدون قالب')+'</small><small class="v244-page-format" data-v244-format>'+html(formatLabel)+'</small></div>'+
+        '<div class="v85-thumb-meta"><b>'+(i+1)+'. '+html(p.title||'صفحه')+'</b>'+
+          '<div class="v85-page-actions"><button class="btn" type="button" data-v85-move="-1" data-v85-id="'+html(p.id)+'" '+(!i?'disabled':'')+' aria-label="جابه‌جایی صفحه به بالا" title="جابه‌جایی صفحه به بالا">↑</button>'+
+          '<button class="btn" type="button" data-v85-move="1" data-v85-id="'+html(p.id)+'" '+(i===pages.length-1?'disabled':'')+' aria-label="جابه‌جایی صفحه به پایین" title="جابه‌جایی صفحه به پایین">↓</button></div>'+
+          '<small class="v244-page-format" data-v244-format>'+html(formatLabel)+'</small></div>'+
         '<div class="v85-thumb-frame" data-v134-thumb-frame data-v134-thumb-state="idle" style="width:145px;max-width:100%;height:'+frameHeight+'px">'+
           '<div class="v85-thumb-inner" data-v134-thumb-inner aria-hidden="true"></div></div>'+
-        '<div class="v85-page-actions"><button class="btn" type="button" data-v85-move="-1" data-v85-id="'+html(p.id)+'" '+(!i?'disabled':'')+' title="جابجایی صفحه به بالا">↑</button>'+
-        '<button class="btn" type="button" data-v85-move="1" data-v85-id="'+html(p.id)+'" '+(i===pages.length-1?'disabled':'')+' title="جابجایی صفحه به پایین">↓</button>'+
-        '<button class="btn" type="button" data-v13-action="duplicate-page-design" data-v13-id="'+html(p.id)+'" title="کپی صفحه">کپی</button>'+
-        '<button class="btn danger" type="button" data-v13-action="delete-page-design" data-v13-id="'+html(p.id)+'" title="حذف صفحه با تأیید">حذف</button></div>'+
        '</div>';
      }).join('')+'</div></aside>';
   }
@@ -7629,6 +7629,25 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
       });
     }catch(error){alert('کپی صفحه انجام نشد: '+String(error?.message||error));return false;}
     finally{if(dialog?.open)dialog.close();dialog?.remove();v344PageCopyBusy=false;}
+  };
+  V.deletePortfolioPage=async function(id){
+    finishInline(true,false);
+    if(!v329CanMutate())return;
+    const owner=state,before=owner.pages,previousSelected=selected;
+    const target=before.find(p=>p.id===id);
+    if(!target||target.locked||target.contentLocked)return;
+    if(V.textFlow?.hasRecovery?.(target)||target.flowGenerated||before.some(p=>p.flowGenerated?.sourcePageId===id)){
+      alert('ابتدا رابطهٔ صفحات ادامه را از کادر مبدأ مستقل کنید.');return;
+    }
+    if(!confirm('این صفحه حذف شود؟'))return;
+    owner.pages=before.filter(p=>p.id!==id);
+    if(selected===id)selected=owner.pages[0]?.id;
+    v13SyncPages();
+    if(!await v329PersistChange(owner,()=>{owner.pages=before;selected=previousSelected;v13SyncPages();}))return;
+    await v329AfterCommit(owner,()=>{
+      if(previousSelected===id)v13ResetEditorContext(true);
+      render();
+    });
   };
   async function v235SelectThumbnailPage(scope){
     if(!v342ThumbnailCurrent(scope))return false;
@@ -9212,6 +9231,9 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
   });
   document.addEventListener('click',async function(event){
     const b=event.target.closest('[data-v13-action]');if(!b||b.disabled)return;
+    if(b.dataset.v13Action==='delete-page-design'){
+      event.preventDefault();await V.deletePortfolioPage(b.dataset.v13Id);return;
+    }
     finishInline(true,false);
     const action=b.dataset.v13Action,id=b.dataset.v13Id,c=E.current;
     if(action==='clipboard-copy'){v231CopyObjects(c,false);return;}
@@ -9233,25 +9255,6 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
     if(action==='edit-page-design'){if(c?.type==='page'&&c.id!==id&&!await v117EnsurePagePersisted(c))return;visualOpenPage(id);return;}
     if(action==='duplicate-page-design'){
       event.preventDefault();await V.duplicatePageAfter(id);return;
-    }
-    if(action==='delete-page-design'){
-      event.preventDefault();
-      if(!v329CanMutate())return;
-      const owner=state,before=owner.pages,previousSelected=selected;
-      const target=before.find(p=>p.id===id);
-      if(!target||target.locked||target.contentLocked)return;
-      if(V.textFlow?.hasRecovery?.(target)||target.flowGenerated||before.some(p=>p.flowGenerated?.sourcePageId===id)){
-        alert('ابتدا رابطهٔ صفحات ادامه را از کادر مبدأ مستقل کنید.');return;
-      }
-      if(!confirm('این صفحه حذف شود؟'))return;
-      owner.pages=before.filter(p=>p.id!==id);
-      if(selected===id)selected=owner.pages[0]?.id;
-      v13SyncPages();
-      if(!await v329PersistChange(owner,()=>{owner.pages=before;selected=previousSelected;v13SyncPages();}))return;
-      await v329AfterCommit(owner,()=>{
-        if(previousSelected===id)v13ResetEditorContext(true);
-        render();
-      });return;
     }
     if(action==='project-pages-back'&&V.pageEditScope==='project'){
       if(c?.type!=='page'&&(V.dirty||V.saveError)&&save()!==true)return;
@@ -11137,15 +11140,18 @@ document.addEventListener('click',function(event){
 .v85-portfolio-layout>.v17-page-workspace{min-width:0;max-width:100%;margin:0}
 .v85-sidebar{min-width:0;position:sticky;top:10px;max-height:calc(100vh - 35px);display:flex;flex-direction:column;background:#f8fbfc;border:1px solid #c7d8e1;border-radius:9px;padding:10px}
 .v85-sidebar-head{display:flex;flex-direction:column;gap:8px;padding:6px 4px 12px;border-bottom:1px solid #d5e1e6}
+.v85-sidebar-title{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.v85-sidebar-title strong{min-width:0;overflow-wrap:anywhere}
+.v85-sidebar-title .btn{flex:none;width:30px;height:30px;padding:0;font-size:18px;line-height:1}
 .v85-sidebar-head small{font-size:11px;color:#687e89}
 .v85-page-stack{overflow:auto;overscroll-behavior:contain;padding:8px 2px 12px;display:flex;flex-direction:column;gap:10px;min-height:100px}
 .v85-page-item{background:#fff;border:2px solid #d9e6eb;border-radius:9px;padding:8px 6px;cursor:pointer;outline-offset:2px;min-width:0}
 .v85-page-item:hover{border-color:#6fabb1}.v85-page-item.is-active{border-color:#087b80;background:#e8f5f4}
-.v85-thumb-meta{font-size:11px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin:0 0 6px}
-.v85-thumb-frame{position:relative;overflow:hidden;margin:0 auto 8px;background:#fff;box-shadow:0 1px 5px #0003}
+.v85-thumb-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:4px;font-size:11px;margin:0 0 6px}
+.v85-thumb-frame{position:relative;overflow:hidden;margin:0 auto;background:#fff;box-shadow:0 1px 5px #0003}
 .v85-thumb-inner{position:absolute;left:0;top:0;transform-origin:top left;pointer-events:none}
 .v85-thumb-inner>.v13-document{margin:0!important;box-shadow:none!important}
-.v85-page-actions{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}.v85-page-actions .btn{font-size:10px;padding:4px 6px}
+.v85-page-actions{display:flex;gap:3px}.v85-page-actions .btn{font-size:10px;padding:4px 6px}
 @media(max-width:1080px){.v85-portfolio-layout{grid-template-columns:165px minmax(0,1fr)}.v85-sidebar{max-height:80vh}}
 @media(max-width:650px){.v85-portfolio-layout{grid-template-columns:1fr}.v85-sidebar{position:relative;max-height:290px}.v85-page-stack{flex-direction:row;overflow-x:auto}.v85-page-item{min-width:155px}}
 @media print{.v85-sidebar{display:none!important}.v85-portfolio-layout{display:block!important}}
@@ -11311,15 +11317,34 @@ function writeAcknowledged(scope,rev,payload,page){
  lastPayload=payload;
  if(!failedWrites.size)V.lastSavedAt=new Date().toISOString();
 }
-function writeRejected(item,error){
+function writeRejected(item,error,ticket){
  v136RecordIncident('write',item.kind==='page'?'page':item.kind==='public-image'?'public-image':'project',error,'failed');
  const message=String(error?.message||error);
   if(message.includes('WRITE_CONFLICT')||message.includes('JOURNAL_PENDING')||message.includes('JOURNAL_REVISION_UNCERTAIN'))V.saveBlocked=true;
  failedWrites.set(item.scope,{...item,message});
  lastError=failureMessage();
  V.dirty=true;
+ let handled=false;
+ if(ticket&&error?.code==='AUTHENTICATION_REQUIRED'){
+  ticket.handleAuthRejection=rolled=>{
+   handled=true; // v329 displays the outcome after its own rollback decision.
+   if(!rolled||!ticket.cleanQueueAtStart||V.saveBlocked||pending||revision!==item.rev||completed!==revision-1||
+      failedWrites.size!==1||failedWrites.get(item.scope)?.rev!==item.rev||!lastPayload)return;
+   try{
+    const prior=JSON.parse(lastPayload),current={...state};
+    // Full save stamps the candidate before sending it. Restore that metadata only
+    // if every other field has returned to the last acknowledged workspace.
+    if(Object.hasOwn(prior,'savedAt'))current.savedAt=prior.savedAt;else delete current.savedAt;
+    if(JSON.stringify(current)!==lastPayload)return;
+    if(Object.hasOwn(prior,'savedAt'))state.savedAt=prior.savedAt;else delete state.savedAt;
+    failedWrites.delete(item.scope);lastError='';
+    completed=revision; // Queue settled by proven rollback; no server revision or receipt changed.
+    status();
+   }catch(error){console.warn('[NSP] Could not reconcile rejected save with acknowledged workspace.',error);}
+  };
+ }
  window.setTimeout(()=>{
-  if(failedWrites.get(item.scope)?.rev===item.rev)
+  if(!handled&&failedWrites.get(item.scope)?.rev===item.rev)
    alert('ذخیره تأیید نشد؛ حتی با موفقیت ذخیره‌های دیگر، این تغییر هنوز ثبت نشده است. در صورت تعارض نسخه، داده فعلی را به صورت JSON ذخیره و دوباره بارگذاری کنید.\n'+lastError);
  },0);
 }
@@ -11352,7 +11377,10 @@ function enqueue(payload,page=null,diskOperation=null,ticket=null){
  const item={scope,rev,kind:page?'page':'project',projectId,
   portfolioId:page?.portfolioId,pageId:page?.pageId,
   label:page?'صفحه '+page.pageId:'ذخیره پروژه '+String(projectId||'')};
- if(ticket){ticket.revision=rev;ticket.payload=payload;ticket.state='QUEUED';}
+ if(ticket){
+  ticket.revision=rev;ticket.payload=payload;ticket.state='QUEUED';
+  ticket.cleanQueueAtStart=!pending&&!failedWrites.size&&!lastError&&completed===rev-1;
+ }
  pending++;
  // Rendering/status errors are not Server Database transaction failures.
  const notify=()=>{try{status();}catch(error){console.warn('[NSP] Storage status UI failed.',error);}};
@@ -11372,7 +11400,7 @@ function enqueue(payload,page=null,diskOperation=null,ticket=null){
    if(ticket)ticket.message=lastError;
   }else{
    if(ticket){ticket.state='REJECTED';ticket.message=String(error?.message||error);}
-   writeRejected(item,error);
+   writeRejected(item,error,ticket);
   }
  }).finally(()=>{pending--;notify();});
  queue=attempt;
@@ -11411,7 +11439,7 @@ save=function(forceProject=false,diskOperation=null,ticket=null){if(V.diskOperat
    if(ticket.state==='NOT_QUEUED')return !ticket.promise&&revision===initialRevision&&pending===initialPending&&notQueuedPayload!==null&&stamp()===notQueuedPayload;
    return ticket.state==='REJECTED'&&revision===ticket.revision&&pending===0&&stamp()===ticket.payload;
   };
-  return {state:ticket.state==='QUEUED'?'UNKNOWN':ticket.state,message:ticket.message,canRollback:canRollbackNow(),canRollbackNow,ownerCurrent:state===owner};
+  return {state:ticket.state==='QUEUED'?'UNKNOWN':ticket.state,message:ticket.message,handleAuthRejection:ticket.handleAuthRejection,canRollback:canRollbackNow(),canRollbackNow,ownerCurrent:state===owner};
  };
 V.blockMutationRecovery=function(message){
  V.saveBlocked=true;lastError=String(message);V.dirty=true;
@@ -11498,7 +11526,7 @@ V.persistPageMutation=async function(projectId,portfolioId,page){
  const canRollbackNow=()=>state===owner&&stamp!==null&&capture()===stamp&&(
   ticket.state==='NOT_QUEUED'&&!ticket.promise&&revision===initialRevision&&pending===initialPending||
   ticket.state==='REJECTED'&&initialPending===0&&revision===ticket.revision&&pending===0);
- return {state:ticket.state==='QUEUED'?'UNKNOWN':ticket.state,message:ticket.message,canRollbackNow,ownerCurrent:state===owner};
+ return {state:ticket.state==='QUEUED'?'UNKNOWN':ticket.state,message:ticket.message,handleAuthRejection:ticket.handleAuthRejection,canRollbackNow,ownerCurrent:state===owner};
 };
 V.savePage=async function(projectId,portfolioId,page){
  const owner=state,stamp=JSON.stringify(page),outcome=await V.persistPageMutation(projectId,portfolioId,page);
@@ -15167,7 +15195,6 @@ function componentFromSelection(list,name){
 .v223-pf-menu button{border:0;background:transparent;border-radius:5px;text-align:right;padding:8px;cursor:pointer}
 .v223-pf-menu button:hover{background:#e8f3ea}.v223-pf-menu button.danger{color:#b13737}
 .v223-page-tree{margin:0;padding:4px 18px 0 0;list-style:none}.v223-page-tree li{border-right:1px dotted #b9d0c4;padding-right:8px}
-.v223-page-template{display:block;color:#477562;font-size:10px;margin-top:3px}
 .v218-two-sided>.v16-dock-root .v16-dock-well:not([hidden]){
  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
  grid-template-rows:repeat(var(--v223-pinned-count,1),minmax(0,1fr))!important;
@@ -15311,11 +15338,7 @@ function componentFromSelection(list,name){
    }
    return;
   }
-  if(action==='delete'){
-   const deleteButton=[...document.querySelectorAll('[data-v13-action="delete-page-design"]')]
-    .find(b=>b.dataset.v13Id===id);
-   if(deleteButton)deleteButton.click();
-  }
+  if(action==='delete')await V.deletePortfolioPage(id);
  });
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu){e.preventDefault();close();}},true);
  document.addEventListener('scroll',e=>{if(menu&&!menu.contains(e.target))close();},true);
@@ -16247,9 +16270,8 @@ window.addEventListener('keydown',e=>{
  .v13-document.v244-paper-a5.v13-portrait{page:v244-a5-portrait}
  .v13-document.v244-paper-a5.v13-landscape{page:v244-a5-landscape}
 }
-.v85-thumb-meta{white-space:normal}
 .v85-thumb-meta b{display:block;overflow-wrap:anywhere}
-.v85-thumb-meta .v244-page-format{display:block;color:#0a7181;font-size:10px;font-weight:700;direction:ltr;text-align:center;margin:4px 0}
+.v85-thumb-meta .v244-page-format{grid-column:1/-1;display:block;color:#0a7181;font-size:10px;font-weight:700;direction:ltr;text-align:center;margin:4px 0}
 .v85-thumb-frame{transition:height .14s ease}
 </style>
 <style id="v251-research-download-status">

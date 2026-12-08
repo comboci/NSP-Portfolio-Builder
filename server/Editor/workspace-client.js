@@ -1,21 +1,32 @@
 'use strict';
-function createWorkspaceClient(fetcher = globalThis.fetch.bind(globalThis)) {
+function createWorkspaceClient(fetcher = globalThis.fetch.bind(globalThis), reauthenticate) {
  const fail=(code,message)=>Object.assign(new Error(code+": "+message),{code});
  const validRevision=n=>Number.isSafeInteger(n)&&n>=0;
  const validReceipt=s=>s===null||(typeof s==="string"&&s.length>0&&s.length<=150&&!/[\x00-\x1f\x7f]/.test(s));
  async function request(path,method="GET",body) {
   const write=method!=="GET";
-  let response;
-  try {
-   response=await fetcher("./api/v1/"+path,{method,credentials:"same-origin",cache:"no-store",
-    headers:{Accept:"application/json",...(write?{"Content-Type":"application/json","X-NSP-Write":"1"}:{})},
-    ...(write?{body:JSON.stringify(body)}:{})});
-  } catch(error) {
-   throw fail(write?"WRITE_UNCERTAIN":"SERVER_UNAVAILABLE",write?"No definitive server acknowledgement. Export the draft and reload before any further write.":"The server workspace API could not be reached.");
+  const init={method,credentials:"same-origin",cache:"no-store",
+   headers:{Accept:"application/json",...(write?{"Content-Type":"application/json","X-NSP-Write":"1"}:{})},
+   ...(write?{body:JSON.stringify(body)}:{})};
+  async function send(){
+   try{return await fetcher("./api/v1/"+path,init);}
+   catch(error){
+    throw fail(write?"WRITE_UNCERTAIN":"SERVER_UNAVAILABLE",write?"No definitive server acknowledgement. Export the draft and reload before any further write.":"The server workspace API could not be reached.");
+   }
+  }
+  let response=await send();
+  if(response.status===401 && write && typeof reauthenticate==="function"){
+   // The server rejected this request before writing. Replay its original CAS
+   // revision and payload only after the caller explicitly confirms the session.
+   let confirmed=false;
+   try{confirmed=(await reauthenticate())===true;}
+   catch{/* No retry without confirmed reauthentication. */}
+   if(confirmed)response=await send();
   }
   if(!response.ok){
+   if(response.status===401)throw fail("AUTHENTICATION_REQUIRED","نشست کاربری تأیید نشد (HTTP 401). با همان حساب دوباره وارد شوید.");
    if(response.status===409)throw fail("WRITE_CONFLICT","The server revision changed. Export the draft and reload; no automatic overwrite.");
-   if(write&&![400,401,403,404,413,415,422].includes(response.status))
+   if(write&&![400,403,404,413,415,422].includes(response.status))
     throw fail("WRITE_UNCERTAIN","The server did not confirm the outcome (HTTP "+response.status+").");
    throw fail("SERVER_REJECTED","HTTP "+response.status+". Check database readiness, authentication, and request size.");
   }

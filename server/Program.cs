@@ -162,7 +162,7 @@ app.Use(async(context,next)=>{
 
 app.MapGet("/",(HttpContext ctx)=>Results.Content(
     accounts is null?(ctx.Items["PortfolioRole"] is PortfolioRole.Reader?PortfolioAccess.ReaderHtml:editor.Html):
-        LocalPortfolioAccounts.AddAccountLink(ctx.Items["PortfolioRole"] is PortfolioRole.Reader?PortfolioAccess.ReaderHtml:editor.Html),"text/html; charset=utf-8"));
+        LocalPortfolioAccounts.AddAccountLink(ctx.Items["PortfolioRole"] is PortfolioRole.Reader?PortfolioAccess.ReaderHtml:editor.Html,ctx.User.Identity!.Name!),"text/html; charset=utf-8"));
 app.MapGet("/api/v1/session",(HttpContext ctx)=>Results.Ok(new{
     user=ctx.User.Identity?.Name??"loopback-dev",
     role=ctx.Items["PortfolioRole"] is PortfolioRole.Manager?"manager":"reader",

@@ -191,9 +191,10 @@ internal sealed class LocalPortfolioAccounts(PortfolioDatabase database)
         return account.Role=="manager"?PortfolioRole.Manager:PortfolioRole.Reader;
     }
 
-    internal static string AddAccountLink(string html)
+    internal static string AddAccountLink(string html,string userName)
     {
-        const string link="<a href=\"/account\" style=\"position:fixed;bottom:8px;right:8px;z-index:2147483647;background:#fff;color:#123;padding:6px;border:1px solid #789;border-radius:4px;font:12px Tahoma,sans-serif\">حساب کاربری</a>";
+        var accountName=System.Net.WebUtility.HtmlEncode(userName);
+        var link="<a href=\"./account\" data-nsp-local-account=\""+accountName+"\" style=\"position:fixed;bottom:8px;right:8px;z-index:2147483647;background:#fff;color:#123;padding:6px;border:1px solid #789;border-radius:4px;font:12px Tahoma,sans-serif\">حساب کاربری</a>";
         int index=html.LastIndexOf("</body>",StringComparison.OrdinalIgnoreCase);
         return index<0?html+link:html.Insert(index,link);
     }
