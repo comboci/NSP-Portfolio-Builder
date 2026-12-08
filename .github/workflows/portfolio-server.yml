@@ -39,7 +39,7 @@ jobs:
       - name: Browser source and workspace contract tests
         run: |
           node scripts/static-check.cjs --browser
-          node --test server/Editor/workspace-client.test.cjs server/Editor/mig003-client.test.cjs server/Editor/sha256-http.test.cjs server/Editor/navigation-history.test.cjs
+          node --test server/Editor/workspace-client.test.cjs server/Editor/mig003-client.test.cjs server/Editor/sha256-http.test.cjs server/Editor/navigation-history.test.cjs server/Editor/system-fonts.test.cjs
       - name: Authorization and readiness policy tests
         run: dotnet run --project tests/DeploymentPolicy/DeploymentPolicy.csproj -c Release
       - name: Restore

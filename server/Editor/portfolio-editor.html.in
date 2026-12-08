@@ -355,7 +355,196 @@ header.app-header #v13-save-status{flex:1 1 240px!important;direction:rtl;text-a
 .work-feature-review label{display:block;margin:9px 0;font-size:12px;font-weight:600}.work-feature-review select,.work-feature-review textarea{display:block;width:100%;max-width:100%;padding:9px;margin-top:5px;background:white;color:#243c4e;border-radius:7px;border:1px solid #b9cdd8;font-size:12px}
 .work-feature-review .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.work-feature-review .toolbar .muted{font-size:11px}
 @media(max-width:940px){.work-feature-layout{grid-template-columns:1fr}.work-feature-tree-panel,.work-feature-detail-panel{max-height:none}.work-feature-parallel{grid-template-columns:1fr}}
-</style></head><body><script id="nsp-illustrator-primitives">
+</style><style>
+[data-font-dialog]{width:min(94vw,480px)}
+[data-font-dialog] input,[data-font-dialog] select,[data-font-dialog] textarea{display:block;width:100%;margin:5px 0 10px}
+[data-font-dialog] [data-font-sample]{padding:12px;border:1px solid #cbd9df;border-radius:8px;font-size:22px}
+[data-font-dialog] details{margin-block:10px}
+</style></head><body><script id="system-fonts">
+(() => {
+  'use strict';
+  let discovered = new Map();
+  const manual = new Map();
+  let pendingLoad;
+
+  function familyName(value) {
+    if (typeof value !== 'string') return '';
+    const name = value.trim().normalize('NFC');
+    // One family, never a CSS list, rule or resource reference.
+    if (!name || name.length > 120 || !/[\p{L}\p{N}]/u.test(name) ||
+        !/^[\p{L}\p{M}\p{N}\p{Zs}\u200c\u200d_.+'’&()\-]+$/u.test(name)) return '';
+    return name;
+  }
+
+  const key = name => name.toLowerCase();
+  function families() {
+    const names = new Map([...manual, ...discovered]);
+    return [...names.values()].sort((a, b) => a.localeCompare(b));
+  }
+  function cssFamily(name) {
+    const family = familyName(name);
+    return family ? '"' + family + '"' : '';
+  }
+  async function discover() {
+    if (typeof window.queryLocalFonts !== 'function')
+      return {status: 'unsupported', families: families()};
+    try {
+      const faces = await window.queryLocalFonts();
+      const next = new Map();
+      for (const face of faces) {
+        const name = familyName(face.family);
+        if (name && !next.has(key(name))) next.set(key(name), name);
+      }
+      discovered = next;
+      return {status: 'ok', families: families()};
+    } catch (err) {
+      const denied = ['NotAllowedError', 'SecurityError'].includes(err?.name);
+      return {status: denied ? 'denied' : 'unavailable', families: families()};
+    }
+  }
+  function load() {
+    // Invoke the permission-sensitive API in the caller's user gesture.
+    if (!pendingLoad) pendingLoad = discover().finally(() => { pendingLoad = null; });
+    return pendingLoad;
+  }
+  async function add(value) {
+    let family = familyName(value);
+    const result = status => ({status, family, families: families()});
+    if (!family) return result('invalid');
+    const id = key(family);
+    if (discovered.has(id)) {
+      family = discovered.get(id);
+      return result('ok');
+    }
+    let status = 'unverified';
+    if (typeof window.FontFace === 'function') {
+      try {
+        // Temporary face is never registered or read. Some browsers restrict local lookups.
+        await new window.FontFace('NSPLocalFontProbe', 'local(' + cssFamily(family) + ')').load();
+        status = 'ok';
+      } catch { /* The browser can still try the requested family when rendering. */ }
+    }
+    manual.set(id, family);
+    return result(status);
+  }
+  function installedFamilies() {
+    return [...discovered.values()].sort((a, b) => a.localeCompare(b));
+  }
+  window.NspSystemFonts = Object.freeze({families, installedFamilies, load, add, cssFamily, isFamily: name => !!familyName(name)});
+})();
+</script>
+<script id="system-font-picker">
+(() => {
+  'use strict';
+  const service = window.NspSystemFonts;
+  let windowsFamilies = [];
+  function button(disabled) {
+    return '<button type="button" class="btn no-print" data-nsp-font-picker ' +
+      (disabled ? 'disabled' : '') + '>فونت‌های سیستم…</button>';
+  }
+  function open(control) {
+    if (!control || control.matches(':disabled') || document.querySelector('dialog[data-font-dialog]')) return;
+    const dialog = document.createElement('dialog');
+    dialog.className = 'v13-dialog no-print';
+    dialog.dir = 'rtl';
+    dialog.dataset.fontDialog = '';
+    dialog.setAttribute('aria-labelledby', 'nsp-font-title');
+    dialog.innerHTML = '<form><h3 id="nsp-font-title">انتخاب فونت سیستم</h3>' +
+      '<label>نام خانوادهٔ فونت<input name="family" dir="auto" autocomplete="off" maxlength="120" placeholder="مثلاً Vazirmatn"></label>' +
+      '<select size="6" aria-label="فهرست خانواده‌های فونت"></select>' +
+      '<p data-font-sample dir="auto">فناوری هتلداری · نمونه‌کارها ۱۲۳ · NSP</p>' +
+      '<p role="status" class="muted"></p>' +
+      '<details hidden><summary>خواندن فهرست ویندوز در شبکهٔ داخلی</summary>' +
+      '<p>این دستور را در Windows PowerShell روی همان کامپیوتر اجرا کنید. نام فونت‌ها کپی می‌شود. فهرست را اینجا بچسبانید.</p>' +
+      '<input dir="ltr" readonly aria-label="دستور PowerShell برای کپی نام فونت‌ها">' +
+      '<textarea rows="3" dir="auto" aria-label="نام فونت‌ها، هر خانواده در یک سطر"></textarea>' +
+      '<button type="button" class="btn" data-font-import>خواندن نام‌ها</button></details>' +
+      '<div class="toolbar"><button type="submit" class="btn primary" data-font-apply>اعمال فونت</button>' +
+      '<button type="button" class="btn" data-font-refresh>بازخوانی فهرست</button>' +
+      '<button type="button" class="btn" data-font-cancel>انصراف</button></div></form>';
+    const find = selector => dialog.querySelector(selector);
+    const input = find('[name="family"]'), list = find('select'), status = find('[role="status"]');
+    const sample = find('[data-font-sample]'), fallback = find('details'), refresh = find('[data-font-refresh]');
+    const apply = find('[data-font-apply]');
+    const command = find('[readonly]');
+    command.value = 'Add-Type -AssemblyName PresentationCore; [System.Windows.Media.Fonts]::SystemFontFamilies.Source | Sort-Object -Unique | Set-Clipboard';
+    command.onclick = () => command.select();
+    const current = control.value.trim();
+    input.value = service.isFamily(current) ? current : '';
+    function update(query) {
+      const search = query.trim().toLowerCase();
+      const available = new Map();
+      for (const name of [...windowsFamilies, ...service.families()]) available.set(name.toLowerCase(), name);
+      const matches = [...available.values()].filter(name => name.toLowerCase().includes(search)).sort((a,b) => a.localeCompare(b));
+      list.replaceChildren(...matches.map(name => new Option(name, name)));
+      list.value = matches.find(name => name.toLowerCase() === input.value.toLowerCase()) || '';
+      sample.style.fontFamily = service.cssFamily(input.value) || 'inherit';
+    }
+    async function refreshList() {
+      refresh.disabled = true;
+      const result = await service.load();
+      if (!dialog.open) return;
+      refresh.disabled = false;
+      const total = service.installedFamilies().length;
+      fallback.hidden = result.status === 'ok' && total > 0;
+      status.textContent = fallback.hidden
+        ? total + ' خانوادهٔ فونت از این کامپیوتر خوانده شد.'
+        : 'مرورگر فهرست کامل را در اختیار نگذاشت. نام فونت نصب‌شده را وارد کنید یا فهرست ویندوز را بخوانید.';
+      update(input.value === current ? '' : input.value);
+    }
+    input.oninput = () => update(input.value);
+    list.onchange = () => {
+      if (list.value) { input.value = list.value; sample.style.fontFamily = service.cssFamily(list.value); }
+    };
+    list.ondblclick = () => { if (list.value) dialog.querySelector('form').requestSubmit(); };
+    refresh.onclick = refreshList;
+    find('[data-font-import]').onclick = () => {
+      const pasted = find('textarea').value;
+      const names = pasted.split(/\r?\n/).map(name => name.trim()).filter(name => service.isFamily(name));
+      if (!names.length) { status.textContent = 'در فهرست واردشده نام فونتی پیدا نشد.'; return; }
+      windowsFamilies = [...new Set(names)];
+      update('');
+      status.textContent = windowsFamilies.length + ' نام از فهرست ویندوز خوانده شد.';
+      find('textarea').value = '';
+      fallback.open = false;
+    };
+    find('[data-font-cancel]').onclick = () => dialog.close();
+    dialog.onclose = () => dialog.remove();
+    dialog.querySelector('form').onsubmit = async event => {
+      event.preventDefault();
+      if (apply.disabled) return;
+      apply.disabled = true;
+      const result = await service.add(input.value);
+      apply.disabled = false;
+      if (!dialog.open) return;
+      if (result.status === 'invalid') {
+        status.textContent = 'نام یک خانوادهٔ فونت را وارد کنید.';
+        input.focus();
+        return;
+      }
+      dialog.close();
+      if (!control.isConnected || control.matches(':disabled') || control.value === result.family) return;
+      if (control instanceof HTMLSelectElement && !Array.from(control.options).some(o => o.value === result.family))
+        control.add(new Option(result.family, result.family));
+      control.value = result.family;
+      control.dispatchEvent(new Event('change', {bubbles: true}));
+    };
+    dialog.addEventListener('keydown', event => event.stopPropagation());
+    document.body.append(dialog);
+    dialog.showModal();
+    input.focus();
+    input.select();
+    update('');
+    void refreshList();
+  }
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest?.('[data-nsp-font-picker]');
+    if (trigger && !trigger.matches(':disabled')) open(trigger.previousElementSibling);
+  });
+  window.NspFontPicker = Object.freeze({button});
+})();
+</script>
+<script id="nsp-illustrator-primitives">
 /* Structured Illustrator primitives. This source is embedded in index.html;
    no arbitrary SVG/HTML from a project is inserted into the document. */
 (function (root) {
@@ -1817,7 +2006,8 @@ function v93StyleLibraryView(){
   const uses=v93StyleUses(s.id),attr='data-v93-style="'+esc(s.id)+'"';
   const pf=(state.portfolios||[]).find(p=>p.id===state.activePortfolioId),pending=vGeStaleStyleFlows(pf,s.id).length;
   function field(label,key,value,type){
-   return '<div><label>'+label+'</label><input '+attr+' data-v93-field="'+key+'" value="'+esc(value)+'" type="'+(type||'text')+'"'+(type==='number'?' min="6" max="200"':'')+'></div>';
+   return '<div><label>'+label+'</label><input '+attr+' data-v93-field="'+key+'" value="'+esc(value)+'" type="'+(type||'text')+'"'+(type==='number'?' min="6" max="200"':'')+'>'+
+     (key==='fontFamily'?window.NspFontPicker.button(false):'')+'</div>';
   }
   return '<article class="panel v93-style-card"><div class="v93-style-grid">'+
    field('نام استایل','name',s.name)+field('فونت','fontFamily',s.fontFamily)+
@@ -1832,7 +2022,7 @@ function v93StyleLibraryView(){
   '<p class="muted">استایل‌های مشترک برای همه پروژه‌ها و قالب‌ها؛ متن‌های متصل رنگ، فونت، اندازه و ضخامت را مستقیماً از اینجا می‌خوانند. ابعاد و موقعیت عنصر مستقل باقی می‌مانند.</p>'+
   '<div class="panel"><h3>استایل جدید</h3><div class="v93-style-grid">'+
   '<div><label>نام</label><input id="v93-new-name" maxlength="80" placeholder="عنوان اصلی"></div>'+
-  '<div><label>فونت</label><input id="v93-new-font" value="Tahoma"></div>'+
+  '<div><label>فونت</label><input id="v93-new-font" value="Tahoma">'+window.NspFontPicker.button(false)+'</div>'+
   '<div><label>اندازه</label><input id="v93-new-size" type="number" min="6" max="200" value="20"></div>'+
   '<div><label>رنگ</label><input id="v93-new-color" type="color" value="#152638"></div>'+
   '<div><label>ضخامت</label><select id="v93-new-weight"><option value="normal">معمولی</option><option value="bold">ضخیم</option></select></div></div>'+
@@ -4035,6 +4225,10 @@ const v13StateRender=render;render=function(){v13StateRender();v13UpdateSaveStat
     return /^(#[0-9a-f]{3,8}|transparent|currentColor|[a-z]+|rgba?\([\d\s.,%]+\)|hsla?\([\d\s.,%]+\))$/i.test(s) ? s : fallback;
   };
   var font = function (value) { return String(value || 'Tahoma').replace(/[;{}<>]/g, ''); };
+  function fontCss(value) {
+    const family=String(value||'Tahoma');
+    return genericFamilies.has(family.toLowerCase()) ? family : window.NspSystemFonts.cssFamily(family)||font(family);
+  }
   var imageSource = function (value) {
     var s = String(value || '');
     return /^(https:\/\/|data:image\/(png|jpeg|jpg|webp|gif);base64,)/i.test(s) ? s : '';
@@ -4291,7 +4485,7 @@ const v13StateRender=render;render=function(){v13StateRender();v13UpdateSaveStat
       var textObject = type === 'text' || type === 'pageNumber';
       var geometry = 'left:'+number(o.x,0)+'px;top:'+number(o.y,0)+'px;width:'+Math.max(1,number(o.w,120))+'px;height:'+Math.max(1,number(o.h,60))+'px;';
       var styles = geometry + 'color:'+(textObject?typography.color:safeColor(o.color,'#152638'))+';background:'+(type==='line'?'transparent':safeColor(o.background,textObject || type==='image' || type==='custom' ? 'transparent' : '#e4f3f3'))+';';
-      styles += 'font-family:'+typography.fontFamily+';font-size:'+typography.fontSize+'px;';
+      styles += 'font-family:'+fontCss(typography.fontFamily)+';font-size:'+typography.fontSize+'px;';
       styles += 'font-weight:'+typography.fontWeight+';font-style:'+typography.fontStyle+';';
       styles += 'text-align:'+typography.textAlign+';direction:'+typography.direction+';';
       let effectiveLine=typography.lineHeight;
@@ -4376,7 +4570,7 @@ const v13StateRender=render;render=function(){v13StateRender();v13UpdateSaveStat
     var objectOptions = {editableOrigin:opts.editor ? opts.editableOrigin : null,selectedId:opts.selectedId,selectedIds:opts.selectedIds,
       showHandles:!!opts.editor && !!opts.showHandles,fontFamily:s.font,textColor:s.textColor,editor:!!opts.editor,showEditablePageNumber:!!opts.editor,pageIndex:index||1,nspScope:own.call(opts,'nspScope')?opts.nspScope:V.nsp?.pageScope(p)};
     var style = '--v13-width:'+width+'px;--v13-height:'+height+'px;--v13-paper-width:'+size.widthMm+'mm;--v13-paper-height:'+size.heightMm+'mm;--v13-print-scale:'+printScale+';';
-    var surfaceStyle = 'width:'+width+'px;height:'+height+'px;background:'+s.background+';color:'+s.textColor+';font-family:'+s.font+';';
+    var surfaceStyle = 'width:'+width+'px;height:'+height+'px;background:'+s.background+';color:'+s.textColor+';font-family:'+fontCss(s.font)+';';
     var guide=opts.editor?V.printBinderGuide?.(size,width,height)||'':'';
     return '<article class="v13-document v13-'+s.orientation+' v244-paper-'+size.paper.toLowerCase()+(opts.editor ? ' v13-editor-document' : '')+'" data-v13-page-id="'+html(p && p.id || '')+'" style="'+html(style)+'"><div class="v13-page-surface" data-v13-surface="1" style="'+html(surfaceStyle)+'">'+guide+V.renderObjects(resolved.objects,objectOptions)+'</div></article>';
   };
@@ -6928,12 +7122,12 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
       const styleDisabled=linked?'disabled':disabled;
       const doc=documentFor(c);
       const effectiveFont=linked?.fontFamily||o.fontFamily||doc.style.font||'Tahoma';
-      const fontOptions=fonts.includes(effectiveFont)?fonts:[effectiveFont].concat(fonts);
+      const fontOptions=[...new Set([effectiveFont,...window.NspSystemFonts.families(),...fonts])];
       const sizes=[8,9,10,11,12,14,16,18,20,22,24,26,28,30,32,36,40,48,56,64,72,96,120,144,200];
       out+=labelFor('متن روی بوم','text')+'<p class="muted">برای ویرایش متن، روی نوشتهٔ بوم دوبار کلیک کنید.</p>';
       out+='<div class="v20-font-row"><div>'+labelFor('فونت','fontFamily')+'<select data-v13-property="fontFamily" aria-label="فونت متن" '+styleDisabled+'>'+
-        ('<option value="" '+(!o.fontFamily?'selected':'')+'>از صفحه ('+html(doc.style.font||'Tahoma')+')</option>')+
-        fontOptions.map(f=>'<option value="'+html(f)+'" '+(o.fontFamily===f?'selected':'')+'>'+html(f)+'</option>').join('')+'</select></div>'+
+        ('<option value="" '+(!linked&&!o.fontFamily?'selected':'')+'>از صفحه ('+html(doc.style.font||'Tahoma')+')</option>')+
+        fontOptions.map(f=>'<option value="'+html(f)+'" '+((linked?effectiveFont:o.fontFamily)===f?'selected':'')+'>'+html(f)+'</option>').join('')+'</select>'+window.NspFontPicker.button(!!styleDisabled)+'</div>'+
         '<div>'+labelFor('اندازه (px)','fontSize')+'<input type="number" min="6" max="200" step="1" list="v20-font-sizes" data-v13-property="fontSize" aria-label="اندازهٔ فونت؛ انتخاب از فهرست یا ورود عدد" value="'+Number(linked?.fontSize||o.fontSize||20)+'" '+styleDisabled+'><datalist id="v20-font-sizes">'+sizes.map(n=>'<option value="'+n+'"></option>').join('')+'</datalist></div></div>';
       out+=labelFor('منبع رنگ متن','colorSource')+'<select data-v13-property="colorSource" '+styleDisabled+'><option value="template" '+(o.colorSource==='template'?'selected':'')+'>رنگ متنِ صفحه</option><option value="custom" '+(o.colorSource!=='template'?'selected':'')+'>رنگ همین متن</option></select>';
       out+=labelFor('رنگ متن','color')+'<input type="color" data-v13-property="color" value="'+html(linked?.color||(o.colorSource==='template'?(doc.style.textColor||'#152638'):(o.color||'#152638')))+'" '+styleDisabled+'>';
@@ -7002,8 +7196,8 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
     const attr=k=>' id="v18-style-'+k+'" data-v18-style-property="'+k+'" '+disabled;
     let out=ge12RecoveryPanel(c);
     out+='<p class="muted v18-inheritance-note">'+(c.type==='page'&&r.locked?'این صفحه قفل است و مقادیر ذخیره‌شدهٔ آن ثابت می‌مانند.':'مقادیر «از '+parentName+'» با منبع به‌روز می‌شوند. تغییر هر گزینه فقط همان ویژگی را اختصاصی می‌کند.')+'</p>';
-    const rootFonts=fonts.includes(doc.style.font)?fonts:[doc.style.font].concat(fonts);
-    out+=row('font','فونت صفحه','<select'+attr('font')+'>'+rootFonts.map(f=>'<option value="'+html(f)+'" '+(doc.style.font===f?'selected':'')+'>'+html(f)+'</option>').join('')+'</select>');
+    const rootFonts=[...new Set([doc.style.font,...window.NspSystemFonts.families(),...fonts])];
+    out+=row('font','فونت صفحه','<select'+attr('font')+'>'+rootFonts.map(f=>'<option value="'+html(f)+'" '+(doc.style.font===f?'selected':'')+'>'+html(f)+'</option>').join('')+'</select>'+window.NspFontPicker.button(off));
     const colors=[['background','پس‌زمینه'],['textColor','رنگ متن']];
     colors.forEach(a=>{
       out+=row(a[0],a[1],'<input type="color"'+attr(a[0])+' value="'+html(doc.style[a[0]])+'">');
@@ -11040,6 +11234,7 @@ window.v30PrintPortfolio=async function(id){
 .v31-floating-menu button:hover{background:#e9f1f5}
 .v28-actions[open] .v28-action-menu{display:none!important}
 </style>
+
 <script id="v74-storage">
 (function(){
 'use strict';
@@ -17774,7 +17969,9 @@ function mountSection(tray,p,u){
 function options(v={}){
  const im=v?.imageEdit||{};
  return {fields:order(v.fields),order:order(v.order),elementOrder:order(v.elementOrder||v.order),showImage:v.showImage!==false,imageRole:e(v.imageRole,roles,'large'),
- systemMode:e(v.systemMode,['none','text','icon','both'],'both'),fontFamily:e(v.fontFamily,fonts,'Tahoma'),fontWeight:e(v.fontWeight,['normal','bold'],'normal'),
+ systemMode:e(v.systemMode,['none','text','icon','both'],'both'),
+ fontFamily:fonts.includes(v.fontFamily)||window.NspSystemFonts?.isFamily(v.fontFamily)?v.fontFamily:'Tahoma',
+ fontWeight:e(v.fontWeight,['normal','bold'],'normal'),
  fontSize:bounds(v.fontSize,6,150,20),color:clr(v.color,'#152638'),background:clr(v.background,'#ffffff'),borderColor:clr(v.borderColor,'#dcd3c5'),borderWidth:bounds(v.borderWidth,0,16,1),
  align:e(v.align,['left','center','right','justify'],'right'),direction:e(v.direction,['rtl','ltr'],'rtl'),layoutDirection:e(v.layoutDirection,['rtl','ltr'],'ltr'),systemLabelLanguage:e(v.systemLabelLanguage,['auto','fa','en','generic'],'auto'),
  lineHeight:bounds(v.lineHeight,.8,4,1.45),bullet:e(v.bullet,['','•','–','◦','★'],''),recordFlow:e(v.recordFlow,['newline','inline'],'newline'),recordSeparator:typeof v.recordSeparator==='string'?v.recordSeparator.slice(0,24):' ؛ ',starsFormat:e(v.starsFormat,['parentheses','symbols'],'parentheses'),indent:bounds(v.indent,0,150,0),separator:typeof v.separator==='string'?v.separator.slice(0,24):' · ',multiLine:v.multiLine===true,
@@ -17997,7 +18194,10 @@ function panel(o,off){
  if(o.nspBase==='hotelText')pick('ترکیب','preset',[['','سفارشی'],['name','نام'],['name,stars','نام و ستاره'],['name,city','نام و شهر'],['name,city,stars','نام، شهر و ستاره'],['name,year','نام و سال'],['name,city,year','نام، شهر و سال'],[fields.join(','),'همه']],'');
  fields.forEach(k=>check(fieldNames[k],k,v.fields.includes(k),'data-nsp-hfield'));
  inp('ترتیب name,city,stars,year,systems','order',v.order.join(','),'text');
- pick('فونت','fontFamily',fonts.map(x=>[x,x]));inp('اندازه','fontSize');pick('ضخامت','fontWeight',[['normal','معمولی'],['bold','ضخیم']]);inp('رنگ','color',undefined,'color');
+ const fontChoices=fonts.includes(v.fontFamily)?fonts:[...fonts,v.fontFamily];
+ const fontControl=pick('فونت','fontFamily',fontChoices.map(x=>[x,x]));
+ fontControl.insertAdjacentHTML('afterend',window.NspFontPicker.button(off));
+ inp('اندازه','fontSize');pick('ضخامت','fontWeight',[['normal','معمولی'],['bold','ضخیم']]);inp('رنگ','color',undefined,'color');
  pick('چینش','align',[['right','راست'],['center','وسط'],['left','چپ'],['justify','دوطرفه']]);pick('جهت متن','direction',[['rtl','RTL'],['ltr','LTR']]);pick('زبان نام سامانه','systemLabelLanguage',[['auto','طبق جهت متن'],['fa','فارسی'],['en','English'],['generic','نام عمومی']]);inp('فاصلهٔ خطوط','lineHeight');
  if(o.nspBase==='hotelText'){pick('Bullet','bullet',[['','بدون'],['•','•'],['–','–'],['◦','◦'],['★','★']]);inp('تورفتگی جزئیات','indent');inp('جداکننده','separator',v.separator,'text');pick('نمایش ستاره','starsFormat',[['parentheses','تعداد در پرانتز'],['symbols','نماد ستاره']]);check('چندخطی','multiLine',v.multiLine);if(!v.multiLine){pick('جریان رکوردها','recordFlow',[['newline','هر هتل خط جدید'],['inline','پشت سر هم']]);if(v.recordFlow==='inline')inp('جداکننده رکورد','recordSeparator',v.recordSeparator,'text');}inp('فاصله رکوردها','recordGap');}
  else{check('نمایش عکس','showImage',v.showImage);pick('نقش تصویر','imageRole',roles.map(k=>[k,k]));pick('سیستم‌ها','systemMode',[['none','None'],['text','Text'],['icon','Icon'],['both','Icon + Text']]);
