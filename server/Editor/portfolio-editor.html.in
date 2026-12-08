@@ -11250,7 +11250,7 @@ const V=window.V13;
 let ready=false,db=null,queue=Promise.resolve(),revision=0,completed=0,lastError='',lastPayload='',pending=0,browserRevision=0;
 // TASK-038: a later successful write must never conceal an earlier failed scope.
 const failedWrites=new Map();
-const badge=document.createElement('div');badge.className='no-print';badge.style.cssText='position:fixed;bottom:4px;left:8px;z-index:99999;background:#fff;padding:4px;border:1px solid #ccd6da;font-size:11px';document.body.appendChild(badge);
+const badge=document.createElement('div');badge.className='nsp-storage-status no-print';badge.style.cssText='position:fixed;bottom:4px;left:8px;z-index:99999;background:#fff;padding:4px;border:1px solid #ccd6da;font-size:11px';document.body.appendChild(badge);
 const cover=document.createElement('div');cover.className='no-print';cover.style.cssText='position:fixed;inset:0;z-index:2147483646;background:#fffffff0;display:grid;place-items:center';cover.textContent='در حال بازیابی پروژه…';document.body.appendChild(cover);
 // TASK-044 / V136: diagnostics are in-memory and strictly metadata-only.
 // Never export project/portfolio identifiers, file paths, user content, image bytes or raw errors.
@@ -17766,9 +17766,24 @@ body.v284-hide-object-names [data-v13-canvas-host] .v89-block-title{display:none
 <style id="nsp-tray">
 .nsp-group{padding:6px;margin:4px;border:1px solid #bbd6dc;border-radius:6px}
 .nsp-group>.btn{width:100%;margin:2px 0;text-align:start}
-.nsp-tray{position:absolute;bottom:5px;left:64px;right:64px;z-index:7;pointer-events:none}
-.nsp-tray>div,.nsp-tray>section{pointer-events:auto;width:min(800px,98%);box-sizing:border-box;margin:auto;background:#eef7fa;color:#203a4d;border:1px solid #aec4ce;border-radius:7px;padding:6px;overflow:auto;max-height:38vh}
-.nsp-tray>div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+@media screen{
+ body:has(.nsp-tray){--nsp-tray-height:44px;--nsp-tray-edge:clamp(90px,22vw,230px);display:flex;flex-direction:column;height:100dvh}
+ body:has(.nsp-tray)>.shell{flex:1 1 0;height:auto;min-height:0;margin-bottom:var(--nsp-tray-height)}
+ body:has(.nsp-tray)>.nsp-storage-status{max-width:calc(var(--nsp-tray-edge) - 16px);overflow-wrap:anywhere}
+ .nsp-tray{position:fixed;inset:auto 0 0;z-index:40;height:var(--nsp-tray-height);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:2px var(--nsp-tray-edge);background:#f6f9fa;border-top:1px solid #c9d8df;color:#203a4d;direction:rtl}
+ .nsp-tray-row{display:flex;align-items:center;gap:4px;width:max-content;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:2px}
+ .nsp-tray-row>button{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;max-width:100%;min-height:26px;margin:0;padding:3px 7px;border:1px solid transparent;border-radius:4px;background:transparent;color:inherit;font-size:12px;line-height:1.4}
+ .nsp-tray-row>button:hover{background:#e7eff2}
+ .nsp-tray-row>button[aria-pressed=true]{background:#e1f2f1;color:#07595e;border-color:#83b9b9}
+ .nsp-tray-row>button:focus-visible{outline:2px solid #087b80;outline-offset:-2px}
+ .nsp-tray-row svg{width:15px;height:15px;flex:none}
+ .nsp-tray-row bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .nsp-tray>section{position:absolute;bottom:100%;width:min(800px,96vw);max-height:38vh;overflow:auto;border:1px solid #aec4ce;border-radius:6px;background:#f6f9fa;padding:6px}
+}
+@media screen and (max-width:600px){
+ body:has(.nsp-tray){--nsp-tray-height:76px;--nsp-tray-edge:50vw}
+ .nsp-tray{padding:2px 8px 34px}
+}
 .nsp-tray label,.nsp-property label{display:block;margin:4px 0}
 .nsp-tray input:not([type=checkbox]),.nsp-tray select,.nsp-property input:not([type=checkbox]),.nsp-property select{width:100%;max-width:100%;box-sizing:border-box}
 .nsp-tray details,.nsp-property{border:1px solid #cbdce2;padding:5px;margin:5px 0}
@@ -17782,6 +17797,13 @@ const copy=x=>JSON.parse(JSON.stringify(x)),storeBy=id=>(state.portfolios||[]).f
 const collections=p=>p?.nspDataControls||[],labels={logo:'Logo',systems:'System Logos'};
 function make(tag,a={},kids=[]){const e=document.createElement(tag);for(const[k,v] of Object.entries(a))if(k==='text')e.textContent=v;else if(k==='onclick')e.onclick=v;else e.setAttribute(k,String(v));e.append(...kids);return e;}
 const btn=(text,onclick,attrs={})=>make('button',{class:'btn',type:'button',text,onclick,...attrs});
+function trayButton(name,kind,onclick,attrs){
+ const button=btn('',onclick,{title:name,...attrs});
+ const icons={logo:'file-media',systems:'layers',hotels:'list-selection'};
+ button.innerHTML=V.icons[icons[kind]||'list-selection'];
+ button.append(make('bdi',{text:name}));
+ return button;
+}
 const group=(title,attr)=>make('section',{class:'nsp-group',[attr]:'','aria-label':title},[make('strong',{text:title})]);
 function view(p){const k=JSON.stringify([state.activeWorkspaceId,p.id]);if(!views.has(k))views.set(k,{});return views.get(k);}
 function change(p,field,fn){
@@ -17822,18 +17844,20 @@ function patch(){
  }
  editor.querySelector('[data-nsp-tray]')?.remove();
  if(!p)return;
- const u=view(p),row=make('div',{},[make('strong',{text:'Data Controls · '+p.name})]),tray=make('aside',{class:'nsp-tray no-print','data-nsp-tray':'','aria-label':'کنترل‌های غیرچاپی پورتفولیو'},[row]);
- for(const c of collections(p))row.append(btn(c.name,()=>{u.section='';u.control=u.control===c.id?'':c.id;patch();},{'data-nsp-control':c.id,'aria-pressed':u.control===c.id}));
+ const u=view(p),row=make('div',{class:'nsp-tray-row'}),tray=make('aside',{class:'nsp-tray no-print','data-nsp-tray':'','aria-label':'کنترل‌های غیرچاپی پورتفولیو'},[row]);
+ for(const c of collections(p))row.append(trayButton(c.name,c.type,()=>{u.section='';u.control=u.control===c.id?'':c.id;patch();},{'data-nsp-control':c.id,'aria-pressed':u.control===c.id}));
  N.mountTray?.(p,row,u);
  const c=collections(p).find(x=>x.id===u.control);if(c){const section=make('section',{'data-nsp-control-properties':''});section.append(make('strong',{text:c.name}));N.mountControl?.(section,p,c);tray.append(section);}
  N.mountSection?.(tray,p,u);
- (editor.querySelector('.v13-canvas-scroll')||editor).insertAdjacentElement('afterend',tray);
+ editor.append(tray);
+ row.scrollLeft=u.trayScrollLeft||0;
+ row.onscroll=()=>{if(row.isConnected)u.trayScrollLeft=row.scrollLeft;};
 }
 function accept(e){return pfc()&&e.target.closest('[data-v13-editor] .v13-canvas-scroll,[data-nsp-tray]')&&Array.from(e.dataTransfer?.types||[]).some(t=>t===K||t===C);}
 document.addEventListener('dragover',e=>{if(accept(e)){e.preventDefault();e.dataTransfer.dropEffect='copy';}},true);
 document.addEventListener('drop',e=>{if(!accept(e))return;e.preventDefault();e.stopPropagation();const t=e.dataTransfer.getData(K);if(t)return void addControl(pfc(),t);
  const d=N.toolDefinitions?.().find(x=>x.id===e.dataTransfer.getData(C)),surface=e.target.closest('[data-v13-surface]')||document.querySelector('[data-v13-editor] [data-v13-surface]');if(d&&surface)N.insert(d,{surface,x:e.clientX,y:e.clientY});},true);
-Object.assign(N,{copy,storeBy,pfc,collections,make,btn,patch,change,addControl,view});
+Object.assign(N,{copy,storeBy,pfc,collections,make,btn,trayButton,patch,change,addControl,view});
 const before=render;render=function(){const r=before.apply(this,arguments);patch();return r;};patch();
 })();
 </script>
@@ -17969,7 +17993,7 @@ function removeHotel(p,id){
   const i=a.findIndex(x=>x.id===id);if(i<0)return false;a.splice(i,1);
  });
 }
-function mountTray(p,row,u){row.append(btn('اطلاعات هتل‌ها',()=>{u.control='';u.section=u.section?'':'hotels';N.patch();},{'data-nsp-hotels':''}));}
+function mountTray(p,row,u){row.append(N.trayButton('اطلاعات هتل‌ها','hotels',()=>{u.control='';u.section=u.section?'':'hotels';N.patch();},{'data-nsp-hotels':'','aria-pressed':u.section==='hotels'}));}
 function mountSection(tray,p,u){
  if(u.section!=='hotels')return;
  const h=make('section',{'data-nsp-hotel-records':''},[make('strong',{text:'اطلاعات محلی هتل‌ها'})]);
