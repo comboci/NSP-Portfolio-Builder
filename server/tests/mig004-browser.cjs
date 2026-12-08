@@ -150,7 +150,24 @@ async function verifyRegression(h,mode){
    return {page:V13.editor.currentPage(),objects:host?.querySelectorAll('[data-v13-object-id]').length||0,rtl:text?getComputedStyle(text).direction:'',text:text?.textContent,svg:!!vector,image:!!image&&imageSrc===state.imageLibrary.find(a=>a.id==='qa-img')?.src};
   });
   assert.equal(e.page.pageId,'qa-page-1');assert.ok(e.objects>=5,JSON.stringify(e));assert.equal(e.rtl,'rtl');assert.ok(e.text.includes('آزمون'));assert.ok(e.svg,JSON.stringify(e));assert.ok(e.image,JSON.stringify(e));
-  await page.screenshot({path:path.join(out,mode+'-editor.png')});return {...e,openMs:ms};
+  await page.screenshot({path:path.join(out,mode+'-editor.png')});
+  // MIG-010: exercise real Chromium history entries in the served editor.
+  const route=()=>page.evaluate(()=>history.state?.__nspPortfolioBuilderRoute);
+  const clean=page.url();assert.equal(new URL(clean).hash,'');
+  const oldRoute=await route();assert.equal(oldRoute.pageId,'qa-page-1');
+  // Use a genuine menu click (browser user activation) before Back/Forward.
+  await page.locator('#nav [onclick="go(\'dashboard\')"]').first().click();
+  await page.waitForFunction(()=>history.state?.__nspPortfolioBuilderRoute?.tab==='dashboard');
+  assert.equal(page.url(),clean);
+  await page.goBack();await page.waitForFunction(()=>V13.editor.currentPage()?.pageId==='qa-page-1');
+  assert.equal(page.url(),clean);
+  await page.goForward();await page.waitForFunction(()=>tab==='dashboard');
+  assert.equal(page.url(),clean);
+  await page.goBack();await page.waitForFunction(()=>V13.editor.currentPage()?.pageId==='qa-page-1');
+  await page.reload({waitUntil:'load'});await ready(page);
+  await page.waitForFunction(()=>V13.editor.currentPage()?.pageId==='qa-page-1');
+  assert.equal(page.url(),clean);
+  return {...e,openMs:ms};
  });
  await check(mode,'real editor add, undo, redo, scoped SQL persistence and reload',async()=>{
   const before=await page.evaluate(()=>state.pages.find(p=>p.id==='qa-page-1').visualObjects.length);

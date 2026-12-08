@@ -13124,19 +13124,13 @@ function componentFromSelection(list,name){
  },true);
  window.addEventListener('resize',v211CloseContext);
  window.addEventListener('scroll',v211CloseContext,true);
- // RR-024: preserve navigation across F5, including local file:// use.
- // The server remains the single source of project data; this saves only UI location.
- const v215ViewKey='nsp-pb-view-v207:'+location.pathname; // read older RR-004 key
- const v215WindowPrefix='NSP_PB_ROUTE_V215:';
+ // MIG-010: native session history, without serializing UI state into the URL.
+ // This template is served by ASP.NET Core. A route is UI metadata, not project data.
+ const v215ViewKey='nsp-pb-view-v207:'+location.pathname;
  const v215HistoryField='__nspPortfolioBuilderRoute';
  const v216HashPrefix='#nsp-pb-view=';
- function v216GetFragment(view){
-  return v216HashPrefix+encodeURIComponent(JSON.stringify({
-   v:216,tab:view.tab,filter:view.filter,
-   templateId:view.templateId,pageId:view.pageId,workspaceId:view.workspaceId,portfolioId:view.portfolioId
-  }));
- }
- let v215ViewReady=false,v215ActiveTemplateId=null;
+ let v215ViewReady=false,v215ActiveTemplateId=null,v215Current=null;
+ let v215Restoring=false,v215Queued=null;
  const v215OriginalOpenDraft=V.editor.openCatalogDraft;
  V.editor.openCatalogDraft=function(page,definitionId,...args){
   v215ActiveTemplateId=definitionId==null&&templates().some(t=>t.id===page?.id)?page.id:null;
@@ -13149,118 +13143,208 @@ function componentFromSelection(list,name){
  };
  function v215CaptureView(){
   const editing=tab==='visual'?V.editor.currentPage?.():null;
-  const draft=tab==='visual'?V.editor.catalogDraft?.():null;
-  const templateId=v215ActiveTemplateId||
-    (draft&&!V.editor.catalogDefinitionId?.()&&templates().some(t=>t.id===draft.id)?draft.id:null);
+  const draft=tab==='visual'&&!editing?V.editor.catalogDraft?.():null;
+  const templateId=tab==='visual'&&draft&&!V.editor.catalogDefinitionId?.()?
+   (v215ActiveTemplateId|| (templates().some(t=>t.id===draft.id)?draft.id:null)):null;
   return {
-   v:215,pathname:location.pathname,updatedAt:Date.now(),
-   workspaceId:state.activeWorkspaceId||null,
-   portfolioId:state.activePortfolioId||null,
+   v:217,pathname:location.pathname,updatedAt:Date.now(),
+   workspaceId:state.activeWorkspaceId||null,portfolioId:state.activePortfolioId||null,
    tab,filter,searchQuery:searchQuery.slice(0,200),
    expanded:[...expandedGroups].slice(0,400),navExpanded:{...navExpanded},
    pageId:editing?.pageId||null,templateId:templateId||null,
+   componentDraft:!!(draft&&V.editor.catalogDefinitionId?.()),
    scrollTop:document.querySelector('.shell>main')?.scrollTop||0
   };
  }
- function v215SaveView(){
-  if(!v215ViewReady)return;
-  const view=v215CaptureView();
-  // Use a compact URL route: unlike sessionStorage it survives F5 on file://.
-  const nextHash=v216GetFragment(view);
+ function v215Valid(view){
+  return !!(view&&typeof view==='object'&&!Array.isArray(view)&&
+   typeof view.tab==='string'&&(!view.pathname||view.pathname===location.pathname));
+ }
+ function v215Native(view){
+  return v215Valid(view)&&view.v===217&&typeof view.trail==='string'&&
+   Number.isSafeInteger(view.position)&&view.position>=0;
+ }
+ function v215RouteKey(view){
+  return JSON.stringify([view.tab,view.workspaceId||null,view.portfolioId||null,
+   view.pageId||null,view.templateId||null,!!view.componentDraft,view.filter||'all']);
+ }
+ function v215SameEntry(a,b){
+  return v215Native(a)&&v215Native(b)&&a.trail===b.trail&&a.position===b.position;
+ }
+ function v215ReadLegacy(){
+  if(!location.hash.startsWith(v216HashPrefix))return null;
   try{
-   history.replaceState({...((history.state&&typeof history.state==='object')?history.state:{}),
-    [v215HistoryField]:view},'',nextHash);
+   const route=JSON.parse(decodeURIComponent(location.hash.slice(v216HashPrefix.length)));
+   if(route?.v===216&&typeof route.tab==='string')return route;
+  }catch(error){console.warn('[NSP] Legacy route ignored',error);}
+  return null;
+ }
+ function v215ReadView(entry=history.state?.[v215HistoryField],allowStorage=true){
+  const legacy=v215ReadLegacy();
+  let remembered=null;
+  if(allowStorage)try{
+   const candidate=JSON.parse(sessionStorage.getItem(v215ViewKey)||'null');
+   if(v215Valid(candidate))remembered=candidate;
   }catch(e){}
-  if(location.hash!==nextHash){
-   try{location.hash=nextHash;}catch(e){console.warn('[NSP] URL route save failed',e);}
+  // The traversed entry wins over a more recent tab-wide snapshot.
+  if(legacy){
+   const matches=x=>v215Valid(x)&&x.tab===legacy.tab&&x.filter===legacy.filter&&
+    (x.pageId||null)===(legacy.pageId||null)&&(x.templateId||null)===(legacy.templateId||null)&&
+    (!legacy.workspaceId||x.workspaceId===legacy.workspaceId)&&(!legacy.portfolioId||x.portfolioId===legacy.portfolioId);
+   return {...(matches(entry)?entry:matches(remembered)?remembered:{}),...legacy,pathname:location.pathname};
+  }
+  return v215Valid(entry)?entry:remembered;
+ }
+ function v215CleanUrl(){
+  // Only remove the legacy NSP fragment. Preserve the IIS application path,
+  // query string and unrelated anchors; no new URL or server rewrite is needed.
+  return location.pathname+location.search+(location.hash.startsWith(v216HashPrefix)?'':location.hash);
+ }
+ function v215WriteView(view,mode,anchor){
+  const route={...view,trail:anchor?.trail||uid(),position:anchor?.position??0};
+  if(mode==='push')route.position++;
+  const existing=history.state;
+  try{
+   history[mode==='push'?'pushState':'replaceState'](
+    {...((existing&&typeof existing==='object')?existing:{}),[v215HistoryField]:route},'',v215CleanUrl());
+   v215Current=route;
+  }catch(error){
+   // No fallback to a visible fragment. The per-tab snapshot still supports F5.
+   console.warn('[NSP] History route save failed',error);
   }
   try{sessionStorage.setItem(v215ViewKey,JSON.stringify(view));}catch(e){}
-  try{
-   // Only this app owns this name when previously empty or already marked.
-   if(!window.name||window.name.startsWith(v215WindowPrefix))
-    window.name=v215WindowPrefix+JSON.stringify(view);
-  }catch(e){}
  }
- function v215ReadView(){
-  const candidates=[];
-  function collect(obj){
-   if(!obj||typeof obj!=='object'||Array.isArray(obj))return;
-   if(obj.pathname&&obj.pathname!==location.pathname)return;
-   candidates.push(obj);
+ function v215SaveView(replaceOnly=false){
+  if(!v215ViewReady||v215Restoring)return;
+  const view=v215CaptureView(),entry=history.state?.[v215HistoryField];
+  // Avoid writing into an entry that has already been traversed but whose
+  // popstate callback has not run yet.
+  if(v215Current&&!v215SameEntry(v215Current,entry))return;
+  const changed=v215Current&&v215RouteKey(view)!==v215RouteKey(v215Current);
+  if(!changed&&v215Current&&!location.hash.startsWith(v216HashPrefix)){
+   const previous={...v215Current};delete previous.trail;delete previous.position;delete previous.updatedAt;
+   const next={...view};delete next.updatedAt;
+   if(JSON.stringify(previous)===JSON.stringify(next))return;
   }
-  try{collect(history.state?.[v215HistoryField]);}catch(e){}
-  try{collect(JSON.parse(sessionStorage.getItem(v215ViewKey)||'null'));}catch(e){}
-  try{
-   if(window.name.startsWith(v215WindowPrefix))
-    collect(JSON.parse(window.name.slice(v215WindowPrefix.length)));
-  }catch(e){}
-  candidates.sort((a,b)=>(Number(b.updatedAt)||0)-(Number(a.updatedAt)||0));
-  const remembered=candidates[0]||null;
-  try{
-   if(location.hash.startsWith(v216HashPrefix)){
-    const route=JSON.parse(decodeURIComponent(location.hash.slice(v216HashPrefix.length)));
-    if(route&&route.v===216&&typeof route.tab==='string'){
-     const matches=item=>item.tab===route.tab&&item.filter===route.filter&&
-      (item.pageId||null)===(route.pageId||null)&&(item.templateId||null)===(route.templateId||null);
-     const scoped=typeof route.workspaceId==='string'&&typeof route.portfolioId==='string';
-     const entry=history.state?.[v215HistoryField];
-     const legacy=entry?.pathname===location.pathname&&matches(entry)?entry:null;
-     const matching=scoped?candidates.find(item=>matches(item)&&item.workspaceId===route.workspaceId&&item.portfolioId===route.portfolioId):legacy;
-     return {...(matching||{}),tab:route.tab,filter:route.filter,
-      workspaceId:scoped?route.workspaceId:matching?.workspaceId,portfolioId:scoped?route.portfolioId:matching?.portfolioId,
-      pageId:route.pageId||null,templateId:route.templateId||null,source:'url'};
+  v215WriteView(view,changed&&!replaceOnly?'push':'replace',v215Current);
+ }
+ function v215SameScope(saved){
+  return (!saved.workspaceId||saved.workspaceId===(state.activeWorkspaceId||null))&&
+   (!saved.portfolioId||saved.portfolioId===(state.activePortfolioId||null));
+ }
+ async function v215ApplyView(saved,traversing=false){
+  if(!saved){
+   treeInitialized=false;expandedGroups.clear();initTree();tab='dashboard';render();return true;
+  }
+  const knownTabs=new Set(['dashboard','v137library','v76projects','visual',
+   ...menuGroups.flatMap(item=>item[1].map(link=>link[0]))]);
+  let destination=knownTabs.has(saved.tab)?saved.tab:'dashboard';
+  if(traversing){
+   const current=v215CaptureView();
+   if(v215RouteKey(current)===v215RouteKey(saved))return true;
+   if(V.saveBlocked||V.saveError||V.diskOperationActive)return false;
+   // Use the normal leave path so save/discard/cancel and in-flight persistence
+   // are respected. Never replace a dirty editor via a raw history callback.
+   if(tab==='visual'&&await go('v76projects')===false)return false;
+   if(V.persistencePending||V.saveBlocked||V.saveError)return false;
+   // Restore an exact page across scopes only via the existing validated
+   // project/portfolio selectors. Refresh alone never switches persisted scope.
+   if(destination==='visual'&&saved.pageId&&!v215SameScope(saved)){
+    const project=v76ListProjects().find(p=>p.id===saved.workspaceId);
+    const portfolio=project?.data?.portfolios?.find(p=>p.id===saved.portfolioId);
+    if(!portfolio?.pages?.some(p=>p.id===saved.pageId))destination='v76projects';
+    else{
+     if(saved.workspaceId!==state.activeWorkspaceId&&!(await v76SwitchProject(saved.workspaceId,false)))return false;
+     if(saved.portfolioId!==state.activePortfolioId&&!(await v8SelectPortfolio(saved.portfolioId)))return false;
     }
    }
-  }catch(error){console.warn('[NSP] URL route read failed',error);}
-  return remembered;
+  }
+  const sameScope=v215SameScope(saved);
+  expandedGroups.clear();treeInitialized=true;
+  if(sameScope){
+   for(const id of Array.isArray(saved.expanded)?saved.expanded:[])
+    if(typeof id==='string'&&group(id))expandedGroups.add(id);
+  }
+  filter=saved.filter==='all'||(typeof saved.filter==='string'&&group(saved.filter))?saved.filter:'all';
+  searchQuery=sameScope&&typeof saved.searchQuery==='string'?saved.searchQuery.slice(0,200):'';
+  if(sameScope&&saved.navExpanded&&typeof saved.navExpanded==='object'){
+   for(const [name] of menuGroups)
+    if(typeof saved.navExpanded[name]==='boolean')navExpanded[name]=saved.navExpanded[name];
+  }
+  if(destination==='visual'&&saved.componentDraft){
+   // A discarded/closed working draft cannot be reconstructed from history.
+   destination=knownTabs.has('nsp-component-editor')?'nsp-component-editor':'v137library';
+  }
+  if(destination==='visual'&&saved.templateId){
+   if(templates().some(t=>t.id===saved.templateId)){
+    openTemplate(saved.templateId);
+    if(v215CaptureView().templateId!==saved.templateId)return false;
+   }else{tab='v137library';render();}
+  }else if(destination==='visual'&&saved.pageId){
+   if(saved.workspaceId===state.activeWorkspaceId&&saved.portfolioId===state.activePortfolioId&&
+     (state.pages||[]).some(p=>p.id===saved.pageId)){
+    V.pageEditScope='project';
+    if(await visualOpenPage(saved.pageId)===false)return false;
+   }else{tab='v76projects';render();}
+  }else{
+   tab=destination;render();
+  }
+  if(Number.isFinite(saved.scrollTop)){
+   const main=document.querySelector('.shell>main');if(main)main.scrollTop=Math.max(0,saved.scrollTop);
+  }
+  return true;
+ }
+ function v215LocationEntry(){
+  return {entry:history.state?.[v215HistoryField],href:location.href};
+ }
+ function v215StillAt(target){
+  const current=v215LocationEntry();
+  return current.href===target.href&&
+   (v215SameEntry(current.entry,target.entry)||(!v215Native(current.entry)&&!v215Native(target.entry)));
+ }
+ async function v215OnPopState(){
+  if(!v215ViewReady)return;
+  v215Queued=v215LocationEntry();
+  if(v215Restoring)return;
+  v215Restoring=true;
+  try{
+   while(v215Queued){
+    const target=v215Queued;v215Queued=null;
+    const previous=v215Current;
+    let applied=false;
+    try{
+     // An unmarked legacy/initial entry is not the latest sessionStorage view.
+     const saved=v215ReadView(target.entry,false)||{tab:'dashboard',filter:'all'};
+     applied=await v215ApplyView(saved,true);
+    }catch(error){console.warn('[NSP] History traversal failed',error);}
+    if(!v215StillAt(target))continue;
+    if(!applied&&v215Native(previous)&&v215Native(target.entry)&&
+      previous.trail===target.entry.trail&&previous.position!==target.entry.position){
+     // Cancellation restores the previous history position, not a new entry.
+     history.go(previous.position-target.entry.position);
+     break;
+    }
+    // If a legacy entry has no position, keep the actual safe view in that
+    // entry rather than guessing how far to move through browser history.
+    v215WriteView(v215CaptureView(),'replace',v215Native(target.entry)?target.entry:null);
+   }
+  }finally{v215Restoring=false;}
  }
  const v215PreviousRender=render;
  render=function(){
   const result=v215PreviousRender.apply(this,arguments);
-  v215SaveView();
-  return result;
+  v215SaveView();return result;
  };
- window.addEventListener('pagehide',v215SaveView);
- window.v215RestoreView=function(){
+ window.addEventListener('popstate',v215OnPopState);
+ window.addEventListener('pagehide',()=>v215SaveView(true));
+ window.v215RestoreView=async function(){
   v215ViewReady=false;v215ActiveTemplateId=null;
-  const saved=v215ReadView();
-  if(saved){
-   const sameScope=(!saved.workspaceId||saved.workspaceId===(state.activeWorkspaceId||null))&&
-    (!saved.portfolioId||saved.portfolioId===(state.activePortfolioId||null));
-   expandedGroups.clear();treeInitialized=true;
-   if(sameScope){
-    for(const id of Array.isArray(saved.expanded)?saved.expanded:[])
-     if(typeof id==='string'&&group(id))expandedGroups.add(id);
-   }
-   filter=saved.filter==='all'||(typeof saved.filter==='string'&&group(saved.filter))
-    ?saved.filter:'all';
-   searchQuery=sameScope&&typeof saved.searchQuery==='string'?saved.searchQuery.slice(0,200):'';
-   if(sameScope&&saved.navExpanded&&typeof saved.navExpanded==='object'){
-    for(const [name] of menuGroups)
-     if(typeof saved.navExpanded[name]==='boolean')navExpanded[name]=saved.navExpanded[name];
-   }
-   const knownTabs=new Set(['dashboard','v137library','v76projects','visual',
-    ...menuGroups.flatMap(item=>item[1].map(link=>link[0]))]);
-   tab=knownTabs.has(saved.tab)?saved.tab:'dashboard';
-   if(tab==='visual'&&sameScope&&typeof saved.templateId==='string'&&templates().some(t=>t.id===saved.templateId))
-    openTemplate(saved.templateId);
-   else if(tab==='visual'&&saved.workspaceId===state.activeWorkspaceId&&saved.portfolioId===state.activePortfolioId&&typeof saved.pageId==='string'&&(state.pages||[]).some(p=>p.id===saved.pageId))
-    visualOpenPage(saved.pageId);
-   else{
-    // An unresolved page link must not fall through to the editor's first-page default.
-    if(tab==='visual'&&typeof saved.pageId==='string'&&saved.pageId)tab='v76projects';
-    render();
-   }
-   if(Number.isFinite(saved.scrollTop)&&saved.scrollTop>0){
-    const main=document.querySelector('.shell>main');
-    if(main)main.scrollTop=saved.scrollTop;
-   }
-  }else{
-   treeInitialized=false;expandedGroups.clear();initTree();
-   tab='dashboard';render();
-  }
+  const entry=history.state?.[v215HistoryField],saved=v215ReadView(entry);
+  try{
+   if(await v215ApplyView(saved)===false){tab='v76projects';render();}
+  }catch(error){console.warn('[NSP] Route restore failed',error);tab='dashboard';render();}
   v215ViewReady=true;
-  v215SaveView();
+  v215WriteView(v215CaptureView(),'replace',v215Native(entry)?entry:null);
  };
 
  render();
