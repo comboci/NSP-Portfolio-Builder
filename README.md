@@ -1,6 +1,12 @@
+# NSP Portfolio Builder — Browser V350 (collapsible General/NSP toolbox and data-control creation)
+
+**Current browser source:** Version 350. General and NSP toolbox sections can be independently expanded/collapsed; Hotel Text, Hotel View, Hotel Grid and Component Editor display as full-width entries. Hotel records, hotel logo and system logos are accessible from NSP. New Logo/System Logos controls are created from the toolbox (click or drag) and appear in the centered footer; the footer no longer offers "Add Control". The single existing Hotels data collection is selected rather than duplicated. Existing controls retain Properties and management actions in the footer. **Runtime visual acceptance and deployment are not implied by this source change.**
+
+---
+
 # NSP Portfolio Builder — Browser V349 (data-controls footer and consistent version labels)
 
-**Current source version:** Browser V349. The visible header, page title, application-version metadata, server release contract, and deployment checks all use V349. Server assembly version 0.4.7 and SQL schema 3 are separately versioned.
+**Previous source version:** Browser V349. The visible header, page title, application-version metadata, server release contract, and deployment checks all use V349. Server assembly version 0.4.7 and SQL schema 3 are separately versioned.
 
 **Commit convention:** Every future source commit begins with the active browser version, for example `Version 349: <short change summary>`. When a new browser version is released, update the displayed version and the release checks in the same commit. A source commit or release-version change is not itself a deployment or browser acceptance test.
 
