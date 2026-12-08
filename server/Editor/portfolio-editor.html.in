@@ -357,6 +357,9 @@ header.app-header #v13-save-status{flex:1 1 240px!important;direction:rtl;text-a
 @media(max-width:940px){.work-feature-layout{grid-template-columns:1fr}.work-feature-tree-panel,.work-feature-detail-panel{max-height:none}.work-feature-parallel{grid-template-columns:1fr}}
 </style><style>
 [data-font-dialog]{width:min(94vw,480px)}
+select.nsp-font-options{position:fixed;z-index:10000;box-sizing:border-box;margin:0;padding:2px;
+  border:1px solid #9cb4bf;border-radius:4px;background:#fff;color:#192f41;box-shadow:0 4px 12px #17304433}
+.nsp-font-options option{padding:3px 6px}
 [data-font-dialog] input,[data-font-dialog] select,[data-font-dialog] textarea{display:block;width:100%;margin:5px 0 10px}
 [data-font-dialog] [data-font-sample]{padding:12px;border:1px solid #cbd9df;border-radius:8px;font-size:22px}
 [data-font-dialog] details{margin-block:10px}
@@ -442,12 +445,119 @@ header.app-header #v13-save-status{flex:1 1 240px!important;direction:rtl;text-a
     return '<button type="button" class="btn no-print" data-nsp-font-picker ' +
       (disabled ? 'disabled' : '') + '>فونت‌های سیستم…</button>';
   }
+  const textFont = 'select[data-v13-property="fontFamily"],select[data-v13-multi-property="fontFamily"]';
+  function beginPreview(control) {
+    return control.matches(textFont) ? window.V13?.editor?.beginFontPreview() : null;
+  }
+  function applyFamily(control, family) {
+    if (!control.isConnected || control.matches(':disabled') ||
+        (control.value === family && !control.selectedOptions?.[0]?.disabled)) return;
+    if (control instanceof HTMLSelectElement && !Array.from(control.options).some(o => !o.disabled && o.value === family))
+      control.add(new Option(family, family));
+    if (control instanceof HTMLSelectElement) {
+      control.selectedIndex = Array.from(control.options).findIndex(o => !o.disabled && o.value === family);
+    } else control.value = family;
+    control.dispatchEvent(new Event('change', {bubbles: true}));
+  }
+
+  // A native popup exposes only the accepted value on some platforms. A separate
+  // listbox can browse candidates without firing the inspector's change handler.
+  let closeOptions;
+  function openOptions(control, initialKey) {
+    if (control.matches(':disabled') || !control.options.length) return;
+    closeOptions?.();
+    const list = document.createElement('select');
+    list.className = 'nsp-font-options no-print';
+    list.dir = getComputedStyle(control).direction;
+    list.setAttribute('aria-label', control.getAttribute('aria-label') || 'فونت متن');
+    list.id = 'nsp-font-options';
+    list.dataset.fontOwner = control.closest('[data-v16-panel]')?.id || '';
+    list.size = Math.min(9, Math.max(2, control.options.length));
+    for (const opt of control.options) list.append(opt.cloneNode(true));
+    list.selectedIndex = control.selectedIndex;
+    control.setAttribute('aria-controls', list.id);
+    control.setAttribute('aria-expanded', 'true');
+    const preview = beginPreview(control);
+    function close(accept = false, focus = false) {
+      if (closeOptions !== close) return;
+      closeOptions = null;
+      const choice = list.selectedOptions[0];
+      observer.disconnect();
+      window.removeEventListener('resize', position);
+      document.removeEventListener('scroll', position, true);
+      document.removeEventListener('pointerdown', outside, true);
+      preview?.clear();
+      list.remove();
+      control.removeAttribute('aria-controls');
+      control.setAttribute('aria-expanded', 'false');
+      if (focus && control.isConnected) control.focus({preventScroll:true});
+      if (accept && choice && !choice.disabled) applyFamily(control, choice.value);
+    }
+    function position() {
+      const box = control.getBoundingClientRect();
+      const width = Math.min(innerWidth, Math.max(190, box.width));
+      const top = box.bottom + list.offsetHeight <= innerHeight ? box.bottom : Math.max(0, box.top-list.offsetHeight);
+      Object.assign(list.style, {width:width+'px', left:Math.max(0,Math.min(innerWidth-width,box.right-width))+'px',top:top+'px'});
+    }
+    function outside(event) {
+      if (event.target !== control && !list.contains(event.target)) close();
+    }
+    function browse() {
+      const choice = list.selectedOptions[0];
+      if (choice && !choice.disabled) preview?.show(choice.value);
+    }
+    const observer = new MutationObserver(() => {
+      if (!control.isConnected || control.matches(':disabled')) close();
+    });
+    observer.observe(document.body, {childList:true,subtree:true});
+    closeOptions = close;
+    list.oninput = browse;
+    list.onclick = event => { if (event.target instanceof HTMLOptionElement) close(true, true); };
+    list.onkeydown = event => {
+      if (['Enter','Escape','Tab'].includes(event.key)) {
+        event.stopPropagation();
+        if (event.key !== 'Tab') event.preventDefault();
+        close(event.key === 'Enter', true);
+      }
+    };
+    list.onblur = () => close();
+    document.body.append(list);
+    position();
+    window.addEventListener('resize', position);
+    document.addEventListener('scroll', position, true);
+    document.addEventListener('pointerdown', outside, true);
+    list.focus({preventScroll:true});
+    if (initialKey === 'ArrowDown' || initialKey === 'ArrowUp') {
+      const enabled = Array.from(list.options).filter(o => !o.disabled);
+      const step = initialKey === 'ArrowDown' ? 1 : -1;
+      const next = enabled.findIndex(o => o.index === list.selectedIndex) + step;
+      if (enabled.length) list.selectedIndex = enabled[Math.max(0,Math.min(enabled.length-1,next))].index;
+      browse();
+    }
+  }
+  document.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || !event.target.matches?.(textFont)) return;
+    event.preventDefault();
+    openOptions(event.target);
+  }, true);
+  document.addEventListener('click', event => {
+    if (event.detail === 0 && event.target.matches?.(textFont) && !closeOptions) openOptions(event.target);
+  });
+  document.addEventListener('keydown', event => {
+    if (!event.target.matches?.(textFont) || !['ArrowUp','ArrowDown','Enter',' '].includes(event.key)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    openOptions(event.target, event.key);
+  }, true);
+
   function open(control) {
     if (!control || control.matches(':disabled') || document.querySelector('dialog[data-font-dialog]')) return;
+    const preview = beginPreview(control);
     const dialog = document.createElement('dialog');
     dialog.className = 'v13-dialog no-print';
     dialog.dir = 'rtl';
     dialog.dataset.fontDialog = '';
+    dialog.dataset.fontOwner = control.closest('[data-v16-panel]')?.id || '';
     dialog.setAttribute('aria-labelledby', 'nsp-font-title');
     dialog.innerHTML = '<form><h3 id="nsp-font-title">انتخاب فونت سیستم</h3>' +
       '<label>نام خانوادهٔ فونت<input name="family" dir="auto" autocomplete="off" maxlength="120" placeholder="مثلاً Vazirmatn"></label>' +
@@ -492,9 +602,28 @@ header.app-header #v13-save-status{flex:1 1 240px!important;direction:rtl;text-a
         : 'مرورگر فهرست کامل را در اختیار نگذاشت. نام فونت نصب‌شده را وارد کنید یا فهرست ویندوز را بخوانید.';
       update(input.value === current ? '' : input.value);
     }
-    input.oninput = () => update(input.value);
-    list.onchange = () => {
-      if (list.value) { input.value = list.value; sample.style.fontFamily = service.cssFamily(list.value); }
+    input.oninput = () => {
+      update(input.value);
+      if (service.isFamily(input.value)) preview?.show(input.value.trim());
+      else preview?.clear();
+    };
+    function selectFamily() {
+      if (!list.value) return;
+      input.value = list.value;
+      sample.style.fontFamily = service.cssFamily(list.value);
+      preview?.show(list.value);
+    }
+    list.onchange = selectFamily;
+    input.onkeydown = event => {
+      if (!['ArrowUp','ArrowDown'].includes(event.key) || !list.length) return;
+      event.preventDefault();
+      const step = event.key === 'ArrowDown' ? 1 : -1;
+      list.selectedIndex = Math.max(0,Math.min(list.length-1,list.selectedIndex+step));
+      list.focus();
+      selectFamily();
+    };
+    list.onkeydown = event => {
+      if (event.key === 'Enter') { event.preventDefault(); dialog.querySelector('form').requestSubmit(); }
     };
     list.ondblclick = () => { if (list.value) dialog.querySelector('form').requestSubmit(); };
     refresh.onclick = refreshList;
@@ -509,7 +638,7 @@ header.app-header #v13-save-status{flex:1 1 240px!important;direction:rtl;text-a
       fallback.open = false;
     };
     find('[data-font-cancel]').onclick = () => dialog.close();
-    dialog.onclose = () => dialog.remove();
+    dialog.onclose = () => { preview?.clear(); dialog.remove(); };
     dialog.querySelector('form').onsubmit = async event => {
       event.preventDefault();
       if (apply.disabled) return;
@@ -522,12 +651,9 @@ header.app-header #v13-save-status{flex:1 1 240px!important;direction:rtl;text-a
         input.focus();
         return;
       }
+      preview?.clear();
       dialog.close();
-      if (!control.isConnected || control.matches(':disabled') || control.value === result.family) return;
-      if (control instanceof HTMLSelectElement && !Array.from(control.options).some(o => o.value === result.family))
-        control.add(new Option(result.family, result.family));
-      control.value = result.family;
-      control.dispatchEvent(new Event('change', {bubbles: true}));
+      applyFamily(control, result.family);
     };
     dialog.addEventListener('keydown', event => event.stopPropagation());
     document.body.append(dialog);
@@ -9517,6 +9643,42 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
     render();
     if(target)openObjectProperties(c);
   };
+  V.editor.beginFontPreview=function(){
+    const c=E.current;
+    if(!c||locked(c))return null;
+    const doc=documentFor(c);
+    const selected=new Map(selectedObjects(c).filter(o=>o.type==='text'&&!objectLocked(c,o)&&!v93FindStyle(o.styleId))
+      .map(o=>[objectToken(o),o]));
+    let originals=[];
+    function clear(){
+      for(const {frame,text,original,family} of originals){
+        frame.style.fontFamily=family;
+        text.replaceWith(original);
+      }
+      originals=[];
+    }
+    function show(family){
+      clear();
+      if(E.current!==c)return;
+      const frames=document.querySelectorAll('[data-v13-canvas-host] .v13-is-selected[data-v13-object-token]');
+      const sample=document.createElement('template');
+      for(const frame of frames){
+        const object=selected.get(frame.dataset.v13ObjectToken);
+        const original=frame.querySelector(':scope > .v13-object-text');
+        if(!object||!original)continue;
+        // Use the same renderer as a committed font edit, including rich text
+        // and Illustrator imports whose original glyphs can be vector paths.
+        sample.innerHTML=V.renderObjects([{...object,fontFamily:family}],{fontFamily:doc.style.font,textColor:doc.style.textColor});
+        const rendered=sample.content.firstElementChild;
+        const text=rendered?.querySelector(':scope > .v13-object-text');
+        if(!text)continue;
+        originals.push({frame,text,original,family:frame.style.fontFamily});
+        frame.style.fontFamily=rendered.style.fontFamily;
+        original.replaceWith(text);
+      }
+    }
+    return {show,clear};
+  };
   V.editor.nspHistoryUses=function(p,test){
     if(!p||typeof test!=='function')return false;
     const snapshots=p.pages.flatMap(pg=>{const t=E.histories.get(key({type:'page',portfolioId:p.id,id:pg.id}));return t?[...t.past,...t.future]:[];});
@@ -10053,10 +10215,13 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
   const active=document.activeElement;
   if(frame&&active&&frame.contains(active)&&active.matches('input,textarea,select'))active.blur();
  }
+ function belongsToFrame(frame,target){
+  return frame.contains(target)||target?.closest?.('[data-font-owner]')?.dataset.fontOwner===frame.id;
+ }
  function closeFlyout(force){
   if(!dock?.flyout)return;
   const frame=dock.frames[dock.flyout];
-  if(!force&&(frame.contains(document.activeElement)||frame.matches(':hover')||!document.hasFocus()))return;
+  if(!force&&(belongsToFrame(frame,document.activeElement)||frame.matches(':hover')||!document.hasFocus()))return;
   if(force)commitFocusBeforeHiding(frame);
   dock.flyout=null;clearTimer();syncDock();
  }
@@ -10336,7 +10501,7 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
  document.addEventListener('pointerdown',event=>{
   if(!dock?.flyout)return;
   const frame=dock.frames[dock.flyout];
-  if(!frame.contains(event.target)&&!event.target.closest('[data-v16-edge]'))
+  if(!belongsToFrame(frame,event.target)&&!event.target.closest('[data-v16-edge]'))
    closeFlyout(true);
  });
  document.addEventListener('keydown',event=>{
