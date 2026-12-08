@@ -1,3 +1,9 @@
+# NSP Portfolio Builder — Browser V351 (Data Controls: left-click Properties, right-click actions)
+
+**Current browser source:** Version 351. A left click on an existing nonvisual control in the centered bottom tray selects that control and shows its fields directly in the left Properties pane; it never opens a floating action menu. Right click (or the keyboard context-menu key) selects the same control and opens the application menu containing Delete and Convert To, suppressing the browser's native context menu. Menu dismissal and rerender release handlers cleanly. The data-control creation tools remain in the NSP toolbox. Source changes have not been independently accepted in a browser runtime.
+
+---
+
 # NSP Portfolio Builder — Browser V350 (collapsible General/NSP toolbox and data-control creation)
 
 **Current browser source:** Version 350. General and NSP toolbox sections can be independently expanded/collapsed; Hotel Text, Hotel View, Hotel Grid and Component Editor display as full-width entries. Hotel records, hotel logo and system logos are accessible from NSP. New Logo/System Logos controls are created from the toolbox (click or drag) and appear in the centered footer; the footer no longer offers "Add Control". The single existing Hotels data collection is selected rather than duplicated. Existing controls retain Properties and management actions in the footer. **Runtime visual acceptance and deployment are not implied by this source change.**
