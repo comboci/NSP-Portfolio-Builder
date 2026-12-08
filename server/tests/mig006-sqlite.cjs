@@ -90,4 +90,38 @@ async function ready(expected=200){
  fs.unlinkSync(marker);
  console.log('PASS generic GWD connection binding, one-time authorization, restart and missing-file refusal.');
 
+ // Local-account first-install path: no Windows manager, clean SQLite only.
+ delete env.Portfolio__Access__ManagerUsers__0;
+ env.Portfolio__AllowAnonymousLoopback='false';
+ const accountRoot=path.join(tmp,'local-accounts');
+ const accountFile=path.join(accountRoot,'database','Portfolio.db');
+ fs.mkdirSync(path.dirname(accountFile),{recursive:true});
+ env.ConnectionStrings__PortfolioSqlite='Data Source="'+accountFile+'";Mode=ReadWriteCreate';
+ fs.writeFileSync(accountFile+'.gwd-initialize','GWD-SQLITE-INITIALIZE-V1\n',{flag:'wx'});
+ start();await ready();
+ const baseUrl=root.replace(/api\/$/,'');
+ const post=(route,body,cookie)=>fetch(root+'v1/auth/'+route,{method:'POST',headers:{'Content-Type':'application/json','X-NSP-Write':'1',...(cookie?{Cookie:cookie}:{})},body:JSON.stringify(body)});
+ assert.equal((await fetch(baseUrl,{redirect:'manual'})).status,302);
+ assert.equal((await fetch(root+'v1/workspace')).status,401);
+ assert.equal((await post('login',{userName:'admin',password:'wrong'})).status,401);
+ const login=await post('login',{userName:'admin',password:'1234'});
+ assert.equal(login.status,200);assert.equal((await login.json()).mustChange,true);
+ const initialCookie=login.headers.get('set-cookie').split(';')[0];
+ assert.equal((await fetch(root+'v1/workspace',{headers:{Cookie:initialCookie}})).status,403);
+ const password='Local-test-Password-2026';
+ const changed=await post('password',{currentPassword:'1234',newPassword:password},initialCookie);
+ assert.equal(changed.status,200);
+ const cookie=changed.headers.get('set-cookie').split(';')[0];
+ assert.equal((await fetch(root+'v1/workspace',{headers:{Cookie:initialCookie}})).status,401);
+ const session=await(await fetch(root+'v1/session',{headers:{Cookie:cookie}})).json();
+ assert.equal(session.user,'admin');assert.equal(session.role,'manager');
+ assert.equal((await fetch(root+'v1/workspace',{headers:{Cookie:cookie}})).status,200);
+ const accountDb=new DatabaseSync(accountFile,{readOnly:true});
+ try{const row=accountDb.prepare('SELECT * FROM PB_User').get();assert.equal(row.UserName,'admin');assert.equal(row.Role,'manager');assert.equal(row.MustChangePassword,0);assert.notEqual(row.PasswordHash,'1234');assert.notEqual(row.PasswordHash,password);}finally{accountDb.close();}
+ await stop();start();await ready();
+ assert.equal((await post('login',{userName:'admin',password:'1234'})).status,401);
+ assert.equal((await post('login',{userName:'admin',password})).status,200);
+ await stop();
+ console.log('PASS local SQLite first manager, login, password rotation, old session invalidation and restart.');
+
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await stop();fs.rmSync(tmp,{recursive:true,force:true});});

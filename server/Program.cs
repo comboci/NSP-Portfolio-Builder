@@ -1,4 +1,5 @@
 using System.Net;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.Data.SqlClient;
 using Microsoft.Data.Sqlite;
 using NSP.Portfolio.Server;
@@ -47,6 +48,10 @@ if(!development&&!string.IsNullOrWhiteSpace(connection)&&
     throw new InvalidOperationException("Production database must be NSPPortfolio; NSPOffice is not a supported target.");
 DeploymentReadiness.ValidateRoot(dataRoot,builder.Environment.ContentRootPath);
 var database=new PortfolioDatabase(provider,connection,dataRoot);
+var access=new PortfolioAccess(builder.Configuration);
+// SQLite without a Windows-manager policy uses its own database accounts.
+var accounts=database.IsSqlite&&!access.Configured&&!allowLocal?new LocalPortfolioAccounts(database):null;
+bool insecureLan=builder.Configuration.GetValue("Portfolio:Access:AllowInsecureLanLogin",false);
 // An absolute named SQLite connection explicitly selects the new installation
 // contract. The legacy SQL configuration and explicit SQLite CLI remain valid.
 // Production retains Windows authorization and the validated external DataRoot.
@@ -54,19 +59,36 @@ if(initializeSqlite)
 {
     if(!database.IsSqlite)throw new InvalidOperationException("Explicit SQLite provider required for initialization.");
     await database.InitializeSqliteAsync(CancellationToken.None);
+    if(accounts is not null)await accounts.InitializeAsync(CancellationToken.None);
     Console.WriteLine("SQLite schema 3 initialized in dedicated DataRoot.");return;
 }
 // No normal startup may recreate a missing database. Only a fresh marker
 // issued by GWD after explicit first-install approval may be consumed.
 if(standardSqlite)await database.InitializeFromGwdAuthorizationAsync(CancellationToken.None);
 var readiness=new DeploymentReadiness(dataRoot);
-var access=new PortfolioAccess(builder.Configuration);
+if(accounts is not null)
+{
+    builder.Services.AddAuthentication(LocalPortfolioAccounts.Scheme).AddCookie(LocalPortfolioAccounts.Scheme,o=>{
+        o.Cookie.Name="NSP.Portfolio.Account";
+        o.Cookie.HttpOnly=true;
+        o.Cookie.SameSite=SameSiteMode.Strict;
+        o.Cookie.SecurePolicy=CookieSecurePolicy.SameAsRequest;
+        o.ExpireTimeSpan=TimeSpan.FromHours(8);
+        o.SlidingExpiration=false;
+    });
+}
 var assetStore=new PortfolioAssets(database,dataRoot);
 builder.Services.AddSingleton<IPortfolioAssetStore>(assetStore);
 builder.Services.AddSingleton<IPortfolioWorkspaceStore>(new PortfolioRelationalStore(database,assetStore));
 builder.Services.AddProblemDetails();
 
 var app=builder.Build();
+if(accounts is not null)
+{
+    try{await accounts.InitializeAsync(CancellationToken.None);}
+    catch(Exception e){app.Logger.LogError(e,"Local account initialization failed.");}
+    app.UseAuthentication();
+}
 var editor=new EditorShell(database.Provider);
 var release=PortfolioRelease.Read();
 app.Use(async(context,next)=>{
@@ -87,12 +109,28 @@ app.Use(async(context,next)=>{
     if((context.Request.Path=="/api/health"||context.Request.Path=="/api/v1/health")&&
        (HttpMethods.IsGet(context.Request.Method)||HttpMethods.IsHead(context.Request.Method)))
     {await next();return;}
-    bool authenticated=context.User.Identity?.IsAuthenticated==true;
-    var role=access.Resolve(context.User,allowLocal&&loopback);
-    if(role==PortfolioRole.None)
+    PortfolioRole role;
+    if(accounts is not null)
     {
-        context.Response.StatusCode=authenticated?StatusCodes.Status403Forbidden:StatusCodes.Status401Unauthorized;
-        await context.Response.WriteAsync(authenticated?"Portfolio access denied.":"IIS Windows Authentication required.");return;
+        try{role=await accounts.AuthorizeAsync(context,loopback,insecureLan);}
+        catch(Exception e)
+        {
+            app.Logger.LogError(e,"Local account request failed.");
+            if(context.Response.HasStarted)throw;
+            context.Response.StatusCode=503;
+            await context.Response.WriteAsync("Account service unavailable.");return;
+        }
+        if(role==PortfolioRole.None)return;
+    }
+    else
+    {
+        bool authenticated=context.User.Identity?.IsAuthenticated==true;
+        role=access.Resolve(context.User,allowLocal&&loopback);
+        if(role==PortfolioRole.None)
+        {
+            context.Response.StatusCode=authenticated?StatusCodes.Status403Forbidden:StatusCodes.Status401Unauthorized;
+            await context.Response.WriteAsync(authenticated?"Portfolio access denied.":"IIS Windows Authentication required.");return;
+        }
     }
     if(!PortfolioAccess.Allows(role,context.Request.Path,context.Request.Method))
     {
@@ -123,7 +161,8 @@ app.Use(async(context,next)=>{
 });
 
 app.MapGet("/",(HttpContext ctx)=>Results.Content(
-    ctx.Items["PortfolioRole"] is PortfolioRole.Reader?PortfolioAccess.ReaderHtml:editor.Html,"text/html; charset=utf-8"));
+    accounts is null?(ctx.Items["PortfolioRole"] is PortfolioRole.Reader?PortfolioAccess.ReaderHtml:editor.Html):
+        LocalPortfolioAccounts.AddAccountLink(ctx.Items["PortfolioRole"] is PortfolioRole.Reader?PortfolioAccess.ReaderHtml:editor.Html),"text/html; charset=utf-8"));
 app.MapGet("/api/v1/session",(HttpContext ctx)=>Results.Ok(new{
     user=ctx.User.Identity?.Name??"loopback-dev",
     role=ctx.Items["PortfolioRole"] is PortfolioRole.Manager?"manager":"reader",
@@ -142,7 +181,8 @@ async Task<IResult> Health(IPortfolioWorkspaceStore store,ILogger<Program> logge
     {
         using var deadline=CancellationTokenSource.CreateLinkedTokenSource(ct);
         deadline.CancelAfter(TimeSpan.FromSeconds(6));
-        var ready=(access.Configured||allowLocal)&&readiness.StorageReady()&&await store.IsReadyAsync(deadline.Token);
+        var accessReady=accounts is not null?await accounts.IsReadyAsync(deadline.Token):access.Configured||allowLocal;
+        var ready=accessReady&&readiness.StorageReady()&&await store.IsReadyAsync(deadline.Token);
         return ready ? Results.Ok(new {status="ready",service="NSP.Portfolio.Server",schema=3,databaseProvider=database.Provider,version=release.Version,browserVersion=348,protocol="http",releaseId=release.ReleaseId,commit=release.Commit}) :
             Results.Json(new {status="not-ready"},statusCode:503);
     }
