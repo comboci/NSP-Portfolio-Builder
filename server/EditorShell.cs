@@ -49,11 +49,11 @@ internal sealed class EditorShell
         Html=html[..start]+"<script src=\"./workspace-client.js\"></script>\n"+storage+html[end..];
         Html=ReplaceOnce(Html,"addZipImportButton();\n})();",
             "addZipImportButton();\n"+Resource("repository-bridge.js")+"\n})();");
-        Html=ReplaceOnce(Html,"<meta name=\"application-version\" content=\"348\">",
-            "<meta name=\"application-version\" content=\"348\"><meta name=\"nsp-persistence-mode\" content=\"sqlserver-mig003\">");
+        Html=ReplaceOnce(Html,"<meta name=\"application-version\" content=\"349\">",
+            "<meta name=\"application-version\" content=\"349\"><meta name=\"nsp-persistence-mode\" content=\"sqlserver-mig003\">");
         // MIG-004: exactly the candidate measured in run 46845764705.
         // Allocate the selection Set once per render invocation, not per object.
-        // Keep standalone V348 untouched; fail closed if either anchor drifts.
+        // Keep the standalone editor source intact; fail closed if either anchor drifts.
         const string renderEntry = "  V.renderObjects = function (objects, options) {\n    var opts = options || {};";
         const string selectionSet = "      var selectedTokens=opts.selectedIds instanceof Set?opts.selectedIds:new Set(Array.isArray(opts.selectedIds)?opts.selectedIds:[]);";
         Html=ReplaceOnce(Html,selectionSet+"\n","");
@@ -79,7 +79,7 @@ internal sealed class EditorShell
            Html.Contains("createWritable(",StringComparison.Ordinal))
             throw new InvalidOperationException("Server-only editor contains a local persistence entry point.");
         foreach(var file in new[]{"feature.js","feature.json","SECTIONS_STRUCTURE.json"})
-            if(!File.Exists(Catalogue(file)))throw new FileNotFoundException("Missing V348 catalogue asset",Catalogue(file));
+            if(!File.Exists(Catalogue(file)))throw new FileNotFoundException("Missing editor catalogue asset",Catalogue(file));
     }
     public string Catalogue(string file)=>Path.Combine(root,"Portfolio Instruction",file);
     private static string Resource(string name)

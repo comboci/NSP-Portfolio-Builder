@@ -1,3 +1,11 @@
+# NSP Portfolio Builder — Browser V349 (data-controls footer and consistent version labels)
+
+**Current source version:** Browser V349. The visible header, page title, application-version metadata, server release contract, and deployment checks all use V349. Server assembly version 0.4.7 and SQL schema 3 are separately versioned.
+
+**Commit convention:** Every future source commit begins with the active browser version, for example `Version 349: <short change summary>`. When a new browser version is released, update the displayed version and the release checks in the same commit. A source commit or release-version change is not itself a deployment or browser acceptance test.
+
+---
+
 # NSP Portfolio Builder — Browser V343
 
 [تصمیم Merge برای آزمون مالک](release/browser-v343/START-FA.md) · [ماتریس پوشش سورس](release/browser-v343/SOURCE-COVERAGE-FA.md) · [پذیرش مالک](release/browser-v343/OWNER-ACCEPTANCE-FA.md) · [فرم شواهد](release/browser-v343/OWNER-RESULTS-TEMPLATE.json)

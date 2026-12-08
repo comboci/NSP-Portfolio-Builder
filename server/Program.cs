@@ -183,7 +183,7 @@ async Task<IResult> Health(IPortfolioWorkspaceStore store,ILogger<Program> logge
         deadline.CancelAfter(TimeSpan.FromSeconds(6));
         var accessReady=accounts is not null?await accounts.IsReadyAsync(deadline.Token):access.Configured||allowLocal;
         var ready=accessReady&&readiness.StorageReady()&&await store.IsReadyAsync(deadline.Token);
-        return ready ? Results.Ok(new {status="ready",service="NSP.Portfolio.Server",schema=3,databaseProvider=database.Provider,version=release.Version,browserVersion=348,protocol="http",releaseId=release.ReleaseId,commit=release.Commit}) :
+        return ready ? Results.Ok(new {status="ready",service="NSP.Portfolio.Server",schema=3,databaseProvider=database.Provider,version=release.Version,browserVersion=349,protocol="http",releaseId=release.ReleaseId,commit=release.Commit}) :
             Results.Json(new {status="not-ready"},statusCode:503);
     }
     catch(Exception e)
