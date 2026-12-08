@@ -6103,9 +6103,110 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
     const local=effectiveLayers(c).filter(layer=>ownLayer(c,layer));
     return '<div class="v20-object-layer-control"><label>انتقال انتخاب به لایه<select data-v20-layer-destination '+(selectionBlocked(c,list)?'disabled':'')+'>'+(!value?'<option value="" selected disabled>چند لایه</option>':'')+local.map(layer=>'<option value="'+html(layerToken(layer))+'" '+(value===layerToken(layer)?'selected':'')+'>'+html(layer.name)+(layer.visible===false?' (پنهان)':'')+'</option>').join('')+'</select></label></div>';
   }
+  // Offer a field only when the entire selection supports editing it.
+  function commonPropertyFields(c,list){
+    const fields=[],doc=documentFor(c),allTypes=(...types)=>list.every(o=>types.includes(o.type));
+    const allText=allTypes('text'),textual=allTypes('text','pageNumber');
+    const styleOf=o=>o.type==='text'?v93FindStyle(o.styleId):null;
+    const linked=list.some(o=>styleOf(o));
+    const yesNo=[['true','بله'],['false','خیر']];
+    let tab='general';
+    const add=(key,title,type,value,options={})=>fields.push({key,title,type,value,tab,...options});
+    const number=(k,title,min,max,fallback=0)=>add(k,title,'number',o=>o[k]??fallback,{min,max});
+    const pick=(k,title,choices,fallback)=>add(k,title,'select',o=>o[k]??fallback,{choices});
+    const flag=(k,title)=>add(k,title,'boolean',o=>o[k]===true,{choices:yesNo});
+    add('name','نام عنصر','text',o=>o.name||'');
+    number('x','چپ (px)',0,doc.width);number('y','بالا (px)',0,doc.height);
+    number('w','عرض (px)',1,doc.width);number('h','ارتفاع (px)',1,doc.height);
+    flag('aspectRatioLocked','قفل تناسب');
+    if(list.every(o=>o.type!=='block')){
+      number('rotation','چرخش (درجه)',-360,360);flag('flipH','قرینهٔ افقی');flag('flipV','قرینهٔ عمودی');
+      pick('transformPivot','مبدأ چرخش',[['center','مرکز'],['top-left','بالا چپ'],['top-center','بالا وسط'],['top-right','بالا راست'],['middle-left','میانه چپ'],['middle-right','میانه راست'],['bottom-left','پایین چپ'],['bottom-center','پایین وسط'],['bottom-right','پایین راست']],'center');
+    }
+    tab='specific';
+    if(allText){
+      add('styleId','استایل مرکزی','select',o=>o.styleId||'',{choices:[['','بدون استایل'],...v93Styles().map(s=>[s.id,s.name])]});
+      const families=[...new Set([...list.map(o=>styleOf(o)?.fontFamily||o.fontFamily).filter(Boolean),...window.NspSystemFonts.families(),...fonts])];
+      add('fontFamily','فونت','select',o=>styleOf(o)?.fontFamily||o.fontFamily||'',{disabled:linked,choices:[['','از صفحه ('+doc.style.font+')'],...families.map(f=>[f,f])]});
+      add('fontWeight','ضخامت متن','select',o=>styleOf(o)?.fontWeight||o.fontWeight||'normal',{disabled:linked,choices:[['normal','معمولی'],['bold','ضخیم']]});
+      pick('fontStyle','سبک متن',[['normal','معمولی'],['italic','مورب']],'normal');
+      add('colorSource','منبع رنگ متن','select',o=>o.colorSource==='template'?'template':'custom',{disabled:linked,choices:[['template','رنگ متن صفحه'],['custom','رنگ همین متن']]});
+      pick('direction','جهت نوشتار',[['rtl','راست به چپ'],['ltr','چپ به راست']],'rtl');
+      pick('verticalAlign','چینش عمودی',[['top','بالا'],['middle','میانه'],['bottom','پایین']],'top');
+      if(list.every(o=>!o.sourceTextLayout)&&!V.nsp?.definitionEditor?.isDraft?.()){
+        for(const [key,title,min,max] of [['wordSpacing','فاصلهٔ واژه',-2,30],['latinTracking','فاصلهٔ حروف لاتین',-2,12],['baselineStep','گام خط پایه',0,100]])
+          add(key,title,'number',o=>o.geTypography?.[key]??0,{min,max});
+      }
+    }
+    if(textual){
+      add('fontSize','اندازهٔ فونت (px)','number',o=>styleOf(o)?.fontSize||o.fontSize||(o.type==='text'?20:18),{min:6,max:200,disabled:linked});
+      add('color','رنگ متن','color',o=>styleOf(o)?.color||(o.colorSource==='template'?doc.style.textColor:o.color)||'#152638',{disabled:linked});
+      const align=[['right','راست'],['center','وسط'],['left','چپ']];
+      if(allText)align.push(['justify','تراز دوطرفه']);
+      add('textAlign','چینش افقی','select',o=>o.textAlign||(o.type==='text'?'right':'center'),{choices:align});
+    }
+    if(allTypes('text','image','shape','circle','vectorPath')){
+      add('background','رنگ پس‌زمینه','color',o=>o.background||(o.type==='vectorPath'?'#f7931e':['shape','circle'].includes(o.type)?'#e4f3f3':'transparent'));
+      if(allTypes('text','image'))add('transparentBackground','پس‌زمینهٔ شفاف','boolean',o=>!o.background||o.background==='transparent',{choices:yesNo});
+    }
+    if(allTypes('image','shape','circle')){
+      add('opacity','شفافیت (%)','number',o=>Math.round((o.opacity??1)*100),{min:0,max:100});
+      number('shadowX','سایهٔ افقی (px)',-100,100);number('shadowY','سایهٔ عمودی (px)',-100,100);
+      number('shadowBlur','محو سایه (px)',0,100);number('shadowStrength','قدرت سایه (%)',0,100);
+      number('borderWidth','ضخامت حاشیه (px)',0,30);
+      add('borderColor','رنگ حاشیه','color',o=>o.borderColor||'#152638');
+      if(list.every(o=>o.type!=='circle'))number('cornerRadius','گردی گوشه‌ها (px)',0,200);
+    }
+    if(allTypes('line','vectorPath')){
+      add('strokeColor','رنگ خط','color',o=>o.strokeColor||(o.type==='line'&&o.background!=='transparent'&&o.background)||'#000000');
+      add('strokeWidth','ضخامت خط (px)','number',o=>o.strokeWidth??(o.type==='line'?Math.min(50,o.h)||1:0),{min:allTypes('vectorPath') ? 0.01 : 1,max:50});
+    }
+    if(allTypes('line'))pick('strokeStyle','نوع خط',[['solid','پیوسته'],['dashed','خط‌چین'],['dotted','نقطه‌چین']],'solid');
+    if(allTypes('image')&&list.every(o=>!o.nspBinding&&!V.media.isTiled(o)))
+      pick('objectFit','نمایش تصویر',[['contain','نمایش کامل'],['cover','پرکردن کادر'],['fill','کشیده'],['none','مقیاس اصلی']],'contain');
+    if(allTypes('pageNumber'))flag('showOnFirstPage','نمایش در صفحهٔ اول');
+    if(allTypes('block'))pick('blockResizeMode','تغییر اندازهٔ بلوک',[['frame','فقط کادر'],['proportional','کادر و اعضا به‌تناسب']],'frame');
+    if(allTypes('vectorPath')){flag('pathFill','سطح رنگی');flag('pathStroke','خط دور');}
+    if(allTypes('vectorPath','image')&&list.every(o=>o.vectorClips?.length))
+      add('vectorClipEnabled','حفظ برش برداری','boolean',o=>o.vectorClipEnabled!==false,{choices:yesNo});
+    return fields;
+  }
+  function geometryPropertyPairs(input){
+    const pair=(title,axes)=>'<div class="object-property-pair" role="group" aria-label="'+title+' (px)"><span>'+title+'</span><div>'+
+      axes.map(([key,axis,name])=>'<label><span aria-hidden="true">'+axis+'</span>'+input(key,name)+'</label>').join('')+'</div></div>';
+    return pair('مکان',[['x','X','چپ'],['y','Y','بالا']])+pair('اندازه',[['w','W','عرض'],['h','H','ارتفاع']]);
+  }
   function multiPropertyPanel(c){
-    const list=selectedObjects(c),groups=new Set(list.map(groupToken).filter(Boolean));
-    return '<div class="v20-multi-summary"><strong>'+list.length+' عنصر انتخاب‌شده</strong><p class="muted">Ctrl برای افزودن یا برداشتن انتخاب؛ Shift برای انتخاب چند عنصر. جابه‌جایی و عملیات نوار ابزار روی همهٔ انتخاب‌ها انجام می‌شود.</p>'+(groups.size?'<p class="muted">'+groups.size+' گروه در انتخاب</p>':'')+'</div>'+selectionActions(c);
+    const list=selectedObjects(c),fields=commonPropertyFields(c,list);
+    const blocked=selectionBlocked(c,list)||list.some(o=>!ownObject(c,o));
+    const mixedLabel='مقادیر متفاوت',hasSpecific=fields.some(f=>f.tab==='specific');
+    const row=field=>{
+      const {key,title,type}=field,first=field.value(list[0]);
+      const mixed=list.some(o=>field.value(o)!==first),disabled=blocked||field.disabled;
+      const attr=' id="multi-prop-'+key+'" data-v13-multi-property="'+key+'" '+(disabled?'disabled':'');
+      const label='<label for="multi-prop-'+key+'">'+title+'</label>';
+      if(field.choices){
+        const options=field.choices.map(([v,text])=>'<option value="'+html(v)+'" '+(!mixed&&String(first)===v?'selected':'')+'>'+html(text)+'</option>').join('');
+        return label+'<select'+attr+(key==='fontFamily'?' data-page-font="'+html(documentFor(c).style.font||'Tahoma')+'"':'')+'>'+
+          (mixed?'<option selected disabled value="__mixed__">'+mixedLabel+'</option>':'')+options+'</select>'+
+          (key==='fontFamily'?window.NspFontPicker.button(disabled):'');
+      }
+      if(type==='color'){
+        const description=mixed?mixedLabel:first==='transparent'?'شفاف':'';
+        return label+'<div class="multi-property-color">'+(description?'<small>'+description+'</small>':'')+
+          '<input type="color"'+attr+' value="'+html(mixed||first==='transparent'?'#ffffff':first)+'"></div>';
+      }
+      return label+'<input type="'+type+'"'+attr+' value="'+html(mixed?'':first)+'"'+(mixed?' placeholder="'+mixedLabel+'"':'')+
+        (type==='number'?' min="'+field.min+'" max="'+field.max+'" step="any"':'')+'>';
+    };
+    const geometry=geometryPropertyPairs((key,name)=>{
+      const field=fields.find(f=>f.key===key),value=field.value(list[0]),mixed=list.some(o=>field.value(o)!==value);
+      return '<input type="number" dir="ltr" data-v13-multi-property="'+key+'" aria-label="'+name+' (px)" min="'+field.min+'" max="'+field.max+
+        '" step="any" value="'+(mixed?'':html(value))+'" '+(mixed?'placeholder="'+mixedLabel+'" ':'')+(blocked?'disabled':'')+'>';
+    });
+    const rows=tab=>fields.filter(f=>f.tab===tab&&!['y','w','h'].includes(f.key)).map(f=>f.key==='x'?geometry:row(f)).join('');
+    return '<div class="object-inspector">'+(hasSpecific?objectPropertyTabs()+propertyTabPanel('general'):'<section class="object-property-grid">')+
+      rows('general')+'</section>'+(hasSpecific?propertyTabPanel('specific')+rows('specific')+'</section>':'')+selectionActions(c)+'</div>';
   }
   const geOwner=c=>c?.type==='page'&&!catalogContext(c)?(state.portfolios||[]).find(p=>p.id===(c.portfolioId||state.activePortfolioId))||null:null;
   function allPages() { return (state.portfolios || []).flatMap(p => p.pages || []).concat(state.pages || []); }
@@ -7247,13 +7348,12 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
     const labelFor=(title,property)=>'<div class="v18-property-label">'+(property?
       '<label for="object-prop-'+property+'">'+title+'</label>':'<span>'+title+'</span>')+'</div>';
     const input=(title,property,value,type)=>labelFor(title,property)+'<input id="object-prop-'+property+'" data-v13-property="'+property+'" type="'+(type||'text')+'" value="'+html(value)+'" '+disabled+'>';
-    const pair=(title,axes)=>'<div class="object-property-pair" role="group" aria-label="'+title+' (px)"><span>'+title+'</span><div>'+
-      axes.map(([key,axis,name])=>'<label><span aria-hidden="true">'+axis+'</span><input type="number" dir="ltr" data-v13-property="'+key+
-        '" aria-label="'+name+' (px)" value="'+html(o[key])+'" '+disabled+'></label>').join('')+'</div></div>';
+    const geometry=geometryPropertyPairs((key,name)=>'<input type="number" dir="ltr" data-v13-property="'+key+
+      '" aria-label="'+name+' (px)" value="'+html(o[key])+'" '+disabled+'>');
     let out='<div class="object-inspector">'+objectPropertyTabs()+propertyTabPanel('general')+ge12RecoveryPanel(c);
     out+=input('نام عنصر','name',o.name,'text')+
       '<h4>مکان و اندازه <small>(px)</small></h4>'+
-      pair('مکان',[['x','X','چپ'],['y','Y','بالا']])+pair('اندازه',[['w','W','عرض'],['h','H','ارتفاع']]);
+      geometry;
     const v98Pivots=[['center','مرکز'],['top-left','بالا چپ'],['top-center','بالا وسط'],['top-right','بالا راست'],['middle-left','میانه چپ'],['middle-right','میانه راست'],['bottom-left','پایین چپ'],['bottom-center','پایین وسط'],['bottom-right','پایین راست']];
     out+='<fieldset class="v98-transform-panel"><legend>تبدیل (Transform)</legend>'+
       '<label class="v13-check"><input type="checkbox" data-v13-property="aspectRatioLocked" '+(o.aspectRatioLocked===true?'checked':'')+' '+disabled+'> قفل تناسب عرض/ارتفاع</label>';
@@ -8210,8 +8310,51 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
     if(best)d.ge04Hits.push({axis:best.k,value:best.value,kind:best.kind});
     return best?.candidate||null;
   }
-  function property(c,k,value,liveElement){
-    if(!c||locked(c)||selectedTokens(c).length!==1)return;const o=currentObject(c);if(!o||objectLocked(c,o))return;
+  function applyCommonProperty(c,control){
+    const list=selectedObjects(c),k=control.dataset.v13MultiProperty;
+    if(list.length<2||selectionBlocked(c,list)||list.some(o=>!ownObject(c,o)))return;
+    const field=commonPropertyFields(c,list).find(f=>f.key===k);
+    if(!field||field.disabled||!control.checkValidity())return;
+    let value=control.value;
+    if(field.choices&&!field.choices.some(([v])=>v===value))return;
+    if(field.type==='number'){
+      if(value===''||!Number.isFinite(control.valueAsNumber))return;
+      value=control.valueAsNumber;
+    }else if(field.type==='boolean')value=value==='true';
+    if(field.type==='color'&&!/^#[0-9a-f]{6}$/i.test(value))return;
+    const before=objectSnapshot(c),doc=documentFor(c);
+    // Parent transforms can move or scale descendants. Process parents first, then
+    // resolve selected descendants against their new bounds before changing them.
+    const geometry=['x','y','w','h'].includes(k);
+    const targets=geometry?list.slice().sort((a,b)=>ge13Ancestors(a,doc.objects).length-ge13Ancestors(b,doc.objects).length):list;
+    try{
+      for(const target of targets){
+        const currentDoc=geometry&&target.blockId?documentFor(c):doc;
+        const o=geometry&&target.blockId?currentDoc.objects.find(item=>objectToken(item)===objectToken(target)):target;
+        if(!o)throw Error('یکی از عناصر انتخاب‌شده در دسترس نیست.');
+        if(field.value(o)===value)continue;
+        let values=null;
+        if(['wordSpacing','latinTracking','baselineStep'].includes(k))
+          values={geTypography:vGe07TextSettings({...o.geTypography,[k]:value})};
+        else if(k==='fontWeight'||k==='fontStyle'||k==='styleId')values={[k]:value};
+        else if(k==='transparentBackground')values={background:value?'transparent':'#ffffff'};
+        const ok=values?writeObjectValues(c,o,values):writeObjectProperty(c,o,k,value,currentDoc);
+        if(!ok){restoreObjects(c,before);render();return;}
+      }
+      if(geometry&&selectedObjects(c).some(o=>Math.abs(o[k]-value)>1e-7))
+        throw Error('این مقدار برای همهٔ عناصر انتخاب‌شده در محدودهٔ صفحه و بلوک قابل اعمال نیست.');
+    }catch(error){restoreObjects(c,before);render();alert(String(error.message||error));return;}
+    E.propertyEdit=null;
+    before.__v96Title='ویرایش گروهی · '+field.title;
+    const saved=commit(c,before,false);
+    const panel=control.closest('.object-inspector');
+    if(panel?.isConnected)panel.outerHTML=multiPropertyPanel(c);
+    if(saved&&c.type==='page'&&!catalogContext(c)&&
+      ['w','h','fontFamily','fontSize','fontWeight','fontStyle','styleId','textAlign','verticalAlign','direction','wordSpacing','latinTracking','baselineStep'].includes(k))
+      list.filter(o=>o.type==='text').forEach(o=>V.textFlow?.schedule?.(c,o.id));
+  }
+
+  function writeObjectProperty(c,o,k,value,doc){
     if(o.type==='text'&&v93FindStyle(o.styleId)&&['fontFamily','fontSize','color','colorSource'].includes(k))return;
     const allowed=['name','x','y','w','h','rotation','flipH','flipV','aspectRatioLocked','transformPivot','text','fontSize','fontFamily','textAlign','direction','verticalAlign','color','colorSource','background','objectFit','strokeColor','strokeWidth','strokeStyle','showOnFirstPage','blockResizeMode','opacity','shadowX','shadowY','shadowBlur','shadowStrength','borderWidth','borderColor','cornerRadius','pathData','pathFill','pathStroke','vectorClipEnabled'];if(!allowed.includes(k))return;
     if(k==='vectorClipEnabled'&&(!['image','vectorPath'].includes(o.type)||typeof value!=='boolean'))return;
@@ -8230,7 +8373,7 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
     if(k==='strokeStyle'&&!['solid','dashed','dotted'].includes(value))return;
     if(k==='objectFit'&&!['contain','cover','fill','none'].includes(value))return;
     if(k==='borderColor'&&!/^#[0-9a-f]{6}$/i.test(String(value)))return;
-    const before=objectSnapshot(c),doc=documentFor(c),values={};
+    const values={};
     if(['x','y','w','h','rotation','fontSize','strokeWidth','opacity','shadowX','shadowY','shadowBlur','shadowStrength','borderWidth','cornerRadius'].includes(k)){
       value=Number(value);if(!Number.isFinite(value))return;
       const cap=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -8271,8 +8414,14 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
     if(o.type==='block'&&['x','y','w','h'].includes(k)){
       const moved=ge13RegionGeometry(c,doc,o,next,o.blockResizeMode==='proportional');
       if(!moved){alert('تغییر Region متوقف شد: قفل، جریان متن، نسبت یا محدودهٔ عضو معتبر نیست.');return;}
-      if(!writeObjectValues(c,o,values)||!moved.slice(1).every(([child,v])=>writeObjectValues(c,child,v))){restoreObjects(c,before);return;}
-    }else writeObjectValues(c,o,values);
+      return writeObjectValues(c,o,values)&&moved.slice(1).every(([child,v])=>writeObjectValues(c,child,v));
+    }
+    return writeObjectValues(c,o,values);
+  }
+  function property(c,k,value,liveElement){
+    if(!c||locked(c)||selectedTokens(c).length!==1)return;const o=currentObject(c);if(!o||objectLocked(c,o))return;
+    const before=objectSnapshot(c);
+    if(!writeObjectProperty(c,o,k,value,documentFor(c))){restoreObjects(c,before);return;}
     const changed=JSON.stringify(before)!==JSON.stringify(objectSnapshot(c));
     if(!changed){if(!liveElement)E.propertyEdit=null;return;}
     const prior=E.propertyEdit,token=objectToken(o);
@@ -9541,6 +9690,7 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
       visualOpenPage(el.value);return;
     }
     if(!c)return;
+    if(el.matches('[data-v13-multi-property]')){applyCommonProperty(c,el);return;}
     if(el.matches('[data-v93-link]')){v93BindStyle(c,el.value);return;}
     if(el.matches('[data-v89-parent]')){assignBlock(c,el.value);return;}
     if(el.matches('[data-v13-page-style="background"]')){pageBackground(c,el.value);return;}
@@ -18024,6 +18174,9 @@ body.v284-hide-object-names [data-v13-canvas-host] .v89-block-title{display:none
 .object-inspector h4{margin:5px 0 0;padding-block-start:5px;border-top:1px solid #ccdadd}
 .object-inspector h4 small{font-weight:400}
 .object-inspector .muted{margin:2px 0;font-size:11px}
+.object-inspector .object-property-grid>label:has(+.multi-property-color){grid-column:1;margin:0;font-size:12px}
+.object-inspector .object-property-grid>.multi-property-color,.object-inspector .object-property-grid>[data-nsp-font-picker]{grid-column:2}
+.multi-property-color small{display:block;color:#536973}
 .object-inspector [data-v18-object-actions]{margin-block-start:8px}
 </style>
 <style id="v289-dock-canvas-isolation">
