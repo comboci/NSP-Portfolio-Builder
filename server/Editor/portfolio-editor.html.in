@@ -7079,13 +7079,50 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
     return '<fieldset class="no-print"><legend>حفاظت صفحات ادامه</legend><p class="muted">این صفحه رابطه یا نشانگر ادامه دارد. بازیابی فقط رابطه را جدا می‌کند؛ هیچ متن یا تصویری حذف نمی‌شود.</p>'+
       '<button type="button" class="btn" data-v13-action="recover-text-flow" '+(locked(c)?'disabled':'')+'>حفظ مستقل صفحات مرتبط / بازیابی صفحه یتیم</button></fieldset>';
   }
+  let activePropertyTab='general';
+  function objectPropertyTabs(){
+    return '<div class="object-property-tabs" role="tablist" aria-label="ویژگی‌های عنصر">'+
+      [['general','عمومی'],['specific','اختصاصی']].map(([key,title])=>
+        '<button type="button" id="object-tab-'+key+'" role="tab" data-property-tab="'+key+'" aria-controls="object-panel-'+key+
+        '" aria-selected="'+(activePropertyTab===key)+'" tabindex="'+(activePropertyTab===key?0:-1)+'">'+title+'</button>').join('')+'</div>';
+  }
+  function propertyTabPanel(key){
+    return '<section class="object-property-grid" id="object-panel-'+key+'" role="tabpanel" aria-labelledby="object-tab-'+key+'"'+
+      (activePropertyTab===key?'':' hidden')+'>';
+  }
+  function activatePropertyTab(button){
+    const inspector=button.closest('.object-inspector');
+    activePropertyTab=button.dataset.propertyTab;
+    for(const tab of inspector.querySelectorAll('[data-property-tab]')){
+      const active=tab===button;
+      tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;
+      inspector.querySelector('#'+tab.getAttribute('aria-controls')).hidden=!active;
+    }
+  }
+  document.addEventListener('click',event=>{
+    const button=event.target.closest?.('.object-property-tabs [data-property-tab]');
+    if(button)activatePropertyTab(button);
+  });
+  document.addEventListener('keydown',event=>{
+    const button=event.target.closest?.('.object-property-tabs [data-property-tab]');
+    if(!button||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+    const tabs=button.parentElement.querySelectorAll('[data-property-tab]');
+    const next=event.key==='Home'?tabs[0]:event.key==='End'?tabs[1]:button===tabs[0]?tabs[1]:tabs[0];
+    event.preventDefault();activatePropertyTab(next);next.focus();
+  });
   function propertyPanel(c) {
     const o=currentObject(c);if(!o)return '<p class="muted">صفحه یا یک عنصر را انتخاب کنید.</p>';
     const off=locked(c)||objectLocked(c,o),disabled=off?'disabled':'';
-    const labelFor=title=>'<div class="v18-property-label"><label>'+title+'</label></div>';
-    const input=(title,property,value,type)=>labelFor(title,property)+'<input data-v13-property="'+property+'" type="'+(type||'text')+'" value="'+html(value)+'" '+disabled+'>';
-    let out=ge12RecoveryPanel(c);
-    out+=input('نام عنصر','name',o.name,'text')+'<div class="v13-number-grid">'+['x','y','w','h'].map(k=>'<div>'+input(({x:'چپ',y:'بالا',w:'عرض',h:'ارتفاع'})[k]+' (px)',k,o[k],'number')+'</div>').join('')+'</div>';
+    const labelFor=(title,property)=>'<div class="v18-property-label">'+(property?
+      '<label for="object-prop-'+property+'">'+title+'</label>':'<span>'+title+'</span>')+'</div>';
+    const input=(title,property,value,type)=>labelFor(title,property)+'<input id="object-prop-'+property+'" data-v13-property="'+property+'" type="'+(type||'text')+'" value="'+html(value)+'" '+disabled+'>';
+    const pair=(title,axes)=>'<div class="object-property-pair" role="group" aria-label="'+title+' (px)"><span>'+title+'</span><div>'+
+      axes.map(([key,axis,name])=>'<label><span aria-hidden="true">'+axis+'</span><input type="number" dir="ltr" data-v13-property="'+key+
+        '" aria-label="'+name+' (px)" value="'+html(o[key])+'" '+disabled+'></label>').join('')+'</div></div>';
+    let out='<div class="object-inspector">'+objectPropertyTabs()+propertyTabPanel('general')+ge12RecoveryPanel(c);
+    out+=input('نام عنصر','name',o.name,'text')+
+      '<h4>مکان و اندازه <small>(px)</small></h4>'+
+      pair('مکان',[['x','X','چپ'],['y','Y','بالا']])+pair('اندازه',[['w','W','عرض'],['h','H','ارتفاع']]);
     const v98Pivots=[['center','مرکز'],['top-left','بالا چپ'],['top-center','بالا وسط'],['top-right','بالا راست'],['middle-left','میانه چپ'],['middle-right','میانه راست'],['bottom-left','پایین چپ'],['bottom-center','پایین وسط'],['bottom-right','پایین راست']];
     out+='<fieldset class="v98-transform-panel"><legend>تبدیل (Transform)</legend>'+
       '<label class="v13-check"><input type="checkbox" data-v13-property="aspectRatioLocked" '+(o.aspectRatioLocked===true?'checked':'')+' '+disabled+'> قفل تناسب عرض/ارتفاع</label>';
@@ -7096,7 +7133,7 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
         '<label>مبدأ چرخش و قرینه‌سازی</label><select data-v13-property="transformPivot" '+disabled+'>'+v98Pivots.map(([id,name])=>'<option value="'+id+'" '+((o.transformPivot||'center')===id?'selected':'')+'>'+name+'</option>').join('')+'</select>'+
         '<p class="muted">دستگیره‌ها در محور محلی عنصر عمل می‌کنند؛ ضلع مقابل ثابت است. Ctrl/Cmd تغییر اندازه را نسبت به مرکز انجام می‌دهد.</p>';
     }
-    out+='</fieldset>'+ge06Panel(c,o,off)+ge07ParagraphPanel(c,o,off)+gePaintPanel(c,o,off);
+    out+='</fieldset>'+ge06Panel(c,o,off);
     if(o.vectorClips?.length)out+='<label><input type="checkbox" data-v13-property="vectorClipEnabled" '+(o.vectorClipEnabled!==false?'checked':'')+' '+disabled+'> حفظ برش برداری اصل طراحی</label>';
     if(o.once)out+='<p class="muted">Once: این عنصر فقط متعلق به صفحهٔ فعلی است؛ فقط در همین صفحه ذخیره می‌شود و با حذف صفحه حذف می‌شود.</p>';
     if(!off){
@@ -7107,6 +7144,7 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
       if(blocks.length)out+='<label>بلوک والد</label><select data-v89-parent><option value="">بدون بلوک</option>'+blocks.map(b=>'<option value="'+html(b.id)+'" '+(o.blockId===b.id?'selected':'')+'>'+html(b.name||'Block')+'</option>').join('')+'</select>';
       if(o.blockId)out+='<p class="muted">والد Region تودرتو فقط با فرمان صریح تغییر می‌کند؛ عضو عادی هنگام خروج از کادر ممکن است مستقل شود.</p><button type="button" class="btn" data-v13-action="detach-block">خروج از Region Block</button>';
     }
+    out+='</section>'+propertyTabPanel('specific')+ge07ParagraphPanel(c,o,off)+gePaintPanel(c,o,off);
     if(o.type==='text'){
       out+='<button type="button" class="btn v228-flow-button" data-v13-action="reflow-text" '+disabled+'>تقسیم / بازآرایی متن بین صفحات</button>'+
         '<p class="muted">پس از ثبت ویرایش، متن بلند به صفحات ادامه تقسیم می‌شود. متن کامل در مبدأ محفوظ است.</p>';
@@ -7125,14 +7163,14 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
       const effectiveFont=linked?.fontFamily||o.fontFamily||doc.style.font||'Tahoma';
       const fontOptions=[...new Set([effectiveFont,...window.NspSystemFonts.families(),...fonts])];
       const sizes=[8,9,10,11,12,14,16,18,20,22,24,26,28,30,32,36,40,48,56,64,72,96,120,144,200];
-      out+=labelFor('متن روی بوم','text')+'<p class="muted">برای ویرایش متن، روی نوشتهٔ بوم دوبار کلیک کنید.</p>';
-      out+='<div class="v20-font-row"><div>'+labelFor('فونت','fontFamily')+'<select data-v13-property="fontFamily" aria-label="فونت متن" '+styleDisabled+'>'+
+      out+=labelFor('متن روی بوم')+'<p class="muted">برای ویرایش متن، روی نوشتهٔ بوم دوبار کلیک کنید.</p>';
+      out+='<div class="object-font-fields"><div>'+labelFor('فونت','fontFamily')+'<select id="object-prop-fontFamily" data-v13-property="fontFamily" aria-label="فونت متن" '+styleDisabled+'>'+
         ('<option value="" '+(!linked&&!o.fontFamily?'selected':'')+'>از صفحه ('+html(doc.style.font||'Tahoma')+')</option>')+
         fontOptions.map(f=>'<option value="'+html(f)+'" '+((linked?effectiveFont:o.fontFamily)===f?'selected':'')+'>'+html(f)+'</option>').join('')+'</select>'+window.NspFontPicker.button(!!styleDisabled)+'</div>'+
-        '<div>'+labelFor('اندازه (px)','fontSize')+'<input type="number" min="6" max="200" step="1" list="v20-font-sizes" data-v13-property="fontSize" aria-label="اندازهٔ فونت؛ انتخاب از فهرست یا ورود عدد" value="'+Number(linked?.fontSize||o.fontSize||20)+'" '+styleDisabled+'><datalist id="v20-font-sizes">'+sizes.map(n=>'<option value="'+n+'"></option>').join('')+'</datalist></div></div>';
-      out+=labelFor('منبع رنگ متن','colorSource')+'<select data-v13-property="colorSource" '+styleDisabled+'><option value="template" '+(o.colorSource==='template'?'selected':'')+'>رنگ متنِ صفحه</option><option value="custom" '+(o.colorSource!=='template'?'selected':'')+'>رنگ همین متن</option></select>';
-      out+=labelFor('رنگ متن','color')+'<input type="color" data-v13-property="color" value="'+html(linked?.color||(o.colorSource==='template'?(doc.style.textColor||'#152638'):(o.color||'#152638')))+'" '+styleDisabled+'>';
-      const alignment=(property,title,items,current)=>labelFor(title,property)+'<div class="v20-segmented" role="group" aria-label="'+title+'">'+items.map(a=>'<label class="v20-segment"><input type="radio" name="v20-'+property+'" data-v13-property="'+property+'" value="'+a[0]+'" '+(current===a[0]?'checked':'')+' '+disabled+'><span>'+a[1]+'</span></label>').join('')+'</div>';
+        '<div>'+labelFor('اندازه (px)','fontSize')+'<input type="number" min="6" max="200" step="1" list="v20-font-sizes" id="object-prop-fontSize" data-v13-property="fontSize" aria-label="اندازهٔ فونت؛ انتخاب از فهرست یا ورود عدد" value="'+Number(linked?.fontSize||o.fontSize||20)+'" '+styleDisabled+'><datalist id="v20-font-sizes">'+sizes.map(n=>'<option value="'+n+'"></option>').join('')+'</datalist></div></div>';
+      out+=labelFor('منبع رنگ متن','colorSource')+'<select id="object-prop-colorSource" data-v13-property="colorSource" '+styleDisabled+'><option value="template" '+(o.colorSource==='template'?'selected':'')+'>رنگ متنِ صفحه</option><option value="custom" '+(o.colorSource!=='template'?'selected':'')+'>رنگ همین متن</option></select>';
+      out+=labelFor('رنگ متن','color')+'<input type="color" id="object-prop-color" data-v13-property="color" value="'+html(linked?.color||(o.colorSource==='template'?(doc.style.textColor||'#152638'):(o.color||'#152638')))+'" '+styleDisabled+'>';
+      const alignment=(property,title,items,current)=>labelFor(title)+'<div class="v20-segmented" role="group" aria-label="'+title+'">'+items.map(a=>'<label class="v20-segment"><input type="radio" name="v20-'+property+'" data-v13-property="'+property+'" value="'+a[0]+'" '+(current===a[0]?'checked':'')+' '+disabled+'><span>'+a[1]+'</span></label>').join('')+'</div>';
       out+=alignment('textAlign','چینش افقی',[['right','راست'],['center','وسط'],['left','چپ'],['justify','تراز دوطرفه']],o.textAlign||'right');
       out+=alignment('direction','جهت نوشتار',[['rtl','راست به چپ'],['ltr','چپ به راست']],o.direction||'rtl');
       out+=alignment('verticalAlign','چینش عمودی',[['top','بالا'],['middle','میانه'],['bottom','پایین']],o.verticalAlign||'top');
@@ -7146,13 +7184,13 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
       out+=V.nsp?.imagePanel(o,off)||'';out+=V.media.properties(o,off);
       const part=V.media.selectedPart(o),tiled=V.media.isTiled(o);
       const hasImage=!!(part?.assetId||part?.src||part?.image||part?.dataUrl);
-      if(!o.nspBinding)out+=labelFor('فایل تصویر','src')+'<p class="muted" data-v18-image-status style="overflow-wrap:anywhere">'+html(hasImage?(part.imageFileName||o.imageFileName||'تصویر انتخاب شده است.'):'هنوز تصویری انتخاب نشده است.')+'</p><button type="button" class="btn primary" data-v13-action="choose-object-image" '+disabled+'>'+(hasImage?'تعویض تصویر':'انتخاب تصویر')+'</button><p class="muted">تعویض از کتابخانه فقط مرجع فایل تصویر را تغییر می‌دهد؛ کادر، Crop، ماسک، سایه، حاشیه و افکت‌ها حفظ می‌شوند. نسبت متفاوت به‌صورت پیش‌فرض کادر را با Fill پر می‌کند.</p>'+labelFor('نمایش تصویر در کادر','objectFit')+'<select '+(tiled?'onchange="V13.media.fit(this.value)"':'data-v13-property="objectFit"')+' '+disabled+'>'+[['contain','نمایش کامل — Fit'],['fill','کشیده — Stretch'],['none','مقیاس اصلی — Center'],['cover','پرکردن کادر — Fill']].map(a=>'<option value="'+a[0]+'" '+((part.objectFit||'contain')===a[0]?'selected':'')+'>'+a[1]+'</option>').join('')+'</select>';
+      if(!o.nspBinding)out+=labelFor('فایل تصویر')+'<p class="muted" data-v18-image-status style="overflow-wrap:anywhere">'+html(hasImage?(part.imageFileName||o.imageFileName||'تصویر انتخاب شده است.'):'هنوز تصویری انتخاب نشده است.')+'</p><button type="button" class="btn primary" data-v13-action="choose-object-image" '+disabled+'>'+(hasImage?'تعویض تصویر':'انتخاب تصویر')+'</button><p class="muted">تعویض از کتابخانه فقط مرجع فایل تصویر را تغییر می‌دهد؛ کادر، Crop، ماسک، سایه، حاشیه و افکت‌ها حفظ می‌شوند. نسبت متفاوت به‌صورت پیش‌فرض کادر را با Fill پر می‌کند.</p>'+labelFor('نمایش تصویر در کادر','objectFit')+'<select id="object-prop-objectFit" '+(tiled?'onchange="V13.media.fit(this.value)"':'data-v13-property="objectFit"')+' '+disabled+'>'+[['contain','نمایش کامل — Fit'],['fill','کشیده — Stretch'],['none','مقیاس اصلی — Center'],['cover','پرکردن کادر — Fill']].map(a=>'<option value="'+a[0]+'" '+((part.objectFit||'contain')===a[0]?'selected':'')+'>'+a[1]+'</option>').join('')+'</select>';
     }else if(o.type==='block'){
       out+='<label>تغییر اندازهٔ بلوک</label><select data-v13-property="blockResizeMode" '+disabled+'><option value="frame" '+(o.blockResizeMode!=='proportional'?'selected':'')+'>فقط کادر</option><option value="proportional" '+(o.blockResizeMode==='proportional'?'selected':'')+'>کادر و اعضا به‌تناسب</option></select>';
       out+='<div class="v89-block-tools"><button type="button" class="btn" data-v13-action="block-add-child" data-v13-type="text" '+disabled+'>+ متن</button><button type="button" class="btn" data-v13-action="block-add-child" data-v13-type="image" '+disabled+'>+ تصویر</button><button type="button" class="btn" data-v13-action="block-add-child" data-v13-type="shape" '+disabled+'>+ مستطیل</button><button type="button" class="btn" data-v13-action="block-add-child" data-v13-type="block" '+disabled+'>+ Region فرزند</button></div>';
     }else if(o.type==='line'){
       out+=input('رنگ خط','strokeColor',o.strokeColor||(o.background&&o.background!=='transparent'?o.background:'#000000'),'color');
-      out+='<div class="v13-number-grid"><div>'+labelFor('نوع خط','strokeStyle')+'<select data-v13-property="strokeStyle" '+disabled+'>'+[['solid','پیوسته'],['dashed','خط‌چین'],['dotted','نقطه‌چین']].map(a=>'<option value="'+a[0]+'" '+((o.strokeStyle||'solid')===a[0]?'selected':'')+'>'+a[1]+'</option>').join('')+'</select></div><div>'+labelFor('ضخامت (px)','strokeWidth')+'<input type="number" min="1" max="50" step="1" data-v13-property="strokeWidth" value="'+Number(o.strokeWidth||Math.min(50,o.h)||1)+'" '+disabled+'></div></div>';
+      out+='<div class="v13-number-grid"><div>'+labelFor('نوع خط','strokeStyle')+'<select id="object-prop-strokeStyle" data-v13-property="strokeStyle" '+disabled+'>'+[['solid','پیوسته'],['dashed','خط‌چین'],['dotted','نقطه‌چین']].map(a=>'<option value="'+a[0]+'" '+((o.strokeStyle||'solid')===a[0]?'selected':'')+'>'+a[1]+'</option>').join('')+'</select></div><div>'+labelFor('ضخامت (px)','strokeWidth')+'<input type="number" min="1" max="50" step="1" id="object-prop-strokeWidth" data-v13-property="strokeWidth" value="'+Number(o.strokeWidth||Math.min(50,o.h)||1)+'" '+disabled+'></div></div>';
     }else if(o.type==='vectorPath'){
       out+=input('رنگ سطح','background',o.background||'#f7931e','color')+input('رنگ خط','strokeColor',o.strokeColor||'#000000','color')+input('ضخامت خط','strokeWidth',o.strokeWidth||0,'number');
       out+='<label><input type="checkbox" data-v13-property="pathFill" '+(o.pathFill?'checked':'')+' '+disabled+'> سطح رنگی</label><label><input type="checkbox" data-v13-property="pathStroke" '+(o.pathStroke?'checked':'')+' '+disabled+'> خط دور</label>';
@@ -7170,19 +7208,20 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
     }else out+=input('رنگ شکل','background',o.background||'#e4f3f3','color');
     if(o.type==='text'||o.type==='image')out+=input('رنگ پس‌زمینهٔ عنصر','background',o.background&&o.background!=='transparent'?o.background:'#ffffff','color')+'<label class="v13-check"><input type="checkbox" data-v13-object-transparent '+(!o.background||o.background==='transparent'?'checked':'')+' '+disabled+'> پس‌زمینهٔ شفاف</label>'+(o.type==='image'?'<p class="muted">رنگ پس‌زمینه در قسمت‌های شفاف تصویر و فضای خالی کادر دیده می‌شود.</p>':'');
     if(['image','shape','circle'].includes(o.type)){
-      const field=(title,k,val,min,max)=>labelFor(title,k)+'<input type="number" data-v13-property="'+k+'" data-v103-effect-number min="'+min+'" max="'+max+'" step="1" value="'+html(val)+'" '+disabled+'>';
+      const field=(title,k,val,min,max)=>labelFor(title,k)+'<input type="number" id="object-prop-'+k+'" data-v13-property="'+k+'" data-v103-effect-number min="'+min+'" max="'+max+'" step="1" value="'+html(val)+'" '+disabled+'>';
       const pct=Number.isFinite(Number(o.opacity))?Math.round(Math.min(1,Math.max(0,Number(o.opacity)))*100):100;
       out+='<fieldset class="v103-object-effects"><legend>ظاهر و افکت‌ها</legend>';
       out+=field('شفافیت (%)','opacity',pct,0,100);
       out+='<div class="v13-number-grid"><div>'+field('سایه افقی (px)','shadowX',o.shadowX??0,-100,100)+'</div><div>'+field('سایه عمودی (px)','shadowY',o.shadowY??0,-100,100)+'</div><div>'+field('محو سایه (px)','shadowBlur',o.shadowBlur??0,0,100)+'</div><div>'+field('قدرت سایه (%)','shadowStrength',o.shadowStrength??0,0,100)+'</div></div>';
-      out+='<div class="v13-number-grid"><div>'+field('ضخامت حاشیه (px)','borderWidth',o.borderWidth??0,0,30)+'</div><div>'+labelFor('رنگ حاشیه','borderColor')+'<input type="color" data-v13-property="borderColor" value="'+html(o.borderColor||'#152638')+'" '+disabled+'></div></div>';
+      out+='<div class="v13-number-grid"><div>'+field('ضخامت حاشیه (px)','borderWidth',o.borderWidth??0,0,30)+'</div><div>'+labelFor('رنگ حاشیه','borderColor')+'<input type="color" id="object-prop-borderColor" data-v13-property="borderColor" value="'+html(o.borderColor||'#152638')+'" '+disabled+'></div></div>';
       if(o.type!=='circle')out+=field('گردی گوشه‌ها (px)','cornerRadius',o.cornerRadius??0,0,200);
       else out+='<p class="muted">شکل دایره همیشه گرد است.</p>';
       out+='<p class="muted">افکت‌ها در پیش‌نمایش و مسیر چاپ نیز اعمال می‌شوند؛ PDF باید در ران‌تایم بررسی شود.</p></fieldset>';
     }
+    out+='</section>';
     const noOrder=off?'disabled':'';
     out+='<div class="toolbar" data-v18-object-actions><button type="button" class="btn" data-v13-action="toggle-lock" '+(locked(c)?'disabled':'')+'>'+(o.locked?'بازکردن قفل عنصر':'قفل عنصر')+'</button><button type="button" class="btn" data-v13-action="duplicate" '+(!v97CanDuplicate(c)?'disabled':'')+'>تکثیر</button><button type="button" class="btn" data-v13-action="raise" '+noOrder+'>یک لایه جلو</button><button type="button" class="btn" data-v13-action="lower" '+noOrder+'>یک لایه عقب</button><button type="button" class="btn danger" data-v13-action="delete-object" '+disabled+'>'+'حذف'+'</button></div>';
-    return out;
+    return out+'</div>';
   }
   function stylePanel(c) {
     const r=record(c),doc=documentFor(c),off=locked(c),disabled=off?'disabled':'';
@@ -17771,6 +17810,38 @@ body.v284-hide-object-names [data-v13-canvas-host] .v89-block-title{display:none
  mount(null);
 })();
 </script>
+<style id="object-inspector-layout">
+.object-inspector{--property-columns:minmax(55px,70px) minmax(0,1fr);--property-gap:7px;direction:rtl}
+.object-property-tabs{display:flex;margin-bottom:8px;border-bottom:1px solid #c8d8dc}
+.object-property-tabs button{flex:1;min-height:28px;padding:3px 8px;border:0;border-bottom:2px solid transparent;background:transparent;color:#536973;font:inherit;cursor:pointer}
+.object-property-tabs button[aria-selected=true]{border-bottom-color:#087b80;color:#08696e;background:#f1f8f7;font-weight:700}
+.object-property-tabs button:focus-visible{outline:2px solid #087b80;outline-offset:-2px}
+.object-inspector .object-property-grid[hidden]{display:none}
+.object-inspector :is(.object-property-grid,.v98-transform-panel,.v103-object-effects,.v105-image-edit,.object-font-fields>div,.v13-number-grid>div){display:grid;grid-template-columns:var(--property-columns);align-items:center;gap:4px var(--property-gap)}
+.object-inspector :is(.object-property-grid,.v98-transform-panel,.v103-object-effects,.v105-image-edit,.object-font-fields>div,.v13-number-grid>div)>*{grid-column:1/-1;min-width:0}
+.object-inspector :is(.v18-property-label,label):has(+ :is(input,select,textarea,.v18-color-field,.v20-segmented)){grid-column:1;margin:0;line-height:1.4;font-size:12px}
+.object-inspector :is(.v18-property-label,label)+:is(input,select,textarea,.v18-color-field,.v20-segmented){grid-column:2;width:100%;max-width:100%;margin:0}
+.object-inspector :is(.v18-property-label,.v18-property-label label){min-height:0;font-size:12px;margin:0}
+.object-inspector .v18-color-toggle{min-width:0;width:100%;flex-wrap:wrap}
+.object-inspector .v18-color-panel{min-width:0}
+.object-inspector :is(.v13-number-grid,.object-font-fields){display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.object-inspector .object-font-fields [data-nsp-font-picker]{grid-column:2;justify-self:start}
+.object-inspector .object-property-pair,.object-inspector label:where(:has(> :is(input:not([type=checkbox],[type=radio]),select,textarea))):not(.v20-segment,.object-property-pair label){display:grid;grid-template-columns:var(--property-columns);gap:var(--property-gap);align-items:center;font-size:12px;margin:0}
+.object-property-pair>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;direction:ltr}
+.object-inspector .object-property-pair>div>label{display:flex;gap:3px;align-items:center;min-width:0;font-size:11px;color:#506772}
+.object-inspector .object-property-pair>div>label>span{flex:0 0 1em}
+.object-inspector .object-property-pair input{flex:1;min-width:0;text-align:left}
+.object-inspector label>:is(select,input:not([type=checkbox],[type=radio]),textarea){width:100%;min-width:0}
+.object-inspector .object-property-pair>span,.object-inspector .v18-property-label{font-size:12px}
+.object-inspector :is(fieldset,details){min-inline-size:0;margin:6px 0 0;border:0;border-top:1px solid #ccdadd;border-radius:0;padding:5px 0}
+.object-inspector fieldset>legend,.object-inspector details>summary,.object-inspector h4{color:#28545c;font-size:12px;font-weight:700}
+.object-inspector fieldset>legend{padding:0 0 0 5px}
+.object-inspector details>summary{cursor:pointer}
+.object-inspector h4{margin:5px 0 0;padding-block-start:5px;border-top:1px solid #ccdadd}
+.object-inspector h4 small{font-weight:400}
+.object-inspector .muted{margin:2px 0;font-size:11px}
+.object-inspector [data-v18-object-actions]{margin-block-start:8px}
+</style>
 <style id="v289-dock-canvas-isolation">
 /* The rulers/guides must never escape the canvas stacking context.
    Both pinned and floating dock panels are siblings of the isolated canvas. */
