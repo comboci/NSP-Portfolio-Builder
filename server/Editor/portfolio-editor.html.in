@@ -248,7 +248,7 @@ header.app-header #v13-save-status{flex:1 1 240px!important;direction:rtl;text-a
 .v20-layer-properties p,.v20-multi-summary p{font-size:11px;line-height:1.75;margin:8px 0}
 .v20-object-layer-control{padding:0 0 7px;margin-bottom:6px;border-bottom:1px solid #e1e9e5}
 .v20-object-layer-control>label{font-size:11px;margin:2px 0 4px}
-.v20-object-layer-control>select{width:100%;min-height:29px;padding:4px 6px;font-size:11px}
+.v20-object-layer-control select{width:100%;min-height:29px;padding:4px 6px;font-size:11px}
 .v20-multi-summary>strong{display:block;font-size:13px;color:#36596a}
 .v20-layer-heading button:focus-visible,.v20-object-row button:focus-visible{outline:2px solid #498eac;outline-offset:-1px}
 .v20-layer-block[draggable=true]:active>.v20-layer-heading,.v20-object-row[draggable=true]:active{cursor:grabbing}
@@ -5965,16 +5965,16 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
     const disabled=selectionBlocked(c,list)||list.some(o=>!ownObject(c,o));
     document.querySelectorAll('[data-v13-action="front"],[data-v13-action="back"]').forEach(button=>button.disabled=disabled);
   }
-  function objectLayerControl(c){
+  function layerDestinationField(c){
     const list=selectedObjects(c);if(!list.length)return '';
-    if(list.some(o=>!ownObject(c,o)))return '<p class="muted">جابجایی عنصر ارثی بین لایه‌ها غیرفعال است؛ سایر ویژگی‌ها قابل بررسی‌اند.</p>';
+    if(list.some(o=>!ownObject(c,o)))return '';
     const keys=new Set(list.map(o=>o.layerKey)),value=keys.size===1?Array.from(keys)[0]:'';
     const local=effectiveLayers(c).filter(layer=>ownLayer(c,layer));
-    return '<div class="v20-object-layer-control"><label>لایهٔ انتخاب</label><select data-v20-layer-destination '+(selectionBlocked(c,list)?'disabled':'')+'>'+(!value?'<option value="" selected disabled>چند لایه</option>':'')+local.map(layer=>'<option value="'+html(layerToken(layer))+'" '+(value===layerToken(layer)?'selected':'')+'>'+html(layer.name)+(layer.visible===false?' (پنهان)':'')+'</option>').join('')+'</select></div>';
+    return '<div class="v20-object-layer-control"><label>انتقال انتخاب به لایه<select data-v20-layer-destination '+(selectionBlocked(c,list)?'disabled':'')+'>'+(!value?'<option value="" selected disabled>چند لایه</option>':'')+local.map(layer=>'<option value="'+html(layerToken(layer))+'" '+(value===layerToken(layer)?'selected':'')+'>'+html(layer.name)+(layer.visible===false?' (پنهان)':'')+'</option>').join('')+'</select></label></div>';
   }
   function multiPropertyPanel(c){
     const list=selectedObjects(c),groups=new Set(list.map(groupToken).filter(Boolean));
-    return '<div class="v20-multi-summary"><strong>'+list.length+' عنصر انتخاب‌شده</strong><p class="muted">Ctrl برای افزودن یا برداشتن انتخاب؛ Shift برای انتخاب چند عنصر. جابه‌جایی و عملیات نوار ابزار روی همهٔ انتخاب‌ها انجام می‌شود.</p>'+(groups.size?'<p class="muted">'+groups.size+' گروه در انتخاب</p>':'')+'</div>'+objectLayerControl(c)+selectionActions(c);
+    return '<div class="v20-multi-summary"><strong>'+list.length+' عنصر انتخاب‌شده</strong><p class="muted">Ctrl برای افزودن یا برداشتن انتخاب؛ Shift برای انتخاب چند عنصر. جابه‌جایی و عملیات نوار ابزار روی همهٔ انتخاب‌ها انجام می‌شود.</p>'+(groups.size?'<p class="muted">'+groups.size+' گروه در انتخاب</p>':'')+'</div>'+selectionActions(c);
   }
   const geOwner=c=>c?.type==='page'&&!catalogContext(c)?(state.portfolios||[]).find(p=>p.id===(c.portfolioId||state.activePortfolioId))||null:null;
   function allPages() { return (state.portfolios || []).flatMap(p => p.pages || []).concat(state.pages || []); }
@@ -6460,7 +6460,7 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
       const objectsHtml=v90LayerRows(c,children,chosen,visible);
       return '<section class="v20-layer-block '+(active&&layerToken(active)===token?'is-active ':'')+(!visible?'is-hidden':'')+'" data-v20-layer-row="'+html(token)+'" draggable="'+!locked(c)+'">'+heading+'<div class="v20-layer-objects">'+(objectsHtml||'<p class="muted v20-empty-layer">لایه خالی است؛ عنصر را اینجا رها کنید.</p>')+'</div></section>';
     }).join('');
-    return root+add+rows+'<p class="muted v20-layer-hint">جابجایی عناصر و لایه‌های محلی مجاز است. Ctrl / Shift: انتخاب چندتایی.</p>';
+    return root+add+layerDestinationField(c)+rows+'<p class="muted v20-layer-hint">جابجایی عناصر و لایه‌های محلی مجاز است. Ctrl / Shift: انتخاب چندتایی.</p>';
   }
   function layerPropertyPanel(c){
     const layer=selectedLayer(c);if(!layer)return '';
@@ -7268,7 +7268,7 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
   }
   function contextPropertyPanel(c) {return v289ReadPage(c,()=>v289BuildPropertyPanel(c));}
   function v289BuildPropertyPanel(c) {
-    const body=selectedTokens(c).length>1?multiPropertyPanel(c):currentObject(c)?objectLayerControl(c)+propertyPanel(c):selectedLayer(c)?layerPropertyPanel(c):stylePanel(c);
+    const body=selectedTokens(c).length>1?multiPropertyPanel(c):currentObject(c)?propertyPanel(c):selectedLayer(c)?layerPropertyPanel(c):stylePanel(c);
     return '<div class="v18-inspector-target"><strong data-v18-inspector-target style="display:block;overflow-wrap:anywhere;margin-bottom:12px">'+html(inspectorTargetName(c))+'</strong></div>'+body;
   }
 
