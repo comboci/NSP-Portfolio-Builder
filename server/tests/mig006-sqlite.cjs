@@ -105,23 +105,49 @@ async function ready(expected=200){
  assert.equal((await fetch(root+'v1/workspace')).status,401);
  assert.equal((await post('login',{userName:'admin',password:'wrong'})).status,401);
  const login=await post('login',{userName:'admin',password:'1234'});
- assert.equal(login.status,200);assert.equal((await login.json()).mustChange,true);
+ assert.equal(login.status,200);assert.equal((await login.json()).mustChange,false);
  const initialCookie=login.headers.get('set-cookie').split(';')[0];
- assert.equal((await fetch(root+'v1/workspace',{headers:{Cookie:initialCookie}})).status,403);
+ assert.equal((await fetch(baseUrl,{headers:{Cookie:initialCookie},redirect:'manual'})).status,200);
+ assert.equal((await fetch(root+'v1/workspace',{headers:{Cookie:initialCookie}})).status,200);
+ assert.equal((await fetch(baseUrl+'account',{headers:{Cookie:initialCookie}})).status,200);
+ // Simulate a database created by 0.4.4: legacy flags on both roles.
+ await stop();
+ const legacy=new DatabaseSync(accountFile);
+ try {
+  const row=legacy.prepare('SELECT * FROM PB_User WHERE UserName=?').get('admin');
+  assert.equal(row.MustChangePassword,0);
+  legacy.prepare('UPDATE PB_User SET MustChangePassword=1 WHERE UserName=?').run('admin');
+  legacy.prepare("INSERT INTO PB_User(UserName,PasswordHash,Role,MustChangePassword,SessionStamp,Enabled) VALUES(?,?,'reader',1,?,1)").run('reader-test',row.PasswordHash,'reader-test-stamp');
+ }finally{legacy.close();}
+ start();await ready();
+ const again=await post('login',{userName:'admin',password:'1234'});
+ assert.equal(again.status,200);assert.equal((await again.json()).mustChange,false);
+ const legacyCookie=again.headers.get('set-cookie').split(';')[0];
+ assert.equal((await fetch(baseUrl,{headers:{Cookie:legacyCookie},redirect:'manual'})).status,200);
+ assert.equal((await fetch(root+'v1/workspace',{headers:{Cookie:legacyCookie}})).status,200);
+ const reader=await post('login',{userName:'reader-test',password:'1234'});
+ assert.equal(reader.status,200);assert.equal((await reader.json()).mustChange,false);
+ const readerCookie=reader.headers.get('set-cookie').split(';')[0];
+ assert.equal((await fetch(baseUrl,{headers:{Cookie:readerCookie},redirect:'manual'})).status,200);
+ const readerSession=await(await fetch(root+'v1/session',{headers:{Cookie:readerCookie}})).json();
+ assert.equal(readerSession.role,'reader');
+ assert.equal((await fetch(root+'v1/projects',{headers:{Cookie:readerCookie}})).status,200);
+ assert.equal((await fetch(root+'v1/workspace',{headers:{Cookie:readerCookie}})).status,403);
+ assert.equal((await fetch(baseUrl+'account',{headers:{Cookie:readerCookie}})).status,200);
  const password='Local-test-Password-2026';
- const changed=await post('password',{currentPassword:'1234',newPassword:password},initialCookie);
+ const changed=await post('password',{currentPassword:'1234',newPassword:password},legacyCookie);
  assert.equal(changed.status,200);
  const cookie=changed.headers.get('set-cookie').split(';')[0];
- assert.equal((await fetch(root+'v1/workspace',{headers:{Cookie:initialCookie}})).status,401);
+ assert.equal((await fetch(root+'v1/workspace',{headers:{Cookie:legacyCookie}})).status,401);
  const session=await(await fetch(root+'v1/session',{headers:{Cookie:cookie}})).json();
  assert.equal(session.user,'admin');assert.equal(session.role,'manager');
  assert.equal((await fetch(root+'v1/workspace',{headers:{Cookie:cookie}})).status,200);
  const accountDb=new DatabaseSync(accountFile,{readOnly:true});
- try{const row=accountDb.prepare('SELECT * FROM PB_User').get();assert.equal(row.UserName,'admin');assert.equal(row.Role,'manager');assert.equal(row.MustChangePassword,0);assert.notEqual(row.PasswordHash,'1234');assert.notEqual(row.PasswordHash,password);}finally{accountDb.close();}
+ try{const row=accountDb.prepare('SELECT * FROM PB_User WHERE UserName=?').get('admin');assert.equal(row.UserName,'admin');assert.equal(row.Role,'manager');assert.equal(row.MustChangePassword,0);assert.notEqual(row.PasswordHash,'1234');assert.notEqual(row.PasswordHash,password);}finally{accountDb.close();}
  await stop();start();await ready();
  assert.equal((await post('login',{userName:'admin',password:'1234'})).status,401);
  assert.equal((await post('login',{userName:'admin',password})).status,200);
  await stop();
- console.log('PASS local SQLite first manager, login, password rotation, old session invalidation and restart.');
+ console.log('PASS optional password change for new and legacy manager/reader, role isolation, voluntary password change, session invalidation and restart.');
 
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await stop();fs.rmSync(tmp,{recursive:true,force:true});});

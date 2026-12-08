@@ -186,7 +186,7 @@ jobs:
           export Portfolio__AllowAnonymousLoopback=true
           export ASPNETCORE_URLS=http://127.0.0.1:5099
           # CI-only release identity fixture; Windows Publish validates the full file inventory.
-          node -e 'const fs=require("fs"),commit=process.env.GITHUB_SHA;fs.writeFileSync("server/bin/Release/net10.0/nsp-portfolio-release.json",JSON.stringify({contract:2,protocol:"http",sqlSchema:3,browserVersion:348,serverVersion:"0.4.4",commit,releaseId:"0.4.4-"+commit.slice(0,12)}))'
+          node -e 'const fs=require("fs"),commit=process.env.GITHUB_SHA;fs.writeFileSync("server/bin/Release/net10.0/nsp-portfolio-release.json",JSON.stringify({contract:2,protocol:"http",sqlSchema:3,browserVersion:348,serverVersion:"0.4.5",commit,releaseId:"0.4.5-"+commit.slice(0,12)}))'
           dotnet server/bin/Release/net10.0/NSP.Portfolio.Server.dll > "$RUNNER_TEMP/portfolio-http.log" 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true; cat "$RUNNER_TEMP/portfolio-http.log"' EXIT

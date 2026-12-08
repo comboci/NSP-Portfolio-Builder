@@ -12,13 +12,14 @@ internal sealed class LocalPortfolioAccounts(PortfolioDatabase database)
 {
     internal const string Scheme="PortfolioLocal";
     private const string StampClaim="nsp:account-stamp";
+    private const string RemoteAllowedClaim="nsp:remote-account-allowed";
     private readonly PasswordHasher<string> hasher=new(Microsoft.Extensions.Options.Options.Create(
         new PasswordHasherOptions{IterationCount=210000}));
     private readonly FixedWindowRateLimiter limiter=new(new FixedWindowRateLimiterOptions{
         PermitLimit=10,Window=TimeSpan.FromMinutes(1),AutoReplenishment=true,QueueLimit=0,
         QueueProcessingOrder=QueueProcessingOrder.OldestFirst
     });
-    private sealed record Account(string Name,string Hash,string Role,bool MustChange,string Stamp);
+    private sealed record Account(string Name,string Hash,string Role,string Stamp);
     private sealed record LoginInput(string? UserName,string? Password);
     private sealed record ChangeInput(string? CurrentPassword,string? NewPassword);
 
@@ -48,10 +49,10 @@ internal sealed class LocalPortfolioAccounts(PortfolioDatabase database)
             )
             """,db,tx))
             await ddl.ExecuteNonQueryAsync(ct);
-        // Owner-requested initial test credential: local-only until changed.
+        // Owner-requested initial test credential: local-only; changing it is optional.
         await using(var seed=database.Command("""
             INSERT INTO PB_User(UserName,PasswordHash,Role,MustChangePassword,SessionStamp,Enabled)
-            VALUES('admin',@hash,'manager',1,@stamp,1)
+            VALUES('admin',@hash,'manager',0,@stamp,1)
             """,db,tx))
         {
             PortfolioDatabase.AddInferred(seed,"@hash",hasher.HashPassword("admin","1234"));
@@ -71,19 +72,19 @@ internal sealed class LocalPortfolioAccounts(PortfolioDatabase database)
     private async Task<Account?> FindAsync(string name,CancellationToken ct)
     {
         await using var db=await database.OpenAsync(ct);
-        await using var cmd=database.Command("SELECT UserName,PasswordHash,Role,MustChangePassword,SessionStamp FROM PB_User WHERE UserName=@name AND Enabled=1",db);
+        await using var cmd=database.Command("SELECT UserName,PasswordHash,Role,SessionStamp FROM PB_User WHERE UserName=@name AND Enabled=1",db);
         PortfolioDatabase.AddInferred(cmd,"@name",name);
         await using var row=await cmd.ExecuteReaderAsync(ct);
-        return await row.ReadAsync(ct)?new Account(row.GetString(0),row.GetString(1),row.GetString(2),row.GetInt64(3)!=0,row.GetString(4)):null;
+        return await row.ReadAsync(ct)?new Account(row.GetString(0),row.GetString(1),row.GetString(2),row.GetString(3)):null;
     }
 
     private bool Verify(Account? account,string? password)=>
         account is not null&&password is {Length:>0 and <=256}&&
         hasher.VerifyHashedPassword(account.Name,account.Hash,password)!=PasswordVerificationResult.Failed;
 
-    private static ClaimsPrincipal Principal(Account account)=>new(new ClaimsIdentity(new[]{
+    private static ClaimsPrincipal Principal(Account account,bool remoteAllowed)=>new(new ClaimsIdentity(new[]{
         new Claim(ClaimTypes.NameIdentifier,account.Name),new Claim(ClaimTypes.Name,account.Name),
-        new Claim(StampClaim,account.Stamp)
+        new Claim(StampClaim,account.Stamp),new Claim(RemoteAllowedClaim,remoteAllowed?"1":"0")
     },Scheme));
 
     private static bool SafePost(HttpContext ctx)
@@ -104,19 +105,21 @@ internal sealed class LocalPortfolioAccounts(PortfolioDatabase database)
         catch(BadHttpRequestException){return null;}
     }
 
-    private async Task<Account?> CurrentAsync(HttpContext ctx)
+    private async Task<Account?> CurrentAsync(HttpContext ctx,bool local)
     {
         var auth=await ctx.AuthenticateAsync(Scheme);
         var name=auth.Principal?.FindFirstValue(ClaimTypes.NameIdentifier);
         var stamp=auth.Principal?.FindFirstValue(StampClaim);
         if(!auth.Succeeded||string.IsNullOrEmpty(name)||string.IsNullOrEmpty(stamp))return null;
+        // Old cookies without this claim must reauthenticate before remote use.
+        if(!local&&auth.Principal?.FindFirstValue(RemoteAllowedClaim)!="1")return null;
         var account=await FindAsync(name,ctx.RequestAborted);
         return account is not null&&account.Stamp==stamp?account:null;
     }
 
     private async Task<Account?> ChangeAsync(Account account,string password,CancellationToken ct)
     {
-        var updated=account with {Hash=hasher.HashPassword(account.Name,password),MustChange=false,Stamp=Guid.NewGuid().ToString("N")};
+        var updated=account with {Hash=hasher.HashPassword(account.Name,password),Stamp=Guid.NewGuid().ToString("N")};
         await using var db=await database.OpenAsync(ct);
         await using var cmd=database.Command("UPDATE PB_User SET PasswordHash=@hash,MustChangePassword=0,SessionStamp=@newStamp WHERE UserName=@name AND SessionStamp=@oldStamp AND Enabled=1",db);
         PortfolioDatabase.AddInferred(cmd,"@hash",updated.Hash);
@@ -149,10 +152,13 @@ internal sealed class LocalPortfolioAccounts(PortfolioDatabase database)
             if(input?.UserName is not {Length:>0 and <=128}||input.Password is not {Length:>0 and <=256})
                 return await Reply(ctx,Results.BadRequest());
             var row=await FindAsync(input.UserName,ctx.RequestAborted);
-            if(row is null||(row.MustChange&&!local)||!Verify(row,input.Password))
+            // Preserve the existing LAN protection for the public test credential,
+            // without making a password change a prerequisite to local access.
+            bool remoteAllowed=input.Password!="1234";
+            if(row is null||(!local&&!remoteAllowed)||!Verify(row,input.Password))
                 return await Reply(ctx,Results.Unauthorized());
-            await ctx.SignInAsync(Scheme,Principal(row));
-            return await Reply(ctx,Results.Ok(new{mustChange=row.MustChange}));
+            await ctx.SignInAsync(Scheme,Principal(row,remoteAllowed));
+            return await Reply(ctx,Results.Ok(new{mustChange=false}));
         }
         if(post&&path=="/api/v1/auth/logout")
         {
@@ -160,10 +166,9 @@ internal sealed class LocalPortfolioAccounts(PortfolioDatabase database)
             await ctx.SignOutAsync(Scheme);
             return await Reply(ctx,Results.Ok());
         }
-        var account=await CurrentAsync(ctx);
+        var account=await CurrentAsync(ctx,local);
         if(account is null)
             return await Reply(ctx,get&&(path=="/"||path=="/account")?Results.Redirect("/login"):Results.Unauthorized());
-        if(account.MustChange&&!local)return await Reply(ctx,Results.StatusCode(403));
         if(get&&path=="/account")
             return await Reply(ctx,Results.Content(AccountHtml,"text/html; charset=utf-8"));
         if(post&&path=="/api/v1/auth/password")
@@ -177,12 +182,12 @@ internal sealed class LocalPortfolioAccounts(PortfolioDatabase database)
                 return await Reply(ctx,Results.BadRequest());
             var updated=await ChangeAsync(account,input.NewPassword,ctx.RequestAborted);
             if(updated is null)return await Reply(ctx,Results.Conflict());
-            await ctx.SignInAsync(Scheme,Principal(updated));
+            await ctx.SignInAsync(Scheme,Principal(updated,true));
             return await Reply(ctx,Results.Ok());
         }
-        if(account.MustChange)
-            return await Reply(ctx,get&&path=="/"?Results.Redirect("/account"):Results.StatusCode(403));
-        ctx.User=Principal(account);
+        // The legacy MustChangePassword column is retained for schema compatibility
+        // but no longer controls login or access for any role.
+        ctx.User=Principal(account,local?ctx.User.FindFirstValue(RemoteAllowedClaim)=="1":true);
         return account.Role=="manager"?PortfolioRole.Manager:PortfolioRole.Reader;
     }
 
@@ -200,14 +205,14 @@ internal sealed class LocalPortfolioAccounts(PortfolioDatabase database)
 <main><h2>ورود به Portfolio Builder</h2><form id="login"><label>نام کاربری<input id="name" autocomplete="username" required maxlength="128"></label><label>رمز عبور<input id="password" type="password" autocomplete="current-password" required maxlength="256"></label><button>ورود</button></form><p id="status" role="status"></p></main>
 <script>
 document.getElementById('login').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('button'),s=document.getElementById('status');b.disabled=true;
-try{const r=await fetch('/api/v1/auth/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-NSP-Write':'1'},body:JSON.stringify({userName:document.getElementById('name').value,password:document.getElementById('password').value})});if(!r.ok){s.textContent=r.status===429?'تعداد تلاش‌ها زیاد است.':'ورود ناموفق بود.';return;}const data=await r.json();location.replace(data.mustChange?'/account':'/');}catch{s.textContent='ارتباط با سرور برقرار نشد.';}finally{b.disabled=false;document.getElementById('password').value='';}});
+try{const r=await fetch('/api/v1/auth/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-NSP-Write':'1'},body:JSON.stringify({userName:document.getElementById('name').value,password:document.getElementById('password').value})});if(!r.ok){s.textContent=r.status===429?'تعداد تلاش‌ها زیاد است.':'ورود ناموفق بود.';return;}location.replace('/');}catch{s.textContent='ارتباط با سرور برقرار نشد.';}finally{b.disabled=false;document.getElementById('password').value='';}});
 </script></html>
 """;
     private const string AccountHtml="""
 <!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NSP Portfolio - حساب</title>
 <style>body{font:16px Tahoma,Arial,sans-serif;background:#eef2f5;color:#243447}main{max-width:420px;margin:12vh auto;background:white;padding:25px;border-radius:12px}input,button{box-sizing:border-box;width:100%;padding:12px;margin:8px 0}button{cursor:pointer}</style>
-<main><h2>حساب کاربری</h2><p>در نخستین ورود، رمز اولیه باید تغییر کند.</p><form id="change"><label>رمز فعلی<input id="old" type="password" autocomplete="current-password" required maxlength="256"></label><label>رمز جدید (حداقل ۱۲ نویسه)<input id="new" type="password" autocomplete="new-password" required minlength="12" maxlength="256"></label><button>تغییر رمز و ورود</button></form><button id="logout">خروج</button><a href="/">بازگشت</a><p id="status" role="status"></p></main>
+<main><h2>حساب کاربری</h2><p>تغییر رمز عبور اختیاری است. برای افزایش امنیت، انتخاب رمز قوی توصیه می‌شود.</p><form id="change"><label>رمز فعلی<input id="old" type="password" autocomplete="current-password" required maxlength="256"></label><label>رمز جدید (حداقل ۱۲ نویسه)<input id="new" type="password" autocomplete="new-password" required minlength="12" maxlength="256"></label><button>تغییر رمز</button></form><button id="logout">خروج</button><a href="/">بازگشت</a><p id="status" role="status"></p></main>
 <script>
 const post=(url,data)=>fetch(url,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-NSP-Write':'1'},body:JSON.stringify(data)});
 document.getElementById('change').addEventListener('submit',async e=>{e.preventDefault();const b=e.currentTarget.querySelector('button'),s=document.getElementById('status');b.disabled=true;
