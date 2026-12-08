@@ -18203,6 +18203,12 @@ body.v284-hide-object-names [data-v13-canvas-host] .v89-block-title{display:none
  .nsp-tray-row>button:focus-visible{outline:2px solid #087b80;outline-offset:-2px}
  .nsp-tray-row svg{width:15px;height:15px;flex:none}
  .nsp-tray-row bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .nsp-tray-menu{position:fixed;bottom:calc(var(--nsp-tray-height) + 6px);z-index:130;display:grid;
+  gap:3px;min-width:175px;max-width:230px;padding:6px;border:1px solid #a9bdc8;
+  border-radius:6px;background:#fff;color:#203a4d;box-shadow:0 8px 24px #17304433;direction:rtl}
+ .nsp-tray-menu button{width:100%;text-align:right;min-height:30px;padding:5px 8px;background:transparent;border:0;border-radius:4px;color:inherit}
+ .nsp-tray-menu button:hover,.nsp-tray-menu button:focus{background:#e5f1f2}
+ .nsp-tray-menu details{padding:4px 6px}.nsp-tray-menu summary{cursor:pointer}
 }
 @media screen and (max-width:600px){
  body:has(.nsp-tray){--nsp-tray-height:76px;--nsp-tray-edge:50vw}
@@ -18265,6 +18271,45 @@ async function addControl(p,type){
  if(p===pfc()&&pageId===V.editor.currentPage()?.pageId)selectDataTarget(p,{control:id});
  return id;
 }
+function closeTrayMenu(editor){
+ editor.querySelector('[data-nsp-tray-menu]')?.remove();
+}
+function openTrayMenu(editor,p,anchor,control){
+ closeTrayMenu(editor);
+ const menu=make('div',{class:'nsp-tray-menu','data-nsp-tray-menu':'',role:'menu','aria-label':control?'عملیات کنترل داده':'افزودن کنترل داده'});
+ function action(title,fn){
+  const item=btn(title,()=>{menu.remove();fn();},{role:'menuitem'});
+  menu.append(item);return item;
+ }
+ if(control){
+  action('ویژگی‌ها',()=>selectDataTarget(p,{control:control.id}));
+  action('حذف',()=>{void N.removeControl(p,control.id);});
+  const submenu=make('details',{},[make('summary',{text:'تبدیل به…'})]);
+  const alternatives=Object.entries(labels).filter(([type])=>type!==control.type);
+  for(const [type,label] of alternatives){
+   const item=btn(label,()=>{menu.remove();
+    if(control.entries?.length){alert('برای تبدیل نوع کنترل، ابتدا موارد وابسته و ورودی‌های آن را بررسی و تخلیه کنید.');return;}
+    if(!confirm('نوع کنترل به '+label+' تغییر کند؟'))return;
+    void change(p,'nspDataControls',a=>{
+     const c=a.find(x=>x.id===control.id);if(!c||c.entries?.length)return false;
+     c.type=type;c.name=label;
+    });
+   });
+   submenu.append(item);
+  }
+  menu.append(submenu);
+ }else{
+  for(const [type,label] of Object.entries(labels))action(label,()=>{void addControl(p,type);});
+ }
+ editor.querySelector('[data-nsp-tray]').append(menu);
+ const rect=anchor.getBoundingClientRect();
+ const left=Math.max(8,Math.min(window.innerWidth-230,rect.left+rect.width/2-105));
+ menu.style.left=left+'px';
+ const dismiss=e=>{if(!menu.contains(e.target)&&!anchor.contains(e.target)){menu.remove();document.removeEventListener('pointerdown',dismiss,true);}};
+ document.addEventListener('pointerdown',dismiss,true);
+ menu.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.remove();anchor.focus();}});
+ menu.querySelector('button')?.focus();
+}
 function patch(){
  const editor=document.querySelector('[data-v13-editor]');if(!editor)return;
  const slot=editor.querySelector('[data-v220-toolbox-slot]'),p=pfc(),draft=N.definitionEditor?.isDraft?.();
@@ -18281,16 +18326,22 @@ function patch(){
   if(p){for(const d of N.toolDefinitions?.()||[]){const b=btn(d.name,()=>N.insert(d),{'data-nsp-insert':d.id,draggable:true});b.ondragstart=e=>e.dataTransfer.setData(C,d.id);host.append(b);}
     if(N.definitionEditor)host.append(btn('Component Editor',()=>N.definitionEditor.navigate()));}
   slot.querySelector('[data-nsp-tools]').append(host);
+  // Data controls are nonvisual components: create and manage them in the bottom tray, not the toolbox.
   slot.querySelector('[data-nsp-data-tools]')?.remove();
-  if(p){const g=group('Data Controls','data-nsp-data-tools');for(const [type,name] of Object.entries(labels)){const b=btn(name,()=>addControl(p,type),{'data-nsp-add-control':type,draggable:true});b.ondragstart=e=>e.dataTransfer.setData(K,type);g.append(b);}slot.append(g);}
  }
  editor.querySelector('[data-nsp-tray]')?.remove();
  if(!p)return;
  const u=view(p),target=V.editor.nspDataTarget();
  u.control=target?.control;u.section=target?.section;
  const row=make('div',{class:'nsp-tray-row'}),tray=make('aside',{class:'nsp-tray no-print','data-nsp-tray':'','aria-label':'کنترل‌های غیرچاپی پورتفولیو'},[row]);
- for(const c of collections(p))row.append(trayButton(c.name,c.type,()=>selectDataTarget(p,{control:c.id}),{'data-nsp-control':c.id,'aria-pressed':u.control===c.id}));
+ for(const c of collections(p)){
+  const controlButton=trayButton(c.name,c.type,()=>{selectDataTarget(p,{control:c.id});openTrayMenu(editor,p,controlButton,c);},
+   {'data-nsp-control':c.id,'aria-pressed':u.control===c.id});
+  row.append(controlButton);
+ }
  N.mountTray?.(p,row,u);
+ const createButton=trayButton('افزودن کنترل','logo',()=>openTrayMenu(editor,p,createButton,null),{'data-nsp-add-control-menu':''});
+ row.append(createButton);
  const inspector=editor.querySelector('[data-nsp-inspector]');
  if(inspector){
   inspector.replaceChildren();
