@@ -7541,8 +7541,9 @@ const style=document.createElement('style');style.textContent='.v72-tile-plus{po
   function v85PageSidebar(){
     const pages=state.pages||[],portfolio=(state.portfolios||[]).find(p=>p.id===state.activePortfolioId);
     return '<aside class="v85-sidebar no-print" aria-label="فهرست صفحات پورتفولیو">'+
-     '<div class="v85-sidebar-head"><div class="v85-sidebar-title"><strong>صفحات «'+html(portfolio?.name||'پورتفولیو')+'»</strong>'+
+     '<div class="v85-sidebar-head"><div class="v85-pages-bar"><span>صفحات</span>'+
        '<button class="btn primary" type="button" data-v137-action="new-page" aria-label="افزودن صفحه" title="افزودن صفحه">+</button></div>'+
+       '<strong>صفحات «'+html(portfolio?.name||'پورتفولیو')+'»</strong>'+
        '<small>'+pages.length+' صفحه · جابه‌جایی با کشیدن یا فلش‌ها</small></div>'+
      '<div class="v85-page-stack">'+pages.map((p,i)=>{
        const style=p.locked&&p.snapshot?.v13?(p.snapshot.style||{}):(p.pageStyleOverrides||{});
@@ -11140,9 +11141,10 @@ document.addEventListener('click',function(event){
 .v85-portfolio-layout>.v17-page-workspace{min-width:0;max-width:100%;margin:0}
 .v85-sidebar{min-width:0;position:sticky;top:10px;max-height:calc(100vh - 35px);display:flex;flex-direction:column;background:#f8fbfc;border:1px solid #c7d8e1;border-radius:9px;padding:10px}
 .v85-sidebar-head{display:flex;flex-direction:column;gap:8px;padding:6px 4px 12px;border-bottom:1px solid #d5e1e6}
-.v85-sidebar-title{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.v85-sidebar-title strong{min-width:0;overflow-wrap:anywhere}
-.v85-sidebar-title .btn{flex:none;width:30px;height:30px;padding:0;font-size:18px;line-height:1}
+.v85-pages-bar{display:flex;align-items:center;gap:5px}
+.v85-pages-bar>span{color:#486577;font-size:11px;font-weight:700}
+.v85-pages-bar .btn{flex:none;width:28px;height:28px;padding:0;font-size:18px;line-height:1}
+.v85-sidebar-head>strong{min-width:0;overflow-wrap:anywhere}
 .v85-sidebar-head small{font-size:11px;color:#687e89}
 .v85-page-stack{overflow:auto;overscroll-behavior:contain;padding:8px 2px 12px;display:flex;flex-direction:column;gap:10px;min-height:100px}
 .v85-page-item{background:#fff;border:2px solid #d9e6eb;border-radius:9px;padding:8px 6px;cursor:pointer;outline-offset:2px;min-width:0}
@@ -17041,6 +17043,7 @@ addZipImportButton();
  body.v285-docks .v283-pages-slot>.v85-sidebar{position:relative;top:auto;width:100%;max-height:calc(100vh - 115px)}
  body.v285-docks .v283-dock-pin{display:inline-flex!important;align-items:center;justify-content:center;gap:5px;min-height:28px;padding:4px 7px;border:1px solid #c5d8df;border-radius:5px;color:#36576a;background:#f2f7fa;font-size:11px;font-weight:700;width:auto;margin:0}
  body.v285-docks .v283-pinbar{display:flex!important;align-items:center;justify-content:space-between;gap:5px;margin:0 0 7px}
+ body.v285-docks .v85-pages-bar>.v283-dock-pin{margin-inline-start:auto}
  body.v285-docks .v283-pinbar>span{color:#486577;font-size:11px;font-weight:700}
  body.v285-docks .v283-dock-pin:hover,body.v285-docks .v283-edge-tab:hover{background:#e4f3f3;border-color:#087b80}
  body.v285-docks .v283-dock-pin[aria-pressed="true"] svg{transform:rotate(0deg)}
@@ -17158,9 +17161,13 @@ addZipImportButton();
   }
   // The application's render routine replaces navigation contents but not its root.
   const host=key==='pages'?(panel.querySelector('.v85-sidebar-head')||panel):panel;
-  if(!host.querySelector(':scope > .v283-pinbar')){
-   const bar=document.createElement('div');bar.className='v283-pinbar';
-   const title=document.createElement('span');title.textContent=label;
+  let bar=host.querySelector(':scope > .v85-pages-bar, :scope > .v283-pinbar');
+  if(!bar){
+   bar=document.createElement('div');bar.className='v283-pinbar';
+   const title=document.createElement('span');title.textContent=label;bar.append(title);
+   host.prepend(bar);
+  }
+  if(!bar.querySelector('.v283-dock-pin')){
    const pin=document.createElement('button');pin.type='button';pin.className='v283-dock-pin';
    pin.addEventListener('click',e=>{
     e.preventDefault();e.stopPropagation();
@@ -17171,7 +17178,7 @@ addZipImportButton();
      rail?.focus({preventScroll:true});setOpen(slot,false);
     }else pin.focus({preventScroll:true});
    });
-   bar.append(title,pin);host.prepend(bar);
+   bar.append(pin);
   }
   setPinned(slot,preferences[key],false);
   if(restoreOpen)setOpen(slot,true);
