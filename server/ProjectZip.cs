@@ -20,6 +20,14 @@ internal static partial class ProjectZip
         var parts=name.Split('/');
         return name=="project.json"||(parts.Length==3&&parts[0]=="project file"&&Folder(parts[1])&&parts[2]=="project.json");
     }
+    // Compatibility with the portable browser-era project packages. Only
+    // recognized sidecars may be skipped, never treated as project assets or code.
+    private static bool AuxiliaryName(string name)=>
+        name is "README.txt" or "README.md" or "README-FA.md" or "README-FA.txt"
+            or "SCALE-FIX-FA.txt" or "validation-fa.json" or "conversion-report.json"
+            or "static-validation.json" or "transport-validation.json" or "zip-validation.json"
+            or "Builder-Update/index.html" or "Builder-Update/README-FA.txt"
+        ||(name.StartsWith("Preview/",StringComparison.Ordinal)&&ImageName(name[8..]));
     private static bool SafePath(string name)=>name.Length is >0 and <=512&&!name.StartsWith('/')&&!name.Contains('\\')&&
         !name.Any(char.IsControl)&&!name.Contains(':')&&name.TrimEnd('/').Split('/').All(p=>p.Length>0&&p!="."&&p!="..");
     private static readonly uint[] Table=Enumerable.Range(0,256).Select(i=>{
@@ -62,7 +70,7 @@ internal static partial class ProjectZip
         if(archive.Entries.Count is <1 or >MaxFiles)throw new InvalidDataException("Invalid archive entry count.");
         var seen=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var images=new Dictionary<string,string>(StringComparer.Ordinal);
-        string? json=null;long total=0,imageBytes=0;
+        string? json=null;long total=0,imageBytes=0;int ignored=0;
         foreach(var entry in archive.Entries)
         {
             ct.ThrowIfCancellationRequested();
@@ -71,18 +79,23 @@ internal static partial class ProjectZip
                 throw new InvalidDataException("Unsafe or duplicate ZIP path.");
             if(path.EndsWith('/'))
             {
-                if(entry.Length!=0)throw new InvalidDataException("Invalid directory entry.");
+                if(entry.Length!=0||entry.IsEncrypted)throw new InvalidDataException("Invalid directory entry.");
                 continue;
             }
             bool project=ProjectName(path),image=path.StartsWith("Image/",StringComparison.Ordinal)&&ImageName(path[6..]);
-            if(!project&&!image)throw new InvalidDataException("Unexpected file outside NSP project scope.");
-            if(entry.Length is <=0 or >MaxEntry||entry.IsEncrypted)throw new InvalidDataException("Invalid ZIP entry.");
+            bool auxiliary=!project&&!image&&AuxiliaryName(path);
+            if(!project&&!image&&!auxiliary)throw new InvalidDataException("Unexpected file outside NSP project scope: "+path);
+            if(entry.Length<0||entry.Length>MaxEntry||(!auxiliary&&entry.Length==0)||entry.IsEncrypted)
+                throw new InvalidDataException("Invalid ZIP entry: "+path);
             total+=entry.Length;
             if(total>MaxExpanded)throw new InvalidDataException("Expanded ZIP exceeds limit.");
             await using var input=entry.Open();
             var content=await BoundedRead(input,(int)entry.Length,ct);
             if(content.LongLength!=entry.Length||Crc(content)!=entry.Crc32)
-                throw new InvalidDataException("ZIP CRC/length mismatch.");
+                throw new InvalidDataException("ZIP CRC/length mismatch: "+path);
+            // All sidecars count against the same archive limits and pass CRC,
+            // but their bytes are discarded. No HTML/JS is loaded or published.
+            if(auxiliary){ignored++;continue;}
             if(project)
             {
                 if(json is not null)throw new InvalidDataException("Multiple project.json files.");
@@ -96,7 +109,7 @@ internal static partial class ProjectZip
             }
         }
         if(json is null)throw new InvalidDataException("Missing project.json.");
-        return new {projectJson=json,images,entryCount=images.Count+1,expandedBytes=total};
+        return new {projectJson=json,images,entryCount=images.Count+1,ignoredEntryCount=ignored,expandedBytes=total};
     }
     internal static async Task<byte[]> ExportAsync(IFormCollection form,CancellationToken ct)
     {

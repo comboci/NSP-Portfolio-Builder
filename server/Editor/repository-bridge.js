@@ -4,8 +4,38 @@ async function serverZipRequest(path,body,contentType=null){
  const headers={'X-NSP-Write':'1'};
  if(contentType)headers['Content-Type']=contentType;
  const response=await fetch('./api/v1/transport/zip/'+path,{method:'POST',credentials:'same-origin',cache:'no-store',headers,body});
- if(!response.ok)throw Error('ZIP server HTTP '+response.status+'؛ فایل یا تنظیمات سرور را بررسی کنید.');
+ if(!response.ok){
+  let detail='';
+  try{
+   const type=response.headers.get('content-type')||'';
+   if(type.includes('json')){
+    const data=await response.json();
+    const message=data?.message||data?.detail||data?.error||data?.title;
+    if(typeof message==='string')detail=message;
+   }else if(type.includes('text/plain'))detail=await response.text();
+  }catch{/* Preserve HTTP status when the response is not readable. */}
+  detail=detail.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,' ').trim().slice(0,1200);
+  throw Error('ZIP server HTTP '+response.status+'؛ '+(detail||'فایل یا تنظیمات سرور را بررسی کنید.'));
+ }
  return response;
+}
+function showServerZipError(title,error){
+ const message=String(error?.message||error);
+ // In-app RTL modal using the existing editor dialog styling. Keep all
+ // server-provided strings as plain text, never markup.
+ const dialog=document.createElement('dialog');
+ if(typeof dialog.showModal!=='function'){alert(title+': '+message);return;}
+ dialog.dir='rtl';dialog.className='v280-zip-progress no-print';
+ dialog.setAttribute('aria-label',title);
+ const heading=document.createElement('h3');heading.textContent=title;
+ const detail=document.createElement('p');detail.textContent=message;
+ detail.style.whiteSpace='pre-wrap';detail.style.overflowWrap='anywhere';detail.style.maxHeight='40vh';detail.style.overflow='auto';
+ const form=document.createElement('form');form.method='dialog';
+ const button=document.createElement('button');button.type='submit';button.textContent='تأیید';button.autofocus=true;
+ form.append(button);dialog.append(heading,detail,form);
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+ document.body.appendChild(dialog);
+ try{dialog.showModal();}catch{dialog.remove();alert(title+': '+message);}
 }
 async function serverReadZip(file,progress=null){
  if(!file||file.size<=0||file.size>64*1024*1024)fail('حجم ZIP نامعتبر است.');
@@ -60,7 +90,7 @@ chooseRepositoryZip=function(){
    if(await serverImportZip(file,owner,progress.update))await progress.success();
   }catch(e){error=e;}
   finally{progress?.close();if(acquired)busy=false;}
-  if(error)alert('ورود ZIP تأیید نشد: '+String(error?.message||error));
+  if(error)showServerZipError('ورود ZIP تأیید نشد',error);
  },{once:true});
  input.addEventListener('cancel',()=>input.remove(),{once:true});
  try{input.click();}catch(e){input.remove();alert(String(e?.message||e));}
@@ -99,7 +129,7 @@ v345ExportProjectZip=async function(projectId){
   try{document.body.appendChild(a);a.click();}
   finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
   bar.value=3;return true;
- }catch(e){alert('خروجی ZIP تأیید نشد: '+String(e?.message||e));return false;}
+ }catch(e){dialog?.remove();dialog=null;showServerZipError('خروجی ZIP تأیید نشد',e);return false;}
  finally{dialog?.remove();busy=false;}
 };
 window.v345ExportProjectZip=v345ExportProjectZip;
