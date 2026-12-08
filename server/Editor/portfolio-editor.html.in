@@ -11241,6 +11241,19 @@ window.v30PrintPortfolio=async function(id){
 .v31-floating-menu button{background:white;border:0;text-align:right;padding:9px;cursor:pointer}
 .v31-floating-menu button:hover{background:#e9f1f5}
 .v28-actions[open] .v28-action-menu{display:none!important}
+.nsp-recovery-cover {
+  position:fixed; inset:0; z-index:2147483646; background:#fffffff0;
+  display:flex; align-items:center; justify-content:center; gap:.65rem; direction:rtl;
+}
+.nsp-recovery-cover::before {
+  content:""; width:1.2rem; height:1.2rem; box-sizing:border-box; flex:none;
+  border:2px solid #c5d7db; border-top-color:#0c7479; border-radius:50%;
+  animation:nsp-recovery-spin .85s linear infinite;
+}
+@keyframes nsp-recovery-spin { to { transform:rotate(1turn) } }
+@media (prefers-reduced-motion:reduce) {
+  .nsp-recovery-cover::before { animation:none }
+}
 </style>
 
 <script id="v74-storage">
@@ -11251,7 +11264,11 @@ let ready=false,db=null,queue=Promise.resolve(),revision=0,completed=0,lastError
 // TASK-038: a later successful write must never conceal an earlier failed scope.
 const failedWrites=new Map();
 const badge=document.createElement('div');badge.className='nsp-storage-status no-print';badge.style.cssText='position:fixed;bottom:4px;left:8px;z-index:99999;background:#fff;padding:4px;border:1px solid #ccd6da;font-size:11px';document.body.appendChild(badge);
-const cover=document.createElement('div');cover.className='no-print';cover.style.cssText='position:fixed;inset:0;z-index:2147483646;background:#fffffff0;display:grid;place-items:center';cover.textContent='در حال بازیابی پروژه…';document.body.appendChild(cover);
+const cover=document.createElement('div');
+cover.className='nsp-recovery-cover no-print';
+cover.setAttribute('role','status');
+cover.textContent='در حال بازیابی پروژه…';
+document.body.appendChild(cover);
 // TASK-044 / V136: diagnostics are in-memory and strictly metadata-only.
 // Never export project/portfolio identifiers, file paths, user content, image bytes or raw errors.
 const storageIncidents=[];
