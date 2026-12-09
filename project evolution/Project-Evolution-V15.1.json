@@ -77,6 +77,37 @@
   },
   "active_tasks": [
     {
+      "id": "RR-089",
+      "mission": "PB-PERF-07",
+      "title": "پایدارسازی SDK و ورودی‌های Build/Publish سرور Portfolio",
+      "type": "engineering_performance",
+      "screen_or_flow": "Native dotnet publish / generic GWD Full IIS Deploy",
+      "reproduction_steps": [
+        "Compare 0.4.6 and 0.4.7 diagnostic history",
+        "Run isolated fixed-HEAD cold/warm publish with SDK 10 and binlog",
+        "Verify actual artifacts and local output exclusions"
+      ],
+      "observed": "2026-12-08 GWD V402: 43.6896 vs 97.7041 seconds; one Csc each, 8.353 vs 22.791 s; native SDK 11.0.100 selected in both despite project net10.0 and documented SDK 10. No controlled same-input comparison.",
+      "expected": "Use stable supported SDK 10 feature band, retain native Restore/Csc/SourceLink and embedded resources, prevent diagnostic/local-output inputs from entering native default compile/publish globs; verify actual output with normal SDK incremental build.",
+      "severity": "medium",
+      "source_commit": "bc3a59c1c62b5a2af00c1b2c63c26d230221f2e0",
+      "fix_commit": null,
+      "fix_version": "Browser 351 / Server 0.4.7 (build tooling only)",
+      "implementation": "Pending source changes",
+      "status": "open",
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Check selected SDK 10.0.x",
+          "Compare same-HEAD warm publish and cold publish with exact DLL/editor content proof",
+          "Verify embedded JS/SQL resource identities and no local diagnostic inputs or outputs in publish",
+          "No operational DB or IIS changes"
+        ]
+      },
+      "created_at": "2026-12-09",
+      "updated_at": "2026-12-09"
+    },
+    {
       "id": "RR-001",
       "title": "پیش‌فرض نام هنگام ساخت قالب جدید",
       "type": "ux_improvement",
