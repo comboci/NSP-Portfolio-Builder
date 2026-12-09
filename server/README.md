@@ -97,13 +97,16 @@ transitional design, not the long-term page-level persistence engine.
 
 ## Build & publish
 
-Build machine prerequisites: .NET **10 SDK** and NuGet restore access.
+Build machine prerequisites: stable .NET **10 SDK** and NuGet restore access. From the repository root, `global.json` selects an installed .NET 10 feature band (latestFeature), not an unrelated installed SDK 11. Keep the existing bin/obj for warm incremental work. The server project excludes local tests/diagnostic-output roots from default SDK items, without changing its embedded scripts, schema, or linked EditorSource content.
+
+For an ordinary folder publish, use exactly one native command. MSBuild owns restore and compilation; do not prepend restore/build or force a compiler skip. Choose a new isolated output folder, outside source and IIS:
 
 ```powershell
-dotnet restore .\server\NSP.Portfolio.Server.csproj
-dotnet build .\server\NSP.Portfolio.Server.csproj -c Release --no-restore
-dotnet publish .\server\NSP.Portfolio.Server.csproj -c Release -o C:\Build\NSPPortfolioPublish
+dotnet --version
+dotnet publish .\server\NSP.Portfolio.Server.csproj -c Release -o D:\Build\NSPPortfolioPublish --verbosity minimal "-clp:PerformanceSummary;DisableConsoleColor"
 ```
+
+For isolated incremental acceptance, repeat at a fixed HEAD with the same SDK/configuration/cache and a different empty output path. Add a binlog outside the checkout when diagnosing unexpected Csc/Restore. Use `node scripts/verify-native-build-policy.cjs` for static checks and `--evaluate` for actual read-only SDK item evaluation. Neither verifier starts the application, accesses a database or deploys.
 
 GWD: add a **new project profile** pointed at the `server` folder, or select
 the prepared publish folder. Configure a separate IIS website `NSPPortfolio`,

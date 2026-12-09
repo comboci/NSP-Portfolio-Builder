@@ -1,0 +1,61 @@
+// Static source checks or explicit read-only SDK evaluation.
+// No restore, application build, database, IIS, or deployment.
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const {spawnSync}=require('node:child_process');
+const root=path.resolve(__dirname,'..');
+const project=path.join(root,'server','NSP.Portfolio.Server.csproj');
+const config=JSON.parse(fs.readFileSync(path.join(root,'global.json'),'utf8'));
+assert.deepEqual(config.sdk,{version:'10.0.100',rollForward:'latestFeature',allowPrerelease:false});
+const xml=fs.readFileSync(project,'utf8');
+const manifest=JSON.parse(fs.readFileSync(path.join(root,'deployment.manifest.json'),'utf8'));
+assert.match(xml,/<TargetFramework>net10\.0<\/TargetFramework>/);
+assert.ok(xml.includes('<Version>'+manifest.version+'</Version>'));
+assert.equal(manifest.backend.project,'server/NSP.Portfolio.Server.csproj');
+assert.equal(manifest.database.provider,'SQLite');
+assert.ok(xml.includes('<DefaultItemExcludes>$(DefaultItemExcludes);tests/**;artifacts/**;outputs/**;TestResults/**;Editor/**/*.test.cjs</DefaultItemExcludes>'));
+assert.doesNotMatch(xml,/<(?:SkipCompilerExecution|BuildProjectReferences|DisableFastUpToDateCheck|NoRestore|NoBuild|EnableDefaultCompileItems|IncludeSourceRevisionInInformationalVersion)>/);
+const embedded=[
+  ['Sqlite/schema3.sql','NSP.Portfolio.Server.sqlite-schema3.sql'],
+  ...['workspace-client.js','sha256-http.js','storage-bridge.js','repository-bridge.js'].map(x=>['Editor/'+x,'NSP.Portfolio.Server.'+x])
+];
+const linked=[
+  ['../deployment.manifest.json','deployment.manifest.json'],
+  ['Editor/portfolio-editor.html.in','EditorSource/index.html'],
+  ...['feature.js','feature.json','SECTIONS_STRUCTURE.json'].map(x=>['../Portfolio Instruction/'+x,'EditorSource/Portfolio Instruction/'+x])
+];
+for(const [file,name] of embedded){
+  assert.ok(xml.includes('<EmbeddedResource Include="'+file+'" LogicalName="'+name+'" />'));
+  assert.ok(fs.statSync(path.resolve(path.dirname(project),file)).isFile());
+}
+for(const [file,target] of linked){
+  assert.ok(xml.includes('<Content Include="'+file+'" Link="'+target+'" TargetPath="'+target+'" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />'));
+  assert.ok(fs.statSync(path.resolve(path.dirname(project),file)).isFile());
+}
+const args=process.argv.slice(2);
+assert.ok(!args.length||(args.length===1&&args[0]==='--evaluate'),'Use no arguments or --evaluate');
+console.log('PASS static SDK, native compiler, embedded and linked content contracts');
+if(args.length){
+  const env={...process.env,DOTNET_NOLOGO:'1',DOTNET_CLI_UI_LANGUAGE:'en-US'};
+  const run=args=>{
+    const r=spawnSync('dotnet',args,{cwd:root,env,encoding:'utf8',timeout:60000,maxBuffer:16*1024*1024,windowsHide:true});
+    assert.ifError(r.error);assert.equal(r.status,0,r.stderr+'\n'+r.stdout);return r.stdout.trim();
+  };
+  assert.match(run(['--version']),/^10\.0\.\d+$/,'selected SDK must be stable .NET 10');
+  const actual=JSON.parse(run(['msbuild',project,'-nologo','-p:Configuration=Release','-getProperty:TargetFramework','-getItem:Compile,Content,EmbeddedResource']));
+  assert.equal(actual.Properties.TargetFramework,'net10.0');
+  const rel=i=>path.relative(path.dirname(project),i.FullPath??path.resolve(path.dirname(project),i.Identity)).split(path.sep).join('/').toLowerCase();
+  const reserved=p=>/^(?:tests|artifacts|outputs|testresults)\//.test(p)||/^editor\/.*\.test\.cjs$/.test(p);
+  assert.ok(actual.Items.Compile.some(i=>rel(i)==='program.cs'),'real managed entry point retained');
+  for(const kind of ['Compile','Content','EmbeddedResource']){
+    assert.ok(actual.Items[kind].every(i=>!reserved(rel(i))),kind+' excludes project-local diagnostic roots');
+  }
+  for(const [file,name] of embedded){
+    assert.ok(actual.Items.EmbeddedResource.some(i=>rel(i)===file.toLowerCase()&&i.LogicalName===name),'embedded resource retained: '+file);
+  }
+  for(const [file,target] of linked){
+    assert.ok(actual.Items.Content.some(i=>rel(i)===file.toLowerCase()&&i.TargetPath?.replace(/\\/g,'/')===target),'linked content retained: '+target);
+  }
+  console.log('PASS native SDK item evaluation; compile/publish and runtime NOT_RUN');
+}else console.log('Native SDK evaluation, compile/publish and runtime NOT_RUN');
