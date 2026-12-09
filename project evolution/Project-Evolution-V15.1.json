@@ -91,10 +91,10 @@
       "expected": "Use stable supported SDK 10 feature band, retain native Restore/Csc/SourceLink and embedded resources, prevent diagnostic/local-output inputs from entering native default compile/publish globs; verify actual output with normal SDK incremental build.",
       "severity": "medium",
       "source_commit": "bc3a59c1c62b5a2af00c1b2c63c26d230221f2e0",
-      "fix_commit": null,
+      "fix_commit": "2a120b39adef1975e3c1da381ebf3d22fe4a490b",
       "fix_version": "Browser 351 / Server 0.4.7 (build tooling only)",
-      "implementation": "Pending source changes",
-      "status": "open",
+      "implementation": "Root global.json selects stable .NET 10 SDK feature band (10.0.100 minimum, latestFeature, no prerelease). Actual V402 owner logs selected SDK 11.0.100 for both 0.4.6 and 0.4.7; SDK selection was uncontrolled despite documented .NET 10. Native SDK Restore/Csc, SourceLink and all explicit five embedded and five linked content items preserved. Add only known local test/diagnostic-output default-item exclusions in server csproj (tests, artifacts, outputs, TestResults and Editor .test.cjs); no tracked C# in excluded roots. Normal folder publish documentation now one dotnet publish, not separate restore/build. Add static/native read-only SDK item verifier; existing manual workflows unchanged. Server 0.4.7, Browser 351, schema 3 and all runtime/database/manifest code unchanged. GWD V409 companion source 42e4c1678a5026a3d10ae6a40e886fb2bdb79620 reduces repeated fixed protected-path resolution without weakening destination/hash/mutation guards. Exact 22 source/whole-tree checks PASS, 848 original blobs unchanged. No native .NET SDK installed in execution environment; actual verifier invocation, SDK evaluation, Restore/Csc, Publish, runtime and performance NOT_RUN. Historical 43.6896 vs 97.7041 s are different version runs; exact invalidation cause not proven; no measured saving. First SDK/project edit can require legitimate restore/compile. Report project evolution/PB-PERF-07-BUILD-PUBLISH-FA.md.",
+      "status": "source_fixed_pending_owner_runtime",
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -102,7 +102,8 @@
           "Compare same-HEAD warm publish and cold publish with exact DLL/editor content proof",
           "Verify embedded JS/SQL resource identities and no local diagnostic inputs or outputs in publish",
           "No operational DB or IIS changes"
-        ]
+        ],
+        "notes": "SOURCE_FIXED only; 22 source/whole-tree checks passed, native verifier and Windows acceptance not run. No automatic CI or DB/IIS access."
       },
       "created_at": "2026-12-09",
       "updated_at": "2026-12-09"
