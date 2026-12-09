@@ -90,17 +90,18 @@
       "expected": "Read-only publish artifact verifier and regression fixtures; no restore/build/deploy within verifier, no change to application release or database.",
       "severity": "medium",
       "source_commit": "9a8de9bcd6725743e1d2f56a8566c8b0278835b3",
-      "fix_commit": null,
+      "fix_commit": "e46492dea3b3b9099f3e97da631e8661bfaacac3",
       "fix_version": "Browser 351 / Server 0.4.7",
-      "implementation": "Pending",
-      "status": "open",
+      "implementation": "Integrated review of PERF-07 on latest main 9a8de9bcd6725743e1d2f56a8566c8b0278835b3. SDK 10 latestFeature root global.json and default diagnostic exclusions remain; five embedded resources and five explicit linked content entries unchanged; normal single publish and native restore/compile retained. Added standalone read-only verify-publish-artifacts.cjs and fixture: compares SHA-256 of five linked current source files and the actual built Release/net10.0 application DLL with an isolated folder publish, checks expected TFM/dependency manifest version, nonempty web.config, no reserved diagnostic items or symlink entries. Not proof that a stale bin DLL itself was freshly compiled, or a substitute for embedded-resource, native incremental/clean comparison and runtime acceptance. Run after Publish outside timed interval; no automatic build/deploy. Node v22.16.0 Linux 4/4 fixture tests PASS (synthetic DLL bytes, temporary files); exact two executed Git blobs matched 13afef589d91bbb9917e525e58163b3a155334d5 and be55c54ad9fbac61a452b946fb74df3fc4e81090. 10 integrated source anchors PASS; exact whole-tree allowed path check PASS, 854 original blobs unchanged and 8 protected files unchanged. Actual SDK, restore/Csc, real native publish, GWD/IIS, SQLite/SQL Server and runtime NOT_RUN. Browser 351 / Server 0.4.7 / schema unchanged. No automated workflows or production database/IIS access. Companion GWD source 06ab8613f50352f8cfa8469e654086021df75b16; Office source 1144d0d4277920279206fdb098f0f54ad6a264f0. See project evolution/GWD-PERF-08-INTEGRATED-FA.md and Report/V410-GWD-PERF-08-FINAL-FA.md in GWD. Keep previous acceptance pending.",
+      "status": "source_fixed_pending_owner_runtime",
       "owner_verification": {
         "status": "pending",
         "steps": [
           "Run SDK 10 cold/warm native Publish in isolated checkout",
           "Verify exact linked content and DLL bytes",
           "Compare real outputs and GWD protection/runtime evidence"
-        ]
+        ],
+        "notes": "4 real Node fixture tests, 10 source assertions PASS; real .NET and Windows acceptance pending. No measured speedup."
       },
       "created_at": "2026-12-09",
       "updated_at": "2026-12-09"
