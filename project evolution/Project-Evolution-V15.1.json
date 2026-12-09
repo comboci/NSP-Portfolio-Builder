@@ -77,6 +77,35 @@
   },
   "active_tasks": [
     {
+      "id": "RR-090",
+      "mission": "GWD-PERF-08",
+      "title": "ممیزی نهایی قرارداد انتشار و اعتبارسنجی فایل‌های واقعی Portfolio",
+      "type": "engineering_performance",
+      "screen_or_flow": "Native folder publish / GWD Full IIS Deploy",
+      "reproduction_steps": [
+        "Inspect PERF-07 SDK and project inputs",
+        "Verify isolated publish against current linked content and native build DLL"
+      ],
+      "observed": "Prior source checks validate declaration but do not verify actual publish artifact bytes. Runtime and speed not accepted.",
+      "expected": "Read-only publish artifact verifier and regression fixtures; no restore/build/deploy within verifier, no change to application release or database.",
+      "severity": "medium",
+      "source_commit": "9a8de9bcd6725743e1d2f56a8566c8b0278835b3",
+      "fix_commit": null,
+      "fix_version": "Browser 351 / Server 0.4.7",
+      "implementation": "Pending",
+      "status": "open",
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Run SDK 10 cold/warm native Publish in isolated checkout",
+          "Verify exact linked content and DLL bytes",
+          "Compare real outputs and GWD protection/runtime evidence"
+        ]
+      },
+      "created_at": "2026-12-09",
+      "updated_at": "2026-12-09"
+    },
+    {
       "id": "RR-089",
       "mission": "PB-PERF-07",
       "title": "پایدارسازی SDK و ورودی‌های Build/Publish سرور Portfolio",
