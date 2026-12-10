@@ -6,7 +6,7 @@
 .nsp-group>.btn{width:100%;margin:2px 0;text-align:start}
 .nsp-group [data-nsp-builtins]{display:flex;flex-direction:column;gap:5px;width:100%;min-width:0}
 .nsp-group [data-nsp-builtins]>.btn{display:flex;align-items:center;justify-content:flex-start;gap:8px;
- width:100%;min-height:33px;margin:0;padding:5px 8px;text-align:start;direction:rtl;white-space:normal}
+ width:100%;min-height:33px;margin:0;padding:5px 8px;text-align:start;direction:ltr;white-space:normal}
 .nsp-group [data-nsp-builtins]>.btn svg{width:16px;height:16px;flex:none}
 .nsp-group [data-nsp-builtins]>.btn bdi{min-width:0;flex:1;overflow-wrap:anywhere}
 .nsp-group .nsp-tool-separator{height:1px;background:#cbdce2;margin:5px 0}
@@ -15,8 +15,8 @@
  body:has(.nsp-tray){--nsp-tray-height:44px;--nsp-tray-edge:clamp(90px,22vw,230px);display:flex;flex-direction:column;height:100dvh}
  body:has(.nsp-tray)>.shell{flex:1 1 0;height:auto;min-height:0;margin-bottom:var(--nsp-tray-height)}
  body:has(.nsp-tray)>.nsp-storage-status{max-width:calc(var(--nsp-tray-edge) - 16px);overflow-wrap:anywhere}
- .nsp-tray{position:fixed;inset:auto 0 0;z-index:40;height:var(--nsp-tray-height);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:2px var(--nsp-tray-edge);background:#f6f9fa;border-top:1px solid #c9d8df;color:#203a4d;direction:rtl}
- .nsp-tray-row{display:flex;align-items:center;gap:4px;width:max-content;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:2px}
+ .nsp-tray{position:fixed;inset:auto 0 0;z-index:40;height:var(--nsp-tray-height);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);place-items:start stretch;padding:9px var(--nsp-tray-edge) 2px;background:#f6f9fa;border-top:1px solid #c9d8df;color:#203a4d;direction:ltr}
+ .nsp-tray-row{display:flex;align-items:center;gap:4px;width:100%;max-width:100%;min-width:0;flex-wrap:wrap;align-content:start;max-height:100%;overflow:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:2px}
  .nsp-tray-row>button{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;max-width:100%;min-height:26px;margin:0;padding:3px 7px;border:1px solid transparent;border-radius:4px;background:transparent;color:inherit;font-size:12px;line-height:1.4}
  .nsp-tray-row>button:hover{background:#e7eff2}
  .nsp-tray-row>button[aria-pressed=true]{background:#e1f2f1;color:#07595e;border-color:#83b9b9}
@@ -25,7 +25,7 @@
  .nsp-tray-row bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .nsp-tray-menu{position:fixed;bottom:calc(var(--nsp-tray-height) + 6px);z-index:130;display:grid;
   gap:3px;min-width:175px;max-width:230px;padding:6px;border:1px solid #a9bdc8;
-  border-radius:6px;background:#fff;color:#203a4d;box-shadow:0 8px 24px #17304433;direction:rtl}
+  border-radius:6px;background:#fff;color:#203a4d;box-shadow:0 8px 24px #17304433;direction:ltr}
  .nsp-tray-menu button{width:100%;text-align:right;min-height:30px;padding:5px 8px;background:transparent;border:0;border-radius:4px;color:inherit}
  .nsp-tray-menu button:hover,.nsp-tray-menu button:focus{background:#e5f1f2}
  .nsp-tray-menu details{padding:4px 6px}.nsp-tray-menu summary{cursor:pointer}
@@ -38,3 +38,40 @@
 .nsp-property input:not([type=checkbox]),.nsp-property select{width:100%;max-width:100%;box-sizing:border-box}
 .nsp-property{border:1px solid #cbdce2;padding:5px;margin:5px 0}
 @media print{.nsp-tray,.nsp-group{display:none!important}}
+
+/* V355: shared left-to-right toolbox presentation; existing handlers stay on the same buttons. */
+.v220-toolbox-slot .nsp-group{direction:ltr;text-align:left}
+.v220-toolbox-slot .nsp-group>summary{direction:ltr;text-align:left}
+.v220-toolbox-slot .nsp-group .v18-insert-tools,
+.v220-toolbox-slot .nsp-group [data-nsp-builtins],
+.v220-toolbox-slot .nsp-group [data-nsp-data-items]{display:flex;flex-direction:column;gap:5px;width:100%;min-width:0}
+.v220-toolbox-slot .nsp-group button.btn{
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+ width:100%;min-height:38px;margin:0;padding:6px 9px!important;gap:9px!important;
+ background:#eef7fc!important;border:1px solid #c0d6e1!important;border-radius:6px;color:#254e65!important;
+ direction:ltr!important;text-align:left!important;font-family:inherit;font-size:12px;white-space:normal;box-sizing:border-box
+}
+.v220-toolbox-slot .nsp-group button.btn:not(:disabled):hover{background:#dceef8!important;border-color:#85b4ce!important}
+.v220-toolbox-slot .nsp-group button.btn:focus-visible{outline:2px solid #087b80;outline-offset:1px}
+.v220-toolbox-slot .nsp-group button.btn:disabled{opacity:.5}
+.v220-toolbox-slot .nsp-group button.btn svg{width:19px!important;height:19px!important;flex:none}
+.v220-toolbox-slot .nsp-group .v221-tool-graphic{display:inline-flex;align-items:center;justify-content:center;width:19px;flex:none}
+.v220-toolbox-slot .nsp-group .v221-tool-text,.v220-toolbox-slot .nsp-group button.btn bdi{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}
+@media screen{
+ .nsp-tray{grid-template-rows:minmax(0,1fr)}
+ .nsp-tray-resize{position:absolute;inset:0 0 auto;height:8px;cursor:ns-resize;touch-action:none;background:transparent;outline-offset:-2px}
+ .nsp-tray-resize::after{content:'';position:absolute;top:2px;left:calc(50% - 22px);width:44px;height:3px;border-radius:2px;background:#91a9b7;pointer-events:none}
+ .nsp-tray-resize:hover,.nsp-tray-resize:focus-visible{background:#e2edf5}
+ .nsp-tray-row{direction:ltr;text-align:left;align-items:flex-start;min-height:0}
+ .nsp-tray-menu{direction:ltr}
+ .nsp-tray-menu button{display:flex;align-items:center;justify-content:flex-start;gap:8px;text-align:left;direction:ltr}
+ .nsp-tray-menu button svg{width:16px;height:16px;flex:none}
+ .nsp-control-type{flex:0 0 auto;background:#f2f6f9;border-top:1px solid #c9d8df;padding:6px 9px;direction:ltr;text-align:left;font-size:12px;color:#36576a;overflow-wrap:anywhere}
+}
+
+/* Keep the editor's scrollable content above the resized tray. */
+@media screen and (min-width:851px){
+ body:has(.nsp-tray) .v16-dock-root{max-height:calc(100dvh - 115px - var(--nsp-tray-height));min-height:0}
+ body:has(.nsp-tray) .v16-workspace .v13-canvas-scroll{max-height:calc(100dvh - 115px - var(--nsp-tray-height));min-height:0}
+}
+@media screen and (max-width:600px){.nsp-tray{padding:9px 8px 2px}}

@@ -46,7 +46,9 @@
  const idOk=v=>typeof v==='string'&&/^[a-z0-9][a-z0-9_.:-]{0,127}$/i.test(v);
  function snapshot(value){
   if(value==null)return null;
-  if(!value||value.schemaVersion!==1||value.source?.provider!=='NSPOffice'||!idOk(value.source.profileId)||typeof value.loadedAt!=='string'||!Number.isFinite(Date.parse(value.loadedAt))||!Array.isArray(value.records)||value.records.length>2000)throw Error('Hotel Context snapshot معتبر نیست.');
+  if(!value||value.schemaVersion!==1||value.source?.provider!=='NSPOffice'||!idOk(value.source.profileId)||
+   value.source.kind!=null&&!['legacy','query'].includes(value.source.kind)||
+   value.source.kind==='query'&&(!idOk(value.source.revision)||!(/^[a-f0-9]{64}$/).test(value.source.connectionId||''))||typeof value.loadedAt!=='string'||!Number.isFinite(Date.parse(value.loadedAt))||!Array.isArray(value.records)||value.records.length>2000)throw Error('Hotel Context snapshot معتبر نیست.');
   const ids=new Set();
   for(const r of value.records){
    if(!r||!idOk(r.recordId)||ids.has(r.recordId)||![r.hotelId,r.projectId].some(idOk)||['hotelId','projectId'].some(k=>r[k]!=null&&!idOk(r[k])))throw Error('شناسهٔ رکورد Hotel Context معتبر نیست.');
@@ -64,7 +66,7 @@
  function connection(s,scope){
   const control=contexts(scope).find(c=>c.id===s.hotelContext);
   if(!control)return {status:'Not Connected',records:[],loadedAt:''};
-  try {const snap=snapshot(control.snapshot),liveState=root.V13?.nsp?.hotelContextState?.(scope,control.id);return {status:liveState==='Loading'?'Loading':liveState==='Failed'?'Failed':snap?(snap.source.profileId!==control.sourceProfileId?'Cached':'Loaded'):'Not Connected',records:snap?.records||[],loadedAt:snap?.loadedAt||''};}
+  try {const snap=snapshot(control.snapshot),liveState=root.V13?.nsp?.hotelContextState?.(scope,control.id);return {status:liveState==='Loading'?'Loading':liveState==='Failed'?(snap?'Cached':'Failed'):snap?((root.V13?.nsp?.currentSnapshot?.(scope,control)??(snap.source.profileId===control.sourceProfileId))?'Loaded':'Cached'):'Not Connected',records:snap?.records||[],loadedAt:snap?.loadedAt||''};}
   catch {return {status:'Failed',records:[],loadedAt:''};}
  }
  function groupedRecords(s,scope,geometry=data){

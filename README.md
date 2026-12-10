@@ -1,10 +1,8 @@
-# NSP Portfolio Builder — Browser V354 / Server 0.4.10 (navigation and release identity; owner runtime pending)
+# NSP Portfolio Builder — V355 (355.0.0; source candidate, owner runtime pending)
 
 Current local source includes Iran Resume and World Resume with offline vector data, Hotel Context with a server-side read-only NSPOffice adapter, Hotel Names/View/Grid bindings and record pagination, Our Website, structured SVG import and explicit-only Text Flow. The editor template is assembled from ordered includes in `server/Editor/portfolio-editor.html.in`, named modules in `server/Editor/parts/`, and the canonical map vector files. The authoring utility `node scripts/prepare-iran-map.cjs` regenerates the designated map data and modules; it does not start the app or run a build or tests. Native MSBuild assembles the identical `EditorSource/index.html` output. See [V354 source split](docs/V354-EDITOR-SOURCE-SPLIT.md).
 
-The upstream HotelSource configuration is empty by default. See [Hotel Context contract](docs/HOTEL-CONTEXT-CONTRACT.md) for the actual endpoint and server-only configuration, [map data sources](docs/map-sources/README.md) for geometry/provenance, and [current handoff](project%20evolution/V352-INTEGRATED-SOURCE-HANDOFF-FA.md) for scope and remaining acceptance. The preceding V352 source delivery also described changes in the sibling NSPOffice PortfolioController; that repository is outside this V354 change.
-
-V354 fixes the final Operations navigation declaration so My Components is not overwritten by the later menu reset, and aligns the served version, release manifest, health response and deployment scripts. The V352 package family remains eligible for verified rollback. See [V354 change report](project%20evolution/V354-UI-REVIEW-02-FA.md). The authored V352 template remains unchanged; the bounded server overlay supplies V354. No operational database change, build, live browser acceptance or deployment is claimed.
+V355 uses the NSPOffice data-query API and a central server-side connection. See [V355 handoff](project%20evolution/V355-DATA-QUERY-REVIEW-FA.md) and [connection and query contract](docs/V355-OFFICE-QUERY.md). Legacy resume profiles remain available. Source candidate only: compile, publish and runtime acceptance remain pending.
 
 ---
 

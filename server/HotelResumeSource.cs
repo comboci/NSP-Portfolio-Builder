@@ -1,36 +1,22 @@
-using System.Net.Http.Headers;
 using System.Text.Json;
 
 namespace NSP.Portfolio.Server;
 
 // Read-only adapter for the existing NSPOffice PortfolioController contract.
 // Configuration stays on the server. No database or caller-supplied URL is used.
-internal sealed class HotelResumeSource(HttpClient client, IConfiguration config)
+internal sealed class HotelResumeSource(OfficeConnection connection)
 {
     internal sealed record SourceImage(string Role,string FileId,string Name,string ContentType,long SizeBytes,int Width,int Height);
     internal sealed record SourceImageBytes(byte[] Bytes,string ContentType);
-    private Uri BaseUri()
+    private static void RequireSource(OfficeConnection.Session session,string? expected)
     {
-        var value=config["Portfolio:HotelSource:BaseUrl"];
-        if(!Uri.TryCreate(value,UriKind.Absolute,out var uri)||
-            uri.Scheme is not ("http" or "https")||!string.IsNullOrEmpty(uri.UserInfo)||
-            !string.IsNullOrEmpty(uri.Query)||!string.IsNullOrEmpty(uri.Fragment))
-            throw new InvalidOperationException("HOTEL_SOURCE_NOT_CONFIGURED");
-        return new Uri(uri.AbsoluteUri.TrimEnd('/')+"/");
+        if(expected is not null&&!string.Equals(expected,session.SourceId,StringComparison.Ordinal))
+            throw new InvalidOperationException("Office server changed; refresh the data snapshot before loading images.");
     }
-    private async Task<JsonDocument> Read(string relative,CancellationToken ct)
-    {
-        using var request=new HttpRequestMessage(HttpMethod.Get,new Uri(BaseUri(),relative));
-        var token=config["Portfolio:HotelSource:BearerToken"];
-        if(!string.IsNullOrWhiteSpace(token))request.Headers.Authorization=new AuthenticationHeaderValue("Bearer",token);
-        using var response=await client.SendAsync(request,HttpCompletionOption.ResponseHeadersRead,ct);
-        response.EnsureSuccessStatusCode();
-        await using var stream=await response.Content.ReadAsStreamAsync(ct);
-        using var buffer=new MemoryStream();var bytes=new byte[16384];int count;
-        while((count=await stream.ReadAsync(bytes,ct))>0)
-        {if(buffer.Length+count>4*1024*1024)throw new InvalidDataException("Hotel source response too large.");await buffer.WriteAsync(bytes.AsMemory(0,count),ct);}
-        buffer.Position=0;return await JsonDocument.ParseAsync(buffer,cancellationToken:ct);
-    }
+    private Task<JsonDocument> Read(string relative,CancellationToken ct,string? expectedSource=null)=>connection.Run(s=>{
+        RequireSource(s,expectedSource);
+        return s.Json(relative,HttpMethod.Get,null,ct);
+    },ct);
     private static JsonElement? Field(JsonElement row,string key)
     {if(row.ValueKind!=JsonValueKind.Object)throw new InvalidDataException("Invalid source record.");foreach(var p in row.EnumerateObject())if(p.Name.Equals(key,StringComparison.OrdinalIgnoreCase))return p.Value;return null;}
     private static string? Text(JsonElement row,string key)
@@ -51,7 +37,12 @@ internal sealed class HotelResumeSource(HttpClient client, IConfiguration config
                 !membership.RootElement.EnumerateArray().Any(r=>Text(r,"id")==projectId.ToString(System.Globalization.CultureInfo.InvariantCulture)))
                 throw new InvalidDataException("Project is not in this resume profile.");
         }
-        using var doc=await Read($"api/v1/projects/{projectId}/images",ct);
+        return await ProjectImages(projectId,ct);
+    }
+    public async Task<SourceImage[]> ProjectImages(long projectId,CancellationToken ct,string? expectedSource=null)
+    {
+        if(projectId<=0)throw new ArgumentException("Invalid project.");
+        using var doc=await Read($"api/v1/projects/{projectId}/images",ct,expectedSource);
         var items=Field(doc.RootElement,"items");
         if(items is not {ValueKind:JsonValueKind.Array} rows||rows.GetArrayLength()>4)throw new InvalidDataException("Invalid project image roles.");
         var result=new List<SourceImage>();var roles=new HashSet<string>(StringComparer.Ordinal);
@@ -70,18 +61,24 @@ internal sealed class HotelResumeSource(HttpClient client, IConfiguration config
     }
     public async Task<SourceImageBytes> Image(long profileId,long projectId,long fileId,CancellationToken ct)
     {
-        var image=(await Images(profileId,projectId,ct)).SingleOrDefault(i=>i.FileId==fileId.ToString(System.Globalization.CultureInfo.InvariantCulture));
-        if(image is null)throw new InvalidDataException("Image is not assigned to a resume project role.");
-        using var request=new HttpRequestMessage(HttpMethod.Get,new Uri(BaseUri(),$"api/v1/projects/{projectId}/images/files/{fileId}"));
-        var token=config["Portfolio:HotelSource:BearerToken"];
-        if(!string.IsNullOrWhiteSpace(token))request.Headers.Authorization=new AuthenticationHeaderValue("Bearer",token);
-        using var response=await client.SendAsync(request,HttpCompletionOption.ResponseHeadersRead,ct);response.EnsureSuccessStatusCode();
-        var mime=response.Content.Headers.ContentType?.MediaType;
-        if(mime!=image.ContentType)throw new InvalidDataException("Project image type changed.");
-        await using var input=await response.Content.ReadAsStreamAsync(ct);using var output=new MemoryStream();var buffer=new byte[16384];int count;
-        while((count=await input.ReadAsync(buffer,ct))>0){if(output.Length+count>10*1024*1024)throw new InvalidDataException("Project image too large.");await output.WriteAsync(buffer.AsMemory(0,count),ct);}
-        if(output.Length!=image.SizeBytes)throw new InvalidDataException("Project image size changed.");
-        return new(output.ToArray(),mime!);
+        var image=(await Images(profileId,projectId,ct)).FirstOrDefault(i=>i.FileId==fileId.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        return await AssignedImage(projectId,fileId,image,ct);
+    }
+    public async Task<SourceImageBytes> ProjectImage(long projectId,long fileId,CancellationToken ct,string? expectedSource=null)
+    {
+        var image=(await ProjectImages(projectId,ct,expectedSource)).FirstOrDefault(i=>i.FileId==fileId.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        return await AssignedImage(projectId,fileId,image,ct,expectedSource);
+    }
+    private async Task<SourceImageBytes> AssignedImage(long projectId,long fileId,SourceImage? image,CancellationToken ct,string? expectedSource=null)
+    {
+        if(image is null||projectId<=0||fileId<=0)throw new InvalidDataException("Image is not assigned to a project role.");
+        var response=await connection.Run(s=>{
+            RequireSource(s,expectedSource);
+            return s.Image($"api/v1/projects/{projectId}/images/files/{fileId}",ct);
+        },ct);
+        if(response.ContentType!=image.ContentType||response.Bytes.LongLength!=image.SizeBytes)
+            throw new InvalidDataException("Project image size or type changed.");
+        return new(response.Bytes,image.ContentType);
     }
     public async Task<object> Load(long profileId,CancellationToken ct)
     {

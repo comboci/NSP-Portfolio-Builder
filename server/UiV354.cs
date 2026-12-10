@@ -48,13 +48,6 @@ function componentsPage(){
             "['عملیات',[['image-library','کتابخانه تصاویر'],['v93styles','کتابخانه استایل مرکزی'],\n     ['library','کتابخانه تحقیق Work'],['settings','تنظیمات و داده‌ها']]]",
             "['عملیات',[['image-library','کتابخانه تصاویر'],['v93styles','کتابخانه استایل مرکزی'],\n     ['v353components','کامپوننت‌های من'],['library','کتابخانه تحقیق Work'],['settings','تنظیمات و داده‌ها']]]");
 
-        // Match NSP rows to General toolbox spacing, color, icon size and hover state.
-        html=ReplaceOnce(html,
-            ".nsp-group [data-nsp-builtins]>.btn{display:flex;align-items:center;justify-content:flex-start;gap:8px;\n width:100%;min-height:33px;margin:0;padding:5px 8px;text-align:start;direction:rtl;white-space:normal}",
-            ".nsp-group [data-nsp-builtins]>.btn{display:flex;align-items:center;justify-content:flex-start;gap:9px;\n width:100%;min-height:38px;margin:0;padding:6px 9px;text-align:start;direction:rtl;white-space:normal;\n border:1px solid #c0d6e1;border-radius:6px;background:#eef7fc;color:#254e65}\n.nsp-group [data-nsp-builtins]>.btn:hover:not(:disabled){background:#dceef8;border-color:#85b4ce}\n.nsp-group [data-nsp-builtins]>.btn:focus-visible{outline:2px solid #087b80;outline-offset:1px}");
-        html=ReplaceOnce(html,
-            ".nsp-group [data-nsp-builtins]>.btn svg{width:16px;height:16px;flex:none}",
-            ".nsp-group [data-nsp-builtins]>.btn svg{width:19px;height:19px;flex:none}");
         html=ReplaceOnce(html,
             ".v227-component-actions button:last-child{color:#9a4a61}",
             ".v227-component-actions button:last-child{color:#9a4a61}\n.v353-components-library .v227-component-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}\n.v353-components-library .v227-component-item{padding:10px}\n.v353-components-library .v227-component-button{cursor:pointer}\n.v353-components-library .v227-component-actions button{font-size:12px;padding:4px 6px}");

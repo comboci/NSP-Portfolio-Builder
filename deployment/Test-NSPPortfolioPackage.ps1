@@ -13,9 +13,11 @@ foreach($file in Get-ChildItem -LiteralPath $PSScriptRoot -Filter '*.ps1'){
     Check ($errors.Count -eq 0) ('PowerShell syntax '+$file.Name)
 }
 $release=Read-NspRelease $PublishFolder
-Check ($release.contract -eq 2 -and $release.protocol -ceq 'http' -and $release.sqlSchema -eq 3 -and $release.browserVersion -eq 354) 'release identity and SHA256 inventory'
+Check ($release.contract -eq 2 -and $release.protocol -ceq 'http' -and $release.sqlSchema -eq 3 -and $release.browserVersion -ge 355 -and $release.browserVersion -eq ([version]$release.serverVersion).Major) 'release identity and SHA256 inventory'
 Check (Test-NspBrowserRelease 352 '0.4.8') 'V352 rollback identity retained'
-Check (Test-NspBrowserRelease 354 '0.4.10') 'V354 release identity accepted'
+Check (Test-NspBrowserRelease 354 '0.4.10') 'V354 rollback identity retained'
+Check (Test-NspBrowserRelease 355 '355.0.0') 'unified product identity accepted'
+Check (-not (Test-NspBrowserRelease 355 '0.4.10')) 'mismatched unified identity rejected'
 Check (-not (Test-NspBrowserRelease 352 '0.4.10')) 'mismatched V354 browser rejected'
 Check (-not (Test-NspBrowserRelease 353 '0.4.9')) 'inconsistent V353 identity rejected'
 $root=Join-Path ([IO.Path]::GetTempPath()) ('NSPPortfolioTest-'+[guid]::NewGuid().ToString('N'))

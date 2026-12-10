@@ -72,10 +72,10 @@
    }
    const toolSlot=editor.querySelector('[data-v220-toolbox-slot]');
    if(toolSlot){
-    const labels={text:'متن',line:'خط',image:'تصویر',pageNumber:'شماره صفحه',block:'بلوک (Region Block)',vectorPath:'مسیر برداری'};
+    const labels={text:'Text',line:'Line',image:'Image',pageNumber:'Page Number',block:'Region Block',vectorPath:'Vector Path',shape:'Shape',circle:'Circle'};
     toolSlot.querySelectorAll('[data-v13-action="add"],[data-v13-action="add-once"]').forEach(control=>{
      const once=control.dataset.v13Action==='add-once',type=control.dataset.v13Type;
-     const label=once?(type==='text'?'متن یک‌بار تکرار':'تصویر یک‌بار تکرار'):(labels[type]||'عنصر');
+     const label=once?(type==='text'?'Text (Once)':'Image (Once)'):(labels[type]||'Object');
      const visual=control.innerHTML;
      control.innerHTML='<span class="v221-tool-graphic" aria-hidden="true">'+visual+'</span><span class="v221-tool-text">'+label+'</span>';
      control.title=label;control.setAttribute('aria-label',label);

@@ -52,8 +52,9 @@ test('right click suppresses native menu and opens actions on rerendered button'
 });
 test('the custom menu contains actions, not a redundant Properties item',()=>{
  const open=script.slice(script.indexOf('function openTrayMenu('),script.indexOf('function patch(){'));
- assert.match(open,/action\('حذف'/);
- assert.match(open,/if\(control\.type==='hotelContext'\)action\('Refresh'/);
+ assert.match(open,/action\('Delete','delete'/);
+ assert.match(open,/action\('Refresh','refresh'/);
+ assert.match(open,/action\('Set Data Source','source'/);
  assert.doesNotMatch(open,/text:'تبدیل به…'/); // Convert To was removed before V354.
  assert.doesNotMatch(open,/action\('ویژگی‌ها'/);
  assert.match(open,/trayMenuCleanup=\(\)=>\{menu.remove\(\);document.removeEventListener/);

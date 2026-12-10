@@ -82,8 +82,11 @@ var assetStore=new PortfolioAssets(database,dataRoot);
 builder.Services.AddSingleton<IPortfolioAssetStore>(assetStore);
 builder.Services.AddSingleton<IPortfolioWorkspaceStore>(new PortfolioRelationalStore(database,assetStore));
 builder.Services.AddProblemDetails();
-builder.Services.AddHttpClient<HotelResumeSource>(c=>c.Timeout=TimeSpan.FromSeconds(15))
-    .ConfigurePrimaryHttpMessageHandler(()=>new HttpClientHandler{AllowAutoRedirect=false});
+builder.Services.AddHttpClient("Office",c=>c.Timeout=Timeout.InfiniteTimeSpan)
+    .ConfigurePrimaryHttpMessageHandler(()=>new HttpClientHandler{AllowAutoRedirect=false,UseCookies=false,UseProxy=false});
+builder.Services.AddSingleton(sp=>new OfficeConnection(sp.GetRequiredService<IHttpClientFactory>(),builder.Configuration,dataRoot));
+builder.Services.AddSingleton<HotelResumeSource>();
+builder.Services.AddSingleton<OfficeQuerySource>();
 
 var app=builder.Build();
 if(accounts is not null)
@@ -172,6 +175,45 @@ app.MapGet("/api/v1/session",(HttpContext ctx)=>Results.Ok(new{
     scope="shared-workspace"
 }));
 app.MapGet("/workspace-client.js",()=>Results.Content(editor.ClientScript,"application/javascript; charset=utf-8"));
+// The existing manager-only access and anti-CSRF middleware covers every route.
+IResult OfficeFailure(Exception e)=>e switch
+{
+    ArgumentException=>Results.BadRequest(new{message=e.Message}),
+    InvalidOperationException=>Results.Json(new{message=e.Message},statusCode:503),
+    HttpRequestException h=>Results.Json(new{message="Office request failed"+(h.StatusCode.HasValue?" (HTTP "+(int)h.StatusCode.Value+")":".")},statusCode:h.StatusCode==HttpStatusCode.BadRequest?400:502),
+    InvalidDataException=>Results.Json(new{message=e.Message},statusCode:502),
+    _=>Results.Json(new{message="Office connection or response is unavailable."},statusCode:502)
+};
+bool OfficeError(Exception e)=>e is ArgumentException or InvalidOperationException or HttpRequestException or JsonException or InvalidDataException or OperationCanceledException or IOException or UnauthorizedAccessException or System.Security.Cryptography.CryptographicException or KeyNotFoundException or FormatException or CookieException;
+app.MapGet("/api/v1/office-connection",async(OfficeConnection connection,CancellationToken ct)=>{
+    try{return Results.Ok(await connection.Status(ct));}catch(Exception e) when(OfficeError(e)){return OfficeFailure(e);}
+});
+app.MapPost("/api/v1/office-connection/test",async(OfficeConnection.Input input,OfficeConnection connection,HttpContext ctx,CancellationToken ct)=>{
+    if(!connection.MayConfigure(ctx))return Results.Json(new{message="Configure credentials locally on the Portfolio server, or explicitly enable trusted HTTP LAN configuration."},statusCode:403);
+    try{return Results.Ok(await connection.TestOrSave(input,false,ct));}catch(Exception e) when(OfficeError(e)){return OfficeFailure(e);}
+});
+app.MapPut("/api/v1/office-connection",async(OfficeConnection.Input input,OfficeConnection connection,HttpContext ctx,CancellationToken ct)=>{
+    if(!connection.MayConfigure(ctx))return Results.Json(new{message="Configure credentials locally on the Portfolio server, or explicitly enable trusted HTTP LAN configuration."},statusCode:403);
+    try{return Results.Ok(await connection.TestOrSave(input,true,ct));}catch(Exception e) when(OfficeError(e)){return OfficeFailure(e);}
+});
+app.MapGet("/api/v1/office-query/{entity}/schema",async(string entity,OfficeQuerySource source,CancellationToken ct)=>{
+    try{return Results.Ok(await source.Schema(entity,ct));}catch(Exception e) when(OfficeError(e)){return OfficeFailure(e);}
+});
+app.MapPost("/api/v1/office-query/preview",async(OfficeQuerySource.Request input,OfficeQuerySource source,CancellationToken ct)=>{
+    try{return Results.Ok(await source.Preview(input,ct));}catch(Exception e) when(OfficeError(e)){return OfficeFailure(e);}
+});
+app.MapPost("/api/v1/office-query/snapshot",async(OfficeQuerySource.Request input,OfficeQuerySource source,CancellationToken ct)=>{
+    try{return Results.Ok(await source.Snapshot(input,ct));}catch(Exception e) when(OfficeError(e)){return OfficeFailure(e);}
+});
+app.MapGet("/api/v1/office-query/project-images",async(long projectId,string connectionId,HotelResumeSource source,CancellationToken ct)=>{
+    if(string.IsNullOrWhiteSpace(connectionId)||connectionId.Length!=64)return Results.BadRequest();
+    try{return Results.Ok(await source.ProjectImages(projectId,ct,connectionId));}catch(Exception e) when(OfficeError(e)){return OfficeFailure(e);}
+});
+app.MapGet("/api/v1/office-query/project-image",async(long projectId,long fileId,string connectionId,HotelResumeSource source,CancellationToken ct)=>{
+    if(string.IsNullOrWhiteSpace(connectionId)||connectionId.Length!=64)return Results.BadRequest();
+    try{var image=await source.ProjectImage(projectId,fileId,ct,connectionId);return Results.File(image.Bytes,image.ContentType);}
+    catch(Exception e) when(OfficeError(e)){return OfficeFailure(e);}
+});
 app.MapGet("/api/v1/hotel-context/profiles",async(HotelResumeSource source,CancellationToken ct)=>{
     try{return Results.Ok(await source.Profiles(ct));}
     catch(InvalidOperationException){return Results.Json(new{message="Hotel source is not configured."},statusCode:503);}

@@ -15,12 +15,14 @@ const resolveImage=(o,p)=>o.nspBinding?{...o,assetId:lookup(p===undefined?scopeF
 const duplicate=a=>new Set(a.map(x=>x.id)).size!==a.length;
 function validate(s){
  for(const p of s.portfolios||[]){
+  N.validateProfiles?.(p);
   const a=collections(p);
   if(!Array.isArray(a)||a.length>40||a.some(c=>!c||!idOk(c.id)||!named(c.name)||!['logo','systems','hotelContext'].includes(c.type)||!Array.isArray(c.entries)||c.entries.length>300||
     c.entries.some(e=>!e||!idOk(e.id)||!named(e.name)||e.assetId&&!idOk(e.assetId)||c.type==='systems'&&['nameFa','nameEn'].some(k=>typeof e[k]!=='string'||e[k].length>100))||duplicate(c.entries))||duplicate(a)||duplicate(a.filter(c=>c.type==='systems').flatMap(c=>c.entries)))throw Error('Data Controls نامعتبر است.');
   for(const o of pageObjects(p)){const b=o.nspBinding;if(b&&(o.type!=='image'||b.kind!=='logo'||!idOk(b.variantId)||!idOk(b.controlId)||!lookup(p,b)||o.assetId||o.src||o.image||o.dataUrl||o.tilesJson))throw Error('مرجع Logo در پورتفولیو معتبر نیست.');}
   for(const c of a)if(c.type==='hotelContext'){
    if(c.entries.length||c.sourceProfileId!=null&&c.sourceProfileId!==''&&!idOk(c.sourceProfileId))throw Error('Hotel Context معتبر نیست.');
+   N.validateContext?.(p,c);
    window.NspResumeMap.snapshot(c.snapshot);
   }
   N.validateHotels?.(p);
@@ -61,10 +63,11 @@ function input(value,onchange,attrs={}){const el=make('input',{type:'text',value
 function selector(items,value,change,attrs={}){const el=make('select',attrs,items.map(([id,text])=>make('option',{value:id,text,...(id===value?{selected:''}:{})})));if(change)el.onchange=()=>change(el.value);return el;}
 const assetInput=(v,c,a={})=>selector([['','— بدون تصویر —'],...assetList().map(x=>[x.id,x.name])],v,c,a);
 function mountControl(host,p,c){
- field(host,'نام کنترل',input(c.name,v=>{if(named(v))change(p,'nspDataControls',a=>a.find(o=>o.id===c.id).name=v.trim());}));
+ field(host,'Name',input(c.name,v=>{if(named(v))change(p,'nspDataControls',a=>{const target=a.find(o=>o.id===c.id);if(!target)return false;target.name=v.trim();});}));
  if(c.type==='hotelContext'){N.mountHotelContext?.(host,p,c);return;}
  const id={value:''};
- const title=field(host,'نام نمایشی',input('',null,{'data-nsp-entry-title':''}));
+ host.append(make('p',{class:'muted',text:'Data Source: Image Library (local)'}));
+ const title=field(host,'نام نمایشی',input('',null,{'data-nsp-entry-title':'','data-nsp-data-source':''}));
  // New record identities are generated once by addEntry, never requested from the user.
  host.append(btn('+ افزودن',async()=>{if(!await addEntry(p,c,{id:id.value.trim(),name:title.value.trim()||id.value.trim()}))alert('نام نمایشی معتبر لازم است.');},{'data-nsp-add-entry':''}));
  for(const e of c.entries){const d=make('details',{open:'','data-nsp-entry':e.id},[make('summary',{text:e.name+' · '+e.id})]);

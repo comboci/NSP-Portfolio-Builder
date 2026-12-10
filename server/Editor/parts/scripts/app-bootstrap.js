@@ -2389,9 +2389,10 @@ function v129PortfolioEnvelope(project,source){
  if(typeof source.createdAt==='string')portfolio.createdAt=source.createdAt;
  // The selected portfolio owns its manual records and controls even when
  // no object on the current page references an entry yet.
+ if(Array.isArray(source.nspDataProfiles))portfolio.nspDataProfiles=v13Copy(source.nspDataProfiles);
  if(Array.isArray(source.nspDataControls))
   portfolio.nspDataControls=source.nspDataControls.map(c=>({
-   id:c.id,type:c.type,name:c.name,...(c.type==='hotelContext'?{snapshot:v13Copy(c.snapshot??null),sourceProfileId:c.sourceProfileId||''}:{}),entries:c.entries.map(e=>Object.fromEntries(
+   id:c.id,type:c.type,name:c.name,...(c.type==='hotelContext'?{snapshot:v13Copy(c.snapshot??null),sourceProfileId:c.sourceProfileId||'',sourceProfileName:c.sourceProfileName||'',...(c.sourceKind?{sourceKind:c.sourceKind}:{}),...(c.dataMode?{dataMode:c.dataMode}:{})}:{}),entries:c.entries.map(e=>Object.fromEntries(
     ['id','name','nameFa','nameEn','assetId'].filter(k=>Object.hasOwn(e,k)).map(k=>[k,e[k]])))
   }));
  if(Array.isArray(source.nspHotels))

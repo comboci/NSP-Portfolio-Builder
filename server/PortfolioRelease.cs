@@ -6,11 +6,19 @@ namespace NSP.Portfolio.Server;
 // Capture the deployed package identity once, before serving any request.
 internal sealed record PortfolioRelease(string Version,string? ReleaseId,string? Commit)
 {
-    internal const int BrowserVersion=354;
+    // The public version is the major component of the actual assembly release.
+    // No independently maintained browser counter.
+    internal static int BrowserVersion=>typeof(PortfolioRelease).Assembly.GetName().Version!.Major;
 
     internal static PortfolioRelease Read()
     {
         var version=typeof(PortfolioRelease).Assembly.GetName().Version!.ToString(3);
+        if(BrowserVersion<355||version!=BrowserVersion.ToString(System.Globalization.CultureInfo.InvariantCulture)+".0.0")
+            throw new InvalidDataException("Expected a unified Portfolio product version.");
+        var deployment=Path.Combine(AppContext.BaseDirectory,"deployment.manifest.json");
+        using(var descriptor=JsonDocument.Parse(File.ReadAllText(deployment)))
+            if(descriptor.RootElement.GetProperty("version").GetString()!=version)
+                throw new InvalidDataException("Deployment descriptor and product assembly version differ.");
         var path=Path.Combine(AppContext.BaseDirectory,"nsp-portfolio-release.json");
         if(!File.Exists(path))return new(version,null,null);
         using var doc=JsonDocument.Parse(File.ReadAllText(path));
