@@ -23,3 +23,11 @@ test('source credentials are not in the project payload and writes carry the CSR
  assert.match(query,/payload\.password=''/);
  assert.doesNotMatch(query,/localStorage/);
 });
+
+
+test('query UI has explicit Connect, a generated name and a saved query grid',()=>{
+ assert.match(query,/btn\('Connect'/);
+ assert.match(query,/name:'Profile '\+i/);
+ assert.match(query,/aria-label':'Saved Queries'/);
+ assert.match(query,/btn\('Edit',\(\)=>editQuery\(q\.id\)\)/);
+});

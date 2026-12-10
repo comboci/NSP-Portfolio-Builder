@@ -49,7 +49,7 @@
   if(dock?.hoverTimer){clearTimeout(dock.hoverTimer);dock.hoverTimer=null;}
  }
  function scheduleHoverOpen(id){
-  if(!dock||prefs.pinned[id]||dock.flyout===id)return;
+  if(!dock||id==='properties'||prefs.pinned[id]||dock.flyout===id)return;
   clearHoverTimer();
   const owner=dock;
   owner.hoverTimer=setTimeout(()=>{
@@ -108,7 +108,7 @@
   owner.timer=setTimeout(()=>{if(dock===owner)closeFlyout(false);},350);
  }
  function openPanel(id,explicit){
-  if(!dock||!ids.includes(id))return;
+  if(!dock||!ids.includes(id)||(id==='properties'&&!explicit))return;
   if(prefs.visible[id]===false){prefs.visible[id]=true;savePrefs();}
   clearHoverTimer();clearTimer();
   if(prefs.pinned[id]){

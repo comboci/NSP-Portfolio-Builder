@@ -302,8 +302,14 @@
       var content = '';
       if (textObject) {
         styles+='display:flex;flex-direction:column;justify-content:'+(o.verticalAlign==='middle'?'center':o.verticalAlign==='bottom'?'flex-end':'flex-start')+';';
-        const value=type==='pageNumber'?String(Math.max(1,Math.floor(number(opts.pageIndex,1)))):String(o.text||'');
+        let value=type==='pageNumber'?String(Math.max(1,Math.floor(number(opts.pageIndex,1)))):String(o.text||'');
+        if(type==='pageNumber'&&o.pageNumberDigits==='fa')value=value.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
         content = '<div class="v13-object-text" style="height:auto;max-height:100%;flex:0 1 auto'+(paint?';background-image:'+paint+';background-clip:text;-webkit-background-clip:text;color:transparent':'')+'">'+vGe07RenderedText(o,value)+'</div>';
+        if(type==='pageNumber'&&['circle','rounded','corner'].includes(o.pageNumberShape)){
+          const shape=o.pageNumberShape,base=safeColor(o.pageNumberShapeColor,'#202020');
+          const silhouette=shape==='circle'?'border-radius:50%;':shape==='rounded'?'border-radius:8px;':o.pageNumberPosition?.endsWith('left')?'clip-path:polygon(0 0,75% 0,100% 100%,0 100%);':'clip-path:polygon(25% 0,100% 0,100% 100%,0 100%);';
+          content='<span aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:'+base+';'+silhouette+'"></span><div style="position:relative;z-index:1;text-align:center;direction:ltr">'+html(value)+'</div>';
+        }
       }
       if(type==='ourWebsite'){styles+='background:transparent;border:0;';content=window.NspWebsite.render(o,opts);}
       if(type==='iranResume'||type==='worldResume'){styles+='background:transparent;border:0;';content=window.NspResumeMap.render(o,opts);}

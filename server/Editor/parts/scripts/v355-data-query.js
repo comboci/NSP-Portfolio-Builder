@@ -76,7 +76,7 @@
   host.replaceChildren();
   const title=make('h3',{text:'NSPOffice Connection'}),note=make('p',{class:'muted',text:'Office application URL (for example http://localhost:8085 or http://localhost:8085/NSPOffice). Use a dedicated read-only Office account.'});
   const message=make('p',{role:'status',text:'Loading connection settings…'}),form=make('div',{class:'v355-office-fields'});
-  const url=field(form,'Server URL',textField('',null,{maxlength:512,autocomplete:'off',placeholder:'http://localhost:8085'}));
+  const url=field(form,'Server URL',textField('http://localhost:8085',null,{maxlength:512,autocomplete:'off',placeholder:'http://localhost:8085'}));
   const username=field(form,'User Name',textField('',null,{maxlength:128,autocomplete:'off'}));
   const password=field(form,'Password',make('input',{type:'password',maxlength:512,autocomplete:'new-password',placeholder:'Enter password'}));
   const actions=make('div',{class:'toolbar'}),test=btn('Test Connection',()=>void submit(false)),save=btn('Save',()=>void submit(true),{class:'btn primary'});
@@ -95,7 +95,7 @@
    finally{payload.password='';busy=false;buttons();}
   }
   buttons();void api('office-connection').then(r=>{
-   if(!host.isConnected)return;url.value=r.baseUrl||'';username.value=r.userName||'';
+   if(!host.isConnected)return;url.value=r.baseUrl||'http://localhost:8085';username.value=r.userName||'';
    password.placeholder=r.passwordSet?'Saved securely — leave blank to retain':'Enter password';
    ready=true;statusText(message,(r.configured?'Configured · ':'Not Connected · ')+r.status);buttons();
   }).catch(error=>{if(host.isConnected){ready=true;statusText(message,String(error.message||error));buttons();}});
@@ -131,7 +131,11 @@
  }
  let selectedPortfolio='',selectedProfile='',draft=null,loadedSchema=null,queryEpoch=0,queryBusy=false,previewPage=1,previewMore=false,queryOwner=null,queryWorkspace=null;
  const chosenPortfolio=()=>N.storeBy(selectedPortfolio);
- function fresh(entity='projects'){return {id:'',name:'',entity,sort:'id',descending:false,filter:groupNode()};}
+ function fresh(entity='projects'){
+  const used=new Set(profiles(chosenPortfolio()).map(x=>x.name.trim().toLocaleLowerCase()));let i=1;
+  while(used.has(('Profile '+i).toLocaleLowerCase()))i++;
+  return {id:'',name:'Profile '+i,entity,sort:'id',descending:false,filter:groupNode()};
+ }
  function draftFrom(x){if(!x)return fresh();const filter=toDraft(x.filter);return {...clone(x),filter:filter.children?filter:{logic:'and',children:[filter]}};}
  function currentQuery(){
   if(!draft||!loadedSchema||loadedSchema.entity!==draft.entity)throw Error('Load the Office schema first.');
@@ -152,15 +156,21 @@
   host.append(make('p',{class:'muted',text:'Profiles are saved inside the selected portfolio. They can be reused by multiple Hotel Contexts. Projects, Persons and Companies are read-only Office queries.'}));
   const header=make('div',{class:'v355-query-header'});
   field(header,'Portfolio',selector(list.map(x=>[x.id,x.name]),p.id,v=>{selectedPortfolio=v;selectedProfile='';draft=null;loadedSchema=null;queryEpoch++;queryBusy=false;queryBuilder(host);}));
-  field(header,'Data Profile',selector([['','— New Data Profile —'],...profiles(p).map(x=>[x.id,x.name])],selectedProfile,v=>{selectedProfile=v;draft=draftFrom(profile(p,v));loadedSchema=null;queryEpoch++;queryBusy=false;queryBuilder(host);}));
-  field(header,'Profile Name',textField(draft.name,v=>draft.name=v,{maxlength:100}));
+  function editQuery(id){if(queryBusy)return;selectedProfile=id;draft=draftFrom(profile(p,id));loadedSchema=null;queryEpoch++;queryBusy=false;queryBuilder(host);}
+  const grid=make('table',{class:'v355-query-preview','aria-label':'Saved Queries'}),head=make('thead'),headRow=make('tr');
+  for(const label of ['Query Name','Data Type','Actions'])headRow.append(make('th',{text:label}));head.append(headRow);grid.append(head);
+  const body=make('tbody');for(const q of profiles(p)){
+   const row=make('tr');row.append(make('td',{text:q.name}),make('td',{text:entities.find(x=>x[0]===q.entity)?.[1]||q.entity}),make('td',{},[btn('Edit',()=>editQuery(q.id))]));body.append(row);
+  }
+  grid.append(body);host.append(make('h3',{text:'Saved Queries'}),btn('New Query',()=>editQuery('')),grid);
+  field(header,'Query Name',textField(draft.name,v=>draft.name=v,{maxlength:100}));
   const entity=selector(entities,draft.entity,v=>{draft.entity=v;draft.filter=groupNode();draft.sort='id';loadedSchema=null;queryEpoch++;queryBusy=false;queryBuilder(host);});
   // A bound Projects profile must retain its entity contract.
   entity.disabled=!!draft.id&&N.collections(p).some(c=>kind(c)==='query'&&c.sourceProfileId===draft.id);
   field(header,'Data Type',entity);host.append(header);
   const filterHost=make('div',{class:'v355-filter-host'}),controls=make('div',{class:'v355-query-header'}),actions=make('div',{class:'toolbar'}),message=make('p',{role:'status',text:''}),output=make('div',{'data-v355-preview':''});
   host.append(make('h3',{text:'Filter Conditions'}),filterHost,controls,actions,message,output);
-  const load=btn('Reload Fields',()=>void loadSchema(true)),preview=btn('Preview',()=>void runPreview(1)),save=btn('Save Data Profile',()=>void saveProfile(),{class:'btn primary'}),remove=btn('Delete Data Profile',()=>void deleteProfile(),{class:'btn danger'});
+  const load=btn('Connect',()=>void loadSchema(true)),preview=btn('Preview',()=>void runPreview(1)),save=btn('Save Query',()=>void saveProfile(),{class:'btn primary'}),remove=btn('Delete Query',()=>void deleteProfile(),{class:'btn danger'});
   actions.append(load,preview,save,remove);
   function updateButtons(){const off=queryBusy||!loadedSchema||loadedSchema.entity!==draft.entity;preview.disabled=save.disabled=off;remove.disabled=queryBusy||!draft.id;load.disabled=queryBusy;}
   function drawGroup(group,depth=1,root=true,removeSelf=null){
@@ -216,7 +226,7 @@
    queryBusy=true;updateButtons();statusText(message,'Loading fields…');
    try{const data=await schema(entity,force);
     if(epoch!==queryEpoch||state!==owner||!host.isConnected)return;
-    loadedSchema=data;statusText(message,'Fields loaded.');
+    loadedSchema=data;statusText(message,'Connected · Fields loaded.');
    }catch(error){if(epoch===queryEpoch&&host.isConnected){loadedSchema=null;statusText(message,String(error.message||error));}}
    finally{if(epoch===queryEpoch){queryBusy=false;if(host.isConnected)drawFilters();}}
   }

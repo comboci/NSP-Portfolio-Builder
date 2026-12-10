@@ -122,6 +122,7 @@ function patch(){
    }
    slot.append(general,special,data);
   }
+  if(p&&!draft)slot.querySelectorAll('[data-v13-type="pageNumber"]').forEach(b=>b.remove());
   slot.querySelector('[data-nsp-builtins]')?.remove();
   slot.querySelector('[data-nsp-data-items]')?.remove();
   const host=make('div',{'data-nsp-builtins':''}),dataHost=make('div',{'data-nsp-data-items':''});
@@ -157,6 +158,7 @@ function patch(){
  u.control=target?.control;u.section=target?.section;
  const row=make('div',{class:'nsp-tray-row'}),tray=make('aside',{class:'nsp-tray no-print','data-nsp-tray':'','aria-label':'Data Contexts'},[row]);
  mountResize(tray);
+ row.append(trayButton('Page Number','pageNumber',()=>{void V.editor.openPageNumber?.();},{'data-nsp-page-number':'','aria-label':'Configure Page Number'}));
  for(const c of collections(p)){
   // Left click selects the control; Properties is revealed only by an explicit dock/action request.
   const controlButton=trayButton(c.name,c.type,()=>{

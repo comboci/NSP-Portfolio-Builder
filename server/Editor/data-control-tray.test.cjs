@@ -85,3 +85,13 @@ test('ordinary selection, insertion and pointer gestures never force the Propert
  assert.match(sections[7],/E\.dataTarget=\{\.\.\.target,pageKey:key\(c\),epoch:E\.epoch\}/);
  assert.match(script,/action\('Set Data Source','source',\(\)=>\{selectDataTarget\(p,\{control:control\.id\}\);V\.dock\?\.show\?\.\('properties'\)/);
 });
+
+
+test('Properties cannot open by hover and the Page Number action is explicit',()=>{
+ const dock=fs.readFileSync(path.join(__dirname,'parts/scripts/v16-docking-controller.js'),'utf8');
+ assert.match(dock,/id==='properties'\|\|prefs\.pinned\[id\]/);
+ assert.match(script,/trayButton\('Page Number'/);
+ const engine=fs.readFileSync(path.join(__dirname,'parts/scripts/editor-engine.js'),'utf8');
+ assert.match(engine,/if\(existing\)\{if\(ownObject\(c,existing\)\)/);
+ assert.match(engine,/V\.editor\.openPageNumber=async function/);
+});

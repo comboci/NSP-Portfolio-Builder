@@ -118,6 +118,13 @@ function vGeValidateTileData(d,label){
  return d;
 }
 function v20VisualFields(object,label,sparse) {
+ if(['pageNumberDigits','pageNumberShape','pageNumberPosition','pageNumberMargin','pageNumberShapeColor'].some(k=>object[k]!==undefined)){
+  if(object.type!=='pageNumber')throw Error(label+'؛ تنظیمات شماره صفحه نامعتبر است.');
+  const choices={pageNumberDigits:['en','fa'],pageNumberShape:['plain','circle','rounded','corner'],pageNumberPosition:['free','top-left','top-center','top-right','bottom-left','bottom-center','bottom-right']};
+  for(const [k,values] of Object.entries(choices))if(object[k]!==undefined&&!values.includes(object[k]))throw Error(label+'؛ تنظیم شماره صفحه معتبر نیست.');
+  if(object.pageNumberMargin!==undefined&&(!Number.isFinite(object.pageNumberMargin)||object.pageNumberMargin<0||object.pageNumberMargin>300))throw Error(label+'؛ فاصله شماره صفحه معتبر نیست.');
+  if(object.pageNumberShapeColor!==undefined&&!/^#[0-9a-f]{6}$/i.test(object.pageNumberShapeColor))throw Error(label+'؛ رنگ شکل شماره صفحه معتبر نیست.');
+ }
  if(object.svgData!==undefined){if(object.type!=='vectorPath')throw Error('SVG فقط برای Vector Path مجاز است.');object.svgData=window.NspSvgImport.clean(object.svgData);}
  if(object.type==='ourWebsite')object.websiteOptions=window.NspWebsite.clean(object.websiteOptions);
  if(['iranResume','worldResume'].includes(object.type))object.mapOptions=window.NspResumeMap.clean(object.mapOptions);
