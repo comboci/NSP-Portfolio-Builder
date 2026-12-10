@@ -54,7 +54,7 @@ jobs:
               Start-Sleep -Milliseconds 500
               try {
                 $response = Invoke-WebRequest -Uri 'http://127.0.0.1:5098/' -TimeoutSec 2 -ErrorAction Stop
-                if ($response.StatusCode -eq 200 -and $response.Content -match 'sqlserver-mig003' -and $response.Content -match 'Version 355') { $ready = $true; break }
+                if ($response.StatusCode -eq 200 -and $response.Content -match 'sqlserver-mig003' -and $response.Content -match 'Version 356') { $ready = $true; break }
               } catch { }
               if ($process.HasExited) { throw 'Server process terminated during startup' }
             }
@@ -72,10 +72,10 @@ jobs:
             $blocked = Invoke-WebRequest -Method Put -Uri 'http://127.0.0.1:5098/api/v1/workspace' -ContentType 'application/json' -Body '{}' -SkipHttpErrorCheck
             if ($blocked.StatusCode -ne 400) { throw 'Write without anti-CSRF header must fail' }
             node server/tests/v354-ui-shell.cjs
-            if ($LASTEXITCODE -ne 0) { throw 'V355 served UI navigation regression failed' }
+            if ($LASTEXITCODE -ne 0) { throw 'V356 served UI navigation regression failed' }
             node server/tests/mig009-zip.cjs
             if ($LASTEXITCODE -ne 0) { throw 'ZIP compatibility regression failed' }
-            Write-Host 'V355 shell, catalogue, transport, write gate, and no-SQL fail-closed behavior verified'
+            Write-Host 'V356 shell, catalogue, transport, write gate, and no-SQL fail-closed behavior verified'
           } finally {
             Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
           }

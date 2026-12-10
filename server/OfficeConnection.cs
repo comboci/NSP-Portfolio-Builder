@@ -135,6 +135,15 @@ internal sealed class OfficeConnection(IHttpClientFactory clients,IConfiguration
         }
         finally{gate.Release();}
     }
+    private static string RequestFailure(HttpRequestException e)=>e.StatusCode switch
+    {
+        HttpStatusCode.Unauthorized=>"HTTP 401: credentials or session rejected",
+        HttpStatusCode.Forbidden=>"HTTP 403: permission or account access denied",
+        HttpStatusCode.NotFound=>"HTTP 404: check the application URL and Office API version",
+        HttpStatusCode.TooManyRequests=>"HTTP 429: login rate limit",
+        null=>"Office server unreachable; check host, port and IIS",
+        _=>"HTTP "+(int)e.StatusCode.Value
+    };
     internal async Task<object> TestOrSave(Input input,bool save,CancellationToken ct)
     {
         await gate.WaitAsync(ct);
@@ -142,9 +151,27 @@ internal sealed class OfficeConnection(IHttpClientFactory clients,IConfiguration
         {
             var candidate=Resolve(input);
             using var client=clients.CreateClient("Office");
-            var session=await Login(client,candidate,ct);
-            bool projects=await session.Supports("projects",ct),parties=await session.Supports("persons",ct);
-            if(!projects&&!parties)throw new InvalidOperationException("Office login succeeded, but no data-query permission or compatible API was found.");
+            Session session;
+            try{session=await Login(client,candidate,ct);}
+            catch(HttpRequestException e){throw new InvalidOperationException("Office login: "+RequestFailure(e),e);}
+            catch(OperationCanceledException) when(!ct.IsCancellationRequested){throw new InvalidOperationException("Office login timed out; check the server and port.");}
+            try
+            {
+                using var identity=await session.Json("api/v1/auth/me",HttpMethod.Get,null,ct);
+                if(!identity.RootElement.TryGetProperty("surface",out var surface)||surface.GetString()!="desktop"||
+                    identity.RootElement.TryGetProperty("mustChangePassword",out var changed)&&changed.ValueKind==JsonValueKind.True)
+                    throw new InvalidOperationException("Office session is not an eligible desktop session.");
+            }
+            catch(HttpRequestException e){throw new InvalidOperationException("Office session verification: "+RequestFailure(e),e);}
+            catch(OperationCanceledException) when(!ct.IsCancellationRequested){throw new InvalidOperationException("Office session verification timed out.");}
+            var checks=new[]{
+                await session.Probe("projects",ct),
+                await session.Probe("persons",ct),
+                await session.Probe("companies",ct)
+            };
+            bool projects=checks[0].Ok,persons=checks[1].Ok,companies=checks[2].Ok,parties=persons||companies;
+            if(!projects&&!parties)throw new InvalidOperationException("Office login and session verified. Query API unavailable: "+
+                string.Join("; ",checks.Select(c=>c.Entity+": "+c.Detail)));
             if(save)
             {
                 var stored=new Stored(candidate.BaseUri.AbsoluteUri,candidate.UserName,Protector().Protect(candidate.Password));
@@ -155,7 +182,8 @@ internal sealed class OfficeConnection(IHttpClientFactory clients,IConfiguration
                 finally{if(File.Exists(temporary))File.Delete(temporary);}
                 activeSession?.Dispose();activeSession=null;activeCredentials=null;lastStatus="Connected";
             }
-            return new{status="Connected",saved=save,projects,parties};
+            return new{status="Connected",saved=save,authenticated=true,projects,persons,companies,parties,
+                supportsRelated=projects&&checks[0].SupportsRelated,checks};
         }
         finally{gate.Release();}
     }
@@ -251,12 +279,34 @@ internal sealed class OfficeConnection(IHttpClientFactory clients,IConfiguration
             var result=await Send(path,method,body,4*1024*1024,ct);return JsonDocument.Parse(result.Bytes);
         }
         internal Task<(byte[] Bytes,string? ContentType)> Image(string path,CancellationToken ct)=>Send(path,HttpMethod.Get,null,10*1024*1024,ct);
-        internal async Task<bool> Supports(string entity,CancellationToken ct)
+        internal sealed record ProbeResult(string Entity,bool Ok,string Detail,bool SupportsRelated=false);
+        internal async Task<ProbeResult> Probe(string entity,CancellationToken ct)
         {
-            try{using var d=await Json("api/v1/portfolio/query/"+entity+"/schema",HttpMethod.Get,null,ct);
-                return d.RootElement.TryGetProperty("version",out var v)&&v.ValueKind==JsonValueKind.Number&&v.GetInt32()==1&&
-                    d.RootElement.TryGetProperty("entity",out var e)&&e.GetString()==entity;}
-            catch(HttpRequestException e) when(e.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.NotFound){return false;}
+            var stage="schema";
+            try
+            {
+                var endpoint="api/v1/portfolio/query/"+entity;
+                using var schema=await Json(endpoint+"/schema?includeOptions=false",HttpMethod.Get,null,ct);
+                var s=schema.RootElement;
+                if(s.GetProperty("version").GetInt32()!=1||s.GetProperty("entity").GetString()!=entity||
+                    s.GetProperty("fields").ValueKind!=JsonValueKind.Array||s.GetProperty("fields").GetArrayLength()==0)
+                    throw new InvalidDataException("Unsupported query schema.");
+                bool related=s.TryGetProperty("supportsRelated",out var support)&&support.ValueKind==JsonValueKind.True;
+                stage="read query";
+                // A one-row read checks the real endpoint/DB; never return that row in connection diagnostics.
+                using var read=await Json(endpoint,HttpMethod.Post,new{sort="id",page=1,pageSize=1},ct);
+                var r=read.RootElement;
+                if(r.GetProperty("version").GetInt32()!=1||r.GetProperty("entity").GetString()!=entity||
+                    r.GetProperty("page").GetInt32()!=1||r.GetProperty("pageSize").GetInt32()!=1||
+                    r.GetProperty("items").ValueKind!=JsonValueKind.Array||r.GetProperty("items").GetArrayLength()>1||
+                    r.GetProperty("hasMore").ValueKind is not (JsonValueKind.True or JsonValueKind.False))
+                    throw new InvalidDataException("Unsupported query response.");
+                return new(entity,true,"Schema and read query verified",related);
+            }
+            catch(HttpRequestException e){return new(entity,false,stage+": "+RequestFailure(e));}
+            catch(OperationCanceledException) when(!ct.IsCancellationRequested){return new(entity,false,stage+": timed out");}
+            catch(Exception e) when(e is JsonException or InvalidDataException or InvalidOperationException or KeyNotFoundException or FormatException)
+            {return new(entity,false,stage+": invalid or incompatible Office response");}
         }
         public void Dispose()=>client.Dispose();
     }

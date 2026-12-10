@@ -53,3 +53,13 @@ test('multi-source queries preserve filters and distinguish related and independ
  assert.deepEqual(logic.portableProfiles(portfolio,scope),[x]);
  assert.throws(()=>logic.validateGlobalQueries({globalQueries:[{...x,entity:'persons'}]}));
 });
+
+
+test('connection probe distinguishes authentication, schema and bounded read execution',()=>{
+ const connection=read('../OfficeConnection.cs');
+ assert.match(connection,/api\/v1\/auth\/me/);
+ assert.match(connection,/schema\?includeOptions=false/);
+ assert.match(connection,/sort="id",page=1,pageSize=1/);
+ assert.match(connection,/session\.Probe\("companies",ct\)/);
+ assert.match(query,/Related query API: available/);
+});

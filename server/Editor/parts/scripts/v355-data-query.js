@@ -134,7 +134,10 @@
    try{const r=await api(commit?'office-connection':'office-connection/test',commit?'PUT':'POST',payload);
     if(r?.status!=='Connected'||r.saved!==commit)throw Error('Connection was not confirmed.');
     if(commit){cache.clear();password.placeholder='Saved securely — leave blank to retain';}
-    statusText(message,(commit?'Connected · Saved':'Connected · Test only (not saved)')+' · Projects: '+(r.projects?'Yes':'No')+' · Persons/Companies: '+(r.parties?'Yes':'No'));
+    const checks=Array.isArray(r.checks)?r.checks.map(c=>String(c.entity)+': '+(c.ok?'OK':String(c.detail||'Unavailable'))).join(' · '):
+     'Projects: '+(r.projects?'Yes':'No')+' · Persons/Companies: '+(r.parties?'Yes':'No');
+    statusText(message,(commit?'Connected · Saved':'Connected · Test only (not saved)')+' · '+checks+
+     (r.supportsRelated?' · Related query API: available':' · Related query API: update or verify Office'));
    }catch(error){statusText(message,String(error.message||error));}
    finally{payload.password='';busy=false;buttons();}
   }
