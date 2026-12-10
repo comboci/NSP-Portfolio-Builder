@@ -1,0 +1,16 @@
+
+/* V96 TASK-016: compact flyout controls in the existing design toolbar. */
+.v13-tools .v96-align-menu{position:relative;display:inline-block;flex:0 0 auto;z-index:26;direction:rtl}
+.v13-tools .v96-align-menu>summary{display:flex;align-items:center;min-height:34px;padding:6px 10px;background:#eef5f8;border:1px solid #b9cfd9;border-radius:6px;cursor:pointer;font-size:12px;white-space:nowrap;list-style:none;color:#244f63}
+.v13-tools .v96-align-menu>summary::-webkit-details-marker{display:none}
+.v13-tools .v96-align-menu>summary:after{content:"⌄";padding-right:7px}
+.v13-tools .v96-align-menu[open]>summary{background:#dceef3;border-color:#76a6b8}
+.v96-align-popup{position:absolute;z-index:27;top:calc(100% + 4px);right:0;width:390px;max-width:calc(100vw - 32px);padding:12px;background:#fff;border:1px solid #bdcfd9;border-radius:9px;box-shadow:0 12px 32px #102d3b30;direction:rtl}
+.v96-align-popup label{display:block;margin:5px 0 10px;font-size:12px}
+.v96-align-popup select,.v96-align-popup input{width:100%;min-height:31px;margin-top:5px}
+.v96-align-popup input{direction:ltr;text-align:left}
+.v96-align-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.v13-tools .v96-align-buttons .btn{min-width:0;min-height:33px;padding:5px 4px;font-size:11px;white-space:normal;line-height:1.5}
+.v96-align-popup .muted{font-size:11px;line-height:1.7;margin:8px 0}
+@media(max-width:700px){.v96-align-popup{position:fixed;top:auto;left:12px;right:12px;width:auto;max-height:65vh;overflow:auto;z-index:200}}
+@media print{.v96-align-menu{display:none!important}}

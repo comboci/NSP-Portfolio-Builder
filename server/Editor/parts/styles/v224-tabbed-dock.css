@@ -1,0 +1,33 @@
+
+/* Visual Studio-style tab strip: one active pinned panel per side, with no stacked cards. */
+.v218-two-sided>.v16-dock-root .v16-dock-well:not([hidden]){
+ display:flex!important;flex-direction:column!important;grid-template-rows:none!important;
+ align-content:stretch!important;align-items:stretch!important;justify-content:flex-start!important;
+ gap:0!important;height:100%!important;min-height:0!important;overflow:hidden!important;
+ border:1px solid #c9d8e1!important;border-radius:8px!important;background:#fff!important;padding:0!important
+}
+.v218-two-sided .v16-dock-tabs{
+ display:flex!important;flex:0 0 39px!important;height:39px!important;max-width:100%;
+ min-width:0!important;overflow-x:auto;overflow-y:hidden;align-items:stretch;
+ direction:rtl;background:#f3f7fa;border-bottom:1px solid #cbd7e0
+}
+.v218-two-sided .v17-dock-tab-group:not([hidden]){display:flex;align-items:center;flex:0 0 auto;min-width:65px;max-width:180px}
+.v218-two-sided .v17-dock-tab-group[data-active=true]{box-shadow:inset 0 -2px var(--v17-panel-accent,#238276)}
+.v218-two-sided .v17-dock-tab-group .v16-tool-tab{font-size:11px;min-width:0;padding:6px 5px}
+.v218-two-sided .v17-dock-tab-group .v16-pin-button{min-width:22px;width:22px;flex:0 0 22px;padding:2px}
+.v218-two-sided .v17-dock-tab-group .v219-close{min-width:20px;width:20px;flex:0 0 20px;font-size:15px}
+.v218-two-sided>.v16-dock-root .v16-dock-well>.v16-tool-window.v16-is-pinned{
+ position:relative!important;inset:auto!important;top:auto!important;bottom:auto!important;
+ left:auto!important;right:auto!important;width:100%!important;height:auto!important;
+ flex:1 1 auto!important;min-height:0!important;max-height:none!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden
+}
+.v218-two-sided>.v16-dock-root .v16-dock-well>.v16-tool-window.v16-is-pinned .v16-tool-title{display:none!important}
+.v218-two-sided>.v16-dock-root .v16-dock-well>.v16-tool-window.v16-is-pinned .v16-panel-body{
+ flex:1 1 auto;min-height:0!important;max-height:none!important;overflow:auto
+}
+.v218-two-sided .v16-dock-well>.v16-tool-window[hidden]{display:none!important}
+@media(max-width:900px){
+ .v218-two-sided>.v16-dock-root .v16-dock-well:not([hidden]){height:100%!important}
+ .v218-two-sided .v16-dock-tabs{flex-basis:39px!important}
+}

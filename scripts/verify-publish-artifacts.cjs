@@ -22,7 +22,6 @@ function bytes(root,relative){
 }
 const linked=[
   ['deployment.manifest.json','deployment.manifest.json'],
-  ['server/Editor/portfolio-editor.html.in','EditorSource/index.html'],
   ...['feature.js','feature.json','SECTIONS_STRUCTURE.json'].map(name=>['Portfolio Instruction/'+name,'EditorSource/Portfolio Instruction/'+name])
 ];
 function verifyPublishedArtifacts(source,publish){
@@ -39,6 +38,9 @@ function verifyPublishedArtifacts(source,publish){
     compared.push(artifact);
   }
   for(const [input,output] of linked)compare(input,output);
+  const assembled=require('../server/Editor/assemble-editor.cjs').assembleEditor(source);
+  assert.equal(sha(bytes(publish,'EditorSource/index.html')),sha(Buffer.from(assembled,'utf8')),'Published bytes differ: EditorSource/index.html');
+  compared.push('EditorSource/index.html');
   const app='NSP.Portfolio.Server';
   compare('server/bin/Release/net10.0/'+app+'.dll',app+'.dll');
   const runtime=JSON.parse(bytes(publish,app+'.runtimeconfig.json').toString('utf8'));

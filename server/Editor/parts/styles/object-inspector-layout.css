@@ -1,0 +1,39 @@
+
+.object-inspector{--property-columns:minmax(55px,70px) minmax(0,1fr);--property-gap:7px;direction:rtl}
+.object-property-tabs{display:flex;margin-bottom:8px;border-bottom:1px solid #c8d8dc}
+.object-property-tabs button{flex:1;min-height:28px;padding:3px 8px;border:0;border-bottom:2px solid transparent;background:transparent;color:#536973;font:inherit;cursor:pointer}
+.object-property-tabs button[aria-selected=true]{border-bottom-color:#087b80;color:#08696e;background:#f1f8f7;font-weight:700}
+.object-property-tabs button:focus-visible{outline:2px solid #087b80;outline-offset:-2px}
+.object-inspector .object-property-grid[hidden]{display:none}
+.object-inspector :is(.object-property-grid,.v98-transform-panel,.v103-object-effects,.v105-image-edit,.object-font-fields>div,.v13-number-grid>div){display:grid;grid-template-columns:var(--property-columns);align-items:center;gap:4px var(--property-gap)}
+.object-inspector :is(.object-property-grid,.v98-transform-panel,.v103-object-effects,.v105-image-edit,.object-font-fields>div,.v13-number-grid>div)>*{grid-column:1/-1;min-width:0}
+.object-inspector :is(.v18-property-label,label):has(+ :is(input,select,textarea,.v18-color-field,.v20-segmented)){grid-column:1;margin:0;line-height:1.4;font-size:12px}
+.object-inspector :is(.v18-property-label,label)+:is(input,select,textarea,.v18-color-field,.v20-segmented){grid-column:2;width:100%;max-width:100%;margin:0}
+.object-inspector :is(.v18-property-label,.v18-property-label label){min-height:0;font-size:12px;margin:0}
+.object-inspector .v18-color-toggle{min-width:0;width:100%;flex-wrap:wrap}
+.object-inspector .v18-color-panel{min-width:0}
+.object-inspector :is(.v13-number-grid,.object-font-fields){display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.object-inspector .object-font-fields [data-nsp-font-picker]{grid-column:2;justify-self:start}
+.object-inspector .object-property-pair,.object-inspector label:where(:has(> :is(input:not([type=checkbox],[type=radio]),select,textarea))):not(.v20-segment,.object-property-pair label){display:grid;grid-template-columns:var(--property-columns);gap:var(--property-gap);align-items:center;font-size:12px;margin:0}
+.object-property-pair>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;direction:ltr}
+.object-inspector .object-property-pair>div>label{display:flex;gap:3px;align-items:center;min-width:0;font-size:11px;color:#506772}
+.object-inspector .object-property-pair>div>label>span{flex:0 0 1em}
+.object-inspector .object-property-pair input{flex:1;min-width:0;text-align:left}
+.object-inspector label>:is(select,input:not([type=checkbox],[type=radio]),textarea){width:100%;min-width:0}
+.object-inspector .object-property-pair>span,.object-inspector .v18-property-label{font-size:12px}
+.object-inspector :is(fieldset,details){min-inline-size:0;margin:6px 0 0;border:0;border-top:1px solid #ccdadd;border-radius:0;padding:5px 0}
+.object-inspector fieldset>legend,.object-inspector details>summary,.object-inspector h4{color:#28545c;font-size:12px;font-weight:700}
+.object-inspector fieldset>legend{padding:0 0 0 5px}
+.object-inspector .nsp-property{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:4px 8px;align-items:center;min-width:0}
+.object-inspector .nsp-property>label{margin:0;min-width:0;font-size:12px;grid-column:1}
+.object-inspector .nsp-property>label+input,.object-inspector .nsp-property>label+select{grid-column:2;min-width:0;width:100%;margin:0;padding:4px 6px}
+.object-inspector .nsp-property>label:has(>input,>select,>textarea){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:center}
+.object-inspector .nsp-property>:is(p,button,div,details,textarea){grid-column:1/-1}
+.object-inspector details>summary{cursor:pointer}
+.object-inspector h4{margin:5px 0 0;padding-block-start:5px;border-top:1px solid #ccdadd}
+.object-inspector h4 small{font-weight:400}
+.object-inspector .muted{margin:2px 0;font-size:11px}
+.object-inspector .object-property-grid>label:has(+.multi-property-color){grid-column:1;margin:0;font-size:12px}
+.object-inspector .object-property-grid>.multi-property-color,.object-inspector .object-property-grid>[data-nsp-font-picker]{grid-column:2}
+.multi-property-color small{display:block;color:#536973}
+.object-inspector [data-v18-object-actions]{margin-block-start:8px}

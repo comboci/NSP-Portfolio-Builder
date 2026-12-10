@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 const path=require('node:path');
-const html=fs.readFileSync(path.join(__dirname,'portfolio-editor.html.in'),'utf8');
+const html=require('./assemble-editor.cjs').assembleEditor();
 const script=html.match(/<script id="nsp-tray">([\s\S]*?)<\/script>/)?.[1];
 assert.ok(script,'nonvisual controls script must exist');
 const start=script.indexOf(' for(const c of collections(p)){',script.indexOf('function patch(){'));
@@ -53,7 +53,8 @@ test('right click suppresses native menu and opens actions on rerendered button'
 test('the custom menu contains actions, not a redundant Properties item',()=>{
  const open=script.slice(script.indexOf('function openTrayMenu('),script.indexOf('function patch(){'));
  assert.match(open,/action\('حذف'/);
- assert.match(open,/text:'تبدیل به…'/);
+ assert.match(open,/if\(control\.type==='hotelContext'\)action\('Refresh'/);
+ assert.doesNotMatch(open,/text:'تبدیل به…'/); // Convert To was removed before V354.
  assert.doesNotMatch(open,/action\('ویژگی‌ها'/);
  assert.match(open,/trayMenuCleanup=\(\)=>\{menu.remove\(\);document.removeEventListener/);
  assert.match(script,/closeTrayMenu\(\);\s*editor.querySelector\('\[data-nsp-tray\]'\)/);

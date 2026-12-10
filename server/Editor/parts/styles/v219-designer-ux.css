@@ -1,0 +1,55 @@
+
+.v13-tools .v219-menu{position:relative;display:inline-flex;vertical-align:middle;min-width:0}
+.v13-tools .v219-menu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;
+ border:1px solid #b2d2c2;border-radius:7px;padding:8px 12px;background:#edf7f2;color:#22634e;font:700 12px Tahoma,sans-serif}
+.v13-tools .v219-menu>summary:after{content:"⌄";font-size:13px}
+.v13-tools .v219-menu>summary::-webkit-details-marker{display:none}
+.v13-tools .v219-menu[open]>summary{background:#d5efdf;border-color:#73bb92}
+.v13-tools .v219-menu-list{position:absolute;z-index:210;top:calc(100% + 4px);right:0;
+ min-width:245px;max-width:min(540px,85vw);max-height:67vh;overflow:auto;
+ display:flex;flex-direction:column;gap:6px;padding:12px;direction:rtl;
+ border:1px solid #b0cdbd;border-radius:9px;background:#fff;box-shadow:0 10px 24px #123e2b29}
+.v13-tools .v219-menu-list>strong{color:#246650;font-size:12px;padding:7px 0 4px;border-bottom:1px solid #e0ede4}
+.v13-tools .v219-toolbox-body>.v18-insert-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.v13-tools .v219-toolbox-body>.v18-insert-tools .btn{width:100%;height:38px}
+.v13-tools .v219-toolbox-body>.btn{align-self:start;width:100%;min-height:34px}
+.v13-tools .v18-icon-button,.v13-tools .v80-once-tool{
+ height:34px;min-height:34px;padding:5px;width:37px;min-width:37px;
+ display:inline-flex;align-items:center;justify-content:center;gap:3px;
+ border:1px solid #b8d0c4;border-radius:7px;background:#f2f9f5;color:#245e50}
+.v13-tools .v18-icon-button svg,.v13-tools .v80-once-tool svg{height:17px;width:17px;display:block}
+.v13-tools .v80-once-tool{width:45px}
+.v13-tools .v209-once-count{font:700 12px/1 Arial,sans-serif;position:static!important;background:transparent!important;color:inherit!important}
+.v13-tools .v219-pane-item{padding:9px 12px;text-align:right;border:1px solid #dce9df;border-radius:6px;background:#fff;color:#305949}
+.v13-tools .v219-pane-item:before{content:"□";color:#799789;margin-left:9px}
+.v13-tools .v219-pane-item[data-v219-visible=true]:before{content:"☑";color:#1f9872}
+.v219-guide-entry{display:flex;align-items:center;gap:6px;font-size:11px}
+.v219-guide-entry span{flex:1}
+.v219-guide-entry .v219-mm-entry{width:65px;min-width:0;border:1px solid #c2d9ce;border-radius:5px;padding:6px;direction:ltr}
+.v13-tools .v219-view-body .v83-guide-toolbar{display:flex;flex-direction:column;gap:7px}
+.v13-tools .v219-view-body .v96-align-menu{position:relative}
+.v13-tools .v219-view-body .v96-align-menu>summary{cursor:pointer;padding:8px;border:1px solid #d9e7df;border-radius:5px}
+.v13-tools .v219-view-body .v96-align-popup{position:relative!important;inset:auto!important;box-shadow:none!important;max-width:100%!important}
+.v219-hint{font-size:11px;line-height:1.8;color:#617d6c;margin:4px 0}
+.v218-two-sided .v219-close{display:inline-flex;align-items:center;justify-content:center;
+ min-width:25px;width:25px;height:26px;border-radius:5px;border:1px solid transparent;background:transparent;
+ color:#5d746c;font:700 19px Arial,sans-serif;cursor:pointer}
+.v218-two-sided .v219-close:hover{background:#ffebed;color:#b32942;border-color:#efc7cd}
+.v218-side-button{display:none!important}
+.v208-ruler{background-image:none!important}
+.v208-ruler .v219-tick{position:absolute;pointer-events:none;background:#5a8272}
+.v208-ruler-top .v219-tick{width:1px;height:5px;bottom:0}
+.v208-ruler-top .v219-tick.medium{height:10px}
+.v208-ruler-top .v219-tick.major{height:15px}
+.v208-ruler-side .v219-tick{height:1px;width:5px;right:0}
+.v208-ruler-side .v219-tick.medium{width:10px}
+.v208-ruler-side .v219-tick.major{width:15px}
+.v219-mm-label{position:absolute;font:9px/1 Arial,sans-serif;color:#1f6550;pointer-events:none}
+.v208-ruler-top .v219-mm-label{top:0;transform:translateX(2px)}
+.v208-ruler-side .v219-mm-label{right:11px;writing-mode:vertical-rl}
+.v208-ruler-handle .v219-guide-number{position:absolute;pointer-events:none;white-space:nowrap;
+ padding:2px 3px;border:1px solid #70bfa0;border-radius:3px;background:#e0f6e8;color:#14634a;
+ font:700 10px/1 Arial,sans-serif;z-index:5}
+.v208-ruler-x .v219-guide-number{left:16px;top:var(--v219-offset,0px)}
+.v208-ruler-y .v219-guide-number{top:15px;right:var(--v219-offset,0px)}
+@media print{.v219-menu,.v219-close{display:none!important}}

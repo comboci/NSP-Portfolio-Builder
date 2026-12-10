@@ -1,0 +1,32 @@
+
+/* RR-008/009: viewport navigation without changing persistent document objects. */
+.v13-tools .v208-shortcut-tip{font-size:10px;color:#657e8c;white-space:nowrap;padding:3px 4px}
+.v13-page-editbar .v208-print-action{margin-inline-start:auto;flex:0 0 auto;white-space:nowrap;border:1px solid #b8cbd5;background:#fff;color:#1a5662}
+.v13-page-editbar .v208-print-action:hover{background:#e9f3f6}
+/* RR-010: scalable rulers stay attached to the rendered page, including editor refresh. */
+.v13-editor-document{overflow:visible!important}
+.v208-ruler{position:absolute;pointer-events:none;z-index:28;background:#e5eef4;color:#3d6274;box-shadow:0 2px 4px #1e3f511a}
+.v208-ruler-top{
+ top:-25px;left:0;width:100%;height:24px;border:1px solid #acc4d1;
+ background-image:repeating-linear-gradient(to right,#6d8791 0,#6d8791 1px,transparent 1px,transparent var(--v208-ruler-step));
+}
+.v208-ruler-side{
+ top:0;left:-25px;height:100%;width:24px;border:1px solid #acc4d1;
+ background-image:repeating-linear-gradient(to bottom,#6d8791 0,#6d8791 1px,transparent 1px,transparent var(--v208-ruler-step));
+}
+.v208-ruler-unit{position:absolute;right:4px;top:3px;font:10px/1.5 Tahoma,sans-serif;background:#e5eef4;padding:0 2px;z-index:1}
+.v208-ruler-handle{display:block;position:absolute;pointer-events:auto;border:1px solid #0e6679;background:#1d97a4;cursor:ew-resize;touch-action:none;padding:0;z-index:2}
+.v208-ruler-x{top:2px;height:20px;width:17px;transform:translateX(-50%);border-radius:3px 3px 7px 7px}
+.v208-ruler-y{left:2px;width:20px;height:17px;transform:translateY(-50%);cursor:ns-resize;border-radius:3px 7px 7px 3px}
+.v208-ruler-handle:hover,.v208-ruler-handle:focus-visible{background:#ef9446;outline:2px solid #0c6a7b;outline-offset:0}
+/* Hit area 12px, visible stroke 2px: easy picking without covering the artwork. */
+.v83-guides .v83-guide{background:transparent!important;opacity:1!important}
+.v83-guides .v83-guide-x{width:12px;transform:translateX(-6px)}
+.v83-guides .v83-guide-y{height:12px;transform:translateY(-6px)}
+.v83-guides .v83-guide:before{content:"";position:absolute;background:#0b97a0;pointer-events:none}
+.v83-guides .v83-guide-x:before{left:5px;top:0;width:2px;height:100%}
+.v83-guides .v83-guide-y:before{top:5px;left:0;height:2px;width:100%}
+.v83-guides .v83-guide:hover:before,.v83-guides .v83-guide:focus-visible:before{background:#ef9446}
+.v92-pan-dragging{cursor:grabbing!important}
+.v96-align-popup .v208-align-help{font-size:12px;line-height:1.7;margin:0 0 9px;color:#345970}
+@media print{.v208-ruler,.v208-print-action{display:none!important}}

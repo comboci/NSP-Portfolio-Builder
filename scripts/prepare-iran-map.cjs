@@ -69,29 +69,22 @@ const worldData={revision:'Natural Earth 1:110m admin0',projection:'Equirectangu
 const worldEncoded=JSON.stringify(worldData);
 fs.writeFileSync(file('docs/map-sources/world-countries.vector.json'),worldEncoded+'\n');
 fs.writeFileSync(file('docs/map-sources/iran-provinces.vector.json'),encoded+'\n');
-const target=file('server/Editor/portfolio-editor.html.in');let html=fs.readFileSync(target,'utf8').replace(/\r\n/g,'\n');
-const start=html.indexOf('<script id="nsp-iran-map-data"');
-if(start>=0){const end=html.indexOf('</script>',html.indexOf('<script id="nsp-resume-map">',start))+9;html=html.slice(0,start)+html.slice(end);}
-const moduleSource=fs.readFileSync(file('graphics-core/resume-map.js'),'utf8').replace(/\r\n/g,'\n');
-// JSON lives inside HTML: escape text that could terminate a script element.
-const blocks='<script id="nsp-iran-map-data" type="application/json">'+encoded.replace(/</g,'\\u003c')+'</script><script id="nsp-resume-map">\n'+moduleSource+'</script>';
-if(!html.includes('<script id="seed"'))throw Error('Editor seed insertion anchor missing');
-const worldTag='<script id="nsp-world-map-data"';const worldStart=html.indexOf(worldTag);
-if(worldStart>=0)html=html.slice(0,worldStart)+html.slice(html.indexOf('</script>',worldStart)+9);
-html=html.replace('<script id="seed"','<script id="nsp-world-map-data" type="application/json">'+worldEncoded.replace(/</g,'\\u003c')+'</script>'+blocks+'<script id="seed"');
-const contextTag='<script id="nsp-hotel-context-ui">';
-const contextStart=html.indexOf(contextTag);
-if(contextStart>=0){const end=html.indexOf('</script>',contextStart)+9;html=html.slice(0,contextStart)+html.slice(end);}
-const contextSource=fs.readFileSync(file('server/Editor/hotel-context.js'),'utf8').replace(/\r\n/g,'\n');
-html=html.replace('<script id="nsp-hotels">',contextTag+'\n'+contextSource+'</script>\n<script id="nsp-hotels">');
-for(const name of ['website','svg-import','text-overflow']){
- const tag='<script id="nsp-'+name+'">',start=html.indexOf(tag);
- if(start>=0)html=html.slice(0,start)+html.slice(html.indexOf('</script>',start)+9);
- const code=fs.readFileSync(file('graphics-core/'+name+'.js'),'utf8').replace(/\r\n/g,'\n');
- html=html.replace('<script id="seed"',tag+'\n'+code+'</script><script id="seed"');
+// The split source keeps original script wrappers and order in the template.
+// Regenerate only the designated authored modules; no build or runtime dependency.
+const template=fs.readFileSync(file('server/Editor/portfolio-editor.html.in'),'utf8');
+const modules={
+ 'nsp-resume-map':'graphics-core/resume-map.js',
+ 'nsp-website':'graphics-core/website.js',
+ 'nsp-svg-import':'graphics-core/svg-import.js',
+ 'nsp-text-overflow':'graphics-core/text-overflow.js',
+ 'nsp-hotel-context-ui':'server/Editor/hotel-context.js',
+ 'nsp-hotel-pagination':'server/Editor/hotel-pagination.js'
+};
+for(const token of ['@world-map','@iran-map',...Object.keys(modules).map(name=>'parts/scripts/'+name+'.js')]){
+ if(template.split('<!-- NSP:include '+token+' -->').length!==2)throw Error('Missing or ambiguous editor include: '+token);
 }
-const paginationTag='<script id="nsp-hotel-pagination">',paginationStart=html.indexOf(paginationTag);
-if(paginationStart>=0)html=html.slice(0,paginationStart)+html.slice(html.indexOf('</script>',paginationStart)+9);
-html=html.replace('<script id="nsp-editor">',paginationTag+'\n'+fs.readFileSync(file('server/Editor/hotel-pagination.js'),'utf8').replace(/\r\n/g,'\n')+'</script>\n<script id="nsp-editor">');
-// Replace only after the complete authoring output has been written successfully.
-const temporary=target+'.nsp-authoring.tmp';fs.writeFileSync(temporary,html);fs.renameSync(temporary,target);
+for(const [name,source] of Object.entries(modules)){
+ const target=file('server/Editor/parts/scripts/'+name+'.js');
+ const body='\n'+fs.readFileSync(file(source),'utf8').replace(/\r\n/g,'\n');
+ const temporary=target+'.nsp-authoring.tmp';fs.writeFileSync(temporary,body);fs.renameSync(temporary,target);
+}

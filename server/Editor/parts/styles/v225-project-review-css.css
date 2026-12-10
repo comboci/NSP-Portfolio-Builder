@@ -1,0 +1,32 @@
+
+.v225-icon{display:inline-block;vertical-align:middle;flex:none;width:18px;height:18px;margin-inline-end:7px}
+.v225-icon-project{color:#087b80}.v225-icon-portfolio{color:#8054a5}.v225-icon-page{color:#407c9a}
+.v223-project-name,.v223-pf-open{display:inline-flex;align-items:center;gap:3px}
+.v223-pf-top{gap:10px}.v223-pf-tools{margin-inline-start:auto}
+.v225-page-grid-scroll{overflow-x:auto;margin:7px 0 3px}
+.v225-page-grid{border-collapse:collapse;width:100%;min-width:570px;background:#fff;font-size:12px;table-layout:auto}
+.v225-page-grid th,.v225-page-grid td{padding:9px 12px;text-align:right;border-bottom:1px solid #e2ece8;vertical-align:middle}
+.v225-page-grid th{font-weight:700;color:#376452;background:#f5faf7}
+.v225-page-grid tbody tr:hover{background:#f5faf8}
+.v225-page-grid td time{white-space:nowrap;font-variant-numeric:tabular-nums}
+.v225-page-link{display:inline-flex;align-items:center;gap:3px;border:0;background:none;color:#205f70;cursor:pointer;padding:1px 0;text-align:right}
+.v225-page-link:hover{text-decoration:underline}
+.v225-page-link .v225-icon{width:16px;height:16px}
+.v225-no-pages{padding:8px}.v225-empty-projects{border:1px dashed #bed1d2;border-radius:10px;text-align:center;padding:34px;background:#fff;color:#516e74}
+.v225-author-button{font-size:11px}
+body.v225-preview-open{overflow:hidden}
+#v225-portfolio-preview{position:fixed;inset:0;z-index:9900;background:#e9eef1;overflow:auto;direction:rtl}
+.v225-preview-header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;background:#fff;border-bottom:1px solid #b9cbd2;padding:13px 24px}
+.v225-preview-header strong{color:#123344}
+.v225-preview-actions{display:flex;gap:8px;flex-wrap:wrap}
+.v225-preview-pages{max-width:1100px;margin:25px auto;padding:0 16px;display:grid;justify-content:center;gap:20px}
+.v225-preview-paper{max-width:100%;overflow-x:auto;background:#fff;box-shadow:0 6px 26px #102d3924}
+.v225-preview-paper .v13-document{margin:0 auto}
+@media print{
+ body.v225-printing > :not(#v225-portfolio-preview){display:none!important}
+ body.v225-printing #v225-portfolio-preview{position:static!important;inset:auto!important;overflow:visible!important;background:#fff!important;display:block!important}
+ body.v225-printing .v225-preview-header{display:none!important}
+ body.v225-printing .v225-preview-pages{display:block!important;max-width:none!important;margin:0!important;padding:0!important}
+ body.v225-printing .v225-preview-paper{box-shadow:none!important;overflow:visible!important;break-after:page;page-break-after:always;margin:0!important}
+ body.v225-printing .v225-preview-paper:last-child{break-after:auto;page-break-after:auto}
+}

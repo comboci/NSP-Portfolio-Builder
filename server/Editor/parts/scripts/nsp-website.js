@@ -1,0 +1,37 @@
+
+(function(root){
+ 'use strict';
+ const defaults={url:'',displayText:'',showGlobe:true,showWWW:true,iconPosition:'left',fontFamily:'Calibri',fontSize:20,fontColor:'#152638',iconColor:'#087b80',iconSize:26,spacing:8,alignment:'center',opacity:1};
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function clean(raw={}){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Our Website properties معتبر نیست.');
+  const out={...defaults};for(const k of Object.keys(defaults))if(raw[k]!=null)out[k]=raw[k];
+  for(const k of ['showGlobe','showWWW'])if(typeof out[k]!=='boolean')throw Error('Website toggle نامعتبر است.');
+  for(const k of ['url','displayText','fontFamily'])if(typeof out[k]!=='string'||out[k].length>1000)throw Error('Website text نامعتبر است.');
+  if(out.url){const url=new URL(out.url);if(!['http:','https:'].includes(url.protocol)||url.username||url.password)throw Error('نشانی باید HTTP یا HTTPS معتبر باشد.');out.url=url.href;}
+  if(!/^[\p{L}\p{N} ,_-]{1,120}$/u.test(out.fontFamily))throw Error('نام فونت معتبر نیست.');
+  for(const k of ['fontColor','iconColor'])if(!/^#[a-f0-9]{6}$/i.test(out[k]))throw Error('رنگ معتبر نیست.');
+  for(const [k,min,max] of [['fontSize',4,200],['iconSize',4,300],['spacing',0,100],['opacity',0,1]]){out[k]=Number(out[k]);if(!Number.isFinite(out[k]))throw Error('اندازه معتبر نیست.');out[k]=Math.max(min,Math.min(max,out[k]));}
+  if(!['left','right','top','bottom'].includes(out.iconPosition)||!['left','center','right'].includes(out.alignment))throw Error('چیدمان معتبر نیست.');return out;
+ }
+ function render(o,opts){
+  const s=clean(o.websiteOptions),url=s.url?new URL(s.url):null;
+  let text=s.displayText||(url?url.host+url.pathname.replace(/\/$/,''):'Our Website');
+  if(url&&!s.displayText)text=s.showWWW?(text.startsWith('www.')?text:'www.'+text):text.replace(/^www\./,'');
+  else if(s.displayText)text=s.showWWW?(text.startsWith('www.')?text:'www.'+text):text.replace(/^www\./,'');
+  const globe=s.showGlobe?'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" style="width:'+s.iconSize+'px;height:'+s.iconSize+'px;flex:none;fill:none;stroke:'+s.iconColor+';stroke-width:1.6"><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M3 16H29M6 8H26M6 24H26"/></svg>':'';
+  const direction={left:'row',right:'row-reverse',top:'column',bottom:'column-reverse'}[s.iconPosition];
+  const style='display:flex;flex-direction:'+direction+';align-items:center;justify-content:'+({left:'flex-start',center:'center',right:'flex-end'}[s.alignment])+';gap:'+s.spacing+'px;width:100%;height:100%;box-sizing:border-box;overflow:hidden;text-decoration:none;direction:ltr;opacity:'+s.opacity+';font-family:'+esc(s.fontFamily)+';font-size:'+s.fontSize+'px;color:'+s.fontColor;
+  const body=globe+'<span style="min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;text-align:'+s.alignment+'">'+esc(text)+'</span>';
+  return !opts.editor&&url?'<a href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer" style="'+style+'">'+body+'</a>':'<div style="'+style+'">'+body+'</div>';
+ }
+ function panel(o,off){const s=clean(o.websiteOptions);let out='<fieldset class="nsp-property"><legend>Our Website</legend>';
+  for(const [k,label] of [['url','Website URL'],['displayText','Display Text'],['showGlobe','Show Globe Icon'],['showWWW','Show WWW'],['iconPosition','Globe Icon Position'],['fontFamily','Font Family'],['fontSize','Font Size'],['fontColor','Font Color'],['iconColor','Icon Color'],['iconSize','Icon Size'],['spacing','Icon/Text Spacing'],['alignment','Text Alignment'],['opacity','Opacity']]){
+   const attr=' data-v13-property="website.'+k+'" '+(off?'disabled':'');out+='<label>'+label+'</label>';
+   const choices=k==='iconPosition'?['left','right','top','bottom']:k==='alignment'?['left','center','right']:null;
+   if(choices)out+='<select'+attr+'>'+choices.map(v=>'<option '+(s[k]===v?'selected ':'')+'value="'+v+'">'+v+'</option>').join('')+'</select>';
+   else if(typeof s[k]==='boolean')out+='<input type="checkbox"'+attr+' '+(s[k]?'checked':'')+'>';
+   else out+='<input type="'+(typeof s[k]==='number'?'number':k.endsWith('Color')?'color':k==='url'?'url':'text')+'"'+attr+' value="'+esc(s[k])+'" '+(typeof s[k]==='number'?'step="any"':'')+'>';
+  }return out+'</fieldset>';}
+ root.NspWebsite={clean,render,panel};
+})(window);

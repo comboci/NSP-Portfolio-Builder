@@ -1,0 +1,168 @@
+
+/* RR-022: owner-approved classic folder-tree concept, reinterpreted in NSP green.
+   CSS is scoped to the library and its existing portaled context menus. */
+.v206-library{
+ --v206-accent:#0e7667;--v206-ink:#213b37;--v206-line:#c8dcd3;
+ color:var(--v206-ink);
+}
+.v206-library-workspace{
+ grid-template-columns:minmax(285px,350px) minmax(0,1fr);
+ gap:16px;align-items:start;
+}
+.v206-library .v206-sidebar{
+ padding:10px;border:1px solid #b7d6c7;border-radius:13px;
+ background:linear-gradient(180deg,#ffffff 0,#f9fcfa 100%);
+ box-shadow:0 6px 20px #133d3020;min-height:470px;
+}
+.v206-library .v206-sidebar-heading{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ position:sticky;top:0;z-index:2;
+ margin:-1px -1px 9px;padding:11px 12px;
+ border:1px solid #0b5148;border-bottom:1px solid #0a493e;border-radius:9px;
+ color:#fff;background:linear-gradient(115deg,#146e5c,#0e554a 70%,#0b493f);
+ box-shadow:inset 0 1px #ffffff3d,0 3px 6px #133f3620;
+}
+.v206-library .v206-sidebar-heading strong{
+ font-size:15px;font-weight:700;display:flex;align-items:center;gap:9px;
+ color:#fff;line-height:1.4;
+}
+.v206-library .v206-sidebar-heading .v213-folder-icon{width:24px;height:21px;filter:drop-shadow(0 1px 1px #10292255)}
+.v206-library .v206-sidebar-heading .v206-small-menu summary{
+ background:#ffffff15;color:#fff;border:1px solid #ffffff55;
+ box-shadow:inset 0 1px #ffffff2d;
+}
+.v206-library .v206-sidebar-heading .v206-small-menu summary:hover,
+.v206-library .v206-sidebar-heading .v206-small-menu summary:focus-visible{
+ background:#ffffff33;outline:2px solid #d3f8e0;outline-offset:1px;
+}
+.v206-library .v206-tree-scroll{padding:4px 0 17px}
+.v206-library .v206-tree-all{
+ width:100%;display:flex;align-items:center;justify-content:space-between;
+ min-height:43px;margin:6px 0 7px;padding:8px 10px;
+ background:#f2f8f5;border:1px solid #dceae3;border-radius:8px;
+ color:#304c44;font-weight:700;font-size:13px;cursor:pointer;
+ transition:background-color .12s ease,border-color .12s ease;
+}
+.v206-library .v213-all-label{display:inline-flex;align-items:center;gap:9px;min-width:0}
+.v206-library .v213-all-label span{overflow-wrap:anywhere}
+.v206-library .v206-tree-all small{
+ flex:0 0 auto;border-radius:10px;padding:2px 7px;background:#e2ede8;
+ color:#246253;font-size:11px;
+}
+.v206-library .v206-tree-all:hover{border-color:#a0c8b9;background:#e5f4eb}
+.v206-library .v206-tree-all.v206-current{
+ background:linear-gradient(100deg,#d8f3e5,#eaf8f0);
+ border-color:#8cccb0;box-shadow:inset 3px 0 #0d9174;
+ color:#165c4d;
+}
+.v206-library .v206-tree-row{
+ display:flex;align-items:center;gap:4px;min-height:40px;
+ padding:3px 5px;margin-block:2px;
+ border:1px solid transparent;border-radius:7px;
+ transition:background-color .12s ease,border-color .12s ease;
+}
+.v206-library .v206-tree-row:hover{
+ background:#eff8f3;border-color:#d2e8dc;
+}
+.v206-library .v206-tree-row.v206-current{
+ background:linear-gradient(100deg,#d0f0e2,#e5f7ec);
+ border-color:#91cdb3;box-shadow:inset 3px 0 #119879;
+}
+.v206-library .v206-tree-title{
+ display:flex;align-items:center;gap:8px;min-height:31px;
+ font:600 13px/1.5 Tahoma,Arial,sans-serif;
+ color:#25443d;padding:5px 2px;
+}
+.v206-library .v206-current .v206-tree-title{color:#105746;font-weight:700}
+.v206-library .v206-tree-toggle{
+ flex:0 0 23px;width:23px;height:29px;min-width:23px;
+ border:0;border-radius:5px;background:transparent;
+ color:#3b675d;font-size:19px;font-weight:600;
+}
+.v206-library .v206-tree-toggle:hover{background:#dff0e6;color:#105646}
+.v206-library .v206-tree-nochildren{color:#a6c5bb;font-size:12px}
+.v206-library .v206-tree-children{
+ position:relative;margin-right:17px;padding-right:9px;
+ border-right:1px dotted #a5cabe;
+}
+.v206-library .v206-tree-children>.v206-branch{position:relative}
+.v206-library .v206-tree-children>.v206-branch::before{
+ content:"";position:absolute;right:-9px;top:22px;
+ width:16px;border-top:1px dotted #a5cabe;pointer-events:none;
+}
+.v206-library .v206-tree-leaf{
+ display:flex;align-items:center;gap:9px;position:relative;
+ width:calc(100% - var(--v206-depth) * 11px);
+ margin:2px calc(var(--v206-depth) * 11px) 2px 0;
+ padding:8px 10px;min-height:38px;
+ border:1px solid transparent;border-radius:7px;
+ color:#315047;font:500 12px/1.6 Tahoma,Arial,sans-serif;
+}
+.v206-library .v206-tree-leaf::before{
+ content:"";position:absolute;right:-10px;top:50%;
+ width:14px;border-top:1px dotted #a5cabe;pointer-events:none;
+}
+.v206-library .v206-tree-leaf:hover{
+ background:#e8f6ee;border-color:#cae4d6;color:#0b6955;
+}
+.v206-library .v206-tree-title .v213-tree-icon,
+.v206-library .v206-tree-leaf .v213-tree-icon,
+.v206-library .v213-all-label .v213-tree-icon{
+ width:24px;height:22px;flex:0 0 24px;display:inline-block;
+ filter:drop-shadow(0 1px 1px #11251c1c);
+}
+.v206-library .v206-tree-leaf .v213-tree-icon{width:21px;height:21px;flex-basis:21px}
+.v206-library .v210-drag-grip{font-size:15px;color:#98b7aa;flex-basis:15px}
+.v206-library .v210-drag-grip:hover{color:#12775e}
+.v206-library .v206-small-menu summary{
+ display:grid;place-items:center;min-width:26px;height:27px;
+ border:1px solid #d4e3dc;border-radius:6px;background:#f8fbf9;
+ color:#315e50;font:700 11px Arial,sans-serif;letter-spacing:1px;
+ box-shadow:inset 0 1px #fff;
+}
+.v206-library .v206-small-menu summary:hover,
+.v206-library .v206-small-menu summary:focus-visible{
+ background:#def3e8;border-color:#9ac9b6;outline:1px solid #5da889;outline-offset:0;
+}
+.v206-library .v206-searchrow input:focus{
+ border-color:#26997d;outline:2px solid #b4e5cc;
+}
+.v206-library .v206-gallery{
+ border:1px solid #d5e4dc;border-radius:13px;
+ box-shadow:0 5px 18px #1b48320d;
+}
+.v206-library .v206-gallery-header{border-bottom:1px solid #d5e5db}
+.v206-library .v206-template-card:hover{
+ border-color:#78bea1;box-shadow:0 6px 18px #1c78582a;
+}
+.v206-library .v206-card-symbol{color:#177c64}
+.v206-library .v206-empty{border-color:#b7dac5}
+/* Both menu implementations are portaled to document.body, so avoid .v206-library scope here. */
+.v206-pop,.v206-card-options,.v211-context-menu{
+ border:1px solid #9ec7b5!important;border-radius:9px!important;
+ background:linear-gradient(180deg,#fff 0%,#f8fcf9 100%)!important;
+ box-shadow:0 10px 28px #16433230,inset 0 1px #fff!important;
+ padding:6px!important;
+}
+.v206-pop button,.v206-card-options button,.v211-context-menu button{
+ border-radius:5px!important;color:#29483c!important;text-align:right;
+ font-weight:500;padding:9px 12px;
+}
+.v206-pop button:hover,.v206-card-options button:hover,
+.v211-context-menu button:hover,.v211-context-menu button:focus-visible{
+ background:#dff2e8!important;color:#105842!important;
+}
+.v206-pop button.v206-danger,.v206-card-options button.v206-danger,
+.v211-context-menu button.v206-danger{color:#bf3145!important}
+.v206-pop button.v206-danger:hover,.v206-card-options button.v206-danger:hover,
+.v211-context-menu button.v206-danger:hover{background:#fff0f1!important}
+.v211-context-separator{background:#d6e6db}
+@media(max-width:950px){
+ .v206-library .v206-library-workspace{grid-template-columns:1fr}
+ .v206-library .v206-sidebar{min-height:0}
+ .v206-library .v206-sidebar-heading{position:static}
+}
+@media(prefers-reduced-motion:reduce){
+ .v206-library .v206-tree-row,.v206-library .v206-tree-all{transition:none}
+}
+@media print{.v213-tree-icon{display:none!important}}

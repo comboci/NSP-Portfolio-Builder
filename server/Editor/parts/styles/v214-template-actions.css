@@ -1,0 +1,28 @@
+
+/* Keep the owner-selected tree design; add only the missing per-template actions. */
+.v206-library .v214-tree-template-row{
+ display:flex;align-items:center;gap:3px;position:relative;min-height:38px;
+ margin:2px calc(var(--v206-depth) * 11px) 2px 0;
+ padding:0 4px 0 2px;border:1px solid transparent;border-radius:7px;
+}
+.v206-library .v214-tree-template-row:hover{
+ background:#eaf7f0;border-color:#d2e9dc;
+}
+.v206-library .v214-tree-template-row>.v206-tree-leaf{
+ flex:1 1 auto;width:auto;min-width:0;margin:0;padding:7px 3px;
+ border:0;border-radius:5px;
+}
+.v206-library .v214-tree-template-row>.v206-tree-leaf::before{display:none}
+.v206-library .v214-tree-template-row::before{
+ content:"";position:absolute;right:-11px;top:50%;width:12px;
+ border-top:1px dotted #a5cabe;pointer-events:none;
+}
+.v206-library .v214-tree-template-row>.v206-small-menu{
+ flex:0 0 27px;margin-inline-start:auto;
+}
+.v206-library .v214-tree-template-row .v206-small-menu summary{
+ width:26px;height:27px;min-width:26px;
+}
+.v206-library .v214-tree-template-row .v206-tree-leaf:focus-visible{
+ outline:2px solid #238d71;outline-offset:-2px;
+}

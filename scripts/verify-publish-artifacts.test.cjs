@@ -8,11 +8,14 @@ function fixture(run){
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'pb-perf08-')),source=path.join(root,'source'),publish=path.join(root,'publish');
   const put=(base,rel,body)=>{const p=path.join(base,rel);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,body);return p;};
   const manifest=JSON.stringify({version:'0.4.7',backend:{project:'server/NSP.Portfolio.Server.csproj'}});
-  const pairs=[['deployment.manifest.json','deployment.manifest.json',manifest],['server/Editor/portfolio-editor.html.in','EditorSource/index.html','editor'],
+  const pairs=[['deployment.manifest.json','deployment.manifest.json',manifest],
     ...['feature.js','feature.json','SECTIONS_STRUCTURE.json'].map(n=>['Portfolio Instruction/'+n,'EditorSource/Portfolio Instruction/'+n,n]),
     ['server/bin/Release/net10.0/NSP.Portfolio.Server.dll','NSP.Portfolio.Server.dll','built DLL fixture']];
   try{
     for(const [input,output,body] of pairs){put(source,input,body);put(publish,output,body);}
+    put(source,'server/Editor/portfolio-editor.html.in','<!-- NSP:include parts/scripts/example.js -->');
+    put(source,'server/Editor/parts/scripts/example.js','editor');
+    put(publish,'EditorSource/index.html','editor');
     put(publish,'NSP.Portfolio.Server.runtimeconfig.json',JSON.stringify({runtimeOptions:{tfm:'net10.0'}}));
     put(publish,'NSP.Portfolio.Server.deps.json',JSON.stringify({libraries:{'NSP.Portfolio.Server/0.4.7':{type:'project'}}}));
     put(publish,'web.config','<configuration/>');

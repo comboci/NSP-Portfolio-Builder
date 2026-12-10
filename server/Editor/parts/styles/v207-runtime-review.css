@@ -1,0 +1,35 @@
+
+/* RR-003 and RR-005: a tall, independently scrolled tree with menus in body overlay. */
+.v206-library .v206-library-workspace{align-items:stretch;overflow:visible}
+.v206-library .v206-sidebar{
+ display:block;height:auto;max-height:none;min-height:460px;overflow:visible;
+ position:sticky;top:12px;align-self:start
+}
+.v206-library .v206-tree-scroll{height:auto;max-height:none;overflow:visible;padding:9px 0 14px}
+.v206-library .v206-sidebar-heading{position:sticky;top:0;background:#fff;z-index:2}
+.v206-library .v206-gallery{min-height:max(470px,calc(100vh - 315px))}
+@media(max-width:950px){
+ .v206-library .v206-sidebar{position:static;height:auto;min-height:0;max-height:none}
+ .v206-library .v206-gallery{min-height:300px}
+}
+/* RR-006: rail stays on the left; both auto-hidden and pinned panes open toward the canvas. */
+@media(min-width:651px){
+ .v16-dock-root{direction:ltr}
+ .v16-dock-root .v16-dock-well{direction:rtl}
+ .v16-dock-root .v16-tool-window.v16-is-flyout,
+ .v16-dock-root .v16-tool-window.v16-is-pinned{
+  left:var(--v16-rail-width,0px)!important;right:auto!important
+ }
+}
+/* RR-007: compact, labelled-on-hover icon controls for one-off page elements. */
+.v13-tools .btn.v80-once-tool{
+ display:inline-flex;position:relative;align-items:center;justify-content:center;
+ width:37px;min-width:37px;min-height:34px;padding:4px 5px;border-radius:6px
+}
+.v207-once-glyph{font:700 15px/1.2 Arial,sans-serif;letter-spacing:-1px}
+.v207-image-glyph{font-size:20px;letter-spacing:0}
+.v207-once-count{
+ position:absolute;right:1px;bottom:0;display:grid;place-items:center;
+ min-width:12px;height:13px;padding:0 2px;background:#20717a;color:#fff;
+ font:700 9px/1 Tahoma,sans-serif;border-radius:4px
+}

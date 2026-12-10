@@ -14,7 +14,7 @@ assert.match(xml,/<TargetFramework>net10\.0<\/TargetFramework>/);
 assert.ok(xml.includes('<Version>'+manifest.version+'</Version>'));
 assert.equal(manifest.backend.project,'server/NSP.Portfolio.Server.csproj');
 assert.equal(manifest.database.provider,'SQLite');
-assert.ok(xml.includes('<DefaultItemExcludes>$(DefaultItemExcludes);tests/**;artifacts/**;outputs/**;TestResults/**;Editor/**/*.test.cjs</DefaultItemExcludes>'));
+assert.ok(xml.includes('<DefaultItemExcludes>$(DefaultItemExcludes);tests/**;artifacts/**;outputs/**;TestResults/**;Editor/**/*.test.cjs;Editor/parts/**</DefaultItemExcludes>'));
 assert.doesNotMatch(xml,/<(?:SkipCompilerExecution|BuildProjectReferences|DisableFastUpToDateCheck|NoRestore|NoBuild|EnableDefaultCompileItems|IncludeSourceRevisionInInformationalVersion)>/);
 const embedded=[
   ['Sqlite/schema3.sql','NSP.Portfolio.Server.sqlite-schema3.sql'],
@@ -22,7 +22,6 @@ const embedded=[
 ];
 const linked=[
   ['../deployment.manifest.json','deployment.manifest.json'],
-  ['Editor/portfolio-editor.html.in','EditorSource/index.html'],
   ...['feature.js','feature.json','SECTIONS_STRUCTURE.json'].map(x=>['../Portfolio Instruction/'+x,'EditorSource/Portfolio Instruction/'+x])
 ];
 for(const [file,name] of embedded){
@@ -33,6 +32,13 @@ for(const [file,target] of linked){
   assert.ok(xml.includes('<Content Include="'+file+'" Link="'+target+'" TargetPath="'+target+'" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />'));
   assert.ok(fs.statSync(path.resolve(path.dirname(project),file)).isFile());
 }
+const targets=fs.readFileSync(path.join(root,'server/Editor/EditorAssembly.targets'),'utf8');
+assert.ok(xml.includes('<Import Project="Editor/EditorAssembly.targets" />'));
+assert.ok(!xml.includes('<Content Include="Editor/portfolio-editor.html.in"'));
+assert.ok(targets.includes('<Content Include="$(PortfolioEditorGenerated)" Link="EditorSource/index.html" TargetPath="EditorSource/index.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />'));
+assert.ok(targets.includes('BeforeTargets="AssignTargetPaths"'));
+assert.doesNotMatch(targets,/<Exec\b/);
+require('../server/Editor/assemble-editor.cjs').assembleEditor(root);
 const args=process.argv.slice(2);
 assert.ok(!args.length||(args.length===1&&args[0]==='--evaluate'),'Use no arguments or --evaluate');
 console.log('PASS static SDK, native compiler, embedded and linked content contracts');
@@ -43,7 +49,7 @@ if(args.length){
     assert.ifError(r.error);assert.equal(r.status,0,r.stderr+'\n'+r.stdout);return r.stdout.trim();
   };
   assert.match(run(['--version']),/^10\.0\.\d+$/,'selected SDK must be stable .NET 10');
-  const actual=JSON.parse(run(['msbuild',project,'-nologo','-p:Configuration=Release','-getProperty:TargetFramework','-getItem:Compile,Content,EmbeddedResource']));
+  const actual=JSON.parse(run(['msbuild',project,'-nologo','-p:Configuration=Release','-getProperty:TargetFramework,PortfolioEditorGenerated','-getItem:Compile,Content,EmbeddedResource']));
   assert.equal(actual.Properties.TargetFramework,'net10.0');
   const rel=i=>path.relative(path.dirname(project),i.FullPath??path.resolve(path.dirname(project),i.Identity)).split(path.sep).join('/').toLowerCase();
   const reserved=p=>/^(?:tests|artifacts|outputs|testresults)\//.test(p)||/^editor\/.*\.test\.cjs$/.test(p);
@@ -57,5 +63,7 @@ if(args.length){
   for(const [file,target] of linked){
     assert.ok(actual.Items.Content.some(i=>rel(i)===file.toLowerCase()&&i.TargetPath?.replace(/\\/g,'/')===target),'linked content retained: '+target);
   }
+  assert.ok(actual.Items.Content.some(i=>i.TargetPath?.replace(/\\/g,'/')==='EditorSource/index.html'&&rel(i)===actual.Properties.PortfolioEditorGenerated.replace(/\\/g,'/').toLowerCase()),'assembled editor linked content retained');
+  assert.ok(actual.Items.Content.every(i=>!rel(i).startsWith('editor/parts/')),'editor modules must not leak into publish');
   console.log('PASS native SDK item evaluation; compile/publish and runtime NOT_RUN');
 }else console.log('Native SDK evaluation, compile/publish and runtime NOT_RUN');

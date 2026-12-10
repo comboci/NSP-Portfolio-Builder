@@ -1,0 +1,61 @@
+<Project>
+  <!-- Native MSBuild assembly only: no Node, external process, restore or app start. -->
+  <PropertyGroup>
+    <PortfolioEditorGenerated>$(BaseIntermediateOutputPath)portfolio-editor/$(Configuration)/$(TargetFramework)/index.html</PortfolioEditorGenerated>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="$(PortfolioEditorGenerated)" Link="EditorSource/index.html" TargetPath="EditorSource/index.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <UsingTask TaskName="AssemblePortfolioEditor" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <ProjectDirectory ParameterType="System.String" Required="true" />
+      <OutputFile ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Linq" />
+      <Using Namespace="System.Text" />
+      <Using Namespace="System.Text.RegularExpressions" />
+      <Using Namespace="System.Collections.Generic" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        var editor = Path.Combine(ProjectDirectory, "Editor");
+        var maps = Path.GetFullPath(Path.Combine(ProjectDirectory, "..", "docs", "map-sources"));
+        var utf8 = new UTF8Encoding(false, true);
+        Func<string,string> read = file => utf8.GetString(File.ReadAllBytes(file)).Replace("\r\n", "\n");
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        var template = read(Path.Combine(editor, "portfolio-editor.html.in"));
+        var html = Regex.Replace(template, @"<!-- NSP:include ([^\r\n]+?) -->", match => {
+            var reference = match.Groups[1].Value;
+            if (!seen.Add(reference)) throw new InvalidDataException("Duplicate editor include: " + reference);
+            if (reference == "@world-map" || reference == "@iran-map") {
+                var file = reference == "@world-map" ? "world-countries.vector.json" : "iran-provinces.vector.json";
+                var data = read(Path.Combine(maps, file));
+                if (!data.EndsWith("\n", StringComparison.Ordinal)) throw new InvalidDataException("Map data must end with LF: " + reference);
+                return data.Substring(0, data.Length - 1).Replace("<", "\\u003c");
+            }
+            if (!Regex.IsMatch(reference, @"\Apart[s]/(?:scripts/[a-z0-9-]+\.js|styles/[a-z0-9-]+\.css|data/[a-z0-9-]+\.json)\z"))
+                throw new InvalidDataException("Invalid editor include: " + reference);
+            return read(Path.Combine(editor, reference));
+        });
+        if (seen.Count == 0 || html.Contains("<!-- NSP:include")) throw new InvalidDataException("Missing or unresolved editor includes");
+        var bytes = utf8.GetBytes(html);
+        var output = Path.GetFullPath(Path.Combine(ProjectDirectory, OutputFile));
+        Directory.CreateDirectory(Path.GetDirectoryName(output));
+        if (!File.Exists(output) || !File.ReadAllBytes(output).SequenceEqual(bytes)) {
+            var temporary = output + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try {
+                File.WriteAllBytes(temporary, bytes);
+                if (File.Exists(output)) File.Replace(temporary, output, null);
+                else File.Move(temporary, output);
+            } finally { if (File.Exists(temporary)) File.Delete(temporary); }
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <!-- Validate even on no-build publish; unchanged bytes keep their existing timestamp.
+       Run before AssignTargetPaths so the generated Content is available to SDK copy targets. -->
+  <Target Name="PreparePortfolioEditor" BeforeTargets="AssignTargetPaths">
+    <AssemblePortfolioEditor ProjectDirectory="$(MSBuildProjectDirectory)" OutputFile="$(PortfolioEditorGenerated)" />
+    <ItemGroup><FileWrites Include="$(PortfolioEditorGenerated)" /></ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,40 @@
+
+/* Separate UI preferences from project state. On narrow screens the old layout is retained. */
+.v283-dock-slot{display:contents}
+.v283-edge-tab,.v283-dock-pin,.v283-pinbar{display:none!important}
+@media screen and (min-width:851px){
+ body.v285-docks .shell{grid-template-columns:var(--v283-nav-width,235px) minmax(0,1fr)!important}
+ body.v285-docks .v85-portfolio-layout{grid-template-columns:var(--v283-pages-width,215px) minmax(0,1fr);gap:var(--v283-pages-gap,14px)}
+ body.v285-docks .v283-dock-slot{display:block;position:relative;min-width:0;direction:rtl}
+ body.v285-docks .v283-nav-slot{height:100%;z-index:26;--v283-panel-width:235px}
+ body.v285-docks .v283-pages-slot{position:sticky;top:10px;z-index:24;--v283-panel-width:215px}
+ body.v285-docks .v283-nav-slot>#nav{height:100%;width:100%;overflow-y:auto;overscroll-behavior:contain}
+ body.v285-docks .v283-pages-slot>.v85-sidebar{position:relative;top:auto;width:100%;max-height:calc(100vh - 115px)}
+ body.v285-docks .v283-dock-pin{display:inline-flex!important;align-items:center;justify-content:center;gap:5px;min-height:28px;padding:4px 7px;border:1px solid #c5d8df;border-radius:5px;color:#36576a;background:#f2f7fa;font-size:11px;font-weight:700;width:auto;margin:0}
+ body.v285-docks .v283-pinbar{display:flex!important;align-items:center;justify-content:space-between;gap:5px;margin:0 0 7px}
+ body.v285-docks .v85-pages-bar>.v283-dock-pin{margin-inline-start:auto}
+ body.v285-docks .v283-pinbar>span{color:#486577;font-size:11px;font-weight:700}
+ body.v285-docks .v283-dock-pin:hover,body.v285-docks .v283-edge-tab:hover{background:#e4f3f3;border-color:#087b80}
+ body.v285-docks .v283-dock-pin[aria-pressed="true"] svg{transform:rotate(0deg)}
+ body.v285-docks .v283-dock-pin[aria-pressed="false"] svg{transform:rotate(-45deg)}
+ body.v285-docks .v283-dock-slot[data-pinned="false"]>.v283-edge-tab{display:flex!important;align-items:center;justify-content:center;gap:7px;writing-mode:vertical-rl;min-height:96px;width:29px;border:1px solid #c7d9df;border-radius:5px;background:#eff6f8;color:#315a70;font-size:11px;font-weight:700;padding:8px 4px;margin:0 auto;cursor:pointer}
+ body.v285-docks .v283-nav-slot[data-pinned="false"]>.v283-edge-tab{margin-top:10px}
+ body.v285-docks .v283-dock-slot[data-pinned="false"]>.v283-dock-panel{position:relative!important;top:0!important;min-width:0;border:1px solid #c7d9df;border-radius:8px;max-height:100%}
+ body.v285-docks .v283-pages-slot[data-pinned="false"]>.v283-dock-panel{max-height:calc(100vh - 115px)}
+ body.v285-docks .v283-dock-slot[data-pinned="false"][data-open="true"]>.v283-dock-panel{visibility:visible;opacity:1;pointer-events:auto}
+ body.v285-docks .v283-dock-slot[data-pinned="false"][data-open="true"]>.v283-edge-tab{background:#e4f3f3;color:#087b80;border-color:#087b80}
+ body.v285-docks .v283-dock-slot[data-pinned="false"]{min-height:96px}
+ body.v285-docks .v283-dock-slot[data-pinned="false"]>.v283-edge-tab{position:absolute;right:1px;top:0;margin:0}
+ body.v285-docks .v283-nav-slot[data-pinned="false"]>.v283-edge-tab{top:10px}
+ body.v285-docks .v283-dock-slot[data-pinned="false"]>.v283-dock-panel{display:none!important;transition:none}
+ body.v285-docks .v283-dock-slot[data-pinned="false"][data-open="true"]>.v283-dock-panel{display:block!important;position:relative!important;right:auto;left:auto;margin-right:32px;width:calc(100% - 32px)!important;visibility:visible;opacity:1;pointer-events:auto}
+ body.v285-docks .v283-pages-slot[data-pinned="false"][data-open="true"]>.v283-dock-panel{display:flex!important;max-height:calc(100vh - 115px)}
+ body.v285-docks .v283-dock-slot[data-open="true"]{z-index:38}
+ body.v285-docks .v283-nav-slot[data-open="true"]{z-index:39}
+}
+@media screen and (min-width:851px) and (max-width:1080px){
+ body.v285-docks .v85-portfolio-layout{grid-template-columns:var(--v283-pages-width,165px) minmax(0,1fr)}
+ body.v285-docks .v283-pages-slot{--v283-panel-width:165px}
+}
+@media print{.v283-dock-slot{display:none!important}}
+@media(prefers-reduced-motion:reduce){.v283-dock-panel{transition:none!important}}

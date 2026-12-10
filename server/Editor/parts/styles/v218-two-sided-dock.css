@@ -1,0 +1,82 @@
+
+/* RR-027: dock panel identity and state remain shared; left/right hosts are independent. */
+.v13-editor-grid.v16-workspace.v218-two-sided{
+ direction:ltr!important;display:grid;
+ grid-template-columns:var(--v218-left-width,36px) minmax(0,1fr) var(--v218-right-width,0px)!important;
+ column-gap:10px;row-gap:8px;align-items:start;position:relative;min-width:0;
+}
+.v218-two-sided>.v16-dock-root{min-width:0;max-width:none;direction:ltr!important;position:relative}
+.v218-two-sided>.v13-canvas-scroll{min-width:0;grid-column:2}
+.v218-two-sided>.v218-dock-left{grid-column:1;grid-row:1;grid-template-columns:var(--v16-rail-width,0px) var(--v16-pinned-width,0px)}
+.v218-two-sided>.v218-dock-right{grid-column:3;grid-row:1;grid-template-columns:var(--v16-pinned-width,0px) var(--v16-rail-width,0px)}
+.v218-dock-left .v16-auto-tabs{grid-column:1}
+.v218-dock-left .v16-dock-well{grid-column:2}
+.v218-dock-right .v16-auto-tabs{grid-column:2;padding:0 0 0 4px}
+.v218-dock-right .v16-dock-well{grid-column:1}
+.v218-two-sided .v16-dock-well,.v218-two-sided .v16-auto-tabs,.v218-two-sided .v16-tool-window{direction:rtl}
+@media(min-width:901px){
+ .v16-dock-root.v218-dock-left .v16-tool-window.v16-is-pinned,
+ .v16-dock-root.v218-dock-left .v16-tool-window.v16-is-flyout{
+  left:var(--v16-rail-width,0px)!important;right:auto!important;
+ }
+ .v16-dock-root.v218-dock-right .v16-tool-window.v16-is-pinned,
+ .v16-dock-root.v218-dock-right .v16-tool-window.v16-is-flyout{
+  right:var(--v16-rail-width,0px)!important;left:auto!important;
+ }
+}
+.v218-two-sided .v16-dock-tabs{min-width:0}
+.v218-two-sided .v17-dock-tab-group{gap:0;min-width:0}
+.v218-two-sided .v16-tool-title strong[draggable=true]{cursor:grab;user-select:none}
+.v218-two-sided .v16-edge-tab[draggable=true],.v218-two-sided .v16-tool-tab[draggable=true]{cursor:grab}
+.v218-side-button{
+ flex:0 0 25px;min-width:25px;height:27px;margin:2px;padding:2px;
+ border:1px solid #c6d8d2;border-radius:5px;background:#f3faf6;color:#276b58;
+ font:700 17px/1 Arial,sans-serif;cursor:pointer
+}
+.v218-side-button:hover,.v218-side-button:focus-visible{
+ background:#d9f3e5;border-color:#61ae90;outline:1px solid #2c9370;outline-offset:0
+}
+.v218-drop-zone{
+ position:absolute;top:0;bottom:0;width:76px;z-index:70;
+ display:none;place-items:center;pointer-events:none;
+ border:2px dashed #57aa87;border-radius:9px;
+ background:#d9f4e9e8;color:#155c45;text-align:center;
+ font:700 12px/1.7 Tahoma,Arial,sans-serif;padding:7px;
+ writing-mode:vertical-rl;min-height:210px
+}
+.v218-drop-left{left:0}
+.v218-drop-right{right:0}
+.v218-two-sided.v218-drag-active .v218-drop-zone{display:grid;pointer-events:auto}
+.v218-two-sided .v218-drop-zone.v218-drop-over,.v218-two-sided .v16-dock-root.v218-drop-over{
+ background:#bdebd5;outline:3px solid #15845f;outline-offset:-3px
+}
+@media(max-width:900px){
+ .v13-editor-grid.v16-workspace.v218-two-sided{
+  grid-template-columns:minmax(0,1fr)!important;row-gap:8px;
+ }
+ .v218-two-sided>.v218-dock-left,.v218-two-sided>.v218-dock-right{
+  grid-column:1;grid-template-columns:var(--v16-rail-width,0px) minmax(0,1fr);
+  width:100%;height:290px;min-height:0;max-height:320px
+ }
+ .v218-two-sided>.v218-dock-left{grid-row:1}
+ .v218-two-sided>.v13-canvas-scroll{grid-column:1;grid-row:2;min-height:300px}
+ .v218-two-sided>.v218-dock-right{grid-row:3;grid-template-columns:minmax(0,1fr) var(--v16-rail-width,0px)}
+ .v16-dock-root.v218-dock-left .v16-tool-window.v16-is-pinned,
+ .v16-dock-root.v218-dock-left .v16-tool-window.v16-is-flyout{
+  left:var(--v16-rail-width,0px)!important;right:auto!important;width:calc(100% - var(--v16-rail-width,0px))
+ }
+ .v16-dock-root.v218-dock-right .v16-tool-window.v16-is-pinned,
+ .v16-dock-root.v218-dock-right .v16-tool-window.v16-is-flyout{
+  right:var(--v16-rail-width,0px)!important;left:auto!important;width:calc(100% - var(--v16-rail-width,0px))
+ }
+ .v218-two-sided>.v16-dock-root.v16-no-pinned{height:42px}
+ .v218-two-sided .v16-no-pinned .v16-auto-tabs{grid-column:1/-1;flex-direction:row}
+ .v218-two-sided .v16-no-pinned .v16-edge-tab{writing-mode:horizontal-tb;min-height:34px;padding:6px 11px}
+ .v218-two-sided .v16-no-pinned .v16-tool-window.v16-is-flyout{
+  top:42px;bottom:auto;left:0!important;right:auto!important;width:100%!important;height:270px
+ }
+ .v218-drop-zone{top:0;bottom:0;width:65px;min-height:0}
+ .v218-drop-left{left:0}
+ .v218-drop-right{right:0}
+}
+@media print{.v218-drop-zone{display:none!important}}

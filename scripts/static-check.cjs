@@ -22,7 +22,7 @@ const compile = (html, scope) => {
 };
 if(mode!=='--native'){
   assert(!fs.existsSync(path.join(root,'index.html')),'Server-only repository must not have a root index.html entry point');
-  const browser=read('server/Editor/portfolio-editor.html.in');
+  const browser=require('../server/Editor/assemble-editor.cjs').assembleEditor();
   assert(!/indexeddb|showDirectoryPicker\s*\(|showSaveFilePicker\s*\(|\.createWritable\s*\(/i.test(browser),'Local persistence must be absent in the server editor');
   assert(!/indexeddb/i.test(read('native-ui/index.html')),'Legacy native UI must not retain a browser DB fallback');
   const version=browser.match(/<meta name="application-version" content="(\d+)">/)?.[1];

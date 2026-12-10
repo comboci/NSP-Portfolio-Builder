@@ -1,0 +1,23 @@
+
+.v206-library .v210-drag-grip{
+ display:inline-flex;align-items:center;justify-content:center;flex:0 0 15px;
+ cursor:grab;color:#8796ae;font-size:18px;line-height:1;user-select:none;touch-action:auto
+}
+.v206-library .v210-drag-grip:hover{color:var(--v206-accent)}
+.v206-library .v206-tree-title[draggable=true],.v206-library .v206-tree-leaf[draggable=true],
+.v206-library .v206-template-card[draggable=true]{cursor:grab}
+.v206-library.v210-drag-active .v206-sidebar-heading[data-v210-drop-kind=root]{
+ border:1px dashed #4b94a8;background:#f1fafb;border-radius:8px
+}
+.v206-library .v210-drop-allowed{
+ outline:2px dashed #1388a0!important;outline-offset:-2px;
+ border-radius:9px!important;background:#e2f8f5!important;
+ box-shadow:inset 0 0 0 2px #d0f1f0!important
+}
+.v206-library .v210-drop-forbidden{cursor:not-allowed!important;background:#fff0f0!important}
+.v206-library .v210-dragging{opacity:.48}
+.v206-library .v206-tree-row{min-width:0}
+@media (prefers-reduced-motion:no-preference){
+ .v206-library .v210-drop-allowed{transition:background-color 100ms ease}
+}
+@media print{.v210-drag-grip{display:none!important}}

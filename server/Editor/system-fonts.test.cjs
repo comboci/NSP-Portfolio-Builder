@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const template = fs.readFileSync(path.join(__dirname, 'portfolio-editor.html.in'), 'utf8');
+const template = require('./assemble-editor.cjs').assembleEditor();
 const script = template.match(/<script id="system-fonts">([\s\S]*?)<\/script>/)[1];
 function setup(browser = {}) {
   vm.runInNewContext(script, {window: browser});
