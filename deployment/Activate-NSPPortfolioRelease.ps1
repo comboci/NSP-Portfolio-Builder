@@ -45,7 +45,7 @@ try {
         if ($next -ine $previous) { Set-NspReleasePath $HostingRoot $previous $next }
         Assert-NspActiveRelease $HostingRoot $next $new.releaseId
         Start-NspOnly $HostingRoot
-        if (-not (Test-NspHttpHealth $HttpHost $new.releaseId)) { throw 'HTTP readiness or running release identity failed.' }
+        if (-not (Test-NspHttpHealth $HttpHost $new.releaseId -ExpectedBrowserVersion $new.browserVersion)) { throw 'HTTP readiness or running release identity failed.' }
         Assert-NspActiveRelease $HostingRoot $next $new.releaseId
         [pscustomobject]@{status='HEALTHY';old=$previous;next=$next;checkedUtc=[DateTime]::UtcNow.ToString('O')} |
             ConvertTo-Json | Set-Content -LiteralPath ($journal+'.result') -Encoding UTF8
@@ -61,7 +61,7 @@ try {
             if ($actual -ine $previous) { [void](Read-NspRelease $previous);Set-NspReleasePath $HostingRoot $actual $previous }
             if ($previousRunning -and $next -ine $previous) {
                 Assert-NspActiveRelease $HostingRoot $previous $old.releaseId
-                Start-NspOnly $HostingRoot;$recovered=Test-NspHttpHealth $HttpHost $old.releaseId
+                Start-NspOnly $HostingRoot;$recovered=Test-NspHttpHealth $HttpHost $old.releaseId -ExpectedBrowserVersion $old.browserVersion
                 if(-not $recovered){Stop-NspOnly $HostingRoot}
             }
         } catch { Write-Warning ('Rollback not verified: '+$_.Exception.Message);try{Stop-NspOnly $HostingRoot}catch{Write-Warning 'Could not verify dedicated target stopped.'} }

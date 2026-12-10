@@ -1,8 +1,8 @@
 namespace NSP.Portfolio.Server;
 
-// Version 353 UI-only corrections for the large, immutable V352 designer template.
+// V354 corrects the V353 UI overlay for the large, immutable V352 designer template.
 // Fail closed when source anchors drift; do not mutate saved projects or data contracts.
-internal static class UiV353
+internal static class UiV354
 {
     private const string ComponentsView = """
 function componentsPage(){
@@ -43,9 +43,10 @@ function componentsPage(){
         html=ReplaceOnce(html,
             "case 'edit-component':await editComponent(id);break;",
             "case 'edit-component':if(tab==='v353components')go('visual');await editComponent(id);break;");
+        // Patch the final navigation declaration (v222), not the earlier v220 menu overwritten by it.
         html=ReplaceOnce(html,
-            "operations[1]=[['image-library','کتابخانه تصاویر'],['global-image-library','لوگوهای هتل‌ها'],['v93styles','کتابخانه استایل مرکزی'],...(research?[research]:[])];",
-            "operations[1]=[['image-library','کتابخانه تصاویر'],['global-image-library','لوگوهای هتل‌ها'],['v93styles','کتابخانه استایل مرکزی'],['v353components','کامپوننت‌های من'],...(research?[research]:[])];");
+            "['عملیات',[['image-library','کتابخانه تصاویر'],['v93styles','کتابخانه استایل مرکزی'],\n     ['library','کتابخانه تحقیق Work'],['settings','تنظیمات و داده‌ها']]]",
+            "['عملیات',[['image-library','کتابخانه تصاویر'],['v93styles','کتابخانه استایل مرکزی'],\n     ['v353components','کامپوننت‌های من'],['library','کتابخانه تحقیق Work'],['settings','تنظیمات و داده‌ها']]]");
 
         // Match NSP rows to General toolbox spacing, color, icon size and hover state.
         html=ReplaceOnce(html,
@@ -58,14 +59,14 @@ function componentsPage(){
             ".v227-component-actions button:last-child{color:#9a4a61}",
             ".v227-component-actions button:last-child{color:#9a4a61}\n.v353-components-library .v227-component-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}\n.v353-components-library .v227-component-item{padding:10px}\n.v353-components-library .v227-component-button{cursor:pointer}\n.v353-components-library .v227-component-actions button{font-size:12px;padding:4px 6px}");
 
-        // The server-served HTML is V353; the checked-in V352 template remains
+        // The server-served HTML uses the release identity; the checked-in V352 template remains
         // byte-for-byte identical until its separate authoring/sync pipeline is run.
         html=ReplaceOnce(html,"<title>NSP Portfolio Builder — Version 352</title>",
-            "<title>NSP Portfolio Builder — Version 353</title>");
+            "<title>NSP Portfolio Builder — Version "+PortfolioRelease.BrowserVersion+"</title>");
         html=ReplaceOnce(html,"<meta name=\"application-version\" content=\"352\">",
-            "<meta name=\"application-version\" content=\"353\">");
+            "<meta name=\"application-version\" content=\""+PortfolioRelease.BrowserVersion+"\">");
         html=ReplaceOnce(html,"id=\"nsp-app-version\">Version 352",
-            "id=\"nsp-app-version\">Version 353");
+            "id=\"nsp-app-version\">Version "+PortfolioRelease.BrowserVersion);
         return html;
     }
 
@@ -73,7 +74,7 @@ function componentsPage(){
     {
         var index=source.IndexOf(oldValue,StringComparison.Ordinal);
         if(index<0||source.IndexOf(oldValue,index+oldValue.Length,StringComparison.Ordinal)>=0)
-            throw new InvalidOperationException("V353 UI source anchor missing or ambiguous: "+oldValue[..Math.Min(100,oldValue.Length)]);
+            throw new InvalidOperationException("V354 UI source anchor missing or ambiguous: "+oldValue[..Math.Min(100,oldValue.Length)]);
         return source[..index]+replacement+source[(index+oldValue.Length)..];
     }
 }

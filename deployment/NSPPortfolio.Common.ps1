@@ -97,11 +97,20 @@ function Assert-NspPublishLayout([string]$Root) {
     $ancm=$web.SelectSingleNode('//aspNetCore')
     if ($null -eq $ancm -or $ancm.GetAttribute('hostingModel') -ine 'inprocess') { throw 'Expected in-process ASP.NET Core web.config.' }
 }
+# Explicit compatible release pairs. Retain the V352 package family for rollback.
+# V353 had inconsistent shell/health/manifest identity and is not accepted as a package.
+function Test-NspBrowserRelease([int]$BrowserVersion,[string]$ServerVersion) {
+    if ($ServerVersion -notmatch '^0\.4\.[0-9]+$') { return $false }
+    if ($BrowserVersion -eq 352) {
+        return ([version]$ServerVersion -ge [version]'0.4.3' -and [version]$ServerVersion -lt [version]'0.4.9')
+    }
+    return ($BrowserVersion -eq 354 -and $ServerVersion -ceq '0.4.10')
+}
 function Read-NspRelease([string]$Root) {
     $rootPath=Get-SafeLocalPath $Root
     Assert-NspPublishLayout $rootPath
     $m=Get-Content -LiteralPath (Join-Path $rootPath $script:NspManifest) -Raw | ConvertFrom-Json
-    if ($m.contract -ne 2 -or $m.protocol -cne 'http' -or $m.sqlSchema -ne 3 -or $m.browserVersion -ne 352 -or
+    if ($m.contract -ne 2 -or $m.protocol -cne 'http' -or $m.sqlSchema -ne 3 -or -not (Test-NspBrowserRelease $m.browserVersion $m.serverVersion) -or
         [string]$m.commit -notmatch '^[a-f0-9]{40}$' -or [string]$m.releaseId -notmatch '^0\.4\.[0-9]+-[a-f0-9]{12}$' -or
         [version]$m.serverVersion -lt [version]'0.4.3' -or $m.releaseId -cne ($m.serverVersion+'-'+$m.commit.Substring(0,12))) {
         throw 'Release is not a compatible hardened Schema 3 package.'
@@ -201,8 +210,9 @@ function Assert-NspHttpHost([string]$HttpHost,[string]$Ip) {
     $addresses=@([Net.Dns]::GetHostAddresses($HttpHost) | ForEach-Object {$_.IPAddressToString} | Select-Object -Unique)
     if ($addresses.Count -ne 1 -or $addresses[0] -ne $Ip) { throw 'HTTP hostname does not resolve uniquely to the selected IPv4 binding.' }
 }
-function Test-NspHttpHealth([string]$HttpHost,[string]$ExpectedReleaseId,[int]$Attempts=12) {
+function Test-NspHttpHealth([string]$HttpHost,[string]$ExpectedReleaseId,[int]$Attempts=12,[int]$ExpectedBrowserVersion=352) {
     if($ExpectedReleaseId -notmatch '^0\.4\.[0-9]+-[a-f0-9]{12}$'){throw 'Expected HTTP release identity is missing.'}
+    if (-not (Test-NspBrowserRelease $ExpectedBrowserVersion ($ExpectedReleaseId.Split('-')[0]))) { throw 'Expected browser/server release identity is incompatible.' }
     $url='http://'+$HttpHost+':5088/api/health'
     for ($n=1; $n -le $Attempts; $n++) {
         try {
@@ -210,7 +220,7 @@ function Test-NspHttpHealth([string]$HttpHost,[string]$ExpectedReleaseId,[int]$A
             $json=$r.Content | ConvertFrom-Json
             if ($r.StatusCode -eq 200 -and $json.status -eq 'ready' -and
                $json.service -eq 'NSP.Portfolio.Server' -and $json.schema -eq 3 -and $json.protocol -ceq 'http' -and
-               $json.browserVersion -eq 352 -and $json.releaseId -ceq $ExpectedReleaseId -and
+               $json.browserVersion -eq $ExpectedBrowserVersion -and $json.releaseId -ceq $ExpectedReleaseId -and
                $json.version -ceq $ExpectedReleaseId.Split('-')[0] -and
                $json.commit -cmatch '^[a-f0-9]{40}$' -and $json.commit.Substring(0,12) -ceq $ExpectedReleaseId.Split('-')[1]) { return $true }
         } catch { }
