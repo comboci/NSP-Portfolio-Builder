@@ -661,7 +661,14 @@ function showBrowserStorageRecovery(error,readRevision=false){
   V.saveBlocked=false;V.startupNotice=vGeLegacyFullSaveRequired?'شناسه یا پورتفولیوی فعال نسخهٔ قدیمی هنوز با وضعیت نرمال‌شده یکسان نیست؛ ابتدا ذخیرهٔ کامل پروژه را انجام دهید.':'';
   ready=true;
   try{
-   if(snapshot.exists){selected=state.pages[0]?.id;v13ResetEditorContext(true);}
+   if(snapshot.exists){
+    selected=state.pages[0]?.id;v13ResetEditorContext(true);
+    // Run once against a validated, loaded workspace using the same guarded
+    // revision transaction as other central-catalog edits. Never rewrite a raw recovery payload.
+    status();
+    try{const migration=await V.nsp?.migrateLegacyQueries?.();if(migration&&!migration.ok)V.startupNotice=[V.startupNotice,migration.message].filter(Boolean).join(' — ');}
+    catch(error){V.startupNotice=[V.startupNotice,'Query migration not confirmed: '+String(error.message||error)].filter(Boolean).join(' — ');}
+   }
    cover.remove();
    try{
     if(typeof window.v215RestoreView==='function')await window.v215RestoreView();

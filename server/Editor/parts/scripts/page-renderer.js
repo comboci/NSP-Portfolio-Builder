@@ -94,7 +94,8 @@
       objects:objectList(p.visualObjects,'page',p.id||'page',dimensions)};
   };
   function snapshotFor(p) {
-    var resolved = V.resolvePage(p, {ignoreSnapshot:true});
+    // Lock snapshots store local scene identities, never a derived shared portfolio number.
+    var resolved = V.resolvePage(p, {ignoreSnapshot:true,nspScope:null});
     return {v13:true,style:copy(resolved.style),width:resolved.width,height:resolved.height,
       layers:copy(resolved.layers||[]),objectOrder:resolved.objects.map(function(o){return JSON.stringify([String(o.origin||''),String(o.ownerId||''),String(o.id||'')]);})};
   }

@@ -70,6 +70,95 @@
    if(!x||x.entity!=='projects')throw Error('Hotel Context must reference a saved Projects query.');
   }
  }
+
+ // V357: plan the entire migration before mutating any workspace. Query IDs and
+ // revisions are retained unless two genuinely different definitions collide.
+ const querySignature=x=>JSON.stringify(Object.fromEntries(Object.keys(x).filter(k=>k!=='id'&&k!=='name').sort().map(k=>[k,x[k]])),(_,v)=>
+  v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+ function planLegacyMigration(scope,preferLocal=false,makeId=()=> 'query-'+uid()){
+  validateGlobalQueries(scope);
+  const next=clone(globalQueries(scope)),initial=new Map(next.map(x=>[x.id,x])),byId=new Map(initial),
+   usedNames=new Set(next.map(x=>x.name.trim().toLocaleLowerCase())),aliases=new Map(),patches=[];
+  let added=0,conflicts=0,moved=0;
+  function add(old,collision){
+   const item=clone(old);
+   if(collision){do{item.id=makeId();}while(byId.has(item.id));conflicts++;}
+   let n=2;while(usedNames.has(item.name.trim().toLocaleLowerCase())){
+    const suffix=' ('+n+++')';item.name=old.name.trim().slice(0,100-suffix.length)+suffix;
+   }
+   next.push(item);byId.set(item.id,item);usedNames.add(item.name.trim().toLocaleLowerCase());added++;
+   return item;
+  }
+  for(const p of allPortfolios(scope)){
+   if(p.nspDataProfiles===undefined)continue;
+   validateProfiles(p);
+   if(!p.nspDataProfiles.length)continue;
+   const bindings=new Map();
+   for(const old of p.nspDataProfiles){
+    moved++;
+    const signature=querySignature(old),key=JSON.stringify([old.id,signature]),existing=byId.get(old.id);
+    let promoted=aliases.get(key);
+    if(!promoted){
+     promoted=existing&&querySignature(existing)===signature?existing:
+      existing&&(next.find(x=>querySignature(x)===signature))||add(old,!!existing);
+     aliases.set(key,promoted);
+    }
+    // Existing V356 workspace bindings already resolve global IDs first.
+    // A standalone import, in contrast, must bind to its own portable definition.
+    const target=!preferLocal&&initial.has(old.id)?initial.get(old.id):promoted;
+    bindings.set(old.id,target);
+   }
+   const controls=p.nspDataControls===undefined?undefined:clone(p.nspDataControls);
+   for(const c of controls||[]){
+    if(c.sourceKind!=='query'||!bindings.has(c.sourceProfileId))continue;
+    const oldId=c.sourceProfileId,target=bindings.get(oldId);
+    if(target.entity!=='projects')throw Error('A migrated Hotel Context must refer to a Projects query.');
+    c.sourceProfileId=target.id;c.sourceProfileName=target.name;
+    if(target.id!==oldId&&c.snapshot?.source?.kind==='query'&&c.snapshot.source.profileId===oldId){
+     // An ID collision is a namespace change, not a refresh. Preserve
+     // revision, connection identity, timestamps, cached rows and images.
+     c.snapshot.source.profileId=target.id;
+     for(const row of c.snapshot.records||[])for(const image of Object.values(row.hotelImages||{}))
+      if(image.sourceProfileId===oldId)image.sourceProfileId=target.id;
+    }
+   }
+   for(const c of controls||[])if(c.type==='hotelContext')validateContext({...p,nspDataProfiles:[]},c,{globalQueries:next});
+   patches.push({p,oldProfiles:p.nspDataProfiles,oldControls:p.nspDataControls,controls});
+  }
+  validateQueryArray(next,500);
+  return {next,patches,added,conflicts,moved};
+ }
+ function applyLegacyMigration(plan){
+  for(const x of plan.patches){delete x.p.nspDataProfiles;if(x.controls!==undefined)x.p.nspDataControls=x.controls;}
+ }
+ function undoLegacyMigration(plan){
+  for(const x of plan.patches){x.p.nspDataProfiles=x.oldProfiles;if(x.oldControls===undefined)delete x.p.nspDataControls;else x.p.nspDataControls=x.oldControls;}
+ }
+ function prepareImportedQueries(portfolios,scope){
+  const plan=planLegacyMigration({globalQueries:globalQueries(scope),portfolios},true);
+  applyLegacyMigration(plan);return plan.next;
+ }
+ let migrationBusy=false,migrationNote='';
+ async function migrateLegacyQueries(){
+  if(migrationBusy)return {ok:false,message:'Query migration is already running.'};
+  const owner=state,old=owner.globalQueries;
+  let plan;
+  try{plan=planLegacyMigration(owner);}catch(error){
+   migrationNote='Query migration not applied: '+String(error.message||error);return {ok:false,message:migrationNote};
+  }
+  if(!plan.patches.length)return {ok:true,moved:0};
+  if(!v329CanMutate())return {ok:false,message:'Query migration requires a writable workspace.'};
+  migrationBusy=true;
+  try{
+   applyLegacyMigration(plan);owner.globalQueries=plan.next;
+   if(!await v329PersistChange(owner,()=>{undoLegacyMigration(plan);if(old===undefined)delete owner.globalQueries;else owner.globalQueries=old;})){
+    migrationNote='Query migration was not confirmed. Resolve storage status before retrying.';
+    return {ok:false,message:migrationNote};
+   }
+   migrationNote='Migrated '+plan.moved+' legacy definitions; '+plan.added+' added to Saved Queries'+(plan.conflicts?' ('+plan.conflicts+' conflicting definitions preserved separately)':'')+'.';
+   return {ok:true,moved:plan.moved,message:migrationNote};
+  }finally{migrationBusy=false;}
+ }
  function portableProfiles(p,scope=state){
   const result=clone(legacyProfiles(p));
   for(const id of new Set((p.nspDataControls||[]).filter(c=>c.sourceKind==='query'&&c.sourceProfileId).map(c=>c.sourceProfileId))){
@@ -224,14 +313,17 @@
    const row=make('tr');row.append(make('td',{text:q.name}),make('td',{text:selectedParts(q).map(p=>titleFor(p.entity)).join(', ')}),make('td',{},[btn('Edit',()=>editQuery(q.id))]));body.append(row);
   }
   grid.append(body);const newButton=btn('New Query',()=>editQuery(''));host.append(make('h3',{text:'Saved Queries'}),newButton,grid);
-  const oldRows=allPortfolios(state).flatMap(legacyProfiles).filter(x=>!globalQueries().some(g=>g.id===x.id));
-  const uniqueOld=[...new Map(oldRows.map(x=>[x.id+'|'+x.revision,x])).values()];
-  if(uniqueOld.length){
-   const legacy=make('details',{},[make('summary',{text:'Legacy saved queries — copy to the shared catalog'})]);
-   for(const x of uniqueOld)legacy.append(make('div',{class:'toolbar'},[make('span',{text:x.name+' · '+titleFor(x.entity)}),btn('Copy to global',()=>{
-    if(queryBusy)return;selectedProfile='';draft=draftFrom(x);draft.id='';draft.name=defaultName(x.name);schemas=new Map();queryEpoch++;queryBuilder(host);
-   })]));
-   host.append(legacy);
+  const oldRows=allPortfolios(state).flatMap(legacyProfiles);
+  if(migrationNote)host.append(make('p',{class:'muted','aria-live':'polite',text:migrationNote}));
+  if(oldRows.length){
+   const legacy=make('div',{class:'toolbar'},[make('span',{text:oldRows.length+' legacy query definitions retained until migration is confirmed.'})]);
+   const retry=btn('Retry Query Migration',async()=>{
+    if(queryBusy||migrationBusy)return;
+    const result=await migrateLegacyQueries();
+    if(host.isConnected&&result.ok){selectedProfile='';draft=null;schemas=new Map();queryEpoch++;queryBuilder(host);}
+    else if(host.isConnected)alert(result.message||'Query migration not confirmed.');
+   });
+   legacy.append(retry);host.append(legacy);
   }
   const nameInput=field(header,'Query Name',textField(draft.name,v=>draft.name=v,{maxlength:100}));
   const typeBox=make('fieldset',{class:'v355-filter-group'},[make('legend',{text:'Data Types'})]),typeInputs=[];
@@ -433,6 +525,6 @@
  }
  document.addEventListener('click',e=>{if(e.target.closest?.('[data-v355-open-query]')){e.preventDefault();void go(route);}},true);
  const before=render;render=function(){const result=before.apply(this,arguments);mount();return result;};
- Object.assign(N,{dataProfiles:profiles,dataProfile:profile,validateProfiles,validateGlobalQueries,validateContext,portableProfiles,sourceKind:kind,dataMode:mode,currentSnapshot,queryRequest:requestFor,officeApi:api,openQueryBuilder:async()=>{queryOwner=state;queryWorkspace=state.activeWorkspaceId;selectedProfile='';draft=null;schemas=new Map();queryEpoch++;queryBusy=false;await go(route);}});
+ Object.assign(N,{dataProfiles:profiles,dataProfile:profile,validateProfiles,validateGlobalQueries,validateContext,portableProfiles,migrateLegacyQueries,prepareImportedQueries,sourceKind:kind,dataMode:mode,currentSnapshot,queryRequest:requestFor,officeApi:api,openQueryBuilder:async()=>{queryOwner=state;queryWorkspace=state.activeWorkspaceId;selectedProfile='';draft=null;schemas=new Map();queryEpoch++;queryBusy=false;await go(route);}});
  mount();
 })(V13);

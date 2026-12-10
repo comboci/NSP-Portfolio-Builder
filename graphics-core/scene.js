@@ -33,8 +33,17 @@
   function shouldPaint(o,opts={}){
     const opacity=Number(o.opacity??1);
     return o.visible!==false&&o.renderVisible!==false&&o.layerVisible!==false&&(!Number.isFinite(opacity)||opacity>0)&&
-      (o.type!=='pageNumber'||opts.showEditablePageNumber===true||Number(opts.pageIndex||1)>1||o.showOnFirstPage===true)&&
+      (o.type!=='pageNumber'||o.pageNumberVisibility!=='hidden'&&(o.pageNumberVisibility==='shown'||opts.showEditablePageNumber===true||Number(opts.pageIndex||1)>1||o.showOnFirstPage===true))&&
       (o.type!=='block'||opts.editor===true);
+  }
+  const numberPositions=['top-left','top-center','top-right','bottom-left','bottom-center','bottom-right'];
+  function pageNumberGeometry(o,width,height,position=o.pageNumberPosition,margin=o.pageNumberMargin??12){
+    if(!numberPositions.includes(position)||!Number.isFinite(width)||!Number.isFinite(height)||width<=0||height<=0)return {};
+    const w=Math.min(width,Math.max(1,Number(o.w)||62)),h=Math.min(height,Math.max(1,Number(o.h)||32));
+    const mx=Math.min(Math.max(0,Number(margin)||0),Math.max(0,(width-w)/2));
+    const my=Math.min(Math.max(0,Number(margin)||0),Math.max(0,(height-h)/2));
+    return {w,h,x:position.endsWith('left')?mx:position.endsWith('right')?width-w-mx:(width-w)/2,
+      y:position.startsWith('top')?my:height-h-my};
   }
   function sharedPageNumber(page,result,portfolio,resolveBase){
     if(!page||!Array.isArray(result.objects)||!portfolio)return result;
@@ -42,9 +51,9 @@
     if(!master)return result;
     const number=(master===page?result:resolveBase(master)).objects.find(o=>o.type==='pageNumber');
     if(!number)return result;
-    const displayed=master.id===page.id?number:{...number,id:'shared-page-number-'+number.id,
-      origin:'portfolioNumber',ownerId:master.id,locked:true};
+    const displayed={...(master.id===page.id?number:{...number,id:'shared-page-number-'+number.id,
+      origin:'portfolioNumber',ownerId:master.id,locked:true}),...pageNumberGeometry(number,result.width,result.height),pageNumberVisibility:page.pageNumberVisibility||'inherit'};
     return {...result,objects:[...result.objects.filter(o=>o.type!=='pageNumber'),displayed]};
   }
-  V.graphicsCore.scene=Object.freeze({sharedPageNumber,dictionary,key,layerKey,ownLayers,arrange,finishScene,shouldPaint});
+  V.graphicsCore.scene=Object.freeze({sharedPageNumber,pageNumberGeometry,dictionary,key,layerKey,ownLayers,arrange,finishScene,shouldPaint});
 })(window.V13);

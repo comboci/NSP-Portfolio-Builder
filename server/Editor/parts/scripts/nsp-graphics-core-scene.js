@@ -34,7 +34,7 @@
   function shouldPaint(o,opts={}){
     const opacity=Number(o.opacity??1);
     return o.visible!==false&&o.renderVisible!==false&&o.layerVisible!==false&&(!Number.isFinite(opacity)||opacity>0)&&
-      (o.type!=='pageNumber'||opts.showEditablePageNumber===true||Number(opts.pageIndex||1)>1||o.showOnFirstPage===true)&&
+      (o.type!=='pageNumber'||o.pageNumberVisibility!=='hidden'&&(o.pageNumberVisibility==='shown'||opts.showEditablePageNumber===true||Number(opts.pageIndex||1)>1||o.showOnFirstPage===true))&&
       (o.type!=='block'||opts.editor===true);
   }
   const numberPositions=['top-left','top-center','top-right','bottom-left','bottom-center','bottom-right'];
@@ -53,7 +53,7 @@
     const number=(master===page?result:resolveBase(master)).objects.find(o=>o.type==='pageNumber');
     if(!number)return result;
     const displayed={...(master.id===page.id?number:{...number,id:'shared-page-number-'+number.id,
-      origin:'portfolioNumber',ownerId:master.id,locked:true}),...pageNumberGeometry(number,result.width,result.height)};
+      origin:'portfolioNumber',ownerId:master.id,locked:true}),...pageNumberGeometry(number,result.width,result.height),pageNumberVisibility:page.pageNumberVisibility||'inherit'};
     return {...result,objects:[...result.objects.filter(o=>o.type!=='pageNumber'),displayed]};
   }
   V.graphicsCore.scene=Object.freeze({sharedPageNumber,pageNumberGeometry,dictionary,key,layerKey,ownLayers,arrange,finishScene,shouldPaint});

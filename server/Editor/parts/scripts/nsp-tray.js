@@ -159,6 +159,15 @@ function patch(){
  const row=make('div',{class:'nsp-tray-row'}),tray=make('aside',{class:'nsp-tray no-print','data-nsp-tray':'','aria-label':'Data Contexts'},[row]);
  mountResize(tray);
  row.append(trayButton('Page Number','pageNumber',()=>{void V.editor.openPageNumber?.();},{'data-nsp-page-number':'','aria-label':'Configure Page Number'}));
+ const visibility=V.editor.pageNumberVisibility?.();
+ if(visibility){
+  const pick=make('select',{'aria-label':'Page number visibility on this page','data-nsp-page-number-visibility':'',title:'Visibility of the number on this page only'});
+  for(const [value,label] of [['inherit','Number: Default'],['hidden','Number: Hide on this page'],['shown','Number: Show on this page']])
+   pick.append(make('option',{value,text:label}));
+  pick.value=visibility.value;pick.disabled=visibility.disabled;
+  pick.onchange=()=>{if(!V.editor.setPageNumberVisibility(pick.value))pick.value=visibility.value;};
+  row.append(pick);
+ }
  for(const c of collections(p)){
   // Left click selects the control; Properties is revealed only by an explicit dock/action request.
   const controlButton=trayButton(c.name,c.type,()=>{

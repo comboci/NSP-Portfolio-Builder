@@ -63,3 +63,61 @@ test('connection probe distinguishes authentication, schema and bounded read exe
  assert.match(connection,/session\.Probe\("companies",ct\)/);
  assert.match(query,/Related query API: available/);
 });
+
+test('V357 migration preserves all legacy definitions, handles collisions and is idempotent',()=>{
+ const start=query.indexOf(" 'use strict';"),end=query.indexOf(' async function api(');
+ const scope={globalQueries:[],portfolios:[],projectWorkspaces:[]};
+ const logic=new Function('V','state',query.slice(start,end)+'\nreturn {planLegacyMigration,applyLegacyMigration,undoLegacyMigration,prepareImportedQueries};')({nsp:{}},scope);
+ const make=(id,name,revision,city)=>({id,name,revision,entity:'projects',filter:{field:'city',operator:'eq',value:city},sort:'id',descending:false});
+ const a=make('same','Cities','r1','Tehran'),b=make('same','Cities','r2','Shiraz');
+ const p={nspDataProfiles:[a],nspDataControls:[]};
+ const p2={nspDataProfiles:[b],nspDataControls:[{type:'hotelContext',sourceKind:'query',sourceProfileId:'same',snapshot:{source:{kind:'query',profileId:'same',revision:'r2'},records:[{hotelImages:{large:{assetId:'asset',sourceProfileId:'same'}}}]}}]};
+ scope.portfolios=[p];scope.projectWorkspaces=[{data:{portfolios:[p2]}}];
+ const before=JSON.stringify(scope),plan=logic.planLegacyMigration(scope,false,()=> 'query-collision');
+ assert.equal(JSON.stringify(scope),before);
+ assert.equal(plan.added,2);assert.equal(plan.conflicts,1);assert.equal(plan.next[0].id,'same');
+ assert.equal(plan.next[1].name,'Cities (2)');
+ logic.applyLegacyMigration(plan);
+ assert.equal(p2.nspDataControls[0].sourceProfileId,'query-collision');
+ assert.equal(p2.nspDataControls[0].snapshot.source.revision,'r2');
+ assert.equal(p2.nspDataControls[0].snapshot.source.profileId,'query-collision');
+ assert.equal(p2.nspDataControls[0].snapshot.records[0].hotelImages.large.sourceProfileId,'query-collision');
+ logic.undoLegacyMigration(plan);assert.deepEqual(JSON.parse(JSON.stringify(scope)),JSON.parse(before));
+ logic.applyLegacyMigration(plan);scope.globalQueries=plan.next;
+ assert.equal(logic.planLegacyMigration(scope).patches.length,0);
+ const portable={nspDataProfiles:[a],nspDataControls:[]};
+ const same=logic.prepareImportedQueries([portable],scope);
+ assert.equal(same.length,2);assert.equal(portable.nspDataProfiles,undefined);
+});
+test('V357 migration uses guarded startup persistence, portable export and import transactions',()=>{
+ const storage=read('parts/scripts/v74-storage.js'),boot=read('parts/scripts/app-bootstrap.js'),repo=read('parts/scripts/v265-repository-projects.js');
+ assert.match(storage,/await V\.nsp\?\.migrateLegacyQueries\?\.\(\)/);
+ assert.match(boot,/prepareImportedQueries\(core\.portfolios,state\)/);
+ assert.match(repo,/prepareImportedQueries\(core\.portfolios\|\|\[\],state\)/);
+ assert.match(repo,/portableProfiles\(p,state\)/);
+});
+
+test('V357 number visibility is page-local, does not remove shared object identity, and respects print',()=>{
+ const window={V13:{graphicsCore:{}}};
+ new Function('window',read('parts/scripts/nsp-graphics-core-scene.js'))(window);
+ const scene=window.V13.graphicsCore.scene;
+ const master={id:'a',visualObjects:[{id:'num',type:'pageNumber'}],pageNumberVisibility:'hidden'},other={id:'b',visualObjects:[]};
+ const number={id:'num',type:'pageNumber',origin:'page',ownerId:'a',w:40,h:30,showOnFirstPage:false};
+ const original={objects:[number],width:595,height:842},blank={objects:[],width:595,height:842},portfolio={pages:[master,other]};
+ const hidden=scene.sharedPageNumber(master,original,portfolio,()=>original).objects[0];
+ assert.equal(hidden.id,'num');assert.equal(scene.shouldPaint(hidden,{pageIndex:1,editor:true,showEditablePageNumber:true}),false);
+ const shared=scene.sharedPageNumber(other,blank,portfolio,()=>original).objects[0];
+ assert.equal(scene.shouldPaint(shared,{pageIndex:2}),true);assert.equal(shared.locked,true);
+ assert.equal(scene.shouldPaint({...shared,pageNumberVisibility:'shown'},{pageIndex:1}),true);
+ assert.equal(scene.shouldPaint({...shared,pageNumberVisibility:'hidden'},{pageIndex:2}),false);
+ assert.equal(scene.shouldPaint({...shared,pageNumberVisibility:'shown',visible:false},{pageIndex:1}),false);
+ assert.equal(scene.shouldPaint({...shared,pageNumberVisibility:'inherit'},{pageIndex:1}),false);
+ assert.equal(number.pageNumberVisibility,undefined);
+ assert.match(read('parts/scripts/editor-engine.js'),/v274PageMetaFields=\[[^\]]*'pageNumberVisibility'/);
+ assert.match(tray,/data-nsp-page-number-visibility/);
+});
+
+test('V357 locked page snapshots exclude derived portfolio-number tokens and visibility control follows storage state',()=>{
+ assert.match(read('parts/scripts/page-renderer.js'),/ignoreSnapshot:true,nspScope:null/);
+ assert.match(read('parts/scripts/editor-engine.js'),/node.disabled=!numberVisibility\|\|numberVisibility.disabled/);
+});

@@ -161,6 +161,8 @@ function projectPayload(projectId){
  const project=v76ListProjects().find(p=>p.id===projectId);
  if(!project)fail('پروژه پیدا نشد.');
  const data=project.active?v76CoreSnapshot():v13Copy(project.data);
+ for(const p of data.portfolios||[]){const definitions=window.V13.nsp.portableProfiles(p,state);if(definitions.length)p.nspDataProfiles=definitions;}
+ delete data.globalQueries;
  for(const key of ['activeWorkspaceId','activeWorkspaceName','projectWorkspaces','globalTemplates','globalImageLibrary','globalImageAlbums','styleLibrary','templates','templateCategories','projectRegistryEmpty'])delete data[key];
  const shared=backupDependencies(data.portfolios||[],data.customComponents||[],data.imageLibrary||[]);
  for(const asset of shared.publicImages){
@@ -216,6 +218,8 @@ function v277PrepareOpen(payload,owner){
  const privateRemap=new Map(),globalIds=new Set((state.globalImageLibrary||[]).map(a=>a.id));
  for(const asset of core.imageLibrary||[])if(globalIds.has(asset.id))privateRemap.set(asset.id,uid());
  const shared=importBackupDependencies(payload,core.portfolios,core.customComponents||[],core.imageLibrary||[],privateRemap);
+ delete core.globalQueries;
+ shared.globalQueries=window.V13.nsp.prepareImportedQueries(core.portfolios||[],state);
  for(const asset of core.imageLibrary||[])if(privateRemap.has(asset.id))asset.id=privateRemap.get(asset.id);
  for(const album of core.imageAlbums||[])album.imageIds=(album.imageIds||[]).map(id=>privateRemap.get(id)||id);
  core.globalImageAlbums=v13Copy(state.globalImageAlbums||[]);

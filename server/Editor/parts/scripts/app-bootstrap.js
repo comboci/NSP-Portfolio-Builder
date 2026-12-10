@@ -473,6 +473,7 @@ function v13NormalizeProject(input){
   throw Error('صفحه‌های ذخیره‌شده بدون پورتفولیوی مالک هستند؛ پیش از بازیابی، نسخهٔ خام را حفظ کنید.');
  for(const pfo of s.portfolios){pfo.name=v13Text(pfo.name,'پورتفولیو','نام پورتفولیو');if(!Array.isArray(pfo.pages))throw Error('صفحات پورتفولیو نامعتبر است.');v13Unique(pfo.pages,'صفحه');for(const p of pfo.pages){
   p.title=v13Text(p.title,'صفحه','عنوان');p.body=v13Text(p.body,'','متن صفحه');p.image=v13Text(p.image,'','تصویر');p.chartLabels=v13Text(p.chartLabels,'','برچسب نمودار');p.chartValues=v13Text(p.chartValues,'','داده نمودار');
+  if(p.pageNumberVisibility!==undefined&&!['inherit','hidden','shown'].includes(p.pageNumberVisibility))throw Error('Invalid page number visibility.');
   if(p.designMode!=='independent')throw Error('این صفحه متعلق به معماری پیشین است.');
   if(p.pageTemplateId!=null)v13Id(p.pageTemplateId,'شناسه قالب اولیه صفحه');
   for(const key of ['templateId','masterTemplateId','sectionId','sectionDesignId','sectionLinked','legacyLayout'])delete p[key];
@@ -1540,8 +1541,7 @@ function v76CoreSnapshot(){
  delete core.globalImageLibrary;
  delete core.globalImageAlbums;
  delete core.styleLibrary; // Central, not part of an individual project.
- delete core.globalQueries; // Central query catalog; retain only portable dependencies.
- for(const p of core.portfolios||[]){const definitions=window.V13.nsp?.portableProfiles?.(p,state);if(definitions?.length)p.nspDataProfiles=definitions;}
+ delete core.globalQueries; // Central catalog stays at workspace root, never copied into inactive projects.
  delete core.templateCategories; // Categories live in the system-wide template catalog.
  return core;
 }
@@ -2508,11 +2508,13 @@ async function v111ImportProject(input,fromGitHub=false){
   if(!raw||typeof raw!=='object'||!Array.isArray(raw.portfolios))
    throw Error('فایل شامل یک پروژهٔ کامل با فهرست پورتفولیوها نیست.');
   const core=v13Copy(raw);
+  for(const p of core.portfolios){const definitions=window.V13.nsp?.portableProfiles?.(p,raw);if(definitions?.length)p.nspDataProfiles=definitions;}
   for(const k of ['projectWorkspaces','activeWorkspaceId','activeWorkspaceName','globalTemplates','globalImageLibrary','globalImageAlbums','styleLibrary','globalQueries'])delete core[k];
   const dependencies=backup.kind==='NSP-Project-Backup'?backup:backupDependencies(core.portfolios,core.customComponents||[],core.imageLibrary||[],raw);
   const privateRemap=new Map(),globalIds=new Set((state.globalImageLibrary||[]).map(a=>a.id));
   for(const asset of core.imageLibrary||[])if(globalIds.has(asset.id))privateRemap.set(asset.id,uid());
   const shared=importBackupDependencies(dependencies,core.portfolios,core.customComponents||[],core.imageLibrary||[],privateRemap);
+  shared.globalQueries=window.V13.nsp.prepareImportedQueries(core.portfolios,state);
   for(const asset of core.imageLibrary||[])if(privateRemap.has(asset.id))asset.id=privateRemap.get(asset.id);
   for(const album of core.imageAlbums||[])album.imageIds=(album.imageIds||[]).map(id=>privateRemap.get(id)||id);
   const candidate=v13NormalizeProject(Object.assign(core,shared));
@@ -2565,6 +2567,7 @@ async function v111ImportPortfolio(projectId){
    if(target.designModel==='page-first'&&source.pages.some(p=>!isIndependentPage(p)))
     throw Error('پورتفولیوی ارث‌بر باید پیش از ورود به پروژهٔ مستقل به صفحه‌های مستقل تبدیل شود.');
    const clone=v100ClonePortfolio(source);
+   if(backup.state){const queries=window.V13.nsp.portableProfiles(clone,backup.state);if(queries.length)clone.nspDataProfiles=queries;}
    const definitions=backup.kind==='NSP-Portfolio-Backup'?backup.customComponents:backup.state?.customComponents;
    const componentAdditions=v290ImportScopedComponentRefs(clone,definitions);
    const dependencies=backup.kind==='NSP-Portfolio-Backup'?backup:backupDependencies([clone],componentAdditions,assets,backup.state);
@@ -2584,6 +2587,7 @@ async function v111ImportPortfolio(projectId){
     throw Error('تصویر سراسری با شناسهٔ «'+id+'» موجود نیست.');
    }
    const shared=importBackupDependencies(dependencies,[clone],componentAdditions,assets,remap);
+   shared.globalQueries=window.V13.nsp.prepareImportedQueries([clone],state);
    const next=v13Copy(target);
    next.portfolios.push(clone);
    next.imageLibrary=[...local,...additions];
