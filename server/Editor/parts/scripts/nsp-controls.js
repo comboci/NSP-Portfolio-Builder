@@ -14,6 +14,7 @@ const dep=(p,c,e)=>(pageObjects(p).some(bound(c,e))||V.editor.nspHistoryUses?.(p
 const resolveImage=(o,p)=>o.nspBinding?{...o,assetId:lookup(p===undefined?scopeFor(o):p,o.nspBinding)?.assetId||'',src:'',image:'',dataUrl:''}:o;
 const duplicate=a=>new Set(a.map(x=>x.id)).size!==a.length;
 function validate(s){
+ N.validateGlobalQueries?.(s);
  for(const p of s.portfolios||[]){
   N.validateProfiles?.(p);
   const a=collections(p);
@@ -22,7 +23,7 @@ function validate(s){
   for(const o of pageObjects(p)){const b=o.nspBinding;if(b&&(o.type!=='image'||b.kind!=='logo'||!idOk(b.variantId)||!idOk(b.controlId)||!lookup(p,b)||o.assetId||o.src||o.image||o.dataUrl||o.tilesJson))throw Error('مرجع Logo در پورتفولیو معتبر نیست.');}
   for(const c of a)if(c.type==='hotelContext'){
    if(c.entries.length||c.sourceProfileId!=null&&c.sourceProfileId!==''&&!idOk(c.sourceProfileId))throw Error('Hotel Context معتبر نیست.');
-   N.validateContext?.(p,c);
+   N.validateContext?.(p,c,s);
    window.NspResumeMap.snapshot(c.snapshot);
   }
   N.validateHotels?.(p);

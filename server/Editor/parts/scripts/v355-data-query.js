@@ -1,15 +1,19 @@
 
-/* V355: typed query profiles owned by a Portfolio; no credentials in project data. */
+/* V356: central named queries, typed source schemas and explicit project-party relations. */
 (function(V){
  'use strict';
  const N=V.nsp,{make,btn,field,selector}=N,route='v355-data-profiles';
  const entities=[['projects','Projects'],['persons','Persons'],['companies','Companies']];
- const names={id:'ID',projectCode:'Project Code',projectName:'Project Name',propertyName:'Hotel / Property Name',displayName:'Display Name',legalName:'Legal Name',countryId:'Country ID',countryCode:'Country Code',country:'Country',provinceId:'Province ID',province:'Province',cityId:'City ID',city:'City',hotelStars:'Hotel Stars',portfolioYear:'Portfolio Year',useInPortfolio:'Use in Portfolio',systemId:'Executed System'};
+ const names={id:'ID',projectCode:'Project Code',projectName:'Project Name',propertyName:'Hotel / Property Name',portfolioExportName:'Portfolio Export Name',description:'Description',website:'Website',displayName:'Display Name',legalName:'Legal Name',countryId:'Country ID',countryCode:'Country Code',country:'Country',provinceId:'Province ID',province:'Province',cityId:'City ID',city:'City',hotelStars:'Hotel Stars',portfolioYear:'Portfolio Year',useInPortfolio:'Use in Portfolio',systemId:'Executed System'};
  const ops={eq:'Equals',ne:'Not equal',in:'In list',contains:'Contains',startsWith:'Starts with',gt:'Greater than',gte:'At least',lt:'Less than',lte:'At most',isNull:'Is empty',isNotNull:'Is not empty'};
  const idOk=x=>typeof x==='string'&&/^[a-z0-9][a-z0-9_.:-]{0,127}$/i.test(x);
  const only=(o,keys)=>Object.keys(o).every(k=>keys.includes(k));
- const profiles=p=>p?.nspDataProfiles||[];
- const profile=(p,id)=>profiles(p).find(x=>x.id===id);
+ const globalQueries=(scope=state)=>scope?.globalQueries||[];
+ const legacyProfiles=p=>p?.nspDataProfiles||[];
+ const profiles=(p,scope=state)=>[...globalQueries(scope),...legacyProfiles(p).filter(x=>!globalQueries(scope).some(g=>g.id===x.id))];
+ const profile=(p,id,scope=state)=>profiles(p,scope).find(x=>x.id===id);
+ const allPortfolios=scope=>[...(scope?.portfolios||[]),...(scope?.projectWorkspaces||[]).flatMap(w=>w.data?.portfolios||[])];
+ const bound=(id,scope=state)=>allPortfolios(scope).some(p=>(p.nspDataControls||[]).some(c=>c.sourceKind==='query'&&c.sourceProfileId===id));
  const validEntity=e=>entities.some(x=>x[0]===e);
  const textField=(v,cb,attrs={})=>{const n=make('input',{type:'text',value:v??'',...attrs});if(cb)n.oninput=()=>cb(n.value);return n;};
  const statusText=(el,t)=>{el.textContent=t;};
@@ -29,31 +33,68 @@
   const scalar=x=>typeof x==='boolean'||typeof x==='number'&&Number.isSafeInteger(x)||typeof x==='string'&&x.length>0&&x.length<=300;
   if(node.operator==='in'?!Array.isArray(node.value)||!node.value.length||node.value.length>20||!node.value.every(scalar):!scalar(node.value))throw Error('Invalid data filter value.');
  }
- function validateProfiles(p){
-  if(p.nspDataProfiles===undefined)return;
-  const a=p.nspDataProfiles,ids=new Set(),labels=new Set();
-  if(!Array.isArray(a)||a.length>100)throw Error('Invalid Data Profiles collection.');
+ const selectionKeys=['entity','filter','sort','descending','fields'];
+ const selectedParts=x=>x.selections||[{entity:x.entity,filter:x.filter,sort:x.sort,descending:x.descending,fields:null}];
+ const primaryPart=parts=>parts.find(s=>s.entity==='projects')||parts[0];
+ function validateSelection(x){
+  if(!x||!only(x,selectionKeys)||!validEntity(x.entity)||!Object.hasOwn(names,x.sort)||typeof x.descending!=='boolean'||
+     x.fields!=null&&(!Array.isArray(x.fields)||!x.fields.length||x.fields.length>100||new Set(x.fields).size!==x.fields.length||x.fields.some(k=>!Object.hasOwn(names,k))))throw Error('Invalid query selection.');
+  if(x.filter!==null)checkFilter(x.filter);
+ }
+ function validateQueryArray(a,limit){
+  const ids=new Set(),labels=new Set();
+  if(!Array.isArray(a)||a.length>limit)throw Error('Invalid Saved Queries collection.');
   for(const x of a){
-   if(!x||!only(x,['id','name','entity','revision','filter','sort','descending'])||!idOk(x.id)||!idOk(x.revision)||typeof x.name!=='string'||!x.name.trim()||x.name.length>100||
-    ids.has(x.id)||labels.has(x.name.trim().toLocaleLowerCase())||!validEntity(x.entity)||!Object.hasOwn(names,x.sort)||typeof x.descending!=='boolean')throw Error('Invalid or duplicate Data Profile.');
-   if(x.filter!==null)checkFilter(x.filter);
+   if(!x||!only(x,['id','name','entity','revision','filter','sort','descending','selections','relationMode','relationLogic'])||!idOk(x.id)||!idOk(x.revision)||typeof x.name!=='string'||!x.name.trim()||x.name.length>100||
+    ids.has(x.id)||labels.has(x.name.trim().toLocaleLowerCase()))throw Error('Invalid or duplicate query.');
+   const primary={entity:x.entity,filter:x.filter,sort:x.sort,descending:x.descending};
+   validateSelection(primary);
+   if(x.selections!==undefined){
+    const parts=x.selections;
+    if(!Array.isArray(parts)||!parts.length||parts.length>3||new Set(parts.map(s=>s?.entity)).size!==parts.length||!['separate','related'].includes(x.relationMode)||!['and','or'].includes(x.relationLogic))throw Error('Invalid query sources.');
+    parts.forEach(validateSelection);
+    const main=primaryPart(parts);
+    if(['entity','filter','sort','descending'].some(k=>JSON.stringify(main[k])!==JSON.stringify(primary[k]))||
+       x.relationMode==='related'&&(main.entity!=='projects'||parts.length<2))throw Error('Invalid query relationship.');
+   }else if(x.relationMode!==undefined||x.relationLogic!==undefined)throw Error('Missing query selections.');
    ids.add(x.id);labels.add(x.name.trim().toLocaleLowerCase());
   }
  }
- function validateContext(p,c){
+ function validateProfiles(p){if(p.nspDataProfiles!==undefined)validateQueryArray(p.nspDataProfiles,100);}
+ function validateGlobalQueries(s){if(s.globalQueries!==undefined)validateQueryArray(s.globalQueries,500);}
+ function validateContext(p,c,scope=state){
   if(c.sourceKind!==undefined&&!['query','legacy'].includes(c.sourceKind))throw Error('Invalid Hotel Context data source.');
   if(c.dataMode!==undefined&&!['static','live'].includes(c.dataMode))throw Error('Invalid Hotel Context data mode.');
   if(c.sourceKind==='query'&&c.sourceProfileId){
-   const x=profile(p,c.sourceProfileId);
-   if(!x||x.entity!=='projects')throw Error('Hotel Context must reference a Projects Data Profile in its own portfolio.');
+   const x=profile(p,c.sourceProfileId,scope);
+   if(!x||x.entity!=='projects')throw Error('Hotel Context must reference a saved Projects query.');
   }
+ }
+ function portableProfiles(p,scope=state){
+  const result=clone(legacyProfiles(p));
+  for(const id of new Set((p.nspDataControls||[]).filter(c=>c.sourceKind==='query'&&c.sourceProfileId).map(c=>c.sourceProfileId))){
+   const x=globalQueries(scope).find(g=>g.id===id);if(!x)continue;
+   const previous=result.findIndex(g=>g.id===id);if(previous>=0)result.splice(previous,1);
+   const copy=clone(x),used=new Set(result.map(g=>g.name.trim().toLocaleLowerCase()));let i=2;
+   while(used.has(copy.name.trim().toLocaleLowerCase())){const suffix=' ('+i+++')';copy.name=x.name.slice(0,100-suffix.length)+suffix;}
+   result.push(copy);
+  }
+  validateQueryArray(result,100);return result;
  }
  const kind=c=>c?.sourceKind||'legacy';
  const mode=c=>c?.dataMode||'static';
  const snapshotKind=s=>s?.source?.kind||'legacy';
  const currentSnapshot=(p,c)=>!!c?.snapshot&&c.snapshot.source.profileId===c.sourceProfileId&&snapshotKind(c.snapshot)===kind(c)&&
   (kind(c)!=='query'||profile(p,c.sourceProfileId)?.revision===c.snapshot.source.revision);
- const requestFor=x=>({entity:x.entity,profileId:x.id,revision:x.revision,filter:x.filter,sort:x.sort,descending:x.descending});
+ function requestFor(x,part=primaryPart(selectedParts(x)),includeRows=false){
+  const r={entity:part.entity,profileId:x.id,revision:x.revision,filter:part.filter,sort:part.sort,descending:part.descending};
+  if(part.entity==='projects'&&x.relationMode==='related'){
+   const related={logic:x.relationLogic,includeRows};
+   for(const p of selectedParts(x))if(p.entity!=='projects')related[p.entity]={filter:p.filter};
+   r.related=related;
+  }
+  return r;
+ }
  async function api(path,method='GET',body,signal){
   const response=await fetch('./api/v1/'+path,{method,credentials:'same-origin',cache:'no-store',signal,
    ...(method==='GET'?{}:{headers:{'Content-Type':'application/json','X-NSP-Write':'1'},body:JSON.stringify(body)})});
@@ -64,6 +105,9 @@
  function schemaValid(data,entity){
   if(data?.version!==1||data.entity!==entity||!Array.isArray(data.fields)||!data.fields.length||data.fields.length>100||
     data.fields.some(f=>!f||!Object.hasOwn(names,f.name)||!['text','integer','boolean','system'].includes(f.type)||typeof f.sortable!=='boolean'||!Array.isArray(f.operators)||!f.operators.length||f.operators.some(o=>!Object.hasOwn(ops,o))))throw Error('Unsupported NSPOffice query schema.');
+  if(data.options!=null&&(!data.options||typeof data.options!=='object'||Array.isArray(data.options)||Object.entries(data.options).some(([k,v])=>
+    !data.fields.some(f=>f.name===k)||!v||typeof v.complete!=='boolean'||!Array.isArray(v.items)||v.items.length>1000||
+    v.items.some(x=>!x||typeof x.label!=='string'||x.label.length>500||!(typeof x.value==='string'&&x.value.length<=300||Number.isSafeInteger(x.value))))))throw Error('Invalid Office filter options.');
   return data;
  }
  const cache=new Map();
@@ -129,152 +173,250 @@
   }else value=scalar(String(node.value));
   return {field:f.name,operator:node.operator,value};
  }
- let selectedPortfolio='',selectedProfile='',draft=null,loadedSchema=null,queryEpoch=0,queryBusy=false,previewPage=1,previewMore=false,queryOwner=null,queryWorkspace=null;
- const chosenPortfolio=()=>N.storeBy(selectedPortfolio);
- function fresh(entity='projects'){
-  const used=new Set(profiles(chosenPortfolio()).map(x=>x.name.trim().toLocaleLowerCase()));let i=1;
+ let selectedProfile='',draft=null,schemas=new Map(),queryEpoch=0,queryBusy=false,queryOwner=null,queryWorkspace=null;
+ const titleFor=e=>entities.find(x=>x[0]===e)?.[1]||e;
+ function defaultName(preferred=''){
+  const used=new Set(globalQueries().map(x=>x.name.trim().toLocaleLowerCase()));let i=1;
+  if(preferred&&!used.has(preferred.toLocaleLowerCase()))return preferred;
   while(used.has(('Profile '+i).toLocaleLowerCase()))i++;
-  return {id:'',name:'Profile '+i,entity,sort:'id',descending:false,filter:groupNode()};
+  return 'Profile '+i;
  }
- function draftFrom(x){if(!x)return fresh();const filter=toDraft(x.filter);return {...clone(x),filter:filter.children?filter:{logic:'and',children:[filter]}};}
+ const newPart=entity=>({entity,sort:'id',descending:false,filter:groupNode(),fields:null});
+ function fresh(){return {id:'',name:defaultName(),selected:['projects'],parts:{projects:newPart('projects')},relationMode:'related',relationLogic:'and'};}
+ function draftFrom(x){
+  if(!x)return fresh();
+  const selected=selectedParts(x).map(p=>p.entity),parts={};
+  for(const p of selectedParts(x)){const filter=toDraft(p.filter);parts[p.entity]={...clone(p),filter:filter.children?filter:{logic:'and',children:[filter]}};}
+  return {id:x.id,name:x.name,selected,parts,relationMode:x.relationMode||'related',relationLogic:x.relationLogic||'and'};
+ }
  function currentQuery(){
-  if(!draft||!loadedSchema||loadedSchema.entity!==draft.entity)throw Error('Load the Office schema first.');
-  const fields=loadedSchema.fields,name=draft.name.trim();
-  if(!name||name.length>100)throw Error('Enter a Data Profile name.');
-  if(!fields.some(x=>x.name===draft.sort&&x.sortable))throw Error('Choose a valid sort field.');
-  return {id:draft.id||uid(),revision:uid(),name,entity:draft.entity,filter:compile(draft.filter,fields,true),sort:draft.sort,descending:draft.descending};
+  if(!draft?.selected.length||draft.selected.some(e=>!schemas.has(e)))throw Error('Connect and load the schema of every selected data type.');
+  const name=draft.name.trim();
+  if(!name||name.length>100)throw Error('Enter a Query Name.');
+  const parts=draft.selected.map(entity=>{
+   const data=schemas.get(entity),p=draft.parts[entity],fields=data.fields;
+   if(!fields.some(x=>x.name===p.sort&&x.sortable))throw Error('Choose a valid sort field for '+titleFor(entity)+'.');
+   const projection=p.fields===null?fields.map(f=>f.name):p.fields.slice();
+   if(!projection.length||projection.some(k=>!fields.some(f=>f.name===k)))throw Error('Choose valid fields for '+titleFor(entity)+'.');
+   return {entity,filter:compile(p.filter,fields,true),sort:p.sort,descending:p.descending,fields:projection};
+  });
+  const main=primaryPart(parts),relationMode=draft.selected.includes('projects')&&parts.length>1?draft.relationMode:'separate';
+  if(relationMode==='related'&&schemas.get('projects')?.supportsRelated!==true)throw Error('Update the NSPOffice API for related queries or choose Separate datasets.');
+  return {id:draft.id||'query-'+uid(),revision:uid(),name,entity:main.entity,filter:main.filter,sort:main.sort,descending:main.descending,
+   selections:parts,relationMode,relationLogic:draft.relationLogic};
  }
  function queryBuilder(host){
   if(queryOwner!==state||queryWorkspace!==state.activeWorkspaceId){
-   queryOwner=state;queryWorkspace=state.activeWorkspaceId;selectedPortfolio=state.activePortfolioId||'';selectedProfile='';draft=null;loadedSchema=null;queryEpoch++;queryBusy=false;
+   queryOwner=state;queryWorkspace=state.activeWorkspaceId;selectedProfile='';draft=null;schemas=new Map();queryEpoch++;queryBusy=false;
   }
-  const list=state.portfolios||[];
-  if(!list.length){host.replaceChildren(make('p',{text:'Create a portfolio before defining a Data Profile.'}));return;}
-  if(!list.some(p=>p.id===selectedPortfolio)){selectedPortfolio=state.activePortfolioId&&list.some(p=>p.id===state.activePortfolioId)?state.activePortfolioId:list[0].id;selectedProfile='';draft=null;loadedSchema=null;}
-  const p=chosenPortfolio();if(!draft)draft=draftFrom(profile(p,selectedProfile));
+  if(!draft)draft=draftFrom(globalQueries().find(x=>x.id===selectedProfile));
   host.replaceChildren();
-  host.append(make('p',{class:'muted',text:'Profiles are saved inside the selected portfolio. They can be reused by multiple Hotel Contexts. Projects, Persons and Companies are read-only Office queries.'}));
+  host.append(make('p',{class:'muted',text:'Saved Queries are shared by every project and portfolio. NSPOffice data is read-only.'}));
   const header=make('div',{class:'v355-query-header'});
-  field(header,'Portfolio',selector(list.map(x=>[x.id,x.name]),p.id,v=>{selectedPortfolio=v;selectedProfile='';draft=null;loadedSchema=null;queryEpoch++;queryBusy=false;queryBuilder(host);}));
-  function editQuery(id){if(queryBusy)return;selectedProfile=id;draft=draftFrom(profile(p,id));loadedSchema=null;queryEpoch++;queryBusy=false;queryBuilder(host);}
+  function editQuery(id){if(queryBusy)return;selectedProfile=id;draft=draftFrom(globalQueries().find(x=>x.id===id));schemas=new Map();queryEpoch++;queryBuilder(host);}
   const grid=make('table',{class:'v355-query-preview','aria-label':'Saved Queries'}),head=make('thead'),headRow=make('tr');
-  for(const label of ['Query Name','Data Type','Actions'])headRow.append(make('th',{text:label}));head.append(headRow);grid.append(head);
-  const body=make('tbody');for(const q of profiles(p)){
-   const row=make('tr');row.append(make('td',{text:q.name}),make('td',{text:entities.find(x=>x[0]===q.entity)?.[1]||q.entity}),make('td',{},[btn('Edit',()=>editQuery(q.id))]));body.append(row);
+  for(const label of ['Query Name','Data Types','Actions'])headRow.append(make('th',{text:label}));head.append(headRow);grid.append(head);
+  const body=make('tbody');
+  for(const q of globalQueries()){
+   const row=make('tr');row.append(make('td',{text:q.name}),make('td',{text:selectedParts(q).map(p=>titleFor(p.entity)).join(', ')}),make('td',{},[btn('Edit',()=>editQuery(q.id))]));body.append(row);
   }
-  grid.append(body);host.append(make('h3',{text:'Saved Queries'}),btn('New Query',()=>editQuery('')),grid);
-  field(header,'Query Name',textField(draft.name,v=>draft.name=v,{maxlength:100}));
-  const entity=selector(entities,draft.entity,v=>{draft.entity=v;draft.filter=groupNode();draft.sort='id';loadedSchema=null;queryEpoch++;queryBusy=false;queryBuilder(host);});
-  // A bound Projects profile must retain its entity contract.
-  entity.disabled=!!draft.id&&N.collections(p).some(c=>kind(c)==='query'&&c.sourceProfileId===draft.id);
-  field(header,'Data Type',entity);host.append(header);
-  const filterHost=make('div',{class:'v355-filter-host'}),controls=make('div',{class:'v355-query-header'}),actions=make('div',{class:'toolbar'}),message=make('p',{role:'status',text:''}),output=make('div',{'data-v355-preview':''});
-  host.append(make('h3',{text:'Filter Conditions'}),filterHost,controls,actions,message,output);
+  grid.append(body);const newButton=btn('New Query',()=>editQuery(''));host.append(make('h3',{text:'Saved Queries'}),newButton,grid);
+  const oldRows=allPortfolios(state).flatMap(legacyProfiles).filter(x=>!globalQueries().some(g=>g.id===x.id));
+  const uniqueOld=[...new Map(oldRows.map(x=>[x.id+'|'+x.revision,x])).values()];
+  if(uniqueOld.length){
+   const legacy=make('details',{},[make('summary',{text:'Legacy saved queries — copy to the shared catalog'})]);
+   for(const x of uniqueOld)legacy.append(make('div',{class:'toolbar'},[make('span',{text:x.name+' · '+titleFor(x.entity)}),btn('Copy to global',()=>{
+    if(queryBusy)return;selectedProfile='';draft=draftFrom(x);draft.id='';draft.name=defaultName(x.name);schemas=new Map();queryEpoch++;queryBuilder(host);
+   })]));
+   host.append(legacy);
+  }
+  const nameInput=field(header,'Query Name',textField(draft.name,v=>draft.name=v,{maxlength:100}));
+  const typeBox=make('fieldset',{class:'v355-filter-group'},[make('legend',{text:'Data Types'})]),typeInputs=[];
+  for(const [id,label] of entities){
+   const input=make('input',{type:'checkbox',...(draft.selected.includes(id)?{checked:''}:{})});
+   input.onchange=()=>{
+    if(queryBusy){input.checked=draft.selected.includes(id);return;}
+    if(input.checked){if(!draft.selected.includes(id))draft.selected.push(id);draft.parts[id]??=newPart(id);}
+    else if(id==='projects'&&draft.id&&bound(draft.id)){input.checked=true;return;}
+    else draft.selected=draft.selected.filter(x=>x!==id);
+    queryEpoch++;queryBuilder(host);
+   };
+   typeInputs.push([id,input]);typeBox.append(make('label',{},[input,make('span',{text:label})]));
+  }
+  host.append(header,typeBox);
+  const mixed=draft.selected.includes('projects')&&draft.selected.length>1;
+  if(mixed){
+   const relation=make('div',{class:'v355-query-header'});
+   field(relation,'Relationship',selector([['related','Related to matching projects'],['separate','Separate datasets']],draft.relationMode,v=>{draft.relationMode=v;queryEpoch++;queryBuilder(host);}));
+   if(draft.relationMode==='related'&&draft.selected.length===3)
+    field(relation,'Persons / Companies',selector([['and','AND — both types must match'],['or','OR — either type may match']],draft.relationLogic,v=>draft.relationLogic=v));
+   host.append(relation,make('p',{class:'muted',text:draft.relationMode==='related'?'Project filters apply to projects. Related persons/companies must satisfy their own filters through a current project role, owner or employer link.':'Each selected type is queried separately; no artificial joins.'}));
+  }
+  const actions=make('div',{class:'toolbar'}),message=make('p',{role:'status',text:''}),filterHost=make('div',{class:'v355-filter-host'}),output=make('div',{'data-v355-preview':''});
+  host.append(actions,message,filterHost,output);
   const load=btn('Connect',()=>void loadSchema(true)),preview=btn('Preview',()=>void runPreview(1)),save=btn('Save Query',()=>void saveProfile(),{class:'btn primary'}),remove=btn('Delete Query',()=>void deleteProfile(),{class:'btn danger'});
   actions.append(load,preview,save,remove);
-  function updateButtons(){const off=queryBusy||!loadedSchema||loadedSchema.entity!==draft.entity;preview.disabled=save.disabled=off;remove.disabled=queryBusy||!draft.id;load.disabled=queryBusy;}
-  function drawGroup(group,depth=1,root=true,removeSelf=null){
-   const box=make('fieldset',{class:'v355-filter-group'});
-   const legend=make('legend',{text:root?'Match records':'Condition group'});box.append(legend);
+  function updateButtons(){
+   const off=queryBusy||!draft.selected.length||draft.selected.some(e=>!schemas.has(e));
+   preview.disabled=save.disabled=off;remove.disabled=queryBusy||!draft.id;load.disabled=queryBusy||!draft.selected.length;
+   newButton.disabled=nameInput.disabled=queryBusy;for(const [id,input] of typeInputs)input.disabled=queryBusy||id==='projects'&&!!draft.id&&bound(draft.id);
+  }
+  function valuePicker(f,node,data,removeCondition){
+   let options=data.options?.[f.name];
+   if(!options&&f.type==='system'&&Array.isArray(data.systemOptions)&&data.systemOptions.length)
+    options={complete:false,items:data.systemOptions.map(x=>({value:x.id,label:x.name||x.code||x.id}))};
+   if(!options||!['eq','ne','in'].includes(node.operator))return null;
+   const multiple=node.operator==='in',selected=new Set(multiple?String(node.value).split(/\r?\n/).filter(Boolean):node.value!==''?[String(node.value)]:[]);
+   const items=options.items.map(x=>[String(x.value),x.label]);
+   for(const x of selected)if(!items.some(a=>a[0]===x))items.push([x,x+' (saved value)']);
+   const wrap=make('div',{}),select=make('select',{...(multiple?{multiple:'',size:Math.min(8,Math.max(3,items.length))}:{}),'aria-label':names[f.name]},
+    [...(!multiple?[make('option',{value:'',text:'Choose value'})]:[]),...items.map(([v,label])=>make('option',{value:v,text:label,...(selected.has(v)?{selected:''}:{})}))]);
+   select.onchange=()=>{
+    const values=Array.from(select.selectedOptions).map(x=>x.value).filter(Boolean);
+    if(multiple&&values.length>20){alert('Maximum 20 values in one condition. Use additional OR groups.');for(const o of select.options)o.selected=selected.has(o.value);return;}
+    selected.clear();values.forEach(v=>selected.add(v));node.value=multiple?values.join('\n'):values[0]||'';
+   };
+   const search=textField('',v=>{const term=v.trim().toLocaleLowerCase();for(const opt of select.options)opt.hidden=!!term&&!opt.textContent.toLocaleLowerCase().includes(term)&&!opt.selected;},{placeholder:'Search values','aria-label':'Search '+names[f.name]});
+   wrap.append(search,select,btn('All — remove filter',removeCondition));
+   if(!options.complete){
+    wrap.append(make('small',{class:'muted',text:'List is partial. Enter missing values manually.'}));
+    const custom=multiple?make('textarea',{rows:2,placeholder:'One value per line (max 20)'}):textField(node.value,null,{placeholder:'Manual value'});
+    custom.value=node.value;custom.oninput=()=>{node.value=custom.value;};wrap.append(custom);
+   }
+   return wrap;
+  }
+  function drawGroup(group,data,depth=1,root=true,removeSelf=null){
+   const box=make('fieldset',{class:'v355-filter-group'},[make('legend',{text:root?'Match records':'Condition group'})]);
    const head=make('div',{class:'toolbar'});
    head.append(selector([['and','AND — all conditions'],['or','OR — any condition']],group.logic,v=>group.logic=v),
     btn('+ Condition',()=>{if(group.children.length<20){group.children.push(leafNode());drawFilters();}}));
    if(depth<3)head.append(btn('+ Group',()=>{if(group.children.length<20){group.children.push(groupNode());drawFilters();}}));
-   if(removeSelf)head.append(btn('Remove Group',removeSelf,{class:'btn danger'}));
-   box.append(head);
-   if(!group.children.length)box.append(make('small',{class:'muted',text:root?'No filters — all eligible records.':'Add at least one condition.'}));
+   if(removeSelf)head.append(btn('Remove Group',removeSelf,{class:'btn danger'}));box.append(head);
+   if(!group.children.length)box.append(make('small',{class:'muted',text:root?'All — no filters on this data type.':'Add at least one condition.'}));
    for(const [index,node] of group.children.entries()){
     const remove=()=>{group.children.splice(index,1);drawFilters();};
-    if(node.children){box.append(drawGroup(node,depth+1,false,remove));continue;}
-    const row=make('div',{class:'v355-filter-row'});
-    const fields=loadedSchema.fields;
-    let f=fields.find(x=>x.name===node.field);
+    if(node.children){box.append(drawGroup(node,data,depth+1,false,remove));continue;}
+    const row=make('div',{class:'v355-filter-row'}),fields=data.fields,f=fields.find(x=>x.name===node.field);
     row.append(selector([['','Choose field'],...fields.map(x=>[x.name,names[x.name]])],node.field,v=>{node.field=v;node.operator=fields.find(x=>x.name===v)?.operators[0]||'eq';node.value='';drawFilters();}));
     const operators=selector((f?.operators||['eq']).map(x=>[x,ops[x]]),node.operator,v=>{node.operator=v;node.value='';drawFilters();});
     operators.disabled=!f;row.append(operators);
     let value;
     if(['isNull','isNotNull'].includes(node.operator))value=make('span',{class:'muted',text:'No value'});
     else if(f?.type==='boolean')value=selector([['','Select value'],['true','True'],['false','False']],node.value,v=>node.value=v);
-    else if(f?.type==='system'&&Array.isArray(loadedSchema.systemOptions)&&loadedSchema.systemOptions.length&&node.operator==='eq'){
-     const options=[['','Select executed system'],...loadedSchema.systemOptions.filter(x=>/^\d+$/.test(x.id)).map(x=>[x.id,(x.name||x.code||x.id)+' ('+x.id+')'])];
-     if(node.value&&!options.some(x=>x[0]===node.value))options.push([node.value,'ID '+node.value]);
-     value=selector(options,node.value,v=>node.value=v);
-    }
-    else if(node.operator==='in'&&f?.type==='system'&&Array.isArray(loadedSchema.systemOptions)&&loadedSchema.systemOptions.length){
-     const selected=new Set(String(node.value).split(/\r?\n/).filter(Boolean)),items=loadedSchema.systemOptions.filter(x=>/^\d+$/.test(x.id));
-     const options=items.map(x=>make('option',{value:x.id,text:(x.name||x.code||x.id)+' ('+x.id+')',...(selected.has(x.id)?{selected:''}:{})}));
-     for(const id of selected)if(!items.some(x=>x.id===id))options.push(make('option',{value:id,text:'ID '+id,selected:''}));
-     value=make('select',{multiple:'',size:4,'aria-label':'Executed systems'},options);value.onchange=()=>node.value=Array.from(value.selectedOptions).map(x=>x.value).join('\n');
-    }
-    else if(node.operator==='in'){value=make('textarea',{rows:3,placeholder:'One value per line (max 20)','aria-label':'Filter values'});value.value=node.value;value.oninput=()=>node.value=value.value;}
-    else value=textField(node.value,v=>node.value=v,{maxlength:300,placeholder:f?.type==='system'?'System definition ID':f?.type==='integer'?'Integer':'Value','aria-label':'Filter value'});
+    else value=f?valuePicker(f,node,data,remove):null;
+    if(!value&&node.operator==='in'){value=make('textarea',{rows:3,placeholder:'One value per line (max 20)','aria-label':'Filter values'});value.value=node.value;value.oninput=()=>node.value=value.value;}
+    if(!value)value=textField(node.value,v=>node.value=v,{maxlength:300,placeholder:f?.type==='integer'||f?.type==='system'?'Integer':'Value','aria-label':'Filter value'});
     row.append(value,btn('Remove',remove,{class:'btn danger'}));box.append(row);
    }
    return box;
   }
   function drawFilters(){
-   filterHost.replaceChildren();controls.replaceChildren();
-   if(!loadedSchema){filterHost.append(make('p',{class:'muted',text:'Connect NSPOffice and load its query schema.'}));updateButtons();return;}
-   filterHost.append(drawGroup(draft.filter));
-   const sorts=loadedSchema.fields.filter(f=>f.sortable).map(f=>[f.name,names[f.name]]);
-   field(controls,'Sort By',selector(sorts,draft.sort,v=>draft.sort=v));
-   field(controls,'Order',selector([['asc','Ascending'],['desc','Descending']],draft.descending?'desc':'asc',v=>draft.descending=v==='desc'));
+   filterHost.replaceChildren();
+   for(const entity of draft.selected){
+    const data=schemas.get(entity),part=draft.parts[entity],section=make('fieldset',{class:'v355-filter-group'},[make('legend',{text:titleFor(entity)})]);
+    if(!data){section.append(make('p',{class:'muted',text:'Connect to load the actual Office fields.'}));filterHost.append(section);continue;}
+    const fields=data.fields.map(f=>f.name),chosen=new Set(part.fields??fields);
+    const projection=make('fieldset',{class:'v355-filter-group'},[make('legend',{text:'Output fields'}),btn('All Fields',()=>{part.fields=null;drawFilters();})]);
+    for(const f of data.fields){
+     const input=make('input',{type:'checkbox',...(chosen.has(f.name)?{checked:''}:{})});
+     input.onchange=()=>{if(input.checked)chosen.add(f.name);else chosen.delete(f.name);part.fields=fields.filter(k=>chosen.has(k));};
+     projection.append(make('label',{},[input,make('span',{text:names[f.name]})]));
+    }
+    for(const k of chosen)if(!fields.includes(k))projection.append(make('p',{class:'muted',text:'Unavailable saved field: '+k+'. Choose All Fields to reset.'}));
+    section.append(projection,drawGroup(part.filter,data));
+    const sorts=data.fields.filter(f=>f.sortable).map(f=>[f.name,names[f.name]]),sortsHost=make('div',{class:'v355-query-header'});
+    field(sortsHost,'Sort By',selector(sorts,part.sort,v=>part.sort=v));
+    field(sortsHost,'Order',selector([['asc','Ascending'],['desc','Descending']],part.descending?'desc':'asc',v=>part.descending=v==='desc'));
+    section.append(sortsHost);filterHost.append(section);
+   }
    updateButtons();
   }
   async function loadSchema(force=false){
-   const epoch=++queryEpoch,entity=draft.entity,owner=state;
-   queryBusy=true;updateButtons();statusText(message,'Loading fields…');
-   try{const data=await schema(entity,force);
+   if(queryBusy||!draft.selected.length)return;
+   const epoch=++queryEpoch,owner=state,selected=draft.selected.slice();
+   queryBusy=true;updateButtons();statusText(message,'Loading Office fields…');
+   try{
+    const rows=await Promise.all(selected.map(e=>schema(e,force)));
     if(epoch!==queryEpoch||state!==owner||!host.isConnected)return;
-    loadedSchema=data;statusText(message,'Connected · Fields loaded.');
-   }catch(error){if(epoch===queryEpoch&&host.isConnected){loadedSchema=null;statusText(message,String(error.message||error));}}
+    schemas=new Map(rows.map(s=>[s.entity,s]));statusText(message,'Connected · Fields and values loaded.');
+   }catch(error){if(epoch===queryEpoch&&host.isConnected){schemas=new Map();statusText(message,String(error.message||error));}}
    finally{if(epoch===queryEpoch){queryBusy=false;if(host.isConnected)drawFilters();}}
+  }
+  const display=value=>value==null?'':Array.isArray(value)?value.join(', '):typeof value==='object'?JSON.stringify(value):String(value);
+  function resultTable(x,part,r){
+   const related=x.relationMode==='related'&&part.entity==='projects'?selectedParts(x).filter(p=>p.entity!=='projects'):[];
+   const table=make('table',{class:'v355-query-preview'}),head=make('thead'),row=make('tr');
+   for(const name of part.fields)row.append(make('th',{text:names[name]}));
+   for(const p of related)row.append(make('th',{text:'Related '+titleFor(p.entity)}));
+   head.append(row);table.append(head);const body=make('tbody');
+   for(const item of r.items){
+    const tr=make('tr');for(const key of part.fields)tr.append(make('td',{text:display(item[key])}));
+    for(const p of related){
+     const key=p.entity==='persons'?'relatedPersons':'relatedCompanies',items=item[key];
+     if(!Array.isArray(items))throw Error('Invalid related-party preview.');
+     const td=make('td',{});
+     for(const link of items){
+      if(!link?.party||!Array.isArray(link.roles))throw Error('Invalid related-party record.');
+      const text=p.fields.map(k=>names[k]+': '+display(link.party[k])).join(' · ');
+      td.append(make('div',{text:text+' · Roles: '+link.roles.join(', ')}));
+     }
+     tr.append(td);
+    }
+    body.append(tr);
+   }
+   table.append(body);return table;
   }
   async function runPreview(page){
    if(queryBusy)return;let x;
    try{x=currentQuery();}catch(error){statusText(message,error.message);return;}
-   const epoch=++queryEpoch,owner=state;
+   const epoch=++queryEpoch,owner=state,parts=x.relationMode==='related'?[primaryPart(x.selections)]:x.selections;
    queryBusy=true;updateButtons();statusText(message,'Querying Office…');output.replaceChildren();
-   try{const r=await api('office-query/preview','POST',{...requestFor(x),page});
+   try{
+    const results=await Promise.all(parts.map(p=>api('office-query/preview','POST',{...requestFor(x,p,true),page})));
     if(epoch!==queryEpoch||state!==owner||!host.isConnected)return;
-    if(r?.entity!==x.entity||r.page!==page||!Array.isArray(r.items)||r.items.length>50||typeof r.hasMore!=='boolean')throw Error('Invalid query preview.');
-    previewPage=page;previewMore=r.hasMore;
-    const table=make('table',{class:'v355-query-preview'}),thead=make('thead'),tr=make('tr');
-    ['ID','Name','Hotel / Property','Country','City','Stars','Year'].forEach(t=>tr.append(make('th',{text:t})));thead.append(tr);table.append(thead);
-    const body=make('tbody');
-    for(const item of r.items){const row=make('tr');for(const value of [item.id,item.name,item.propertyName,item.country,item.city,item.stars,item.year])row.append(make('td',{text:String(value??'')}));body.append(row);}
-    table.append(body);output.append(table);
-    const prev=btn('Previous',()=>void runPreview(previewPage-1)),next=btn('Next',()=>void runPreview(previewPage+1));prev.disabled=page<=1;next.disabled=!previewMore;
-    output.append(make('div',{class:'toolbar'},[prev,make('span',{text:'Page '+page+' · '+r.items.length+' records'}),next]));
-    statusText(message,r.items.length?'Preview loaded. No data was changed.':'No matching records.');
-   }catch(error){if(epoch===queryEpoch&&host.isConnected)statusText(message,error.message);}
+    results.forEach((r,i)=>{
+     if(r?.entity!==parts[i].entity||r.page!==page||!Array.isArray(r.items)||r.items.length>50||typeof r.hasMore!=='boolean')throw Error('Invalid query preview.');
+     output.append(make('h3',{text:titleFor(parts[i].entity)+' · '+r.items.length+' rows'}),resultTable(x,parts[i],r));
+    });
+    const prev=btn('Previous',()=>void runPreview(page-1)),next=btn('Next',()=>void runPreview(page+1));prev.disabled=page<=1;next.disabled=!results.some(r=>r.hasMore);
+    output.append(make('div',{class:'toolbar'},[prev,make('span',{text:'Page '+page}),next]));
+    statusText(message,'Preview loaded. No Office data was changed.');
+   }catch(error){if(epoch===queryEpoch&&host.isConnected){output.replaceChildren();statusText(message,error.message);}}
    finally{if(epoch===queryEpoch){queryBusy=false;if(host.isConnected)updateButtons();}}
   }
   async function saveProfile(){
-   if(queryBusy||p!==chosenPortfolio())return;let x;
-   try{x=currentQuery();const check={nspDataProfiles:[...profiles(p).filter(v=>v.id!==x.id),x]};validateProfiles(check);}
-   catch(error){statusText(message,error.message);return;}
-   if(x.filter===null&&!confirm('Save a query for all eligible '+x.entity+'?'))return;
-   queryBusy=true;updateButtons();const owner=state,epoch=queryEpoch;
+   if(queryBusy||!v329CanMutate())return;let x;
+   const owner=state,old=owner.globalQueries,epoch=queryEpoch;
    try{
-    if(!await N.change(p,'nspDataProfiles',a=>{const i=a.findIndex(y=>y.id===x.id);if(x.entity!=='projects'&&N.collections(p).some(c=>kind(c)==='query'&&c.sourceProfileId===x.id))return false;if(i<0)a.push(x);else a[i]=x;validateProfiles({nspDataProfiles:a});}))throw Error('Data Profile was not saved.');
+    x=currentQuery();if(bound(x.id)&&x.entity!=='projects')throw Error('A bound query must keep Projects selected.');
+    const next=[...globalQueries(owner).filter(v=>v.id!==x.id),x];validateQueryArray(next,500);
+    if(x.selections.some(s=>s.filter===null)&&!confirm('Save with All eligible records for the data types that have no filters?'))return;
+    queryBusy=true;updateButtons();owner.globalQueries=next;v78SyncGlobal();
+    if(!await v329PersistChange(owner,()=>{if(old===undefined)delete owner.globalQueries;else owner.globalQueries=old;}))throw Error('Query was not saved.');
     if(state!==owner||epoch!==queryEpoch)return;
-    selectedProfile=x.id;draft=draftFrom(x);queryBusy=false;queryBuilder(host);host.querySelector('[role=status]').textContent='Data Profile saved. Use Set Data Source in Hotel Context.';
-   }catch(error){if(epoch===queryEpoch)statusText(message,error.message);}
-   finally{if(epoch===queryEpoch){queryBusy=false;updateButtons();}}
+    selectedProfile=x.id;draft=draftFrom(x);queryBusy=false;
+    if(host.isConnected){queryBuilder(host);statusText(host.querySelector('[role=status]'),'Saved globally.');}
+   }catch(error){if(epoch===queryEpoch&&host.isConnected)statusText(message,error.message);}
+   finally{if(epoch===queryEpoch){queryBusy=false;if(host.isConnected)updateButtons();}}
   }
   async function deleteProfile(){
-   const id=draft.id;if(!id||queryBusy||!confirm('Delete this Data Profile?'))return;
-   if(N.collections(p).some(c=>kind(c)==='query'&&c.sourceProfileId===id)){statusText(message,'Detach the profile from all Hotel Contexts first.');return;}
-   queryBusy=true;updateButtons();try{
-    if(!await N.change(p,'nspDataProfiles',a=>{if(N.collections(p).some(c=>kind(c)==='query'&&c.sourceProfileId===id))return false;const i=a.findIndex(x=>x.id===id);if(i<0)return false;a.splice(i,1);}))throw Error('Profile was not deleted.');
+   const id=draft.id;if(!id||queryBusy||!v329CanMutate())return;
+   if(bound(id)){statusText(message,'This query is used in a Hotel Context. Detach every reference first.');return;}
+   if(!confirm('Delete this shared query?'))return;
+   const owner=state,old=owner.globalQueries,epoch=queryEpoch;
+   queryBusy=true;updateButtons();
+   try{
+    owner.globalQueries=globalQueries(owner).filter(q=>q.id!==id);v78SyncGlobal();
+    if(!await v329PersistChange(owner,()=>{owner.globalQueries=old;}))throw Error('Query was not deleted.');
+    if(state!==owner||epoch!==queryEpoch)return;
     selectedProfile='';draft=fresh();queryBusy=false;if(host.isConnected)queryBuilder(host);
-   }catch(error){statusText(message,error.message);}finally{queryBusy=false;updateButtons();}
+   }catch(error){if(epoch===queryEpoch&&host.isConnected)statusText(message,error.message);}
+   finally{if(epoch===queryEpoch){queryBusy=false;if(host.isConnected)updateButtons();}}
   }
-  drawFilters();if(!loadedSchema)void loadSchema();
+  drawFilters();
  }
  const settingsBefore=settingsView;
- settingsView=function(){return settingsBefore.apply(this,arguments)+'<section class="panel v355-office" data-v355-office-settings></section><section class="panel"><h3>Data Query Builder</h3><p class="muted">Define reusable data profiles for Projects, Persons and Companies.</p><button type="button" class="btn" data-v355-open-query>Open Data Query Builder</button></section>';};
+ settingsView=function(){return settingsBefore.apply(this,arguments)+'<section class="panel v355-office" data-v355-office-settings></section><section class="panel"><h3>Data Query Builder</h3><p class="muted">Define shared queries for Projects, Persons and Companies.</p><button type="button" class="btn" data-v355-open-query>Open Data Query Builder</button></section>';};
  const group=menuGroups.find(g=>g[0]==='عملیات');if(group&&!group[1].some(x=>x[0]===route))group[1].push([route,'Data Query Builder']);
  function mount(){
   if(tab==='settings'){
@@ -288,6 +430,6 @@
  }
  document.addEventListener('click',e=>{if(e.target.closest?.('[data-v355-open-query]')){e.preventDefault();void go(route);}},true);
  const before=render;render=function(){const result=before.apply(this,arguments);mount();return result;};
- Object.assign(N,{dataProfiles:profiles,dataProfile:profile,validateProfiles,validateContext,sourceKind:kind,dataMode:mode,currentSnapshot,queryRequest:requestFor,officeApi:api,openQueryBuilder:async(p)=>{queryOwner=state;queryWorkspace=state.activeWorkspaceId;selectedPortfolio=p?.id||state.activePortfolioId;selectedProfile='';draft=null;loadedSchema=null;queryEpoch++;queryBusy=false;await go(route);}});
+ Object.assign(N,{dataProfiles:profiles,dataProfile:profile,validateProfiles,validateGlobalQueries,validateContext,portableProfiles,sourceKind:kind,dataMode:mode,currentSnapshot,queryRequest:requestFor,officeApi:api,openQueryBuilder:async()=>{queryOwner=state;queryWorkspace=state.activeWorkspaceId;selectedProfile='';draft=null;schemas=new Map();queryEpoch++;queryBusy=false;await go(route);}});
  mount();
 })(V13);

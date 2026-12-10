@@ -1507,7 +1507,7 @@ document.addEventListener('change',e=>{
  const input=e.target.closest('[data-v93-style][data-v93-field]');
  if(input)v93EditStyle(input.dataset.v93Style,input.dataset.v93Field,input.value);
 });
-const v78GlobalFields=['templates','styleLibrary','globalImageAlbums','templateCategories'];
+const v78GlobalFields=['templates','styleLibrary','globalImageAlbums','templateCategories','globalQueries'];
 function v78SyncGlobal(){
  state.globalTemplates=Object.fromEntries(v78GlobalFields.map(field=>[field,v13Copy(state[field]||[])]));
  return v13Copy(state.globalTemplates);
@@ -1540,6 +1540,8 @@ function v76CoreSnapshot(){
  delete core.globalImageLibrary;
  delete core.globalImageAlbums;
  delete core.styleLibrary; // Central, not part of an individual project.
+ delete core.globalQueries; // Central query catalog; retain only portable dependencies.
+ for(const p of core.portfolios||[]){const definitions=window.V13.nsp?.portableProfiles?.(p,state);if(definitions?.length)p.nspDataProfiles=definitions;}
  delete core.templateCategories; // Categories live in the system-wide template catalog.
  return core;
 }
@@ -1988,7 +1990,7 @@ async function v77CopyProject(id){
  let core;
  try{core=v291RemapProjectPortfolios(src.active?v76CoreSnapshot():v13Copy(data));}
  catch(error){alert('کپی پروژه انجام نشد: '+String(error?.message||error));return;}
- delete core.projectWorkspaces;delete core.activeWorkspaceId;delete core.activeWorkspaceName;delete core.globalTemplates;delete core.globalImageLibrary;delete core.globalImageAlbums;delete core.styleLibrary;
+ delete core.projectWorkspaces;delete core.activeWorkspaceId;delete core.activeWorkspaceName;delete core.globalTemplates;delete core.globalImageLibrary;delete core.globalImageAlbums;delete core.styleLibrary;delete core.globalQueries;
  const copy={id:uid(),name:src.name+' (کپی)',createdBy:v225CurrentAuthor(),createdAt:new Date().toISOString(),data:core};
  state.projectWorkspaces.push(copy);
  if(await v77Persist(()=>state.projectWorkspaces.pop())){v77ExpandedProjects.add(copy.id);render();}
@@ -2396,7 +2398,8 @@ function v129PortfolioEnvelope(project,source){
  if(typeof source.createdAt==='string')portfolio.createdAt=source.createdAt;
  // The selected portfolio owns its manual records and controls even when
  // no object on the current page references an entry yet.
- if(Array.isArray(source.nspDataProfiles))portfolio.nspDataProfiles=v13Copy(source.nspDataProfiles);
+ const queryDependencies=window.V13.nsp?.portableProfiles?.(source,state)||source.nspDataProfiles;
+ if(Array.isArray(queryDependencies)&&queryDependencies.length)portfolio.nspDataProfiles=v13Copy(queryDependencies);
  if(Array.isArray(source.nspDataControls))
   portfolio.nspDataControls=source.nspDataControls.map(c=>({
    id:c.id,type:c.type,name:c.name,...(c.type==='hotelContext'?{snapshot:v13Copy(c.snapshot??null),sourceProfileId:c.sourceProfileId||'',sourceProfileName:c.sourceProfileName||'',...(c.sourceKind?{sourceKind:c.sourceKind}:{}),...(c.dataMode?{dataMode:c.dataMode}:{})}:{}),entries:c.entries.map(e=>Object.fromEntries(
@@ -2505,7 +2508,7 @@ async function v111ImportProject(input,fromGitHub=false){
   if(!raw||typeof raw!=='object'||!Array.isArray(raw.portfolios))
    throw Error('فایل شامل یک پروژهٔ کامل با فهرست پورتفولیوها نیست.');
   const core=v13Copy(raw);
-  for(const k of ['projectWorkspaces','activeWorkspaceId','activeWorkspaceName','globalTemplates','globalImageLibrary','globalImageAlbums','styleLibrary'])delete core[k];
+  for(const k of ['projectWorkspaces','activeWorkspaceId','activeWorkspaceName','globalTemplates','globalImageLibrary','globalImageAlbums','styleLibrary','globalQueries'])delete core[k];
   const dependencies=backup.kind==='NSP-Project-Backup'?backup:backupDependencies(core.portfolios,core.customComponents||[],core.imageLibrary||[],raw);
   const privateRemap=new Map(),globalIds=new Set((state.globalImageLibrary||[]).map(a=>a.id));
   for(const asset of core.imageLibrary||[])if(globalIds.has(asset.id))privateRemap.set(asset.id,uid());

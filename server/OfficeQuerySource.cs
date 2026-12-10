@@ -5,7 +5,7 @@ namespace NSP.Portfolio.Server;
 
 internal sealed class OfficeQuerySource(OfficeConnection connection)
 {
-    internal sealed record Request(string? Entity,string? ProfileId,string? Revision,JsonElement? Filter,string? Sort,bool Descending=false,int Page=1);
+    internal sealed record Request(string? Entity,string? ProfileId,string? Revision,JsonElement? Filter,string? Sort,bool Descending=false,int Page=1,JsonElement? Related=null);
     private static readonly HashSet<string> Entities=new(StringComparer.Ordinal){"projects","persons","companies"};
     private static string Entity(string? entity)=>entity is not null&&Entities.Contains(entity)?entity:throw new ArgumentException("Invalid data entity.");
     private static bool Id(string? id)=>id is {Length:>0 and <=128}&&id.All(c=>char.IsAsciiLetterOrDigit(c)||c is '_' or '-' or '.' or ':');
@@ -16,7 +16,7 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
            r.GetProperty("fields").ValueKind!=JsonValueKind.Array||r.GetProperty("fields").GetArrayLength()>100)
             throw new InvalidDataException("Invalid Office query schema.");
         var options=new List<object>();
-        if(entity=="projects")
+        if(entity=="projects"&&!r.TryGetProperty("options",out _))
         {
             // Optional dictionary. A dedicated account without BaseData.View
             // may still query by explicit system ID; never broaden its grants.
@@ -32,12 +32,20 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
         return new{version=1,entity,fields=r.GetProperty("fields").Clone(),
             maxDepth=r.GetProperty("maxDepth").GetInt32(),maxNodes=r.GetProperty("maxNodes").GetInt32(),
             maxValues=r.GetProperty("maxValues").GetInt32(),maxPageSize=r.GetProperty("maxPageSize").GetInt32(),
-            maxPage=r.GetProperty("maxPage").GetInt32(),systemOptions=options};
+            maxPage=r.GetProperty("maxPage").GetInt32(),systemOptions=options,
+            options=r.TryGetProperty("options",out var choices)?choices.Clone():(JsonElement?)null,
+            supportsRelated=r.TryGetProperty("supportsRelated",out var related)&&related.ValueKind==JsonValueKind.True};
     },ct);
-    private static object Body(Request request,int page,int pageSize)
+    private static object Body(Request request,int page,int pageSize,bool includeRelated=false)
     {
-        if(request.Sort is {Length:>100}||request.Filter?.GetRawText().Length>60000)throw new ArgumentException("Query exceeds its limits.");
-        return new{filter=request.Filter,sort=request.Sort??"id",descending=request.Descending,page,pageSize};
+        if(request.Sort is {Length:>100}||(request.Filter?.GetRawText().Length??0)+(request.Related?.GetRawText().Length??0)>60000)
+            throw new ArgumentException("Query exceeds its limits.");
+        if(request.Related is not { } related||related.ValueKind==JsonValueKind.Null)
+            return new{filter=request.Filter,sort=request.Sort??"id",descending=request.Descending,page,pageSize};
+        if(request.Entity!="projects"||related.ValueKind!=JsonValueKind.Object)throw new ArgumentException("Related queries require Projects.");
+        var relation=related.EnumerateObject().ToDictionary(p=>p.Name,p=>(object?)p.Value.Clone(),StringComparer.Ordinal);
+        relation["includeRows"]=includeRelated;
+        return new{filter=request.Filter,sort=request.Sort??"id",descending=request.Descending,page,pageSize,related=relation};
     }
     private static long RowId(JsonElement row)
     {
@@ -59,16 +67,38 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
     internal Task<object> Preview(Request request,CancellationToken ct)=>connection.Run<object>(async s=>{
         var entity=Entity(request.Entity);
         if(request.Page is <1 or >10000)throw new ArgumentException("Invalid preview page.");
-        using var d=await s.Json("api/v1/portfolio/query/"+entity,HttpMethod.Post,Body(request,request.Page,50),ct);
+        using var d=await s.Json("api/v1/portfolio/query/"+entity,HttpMethod.Post,Body(request,request.Page,50,true),ct);
         var (items,more)=Verify(d.RootElement,entity,request.Page,50);
-        // IDs are strings in the browser to avoid losing 64-bit Office identities.
-        return new{entity,page=request.Page,hasMore=more,items=items.EnumerateArray().Select(r=>new{
-            id=RowId(r).ToString(CultureInfo.InvariantCulture),
-            name=Text(r,"portfolioExportName")??Text(r,"projectName")??Text(r,"displayName"),
-            propertyName=Text(r,"propertyName"),country=Text(r,"country")??Text(r,"countryCode"),city=Text(r,"city"),
-            stars=Number(r,"hotelStars"),year=Number(r,"portfolioYear")
-        }).ToArray()};
+        return new{entity,page=request.Page,hasMore=more,items=items.EnumerateArray().Select(r=>PreviewRow(r,true)).ToArray()};
     },ct);
+    private static readonly string[] PreviewFields=["id","projectCode","projectName","propertyName","portfolioExportName","description",
+        "displayName","legalName","website","countryId","countryCode","country","provinceId","province","cityId","city","hotelStars","portfolioYear","useInPortfolio"];
+    private static Dictionary<string,object?> PreviewRow(JsonElement row,bool includeRelations)
+    {
+        var result=new Dictionary<string,object?>(StringComparer.Ordinal);
+        result["id"]=RowId(row).ToString(CultureInfo.InvariantCulture);
+        foreach(var name in PreviewFields.Where(n=>n!="id"))
+        {
+            if(!row.TryGetProperty(name,out var value))continue;
+            if(name.EndsWith("Id",StringComparison.Ordinal)&&value.ValueKind==JsonValueKind.Number)
+                result[name]=value.GetInt64().ToString(CultureInfo.InvariantCulture);
+            else result[name]=value.Clone();
+        }
+        if(row.TryGetProperty("systemNames",out var systems))result["systemId"]=systems.Clone();
+        // Keep the V355 preview aliases for older clients.
+        result["name"]=Text(row,"portfolioExportName")??Text(row,"projectName")??Text(row,"displayName");
+        result["stars"]=Number(row,"hotelStars");result["year"]=Number(row,"portfolioYear");
+        if(includeRelations)
+            foreach(var name in new[]{"relatedPersons","relatedCompanies"})
+            {
+                if(!row.TryGetProperty(name,out var related))continue;
+                if(related.ValueKind!=JsonValueKind.Array||related.GetArrayLength()>1000)throw new InvalidDataException("Invalid related party response.");
+                result[name]=related.EnumerateArray().Select(item=>new{
+                    party=PreviewRow(item.GetProperty("party"),false),roles=item.GetProperty("roles").Clone()
+                }).ToArray();
+            }
+        return result;
+    }
     internal Task<object> Snapshot(Request request,CancellationToken ct)
     {
         if(Entity(request.Entity)!="projects"||!Id(request.ProfileId)||!Id(request.Revision))throw new ArgumentException("Select a saved Projects data profile.");
