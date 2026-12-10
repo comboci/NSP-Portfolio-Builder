@@ -13,7 +13,7 @@ foreach($file in Get-ChildItem -LiteralPath $PSScriptRoot -Filter '*.ps1'){
     Check ($errors.Count -eq 0) ('PowerShell syntax '+$file.Name)
 }
 $release=Read-NspRelease $PublishFolder
-Check ($release.contract -eq 2 -and $release.protocol -ceq 'http' -and $release.sqlSchema -eq 3 -and $release.browserVersion -eq 351) 'release identity and SHA256 inventory'
+Check ($release.contract -eq 2 -and $release.protocol -ceq 'http' -and $release.sqlSchema -eq 3 -and $release.browserVersion -eq 352) 'release identity and SHA256 inventory'
 $root=Join-Path ([IO.Path]::GetTempPath()) ('NSPPortfolioTest-'+[guid]::NewGuid().ToString('N'))
 [void](New-Item -ItemType Directory -Path $root)
 try{

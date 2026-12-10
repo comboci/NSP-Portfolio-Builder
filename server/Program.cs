@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text.Json;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.Data.SqlClient;
 using Microsoft.Data.Sqlite;
@@ -81,6 +82,8 @@ var assetStore=new PortfolioAssets(database,dataRoot);
 builder.Services.AddSingleton<IPortfolioAssetStore>(assetStore);
 builder.Services.AddSingleton<IPortfolioWorkspaceStore>(new PortfolioRelationalStore(database,assetStore));
 builder.Services.AddProblemDetails();
+builder.Services.AddHttpClient<HotelResumeSource>(c=>c.Timeout=TimeSpan.FromSeconds(15))
+    .ConfigurePrimaryHttpMessageHandler(()=>new HttpClientHandler{AllowAutoRedirect=false});
 
 var app=builder.Build();
 if(accounts is not null)
@@ -169,6 +172,33 @@ app.MapGet("/api/v1/session",(HttpContext ctx)=>Results.Ok(new{
     scope="shared-workspace"
 }));
 app.MapGet("/workspace-client.js",()=>Results.Content(editor.ClientScript,"application/javascript; charset=utf-8"));
+app.MapGet("/api/v1/hotel-context/profiles",async(HotelResumeSource source,CancellationToken ct)=>{
+    try{return Results.Ok(await source.Profiles(ct));}
+    catch(InvalidOperationException){return Results.Json(new{message="Hotel source is not configured."},statusCode:503);}
+    catch(Exception e) when(e is HttpRequestException or JsonException or InvalidDataException or OperationCanceledException)
+    {return Results.Json(new{message="Hotel source is unavailable or returned invalid data."},statusCode:502);}
+});
+app.MapGet("/api/v1/hotel-context/snapshot",async(long profileId,HotelResumeSource source,CancellationToken ct)=>{
+    if(profileId<=0)return Results.BadRequest(new{message="Select a valid resume profile."});
+    try{return Results.Ok(await source.Load(profileId,ct));}
+    catch(InvalidOperationException){return Results.Json(new{message="Hotel source is not configured."},statusCode:503);}
+    catch(Exception e) when(e is HttpRequestException or JsonException or InvalidDataException or OperationCanceledException)
+    {return Results.Json(new{message="Hotel source is unavailable or returned invalid data."},statusCode:502);}
+});
+app.MapGet("/api/v1/hotel-context/images",async(long profileId,long projectId,HotelResumeSource source,CancellationToken ct)=>{
+    if(profileId<=0||projectId<=0)return Results.BadRequest();
+    try{return Results.Ok(await source.Images(profileId,projectId,ct));}
+    catch(InvalidOperationException){return Results.Json(new{message="Hotel source is not configured."},statusCode:503);}
+    catch(Exception e) when(e is HttpRequestException or JsonException or InvalidDataException or OperationCanceledException)
+    {return Results.Json(new{message="Project images are unavailable."},statusCode:502);}
+});
+app.MapGet("/api/v1/hotel-context/image",async(long profileId,long projectId,long fileId,HotelResumeSource source,CancellationToken ct)=>{
+    if(profileId<=0||projectId<=0||fileId<=0)return Results.BadRequest();
+    try{var image=await source.Image(profileId,projectId,fileId,ct);return Results.File(image.Bytes,image.ContentType);}
+    catch(InvalidOperationException){return Results.Json(new{message="Hotel source is not configured."},statusCode:503);}
+    catch(Exception e) when(e is HttpRequestException or JsonException or InvalidDataException or OperationCanceledException)
+    {return Results.Json(new{message="Project image is unavailable."},statusCode:502);}
+});
 app.MapGet("/Portfolio Instruction/{file}",(string file)=>file switch
 {
     "feature.js"=>Results.File(editor.Catalogue(file),"application/javascript; charset=utf-8"),
@@ -183,7 +213,7 @@ async Task<IResult> Health(IPortfolioWorkspaceStore store,ILogger<Program> logge
         deadline.CancelAfter(TimeSpan.FromSeconds(6));
         var accessReady=accounts is not null?await accounts.IsReadyAsync(deadline.Token):access.Configured||allowLocal;
         var ready=accessReady&&readiness.StorageReady()&&await store.IsReadyAsync(deadline.Token);
-        return ready ? Results.Ok(new {status="ready",service="NSP.Portfolio.Server",schema=3,databaseProvider=database.Provider,version=release.Version,browserVersion=351,protocol="http",releaseId=release.ReleaseId,commit=release.Commit}) :
+        return ready ? Results.Ok(new {status="ready",service="NSP.Portfolio.Server",schema=3,databaseProvider=database.Provider,version=release.Version,browserVersion=352,protocol="http",releaseId=release.ReleaseId,commit=release.Commit}) :
             Results.Json(new {status="not-ready"},statusCode:503);
     }
     catch(Exception e)

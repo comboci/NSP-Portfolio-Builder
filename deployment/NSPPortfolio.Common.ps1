@@ -101,7 +101,7 @@ function Read-NspRelease([string]$Root) {
     $rootPath=Get-SafeLocalPath $Root
     Assert-NspPublishLayout $rootPath
     $m=Get-Content -LiteralPath (Join-Path $rootPath $script:NspManifest) -Raw | ConvertFrom-Json
-    if ($m.contract -ne 2 -or $m.protocol -cne 'http' -or $m.sqlSchema -ne 3 -or $m.browserVersion -ne 348 -or
+    if ($m.contract -ne 2 -or $m.protocol -cne 'http' -or $m.sqlSchema -ne 3 -or $m.browserVersion -ne 352 -or
         [string]$m.commit -notmatch '^[a-f0-9]{40}$' -or [string]$m.releaseId -notmatch '^0\.4\.[0-9]+-[a-f0-9]{12}$' -or
         [version]$m.serverVersion -lt [version]'0.4.3' -or $m.releaseId -cne ($m.serverVersion+'-'+$m.commit.Substring(0,12))) {
         throw 'Release is not a compatible hardened Schema 3 package.'
@@ -210,7 +210,7 @@ function Test-NspHttpHealth([string]$HttpHost,[string]$ExpectedReleaseId,[int]$A
             $json=$r.Content | ConvertFrom-Json
             if ($r.StatusCode -eq 200 -and $json.status -eq 'ready' -and
                $json.service -eq 'NSP.Portfolio.Server' -and $json.schema -eq 3 -and $json.protocol -ceq 'http' -and
-               $json.browserVersion -eq 348 -and $json.releaseId -ceq $ExpectedReleaseId -and
+               $json.browserVersion -eq 352 -and $json.releaseId -ceq $ExpectedReleaseId -and
                $json.version -ceq $ExpectedReleaseId.Split('-')[0] -and
                $json.commit -cmatch '^[a-f0-9]{40}$' -and $json.commit.Substring(0,12) -ceq $ExpectedReleaseId.Split('-')[1]) { return $true }
         } catch { }

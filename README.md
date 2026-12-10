@@ -1,3 +1,11 @@
+# NSP Portfolio Builder — Browser V352 / Server 0.4.8 (source changes pending owner review)
+
+Current local source includes Iran Resume and World Resume with offline vector data, Hotel Context with a server-side read-only NSPOffice adapter, Hotel Names/View/Grid bindings and record pagination, Our Website, structured SVG import and explicit-only Text Flow. New modules are embedded in `server/Editor/portfolio-editor.html.in` by the authoring utility `node scripts/prepare-iran-map.cjs`; this command does not start the app or run a build or tests.
+
+The upstream HotelSource configuration is empty by default. See [Hotel Context contract](docs/HOTEL-CONTEXT-CONTRACT.md) for the actual endpoint and server-only configuration, [map data sources](docs/map-sources/README.md) for geometry/provenance, and [current handoff](project%20evolution/V352-INTEGRATED-SOURCE-HANDOFF-FA.md) for scope and remaining acceptance. Source changes also exist in the sibling NSPOffice PortfolioController; commit that checkout separately when appropriate. No database changes, runtime review, builds, tests, commits, pushes or deployment were performed for this delivery. This is not a production acceptance claim.
+
+---
+
 # NSP Portfolio Builder — Browser V351 (Data Controls: left-click Properties, right-click actions)
 
 **Current browser source:** Version 351. A left click on an existing nonvisual control in the centered bottom tray selects that control and shows its fields directly in the left Properties pane; it never opens a floating action menu. Right click (or the keyboard context-menu key) selects the same control and opens the application menu containing Delete and Convert To, suppressing the browser's native context menu. Menu dismissal and rerender release handlers cleanly. The data-control creation tools remain in the NSP toolbox. Source changes have not been independently accepted in a browser runtime.

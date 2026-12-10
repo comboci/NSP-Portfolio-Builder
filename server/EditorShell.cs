@@ -49,8 +49,8 @@ internal sealed class EditorShell
         Html=html[..start]+"<script src=\"./workspace-client.js\"></script>\n"+storage+html[end..];
         Html=ReplaceOnce(Html,"addZipImportButton();\n})();",
             "addZipImportButton();\n"+Resource("repository-bridge.js")+"\n})();");
-        Html=ReplaceOnce(Html,"<meta name=\"application-version\" content=\"351\">",
-            "<meta name=\"application-version\" content=\"351\"><meta name=\"nsp-persistence-mode\" content=\"sqlserver-mig003\">");
+        Html=ReplaceOnce(Html,"<meta name=\"application-version\" content=\"352\">",
+            "<meta name=\"application-version\" content=\"352\"><meta name=\"nsp-persistence-mode\" content=\"sqlserver-mig003\">");
         // MIG-004: exactly the candidate measured in run 46845764705.
         // Allocate the selection Set once per render invocation, not per object.
         // Keep the standalone editor source intact; fail closed if either anchor drifts.
