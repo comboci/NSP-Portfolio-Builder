@@ -60,3 +60,28 @@ test('the custom menu contains actions, not a redundant Properties item',()=>{
  assert.match(open,/trayMenuCleanup=\(\)=>\{menu.remove\(\);document.removeEventListener/);
  assert.match(script,/closeTrayMenu\(\);\s*editor.querySelector\('\[data-nsp-tray\]'\)/);
 });
+
+test('ordinary selection, insertion and pointer gestures never force the Properties dock open',()=>{
+ const engine=fs.readFileSync(path.join(__dirname,'parts/scripts/editor-engine.js'),'utf8');
+ function between(start,end){
+  const a=engine.indexOf(start),b=engine.indexOf(end,a+start.length);
+  assert.ok(a>=0&&b>a,'missing source range: '+start);
+  return engine.slice(a,b);
+ }
+ const sections=[
+  between('function add(c,type,extra,drop){','const toolboxDragType='),
+  between('function beginInline(c,token){',"document.addEventListener('pointerdown',event=>"),
+  between('function finishMarquee(', '// G03:'),
+  between('function geFinishTransform(', 'function geKeyRotate('),
+  between('function pointerDown(event){','// RR-062:'),
+  between('function finishObjectDrag(', "document.addEventListener('pointerdown',pointerDown)"),
+  between('visualSelect=function(id){','visualChange=function'),
+  between('V.editor.nspSelectDataTarget=function','V.editor.beginFontPreview=')
+ ];
+ for(const section of sections)assert.doesNotMatch(section,/openObjectProperties\s*\(|dock\?*\.\s*(?:open|show)/);
+ assert.match(sections[0],/setSelection\(c,\[token\],token\);return commit\(c,before,true\)/);
+ assert.match(sections[4],/selectTarget\(c,token,event,false\)/);
+ assert.match(sections[5],/const refreshUI=\(\)=>render\(\)/);
+ assert.match(sections[7],/E\.dataTarget=\{\.\.\.target,pageKey:key\(c\),epoch:E\.epoch\}/);
+ assert.match(script,/action\('Set Data Source','source',\(\)=>\{selectDataTarget\(p,\{control:control\.id\}\);V\.dock\?\.show\?\.\('properties'\)/);
+});

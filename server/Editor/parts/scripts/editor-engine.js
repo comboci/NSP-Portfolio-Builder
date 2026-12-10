@@ -669,6 +669,7 @@
     }
     return false;
   }
+  // Explicit property workflows may reveal the dock; ordinary canvas selection and insertion must not.
   function openObjectProperties(c) {
     if(E.current&&key(c)===key(E.current))V.dock?.open?.('properties');
   }
@@ -2543,7 +2544,7 @@
     const target=record(c,true),token=ownToken(c,o);
     target.objectOrder=doc.objects.map(objectToken).concat(token);
     if(durableCustom)return commitCustomInsert(c,target,token,before);
-    setSelection(c,[token],token);const saved=commit(c,before,true);if(saved)openObjectProperties(c);return saved;
+    setSelection(c,[token],token);return commit(c,before,true);
   }
   // A Common Component insertion is successful only on its own durable page receipt.
   // Draft-only and ordinary toolbox objects retain their existing edit contract.
@@ -2564,7 +2565,6 @@
       const active=E.current&&key(E.current)===key(c);
       if(active)setSelection(c,[token],token);
       render();
-      if(active)openObjectProperties(c);
       relayout.forEach(id=>V.textFlow?.schedule?.(c,id));
       return true;
     });
@@ -3338,7 +3338,7 @@
     finishInline(true,false);
     const o=resolvedObject(c,token);if(!o||o.type!=='text'||locked(c)||objectLocked(c,o)||!ownObject(c,o))return;
     setSelection(c,[token],token);E.imageRequest=null;E.propertyEdit=null;E.lastCanvasClick=null;
-    render();openObjectProperties(c);
+    render();
     const element=Array.from(document.querySelectorAll('[data-v13-canvas-host] [data-v13-object-token]')).find(el=>el.dataset.v13ObjectToken===token);
     const text=element?.querySelector('.v13-object-text');if(!element||!text)return;
     const input=document.createElement('textarea');input.dataset.v18InlineEditor='';input.value=String(o.flowFullText??o.text??'');input.setAttribute('aria-label','ویرایش متن روی بوم');input.spellcheck=false;
@@ -3515,7 +3515,7 @@
         if(selectedId(c))E.anchors.set(d.contextKey,selectedId(c));else E.anchors.delete(d.contextKey);
       });
     }
-    render();openObjectProperties(c);
+    render();
     return true;
   }
 
@@ -3738,7 +3738,7 @@
     }
     if(!changes.every(([o,g])=>writeObjectValues(c,o,g))){restoreObjects(c,d.before);render();return;}
     d.before.__v96Title=d.mode==='rotate'?'چرخش انتخاب':'تغییر اندازهٔ گروه';
-    const saved=commit(c,d.before,true);openObjectProperties(c);
+    const saved=commit(c,d.before,true);
     if(saved&&d.mode==='group-resize'&&c.type==='page'&&!catalogContext(c))
       changes.filter(([o,g])=>o.type==='text'&&(g.w!==o.w||g.h!==o.h)).forEach(([o])=>V.textFlow?.schedule?.(c,o.id));
   }
@@ -3778,11 +3778,11 @@
     if(c&&blank&&(!el||altMarquee)){
       if(event.pointerType!=='touch'&&beginMarquee(c,blank,event))return;
       if(el)return;
-      clearSelection(c);E.lastCanvasClick=null;render();openObjectProperties(c);event.preventDefault();return;
+      clearSelection(c);E.lastCanvasClick=null;render();event.preventDefault();return;
     }
     if(!el||!c||!el.closest('[data-v13-canvas-host]'))return;
     const token=el.dataset.v13ObjectToken,found=resolvedObject(c,token);if(!found)return;
-    if((event.ctrlKey||event.metaKey||event.shiftKey)&&!event.target.closest('[data-v13-resize]')){selectTarget(c,token,event,false);E.lastCanvasClick=null;render();openObjectProperties(c);event.preventDefault();return;}
+    if((event.ctrlKey||event.metaKey||event.shiftKey)&&!event.target.closest('[data-v13-resize]')){selectTarget(c,token,event,false);E.lastCanvasClick=null;render();event.preventDefault();return;}
     const existingSelection=selectedTokens(c),memberHandle=!!event.target.closest('[data-v13-resize]')&&existingSelection.length===1&&existingSelection[0]===token;
     if(!memberHandle&&(!existingSelection.includes(token)||existingSelection.length<=1))selectTarget(c,token,event,false);
     else E.selected.set(key(c),token);
@@ -3793,14 +3793,14 @@
       // Re-rendering on the first click can suppress the browser's native dblclick event.
       // Detect the second pointer press directly, while the file picker still has user activation.
       setSelection(c,[token],token);E.lastCanvasClick=null;
-      render();openObjectProperties(c);chooseObjectImage(c);
+      render();chooseObjectImage(c);
       event.preventDefault();return;
     }
     // Resolve every linked peer, even if the initial selection came from a single Layers row.
     // A locked group member blocks movement/resize of the entire linked selection.
     const list=selectedObjects(c),grouped=expandGroups(c,list.map(objectToken)),
       expanded=new Set(expandBlocks(c,grouped)),dragList=documentFor(c).objects.filter(o=>expanded.has(objectToken(o)));
-    if(selectionBlocked(c,dragList)||dragList.some(o=>!ownObject(c,o))){render();openObjectProperties(c);return;}
+    if(selectionBlocked(c,dragList)||dragList.some(o=>!ownObject(c,o))){render();return;}
     const surface=el.closest('[data-v13-surface]');if(!surface)return;
     const doc=documentFor(c),handle=event.target.closest('[data-v13-resize]'),direction=handle?handle.dataset.v13Resize:'',rect=surface.getBoundingClientRect();
     const elements=new Map(Array.from(surface.children)
@@ -3814,7 +3814,7 @@
       startX:event.clientX,startY:event.clientY,startDocX:(event.clientX-rect.left)/scaleX,startDocY:(event.clientY-rect.top)/scaleY,scaleX,scaleY,
       resize:list.length===1?(['nw','n','ne','e','se','s','sw','w'].includes(direction)?direction:handle?'se':''):'',
       elements,surface,width:doc.width,height:doc.height,pending:null,hadMovement:false};
-    if(!geCapture(d)){render();openObjectProperties(c);return;}
+    if(!geCapture(d)){render();return;}
     list.forEach(o=>elements.get(objectToken(o))?.classList.add('v13-is-selected','is-selected'));event.preventDefault();
   }
   // RR-062: moving a child independently may break Region membership at drop.
@@ -3927,7 +3927,7 @@
       v289ReadPage(c,()=>v289PointerMove(event,d));
     geRelease(d);
     if(!current)return;
-    const refreshUI=()=>{render();openObjectProperties(c);};
+    const refreshUI=()=>render();
     E.lastCanvasClick=null;
     if(cancelled||locked(c)||d.viewportStale||!geViewport(d,documentFor(c)))return refreshUI();
     const changes=d.pending;
@@ -3949,7 +3949,7 @@
       for(const [o,values] of live)if(Object.keys(values).length&&!writeObjectValues(c,o,values))throw Error('drag target changed');
       v222AdoptIntoBlock(d);
     }catch{restoreObjects(c,rollback);return refreshUI();}
-    const saved=commit(c,rollback,true);openObjectProperties(c);
+    const saved=commit(c,rollback,true);
     if(saved&&d.resize&&c.type==='page')
       live.filter(([o,g])=>o.type==='text'&&(g.w!==undefined||g.h!==undefined)).forEach(([o])=>V.textFlow?.schedule?.(c,o.id));
   }
@@ -4029,7 +4029,7 @@
     if(action==='toggle-object-lock'){v90ToggleObjectLock(c,id);return;}
     if(action==='detach-block'){assignBlock(c,'');return;}
     if(action==='block-add-child'){if(currentObject(c)?.type==='block'&&['text','image','shape','block'].includes(b.dataset.v13Type))add(c,b.dataset.v13Type);return;}
-    if(action==='select-root'){clearSelection(c);render();openObjectProperties(c);return;}
+    if(action==='select-root'){clearSelection(c);render();return;}
     if(action==='select-object'){if(!selectTarget(c,id,event,true))return;render();V.dock?.open?.('layers');return;}
     if(action==='new-layer'){addLayer(c);return;}
     if(action==='delete-layer'){deleteLocalLayer(c,id);return;}
@@ -4195,7 +4195,7 @@
     }
     return true;
   }
-  visualSelect=function(id){if(E.current){const c=E.current,o=resolvedObject(c,id)||documentFor(c).objects.find(item=>ownObject(c,item)&&item.id===id);if(!o)return;finishInline(true,false);setSelection(c,[objectToken(o)],objectToken(o));render();openObjectProperties(c);}};
+  visualSelect=function(id){if(E.current){const c=E.current,o=resolvedObject(c,id)||documentFor(c).objects.find(item=>ownObject(c,item)&&item.id===id);if(!o)return;finishInline(true,false);setSelection(c,[objectToken(o)],objectToken(o));render();}};
   visualChange=function(k,v){property(E.current,k,v);};
   visualLock=function(){mutate(E.current,'toggle-lock');};
   visualDelete=function(){mutate(E.current,'delete-object');};
@@ -4229,7 +4229,6 @@
     clearSelection(c);E.lastCanvasClick=null;
     if(target)E.dataTarget={...target,pageKey:key(c),epoch:E.epoch};
     render();
-    if(target)openObjectProperties(c);
   };
   V.editor.beginFontPreview=function(){
     const c=E.current;

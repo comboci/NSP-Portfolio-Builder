@@ -158,7 +158,7 @@ function patch(){
  const row=make('div',{class:'nsp-tray-row'}),tray=make('aside',{class:'nsp-tray no-print','data-nsp-tray':'','aria-label':'Data Contexts'},[row]);
  mountResize(tray);
  for(const c of collections(p)){
-  // Left click selects the control and opens only its Properties inspector.
+  // Left click selects the control; Properties is revealed only by an explicit dock/action request.
   const controlButton=trayButton(c.name,c.type,()=>{
    selectDataTarget(p,{control:c.id});
   },{'data-nsp-control':c.id,'aria-pressed':u.control===c.id});
