@@ -74,6 +74,7 @@ internal sealed class EditorShell
                 .Replace("SQL؛","SQLite؛",StringComparison.Ordinal)
                 .Replace("SQL.","SQLite.",StringComparison.Ordinal)
                 .Replace("SQL ","SQLite ",StringComparison.Ordinal);
+        Html=UiV353.Apply(Html);
         if(Html.Contains("indexedDB.open(",StringComparison.Ordinal)||
            Html.Contains("showDirectoryPicker(",StringComparison.Ordinal)||
            Html.Contains("createWritable(",StringComparison.Ordinal))

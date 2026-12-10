@@ -18,7 +18,7 @@ internal sealed record PortfolioRelease(string Version,string? ReleaseId,string?
         var id=ReadString("releaseId");
         if(root.GetProperty("contract").GetInt32()!=2||
            root.GetProperty("sqlSchema").GetInt32()!=3||
-           root.GetProperty("browserVersion").GetInt32()!=352||
+           root.GetProperty("browserVersion").GetInt32()!=353||
            ReadString("protocol")!="http"||ReadString("serverVersion")!=version||
            commit is null||!Regex.IsMatch(commit,@"\A[a-f0-9]{40}\z")||
            id!=version+"-"+commit[..12])

@@ -1,4 +1,4 @@
-# NSP Portfolio Builder — Browser V352 / Server 0.4.8 (source changes pending owner review)
+# NSP Portfolio Builder — Browser V353 / Server 0.4.9 (UI corrections; owner runtime pending)
 
 Current local source includes Iran Resume and World Resume with offline vector data, Hotel Context with a server-side read-only NSPOffice adapter, Hotel Names/View/Grid bindings and record pagination, Our Website, structured SVG import and explicit-only Text Flow. New modules are embedded in `server/Editor/portfolio-editor.html.in` by the authoring utility `node scripts/prepare-iran-map.cjs`; this command does not start the app or run a build or tests.
 
