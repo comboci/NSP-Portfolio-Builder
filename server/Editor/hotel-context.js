@@ -74,10 +74,10 @@
  async function loadImages(p,id){
   const c=N.collections(p).find(c=>c.id===id&&c.type==='hotelContext');if(!currentSnapshot(p,c))return;
   const owner=state,workspace=state.activeWorkspaceId,profile=c.sourceProfileId,source=sourceKind(c),sig=signature(p,c),k=key(p,id);if(jobs.get(k)?.state==='Loading')return;
-  const job={state:'Loading',error:'',progress:'',controller:new AbortController()};jobs.set(k,job);
+  const job={state:'Loading',error:'',progress:'',signature:sig,controller:new AbortController()};jobs.set(k,job);
   let expected=JSON.stringify(c.snapshot),done=0,failed=0;
   const scope=()=>state===owner&&state.activeWorkspaceId===workspace&&N.storeBy(p.id)===p&&jobs.get(k)===job&&N.collections(p).some(x=>x.id===id&&signature(p,x)===sig&&JSON.stringify(x.snapshot)===expected);
-  const guard=()=>{if(!scope()||job.controller.signal.aborted)throw Error('بارگذاری تصاویر متوقف شد؛ Snapshot قبلی حفظ شد.');};
+  const guard=()=>{if(!scope()||job.controller.signal.aborted)throw Error('بارگذاری تصاویر متوقف شد.');};
   const projects=[...new Set(c.snapshot.records.map(r=>r.projectId).filter(x=>/^\d+$/.test(x||'')))];
   N.patch();
   try{
@@ -104,8 +104,12 @@
      if(!saved)throw Error('ثبت Snapshot تصویر انجام نشد.');expected=JSON.stringify(N.collections(p).find(x=>x.id===id).snapshot);done++;
     }catch(error){if(!scope()||job.controller.signal.aborted)throw error;failed++;job.error=String(error.message||error);}
    }
-   job.state=failed?'Failed':'Loaded';job.progress=done+' / '+projects.length+(failed?' · Failed: '+failed:'');
-  }catch(error){job.state='Failed';job.error=String(error.message||error);}
+   job.state=failed?(done?'ImagesPartial':'ImagesFailed'):'Loaded';job.progress=done+' / '+projects.length+(failed?' · Failed: '+failed:'');
+  }catch(error){
+   job.state=job.controller.signal.aborted?'ImagesCancelled':done?'ImagesPartial':'ImagesFailed';
+   job.progress=done+' / '+projects.length+(failed?' · Failed: '+failed:'');
+   job.error=job.controller.signal.aborted?'بارگذاری لغو شد؛ تغییرات ثبت‌شدهٔ قبلی باقی می‌مانند.':String(error.message||error);
+  }
   finally{if(state===owner&&state.activeWorkspaceId===workspace&&N.storeBy(p.id)===p){N.patch();V.editor.nspRefresh?.(p.pages.map(pg=>pg.id));}}
  }
  function loadProfiles(force=false){
@@ -116,7 +120,7 @@
   }).catch(error=>{profiles.error=String(error.message||error);}).finally(()=>{profiles.pending=null;N.patch();});
  }
  function mount(host,p,c){
-  const {make,btn,field,selector}=N,k=key(p,c.id),job=jobs.get(k),saved=c.snapshot,source=sourceKind(c);
+  const {make,btn,field,selector}=N,k=key(p,c.id),last=jobs.get(k),job=last?.signature===signature(p,c)?last:null,saved=c.snapshot,source=sourceKind(c);
   const busy=job?.state==='Loading';
   function update(patch){
    if(busy)return;void N.change(p,'nspDataControls',rows=>{
@@ -141,7 +145,8 @@
   const load=btn(saved?'Refresh':'Load Data',()=>void refresh(p,c.id));load.disabled=!c.sourceProfileId||busy;host.append(load);
   const images=btn('Load Images',()=>void loadImages(p,c.id));images.disabled=!currentSnapshot(p,c)||busy;host.append(images);
   if(busy&&job.controller)host.append(btn('Cancel Image Load',()=>job.controller.abort()));
-  const status=busy?'Loading':job?.state==='Failed'?(saved?'Cached — refresh failed':'Failed'):saved?(currentSnapshot(p,c)?'Loaded':'Cached — source changed'):'Not Connected';
+  const imageStatus={ImagesCancelled:'Image load cancelled · saved changes retained',ImagesPartial:'Images partially updated · saved changes retained',ImagesFailed:'Image load failed · no project image entries updated'}[job?.state];
+  const status=busy?'Loading':imageStatus|| (job?.state==='Failed'?(saved?'Cached — refresh failed':'Failed'):saved?(currentSnapshot(p,c)?'Loaded':'Cached — source changed'):'Not Connected');
   for(const [label,value] of [['Status',status],['Last Successful Sync',saved?.loadedAt||'—'],['Record Count',String(saved?.records.length||0)]])host.append(make('p',{class:'muted',text:label+': '+value}));
   if(job?.error||source==='legacy'&&profiles.error)host.append(make('p',{class:'muted',text:job?.error||profiles.error}));
   if(job?.progress)host.append(make('p',{class:'muted',text:'Images: '+job.progress}));
