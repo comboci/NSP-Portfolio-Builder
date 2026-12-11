@@ -36,9 +36,10 @@
    const part=slot==='systems-heading'||slot.startsWith('system-name-')?'systems':slot;
    out.push(withPart(tools.text(base+'-'+slot,String(value),boxX,top,boxW,height,o,{fontFamily:opt.fontFamily||o.fontFamily||'Tahoma',fontSize:Math.max(2,size),color,direction:opt.direction==='ltr'?'ltr':'rtl',textAlign:opt.align|| (rtl?'right':'left'),...extra}),part));
   }
+  const radius=grid?clamp(opt.cardRadius,0,0,Math.min(w,h)/2):0;
   const paintsFrame=bg!=='transparent'||edge>0;
-  if(paintsFrame||grid)out.push(withPart(tools.primitive(base+'-frame','shape',x,y,w,h,{background:bg,borderColor:border,borderWidth:edge,visible:paintsFrame}),'frame'));
-  if(photo?.assetId)out.push(withPart(tools.primitive(base+'-photo','image',x,y,w*share,h,{assetId:photo.assetId,objectFit:'cover',...(crop?{imageEdit:crop}:{})}),'image'));
+  if(paintsFrame||grid)out.push(withPart(tools.primitive(base+'-frame','shape',x,y,w,h,{background:bg,borderColor:border,borderWidth:edge,cornerRadius:radius,visible:paintsFrame}),'frame'));
+  if(photo?.assetId)out.push(withPart(tools.primitive(base+'-photo','image',x,y,w*share,h,{assetId:photo.assetId,objectFit:'cover',...(radius?{nspCardPhotoRadius:radius}:{}),...(crop?{imageEdit:crop}:{})}),'image'));
   // Keep each row inside the card. Grid needs more vertical capacity for
   // its narrow label boxes; space is limited by the remaining bottom margin.
   const rows=grid?[[.08,.27],[.37,.11],[.50,.11],[.63,.11],[.76,.21]]:[[.177,.138],[.328,.04],[.405,.044],[.472,.044],[.55,.153]];

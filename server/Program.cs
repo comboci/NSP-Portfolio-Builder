@@ -175,6 +175,13 @@ app.MapGet("/api/v1/session",(HttpContext ctx)=>Results.Ok(new{
     scope="shared-workspace"
 }));
 app.MapGet("/workspace-client.js",()=>Results.Content(editor.ClientScript,"application/javascript; charset=utf-8"));
+IResult EditorFont(string name)
+{
+    var stream=typeof(Program).Assembly.GetManifestResourceStream("NSP.Portfolio.Server.Fonts."+name);
+    return stream is null?Results.NotFound():Results.Stream(stream,"font/woff2");
+}
+app.MapGet("/fonts/source-sans-pro-bold.woff2",()=>EditorFont("SourceSansPro-Bold.woff2"));
+app.MapGet("/fonts/source-sans-pro-semibold.woff2",()=>EditorFont("SourceSansPro-Semibold.woff2"));
 // The existing manager-only access and anti-CSRF middleware covers every route.
 IResult OfficeFailure(Exception e)=>e switch
 {

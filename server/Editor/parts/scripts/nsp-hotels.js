@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const V=V13,N=V.nsp,{make,btn,field,input,assetInput,selector,idOk}=N;
-const kinds=['hotelText','hotelView','hotelGrid'],fields=['name','city','stars','year','systems','province','country','description','resumeText'],roles=['large','small','square','rectangle'],fonts=['Calibri','Tahoma','Vazirmatn','Arial','Noto Sans Arabic','Times New Roman'];
+const kinds=['hotelText','hotelView','hotelGrid'],fields=['name','city','stars','year','systems','province','country','description','resumeText'],roles=['large','small','square','rectangle'],fonts=['Calibri','Tahoma','Vazirmatn','Arial','Noto Sans Arabic','Times New Roman','Source Sans Pro','Source Sans Pro Semibold'];
 const bounds=(x,min,max,def)=>x==null||x===''||!Number.isFinite(Number(x))?def:Math.max(min,Math.min(max,Number(x)));
 const e=(v,list,def)=>list.includes(v)?v:def,clr=(s,d)=>/^(#[0-9a-f]{6}|transparent)$/i.test(String(s))?s:d;
 const order=v=>Array.isArray(v)?[...new Set(v.filter(x=>fields.includes(x)))]:fields.slice();
@@ -62,7 +62,8 @@ function options(v={}){
  const im=v?.imageEdit||{};
  return {contextFilter:typeof v.contextFilter==='string'?v.contextFilter.slice(0,200):'',contextRecordIds:Array.isArray(v.contextRecordIds)?[...new Set(v.contextRecordIds.filter(idOk))].slice(0,2000):[],paginate:v.paginate===true,fields:order(v.fields),order:order(v.order),elementOrder:order(v.elementOrder||v.order),showImage:v.showImage!==false,imageRole:e(v.imageRole,roles,'large'),
  systemMode:e(v.systemMode,['none','text','icon','both'],'both'),
- cardLocation:e(v.cardLocation,['city','city-country'],'city'),cardSystemsHeading:v.cardSystemsHeading!==false,cardSpacedStars:v.cardSpacedStars===true,
+ cardLocation:e(v.cardLocation,['city','city-country'],'city'),cardSystemsHeading:v.cardSystemsHeading!==false,cardSpacedStars:v.cardSpacedStars===true,cardKeepWords:v.cardKeepWords===true,
+ cardRadius:bounds(v.cardRadius,0,80,0),
  fontFamily:fonts.includes(v.fontFamily)||window.NspSystemFonts?.isFamily(v.fontFamily)?v.fontFamily:'Tahoma',
  fontWeight:e(v.fontWeight,['normal','bold'],'normal'),
  fontSize:bounds(v.fontSize,6,150,20),color:clr(v.color,'#152638'),background:clr(v.background,'#ffffff'),borderColor:clr(v.borderColor,'#dcd3c5'),borderWidth:bounds(v.borderWidth,0,16,1),
@@ -206,7 +207,7 @@ const v331InvalidateCardFit=()=>v331CardFitCache.clear();
 document.fonts?.addEventListener?.('loading',v331InvalidateCardFit);
 document.fonts?.addEventListener?.('loadingdone',v331InvalidateCardFit);
 document.fonts?.addEventListener?.('loadingerror',v331InvalidateCardFit);
-function v331FitCardText(p){
+function v331FitCardText(p,keepWords=false){
  const value=String(p.text??'');
  if(p.type!=='text'||!p.nspLayoutPart||!value.trim()||!V.graphicsCore.scene.shouldPaint(p))return {primitive:p,ok:true};
  const typography=V.textTypography.effective(p),border=Math.max(0,Math.min(30,Number(p.borderWidth)||0));
@@ -215,13 +216,16 @@ function v331FitCardText(p){
  // the requested line-height; actual wrapping is measured, never estimated by length.
  const upper=Math.max(6,Math.floor(Math.min(typography.fontSize,(h-.5)/typography.lineHeight)*4)/4);
  if(!Number.isFinite(w)||!Number.isFinite(h)||w<1||h<1)return {primitive:{...p,fontSize:6},ok:false};
- const key=JSON.stringify([value,p.w,p.h,border,typography.fontFamily,typography.fontWeight,typography.fontStyle,typography.direction,typography.textAlign,typography.lineHeight,upper]);
+ const key=JSON.stringify([value,keepWords,p.w,p.h,border,typography.fontFamily,typography.fontWeight,typography.fontStyle,typography.direction,typography.textAlign,typography.lineHeight,upper]);
  const cacheable=document.fonts?.status==='loaded';
  const cached=cacheable?v331CardFitCache.get(key):null;
  if(cached)return {primitive:{...p,fontSize:cached.size},ok:cached.ok};
+ const words=keepWords?[...new Set(value.match(/[^\s]+/gu)||[])]:[];
  function fits(size){
-  const probe=V.textTypography.measureFrame({...p,fontSize:size});
-  try{return probe.fits(value);}
+  // The print preflight reads integer client sizes. Preserve a small
+  // local rounding allowance for the opt-in word-preserving title.
+  const probe=V.textTypography.measureFrame({...p,fontSize:size,...(keepWords?{h:Math.max(1,p.h-2)}:{})});
+  try{return probe.fits(value,0,keepWords)&&words.every(word=>probe.fitsSingleLine(word));}
   finally{probe.dispose();}
  }
  let size=upper,ok=false;
@@ -264,7 +268,8 @@ function renderScene(o,scope){
  const projected=N.applySlots?.(n,a,scope,renderTools)||a;
  const fitIssues=[];
  const draw=n.nspBase==='hotelView'||n.nspBase==='hotelGrid'?projected.map(p=>{
-  const fit=v331FitCardText(p);
+  const keepWords=n.nspOptions.cardKeepWords&&p.nspLayoutPart==='name';
+  const fit=v331FitCardText(keepWords?{...p,nspKeepWords:true}:p,keepWords);
   if(!fit.ok)fitIssues.push('متن یکی از فیلدهای کارت هتل در کادر نهایی با حداقل اندازهٔ فونت جا نمی‌شود یا قابل اندازه‌گیری نیست؛ کادر را بزرگ کنید.');
   return fit.primitive;
  }):projected;
@@ -338,7 +343,9 @@ function panel(o,off){
  if(o.nspBase==='hotelText'){pick('Bullet','bullet',[['','بدون'],['•','•'],['–','–'],['◦','◦'],['★','★']]);inp('تورفتگی جزئیات','indent');inp('جداکننده','separator',v.separator,'text');pick('نمایش ستاره','starsFormat',[['parentheses','تعداد در پرانتز'],['symbols','نماد ستاره']]);check('چندخطی','multiLine',v.multiLine);if(!v.multiLine){pick('جریان رکوردها','recordFlow',[['newline','هر هتل خط جدید'],['inline','پشت سر هم']]);if(v.recordFlow==='inline')inp('جداکننده رکورد','recordSeparator',v.recordSeparator,'text');}inp('فاصله رکوردها','recordGap');}
  else{check('نمایش عکس','showImage',v.showImage);pick('نقش تصویر','imageRole',roles.map(k=>[k,k]));pick('سیستم‌ها','systemMode',[['none','None'],['text','Text'],['icon','Icon'],['both','Icon + Text']]);
   pick('متن مکان','cardLocation',[['city','فقط شهر'],['city-country','شهر و کشور']]);check('فاصله بین ستاره‌ها','cardSpacedStars',v.cardSpacedStars);
+  check('جلوگیری از شکستن نام هتل وسط کلمه','cardKeepWords',v.cardKeepWords);
   if(o.nspBase==='hotelView')check('عنوان خودکار سیستم‌ها','cardSystemsHeading',v.cardSystemsHeading);
+  if(o.nspBase==='hotelGrid')inp('گردی گوشهٔ کارت (px)','cardRadius');
   inp('اندازه آیکون','iconSize');pick('چیدمان آیکون','iconLayout',[['row','ردیف'],['column','ستون']]);inp('فاصله','spacing');inp('رنگ کادر','borderColor',undefined,'color');inp('ضخامت کادر','borderWidth');
   for(const [k,t] of [['zoom','بزرگنمایی'],['x','جابجایی X'],['y','جابجایی Y'],['cropX','Crop X'],['cropY','Crop Y'],['cropW','Crop Width'],['cropH','Crop Height']])inp(t,'imageEdit.'+k,v.imageEdit[k]);
   if(o.nspBase==='hotelGrid'){for(const [k,t] of [['cols','ستون'],['count','سقف رکورد'],['gap','فاصله کارت'],['cardW','عرض کارت (۰ خودکار)'],['cardH','ارتفاع کارت (۰ خودکار)']])inp(t,k);

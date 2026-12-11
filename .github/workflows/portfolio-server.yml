@@ -21,7 +21,7 @@ jobs:
       - name: Browser source and workspace contract tests
         run: |
           node scripts/static-check.cjs --browser
-          node --test server/Editor/hotel-card-visual-options.test.cjs server/Editor/office-system-logos.test.cjs server/Editor/hotel-card-capacity.test.cjs server/Editor/v355-query.test.cjs server/Editor/assemble-editor.test.cjs server/Editor/workspace-client.test.cjs server/Editor/mig003-client.test.cjs server/Editor/sha256-http.test.cjs server/Editor/navigation-history.test.cjs server/Editor/system-fonts.test.cjs server/Editor/data-control-tray.test.cjs
+          node --test server/Editor/page-number-shapes.test.cjs server/Editor/hotel-card-visual-options.test.cjs server/Editor/office-system-logos.test.cjs server/Editor/hotel-card-capacity.test.cjs server/Editor/v355-query.test.cjs server/Editor/assemble-editor.test.cjs server/Editor/workspace-client.test.cjs server/Editor/mig003-client.test.cjs server/Editor/sha256-http.test.cjs server/Editor/navigation-history.test.cjs server/Editor/system-fonts.test.cjs server/Editor/data-control-tray.test.cjs
       - name: Authorization and readiness policy tests
         run: dotnet run --project tests/DeploymentPolicy/DeploymentPolicy.csproj -c Release
       - name: Restore
@@ -54,7 +54,7 @@ jobs:
               Start-Sleep -Milliseconds 500
               try {
                 $response = Invoke-WebRequest -Uri 'http://127.0.0.1:5098/' -TimeoutSec 2 -ErrorAction Stop
-                if ($response.StatusCode -eq 200 -and $response.Content -match 'sqlserver-mig003' -and $response.Content -match 'Version 360') { $ready = $true; break }
+                if ($response.StatusCode -eq 200 -and $response.Content -match 'sqlserver-mig003' -and $response.Content -match 'Version 361') { $ready = $true; break }
               } catch { }
               if ($process.HasExited) { throw 'Server process terminated during startup' }
             }
@@ -72,10 +72,10 @@ jobs:
             $blocked = Invoke-WebRequest -Method Put -Uri 'http://127.0.0.1:5098/api/v1/workspace' -ContentType 'application/json' -Body '{}' -SkipHttpErrorCheck
             if ($blocked.StatusCode -ne 400) { throw 'Write without anti-CSRF header must fail' }
             node server/tests/v354-ui-shell.cjs
-            if ($LASTEXITCODE -ne 0) { throw 'V360 served UI navigation regression failed' }
+            if ($LASTEXITCODE -ne 0) { throw 'V361 served UI navigation regression failed' }
             node server/tests/mig009-zip.cjs
             if ($LASTEXITCODE -ne 0) { throw 'ZIP compatibility regression failed' }
-            Write-Host 'V360 shell, catalogue, transport, write gate, and no-SQL fail-closed behavior verified'
+            Write-Host 'V361 shell, catalogue, transport, write gate, and no-SQL fail-closed behavior verified'
           } finally {
             Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
           }

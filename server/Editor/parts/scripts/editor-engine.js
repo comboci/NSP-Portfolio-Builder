@@ -6,7 +6,7 @@
   const E = {current:null, pageMode:'list', dataTarget:null, selected:new Map(), multi:new Map(), anchors:new Map(), activeLayers:new Map(), selectedLayers:new Map(), layerDrag:null, collapsedBlocks:new Set(), collapsedGroups:new Set(), histories:new Map(), drag:null, epoch:0, propertyEdit:null, imageRequest:null, inline:null, lastCanvasClick:null};
   const copy = value => JSON.parse(JSON.stringify(value));
   const html = value => String(value == null ? '' : value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const fonts = ['Tahoma','Arial','Segoe UI','Vazirmatn','IRANSans','IRANSansX','Yekan Bakh','Vazir','Shabnam','Sahel','Samim','Tanha','Estedad','B Nazanin','B Mitra','B Titr','B Yekan','IranNastaliq','Noto Sans Arabic','Noto Naskh Arabic','Amiri','Calibri','Times New Roman','Verdana'];
+  const fonts = ['Tahoma','Arial','Segoe UI','Vazirmatn','IRANSans','IRANSansX','Yekan Bakh','Vazir','Shabnam','Sahel','Samim','Tanha','Estedad','B Nazanin','B Mitra','B Titr','B Yekan','IranNastaliq','Noto Sans Arabic','Noto Naskh Arabic','Amiri','Calibri','Times New Roman','Verdana','Source Sans Pro','Source Sans Pro Semibold'];
   let catalogDraft=null;
   const catalogContext=c=>c?.portfolioId==='@template';
   const catalogChanged=()=>!!catalogDraft&&JSON.stringify(catalogDraft.page)!==catalogDraft.original;
@@ -1815,7 +1815,7 @@
       const numberPick=(label,k,choices,value)=>'<label>'+label+'</label><select data-v13-property="'+k+'" '+disabled+'>'+choices.map(([v,t])=>'<option value="'+v+'" '+(value===v?'selected':'')+'>'+t+'</option>').join('')+'</select>';
       out+=numberPick('Number Format','pageNumberDigits',[['en','English — 123'],['fa','Persian — ۱۲۳']],o.pageNumberDigits||'en');
       out+=numberPick('Position','pageNumberPosition',[['free','Free / existing'],['top-left','Top Left'],['top-center','Top Center'],['top-right','Top Right'],['bottom-left','Bottom Left'],['bottom-center','Bottom Center'],['bottom-right','Bottom Right']],o.pageNumberPosition||'free');
-      out+=numberPick('Shape','pageNumberShape',[['plain','Plain'],['circle','Circle'],['rounded','Rounded'],['corner','Corner Tab']],o.pageNumberShape||'plain');
+      out+=numberPick('Shape','pageNumberShape',Object.entries(v20PageNumberShapes),o.pageNumberShape||'plain');
       out+=input('Shape Color','pageNumberShapeColor',o.pageNumberShapeColor||'#202020','color');
       out+=input('Edge Margin (px)','pageNumberMargin',o.pageNumberMargin??12,'number');
       out+='<label>چینش افقی</label><select data-v13-property="textAlign" '+disabled+'>'+[['right','راست'],['center','وسط'],['left','چپ']].map(([value,title])=>'<option value="'+value+'" '+((o.textAlign||'center')===value?'selected':'')+'>'+title+'</option>').join('')+'</select>';
@@ -2780,14 +2780,14 @@
   function writeObjectProperty(c,o,k,value,doc){
     if(['pageNumberDigits','pageNumberShape','pageNumberPosition','pageNumberMargin','pageNumberShapeColor'].includes(k)){
       if(o.type!=='pageNumber'||!ownObject(c,o))return false;
-      const choices={pageNumberDigits:['en','fa'],pageNumberShape:['plain','circle','rounded','corner'],pageNumberPosition:['free','top-left','top-center','top-right','bottom-left','bottom-center','bottom-right']};
+      const choices={pageNumberDigits:['en','fa'],pageNumberShape:Object.keys(v20PageNumberShapes),pageNumberPosition:['free','top-left','top-center','top-right','bottom-left','bottom-center','bottom-right']};
       if(choices[k]&&!choices[k].includes(value))return false;
       if(k==='pageNumberMargin'){value=Number(value);if(!Number.isFinite(value)||value<0||value>300)return false;}
       if(k==='pageNumberShapeColor'&&!/^#[0-9a-f]{6}$/i.test(value))return false;
       const patch={[k]:value};
-      if(k==='pageNumberShape'&&value!=='plain'&&(!o.pageNumberShape||o.pageNumberShape==='plain')){
+      if(k==='pageNumberShape'&&v20PageNumberFillShape(value)&&!v20PageNumberFillShape(o.pageNumberShape)){
         Object.assign(patch,{color:'#ffffff',colorSource:'custom',verticalAlign:'middle',textAlign:'center'});
-      }else if(k==='pageNumberShape'&&value==='plain'&&o.pageNumberShape&&o.pageNumberShape!=='plain'){
+      }else if(k==='pageNumberShape'&&!v20PageNumberFillShape(value)&&v20PageNumberFillShape(o.pageNumberShape)){
         Object.assign(patch,{color:doc.style.textColor||'#152638',colorSource:'template'});
       }
       if(k==='pageNumberPosition'||k==='pageNumberMargin')Object.assign(patch,V.graphicsCore.scene.pageNumberGeometry({...o,...patch},doc.width,doc.height));

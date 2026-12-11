@@ -117,6 +117,13 @@
     };
   }
   function oWeight(weight){return weight==='bold'||number(weight,400)>=600?'700':'400';}
+  function renderFitText(o,value,runs){
+    if(o.nspKeepWords!==true)return runs===undefined?vGe07RenderedText(o,value):vGe07RenderedText(o,value,runs);
+    // Keep hyphenated, transliterated and unbroken hotel-name tokens intact.
+    // Text remains selectable and escaped; Preserve the original characters.
+    return String(value).split(/(\s+)/u).map(part=>/\S/u.test(part)
+      ?'<span style="white-space:nowrap">'+html(part)+'</span>':html(part)).join('');
+  }
   function measureTextFrame(o, pageStyle={}, fullRuns=o.geTextRuns||[]) {
     const host=document.createElement('div'),surface=document.createElement('div');
     host.setAttribute('aria-hidden','true');
@@ -137,17 +144,26 @@
       const available=frame.getBoundingClientRect().height-px('borderTopWidth')-px('borderBottomWidth')-px('paddingTop')-px('paddingBottom');
       return {
         ready:(text,timeout=1500)=>checkTypography(inner,text,timeout),
-        fits(text,offset=0){
+        fits(text,offset=0,strictScroll=false){
           const runs=fullRuns.length?V.graphicsCore.richText.sliceRuns(fullRuns,offset,offset+text.length):[];
-          inner.innerHTML=vGe07RenderedText(o,text,runs);
-          return inner.getBoundingClientRect().height<=available+.02 && inner.scrollWidth<=inner.clientWidth+1;
+          inner.innerHTML=renderFitText(o,text,runs);
+          return inner.getBoundingClientRect().height<=available+.02 && inner.scrollWidth<=inner.clientWidth+1&&
+            (!strictScroll||inner.scrollHeight<=Math.min(inner.clientHeight,available)+1);
+        },
+        // Card-name fitting can reject an intra-word line break using the
+        // actual CSS wrap box, independently of total card height.
+        fitsSingleLine(text){
+          inner.innerHTML=renderFitText(o,text,[]);
+          const line=parseFloat(getComputedStyle(inner).lineHeight);
+          return Number.isFinite(line)&&line>0&&inner.clientWidth>0&&
+            inner.getBoundingClientRect().height<=line+.08&&inner.scrollWidth<=inner.clientWidth+1;
         },
         // V332: current-renderer height for read-only bound Hotel Names projection.
         // Unlike requiredHeight(), this can use the currently rendered fallback font;
         // the original strict font-evidence gate and print preflight remain unchanged.
         measuredHeight(text,offset=0){
           const runs=fullRuns.length?V.graphicsCore.richText.sliceRuns(fullRuns,offset,offset+text.length):[];
-          inner.innerHTML=vGe07RenderedText(o,text,runs);
+          inner.innerHTML=renderFitText(o,text,runs);
           const height=inner.getBoundingClientRect().height;
           if(!Number.isFinite(height)||inner.clientWidth<1||inner.scrollWidth>inner.clientWidth+1)
             throw Error('عرض یا ارتفاع متن قابل اندازه‌گیری نیست.');
@@ -156,7 +172,7 @@
         // A13: same rich-text renderer at proposed width, with no provisional font metrics.
          requiredHeight(text,offset=0){
            const runs=fullRuns.length?V.graphicsCore.richText.sliceRuns(fullRuns,offset,offset+text.length):[];
-           inner.innerHTML=vGe07RenderedText(o,text,runs);
+           inner.innerHTML=renderFitText(o,text,runs);
            const height=inner.getBoundingClientRect().height;
            const fonts=document.fonts,nodes=[inner,...inner.querySelectorAll('.ge07-rich-run')];
            if(!fonts||fonts.status!=='loaded'||nodes.some(node=>{
@@ -295,6 +311,10 @@
       // TASK-019: editor, thumbnails and print share one object-effects renderer.
       if(type==='circle')styles+='border-radius:50%;';
       else if(type==='image'||type==='shape')styles+='border-radius:'+clamp(number(o.cornerRadius,0),0,200)+'px;';
+      if(type==='image'&&number(o.nspCardPhotoRadius,0)>0){
+        const r=clamp(number(o.nspCardPhotoRadius,0),0,Math.min(number(o.w,1),number(o.h,1))/2);
+        styles+='border-radius:'+r+'px 0 0 '+r+'px;';
+      }
       if(number(o.borderWidth,0)>0)styles+='border:'+clamp(number(o.borderWidth,0),0,30)+'px solid '+safeColor(o.borderColor,'#152638')+';';
       if(['image','shape','circle'].includes(type)&&clamp(number(o.shadowStrength,0),0,100)>0)
         styles+='box-shadow:'+clamp(number(o.shadowX,0),-100,100)+'px '+clamp(number(o.shadowY,0),-100,100)+'px '+clamp(number(o.shadowBlur,0),0,100)+'px rgba(0,0,0,'+(clamp(number(o.shadowStrength,0),0,100)/100)+');';
@@ -305,8 +325,23 @@
         styles+='display:flex;flex-direction:column;justify-content:'+(o.verticalAlign==='middle'?'center':o.verticalAlign==='bottom'?'flex-end':'flex-start')+';';
         let value=type==='pageNumber'?String(Math.max(1,Math.floor(number(opts.pageIndex,1)))):String(o.text||'');
         if(type==='pageNumber'&&o.pageNumberDigits==='fa')value=value.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
-        content = '<div class="v13-object-text" style="height:auto;max-height:100%;flex:0 1 auto'+(paint?';background-image:'+paint+';background-clip:text;-webkit-background-clip:text;color:transparent':'')+'">'+vGe07RenderedText(o,value)+'</div>';
-        if(type==='pageNumber'&&['circle','rounded','corner'].includes(o.pageNumberShape)){
+        content = '<div class="v13-object-text" style="height:auto;max-height:100%;flex:0 1 auto'+(paint?';background-image:'+paint+';background-clip:text;-webkit-background-clip:text;color:transparent':'')+'">'+renderFitText(o,value)+'</div>';
+        if(type==='pageNumber'&&['capsule','outline','underline','resume-tab'].includes(o.pageNumberShape)){
+          const shape=o.pageNumberShape,ink=safeColor(o.pageNumberShapeColor,'#202020');
+          const tab=shape==='resume-tab',left=tab&&o.pageNumberPosition?.endsWith('left'),top=tab&&o.pageNumberPosition?.startsWith('top');
+          const paths={
+            capsule:'<rect x="0" y="0" width="100" height="40" rx="20" fill="'+ink+'"/>',
+            outline:'<rect x="1.5" y="1.5" width="97" height="37" rx="7" fill="none" stroke="'+ink+'" stroke-width="2.5"/>',
+            underline:'<path d="M24 37H76" fill="none" stroke="'+ink+'" stroke-width="3" stroke-linecap="round"/>',
+            'resume-tab':'<path d="M0 40H100V0H46.2C35.5 0 25.6 4.7 20.1 12.3Z" fill="'+ink+'"/>'
+          };
+          const flip=(left?'translate(100 0) scale(-1 1) ':'')+(top?'translate(0 40) scale(1 -1)':'');
+          const inset=tab?(left?'padding-right:22%;':'padding-left:22%;'):'';
+          const art='<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 40" preserveAspectRatio="none" data-nsp-page-number-art="'+shape+'" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><g'+(flip?' transform="'+flip.trim()+'"':'')+'>'+paths[shape]+'</g></svg>';
+          // The shaped number stays searchable text and participates in the same print preflight.
+          styles+='justify-content:center;';
+          content=art+'<div class="v13-object-text" style="position:relative;box-sizing:border-box;height:auto;max-height:100%;line-height:1;text-align:center;direction:ltr;'+inset+'">'+html(value)+'</div>';
+        }else if(type==='pageNumber'&&['circle','rounded','corner'].includes(o.pageNumberShape)){
           const shape=o.pageNumberShape,base=safeColor(o.pageNumberShapeColor,'#202020');
           const silhouette=shape==='circle'?'border-radius:50%;':shape==='rounded'?'border-radius:8px;':o.pageNumberPosition?.endsWith('left')?'clip-path:polygon(0 0,75% 0,100% 100%,0 100%);':'clip-path:polygon(25% 0,100% 0,100% 100%,0 100%);';
           content='<span aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:'+base+';'+silhouette+'"></span><div style="position:relative;z-index:1;text-align:center;direction:ltr">'+html(value)+'</div>';

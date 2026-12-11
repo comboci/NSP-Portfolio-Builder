@@ -7,3 +7,27 @@ const value=(d,k)=>d.find(v=>v.id.endsWith('-'+k))?.text;
 test('legacy cards retain city only, compact stars and automatic heading',()=>{const d=draw({});assert.equal(value(d,'city'),'Tehran');assert.equal(value(d,'stars'),'★★★★★');assert.equal(value(d,'systems-heading'),'IMPLEMENTED SYSTEMS');});
 test('opt-in design combines location, spaces stars and avoids the duplicate heading',()=>{const d=draw({cardLocation:'city-country',cardSystemsHeading:false,cardSpacedStars:true});assert.equal(value(d,'city'),'Tehran, Iran');assert.equal(value(d,'stars'),'★\u2009★\u2009★\u2009★\u2009★');assert.equal(value(d,'systems-heading'),undefined);assert.equal(value(d,'system-name-0'),'GRMS');assert.equal(d.find(x=>x.id.endsWith('-system-icon-0')).assetId,'logo');});
 test('combined location avoids dangling punctuation and respects Persian direction',()=>{const o={cardLocation:'city-country',direction:'rtl'};assert.equal(value(draw(o,{city:'شیراز',country:'ایران'}),'city'),'شیراز، ایران');assert.equal(value(draw(o,{city:'',country:'ایران'}),'city'),'ایران');assert.equal(value(draw(o,{city:'Iran',country:'iran'}),'city'),'Iran');});
+test('rounding is opt-in and assigned per grid frame and main photo only',()=>{
+  const tools={records:()=>[{hotelName:'Hotel A',images:{large:{assetId:'photo'}}}],systems:()=>[],systemCaption:()=>'',text:(id,text,x,y,w,h,o,a)=>({id,type:'text',text,x,y,w,h,...a}),primitive:(id,type,x,y,w,h,a)=>({id,type,x,y,w,h,...a})};
+  const item={id:'g',w:310,h:150,direction:'ltr',nspOptions:{fields:['name'],cols:1,count:1,cardH:150,imageRole:'large'}};
+  const old=N.layoutGrid(item,null,tools);
+  assert.equal(old.find(x=>x.nspLayoutPart==='frame').cornerRadius,0);
+  assert.equal(old.find(x=>x.nspLayoutPart==='image').nspCardPhotoRadius,undefined);
+  item.nspOptions.cardRadius=9;
+  const next=N.layoutGrid(item,null,tools);
+  assert.equal(next.find(x=>x.nspLayoutPart==='frame').cornerRadius,9);
+  assert.equal(next.find(x=>x.nspLayoutPart==='image').nspCardPhotoRadius,9);
+  assert.equal(N.layoutView(item,null,tools).find(x=>x.nspLayoutPart==='image').nspCardPhotoRadius,undefined);
+});
+test('opt-in name fit uses whole words and legacy cache entries cannot mask it',()=>{
+ const src=fs.readFileSync(require.resolve('./parts/scripts/nsp-hotels.js'),'utf8');
+ const block=src.slice(src.indexOf('const v331CardFitCache='),src.indexOf('// Shared projections'));
+ let open=0;
+ const f=vm.runInNewContext(block+'\nv331FitCardText',{document:{fonts:{status:'loaded'}},V:{graphicsCore:{scene:{shouldPaint:()=>true}},textTypography:{effective:()=>({fontSize:30,lineHeight:1}),measureFrame:({fontSize,w:width})=>{open++;return {fits:()=>true,fitsSingleLine:w=>w.length*fontSize<=width,dispose:()=>open--}}}}});
+ const p={type:'text',text:'NARENJESTAN HOTEL',nspLayoutPart:'name',w:180,h:80,fontSize:30};
+ assert.equal(f(p).primitive.fontSize,30);
+ assert.equal(f(p,true).ok,true);
+ assert.ok(f(p,true).primitive.fontSize<30);
+ assert.equal(f({...p,w:4,text:'EXCEEDINGLY-LONG'},true).ok,false);
+ assert.equal(open,0);
+});
