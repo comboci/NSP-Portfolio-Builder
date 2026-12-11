@@ -55,7 +55,8 @@
     const icon=clamp(opt.iconSize,Math.min(grid?16:36,av*.65),4,100),boxH=vertical?Math.min(av,Math.max(icon,body*1.35)):av;
     const numCols=Math.max(1,Math.min(systems.length,mode==='icon'?12:3,Math.floor((tw+gap)/(Math.min(tw,icon+gap)+gap))));
     const colW=vertical?tw:Math.max(2,(tw-(numCols-1)*gap)/numCols);
-    const total=Math.floor(vertical?(av+gap)/(boxH+gap):(tw+gap)/(colW+gap));
+    // Horizontal columns are already allocated above. Dividing the same width back can round 2 down to 1.
+    const total=vertical?Math.floor((av+gap)/(boxH+gap)):numCols;
     const limit=Math.max(0,vertical?total:Math.min(numCols,total));
     if(systems.length>limit)out.nspIssue='همهٔ سیستم‌های اجراشده در کارت جا نمی‌شوند؛ اندازه یا چیدمان را تغییر دهید.';
     systems.slice(0,limit).forEach((sys,j)=>{
