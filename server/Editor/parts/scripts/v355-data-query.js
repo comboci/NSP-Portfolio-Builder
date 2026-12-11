@@ -259,9 +259,14 @@
  }
  function requestFor(x,part=primaryPart(selectedParts(x)),includeRows=false){
   const r={entity:part.entity,profileId:x.id,revision:x.revision,filter:part.filter,sort:part.sort,descending:part.descending};
+  // Output projection and related row ordering belong to Preview, not the
+  // full Hotel Context snapshot (which needs fixed downstream metadata).
+  if(includeRows&&part.fields!=null)r.fields=part.fields.slice();
   if(part.entity==='projects'&&x.relationMode==='related'){
    const related={logic:x.relationLogic,includeRows};
-   for(const p of selectedParts(x))if(p.entity!=='projects')related[p.entity]={filter:p.filter};
+   for(const p of selectedParts(x))if(p.entity!=='projects'){
+    related[p.entity]={filter:p.filter,...(includeRows?{sort:p.sort,descending:p.descending,...(p.fields!=null?{fields:p.fields.slice()}:{})}:{})};
+   }
    r.related=related;
   }
   return r;
@@ -550,18 +555,28 @@
   const display=value=>value==null?'':Array.isArray(value)?value.join(', '):typeof value==='object'?JSON.stringify(value):String(value);
   function resultTable(x,part,r){
    const related=x.relationMode==='related'&&part.entity==='projects'?selectedParts(x).filter(p=>p.entity!=='projects'):[];
+   // A selected field may be null, but must be present. Reject an old proxy
+   // silently returning the unrestricted DTO or an incomplete projection.
+   const exactFields=(row,fields,extra=[])=>{
+    if(!row||typeof row!=='object'||Array.isArray(row))throw Error('Invalid projected preview row.');
+    const keys=[...fields,...extra];
+    if(Object.keys(row).length!==keys.length||keys.some(k=>!Object.hasOwn(row,k)))throw Error('Preview field projection mismatch. Reconnect or update the Portfolio server.');
+   };
+   const relationKeys=related.map(p=>p.entity==='persons'?'relatedPersons':'relatedCompanies');
    const table=make('table',{class:'v355-query-preview'}),head=make('thead'),row=make('tr');
    for(const name of part.fields)row.append(make('th',{text:names[name]}));
    for(const p of related)row.append(make('th',{text:'Related '+titleFor(p.entity)}));
    head.append(row);table.append(head);const body=make('tbody');
    for(const item of r.items){
+    exactFields(item,part.fields,relationKeys);
     const tr=make('tr');for(const key of part.fields)tr.append(make('td',{text:display(item[key])}));
     for(const p of related){
      const key=p.entity==='persons'?'relatedPersons':'relatedCompanies',items=item[key];
      if(!Array.isArray(items))throw Error('Invalid related-party preview.');
      const td=make('td',{});
      for(const link of items){
-      if(!link?.party||!Array.isArray(link.roles))throw Error('Invalid related-party record.');
+      if(!link?.party||!Array.isArray(link.roles)||link.roles.some(role=>typeof role!=='string'))throw Error('Invalid related-party record.');
+      exactFields(link.party,p.fields);
       const text=p.fields.map(k=>names[k]+': '+display(link.party[k])).join(' · ');
       td.append(make('div',{text:text+' · Roles: '+link.roles.join(', ')}));
      }

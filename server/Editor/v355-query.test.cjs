@@ -46,7 +46,7 @@ test('multi-source queries preserve filters and distinguish related and independ
  const person={entity:'persons',filter:{field:'city',operator:'in',value:['Tehran','Shiraz']},sort:'id',descending:false,fields:['id','city']};
  const x={id:'query-1',revision:'r1',name:'Hotels',entity:p.entity,filter:p.filter,sort:p.sort,descending:p.descending,selections:[p,person],relationMode:'related',relationLogic:'and'};
  scope.globalQueries=[x];assert.doesNotThrow(()=>logic.validateGlobalQueries(scope));
- assert.deepEqual(logic.requestFor(x,p,true).related,{logic:'and',includeRows:true,persons:{filter:person.filter}});
+ assert.deepEqual(logic.requestFor(x,p,true).related,{logic:'and',includeRows:true,persons:{filter:person.filter,sort:'id',descending:false,fields:['id','city']}});
  assert.equal(logic.requestFor(x,p).related.includeRows,false);
  assert.equal(logic.requestFor({...x,relationMode:'separate'},person).related,undefined);
  const portfolio={nspDataControls:[{sourceKind:'query',sourceProfileId:x.id}]};
@@ -372,3 +372,59 @@ test('PB-AUD-04 distinct query IDs survive collisions and repeated imports reuse
 test('PB-AUD-04 reserves future IDs, preserves stale snapshot provenance, and fails closed on ambiguous revisions',()=>auditReservedIdsAndSnapshots(query,assert));
 test('PB-AUD-04 portable export retains conflicts and import cannot bind missing dependencies to the destination',()=>auditPortableQueryDependencies(query,assert));
 test('PB-AUD-08 Restore atomically migrates the detached active/inactive backup before writing',()=>auditRestoreMigration(query,read('parts/scripts/v74-storage.js'),assert));
+
+
+// PB-AUD-05/06: check actual request construction, deferred query UI and
+// server boundaries. The typed C# projection/sort tests run in DeploymentPolicy.
+function auditProjectionRequest(source,assert){
+ const start=source.indexOf(" 'use strict';"),end=source.indexOf(' async function api(');
+ const scope={globalQueries:[],portfolios:[]};
+ const {requestFor}=new Function('V','state',source.slice(start,end)+'\nreturn {requestFor};')({nsp:{}},scope);
+ const project={entity:'projects',filter:null,sort:'projectName',descending:false,fields:['propertyName']};
+ const person={entity:'persons',filter:{field:'city',operator:'eq',value:'Tehran'},sort:'cityId',descending:true,fields:['displayName']};
+ const company={entity:'companies',filter:null,sort:'legalName',descending:false,fields:['website','city']};
+ const x={id:'q',revision:'r1',selections:[project,person,company],relationMode:'related',relationLogic:'or'};
+ const preview=requestFor(x,project,true);
+ assert.deepEqual(preview.fields,['propertyName']);
+ assert.deepEqual(preview.related,{logic:'or',includeRows:true,persons:{filter:person.filter,sort:'cityId',descending:true,fields:['displayName']},companies:{filter:null,sort:'legalName',descending:false,fields:['website','city']}});
+ preview.fields.push('id');preview.related.persons.fields.push('id');
+ assert.deepEqual(project.fields,['propertyName']);assert.deepEqual(person.fields,['displayName']);
+ const snapshot=requestFor(x);
+ assert.equal(Object.hasOwn(snapshot,'fields'),false);
+ assert.deepEqual(snapshot.related,{logic:'or',includeRows:false,persons:{filter:person.filter},companies:{filter:null}});
+ const separate=requestFor({...x,relationMode:'separate'},company,true);
+ assert.deepEqual(separate.fields,company.fields);assert.equal(separate.related,undefined);
+ assert.equal(separate.sort,'legalName');
+ const legacy=requestFor({id:'old',revision:'r',entity:'projects',filter:null,sort:'id',descending:false},undefined,true);
+ assert.equal(Object.hasOwn(legacy,'fields'),false);
+}
+async function auditProjectionUi(source,assert){
+ const h=auditQueryUi(source),host=h.open();
+ h.byText(host,'Connect').onclick();await h.settle();h.schema();await h.settle();
+ const run=async rows=>{
+  h.byText(host,'Preview').onclick();await h.settle();assert.equal(h.pending.length,1);
+  h.pending.shift().resolve({entity:'projects',page:1,items:rows,hasMore:false});
+  await h.settle();
+ };
+ const row={id:'1',relatedPersons:[{party:{id:'10'},roles:['Owner']}],relatedCompanies:[{party:{id:'2'},roles:['Employer']}]};
+ await run([row]);assert.ok(h.output(host).childElementCount>0);
+ await run([{...row,projectName:'unrequested'}]);assert.equal(h.output(host).childElementCount,0);assert.match(h.status(host).textContent,/projection mismatch/);
+ await run([{...row,relatedPersons:[{party:{id:'10',city:'unrequested'},roles:['Owner']}]}]);assert.equal(h.output(host).childElementCount,0);
+ await run([{...row,relatedCompanies:[{party:{},roles:['Employer']}]}]);assert.equal(h.output(host).childElementCount,0);
+ await run([row]);assert.ok(h.output(host).childElementCount>0);
+}
+function auditProjectionServerContract(source,assert){
+ assert.match(source,/string\[\]\? Fields=null/);
+ assert.match(source,/fields\.Distinct\(StringComparer\.Ordinal\)/);
+ assert.match(source,/relation\["persons"\]=new\{filter=persons\.Filter\}/);
+ assert.match(source,/relation\["companies"\]=new\{filter=companies\.Filter\}/);
+ assert.match(source,/items\.EnumerateArray\(\)\.Select\(r=>ProjectPreviewRow\(r,spec\)\)/);
+ assert.match(source,/\.ThenBy\(r=>r\.Id\)\.Select\(r=>\(object\)new\{party=PreviewRow\(r\.Party,spec\.Fields\)/);
+ assert.match(source,/a\.GetInt64\(\)\.CompareTo\(b\.GetInt64\(\)\)/);
+ assert.match(source,/StringComparer\.OrdinalIgnoreCase\.Compare/);
+ assert.match(source,/Body\(request,spec,page,size\),timeout\.Token/);
+ assert.match(source,/implementedSystems=row\.TryGetProperty\("systemNames"/);
+}
+test('PB-AUD-05/06 request contains independent projections and related sort; full snapshot remains unprojected',()=>auditProjectionRequest(query,assert));
+test('PB-AUD-05 rejects unrestricted or incomplete preview DTOs rather than silently accepting old server output',()=>auditProjectionUi(query,assert));
+test('PB-AUD-05/06 server contract projects selected fields, orders before projection and preserves upstream v1 contract',()=>auditProjectionServerContract(read('../OfficeQuerySource.cs'),assert));
