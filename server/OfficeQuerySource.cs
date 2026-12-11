@@ -5,11 +5,12 @@ namespace NSP.Portfolio.Server;
 
 internal sealed class OfficeQuerySource(OfficeConnection connection)
 {
-    internal sealed record Request(string? Entity,string? ProfileId,string? Revision,JsonElement? Filter,string? Sort,bool Descending=false,int Page=1,JsonElement? Related=null);
+    internal sealed record Request(string? Entity,string? ProfileId,string? Revision,JsonElement? Filter,string? Sort,bool Descending=false,int Page=1,JsonElement? Related=null,string? ConnectionId=null);
     private static readonly HashSet<string> Entities=new(StringComparer.Ordinal){"projects","persons","companies"};
     private static string Entity(string? entity)=>entity is not null&&Entities.Contains(entity)?entity:throw new ArgumentException("Invalid data entity.");
     private static bool Id(string? id)=>id is {Length:>0 and <=128}&&id.All(c=>char.IsAsciiLetterOrDigit(c)||c is '_' or '-' or '.' or ':');
-    internal Task<object> Schema(string entity,CancellationToken ct)=>connection.Run<object>(async s=>{
+    internal Task<object> Schema(string entity,CancellationToken ct,string? expectedSource=null)=>connection.Run<object>(async s=>{
+        s.RequireSource(expectedSource);
         using var d=await s.Json("api/v1/portfolio/query/"+Entity(entity)+"/schema",HttpMethod.Get,null,ct);
         var r=d.RootElement;
         if(r.GetProperty("version").GetInt32()!=1||r.GetProperty("entity").GetString()!=entity||
@@ -29,7 +30,7 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
             }
             catch(HttpRequestException e) when(e.StatusCode is System.Net.HttpStatusCode.Forbidden or System.Net.HttpStatusCode.NotFound){}
         }
-        return new{version=1,entity,fields=r.GetProperty("fields").Clone(),
+        return new{version=1,entity,connectionId=s.SourceId,fields=r.GetProperty("fields").Clone(),
             maxDepth=r.GetProperty("maxDepth").GetInt32(),maxNodes=r.GetProperty("maxNodes").GetInt32(),
             maxValues=r.GetProperty("maxValues").GetInt32(),maxPageSize=r.GetProperty("maxPageSize").GetInt32(),
             maxPage=r.GetProperty("maxPage").GetInt32(),systemOptions=options,
@@ -65,11 +66,12 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
         return(items,more);
     }
     internal Task<object> Preview(Request request,CancellationToken ct)=>connection.Run<object>(async s=>{
+        s.RequireSource(request.ConnectionId);
         var entity=Entity(request.Entity);
         if(request.Page is <1 or >10000)throw new ArgumentException("Invalid preview page.");
         using var d=await s.Json("api/v1/portfolio/query/"+entity,HttpMethod.Post,Body(request,request.Page,50,true),ct);
         var (items,more)=Verify(d.RootElement,entity,request.Page,50);
-        return new{entity,page=request.Page,hasMore=more,items=items.EnumerateArray().Select(r=>PreviewRow(r,true)).ToArray()};
+        return new{entity,connectionId=s.SourceId,page=request.Page,hasMore=more,items=items.EnumerateArray().Select(r=>PreviewRow(r,true)).ToArray()};
     },ct);
     private static readonly string[] PreviewFields=["id","projectCode","projectName","propertyName","portfolioExportName","description",
         "displayName","legalName","website","countryId","countryCode","country","provinceId","province","cityId","city","hotelStars","portfolioYear","useInPortfolio"];
@@ -103,6 +105,7 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
     {
         if(Entity(request.Entity)!="projects"||!Id(request.ProfileId)||!Id(request.Revision))throw new ArgumentException("Select a saved Projects data profile.");
         return connection.Run<object>(async s=>{
+            s.RequireSource(request.ConnectionId);
             using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(90));
             var records=new List<object>();var ids=new HashSet<long>();long inputBytes=0;
             const int size=200;

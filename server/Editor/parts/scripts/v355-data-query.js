@@ -173,8 +173,39 @@
  const kind=c=>c?.sourceKind||'legacy';
  const mode=c=>c?.dataMode||'static';
  const snapshotKind=s=>s?.source?.kind||'legacy';
+ const validConnectionId=id=>typeof id==='string'&&/^[a-f0-9]{64}$/.test(id);
+ let officeConnectionId=null,officeStatusSerial=0,officeStatusPending=null,officeConfigurationPending=false,queryConnectionDirty=false;
  const currentSnapshot=(p,c)=>!!c?.snapshot&&c.snapshot.source.profileId===c.sourceProfileId&&snapshotKind(c.snapshot)===kind(c)&&
+  validConnectionId(officeConnectionId)&&c.snapshot.source.connectionId===officeConnectionId&&
   (kind(c)!=='query'||profile(p,c.sourceProfileId)?.revision===c.snapshot.source.revision);
+ function adoptOfficeConnection(id){
+  const next=validConnectionId(id)?id:null;
+  if(next===officeConnectionId)return;
+  officeConnectionId=next;schemas=new Map();queryConnectionDirty=true;
+  if(!queryBusy&&queryHost?.isConnected){queryConnectionDirty=false;queryBuilder(queryHost);}
+  N.officeConnectionChanged?.();
+ }
+ function resetOfficeStatus(id){
+  officeStatusSerial++;officeStatusPending=null;adoptOfficeConnection(id);
+ }
+ function readOfficeStatus(){
+  if(officeConfigurationPending)return Promise.reject(Error('Office connection is being saved.'));
+  if(officeStatusPending)return officeStatusPending;
+  const serial=officeStatusSerial;
+  const job=api('office-connection').then(r=>{
+   if(serial!==officeStatusSerial)throw Error('Office configuration changed during status check.');
+   if(!r||typeof r.configured!=='boolean'||r.configured&&!validConnectionId(r.connectionId))throw Error('Office connection identity is unavailable. Update the Portfolio server.');
+   adoptOfficeConnection(r.configured?r.connectionId:null);return r;
+  }).catch(error=>{if(serial===officeStatusSerial)adoptOfficeConnection(null);throw error;});
+  officeStatusPending=job;
+  const release=()=>{if(officeStatusPending===job)officeStatusPending=null;};job.then(release,release);
+  return job;
+ }
+ async function checkOfficeConnection(){
+  const r=await readOfficeStatus();
+  if(!r.configured||!validConnectionId(r.connectionId)||r.connectionId!==officeConnectionId)throw Error('Office connection is not confirmed.');
+  return r.connectionId;
+ }
  function requestFor(x,part=primaryPart(selectedParts(x)),includeRows=false){
   const r={entity:part.entity,profileId:x.id,revision:x.revision,filter:part.filter,sort:part.sort,descending:part.descending};
   if(part.entity==='projects'&&x.relationMode==='related'){
@@ -191,19 +222,16 @@
   if(!response.ok)throw Error(typeof result?.message==='string'?result.message.slice(0,300):'Office HTTP '+response.status);
   return result;
  }
- function schemaValid(data,entity){
-  if(data?.version!==1||data.entity!==entity||!Array.isArray(data.fields)||!data.fields.length||data.fields.length>100||
+ function schemaValid(data,entity,expected){
+  if(data?.version!==1||data.entity!==entity||!validConnectionId(expected)||data.connectionId!==expected||!Array.isArray(data.fields)||!data.fields.length||data.fields.length>100||
     data.fields.some(f=>!f||!Object.hasOwn(names,f.name)||!['text','integer','boolean','system'].includes(f.type)||typeof f.sortable!=='boolean'||!Array.isArray(f.operators)||!f.operators.length||f.operators.some(o=>!Object.hasOwn(ops,o))))throw Error('Unsupported NSPOffice query schema.');
   if(data.options!=null&&(!data.options||typeof data.options!=='object'||Array.isArray(data.options)||Object.entries(data.options).some(([k,v])=>
     !data.fields.some(f=>f.name===k)||!v||typeof v.complete!=='boolean'||!Array.isArray(v.items)||v.items.length>1000||
     v.items.some(x=>!x||typeof x.label!=='string'||x.label.length>500||!(typeof x.value==='string'&&x.value.length<=300||Number.isSafeInteger(x.value))))))throw Error('Invalid Office filter options.');
   return data;
  }
- const cache=new Map();
- async function schema(entity,force=false){
-  if(force)cache.delete(entity);
-  if(!cache.has(entity)){const job=api('office-query/'+entity+'/schema').then(s=>schemaValid(s,entity));cache.set(entity,job);job.catch(()=>{if(cache.get(entity)===job)cache.delete(entity);});}
-  return cache.get(entity);
+ async function schema(entity,expected){
+  return schemaValid(await api('office-query/'+entity+'/schema?connectionId='+encodeURIComponent(expected)),entity,expected);
  }
  function writeConnection(host){
   host.replaceChildren();
@@ -217,20 +245,21 @@
   let busy=false,ready=false;
   const buttons=()=>{test.disabled=save.disabled=busy||!ready;};
   async function submit(commit){
-   if(busy||!ready)return;busy=true;buttons();statusText(message,commit?'Testing and saving…':'Testing…');
+   if(busy||!ready||officeConfigurationPending)return;busy=true;buttons();statusText(message,commit?'Testing and saving…':'Testing…');
+   if(commit){officeConfigurationPending=true;resetOfficeStatus(null);}
    const payload={baseUrl:url.value.trim(),userName:username.value.trim(),password:password.value};
    password.value='';
    try{const r=await api(commit?'office-connection':'office-connection/test',commit?'PUT':'POST',payload);
     if(r?.status!=='Connected'||r.saved!==commit)throw Error('Connection was not confirmed.');
-    if(commit){cache.clear();password.placeholder='Saved securely — leave blank to retain';}
+    if(commit){if(!validConnectionId(r.connectionId))throw Error('Saved connection identity was not confirmed.');officeConfigurationPending=false;resetOfficeStatus(r.connectionId);password.placeholder='Saved securely — leave blank to retain';}
     const checks=Array.isArray(r.checks)?r.checks.map(c=>String(c.entity)+': '+(c.ok?'OK':String(c.detail||'Unavailable'))).join(' · '):
      'Projects: '+(r.projects?'Yes':'No')+' · Persons/Companies: '+(r.parties?'Yes':'No');
     statusText(message,(commit?'Connected · Saved':'Connected · Test only (not saved)')+' · '+checks+
      (r.supportsRelated?' · Related query API: available':' · Related query API: update or verify Office'));
    }catch(error){statusText(message,String(error.message||error));}
-   finally{payload.password='';busy=false;buttons();}
+   finally{if(commit)officeConfigurationPending=false;payload.password='';busy=false;buttons();}
   }
-  buttons();void api('office-connection').then(r=>{
+  buttons();void readOfficeStatus().then(r=>{
    if(!host.isConnected)return;url.value=r.baseUrl||'http://localhost:8085';username.value=r.userName||'';
    password.placeholder=r.passwordSet?'Saved securely — leave blank to retain':'Enter password';
    ready=true;statusText(message,(r.configured?'Configured · ':'Not Connected · ')+r.status);buttons();
@@ -282,7 +311,7 @@
   return {id:x.id,name:x.name,selected,parts,relationMode:x.relationMode||'related',relationLogic:x.relationLogic||'and'};
  }
  function currentQuery(){
-  if(!draft?.selected.length||draft.selected.some(e=>!schemas.has(e)))throw Error('Connect and load the schema of every selected data type.');
+  if(!validConnectionId(officeConnectionId)||!draft?.selected.length||draft.selected.some(e=>schemas.get(e)?.connectionId!==officeConnectionId))throw Error('Connect and load the schema of every selected data type.');
   const name=draft.name.trim();
   if(!name||name.length>100)throw Error('Enter a Query Name.');
   const parts=draft.selected.map(entity=>{
@@ -301,11 +330,11 @@
  function finishQuery(epoch,host,refresh){
   if(epoch!==queryEpoch)return;
   queryBusy=false;
-  if(queryHost!==host){if(queryHost?.isConnected)queryBuilder(queryHost);}
+  if(queryConnectionDirty||queryHost!==host){queryConnectionDirty=false;if(queryHost?.isConnected)queryBuilder(queryHost);}
   else if(host.isConnected)refresh();
  }
  function queryBuilder(host){
-  queryHost=host;
+  queryHost=host;queryConnectionDirty=false;
   if(queryOwner!==state||queryWorkspace!==state.activeWorkspaceId){
    queryOwner=state;queryWorkspace=state.activeWorkspaceId;selectedProfile='';draft=null;schemas=new Map();queryEpoch++;queryBusy=false;
   }
@@ -376,7 +405,7 @@
    region.addEventListener('input',invalidatePreview);region.addEventListener('change',invalidatePreview);
   }
   function updateButtons(){
-   const off=queryBusy||!draft.selected.length||draft.selected.some(e=>!schemas.has(e));
+   const off=queryBusy||!validConnectionId(officeConnectionId)||!draft.selected.length||draft.selected.some(e=>schemas.get(e)?.connectionId!==officeConnectionId);
    preview.disabled=save.disabled=off;remove.disabled=queryBusy||!draft.id;load.disabled=queryBusy||!draft.selected.length;
    newButton.disabled=nameInput.disabled=queryBusy;for(const [id,input] of typeInputs)input.disabled=queryBusy||id==='projects'&&!!draft.id&&bound(draft.id);
    for(const control of [...editButtons,...relationInputs])control.disabled=queryBusy;
@@ -458,9 +487,12 @@
    const epoch=++queryEpoch,owner=state,selected=draft.selected.slice();
    invalidatePreview();queryBusy=true;updateButtons();statusText(message,'Loading Office fields…');
    try{
-    const rows=await Promise.all(selected.map(e=>schema(e,force)));
+    const expected=await checkOfficeConnection();
     if(epoch!==queryEpoch||state!==owner||!host.isConnected)return;
-    schemas=new Map(rows.map(s=>[s.entity,s]));statusText(message,'Connected · Fields and values loaded.');
+    const rows=await Promise.all(selected.map(e=>schema(e,expected)));
+    if(await checkOfficeConnection()!==expected)throw Error('Office connection changed; Connect again.');
+    if(epoch!==queryEpoch||state!==owner||!host.isConnected)return;
+    schemas=new Map(rows.map(s=>[s.entity,s]));queryConnectionDirty=false;statusText(message,'Connected · Fields and values loaded.');
    }catch(error){if(epoch===queryEpoch&&host.isConnected){schemas=new Map();statusText(message,String(error.message||error));}}
    finally{finishQuery(epoch,host,drawFilters);}
   }
@@ -491,14 +523,17 @@
   async function runPreview(page){
    if(queryBusy)return;let x;
    try{x=currentQuery();}catch(error){statusText(message,error.message);return;}
-   const epoch=++queryEpoch,owner=state,signature=JSON.stringify(draft),parts=x.relationMode==='related'?[primaryPart(x.selections)]:x.selections;
+   const epoch=++queryEpoch,owner=state,signature=JSON.stringify(draft),expected=officeConnectionId,parts=x.relationMode==='related'?[primaryPart(x.selections)]:x.selections;
    queryBusy=true;updateButtons();statusText(message,'Querying Office…');output.replaceChildren();
    try{
-    const results=await Promise.all(parts.map(p=>api('office-query/preview','POST',{...requestFor(x,p,true),page})));
+    if(await checkOfficeConnection()!==expected)throw Error('Office connection changed; Connect again.');
+    if(epoch!==queryEpoch||state!==owner||!host.isConnected)return;
+    const results=await Promise.all(parts.map(p=>api('office-query/preview','POST',{...requestFor(x,p,true),page,connectionId:expected})));
+    if(await checkOfficeConnection()!==expected)throw Error('Office connection changed; Connect again.');
     if(epoch!==queryEpoch||state!==owner||!host.isConnected)return;
     if(JSON.stringify(draft)!==signature){statusText(message,'Query changed. Run Preview again.');return;}
     results.forEach((r,i)=>{
-     if(r?.entity!==parts[i].entity||r.page!==page||!Array.isArray(r.items)||r.items.length>50||typeof r.hasMore!=='boolean')throw Error('Invalid query preview.');
+     if(r?.connectionId!==expected||r.entity!==parts[i].entity||r.page!==page||!Array.isArray(r.items)||r.items.length>50||typeof r.hasMore!=='boolean')throw Error('Invalid query preview.');
      output.append(make('h3',{text:titleFor(parts[i].entity)+' · '+r.items.length+' rows'}),resultTable(x,parts[i],r));
     });
     const prev=btn('Previous',()=>void runPreview(page-1)),next=btn('Next',()=>void runPreview(page+1));prev.disabled=page<=1;next.disabled=!results.some(r=>r.hasMore);
@@ -509,12 +544,15 @@
   }
   async function saveProfile(){
    if(queryBusy||!v329CanMutate())return;let x;
-   const owner=state,old=owner.globalQueries,epoch=queryEpoch;
+   const owner=state,old=owner.globalQueries,epoch=queryEpoch,expected=officeConnectionId;
    try{
     x=currentQuery();if(bound(x.id)&&x.entity!=='projects')throw Error('A bound query must keep Projects selected.');
     const next=[...globalQueries(owner).filter(v=>v.id!==x.id),x];validateQueryArray(next,500);
     if(x.selections.some(s=>s.filter===null)&&!confirm('Save with All eligible records for the data types that have no filters?'))return;
-    queryBusy=true;updateButtons();owner.globalQueries=next;v78SyncGlobal();
+    queryBusy=true;updateButtons();
+    if(await checkOfficeConnection()!==expected)throw Error('Office connection changed; Connect again.');
+    if(state!==owner||epoch!==queryEpoch||!host.isConnected||owner.globalQueries!==old)return;
+    owner.globalQueries=next;v78SyncGlobal();
     if(!await v329PersistChange(owner,()=>{if(old===undefined)delete owner.globalQueries;else owner.globalQueries=old;}))throw Error('Query was not saved.');
     if(state!==owner||epoch!==queryEpoch)return;
     selectedProfile=x.id;draft=draftFrom(x);queryBusy=false;
@@ -541,7 +579,9 @@
  const settingsBefore=settingsView;
  settingsView=function(){return settingsBefore.apply(this,arguments)+'<section class="panel v355-office" data-v355-office-settings></section><section class="panel"><h3>Data Query Builder</h3><p class="muted">Define shared queries for Projects, Persons and Companies.</p><button type="button" class="btn" data-v355-open-query>Open Data Query Builder</button></section>';};
  const group=menuGroups.find(g=>g[0]==='عملیات');if(group&&!group[1].some(x=>x[0]===route))group[1].push([route,'Data Query Builder']);
+ let officeQueryVisible=false;
  function mount(){
+  const enteredQuery=tab===route&&!officeQueryVisible;officeQueryVisible=tab===route;
   if(tab==='settings'){
    const host=document.querySelector('[data-v355-office-settings]');if(host&&!host.dataset.v355Mounted){host.dataset.v355Mounted='1';writeConnection(host);}
   }
@@ -549,10 +589,12 @@
    const app=document.getElementById('app');if(!app)return;
    app.replaceChildren(make('h2',{text:'Data Query Builder'}));
    const host=make('section',{class:'panel v355-query','data-v355-query':''});app.append(host);queryBuilder(host);
+   if(enteredQuery)void readOfficeStatus().catch(()=>{});
   }
  }
  document.addEventListener('click',e=>{if(e.target.closest?.('[data-v355-open-query]')){e.preventDefault();void go(route);}},true);
+ window.addEventListener('focus',()=>{if(tab===route||tab==='visual'||tab==='settings')void readOfficeStatus().catch(()=>{});});
  const before=render;render=function(){const result=before.apply(this,arguments);mount();return result;};
- Object.assign(N,{dataProfiles:profiles,dataProfile:profile,validateProfiles,validateGlobalQueries,validateContext,portableProfiles,migrateLegacyQueries,prepareImportedQueries,sourceKind:kind,dataMode:mode,currentSnapshot,queryRequest:requestFor,officeApi:api,openQueryBuilder:async()=>{queryOwner=state;queryWorkspace=state.activeWorkspaceId;selectedProfile='';draft=null;schemas=new Map();queryEpoch++;queryBusy=false;await go(route);}});
+ Object.assign(N,{dataProfiles:profiles,dataProfile:profile,validateProfiles,validateGlobalQueries,validateContext,portableProfiles,migrateLegacyQueries,prepareImportedQueries,sourceKind:kind,dataMode:mode,currentSnapshot,queryRequest:requestFor,officeApi:api,officeConnectionId:()=>officeConnectionId,checkOfficeConnection,openQueryBuilder:async()=>{queryOwner=state;queryWorkspace=state.activeWorkspaceId;selectedProfile='';draft=null;schemas=new Map();queryEpoch++;queryBusy=false;await go(route);}});
  mount();
 })(V13);

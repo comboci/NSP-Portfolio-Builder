@@ -5,7 +5,12 @@
  const key=(p,id)=>JSON.stringify([state.activeWorkspaceId,p.id,id]);
  const sourceKind=c=>N.sourceKind?.(c)||'legacy',mode=c=>N.dataMode?.(c)||'static';
  const profileOf=(p,c)=>sourceKind(c)==='query'?N.dataProfile?.(p,c.sourceProfileId):null;
- const signature=(p,c)=>JSON.stringify([sourceKind(c),c?.sourceProfileId||'',profileOf(p,c)?.revision||'',mode(c)]);
+ const profileSignature=(p,c)=>JSON.stringify([sourceKind(c),c?.sourceProfileId||'',profileOf(p,c)?.revision||'',mode(c)]);
+ const signature=(p,c)=>JSON.stringify([profileSignature(p,c),N.officeConnectionId?.()||'']);
+ const sourceIdOk=id=>typeof id==='string'&&/^[a-f0-9]{64}$/.test(id);
+ const sameSnapshotSource=(prior,next)=>!!prior?.source&&sourceIdOk(next?.source?.connectionId)&&
+  prior.source.connectionId===next.source.connectionId&&prior.source.profileId===next.source.profileId&&
+  (prior.source.kind||'legacy')===(next.source.kind||'legacy');
  const currentSnapshot=(p,c)=>N.currentSnapshot?N.currentSnapshot(p,c):!!c?.snapshot&&c.snapshot.source.profileId===c.sourceProfileId;
  const usable=()=>!V.saveBlocked&&!V.saveError&&!V.persistencePending&&!V.diskOperationActive&&!V.printPending&&!V.printCheckPending&&typeof V.persistWorkspaceMutation==='function';
  const refreshStamp=new WeakMap();let activePortfolio=null,liveTimer=null,liveOwner=null;
@@ -13,27 +18,33 @@
  async function refresh(p,id,{automatic=false}={}){
   const c=N.collections(p).find(c=>c.id===id&&c.type==='hotelContext');if(!c||!c.sourceProfileId)return false;
   if(automatic&&(!usable()||mode(c)!=='live'||p!==N.pfc()))return false;
-  const owner=state,workspace=state.activeWorkspaceId,profile=c.sourceProfileId,source=sourceKind(c),sig=signature(p,c),k=key(p,id);
+  const owner=state,workspace=state.activeWorkspaceId,profile=c.sourceProfileId,source=sourceKind(c),binding=profileSignature(p,c),k=key(p,id);
+  let sig=signature(p,c);
   const definition=profileOf(p,c);
   if(source==='query'&&(!definition||definition.entity!=='projects'))return false;
   if(jobs.get(k)?.state==='Loading')return false;
   const job={state:'Loading',error:'',signature:sig};jobs.set(k,job);N.patch();
   try{
+   const expected=await N.checkOfficeConnection();
+   const selected=N.collections(p).find(x=>x.id===id);
+   if(state!==owner||state.activeWorkspaceId!==workspace||N.storeBy(p.id)!==p||jobs.get(k)!==job||!selected||profileSignature(p,selected)!==binding)return false;
+   sig=signature(p,selected);job.signature=sig;
+   if(automatic)refreshStamp.get(p)?.set(id,sig);
    const payload=source==='query'
-    ?await N.officeApi('office-query/snapshot','POST',N.queryRequest(definition))
-    :await get('./api/v1/hotel-context/snapshot?profileId='+encodeURIComponent(profile));
+    ?await N.officeApi('office-query/snapshot','POST',{...N.queryRequest(definition),connectionId:expected})
+    :await get('./api/v1/hotel-context/snapshot?profileId='+encodeURIComponent(profile)+'&connectionId='+encodeURIComponent(expected));
    const next=window.NspResumeMap.snapshot(payload);
-   if(!next||next.source.profileId!==profile||(next.source.kind||'legacy')!==source||
-      source==='query'&&(next.source.revision!==definition.revision||!next.source.connectionId))
+   if(!next||next.source.profileId!==profile||(next.source.kind||'legacy')!==source||next.source.connectionId!==expected||
+      source==='query'&&next.source.revision!==definition.revision)
     throw Error('The Office response does not match the selected profile.');
+   if(await N.checkOfficeConnection()!==expected)throw Error('Office connection changed; previous snapshot retained.');
    if(state!==owner||state.activeWorkspaceId!==workspace||N.storeBy(p.id)!==p||jobs.get(k)!==job)return false;
    const live=N.collections(p).find(x=>x.id===id);if(!live||signature(p,live)!==sig)return false;
    if(!usable())throw Error('Another save is in progress; the previous snapshot has been retained. Refresh again.');
    const ok=await N.change(p,'nspDataControls',rows=>{
     const target=rows.find(x=>x.id===id&&x.type==='hotelContext');if(!target||signature(p,target)!==sig)return false;
     // Preserve existing local image references only within the same source identity.
-    if(target.snapshot?.source.profileId===next.source.profileId&&
-       (target.snapshot.source.kind||'legacy')===source&&target.snapshot.source.connectionId===next.source.connectionId){
+    if(sameSnapshotSource(target.snapshot,next)){
      const prior=new Map(target.snapshot.records.map(r=>[r.recordId,r]));
      for(const r of next.records)if(r.hotelImages==null&&prior.get(r.recordId)?.hotelImages){r.hotelImages=prior.get(r.recordId).hotelImages;r.imagesLoadedAt=prior.get(r.recordId).imagesLoadedAt;}
     }
@@ -54,6 +65,7 @@
   if(liveOwner!==state||activePortfolio!==p){
    liveOwner=state;activePortfolio=p;if(p)refreshStamp.set(p,new Map());
    if(liveTimer!==null){clearTimeout(liveTimer);liveTimer=null;}
+   if(p&&N.checkOfficeConnection)void N.checkOfficeConnection().catch(()=>{});
   }
   if(!p||liveTimer!==null)return;
   const seen=refreshStamp.get(p)||new Map();refreshStamp.set(p,seen);
@@ -81,10 +93,12 @@
   const projects=[...new Set(c.snapshot.records.map(r=>r.projectId).filter(x=>/^\d+$/.test(x||'')))];
   N.patch();
   try{
+   if(await N.checkOfficeConnection()!==c.snapshot.source.connectionId)throw Error('Office connection changed; refresh the snapshot first.');
+   guard();
    for(const projectId of projects){
     guard();job.progress=(done+failed)+' / '+projects.length;N.patch();
     try{
-     const query=source==='query'?'projectId='+encodeURIComponent(projectId)+'&connectionId='+encodeURIComponent(c.snapshot.source.connectionId||''):'profileId='+encodeURIComponent(profile)+'&projectId='+encodeURIComponent(projectId);
+     const query=source==='query'?'projectId='+encodeURIComponent(projectId)+'&connectionId='+encodeURIComponent(c.snapshot.source.connectionId||''):'profileId='+encodeURIComponent(profile)+'&projectId='+encodeURIComponent(projectId)+'&connectionId='+encodeURIComponent(c.snapshot.source.connectionId||'');
      const listPath=source==='query'?'./api/v1/office-query/project-images?':'./api/v1/hotel-context/images?';
      const imagePath=source==='query'?'./api/v1/office-query/project-image?':'./api/v1/hotel-context/image?';
      const items=await get(listPath+query,job.controller.signal);guard();
@@ -99,6 +113,7 @@
       const assetId=await V.media.registerDecoded(new File([blob],item.name||item.fileId,{type:blob.type}),src,image);guard();
       images[item.role]={assetId,sourceFileId:item.fileId,sourceProjectId:projectId,sourceProfileId:profile};
      }
+     if(await N.checkOfficeConnection()!==c.snapshot.source.connectionId)throw Error('Office connection changed; refresh the snapshot first.');
      guard();const now=new Date().toISOString();
      const saved=await N.change(p,'nspDataControls',rows=>{const target=rows.find(x=>x.id===id&&x.type==='hotelContext');if(!target||signature(p,target)!==sig||JSON.stringify(target.snapshot)!==expected)return false;for(const r of target.snapshot.records)if(r.projectId===projectId){r.hotelImages=images;r.imagesLoadedAt=now;}},{skipPagination:true});
      if(!saved)throw Error('ثبت Snapshot تصویر انجام نشد.');expected=JSON.stringify(N.collections(p).find(x=>x.id===id).snapshot);done++;
@@ -113,11 +128,16 @@
   finally{if(state===owner&&state.activeWorkspaceId===workspace&&N.storeBy(p.id)===p){N.patch();V.editor.nspRefresh?.(p.pages.map(pg=>pg.id));}}
  }
  function loadProfiles(force=false){
-  if(profiles.pending||!force&&(profiles.items!==null||profiles.error))return;
-  profiles.pending=get('./api/v1/hotel-context/profiles').then(items=>{
+  if(profiles.pending||!force&&(profiles.items!==null||profiles.error)||!N.checkOfficeConnection)return;
+  const job=Promise.resolve().then(async()=>{
+   const expected=await N.checkOfficeConnection();
+   if(profiles.pending!==job)return;
+   const items=await get('./api/v1/hotel-context/profiles?connectionId='+encodeURIComponent(expected));
+   if(await N.checkOfficeConnection()!==expected||profiles.pending!==job)return;
    if(!Array.isArray(items)||items.some(x=>!N.idOk(x.id)||typeof x.name!=='string'))throw Error('فهرست پروفایل معتبر نیست.');
    profiles.items=items;profiles.error='';
-  }).catch(error=>{profiles.error=String(error.message||error);}).finally(()=>{profiles.pending=null;N.patch();});
+  }).catch(error=>{if(profiles.pending===job)profiles.error=String(error.message||error);}).finally(()=>{if(profiles.pending===job){profiles.pending=null;N.patch();}});
+  profiles.pending=job;
  }
  function mount(host,p,c){
   const {make,btn,field,selector}=N,k=key(p,c.id),last=jobs.get(k),job=last?.signature===signature(p,c)?last:null,saved=c.snapshot,source=sourceKind(c);
@@ -151,6 +171,11 @@
   if(job?.error||source==='legacy'&&profiles.error)host.append(make('p',{class:'muted',text:job?.error||profiles.error}));
   if(job?.progress)host.append(make('p',{class:'muted',text:'Images: '+job.progress}));
  }
+ N.officeConnectionChanged=()=>{
+  profiles.items=null;profiles.pending=null;profiles.error='';
+  for(const job of jobs.values())if(job.state==='Loading'&&job.controller)job.controller.abort();
+  if(tab==='visual')N.patch();
+ };
  N.mountHotelContext=mount;N.refreshHotelContext=refresh;N.loadHotelImages=loadImages;
  N.hotelContextState=(p,id)=>jobs.get(key(p,id))?.state;
  N.scheduleLiveHotelContexts=scheduleLive;

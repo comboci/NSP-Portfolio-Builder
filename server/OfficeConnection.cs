@@ -2,7 +2,10 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
+using System.Security.Cryptography;
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Configuration;
 
 namespace NSP.Portfolio.Server;
 
@@ -11,8 +14,26 @@ namespace NSP.Portfolio.Server;
 internal sealed class OfficeConnection(IHttpClientFactory clients,IConfiguration configuration,string dataRoot)
 {
     internal sealed record Input(string? BaseUrl,string? UserName,string? Password);
-    private sealed record Stored(string BaseUrl,string UserName,string ProtectedPassword);
-    private sealed record Credentials(Uri BaseUri,string UserName,string Password,string Bearer);
+    private sealed record Stored(string BaseUrl,string UserName,string ProtectedPassword,string? SourceGeneration=null);
+    private sealed record Credentials(Uri BaseUri,string UserName,string Password,string Bearer,string? SourceGeneration=null);
+    private readonly byte[] transientGeneration=RandomNumberGenerator.GetBytes(32);
+    internal sealed class SourceChangedException():InvalidOperationException("Office connection changed; reload the schema or refresh the data snapshot.");
+    // No password hash, username, URL or generation key is exposed as a source ID.
+    // The secret generation is stored alongside the protected configuration, not
+    // in the workspace. HMAC also covers changes to credentials made outside Save.
+    private string SourceId(Credentials credential)
+    {
+        byte[] key=transientGeneration;
+        if(credential.SourceGeneration is not null)
+        {
+            if(credential.SourceGeneration.Length!=64||!credential.SourceGeneration.All(char.IsAsciiHexDigit))
+                throw new InvalidOperationException("Invalid Office connection generation; reconfigure the connection.");
+            key=Convert.FromHexString(credential.SourceGeneration);
+        }
+        byte[] input=JsonSerializer.SerializeToUtf8Bytes(new[]{credential.BaseUri.AbsoluteUri,credential.UserName,credential.Password,credential.Bearer});
+        try{return Convert.ToHexString(HMACSHA256.HashData(key,input)).ToLowerInvariant();}
+        finally{CryptographicOperations.ZeroMemory(input);if(!ReferenceEquals(key,transientGeneration))CryptographicOperations.ZeroMemory(key);}
+    }
     private static readonly JsonSerializerOptions JsonOptions=new(JsonSerializerDefaults.Web);
     private readonly SemaphoreSlim gate=new(1,1);
     private IDataProtectionProvider? protection;
@@ -94,7 +115,7 @@ internal sealed class OfficeConnection(IHttpClientFactory clients,IConfiguration
         var saved=ReadStored();
         if(saved is not null)
         {
-            try{return new(ValidateUrl(saved.BaseUrl),saved.UserName,Protector().Unprotect(saved.ProtectedPassword),"");}
+            try{return new(ValidateUrl(saved.BaseUrl),saved.UserName,Protector().Unprotect(saved.ProtectedPassword),"",saved.SourceGeneration);}
             catch(System.Security.Cryptography.CryptographicException){throw new InvalidOperationException("Office credentials cannot be decrypted; reconfigure the connection.");}
         }
         var url=configuration["Portfolio:OfficeConnection:BaseUrl"]??"";
@@ -118,7 +139,7 @@ internal sealed class OfficeConnection(IHttpClientFactory clients,IConfiguration
             password=existing.Password;
         }
         if(password.Length is 0 or >512)throw new InvalidOperationException("Enter a valid Office password.");
-        return new(uri,name,password,"");
+        return new(uri,name,password,"",Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant());
     }
     internal async Task<object> Status(CancellationToken ct)
     {
@@ -128,7 +149,9 @@ internal sealed class OfficeConnection(IHttpClientFactory clients,IConfiguration
             var saved=ReadStored();
             var url=saved?.BaseUrl??configuration["Portfolio:OfficeConnection:BaseUrl"];
             if(string.IsNullOrWhiteSpace(url))url=configuration["Portfolio:HotelSource:BaseUrl"]??"";
+            var credential=ReadCredentials();
             return new{baseUrl=url,userName=saved?.UserName??configuration["Portfolio:OfficeConnection:UserName"]??"",
+                connectionId=credential is null?null:SourceId(credential),
                 passwordSet=saved is not null||!string.IsNullOrEmpty(configuration["Portfolio:OfficeConnection:Password"]),
                 configured=!string.IsNullOrWhiteSpace(url),status=lastStatus,allowInsecureHttpLan=configuration.GetValue("Portfolio:OfficeConnection:AllowInsecureHttpLan",false),
                 allowInsecureLanCredentials=AllowLanCredentials};
@@ -174,7 +197,7 @@ internal sealed class OfficeConnection(IHttpClientFactory clients,IConfiguration
                 string.Join("; ",checks.Select(c=>c.Entity+": "+c.Detail)));
             if(save)
             {
-                var stored=new Stored(candidate.BaseUri.AbsoluteUri,candidate.UserName,Protector().Protect(candidate.Password));
+                var stored=new Stored(candidate.BaseUri.AbsoluteUri,candidate.UserName,Protector().Protect(candidate.Password),candidate.SourceGeneration);
                 var file=ConfigPath(true);var temporary=file+"."+Guid.NewGuid().ToString("N")+".tmp";
                 try{File.WriteAllBytes(temporary,JsonSerializer.SerializeToUtf8Bytes(stored,JsonOptions));
                     if(!OperatingSystem.IsWindows())File.SetUnixFileMode(temporary,UnixFileMode.UserRead|UnixFileMode.UserWrite);
@@ -182,7 +205,7 @@ internal sealed class OfficeConnection(IHttpClientFactory clients,IConfiguration
                 finally{if(File.Exists(temporary))File.Delete(temporary);}
                 activeSession?.Dispose();activeSession=null;activeCredentials=null;lastStatus="Connected";
             }
-            return new{status="Connected",saved=save,authenticated=true,projects,persons,companies,parties,
+            return new{status="Connected",saved=save,connectionId=save?session.SourceId:null,authenticated=true,projects,persons,companies,parties,
                 supportsRelated=projects&&checks[0].SupportsRelated,checks};
         }
         finally{gate.Release();}
@@ -208,12 +231,13 @@ internal sealed class OfficeConnection(IHttpClientFactory clients,IConfiguration
                 {session.Dispose();activeSession=null;activeCredentials=null;}
             }
         }
+        catch(SourceChangedException){throw;}
         catch{lastStatus="Unavailable";throw;}
         finally{gate.Release();}
     }
     private async Task<Session> Login(HttpClient client,Credentials credential,CancellationToken ct)
     {
-        var session=new Session(client,credential.BaseUri,credential.Bearer);
+        var session=new Session(client,credential.BaseUri,credential.Bearer,SourceId(credential));
         if(credential.UserName.Length==0)
         {
             if(credential.Bearer.Length==0)throw new InvalidOperationException("Configure Office username and password.");
@@ -231,9 +255,14 @@ internal sealed class OfficeConnection(IHttpClientFactory clients,IConfiguration
         }
         catch{nextLoginUtc=DateTimeOffset.UtcNow.AddSeconds(4);throw;}
     }
-    internal sealed class Session(HttpClient client,Uri root,string bearer):IDisposable
+    internal sealed class Session(HttpClient client,Uri root,string bearer,string sourceId):IDisposable
     {
-        internal string SourceId=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(root.AbsoluteUri))).ToLowerInvariant();
+        internal string SourceId=>sourceId;
+        internal void RequireSource(string? expected)
+        {
+            if(expected is not null&&!string.Equals(expected,SourceId,StringComparison.Ordinal))
+                throw new SourceChangedException();
+        }
         private readonly CookieContainer cookies=new();
         private Uri Target(string relative)
         {

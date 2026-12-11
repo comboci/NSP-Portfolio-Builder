@@ -48,7 +48,8 @@
   if(value==null)return null;
   if(!value||value.schemaVersion!==1||value.source?.provider!=='NSPOffice'||!idOk(value.source.profileId)||
    value.source.kind!=null&&!['legacy','query'].includes(value.source.kind)||
-   value.source.kind==='query'&&(!idOk(value.source.revision)||!(/^[a-f0-9]{64}$/).test(value.source.connectionId||''))||typeof value.loadedAt!=='string'||!Number.isFinite(Date.parse(value.loadedAt))||!Array.isArray(value.records)||value.records.length>2000)throw Error('Hotel Context snapshot معتبر نیست.');
+   value.source.kind==='query'&&(!idOk(value.source.revision)||!(/^[a-f0-9]{64}$/).test(value.source.connectionId||''))||
+   value.source.connectionId!=null&&(typeof value.source.connectionId!=='string'||!(/^[a-f0-9]{64}$/).test(value.source.connectionId))||typeof value.loadedAt!=='string'||!Number.isFinite(Date.parse(value.loadedAt))||!Array.isArray(value.records)||value.records.length>2000)throw Error('Hotel Context snapshot معتبر نیست.');
   const ids=new Set();
   for(const r of value.records){
    if(!r||!idOk(r.recordId)||ids.has(r.recordId)||![r.hotelId,r.projectId].some(idOk)||['hotelId','projectId'].some(k=>r[k]!=null&&!idOk(r[k])))throw Error('شناسهٔ رکورد Hotel Context معتبر نیست.');

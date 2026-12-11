@@ -10,8 +10,7 @@ internal sealed class HotelResumeSource(OfficeConnection connection)
     internal sealed record SourceImageBytes(byte[] Bytes,string ContentType);
     private static void RequireSource(OfficeConnection.Session session,string? expected)
     {
-        if(expected is not null&&!string.Equals(expected,session.SourceId,StringComparison.Ordinal))
-            throw new InvalidOperationException("Office server changed; refresh the data snapshot before loading images.");
+        session.RequireSource(expected);
     }
     private Task<JsonDocument> Read(string relative,CancellationToken ct,string? expectedSource=null)=>connection.Run(s=>{
         RequireSource(s,expectedSource);
@@ -23,21 +22,21 @@ internal sealed class HotelResumeSource(OfficeConnection connection)
     {var v=Field(row,key);return v?.ValueKind is JsonValueKind.String? v.Value.GetString():v?.ValueKind is JsonValueKind.Number?v.Value.GetRawText():null;}
     private static double? Number(JsonElement row,string key)
     {var v=Field(row,key);return v is {ValueKind:JsonValueKind.Number} n&&n.TryGetDouble(out var d)&&double.IsFinite(d)?d:null;}
-    public async Task<object> Profiles(CancellationToken ct)
+    public async Task<object> Profiles(CancellationToken ct,string? expectedSource=null)
     {
-        using var doc=await Read("api/v1/portfolio/profiles",ct);
+        using var doc=await Read("api/v1/portfolio/profiles",ct,expectedSource);
         if(doc.RootElement.ValueKind!=JsonValueKind.Array||doc.RootElement.GetArrayLength()>1000)throw new InvalidDataException("Invalid profiles response.");
         return doc.RootElement.EnumerateArray().Select(p=>new{id=Text(p,"id"),name=Text(p,"name")}).ToArray();
     }
-    public async Task<SourceImage[]> Images(long profileId,long projectId,CancellationToken ct)
+    public async Task<SourceImage[]> Images(long profileId,long projectId,CancellationToken ct,string? expectedSource=null)
     {
-        using(var membership=await Read("api/v1/portfolio/projects?profileId="+profileId.ToString(System.Globalization.CultureInfo.InvariantCulture),ct))
+        using(var membership=await Read("api/v1/portfolio/projects?profileId="+profileId.ToString(System.Globalization.CultureInfo.InvariantCulture),ct,expectedSource))
         {
             if(membership.RootElement.ValueKind!=JsonValueKind.Array||membership.RootElement.GetArrayLength()>2000||
                 !membership.RootElement.EnumerateArray().Any(r=>Text(r,"id")==projectId.ToString(System.Globalization.CultureInfo.InvariantCulture)))
                 throw new InvalidDataException("Project is not in this resume profile.");
         }
-        return await ProjectImages(projectId,ct);
+        return await ProjectImages(projectId,ct,expectedSource);
     }
     public async Task<SourceImage[]> ProjectImages(long projectId,CancellationToken ct,string? expectedSource=null)
     {
@@ -59,10 +58,10 @@ internal sealed class HotelResumeSource(OfficeConnection connection)
         }
         return result.ToArray();
     }
-    public async Task<SourceImageBytes> Image(long profileId,long projectId,long fileId,CancellationToken ct)
+    public async Task<SourceImageBytes> Image(long profileId,long projectId,long fileId,CancellationToken ct,string? expectedSource=null)
     {
-        var image=(await Images(profileId,projectId,ct)).FirstOrDefault(i=>i.FileId==fileId.ToString(System.Globalization.CultureInfo.InvariantCulture));
-        return await AssignedImage(projectId,fileId,image,ct);
+        var image=(await Images(profileId,projectId,ct,expectedSource)).FirstOrDefault(i=>i.FileId==fileId.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        return await AssignedImage(projectId,fileId,image,ct,expectedSource);
     }
     public async Task<SourceImageBytes> ProjectImage(long projectId,long fileId,CancellationToken ct,string? expectedSource=null)
     {
@@ -80,9 +79,10 @@ internal sealed class HotelResumeSource(OfficeConnection connection)
             throw new InvalidDataException("Project image size or type changed.");
         return new(response.Bytes,image.ContentType);
     }
-    public async Task<object> Load(long profileId,CancellationToken ct)
+    public Task<object> Load(long profileId,CancellationToken ct,string? expectedSource=null)=>connection.Run<object>(async s=>
     {
-        using var doc=await Read("api/v1/portfolio/projects?profileId="+profileId.ToString(System.Globalization.CultureInfo.InvariantCulture),ct);
+        s.RequireSource(expectedSource);
+        using var doc=await s.Json("api/v1/portfolio/projects?profileId="+profileId.ToString(System.Globalization.CultureInfo.InvariantCulture),HttpMethod.Get,null,ct);
         if(doc.RootElement.ValueKind!=JsonValueKind.Array||doc.RootElement.GetArrayLength()>2000)throw new InvalidDataException("Invalid projects response.");
         var records=doc.RootElement.EnumerateArray().Select(r=>new{
             recordId=Text(r,"id"),projectId=Text(r,"id"),hotelId=Text(r,"hotelId"),
@@ -97,6 +97,6 @@ internal sealed class HotelResumeSource(OfficeConnection connection)
             description=Text(r,"description"),resumeText=Text(r,"resumeText"),lastModified=Text(r,"lastModified"),
             hotelImages=Field(r,"hotelImages")?.Clone(),logo=Field(r,"logo")?.Clone()
         }).ToArray();
-        return new{schemaVersion=1,source=new{provider="NSPOffice",profileId=profileId.ToString(System.Globalization.CultureInfo.InvariantCulture)},loadedAt=DateTimeOffset.UtcNow.ToString("O"),records};
-    }
+        return new{schemaVersion=1,source=new{provider="NSPOffice",profileId=profileId.ToString(System.Globalization.CultureInfo.InvariantCulture),kind="legacy",connectionId=s.SourceId},loadedAt=DateTimeOffset.UtcNow.ToString("O"),records};
+    },ct);
 }

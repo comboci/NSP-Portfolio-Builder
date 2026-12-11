@@ -52,4 +52,5 @@ try{
     catch(InvalidOperationException){Check(true,"relative data root blocked");}
     Check(!Directory.EnumerateFiles(Path.Combine(data,"assets")).Any(),"health probe leaves no file");
 }finally{Directory.Delete(tmp,true);}
+await OfficeIdentityTests.Run(Check);
 Console.WriteLine("PASS deployment policy: "+tests+" assertions");

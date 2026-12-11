@@ -141,11 +141,14 @@ function auditQueryUi(source){
  const state={activeWorkspaceId:'audit',portfolios:[],globalQueries:[]};
  const selections=['projects','persons','companies'].map(entity=>({entity,filter:null,sort:'id',descending:false,fields:['id']}));
  state.globalQueries=[{id:'query-audit',revision:'r1',name:'Audit',entity:'projects',filter:null,sort:'id',descending:false,selections,relationMode:'related',relationLogic:'and'}];
- const pending=[];let uidCounter=0;
- const fetch=(path,options)=>new Promise(resolve=>pending.push({path,body:options.body,resolve:data=>resolve({ok:true,status:200,json:async()=>data})}));
+ const pending=[];let uidCounter=0,connectionId='a'.repeat(64);
+ const fetch=(path,options)=>{
+  if(path.endsWith('/office-connection'))return Promise.resolve({ok:true,status:200,json:async()=>({configured:true,connectionId})});
+  return new Promise(resolve=>pending.push({path,body:options.body,resolve:data=>resolve({ok:true,status:200,json:async()=>({connectionId,...data})})}));
+ };
  const start=source.indexOf(" 'use strict';"),end=source.indexOf(' const settingsBefore=settingsView;');
  if(start<0||end<=start)throw Error('Missing Query Builder source boundary');
- const ui=new Function('V','state','fetch','uid','v329CanMutate','confirm','alert',source.slice(start,end)+'\nreturn {queryBuilder};')({nsp:{make,btn,field,selector}},state,fetch,()=>String(++uidCounter),()=>true,()=>true,()=>{});
+ const ui=new Function('V','state','fetch','uid','v329CanMutate','confirm','alert',source.slice(start,end)+'\nreturn {queryBuilder,adoptOfficeConnection,currentSnapshot};')({nsp:{make,btn,field,selector}},state,fetch,()=>String(++uidCounter),()=>true,()=>true,()=>{});
  const find=(root,predicate)=>{if(predicate(root))return root;for(const child of root.children||[]){const result=find(child,predicate);if(result)return result;}};
  const byText=(root,label)=>find(root,n=>n.tag==='button'&&n.textContent===label);
  const byLabel=(root,label)=>find(root,n=>n.tag==='label'&&n.children[0]?.textContent===label)?.children[1];
@@ -155,13 +158,13 @@ function auditQueryUi(source){
  const mount=()=>{const host=make('section');ui.queryBuilder(host);return host;};
  const open=()=>{const host=mount();byText(host,'Edit').onclick();return host;};
  const settle=async()=>{for(let i=0;i<32;i++)await Promise.resolve();};
- const schema=()=>{for(const r of pending.splice(0)){const entity=r.path.split('/').at(-2);r.resolve({version:1,entity,supportsRelated:true,fields:[{name:'id',type:'integer',sortable:true,operators:['eq']},{name:'city',type:'text',sortable:true,operators:['eq']}]});}};
- return {mount,open,byText,byLabel,byClass,output,status,pending,settle,schema};
+ const schema=(sourceId=connectionId)=>{for(const r of pending.splice(0)){const entity=r.path.split('/').at(-2);r.resolve({version:1,entity,connectionId:sourceId,supportsRelated:true,fields:[{name:'id',type:'integer',sortable:true,operators:['eq']},{name:'city',type:'text',sortable:true,operators:['eq']}]});}};
+ return {mount,open,byText,byLabel,byClass,output,status,pending,settle,schema,state,currentSnapshot:ui.currentSnapshot,setConnection:id=>{connectionId=id;},observeConnection:ui.adoptOfficeConnection};
 }
 
 async function auditBusyRelationship(source,assert){
  const h=auditQueryUi(source),host=h.open(),relationship=h.byLabel(host,'Relationship'),logic=h.byLabel(host,'Persons / Companies');
- h.byText(host,'Connect').onclick();
+ h.byText(host,'Connect').onclick();await h.settle();
  assert.equal(h.pending.length,3);assert.equal(relationship.disabled,true);assert.equal(logic.disabled,true);
  assert.equal(h.byClass(host,'v355-filter-host').inert,true);
  relationship.value='separate';relationship.onchange();assert.equal(relationship.value,'related');
@@ -176,8 +179,8 @@ async function auditBusyRelationship(source,assert){
 
 async function auditPreviewDraft(source,assert){
  const h=auditQueryUi(source),host=h.open();
- h.byText(host,'Connect').onclick();h.schema();await h.settle();
- h.byText(host,'Preview').onclick();assert.equal(h.pending.length,1);
+ h.byText(host,'Connect').onclick();await h.settle();h.schema();await h.settle();
+ h.byText(host,'Preview').onclick();await h.settle();assert.equal(h.pending.length,1);
  const filter=h.byClass(host,'v355-filter-host'),out=h.output(host);
  assert.equal(filter.inert,true);
  // Deliberately bypass the DOM interaction lock to prove the response signature guard.
@@ -185,7 +188,7 @@ async function auditPreviewDraft(source,assert){
  h.pending.shift().resolve({entity:'projects',page:1,items:[],hasMore:false});await h.settle();
  assert.equal(out.childElementCount,0);assert.equal(filter.inert,false);
  assert.match(h.status(host).textContent,/Query changed/);
- h.byText(host,'Preview').onclick();assert.equal(JSON.parse(h.pending[0].body).sort,'city');
+ h.byText(host,'Preview').onclick();await h.settle();assert.equal(JSON.parse(h.pending[0].body).sort,'city');
  h.pending.shift().resolve({entity:'projects',page:1,items:[],hasMore:false});await h.settle();
  assert.ok(out.childElementCount>0);
  const name=h.byLabel(host,'Query Name');name.value='Changed';name.oninput();
@@ -194,15 +197,75 @@ async function auditPreviewDraft(source,assert){
 }
 
 async function auditRemount(source,assert){
- const h=auditQueryUi(source),old=h.open();h.byText(old,'Connect').onclick();
+ const h=auditQueryUi(source),old=h.open();h.byText(old,'Connect').onclick();await h.settle();
  old.isConnected=false;const replacement=h.mount();
  assert.equal(h.byText(replacement,'Connect').disabled,true);
  h.schema();await h.settle();
  assert.equal(h.byText(replacement,'Connect').disabled,false);
  assert.equal(h.byClass(replacement,'v355-filter-host').inert,false);
- h.byText(replacement,'Connect').onclick();h.schema();await h.settle();
+ h.byText(replacement,'Connect').onclick();await h.settle();h.schema();await h.settle();
  assert.equal(h.byText(replacement,'Preview').disabled,false);
 }
 test('PB-AUD-01 locks both relationship controls and recovers after deferred schema',()=>auditBusyRelationship(query,assert));
 test('PB-AUD-09 rejects changed-draft preview and invalidates completed output',()=>auditPreviewDraft(query,assert));
 test('PB-AUD-01 releases replacement view after an in-flight request',()=>auditRemount(query,assert));
+
+
+// PB-AUD-03 / 07: an Office source change must invalidate draft fields and
+// reject late/mixed-source responses, even with identical profile/record IDs.
+async function auditOfficeSchemaIsolation(source,assert){
+ const h=auditQueryUi(source),host=h.open(),a='a'.repeat(64),b='b'.repeat(64);
+ h.byText(host,'Connect').onclick();await h.settle();assert.equal(h.pending.length,3);
+ assert.ok(h.pending.every(r=>r.path.endsWith('connectionId='+a)));
+ h.schema();await h.settle();assert.equal(h.byText(host,'Preview').disabled,false);
+ h.setConnection(b);
+ h.byText(host,'Preview').onclick();await h.settle();
+ assert.equal(h.pending.length,0);assert.equal(h.byText(host,'Preview').disabled,true);
+ assert.equal(h.byText(host,'Save Query').disabled,true);
+ assert.equal(h.output(host).childElementCount,0);
+ h.byText(host,'Connect').onclick();await h.settle();
+ assert.ok(h.pending.every(r=>r.path.endsWith('connectionId='+b)));
+ h.schema(a);await h.settle();assert.equal(h.byText(host,'Preview').disabled,true);
+ h.byText(host,'Connect').onclick();await h.settle();h.schema(b);await h.settle();
+ assert.equal(h.byText(host,'Preview').disabled,false);
+ h.byText(host,'Preview').onclick();await h.settle();assert.equal(JSON.parse(h.pending[0].body).connectionId,b);
+ h.setConnection(a);h.pending.shift().resolve({connectionId:b,entity:'projects',page:1,items:[],hasMore:false});
+ await h.settle();assert.equal(h.output(host).childElementCount,0);assert.equal(h.byText(host,'Preview').disabled,true);
+}
+function auditSnapshotIdentity(source,hotelSource,assert){
+ const h=auditQueryUi(source),a='a'.repeat(64),b='b'.repeat(64),portfolio={};
+ h.observeConnection(a);
+ const query={sourceKind:'query',sourceProfileId:'query-audit',snapshot:{source:{kind:'query',profileId:'query-audit',revision:'r1',connectionId:a}}};
+ const legacy={sourceProfileId:'1',snapshot:{source:{profileId:'1'}}};
+ assert.equal(h.currentSnapshot(portfolio,query),true);
+ assert.equal(h.currentSnapshot(portfolio,legacy),false);
+ legacy.snapshot.source.connectionId=a;assert.equal(h.currentSnapshot(portfolio,legacy),true);
+ h.observeConnection(b);assert.equal(h.currentSnapshot(portfolio,query),false);assert.equal(h.currentSnapshot(portfolio,legacy),false);
+ query.snapshot.source.connectionId=b;assert.equal(h.currentSnapshot(portfolio,query),true);
+ query.snapshot.source.revision='r0';assert.equal(h.currentSnapshot(portfolio,query),false);
+ h.observeConnection(null);assert.equal(h.currentSnapshot(portfolio,legacy),false);
+ const start=hotelSource.indexOf(' const sourceIdOk='),end=hotelSource.indexOf(' const currentSnapshot=',start);
+ assert.ok(start>=0&&end>start);
+ const same=new Function(hotelSource.slice(start,end)+'\nreturn sameSnapshotSource;')();
+ const prior={source:{profileId:'1',connectionId:a}};
+ assert.equal(same(prior,{source:{profileId:'1',kind:'legacy',connectionId:a}}),true);
+ assert.equal(same(prior,{source:{profileId:'1',connectionId:b}}),false);
+ assert.equal(same({source:{profileId:'1'}},{source:{profileId:'1'}}),false);
+ assert.equal(same(prior,{source:{profileId:'1',kind:'query',connectionId:a}}),false);
+}
+function auditServerIdentityContracts(connection,querySource,hotelSource,programSource,assert){
+ assert.match(connection,/HMACSHA256\.HashData\(key,input\)/);
+ assert.match(connection,/SourceGeneration=null/);
+ assert.match(connection,/Protector\(\)\.Protect\(candidate\.Password\),candidate\.SourceGeneration/);
+ assert.match(connection,/connectionId=save\?session\.SourceId:null/);
+ assert.match(connection,/RequireSource\(string\? expected\)/);
+ assert.match(querySource,/s\.RequireSource\(request\.ConnectionId\)/);
+ assert.match(querySource,/connectionId=s\.SourceId/);
+ assert.match(hotelSource,/kind="legacy",connectionId=s\.SourceId/);
+ assert.match(hotelSource,/Images\(profileId,projectId,ct,expectedSource\)/);
+ assert.match(programSource,/source\.Image\(profileId,projectId,fileId,ct,connectionId\)/);
+ assert.match(programSource,/SourceChangedException=>Results\.Json\([^\n]+409/);
+}
+test('PB-AUD-07 schema and preview are isolated by the verified Office generation',()=>auditOfficeSchemaIsolation(query,assert));
+test('PB-AUD-03 unverified and different-source snapshots remain cached; no image carryover',()=>auditSnapshotIdentity(query,hotel,assert));
+test('PB-AUD-03 source generation, legacy image guard and server response contracts',()=>auditServerIdentityContracts(read('../OfficeConnection.cs'),read('../OfficeQuerySource.cs'),read('../HotelResumeSource.cs'),read('../Program.cs'),assert));
