@@ -5,6 +5,12 @@
  const order=['name','stars','city','year','systems','province','country','description','resumeText'],roles=['large','small','square','rectangle'];
  const clamp=(v,d,min,max)=>v==null||v===''||!Number.isFinite(Number(v))?d:Math.min(max,Math.max(min,Number(v)));
  const str=x=>x==null?'':String(x).trim();
+ function location(hotel,opt){
+  const city=str(hotel.city),country=str(hotel.country);
+  if(opt.cardLocation!=='city-country')return city;
+  if(!city||!country||city.toLowerCase()===country.toLowerCase())return city||country;
+  return city+(opt.direction==='rtl'?'، ':', ')+country;
+ }
  const paint=(x,d)=>/^(?:#[0-9a-f]{3,8}|transparent)$/i.test(str(x))?str(x):d;
  function bind(o,scope,tools,hotel,base,r,grid,layoutKey){
   let {x,y,w,h}=r;if(w<8||h<8)return [];
@@ -39,7 +45,7 @@
   const body=clamp(opt.fontSize,grid?h*.055:h*.0258,2,100);
   const space=Math.min(clamp(opt.spacing,0,0,60),Math.max(0,(1-rows[4][0]-rows[4][1])*h/4));
   const mode=['none','text','icon','both'].includes(opt.systemMode)?opt.systemMode:'both';
-  const stars=Number(hotel.stars),vals={name:str(hotel.hotelName||hotel.projectName),stars:Number.isInteger(stars)&&stars>0&&stars<=5?'★'.repeat(stars):'',city:str(hotel.city),year:str(hotel.year),province:str(hotel.province),country:str(hotel.country),description:str(hotel.description),resumeText:str(hotel.resumeText)};
+  const stars=Number(hotel.stars),vals={name:str(hotel.hotelName||hotel.projectName),stars:Number.isInteger(stars)&&stars>0&&stars<=5?Array(stars).fill('★').join(opt.cardSpacedStars?'\u2009':''):'',city:location(hotel,opt),year:str(hotel.year),province:str(hotel.province),country:str(hotel.country),description:str(hotel.description),resumeText:str(hotel.resumeText)};
   const shown=selectedOrder.filter(k=>fields.has(k)&&(k==='systems'||vals[k])),variableRows=shown.some(k=>!['name','stars','city','year','systems'].includes(k));
   for(let i=0;i<selectedOrder.length;i++){
    const key=selectedOrder[i];if(!fields.has(key)||key!=='systems'&&!vals[key])continue;
@@ -49,7 +55,7 @@
     if(mode==='none')continue;
     if(!rh){if(hotel.systems?.length)out.nspIssue='فضای نمایش سیستم‌های هتل کافی نیست.';continue;}
     const systems=tools.systems(hotel,scope)||[],gap=Math.max(1,Math.min(8,tw*.02)),vertical=['vertical','column'].includes(opt.iconLayout);
-    const heading=!grid&&rh>20?Math.min(rh*.28,body*1.35):0;
+    const heading=!grid&&opt.cardSystemsHeading!==false&&rh>20?Math.min(rh*.28,body*1.35):0;
     if(heading&&systems.length)emit('systems-heading',rtl?'سیستم‌های اجراشده':'IMPLEMENTED SYSTEMS',top,heading,Math.min(body*1.04,heading*.82),orange,tx,tw,{fontWeight:'bold'});
     const av=Math.max(0,rh-heading-(heading?gap:0)),first=top+rh-av;
     const icon=clamp(opt.iconSize,Math.min(grid?16:36,av*.65),4,100),boxH=vertical?Math.min(av,Math.max(icon,body*1.35)):av;

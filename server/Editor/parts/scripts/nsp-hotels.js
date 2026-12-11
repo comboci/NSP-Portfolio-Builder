@@ -62,6 +62,7 @@ function options(v={}){
  const im=v?.imageEdit||{};
  return {contextFilter:typeof v.contextFilter==='string'?v.contextFilter.slice(0,200):'',contextRecordIds:Array.isArray(v.contextRecordIds)?[...new Set(v.contextRecordIds.filter(idOk))].slice(0,2000):[],paginate:v.paginate===true,fields:order(v.fields),order:order(v.order),elementOrder:order(v.elementOrder||v.order),showImage:v.showImage!==false,imageRole:e(v.imageRole,roles,'large'),
  systemMode:e(v.systemMode,['none','text','icon','both'],'both'),
+ cardLocation:e(v.cardLocation,['city','city-country'],'city'),cardSystemsHeading:v.cardSystemsHeading!==false,cardSpacedStars:v.cardSpacedStars===true,
  fontFamily:fonts.includes(v.fontFamily)||window.NspSystemFonts?.isFamily(v.fontFamily)?v.fontFamily:'Tahoma',
  fontWeight:e(v.fontWeight,['normal','bold'],'normal'),
  fontSize:bounds(v.fontSize,6,150,20),color:clr(v.color,'#152638'),background:clr(v.background,'#ffffff'),borderColor:clr(v.borderColor,'#dcd3c5'),borderWidth:bounds(v.borderWidth,0,16,1),
@@ -336,6 +337,8 @@ function panel(o,off){
  pick('چینش','align',[['right','راست'],['center','وسط'],['left','چپ'],['justify','دوطرفه']]);pick('جهت متن','direction',[['rtl','RTL'],['ltr','LTR']]);pick('زبان نام سامانه','systemLabelLanguage',[['auto','طبق جهت متن'],['fa','فارسی'],['en','English'],['generic','نام عمومی']]);inp('فاصلهٔ خطوط','lineHeight');
  if(o.nspBase==='hotelText'){pick('Bullet','bullet',[['','بدون'],['•','•'],['–','–'],['◦','◦'],['★','★']]);inp('تورفتگی جزئیات','indent');inp('جداکننده','separator',v.separator,'text');pick('نمایش ستاره','starsFormat',[['parentheses','تعداد در پرانتز'],['symbols','نماد ستاره']]);check('چندخطی','multiLine',v.multiLine);if(!v.multiLine){pick('جریان رکوردها','recordFlow',[['newline','هر هتل خط جدید'],['inline','پشت سر هم']]);if(v.recordFlow==='inline')inp('جداکننده رکورد','recordSeparator',v.recordSeparator,'text');}inp('فاصله رکوردها','recordGap');}
  else{check('نمایش عکس','showImage',v.showImage);pick('نقش تصویر','imageRole',roles.map(k=>[k,k]));pick('سیستم‌ها','systemMode',[['none','None'],['text','Text'],['icon','Icon'],['both','Icon + Text']]);
+  pick('متن مکان','cardLocation',[['city','فقط شهر'],['city-country','شهر و کشور']]);check('فاصله بین ستاره‌ها','cardSpacedStars',v.cardSpacedStars);
+  if(o.nspBase==='hotelView')check('عنوان خودکار سیستم‌ها','cardSystemsHeading',v.cardSystemsHeading);
   inp('اندازه آیکون','iconSize');pick('چیدمان آیکون','iconLayout',[['row','ردیف'],['column','ستون']]);inp('فاصله','spacing');inp('رنگ کادر','borderColor',undefined,'color');inp('ضخامت کادر','borderWidth');
   for(const [k,t] of [['zoom','بزرگنمایی'],['x','جابجایی X'],['y','جابجایی Y'],['cropX','Crop X'],['cropY','Crop Y'],['cropW','Crop Width'],['cropH','Crop Height']])inp(t,'imageEdit.'+k,v.imageEdit[k]);
   if(o.nspBase==='hotelGrid'){for(const [k,t] of [['cols','ستون'],['count','سقف رکورد'],['gap','فاصله کارت'],['cardW','عرض کارت (۰ خودکار)'],['cardH','ارتفاع کارت (۰ خودکار)']])inp(t,k);

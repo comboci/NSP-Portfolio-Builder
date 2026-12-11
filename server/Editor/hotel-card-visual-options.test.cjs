@@ -1,0 +1,9 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),test=require('node:test');
+const src=fs.readFileSync(require.resolve('./parts/scripts/nsp-view.js'),'utf8');
+const N={slot(){},builtin(){}};vm.runInNewContext(src,{window:{V13:{nsp:N}}});
+const draw=(opts, row={})=>N.layoutView({id:'h',w:1191,h:822,direction:'ltr',nspOptions:{fields:['name','city','stars','year','systems'],fontSize:18,systemMode:'both',...opts}},null,{records:()=>[{hotelName:'Hotel A',city:'Tehran',country:'Iran',stars:5,year:2025,...row}],systems:()=>[{assetId:'logo',name:'GRMS'}],systemCaption:s=>s.name,text:(id,text,x,y,w,h,o,a)=>({id,type:'text',text,x,y,w,h,...a}),primitive:(id,type,x,y,w,h,a)=>({id,type,x,y,w,h,...a})});
+const value=(d,k)=>d.find(v=>v.id.endsWith('-'+k))?.text;
+test('legacy cards retain city only, compact stars and automatic heading',()=>{const d=draw({});assert.equal(value(d,'city'),'Tehran');assert.equal(value(d,'stars'),'★★★★★');assert.equal(value(d,'systems-heading'),'IMPLEMENTED SYSTEMS');});
+test('opt-in design combines location, spaces stars and avoids the duplicate heading',()=>{const d=draw({cardLocation:'city-country',cardSystemsHeading:false,cardSpacedStars:true});assert.equal(value(d,'city'),'Tehran, Iran');assert.equal(value(d,'stars'),'★\u2009★\u2009★\u2009★\u2009★');assert.equal(value(d,'systems-heading'),undefined);assert.equal(value(d,'system-name-0'),'GRMS');assert.equal(d.find(x=>x.id.endsWith('-system-icon-0')).assetId,'logo');});
+test('combined location avoids dangling punctuation and respects Persian direction',()=>{const o={cardLocation:'city-country',direction:'rtl'};assert.equal(value(draw(o,{city:'شیراز',country:'ایران'}),'city'),'شیراز، ایران');assert.equal(value(draw(o,{city:'',country:'ایران'}),'city'),'ایران');assert.equal(value(draw(o,{city:'Iran',country:'iran'}),'city'),'Iran');});
