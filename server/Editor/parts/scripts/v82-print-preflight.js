@@ -245,6 +245,16 @@
    zone.querySelectorAll('.v13-document[data-v13-page-id]').forEach(article=>{
     const pageId=article.dataset.v13PageId,index=Math.max(0,(pages||[]).findIndex(p=>String(p.id)===pageId))+indexOffset;
     article.querySelectorAll('.v13-object[data-v13-object-id]').forEach(el=>{
+     const website=el.querySelector(':scope > [data-nsp-website]');
+     if(website){
+      const parts=window.NspWebsite.overflow(website);
+      if(parts.length){
+       const {top,path}=diagnosticElement(el),token=top.dataset.v13ObjectToken||'';
+       const names=parts.map(part=>part==='globe'?'نماد کره':'عنوان').join(' و ');
+       push('error','websiteOverflow',pageId,index,top.dataset.v13ObjectId,
+        'وب‌سایت «'+el.dataset.v13ObjectId+'»: '+names+' از کادر چاپ بیرون است؛ کادر را بزرگ‌تر کنید.',token,path);
+      }
+     }
      const inner=el.querySelector(':scope > .v13-object-text');
      if(!inner)return;
      const {top,path}=diagnosticElement(el),token=top.dataset.v13ObjectToken||'';
