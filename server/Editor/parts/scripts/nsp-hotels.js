@@ -93,8 +93,27 @@ function records(o,p){
 const unresolvedSystems=(h,p)=>{
  const available=new Set(systems(p).map(r=>r.id));return (h.systems||[]).filter(id=>!available.has(id));
 };
-const systemRows=(h,p)=>{
- if(h.contextSystems)return h.contextSystems.map((name,i)=>({id:h.id+':system:'+i,name,nameFa:'',nameEn:'',assetId:''}));
+const systemLabelKey=value=>String(value??'').normalize('NFC').trim().toLowerCase();
+function contextLogoIndex(p){
+ // Office supplies names, not System Logo IDs. Only a unique, explicitly
+ // configured label/translation can stand in for the missing relationship.
+ const byAlias=new Map();
+ for(const entry of systems(p))for(const alias of new Set([entry.name,entry.nameFa,entry.nameEn].map(systemLabelKey).filter(Boolean))){
+  if(!byAlias.has(alias))byAlias.set(alias,entry);
+  else byAlias.set(alias,null); // Never pick the first of ambiguous entries.
+ }
+ const available=new Set(N.assetList().map(asset=>asset.id));
+ return {byAlias,available};
+}
+const systemRows=(h,p,index=null)=>{
+ if(h.contextSystems){
+  const {byAlias,available}=index??contextLogoIndex(p);
+  return h.contextSystems.map((name,i)=>{
+   const match=byAlias.get(systemLabelKey(name));
+   if(!match)return {id:h.id+':system:'+i,name,nameFa:'',nameEn:'',assetId:''};
+   return {...match,assetId:available.has(match.assetId)?match.assetId:''};
+  });
+ }
  const by=new Map(systems(p).map(q=>[q.id,q]));
  return (h.systems||[]).map(id=>by.get(id)||{id,missing:true,name:'سامانهٔ تعریف‌نشده: '+id,
    nameFa:'سامانهٔ تعریف‌نشده: '+id,nameEn:'Undefined system: '+id,assetId:''});
@@ -234,12 +253,14 @@ function renderScene(o,scope){
  const live=N.definitionEditor?.liveInstance?.(o)||{instance:o,issue:''};
  o=live.instance;
  const n={...o,nspOptions:options(o.nspOptions)};
+ const logoIndex=n.hotelContextId&&n.nspOptions.fields.includes('systems')&&n.nspOptions.systemMode!=='none'?contextLogoIndex(scope):null;
+ const renderTools=logoIndex?{...tools,systems:(hotel,portfolio)=>systemRows(hotel,portfolio,logoIndex)}:tools;
  // V333: card builders accept renderer tools, Hotel Names accepts slot style overrides.
  // Keep the signatures separate: tools.text must never replace bound content.
  const a=n.nspBase==='hotelText'
   ?(n.nspUseLayout===false&&N.applySlots?[]:layoutText(n,scope))
-  :(n.nspBase==='hotelView'?N.layoutView:N.layoutGrid)?.(n,scope,tools)||[];
- const projected=N.applySlots?.(n,a,scope,tools)||a;
+  :(n.nspBase==='hotelView'?N.layoutView:N.layoutGrid)?.(n,scope,renderTools)||[];
+ const projected=N.applySlots?.(n,a,scope,renderTools)||a;
  const fitIssues=[];
  const draw=n.nspBase==='hotelView'||n.nspBase==='hotelGrid'?projected.map(p=>{
   const fit=v331FitCardText(p);

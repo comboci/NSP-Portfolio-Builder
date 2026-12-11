@@ -94,14 +94,14 @@ document.addEventListener('change',e=>{const el=e.target;if(!el.matches('[data-n
 });
 function changes(p,f,a=[],b=[],options={}){
  const m=new Map(a.map(x=>[x.id,x])),n=new Map(b.map(x=>[x.id,x])),changed=new Set([...m.keys(),...n.keys()].filter(k=>JSON.stringify(m.get(k))!==JSON.stringify(n.get(k))));
- let related=new Set(), variants=new Map();
+ let related=new Set(), variants=new Map(),refreshContextSystems=false;
  if(f==='nspHotels')related=changed;
  else if(f==='nspDataControls'){const systems=new Set();for(const id of changed){
   const aa=m.get(id),bb=n.get(id),a0=new Map((aa?.entries||[]).map(x=>[x.id,x])),b0=new Map((bb?.entries||[]).map(x=>[x.id,x]));
   const v=new Set([...a0.keys(),...b0.keys()].filter(k=>JSON.stringify(a0.get(k))!==JSON.stringify(b0.get(k))));
-  if((aa||bb).type==='logo')variants.set(id,v);else v.forEach(x=>systems.add(x));
+  if((aa||bb).type==='logo')variants.set(id,v);else if((aa||bb).type==='systems') {refreshContextSystems=true;v.forEach(x=>systems.add(x));}
  }related=new Set((p.nspHotels||[]).filter(h=>h.systems.some(id=>systems.has(id))).map(h=>h.id));}
- const touched=pages(p).filter(pg=>(pg.visualObjects||[]).some(o=>o.hotelIds?.some(id=>related.has(id))||o.nspBinding&&variants.get(o.nspBinding.controlId)?.has(o.nspBinding.variantId))).map(pg=>pg.id);
+ const touched=pages(p).filter(pg=>(pg.visualObjects||[]).some(o=>o.hotelIds?.some(id=>related.has(id))||refreshContextSystems&&o.hotelContextId&&['hotelView','hotelGrid'].includes(o.nspBase)||o.nspBinding&&variants.get(o.nspBinding.controlId)?.has(o.nspBinding.variantId))).map(pg=>pg.id);
  if(touched.length&&p===N.pfc())V.editor.nspRefresh(touched);
  if(f==='nspDataControls'&&!options.skipPagination)N.scheduleHotelPagination?.(p,new Set([...changed].filter(id=>JSON.stringify(m.get(id)?.snapshot)!==JSON.stringify(n.get(id)?.snapshot))));
 }

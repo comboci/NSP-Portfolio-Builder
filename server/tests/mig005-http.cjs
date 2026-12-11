@@ -10,7 +10,7 @@ const url='http://127.0.0.1:5099/';
  }
  assert.ok(ready,'HTTP health');
  const h=await fetch(url+'api/health',{redirect:'manual'});assert.equal(h.status,200);assert.equal(h.headers.get('location'),null);
- const alias=await fetch(url+'api/v1/health',{redirect:'manual'});assert.equal(alias.status,200);const identity=await alias.json();assert.equal(identity.protocol,'http');assert.equal(identity.browserVersion,358);assert.equal(identity.version,'358.0.0');assert.equal(identity.releaseId,'358.0.0-'+process.env.GITHUB_SHA.slice(0,12));assert.equal(identity.commit,process.env.GITHUB_SHA);assert.equal(h.headers.get('x-content-type-options'),'nosniff');assert.equal(h.headers.get('strict-transport-security'),null);
+ const alias=await fetch(url+'api/v1/health',{redirect:'manual'});assert.equal(alias.status,200);const identity=await alias.json();assert.equal(identity.protocol,'http');assert.equal(identity.browserVersion,358);assert.equal(identity.version,'359.0.0');assert.equal(identity.releaseId,'359.0.0-'+process.env.GITHUB_SHA.slice(0,12));assert.equal(identity.commit,process.env.GITHUB_SHA);assert.equal(h.headers.get('x-content-type-options'),'nosniff');assert.equal(h.headers.get('strict-transport-security'),null);
  for(const route of ['', 'api/v1/session','api/v1/workspace','api/v1/projects','api/v1/backups','workspace-client.js']){
   const r=await fetch(url+route);assert.equal(r.status,401,'anonymous must not get '+route);
  }
