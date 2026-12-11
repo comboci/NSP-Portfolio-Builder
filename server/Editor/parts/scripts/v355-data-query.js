@@ -265,7 +265,7 @@
   }else value=scalar(String(node.value));
   return {field:f.name,operator:node.operator,value};
  }
- let selectedProfile='',draft=null,schemas=new Map(),queryEpoch=0,queryBusy=false,queryOwner=null,queryWorkspace=null;
+ let selectedProfile='',draft=null,schemas=new Map(),queryEpoch=0,queryBusy=false,queryOwner=null,queryWorkspace=null,queryHost=null;
  const titleFor=e=>entities.find(x=>x[0]===e)?.[1]||e;
  function defaultName(preferred=''){
   const used=new Set(globalQueries().map(x=>x.name.trim().toLocaleLowerCase()));let i=1;
@@ -297,7 +297,15 @@
   return {id:draft.id||'query-'+uid(),revision:uid(),name,entity:main.entity,filter:main.filter,sort:main.sort,descending:main.descending,
    selections:parts,relationMode,relationLogic:draft.relationLogic};
  }
+ // A detached view must not leave the replacement view permanently busy.
+ function finishQuery(epoch,host,refresh){
+  if(epoch!==queryEpoch)return;
+  queryBusy=false;
+  if(queryHost!==host){if(queryHost?.isConnected)queryBuilder(queryHost);}
+  else if(host.isConnected)refresh();
+ }
  function queryBuilder(host){
+  queryHost=host;
   if(queryOwner!==state||queryWorkspace!==state.activeWorkspaceId){
    queryOwner=state;queryWorkspace=state.activeWorkspaceId;selectedProfile='';draft=null;schemas=new Map();queryEpoch++;queryBusy=false;
   }
@@ -308,9 +316,10 @@
   function editQuery(id){if(queryBusy)return;selectedProfile=id;draft=draftFrom(globalQueries().find(x=>x.id===id));schemas=new Map();queryEpoch++;queryBuilder(host);}
   const grid=make('table',{class:'v355-query-preview','aria-label':'Saved Queries'}),head=make('thead'),headRow=make('tr');
   for(const label of ['Query Name','Data Types','Actions'])headRow.append(make('th',{text:label}));head.append(headRow);grid.append(head);
-  const body=make('tbody');
+  const body=make('tbody'),editButtons=[];
   for(const q of globalQueries()){
-   const row=make('tr');row.append(make('td',{text:q.name}),make('td',{text:selectedParts(q).map(p=>titleFor(p.entity)).join(', ')}),make('td',{},[btn('Edit',()=>editQuery(q.id))]));body.append(row);
+   const edit=btn('Edit',()=>editQuery(q.id));editButtons.push(edit);
+   const row=make('tr');row.append(make('td',{text:q.name}),make('td',{text:selectedParts(q).map(p=>titleFor(p.entity)).join(', ')}),make('td',{},[edit]));body.append(row);
   }
   grid.append(body);const newButton=btn('New Query',()=>editQuery(''));host.append(make('h3',{text:'Saved Queries'}),newButton,grid);
   const oldRows=allPortfolios(state).flatMap(legacyProfiles);
@@ -340,21 +349,39 @@
   }
   host.append(header,typeBox);
   const mixed=draft.selected.includes('projects')&&draft.selected.length>1;
+  const relationInputs=[],draftRegions=[header];
   if(mixed){
-   const relation=make('div',{class:'v355-query-header'});
-   field(relation,'Relationship',selector([['related','Related to matching projects'],['separate','Separate datasets']],draft.relationMode,v=>{draft.relationMode=v;queryEpoch++;queryBuilder(host);}));
-   if(draft.relationMode==='related'&&draft.selected.length===3)
-    field(relation,'Persons / Companies',selector([['and','AND — both types must match'],['or','OR — either type may match']],draft.relationLogic,v=>draft.relationLogic=v));
+   const relation=make('div',{class:'v355-query-header'});draftRegions.push(relation);
+   const relationship=field(relation,'Relationship',selector([['related','Related to matching projects'],['separate','Separate datasets']],draft.relationMode,v=>{
+    if(queryBusy){relationship.value=draft.relationMode;return;}
+    draft.relationMode=v;queryEpoch++;queryBuilder(host);
+   }));relationInputs.push(relationship);
+   if(draft.relationMode==='related'&&draft.selected.length===3){
+    const logic=field(relation,'Persons / Companies',selector([['and','AND — both types must match'],['or','OR — either type may match']],draft.relationLogic,v=>{
+     if(queryBusy){logic.value=draft.relationLogic;return;}draft.relationLogic=v;
+    }));relationInputs.push(logic);
+   }
    host.append(relation,make('p',{class:'muted',text:draft.relationMode==='related'?'Project filters apply to projects. Related persons/companies must satisfy their own filters through a current project role, owner or employer link.':'Each selected type is queried separately; no artificial joins.'}));
   }
   const actions=make('div',{class:'toolbar'}),message=make('p',{role:'status',text:''}),filterHost=make('div',{class:'v355-filter-host'}),output=make('div',{'data-v355-preview':''});
   host.append(actions,message,filterHost,output);
   const load=btn('Connect',()=>void loadSchema(true)),preview=btn('Preview',()=>void runPreview(1)),save=btn('Save Query',()=>void saveProfile(),{class:'btn primary'}),remove=btn('Delete Query',()=>void deleteProfile(),{class:'btn danger'});
   actions.append(load,preview,save,remove);
+  function invalidatePreview(){
+   if(!output.childElementCount)return;
+   output.replaceChildren();statusText(message,'Query changed. Run Preview again.');
+  }
+  // Invalidate a completed preview on every draft input/change, including output fields and sort.
+  for(const region of [...draftRegions,filterHost]){
+   region.addEventListener('input',invalidatePreview);region.addEventListener('change',invalidatePreview);
+  }
   function updateButtons(){
    const off=queryBusy||!draft.selected.length||draft.selected.some(e=>!schemas.has(e));
    preview.disabled=save.disabled=off;remove.disabled=queryBusy||!draft.id;load.disabled=queryBusy||!draft.selected.length;
    newButton.disabled=nameInput.disabled=queryBusy;for(const [id,input] of typeInputs)input.disabled=queryBusy||id==='projects'&&!!draft.id&&bound(draft.id);
+   for(const control of [...editButtons,...relationInputs])control.disabled=queryBusy;
+   // Lock nested draft editors without overriding their own disabled states.
+   filterHost.inert=queryBusy;output.inert=queryBusy;
   }
   function valuePicker(f,node,data,removeCondition){
    let options=data.options?.[f.name];
@@ -406,7 +433,7 @@
    return box;
   }
   function drawFilters(){
-   filterHost.replaceChildren();
+   invalidatePreview();filterHost.replaceChildren();
    for(const entity of draft.selected){
     const data=schemas.get(entity),part=draft.parts[entity],section=make('fieldset',{class:'v355-filter-group'},[make('legend',{text:titleFor(entity)})]);
     if(!data){section.append(make('p',{class:'muted',text:'Connect to load the actual Office fields.'}));filterHost.append(section);continue;}
@@ -429,13 +456,13 @@
   async function loadSchema(force=false){
    if(queryBusy||!draft.selected.length)return;
    const epoch=++queryEpoch,owner=state,selected=draft.selected.slice();
-   queryBusy=true;updateButtons();statusText(message,'Loading Office fields…');
+   invalidatePreview();queryBusy=true;updateButtons();statusText(message,'Loading Office fields…');
    try{
     const rows=await Promise.all(selected.map(e=>schema(e,force)));
     if(epoch!==queryEpoch||state!==owner||!host.isConnected)return;
     schemas=new Map(rows.map(s=>[s.entity,s]));statusText(message,'Connected · Fields and values loaded.');
    }catch(error){if(epoch===queryEpoch&&host.isConnected){schemas=new Map();statusText(message,String(error.message||error));}}
-   finally{if(epoch===queryEpoch){queryBusy=false;if(host.isConnected)drawFilters();}}
+   finally{finishQuery(epoch,host,drawFilters);}
   }
   const display=value=>value==null?'':Array.isArray(value)?value.join(', '):typeof value==='object'?JSON.stringify(value):String(value);
   function resultTable(x,part,r){
@@ -464,11 +491,12 @@
   async function runPreview(page){
    if(queryBusy)return;let x;
    try{x=currentQuery();}catch(error){statusText(message,error.message);return;}
-   const epoch=++queryEpoch,owner=state,parts=x.relationMode==='related'?[primaryPart(x.selections)]:x.selections;
+   const epoch=++queryEpoch,owner=state,signature=JSON.stringify(draft),parts=x.relationMode==='related'?[primaryPart(x.selections)]:x.selections;
    queryBusy=true;updateButtons();statusText(message,'Querying Office…');output.replaceChildren();
    try{
     const results=await Promise.all(parts.map(p=>api('office-query/preview','POST',{...requestFor(x,p,true),page})));
     if(epoch!==queryEpoch||state!==owner||!host.isConnected)return;
+    if(JSON.stringify(draft)!==signature){statusText(message,'Query changed. Run Preview again.');return;}
     results.forEach((r,i)=>{
      if(r?.entity!==parts[i].entity||r.page!==page||!Array.isArray(r.items)||r.items.length>50||typeof r.hasMore!=='boolean')throw Error('Invalid query preview.');
      output.append(make('h3',{text:titleFor(parts[i].entity)+' · '+r.items.length+' rows'}),resultTable(x,parts[i],r));
@@ -477,7 +505,7 @@
     output.append(make('div',{class:'toolbar'},[prev,make('span',{text:'Page '+page}),next]));
     statusText(message,'Preview loaded. No Office data was changed.');
    }catch(error){if(epoch===queryEpoch&&host.isConnected){output.replaceChildren();statusText(message,error.message);}}
-   finally{if(epoch===queryEpoch){queryBusy=false;if(host.isConnected)updateButtons();}}
+   finally{finishQuery(epoch,host,updateButtons);}
   }
   async function saveProfile(){
    if(queryBusy||!v329CanMutate())return;let x;
@@ -492,7 +520,7 @@
     selectedProfile=x.id;draft=draftFrom(x);queryBusy=false;
     if(host.isConnected){queryBuilder(host);statusText(host.querySelector('[role=status]'),'Saved globally.');}
    }catch(error){if(epoch===queryEpoch&&host.isConnected)statusText(message,error.message);}
-   finally{if(epoch===queryEpoch){queryBusy=false;if(host.isConnected)updateButtons();}}
+   finally{finishQuery(epoch,host,updateButtons);}
   }
   async function deleteProfile(){
    const id=draft.id;if(!id||queryBusy||!v329CanMutate())return;
@@ -506,7 +534,7 @@
     if(state!==owner||epoch!==queryEpoch)return;
     selectedProfile='';draft=fresh();queryBusy=false;if(host.isConnected)queryBuilder(host);
    }catch(error){if(epoch===queryEpoch&&host.isConnected)statusText(message,error.message);}
-   finally{if(epoch===queryEpoch){queryBusy=false;if(host.isConnected)updateButtons();}}
+   finally{finishQuery(epoch,host,updateButtons);}
   }
   drawFilters();
  }
