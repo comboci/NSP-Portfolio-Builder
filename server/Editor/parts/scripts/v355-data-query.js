@@ -75,55 +75,79 @@
  // revisions are retained unless two genuinely different definitions collide.
  const querySignature=x=>JSON.stringify(Object.fromEntries(Object.keys(x).filter(k=>k!=='id'&&k!=='name').sort().map(k=>[k,x[k]])),(_,v)=>
   v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
- function planLegacyMigration(scope,preferLocal=false,makeId=()=> 'query-'+uid()){
+ // Reserve every legacy ID before allocating any collision aliases. Never
+ // coalesce different logical IDs simply because their filter/revision match.
+ // Short IDs get an unambiguous repeatable namespace; long IDs use bounded
+ // fresh allocation when that namespace cannot fit the existing ID contract.
+ function planLegacyMigration(scope,preferLocal=false,makeId=null){
   validateGlobalQueries(scope);
-  const next=clone(globalQueries(scope)),initial=new Map(next.map(x=>[x.id,x])),byId=new Map(initial),
+  const portfolios=allPortfolios(scope),next=clone(globalQueries(scope)),initial=new Map(next.map(x=>[x.id,x])),byId=new Map(initial),
    usedNames=new Set(next.map(x=>x.name.trim().toLocaleLowerCase())),aliases=new Map(),patches=[];
+  const reserved=new Set();
+  for(const p of portfolios){validateProfiles(p);for(const q of legacyProfiles(p))reserved.add(q.id);}
   let added=0,conflicts=0,moved=0;
   function add(old,collision){
    const item=clone(old);
-   if(collision){do{item.id=makeId();}while(byId.has(item.id));conflicts++;}
+   if(collision){
+    conflicts++;
+    const prefix='query-migrated-'+old.id.length+'-'+old.id+'-';
+    let allocated=false;
+    for(let i=1;i<=2000;i++){
+     const proposed=makeId?makeId():prefix.length<=120?prefix+i:'query-'+uid();
+     if(!idOk(proposed)||reserved.has(proposed))continue;
+     const existing=byId.get(proposed);
+     if(existing){
+      if(!makeId&&prefix.length<=120&&querySignature(existing)===querySignature(old))return existing;
+      continue;
+     }
+     item.id=proposed;allocated=true;break;
+    }
+    if(!allocated)throw Error('Cannot allocate a unique migrated query ID.');
+   }
    let n=2;while(usedNames.has(item.name.trim().toLocaleLowerCase())){
     const suffix=' ('+n+++')';item.name=old.name.trim().slice(0,100-suffix.length)+suffix;
    }
    next.push(item);byId.set(item.id,item);usedNames.add(item.name.trim().toLocaleLowerCase());added++;
    return item;
   }
-  for(const p of allPortfolios(scope)){
+  for(const p of portfolios){
    if(p.nspDataProfiles===undefined)continue;
-   validateProfiles(p);
-   if(!p.nspDataProfiles.length)continue;
    const bindings=new Map();
    for(const old of p.nspDataProfiles){
     moved++;
     const signature=querySignature(old),key=JSON.stringify([old.id,signature]),existing=byId.get(old.id);
     let promoted=aliases.get(key);
     if(!promoted){
-     promoted=existing&&querySignature(existing)===signature?existing:
-      existing&&(next.find(x=>querySignature(x)===signature))||add(old,!!existing);
+     promoted=existing&&querySignature(existing)===signature?existing:add(old,!!existing);
      aliases.set(key,promoted);
     }
     // Existing V356 workspace bindings already resolve global IDs first.
     // A standalone import, in contrast, must bind to its own portable definition.
     const target=!preferLocal&&initial.has(old.id)?initial.get(old.id):promoted;
-    bindings.set(old.id,target);
+    bindings.set(old.id,{target,local:old,central:initial.get(old.id)});
    }
    const controls=p.nspDataControls===undefined?undefined:clone(p.nspDataControls);
    for(const c of controls||[]){
     if(c.sourceKind!=='query'||!bindings.has(c.sourceProfileId))continue;
-    const oldId=c.sourceProfileId,target=bindings.get(oldId);
+    const oldId=c.sourceProfileId,{target,local,central}=bindings.get(oldId);
     if(target.entity!=='projects')throw Error('A migrated Hotel Context must refer to a Projects query.');
+    const source=c.snapshot?.source;
+    // In a historical workspace the global definition already has priority.
+    // Equal revisions on conflicting definitions cannot prove cache provenance.
+    if(!preferLocal&&central&&querySignature(central)!==querySignature(local)&&
+       central.revision===local.revision&&source?.kind==='query'&&source.profileId===oldId&&source.revision===local.revision)
+     throw Error('Ambiguous historical query revision: '+oldId+'. Preserve the backup and resolve the conflicting definitions before migration.');
     c.sourceProfileId=target.id;c.sourceProfileName=target.name;
-    if(target.id!==oldId&&c.snapshot?.source?.kind==='query'&&c.snapshot.source.profileId===oldId){
-     // An ID collision is a namespace change, not a refresh. Preserve
-     // revision, connection identity, timestamps, cached rows and images.
-     c.snapshot.source.profileId=target.id;
+    if(target.id!==oldId&&source?.kind==='query'&&source.profileId===oldId&&source.revision===local.revision){
+     // Only rebind a demonstrably matching local revision. An older cached
+     // result retains its source identity, timestamp, connection and image bytes.
+     source.profileId=target.id;
      for(const row of c.snapshot.records||[])for(const image of Object.values(row.hotelImages||{}))
       if(image.sourceProfileId===oldId)image.sourceProfileId=target.id;
     }
    }
    for(const c of controls||[])if(c.type==='hotelContext')validateContext({...p,nspDataProfiles:[]},c,{globalQueries:next});
-   patches.push({p,oldProfiles:p.nspDataProfiles,oldControls:p.nspDataControls,controls});
+   patches.push({p,oldProfiles:p.nspDataProfiles,oldControls:p.nspDataControls,oldKeys:Object.keys(p),controls});
   }
   validateQueryArray(next,500);
   return {next,patches,added,conflicts,moved};
@@ -132,16 +156,41 @@
   for(const x of plan.patches){delete x.p.nspDataProfiles;if(x.controls!==undefined)x.p.nspDataControls=x.controls;}
  }
  function undoLegacyMigration(plan){
-  for(const x of plan.patches){x.p.nspDataProfiles=x.oldProfiles;if(x.oldControls===undefined)delete x.p.nspDataControls;else x.p.nspDataControls=x.oldControls;}
+  for(const x of plan.patches){
+   x.p.nspDataProfiles=x.oldProfiles;
+   if(x.oldKeys.includes('nspDataControls'))x.p.nspDataControls=x.oldControls;else delete x.p.nspDataControls;
+   // Restore original property order as well: storage reconciliation compares
+   // the serialized candidate to the last acknowledged payload byte-for-byte.
+   const values=new Map(Object.entries(x.p)),keys=[...x.oldKeys.filter(k=>values.has(k)),...Array.from(values.keys()).filter(k=>!x.oldKeys.includes(k))];
+   for(const k of Object.keys(x.p))delete x.p[k];
+   for(const k of keys)Object.defineProperty(x.p,k,{value:values.get(k),enumerable:true,writable:true,configurable:true});
+  }
  }
  function prepareImportedQueries(portfolios,scope){
+  if(!Array.isArray(portfolios))throw Error('Invalid imported portfolios.');
+  for(const p of portfolios){
+   validateProfiles(p);
+   const local=new Map(legacyProfiles(p).map(q=>[q.id,q]));
+   for(const c of p.nspDataControls||[])if(c.sourceKind==='query'&&c.sourceProfileId&&local.get(c.sourceProfileId)?.entity!=='projects')
+    throw Error('Imported Hotel Context lacks its saved Projects query: '+c.sourceProfileId);
+  }
   const plan=planLegacyMigration({globalQueries:globalQueries(scope),portfolios},true);
   applyLegacyMigration(plan);return plan.next;
  }
- let migrationBusy=false,migrationNote='';
+ function prepareRestoredQueries(candidate){
+  const plan=planLegacyMigration(candidate);
+  if(!plan.patches.length)return {moved:0,added:0,conflicts:0,message:''};
+  applyLegacyMigration(plan);candidate.globalQueries=plan.next;
+  return {moved:plan.moved,added:plan.added,conflicts:plan.conflicts,message:migrationSummary(plan)};
+ }
+ function migrationSummary(plan){
+  return 'Migrated '+plan.moved+' legacy definitions; '+plan.added+' added to Saved Queries'+(plan.conflicts?' ('+plan.conflicts+' conflicting definitions preserved separately)':'')+'.';
+ }
+ let migrationBusy=false,migrationNote='',migrationOwner=null;
  async function migrateLegacyQueries(){
   if(migrationBusy)return {ok:false,message:'Query migration is already running.'};
   const owner=state,old=owner.globalQueries;
+  migrationOwner=owner;migrationNote='';
   let plan;
   try{plan=planLegacyMigration(owner);}catch(error){
    migrationNote='Query migration not applied: '+String(error.message||error);return {ok:false,message:migrationNote};
@@ -155,20 +204,22 @@
     migrationNote='Query migration was not confirmed. Resolve storage status before retrying.';
     return {ok:false,message:migrationNote};
    }
-   migrationNote='Migrated '+plan.moved+' legacy definitions; '+plan.added+' added to Saved Queries'+(plan.conflicts?' ('+plan.conflicts+' conflicting definitions preserved separately)':'')+'.';
+   migrationNote=migrationSummary(plan);
    return {ok:true,moved:plan.moved,message:migrationNote};
   }finally{migrationBusy=false;}
  }
- function portableProfiles(p,scope=state){
-  const result=clone(legacyProfiles(p));
-  for(const id of new Set((p.nspDataControls||[]).filter(c=>c.sourceKind==='query'&&c.sourceProfileId).map(c=>c.sourceProfileId))){
-   const x=globalQueries(scope).find(g=>g.id===id);if(!x)continue;
-   const previous=result.findIndex(g=>g.id===id);if(previous>=0)result.splice(previous,1);
-   const copy=clone(x),used=new Set(result.map(g=>g.name.trim().toLocaleLowerCase()));let i=2;
-   while(used.has(copy.name.trim().toLocaleLowerCase())){const suffix=' ('+i+++')';copy.name=x.name.slice(0,100-suffix.length)+suffix;}
-   result.push(copy);
-  }
-  validateQueryArray(result,100);return result;
+ function portableProfiles(p,scope=state,{preferLocal=false}={}){
+  validateGlobalQueries(scope);validateProfiles(p);
+  const local=legacyProfiles(p),ids=new Set((p.nspDataControls||[]).filter(c=>c.sourceKind==='query'&&c.sourceProfileId).map(c=>c.sourceProfileId));
+  const central=globalQueries(scope).filter(q=>ids.has(q.id));
+  // Preserve both conflicting definitions and the actual binding. For a live
+  // workspace also validate cache provenance before creating a portable copy.
+  const plan=preferLocal
+   ?planLegacyMigration({globalQueries:local,portfolios:[{nspDataProfiles:central}]})
+   :planLegacyMigration({globalQueries:central,portfolios:[p]});
+  for(const id of ids)if(plan.next.find(q=>q.id===id)?.entity!=='projects')
+   throw Error('Missing portable Projects query: '+id);
+  validateQueryArray(plan.next,100);return plan.next;
  }
  const kind=c=>c?.sourceKind||'legacy';
  const mode=c=>c?.dataMode||'static';
@@ -352,7 +403,7 @@
   }
   grid.append(body);const newButton=btn('New Query',()=>editQuery(''));host.append(make('h3',{text:'Saved Queries'}),newButton,grid);
   const oldRows=allPortfolios(state).flatMap(legacyProfiles);
-  if(migrationNote)host.append(make('p',{class:'muted','aria-live':'polite',text:migrationNote}));
+  if(migrationOwner===state&&migrationNote)host.append(make('p',{class:'muted','aria-live':'polite',text:migrationNote}));
   if(oldRows.length){
    const legacy=make('div',{class:'toolbar'},[make('span',{text:oldRows.length+' legacy query definitions retained until migration is confirmed.'})]);
    const retry=btn('Retry Query Migration',async()=>{
@@ -595,6 +646,6 @@
  document.addEventListener('click',e=>{if(e.target.closest?.('[data-v355-open-query]')){e.preventDefault();void go(route);}},true);
  window.addEventListener('focus',()=>{if(tab===route||tab==='visual'||tab==='settings')void readOfficeStatus().catch(()=>{});});
  const before=render;render=function(){const result=before.apply(this,arguments);mount();return result;};
- Object.assign(N,{dataProfiles:profiles,dataProfile:profile,validateProfiles,validateGlobalQueries,validateContext,portableProfiles,migrateLegacyQueries,prepareImportedQueries,sourceKind:kind,dataMode:mode,currentSnapshot,queryRequest:requestFor,officeApi:api,officeConnectionId:()=>officeConnectionId,checkOfficeConnection,openQueryBuilder:async()=>{queryOwner=state;queryWorkspace=state.activeWorkspaceId;selectedProfile='';draft=null;schemas=new Map();queryEpoch++;queryBusy=false;await go(route);}});
+ Object.assign(N,{dataProfiles:profiles,dataProfile:profile,validateProfiles,validateGlobalQueries,validateContext,portableProfiles,migrateLegacyQueries,prepareImportedQueries,prepareRestoredQueries,sourceKind:kind,dataMode:mode,currentSnapshot,queryRequest:requestFor,officeApi:api,officeConnectionId:()=>officeConnectionId,checkOfficeConnection,openQueryBuilder:async()=>{queryOwner=state;queryWorkspace=state.activeWorkspaceId;selectedProfile='';draft=null;schemas=new Map();queryEpoch++;queryBusy=false;await go(route);}});
  mount();
 })(V13);

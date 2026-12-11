@@ -392,6 +392,13 @@ function normalizeRestoreWorkspace(payload){
  candidate.projectWorkspaces=workspaces.map(entry=>{
   if(entry.id===candidate.activeWorkspaceId)throw Error('شناسهٔ پروژهٔ فعال در پشتیبان تکراری است.');
   const raw=v13Record(entry.data,'دادهٔ پروژه');
+  V.nsp?.validateGlobalQueries?.(raw);
+  if(raw.globalQueries?.length){
+   const root=new Map((candidate.globalQueries||[]).map(q=>[q.id,q]));
+   const canonical=value=>JSON.stringify(value,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+   if(raw.globalQueries.some(q=>!root.has(q.id)||canonical(root.get(q.id))!==canonical(q)))
+    throw Error('Inactive project contains a conflicting Saved Queries catalog; preserve the backup and resolve it before Restore.');
+  }
   if(raw.projectWorkspaces!=null&&(!Array.isArray(raw.projectWorkspaces)||raw.projectWorkspaces.length))throw Error('پروژهٔ غیرفعال دارای فهرست داخلی پروژه‌هاست؛ بازیابی بدون تعیین تکلیف دادهٔ اضافی انجام نشد.');
   const core=v13NormalizeProject({...raw,...catalogs});
   for(const field of [...centralFields,'globalTemplates','projectWorkspaces','activeWorkspaceId','activeWorkspaceName'])delete core[field];
@@ -419,7 +426,13 @@ function vGeDownloadRawStorage(payload){
  link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 async function restore(payload,confirmed=false){
- const candidate=normalizeRestoreWorkspace(payload),nextPayload=JSON.stringify(candidate);
+ const candidate=normalizeRestoreWorkspace(payload);
+ // Migrate on the detached, validated backup BEFORE replacement. Never write
+ // legacy definitions first and repair them with a second workspace save.
+ if(typeof V.nsp?.prepareRestoredQueries!=='function')throw Error('Query migration is unavailable; Restore was not started.');
+ const migration=V.nsp.prepareRestoredQueries(candidate);
+ candidate.globalTemplates=Object.fromEntries(v78GlobalFields.map(field=>[field,v13Copy(candidate[field]||[])]));
+ const nextPayload=JSON.stringify(candidate);
  // Explicit Restore must not install a pinned/archived revision with a dangling style.
  // Use the backup's own catalog; do not borrow a same-ID style from the current workspace.
  // Startup and RAW recovery remain able to read historical data without rewriting it.
@@ -432,7 +445,7 @@ async function restore(payload,confirmed=false){
  if(!ready||V.saveBlocked||V.saveError||V.persistencePending)throw Error('ابتدا ذخیره و تعارض قبلی را تعیین تکلیف کنید؛ بازیابی شروع نشد.');
  if(hasUnsavedTemplateDraft())throw Error('پیش از Restore، پیش‌نویس قالب/صفحه را ذخیره کنید یا از آن خروجی JSON مستقل بگیرید.');
  const owner=state,ownerPayload=JSON.stringify(owner),expectedRevision=browserRevision,expectedWrite=revision;
- if(!confirmed&&!confirm(v290RestoreSummary(candidate,owner)))return;
+ if(!confirmed&&!confirm(v290RestoreSummary(candidate,owner)+(migration.message?'\n'+migration.message:'')))return;
  await V.requireNoPendingDiskOperation?.();
  if(state!==owner||JSON.stringify(owner)!==ownerPayload||browserRevision!==expectedRevision||revision!==expectedWrite||!ready||V.saveBlocked||V.saveError||V.persistencePending||hasUnsavedTemplateDraft())
   throw Error('وضعیت Workspace هنگام آماده‌سازی Restore تغییر کرد؛ دوباره تلاش کنید.');
@@ -453,7 +466,7 @@ async function restore(payload,confirmed=false){
   await createBrowserBackup('Before restore '+new Date().toISOString());
   await write(nextPayload);committed=true;
   state=candidate;lastPayload=nextPayload;selected=state.pages[0]?.id;vGeLegacyFullSaveRequired=false;
-  failedWrites.clear();completed=revision;lastError='';V.saveBlocked=false;V.startupNotice='';V.recoveryMissingAssets=[];
+  failedWrites.clear();completed=revision;lastError='';V.saveBlocked=false;V.startupNotice=migration.message||'';V.recoveryMissingAssets=[];
   v13ResetEditorContext(true);V.media?.clearLibraryHistory?.();
  }catch(error){
   if(committed){

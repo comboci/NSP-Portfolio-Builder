@@ -218,6 +218,10 @@ function v277PrepareOpen(payload,owner){
  const privateRemap=new Map(),globalIds=new Set((state.globalImageLibrary||[]).map(a=>a.id));
  for(const asset of core.imageLibrary||[])if(globalIds.has(asset.id))privateRemap.set(asset.id,uid());
  const shared=importBackupDependencies(payload,core.portfolios,core.customComponents||[],core.imageLibrary||[],privateRemap);
+ for(const p of core.portfolios||[]){
+  const definitions=window.V13.nsp.portableProfiles(p,core,{preferLocal:true});
+  if(definitions.length)p.nspDataProfiles=definitions;
+ }
  delete core.globalQueries;
  shared.globalQueries=window.V13.nsp.prepareImportedQueries(core.portfolios||[],state);
  for(const asset of core.imageLibrary||[])if(privateRemap.has(asset.id))asset.id=privateRemap.get(asset.id);

@@ -269,3 +269,106 @@ function auditServerIdentityContracts(connection,querySource,hotelSource,program
 test('PB-AUD-07 schema and preview are isolated by the verified Office generation',()=>auditOfficeSchemaIsolation(query,assert));
 test('PB-AUD-03 unverified and different-source snapshots remain cached; no image carryover',()=>auditSnapshotIdentity(query,hotel,assert));
 test('PB-AUD-03 source generation, legacy image guard and server response contracts',()=>auditServerIdentityContracts(read('../OfficeConnection.cs'),read('../OfficeQuerySource.cs'),read('../HotelResumeSource.cs'),read('../Program.cs'),assert));
+
+
+// PB-AUD-04/08: actual migration and Restore implementation, detached
+// workspace and simulated persistence receipt; no operational DB is used.
+function auditMigrationLogic(source,scope={}){
+ const start=source.indexOf(" 'use strict';"),end=source.indexOf(' async function api(');
+ let id=0;
+ return new Function('V','state','uid',source.slice(start,end)+'\nreturn {planLegacyMigration,applyLegacyMigration,undoLegacyMigration,prepareImportedQueries,portableProfiles'+(source.includes('function prepareRestoredQueries(')?',prepareRestoredQueries':'')+'};')({nsp:{}},scope,()=>String(++id));
+}
+const auditDefinition=(id,name,revision,city)=>({id,name,revision,entity:'projects',filter:{field:'city',operator:'eq',value:city},sort:'id',descending:false});
+const auditContext=(id,revision)=>({type:'hotelContext',sourceKind:'query',sourceProfileId:id,sourceProfileName:'Legacy',snapshot:{source:{provider:'NSPOffice',kind:'query',profileId:id,revision,connectionId:'a'.repeat(64)},loadedAt:'2026-01-01T00:00:00Z',records:[{recordId:'1',projectId:'1',hotelImages:{large:{assetId:'asset',sourceProfileId:id}}}]}});
+function auditDistinctQueryIds(source,assert){
+ const logic=auditMigrationLogic(source),a=auditDefinition('same','Central','r1','Tehran'),b=auditDefinition('same','Legacy','r2','Shiraz'),unrelated={...b,id:'other',name:'Independent'};
+ const p={nspDataProfiles:[b],nspDataControls:[auditContext('same','r2')]};
+ const scope={globalQueries:[a,unrelated],portfolios:[p]};
+ const before=JSON.stringify(scope),plan=logic.planLegacyMigration(scope,true);
+ assert.equal(JSON.stringify(scope),before);assert.equal(plan.next.length,3);
+ const promoted=plan.next.find(q=>q.id!=='same'&&q.id!=='other');
+ assert.ok(promoted);assert.equal(promoted.name,'Legacy');
+ logic.applyLegacyMigration(plan);
+ assert.equal(p.nspDataControls[0].sourceProfileId,promoted.id);
+ assert.equal(p.nspDataControls[0].snapshot.source.profileId,promoted.id);
+ assert.equal(p.nspDataControls[0].snapshot.records[0].hotelImages.large.sourceProfileId,promoted.id);
+ logic.undoLegacyMigration(plan);assert.equal(JSON.stringify(scope),before);
+ const repeat={nspDataProfiles:[b],nspDataControls:[auditContext('same','r2')]};
+ const next=logic.prepareImportedQueries([repeat],{globalQueries:plan.next});
+ assert.equal(next.length,3);assert.equal(repeat.nspDataControls[0].sourceProfileId,promoted.id);
+}
+function auditReservedIdsAndSnapshots(source,assert){
+ const logic=auditMigrationLogic(source),a=auditDefinition('same','Central','r1','Tehran'),b=auditDefinition('same','Legacy','r2','Shiraz');
+ const local={nspDataProfiles:[b],nspDataControls:[auditContext('same','old-revision')]},future={nspDataProfiles:[auditDefinition('future','Future','r3','Mashhad')]};
+ const scope={globalQueries:[a],portfolios:[local],projectWorkspaces:[{data:{portfolios:[future]}}]};
+ const before=JSON.stringify(scope),ids=['future','free'],plan=logic.planLegacyMigration(scope,true,()=>ids.shift());
+ assert.equal(plan.next.length,3);assert.equal(plan.next.find(q=>q.name==='Future').id,'future');assert.equal(plan.next.find(q=>q.name==='Legacy').id,'free');
+ logic.applyLegacyMigration(plan);
+ assert.equal(local.nspDataControls[0].sourceProfileId,'free');
+ assert.equal(local.nspDataControls[0].snapshot.source.profileId,'same');
+ assert.equal(local.nspDataControls[0].snapshot.source.revision,'old-revision');
+ assert.equal(local.nspDataControls[0].snapshot.records[0].hotelImages.large.sourceProfileId,'same');
+ logic.undoLegacyMigration(plan);assert.equal(JSON.stringify(scope),before);
+ const empty={nspDataProfiles:[],nspDataControls:[]},emptyPlan=logic.planLegacyMigration({portfolios:[empty]});
+ logic.applyLegacyMigration(emptyPlan);assert.equal(Object.hasOwn(empty,'nspDataProfiles'),false);
+ logic.undoLegacyMigration(emptyPlan);assert.equal(empty.nspDataProfiles.length,0);
+ const collision={globalQueries:[a],portfolios:[{nspDataProfiles:[{...b,revision:'r1'}],nspDataControls:[auditContext('same','r1')]}]};
+ const raw=JSON.stringify(collision);
+ assert.throws(()=>logic.planLegacyMigration(collision),/Ambiguous historical query revision/);assert.equal(JSON.stringify(collision),raw);
+}
+function auditPortableQueryDependencies(source,assert){
+ const logic=auditMigrationLogic(source),a=auditDefinition('same','Central','r1','Tehran'),b=auditDefinition('same','Legacy','r2','Shiraz');
+ const p={nspDataProfiles:[b],nspDataControls:[auditContext('same','r1')]},scope={globalQueries:[a],portfolios:[p]};
+ const before=JSON.stringify(scope),portable=logic.portableProfiles(p,scope);
+ assert.equal(portable.length,2);assert.equal(portable.find(q=>q.id==='same').name,'Central');
+ assert.ok(portable.some(q=>q.name==='Legacy'&&q.id!=='same'));assert.equal(JSON.stringify(scope),before);
+ const localFirst=logic.portableProfiles(p,scope,{preferLocal:true});
+ assert.equal(localFirst.find(q=>q.id==='same').name,'Legacy');assert.equal(localFirst.length,2);
+ const missing={nspDataControls:[auditContext('same','r1')]},raw=JSON.stringify(missing);
+ assert.throws(()=>logic.prepareImportedQueries([missing],scope),/lacks its saved Projects query/);
+ assert.equal(JSON.stringify(missing),raw);assert.equal(JSON.stringify(scope),before);
+ const imported=JSON.parse(JSON.stringify(p));imported.nspDataProfiles=portable;
+ const destination={globalQueries:[auditDefinition('same','Destination','r9','Tabriz')]};
+ const merged=logic.prepareImportedQueries([imported],destination);
+ const bound=merged.find(q=>q.id===imported.nspDataControls[0].sourceProfileId);
+ assert.equal(bound.filter.value,'Tehran');
+ assert.equal(imported.nspDataControls[0].snapshot.source.profileId,bound.id);assert.equal(merged.length,3);
+}
+async function auditRestoreMigration(querySource,storageSource,assert){
+ const logic=auditMigrationLogic(querySource),first=auditDefinition('legacy','First','r1','Tehran'),second=auditDefinition('legacy','Second','r2','Shiraz');
+ const backup={activeWorkspaceId:'backup',globalQueries:[],globalTemplates:{globalQueries:[]},styleLibrary:[],
+  portfolios:[{nspDataProfiles:[first],nspDataControls:[auditContext('legacy','r1')]}],pages:[],
+  projectWorkspaces:[{id:'inactive',data:{portfolios:[{nspDataProfiles:[second],nspDataControls:[auditContext('legacy','r2')]}]}}]};
+ const start=storageSource.indexOf('async function restore(payload,confirmed=false){'),end=storageSource.indexOf('reset=async function()',start);
+ assert.ok(start>=0&&end>start);
+ let writes=[],events=[],failWrite=false,accept=true;
+ const owner={activeWorkspaceId:'current',globalQueries:[auditDefinition('destination','Destination','r9','Tabriz')]};
+ const V={nsp:logic,flushStorage:async()=>{},blockMutationRecovery:()=>{},media:{clearLibraryHistory:()=>{}},requireNoPendingDiskOperation:async()=>{}};
+ const environment=new Function('V','initial','normalizeRestoreWorkspace','v78GlobalFields','v13Copy','backupScenes','hasUnsavedTemplateDraft','confirm','v290RestoreSummary','cover','document','save','createBrowserBackup','write','v13ResetEditorContext','status','render',
+  "let state=initial,ready=true,browserRevision=1,revision=1,lastPayload='',selected=null,vGeLegacyFullSaveRequired=false,completed=0,lastError='';const failedWrites=new Map();\n"+
+  storageSource.slice(start,end)+'\nreturn {restore,state:()=>state};')(
+  V,owner,JSON.parse,['globalQueries'],v=>JSON.parse(JSON.stringify(v)),()=>[],()=>false,()=>accept,()=>'',{remove(){},textContent:''},{body:{appendChild(){}},querySelector(){return null;}},
+  ()=>{events.push('save-current');return true;},async()=>{events.push('backup-current');},async payload=>{events.push('write');if(failWrite)throw Error('simulated write rejection');writes.push(JSON.parse(payload));},
+  ()=>{},()=>{},()=>{});
+ const raw=JSON.stringify(backup),old=JSON.stringify(owner);
+ accept=false;await environment.restore(raw);assert.equal(writes.length,0);assert.equal(events.length,0);assert.equal(environment.state(),owner);
+ accept=true;failWrite=true;await assert.rejects(()=>environment.restore(raw,true),/simulated write rejection/);
+ assert.equal(writes.length,0);assert.equal(environment.state(),owner);assert.equal(JSON.stringify(owner),old);
+ failWrite=false;events=[];assert.equal(await environment.restore(raw,true),true);
+ assert.equal(writes.length,1);assert.deepEqual(events,['save-current','backup-current','write']);
+ const stored=writes[0],other=stored.projectWorkspaces[0].data.portfolios[0];
+ assert.equal(stored.globalQueries.length,2);assert.deepEqual(stored.globalTemplates.globalQueries,stored.globalQueries);
+ assert.equal(stored.portfolios[0].nspDataProfiles,undefined);assert.equal(other.nspDataProfiles,undefined);
+ assert.ok(other.nspDataControls[0].sourceProfileId!=='legacy');assert.equal(other.nspDataControls[0].snapshot.source.profileId,other.nspDataControls[0].sourceProfileId);
+ assert.equal(stored.globalQueries.some(q=>q.id==='destination'),false);
+ assert.equal(JSON.stringify(backup),raw);assert.equal(environment.state().activeWorkspaceId,'backup');
+ assert.equal(logic.planLegacyMigration(stored).patches.length,0);
+ const bad=JSON.parse(raw);bad.globalQueries=[auditDefinition('legacy','Central','r1','Tabriz')];
+ const committed=environment.state();events=[];
+ await assert.rejects(()=>environment.restore(JSON.stringify(bad),true),/Ambiguous historical query revision/);
+ assert.equal(writes.length,1);assert.equal(events.length,0);assert.equal(environment.state(),committed);
+}
+test('PB-AUD-04 distinct query IDs survive collisions and repeated imports reuse only their own alias',()=>auditDistinctQueryIds(query,assert));
+test('PB-AUD-04 reserves future IDs, preserves stale snapshot provenance, and fails closed on ambiguous revisions',()=>auditReservedIdsAndSnapshots(query,assert));
+test('PB-AUD-04 portable export retains conflicts and import cannot bind missing dependencies to the destination',()=>auditPortableQueryDependencies(query,assert));
+test('PB-AUD-08 Restore atomically migrates the detached active/inactive backup before writing',()=>auditRestoreMigration(query,read('parts/scripts/v74-storage.js'),assert));

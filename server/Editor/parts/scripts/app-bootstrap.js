@@ -2534,7 +2534,7 @@ async function v111ImportProject(input,fromGitHub=false){
   if(!raw||typeof raw!=='object'||!Array.isArray(raw.portfolios))
    throw Error('فایل شامل یک پروژهٔ کامل با فهرست پورتفولیوها نیست.');
   const core=v13Copy(raw);
-  for(const p of core.portfolios){const definitions=window.V13.nsp?.portableProfiles?.(p,raw);if(definitions?.length)p.nspDataProfiles=definitions;}
+  for(const p of core.portfolios){const definitions=window.V13.nsp?.portableProfiles?.(p,raw,{preferLocal:backup.kind==='NSP-Project-Backup'});if(definitions?.length)p.nspDataProfiles=definitions;}
   for(const k of ['projectWorkspaces','activeWorkspaceId','activeWorkspaceName','globalTemplates','globalImageLibrary','globalImageAlbums','styleLibrary','globalQueries'])delete core[k];
   const dependencies=backup.kind==='NSP-Project-Backup'?backup:backupDependencies(core.portfolios,core.customComponents||[],core.imageLibrary||[],raw);
   const privateRemap=new Map(),globalIds=new Set((state.globalImageLibrary||[]).map(a=>a.id));
