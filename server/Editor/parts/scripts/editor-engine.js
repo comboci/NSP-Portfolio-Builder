@@ -16,6 +16,7 @@
   const objectToken=o=>JSON.stringify([String(o.origin||''),String(o.ownerId||''),String(o.id||'')]);
   const ownToken=(c,o)=>objectToken({origin:c.type,ownerId:c.id,id:o.id});
   const ownObject=(c,o)=>!!o&&o.origin===c.type&&o.ownerId===c.id;
+  const localObjectOrder=(c,doc)=>doc.objects.filter(o=>ownObject(c,o)).map(objectToken);
   const layerToken=layer=>V.pageScene.layerKey(layer);
   const groupToken=o=>o.groupKey||(o.groupId?JSON.stringify([o.groupOrigin||o.origin,o.groupOwnerId||o.ownerId,o.groupId]):'');
   // Region Block membership is local; inherited geometry remains read-only.
@@ -258,7 +259,7 @@
       }else{delete clone.groupId;delete clone.groupOrigin;delete clone.groupOwnerId;}
       objects(c,true).push(clone);clones.push(ownToken(c,clone));
     });
-    record(c,true).objectOrder=doc.objects.map(objectToken).concat(clones);
+    record(c,true).objectOrder=localObjectOrder(c,doc).concat(clones);
     setSelection(c,clones,clones[clones.length-1]);const saved=commit(c,before,true);return saved;
   }
   document.addEventListener('input',event=>{
@@ -1165,7 +1166,7 @@
     const doc=documentFor(c),layer=(doc.layers||[]).find(item=>layerToken(item)===destination),expanded=expandBlocks(c,expandGroups(c,tokens)),set=new Set(expanded),list=doc.objects.filter(o=>set.has(objectToken(o)));
     if(!layer||!ownLayer(c,layer)||selectionBlocked(c,list)||list.some(o=>!ownObject(c,o)))return false;
     if(targetToken&&set.has(targetToken)&&list.every(o=>o.layerKey===destination))return false;
-    const before=objectSnapshot(c),order=doc.objects.map(objectToken).filter(token=>!set.has(token)),moving=doc.objects.filter(o=>set.has(objectToken(o))).map(objectToken);
+    const before=objectSnapshot(c),order=localObjectOrder(c,doc).filter(token=>!set.has(token)),moving=doc.objects.filter(o=>set.has(objectToken(o))).map(objectToken);
     let refused=false;
     list.forEach(o=>{
       const values=o.layerKey===destination?{}:layerValues(layer);
@@ -1181,7 +1182,7 @@
     if(refused){restoreObjects(c,before);return false;}
     let index=targetToken&&!set.has(targetToken)?order.indexOf(targetToken):-1;
     if(index>=0)index+=above?1:0;
-    else{const sameLayer=doc.objects.filter(o=>o.layerKey===destination&&!set.has(objectToken(o))).map(objectToken);index=sameLayer.length?order.indexOf(sameLayer[sameLayer.length-1])+1:order.length;}
+    else{const sameLayer=doc.objects.filter(o=>ownObject(c,o)&&o.layerKey===destination&&!set.has(objectToken(o))).map(objectToken);index=sameLayer.length?order.indexOf(sameLayer[sameLayer.length-1])+1:order.length;}
     order.splice(index,0,...moving);record(c,true).objectOrder=order;
     setSelection(c,moving,moving[moving.length-1]);E.activeLayers.set(key(c),destination);
     const saved=commit(c,before,true);
@@ -2249,16 +2250,32 @@
        '</div>';
      }).join('')+'</div></aside>';
   }
+  // Capture before structural edits, not after a new page order has selected
+  // a different legacy master. The caller rolls back both fields atomically.
+  function v363NumberBeforePageChange(owner){
+    const portfolio=owner.portfolios?.find(p=>p.id===owner.activePortfolioId);
+    if(!portfolio||portfolio.pages!==owner.pages)throw Error('Portfolio ownership changed.');
+    const value=V.graphicsCore.scene.capturePortfolioNumber(portfolio,p=>V.resolvePage(p,{nspScope:null}));
+    if(value===undefined)return ()=>{};
+    portfolio.pageNumberDefinition=v363ValidatePageNumberDefinition(value);
+    return ()=>{delete portfolio.pageNumberDefinition;};
+  }
+  function v363TryNumberBeforePageChange(owner){
+    try{return v363NumberBeforePageChange(owner);}catch(error){alert('Page Number: '+String(error.message||error));return null;}
+  }
   async function v85MovePage(pageId,nextIndex){
-    if(V.pageEditScope!=='project'||!v329CanMutate())return false;
+    if(!v329CanMutate())return false;
     const previous=state.pages||[],i=previous.findIndex(p=>p.id===pageId);
     if(i<0||nextIndex<0||nextIndex>=previous.length||nextIndex===i)return false;
     const updated=previous.slice(),moved=updated.splice(i,1)[0];
     updated.splice(nextIndex,0,moved);
-     const owner=state;state.pages=updated;v13SyncPages();
-     if(!await v329PersistChange(owner,()=>{owner.pages=previous;v13SyncPages();}))return false;
+     const owner=state,undoNumber=v363TryNumberBeforePageChange(owner);
+     if(!undoNumber)return false;
+     state.pages=updated;v13SyncPages();
+     if(!await v329PersistChange(owner,()=>{owner.pages=previous;undoNumber();v13SyncPages();}))return false;
      return v329AfterCommit(owner,()=>render());
   }
+  V.movePortfolioPage=v85MovePage;
   let v235PendingPageClick=null;
   // V342: delayed actions are bound to exact workspace, portfolio, page and editor epoch.
   function v342ThumbnailScope(id){
@@ -2307,8 +2324,10 @@
       clone.title=(origin.title||'صفحه')+' — کپی';
       const position=previous.indexOf(scope.page),oldSelected=selected;
       const next=previous.slice();next.splice(position+1,0,clone);
+      const undoNumber=v363TryNumberBeforePageChange(owner);
+      if(!undoNumber)return false;
       owner.pages=next;v13SyncPages();
-      if(!await v329PersistChange(owner,()=>{owner.pages=previous;selected=oldSelected;v13SyncPages();}))return false;
+      if(!await v329PersistChange(owner,()=>{owner.pages=previous;selected=oldSelected;undoNumber();v13SyncPages();}))return false;
       return await v329AfterCommit(owner,()=>{
         if(tab!=='visual'||V.pageEditScope!=='project'||owner.activePortfolioId!==scope.portfolioId||owner.pages!==next)return false;
         if(visualOpenPage(clone.id)===false||selected!==clone.id)return false;
@@ -2320,7 +2339,7 @@
     }catch(error){alert('کپی صفحه انجام نشد: '+String(error?.message||error));return false;}
     finally{if(dialog?.open)dialog.close();dialog?.remove();v344PageCopyBusy=false;}
   };
-  V.deletePortfolioPage=async function(id){
+  V.deletePortfolioPage=async function(id,confirmed=false){
     finishInline(true,false);
     if(!v329CanMutate())return;
     const owner=state,before=owner.pages,previousSelected=selected;
@@ -2329,11 +2348,13 @@
     if(V.textFlow?.hasRecovery?.(target)||target.flowGenerated||before.some(p=>p.flowGenerated?.sourcePageId===id)){
       alert('ابتدا رابطهٔ صفحات ادامه را از کادر مبدأ مستقل کنید.');return;
     }
-    if(!confirm('این صفحه حذف شود؟'))return;
+    if(!confirmed&&!confirm('این صفحه حذف شود؟'))return;
+    const undoNumber=v363TryNumberBeforePageChange(owner);
+    if(!undoNumber)return false;
     owner.pages=before.filter(p=>p.id!==id);
     if(selected===id)selected=owner.pages[0]?.id;
     v13SyncPages();
-    if(!await v329PersistChange(owner,()=>{owner.pages=before;selected=previousSelected;v13SyncPages();}))return;
+    if(!await v329PersistChange(owner,()=>{owner.pages=before;selected=previousSelected;undoNumber();v13SyncPages();}))return;
     await v329AfterCommit(owner,()=>{
       if(previousSelected===id)v13ResetEditorContext(true);
       render();
@@ -2488,7 +2509,7 @@
     if(!writeObjectValues(c,o,values))return;
     if(layer)for(const child of subtree)writeObjectValues(c,child,layerValues(layer));
     if(parent){
-      const order=doc.objects.map(objectToken),parentToken=objectToken(parent),childToken=objectToken(o),next=order.filter(t=>t!==parentToken);
+      const order=localObjectOrder(c,doc),parentToken=objectToken(parent),childToken=objectToken(o),next=order.filter(t=>t!==parentToken);
       const position=next.indexOf(childToken);if(position>=0){next.splice(position,0,parentToken);record(c,true).objectOrder=next;}
     }
     before.__v96Title='تغییر والد Region';before.__ge06Explicit=true;
@@ -2496,6 +2517,9 @@
   }
   function add(c,type,extra,drop){
     if(!c||locked(c))return false;
+    if(type==='pageNumber'&&c.type==='page'&&!catalogContext(c)&&geOwner(c)){
+      void V.editor.openPageNumber();return false;
+    }
     if(type==='pageNumber'&&c.type==='page'){
       const existing=documentFor(c).objects.find(o=>o.type==='pageNumber');
       if(existing){if(ownObject(c,existing)){setSelection(c,[objectToken(existing)],objectToken(existing));render();return true;}return false;}
@@ -2551,7 +2575,7 @@
       }
     }
     const target=record(c,true),token=ownToken(c,o);
-    target.objectOrder=doc.objects.map(objectToken).concat(token);
+    target.objectOrder=localObjectOrder(c,doc).concat(token);
     if(durableCustom)return commitCustomInsert(c,target,token,before);
     setSelection(c,[token],token);return commit(c,before,true);
   }
@@ -2985,7 +3009,7 @@
        !v98BoundsValid(c,doc,o,o.blockId?pastedGraph.byId.get(o.blockId):null))){
       alert('هندسه یا رابطهٔ Region در انتخاب چسبانده‌شده معتبر نیست.');return false;
     }
-    const before=objectSnapshot(c),order=doc.objects.map(objectToken);
+    const before=objectSnapshot(c),order=localObjectOrder(c,doc);
     before.__ge06Explicit=true;before.__v96Title='چسباندن با حفظ هندسه';
     objects(c,true).push(...next);
     record(c,true).objectOrder=order.concat(next.map(o=>ownToken(c,o)));
@@ -3081,7 +3105,7 @@
         list.forEach(o=>writeObjectValues(c,o,layerValues(boundary)));
       }
       layers.forEach(layer=>{
-        const layerKey=layerToken(layer),stack=doc.objects.filter(o=>o.layerKey===layerKey).map(objectToken);
+        const layerKey=layerToken(layer),stack=doc.objects.filter(o=>ownObject(c,o)&&o.layerKey===layerKey).map(objectToken);
         if(extreme){
           if(canChangeLayer){
             const rest=stack.filter(token=>!chosen.has(token));
@@ -4245,24 +4269,112 @@
     if(value==='inherit')delete r.pageNumberVisibility;else r.pageNumberVisibility=value;
     return commit(c,before,true);
   };
+  // A portfolio number is configured directly, with no page switch and no
+  // page-local Undo entry. Cancel is non-mutating; Save/Remove use the full
+  // workspace receipt because a page delta cannot store portfolio metadata.
+  let v363NumberDialog=null;
   V.editor.openPageNumber=async function(){
-    let c=E.current;
-    if(!c||c.type!=='page'||catalogContext(c)||E.drag)return false;
-    const p=geOwner(c),master=p?.pages?.find(pg=>pg.visualObjects?.some(o=>o.type==='pageNumber'));
-    if(master&&master.id!==c.id){
-      const owner=state;
-      if(!await v117EnsurePagePersisted(c)||owner!==state||E.current!==c)return false;
-      if(!visualOpenPage(master.id))return false;
-      c=E.current;
-      if(!c||c.id!==master.id)return false;
-    }
+    const c=E.current,p=geOwner(c),owner=state;
+    if(!c||!p||catalogContext(c)||E.drag||v363NumberDialog)return false;
     finishInline(true,false);
-    if(E.inline)return false;
-    const existing=documentFor(c).objects.find(o=>o.type==='pageNumber');
-    if(existing){setSelection(c,[objectToken(existing)],objectToken(existing));render();}
-    else if(!add(c,'pageNumber',{pageNumberPosition:'bottom-right',pageNumberDigits:'en',pageNumberShape:'plain',pageNumberMargin:12}))return false;
-    // This is an explicit settings action, not ordinary object selection.
-    V.dock?.show?.('properties');return true;
+    if(E.inline||E.current!==c||geOwner(c)!==p||!v329CanMutate())return false;
+    const had=Object.hasOwn(p,'pageNumberDefinition'),old=p.pageNumberDefinition;
+    let original;
+    try{original=had?old:V.graphicsCore.scene.capturePortfolioNumber(p,pg=>V.resolvePage(pg,{nspScope:null}));}
+    catch(error){alert(String(error.message||error));return false;}
+    const doc=documentFor(c);
+    const draft=original?copy(original):{id:uid(),type:'pageNumber',name:'Page Number',x:Math.max(0,doc.width-74),y:Math.max(0,doc.height-44),w:62,h:32,
+      text:'',fontSize:18,fontFamily:'',color:doc.style.textColor||'#152638',colorSource:'template',textAlign:'center',verticalAlign:'middle',direction:'rtl',
+      background:'transparent',visible:true,locked:false,showOnFirstPage:false,pageNumberPosition:'bottom-right',pageNumberDigits:'en',pageNumberShape:'plain',pageNumberMargin:12,pageNumberShapeColor:'#202020'};
+    const fingerprint=()=>JSON.stringify([Object.hasOwn(p,'pageNumberDefinition'),p.pageNumberDefinition,p.pages.map(pg=>[pg.id,pg.visualObjects?.filter(o=>o.type==='pageNumber'),pg.layers,pg.locked,pg.snapshot?.layers])]);
+    const baseline=fingerprint(),dialog=document.createElement('dialog'),form=document.createElement('form'),grid=document.createElement('div'),actions=document.createElement('div'),fields=new Map(),initial=new Map();
+    dialog.className='no-print';dialog.setAttribute('aria-label','Portfolio Page Number');
+    dialog.style.cssText='max-width:min(620px,95vw);max-height:90vh;overflow:auto';
+    const title=document.createElement('h3');title.textContent='Portfolio Page Number';
+    const hint=document.createElement('p');hint.textContent='Shared by this portfolio. Page-specific visibility remains in the bottom tray. Save applies to all pages.';
+    grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px';
+    const addField=(key,label,type,fallback,opts={})=>{
+      const wrap=document.createElement('label'),name=document.createElement('span');
+      name.textContent=label;wrap.style.cssText='display:flex;flex-direction:column;gap:4px';
+      const input=document.createElement(type==='select'?'select':'input');input.name=key;
+      if(type==='select'){for(const [value,text] of opts.choices){const option=document.createElement('option');option.value=value;option.textContent=text;input.append(option);}}
+      else {input.type=type;if(type==='number'){input.min=String(opts.min);input.max=String(opts.max);input.step='any';input.required=true;}if(type==='text')input.maxLength=100;}
+      const value=draft[key]??fallback;
+      if(type==='checkbox')input.checked=!!value;else if(type==='color')input.value=/^#[0-9a-f]{6}$/i.test(value)?value:fallback;else input.value=String(value);
+      fields.set(key,input);initial.set(key,type==='checkbox'?input.checked:input.value);wrap.append(name,input);grid.append(wrap);return input;
+    };
+    addField('name','Name','text','Page Number');
+    addField('pageNumberDigits','Number Format','select','en',{choices:[['en','English — 123'],['fa','Persian — ۱۲۳']]});
+    addField('pageNumberShape','Shape','select','plain',{choices:Object.entries(v20PageNumberShapes)});
+    addField('pageNumberPosition','Position','select','free',{choices:[['free','Free'],...['top-left','top-center','top-right','bottom-left','bottom-center','bottom-right'].map(v=>[v,v])]});
+    addField('pageNumberMargin','Edge margin (px)','number',12,{min:0,max:300});
+    for(const [key,label,value] of [['x','X (px)',0],['y','Y (px)',0],['w','Width (px)',62],['h','Height (px)',32]])
+      addField(key,label,'number',value,{min:key==='x'||key==='y'?0:1,max:100000});
+    addField('fontSize','Font size (px)','number',18,{min:6,max:300});
+    addField('fontFamily','Font family (empty = page font)','text','');
+    addField('colorSource','Text color source','select','template',{choices:[['template','Page text color'],['custom','Custom']]});
+    addField('color','Number color','color','#152638');
+    addField('pageNumberShapeColor','Shape color','color','#202020');
+    addField('textAlign','Horizontal alignment','select','center',{choices:['left','center','right','justify'].map(v=>[v,v])});
+    addField('verticalAlign','Vertical alignment','select','middle',{choices:['top','middle','bottom'].map(v=>[v,v])});
+    addField('rotation','Rotation (deg)','number',0,{min:-360,max:360});
+    addField('flipH','Flip horizontally','checkbox',false);
+    addField('flipV','Flip vertically','checkbox',false);
+    addField('visible','Visible in portfolio','checkbox',true);
+    addField('showOnFirstPage','Show on First Page','checkbox',false);
+    addField('locked','Lock shared number','checkbox',false);
+    const button=(label,type='button')=>{const b=document.createElement('button');b.type=type;b.className='btn';b.textContent=label;return b;};
+    const saveButton=button('Save','submit'),removeButton=button('Remove Number'),cancelButton=button('Cancel');
+    saveButton.className='btn primary';removeButton.className='btn danger';
+    actions.className='toolbar';actions.append(saveButton,removeButton,cancelButton);
+    const status=document.createElement('p');status.setAttribute('role','status');
+    let busy=false;
+    function sync(){
+      const locked=fields.get('locked').checked,free=fields.get('pageNumberPosition').value==='free';
+      for(const [key,input] of fields)input.disabled=busy||(key!=='locked'&&locked)||(key==='x'||key==='y')&&!free;
+      saveButton.disabled=busy;removeButton.disabled=busy||locked||!original;cancelButton.disabled=busy;
+    }
+    fields.get('locked').onchange=sync;fields.get('pageNumberPosition').onchange=sync;
+    fields.get('pageNumberShape').onchange=()=>{
+      const next=fields.get('pageNumberShape').value,prior=draft.pageNumberShape||'plain';
+      if(v20PageNumberFillShape(next)&&!v20PageNumberFillShape(prior)){
+        fields.get('color').value='#ffffff';fields.get('colorSource').value='custom';
+        fields.get('textAlign').value='center';fields.get('verticalAlign').value='middle';
+      }else if(!v20PageNumberFillShape(next)&&v20PageNumberFillShape(prior)){
+        fields.get('colorSource').value='template';
+      }
+    };
+    async function apply(remove){
+      if(busy||state!==owner||E.current!==c||geOwner(c)!==p||fingerprint()!==baseline||!v329CanMutate()){status.textContent='Workspace changed or storage is busy. Close and reopen.';return;}
+      if(remove&&!confirm('Remove Page Number from this entire portfolio?'))return;
+      let next=null;
+      try{
+        if(!remove){
+          next=copy(draft);
+          for(const [key,input] of fields){
+            const value=input.type==='checkbox'?input.checked:input.value;
+            if(value===initial.get(key))continue;
+            next[key]=input.type==='number'?input.valueAsNumber:value;
+          }
+          next=v363ValidatePageNumberDefinition(next);
+        }
+      }catch(error){status.textContent=String(error.message||error);return;}
+      busy=true;sync();status.textContent='Saving portfolio number…';
+      p.pageNumberDefinition=next;
+      try{
+        if(!await v329PersistChange(owner,()=>{if(had)p.pageNumberDefinition=old;else delete p.pageNumberDefinition;})){
+          status.textContent='Save not confirmed. Close and check storage status.';return;
+        }
+        dialog.close();await v329AfterCommit(owner,()=>render());
+      }finally{busy=false;sync();}
+    }
+    form.addEventListener('submit',event=>{event.preventDefault();if(form.reportValidity())void apply(false);});
+    removeButton.onclick=()=>void apply(true);cancelButton.onclick=()=>dialog.close();
+    dialog.addEventListener('cancel',event=>{if(busy)event.preventDefault();});
+    dialog.addEventListener('close',()=>{dialog.remove();if(v363NumberDialog===dialog)v363NumberDialog=null;});
+    form.append(title,hint,grid,actions,status);dialog.append(form);document.body.append(dialog);
+    v363NumberDialog=dialog;sync();
+    try{dialog.showModal();return true;}catch(error){v363NumberDialog=null;dialog.remove();alert(String(error.message||error));return false;}
   };
   document.addEventListener('click',event=>{
     const button=event.target.closest?.('[data-nsp-import-svg]'),c=E.current,o=currentObject(c);
@@ -4517,7 +4629,7 @@
    // Converting must not silently clamp the containing box or break a Region.
    if(x<0||y<0||x+def.width>doc.width+.001||y+def.height>doc.height+.001)return false;
    const before=objectSnapshot(c),r=record(c,true),ids=new Set(list.map(o=>o.id));
-   const order=doc.objects.map(objectToken);
+   const order=localObjectOrder(c,doc);
    const roots=list.filter(member=>!ids.has(member.blockId)),ownerId=roots[0]?.blockId;
    if(!roots.length||new Set(roots.map(member=>member.blockId||'')).size!==1)return false;
    if(ownerId){
