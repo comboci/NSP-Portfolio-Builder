@@ -44,3 +44,24 @@ test('expected failures require both a positive process exit code and matching d
  assert.throws(()=>assertExpectedOutcome('negative',failed,'wrong diagnostic',{reject:true,match:/expected failure/}));
  assertExpectedOutcome('positive',success,success.stdout,{match:/expected failure/});
 });
+test('staging reads committed bytes even when assume-unchanged hides worktree edits',()=>fixture(f=>{
+ const relative='server/fixture-0.cs';
+ f.git('update-index','--assume-unchanged',relative);f.put(relative,'hidden replacement');
+ assert.equal(f.git('status','--porcelain=v1','--untracked-files=no'),'');
+ const info=stageNativeSources(f.source,f.root,f.coldRoot);
+ assert.equal(info.head,f.git('rev-parse','HEAD'));
+ for(const root of [f.root,f.coldRoot])assert.equal(fs.readFileSync(path.join(root,relative),'utf8'),relative);
+}));
+test('staging reads committed bytes even when skip-worktree hides worktree edits',()=>fixture(f=>{
+ const relative='server/fixture-1.cs';
+ f.git('update-index','--skip-worktree',relative);f.put(relative,'hidden replacement');
+ assert.equal(f.git('status','--porcelain=v1','--untracked-files=no'),'');
+ const info=stageNativeSources(f.source,f.root,f.coldRoot);
+ assert.equal(info.head,f.git('rev-parse','HEAD'));
+ for(const root of [f.root,f.coldRoot])assert.equal(fs.readFileSync(path.join(root,relative),'utf8'),relative);
+}));
+test('evidence directory cannot alias the source checkout through an existing directory link',()=>fixture(f=>{
+ const alias=path.join(path.dirname(f.source),'alias');
+ fs.symlinkSync(f.source,alias,process.platform==='win32'?'junction':'dir');
+ assert.throws(()=>validateEvidenceDestination(f.source,path.join(alias,'missing-parent','evidence')),/outside source checkout/);
+}));

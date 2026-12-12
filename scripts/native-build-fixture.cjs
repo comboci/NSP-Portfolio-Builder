@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path');
 const {execFileSync}=require('node:child_process');
 const project='server/NSP.Portfolio.Server.csproj';
 const linked=new Set(['global.json','deployment.manifest.json','Portfolio Instruction/feature.js','Portfolio Instruction/feature.json','Portfolio Instruction/SECTIONS_STRUCTURE.json','docs/map-sources/iran-provinces.vector.json','docs/map-sources/world-countries.vector.json']);
-function git(source,args){return execFileSync('git',args,{cwd:source,encoding:'utf8',windowsHide:true,maxBuffer:16*1024*1024});}
+function git(source,args,encoding='utf8'){return execFileSync('git',['--no-replace-objects',...args],{cwd:source,encoding,windowsHide:true,maxBuffer:16*1024*1024});}
 function cleanHead(source){
  const head=git(source,['rev-parse','--verify','HEAD']).trim();
  assert.match(head,/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/,'Expected Git HEAD object ID');
@@ -13,15 +13,26 @@ function cleanHead(source){
 }
 function stageNativeSources(source,root,coldRoot){
  const head=cleanHead(source);
- const tracked=git(source,['ls-files','-z']).split('\0').filter(Boolean);
- const paths=tracked.filter(rel=>linked.has(rel)||rel.startsWith('server/'));
+ // Git status may intentionally hide assume-unchanged or skip-worktree edits.
+ // Stage canonical committed blob bytes, never bytes from the mutable worktree.
+ const entries=git(source,['ls-tree','-r','-z','--full-tree',head]).split('\0').filter(Boolean).map(row=>{
+  const tab=row.indexOf('\t');assert.ok(tab>0,'Invalid Git tree entry');
+  const [mode,type,oid]=row.slice(0,tab).split(' '),rel=row.slice(tab+1);
+  return {mode,type,oid,rel};
+ }).filter(entry=>linked.has(entry.rel)||entry.rel.startsWith('server/'));
+ const paths=entries.map(entry=>entry.rel);
  assert.ok(paths.includes(project)&&paths.length>100,'Expected tracked source tree');
  assert.ok([...linked].every(rel=>paths.includes(rel)),'Missing tracked release input');
  assert.ok(!fs.existsSync(root)&&!fs.existsSync(coldRoot),'Fresh isolated source roots required');
- for(const rel of paths){
+ for(const {mode,type,oid,rel} of entries){
   assert.ok(!/^server\/(?:bin|obj)\//i.test(rel),'Tracked generated Build artifact: '+rel);
-  const from=path.join(source,rel),to=path.join(root,rel);assert.ok(fs.lstatSync(from).isFile(),'Non-plain source file: '+rel);
-  fs.mkdirSync(path.dirname(to),{recursive:true});fs.copyFileSync(from,to);
+  assert.ok(type==='blob'&&['100644','100755'].includes(mode),'Non-plain source file: '+rel);
+  assert.ok(/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(oid),'Invalid Git blob identity: '+rel);
+  assert.ok(rel.split('/').every(part=>part&&part!=='.'&&part!=='..'&&!/[\\:\x00-\x1f]/.test(part)),'Unsafe Git source path: '+rel);
+ }
+ for(const {mode,oid,rel} of entries){
+  const to=path.join(root,rel),data=git(source,['cat-file','blob',oid],null);
+  fs.mkdirSync(path.dirname(to),{recursive:true});fs.writeFileSync(to,data,{flag:'wx',mode:mode==='100755'?0o755:0o644});
  }
  assert.equal(cleanHead(source),head,'Source HEAD changed during fixture staging');
  fs.cpSync(root,coldRoot,{recursive:true,errorOnExist:true,force:false});
@@ -29,9 +40,21 @@ function stageNativeSources(source,root,coldRoot){
 }
 function validateEvidenceDestination(source,destination){
  if(!destination)return;
- assert.ok(path.isAbsolute(destination)&&!fs.existsSync(destination),'new absolute evidence folder required');
- const rel=path.relative(source,destination);
- assert.ok(rel==='..'||rel.startsWith('..'+path.sep)||path.isAbsolute(rel),'Evidence folder must be outside source checkout');
+ assert.ok(path.isAbsolute(destination)&&!destination.split(/[\\/]/).includes('..'),'new absolute evidence folder required');
+ const outside=(base,child)=>{const rel=path.relative(base,child);return rel==='..'||rel.startsWith('..'+path.sep)||path.isAbsolute(rel);};
+ assert.ok(outside(source,destination),'Evidence folder must be outside source checkout');
+ // Resolve the closest existing parent, including directory links/junctions.
+ // A new leaf under an alias of the checkout is not an external destination.
+ let parent=path.resolve(destination),missing=[];
+ for(;;){
+  try{fs.lstatSync(parent);break;}
+  catch(error){if(error.code!=='ENOENT')throw error;}
+  const next=path.dirname(parent);assert.notEqual(next,parent,'Missing evidence filesystem root');
+  missing.unshift(path.basename(parent));parent=next;
+ }
+ assert.ok(missing.length>0&&fs.statSync(parent).isDirectory(),'new absolute evidence folder required');
+ const physical=path.join(fs.realpathSync.native(parent),...missing);
+ assert.ok(outside(fs.realpathSync.native(source),physical),'Evidence folder must be outside source checkout');
 }
 function assertExpectedOutcome(label,result,log,{reject,match}={}){
  assert.ifError(result.error);
