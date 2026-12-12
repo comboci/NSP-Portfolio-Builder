@@ -127,7 +127,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Isolated cold/warm, source changes and stale artifact rejection
+      - name: Native fixture staging and failure-classification regression
+        run: node --test scripts/native-build-fixture.test.cjs
+      - name: Isolated cold publish, cold/warm build, source changes and stale artifact rejection
         shell: pwsh
         run: |
           $env:NSP_NATIVE_BUILD_FIXTURE = 'isolated-ci'

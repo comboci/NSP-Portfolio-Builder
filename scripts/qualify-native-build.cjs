@@ -4,12 +4,15 @@
 // is the explicit offline --verify-artifact command.
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
-const {spawnSync,execFileSync}=require('node:child_process');
+const {spawnSync}=require('node:child_process');
+const {stageNativeSources,validateEvidenceDestination,assertExpectedOutcome}=require('./native-build-fixture.cjs');
 const {verifyPublishedArtifacts}=require('./verify-publish-artifacts.cjs');
 const {verifyEvidence,sha,app}=require('./build-evidence.cjs');
 assert.equal(process.env.NSP_NATIVE_BUILD_FIXTURE,'isolated-ci','Explicit disposable build fixture required');
 const source=path.resolve(__dirname,'..');
-const temp=fs.mkdtempSync(path.join(os.tmpdir(),'pfb-native-build-')),root=path.join(temp,'source');
+const destination=process.env.NSP_NATIVE_BUILD_EVIDENCE_OUT;
+validateEvidenceDestination(source,destination);
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),'pfb-native-build-')),root=path.join(temp,'source'),coldRoot=path.join(temp,'cold-source');
 const env={...process.env,DOTNET_NOLOGO:'1',DOTNET_CLI_UI_LANGUAGE:'en-US',DOTNET_CLI_TELEMETRY_OPTOUT:'1'};
 const project='server/NSP.Portfolio.Server.csproj';
 const build=path.join(root,'server/bin/Release/net10.0');
@@ -18,35 +21,34 @@ const html=path.join(path.dirname(marker),'index.html');
 const output=path.join(temp,'evidence');fs.mkdirSync(output);
 const report={status:'FAIL',scope:'isolated native .NET build/publish, no host/DB/IIS',steps:[]};
 let index=0;
-function run(label,args,{reject,match}={}){
+function run(label,args,{reject,match,cwd=root}={}){
  const start=performance.now();
- const result=spawnSync('dotnet',args,{cwd:root,env,encoding:'utf8',timeout:240000,maxBuffer:32*1024*1024,windowsHide:true});
+ const result=spawnSync('dotnet',args,{cwd,env,encoding:'utf8',timeout:240000,maxBuffer:32*1024*1024,windowsHide:true});
  const log=(result.stdout||'')+'\n'+(result.stderr||'');fs.writeFileSync(path.join(output,String(++index).padStart(2,'0')+'.log'),log);
- assert.ifError(result.error);
- report.steps.push({label,args,status:result.status,elapsedMs:performance.now()-start});
- if(reject){assert.notEqual(result.status,0,label+' must fail');assert.match(log,match,label);}
- else{assert.equal(result.status,0,label+': '+log.slice(-6000));if(match)assert.match(log,match,label);}
+ const step={label,args,fixture:cwd===coldRoot?'cold-publish':'build-matrix',status:result.status,signal:result.signal,error:result.error?.message,expected:reject?'nonzero':'zero',outcome:'FAIL',elapsedMs:performance.now()-start};
+ report.steps.push(step);
+ assertExpectedOutcome(label,result,log,{reject,match});
+ step.outcome='PASS';
  return log;
 }
 const fileHash=file=>sha(fs.readFileSync(file));
 function changePreservingTime(file,text){
  const stat=fs.statSync(file);fs.appendFileSync(file,text);fs.utimesSync(file,stat.atime,stat.mtime);
 }
-function offline(dir,reject=false){
- return run('offline artifact check',[path.join(dir,app+'.dll'),'--verify-artifact'],reject?{reject:true,match:/Release artifact bytes differ|InvalidDataException|FileNotFoundException/}:{match:/ARTIFACT_BYTES_VERIFIED/});
+function offline(dir,reject=false,cwd=root){
+ return run('offline artifact check',[path.join(dir,app+'.dll'),'--verify-artifact'],reject?{reject:true,cwd,match:/Release artifact bytes differ|InvalidDataException|FileNotFoundException/}:{cwd,match:/ARTIFACT_BYTES_VERIFIED/});
 }
 try{
- const tracked=execFileSync('git',['ls-files','-z'],{cwd:source,encoding:'utf8'}).split('\0').filter(Boolean);
- const paths=tracked.filter(rel=>rel==='global.json'||rel==='deployment.manifest.json'||rel.startsWith('server/')||
-  ['Portfolio Instruction/feature.js','Portfolio Instruction/feature.json','Portfolio Instruction/SECTIONS_STRUCTURE.json',
-   'docs/map-sources/iran-provinces.vector.json','docs/map-sources/world-countries.vector.json'].includes(rel));
- assert.ok(paths.includes(project)&&paths.length>100,'Expected tracked source tree');
- for(const rel of paths){
-  const from=path.join(source,rel),to=path.join(root,rel);assert.ok(fs.lstatSync(from).isFile());
-  fs.mkdirSync(path.dirname(to),{recursive:true});fs.copyFileSync(from,to);
- }
+ const staged=stageNativeSources(source,root,coldRoot);
+ report.sourceCommit=staged.head;report.trackedSourceFiles=staged.trackedSourceFiles;
  const version=JSON.parse(fs.readFileSync(path.join(root,'deployment.manifest.json'),'utf8')).version;
  run('SDK',['--version'],{match:/^10\.0\.\d+/m});
+ // Independent normal Publish: no prior restore/build or bin/obj in this
+ // checkout. The SDK owns its restore and compile, just as GWD does.
+ const coldPublish=path.join(temp,'cold-standard-publish');
+ run('cold standard publish',['publish',project,'-c','Release','-o',coldPublish,'-v:normal'],
+  {cwd:coldRoot,match:/\[PFB ARTIFACT\] PUBLISH_VERIFIED/});
+ offline(coldPublish,false,coldRoot);verifyPublishedArtifacts(coldRoot,coldPublish);
  run('restore',['restore',project]);
  const args=['build',project,'-c','Release','--no-restore','-warnaserror','-v:normal'];
  run('cold build',args,{match:/\[PFB ARTIFACT\] BUILD_VERIFIED/});
@@ -92,11 +94,12 @@ try{
  const asset=path.join(fresh,'EditorSource/maps/world-countries.vector.json'),stat=fs.statSync(asset),bytes=fs.readFileSync(asset);
  bytes[0]^=1;fs.writeFileSync(asset,bytes);fs.utimesSync(asset,stat.atime,stat.mtime);
  offline(fresh,true);assert.throws(()=>verifyEvidence(fresh,version),/SHA-256 differs/);
- report.status='PASS';console.log('PFB_AUD11 '+JSON.stringify(report));
+ report.status='PASS';
 }catch(error){report.error=String(error?.stack||error);console.error(report.error);process.exitCode=1;}
 finally{
- const destination=process.env.NSP_NATIVE_BUILD_EVIDENCE_OUT;
- fs.writeFileSync(path.join(output,'result.json'),JSON.stringify(report,null,2)+'\n');
- if(destination){assert.ok(path.isAbsolute(destination)&&!fs.existsSync(destination),'new absolute evidence folder required');fs.cpSync(output,destination,{recursive:true,errorOnExist:true,force:false});}
- fs.rmSync(temp,{recursive:true,force:true});
+ try{
+  fs.writeFileSync(path.join(output,'result.json'),JSON.stringify(report,null,2)+'\n');
+  if(destination){validateEvidenceDestination(source,destination);fs.cpSync(output,destination,{recursive:true,errorOnExist:true,force:false});}
+ }finally{fs.rmSync(temp,{recursive:true,force:true});}
 }
+if(report.status==='PASS')console.log('PFB_AUD11 '+JSON.stringify(report));
