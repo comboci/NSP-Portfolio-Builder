@@ -54,4 +54,5 @@ try{
 }finally{Directory.Delete(tmp,true);}
 await OfficeIdentityTests.Run(Check);
 OfficeProjectionTests.Run(Check);
+WorkspaceWritePolicyTests.Run(Check);
 Console.WriteLine("PASS deployment policy: "+tests+" assertions");

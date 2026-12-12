@@ -1,0 +1,55 @@
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using NSP.Portfolio.Server;
+
+internal static class WorkspaceWritePolicyTests
+{
+    internal static void Run(Action<bool,string> check)
+    {
+        const string page="""{"id":"page","visualObjects":[{"id":"shape","type":"shape"}]}""";
+        const string a="""{"activeWorkspaceId":"a","activeWorkspaceName":"A","activePortfolioId":"pf","portfolios":[{"id":"pf","pages":[PAGE]}],"pages":[PAGE],"globalImageLibrary":[{"id":"public"}],"projectWorkspaces":[{"id":"b","name":"B","data":{"activePortfolioId":"pf","portfolios":[{"id":"pf","pages":[PAGE]}],"pages":[PAGE],"title":"B"}}]}""";
+        var prior=a.Replace("PAGE",page,StringComparison.Ordinal);
+        JsonObject Copy(string json)=>(JsonObject)JsonNode.Parse(json)!;
+        void Validate(string json){using var doc=JsonDocument.Parse(json);WorkspaceWritePolicy.ValidateWorkspace(doc.RootElement);}
+        void Reject(Action action,string name)
+        {
+            try{action();}catch(ArgumentException){check(true,name);return;}
+            check(false,name);
+        }
+        void Bad(Action<JsonObject> change,string name){var root=Copy(prior);change(root);Reject(()=>Validate(root.ToJsonString()),name);}
+        Validate(prior);check(true,"valid multi-project workspace");
+        Bad(root=>root["projectWorkspaces"]=new JsonObject(),"malformed registry rejected");
+        Bad(root=>root["portfolios"]![0]!.AsObject().Remove("pages"),"missing portfolio pages rejected");
+        Bad(root=>root["projectWorkspaces"]![0]!["data"]!.AsObject().Remove("portfolios"),"missing inactive portfolios rejected");
+        Bad(root=>root["pages"]=new JsonArray(),"stale active page mirror rejected");
+        Bad(root=>root["projectRegistryEmpty"]=true,"false empty registry rejected");
+        Bad(root=>root["activeWorkspaceId"]=" a","untrimmed identity rejected");
+        Bad(root=>root["portfolios"]![0]!["pages"]![0]!.AsObject().Remove("visualObjects"),"truncated page rejected");
+        Bad(root=>root["projectWorkspaces"]![0]!["data"]!["projectWorkspaces"]=new JsonArray(new JsonObject()),"nested registry rejected");
+        Reject(()=>{using var doc=JsonDocument.Parse("""{"id":"p"}""");WorkspaceWritePolicy.ValidatePage(doc.RootElement);},"incomplete scoped page rejected");
+
+        var inactive=Copy(prior);inactive["projectWorkspaces"]=new JsonArray();
+        inactive["savedAt"]="new save time";
+        WorkspaceWritePolicy.ValidateDeletion(prior,inactive.ToJsonString(),"b");
+        check(true,"inactive project deletion preserves active project");
+        inactive["portfolios"]![0]!["pages"]![0]!["visualObjects"]=new JsonArray();
+        inactive["pages"]=inactive["portfolios"]![0]!["pages"]!.DeepClone();
+        Reject(()=>WorkspaceWritePolicy.ValidateDeletion(prior,inactive.ToJsonString(),"b"),"deletion cannot alter surviving page");
+
+        var source=Copy(prior);var promoted=(JsonObject)source["projectWorkspaces"]![0]!["data"]!.DeepClone();
+        promoted["activeWorkspaceId"]="b";promoted["activeWorkspaceName"]="B";
+        promoted["projectWorkspaces"]=new JsonArray();promoted["globalImageLibrary"]=source["globalImageLibrary"]!.DeepClone();
+        WorkspaceWritePolicy.ValidateDeletion(prior,promoted.ToJsonString(),"a");
+        check(true,"active deletion promotes an unchanged project");
+        promoted["title"]="changed";
+        Reject(()=>WorkspaceWritePolicy.ValidateDeletion(prior,promoted.ToJsonString(),"a"),"active deletion cannot change promoted project");
+        promoted["title"]="B";promoted["globalImageLibrary"]=new JsonArray();
+        Reject(()=>WorkspaceWritePolicy.ValidateDeletion(prior,promoted.ToJsonString(),"a"),"deletion cannot remove shared assets");
+
+        var last=Copy(prior);last["projectWorkspaces"]=new JsonArray();
+        var empty=Copy(last.ToJsonString());empty["projectRegistryEmpty"]=true;empty["activePortfolioId"]=null;
+        empty["portfolios"]=new JsonArray();empty["pages"]=new JsonArray();
+        WorkspaceWritePolicy.ValidateDeletion(last.ToJsonString(),empty.ToJsonString(),"a");
+        check(true,"last project deletion keeps an empty registry and shared catalog");
+    }
+}

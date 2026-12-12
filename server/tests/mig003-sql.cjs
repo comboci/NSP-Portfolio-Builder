@@ -41,7 +41,19 @@ function sql(query){
  await http('v1/pages','PUT',update,409);
  await http('v1/pages','PUT',{...update,expectedRevision:2,pageId:'bad'},400);
  await http('v1/pages','PUT',{...update,expectedRevision:2,projectId:'P1'},400);
+ await http('v1/pages','PUT',{...update,expectedRevision:2,payload:JSON.stringify({id:'g1'})},400);
  const saved=await http('v1/workspace');assert.equal(saved.revision,2);
+ for(const mutate of [
+  p=>{p.projectWorkspaces={};},
+  p=>{delete p.projectWorkspaces[0].data.portfolios;},
+  p=>{delete p.portfolios[0].pages;},
+  p=>{p.pages=[];},
+  p=>{p.projectRegistryEmpty=true;}
+ ]){
+  const invalid=JSON.parse(saved.payload);mutate(invalid);
+  await http('v1/workspace','PUT',{expectedRevision:2,payload:JSON.stringify(invalid)},400);
+  const unchanged=await http('v1/workspace');assert.equal(unchanged.revision,2);assert.equal(unchanged.payload,saved.payload);
+ }
  const parsed=JSON.parse(saved.payload);
  assert.equal(parsed.portfolios[0].pages[0].title,'new title');assert.equal(parsed.pages[0].title,'new title');
  assert.equal(parsed.portfolios[0].pages[1].title,'unchanged');assert.equal(parsed.projectWorkspaces[0].data.pages[0].title,'other');
@@ -52,6 +64,12 @@ function sql(query){
  assert.equal(JSON.parse((await http('v1/backups/'+backup.id)).payload).imageLibrary[0].src,image);
  const candidate={...other,projectWorkspaces:[],globalImageLibrary:first.globalImageLibrary};
  await http('v1/projects/delete','POST',{expectedRevision:2,projectId:'wrong',payload:JSON.stringify(candidate)},400);
+ const tampered=JSON.parse(JSON.stringify(candidate));tampered.portfolios[0].pages[0].title='unrelated mutation';tampered.pages=tampered.portfolios[0].pages;
+ await http('v1/projects/delete','POST',{expectedRevision:2,projectId:'p1',payload:JSON.stringify(tampered)},400);
+ assert.equal((await http('v1/workspace')).payload,saved.payload);
+ const missingShared={...candidate,globalImageLibrary:[]};
+ await http('v1/projects/delete','POST',{expectedRevision:2,projectId:'p1',payload:JSON.stringify(missingShared)},400);
+ assert.equal((await http('v1/workspace')).revision,2);
  assert.equal((await http('v1/projects/delete','POST',{expectedRevision:2,projectId:'p1',payload:JSON.stringify(candidate)})).revision,3);
  assert.deepEqual((await http('v1/projects')).map(x=>x.id),['p2']);
  assert.equal(JSON.parse((await http('v1/workspace')).payload).pages[0].title,'other');

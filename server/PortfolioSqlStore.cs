@@ -74,6 +74,8 @@ public sealed class PortfolioRelationalStore(PortfolioDatabase database,Portfoli
         WorkspaceJson.ValidateId(input.ProjectId);WorkspaceJson.ValidateId(input.PortfolioId);WorkspaceJson.ValidateId(input.PageId);
         if(input.ExpectedRevision<1||input.ExpectedRevision>=9_007_199_254_740_991L||string.IsNullOrWhiteSpace(input.Payload)||input.Payload.Length>16_000_000)
             throw new ArgumentException("Invalid page write.");
+        using(var pageDocument=JsonDocument.Parse(input.Payload,new JsonDocumentOptions{MaxDepth=256}))
+            WorkspaceWritePolicy.ValidatePage(pageDocument.RootElement);
         var page=WorkspaceJson.Parse(input.Payload) as System.Text.Json.Nodes.JsonObject??throw new ArgumentException("Page must be an object.");
         if(WorkspaceJson.Text(page["id"])!=input.PageId)throw new ArgumentException("Page identity mismatch.");
         var title=Title(WorkspaceJson.Text(page["title"])??"","Page");
@@ -133,7 +135,8 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
         // Do all shape and ownership checks BEFORE opening a write transaction.
         List<IndexedProject> projection = BuildIndex(update.Payload);
         if(deleteProjectId is not null)WorkspaceJson.ValidateId(deleteProjectId);
-        var compact=await assets.CompactAsync(update.Payload,ct);
+        // A rejected deletion must not create new files before its scope is proven.
+        CompactWorkspace? compact=deleteProjectId is null?await assets.CompactAsync(update.Payload,ct):null;
         await using var db=await database.OpenAsync(ct);
         await using var tx=await database.BeginAsync(db,ct);
         long current = 0;
@@ -155,6 +158,9 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
                 while(await rows.ReadAsync(ct))ids.Add(rows.GetString(0));
             if(!ids.Remove(deleteProjectId)||!ids.SetEquals(projection.Select(p=>p.Id)))
                 throw new ArgumentException("Deletion must remove exactly the requested project, no other project.");
+            var prior=await ReadLockedAsync(db,tx,ct);
+            if(!prior.Exists||prior.Revision!=current)throw new RevisionConflictException("WRITE_CONFLICT: deletion revision changed.");
+            WorkspaceWritePolicy.ValidateDeletion(await assets.ExpandAsync(prior.Payload!,ct),update.Payload,deleteProjectId);
         }
         if(restoreCheckpointName is not null)
         {
@@ -171,6 +177,7 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
             PortfolioDatabase.Add(checkpoint,"@actor",DbType.String,200,actor[..Math.Min(actor.Length,200)]);
             await checkpoint.ExecuteNonQueryAsync(ct);
         }
+        compact??=await assets.CompactAsync(update.Payload,ct);
         long next = current + 1;
         await using (var cmd = database.Command(exists ?
             database.Select("UPDATE dbo.PB_Workspace SET Revision=@revision,Payload=@payload,LastDiskOperation=COALESCE(@receipt,LastDiskOperation),UpdatedAtUtc=SYSUTCDATETIME(),UpdatedBy=@actor WHERE Id=1","UPDATE PB_Workspace SET Revision=@revision,Payload=@payload,LastDiskOperation=COALESCE(@receipt,LastDiskOperation),UpdatedAtUtc=strftime('%Y-%m-%d %H:%M:%f','now'),UpdatedBy=@actor WHERE Id=1") :
@@ -265,8 +272,7 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
     private static string Id(JsonElement item,string key)
     {
         var id=Text(item,key);
-        if(id.Length is <1 or >150||id.Any(char.IsControl))
-            throw new ArgumentException($"Missing or invalid {key} in workspace.");
+        WorkspaceJson.ValidateId(id);
         return id;
     }
     private static string Title(string value,string fallback)
@@ -275,6 +281,7 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
     {
         using var doc=JsonDocument.Parse(json,new JsonDocumentOptions{MaxDepth=256});
         var root=doc.RootElement;
+        WorkspaceWritePolicy.ValidateWorkspace(root);
         if(root.ValueKind!=JsonValueKind.Object||!root.TryGetProperty("portfolios",out var rootPortfolios)
             ||rootPortfolios.ValueKind!=JsonValueKind.Array)
             throw new ArgumentException("Invalid page-first workspace.");

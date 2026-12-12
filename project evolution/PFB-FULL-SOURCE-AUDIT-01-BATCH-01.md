@@ -1,0 +1,8 @@
+# PFB-FULL-SOURCE-AUDIT-01 / Batch 01 — workspace ownership (SOURCE CANDIDATE)
+
+Baseline: `4251b344a6365b0d95fe443651a78d2b9903f90f`. No release version change; V363 remains unqualified.
+
+- Reject malformed portfolio/page/registry collections, duplicate identities and structural properties, inconsistent empty registry and active-page mirrors; scoped writes must contain the visual-object array and valid unique object IDs. Legacy omitted registry/page mirrors remain supported.
+- Project deletion validates the materialized acknowledged workspace (including page overlays) under the existing CAS transaction. The submitted candidate must remove exactly the requested project; surviving inactive entries, active/project-owned data and shared root catalogs must remain unchanged, including when promoting an inactive project. A derived page/catalog mirror and save timestamp are not project-owned data. Incompatible historical normalization is rejected rather than silently modifying another project; explicitly save a valid normalized workspace before retry.
+- Deletion scope is checked before compacting candidate image bytes. Ordinary full workspace replacement remains permitted for historical Restore/import compatibility; separate explicitly authorized replacement API and omitted-registry transition protection remain open. No schema migration, collation change, asset cleanup or operational database change.
+- Added pure C# policy regressions to DeploymentPolicy and shared SQL/SQLite API regressions to mig003-sql.cjs. They are source additions, not executed results. Compile and real SQL/SQLite/browser regression remain mandatory before acceptance. No Build, Publish, GitHub Actions, IIS or deployment invoked.
