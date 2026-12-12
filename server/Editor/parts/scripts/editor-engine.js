@@ -2163,9 +2163,11 @@
       const i=next.findIndex(p=>p.id===c.id);
       next.splice(i+1,0,...copy(baseline.continuations));
     }
+    const undoNumber=v363TryNumberBeforePageChange(session.owner);
+    if(!undoNumber)return false;
     state.pages=next;v13SyncPages();
-     const pageScope=linkedChanged?null:[state.activeWorkspaceId,state.activePortfolioId,restored];
-     if(!await v329PersistChange(session.owner,()=>{state.pages=previous;selected=oldSelected;v13SyncPages();},{pageScope}))return false;
+     const pageScope=linkedChanged||undoNumber.changed?null:[state.activeWorkspaceId,state.activePortfolioId,restored];
+     if(!await v329PersistChange(session.owner,()=>{state.pages=previous;selected=oldSelected;undoNumber();v13SyncPages();},{pageScope}))return false;
     return v329AfterCommit(session.owner,()=>{
       if(v275Session!==session||scopedPortfolio()!==portfolio||state.activePortfolioId!==portfolio.id||
          state.pages!==next||portfolio.pages!==next||record(c)!==restored)return false;
@@ -2256,13 +2258,16 @@
     const portfolio=owner.portfolios?.find(p=>p.id===owner.activePortfolioId);
     if(!portfolio||portfolio.pages!==owner.pages)throw Error('Portfolio ownership changed.');
     const value=V.graphicsCore.scene.capturePortfolioNumber(portfolio,p=>V.resolvePage(p,{nspScope:null}));
-    if(value===undefined)return ()=>{};
+    if(value===undefined)return Object.assign(()=>{},{changed:false});
     portfolio.pageNumberDefinition=v363ValidatePageNumberDefinition(value);
-    return ()=>{delete portfolio.pageNumberDefinition;};
+    return Object.assign(()=>{delete portfolio.pageNumberDefinition;},{changed:true});
   }
   function v363TryNumberBeforePageChange(owner){
     try{return v363NumberBeforePageChange(owner);}catch(error){alert('Page Number: '+String(error.message||error));return null;}
   }
+  // Template application also needs a full-workspace receipt when it
+  // promotes the legacy master. A page-only delta cannot persist this field.
+  V.preparePortfolioNumberMutation=v363TryNumberBeforePageChange;
   async function v85MovePage(pageId,nextIndex){
     if(!v329CanMutate())return false;
     const previous=state.pages||[],i=previous.findIndex(p=>p.id===pageId);
@@ -3146,8 +3151,10 @@
      const transition={from:side(prior,a),to:side(next,b)};
      const historyEntry={...objectSnapshot(c),gePageTransition:transition,__v91Transition:title};
      const h=history(c),oldPast=h.past,oldFuture=h.future,priorPast=h.past.slice(),priorFuture=h.future.slice();
+     const undoNumber=v363TryNumberBeforePageChange(owner);
+     if(!undoNumber)return false;
      owner.pages=next;v13SyncPages();
-     if(!await v329PersistChange(owner,()=>{owner.pages=before;v13SyncPages();}))return false;
+     if(!await v329PersistChange(owner,()=>{owner.pages=before;undoNumber();v13SyncPages();}))return false;
      return v329AfterCommit(owner,()=>{
        if(geOwner(c)!==portfolio||owner.pages!==next||portfolio.pages!==next||history(c)!==h||
           h.past!==oldPast||h.future!==oldFuture||h.past.length!==priorPast.length||h.future.length!==priorFuture.length||
@@ -3172,8 +3179,10 @@
      const priorSource=source.slice(),priorDestination=destination.slice();
      for(const [id,p] of desired.items)if(p)live.set(id,copy(p));else live.delete(id);
      const next=desired.order.map(id=>live.get(id));
+     const undoNumber=v363TryNumberBeforePageChange(owner);
+     if(!undoNumber)return false;
      owner.pages=next;v13SyncPages();
-     if(!await v329PersistChange(owner,()=>{owner.pages=pages;v13SyncPages();}))return false;
+     if(!await v329PersistChange(owner,()=>{owner.pages=pages;undoNumber();v13SyncPages();}))return false;
      return v329AfterCommit(owner,()=>{
        if(geOwner(c)!==portfolio||owner.pages!==next||portfolio.pages!==next||history(c)!==h||
           (redo?h.future:h.past)!==source||(redo?h.past:h.future)!==destination||

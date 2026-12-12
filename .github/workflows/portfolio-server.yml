@@ -22,7 +22,16 @@ jobs:
         run: |
           node scripts/static-check.cjs --browser
           node scripts/verify-graphics-core-parity.cjs
-          node --test server/Editor/website-print.test.cjs server/Editor/page-number-shapes.test.cjs server/Editor/hotel-card-visual-options.test.cjs server/Editor/office-system-logos.test.cjs server/Editor/hotel-card-capacity.test.cjs server/Editor/v355-query.test.cjs server/Editor/assemble-editor.test.cjs server/Editor/workspace-client.test.cjs server/Editor/mig003-client.test.cjs server/Editor/sha256-http.test.cjs server/Editor/navigation-history.test.cjs server/Editor/system-fonts.test.cjs server/Editor/data-control-tray.test.cjs
+          node --test server/Editor/release-activation.test.cjs server/Editor/website-print.test.cjs server/Editor/page-number-shapes.test.cjs server/Editor/hotel-card-visual-options.test.cjs server/Editor/office-system-logos.test.cjs server/Editor/hotel-card-capacity.test.cjs server/Editor/v355-query.test.cjs server/Editor/assemble-editor.test.cjs server/Editor/workspace-client.test.cjs server/Editor/mig003-client.test.cjs server/Editor/sha256-http.test.cjs server/Editor/navigation-history.test.cjs server/Editor/system-fonts.test.cjs server/Editor/data-control-tray.test.cjs
+      - name: Parse deployment PowerShell (no script execution)
+        shell: pwsh
+        run: |
+          Get-ChildItem -LiteralPath deployment -Filter '*.ps1' -File | ForEach-Object {
+            $tokens = $null
+            $parseErrors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$parseErrors)
+            if ($parseErrors.Count -gt 0) { throw ("PowerShell parse error in " + $_.Name + ": " + (($parseErrors | ForEach-Object Message) -join '; ')) }
+          }
       - name: Authorization and readiness policy tests
         run: dotnet run --project tests/DeploymentPolicy/DeploymentPolicy.csproj -c Release
       - name: Restore

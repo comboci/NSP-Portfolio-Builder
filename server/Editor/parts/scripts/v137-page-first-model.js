@@ -184,6 +184,15 @@
   p.pageTemplateId=t.id;
   p.pageStyleOverrides=Object.assign({},t.style||{});
  }
+ async function persistTemplateToPage(owner,portfolioId,target,template){
+  if(owner!==state||owner.activePortfolioId!==portfolioId||!owner.pages.includes(target)||!v329CanMutate())return false;
+  const previous=copy(target),undoNumber=V.preparePortfolioNumberMutation(owner);
+  if(!undoNumber)return false;
+  const undo=()=>{Object.keys(target).forEach(k=>delete target[k]);Object.assign(target,previous);undoNumber();};
+  try{writeTemplateToPage(template,target);}catch(error){undo();alert(String(error?.message||error));return false;}
+  const pageScope=undoNumber.changed?null:[owner.activeWorkspaceId,portfolioId,target];
+  return v329PersistChange(owner,undo,{pageScope});
+ }
  async function applyTemplate(id){
   if(!allowed())return;
   const p=page(),t=templates().find(x=>x.id===id);
@@ -196,10 +205,8 @@
    if(!confirm('قالب «'+t.name+'» روی صفحه «'+(p.title||'بدون عنوان')+'» در پورتفولیوی «'+(portfolio?.name||'نامشخص')+'» اعمال شود؟\nعناصر مستقل صفحه حفظ خواهند شد.'))return;
   }
   if(!templateKeepsFlow(p))return alert('ابتدا صفحات ادامه را از جریان مبدأ مستقل کنید.');
-   const owner=state,snap=copy(p);
-   const undo=()=>{Object.keys(p).forEach(k=>delete p[k]);Object.assign(p,snap);};
-   try{writeTemplateToPage(t,p);}catch(error){undo();alert(String(error?.message||error));return;}
-   if(await v329PersistChange(owner,undo,{pageScope:[owner.activeWorkspaceId,owner.activePortfolioId,p]}))
+   const owner=state,portfolioId=owner.activePortfolioId;
+   if(await persistTemplateToPage(owner,portfolioId,p,t))
     await v329AfterCommit(owner,()=>render());
  }
 
@@ -262,11 +269,8 @@
     if((target.visualObjects||[]).some(o=>o.templateSourceId)&&
       !confirm('عناصر قالب فعلی صفحه جایگزین شوند؟ آبجکت‌های مستقل حفظ می‌شوند.'))return;
     busy=true;
-    const previous=copy(target);
      try{
-      const undo=()=>{Object.keys(target).forEach(k=>delete target[k]);Object.assign(target,previous);};
-      try{writeTemplateToPage(template,target);}catch(error){undo();alert(String(error?.message||error));return;}
-      if(await v329PersistChange(owner,undo,{pageScope:[owner.activeWorkspaceId,portfolioId,target]}))
+      if(await persistTemplateToPage(owner,portfolioId,target,template))
        await v329AfterCommit(owner,()=>{close();return visualOpenPage(pageId);});
      }finally{busy=false;}
    });

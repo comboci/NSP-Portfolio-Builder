@@ -104,3 +104,84 @@ function auditNumberStorage(boot,editor,assert){
 test('PB-AUD-02 master deletion, rejected transaction, last page and reload preserve the portfolio number',()=>auditDeleteNumber(read('nsp-graphics-core-scene.js'),read('editor-engine.js'),assert));
 test('PB-AUD-02 independent number survives reorder, legacy duplicate, per-page visibility and explicit removal',()=>auditNumberDefinition(read('nsp-graphics-core-scene.js'),assert));
 test('PB-AUD-02 storage, portable export and page order exclude derived tokens',()=>auditNumberStorage(read('app-bootstrap.js'),read('editor-engine.js'),assert));
+
+
+// V363 INT-02/03: test actual template and multi-page transaction bodies
+// against the real legacy-number capture logic with simulated receipts.
+function integratedNumberHarness(sceneSource,editorSource,modelSource){
+ const scene=auditScene(sceneSource),{p,first,second,third,resolve}=auditPortfolio();
+ first.visualObjects[0].templateSourceId='old-template';
+ const state={activeWorkspaceId:'qa',activePortfolioId:p.id,pages:p.pages,portfolios:[p]};
+ const V={graphicsCore:{scene},resolvePage:resolve,pageOwner:pg=>p.pages.includes(pg)?p:null};
+ const copy=x=>JSON.parse(JSON.stringify(x));
+ let reject=false,throwTemplate=false,receipts=[],uidCounter=0;
+ const persist=async(owner,undo,opts={})=>{
+  receipts.push({pageScope:opts.pageScope??null,number:copy(p.pageNumberDefinition??null)});
+  if(reject){undo();return false;}return true;
+ };
+ const notify=()=>{},sync=()=>{p.pages=state.pages;},after=async(owner,work)=>work();
+ const a=editorSource.indexOf('  function v363NumberBeforePageChange('),b=editorSource.indexOf('  async function v85MovePage(',a);
+ new Function('V','v363ValidatePageNumberDefinition','alert',editorSource.slice(a,b))(V,x=>x,notify);
+ const t=modelSource.indexOf(' function writeTemplateToPage('),u=modelSource.indexOf(' async function applyTemplate(',t);
+ const hist={past:[],future:[]};
+ const g=editorSource.indexOf('  const gePageStamp='),h=editorSource.indexOf('  function v91GoToHistoryStep(',g);
+ const tx=new Function('V','state','geOwner','v329CanMutate','v275Fingerprint','ge11FreezeHistoryValue','copy','objectSnapshot','history','v13SyncPages','v329PersistChange','v329AfterCommit','clearSelection','render','alert','v363TryNumberBeforePageChange',
+  editorSource.slice(g,h)+'\nreturn {gePageTxn,geApplyPageTxn};')(
+  V,state,()=>p,()=>true,JSON.stringify,x=>x,copy,()=>({}),()=>hist,sync,persist,after,notify,notify,notify,V.preparePortfolioNumberMutation);
+ const tpl=new Function('V','state','copy','instantiate','v329CanMutate','v329PersistChange','alert',
+  modelSource.slice(t,u)+'\nreturn typeof persistTemplateToPage==="function"?persistTemplateToPage:null;')(
+  V,state,copy,()=>{if(throwTemplate)throw Error('template failure');return {objects:[{id:'new-shape',type:'shape'}],layers:[]};},()=>true,persist,notify);
+ // The real template body reads resolved layers; supply the page-local layer
+ // list while preserving the original Scene fixture.
+ V.resolvePage=(pg,opts)=>({...resolve(pg),layers:[]});
+ return {V,state,p,first,second,third,scene,resolve,tx,tpl,hist,receipts,setReject:x=>reject=x,setThrow:x=>throwTemplate=x};
+}
+async function auditIntegratedTemplateNumber(sceneSource,editorSource,modelSource,assert){
+ const h=integratedNumberHarness(sceneSource,editorSource,modelSource),{p,first,second,scene,resolve}=h;
+ assert.ok(h.tpl,'Shared template persistence entry required');
+ const before=JSON.stringify(p);
+ h.setThrow(true);assert.equal(await h.tpl(h.state,p.id,first,{id:'fresh',objects:[],style:{}}),false);
+ assert.equal(JSON.stringify(p),before);assert.equal(h.receipts.length,0);
+ h.setThrow(false);h.setReject(true);
+ assert.equal(await h.tpl(h.state,p.id,first,{id:'fresh',objects:[],style:{}}),false);
+ assert.equal(JSON.stringify(p),before);assert.equal(h.receipts.at(-1).pageScope,null);
+ h.setReject(false);
+ assert.equal(await h.tpl(h.state,p.id,first,{id:'fresh',objects:[],style:{}}),true);
+ assert.equal(first.visualObjects.some(o=>o.type==='pageNumber'),false);
+ assert.equal(p.pageNumberDefinition.pageNumberDigits,'fa');
+ assert.equal(scene.sharedPageNumber(second,resolve(second),p,resolve).objects.at(-1).pageNumberShape,'resume-tab');
+ assert.equal(h.receipts.at(-1).pageScope,null);
+ // Already-promoted numbers must not be changed, and ordinary template
+ // changes remain scoped page saves.
+ const saved=JSON.stringify(p.pageNumberDefinition);
+ assert.equal(await h.tpl(h.state,p.id,second,{id:'second-template',objects:[],style:{}}),true);
+ assert.equal(JSON.stringify(p.pageNumberDefinition),saved);
+ assert.equal(h.receipts.at(-1).pageScope[1],p.id);
+ p.pageNumberDefinition=null;
+ assert.equal(await h.tpl(h.state,p.id,second,{id:'third-template',objects:[],style:{}}),true);
+ assert.equal(p.pageNumberDefinition,null);
+}
+async function auditIntegratedStructuralNumber(sceneSource,editorSource,modelSource,assert){
+ const h=integratedNumberHarness(sceneSource,editorSource,modelSource),{p,state,first,second,third,tx,scene,resolve}=h;
+ const c={type:'page',id:second.id,portfolioId:p.id},before=p.pages,next=[second,third],raw=JSON.stringify(p);
+ h.setReject(true);assert.equal(await tx.gePageTxn(c,before,next,'test'),false);
+ assert.equal(JSON.stringify(p),raw);assert.equal(h.hist.past.length,0);assert.equal(state.pages,before);
+ h.setReject(false);assert.equal(await tx.gePageTxn(c,before,next,'test'),true);
+ assert.equal(p.pageNumberDefinition?.pageNumberDigits,'fa');
+ assert.equal(scene.sharedPageNumber(second,resolve(second),p,resolve).objects.at(-1).pageNumberShape,'resume-tab');
+ assert.equal(h.hist.past.length,1);
+ const entry=h.hist.past[0];
+ assert.equal(await tx.geApplyPageTxn(c,h.hist,entry,false),true);
+ assert.equal(p.pages[0].id,first.id);assert.equal(p.pageNumberDefinition.pageNumberDigits,'fa');
+ assert.equal(await tx.geApplyPageTxn(c,h.hist,entry,true),true);
+ assert.equal(p.pages.length,2);assert.equal(p.pageNumberDefinition.pageNumberDigits,'fa');
+ // Old in-memory history without an independent number can also remove
+ // the master. The first Undo/Redo must protect that legacy definition.
+ const old=integratedNumberHarness(sceneSource,editorSource,modelSource);
+ const e={gePageTransition:{from:{order:['b','c'],items:[['a',null]]},to:{order:['a','b','c'],items:[['a',old.first]]}}};
+ old.hist.past.push(e);
+ assert.equal(await old.tx.geApplyPageTxn(c,old.hist,e,false),true);
+ assert.equal(old.p.pageNumberDefinition.pageNumberDigits,'fa');assert.equal(old.p.pages.length,2);
+}
+test('INT-02 template replacement preserves legacy number and uses a full receipt only on promotion',()=>auditIntegratedTemplateNumber(read('nsp-graphics-core-scene.js'),read('editor-engine.js'),read('v137-page-first-model.js'),assert));
+test('INT-03 structural page transaction and old-history undo preserve independent number and roll back failed promotion',()=>auditIntegratedStructuralNumber(read('nsp-graphics-core-scene.js'),read('editor-engine.js'),read('v137-page-first-model.js'),assert));
