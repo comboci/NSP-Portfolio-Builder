@@ -402,7 +402,10 @@
     img.addEventListener('error',()=>reject(failure()),{once:true,signal:controller.signal});
    });
   }
-  const waits=[document.fonts?.ready||Promise.resolve(),...Array.from(root.querySelectorAll('img'),waitImage)];
+  const pendingMap=!!root.querySelector('[data-nsp-map-pending]');
+  // Frozen preview markup may contain a captured map placeholder. Never print it.
+  const mapAndFonts=pendingMap?window.NspResumeMap.hydrate(root).then(()=>document.fonts?.ready):document.fonts?.ready||Promise.resolve();
+  const waits=[mapAndFonts,...Array.from(root.querySelectorAll('img'),waitImage)];
   root.querySelectorAll('svg image').forEach(node=>{
    const src=node.getAttribute('href')||node.getAttribute('xlink:href');
    if(!src){waits.push(Promise.reject(Error('برای یک تصویر SVG منبعی ثبت نشده است.')));return;}
@@ -410,7 +413,7 @@
   });
   try{
    await Promise.race([Promise.all(waits),new Promise((_,reject)=>{
-    timer=setTimeout(()=>reject(Error('آماده‌شدن فونت یا تصویر در مهلت چاپ تأیید نشد.')),timeoutMs);
+    timer=setTimeout(()=>reject(Error('آماده‌شدن نقشه، فونت یا تصویر در مهلت چاپ تأیید نشد.')),pendingMap&&timeoutMs===4000?25000:timeoutMs);
    })]);
   }finally{clearTimeout(timer);controller.abort();}
  }

@@ -22,7 +22,8 @@ function bytes(root,relative){
 }
 const linked=[
   ['deployment.manifest.json','deployment.manifest.json'],
-  ...['feature.js','feature.json','SECTIONS_STRUCTURE.json'].map(name=>['Portfolio Instruction/'+name,'EditorSource/Portfolio Instruction/'+name])
+  ...['feature.js','feature.json','SECTIONS_STRUCTURE.json'].map(name=>['Portfolio Instruction/'+name,'EditorSource/Portfolio Instruction/'+name]),
+  ...['iran-provinces.vector.json','world-countries.vector.json'].map(name=>['docs/map-sources/'+name,'EditorSource/maps/'+name])
 ];
 function verifyPublishedArtifacts(source,publish){
   assert.ok(path.isAbsolute(source)&&path.isAbsolute(publish),'Absolute source and publish directories required');

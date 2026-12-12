@@ -33,7 +33,7 @@ Check(!new PortfolioAccess(new ConfigurationBuilder().Build()).Configured,"empty
 Check(new PortfolioAccess(new ConfigurationBuilder().Build()).Resolve(User("LAB\\Manager"))==PortfolioRole.None,"empty policy denies Windows user");
 foreach(var route in new[]{"/","/api/v1/session","/api/v1/projects"})
     Check(PortfolioAccess.Allows(PortfolioRole.Reader,route,"GET"),"reader GET "+route);
-foreach(var route in new[]{"/api/v1/workspace","/api/v1/backups","/api/v1/backups/1","/api/v1/assets/digest","/workspace-client.js","/Portfolio Instruction/feature.js"})
+foreach(var route in new[]{"/api/v1/workspace","/api/v1/backups","/api/v1/backups/1","/api/v1/assets/digest","/workspace-client.js","/Portfolio Instruction/feature.js","/editor-static-test.json","/editor-static-test.js","/editor-static-test.css"})
     Check(!PortfolioAccess.Allows(PortfolioRole.Reader,route,"GET"),"reader blocked "+route);
 foreach(var method in new[]{"POST","PUT","DELETE","PATCH","OPTIONS"})
     Check(!PortfolioAccess.Allows(PortfolioRole.Reader,"/api/v1/projects",method),"reader cannot "+method);

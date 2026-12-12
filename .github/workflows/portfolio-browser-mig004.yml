@@ -74,6 +74,7 @@ jobs:
           # Separate, unchanged loopback A/B benchmark. The synthetic baseline
           # is never served into a non-secure origin.
           NSP_QA_URL=http://127.0.0.1:5098/ NSP_QA_OUT="$NSP_QA_OUT/ab" node server/tests/mig004-browser.cjs
+          NSP_FRONTEND_PERF_FIXTURE=isolated-ci NSP_QA_URL=http://portfolio-ci.test:5098/ NSP_QA_OUT="$NSP_QA_OUT/frontend" node server/tests/frontend-performance.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

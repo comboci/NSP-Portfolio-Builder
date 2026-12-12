@@ -22,7 +22,8 @@ const embedded=[
 ];
 const linked=[
   ['../deployment.manifest.json','deployment.manifest.json'],
-  ...['feature.js','feature.json','SECTIONS_STRUCTURE.json'].map(x=>['../Portfolio Instruction/'+x,'EditorSource/Portfolio Instruction/'+x])
+  ...['feature.js','feature.json','SECTIONS_STRUCTURE.json'].map(x=>['../Portfolio Instruction/'+x,'EditorSource/Portfolio Instruction/'+x]),
+  ...['iran-provinces.vector.json','world-countries.vector.json'].map(x=>['../docs/map-sources/'+x,'EditorSource/maps/'+x])
 ];
 for(const [file,name] of embedded){
   assert.ok(xml.includes('<EmbeddedResource Include="'+file+'" LogicalName="'+name+'" />'));

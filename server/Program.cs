@@ -94,6 +94,7 @@ var assetStore=new PortfolioAssets(database,dataRoot);
 builder.Services.AddSingleton<IPortfolioAssetStore>(assetStore);
 builder.Services.AddSingleton<IPortfolioWorkspaceStore>(new PortfolioRelationalStore(database,assetStore));
 builder.Services.AddProblemDetails();
+builder.Services.AddResponseCompression();
 builder.Services.AddHttpClient("Office",c=>c.Timeout=Timeout.InfiniteTimeSpan)
     .ConfigurePrimaryHttpMessageHandler(()=>new HttpClientHandler{AllowAutoRedirect=false,UseCookies=false,UseProxy=false});
 builder.Services.AddSingleton(sp=>new OfficeConnection(sp.GetRequiredService<IHttpClientFactory>(),builder.Configuration,dataRoot));
@@ -171,6 +172,12 @@ app.Use(async(context,next)=>{
     await next();
 });
 
+// Compression is limited to release-owned assets and the generic, non-account
+// editor shell; never compress private workspace/API or account-specific data.
+app.UseWhen(ctx=>ctx.Items["PortfolioRole"] is PortfolioRole.Manager&&
+    (EditorStaticAssets.IsStaticRequest(ctx.Request.Path)||accounts is null&&ctx.Request.Path=="/"),
+    branch=>branch.UseResponseCompression());
+
 app.MapGet("/",(HttpContext ctx)=>Results.Content(
     accounts is null?(ctx.Items["PortfolioRole"] is PortfolioRole.Reader?PortfolioAccess.ReaderHtml:editor.Html):
         LocalPortfolioAccounts.AddAccountLink(ctx.Items["PortfolioRole"] is PortfolioRole.Reader?PortfolioAccess.ReaderHtml:editor.Html,ctx.User.Identity!.Name!),"text/html; charset=utf-8"));
@@ -179,14 +186,10 @@ app.MapGet("/api/v1/session",(HttpContext ctx)=>Results.Ok(new{
     role=ctx.Items["PortfolioRole"] is PortfolioRole.Manager?"manager":"reader",
     scope="shared-workspace"
 }));
-app.MapGet("/workspace-client.js",()=>Results.Content(editor.ClientScript,"application/javascript; charset=utf-8"));
-IResult EditorFont(string name)
-{
-    var stream=typeof(Program).Assembly.GetManifestResourceStream("NSP.Portfolio.Server.Fonts."+name);
-    return stream is null?Results.NotFound():Results.Stream(stream,"font/woff2");
-}
-app.MapGet("/fonts/source-sans-pro-bold.woff2",()=>EditorFont("SourceSansPro-Bold.woff2"));
-app.MapGet("/fonts/source-sans-pro-semibold.woff2",()=>EditorFont("SourceSansPro-Semibold.woff2"));
+app.MapMethods("/editor-static-{name}",["GET","HEAD"],(HttpContext ctx,string name)=>editor.Assets.Serve(ctx,name));
+app.MapMethods("/workspace-client.js",["GET","HEAD"],(HttpContext ctx)=>editor.Assets.ServeAlias(ctx,"workspace-client.js"));
+app.MapMethods("/fonts/source-sans-pro-bold.woff2",["GET","HEAD"],(HttpContext ctx)=>editor.Assets.ServeAlias(ctx,"font/source-sans-pro-bold.woff2"));
+app.MapMethods("/fonts/source-sans-pro-semibold.woff2",["GET","HEAD"],(HttpContext ctx)=>editor.Assets.ServeAlias(ctx,"font/source-sans-pro-semibold.woff2"));
 // The existing manager-only access and anti-CSRF middleware covers every route.
 IResult OfficeFailure(Exception e)=>e switch
 {
@@ -258,12 +261,7 @@ app.MapGet("/api/v1/hotel-context/image",async(long profileId,long projectId,lon
     catch(Exception e) when(e is HttpRequestException or JsonException or InvalidDataException or OperationCanceledException)
     {return Results.Json(new{message="Project image is unavailable."},statusCode:502);}
 });
-app.MapGet("/Portfolio Instruction/{file}",(string file)=>file switch
-{
-    "feature.js"=>Results.File(editor.Catalogue(file),"application/javascript; charset=utf-8"),
-    "feature.json" or "SECTIONS_STRUCTURE.json"=>Results.File(editor.Catalogue(file),"application/json; charset=utf-8"),
-    _=>Results.NotFound()
-});
+app.MapMethods("/Portfolio Instruction/{file}",["GET","HEAD"],(HttpContext ctx,string file)=>editor.Assets.ServeAlias(ctx,"catalogue/"+file));
 
 async Task<IResult> Health(IPortfolioWorkspaceStore store,ILogger<Program> logger,CancellationToken ct){
     try

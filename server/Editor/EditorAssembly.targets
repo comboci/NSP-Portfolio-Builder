@@ -29,9 +29,15 @@
             if (!seen.Add(reference)) throw new InvalidDataException("Duplicate editor include: " + reference);
             if (reference == "@world-map" || reference == "@iran-map") {
                 var file = reference == "@world-map" ? "world-countries.vector.json" : "iran-provinces.vector.json";
-                var data = read(Path.Combine(maps, file));
-                if (!data.EndsWith("\n", StringComparison.Ordinal)) throw new InvalidDataException("Map data must end with LF: " + reference);
-                return data.Substring(0, data.Length - 1).Replace("<", "\\u003c");
+                // Hash the exact linked publish bytes without embedding or decoding the geometry.
+                using (var stream = File.OpenRead(Path.Combine(maps, file)))
+                using (var sha = System.Security.Cryptography.SHA256.Create()) {
+                    if (stream.Length == 0) throw new InvalidDataException("Empty map asset: " + reference);
+                    var digest = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+                    var kind = reference == "@iran-map" ? "iran" : "world";
+                    return "{\"external\":true,\"kind\":\"" + kind + "\",\"sha256\":\"" + digest + "\",\"bytes\":" +
+                        stream.Length.ToString(System.Globalization.CultureInfo.InvariantCulture) + "}";
+                }
             }
             if (!Regex.IsMatch(reference, @"\Apart[s]/(?:scripts/[a-z0-9-]+\.js|styles/[a-z0-9-]+\.css|data/[a-z0-9-]+\.json)\z"))
                 throw new InvalidDataException("Invalid editor include: " + reference);

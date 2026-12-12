@@ -7,7 +7,53 @@ const browserVersion=Number(version.split('.')[0]);
 (async()=>{
   const response=await fetch('http://127.0.0.1:5098/');
   assert.equal(response.status,200);
-  const html=await response.text();
+  const served=await response.text();
+  assert.ok(Buffer.byteLength(served,'utf8')<1200*1024,'served editor shell exceeds initial payload budget');
+  assert.match(response.headers.get('cache-control'),/no-store/);
+  const base='http://127.0.0.1:5098/',crypto=require('node:crypto');
+  async function asset(url,type){
+    assert.match(url,/^\.\/editor-static-[a-f0-9]{64}\.(?:js|css|json)$/);
+    const first=await fetch(new URL(url,base));
+    assert.equal(first.status,200);assert.match(first.headers.get('content-type'),type);
+    assert.equal(first.headers.get('cache-control'),'private, no-cache');
+    const bytes=Buffer.from(await first.arrayBuffer()),digest=crypto.createHash('sha256').update(bytes).digest('hex');
+    assert.ok(url.includes(digest));const tag=first.headers.get('etag');assert.ok(tag?.includes(digest));
+    const second=await fetch(new URL(url,base),{headers:{'If-None-Match':tag}});
+    assert.equal(second.status,304,'authorized static revalidation');
+    assert.equal((await second.arrayBuffer()).byteLength,0);
+    return bytes;
+  }
+  let html=served;
+  for(const id of ['nsp-app-bootstrap','nsp-editor-engine']){
+    const tag=served.match(new RegExp('<script id="'+id+'" src="([^"]+)"></script>'));
+    assert.ok(tag,'external classic script '+id);
+    const body=await asset(tag[1],/javascript/);
+    html=html.replace(tag[0],()=>'<script id="'+id+'">'+body.toString('utf8')+'</script>');
+  }
+  const cssTag=served.match(/<link id="nsp-initial-css" rel="stylesheet" href="([^"]+)">/);
+  assert.ok(cssTag);const css=await asset(cssTag[1],/text\/css/);
+  assert.match(css.toString('utf8'),/url\("\.\/fonts\/source-sans-pro-bold\.woff2"\)/);
+  html=html.replace(cssTag[0],()=>'<style>'+css.toString('utf8')+'</style>');
+  for(const kind of ['world','iran']){
+    const d=JSON.parse(served.match(new RegExp('<script id="nsp-'+kind+'-map-data" type="application/json">([^<]+)</script>'))[1]);
+    assert.equal(d.external,true);assert.equal(d.kind,kind);
+    const bytes=await asset('./editor-static-'+d.sha256+'.json',/application\/json/);
+    assert.equal(bytes.length,d.bytes);assert.ok(JSON.parse(bytes.toString('utf8')).provinces.length>0);
+    if(kind==='world'){
+      const compressed=await fetch(new URL('./editor-static-'+d.sha256+'.json',base),{headers:{'Accept-Encoding':'gzip'}});
+      assert.equal(compressed.status,200);assert.equal(compressed.headers.get('content-encoding'),'gzip');
+      assert.match(compressed.headers.get('vary'),/Accept-Encoding/i);
+      assert.deepEqual(Buffer.from(await compressed.arrayBuffer()),bytes);
+    }
+  }
+  const unavailable=await fetch(base+'api/v1/workspace',{headers:{'Accept-Encoding':'gzip'}});
+  assert.equal(unavailable.status,503);assert.match(unavailable.headers.get('cache-control'),/no-store/);
+  assert.equal(unavailable.headers.get('content-encoding'),null);
+  const bogus=await fetch(base+'editor-static-'+'0'.repeat(64)+'.json');
+  assert.equal(bogus.status,404);assert.match(bogus.headers.get('cache-control'),/no-store/);
+  const raw=await fetch(base+'workspace-client.js');const tag=raw.headers.get('etag');
+  assert.ok(tag);await raw.arrayBuffer();
+  assert.equal((await fetch(base+'workspace-client.js',{headers:{'If-None-Match':tag}})).status,304);
   assert.ok(html.includes('<meta name="application-version" content="'+browserVersion+'">'));
   assert.ok(html.includes('<title>NSP Portfolio Builder — Version '+browserVersion+'</title>'));
   assert.ok(html.includes('id="nsp-app-version">Version '+browserVersion+'</small>'));

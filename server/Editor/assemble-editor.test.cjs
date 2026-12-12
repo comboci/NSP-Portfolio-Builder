@@ -1,7 +1,7 @@
 'use strict';
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),{createHash}=require('node:crypto');
 const {assembleEditor}=require('./assemble-editor.cjs');
 const root=path.resolve(__dirname,'../..');
 const marker=ref=>'<!-- NSP:include '+ref+' -->';
@@ -21,13 +21,24 @@ test('every checked-in module is referenced exactly once; no includes survive',(
  const html=assembleEditor(root);assert.equal(html,assembleEditor(root));
  assert.ok(html.startsWith('<!doctype html>'));assert.ok(html.endsWith('</body></html>\n'));
  assert.ok(!html.includes('<!-- NSP:include'));
+ for(const [kind,name] of [['iran','iran-provinces.vector.json'],['world','world-countries.vector.json']]){
+  const body=html.match(new RegExp('<script id="nsp-'+kind+'-map-data" type="application/json">([^<]+)</script>'))[1];
+  const bytes=fs.readFileSync(path.join(root,'docs','map-sources',name));
+  assert.deepEqual(JSON.parse(body),{external:true,kind,sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length});
+  assert.ok(body.length<200);
+ }
+ assert.ok(Buffer.byteLength(html,'utf8')<2*1024*1024,'initial assembly must not inline the large map datasets');
 });
-test('assembly retains wrappers, order, whitespace and script-safe map data',()=>fixture(f=>{
+test('assembly retains wrappers/order/whitespace and emits an exact map byte descriptor',()=>fixture(f=>{
  f.template('<style>'+marker('parts/styles/first.css')+'</style>\r\n<script>'+marker('parts/scripts/first.js')+'</script><script>'+marker('@iran-map')+'</script>');
  f.put('server/Editor/parts/styles/first.css','\r\na{}\r\n');
  f.put('server/Editor/parts/scripts/first.js','\nlet a=1;\n');
  f.put('docs/map-sources/iran-provinces.vector.json','{"label":"<"}\n');
- assert.equal(f.read(),'<style>\na{}\n</style>\n<script>\nlet a=1;\n</script><script>{"label":"\\u003c"}</script>');
+ const bytes=Buffer.from('{"label":"<"}\n');
+ const descriptor=JSON.stringify({external:true,kind:'iran',sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length});
+ assert.equal(f.read(),'<style>\na{}\n</style>\n<script>\nlet a=1;\n</script><script>'+descriptor+'</script>');
+ f.put('docs/map-sources/iran-provinces.vector.json','');
+ assert.throws(f.read,/Empty map asset/);
 }));
 test('duplicate, invalid, missing or unresolved includes fail closed',()=>fixture(f=>{
  f.put('server/Editor/parts/scripts/a.js','x');

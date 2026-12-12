@@ -2,11 +2,12 @@
 /* NSP Resume Map: shared offline SVG renderer. Geometry: geoBoundaries / OSM, ODbL 1.0. */
 (function(root){
  'use strict';
- const data=JSON.parse(document.getElementById('nsp-iran-map-data').textContent);
- if(data.cityEncoding==='tuple-v1')data.cities=data.cities.map(c=>({id:c[0],fa:c[1],en:c[2],provinceId:c[3],latitude:c[4],longitude:c[5],population:c[6],capital:c[7],aliases:c[8],point:[Math.round((c[5]-data.origin.longitude)*data.origin.scale*100)/100,Math.round((-Math.log(Math.tan(Math.PI/4+c[4]*Math.PI/360))*180/Math.PI-data.origin.mercatorY)*data.origin.scale*100)/100]}));
- const iran=data;
- const world=JSON.parse(document.getElementById('nsp-world-map-data').textContent);
- const measure=document.createElement('canvas').getContext('2d');
+ // The server assembly contains only small content-addressed descriptors.
+ // The historical native/inline renderer remains compatible, but parses on use.
+ const slots={iran:{value:null,descriptor:null,flight:null},world:{value:null,descriptor:null,flight:null}};
+ let data=null,iran=null,world=null,measure=undefined,cityById=null,cityByName=null,backgroundCities=[];
+ const jobs=new WeakMap();
+ let observer=null;
  const sections=new Map();
  document.addEventListener('toggle',event=>{const el=event.target;if(el.matches?.('[data-nsp-map-section]'))sections.set(el.dataset.nspMapSection,el.open);},true);
  document.addEventListener('click',event=>{const b=event.target.closest?.('[data-nsp-map-refresh]');if(!b||b.matches(':disabled'))return;const N=root.V13?.nsp,p=N?.pfc?.();if(p)void N.refreshHotelContext?.(p,b.dataset.nspMapRefresh);});
@@ -38,9 +39,58 @@
   return out;
  }
  const key=s=>String(s??'').normalize('NFKD').replace(/\p{M}/gu,'').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200c_-]+/g,'').toLowerCase();
- const cityById=new Map(data.cities.map(c=>[c.id,c])),cityByName=new Map();
- for(const city of data.cities)for(const name of new Set([city.fa,city.en,...city.aliases].map(key).filter(Boolean))){const bucket=cityByName.get(name)||[];bucket.push(city);cityByName.set(name,bucket);}
- const backgroundCities=data.cities.filter(c=>c.capital||c.population>=15000).slice(0,200);
+ function install(kind,value){
+  if(!value||!Number.isFinite(value.width)||value.width<=0||!Number.isFinite(value.height)||value.height<=0||
+     !Array.isArray(value.provinces)||!value.provinces.length||!Array.isArray(value.cities))throw Error('Invalid map dataset.');
+  if(kind==='iran'){
+   const data=value;
+  if(data.cityEncoding==='tuple-v1')data.cities=data.cities.map(c=>({id:c[0],fa:c[1],en:c[2],provinceId:c[3],latitude:c[4],longitude:c[5],population:c[6],capital:c[7],aliases:c[8],point:[Math.round((c[5]-data.origin.longitude)*data.origin.scale*100)/100,Math.round((-Math.log(Math.tan(Math.PI/4+c[4]*Math.PI/360))*180/Math.PI-data.origin.mercatorY)*data.origin.scale*100)/100]}));
+   const byId=new Map(),byName=new Map(),background=[];
+   for(const city of data.cities){
+    byId.set(city.id,city);
+    for(const name of new Set([city.fa,city.en,...city.aliases].map(key).filter(Boolean))){
+     const bucket=byName.get(name)||[];bucket.push(city);byName.set(name,bucket);
+    }
+    if(background.length<200&&(city.capital||city.population>=15000))background.push(city);
+   }
+   iran=value;cityById=byId;cityByName=byName;backgroundCities=background;
+  }else world=value;
+  if(kind==='iran')data=iran;
+  slots[kind].value=value;return value;
+ }
+ function ready(kind){
+  const slot=slots[kind];
+  if(slot.value||slot.descriptor)return slot.value;
+  const source=document.getElementById('nsp-'+kind+'-map-data');
+  if(!source)throw Error('Map descriptor missing.');
+  const parsed=JSON.parse(source.textContent);
+  if(parsed?.external===true){
+   if(parsed.kind!==kind||!/^[a-f0-9]{64}$/.test(parsed.sha256||'')||
+      !Number.isSafeInteger(parsed.bytes)||parsed.bytes<1||parsed.bytes>32*1024*1024)
+    throw Error('Invalid map descriptor.');
+   slot.descriptor=Object.freeze(parsed);return null;
+  }
+  return install(kind,parsed);
+ }
+ function load(kind){
+  const existing=ready(kind);if(existing)return Promise.resolve(existing);
+  const slot=slots[kind];if(slot.flight)return slot.flight;
+  const descriptor=slot.descriptor;
+  slot.flight=(async()=>{
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+   try{
+    const response=await fetch('./editor-static-'+descriptor.sha256+'.json',
+     {credentials:'same-origin',mode:'same-origin',redirect:'error',cache:'default',signal:controller.signal});
+    if(!response.ok||!/^application\/json(?:;|$)/i.test(response.headers.get('content-type')||''))throw Error('Map request failed.');
+    const bytes=new Uint8Array(await response.arrayBuffer());
+    if(bytes.length!==descriptor.bytes||!root.NspSha256?.hex||await root.NspSha256.hex(bytes)!==descriptor.sha256)
+     throw Error('Map content identity mismatch.');
+    const value=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+    return install(kind,value);
+   }finally{clearTimeout(timer);}
+  })().finally(()=>{slot.flight=null;});
+  return slot.flight;
+ }
  const provinceFor=r=>data.provinces.find(p=>p.id===r.provinceId||[p.fa,p.en].some(n=>key(n)===key(r.provinceFa||r.provinceEn)));
  function cityFor(r){const province=provinceFor(r),hint=r.provinceId||r.provinceFa||r.provinceEn;if(hint&&!province)return null;if(r.cityGeonamesId){const c=cityById.get(r.cityGeonamesId);return c&&(!province||c.provinceId===province.id)?c:null;}const candidates=(cityByName.get(key(r.cityFa||r.cityEn))||[]).filter(c=>!province||c.provinceId===province.id);return candidates.length===1?candidates[0]:null;}
  const idOk=v=>typeof v==='string'&&/^[a-z0-9][a-z0-9_.:-]{0,127}$/i.test(v);
@@ -70,8 +120,9 @@
   try {const snap=snapshot(control.snapshot),liveState=root.V13?.nsp?.hotelContextState?.(scope,control.id);return {status:liveState==='Loading'?'Loading':liveState==='Failed'?(snap?'Cached':'Failed'):snap?((root.V13?.nsp?.currentSnapshot?.(scope,control)??(snap.source.profileId===control.sourceProfileId))?'Loaded':'Cached'):'Not Connected',records:snap?.records||[],loadedAt:snap?.loadedAt||''};}
   catch {return {status:'Failed',records:[],loadedAt:''};}
  }
- function groupedRecords(s,scope,geometry=data){
-  const link=connection(s,scope),groups=new Map();let skipped=0;
+ function groupedRecords(s,scope,geometry=ready('iran'),link=connection(s,scope)){
+  if(!geometry)throw Error('Map geometry is not ready.');
+  const groups=new Map();let skipped=0;
   for(const r of link.records.slice().sort((a,b)=>a.recordId.localeCompare(b.recordId,'en',{numeric:true}))){
    if(geometry===world){
     const country=world.provinces.find(p=>p.id===r.countryCode),identity=s.countMode==='hotels'?r.hotelId:r.projectId;
@@ -108,14 +159,80 @@
   }
   return {...link,skipped,groups:[...groups.values()].map(g=>({...g,count:g.identities.size})).sort((a,b)=>b.count-a.count||a.id.localeCompare(b.id))};
  }
+ const pendingSelector='[data-nsp-map-pending]';
+ const recordKeys=['recordId','hotelId','projectId','cityGeonamesId','provinceId','provinceFa','provinceEn','cityFa','cityEn','countryCode','latitude','longitude'];
+ function captureLink(link){
+  // Never retain the full workspace, source credentials, hotel images or descriptions.
+  return {status:link.status,loadedAt:link.loadedAt,records:link.records.map(r=>
+   Object.fromEntries(recordKeys.filter(k=>r[k]!==undefined).map(k=>[k,r[k]])))};
+ }
+ function required(o,s,link){
+  if(o.type!=='worldResume')return ['iran'];
+  // World country totals do not need the large Iranian city catalogue.
+  return s.showCityNames||(s.groupBy==='city'&&link.records.some(r=>r.countryCode==='IR'))?['world','iran']:['world'];
+ }
+ function pendingNodes(root){
+  return [...(root.matches?.(pendingSelector)?[root]:[]),...root.querySelectorAll(pendingSelector)];
+ }
+ function watch(){
+  if(observer||typeof MutationObserver!=='function')return;
+  observer=new MutationObserver(changes=>{
+   for(const change of changes)for(const node of change.addedNodes){
+    if(node.nodeType!==1)continue;
+    for(const pending of pendingNodes(node))if(pending.dataset.nspMapState!=='error')
+     void hydrateNode(pending).catch(()=>{});
+   }
+  });
+  observer.observe(document.body,{childList:true,subtree:true});
+ }
+ function hydrateNode(node){
+  if(!node.isConnected)return Promise.resolve();
+  const running=jobs.get(node);if(running)return running;
+  const token=node.getAttribute('data-nsp-map-pending');
+  const job=(async()=>{
+   try{
+    const p=JSON.parse(token),o=p.object,s=clean(o.mapOptions),link=p.link;
+    if(!['iranResume','worldResume'].includes(o.type)||!Number.isFinite(o.w)||!Number.isFinite(o.h)||
+       !['Not Connected','Loading','Cached','Failed','Loaded'].includes(link.status)||
+       !Array.isArray(link.records)||link.records.length>2000)throw Error('Invalid pending map.');
+    await Promise.all(required(o,s,link).map(load));
+    if(!node.isConnected||node.getAttribute('data-nsp-map-pending')!==token)return;
+    const template=document.createElement('template');
+    template.innerHTML=renderReady(o,{editor:p.editor===true},s,link);
+    node.replaceWith(template.content);
+   }catch(error){
+    if(node.isConnected&&node.getAttribute('data-nsp-map-pending')===token){
+     node.dataset.nspMapState='error';node.textContent='بارگذاری نقشه انجام نشد.';
+     const retry=document.createElement('button');retry.type='button';retry.textContent='تلاش مجدد';
+     retry.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();void hydrateNode(node).catch(()=>{});});
+     node.append(retry);
+    }
+    throw error;
+   }
+  })().finally(()=>jobs.delete(node));
+  jobs.set(node,job);return job;
+ }
+ async function hydrate(container){
+  await Promise.all(pendingNodes(container).map(hydrateNode));
+  if(container.isConnected&&pendingNodes(container).length)throw Error('داده نقشه برای خروجی آماده نیست.');
+ }
  function render(o,opts={}){
+  const s=clean(o.mapOptions),scope=Object.hasOwn(opts,'nspScope')?opts.nspScope:root.V13?.pageOwner?.(o),link=connection(s,scope);
+  if(required(o,s,link).every(kind=>!!ready(kind)))return renderReady(o,opts,s,link);
+  watch();
+  const payload={object:{type:o.type,w:Math.max(1,Number(o.w)),h:Math.max(1,Number(o.h)),mapOptions:s},editor:!!opts.editor,link:captureLink(link)};
+  return '<span role="status" data-nsp-map-pending="'+esc(JSON.stringify(payload))+'" style="display:grid;place-content:center;width:100%;height:100%;font:12px Tahoma,sans-serif;color:#536973;background:#f4f7f8">در حال بارگذاری نقشه…</span>';
+ }
+ function renderReady(o,opts,s,link){
   const data=o.type==='worldResume'?world:iran,mapTitle=o.type==='worldResume'?'World Resume':'Iran Resume';
-  const s=clean(o.mapOptions),w=Math.max(1,o.w),h=Math.max(1,o.h),pad=Math.min(s.mapPadding,w/4,h/4);
+  if(!data)throw Error('Map geometry is not ready.');
+  const w=Math.max(1,o.w),h=Math.max(1,o.h),pad=Math.min(s.mapPadding,w/4,h/4);
+  if(measure===undefined)measure=document.createElement('canvas').getContext('2d');
   const legendHeight=s.showLegend?s.legendFontSize*1.5+10:0,aw=Math.max(1,w-pad*2),ah=Math.max(1,h-pad*2-legendHeight);
   // Fit preserves the projection; fill mode crops centrally without stretching geography.
   const scale=(s.fitMap?Math.min:Math.max)(aw/data.width,ah/data.height);
   const tx=(w-data.width*scale)/2,ty=pad+(ah-data.height*scale)/2;
-  const scope=Object.hasOwn(opts,'nspScope')?opts.nspScope:root.V13?.pageOwner?.(o),bound=groupedRecords(s,scope,o.type==='worldResume'?world:undefined);
+  const bound=groupedRecords(s,null,data,link);
   const occupied=new Set(bound.groups.map(g=>o.type==='worldResume'?g.countryId:g.provinceId));
   let svg='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+mapTitle+'" viewBox="0 0 '+w+' '+h+'" width="100%" height="100%" style="display:block;overflow:hidden;background:'+s.mapBackground+'"><title>'+mapTitle+' — '+(o.type==='worldResume'?'Natural Earth':'geoBoundaries / OpenStreetMap contributors')+'</title>';
   svg+='<g transform="translate('+tx+' '+ty+') scale('+scale+')">';
@@ -186,5 +303,6 @@
   }
   return out;
  }
- root.NspResumeMap={clean,render,panel,snapshot,connection,contexts,groupedRecords};
+ root.NspResumeMap={clean,render,panel,snapshot,connection,contexts,groupedRecords,hydrate,
+  stats:()=>Object.fromEntries(Object.entries(slots).map(([kind,slot])=>[kind,{loaded:!!slot.value,loading:!!slot.flight}]))};
 })(window);

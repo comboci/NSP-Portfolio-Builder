@@ -11,9 +11,9 @@ function assembleEditor(sourceRoot=root){
  const result=template.replace(pattern,(_,ref)=>{
   if(seen.has(ref))throw Error('Duplicate editor include: '+ref);seen.add(ref);
   if(Object.hasOwn(maps,ref)){
-   const data=read(path.join(sourceRoot,'docs','map-sources',maps[ref]));
-   if(!data.endsWith('\n'))throw Error('Map data must end with LF: '+ref);
-   return data.slice(0,-1).replace(/</g,'\\u003c');
+   const data=fs.readFileSync(path.join(sourceRoot,'docs','map-sources',maps[ref]));
+   if(!data.length)throw Error('Empty map asset: '+ref);
+   return JSON.stringify({external:true,kind:ref==='@iran-map'?'iran':'world',sha256:createHash('sha256').update(data).digest('hex'),bytes:data.length});
   }
   if(!modulePath.test(ref))throw Error('Invalid editor include: '+ref);
   return read(path.join(editor,ref));
