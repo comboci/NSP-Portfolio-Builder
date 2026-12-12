@@ -41,6 +41,7 @@ async function ready(expected=200){
   assert.equal(db.prepare('PRAGMA foreign_key_check').all().length,0);
  }finally{db.close();}
  console.log('PASS MIG-006B SQLite explicit initialization, missing-file fail-closed, shared API contract, concurrent CAS, restart and integrity checks.');
+ execFileSync(process.execPath,[path.join(__dirname,'identity-parity.cjs')],{env:{...env,NSP_IDENTITY_FIXTURE:'binary'},stdio:'inherit'});
  // MIG-006C revised scope: fresh SQLite production installation, not data conversion.
  await stop();
  env.ASPNETCORE_ENVIRONMENT='Production';env.DOTNET_ENVIRONMENT='Production';

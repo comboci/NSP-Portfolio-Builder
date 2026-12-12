@@ -163,6 +163,30 @@ jobs:
           trap 'kill "$pid" 2>/dev/null || true; cat "$RUNNER_TEMP/nsp-portfolio-server.log"' EXIT
           node server/tests/mig003-sql.cjs
           node server/tests/mig005-restore-drill.cjs
+          NSP_IDENTITY_FIXTURE=binary node server/tests/identity-parity.cjs
+      - name: Verify legacy SQL identity collision rejection
+        shell: bash
+        run: |
+          set -euo pipefail
+          sql() { docker exec "$SQL_CI_CONTAINER" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$SQL_CI_PASSWORD" -C -b "$@"; }
+          sql -Q "CREATE DATABASE NSPPortfolioIdentityLegacyCi COLLATE Latin1_General_100_CI_AI"
+          # Construct only the isolated legacy fixture with historical key collation.
+          sed 's/ COLLATE Latin1_General_100_BIN2//g' server/Sql/001_baseline.sql | docker exec -i "$SQL_CI_CONTAINER" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$SQL_CI_PASSWORD" -C -b -d NSPPortfolioIdentityLegacyCi
+          for file in server/Sql/002_workspace_receipts.sql server/Sql/003_page_assets.sql; do
+            docker cp "$file" "$SQL_CI_CONTAINER:/tmp/$(basename "$file")"
+            sql -d NSPPortfolioIdentityLegacyCi -i "/tmp/$(basename "$file")"
+          done
+          export ConnectionStrings__Portfolio="Server=127.0.0.1,1433;Database=NSPPortfolioIdentityLegacyCi;User ID=sa;Password=$SQL_CI_PASSWORD;Encrypt=True;TrustServerCertificate=True"
+          export Portfolio__DataRoot="$RUNNER_TEMP/nsp-identity-legacy-data"
+          export ASPNETCORE_ENVIRONMENT=Development
+          export DOTNET_ENVIRONMENT=Development
+          export Portfolio__AllowAnonymousLoopback=true
+          export ASPNETCORE_URLS=http://127.0.0.1:5112
+          mkdir -p "$Portfolio__DataRoot/assets"
+          dotnet server/bin/Release/net10.0/NSP.Portfolio.Server.dll > "$RUNNER_TEMP/nsp-identity-legacy.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat "$RUNNER_TEMP/nsp-identity-legacy.log"' EXIT
+          NSP_TEST_API_ROOT=http://127.0.0.1:5112/api/ NSP_IDENTITY_FIXTURE=legacy-ci node server/tests/identity-parity.cjs
       - name: Production HTTP-only authorization smoke
         shell: bash
         run: |

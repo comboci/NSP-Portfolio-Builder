@@ -1,6 +1,8 @@
 -- NSP Portfolio Builder Server: additive initial schema.
 -- Run against an EMPTY, DEDICATED database (recommended: NSPPortfolio).
 -- Never run this script against NSPOffice's database.
+-- New tables use ordinal-compatible binary identity keys, independent of DB default.
+-- Existing tables are not altered here; legacy collation migration is a separate operation.
 SET XACT_ABORT ON;
 BEGIN TRANSACTION;
 IF OBJECT_ID(N'dbo.PB_Schema',N'U') IS NULL
@@ -24,7 +26,7 @@ END;
 IF OBJECT_ID(N'dbo.PB_Project',N'U') IS NULL
 BEGIN
  CREATE TABLE dbo.PB_Project(
-   Id nvarchar(150) NOT NULL CONSTRAINT PK_PB_Project PRIMARY KEY,
+   Id nvarchar(150) COLLATE Latin1_General_100_BIN2 NOT NULL CONSTRAINT PK_PB_Project PRIMARY KEY,
    Name nvarchar(250) NOT NULL,
    Position int NOT NULL,
    UpdatedAtUtc datetime2(3) NOT NULL CONSTRAINT DF_PB_Project_Time DEFAULT SYSUTCDATETIME()
@@ -34,8 +36,8 @@ END;
 IF OBJECT_ID(N'dbo.PB_Portfolio',N'U') IS NULL
 BEGIN
  CREATE TABLE dbo.PB_Portfolio(
-   ProjectId nvarchar(150) NOT NULL,
-   Id nvarchar(150) NOT NULL,
+   ProjectId nvarchar(150) COLLATE Latin1_General_100_BIN2 NOT NULL,
+   Id nvarchar(150) COLLATE Latin1_General_100_BIN2 NOT NULL,
    Name nvarchar(250) NOT NULL,
    Position int NOT NULL,
    CONSTRAINT PK_PB_Portfolio PRIMARY KEY(ProjectId,Id),
@@ -46,9 +48,9 @@ END;
 IF OBJECT_ID(N'dbo.PB_Page',N'U') IS NULL
 BEGIN
  CREATE TABLE dbo.PB_Page(
-   ProjectId nvarchar(150) NOT NULL,
-   PortfolioId nvarchar(150) NOT NULL,
-   Id nvarchar(150) NOT NULL,
+   ProjectId nvarchar(150) COLLATE Latin1_General_100_BIN2 NOT NULL,
+   PortfolioId nvarchar(150) COLLATE Latin1_General_100_BIN2 NOT NULL,
+   Id nvarchar(150) COLLATE Latin1_General_100_BIN2 NOT NULL,
    Title nvarchar(250) NOT NULL,
    Position int NOT NULL,
    CONSTRAINT PK_PB_Page PRIMARY KEY(ProjectId,PortfolioId,Id),
@@ -60,7 +62,7 @@ END;
 IF OBJECT_ID(N'dbo.PB_Asset',N'U') IS NULL
 BEGIN
  CREATE TABLE dbo.PB_Asset(
-   Sha256 char(64) NOT NULL CONSTRAINT PK_PB_Asset PRIMARY KEY,
+   Sha256 char(64) COLLATE Latin1_General_100_BIN2 NOT NULL CONSTRAINT PK_PB_Asset PRIMARY KEY,
    MediaType varchar(40) NOT NULL,
    Bytes bigint NOT NULL CONSTRAINT CK_PB_Asset_Bytes CHECK(Bytes>0),
    CreatedAtUtc datetime2(3) NOT NULL CONSTRAINT DF_PB_Asset_Time DEFAULT SYSUTCDATETIME()
@@ -69,8 +71,8 @@ END;
 IF OBJECT_ID(N'dbo.PB_ProjectAsset',N'U') IS NULL
 BEGIN
  CREATE TABLE dbo.PB_ProjectAsset(
-   ProjectId nvarchar(150) NOT NULL,
-   AssetSha256 char(64) NOT NULL,
+   ProjectId nvarchar(150) COLLATE Latin1_General_100_BIN2 NOT NULL,
+   AssetSha256 char(64) COLLATE Latin1_General_100_BIN2 NOT NULL,
    CONSTRAINT PK_PB_ProjectAsset PRIMARY KEY(ProjectId,AssetSha256),
    CONSTRAINT FK_PB_ProjectAsset_Project FOREIGN KEY(ProjectId) REFERENCES dbo.PB_Project(Id) ON DELETE CASCADE,
    CONSTRAINT FK_PB_ProjectAsset_Asset FOREIGN KEY(AssetSha256) REFERENCES dbo.PB_Asset(Sha256)
