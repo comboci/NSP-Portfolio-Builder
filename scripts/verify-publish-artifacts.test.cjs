@@ -27,6 +27,7 @@ function fixture(run){
     for(const name of ['Microsoft.Data.SqlClient','Microsoft.Data.Sqlite'])put(publish,name+'.dll','dependency fixture');
     const build=path.join(source,'server/bin/Release/net10.0');
     for(const relative of required)put(build,relative,fs.readFileSync(path.join(publish,relative)));
+    for(const name of ['Microsoft.Data.SqlClient','Microsoft.Data.Sqlite'])put(build,name+'.dll',fs.readFileSync(path.join(publish,name+'.dll')));
     function seal(root){
       const rows=required.map(relative=>{const data=fs.readFileSync(path.join(root,relative));return relative+'\t'+data.length+'\t'+sha(data);});
       put(root,evidenceName,['NSP-PFB-BUILD-1','version\t'+version,'managed\t'+'a'.repeat(64),'editor\t'+'b'.repeat(64),...rows].join('\n')+'\n');
@@ -37,7 +38,7 @@ function fixture(run){
   }finally{fs.rmSync(root,{recursive:true,force:true});}
 }
 test('matching current linked bytes and built DLL are accepted, without startup',()=>fixture(f=>{
-  const result=f.verify();assert.equal(result.status,'LINKED_CONTENT_AND_BUILT_DLL_MATCH');assert.equal(result.compared.length,9);assert.equal(result.artifactEvidence.verifiedFiles,11);
+  const result=f.verify();assert.equal(result.status,'LINKED_CONTENT_AND_BUILT_DLL_MATCH');assert.equal(result.compared.length,11);assert.ok(result.compared.includes('Microsoft.Data.SqlClient.dll'));assert.ok(result.compared.includes('Microsoft.Data.Sqlite.dll'));assert.equal(result.artifactEvidence.verifiedFiles,11);
 }));
 test('same-length timestamp-preserved editor change and stale DLL fail',()=>fixture(f=>{
   const p=path.join(f.publish,'EditorSource/index.html'),stat=fs.statSync(p);
@@ -93,4 +94,19 @@ test('resealed dependency manifest cannot omit application dependency edges or t
     f.put(f.publish,'NSP.Portfolio.Server.deps.json',JSON.stringify(altered));f.seal(f.publish);
     assert.throws(f.verify,/dependency runtime target|dependency edge|target package/);
   }
+}));
+
+test('same-length timestamp-preserved replacement of either direct dependency DLL is rejected',()=>fixture(f=>{
+  for(const name of ['Microsoft.Data.SqlClient','Microsoft.Data.Sqlite']){
+    const file=path.join(f.publish,name+'.dll'),stat=fs.statSync(file),original=fs.readFileSync(file),changed=Buffer.from(original);
+    changed[0]^=1;fs.writeFileSync(file,changed);fs.utimesSync(file,stat.atime,stat.mtime);
+    assert.throws(f.verify,/Published bytes differ: Microsoft\.Data\./);
+    fs.writeFileSync(file,original);
+  }
+}));
+test('missing or changed direct dependency in the reference Build cannot qualify a Publish',()=>fixture(f=>{
+  const file=path.join(f.source,'server/bin/Release/net10.0/Microsoft.Data.Sqlite.dll'),original=fs.readFileSync(file);
+  fs.rmSync(file);assert.throws(f.verify);
+  const changed=Buffer.from(original);changed[0]^=1;fs.writeFileSync(file,changed);
+  assert.throws(f.verify,/Published bytes differ: Microsoft\.Data\.Sqlite\.dll/);
 }));

@@ -45,7 +45,8 @@ function verifyPublishedArtifacts(source,publish){
     assert.equal(deps.libraries?.[name+'/'+pin[0][2]]?.type,'package','Published package pin differs: '+name);
     assert.ok(Object.hasOwn(projectTarget.dependencies,name)&&projectTarget.dependencies[name]===pin[0][2],'Published application dependency edge differs: '+name);
     assert.ok(Object.hasOwn(target,name+'/'+pin[0][2])&&isRecord(target[name+'/'+pin[0][2]]),'Missing or invalid target package: '+name);
-    bytes(publish,name+'.dll');
+    // Standard portable folder publish must retain the actual built direct DLL bytes.
+    compare('server/bin/Release/net10.0/'+name+'.dll',name+'.dll');
   }
   bytes(publish,'web.config'); // GWD/SDK may transform this file; do not assert source equality.
   function walk(dir,relative=''){
@@ -63,7 +64,7 @@ function verifyPublishedArtifacts(source,publish){
   walk(publish);
   return {status:'LINKED_CONTENT_AND_BUILT_DLL_MATCH',version:manifest.version,compared,
     artifactEvidence:{managedInputSha256:publishedEvidence.managed,editorInputSha256:publishedEvidence.editor,verifiedFiles:publishedEvidence.files.size},
-    scope:'default Release net10.0 folder publish; byte evidence and direct package metadata/target edges, not full source/SDK provenance or runtime acceptance'};
+    scope:'default Release net10.0 folder publish; byte evidence, direct package metadata/target edges and direct DLL byte parity, not full source/SDK provenance or runtime acceptance'};
 }
 module.exports={verifyPublishedArtifacts};
 if(require.main===module){

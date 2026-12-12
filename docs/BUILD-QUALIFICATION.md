@@ -27,7 +27,7 @@ The normal operation is still one native dotnet publish. No npm, tsc, Vite, exte
 
     node scripts/verify-publish-artifacts.cjs --publish-dir D:\PfbQualification\publish
 
-  This additionally checks Node/native editor byte parity, declared direct package pin metadata, application dependency edges and entries in the selected runtime target, and DLL presence, exact editor payload and absence of known private/diagnostic output paths. It assumes default Release/net10.0 portable output. It does not substitute for native PE evidence or a full dependency-tree integrity check.
+  This additionally checks Node/native editor byte parity, declared direct package pin metadata, application dependency edges and entries in the selected runtime target, and exact SHA-256 byte parity for the root Microsoft.Data.SqlClient.dll and Microsoft.Data.Sqlite.dll versus the reference Build output, exact editor payload and absence of known private/diagnostic output paths. It assumes default Release/net10.0 portable output. It does not substitute for native PE evidence or a full dependency-tree integrity check.
 - New legacy PowerShell package creation requires the native receipt; it compares its rows with the existing full SHA inventory and checks DLL version. Historical rollback package validation still supports its existing compatible releases without the new receipt. SourceCommit remains operator-provided package identity; the receipt is not a signed Git commit provenance proof.
 
 ## Qualification matrix (manual, no deployment)
