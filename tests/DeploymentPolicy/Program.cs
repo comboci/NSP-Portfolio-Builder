@@ -53,6 +53,7 @@ try{
     Check(!Directory.EnumerateFiles(Path.Combine(data,"assets")).Any(),"health probe leaves no file");
 }finally{Directory.Delete(tmp,true);}
 await OfficeIdentityTests.Run(Check);
+await OfficeIntegrationTests.Run(Check);
 OfficeProjectionTests.Run(Check);
 WorkspaceWritePolicyTests.Run(Check);
 PortfolioSecurityPolicyTests.Run(Check);

@@ -193,14 +193,16 @@ app.MapMethods("/fonts/source-sans-pro-semibold.woff2",["GET","HEAD"],(HttpConte
 // The existing manager-only access and anti-CSRF middleware covers every route.
 IResult OfficeFailure(Exception e)=>e switch
 {
-    OfficeConnection.SourceChangedException=>Results.Json(new{message=e.Message},statusCode:409),
+    OfficeConnection.SourceChangedException=>Results.Json(new{error="OFFICE_SOURCE_CHANGED",message=e.Message},statusCode:409),
+    OfficeConnection.OfficeTimeoutException=>Results.Json(new{error="OFFICE_TIMEOUT",message=e.Message},statusCode:504),
+    OfficeConnection.OfficeBusyException=>Results.Json(new{error="OFFICE_BUSY",message=e.Message},statusCode:429),
     ArgumentException=>Results.BadRequest(new{message=e.Message}),
     InvalidOperationException=>Results.Json(new{message=e.Message},statusCode:503),
     HttpRequestException h=>Results.Json(new{message="Office request failed"+(h.StatusCode.HasValue?" (HTTP "+(int)h.StatusCode.Value+")":".")},statusCode:h.StatusCode==HttpStatusCode.BadRequest?400:502),
     InvalidDataException=>Results.Json(new{message=e.Message},statusCode:502),
     _=>Results.Json(new{message="Office connection or response is unavailable."},statusCode:502)
 };
-bool OfficeError(Exception e)=>e is ArgumentException or InvalidOperationException or HttpRequestException or JsonException or InvalidDataException or OperationCanceledException or IOException or UnauthorizedAccessException or System.Security.Cryptography.CryptographicException or KeyNotFoundException or FormatException or CookieException;
+bool OfficeError(Exception e)=>e is OfficeConnection.OfficeTimeoutException or ArgumentException or InvalidOperationException or HttpRequestException or JsonException or InvalidDataException or OperationCanceledException or IOException or UnauthorizedAccessException or System.Security.Cryptography.CryptographicException or KeyNotFoundException or FormatException or CookieException;
 app.MapGet("/api/v1/office-connection",async(OfficeConnection connection,CancellationToken ct)=>{
     try{return Results.Ok(await connection.Status(ct));}catch(Exception e) when(OfficeError(e)){return OfficeFailure(e);}
 });
@@ -232,34 +234,22 @@ app.MapGet("/api/v1/office-query/project-image",async(long projectId,long fileId
 });
 app.MapGet("/api/v1/hotel-context/profiles",async(string? connectionId,HotelResumeSource source,CancellationToken ct)=>{
     try{return Results.Ok(await source.Profiles(ct,connectionId));}
-    catch(OfficeConnection.SourceChangedException e){return OfficeFailure(e);}
-    catch(InvalidOperationException){return Results.Json(new{message="Hotel source is not configured."},statusCode:503);}
-    catch(Exception e) when(e is HttpRequestException or JsonException or InvalidDataException or OperationCanceledException)
-    {return Results.Json(new{message="Hotel source is unavailable or returned invalid data."},statusCode:502);}
+    catch(Exception e) when(OfficeError(e)){return OfficeFailure(e);}
 });
 app.MapGet("/api/v1/hotel-context/snapshot",async(long profileId,string? connectionId,HotelResumeSource source,CancellationToken ct)=>{
     if(profileId<=0)return Results.BadRequest(new{message="Select a valid resume profile."});
     try{return Results.Ok(await source.Load(profileId,ct,connectionId));}
-    catch(OfficeConnection.SourceChangedException e){return OfficeFailure(e);}
-    catch(InvalidOperationException){return Results.Json(new{message="Hotel source is not configured."},statusCode:503);}
-    catch(Exception e) when(e is HttpRequestException or JsonException or InvalidDataException or OperationCanceledException)
-    {return Results.Json(new{message="Hotel source is unavailable or returned invalid data."},statusCode:502);}
+    catch(Exception e) when(OfficeError(e)){return OfficeFailure(e);}
 });
 app.MapGet("/api/v1/hotel-context/images",async(long profileId,long projectId,string? connectionId,HotelResumeSource source,CancellationToken ct)=>{
     if(profileId<=0||projectId<=0||string.IsNullOrWhiteSpace(connectionId)||connectionId.Length!=64)return Results.BadRequest();
     try{return Results.Ok(await source.Images(profileId,projectId,ct,connectionId));}
-    catch(OfficeConnection.SourceChangedException e){return OfficeFailure(e);}
-    catch(InvalidOperationException){return Results.Json(new{message="Hotel source is not configured."},statusCode:503);}
-    catch(Exception e) when(e is HttpRequestException or JsonException or InvalidDataException or OperationCanceledException)
-    {return Results.Json(new{message="Project images are unavailable."},statusCode:502);}
+    catch(Exception e) when(OfficeError(e)){return OfficeFailure(e);}
 });
 app.MapGet("/api/v1/hotel-context/image",async(long profileId,long projectId,long fileId,string? connectionId,HotelResumeSource source,CancellationToken ct)=>{
     if(profileId<=0||projectId<=0||fileId<=0||string.IsNullOrWhiteSpace(connectionId)||connectionId.Length!=64)return Results.BadRequest();
     try{var image=await source.Image(profileId,projectId,fileId,ct,connectionId);return Results.File(image.Bytes,image.ContentType);}
-    catch(OfficeConnection.SourceChangedException e){return OfficeFailure(e);}
-    catch(InvalidOperationException){return Results.Json(new{message="Hotel source is not configured."},statusCode:503);}
-    catch(Exception e) when(e is HttpRequestException or JsonException or InvalidDataException or OperationCanceledException)
-    {return Results.Json(new{message="Project image is unavailable."},statusCode:502);}
+    catch(Exception e) when(OfficeError(e)){return OfficeFailure(e);}
 });
 app.MapMethods("/Portfolio Instruction/{file}",["GET","HEAD"],(HttpContext ctx,string file)=>editor.Assets.ServeAlias(ctx,"catalogue/"+file));
 

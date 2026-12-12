@@ -225,7 +225,7 @@
  const mode=c=>c?.dataMode||'static';
  const snapshotKind=s=>s?.source?.kind||'legacy';
  const validConnectionId=id=>typeof id==='string'&&/^[a-f0-9]{64}$/.test(id);
- let officeConnectionId=null,officeStatusSerial=0,officeStatusPending=null,officeConfigurationPending=false,queryConnectionDirty=false;
+ let officeConnectionId=null,officeStatusSerial=0,officeStatusPending=null,officeStatusController=null,officeConfigurationPending=false,queryConnectionDirty=false;
  const currentSnapshot=(p,c)=>!!c?.snapshot&&c.snapshot.source.profileId===c.sourceProfileId&&snapshotKind(c.snapshot)===kind(c)&&
   validConnectionId(officeConnectionId)&&c.snapshot.source.connectionId===officeConnectionId&&
   (kind(c)!=='query'||profile(p,c.sourceProfileId)?.revision===c.snapshot.source.revision);
@@ -233,23 +233,25 @@
   const next=validConnectionId(id)?id:null;
   if(next===officeConnectionId)return;
   officeConnectionId=next;schemas=new Map();queryConnectionDirty=true;
+  if(queryRead?.expected&&queryRead.expected!==next)queryRead.controller.abort();
   if(!queryBusy&&queryHost?.isConnected){queryConnectionDirty=false;queryBuilder(queryHost);}
   N.officeConnectionChanged?.();
  }
  function resetOfficeStatus(id){
-  officeStatusSerial++;officeStatusPending=null;adoptOfficeConnection(id);
+  officeStatusSerial++;officeStatusController?.abort();officeStatusController=null;officeStatusPending=null;adoptOfficeConnection(id);
  }
  function readOfficeStatus(){
   if(officeConfigurationPending)return Promise.reject(Error('Office connection is being saved.'));
   if(officeStatusPending)return officeStatusPending;
-  const serial=officeStatusSerial;
-  const job=api('office-connection').then(r=>{
+  const serial=officeStatusSerial,controller=new AbortController();
+  officeStatusController=controller;
+  const job=api('office-connection','GET',undefined,controller.signal).then(r=>{
    if(serial!==officeStatusSerial)throw Error('Office configuration changed during status check.');
    if(!r||typeof r.configured!=='boolean'||r.configured&&!validConnectionId(r.connectionId))throw Error('Office connection identity is unavailable. Update the Portfolio server.');
    adoptOfficeConnection(r.configured?r.connectionId:null);return r;
   }).catch(error=>{if(serial===officeStatusSerial)adoptOfficeConnection(null);throw error;});
   officeStatusPending=job;
-  const release=()=>{if(officeStatusPending===job)officeStatusPending=null;};job.then(release,release);
+  const release=()=>{if(officeStatusPending===job){officeStatusPending=null;officeStatusController=null;}};job.then(release,release);
   return job;
  }
  async function checkOfficeConnection(){
@@ -271,23 +273,53 @@
   }
   return r;
  }
+ // The deadline covers both response headers and body. A logical abort also
+ // rejects a transport that has not yet cooperated with AbortSignal.
+ async function officeResource(url,options={},reader='json',signal,timeoutMs=105000){
+  if(typeof url!=='string'||!url.startsWith('./api/v1/'))throw Error('Invalid Office resource.');
+  const controller=new AbortController();
+  let timer,stop;
+  const interrupted=new Promise((_,reject)=>{
+   stop=()=>reject(Error('Office request cancelled or timed out.'));
+   controller.signal.addEventListener('abort',stop,{once:true});
+  });
+  const forward=()=>controller.abort();
+  if(signal?.aborted)forward();else signal?.addEventListener('abort',forward,{once:true});
+  timer=setTimeout(forward,timeoutMs);
+  try{
+   return await Promise.race([interrupted,(async()=>{
+    if(controller.signal.aborted)throw Error('Office request cancelled or timed out.');
+    const response=await fetch(url,{...options,credentials:'same-origin',cache:'no-store',mode:'same-origin',redirect:'error',signal:controller.signal});
+    if(!response.ok){
+     let result;try{result=await response.json();}catch{}
+     throw Object.assign(Error(typeof result?.message==='string'?result.message.slice(0,300):'Office HTTP '+response.status),{status:response.status,code:result?.error});
+    }
+    const result=reader==='blob'?await response.blob():await response.json();
+    if(controller.signal.aborted)throw Error('Office request cancelled or timed out.');
+    return result;
+   })()]);
+  }finally{
+   clearTimeout(timer);signal?.removeEventListener('abort',forward);
+   controller.signal.removeEventListener('abort',stop);
+  }
+ }
  async function api(path,method='GET',body,signal){
-  const response=await fetch('./api/v1/'+path,{method,credentials:'same-origin',cache:'no-store',signal,
-   ...(method==='GET'?{}:{headers:{'Content-Type':'application/json','X-NSP-Write':'1'},body:JSON.stringify(body)})});
-  let result;try{result=await response.json();}catch{throw Error('Invalid Office response (HTTP '+response.status+').');}
-  if(!response.ok)throw Error(typeof result?.message==='string'?result.message.slice(0,300):'Office HTTP '+response.status);
-  return result;
+  const timeout=path==='office-connection'&&method==='GET'?20000:
+   path==='office-connection'||path==='office-connection/test'?130000:105000;
+  return officeResource('./api/v1/'+path,{method,
+   ...(method==='GET'?{}:{headers:{'Content-Type':'application/json','X-NSP-Write':'1'},body:JSON.stringify(body)})},'json',signal,timeout);
  }
  function schemaValid(data,entity,expected){
   if(data?.version!==1||data.entity!==entity||!validConnectionId(expected)||data.connectionId!==expected||!Array.isArray(data.fields)||!data.fields.length||data.fields.length>100||
+    new Set(data.fields.map(f=>f?.name)).size!==data.fields.length||
     data.fields.some(f=>!f||!Object.hasOwn(names,f.name)||!['text','integer','boolean','system'].includes(f.type)||typeof f.sortable!=='boolean'||!Array.isArray(f.operators)||!f.operators.length||f.operators.some(o=>!Object.hasOwn(ops,o))))throw Error('Unsupported NSPOffice query schema.');
   if(data.options!=null&&(!data.options||typeof data.options!=='object'||Array.isArray(data.options)||Object.entries(data.options).some(([k,v])=>
     !data.fields.some(f=>f.name===k)||!v||typeof v.complete!=='boolean'||!Array.isArray(v.items)||v.items.length>1000||
     v.items.some(x=>!x||typeof x.label!=='string'||x.label.length>500||!(typeof x.value==='string'&&x.value.length<=300||Number.isSafeInteger(x.value))))))throw Error('Invalid Office filter options.');
   return data;
  }
- async function schema(entity,expected){
-  return schemaValid(await api('office-query/'+entity+'/schema?connectionId='+encodeURIComponent(expected)),entity,expected);
+ async function schema(entity,expected,signal){
+  return schemaValid(await api('office-query/'+entity+'/schema?connectionId='+encodeURIComponent(expected),'GET',undefined,signal),entity,expected);
  }
  function writeConnection(host){
   host.replaceChildren();
@@ -297,29 +329,42 @@
   const username=field(form,'User Name',textField('',null,{maxlength:128,autocomplete:'off'}));
   const password=field(form,'Password',make('input',{type:'password',maxlength:512,autocomplete:'new-password',placeholder:'Enter password'}));
   const actions=make('div',{class:'toolbar'}),test=btn('Test Connection',()=>void submit(false)),save=btn('Save',()=>void submit(true),{class:'btn primary'});
-  actions.append(test,save);host.append(title,note,form,actions,message);
-  let busy=false,ready=false;
-  const buttons=()=>{test.disabled=save.disabled=busy||!ready;};
+  const reload=btn('Reload Settings',()=>void loadSettings());
+  actions.append(test,save,reload);host.append(title,note,form,actions,message);
+  let busy=false,ready=false,observedConnection=null;
+  const buttons=()=>{test.disabled=save.disabled=busy||!ready;reload.disabled=busy;};
   async function submit(commit){
    if(busy||!ready||officeConfigurationPending)return;busy=true;buttons();statusText(message,commit?'Testing and saving…':'Testing…');
    if(commit){officeConfigurationPending=true;resetOfficeStatus(null);}
-   const payload={baseUrl:url.value.trim(),userName:username.value.trim(),password:password.value};
+   const payload={baseUrl:url.value.trim(),userName:username.value.trim(),password:password.value,
+    expectedConnectionId:observedConnection};
    password.value='';
    try{const r=await api(commit?'office-connection':'office-connection/test',commit?'PUT':'POST',payload);
     if(r?.status!=='Connected'||r.saved!==commit)throw Error('Connection was not confirmed.');
-    if(commit){if(!validConnectionId(r.connectionId))throw Error('Saved connection identity was not confirmed.');officeConfigurationPending=false;resetOfficeStatus(r.connectionId);password.placeholder='Saved securely — leave blank to retain';}
+    if(commit){if(!validConnectionId(r.connectionId))throw Error('Saved connection identity was not confirmed.');officeConfigurationPending=false;observedConnection=r.connectionId;resetOfficeStatus(r.connectionId);password.placeholder='Saved securely — leave blank to retain';}
     const checks=Array.isArray(r.checks)?r.checks.map(c=>String(c.entity)+': '+(c.ok?'OK':String(c.detail||'Unavailable'))).join(' · '):
      'Projects: '+(r.projects?'Yes':'No')+' · Persons/Companies: '+(r.parties?'Yes':'No');
     statusText(message,(commit?'Connected · Saved':'Connected · Test only (not saved)')+' · '+checks+
      (r.supportsRelated?' · Related query API: available':' · Related query API: update or verify Office'));
-   }catch(error){statusText(message,String(error.message||error));}
+   }catch(error){
+    if(commit){ready=false;resetOfficeStatus(null);}
+    statusText(message,String(error.message||error)+(commit?' · Reload Settings before another save.':''));
+   }
    finally{if(commit)officeConfigurationPending=false;payload.password='';busy=false;buttons();}
   }
-  buttons();void readOfficeStatus().then(r=>{
-   if(!host.isConnected)return;url.value=r.baseUrl||'http://localhost:8085';username.value=r.userName||'';
-   password.placeholder=r.passwordSet?'Saved securely — leave blank to retain':'Enter password';
-   ready=true;statusText(message,(r.configured?'Configured · ':'Not Connected · ')+r.status);buttons();
-  }).catch(error=>{if(host.isConnected){ready=true;statusText(message,String(error.message||error));buttons();}});
+  async function loadSettings(){
+   if(busy||officeConfigurationPending)return;busy=true;ready=false;buttons();
+   try{
+    const r=await readOfficeStatus();
+    if(!host.isConnected)return;
+    url.value=r.baseUrl||'http://localhost:8085';username.value=r.userName||'';password.value='';
+    observedConnection=r.configured?r.connectionId:null;
+    password.placeholder=r.passwordSet?'Saved securely — leave blank to retain':'Enter password';
+    ready=true;statusText(message,(r.configured?'Configured · ':'Not Connected · ')+r.status);
+   }catch(error){if(host.isConnected)statusText(message,String(error.message||error));}
+   finally{busy=false;buttons();}
+  }
+  buttons();void loadSettings();
  }
  function toDraft(node){
   if(node===null)return groupNode();
@@ -350,7 +395,9 @@
   }else value=scalar(String(node.value));
   return {field:f.name,operator:node.operator,value};
  }
- let selectedProfile='',draft=null,schemas=new Map(),queryEpoch=0,queryBusy=false,queryOwner=null,queryWorkspace=null,queryHost=null;
+ let selectedProfile='',draft=null,schemas=new Map(),queryEpoch=0,queryBusy=false,queryOwner=null,queryWorkspace=null,queryHost=null,queryRead=null;
+ function startQueryRead(){const job={controller:new AbortController(),expected:null};queryRead=job;return job;}
+ function stopQueryRead(job=queryRead){if(!job)return;job.controller.abort();if(queryRead===job)queryRead=null;}
  const titleFor=e=>entities.find(x=>x[0]===e)?.[1]||e;
  function defaultName(preferred=''){
   const used=new Set(globalQueries().map(x=>x.name.trim().toLocaleLowerCase()));let i=1;
@@ -392,7 +439,7 @@
  function queryBuilder(host){
   queryHost=host;queryConnectionDirty=false;
   if(queryOwner!==state||queryWorkspace!==state.activeWorkspaceId){
-   queryOwner=state;queryWorkspace=state.activeWorkspaceId;selectedProfile='';draft=null;schemas=new Map();queryEpoch++;queryBusy=false;
+   stopQueryRead();queryOwner=state;queryWorkspace=state.activeWorkspaceId;selectedProfile='';draft=null;schemas=new Map();queryEpoch++;queryBusy=false;
   }
   if(!draft)draft=draftFrom(globalQueries().find(x=>x.id===selectedProfile));
   host.replaceChildren();
@@ -540,17 +587,18 @@
   }
   async function loadSchema(force=false){
    if(queryBusy||!draft.selected.length)return;
-   const epoch=++queryEpoch,owner=state,selected=draft.selected.slice();
+   const epoch=++queryEpoch,owner=state,selected=draft.selected.slice(),job=startQueryRead();
    invalidatePreview();queryBusy=true;updateButtons();statusText(message,'Loading Office fields…');
    try{
     const expected=await checkOfficeConnection();
     if(epoch!==queryEpoch||state!==owner||!host.isConnected)return;
-    const rows=await Promise.all(selected.map(e=>schema(e,expected)));
+    job.expected=expected;
+    const rows=await Promise.all(selected.map(e=>schema(e,expected,job.controller.signal)));
     if(await checkOfficeConnection()!==expected)throw Error('Office connection changed; Connect again.');
     if(epoch!==queryEpoch||state!==owner||!host.isConnected)return;
     schemas=new Map(rows.map(s=>[s.entity,s]));queryConnectionDirty=false;statusText(message,'Connected · Fields and values loaded.');
    }catch(error){if(epoch===queryEpoch&&host.isConnected){schemas=new Map();statusText(message,String(error.message||error));}}
-   finally{finishQuery(epoch,host,drawFilters);}
+   finally{stopQueryRead(job);finishQuery(epoch,host,drawFilters);}
   }
   const display=value=>value==null?'':Array.isArray(value)?value.join(', '):typeof value==='object'?JSON.stringify(value):String(value);
   function resultTable(x,part,r){
@@ -590,11 +638,12 @@
    if(queryBusy)return;let x;
    try{x=currentQuery();}catch(error){statusText(message,error.message);return;}
    const epoch=++queryEpoch,owner=state,signature=JSON.stringify(draft),expected=officeConnectionId,parts=x.relationMode==='related'?[primaryPart(x.selections)]:x.selections;
+   const job=startQueryRead();job.expected=expected;
    queryBusy=true;updateButtons();statusText(message,'Querying Office…');output.replaceChildren();
    try{
     if(await checkOfficeConnection()!==expected)throw Error('Office connection changed; Connect again.');
     if(epoch!==queryEpoch||state!==owner||!host.isConnected)return;
-    const results=await Promise.all(parts.map(p=>api('office-query/preview','POST',{...requestFor(x,p,true),page,connectionId:expected})));
+    const results=await Promise.all(parts.map(p=>api('office-query/preview','POST',{...requestFor(x,p,true),page,connectionId:expected},job.controller.signal)));
     if(await checkOfficeConnection()!==expected)throw Error('Office connection changed; Connect again.');
     if(epoch!==queryEpoch||state!==owner||!host.isConnected)return;
     if(JSON.stringify(draft)!==signature){statusText(message,'Query changed. Run Preview again.');return;}
@@ -606,7 +655,7 @@
     output.append(make('div',{class:'toolbar'},[prev,make('span',{text:'Page '+page}),next]));
     statusText(message,'Preview loaded. No Office data was changed.');
    }catch(error){if(epoch===queryEpoch&&host.isConnected){output.replaceChildren();statusText(message,error.message);}}
-   finally{finishQuery(epoch,host,updateButtons);}
+   finally{stopQueryRead(job);finishQuery(epoch,host,updateButtons);}
   }
   async function saveProfile(){
    if(queryBusy||!v329CanMutate())return;let x;
@@ -661,6 +710,6 @@
  document.addEventListener('click',e=>{if(e.target.closest?.('[data-v355-open-query]')){e.preventDefault();void go(route);}},true);
  window.addEventListener('focus',()=>{if(tab===route||tab==='visual'||tab==='settings')void readOfficeStatus().catch(()=>{});});
  const before=render;render=function(){const result=before.apply(this,arguments);mount();return result;};
- Object.assign(N,{dataProfiles:profiles,dataProfile:profile,validateProfiles,validateGlobalQueries,validateContext,portableProfiles,migrateLegacyQueries,prepareImportedQueries,prepareRestoredQueries,sourceKind:kind,dataMode:mode,currentSnapshot,queryRequest:requestFor,officeApi:api,officeConnectionId:()=>officeConnectionId,checkOfficeConnection,openQueryBuilder:async()=>{queryOwner=state;queryWorkspace=state.activeWorkspaceId;selectedProfile='';draft=null;schemas=new Map();queryEpoch++;queryBusy=false;await go(route);}});
+ Object.assign(N,{dataProfiles:profiles,dataProfile:profile,validateProfiles,validateGlobalQueries,validateContext,portableProfiles,migrateLegacyQueries,prepareImportedQueries,prepareRestoredQueries,sourceKind:kind,dataMode:mode,currentSnapshot,queryRequest:requestFor,officeApi:api,officeResource,officeConnectionId:()=>officeConnectionId,checkOfficeConnection,openQueryBuilder:async()=>{stopQueryRead();queryOwner=state;queryWorkspace=state.activeWorkspaceId;selectedProfile='';draft=null;schemas=new Map();queryEpoch++;queryBusy=false;await go(route);}});
  mount();
 })(V13);

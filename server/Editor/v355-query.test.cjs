@@ -264,7 +264,7 @@ function auditServerIdentityContracts(connection,querySource,hotelSource,program
  assert.match(querySource,/s\.RequireSource\(request\.ConnectionId\)/);
  assert.match(querySource,/connectionId=s\.SourceId/);
  assert.match(hotelSource,/kind="legacy",connectionId=s\.SourceId/);
- assert.match(hotelSource,/Images\(profileId,projectId,ct,expectedSource\)/);
+ assert.match(hotelSource,/await RequireMembership\(s,profileId,projectId,token\)/);
  assert.match(programSource,/source\.Image\(profileId,projectId,fileId,ct,connectionId\)/);
  assert.match(programSource,/SourceChangedException=>Results\.Json\([^\n]+409/);
 }
