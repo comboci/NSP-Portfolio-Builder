@@ -11,13 +11,31 @@
  const findPrintPortfolio=id=>(state.portfolios||[]).find(p=>p.id===id)||null;
  const printStoreReady=()=>!V.persistencePending&&!V.saveError&&!V.saveBlocked;
  const noPrintPortfolio=Object.freeze({});
- const printContext=(scope=findPrintPortfolio(state.activePortfolioId))=>({
-  owner:state,workspaceId:state.activeWorkspaceId,activePortfolioId:state.activePortfolioId,
-  scope,scopeId:scope?.id??null,sourcePages:scope?.pages??null,revision:V.workspaceRevision,options:optionToken()
- });
+ // A revision proves persisted data, not a local in-place edit or template
+ // draft. Capture the precise page content as well, without copying assets.
+ const pageStamp=pages=>JSON.stringify(pages);
+ const printContext=(scope=findPrintPortfolio(state.activePortfolioId))=>{
+  const draft=scope?null:V.editor?.printRecord?.()||null;
+  return {owner:state,workspaceId:state.activeWorkspaceId,activePortfolioId:state.activePortfolioId,
+   scope,scopeId:scope?.id??null,sourcePages:scope?.pages??null,draft,
+   sourceStamp:pageStamp(scope?.pages??(draft?[draft]:[])),revision:V.workspaceRevision,options:optionToken()};
+ };
  const contextCurrent=ctx=>!!ctx&&printStoreReady()&&ctx.owner===state&&ctx.workspaceId===state.activeWorkspaceId&&
   ctx.activePortfolioId===state.activePortfolioId&&ctx.revision===V.workspaceRevision&&ctx.options===optionToken()&&
-  (!ctx.scope||(findPrintPortfolio(ctx.scopeId)===ctx.scope&&ctx.scope.pages===ctx.sourcePages));
+  (ctx.scope?(findPrintPortfolio(ctx.scopeId)===ctx.scope&&ctx.scope.pages===ctx.sourcePages&&pageStamp(ctx.scope.pages)===ctx.sourceStamp):
+   (!ctx.draft||V.editor?.printRecord?.()===ctx.draft&&pageStamp([ctx.draft])===ctx.sourceStamp));
+ function assertPrintPages(root,pages){
+  const articles=[...root.querySelectorAll('.v13-document[data-v13-page-id]')];
+  if(!Array.isArray(pages)||!pages.length||articles.length!==pages.length||
+     new Set(pages.map(p=>String(p.id))).size!==pages.length)
+   throw Error('تعداد یا شناسهٔ صفحات خروجی با نسخهٔ ثابت مطابقت ندارد.');
+  pages.forEach((page,i)=>{
+   const article=articles[i];
+   if(article.dataset.v13PageId!==String(page.id)||!article.querySelector(':scope > .v13-page-surface'))
+    throw Error('ترتیب یا ساختار صفحات خروجی با نسخهٔ ثابت مطابقت ندارد.');
+  });
+  return articles;
+ }
  const renderScopedPrintPage=(page,index,ctx)=>V.renderDocument(page,index,{nspScope:ctx.scope||noPrintPortfolio});
  V.capturePrintContext=printContext;V.printContextCurrent=contextCurrent;V.renderScopedPrintPage=renderScopedPrintPage;
  V.printBinderGuide=(size,width,height)=>{
@@ -37,15 +55,14 @@
   return {size,scale,plan:V.graphicsCore.printPolicy.plan(size,settings),color:solidBackground(doc.style?.background)};
  }
  function configureOutput(root,pages,settings,context){
-  if(!settings.bleedEnabled)return;
-  const articles=[...root.querySelectorAll(':scope > .v13-document[data-v13-page-id]')],rules=new Map();
-  if(articles.length!==pages.length)throw Error('صفحات طرح با نسخهٔ ثابت پیش‌نمایش یکسان نیستند.');
+  const articles=assertPrintPages(root,pages),rules=new Map();
   pages.forEach((page,i)=>{
    const article=articles[i],surface=article.querySelector(':scope > .v13-page-surface');
    if(article.dataset.v13PageId!==String(page.id)||!surface)throw Error('شناسهٔ صفحهٔ نسخهٔ ثابت با خروجی هم‌خوان نیست.');
-   const {plan,color,size}=physicalPlan(V.resolvePage(page,{nspScope:context.scope}),settings);
+   const {plan,color,size}=physicalPlan(V.resolvePage(page,{nspScope:context.scope||noPrintPortfolio}),settings);
    if(article.style.getPropertyValue('--v13-paper-width').trim()!==size.widthMm+'mm'||
     article.style.getPropertyValue('--v13-paper-height').trim()!==size.heightMm+'mm')throw Error('ابعاد کاغذ نسخهٔ ثابت با طرح فعلی هم‌خوان نیست.');
+   if(!settings.bleedEnabled)return;
    if(!color||!plan.settings.bleedMm)throw Error('برای اضافه‌برش فقط پس‌زمینهٔ تخت و مقدار مثبت پذیرفته می‌شود.');
    const probe=document.createElement('span');probe.style.backgroundColor=color;
    // A color-only background shorthand can expose "initial" in inline CSSOM.
@@ -60,7 +77,7 @@
    article.style.setProperty('--ge10-bleed',b+'mm');article.style.setProperty('--ge10-bleed-background',color);
    article.dataset.ge10Bleed='true';
   });
-  const style=document.createElement('style');style.media='print';style.textContent=Array.from(rules.values()).join('\n');root.prepend(style);
+  if(rules.size){const style=document.createElement('style');style.media='print';style.textContent=Array.from(rules.values()).join('\n');root.prepend(style);}
  }
  async function setPrintOptions(name,value){
   if(V.printPending||V.printCheckPending||!v329CanMutate()){v329Refresh();return false;}
@@ -335,11 +352,21 @@
   const token=++reportToken,root=document.querySelector('#app .print-zone'),pages=state.pages||[];
   const report=document.getElementById('v82-preflight-results');
   if(report)report.textContent='در حال بررسی فونت‌ها و طرح چاپ…';
-  const context=printContext(),issues=collectIssues(root,pages,{context});
-  await appendFontIssues(issues,root,pages);
-  if(!contextCurrent(context))return [];
-  if(token===reportToken&&report===document.getElementById('v82-preflight-results')&&root?.isConnected)renderReport(issues,context);
-  return issues;
+  const context=printContext();
+  if(!root?.isConnected||!contextCurrent(context)){if(report)report.textContent='ابتدا ذخیرهٔ پروژه و پیش‌نمایش را تأیید کنید.';return [];}
+  const current=()=>token===reportToken&&report===document.getElementById('v82-preflight-results')&&root.isConnected&&contextCurrent(context);
+  try{
+   await waitForPrintAssets(root);
+   if(!current())return [];
+   assertPrintPages(root,pages);
+   const issues=collectIssues(root,pages,{context});
+   await appendFontIssues(issues,root,pages);
+   if(!current())return [];
+   renderReport(issues,context);return issues;
+  }catch(error){
+   if(current()&&report)report.textContent='پیش‌بررسی کامل نشد: '+String(error?.message||error);
+   return [];
+  }
  };
  const oldPreview=preview;
  preview=function(){
@@ -364,11 +391,14 @@
  const frozenContexts=new WeakMap();
  function createPrintSnapshot(pages,markup,ctx=printContext()){
   if(document.getElementById('v37-print-snapshot'))return null;
-  if(!contextCurrent(ctx)){alert('پیش‌نمایش قدیمی یا ذخیره در حال انجام است؛ پیش‌نمایش را دوباره باز کنید.');return null;}
+  if(!contextCurrent(ctx)||!Array.isArray(pages)||!pages.length||pageStamp(pages)!==ctx.sourceStamp){
+   alert('پیش‌نمایش قدیمی یا ذخیره در حال انجام است؛ پیش‌نمایش را دوباره باز کنید.');return null;
+  }
   const root=document.createElement('div');
   root.id='v37-print-snapshot';root.className='print-zone';
   root.setAttribute('aria-hidden','true');root.inert=true;
   root.innerHTML=markup??pages.map((page,index)=>renderScopedPrintPage(page,index+1,ctx)).join('');
+  try{assertPrintPages(root,pages);}catch(error){alert(String(error.message||error));return null;}
   // Frozen Preview markup is reused for print. Keep fragment references inside
   // the frozen snapshot rather than pointing to hidden preview SVG definitions.
   const printPaintIds=new Map();
@@ -382,37 +412,50 @@
     if(id&&printPaintIds.has(id))path.setAttribute(name,'url(#'+printPaintIds.get(id)+')');
    }
   }
-  frozenContexts.set(root,ctx);
+  frozenContexts.set(root,{context:ctx,pagesStamp:pageStamp(pages)});
   document.body.appendChild(root);
   return root;
  }
  V.createPrintSnapshot=createPrintSnapshot;
  async function waitForPrintAssets(root,timeoutMs=4000){
-  if(root.querySelector('[data-print-missing-image]'))throw Error('یک تصویر ثبت‌شده در خروجی پیدا نشد.');
   let timer;
   const controller=new AbortController();
+  const assertActive=()=>{
+   if(controller.signal.aborted||root.isConnected===false)throw Error('پیش‌نمایش دیگر فعال نیست.');
+   if(root.querySelector('[data-print-missing-image]'))throw Error('یک تصویر ثبت‌شده در خروجی پیدا نشد.');
+  };
   function waitImage(img){
    img.loading='eager';
    const failure=()=>Error('یک تصویر چاپ بارگیری یا رمزگشایی نشد.');
-   const assertReady=()=>{if(!img.complete||img.naturalWidth<=0)throw failure();};
-   if(typeof img.decode==='function')return img.decode().then(assertReady,()=>{throw failure();});
+   const assertReady=()=>{if(controller.signal.aborted||!img.complete||img.naturalWidth<=0)throw failure();};
+   if(typeof img.decode==='function')return Promise.resolve().then(()=>img.decode()).then(assertReady,()=>{throw failure();});
    if(img.complete)return Promise.resolve().then(assertReady);
    return new Promise((resolve,reject)=>{
     img.addEventListener('load',()=>{try{assertReady();resolve();}catch(error){reject(error);}},{once:true,signal:controller.signal});
     img.addEventListener('error',()=>reject(failure()),{once:true,signal:controller.signal});
+    // Cover completion between the initial check and listener registration.
+    if(img.complete){try{assertReady();resolve();}catch(error){reject(error);}}
    });
   }
   const pendingMap=!!root.querySelector('[data-nsp-map-pending]');
-  // Frozen preview markup may contain a captured map placeholder. Never print it.
-  const mapAndFonts=pendingMap?window.NspResumeMap.hydrate(root).then(()=>document.fonts?.ready):document.fonts?.ready||Promise.resolve();
-  const waits=[mapAndFonts,...Array.from(root.querySelectorAll('img'),waitImage)];
-  root.querySelectorAll('svg image').forEach(node=>{
-   const src=node.getAttribute('href')||node.getAttribute('xlink:href');
-   if(!src){waits.push(Promise.reject(Error('برای یک تصویر SVG منبعی ثبت نشده است.')));return;}
-   const img=new Image();img.src=src;waits.push(waitImage(img));
-  });
   try{
-   await Promise.race([Promise.all(waits),new Promise((_,reject)=>{
+   const work=(async()=>{
+    assertActive();
+    if(pendingMap)await window.NspResumeMap.hydrate(root);
+    assertActive();
+    if(root.querySelector('[data-nsp-map-pending]'))throw Error('داده نقشه برای چاپ آماده نیست.');
+    // Discover images and font requirements AFTER the map has hydrated.
+    const waits=[document.fonts?.ready||Promise.resolve(),...Array.from(root.querySelectorAll('img'),waitImage)];
+    root.querySelectorAll('svg image').forEach(node=>{
+     const src=node.getAttribute('href')||node.getAttribute('xlink:href');
+     if(!src){waits.push(Promise.reject(Error('برای یک تصویر SVG منبعی ثبت نشده است.')));return;}
+     const img=new Image();img.src=src;waits.push(waitImage(img));
+    });
+    await Promise.all(waits);
+    assertActive();
+    if(root.querySelector('[data-nsp-map-pending]'))throw Error('داده نقشه برای چاپ آماده نیست.');
+   })();
+   await Promise.race([work,new Promise((_,reject)=>{
     timer=setTimeout(()=>reject(Error('آماده‌شدن نقشه، فونت یا تصویر در مهلت چاپ تأیید نشد.')),pendingMap&&timeoutMs===4000?25000:timeoutMs);
    })]);
   }finally{clearTimeout(timer);controller.abort();}
@@ -454,9 +497,12 @@
   let readiness='';
   try{await waitForPrintAssets(root);}catch(error){readiness=String(error?.message||error);}
   if(!contextCurrent(ctx)||!root.isConnected||host.dataset.job!==token)return;
-  const settings=JSON.parse(ctx.options),issues=collectIssues(root,pages,{settings,context:ctx});
+  if(pageStamp(pages)!==ctx.sourceStamp){host.textContent='صفحات پیش‌نمایش تغییر کرده‌اند؛ دوباره باز کنید.';return;}
+  let issues=[];
+  try{assertPrintPages(root,pages);issues=collectIssues(root,pages,{settings:JSON.parse(ctx.options),context:ctx});}
+  catch(error){readiness=String(error?.message||error);}
   await appendFontIssues(issues,root,pages);
-  if(!contextCurrent(ctx)||!root.isConnected||host.dataset.job!==token)return;
+  if(!contextCurrent(ctx)||!root.isConnected||host.dataset.job!==token||pageStamp(pages)!==ctx.sourceStamp)return;
   const errorCount=issues.filter(issue=>issue.severity==='error').length+(readiness?1:0);
   const rows=(readiness?'<li>خطا: '+safeText(readiness)+'</li>':'')+
    issues.slice(0,80).map(issue=>'<li>'+safeText((issue.severity==='error'?'خطا':'هشدار')+'، صفحه '+(issue.index+1)+': '+issue.message)+'</li>').join('');
@@ -464,6 +510,10 @@
    (rows?'<ol>'+rows+'</ol>':'')+(issues.length>80?'<p>نمایش محدود به ۸۰ مورد؛ گزارش کامل را از مرکز بررسی گرافیک باز کنید.</p>':'')+
    '<p>برای انتخاب عنصر و موقعیت آن، مرکز بررسی گرافیک را در همان پورتفولیو باز کنید.</p>';
  };
+ const uncheckedNotice=document.createElement('p');
+ uncheckedNotice.id='nsp-unchecked-print-notice';
+ uncheckedNotice.textContent='برای چاپ یا ذخیره PDF، ابتدا از دکمه چاپ / PDF داخل Portfolio Builder استفاده کنید تا پیش‌بررسی کامل شود.';
+ document.body.appendChild(uncheckedNotice);
  const oldPrintAll=printAll;
  printAll=async function(snapshot,pages,{stillCurrent=()=>true}={}){
   if(V.printPending||V.printCheckPending)return false;
@@ -485,29 +535,31 @@
     snapshot=createPrintSnapshot(pages,undefined,context);
    }
    if(!snapshot?.isConnected||!pages?.length)return false;
-   const frozen=frozenContexts.get(snapshot);
-   if(!contextCurrent(frozen))throw Error('تنظیمات یا نسخهٔ پروژه تغییر کرده است؛ پیش‌نمایش را دوباره باز کنید.');
+   const frozenRecord=frozenContexts.get(snapshot),frozen=frozenRecord?.context;
+   const exactPages=()=>!!frozenRecord&&pageStamp(pages)===frozenRecord.pagesStamp&&pageStamp(pages)===frozen.sourceStamp;
+   if(!contextCurrent(frozen)||!exactPages())throw Error('تنظیمات یا نسخهٔ پروژه تغییر کرده است؛ پیش‌نمایش را دوباره باز کنید.');
    const settings=JSON.parse(frozen.options);
    snapshot.dataset.printMeasure='true';
    // Require every resolved visual asset before reviewing and emitting one frozen copy.
    await waitForPrintAssets(snapshot);
    if(!stillCurrent()||!snapshot.isConnected)return false;
-   if(!contextCurrent(frozen))throw Error('نسخهٔ ثابت پیش‌نمایش دیگر معتبر نیست.');
+   if(!contextCurrent(frozen)||!exactPages())throw Error('نسخهٔ ثابت پیش‌نمایش دیگر معتبر نیست.');
+   assertPrintPages(snapshot,pages);
    const issues=collectIssues(snapshot,pages,{settings,context:frozen});
    await appendFontIssues(issues,snapshot,pages);
    if(!stillCurrent()||!snapshot.isConnected)return false;
-   if(!contextCurrent(frozen))throw Error('نسخهٔ ثابت پیش‌نمایش دیگر معتبر نیست.');
+   if(!contextCurrent(frozen)||!exactPages())throw Error('نسخهٔ ثابت پیش‌نمایش دیگر معتبر نیست.');
    ++reportToken;
    if(frozen.scope&&frozen.scope.id===state.activePortfolioId)renderReport(issues,frozen);
    const errors=issues.filter(i=>i.severity==='error'),warnings=issues.length-errors.length;
    if(errors.length){alert('چاپ متوقف شد: '+errors.length+' خطا در پیش‌بررسی وجود دارد. '+errors[0].message);return false;}
    if(warnings&&!confirm(warnings+' هشدار پیش‌بررسی چاپ شناسایی شد. با این وضعیت چاپ ادامه پیدا کند؟'))return false;
    if(!stillCurrent()||!snapshot.isConnected)return false;
-   if(!contextCurrent(frozen))throw Error('نسخهٔ ثابت پیش‌نمایش دیگر معتبر نیست.');
+   if(!contextCurrent(frozen)||!exactPages())throw Error('نسخهٔ ثابت پیش‌نمایش دیگر معتبر نیست.');
    configureOutput(snapshot,pages,settings,frozen);
    delete snapshot.dataset.printMeasure;
    document.body.classList.add('v37-print-active');
-   started=oldPrintAll(snapshot,pages);
+   started=oldPrintAll(snapshot,pages)===true;
    return started;
   }catch(error){
    if(stillCurrent())alert('چاپ متوقف شد؛ خروجی کامل تأیید نشد. '+String(error?.message||error));

@@ -374,8 +374,14 @@
 
  const v210TreeMime='application/x-nsp-template-library-node';
  let v210Drag=null,v210Hover=null;
+ function v210Current(drag){
+  return !!drag&&drag.owner===state&&drag.workspace===state.activeWorkspaceId&&tab==='v137library'&&
+   drag.groups===groups()&&drag.templates===templates()&&
+   (drag.kind==='group'?group(drag.id):templates().find(t=>t.id===drag.id))===drag.record&&
+   !V.saveBlocked&&!V.saveError&&!V.persistencePending&&!V.printPending&&!V.printCheckPending;
+ }
  function v210Candidate(drag,target){
-  if(!drag||!target||!target.closest('.v206-library'))return false;
+  if(!v210Current(drag)||!target?.isConnected||!target.closest('.v206-library'))return false;
   const kind=target.dataset.v210DropKind,id=target.dataset.v210DropId||null;
   if(drag.kind==='group'){
    const moving=group(drag.id);if(!moving||!['group','root'].includes(kind))return false;
@@ -409,9 +415,9 @@
   document.querySelector('.v206-library')?.classList.remove('v210-drag-active');
  }
  async function v210Move(drag,kind,destinationId){
-  const target=document.querySelector('.v206-library [data-v210-drop-kind="'+kind+'"][data-v210-drop-id="'+destinationId+'"]');
-  // The drop target may be gone after a concurrent render; revalidate against actual data below.
-  if(!allowed())return;
+  // Never construct a selector from stored IDs, nor re-resolve a stale drag
+  // against a replacement workspace with identical IDs.
+  if(!v210Current(drag)||!allowed())return;
   const main=document.querySelector('.shell>main'),top=main?.scrollTop||0;
   let done=false;
   if(drag.kind==='group'){
@@ -465,8 +471,10 @@
      V.saveBlocked||V.saveError||V.persistencePending){
    event.preventDefault();return;
   }
-  v210Drag={kind,id};
-  event.dataTransfer.setData(v210TreeMime,JSON.stringify(v210Drag));
+  v210Drag={kind,id,owner:state,workspace:state.activeWorkspaceId,groups:groups(),templates:templates(),
+   record:kind==='group'?group(id):templates().find(t=>t.id===id)};
+  // Only public drag identifiers belong in the drag payload.
+  event.dataTransfer.setData(v210TreeMime,JSON.stringify({kind,id}));
   event.dataTransfer.setData('text/plain',kind+':'+id);
   event.dataTransfer.effectAllowed='move';
   node.classList.add('v210-dragging');
@@ -474,6 +482,7 @@
  },true);
  document.addEventListener('dragover',event=>{
   if(!v210Drag||!event.target.closest?.('.v206-library'))return;
+  if(!v210Current(v210Drag)){v210ResetDrag();return;}
   const node=event.target.closest('[data-v210-drop-kind]');
   const valid=v210Candidate(v210Drag,node);
   v210SetHover(node,valid);

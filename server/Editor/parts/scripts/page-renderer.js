@@ -215,7 +215,10 @@
   }
   function fontSample(text){
     const value=String(text||'').slice(0,512);
-    return [(value.match(/[A-Za-z0-9]/g)||[]).slice(0,24).join(''),(value.match(/[\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff]/g)||[]).slice(0,24).join('')].filter(Boolean).join(' ')||value.trim().slice(0,48)||'متن Aa';
+    // Include actual code points (including Persian diacritics, joiners and
+    // other scripts), not only a Latin/Arabic flag. Font unicode-range can
+    // differ within one script. This is still a bounded availability probe.
+    return value.trim()||'متن Aa';
   }
   function withFontDeadline(promise,timeout,timeoutValue){
     let timer;
@@ -269,11 +272,11 @@
     for(const element of root.querySelectorAll('.v13-object[data-v13-object-id]')){
       const inner=element.querySelector(':scope > .v13-object-text');
       if(!inner?.textContent.trim())continue; // Outlined Illustrator glyphs do not require a font.
-      const glyph=inner.querySelector('svg text'),perElement=new Set();
-      const samples=glyph?[glyph]:[inner,...inner.querySelectorAll('.ge07-rich-run')];
+      const glyphs=[...inner.querySelectorAll('svg text')],perElement=new Set();
+      const samples=glyphs.length?glyphs:[inner,...inner.querySelectorAll('.ge07-rich-run')];
       for(const node of samples){
        const style=getComputedStyle(node),text=node.textContent;
-       const sample=fontSample(text),key=JSON.stringify([style.fontFamily,style.fontStyle,style.fontWeight,/[A-Za-z0-9]/.test(sample),/[\u0600-\u08ff]/.test(sample)]);
+       const sample=fontSample(text),key=JSON.stringify([style.fontFamily,style.fontStyle,style.fontWeight,sample]);
        if(perElement.has(key))continue;perElement.add(key);
        if(!seen.has(key))seen.set(key,seen.size<128?checkTypography(node,text):
          Promise.resolve({requested:primaryFont(style.fontFamily),status:'unverified',reason:'scope-limit'}));

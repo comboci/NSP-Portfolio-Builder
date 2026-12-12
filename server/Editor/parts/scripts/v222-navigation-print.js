@@ -65,7 +65,7 @@
    return doc;
  }
  function openPreview(trigger){
-   if(V.printPending)return null;
+   if(V.printPending||V.printCheckPending||document.getElementById('v225-portfolio-preview'))return null;
    const model=design();
    if(!model){alert('ابتدا یک صفحه یا قالب را در طراح باز کنید.');return null;}
    const portfolio=V.pageEditScope==='project'?(state.portfolios||[]).find(p=>p.id===state.activePortfolioId):null;
@@ -119,7 +119,7 @@
    if(!button)return;
    e.preventDefault();
    if(button.hasAttribute('data-v222-print-preview')){openPreview(button);return;}
-   if(button.hasAttribute('data-v222-close-preview')){if(!V.printPending)closePreview();return;}
+   if(button.hasAttribute('data-v222-close-preview')){if(!V.printPending&&!V.printCheckPending)closePreview();return;}
    if(button.hasAttribute('data-ge10-preview-check')){
     if(previewRoot&&previewSnapshot)void V.inspectPrintPreview(previewRoot,previewSnapshot.pages,previewSnapshot.context);
     return;
@@ -132,7 +132,7 @@
  },true);
  document.addEventListener('keydown',e=>{
    const root=previewRoot;if(!root)return;
-   if(e.key==='Escape'&&!V.printPending){e.preventDefault();e.stopImmediatePropagation();closePreview();return;}
+   if(e.key==='Escape'&&!V.printPending&&!V.printCheckPending){e.preventDefault();e.stopImmediatePropagation();closePreview();return;}
    if(e.key!=='Tab'||e.target.closest?.('[data-checked-print-recovery]'))return;
    const all=previewFocusable(root),first=all[0],last=all[all.length-1],active=document.activeElement;
    if(!first||!all.includes(active)||(e.shiftKey?active===first:active===last)){

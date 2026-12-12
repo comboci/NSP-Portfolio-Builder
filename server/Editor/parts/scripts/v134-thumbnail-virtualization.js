@@ -49,6 +49,7 @@
   }
  }
  function dispose(){
+  if(editTimer!==null){clearTimeout(editTimer);editTimer=null;}
   if(observer){observer.disconnect();observer=null;}
   if(fallback&&stack){
    stack.removeEventListener('scroll',fallback);
@@ -63,14 +64,15 @@
   if(!stack){owner=null;return;}
   owner=state;projectId=state.activeWorkspaceId;portfolioId=state.activePortfolioId;
   if(typeof IntersectionObserver==='function'){
-   observer=new IntersectionObserver(entries=>{
-    if(!current())return;
+   const observedStack=stack;
+   const watching=new IntersectionObserver(entries=>{
+    if(observer!==watching||stack!==observedStack||!current())return;
     for(const entry of entries){
      if(entry.isIntersecting)paint(entry.target);
      else clear(entry.target);
     }
    },{root:stack,rootMargin:OVERSCAN+'px',threshold:0});
-   rows().forEach(row=>observer.observe(row));
+   observer=watching;rows().forEach(row=>observer.observe(row));
   }else{
    // Older hosts retain bounded thumbnails rather than eagerly rendering all pages.
    fallback=()=>{if(!current())return;rows().forEach(row=>near(row)?paint(row):clear(row));};
@@ -81,11 +83,15 @@
  }
  V.thumbnails={
   pageChanged(context){
-   if(context?.type!=='page')return;
-   if(editTimer)clearTimeout(editTimer);
-   const targetId=context.id;
-   editTimer=setTimeout(()=>{
-    editTimer=null;if(!current())return;
+   if(context?.type!=='page'||!current()||context.portfolioId&&context.portfolioId!==portfolioId)return;
+   if(editTimer!==null)clearTimeout(editTimer);
+   const targetId=context.id,expectedStack=stack,expectedOwner=owner,expectedProject=projectId,expectedPortfolio=portfolioId;
+   const expectedPage=(state.pages||[]).find(p=>p.id===targetId);
+   if(!expectedPage){editTimer=null;return;}
+   const timer=setTimeout(()=>{
+    if(editTimer!==timer)return;
+    editTimer=null;if(!current()||stack!==expectedStack||owner!==expectedOwner||projectId!==expectedProject||
+     portfolioId!==expectedPortfolio||!(state.pages||[]).includes(expectedPage))return;
     const row=rows().find(row=>row.dataset.v85Page===targetId);
     if(!row)return;
     const page=(state.pages||[]).find(p=>p.id===targetId);
@@ -100,6 +106,7 @@
     clear(row);
     if(near(row))paint(row);
    },160);
+   editTimer=timer;
   },
   stats(){
    return {pages:current()?rows().length:0,hydrated:current()?rows().filter(row=>
@@ -117,7 +124,7 @@
   }:null;
   const result=renderBeforeThumbnails.apply(this,arguments);
   const next=document.querySelector('.v85-page-stack');
-  if(next&&old&&next!==old){
+  if(next&&old&&next!==old&&owner===state&&projectId===state.activeWorkspaceId&&portfolioId===state.activePortfolioId){
    next.scrollTop=top;next.scrollLeft=left;
    if(focusInfo){
     const row=Array.from(next.querySelectorAll('[data-v85-page]')).find(el=>el.dataset.v85Page===focusInfo.pageId);

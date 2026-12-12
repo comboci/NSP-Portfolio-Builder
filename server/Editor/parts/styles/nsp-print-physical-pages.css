@@ -1,1 +1,10 @@
 @media print{html,body{overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;height:auto!important;max-height:none!important}}
+/* Native browser printing cannot await the asynchronous preflight. Only the
+   checked snapshot is a supported document export. No other UI is printed. */
+#nsp-unchecked-print-notice{display:none}
+@media print{
+ body:not(.v37-print-active)>:not(#nsp-unchecked-print-notice){display:none!important}
+ body:not(.v37-print-active)>#nsp-unchecked-print-notice{display:block!important;direction:rtl;font:14pt Tahoma,sans-serif;padding:12mm}
+ body.v37-print-active>:not(#v37-print-snapshot){display:none!important}
+ body.v37-print-active>#v37-print-snapshot{display:block!important;position:static!important;visibility:visible!important;inset:auto!important}
+}

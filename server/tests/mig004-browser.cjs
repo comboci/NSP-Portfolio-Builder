@@ -252,16 +252,47 @@ async function verifyRegression(h,mode){
   const samples=[];for(const i of [1,2,3,4,5])samples.push(await open(page,'qa-perf-pf','qa-perf-'+i));
   return {openMs,initial:before,scrolled:after,switchMs:summary(samples)};
  });
+ await check(mode,'page reorder, structural undo/redo and exact persisted page order',async()=>{
+  await open(page,'qa-pf','qa-page-1');await flush(page);
+  const localOrder=()=>page.evaluate(()=>state.pages.map(p=>p.id));
+  const remoteOrder=async()=>JSON.parse((await api('workspace')).payload).portfolios.find(p=>p.id==='qa-pf').pages.map(p=>p.id);
+  const original=await localOrder();assert.equal(original.length,2);
+  assert.deepEqual(await remoteOrder(),original);
+  const reversed=original.slice().reverse();
+  assert.equal(await page.evaluate(id=>V13.movePortfolioPage(id,0),original[1]),true);await flush(page);
+  assert.deepEqual(await localOrder(),reversed);assert.deepEqual(await remoteOrder(),reversed);
+  await page.evaluate(()=>visualUndo());await flush(page);
+  assert.deepEqual(await localOrder(),original);assert.deepEqual(await remoteOrder(),original);
+  await page.evaluate(()=>visualRedo());await flush(page);
+  assert.deepEqual(await localOrder(),reversed);assert.deepEqual(await remoteOrder(),reversed);
+  await page.evaluate(()=>visualUndo());await flush(page);
+  assert.deepEqual(await localOrder(),original);assert.deepEqual(await remoteOrder(),original);
+  return {original,reversed,undoRedo:'confirmed by workspace API'};
+ });
  await check(mode,'actual Chromium PDF from two-page portfolio',async()=>{
   await open(page,'qa-pf','qa-page-1');
+  // Native browser Print without the application gate must not expose an
+  // unchecked portfolio; it displays the application's print notice.
+  await page.emulateMedia({media:'print'});
+  try{
+   assert.equal(await page.locator('#nsp-unchecked-print-notice').isVisible(),true);
+   assert.equal(await page.locator('.shell').isVisible(),false);
+  }finally{await page.emulateMedia({media:'screen'});}
   await page.evaluate(()=>{window.__qaPrints=0;window.print=()=>{window.__qaPrints++;};});
   const t=Date.now();
   await page.evaluate(()=>{void v111PrintPortfolio(state.activeWorkspaceId,'qa-pf');});
   await page.waitForFunction(()=>window.__qaPrints>0,undefined,{timeout:20000});
   const snapshot=await page.evaluate(()=>({pages:document.querySelectorAll('#v37-print-snapshot article.v13-document').length,svg:document.querySelectorAll('#v37-print-snapshot svg path').length}));
   assert.equal(snapshot.pages,2);assert.ok(snapshot.svg>0);
-  const file=path.join(out,mode+'-print.pdf');await page.emulateMedia({media:'print'});await page.pdf({path:file,preferCSSPageSize:true,printBackground:true});
-  await page.emulateMedia({media:'screen'});await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+  const file=path.join(out,mode+'-print.pdf');await page.emulateMedia({media:'print'});
+  try{
+   assert.equal(await page.locator('#nsp-unchecked-print-notice').isVisible(),false);
+   assert.equal(await page.locator('#v37-print-snapshot').isVisible(),true);
+   assert.equal(await page.locator('.shell').isVisible(),false);
+   await page.pdf({path:file,preferCSSPageSize:true,printBackground:true});
+  }finally{
+   await page.emulateMedia({media:'screen'});await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+  }
   const info=cp.execFileSync('pdfinfo',[file],{encoding:'utf8'}),extracted=cp.execFileSync('pdftotext',[file,'-'],{encoding:'utf8'});
   assert.equal(Number(/^Pages:\s+(\d+)/m.exec(info)?.[1]),2,info);assert.ok(extracted.includes('NSP QA English'),extracted);
   return {pages:2,pdfMs:Date.now()-t,bytes:fs.statSync(file).size,pageSize:/^Page size:\s+(.*?)$/m.exec(info)?.[1],nativeDialog:'intercepted; actual Chromium PDF bytes'};

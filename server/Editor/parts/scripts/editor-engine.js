@@ -818,7 +818,7 @@
       '</details>';
   }
   function v83MutateGuide(c,action,id,value){
-    if(c?.type!=='page'||locked(c))return false;
+    if(c?.type!=='page'||locked(c)||V.saveBlocked||V.saveError||V.persistencePending||V.printPending||V.printCheckPending)return false;
     const r=record(c,true),before=objectSnapshot(c),guides=copy(v83Guides(c)),bounds=v83GuideBounds(c);
     if(action==='toggle'){
       r.guidesVisible=(r.guidesVisible===false);
@@ -845,24 +845,59 @@
     return commit(c,before,true);
   }
   let v83DraggingGuide=null;
+  function v83GuideCurrent(d){
+    if(!d||!d.surface.isConnected||!d.element.isConnected||!E.current||
+       state!==d.owner||state.activeWorkspaceId!==d.workspace||state.activePortfolioId!==d.portfolio||
+       E.epoch!==d.epoch||key(E.current)!==d.context||record(E.current)!==d.record||
+       locked(E.current)||V.saveBlocked||V.saveError||V.persistencePending||V.printPending||V.printCheckPending)return false;
+    const guide=v83Guides(E.current).find(g=>g.id===d.guideId);
+    return !!guide&&guide.axis===d.axis&&guide.mm===d.original;
+  }
+  function v83ReleaseGuide(d){
+    if(v83DraggingGuide!==d)return;
+    v83DraggingGuide=null;
+    try{if(d.element.hasPointerCapture(d.pointerId))d.element.releasePointerCapture(d.pointerId);}catch{}
+  }
+  function v83CancelGuide(d){
+    const same=state===d.owner&&E.epoch===d.epoch&&E.current&&key(E.current)===d.context&&record(E.current)===d.record;
+    v83ReleaseGuide(d);
+    if(same)render(); // DOM-only provisional move is discarded; never save.
+  }
+  function v83GuidePosition(d,event){
+    const rect=d.surface.getBoundingClientRect(),bounds=v83GuideBounds(E.current);
+    const length=d.axis==='x'?rect.width:rect.height;
+    const maxPx=d.axis==='x'?bounds.w:bounds.h,maxMm=d.axis==='x'?bounds.mmX:bounds.mmY;
+    const offset=d.axis==='x'?event.clientX-rect.left:event.clientY-rect.top;
+    if(![length,maxPx,maxMm,offset].every(Number.isFinite)||length<=0||maxPx<=0||maxMm<=0||
+       bounds.w!==d.bounds.w||bounds.h!==d.bounds.h||bounds.mmX!==d.bounds.mmX||bounds.mmY!==d.bounds.mmY||
+       Math.abs(rect.width-d.width)>.5||Math.abs(rect.height-d.height)>.5)return false;
+    // Preserve the grab offset: pressing the edge of a handle must not
+    // reposition the guide on a click without movement.
+    d.mm=Math.round(Math.max(0,Math.min(maxMm,d.original+(offset-d.startOffset)*maxMm/length))*10)/10;
+    return Number.isFinite(d.mm);
+  }
   document.addEventListener('pointerdown',event=>{
     const control=event.target.closest('[data-v83-guide]');
-    if(!control||!E.current||E.current.type!=='page'||locked(E.current)||event.button!==0)return;
+    if(!control||v83DraggingGuide||E.drag||!E.current||E.current.type!=='page'||locked(E.current)||
+       V.saveBlocked||V.saveError||V.persistencePending||V.printPending||V.printCheckPending||event.button!==0||event.isPrimary===false)return;
     const surface=control.closest('[data-v13-surface]')||control.closest('.v13-document')?.querySelector('[data-v13-surface]');
-    if(!surface)return;
+    if(!surface||!surface.closest('[data-v13-canvas-host]'))return;
     const guide=v83Guides(E.current).find(g=>g.id===control.dataset.v83Guide);
     if(!guide)return;
+    const rect=surface.getBoundingClientRect();
+    if(!(Number.isFinite(rect.width)&&Number.isFinite(rect.height)&&rect.width>0&&rect.height>0))return;
+    const drag={context:key(E.current),owner:state,workspace:state.activeWorkspaceId,portfolio:state.activePortfolioId,
+      epoch:E.epoch,record:record(E.current),guideId:guide.id,axis:guide.axis,pointerId:event.pointerId,surface,element:control,
+      original:guide.mm,mm:guide.mm,width:rect.width,height:rect.height,
+      startOffset:guide.axis==='x'?event.clientX-rect.left:event.clientY-rect.top,bounds:v83GuideBounds(E.current)};
+    try{control.setPointerCapture(event.pointerId);}catch{return;}
+    v83DraggingGuide=drag;
     event.preventDefault();event.stopPropagation();
-    v83DraggingGuide={context:key(E.current),pageId:E.current.id,guideId:guide.id,axis:guide.axis,pointerId:event.pointerId,surface,element:control,original:guide.mm,mm:guide.mm};
-    control.setPointerCapture(event.pointerId);
   },true);
   document.addEventListener('pointermove',event=>{
     const drag=v83DraggingGuide;if(!drag||drag.pointerId!==event.pointerId)return;
-    if(!E.current||key(E.current)!==drag.context){v83DraggingGuide=null;return;}
-    const rect=drag.surface.getBoundingClientRect(),bounds=v83GuideBounds(E.current);
-    const px=drag.axis==='x'?(event.clientX-rect.left)*(bounds.w/rect.width):(event.clientY-rect.top)*(bounds.h/rect.height);
-    const maxPx=drag.axis==='x'?bounds.w:bounds.h, maxMm=drag.axis==='x'?bounds.mmX:bounds.mmY;
-    drag.mm=Math.round(Math.max(0,Math.min(maxPx,px))*maxMm/maxPx*10)/10;
+    if(!v83GuideCurrent(drag)||!v83GuidePosition(drag,event)){v83CancelGuide(drag);return;}
+    const bounds=drag.bounds,maxPx=drag.axis==='x'?bounds.w:bounds.h,maxMm=drag.axis==='x'?bounds.mmX:bounds.mmY;
     const shown=drag.mm*maxPx/maxMm;
     drag.surface.closest('.v13-document')?.querySelectorAll('[data-v83-guide]').forEach(node=>{
       if(node.dataset.v83Guide!==drag.guideId)return;
@@ -872,15 +907,22 @@
   },true);
   function v83EndGuideDrag(event){
     const drag=v83DraggingGuide;if(!drag||drag.pointerId!==event.pointerId)return;
-    v83DraggingGuide=null;
-    if(drag.element.hasPointerCapture(event.pointerId))drag.element.releasePointerCapture(event.pointerId);
-    if(E.current&&key(E.current)===drag.context&&event.type==='pointerup'&&drag.mm!==drag.original)
-      v83MutateGuide(E.current,'set',drag.guideId,drag.mm);
-    else if(E.current&&key(E.current)===drag.context&&event.type!=='pointerup')render();
+    const valid=event.type==='pointerup'&&v83GuideCurrent(drag)&&v83GuidePosition(drag,event);
+    if(!valid){v83CancelGuide(drag);}
+    else{
+      v83ReleaseGuide(drag);
+      if(drag.mm!==drag.original){
+        if(!v83MutateGuide(E.current,'set',drag.guideId,drag.mm))render();
+      }else render();
+    }
     event.preventDefault();event.stopPropagation();
   }
   document.addEventListener('pointerup',v83EndGuideDrag,true);
   document.addEventListener('pointercancel',v83EndGuideDrag,true);
+  document.addEventListener('lostpointercapture',v83EndGuideDrag,true);
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&v83DraggingGuide){event.preventDefault();event.stopImmediatePropagation();v83CancelGuide(v83DraggingGuide);}
+  },true);
   document.addEventListener('click',event=>{
     const b=event.target.closest('[data-v83-add],[data-v83-toggle],[data-v83-remove-guide]');
     if(!b||E.current?.type!=='page')return;
@@ -1681,11 +1723,19 @@
   // promotes the legacy master. A page-only delta cannot persist this field.
   V.preparePortfolioNumberMutation=v363TryNumberBeforePageChange;
   async function v85MovePage(pageId,nextIndex){
-    if(!v329CanMutate())return false;
+    if(!v329CanMutate()||!Number.isInteger(nextIndex)||E.drag||E.inline||v83DraggingGuide||V.printPending||V.printCheckPending)return false;
     const previous=state.pages||[],i=previous.findIndex(p=>p.id===pageId);
     if(i<0||nextIndex<0||nextIndex>=previous.length||nextIndex===i)return false;
     const updated=previous.slice(),moved=updated.splice(i,1)[0];
     updated.splice(nextIndex,0,moved);
+     const current=E.current;
+     // Keep a structural history entry only in the actual active editable
+     // page context. List-only and locked-page reorder retain the old receipt.
+     if(current?.type==='page'&&!catalogContext(current)&&!locked(current)&&geOwner(current)?.pages===previous){
+       const owner=state;
+       if(!await gePageTxn(current,previous,updated,'جابه‌جایی ترتیب صفحات'))return false;
+       return v329AfterCommit(owner,()=>render());
+     }
      const owner=state,undoNumber=v363TryNumberBeforePageChange(owner);
      if(!undoNumber)return false;
      state.pages=updated;v13SyncPages();
@@ -2557,7 +2607,8 @@
      const a=new Map(prior.map(p=>[p.id,p])),b=new Map(next.map(p=>[p.id,p]));
      if(a.size!==prior.length||b.size!==next.length)return false;
      const touched=new Set([...a.keys(),...b.keys()].filter(id=>a.get(id)!==b.get(id)&&gePageStamp(a.get(id))!==gePageStamp(b.get(id))));
-     if(!touched.size)return true;
+      // A pure reorder changes order without changing any page DTO.
+     if(!touched.size&&JSON.stringify(geOrder(prior))===JSON.stringify(geOrder(next)))return true;
      for(const id of guardedPageIds)if(a.has(id)&&b.has(id))touched.add(id);
      const side=(pages,map)=>({order:geOrder(pages),items:[...touched].map(id=>[id,map.has(id)?ge11FreezeHistoryValue(copy(map.get(id))):null])});
      const transition={from:side(prior,a),to:side(next,b)};
@@ -2605,7 +2656,7 @@
      });
    }
   function v91GoToHistoryStep(c,target) {
-    if(!c||locked(c)||!Number.isInteger(target)||V.saveBlocked||V.saveError||V.persistencePending||E.drag)return false;
+    if(!c||locked(c)||!Number.isInteger(target)||V.saveBlocked||V.saveError||V.persistencePending||V.printPending||V.printCheckPending||E.drag||v83DraggingGuide)return false;
     const h=history(c),total=h.past.length+h.future.length;
     if(target<0||target>total||target===h.past.length)return false;
     if(E.inline)return false;
