@@ -188,6 +188,59 @@ async function verifyRegression(h,mode){
   assert.equal(await page.evaluate(()=>state.portfolios.find(p=>p.id==='qa-pf').pages[0].visualObjects.length),added);
   return {before,added,unchangedSecondPage:1,scopedPutCount:h.requests.filter(r=>r.method==='PUT'&&r.url.endsWith('/api/v1/pages')).length};
  });
+ await check(mode,'V363 explicit Properties and Data Context actions',async()=>{
+  await open(page,'qa-pf','qa-page-1');
+  const panel=page.locator('[data-v16-panel="properties"]');
+  const visible=()=>page.evaluate(()=>V13.dock.visible('properties'));
+  await page.evaluate(()=>V13.dock.hide('properties'));
+  await panel.waitFor({state:'hidden'});
+  const target=page.locator('[data-v13-canvas-host] [data-v13-object-id="qa-text"]').first();
+  await target.click();
+  await page.waitForFunction(()=>V13.editor.nspSelected()?.id==='qa-text');
+  assert.equal(await visible(),false,'ordinary object selection must not reveal Properties');
+  assert.equal(await panel.isVisible(),false);
+  // Open the panel explicitly, rather than assuming selection changes docking.
+  await page.evaluate(()=>V13.dock.show('properties'));
+  const name=panel.locator('[data-v13-property="name"]').first();
+  await name.waitFor({state:'visible'});
+  const old=await name.inputValue();
+  const next=old+' — explicit QA';
+  await name.fill(next);await name.press('Tab');await flush(page);
+  assert.equal(await page.evaluate(()=>state.pages.find(p=>p.id==='qa-page-1').visualObjects.find(o=>o.id==='qa-text').name),next);
+  assert.equal(JSON.parse((await api('workspace')).payload).portfolios.find(p=>p.id==='qa-pf').pages[0].visualObjects.find(o=>o.id==='qa-text').name,next);
+  await page.evaluate(()=>visualUndo());await flush(page);
+  assert.equal(await page.evaluate(()=>state.pages.find(p=>p.id==='qa-page-1').visualObjects.find(o=>o.id==='qa-text').name),old);
+  // The hover rule is distinct from hidden-panel selection: an available,
+  // unpinned Properties rail must remain collapsed until explicitly clicked.
+  await page.evaluate(()=>V13.dock.show('properties'));
+  const pin=page.locator('[data-v16-pin="properties"]:visible').first();
+  if(await pin.getAttribute('aria-pressed')==='true')await pin.click();
+  const edge=page.locator('[data-v16-edge="properties"]');
+  await edge.waitFor({state:'visible'});
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(()=>document.querySelector('[data-v16-edge="properties"]')?.getAttribute('aria-expanded')==='false');
+  await edge.hover();await page.waitForTimeout(300);
+  assert.equal(await edge.getAttribute('aria-expanded'),'false','Properties must not open on hover');
+  await edge.click();await panel.waitFor({state:'visible'});
+  await page.evaluate(()=>V13.dock.hide('properties'));
+  // An unbound synthetic Hotel Context causes no Office data read.
+  const control=await page.evaluate(()=>V13.nsp.addControl(V13.nsp.pfc(),'hotelContext'));
+  assert.ok(control,'synthetic Hotel Context creation failed');await flush(page);
+  const tray=page.locator('[data-nsp-control="'+control+'"]');
+  await tray.click();
+  assert.equal(await tray.getAttribute('aria-pressed'),'true');
+  assert.equal(await visible(),false,'Data Context selection must not reveal Properties');
+  await tray.click({button:'right'});
+  assert.equal(await visible(),false,'context menu selection must not reveal Properties');
+  const menu=page.locator('[data-nsp-tray-menu]');
+  await menu.getByRole('menuitem',{name:'Set Data Source',exact:true}).click();
+  await panel.locator('[data-nsp-data-source]').waitFor({state:'visible'});
+  assert.equal(await visible(),true,'Set Data Source explicitly reveals Properties');
+  await page.evaluate(()=>V13.dock.hide('properties'));
+  assert.equal(await page.evaluate(id=>V13.nsp.removeControl(V13.nsp.pfc(),id,true),control),true);
+  await flush(page);
+  return {objectSelection:'closed',hover:'closed',explicitOpen:'visible',propertyEdit:'persisted and undone',controlSelection:'closed',setDataSource:'visible'};
+ });
  await check(mode,'100-page thumbnail virtualization and switching',async()=>{
   const openMs=await open(page,'qa-perf-pf','qa-perf-0');
   await page.waitForFunction(()=>V13.thumbnails?.stats().hydrated>0);

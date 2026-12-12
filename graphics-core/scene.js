@@ -45,9 +45,44 @@
     return {w,h,x:position.endsWith('left')?mx:position.endsWith('right')?width-w-mx:(width-w)/2,
       y:position.startsWith('top')?my:height-h-my};
   }
+  // PB-AUD-02: a portfolio-owned definition has no references to a page,
+  // layer, Region or group. A null value explicitly disables legacy numbers.
+  const legacyNumberMaster=portfolio=>portfolio?.pages?.find(p=>p.visualObjects?.some(o=>o.type==='pageNumber'));
+  const detachedNumberFields=['origin','ownerId','layerId','layerOrigin','layerOwnerId','layerKey','layerVisible','renderVisible','groupId','groupOrigin','groupOwnerId','groupKey','blockId','pageNumberVisibility','templateSourceId','geLayoutLimits'];
+  function detachPageNumber(number){
+    if(!number||number.type!=='pageNumber')throw Error('Missing Page Number definition.');
+    const result=JSON.parse(JSON.stringify(number));
+    result.visible=number.visible!==false&&number.layerVisible!==false&&number.renderVisible!==false;
+    for(const field of detachedNumberFields)delete result[field];
+    return result;
+  }
+  function capturePortfolioNumber(portfolio,resolveBase){
+    if(!portfolio||Object.hasOwn(portfolio,'pageNumberDefinition'))return undefined;
+    const master=legacyNumberMaster(portfolio);
+    if(!master)return undefined;
+    const number=resolveBase(master).objects.find(o=>o.type==='pageNumber');
+    return detachPageNumber(number);
+  }
+  function portfolioNumberGeometry(number,width,height){
+    const anchored=pageNumberGeometry(number,width,height);
+    if(Object.keys(anchored).length)return anchored;
+    const w=Math.min(width,Math.max(1,Number(number.w)||62)),h=Math.min(height,Math.max(1,Number(number.h)||32));
+    return {w,h,x:Math.max(0,Math.min(width-w,Number(number.x)||0)),y:Math.max(0,Math.min(height-h,Number(number.y)||0))};
+  }
   function sharedPageNumber(page,result,portfolio,resolveBase){
     if(!page||!Array.isArray(result.objects)||!portfolio)return result;
-    const master=portfolio.pages?.find(p=>p.visualObjects?.some(o=>o.type==='pageNumber'));
+    if(Object.hasOwn(portfolio,'pageNumberDefinition')){
+      const objects=result.objects.filter(o=>o.type!=='pageNumber'),number=portfolio.pageNumberDefinition;
+      if(number){
+        const ownerId=portfolio.id,origin='portfolioNumber';
+        objects.push({...number,...portfolioNumberGeometry(number,result.width,result.height),id:'shared-page-number-'+number.id,
+          origin,ownerId,locked:true,layerId:'default',layerOrigin:origin,layerOwnerId:ownerId,
+          layerKey:key({origin,ownerId,id:'default'}),layerVisible:true,renderVisible:number.visible!==false,groupKey:'',
+          pageNumberVisibility:page.pageNumberVisibility||'inherit'});
+      }
+      return {...result,objects};
+    }
+    const master=legacyNumberMaster(portfolio);
     if(!master)return result;
     const number=(master===page?result:resolveBase(master)).objects.find(o=>o.type==='pageNumber');
     if(!number)return result;
@@ -55,5 +90,5 @@
       origin:'portfolioNumber',ownerId:master.id,locked:true}),...pageNumberGeometry(number,result.width,result.height),pageNumberVisibility:page.pageNumberVisibility||'inherit'};
     return {...result,objects:[...result.objects.filter(o=>o.type!=='pageNumber'),displayed]};
   }
-  V.graphicsCore.scene=Object.freeze({sharedPageNumber,pageNumberGeometry,dictionary,key,layerKey,ownLayers,arrange,finishScene,shouldPaint});
+  V.graphicsCore.scene=Object.freeze({sharedPageNumber,pageNumberGeometry,portfolioNumberGeometry,legacyNumberMaster,detachPageNumber,capturePortfolioNumber,dictionary,key,layerKey,ownLayers,arrange,finishScene,shouldPaint});
 })(window.V13);

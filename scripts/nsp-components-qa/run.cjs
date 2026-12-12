@@ -1,6 +1,12 @@
 // Portable NSP Portfolio Browser acceptance runner. Never touches real browser profiles or repo files.
-const {chromium}=require('playwright'), http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),cp=require('node:child_process'),crypto=require('node:crypto');
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),cp=require('node:child_process'),crypto=require('node:crypto');
 const root=path.resolve(process.env.NSP_REPO||path.join(__dirname,'../..')), out=path.resolve(process.env.NSP_QA_OUT||__dirname);
+// Historical standalone harness only. Never count it as current server acceptance.
+if(!fs.existsSync(path.join(root,'index.html'))){
+ console.error('LEGACY_STANDALONE_NOT_APPLICABLE: use server/tests/mig004-browser.cjs against an isolated PFB server. No test was run.');
+ process.exit(2);
+}
+const {chromium}=require('playwright');
 const old=cp.execFileSync('unzip',['-p',path.join(root,'Project ZIP/Portfolio-01.zip'),'project file/Portfolio-01/project.json']);
 const descriptions=['Two isolated portfolios/multiple pages','Two logo variants and multiple bound images','One logo update with geometry unchanged','System name/icon propagates to Hotel View and Grid','Hotel Text fields and RTL/LTR','Hotel View independent visibility','Grid with four distinct hotels','Create Hotel View Square','Published component appears in Toolbox','Reload component and reuse','ZIP roundtrip preserve refs','Print/PDF without tray','Open pre-V290 project','Drag and Properties responsiveness','Database unavailable/no Office traffic'];
 function reply(req,res){
@@ -12,7 +18,7 @@ function reply(req,res){
  fs.createReadStream(f).on('error',()=>{res.statusCode=404;res.end();}).pipe(res);
 }
 async function main(){
- const adapter=require(process.env.NSP_QA_ADAPTER?path.resolve(process.env.NSP_QA_ADAPTER):path.join(__dirname,'late.cjs'));
+ const adapter=require(process.env.NSP_QA_ADAPTER?path.resolve(process.env.NSP_QA_ADAPTER):path.join(__dirname,'adapter.cjs'));
  const server=http.createServer(reply).listen(0,'127.0.0.1');await new Promise((r,j)=>{server.once('listening',r);server.once('error',j);});let browser;
  try{
  const git=(...args)=>cp.execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();

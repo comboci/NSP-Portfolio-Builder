@@ -87,11 +87,57 @@ test('ordinary selection, insertion and pointer gestures never force the Propert
 });
 
 
-test('Properties cannot open by hover and the Page Number action is explicit',()=>{
+test('Properties cannot open by hover and the portfolio Page Number action is explicit',()=>{
  const dock=fs.readFileSync(path.join(__dirname,'parts/scripts/v16-docking-controller.js'),'utf8');
  assert.match(dock,/id==='properties'\|\|prefs\.pinned\[id\]/);
  assert.match(script,/trayButton\('Page Number'/);
  const engine=fs.readFileSync(path.join(__dirname,'parts/scripts/editor-engine.js'),'utf8');
  assert.match(engine,/if\(existing\)\{if\(ownObject\(c,existing\)\)/);
  assert.match(engine,/V\.editor\.openPageNumber=async function/);
+ const action=engine.slice(engine.indexOf('V.editor.openPageNumber=async function'),engine.indexOf("  document.addEventListener('click',event=>{",engine.indexOf('V.editor.openPageNumber=async function')));
+ assert.match(action,/Portfolio Page Number/);
+ assert.match(action,/dialog\.showModal\(\)/);
+ assert.doesNotMatch(action,/visualOpenPage\(|dock\?*\.\s*(?:open|show)/);
+});
+
+
+
+// PB-AUD-10: execute the real dock policy in isolation. Properties is unlike
+// the other rails; only an explicit request may reveal it.
+test('Properties hover and implicit opens are rejected while explicit opens work',()=>{
+ const dockSource=fs.readFileSync(path.join(__dirname,'parts/scripts/v16-docking-controller.js'),'utf8');
+ const hover=dockSource.slice(dockSource.indexOf(' function scheduleHoverOpen('),dockSource.indexOf(' function showFrame('));
+ const open=dockSource.slice(dockSource.indexOf(' function openPanel('),dockSource.indexOf(' function togglePin('));
+ assert.ok(hover.includes('scheduleHoverOpen')&&open.includes('openPanel'));
+ const timers=[],frames={properties:{contains:()=>false},layers:{contains:()=>false}};
+ const dock={flyout:null,hoverTimer:null,frames,edges:{layers:{isConnected:true,matches:()=>true}}};
+ const prefs={visible:{properties:false,layers:true},pinned:{properties:false,layers:false},side:{properties:'left',layers:'left'},activeBySide:{}};
+ let synced=0;
+ const policy=vm.runInNewContext(hover+open+'\n({scheduleHoverOpen,openPanel})',{
+  dock,prefs,ids:['properties','layers'],clearHoverTimer(){},clearTimer(){},savePrefs(){},
+  setTimeout(fn,delay){timers.push({fn,delay});return timers.length;},
+  closeFlyout(){dock.flyout=null;},commitFocusBeforeHiding(){},syncDock(){synced++;},document:{activeElement:null}
+ });
+ policy.scheduleHoverOpen('properties');assert.equal(timers.length,0);
+ policy.openPanel('properties',false);assert.equal(prefs.visible.properties,false);assert.equal(dock.flyout,null);assert.equal(synced,0);
+ policy.openPanel('properties',true);assert.equal(prefs.visible.properties,true);assert.equal(dock.flyout,'properties');assert.equal(synced,1);
+ policy.scheduleHoverOpen('layers');assert.equal(timers.length,1);assert.equal(timers[0].delay,220);
+ timers[0].fn();assert.equal(dock.flyout,'layers');assert.equal(synced,2);
+});
+
+// Retain the positive property-edit assertions, but require a deliberate
+// reveal in the historical harness and explicit/no-auto-open checks in the
+// supported server-browser harness. Static anchors are NOT runtime evidence.
+test('graphics acceptance no longer relies on selection opening Properties',()=>{
+ const legacy=fs.readFileSync(path.join(__dirname,'../../scripts/nsp-components-qa/adapter.cjs'),'utf8');
+ const drag=fs.readFileSync(path.join(__dirname,'../../scripts/nsp-components-qa/late.cjs'),'utf8');
+ const server=fs.readFileSync(path.join(__dirname,'../tests/mig004-browser.cjs'),'utf8');
+ const runner=fs.readFileSync(path.join(__dirname,'../../scripts/nsp-components-qa/run.cjs'),'utf8');
+ assert.match(legacy,/await logo\.click\(\);[\s\S]*?dock\.visible\('properties'\)\),false[\s\S]*?dock\.show\('properties'\)[\s\S]*?getByLabel\('Variant ID'\)/);
+ assert.match(drag,/await select\(h,obj\.id\);[\s\S]*?dock\.visible\('properties'\)\),false[\s\S]*?dock\.show\('properties'\)[\s\S]*?data-v13-property="name"/);
+ assert.match(server,/ordinary object selection must not reveal Properties/);
+ assert.match(server,/Properties must not open on hover/);
+ assert.match(server,/Set Data Source explicitly reveals Properties/);
+ assert.match(server,/propertyEdit:'persisted and undone'/);
+ assert.match(runner,/LEGACY_STANDALONE_NOT_APPLICABLE/);
 });

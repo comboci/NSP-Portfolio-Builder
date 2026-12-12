@@ -63,8 +63,11 @@ scenarios[14]=async h=>{
  const perf=await h.dragMeasure(id,{dx:34,dy:19,steps:18});
  await h.flush();const after=await objectProps(h,obj.id);
  ensure(h,after&&(prior.x!==after.x||prior.y!==after.y),'real mouse drag did not change position '+JSON.stringify({before:[prior.x,prior.y],after:[after.x,after.y],size:[prior.w,prior.h],perf}));
+ await E(h,()=>V13.dock.hide('properties'));
  await select(h,obj.id);
- const prop=h.page.locator('[data-v13-property="name"]').first();await prop.waitFor({state:'visible'});
+ h.assert.equal(await E(h,()=>V13.dock.visible('properties')),false,'ordinary object selection opened Properties');
+ await E(h,()=>V13.dock.show('properties'));
+ const prop=h.page.locator('[data-v16-panel="properties"] [data-v13-property="name"]').first();await prop.waitFor({state:'visible'});
  const t=Date.now();
  const rotation=after.name;const x=rotation+' QA';
  await prop.fill(String(x));await prop.press('Tab');await h.flush();

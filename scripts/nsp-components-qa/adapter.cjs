@@ -50,10 +50,14 @@ const scenarios={
     const logo=h.page.locator('[data-nsp-control="'+ids.logo+'"]');
     await E(h,()=>V13.dock.hide('properties'));
     await logo.click();
+    h.assert.equal(await logo.getAttribute('aria-pressed'),'true');
+    h.assert.equal(await E(h,()=>V13.dock.visible('properties')),false,'ordinary control selection opened Properties');
+    await E(h,()=>V13.dock.show('properties'));
     await properties.getByLabel('Variant ID').waitFor({state:'visible'});
     await logo.click();
     h.assert.equal(await logo.getAttribute('aria-pressed'),'true');
     await h.page.locator('[data-nsp-hotels]').click();
+    await E(h,()=>V13.dock.show('properties'));
     await properties.locator('[data-nsp-hotel-records]').waitFor({state:'visible'});
     h.assert.equal(await logo.getAttribute('aria-pressed'),'false');
     h.assert.equal(await h.page.locator('[data-nsp-tray] section').count(),0);

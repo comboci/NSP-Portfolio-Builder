@@ -1,13 +1,16 @@
 'use strict';
 // Run against the anonymous loopback HTTP smoke server; no operational database.
 const assert=require('node:assert/strict');
+const version=require('../../deployment.manifest.json').version;
+assert.match(version,/^[1-9]\d*\.0\.0$/);
+const browserVersion=Number(version.split('.')[0]);
 (async()=>{
   const response=await fetch('http://127.0.0.1:5098/');
   assert.equal(response.status,200);
   const html=await response.text();
-  assert.match(html,/<meta name="application-version" content="362">/);
-  assert.match(html,/<title>NSP Portfolio Builder — Version 362<\/title>/);
-  assert.match(html,/id="nsp-app-version">Version 362<\/small>/);
+  assert.ok(html.includes('<meta name="application-version" content="'+browserVersion+'">'));
+  assert.ok(html.includes('<title>NSP Portfolio Builder — Version '+browserVersion+'</title>'));
+  assert.ok(html.includes('id="nsp-app-version">Version '+browserVersion+'</small>'));
   const nav=html.match(/<script id="v222-navigation-print">([\s\S]*?)<\/script>/)?.[1];
   assert.ok(nav,'final navigation script');
   const groups=nav.match(/const groups=\[([\s\S]*?)\];\s*menuGroups\.splice\(0,menuGroups\.length,\.\.\.groups\);/)?.[1];
@@ -24,5 +27,5 @@ const assert=require('node:assert/strict');
   assert.match(html,/data-nsp-control-type/);
   assert.match(html,/background:#eef7fc/);
   assert.match(html,/toolboxButton\('Component Editor'/);
-  console.log('PASS V362 served release labels, final Operations route, Toolbox removal and NSP style anchors.');
+  console.log('PASS V'+browserVersion+' served release labels, final Operations route, Toolbox removal and NSP style anchors.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
