@@ -73,7 +73,7 @@ internal sealed class LocalSessionRegistry(TimeProvider clock,int capacity=4096)
         lock(gate)
         {
             var now=clock.GetUtcNow();
-            foreach(var id in entries.Where(p=>p.Value.Expires<=now).Select(p=>p.Key).ToArray())entries.Remove(id);
+            foreach(var expiredId in entries.Where(p=>p.Value.Expires<=now).Select(p=>p.Key).ToArray())entries.Remove(expiredId);
             if(entries.Count>=capacity)return null;
             var id=Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(32));
             entries.Add(id,new(name,stamp,remoteAllowed,now+PortfolioSecurityPolicy.SessionLifetime));

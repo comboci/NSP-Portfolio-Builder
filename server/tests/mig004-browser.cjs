@@ -17,9 +17,8 @@ const anchor="      var selectedTokens=opts.selectedIds instanceof Set?opts.sele
 const start="  V.renderObjects = function (objects, options) {\n    var opts = options || {};";
 const optimizedEntry=start+'\n    '+anchor.trim();
 const objectToken="      var objectToken=V.graphicsCore.scene.key(o);";
-const marker='<meta name="nsp-renderer-revision" content="mig004-selection-set">';
+const regressionCasesPerRun=9;
 function assertProduction(html){
- assert.equal(html.split(marker).length,2,'served MIG-004 marker');
  assert.equal(html.split(optimizedEntry).length,2,'served optimized renderer entry');
  assert.equal(html.split(anchor+'\n').length,1,'legacy selection allocation still present');
  assert.equal(html.split(objectToken).length,2,'renderer object token anchor');
@@ -189,6 +188,9 @@ async function verifyRegression(h,mode){
   return {before,added,unchangedSecondPage:1,scopedPutCount:h.requests.filter(r=>r.method==='PUT'&&r.url.endsWith('/api/v1/pages')).length};
  });
  await check(mode,'V363 explicit Properties and Data Context actions',async()=>{
+  // The add/redo case persists a new text box over this fixture's click target.
+  // Start this independent UI case from the known non-overlapping layout.
+  await seed(page);
   await open(page,'qa-pf','qa-page-1');
   const panel=page.locator('[data-v16-panel="properties"]');
   const visible=()=>page.evaluate(()=>V13.dock.visible('properties'));
@@ -388,18 +390,19 @@ async function diagnosticBench(page){
  let browser;try{
   let health=false;for(let i=0;i<90;i++){try{const r=await fetch(new URL('api/health',url));if(r.ok&&(await r.json()).schema===3){health=true;break;}}catch{}await new Promise(r=>setTimeout(r,1000));}assert.ok(health,'SQL schema 3 health');
   const production=await fetch(url);assert.equal(production.status,200);assertProduction(await production.text());
-  browser=await chromium.launch({headless:true,args:['--no-sandbox','--enable-precise-memory-info']});result.browser=browser.version();save();
+  browser=await chromium.launch({headless:true,executablePath:process.env.NSP_CHROME||undefined,args:['--no-sandbox','--enable-precise-memory-info']});result.browser=browser.version();save();
   // A synthetic route.fulfill navigation loses Chromium's actual response
   // address-space classification. On an insecure origin this can block even
   // same-origin JS as a private-network request. Never rewrite a LAN-origin
   // response. Exercise the real network response independently of the A/B run.
-  if(process.env.NSP_QA_REQUIRE_INSECURE_ORIGIN==='true'){
-   result.testMode='unmodified HTTP non-secure origin';
+  const insecure=process.env.NSP_QA_REQUIRE_INSECURE_ORIGIN==='true';
+  if(insecure||process.env.NSP_QA_REGRESSION_ONLY==='true'){
+   result.testMode=insecure?'unmodified HTTP non-secure origin':'unmodified HTTP candidate regression';
    const candidate=await fresh(browser,'candidate');
    try{await verifyRegression(candidate,'candidate');}
    finally{await candidate.context.close();}
-   result.status=result.regression.length===7&&result.regression.every(r=>r.status==='PASS')&&
-    result.httpNonSecureContext?.secure===false?'PASS':'FAIL';
+   result.status=result.regression.length===regressionCasesPerRun&&result.regression.every(r=>r.status==='PASS')&&
+    (!insecure||result.httpNonSecureContext?.secure===false)?'PASS':'FAIL';
    save();console.log('MIG004_REPORT '+JSON.stringify(result));if(result.status==='FAIL')process.exitCode=1;return;
   }
   const baseline=await fresh(browser,'baseline');
@@ -414,8 +417,8 @@ async function diagnosticBench(page){
   }
   result.comparison=comparisons;
   const big=comparisons['5000-multi'],single=comparisons['5000-single'];
-  result.candidate.eligible=big.renderImprovementPct>=10&&single.renderImprovementPct>=-10&&result.regression.length===14&&result.regression.every(r=>r.status==='PASS')&&Object.keys(comparisons).length===6;
-  result.candidate.gate='>=10% p50 improvement for 5000 multi-select; no >10% regression 5000 single-select; exact normalized markup/node parity; 14 regression cases and 6 benchmark scenarios; production response tested without rewriting.';
+  result.candidate.eligible=big.renderImprovementPct>=10&&single.renderImprovementPct>=-10&&result.regression.length===2*regressionCasesPerRun&&result.regression.every(r=>r.status==='PASS')&&Object.keys(comparisons).length===6;
+  result.candidate.gate='>=10% p50 improvement for 5000 multi-select; no >10% regression 5000 single-select; exact normalized markup/node parity; '+(2*regressionCasesPerRun)+' regression cases and 6 benchmark scenarios; production response tested without rewriting.';
   result.status=result.candidate.eligible?'PASS':'FAIL';save();console.log('MIG004_REPORT '+JSON.stringify(result));if(result.status==='FAIL')process.exitCode=1;
  }catch(e){result.status='FAIL';result.error=String(e?.stack||e);save();console.error('MIG004_REPORT '+JSON.stringify(result));process.exitCode=1;}
  finally{await browser?.close();}

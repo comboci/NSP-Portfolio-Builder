@@ -2,6 +2,9 @@
   <!-- Native compiler, no extra dotnet/Node process. The generated marker is
        a managed-input identity, not an editor-content input to the compiler. -->
   <PropertyGroup>
+    <!-- RoslynCodeTaskFactory compiles against the task host reference set, not
+         the application TFM. Use the SDK-shipped compatible support assemblies. -->
+    <PortfolioTaskSupport>$(MSBuildSDKsPath)/Microsoft.NET.Sdk/tools/net472</PortfolioTaskSupport>
     <PortfolioManagedSource>$(BaseIntermediateOutputPath)portfolio-editor/$(Configuration)/$(TargetFramework)/$(PortfolioArtifactRid)/ManagedIdentity.g.cs</PortfolioManagedSource>
   </PropertyGroup>
   <ItemGroup>
@@ -78,9 +81,10 @@
       <EditorIdentity ParameterType="System.String" Required="true" />
     </ParameterGroup>
     <Task>
-      <Reference Include="System.Reflection.Metadata" />
-      <Reference Include="System.Collections.Immutable" />
-      <Reference Include="System.Text.Json" />
+      <Reference Include="$(PortfolioTaskSupport)/System.Reflection.Metadata.dll" />
+      <Reference Include="$(PortfolioTaskSupport)/System.Collections.Immutable.dll" />
+      <Reference Include="$(PortfolioTaskSupport)/System.Text.Json.dll" />
+      <Reference Include="$(PortfolioTaskSupport)/System.Memory.dll" />
       <Using Namespace="System.IO" />
       <Using Namespace="System.Linq" />
       <Using Namespace="System.Text" />

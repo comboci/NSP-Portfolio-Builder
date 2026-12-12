@@ -427,8 +427,9 @@ function auditProjectionServerContract(source,assert){
  assert.match(source,/\.ThenBy\(r=>r\.Id\)\.Select\(r=>\(object\)new\{party=PreviewRow\(r\.Party,spec\.Fields\)/);
  assert.match(source,/a\.GetInt64\(\)\.CompareTo\(b\.GetInt64\(\)\)/);
  assert.match(source,/StringComparer\.OrdinalIgnoreCase\.Compare/);
- assert.match(source,/Body\(request,spec,page,size\),timeout\.Token/);
- assert.match(source,/implementedSystems=row\.TryGetProperty\("systemNames"/);
+ assert.match(source,/s\.Json\("api\/v1\/portfolio\/query\/projects",HttpMethod\.Post,Body\(request,spec,page,size\),ct\)/);
+ assert.match(source,/implementedSystems=OfficeDataContract\.Systems\(row\)/);
+ assert.match(read('../OfficeDataContract.cs'),/Systems\(JsonElement row\)[\s\S]*?row\.TryGetProperty\("systemNames"/);
 }
 test('PB-AUD-05/06 request contains independent projections and related sort; full snapshot remains unprojected',()=>auditProjectionRequest(query,assert));
 test('PB-AUD-05 rejects unrestricted or incomplete preview DTOs rather than silently accepting old server output',()=>auditProjectionUi(query,assert));
