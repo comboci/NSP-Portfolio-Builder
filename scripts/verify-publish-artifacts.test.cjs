@@ -10,7 +10,7 @@ function fixture(run){
   const put=(base,rel,body)=>{const p=path.join(base,rel);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,body);return p;};
   const version='363.0.0',app='NSP.Portfolio.Server';
   const manifest=JSON.stringify({schemaVersion:1,version,backend:{project:'server/NSP.Portfolio.Server.csproj'},database:{provider:'SQLite',connectionStringName:'PortfolioSqlite',initialization:{mode:'GwdStartupOnceV1',relativeFile:'database/Portfolio.db',healthPath:'/api/health'}}});
-  const deps=JSON.stringify({runtimeTarget:{name:'.NETCoreApp,Version=v10.0'},targets:{'.NETCoreApp,Version=v10.0':{}},libraries:{[app+'/'+version]:{type:'project'},'Microsoft.Data.SqlClient/6.1.8':{type:'package'},'Microsoft.Data.Sqlite/10.0.15':{type:'package'}}});
+  const deps=JSON.stringify({runtimeTarget:{name:'.NETCoreApp,Version=v10.0'},targets:{'.NETCoreApp,Version=v10.0':{[app+'/'+version]:{dependencies:{'Microsoft.Data.SqlClient':'6.1.8','Microsoft.Data.Sqlite':'10.0.15'}},'Microsoft.Data.SqlClient/6.1.8':{},'Microsoft.Data.Sqlite/10.0.15':{}}},libraries:{[app+'/'+version]:{type:'project'},'Microsoft.Data.SqlClient/6.1.8':{type:'package'},'Microsoft.Data.Sqlite/10.0.15':{type:'package'}}});
   const pairs=[['deployment.manifest.json','deployment.manifest.json',manifest],
     ...['feature.js','feature.json','SECTIONS_STRUCTURE.json'].map(n=>['Portfolio Instruction/'+n,'EditorSource/Portfolio Instruction/'+n,n]),
     ...['iran-provinces.vector.json','world-countries.vector.json'].map(n=>['docs/map-sources/'+n,'EditorSource/maps/'+n,n]),
@@ -78,4 +78,19 @@ test('receipt tampering and missing direct dependency are rejected',()=>fixture(
 test('stale extra editor file and accidentally included database rejected',()=>fixture(f=>{
   const extra=f.put(f.publish,'EditorSource/old-editor.js','old');assert.throws(f.verify,/Unexpected editor payload/);fs.rmSync(extra);
   f.put(f.publish,'database/Portfolio.db','fixture');assert.throws(f.verify,/Diagnostic or private data item/);
+}));
+
+test('resealed dependency manifest cannot omit application dependency edges or target package entries',()=>fixture(f=>{
+  const original=JSON.parse(f.deps),targetName=original.runtimeTarget.name,appKey='NSP.Portfolio.Server/363.0.0';
+  const malformed=[
+    m=>{m.targets[targetName]={};},
+    m=>{delete m.targets[targetName][appKey].dependencies['Microsoft.Data.Sqlite'];},
+    m=>{m.targets[targetName][appKey].dependencies['Microsoft.Data.SqlClient']='0.0.0';},
+    m=>{delete m.targets[targetName]['Microsoft.Data.Sqlite/10.0.15'];}
+  ];
+  for(const mutate of malformed){
+    const altered=structuredClone(original);mutate(altered);
+    f.put(f.publish,'NSP.Portfolio.Server.deps.json',JSON.stringify(altered));f.seal(f.publish);
+    assert.throws(f.verify,/dependency runtime target|dependency edge|target package/);
+  }
 }));

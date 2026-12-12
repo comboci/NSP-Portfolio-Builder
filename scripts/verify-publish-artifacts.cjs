@@ -34,11 +34,17 @@ function verifyPublishedArtifacts(source,publish){
   const deps=JSON.parse(bytes(publish,app+'.deps.json').toString('utf8'));
   assert.equal(deps.libraries?.[app+'/'+manifest.version]?.type,'project','Published dependency manifest does not match server version');
   assert.ok(typeof deps.runtimeTarget?.name==='string'&&Object.hasOwn(deps.targets||{},deps.runtimeTarget.name),'Invalid dependency runtime target');
+  const target=deps.targets[deps.runtimeTarget.name];
+  const projectTarget=target?.[app+'/'+manifest.version];
+  const isRecord=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+  assert.ok(isRecord(target)&&isRecord(projectTarget)&&isRecord(projectTarget.dependencies),'Invalid application dependency runtime target');
   const xml=bytes(source,'server/NSP.Portfolio.Server.csproj').toString('utf8');
   for(const name of ['Microsoft.Data.SqlClient','Microsoft.Data.Sqlite']){
     const pin=[...xml.matchAll(/<PackageReference Include="([^"]+)" Version="([^"]+)"\s*\/>/g)].filter(m=>m[1]===name);
     assert.equal(pin.length,1,'Expected one literal direct package pin: '+name);
     assert.equal(deps.libraries?.[name+'/'+pin[0][2]]?.type,'package','Published package pin differs: '+name);
+    assert.ok(Object.hasOwn(projectTarget.dependencies,name)&&projectTarget.dependencies[name]===pin[0][2],'Published application dependency edge differs: '+name);
+    assert.ok(Object.hasOwn(target,name+'/'+pin[0][2])&&isRecord(target[name+'/'+pin[0][2]]),'Missing or invalid target package: '+name);
     bytes(publish,name+'.dll');
   }
   bytes(publish,'web.config'); // GWD/SDK may transform this file; do not assert source equality.
@@ -57,7 +63,7 @@ function verifyPublishedArtifacts(source,publish){
   walk(publish);
   return {status:'LINKED_CONTENT_AND_BUILT_DLL_MATCH',version:manifest.version,compared,
     artifactEvidence:{managedInputSha256:publishedEvidence.managed,editorInputSha256:publishedEvidence.editor,verifiedFiles:publishedEvidence.files.size},
-    scope:'default Release net10.0 folder publish; byte evidence and direct package metadata, not full source/SDK provenance or runtime acceptance'};
+    scope:'default Release net10.0 folder publish; byte evidence and direct package metadata/target edges, not full source/SDK provenance or runtime acceptance'};
 }
 module.exports={verifyPublishedArtifacts};
 if(require.main===module){
