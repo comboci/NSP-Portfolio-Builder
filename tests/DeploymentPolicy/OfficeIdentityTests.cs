@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.Extensions.Configuration;
+using Microsoft.AspNetCore.Http;
 using NSP.Portfolio.Server;
 
 // Real OfficeConnection, isolated temporary config + fake upstream transport.
@@ -22,6 +23,24 @@ internal static class OfficeIdentityTests
         try{
             var factory=new FakeFactory();
             var office=new OfficeConnection(factory,config,temp);
+            var context=new DefaultHttpContext();
+            context.Connection.RemoteIpAddress=IPAddress.Loopback;
+            context.Request.Host=new HostString("localhost:5088");
+            context.Request.Scheme="http";
+            check(office.MayConfigure(context),"local Office credential configuration allowed");
+            context.Request.Host=new HostString("portfolio.lan:5088");
+            check(!office.MayConfigure(context),"non-loopback host cannot configure Office credentials by default");
+            context.Request.Host=new HostString("localhost:5088");
+            context.Request.Headers["Forwarded"]="for=127.0.0.1";
+            check(!office.MayConfigure(context),"forwarded peer cannot configure Office credentials by default");
+            context.Request.Headers.Clear();
+            foreach(var endpoint in new[]{"api/v1/../auth/me","api/v1/%2e%2e/auth/me","api/v1/auth/me#fragment","api/v1/other%2fpath"})
+            {
+                bool blocked=false;
+                try{await office.Run(async s=>{using var result=await s.Json(endpoint,HttpMethod.Get,null,ct);return true;},ct);}
+                catch(InvalidOperationException e) when(e.Message=="Invalid Office endpoint."||e.Message=="Office endpoint escaped configured application root."){blocked=true;}
+                check(blocked,"Office rejects endpoint outside canonical API contract");
+            }
             string? first=Id(await office.Status(ct));
             check(first is {Length:64},"Office identity is opaque and fixed-length");
             check(first==Id(await office.Status(ct)),"Office environment identity stable within process");

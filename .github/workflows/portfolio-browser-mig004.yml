@@ -58,6 +58,7 @@ jobs:
           export Portfolio__DataRoot="$RUNNER_TEMP/nsp-portfolio-data"
           export ASPNETCORE_ENVIRONMENT=Development
           export Portfolio__AllowAnonymousLoopback=true
+          export Portfolio__DevelopmentLoopbackHosts__0=portfolio-ci.test
           mkdir -p "$Portfolio__DataRoot/assets"
           export ASPNETCORE_URLS=http://127.0.0.1:5098
           echo '127.0.0.1 portfolio-ci.test' | sudo tee -a /etc/hosts >/dev/null

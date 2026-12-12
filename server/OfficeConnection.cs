@@ -42,11 +42,7 @@ internal sealed class OfficeConnection(IHttpClientFactory clients,IConfiguration
     private DateTimeOffset nextLoginUtc;
     private string lastStatus="Not tested";
 
-    internal static bool LocalPeer(HttpContext context)
-    {
-        var address=context.Connection.RemoteIpAddress;
-        return address is not null&&IPAddress.IsLoopback(address.IsIPv4MappedToIPv6?address.MapToIPv4():address);
-    }
+    internal static bool LocalPeer(HttpContext context)=>PortfolioSecurityPolicy.IsLocalRequest(context);
     private bool AllowLanCredentials=>configuration.GetValue("Portfolio:OfficeConnection:AllowInsecureLanCredentials",false);
     internal bool MayConfigure(HttpContext context)=>context.Request.IsHttps||LocalPeer(context)||AllowLanCredentials;
     private static bool PrivateLiteral(string host)
@@ -266,10 +262,15 @@ internal sealed class OfficeConnection(IHttpClientFactory clients,IConfiguration
         private readonly CookieContainer cookies=new();
         private Uri Target(string relative)
         {
-            if(!relative.StartsWith("api/v1/",StringComparison.Ordinal)||relative.Contains('\\')||
-               relative.Split('?')[0].Split('/').Any(s=>s is "." or ".."))
+            var path=relative.Split('?')[0];
+            if(!path.StartsWith("api/v1/",StringComparison.Ordinal)||relative.Contains('\\')||relative.Contains('#')||
+               path.Contains('%')||path.Split('/').Any(s=>s is "." or ".."))
                 throw new InvalidOperationException("Invalid Office endpoint.");
-            return new Uri(root,relative);
+            var target=new Uri(root,relative);
+            if(!root.IsBaseOf(target)||!string.Equals(root.GetLeftPart(UriPartial.Authority),target.GetLeftPart(UriPartial.Authority),StringComparison.OrdinalIgnoreCase)||
+               !target.AbsolutePath.StartsWith(root.AbsolutePath+"api/v1/",StringComparison.Ordinal))
+                throw new InvalidOperationException("Office endpoint escaped configured application root.");
+            return target;
         }
         private async Task<(byte[] Bytes,string? ContentType)> Send(string relative,HttpMethod method,object? body,int limit,CancellationToken ct,bool login=false)
         {

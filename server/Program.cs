@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.Data.SqlClient;
 using Microsoft.Data.Sqlite;
 using NSP.Portfolio.Server;
@@ -48,6 +49,9 @@ if(!string.IsNullOrWhiteSpace(sqliteSetting)&&sqliteSetting!=sqliteSourceTemplat
 }
 bool development=builder.Environment.IsDevelopment();
 bool allowLocal=development&&builder.Configuration.GetValue("Portfolio:AllowAnonymousLoopback",false);
+var developmentLoopbackHosts=allowLocal
+    ?builder.Configuration.GetSection("Portfolio:DevelopmentLoopbackHosts").Get<string[]>()??[]
+    :Array.Empty<string>();
 // Owner policy: browser/IIS transport is HTTP only on the dedicated LAN site.
 // Keep SQL transport encryption, Windows authorization and CSRF checks separate.
 if(!development&&!string.IsNullOrWhiteSpace(connection)&&
@@ -75,12 +79,14 @@ if(standardSqlite)await database.InitializeFromGwdAuthorizationAsync(Cancellatio
 var readiness=new DeploymentReadiness(dataRoot);
 if(accounts is not null)
 {
+    var scope=PortfolioSecurityPolicy.InstanceScope(dataRoot);
+    builder.Services.AddDataProtection().SetApplicationName("NSP.Portfolio.Local."+scope);
     builder.Services.AddAuthentication(LocalPortfolioAccounts.Scheme).AddCookie(LocalPortfolioAccounts.Scheme,o=>{
-        o.Cookie.Name="NSP.Portfolio.Account";
+        o.Cookie.Name="NSP.Portfolio.Account."+scope[..24];
         o.Cookie.HttpOnly=true;
         o.Cookie.SameSite=SameSiteMode.Strict;
         o.Cookie.SecurePolicy=CookieSecurePolicy.SameAsRequest;
-        o.ExpireTimeSpan=TimeSpan.FromHours(8);
+        o.ExpireTimeSpan=PortfolioSecurityPolicy.SessionLifetime;
         o.SlidingExpiration=false;
     });
 }
@@ -108,11 +114,11 @@ app.Use(async(context,next)=>{
     context.Response.Headers["X-Content-Type-Options"]="nosniff";
     context.Response.Headers["X-Frame-Options"]="DENY";
     context.Response.Headers["Referrer-Policy"]="no-referrer";
-    context.Response.Headers["Content-Security-Policy"]="frame-ancestors 'none'; base-uri 'self'; object-src 'none'";
+    context.Response.Headers["Cross-Origin-Resource-Policy"]="same-origin";
+    context.Response.Headers["Content-Security-Policy"]="frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'";
     // No HSTS on a shared IP/hostname: HSTS is host-wide, not port-specific,
     // and would alter unrelated HTTP sites such as NSPOffice.
-    bool loopback=context.Connection.RemoteIpAddress is { } remote&&
-        IPAddress.IsLoopback(remote.IsIPv4MappedToIPv6?remote.MapToIPv4():remote);
+    bool loopback=allowLocal&&PortfolioSecurityPolicy.IsDevelopmentLoopback(context,developmentLoopbackHosts);
     if(context.Request.IsHttps)
     {
         context.Response.StatusCode=StatusCodes.Status403Forbidden;
@@ -121,10 +127,22 @@ app.Use(async(context,next)=>{
     if((context.Request.Path=="/api/health"||context.Request.Path=="/api/v1/health")&&
        (HttpMethods.IsGet(context.Request.Method)||HttpMethods.IsHead(context.Request.Method)))
     {await next();return;}
+    // Account endpoints also use this gate; they cannot bypass it by returning early.
+    if(!HttpMethods.IsGet(context.Request.Method)&&
+       !HttpMethods.IsHead(context.Request.Method)&&
+       !HttpMethods.IsOptions(context.Request.Method))
+    {
+        var writeStatus=PortfolioSecurityPolicy.WriteStatus(context.Request);
+        if(writeStatus!=0)
+        {
+            context.Response.StatusCode=writeStatus;
+            await context.Response.WriteAsync(writeStatus==400?"Missing anti-CSRF header.":"Cross-origin writes are blocked.");return;
+        }
+    }
     PortfolioRole role;
     if(accounts is not null)
     {
-        try{role=await accounts.AuthorizeAsync(context,loopback,insecureLan);}
+        try{role=await accounts.AuthorizeAsync(context,insecureLan);}
         catch(Exception e)
         {
             app.Logger.LogError(e,"Local account request failed.");
@@ -150,25 +168,6 @@ app.Use(async(context,next)=>{
         await context.Response.WriteAsync("Portfolio access denied.");return;
     }
     context.Items["PortfolioRole"]=role;
-    if(!HttpMethods.IsGet(context.Request.Method)&&
-       !HttpMethods.IsHead(context.Request.Method)&&
-       !HttpMethods.IsOptions(context.Request.Method))
-    {
-        if(context.Request.Headers["X-NSP-Write"]!="1")
-        {
-            context.Response.StatusCode=StatusCodes.Status400BadRequest;
-            await context.Response.WriteAsync("Missing anti-CSRF header.");return;
-        }
-        var origin=context.Request.Headers.Origin.ToString();
-        if(!string.IsNullOrEmpty(origin)&&
-            !string.Equals(origin,
-                context.Request.Scheme+"://"+context.Request.Host.Value,
-                StringComparison.OrdinalIgnoreCase))
-        {
-            context.Response.StatusCode=StatusCodes.Status403Forbidden;
-            await context.Response.WriteAsync("Cross-origin writes are blocked.");return;
-        }
-    }
     await next();
 });
 

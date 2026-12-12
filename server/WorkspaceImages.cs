@@ -69,6 +69,7 @@ public sealed partial class PortfolioAssets
     {
         string target=AssetPath(hash,type);
         Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+        AssertAssetPath(target);
         if(!File.Exists(target))
         {
             string temp=target+"."+Guid.NewGuid().ToString("N")+".tmp";

@@ -104,13 +104,23 @@ async function ready(expected=200){
  fs.writeFileSync(accountFile+'.gwd-initialize','GWD-SQLITE-INITIALIZE-V1\n',{flag:'wx'});
  start();await ready();
  const baseUrl=root.replace(/api\/$/,'');
- const post=(route,body,cookie)=>fetch(root+'v1/auth/'+route,{method:'POST',headers:{'Content-Type':'application/json','X-NSP-Write':'1',...(cookie?{Cookie:cookie}:{})},body:JSON.stringify(body)});
+ const post=(route,body,cookie,extra={})=>fetch(root+'v1/auth/'+route,{method:'POST',headers:{'Content-Type':'application/json','X-NSP-Write':'1',...(cookie?{Cookie:cookie}:{}),...extra},body:JSON.stringify(body)});
  assert.equal((await fetch(baseUrl,{redirect:'manual'})).status,302);
  assert.equal((await fetch(root+'v1/workspace')).status,401);
+ const loginPage=await fetch(baseUrl+'login');
+ const loginHtml=await loginPage.text(),loginCsp=loginPage.headers.get('content-security-policy');
+ const nonce=loginCsp.match(/script-src 'nonce-([^']+)'/)[1];
+ assert.ok(loginHtml.includes('<script nonce="'+nonce+'">'));
+ assert.ok(loginCsp.includes("default-src 'none'")&&loginCsp.includes("form-action 'self'"));
+ assert.ok(!loginCsp.includes("script-src 'unsafe-inline'"));
+ assert.equal((await post('login',{userName:'admin',password:'1234'},null,{Origin:'http://unrelated.invalid'})).status,403);
  assert.equal((await post('login',{userName:'admin',password:'wrong'})).status,401);
+ assert.equal((await post('login',{userName:'missing-test-account',password:'wrong'})).status,401);
  const login=await post('login',{userName:'admin',password:'1234'});
  assert.equal(login.status,200);assert.equal((await login.json()).mustChange,false);
- const initialCookie=login.headers.get('set-cookie').split(';')[0];
+ const initialSetCookie=login.headers.get('set-cookie'),initialCookie=initialSetCookie.split(';')[0];
+ assert.match(initialCookie,/^NSP\.Portfolio\.Account\.[a-f0-9]{24}=/);
+ assert.match(initialSetCookie,/httponly/i);assert.match(initialSetCookie,/samesite=strict/i);
  assert.equal((await fetch(baseUrl,{headers:{Cookie:initialCookie},redirect:'manual'})).status,200);
  assert.equal((await fetch(root+'v1/workspace',{headers:{Cookie:initialCookie}})).status,200);
  assert.equal((await fetch(baseUrl+'account',{headers:{Cookie:initialCookie}})).status,200);
@@ -124,6 +134,7 @@ async function ready(expected=200){
   legacy.prepare("INSERT INTO PB_User(UserName,PasswordHash,Role,MustChangePassword,SessionStamp,Enabled) VALUES(?,?,'reader',1,?,1)").run('reader-test',row.PasswordHash,'reader-test-stamp');
  }finally{legacy.close();}
  start();await ready();
+ assert.equal((await fetch(root+'v1/workspace',{headers:{Cookie:initialCookie}})).status,401,'restart invalidates old local session');
  const again=await post('login',{userName:'admin',password:'1234'});
  assert.equal(again.status,200);assert.equal((await again.json()).mustChange,false);
  const legacyCookie=again.headers.get('set-cookie').split(';')[0];
@@ -138,17 +149,33 @@ async function ready(expected=200){
  assert.equal((await fetch(root+'v1/projects',{headers:{Cookie:readerCookie}})).status,200);
  assert.equal((await fetch(root+'v1/workspace',{headers:{Cookie:readerCookie}})).status,403);
  assert.equal((await fetch(baseUrl+'account',{headers:{Cookie:readerCookie}})).status,200);
+ // Revoking one session must reject its copied cookie without terminating
+ // the other manager/reader sessions.
+ const separate=await post('login',{userName:'admin',password:'1234'});
+ assert.equal(separate.status,200);const separateCookie=separate.headers.get('set-cookie').split(';')[0];
+ assert.equal((await fetch(root+'v1/workspace',{headers:{Cookie:separateCookie}})).status,200);
+ assert.equal((await post('logout',{},separateCookie,{Origin:'http://unrelated.invalid'})).status,403);
+ assert.equal((await fetch(root+'v1/workspace',{headers:{Cookie:separateCookie}})).status,200);
+ assert.equal((await post('logout',{},separateCookie)).status,200);
+ assert.equal((await fetch(root+'v1/workspace',{headers:{Cookie:separateCookie}})).status,401,'copied cookie rejected after logout');
+ assert.equal((await fetch(root+'v1/workspace',{headers:{Cookie:legacyCookie}})).status,200);
+ assert.equal((await fetch(root+'v1/projects',{headers:{Cookie:readerCookie}})).status,200);
+ const newSession=await post('login',{userName:'admin',password:'1234'});
+ assert.equal(newSession.status,200);const otherCookie=newSession.headers.get('set-cookie').split(';')[0];
  const password='Local-test-Password-2026';
  const changed=await post('password',{currentPassword:'1234',newPassword:password},legacyCookie);
  assert.equal(changed.status,200);
  const cookie=changed.headers.get('set-cookie').split(';')[0];
  assert.equal((await fetch(root+'v1/workspace',{headers:{Cookie:legacyCookie}})).status,401);
+ assert.equal((await fetch(root+'v1/workspace',{headers:{Cookie:otherCookie}})).status,401,'password change invalidates every session of the account');
+ assert.equal((await fetch(root+'v1/projects',{headers:{Cookie:readerCookie}})).status,200,'other account unaffected');
  const session=await(await fetch(root+'v1/session',{headers:{Cookie:cookie}})).json();
  assert.equal(session.user,'admin');assert.equal(session.role,'manager');
  assert.equal((await fetch(root+'v1/workspace',{headers:{Cookie:cookie}})).status,200);
  const accountDb=new DatabaseSync(accountFile,{readOnly:true});
  try{const row=accountDb.prepare('SELECT * FROM PB_User WHERE UserName=?').get('admin');assert.equal(row.UserName,'admin');assert.equal(row.Role,'manager');assert.equal(row.MustChangePassword,0);assert.notEqual(row.PasswordHash,'1234');assert.notEqual(row.PasswordHash,password);}finally{accountDb.close();}
  await stop();start();await ready();
+ assert.equal((await fetch(root+'v1/workspace',{headers:{Cookie:cookie}})).status,401,'restart revokes password-change session');
  assert.equal((await post('login',{userName:'admin',password:'1234'})).status,401);
  assert.equal((await post('login',{userName:'admin',password})).status,200);
  await stop();

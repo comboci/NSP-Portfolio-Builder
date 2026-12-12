@@ -24,7 +24,24 @@ public sealed partial class PortfolioAssets(PortfolioDatabase database,string st
     {
         if(!DigestRegex().IsMatch(digest)||!Extensions.TryGetValue(contentType,out var ext))
             throw new ArgumentException("Unsupported asset identity.");
-        return Path.Combine(storageRoot,"assets",digest[..2],digest+"."+ext);
+        var path=Path.Combine(storageRoot,"assets",digest[..2],digest+"."+ext);
+        AssertAssetPath(path);
+        return path;
+    }
+    private static void AssertAssetPath(string path)
+    {
+        // Existing paths, including a hash-prefix directory, must not redirect
+        // asset writes or reads outside the dedicated DataRoot.
+        for(string? current=path;current is not null;current=Path.GetDirectoryName(current))
+        {
+            try
+            {
+                if((File.GetAttributes(current)&FileAttributes.ReparsePoint)!=0)
+                    throw new IOException("Asset path cannot traverse a link or reparse point.");
+            }
+            catch(FileNotFoundException){}
+            catch(DirectoryNotFoundException){}
+        }
     }
     private static bool ValidImage(string mediaType,byte[] buffer)
     {

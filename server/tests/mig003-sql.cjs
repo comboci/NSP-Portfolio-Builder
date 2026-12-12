@@ -2,6 +2,7 @@
 const assert=require('node:assert/strict');
 const {execFileSync}=require('node:child_process');
 const fs=require('node:fs');
+const os=require('node:os');
 const {createHash}=require('node:crypto');
 const path=require('node:path');
 const root=process.env.NSP_TEST_API_ROOT||'http://127.0.0.1:5098/api/';
@@ -51,6 +52,22 @@ function sql(query){
  const registered=await http('v1/assets','POST',assetForm('p1',original));
  assert.equal(registered.sha256,digest);assert.equal(registered.bytes,original.length);
  assert.match(sql("SET NOCOUNT ON; SELECT COUNT(*) FROM dbo.PB_ProjectAsset"),/^1$/);
+ // Verify the exact bytes cannot be redirected through an asset symlink.
+ const outside=fs.mkdtempSync(path.join(os.tmpdir(),'nsp-asset-link-'));
+ const outsideFile=path.join(outside,'matching.png');
+ fs.writeFileSync(outsideFile,original);
+ const held=assetFile+'.retained-test';
+ fs.renameSync(assetFile,held);
+ try{
+  fs.symlinkSync(outsideFile,assetFile,'file');
+  await http('v1/assets/'+digest,'GET',null,503);
+  await http('v1/assets','POST',assetForm('p2',original),503);
+  assert.deepEqual(fs.readFileSync(outsideFile),original);
+  assert.match(sql("SET NOCOUNT ON; SELECT COUNT(*) FROM dbo.PB_ProjectAsset"),/^1$/);
+ }finally{
+  fs.rmSync(assetFile,{force:true});
+  fs.renameSync(held,assetFile);fs.rmSync(outside,{recursive:true,force:true});
+ }
  const response=await fetch(root+'v1/assets/'+digest);
  assert.equal(response.status,200);assert.deepEqual(Buffer.from(await response.arrayBuffer()),original);
  const range=await fetch(root+'v1/assets/'+digest,{headers:{Range:'bytes=0-7'}});
@@ -137,6 +154,10 @@ function sql(query){
  const blocked=await fetch(root+'v1/workspace',{method:'PUT',headers:{'Content-Type':'application/json','X-NSP-Write':'1','Origin':'https://unrelated.invalid'},body:JSON.stringify({expectedRevision:4,payload:restored.payload})});
  assert.equal(blocked.status,403);assert.equal((await http('v1/workspace')).revision,4);
  const headers=await fetch(root+'health');assert.equal(headers.headers.get('x-content-type-options'),'nosniff');assert.equal(headers.headers.get('x-frame-options'),'DENY');assert.equal(headers.headers.get('strict-transport-security'),null);
+ assert.equal(headers.headers.get('cross-origin-resource-policy'),'same-origin');
+ assert.ok(headers.headers.get('content-security-policy').includes("form-action 'self'"));
+ const opaque=await fetch(root+'v1/workspace',{method:'PUT',headers:{'Content-Type':'application/json','X-NSP-Write':'1','Origin':'null'},body:JSON.stringify({expectedRevision:4,payload:restored.payload})});
+ assert.equal(opaque.status,403);assert.equal((await http('v1/workspace')).revision,4);
  console.log('PASS MIG-005 SQL named restore, CAS, raw-only rejection, transactional pre-restore checkpoint, origin and response headers.');
  console.log('PASS '+(sqlite?'SQLite':'SQL Server')+' schema 3: independent page, stale CAS, owner isolation, dedup/roundtrip, backups, exact project deletion, server ZIP CRC and corrupt input.');
  if(!sqlite)execFileSync(process.execPath,[path.join(__dirname,'mig006-sqlite.cjs')],{stdio:'inherit',env:process.env});

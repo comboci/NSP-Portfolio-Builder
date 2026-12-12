@@ -15,3 +15,25 @@ project file/
 !/server/Editor/assemble-editor.cjs
 !/server/Editor/EditorAssembly.targets
 !/server/Editor/assemble-editor.test.cjs
+
+# Local-only secrets and recovery data; never force-add these to the public source.
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.pem
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.bak
+*.sqlite
+*.sqlite3
+appsettings.Local.json
+appsettings.*.local.json
+office-connection/
+backup-manifest.json
+*.gwd-initialize
+*.gwd-initialize.claimed

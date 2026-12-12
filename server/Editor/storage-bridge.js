@@ -12,7 +12,7 @@ function reauthenticateForSave(){
  dialog.className='v13-dialog no-print';
  dialog.dir='rtl';
  dialog.setAttribute('aria-labelledby','nsp-reauth-title');
- dialog.innerHTML='<form><h3 id="nsp-reauth-title">ورود دوباره برای ذخیره</h3>'+
+ dialog.innerHTML='<form method="post"><h3 id="nsp-reauth-title">ورود دوباره برای ذخیره</h3>'+
   '<p>برای ادامهٔ همین ذخیره، دوباره با حساب خود وارد شوید.</p>'+
   '<label>نام کاربری<input name="username" autocomplete="username" readonly></label>'+
   '<label>رمز عبور<input name="password" type="password" autocomplete="current-password" maxlength="256" required></label>'+
