@@ -17,7 +17,7 @@ internal sealed class OfficeConnection(IHttpClientFactory clients,IConfiguration
     private sealed record Stored(string BaseUrl,string UserName,string ProtectedPassword,string? SourceGeneration=null);
     private sealed record Credentials(Uri BaseUri,string UserName,string Password,string Bearer,string? SourceGeneration=null);
     private readonly byte[] transientGeneration=RandomNumberGenerator.GetBytes(32);
-    internal sealed class SourceChangedException():InvalidOperationException("Office connection changed; reload the schema or refresh the data snapshot.");
+    internal sealed class SourceChangedException():InvalidOperationException("Office connection changed; reload the schema or refresh the data snapshot.") { }
     // No password hash, username, URL or generation key is exposed as a source ID.
     // The secret generation is stored alongside the protected configuration, not
     // in the workspace. HMAC also covers changes to credentials made outside Save.
