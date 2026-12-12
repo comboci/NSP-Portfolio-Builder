@@ -154,13 +154,11 @@ window.V13.deleteManagedProject=async function(id){
   if(!unchanged())fail('Workspace تغییر کرده است.');
   await progress.step(5,'ثبت در '+V.storageLabel,'در انتظار تأیید تراکنش و CAS؛ این مرحله درصد زمانی ندارد.');
   if(!unchanged())fail('Workspace تغییر کرده است.');
-  V.serverDeleteProjectId=id;
-  try{ok=await v276DeleteProjectRegistry(id,null,progress);}
-  finally{delete V.serverDeleteProjectId;}
+  ok=await v276DeleteProjectRegistry(id,null,progress);
   if(!ok){progress.note('error','ثبت یا تکمیل رابط تأیید نشد؛ وضعیت ذخیره را بررسی کنید.');return false;}
   await progress.step(7,'تأیید نهایی','حذف تراکنشی پروژه و بازسازی فهرست تأیید شد.');
   progress.note('success','پروژه از پایگاه داده حذف شد؛ فایل‌های Asset و بکاپ‌ها حفظ شدند.');
   return true;
  }catch(e){v348DeleteNotice(progress,'error',String(e?.message||e));return false;}
- finally{delete V.serverDeleteProjectId;busy=false;v348DeleteActive=false;progress?.finish(ok===true);}
+ finally{busy=false;v348DeleteActive=false;progress?.finish(ok===true);}
 };

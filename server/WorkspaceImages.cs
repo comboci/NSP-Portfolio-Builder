@@ -1,12 +1,14 @@
 using System.Data;
 using System.Security.Cryptography;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Data.Common;
 
 namespace NSP.Portfolio.Server;
 
 internal sealed record InlineImage(string Digest,string MediaType,long Length);
-internal sealed record CompactWorkspace(string Payload,IReadOnlyList<InlineImage> Images);
+internal sealed record PreparedInlineImage(InlineImage Identity,byte[] Bytes);
+internal sealed record CompactWorkspace(string Payload,IReadOnlyList<PreparedInlineImage> Images);
 
 public sealed partial class PortfolioAssets
 {
@@ -14,12 +16,17 @@ public sealed partial class PortfolioAssets
     private const string StoredImageKey="$nspStoredImageV3";
     private const string StoredImagePrefix="prefix";
 
-    internal async Task<CompactWorkspace> CompactAsync(string payload,CancellationToken ct)
+    // Prepare once, outside the DB writer lock; no file/DB writes here.
+    // The per-request exact string cache is discarded at the end of preparation.
+    internal CompactWorkspace PrepareInline(string payload,JsonElement validatedRoot,CancellationToken ct)
     {
+        if(!WorkspaceJson.RequiresInlinePreparation(validatedRoot,StoredImageKey,ct))
+            return new(payload,[]);
         var root=WorkspaceJson.Parse(payload);
-        var images=new Dictionary<string,InlineImage>(StringComparer.Ordinal);
+        var images=new Dictionary<string,PreparedInlineImage>(StringComparer.Ordinal);
+        var decoded=new Dictionary<string,InlineImage?>(StringComparer.Ordinal);
         var changed=false;
-        async Task Visit(JsonNode node)
+        void Visit(JsonNode node)
         {
             ct.ThrowIfCancellationRequested();
             if(node is JsonObject obj)
@@ -38,31 +45,50 @@ public sealed partial class PortfolioAssets
                             ?prefix[5..^8].ToLowerInvariant():"";
                         if(!Extensions.ContainsKey(type))continue;
                         if(value.Length-comma-1>MaxAssetBytes*4L/3+8)throw new ArgumentException("Inline image exceeds 24 MiB.");
-                        byte[] bytes;
-                        try{bytes=Convert.FromBase64String(value[(comma+1)..]);}
-                        catch(FormatException){throw new ArgumentException("Invalid image base64.");}
-                        if(bytes.Length==0||bytes.Length>MaxAssetBytes||!ValidImage(type,bytes))
-                            throw new ArgumentException("Invalid inline image signature or size.");
-                        if(Convert.ToBase64String(bytes)!=value[(comma+1)..])continue;
-                        if(!Configured)throw new InvalidOperationException("Server image storage must be configured.");
-                        string hash=Convert.ToHexStringLower(SHA256.HashData(bytes));
-                        if(!images.ContainsKey(hash))
+                        // Exact equality (not a hash-only cache) preserves type,
+                        // canonical base64 and prefix semantics. In particular,
+                        // repeated page mirrors do not re-decode or re-hash.
+                        if(!decoded.TryGetValue(value,out var identity))
                         {
-                            await PersistInlineAsync(hash,type,bytes,ct);
-                            images.Add(hash,new(hash,type,bytes.LongLength));
+                            string encoded=value[(comma+1)..];
+                            byte[] bytes;
+                            try{bytes=Convert.FromBase64String(encoded);}
+                            catch(FormatException){throw new ArgumentException("Invalid image base64.");}
+                            if(bytes.Length==0||bytes.Length>MaxAssetBytes||!ValidImage(type,bytes))
+                                throw new ArgumentException("Invalid inline image signature or size.");
+                            if(Convert.ToBase64String(bytes)!=encoded)
+                            {decoded.Add(value,null);continue;}
+                            if(!Configured)throw new InvalidOperationException("Server image storage must be configured.");
+                            string hash=Convert.ToHexStringLower(SHA256.HashData(bytes));
+                            identity=new(hash,type,bytes.LongLength);
+                            if(!images.TryGetValue(hash,out var previous))
+                                images.Add(hash,new(identity,bytes));
+                            else if(previous.Identity!=identity||!previous.Bytes.AsSpan().SequenceEqual(bytes))
+                                throw new ArgumentException("Conflicting image identity.");
+                            decoded.Add(value,identity);
                         }
-                        else if(images[hash].MediaType!=type)throw new ArgumentException("Conflicting image type.");
-                        obj[field.Key]=new JsonObject{[StoredImageKey]=hash,[StoredImagePrefix]=prefix};
+                        if(identity is null)continue;
+                        obj[field.Key]=new JsonObject{[StoredImageKey]=identity.Digest,[StoredImagePrefix]=prefix};
                         changed=true;
                     }
-                    else await Visit(field.Value);
+                    else Visit(field.Value);
                 }
             }
             else if(node is JsonArray array)
-                foreach(var item in array)if(item is not null)await Visit(item);
+                foreach(var item in array)if(item is not null)Visit(item);
         }
-        await Visit(root);
+        Visit(root);
         return new(changed?WorkspaceJson.Stringify(root):payload,images.Values.ToArray());
+    }
+
+    // Only call after the CAS and exact ownership checks succeed. Register
+    // metadata first (same lock order as direct uploads), then verify the file.
+    // Physical files remain immutable; a later commit failure may leave an orphan.
+    internal async Task CommitInlineAsync(DbConnection db,DbTransaction tx,CompactWorkspace prepared,CancellationToken ct)
+    {
+        await RegisterInlineAsync(db,tx,prepared.Images.Select(i=>i.Identity).ToArray(),ct);
+        foreach(var image in prepared.Images)
+            await PersistInlineAsync(image.Identity.Digest,image.Identity.MediaType,image.Bytes,ct);
     }
 
     private async Task PersistInlineAsync(string hash,string type,byte[] bytes,CancellationToken ct)
@@ -130,7 +156,11 @@ IF NOT EXISTS(SELECT 1 FROM dbo.PB_Asset WHERE Sha256=@sha AND MediaType=@type A
         }
     }
 
-    internal async Task<string> ExpandAsync(string payload,CancellationToken ct)
+    internal Task<string> ExpandAsync(string payload,CancellationToken ct)=>ReadStoredImagesAsync(payload,true,ct);
+    internal async Task ValidateStoredImagesAsync(string payload,CancellationToken ct)
+    { _=await ReadStoredImagesAsync(payload,false,ct); }
+
+    private async Task<string> ReadStoredImagesAsync(string payload,bool expand,CancellationToken ct)
     {
         if(!payload.Contains("\""+StoredImageKey+"\"",StringComparison.Ordinal))return payload;
         var root=WorkspaceJson.Parse(payload);
@@ -158,9 +188,9 @@ IF NOT EXISTS(SELECT 1 FROM dbo.PB_Asset WHERE Sha256=@sha AND MediaType=@type A
                         var bytes=await File.ReadAllBytesAsync(path,ct);
                         if(bytes.Length>MaxAssetBytes||!ValidImage(type,bytes)||Convert.ToHexStringLower(SHA256.HashData(bytes))!=hash)
                             throw new IOException("Stored image integrity check failed.");
-                        base64=Convert.ToBase64String(bytes);cache.Add(cacheKey,base64);
+                        base64=expand?Convert.ToBase64String(bytes):"";cache.Add(cacheKey,base64);
                     }
-                    return JsonValue.Create(prefix+base64)!;
+                    return expand?JsonValue.Create(prefix+base64)!:node;
                 }
                 foreach(var field in obj.ToArray())
                     if(field.Value is { } child)
@@ -177,6 +207,7 @@ IF NOT EXISTS(SELECT 1 FROM dbo.PB_Asset WHERE Sha256=@sha AND MediaType=@type A
                 }
             return node;
         }
-        return WorkspaceJson.Stringify(await Visit(root));
+        var checkedRoot=await Visit(root);
+        return expand?WorkspaceJson.Stringify(checkedRoot):payload;
     }
 }

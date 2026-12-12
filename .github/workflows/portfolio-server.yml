@@ -22,7 +22,7 @@ jobs:
         run: |
           node scripts/static-check.cjs --browser
           node scripts/verify-graphics-core-parity.cjs
-          node --test server/Editor/release-activation.test.cjs server/Editor/website-print.test.cjs server/Editor/page-number-shapes.test.cjs server/Editor/hotel-card-visual-options.test.cjs server/Editor/office-system-logos.test.cjs server/Editor/hotel-card-capacity.test.cjs server/Editor/v355-query.test.cjs server/Editor/assemble-editor.test.cjs server/Editor/workspace-client.test.cjs server/Editor/mig003-client.test.cjs server/Editor/sha256-http.test.cjs server/Editor/navigation-history.test.cjs server/Editor/system-fonts.test.cjs server/Editor/data-control-tray.test.cjs server/Editor/frontend-performance.test.cjs server/Editor/editor-architecture.test.cjs scripts/verify-publish-artifacts.test.cjs
+          node --test server/Editor/release-activation.test.cjs server/Editor/website-print.test.cjs server/Editor/page-number-shapes.test.cjs server/Editor/hotel-card-visual-options.test.cjs server/Editor/office-system-logos.test.cjs server/Editor/hotel-card-capacity.test.cjs server/Editor/v355-query.test.cjs server/Editor/assemble-editor.test.cjs server/Editor/workspace-client.test.cjs server/Editor/mig003-client.test.cjs server/Editor/sha256-http.test.cjs server/Editor/navigation-history.test.cjs server/Editor/system-fonts.test.cjs server/Editor/data-control-tray.test.cjs server/Editor/frontend-performance.test.cjs server/Editor/editor-architecture.test.cjs server/Editor/save-performance.test.cjs scripts/verify-publish-artifacts.test.cjs
       - name: Parse deployment PowerShell (no script execution)
         shell: pwsh
         run: |
@@ -164,6 +164,7 @@ jobs:
           node server/tests/mig003-sql.cjs
           node server/tests/mig005-restore-drill.cjs
           NSP_IDENTITY_FIXTURE=binary node server/tests/identity-parity.cjs
+          NSP_SAVE_PERF_FIXTURE=isolated-ci node server/tests/save-performance.cjs
       - name: Verify legacy SQL identity collision rejection
         shell: bash
         run: |

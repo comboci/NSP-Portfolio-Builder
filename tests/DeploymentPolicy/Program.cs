@@ -56,4 +56,5 @@ await OfficeIdentityTests.Run(Check);
 OfficeProjectionTests.Run(Check);
 WorkspaceWritePolicyTests.Run(Check);
 PortfolioSecurityPolicyTests.Run(Check);
+WorkspaceSavePerformanceTests.Run(Check);
 Console.WriteLine("PASS deployment policy: "+tests+" assertions");

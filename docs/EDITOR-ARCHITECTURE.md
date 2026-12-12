@@ -14,7 +14,7 @@ The server no longer patches business logic, event handlers, storage functions, 
 |---|---|
 | app-bootstrap.js | workspace-model.js fragment, model initialization and existing application state/navigation |
 | editor-engine.js | editor-inspector.js and editor-pointer.js fragments, in original lexical scope/order |
-| v74-storage.js | workspace-client.js then NspServerStorage adapter; owns CAS revision, queue, receipts and recovery |
+| v74-storage.js | workspace-client.js then NspServerStorage adapter; owns CAS revision, queue, receipts, recovery and immutable per-operation delete scope |
 | storage-bridge.js | immutable transport factory and page/full-write planning; never overrides editor functions or revisions |
 | v265-repository-projects.js | repository-bridge.js scoped fragment, server ZIP transport and managed deletion |
 | v137-page-first-model.js | authored My Components view, guarded navigation, component actions |
@@ -25,6 +25,6 @@ Scoped fragments are allowlisted by owner and order. Missing, duplicate, reorder
 
 ## Remaining debt / acceptance
 
-The legacy classic-script global state (state, selected, tab, render, go, V13), ordered wrappers, mutable deletion sentinel, and shared editor closure are not completely eliminated. Do not introduce new implicit overrides; use explicit adapters and capture/revalidate ownership across asynchronous actions. A future module conversion must have real browser, print, ZIP, Save/Open, SQL Server/SQLite and navigation regression evidence. No schema migration, new npm dependency or deployment policy change was introduced.
+The legacy classic-script global state (state, selected, tab, render, go, V13), ordered wrappers and shared editor closure are not completely eliminated. Do not introduce new implicit overrides; use explicit adapters and capture/revalidate ownership across asynchronous actions. A future module conversion must have real browser, print, ZIP, Save/Open, SQL Server/SQLite and navigation regression evidence. No schema migration, new npm dependency or deployment policy change was introduced.
 
 Manual qualification: run the existing server and browser workflows, the editor-architecture and assembly Node tests, and native MSBuild/publish artifact parity before acceptance. A source-only result is not operational acceptance.

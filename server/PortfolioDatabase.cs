@@ -168,7 +168,7 @@ public sealed class PortfolioDatabase
         {
             var sqlType=type switch{
                 DbType.String=>SqlDbType.NVarChar,DbType.Int64=>SqlDbType.BigInt,
-                DbType.Boolean=>SqlDbType.Bit,DbType.AnsiStringFixedLength=>SqlDbType.Char,
+                DbType.Int32=>SqlDbType.Int,DbType.Boolean=>SqlDbType.Bit,DbType.AnsiStringFixedLength=>SqlDbType.Char,
                 DbType.AnsiString=>SqlDbType.VarChar,_=>throw new NotSupportedException()
             };
             var p=size==0?sql.Parameters.Add(name,sqlType):sql.Parameters.Add(name,sqlType,size);

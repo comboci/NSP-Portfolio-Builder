@@ -1219,10 +1219,10 @@ function v329CanMutate(){
  return true;
 }
 function v329Refresh(){try{render();}catch(error){console.warn('[NSP] Mutation UI refresh failed.',error);}}
-async function v329PersistChange(owner,undo,{contextChange=false,diskOperation=null,pageScope=null}={}){
+async function v329PersistChange(owner,undo,{contextChange=false,diskOperation=null,pageScope=null,deleteId=null}={}){
  const V=window.V13;
  let outcome;
- try{outcome=pageScope?await V.persistPageMutation(...pageScope):await V.persistWorkspaceMutation(diskOperation);}
+ try{outcome=pageScope?await V.persistPageMutation(...pageScope):await V.persistWorkspaceMutation(diskOperation,deleteId);}
  catch(error){outcome={state:'UNKNOWN',message:String(error?.message||error)};}
  if(outcome.state==='COMMITTED'){
   if(state===owner&&!V.saveBlocked)return true;
@@ -1511,7 +1511,7 @@ async function v77DeleteProject(id){
  return window.V13.deleteManagedProject(id);
 }
 async function v276DeleteProjectRegistry(id,diskOperation=null,progress=null){
- const persist=(undo,contextChange=false)=>v329PersistChange(state,undo,{contextChange,diskOperation});
+ const persist=(undo,contextChange=false)=>v329PersistChange(state,undo,{contextChange,diskOperation,deleteId:id});
  const all=v76ListProjects(),src=all.find(p=>p.id===id);
  if(!src)return false;
  if(!v76ValidateCanSwitch()||window.V13.persistencePending||window.V13.saveError||window.V13.saveBlocked){

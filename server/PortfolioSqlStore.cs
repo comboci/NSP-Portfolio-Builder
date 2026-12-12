@@ -40,10 +40,16 @@ public sealed class PortfolioRelationalStore(PortfolioDatabase database,Portfoli
     }
 
     // Revision and page overlays share a consistent transaction.
-    private async Task<WorkspaceSnapshot> ReadLockedAsync(DbConnection db,DbTransaction tx,CancellationToken ct)
+    private async Task<WorkspaceSnapshot> ReadLockedAsync(DbConnection db,DbTransaction tx,CancellationToken ct,bool readOnly=false)
     {
         WorkspaceSnapshot snapshot;
-        await using(var cmd=database.Command(database.Select("SELECT Revision,Payload,LastDiskOperation FROM dbo.PB_Workspace WITH(UPDLOCK,HOLDLOCK) WHERE Id=1","SELECT Revision,Payload,LastDiskOperation FROM PB_Workspace WHERE Id=1"),db,tx))
+        // SQL Server readers share the workspace lock; every workspace writer
+        // takes XLOCK before touching page/index rows (same lock order).
+        var statement=database.Select(readOnly
+            ?"SELECT Revision,Payload,LastDiskOperation FROM dbo.PB_Workspace WITH(HOLDLOCK) WHERE Id=1"
+            :"SELECT Revision,Payload,LastDiskOperation FROM dbo.PB_Workspace WITH(UPDLOCK,HOLDLOCK) WHERE Id=1",
+            "SELECT Revision,Payload,LastDiskOperation FROM PB_Workspace WHERE Id=1");
+        await using(var cmd=database.Command(statement,db,tx))
         await using(var rows=await cmd.ExecuteReaderAsync(ct))
         {
             if(!await rows.ReadAsync(ct))return new(false,0,null,null);
@@ -63,10 +69,14 @@ public sealed class PortfolioRelationalStore(PortfolioDatabase database,Portfoli
 
     public async Task<WorkspaceSnapshot> ReadAsync(CancellationToken ct)
     {
-        await using var db=await database.OpenAsync(ct);
-        await using var tx=await database.BeginAsync(db,ct,readOnly:true);
-        var snapshot=await ReadLockedAsync(db,tx,ct);
-        await tx.CommitAsync(ct);
+        WorkspaceSnapshot snapshot;
+        await using(var db=await database.OpenAsync(ct))
+        await using(var tx=await database.BeginAsync(db,ct,readOnly:true))
+        {
+            snapshot=await ReadLockedAsync(db,tx,ct,readOnly:true);
+            await tx.CommitAsync(ct);
+        }
+        // Immutable asset bytes need no live relational connection.
         return snapshot.Exists?snapshot with {Payload=await assets.ExpandAsync(snapshot.Payload!,ct)}:snapshot;
     }
 
@@ -75,22 +85,27 @@ public sealed class PortfolioRelationalStore(PortfolioDatabase database,Portfoli
         WorkspaceJson.ValidateId(input.ProjectId);WorkspaceJson.ValidateId(input.PortfolioId);WorkspaceJson.ValidateId(input.PageId);
         if(input.ExpectedRevision<1||input.ExpectedRevision>=9_007_199_254_740_991L||string.IsNullOrWhiteSpace(input.Payload)||input.Payload.Length>16_000_000)
             throw new ArgumentException("Invalid page write.");
+        string title;
+        CompactWorkspace compact;
         using(var pageDocument=JsonDocument.Parse(input.Payload,new JsonDocumentOptions{MaxDepth=256}))
-            WorkspaceWritePolicy.ValidatePage(pageDocument.RootElement);
-        var page=WorkspaceJson.Parse(input.Payload) as System.Text.Json.Nodes.JsonObject??throw new ArgumentException("Page must be an object.");
-        if(WorkspaceJson.Text(page["id"])!=input.PageId)throw new ArgumentException("Page identity mismatch.");
-        var title=Title(WorkspaceJson.Text(page["title"])??"","Page");
-        var compact=await assets.CompactAsync(input.Payload,ct);
+        {
+            var page=pageDocument.RootElement;
+            WorkspaceWritePolicy.ValidatePage(page);
+            if(Text(page,"id")!=input.PageId)throw new ArgumentException("Page identity mismatch.");
+            title=Title(Text(page,"title"),"Page");
+            compact=assets.PrepareInline(input.Payload,page,ct);
+        }
         await using var db=await database.OpenAsync(ct);
         await using var tx=await database.BeginAsync(db,ct);
         long current;
-        await using(var lockRow=database.Command(database.Select("SELECT Revision FROM dbo.PB_Workspace WITH(UPDLOCK,HOLDLOCK) WHERE Id=1","SELECT Revision FROM PB_Workspace WHERE Id=1"),db,tx))
+        await using(var lockRow=database.Command(database.Select("SELECT Revision FROM dbo.PB_Workspace WITH(XLOCK,HOLDLOCK) WHERE Id=1","SELECT Revision FROM PB_Workspace WHERE Id=1"),db,tx))
             current=Convert.ToInt64(await lockRow.ExecuteScalarAsync(ct)??0);
         if(current!=input.ExpectedRevision)throw new RevisionConflictException("WRITE_CONFLICT: workspace revision changed.");
         long next=current+1;
         await using(var cmd=database.Command(database.Select(@"
 UPDATE dbo.PB_Page SET PagePayload=@payload,PageRevision=@revision,Title=@title
- WHERE ProjectId COLLATE Latin1_General_100_BIN2=@project AND PortfolioId COLLATE Latin1_General_100_BIN2=@portfolio AND Id COLLATE Latin1_General_100_BIN2=@page
+ WHERE ProjectId=@project AND PortfolioId=@portfolio AND Id=@page
+ AND ProjectId COLLATE Latin1_General_100_BIN2=@project AND PortfolioId COLLATE Latin1_General_100_BIN2=@portfolio AND Id COLLATE Latin1_General_100_BIN2=@page
  AND DATALENGTH(ProjectId)=DATALENGTH(@project) AND DATALENGTH(PortfolioId)=DATALENGTH(@portfolio) AND DATALENGTH(Id)=DATALENGTH(@page);
 SELECT @@ROWCOUNT;","UPDATE PB_Page SET PagePayload=@payload,PageRevision=@revision,Title=@title WHERE ProjectId=@project COLLATE BINARY AND PortfolioId=@portfolio COLLATE BINARY AND Id=@page COLLATE BINARY RETURNING 1"),db,tx))
         {
@@ -102,7 +117,7 @@ SELECT @@ROWCOUNT;","UPDATE PB_Page SET PagePayload=@payload,PageRevision=@revis
             PortfolioDatabase.Add(cmd,"@page",DbType.String,150,input.PageId);
             if(Convert.ToInt32(await cmd.ExecuteScalarAsync(ct))!=1)throw new ArgumentException("Page not found in the specified project/portfolio.");
         }
-        await assets.RegisterInlineAsync(db,tx,compact.Images,ct);
+        await assets.CommitInlineAsync(db,tx,compact,ct);
         await ExecuteAsync(db,tx,database.Select("UPDATE dbo.PB_Workspace SET Revision=@rev,UpdatedAtUtc=SYSUTCDATETIME(),UpdatedBy=@actor WHERE Id=1","UPDATE PB_Workspace SET Revision=@rev,UpdatedAtUtc=strftime('%Y-%m-%d %H:%M:%f','now'),UpdatedBy=@actor WHERE Id=1"),ct,
             ("@rev",next),("@actor",actor[..Math.Min(actor.Length,200)]));
         await tx.CommitAsync(ct);
@@ -134,16 +149,23 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
             throw new ArgumentException("Workspace must be nonempty and <=16 million UTF-16 characters.");
 
         // Do all shape and ownership checks BEFORE opening a write transaction.
-        List<IndexedProject> projection = BuildIndex(update.Payload);
         if(deleteProjectId is not null)WorkspaceJson.ValidateId(deleteProjectId);
-        // A rejected deletion must not create new files before its scope is proven.
-        CompactWorkspace? compact=deleteProjectId is null?await assets.CompactAsync(update.Payload,ct):null;
+        List<IndexedProject> projection;
+        CompactWorkspace compact;
+        using(var document=JsonDocument.Parse(update.Payload,new JsonDocumentOptions{MaxDepth=256}))
+        {
+            var root=document.RootElement;
+            projection=BuildIndex(root);
+            // All image decoding/hashing is pure preparation. No file is written
+            // until the locked CAS, deletion/restore and relational checks pass.
+            compact=assets.PrepareInline(update.Payload,root,ct);
+        }
         await using var db=await database.OpenAsync(ct);
         await using var tx=await database.BeginAsync(db,ct);
         long current = 0;
         bool exists = false;
         await using (var read = database.Command(
-            database.Select("SELECT Revision FROM dbo.PB_Workspace WITH (UPDLOCK,HOLDLOCK) WHERE Id=1","SELECT Revision FROM PB_Workspace WHERE Id=1"),db,tx))
+            database.Select("SELECT Revision FROM dbo.PB_Workspace WITH (XLOCK,HOLDLOCK) WHERE Id=1","SELECT Revision FROM PB_Workspace WHERE Id=1"),db,tx))
         {
             var result = await read.ExecuteScalarAsync(ct);
             if (result is not null && result != DBNull.Value) { current = Convert.ToInt64(result); exists = true; }
@@ -178,7 +200,6 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
             PortfolioDatabase.Add(checkpoint,"@actor",DbType.String,200,actor[..Math.Min(actor.Length,200)]);
             await checkpoint.ExecuteNonQueryAsync(ct);
         }
-        compact??=await assets.CompactAsync(update.Payload,ct);
         long next = current + 1;
         await using (var cmd = database.Command(exists ?
             database.Select("UPDATE dbo.PB_Workspace SET Revision=@revision,Payload=@payload,LastDiskOperation=COALESCE(@receipt,LastDiskOperation),UpdatedAtUtc=SYSUTCDATETIME(),UpdatedBy=@actor WHERE Id=1","UPDATE PB_Workspace SET Revision=@revision,Payload=@payload,LastDiskOperation=COALESCE(@receipt,LastDiskOperation),UpdatedAtUtc=strftime('%Y-%m-%d %H:%M:%f','now'),UpdatedBy=@actor WHERE Id=1") :
@@ -200,7 +221,7 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
             // collation for its key constraints. Never merge ordinal IDs.
             throw new ArgumentException("SQL Server identity collision: the database key collation cannot represent these distinct identifiers. No workspace change was committed.",e);
         }
-        await assets.RegisterInlineAsync(db,tx,compact.Images,ct);
+        await assets.CommitInlineAsync(db,tx,compact,ct);
         await tx.CommitAsync(ct);
         return next;
     }
@@ -220,7 +241,7 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
         {
             using var validated=JsonDocument.Parse(payload,new JsonDocumentOptions{MaxDepth=256});
             WorkspaceWritePolicy.ValidateWorkspace(validated.RootElement);
-            _=await assets.ExpandAsync(payload,ct);
+            await assets.ValidateStoredImagesAsync(payload,ct);
         }
         long id;
         await using (var cmd = database.Command(
@@ -252,13 +273,16 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
     public async Task<BackupSnapshot?> ReadBackupAsync(long id,CancellationToken ct)
     {
         if(id<=0)return null;
-        await using var db=await database.OpenAsync(ct);
-        await using var cmd=database.Command(
-            database.Select("SELECT Id,Name,WorkspaceRevision,CreatedAtUtc,RawOnly,Payload FROM dbo.PB_Backup WHERE Id=@id","SELECT Id,Name,WorkspaceRevision,CreatedAtUtc,RawOnly,Payload FROM PB_Backup WHERE Id=@id"),db);
-        PortfolioDatabase.Add(cmd,"@id",DbType.Int64,0,id);
-        await using var row=await cmd.ExecuteReaderAsync(ct);
-        if(!await row.ReadAsync(ct))return null;
-        var backup=new BackupSnapshot(row.GetInt64(0),row.GetString(1),row.GetInt64(2),row.GetDateTime(3),row.GetBoolean(4),row.GetString(5));
+        BackupSnapshot backup;
+        await using(var db=await database.OpenAsync(ct))
+        await using(var cmd=database.Command(
+            database.Select("SELECT Id,Name,WorkspaceRevision,CreatedAtUtc,RawOnly,Payload FROM dbo.PB_Backup WHERE Id=@id","SELECT Id,Name,WorkspaceRevision,CreatedAtUtc,RawOnly,Payload FROM PB_Backup WHERE Id=@id"),db))
+        {
+            PortfolioDatabase.Add(cmd,"@id",DbType.Int64,0,id);
+            await using var row=await cmd.ExecuteReaderAsync(ct);
+            if(!await row.ReadAsync(ct))return null;
+            backup=new(row.GetInt64(0),row.GetString(1),row.GetInt64(2),row.GetDateTime(3),row.GetBoolean(4),row.GetString(5));
+        }
         // Forensic copies remain readable even when an asset is missing.
         return backup.RawOnly?backup:backup with {Payload=await assets.ExpandAsync(backup.Payload,ct)};
     }
@@ -295,10 +319,8 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
     }
     private static string Title(string value,string fallback)
         => string.IsNullOrWhiteSpace(value)?fallback:value[..Math.Min(value.Length,250)];
-    private static List<IndexedProject> BuildIndex(string json)
+    private static List<IndexedProject> BuildIndex(JsonElement root)
     {
-        using var doc=JsonDocument.Parse(json,new JsonDocumentOptions{MaxDepth=256});
-        var root=doc.RootElement;
         WorkspaceWritePolicy.ValidateWorkspace(root);
         if(root.ValueKind!=JsonValueKind.Object||!root.TryGetProperty("portfolios",out var rootPortfolios)
             ||rootPortfolios.ValueKind!=JsonValueKind.Array)
@@ -351,84 +373,105 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
 
     private async Task SyncProjectIndexAsync(DbConnection db,DbTransaction tx,List<IndexedProject> desired,CancellationToken ct)
     {
-        // Upsert order: projects => portfolios => pages; prune reverse order.
-        // Every mutation runs under the SAME transaction as PB_Workspace.
-        var wantedProjects=new HashSet<string>(desired.Select(p=>p.Id),StringComparer.Ordinal);
-        var wantedPortfolios=new HashSet<string>(StringComparer.Ordinal);
-        var wantedPages=new HashSet<string>(StringComparer.Ordinal);
+        // Read only compact relational metadata, not page payloads. A stable
+        // CAS writer lock covers this entire differential plan and verification.
+        // Tuple keys use ordinal string equality (no database collation aliases).
+        string projectsSql=database.Select("SELECT Id,Name,Position FROM dbo.PB_Project","SELECT Id,Name,Position FROM PB_Project");
+        string portfoliosSql=database.Select("SELECT ProjectId,Id,Name,Position FROM dbo.PB_Portfolio","SELECT ProjectId,Id,Name,Position FROM PB_Portfolio");
+        string pagesSql=database.Select(
+            "SELECT ProjectId,PortfolioId,Id,Title,Position,CASE WHEN PagePayload IS NOT NULL OR PageRevision IS NOT NULL THEN 1 ELSE 0 END FROM dbo.PB_Page",
+            "SELECT ProjectId,PortfolioId,Id,Title,Position,CASE WHEN PagePayload IS NOT NULL OR PageRevision IS NOT NULL THEN 1 ELSE 0 END FROM PB_Page");
+        static string ProjectKey(DbDataReader r)=>r.GetString(0);
+        static (string,string) PortfolioKey(DbDataReader r)=>(r.GetString(0),r.GetString(1));
+        static (string,string,string) PageKey(DbDataReader r)=>(r.GetString(0),r.GetString(1),r.GetString(2));
+        var existingProjects=await ReadIndexAsync(db,tx,projectsSql,ProjectKey,1,false,ct);
+        var existingPortfolios=await ReadIndexAsync(db,tx,portfoliosSql,PortfolioKey,2,false,ct);
+        var existingPages=await ReadIndexAsync(db,tx,pagesSql,PageKey,3,true,ct);
+        var wantedProjects=new Dictionary<string,IndexMetadata>(StringComparer.Ordinal);
+        var wantedPortfolios=new Dictionary<(string,string),IndexMetadata>();
+        var wantedPages=new Dictionary<(string,string,string),IndexMetadata>();
         foreach(var project in desired)
         {
-            await ExecuteAsync(db,tx,database.Select(@"UPDATE dbo.PB_Project SET Name=@name,Position=@pos,UpdatedAtUtc=SYSUTCDATETIME() WHERE Id=@id AND Id COLLATE Latin1_General_100_BIN2=@id AND DATALENGTH(Id)=DATALENGTH(@id);
+            wantedProjects.Add(project.Id,new(project.Name,project.Position));
+            foreach(var pf in project.Portfolios)
+            {
+                wantedPortfolios.Add((project.Id,pf.Id),new(pf.Name,pf.Position));
+                foreach(var page in pf.Pages)
+                    wantedPages.Add((project.Id,pf.Id,page.Id),new(page.Title,page.Position));
+            }
+        }
+
+        // Preserve upsert-before-prune order. A legacy collation collision is
+        // still rejected, never converted into a delete-and-reinsert alias.
+        foreach(var project in desired)
+        {
+            if(WorkspaceIndexDiff.NeedsWrite(existingProjects,project.Id,wantedProjects[project.Id]))
+                await ExecuteAsync(db,tx,database.Select(@"UPDATE dbo.PB_Project SET Name=@name,Position=@pos,UpdatedAtUtc=SYSUTCDATETIME() WHERE Id=@id AND Id COLLATE Latin1_General_100_BIN2=@id AND DATALENGTH(Id)=DATALENGTH(@id);
 IF @@ROWCOUNT=0 INSERT dbo.PB_Project(Id,Name,Position) VALUES(@id,@name,@pos);","INSERT INTO PB_Project(Id,Name,Position) VALUES(@id,@name,@pos) ON CONFLICT(Id) DO UPDATE SET Name=excluded.Name,Position=excluded.Position,UpdatedAtUtc=strftime('%Y-%m-%d %H:%M:%f','now')"),
                 ct,("@id",project.Id),("@name",project.Name),("@pos",project.Position));
             foreach(var pf in project.Portfolios)
             {
-                string key=project.Id+"\u001f"+pf.Id;wantedPortfolios.Add(key);
-                await ExecuteAsync(db,tx,database.Select(@"UPDATE dbo.PB_Portfolio SET Name=@name,Position=@pos WHERE ProjectId=@project AND ProjectId COLLATE Latin1_General_100_BIN2=@project AND DATALENGTH(ProjectId)=DATALENGTH(@project) AND Id=@id AND Id COLLATE Latin1_General_100_BIN2=@id AND DATALENGTH(Id)=DATALENGTH(@id);
+                var portfolioKey=(project.Id,pf.Id);
+                if(WorkspaceIndexDiff.NeedsWrite(existingPortfolios,portfolioKey,wantedPortfolios[portfolioKey]))
+                    await ExecuteAsync(db,tx,database.Select(@"UPDATE dbo.PB_Portfolio SET Name=@name,Position=@pos WHERE ProjectId=@project AND ProjectId COLLATE Latin1_General_100_BIN2=@project AND DATALENGTH(ProjectId)=DATALENGTH(@project) AND Id=@id AND Id COLLATE Latin1_General_100_BIN2=@id AND DATALENGTH(Id)=DATALENGTH(@id);
 IF @@ROWCOUNT=0 INSERT dbo.PB_Portfolio(ProjectId,Id,Name,Position) VALUES(@project,@id,@name,@pos);","INSERT INTO PB_Portfolio(ProjectId,Id,Name,Position) VALUES(@project,@id,@name,@pos) ON CONFLICT(ProjectId,Id) DO UPDATE SET Name=excluded.Name,Position=excluded.Position"),
                     ct,("@project",project.Id),("@id",pf.Id),("@name",pf.Name),("@pos",pf.Position));
                 foreach(var page in pf.Pages)
                 {
-                    wantedPages.Add(key+"\u001f"+page.Id);
-                    await ExecuteAsync(db,tx,database.Select(@"UPDATE dbo.PB_Page SET Title=@name,Position=@pos,PagePayload=NULL,PageRevision=NULL WHERE ProjectId=@project AND ProjectId COLLATE Latin1_General_100_BIN2=@project AND DATALENGTH(ProjectId)=DATALENGTH(@project) AND PortfolioId=@portfolio AND PortfolioId COLLATE Latin1_General_100_BIN2=@portfolio AND DATALENGTH(PortfolioId)=DATALENGTH(@portfolio) AND Id=@id AND Id COLLATE Latin1_General_100_BIN2=@id AND DATALENGTH(Id)=DATALENGTH(@id);
+                    var pageKey=(project.Id,pf.Id,page.Id);
+                    // An outstanding overlay must be cleared on EVERY full save,
+                    // even when its title and position have not changed.
+                    if(WorkspaceIndexDiff.NeedsWrite(existingPages,pageKey,wantedPages[pageKey]))
+                        await ExecuteAsync(db,tx,database.Select(@"UPDATE dbo.PB_Page SET Title=@name,Position=@pos,PagePayload=NULL,PageRevision=NULL WHERE ProjectId=@project AND ProjectId COLLATE Latin1_General_100_BIN2=@project AND DATALENGTH(ProjectId)=DATALENGTH(@project) AND PortfolioId=@portfolio AND PortfolioId COLLATE Latin1_General_100_BIN2=@portfolio AND DATALENGTH(PortfolioId)=DATALENGTH(@portfolio) AND Id=@id AND Id COLLATE Latin1_General_100_BIN2=@id AND DATALENGTH(Id)=DATALENGTH(@id);
 IF @@ROWCOUNT=0 INSERT dbo.PB_Page(ProjectId,PortfolioId,Id,Title,Position) VALUES(@project,@portfolio,@id,@name,@pos);","INSERT INTO PB_Page(ProjectId,PortfolioId,Id,Title,Position) VALUES(@project,@portfolio,@id,@name,@pos) ON CONFLICT(ProjectId,PortfolioId,Id) DO UPDATE SET Title=excluded.Title,Position=excluded.Position,PagePayload=NULL,PageRevision=NULL"),
                         ct,("@project",project.Id),("@portfolio",pf.Id),("@id",page.Id),("@name",page.Title),("@pos",page.Position));
                 }
             }
         }
-        var stalePages=new List<(string,string,string)>();
-        await using(var cmd=database.Command(database.Select("SELECT ProjectId,PortfolioId,Id FROM dbo.PB_Page","SELECT ProjectId,PortfolioId,Id FROM PB_Page"),db,tx))
-        await using(var rows=await cmd.ExecuteReaderAsync(ct))
-            while(await rows.ReadAsync(ct))
-            {
-                var a=rows.GetString(0);var b=rows.GetString(1);var c=rows.GetString(2);
-                if(!wantedPages.Contains(a+"\u001f"+b+"\u001f"+c))stalePages.Add((a,b,c));
-            }
-        foreach(var (a,b,c) in stalePages)
+        foreach(var (a,b,c) in existingPages.Keys.Where(k=>!wantedPages.ContainsKey(k)))
             await ExecuteAsync(db,tx,database.Select("DELETE dbo.PB_Page WHERE ProjectId=@project AND ProjectId COLLATE Latin1_General_100_BIN2=@project AND DATALENGTH(ProjectId)=DATALENGTH(@project) AND PortfolioId=@portfolio AND PortfolioId COLLATE Latin1_General_100_BIN2=@portfolio AND DATALENGTH(PortfolioId)=DATALENGTH(@portfolio) AND Id=@id AND Id COLLATE Latin1_General_100_BIN2=@id AND DATALENGTH(Id)=DATALENGTH(@id)","DELETE FROM PB_Page WHERE ProjectId=@project AND PortfolioId=@portfolio AND Id=@id"),ct,
                 ("@project",a),("@portfolio",b),("@id",c));
-        var stalePortfolios=new List<(string,string)>();
-        await using(var cmd=database.Command(database.Select("SELECT ProjectId,Id FROM dbo.PB_Portfolio","SELECT ProjectId,Id FROM PB_Portfolio"),db,tx))
-        await using(var rows=await cmd.ExecuteReaderAsync(ct))
-            while(await rows.ReadAsync(ct))
-            {
-                var a=rows.GetString(0);var b=rows.GetString(1);
-                if(!wantedPortfolios.Contains(a+"\u001f"+b))stalePortfolios.Add((a,b));
-            }
-        foreach(var (a,b) in stalePortfolios)
+        foreach(var (a,b) in existingPortfolios.Keys.Where(k=>!wantedPortfolios.ContainsKey(k)))
             await ExecuteAsync(db,tx,database.Select("DELETE dbo.PB_Portfolio WHERE ProjectId=@project AND ProjectId COLLATE Latin1_General_100_BIN2=@project AND DATALENGTH(ProjectId)=DATALENGTH(@project) AND Id=@id AND Id COLLATE Latin1_General_100_BIN2=@id AND DATALENGTH(Id)=DATALENGTH(@id)","DELETE FROM PB_Portfolio WHERE ProjectId=@project AND Id=@id"),ct,("@project",a),("@id",b));
-        var staleProjects=new List<string>();
-        await using(var cmd=database.Command(database.Select("SELECT Id FROM dbo.PB_Project","SELECT Id FROM PB_Project"),db,tx))
-        await using(var rows=await cmd.ExecuteReaderAsync(ct))
-            while(await rows.ReadAsync(ct))
-                if(!wantedProjects.Contains(rows.GetString(0)))staleProjects.Add(rows.GetString(0));
-        foreach(var id in staleProjects)
+        foreach(var id in existingProjects.Keys.Where(k=>!wantedProjects.ContainsKey(k)))
             await ExecuteAsync(db,tx,database.Select("DELETE dbo.PB_Project WHERE Id=@id AND Id COLLATE Latin1_General_100_BIN2=@id AND DATALENGTH(Id)=DATALENGTH(@id)","DELETE FROM PB_Project WHERE Id=@id"),ct,("@id",id));
 
-        // Do not commit the JSON snapshot if its relational ownership index
-        // differs by even one ordinal identity. Verify under the same CAS lock.
-        await VerifyIndexKeysAsync(db,tx,database.Select("SELECT Id FROM dbo.PB_Project","SELECT Id FROM PB_Project"),wantedProjects,r=>r.GetString(0),ct);
-        await VerifyIndexKeysAsync(db,tx,database.Select("SELECT ProjectId,Id FROM dbo.PB_Portfolio","SELECT ProjectId,Id FROM PB_Portfolio"),wantedPortfolios,r=>r.GetString(0)+"\u001f"+r.GetString(1),ct);
-        await VerifyIndexKeysAsync(db,tx,database.Select("SELECT ProjectId,PortfolioId,Id FROM dbo.PB_Page","SELECT ProjectId,PortfolioId,Id FROM PB_Page"),wantedPages,r=>r.GetString(0)+"\u001f"+r.GetString(1)+"\u001f"+r.GetString(2),ct);
+        // Keep the post-write proof from AUD-03 and strengthen it to include
+        // exact names/positions and overlay removal, not just key presence.
+        WorkspaceIndexDiff.Verify(wantedProjects,await ReadIndexAsync(db,tx,projectsSql,ProjectKey,1,false,ct));
+        WorkspaceIndexDiff.Verify(wantedPortfolios,await ReadIndexAsync(db,tx,portfoliosSql,PortfolioKey,2,false,ct));
+        WorkspaceIndexDiff.Verify(wantedPages,await ReadIndexAsync(db,tx,pagesSql,PageKey,3,true,ct));
     }
 
-    private async Task VerifyIndexKeysAsync(DbConnection db,DbTransaction tx,string statement,
-        HashSet<string> expected,Func<DbDataReader,string> key,CancellationToken ct)
+    private async Task<Dictionary<TKey,IndexMetadata>> ReadIndexAsync<TKey>(DbConnection db,DbTransaction tx,string statement,
+        Func<DbDataReader,TKey> key,int nameColumn,bool hasOverlay,CancellationToken ct) where TKey:notnull
     {
-        var actual=new HashSet<string>(StringComparer.Ordinal);
+        var actual=new Dictionary<TKey,IndexMetadata>();
         await using var cmd=database.Command(statement,db,tx);
         await using var rows=await cmd.ExecuteReaderAsync(ct);
         while(await rows.ReadAsync(ct))
-            if(!actual.Add(key(rows)))throw new InvalidDataException("Duplicate exact index identity.");
-        if(!actual.SetEquals(expected))
-            throw new InvalidDataException("Relational index identity does not match the workspace snapshot. Transaction refused.");
+            if(!actual.TryAdd(key(rows),new(rows.GetString(nameColumn),rows.GetInt32(nameColumn+1),
+                hasOverlay&&rows.GetInt32(nameColumn+2)!=0)))
+                throw new InvalidDataException("Duplicate exact index identity.");
+        return actual;
     }
 
     private async Task ExecuteAsync(DbConnection db,DbTransaction tx,string statement,
         CancellationToken ct,params (string Name,object Value)[] parameters)
     {
         await using var cmd=database.Command(statement,db,tx);
-        foreach(var (name,value) in parameters)PortfolioDatabase.AddInferred(cmd,name,value);
+        foreach(var (name,value) in parameters)
+        {
+            // Fixed SQL parameter lengths improve plan reuse; keep exact binary
+            // predicates and the existing string/position value semantics.
+            if(value is int)PortfolioDatabase.Add(cmd,name,DbType.Int32,0,value);
+            else if(value is long)PortfolioDatabase.Add(cmd,name,DbType.Int64,0,value);
+            else if(value is string&&(name is "@project" or "@portfolio" or "@id"))
+                PortfolioDatabase.Add(cmd,name,DbType.String,150,value);
+            else if(value is string&&(name is "@name" or "@actor"))
+                PortfolioDatabase.Add(cmd,name,DbType.String,name=="@actor"?200:250,value);
+            else PortfolioDatabase.AddInferred(cmd,name,value);
+        }
         await cmd.ExecuteNonQueryAsync(ct);
     }
 }
