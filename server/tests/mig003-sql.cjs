@@ -60,6 +60,9 @@ function sql(query){
   fs.writeFileSync(assetFile,damaged);
   await http('v1/assets/'+digest,'GET',null,503);
   await http('v1/assets','POST',assetForm('p2',original),503);
+  const backupCount=(await http('v1/backups')).length;
+  await http('v1/backups','POST',{name:'must not accept corrupt asset',expectedRevision:1},503);
+  assert.equal((await http('v1/backups')).length,backupCount);
   assert.deepEqual(fs.readFileSync(assetFile),damaged,'integrity error must not overwrite existing data');
   assert.match(sql("SET NOCOUNT ON; SELECT COUNT(*) FROM dbo.PB_ProjectAsset"),/^1$/);
  }finally{fs.writeFileSync(assetFile,original);}
@@ -116,6 +119,7 @@ function sql(query){
  await http('v1/transport/zip/import','POST',new Uint8Array([0,1,2]),400);
  // MIG-005: explicit CAS restore preserves a complete pre-restore snapshot.
  const raw=await http('v1/backups','POST',{name:'raw only',expectedRevision:3,rawOnly:true});
+ assert.match((await http('v1/backups/'+raw.id)).payload,/\$nspStoredImageV3/,'raw-only retrieval retains compact forensic data');
  const checkpointCount=(await http('v1/backups')).length;
  await http('v1/backups/'+backup.id+'/restore','POST',{expectedRevision:3,confirm:false},400);
  await http('v1/backups/'+raw.id+'/restore','POST',{expectedRevision:3,confirm:true},400);

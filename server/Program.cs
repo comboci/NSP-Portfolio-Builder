@@ -5,6 +5,12 @@ using Microsoft.Data.SqlClient;
 using Microsoft.Data.Sqlite;
 using NSP.Portfolio.Server;
 
+if(SqliteRecovery.IsCommand(args))
+{
+    SqliteRecovery.Run(args);
+    return;
+}
+
 bool initializeSqlite=args.Contains("--initialize-sqlite",StringComparer.Ordinal);
 var builder=WebApplication.CreateBuilder(args.Where(a=>a!="--initialize-sqlite").ToArray());
 builder.WebHost.ConfigureKestrel(options=>options.Limits.MaxRequestBodySize=64L*1024*1024);

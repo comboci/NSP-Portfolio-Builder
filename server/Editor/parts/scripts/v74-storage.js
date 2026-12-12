@@ -474,8 +474,8 @@ async function restore(payload,confirmed=false){
    V.blockMutationRecovery(message);
    restoreFailure=Error(message);
   }else{
-   if(String(error?.message||error).includes('WRITE_CONFLICT')){
-    V.saveBlocked=true;lastError=String(error?.message||error);
+   if(/WRITE_CONFLICT|WRITE_UNCERTAIN/.test(String(error?.code||'')+' '+String(error?.message||error))){
+    V.blockMutationRecovery(String(error?.message||error));
    }
    restoreFailure=error;
   }

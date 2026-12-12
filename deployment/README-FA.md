@@ -48,6 +48,8 @@ HTTP غیرlocalhost Secure Context نیست: Web Crypto subtle و File System A
 در GWD V304 فقط از مسیر اختصاصی File > NSP Portfolio HTTP (5088) برای این پروژه استفاده کنید؛ نه مسیر عمومی New Project/Auto Deploy. این مسیر برای حفظ SQL کم‌اختیار و Release identity تعریف شده است. پروفایل NSPOffice تغییر نکرده.
 
 ## بکاپ و بازیابی
+
+برای نصب SQLite، از [ابزار Native بکاپ و بازیابی آزمایشی SQLite](SQLITE-RECOVERY.md) استفاده کنید؛ دستورهای PowerShell SQL Server زیر برای SQLite نیستند. بسته جدید شامل DB و Asset ثبت‌شده است و تنظیمات محرمانه اتصال Office و کلیدها جداگانه مدیریت می‌شوند. بازیابی فقط در DataRoot جدید انجام می‌شود.
 - POST /api/v1/backups/{id}/restore با expectedRevision و confirm:true برای Manager؛ raw-only رد می‌شود، snapshot قبل از Restore در همان تراکنش ثبت می‌شود.
 - بکاپ فیزیکی SQL COPY_ONLY WITH CHECKSUM و RESTORE VERIFYONLY، سپس کپی Asset و SHA-256. هیچ عامل خارجی نباید هم‌زمان Asset را حذف/تغییر دهد.
 - .\Backup-NSPPortfolio.ps1 -SqlInstance localhost -Apply

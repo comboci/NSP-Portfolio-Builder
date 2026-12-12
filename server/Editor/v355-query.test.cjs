@@ -341,20 +341,23 @@ async function auditRestoreMigration(querySource,storageSource,assert){
   projectWorkspaces:[{id:'inactive',data:{portfolios:[{nspDataProfiles:[second],nspDataControls:[auditContext('legacy','r2')]}]}}]};
  const start=storageSource.indexOf('async function restore(payload,confirmed=false){'),end=storageSource.indexOf('reset=async function()',start);
  assert.ok(start>=0&&end>start);
- let writes=[],events=[],failWrite=false,accept=true;
+ let writes=[],events=[],failWrite=false,uncertain=false,accept=true;
  const owner={activeWorkspaceId:'current',globalQueries:[auditDefinition('destination','Destination','r9','Tabriz')]};
- const V={nsp:logic,flushStorage:async()=>{},blockMutationRecovery:()=>{},media:{clearLibraryHistory:()=>{}},requireNoPendingDiskOperation:async()=>{}};
+ const V={nsp:logic,flushStorage:async()=>{},blockMutationRecovery:()=>{V.saveBlocked=true;},media:{clearLibraryHistory:()=>{}},requireNoPendingDiskOperation:async()=>{}};
  const environment=new Function('V','initial','normalizeRestoreWorkspace','v78GlobalFields','v13Copy','backupScenes','hasUnsavedTemplateDraft','confirm','v290RestoreSummary','cover','document','save','createBrowserBackup','write','v13ResetEditorContext','status','render',
   "let state=initial,ready=true,browserRevision=1,revision=1,lastPayload='',selected=null,vGeLegacyFullSaveRequired=false,completed=0,lastError='';const failedWrites=new Map();\n"+
   storageSource.slice(start,end)+'\nreturn {restore,state:()=>state};')(
   V,owner,JSON.parse,['globalQueries'],v=>JSON.parse(JSON.stringify(v)),()=>[],()=>false,()=>accept,()=>'',{remove(){},textContent:''},{body:{appendChild(){}},querySelector(){return null;}},
-  ()=>{events.push('save-current');return true;},async()=>{events.push('backup-current');},async payload=>{events.push('write');if(failWrite)throw Error('simulated write rejection');writes.push(JSON.parse(payload));},
+  ()=>{events.push('save-current');return true;},async()=>{events.push('backup-current');},async payload=>{events.push('write');if(uncertain)throw Object.assign(Error('no definitive receipt'),{code:'WRITE_UNCERTAIN'});if(failWrite)throw Error('simulated write rejection');writes.push(JSON.parse(payload));},
   ()=>{},()=>{},()=>{});
  const raw=JSON.stringify(backup),old=JSON.stringify(owner);
  accept=false;await environment.restore(raw);assert.equal(writes.length,0);assert.equal(events.length,0);assert.equal(environment.state(),owner);
  accept=true;failWrite=true;await assert.rejects(()=>environment.restore(raw,true),/simulated write rejection/);
  assert.equal(writes.length,0);assert.equal(environment.state(),owner);assert.equal(JSON.stringify(owner),old);
- failWrite=false;events=[];assert.equal(await environment.restore(raw,true),true);
+ failWrite=false;uncertain=true;
+ await assert.rejects(()=>environment.restore(raw,true),/no definitive receipt/);
+ assert.equal(V.saveBlocked,true);assert.equal(environment.state(),owner);assert.equal(writes.length,0);
+ uncertain=false;V.saveBlocked=false;events=[];assert.equal(await environment.restore(raw,true),true);
  assert.equal(writes.length,1);assert.deepEqual(events,['save-current','backup-current','write']);
  const stored=writes[0],other=stored.projectWorkspaces[0].data.portfolios[0];
  assert.equal(stored.globalQueries.length,2);assert.deepEqual(stored.globalTemplates.globalQueries,stored.globalQueries);

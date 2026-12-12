@@ -215,6 +215,13 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
         if(!snapshot.Exists)throw new InvalidOperationException("No saved workspace to back up.");
         long revision=snapshot.Revision;string payload=snapshot.Payload!;
         if (revision!=input.ExpectedRevision) throw new RevisionConflictException("WRITE_CONFLICT: backup revision changed.");
+        // A named recovery snapshot is not a forensic/raw copy.
+        if(!input.RawOnly)
+        {
+            using var validated=JsonDocument.Parse(payload,new JsonDocumentOptions{MaxDepth=256});
+            WorkspaceWritePolicy.ValidateWorkspace(validated.RootElement);
+            _=await assets.ExpandAsync(payload,ct);
+        }
         long id;
         await using (var cmd = database.Command(
             database.Select("INSERT dbo.PB_Backup(Name,WorkspaceRevision,Payload,CreatedBy,RawOnly) OUTPUT INSERTED.Id VALUES(@name,@rev,@payload,@actor,@raw)","INSERT INTO PB_Backup(Name,WorkspaceRevision,Payload,CreatedBy,RawOnly) VALUES(@name,@rev,@payload,@actor,@raw) RETURNING Id"),db,tx))
@@ -252,7 +259,8 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
         await using var row=await cmd.ExecuteReaderAsync(ct);
         if(!await row.ReadAsync(ct))return null;
         var backup=new BackupSnapshot(row.GetInt64(0),row.GetString(1),row.GetInt64(2),row.GetDateTime(3),row.GetBoolean(4),row.GetString(5));
-        return backup with {Payload=await assets.ExpandAsync(backup.Payload,ct)};
+        // Forensic copies remain readable even when an asset is missing.
+        return backup.RawOnly?backup:backup with {Payload=await assets.ExpandAsync(backup.Payload,ct)};
     }
 
     public async Task<long> RestoreBackupAsync(long id,RestoreWrite input,string actor,CancellationToken ct)

@@ -41,6 +41,9 @@ async function ready(expected=200){
   assert.equal(db.prepare('PRAGMA foreign_key_check').all().length,0);
  }finally{db.close();}
  console.log('PASS MIG-006B SQLite explicit initialization, missing-file fail-closed, shared API contract, concurrent CAS, restart and integrity checks.');
+ await stop();
+ execFileSync(process.execPath,[path.join(__dirname,'sqlite-recovery.cjs')],{env:{...env,NSP_RECOVERY_FIXTURE_ROOT:tmp,NSP_RECOVERY_FIXTURE_KIND:'workspace'},stdio:'inherit'});
+ start();await ready();
  execFileSync(process.execPath,[path.join(__dirname,'identity-parity.cjs')],{env:{...env,NSP_IDENTITY_FIXTURE:'binary'},stdio:'inherit'});
  // MIG-006C revised scope: fresh SQLite production installation, not data conversion.
  await stop();
@@ -150,5 +153,6 @@ async function ready(expected=200){
  assert.equal((await post('login',{userName:'admin',password})).status,200);
  await stop();
  console.log('PASS optional password change for new and legacy manager/reader, role isolation, voluntary password change, session invalidation and restart.');
+ execFileSync(process.execPath,[path.join(__dirname,'sqlite-recovery.cjs')],{env:{...env,NSP_RECOVERY_FIXTURE_ROOT:accountRoot,NSP_RECOVERY_FIXTURE_KIND:'accounts'},stdio:'inherit'});
 
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await stop();fs.rmSync(tmp,{recursive:true,force:true});});
