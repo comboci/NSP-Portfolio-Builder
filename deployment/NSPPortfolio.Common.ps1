@@ -66,7 +66,36 @@ function Get-NspInventory([string]$Root,[string]$Exclude='') {
         } | Sort-Object path
     )
 }
-function Assert-NspInventory([string]$Root,$Expected,[string]$Exclude='') {
+function Assert-NspNativeBuildEvidence([string]$Root,[string]$Version,$Inventory,[bool]$Required=$false) {
+    $proof=Join-Path $Root 'nsp-build-evidence.tsv'
+    if (-not (Test-Path -LiteralPath $proof -PathType Leaf)) {
+        if ($Required) { throw 'New package requires native build evidence.' }
+        return # historical rollback package
+    }
+    $lines=@([IO.File]::ReadAllLines($proof))
+    $expected=@('deployment.manifest.json','EditorSource/index.html','EditorSource/Portfolio Instruction/feature.js',
+        'EditorSource/Portfolio Instruction/feature.json','EditorSource/Portfolio Instruction/SECTIONS_STRUCTURE.json',
+        'EditorSource/maps/iran-provinces.vector.json','EditorSource/maps/world-countries.vector.json',
+        'Editor/Fonts/SourceSansPro-LICENSE.txt','NSP.Portfolio.Server.dll','NSP.Portfolio.Server.deps.json','NSP.Portfolio.Server.runtimeconfig.json')
+    if ($lines.Count -ne ($expected.Count+4) -or $lines[0] -cne 'NSP-PFB-BUILD-1' -or
+        $lines[1] -cne ("version"+[char]9+$Version) -or
+        $lines[2] -cnotmatch '^managed\t[a-f0-9]{64}$' -or $lines[3] -cnotmatch '^editor\t[a-f0-9]{64}$') {
+        throw 'Invalid native build evidence header or version.'
+    }
+    $seen=[Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    foreach ($line in $lines[4..($lines.Count-1)]) {
+        $parts=$line.Split([char]9)
+        if ($parts.Count -ne 3 -or $expected -cnotcontains $parts[0] -or -not $seen.Add($parts[0]) -or
+            $parts[1] -notmatch '^[1-9][0-9]*$' -or $parts[2] -cnotmatch '^[a-f0-9]{64}$') {
+            throw 'Invalid or duplicate native build evidence row.'
+        }
+        $entry=@($Inventory | Where-Object {$_.path -ceq $parts[0]})
+        if ($entry.Count -ne 1 -or [long]$entry[0].bytes -ne [long]$parts[1] -or $entry[0].sha256 -cne $parts[2]) {
+            throw ('Native build evidence differs from inventory: '+$parts[0])
+        }
+    }
+}
+function Assert-NspInventory([string]$Root,$Expected,[string]$Exclude='', [string]$NativeEvidenceVersion='') {
     $actual=@(Get-NspInventory $Root $Exclude)
     $wanted=@($Expected)
     if ($actual.Count -ne $wanted.Count -or $wanted.Count -eq 0) { throw 'Manifest file count mismatch.' }
@@ -86,6 +115,7 @@ function Assert-NspInventory([string]$Root,$Expected,[string]$Exclude='') {
             throw ('Manifest hash or identity mismatch: '+$row.path)
         }
     }
+    if ($NativeEvidenceVersion) { Assert-NspNativeBuildEvidence $Root $NativeEvidenceVersion $actual }
 }
 function Assert-NspPublishLayout([string]$Root) {
     foreach ($file in @('NSP.Portfolio.Server.dll','NSP.Portfolio.Server.deps.json','NSP.Portfolio.Server.runtimeconfig.json','web.config',
@@ -118,7 +148,7 @@ function Read-NspRelease([string]$Root) {
     }
     $actualVersion=[Diagnostics.FileVersionInfo]::GetVersionInfo((Join-Path $rootPath 'NSP.Portfolio.Server.dll')).FileVersion
     if ([version]$actualVersion -ne [version]($m.serverVersion+'.0')) { throw 'Manifest and DLL file version differ.' }
-    Assert-NspInventory $rootPath $m.files $script:NspManifest
+    Assert-NspInventory $rootPath $m.files $script:NspManifest $m.serverVersion
     return $m
 }
 function Copy-NspRelease([string]$Source,[string]$HostingRoot) {

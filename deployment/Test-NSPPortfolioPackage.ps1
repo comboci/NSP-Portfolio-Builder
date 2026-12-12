@@ -31,6 +31,14 @@ try{
     MustReject {Get-SafeLocalPath ([IO.Path]::GetPathRoot($root))} 'drive-root target rejected'
     $dest=Copy-NspRelease $PublishFolder $one
     Check ((Read-NspRelease $dest).commit -ceq $release.commit) 'copy new release verified'
+    $native=Join-Path $dest 'nsp-build-evidence.tsv'
+    if (Test-Path -LiteralPath $native) {
+        $bytes=[IO.File]::ReadAllBytes($native)
+        try {
+            Add-Content -LiteralPath $native -Value 'test-only invalid row'
+            MustReject {Assert-NspNativeBuildEvidence $dest $release.serverVersion @(Get-NspInventory $dest $script:NspManifest) $true} 'invalid native proof rejected even with freshly hashed inventory'
+        } finally { [IO.File]::WriteAllBytes($native,$bytes) }
+    }
     Check ((Copy-NspRelease $PublishFolder $one) -ieq $dest) 'same immutable release reused'
     $journal=Join-Path $one 'activation-test.json'
     Set-Content -LiteralPath $journal -Value '{}'

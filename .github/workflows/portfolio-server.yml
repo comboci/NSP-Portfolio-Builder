@@ -22,7 +22,9 @@ jobs:
         run: |
           node scripts/static-check.cjs --browser
           node scripts/verify-graphics-core-parity.cjs
-          node --test server/Editor/release-activation.test.cjs server/Editor/website-print.test.cjs server/Editor/page-number-shapes.test.cjs server/Editor/hotel-card-visual-options.test.cjs server/Editor/office-system-logos.test.cjs server/Editor/hotel-card-capacity.test.cjs server/Editor/v355-query.test.cjs server/Editor/assemble-editor.test.cjs server/Editor/workspace-client.test.cjs server/Editor/mig003-client.test.cjs server/Editor/sha256-http.test.cjs server/Editor/navigation-history.test.cjs server/Editor/system-fonts.test.cjs server/Editor/data-control-tray.test.cjs server/Editor/frontend-performance.test.cjs server/Editor/editor-architecture.test.cjs server/Editor/save-performance.test.cjs server/Editor/office-integration.test.cjs server/Editor/ui-graphics-print.test.cjs scripts/verify-publish-artifacts.test.cjs
+          node --test server/Editor/release-activation.test.cjs server/Editor/website-print.test.cjs server/Editor/page-number-shapes.test.cjs server/Editor/hotel-card-visual-options.test.cjs server/Editor/office-system-logos.test.cjs server/Editor/hotel-card-capacity.test.cjs server/Editor/v355-query.test.cjs server/Editor/assemble-editor.test.cjs server/Editor/workspace-client.test.cjs server/Editor/mig003-client.test.cjs server/Editor/sha256-http.test.cjs server/Editor/navigation-history.test.cjs server/Editor/system-fonts.test.cjs server/Editor/data-control-tray.test.cjs server/Editor/frontend-performance.test.cjs server/Editor/editor-architecture.test.cjs server/Editor/save-performance.test.cjs server/Editor/office-integration.test.cjs server/Editor/ui-graphics-print.test.cjs scripts/verify-publish-artifacts.test.cjs scripts/build-evidence.test.cjs
+      - name: Native SDK policy evaluation (no build)
+        run: node scripts/verify-native-build-policy.cjs --evaluate
       - name: Parse deployment PowerShell (no script execution)
         shell: pwsh
         run: |
@@ -48,7 +50,11 @@ jobs:
           $config = Join-Path $dest 'web.config'
           if (-not (Test-Path $dll)) { throw "Missing application DLL: $dll" }
           if (-not (Test-Path $config)) { throw "Missing IIS web.config: $config" }
-          Write-Host "IIS publish artifacts present"
+          node scripts/verify-publish-artifacts.cjs --publish-dir $dest
+          if ($LASTEXITCODE -ne 0) { throw 'Publish artifact byte proof failed' }
+          dotnet $dll --verify-artifact
+          if ($LASTEXITCODE -ne 0) { throw 'Offline artifact verification failed' }
+          Write-Host "IIS publish artifacts present and byte proof verified; no runtime acceptance yet"
       - name: HTTP smoke test (no SQL configured)
         shell: pwsh
         run: |
@@ -57,6 +63,8 @@ jobs:
           $env:ASPNETCORE_URLS = 'http://127.0.0.1:5098'
           $env:ASPNETCORE_ENVIRONMENT = 'Development'
           $env:Portfolio__AllowAnonymousLoopback = 'true'
+          $version = (Get-Content deployment.manifest.json -Raw | ConvertFrom-Json).version
+          $browserVersion = ([version]$version).Major
           $process = Start-Process -FilePath 'dotnet' -ArgumentList ('"' + $dll + '"') -PassThru -WindowStyle Hidden
           try {
             $ready = $false
@@ -64,7 +72,7 @@ jobs:
               Start-Sleep -Milliseconds 500
               try {
                 $response = Invoke-WebRequest -Uri 'http://127.0.0.1:5098/' -TimeoutSec 2 -ErrorAction Stop
-                if ($response.StatusCode -eq 200 -and $response.Content -match 'sqlserver-mig003' -and $response.Content -match 'Version 363') { $ready = $true; break }
+                if ($response.StatusCode -eq 200 -and $response.Content -match 'sqlserver-mig003' -and $response.Content -match ('Version '+$browserVersion)) { $ready = $true; break }
               } catch { }
               if ($process.HasExited) { throw 'Server process terminated during startup' }
             }
@@ -82,10 +90,10 @@ jobs:
             $blocked = Invoke-WebRequest -Method Put -Uri 'http://127.0.0.1:5098/api/v1/workspace' -ContentType 'application/json' -Body '{}' -SkipHttpErrorCheck
             if ($blocked.StatusCode -ne 400) { throw 'Write without anti-CSRF header must fail' }
             node server/tests/v354-ui-shell.cjs
-            if ($LASTEXITCODE -ne 0) { throw 'V363 served UI navigation regression failed' }
+            if ($LASTEXITCODE -ne 0) { throw 'Served UI navigation regression failed' }
             node server/tests/mig009-zip.cjs
             if ($LASTEXITCODE -ne 0) { throw 'ZIP compatibility regression failed' }
-            Write-Host 'V363 shell, catalogue, transport, write gate, and no-SQL fail-closed behavior verified'
+            Write-Host ("V"+$browserVersion+" shell, catalogue, transport, write gate, and no-SQL fail-closed behavior verified")
           } finally {
             Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
           }
@@ -107,6 +115,31 @@ jobs:
           name: NSPPortfolio-HTTP-Schema3
           path: ${{ runner.temp }}/nsp-portfolio-package
           if-no-files-found: error
+
+  native-build-qualification:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Isolated cold/warm, source changes and stale artifact rejection
+        shell: pwsh
+        run: |
+          $env:NSP_NATIVE_BUILD_FIXTURE = 'isolated-ci'
+          $env:NSP_NATIVE_BUILD_EVIDENCE_OUT = Join-Path $env:RUNNER_TEMP 'native-build-evidence'
+          node scripts/qualify-native-build.cjs
+          if ($LASTEXITCODE -ne 0) { throw 'Native build qualification failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-build-qualification
+          path: ${{ runner.temp }}/native-build-evidence
+          if-no-files-found: warn
 
   sql-runtime:
     runs-on: ubuntu-latest

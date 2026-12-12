@@ -1,7 +1,12 @@
 <Project>
   <!-- Native MSBuild assembly only: no Node, external process, restore or app start. -->
   <PropertyGroup>
-    <PortfolioEditorGenerated>$(BaseIntermediateOutputPath)portfolio-editor/$(Configuration)/$(TargetFramework)/index.html</PortfolioEditorGenerated>
+    <PortfolioArtifactRid Condition="'$(RuntimeIdentifier)' == ''">portable</PortfolioArtifactRid>
+    <PortfolioArtifactRid Condition="'$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)</PortfolioArtifactRid>
+    <PortfolioEditorGenerated>$(BaseIntermediateOutputPath)portfolio-editor/$(Configuration)/$(TargetFramework)/$(PortfolioArtifactRid)/index.html</PortfolioEditorGenerated>
+    <PortfolioEditorStamp>$(PortfolioEditorGenerated).proof</PortfolioEditorStamp>
+    <PortfolioVerifyOnly>false</PortfolioVerifyOnly>
+    <PortfolioVerifyOnly Condition="'$(NoBuild)' == 'true'">true</PortfolioVerifyOnly>
   </PropertyGroup>
   <ItemGroup>
     <Content Include="$(PortfolioEditorGenerated)" Link="EditorSource/index.html" TargetPath="EditorSource/index.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
@@ -11,6 +16,9 @@
       <ProjectDirectory ParameterType="System.String" Required="true" />
       <OutputFile ParameterType="System.String" Required="true" />
       <ProductVersion ParameterType="System.String" Required="true" />
+      <InputFiles ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <VerifyOnly ParameterType="System.Boolean" Required="true" />
+      <InputIdentity ParameterType="System.String" Output="true" />
     </ParameterGroup>
     <Task>
       <Using Namespace="System.IO" />
@@ -22,7 +30,58 @@
         var editor = Path.Combine(ProjectDirectory, "Editor");
         var maps = Path.GetFullPath(Path.Combine(ProjectDirectory, "..", "docs", "map-sources"));
         var utf8 = new UTF8Encoding(false, true);
-        Func<string,string> read = file => utf8.GetString(File.ReadAllBytes(file)).Replace("\r\n", "\n");
+        var root = Path.GetFullPath(Path.Combine(ProjectDirectory, ".."));
+        var prefixPath=root.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar)+Path.DirectorySeparatorChar;
+        var pathComparison=Path.DirectorySeparatorChar=='\\'?StringComparison.OrdinalIgnoreCase:StringComparison.Ordinal;
+        Func<string,string> relativePath=file=>{
+            var full=Path.GetFullPath(file);
+            if(!full.StartsWith(prefixPath,pathComparison))throw new InvalidDataException("Input outside repository.");
+            return full.Substring(prefixPath.Length).Replace('\\','/');
+        };
+        var output = Path.GetFullPath(Path.Combine(ProjectDirectory, OutputFile));
+        var stamp = output + ".proof";
+        Func<byte[],string> hashBytes = bytes => {
+            using (var sha = System.Security.Cryptography.SHA256.Create())
+                return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant();
+        };
+        // One streaming hash per source input, including both maps. No
+        // timestamp-only shortcut and no geometry allocation on a cache hit.
+        var identities = new SortedDictionary<string,string>(StringComparer.Ordinal);
+        var lengths = new Dictionary<string,long>(StringComparer.Ordinal);
+        foreach (var item in InputFiles) {
+            var file = Path.GetFullPath(item.GetMetadata("FullPath"));
+            var rel = relativePath(file);
+            if (rel == ".." || rel.StartsWith("../",StringComparison.Ordinal) || Path.IsPathRooted(rel) ||
+                rel.Contains("\n") || rel.Contains("\r") || rel.Contains("\t"))
+                throw new InvalidDataException("Invalid editor input path.");
+            if (identities.ContainsKey(rel)) throw new InvalidDataException("Duplicate editor input: "+rel);
+            using (var stream = File.OpenRead(file))
+            using (var sha = System.Security.Cryptography.SHA256.Create()) {
+                var length = stream.Length;
+                if (length == 0) throw new InvalidDataException("Empty editor input: "+rel);
+                identities.Add(rel,BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant());
+                lengths.Add(rel,length);
+                if (stream.Length != length) throw new IOException("Editor input changed while hashing.");
+            }
+        }
+        InputIdentity = hashBytes(utf8.GetBytes("editor-proof-v1\n"+ProductVersion+"\n"+
+            String.Join("\n",identities.Select(row=>row.Key+"\t"+lengths[row.Key].ToString(System.Globalization.CultureInfo.InvariantCulture)+"\t"+row.Value))));
+        if (File.Exists(output) && File.Exists(stamp)) {
+            var proof = File.ReadAllLines(stamp,utf8);
+            if (proof.Length == 2 && proof[0] == InputIdentity && proof[1] == hashBytes(File.ReadAllBytes(output))) {
+                Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,"[PFB EDITOR] CACHE_HIT: exact inputs and assembled bytes verified; assembly skipped.");
+                return true;
+            }
+        }
+        if (VerifyOnly) throw new InvalidDataException("No-build publish requires the exact prior editor assembly. Run a normal build/publish.");
+        Func<string,string> read = file => {
+            var relative=relativePath(file);
+            var bytes=File.ReadAllBytes(file);
+            string expected;
+            if (!identities.TryGetValue(relative,out expected) || hashBytes(bytes)!=expected)
+                throw new InvalidDataException("Unregistered or changed editor input: "+relative);
+            return utf8.GetString(bytes).Replace("\r\n","\n");
+        };
         var seen = new HashSet<string>(StringComparer.Ordinal);
         var template = read(Path.Combine(editor, "portfolio-editor.html.in"));
         const string versionToken = "@@NSP_BROWSER_VERSION@@";
@@ -57,15 +116,11 @@
             if (!seen.Add(reference)) throw new InvalidDataException("Duplicate editor include: " + reference);
             if (reference == "@world-map" || reference == "@iran-map") {
                 var file = reference == "@world-map" ? "world-countries.vector.json" : "iran-provinces.vector.json";
-                // Hash the exact linked publish bytes without embedding or decoding the geometry.
-                using (var stream = File.OpenRead(Path.Combine(maps, file)))
-                using (var sha = System.Security.Cryptography.SHA256.Create()) {
-                    if (stream.Length == 0) throw new InvalidDataException("Empty map asset: " + reference);
-                    var digest = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
-                    var kind = reference == "@iran-map" ? "iran" : "world";
-                    return "{\"external\":true,\"kind\":\"" + kind + "\",\"sha256\":\"" + digest + "\",\"bytes\":" +
-                        stream.Length.ToString(System.Globalization.CultureInfo.InvariantCulture) + "}";
-                }
+                var rel=relativePath(Path.Combine(maps,file));
+                var kind=reference=="@iran-map"?"iran":"world";
+                if(!identities.ContainsKey(rel))throw new InvalidDataException("Unregistered map input.");
+                return "{\"external\":true,\"kind\":\""+kind+"\",\"sha256\":\""+identities[rel]+"\",\"bytes\":"+
+                    lengths[rel].ToString(System.Globalization.CultureInfo.InvariantCulture)+"}";
             }
             string alias;
             if (aliases.TryGetValue(reference, out alias)) return read(Path.Combine(editor, alias));
@@ -74,24 +129,32 @@
             return readPart(reference);
         });
         if (seen.Count == 0 || html.Contains("<!-- NSP:include") || html.Contains("// NSP:compose") || html.Contains(versionToken)) throw new InvalidDataException("Missing or unresolved editor includes");
-        var bytes = utf8.GetBytes(html);
-        var output = Path.GetFullPath(Path.Combine(ProjectDirectory, OutputFile));
+        var assembledBytes = utf8.GetBytes(html);
         Directory.CreateDirectory(Path.GetDirectoryName(output));
-        if (!File.Exists(output) || !File.ReadAllBytes(output).SequenceEqual(bytes)) {
-            var temporary = output + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        Action<string,byte[]> writeChanged = (file,data) => {
+            if (File.Exists(file) && File.ReadAllBytes(file).SequenceEqual(data)) return;
+            var temporary = file + "." + Guid.NewGuid().ToString("N") + ".tmp";
             try {
-                File.WriteAllBytes(temporary, bytes);
-                if (File.Exists(output)) File.Replace(temporary, output, null);
-                else File.Move(temporary, output);
+                File.WriteAllBytes(temporary,data);
+                if (File.Exists(file)) File.Replace(temporary,file,null);
+                else File.Move(temporary,file);
             } finally { if (File.Exists(temporary)) File.Delete(temporary); }
-        }
+        };
+        writeChanged(output,assembledBytes);
+        writeChanged(stamp,utf8.GetBytes(InputIdentity+"\n"+hashBytes(assembledBytes)+"\n"));
+        Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,"[PFB EDITOR] ASSEMBLED: changed or missing input/output proof.");
       ]]></Code>
     </Task>
   </UsingTask>
   <!-- Validate even on no-build publish; unchanged bytes keep their existing timestamp.
        Run before AssignTargetPaths so the generated Content is available to SDK copy targets. -->
-  <Target Name="PreparePortfolioEditor" BeforeTargets="AssignTargetPaths">
-    <AssemblePortfolioEditor ProjectDirectory="$(MSBuildProjectDirectory)" OutputFile="$(PortfolioEditorGenerated)" ProductVersion="$(Version)" />
-    <ItemGroup><FileWrites Include="$(PortfolioEditorGenerated)" /></ItemGroup>
+  <ItemGroup>
+    <PortfolioEditorInput Include="Editor/portfolio-editor.html.in;Editor/EditorAssembly.targets;Editor/sha256-http.js;Editor/storage-bridge.js;Editor/repository-bridge.js;Editor/parts/**/*.js;Editor/parts/**/*.css;Editor/parts/**/*.json;../docs/map-sources/iran-provinces.vector.json;../docs/map-sources/world-countries.vector.json" />
+  </ItemGroup>
+  <Target Name="PreparePortfolioEditor" BeforeTargets="AssignTargetPaths;ComputeFilesToPublish">
+    <AssemblePortfolioEditor ProjectDirectory="$(MSBuildProjectDirectory)" OutputFile="$(PortfolioEditorGenerated)" ProductVersion="$(Version)" InputFiles="@(PortfolioEditorInput)" VerifyOnly="$(PortfolioVerifyOnly)">
+      <Output TaskParameter="InputIdentity" PropertyName="PortfolioEditorInputIdentity" />
+    </AssemblePortfolioEditor>
+    <ItemGroup><FileWrites Include="$(PortfolioEditorGenerated);$(PortfolioEditorStamp)" /></ItemGroup>
   </Target>
 </Project>

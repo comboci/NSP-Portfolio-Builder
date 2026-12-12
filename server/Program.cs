@@ -12,6 +12,20 @@ if(SqliteRecovery.IsCommand(args))
     return;
 }
 
+// Verify immutable release bytes BEFORE creating a host, consuming a GWD
+// first-install marker or initializing SQLite. Offline verification has no DB/IIS side effects.
+var release=PortfolioRelease.Read();
+var artifactProof=PortfolioArtifactProof.VerifyCurrent(release.Version);
+if(args.Contains("--verify-artifact",StringComparer.Ordinal))
+{
+    if(args.Length!=1)throw new ArgumentException("--verify-artifact cannot be combined with other options.");
+    _=new EditorShell("SQLite");
+    Console.WriteLine(JsonSerializer.Serialize(new{status="ARTIFACT_BYTES_VERIFIED",version=release.Version,
+        managedInputSha256=artifactProof.ManagedIdentity,editorInputSha256=artifactProof.EditorIdentity,
+        files=artifactProof.Files.Count,runtime="NOT_RUN"}));
+    return;
+}
+
 bool initializeSqlite=args.Contains("--initialize-sqlite",StringComparer.Ordinal);
 var builder=WebApplication.CreateBuilder(args.Where(a=>a!="--initialize-sqlite").ToArray());
 builder.WebHost.ConfigureKestrel(options=>options.Limits.MaxRequestBodySize=64L*1024*1024);
@@ -59,6 +73,7 @@ if(!development&&!string.IsNullOrWhiteSpace(connection)&&
     throw new InvalidOperationException("Production database must be NSPPortfolio; NSPOffice is not a supported target.");
 DeploymentReadiness.ValidateRoot(dataRoot,builder.Environment.ContentRootPath);
 var database=new PortfolioDatabase(provider,connection,dataRoot);
+var editor=new EditorShell(database.Provider);
 var access=new PortfolioAccess(builder.Configuration);
 // SQLite without a Windows-manager policy uses its own database accounts.
 var accounts=database.IsSqlite&&!access.Configured&&!allowLocal?new LocalPortfolioAccounts(database):null;
@@ -108,8 +123,7 @@ if(accounts is not null)
     catch(Exception e){app.Logger.LogError(e,"Local account initialization failed.");}
     app.UseAuthentication();
 }
-var editor=new EditorShell(database.Provider);
-var release=PortfolioRelease.Read();
+
 app.Use(async(context,next)=>{
     context.Response.Headers.CacheControl="no-store";
     context.Response.Headers["X-Content-Type-Options"]="nosniff";

@@ -18,7 +18,9 @@ GitHub Actions — Portfolio Server .NET 10 Build، Artifact NSPPortfolio-HTTP-S
 
     dotnet publish .\server\NSP.Portfolio.Server.csproj -c Release -o D:\NSPPortfolioBuild\publish
     $sha = (git rev-parse HEAD).Trim()
-    .\deployment\New-NSPPortfolioManifest.ps1 -PublishFolder D:\NSPPortfolioBuild\publish -SourceCommit $sha -ServerVersion 0.4.3
+    $version = (Get-Content .\deployment.manifest.json -Raw | ConvertFrom-Json).version
+    dotnet D:\NSPPortfolioBuild\publish\NSP.Portfolio.Server.dll --verify-artifact
+    .\deployment\New-NSPPortfolioManifest.ps1 -PublishFolder D:\NSPPortfolioBuild\publish -SourceCommit $sha -ServerVersion $version
     .\deployment\Test-NSPPortfolioPackage.ps1 -PublishFolder D:\NSPPortfolioBuild\publish
 
 در Windows PowerShell elevated و از پوشه deployment بسته:

@@ -1,0 +1,229 @@
+<Project>
+  <!-- Native compiler, no extra dotnet/Node process. The generated marker is
+       a managed-input identity, not an editor-content input to the compiler. -->
+  <PropertyGroup>
+    <PortfolioManagedSource>$(BaseIntermediateOutputPath)portfolio-editor/$(Configuration)/$(TargetFramework)/$(PortfolioArtifactRid)/ManagedIdentity.g.cs</PortfolioManagedSource>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(PortfolioManagedSource)" />
+  </ItemGroup>
+  <UsingTask TaskName="PreparePortfolioManagedIdentity" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <ProjectDirectory ParameterType="System.String" Required="true" />
+      <InputFiles ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <MarkerFile ParameterType="System.String" Required="true" />
+      <Settings ParameterType="System.String" Required="true" />
+      <VerifyOnly ParameterType="System.Boolean" Required="true" />
+      <Identity ParameterType="System.String" Output="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Linq" />
+      <Using Namespace="System.Text" />
+      <Using Namespace="System.Collections.Generic" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        var utf8=new UTF8Encoding(false,true);
+        var root=Path.GetFullPath(Path.Combine(ProjectDirectory,".."));
+        var prefixPath=root.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar)+Path.DirectorySeparatorChar;
+        var pathComparison=Path.DirectorySeparatorChar=='\\'?StringComparison.OrdinalIgnoreCase:StringComparison.Ordinal;
+        Func<string,string> relativePath=file=>{
+            var full=Path.GetFullPath(file);
+            if(!full.StartsWith(prefixPath,pathComparison))throw new InvalidDataException("Input outside repository.");
+            return full.Substring(prefixPath.Length).Replace('\\','/');
+        };
+        var marker=Path.GetFullPath(Path.Combine(ProjectDirectory,MarkerFile));
+        var entries=new SortedDictionary<string,string>(StringComparer.Ordinal);
+        Func<byte[],string> hash=data=>{
+            using(var sha=System.Security.Cryptography.SHA256.Create())
+                return BitConverter.ToString(sha.ComputeHash(data)).Replace("-","").ToLowerInvariant();
+        };
+        foreach(var item in InputFiles) {
+            var file=Path.GetFullPath(item.GetMetadata("FullPath"));
+            var rel=relativePath(file);
+            if(rel==".."||rel.StartsWith("../",StringComparison.Ordinal)||Path.IsPathRooted(rel)||
+               rel.Contains("\r")||rel.Contains("\n")||rel.Contains("\t"))
+                throw new InvalidDataException("Managed input outside reviewed repository.");
+            if(entries.ContainsKey(rel))continue;
+            using(var stream=File.OpenRead(file))
+            using(var sha=System.Security.Cryptography.SHA256.Create())
+                entries.Add(rel,BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","").ToLowerInvariant());
+        }
+        if(entries.Count==0)throw new InvalidDataException("No managed inputs.");
+        Identity=hash(utf8.GetBytes("managed-input-v1\n"+Settings+"\n"+String.Join("\n",entries.Select(e=>e.Key+"\t"+e.Value))));
+        var content="[assembly: System.Reflection.AssemblyMetadata(\"NSP.Portfolio.ManagedInputSha256\", \""+Identity+"\")]\n";
+        if(File.Exists(marker)&&File.ReadAllText(marker,utf8)==content) {
+            Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,"[PFB MANAGED] INPUTS_UNCHANGED");
+            return true;
+        }
+        if(VerifyOnly)throw new InvalidDataException("No-build publish has changed/missing managed inputs; run a normal build/publish.");
+        Directory.CreateDirectory(Path.GetDirectoryName(marker));
+        var temp=marker+"."+Guid.NewGuid().ToString("N")+".tmp";
+        try {
+            File.WriteAllText(temp,content,utf8);
+            if(File.Exists(marker))File.Replace(temp,marker,null);else File.Move(temp,marker);
+        } finally {if(File.Exists(temp))File.Delete(temp);}
+        Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,"[PFB MANAGED] INPUTS_CHANGED: native compiler input marker updated.");
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <UsingTask TaskName="VerifyPortfolioBuildEvidence" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Phase ParameterType="System.String" Required="true" />
+      <ProjectDirectory ParameterType="System.String" Required="true" />
+      <EditorFile ParameterType="System.String" Required="true" />
+      <BuildRoot ParameterType="System.String" Required="true" />
+      <OutputRoot ParameterType="System.String" Required="true" />
+      <Version ParameterType="System.String" Required="true" />
+      <ManagedIdentity ParameterType="System.String" Required="true" />
+      <EditorIdentity ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Reference Include="System.Reflection.Metadata" />
+      <Reference Include="System.Collections.Immutable" />
+      <Reference Include="System.Text.Json" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Linq" />
+      <Using Namespace="System.Text" />
+      <Using Namespace="System.Collections.Generic" />
+      <Using Namespace="System.Reflection.Metadata" />
+      <Using Namespace="System.Reflection.PortableExecutable" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        const string app="NSP.Portfolio.Server";
+        const string proofName="nsp-build-evidence.tsv";
+        var utf8=new UTF8Encoding(false,true);
+        var folder=Path.GetFullPath(Path.Combine(ProjectDirectory,OutputRoot));
+        var build=Path.GetFullPath(Path.Combine(ProjectDirectory,BuildRoot));
+        var project=Path.GetFullPath(ProjectDirectory);
+        var prefix="NSP-PFB-BUILD-1\nversion\t"+Version+"\nmanaged\t"+ManagedIdentity+"\neditor\t"+EditorIdentity+"\n";
+        var links=new SortedDictionary<string,string>(StringComparer.Ordinal) {
+            {"deployment.manifest.json",Path.Combine(project,"..","deployment.manifest.json")},
+            {"EditorSource/index.html",Path.GetFullPath(Path.Combine(project,EditorFile))},
+            {"EditorSource/Portfolio Instruction/feature.js",Path.Combine(project,"..","Portfolio Instruction","feature.js")},
+            {"EditorSource/Portfolio Instruction/feature.json",Path.Combine(project,"..","Portfolio Instruction","feature.json")},
+            {"EditorSource/Portfolio Instruction/SECTIONS_STRUCTURE.json",Path.Combine(project,"..","Portfolio Instruction","SECTIONS_STRUCTURE.json")},
+            {"EditorSource/maps/iran-provinces.vector.json",Path.Combine(project,"..","docs","map-sources","iran-provinces.vector.json")},
+            {"EditorSource/maps/world-countries.vector.json",Path.Combine(project,"..","docs","map-sources","world-countries.vector.json")},
+            {"Editor/Fonts/SourceSansPro-LICENSE.txt",Path.Combine(project,"Editor","Fonts","SourceSansPro-LICENSE.txt")}
+        };
+        Action<string> plain=file=>{
+            for(var p=Path.GetFullPath(file);p!=null;p=Path.GetDirectoryName(p))
+                if((File.GetAttributes(p)&FileAttributes.ReparsePoint)!=0)
+                    throw new InvalidDataException("Artifact evidence cannot traverse a reparse point: "+p);
+        };
+        Func<string,string,string> row=(relative,file)=>{
+            plain(file);
+            using(var stream=File.OpenRead(file))
+            using(var sha=System.Security.Cryptography.SHA256.Create()){
+                long length=stream.Length;
+                if(length<=0)throw new InvalidDataException("Empty artifact: "+relative);
+                var digest=BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","").ToLowerInvariant();
+                if(stream.Length!=length)throw new IOException("Artifact changed during verification: "+relative);
+                return relative+"\t"+length.ToString(System.Globalization.CultureInfo.InvariantCulture)+"\t"+digest;
+            }
+        };
+        // The root descriptor is the actual generic GWD discovery contract.
+        using(var descriptor=System.Text.Json.JsonDocument.Parse(File.ReadAllText(links["deployment.manifest.json"],utf8))){
+            var r=descriptor.RootElement;var db=r.GetProperty("database");var init=db.GetProperty("initialization");
+            if(r.GetProperty("schemaVersion").GetInt32()!=1||r.GetProperty("version").GetString()!=Version||
+               r.GetProperty("backend").GetProperty("project").GetString()!="server/NSP.Portfolio.Server.csproj"||
+               db.GetProperty("provider").GetString()!="SQLite"||db.GetProperty("connectionStringName").GetString()!="PortfolioSqlite"||
+               init.GetProperty("mode").GetString()!="GwdStartupOnceV1"||
+               init.GetProperty("relativeFile").GetString()!="database/Portfolio.db"||
+               init.GetProperty("healthPath").GetString()!="/api/health")
+                throw new InvalidDataException("Invalid Portfolio/GWD root release descriptor.");
+        }
+        // Read PE metadata without loading or running the application assembly.
+        var dll=Path.Combine(folder,app+".dll");
+        plain(dll);
+        using(var stream=File.OpenRead(dll))
+        using(var pe=new PEReader(stream)){
+            var md=pe.GetMetadataReader();
+            var assembly=md.GetAssemblyDefinition();
+            if(md.GetString(assembly.Name)!=app||assembly.Version.ToString(3)!=Version)
+                throw new InvalidDataException("Built assembly name or version differs from source.");
+            int count=0;
+            foreach(var handle in assembly.GetCustomAttributes()){
+                var attr=md.GetCustomAttribute(handle);
+                if(attr.Constructor.Kind!=HandleKind.MemberReference)continue;
+                var member=md.GetMemberReference((MemberReferenceHandle)attr.Constructor);
+                if(member.Parent.Kind!=HandleKind.TypeReference)continue;
+                var type=md.GetTypeReference((TypeReferenceHandle)member.Parent);
+                if(md.GetString(type.Namespace)!="System.Reflection"||md.GetString(type.Name)!="AssemblyMetadataAttribute")continue;
+                var blob=md.GetBlobReader(attr.Value);
+                if(blob.ReadUInt16()!=1)throw new InvalidDataException("Invalid assembly attribute.");
+                if(blob.ReadSerializedString()!="NSP.Portfolio.ManagedInputSha256")continue;
+                count++;
+                if(blob.ReadSerializedString()!=ManagedIdentity)throw new InvalidDataException("Stale compiled managed input identity.");
+            }
+            if(count!=1)throw new InvalidDataException("Missing or duplicate managed input identity.");
+        }
+        var common=new SortedDictionary<string,string>(StringComparer.Ordinal);
+        foreach(var link in links){
+            var actual=row(link.Key,Path.Combine(folder,link.Key));
+            if(Phase!="publish"&&actual!=row(link.Key,link.Value))
+                throw new InvalidDataException("Native SDK copied stale or different bytes: "+link.Key+". Use a fresh output directory.");
+            common.Add(link.Key,actual);
+        }
+        common.Add(app+".dll",row(app+".dll",dll));
+        var all=new SortedDictionary<string,string>(common,StringComparer.Ordinal);
+        foreach(var name in new[]{app+".deps.json",app+".runtimeconfig.json"})
+            all.Add(name,row(name,Path.Combine(folder,name)));
+        string evidence=prefix+String.Join("\n",all.Values)+"\n";
+        var fileName=Path.Combine(folder,proofName);
+        if(Phase=="verify-build"){
+            plain(fileName);
+            if(File.ReadAllText(fileName,utf8)!=evidence)
+                throw new InvalidDataException("Prior build evidence differs from current source/output. Run normal build/publish.");
+            Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,"[PFB ARTIFACT] PRIOR_BUILD_VERIFIED");
+            return true;
+        }
+        if(Phase=="publish"){
+            var priorFile=Path.Combine(build,proofName);
+            plain(priorFile);
+            var prior=File.ReadAllText(priorFile,utf8);
+            if(!prior.StartsWith(prefix,StringComparison.Ordinal))throw new InvalidDataException("Publish does not belong to current build inputs.");
+            var rows=prior.Substring(prefix.Length).TrimEnd('\n').Split('\n').ToDictionary(x=>x.Split('\t')[0],x=>x,StringComparer.Ordinal);
+            if(rows.Count!=all.Count||all.Keys.Any(k=>!rows.ContainsKey(k))||common.Any(x=>rows[x.Key]!=x.Value))
+                throw new InvalidDataException("Published immutable bytes differ from the verified build.");
+            // Publish may legitimately produce its own deps/runtimeconfig bytes.
+            // Those are sealed in this receipt, not copied from the build.
+        }else if(Phase!="seal-build")throw new InvalidDataException("Unsupported evidence phase.");
+        if(File.Exists(fileName))plain(fileName);
+        if(!File.Exists(fileName)||File.ReadAllText(fileName,utf8)!=evidence){
+            var temporary=fileName+"."+Guid.NewGuid().ToString("N")+".tmp";
+            try {
+                File.WriteAllText(temporary,evidence,utf8);
+                if(File.Exists(fileName))File.Replace(temporary,fileName,null);else File.Move(temporary,fileName);
+            } finally {if(File.Exists(temporary))File.Delete(temporary);}
+        }
+        Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,"[PFB ARTIFACT] "+(Phase=="publish"?"PUBLISH_VERIFIED":"BUILD_VERIFIED"));
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="PreparePortfolioManagedInputs" BeforeTargets="AssignTargetPaths;CoreCompile;ComputeFilesToPublish">
+    <ItemGroup>
+      <!-- Current project uses authored local C# and fixed embedded resources;
+           exclude SDK/generated obj/bin and local evidence roots. -->
+      <PortfolioManagedInput Include="**/*.cs" Exclude="$(DefaultItemExcludes);$(BaseIntermediateOutputPath)**;$(BaseOutputPath)**;$(PortfolioManagedSource)" />
+      <PortfolioManagedInput Include="$(MSBuildProjectFullPath);Editor/EditorAssembly.targets;Editor/ArtifactEvidence.targets;../global.json;$(ProjectAssetsFile);Sqlite/schema3.sql;Editor/workspace-client.js;Editor/Fonts/*.woff2" />
+    </ItemGroup>
+    <PreparePortfolioManagedIdentity ProjectDirectory="$(MSBuildProjectDirectory)" InputFiles="@(PortfolioManagedInput)" MarkerFile="$(PortfolioManagedSource)" VerifyOnly="$(PortfolioVerifyOnly)"
+      Settings="$(NETCoreSdkVersion)|$(Configuration)|$(TargetFramework)|$(RuntimeIdentifier)|$(PlatformTarget)|$(DefineConstants)|$(Optimize)|$(DebugType)|$(LangVersion)|$(Nullable)|$(ImplicitUsings)|$(Version)|$(AssemblyName)">
+      <Output TaskParameter="Identity" PropertyName="PortfolioManagedInputIdentity" />
+    </PreparePortfolioManagedIdentity>
+    <ItemGroup><FileWrites Include="$(PortfolioManagedSource)" /></ItemGroup>
+  </Target>
+  <Target Name="SealPortfolioBuild" AfterTargets="Build" DependsOnTargets="PreparePortfolioEditor;PreparePortfolioManagedInputs" Condition="'$(NoBuild)' != 'true'">
+    <VerifyPortfolioBuildEvidence Phase="seal-build" ProjectDirectory="$(MSBuildProjectDirectory)" EditorFile="$(PortfolioEditorGenerated)" BuildRoot="$(TargetDir)" OutputRoot="$(TargetDir)"
+      Version="$(Version)" ManagedIdentity="$(PortfolioManagedInputIdentity)" EditorIdentity="$(PortfolioEditorInputIdentity)" />
+  </Target>
+  <Target Name="CheckPortfolioPublishProfile" BeforeTargets="ComputeFilesToPublish" DependsOnTargets="PreparePortfolioEditor;PreparePortfolioManagedInputs">
+    <Error Condition="'$(PublishSingleFile)' == 'true' Or '$(PublishTrimmed)' == 'true' Or '$(PublishAot)' == 'true' Or '$(PublishReadyToRun)' == 'true' Or '$(SelfContained)' == 'true'" Text="Portfolio evidence currently requires framework-dependent, non-transformed folder publish." />
+    <VerifyPortfolioBuildEvidence Condition="'$(NoBuild)' == 'true'" Phase="verify-build" ProjectDirectory="$(MSBuildProjectDirectory)" EditorFile="$(PortfolioEditorGenerated)" BuildRoot="$(TargetDir)" OutputRoot="$(TargetDir)"
+      Version="$(Version)" ManagedIdentity="$(PortfolioManagedInputIdentity)" EditorIdentity="$(PortfolioEditorInputIdentity)" />
+  </Target>
+  <Target Name="SealPortfolioPublish" AfterTargets="Publish" DependsOnTargets="CheckPortfolioPublishProfile">
+    <VerifyPortfolioBuildEvidence Phase="publish" ProjectDirectory="$(MSBuildProjectDirectory)" EditorFile="$(PortfolioEditorGenerated)" BuildRoot="$(TargetDir)" OutputRoot="$(PublishDir)"
+      Version="$(Version)" ManagedIdentity="$(PortfolioManagedInputIdentity)" EditorIdentity="$(PortfolioEditorInputIdentity)" />
+  </Target>
+</Project>

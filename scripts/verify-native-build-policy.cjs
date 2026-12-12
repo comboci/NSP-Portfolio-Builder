@@ -37,7 +37,14 @@ const targets=fs.readFileSync(path.join(root,'server/Editor/EditorAssembly.targe
 assert.ok(xml.includes('<Import Project="Editor/EditorAssembly.targets" />'));
 assert.ok(!xml.includes('<Content Include="Editor/portfolio-editor.html.in"'));
 assert.ok(targets.includes('<Content Include="$(PortfolioEditorGenerated)" Link="EditorSource/index.html" TargetPath="EditorSource/index.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />'));
-assert.ok(targets.includes('BeforeTargets="AssignTargetPaths"'));
+assert.ok(targets.includes('BeforeTargets="AssignTargetPaths;ComputeFilesToPublish"'));
+assert.match(targets,/CACHE_HIT: exact inputs and assembled bytes verified/);
+assert.match(targets,/InputIdentity/);assert.match(targets,/VerifyOnly/);
+const proofTargets=fs.readFileSync(path.join(root,'server/Editor/ArtifactEvidence.targets'),'utf8');
+assert.ok(xml.includes('<Import Project="Editor/ArtifactEvidence.targets" />'));
+assert.match(proofTargets,/BeforeTargets="AssignTargetPaths;CoreCompile;ComputeFilesToPublish"/);
+assert.match(proofTargets,/AfterTargets="Publish"/);assert.match(proofTargets,/GetMetadataReader\(\)/);
+assert.doesNotMatch(proofTargets,/<Exec\b/);
 assert.doesNotMatch(targets,/<Exec\b/);
 require('../server/Editor/assemble-editor.cjs').assembleEditor(root);
 const args=process.argv.slice(2);
