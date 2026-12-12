@@ -98,17 +98,7 @@ function dataBytes(src){
  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
  return {bytes,ext:extByMime[m[1].toLowerCase()]};
 }
-async function digest(bytes){
- if(globalThis.crypto?.subtle){
-  const hash=new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',bytes));
-  return [...hash].map(n=>n.toString(16).padStart(2,'0')).join('');
- }
- // Fallback is a filename hint only. Every pre-existing file is compared
- // byte-for-byte before it is reused, never overwritten based on a hash.
- let a=2166136261,b=0x9e3779b9;
- for(const v of bytes){a=Math.imul(a^v,16777619);b=Math.imul(b^v,2246822519)}
- return [a>>>0,b>>>0,bytes.length].map(n=>n.toString(16)).join('-');
-}
+async function digest(bytes){return globalThis.NspSha256.hex(bytes);}
 async function pack(raw,sourceMap=originalImages,hash=digest,readOriginal=null,progress=null){
  const payload=JSON.parse(JSON.stringify(raw)),files=new Map(),srcCache=new Map();
  const assets=arrays(payload);let total=0,done=0;
@@ -325,7 +315,6 @@ function downloadZip(folder,packed){
  finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
  return true;
 }
-async function v345ExportProjectZip(){throw Error('SERVER_TRANSPORT_REQUIRED');}
 async function saveRepository(projectId){
  if(busy||!v76ValidateCanSwitch())return;const owner=state;busy=true;
  try{const raw=projectPayload(projectId);
@@ -337,14 +326,11 @@ async function saveRepository(projectId){
 }
 window.v265OpenRepository=openRepository;
 window.v265SaveRepository=saveRepository;
-window.v345ExportProjectZip=v345ExportProjectZip;
 // Pure transport helpers are also exercised by the repository validation script.
 window.V265RepositoryTransport={imageName,safeFolder,validFolder,hasExternal,hydrate,pack,zipParts,crc32};
 // V268: import a self-contained project ZIP produced by downloadZip().
 // Parse the archive before changing application state; images are resolved
 // through the existing hydrate / project import / library persistence flow.
-async function readRepositoryZip(){throw Error('SERVER_TRANSPORT_REQUIRED');}
-async function importRepositoryZip(){throw Error('SERVER_TRANSPORT_REQUIRED');}
 // Server CAS is the authoritative concurrency mechanism. No browser filesystem journal.
 window.V13.guardWorkspaceWrite=async function(operation,expectedRevision,write){
  if(operation!==null&&operation!==undefined)throw Error('LOCAL_DISK_OPERATION_DISABLED');
@@ -425,9 +411,8 @@ function v348DeleteNotice(progress,kind,message){
  if(progress)progress.note(kind,message);
  else if(kind!=='success'&&kind!=='cancelled')alert(message);
 }
-window.V13.deleteManagedProject=async()=>{throw Error('SERVER_TRANSPORT_REQUIRED');};
 // V280: progress reports completed work, not an estimated timer.
-const v280ImportStages=['خواندن فایل ZIP','استخراج و بررسی صحت فایل‌ها','آماده‌سازی تصاویر','اعتبارسنجی پروژه و وابستگی‌ها','آماده‌سازی فایل‌های ذخیره','ذخیره و بازخوانی فایل‌ها روی دیسک','ثبت پروژه در پایگاه داده و بازگشت به لیست'];
+const v280ImportStages=['ارسال فایل ZIP به سرور','دریافت نتیجه استخراج و CRC سرور','آماده‌سازی تصاویر','اعتبارسنجی پروژه و وابستگی‌ها','آماده‌سازی و تأیید جایگزینی','کنترل Revision پیش از ثبت','ثبت تراکنشی پایگاه داده و بازگشت به فهرست'];
 function v280ProgressDialog(fileName){
  const dialog=document.createElement('dialog');
  dialog.className='v280-zip-progress no-print';dialog.dir='rtl';dialog.setAttribute('aria-labelledby','v280-zip-title');
@@ -467,7 +452,7 @@ function v280ProgressDialog(fileName){
  }
  return {update,success,close};
 }
-async function chooseRepositoryZip(){throw Error('SERVER_TRANSPORT_REQUIRED');}
+// NSP:compose repository-bridge.js
 function addZipImportButton(){
  const toolbar=document.querySelector('.v223-projects-bar .toolbar');
  const filePanel=tab==='file-actions'?document.querySelector('#app .panel'):null;
@@ -485,7 +470,5 @@ document.addEventListener('click',function(e){
 });
 const v268PreviousRender=render;
 render=function(){const result=v268PreviousRender.apply(this,arguments);addZipImportButton();return result;};
-window.v268ImportRepositoryZip=chooseRepositoryZip;
-window.V268ZipTransport={readRepositoryZip,importRepositoryZip};
 addZipImportButton();
 })();

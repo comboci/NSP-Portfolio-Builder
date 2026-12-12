@@ -73,8 +73,7 @@ async function serverImportZip(file,owner,progress){
  if(committed)for(const [src,entry] of hydrated.originals)originalImages.set(src,entry);
  return committed;
 }
-v280ImportStages.splice(0,7,'ارسال فایل ZIP به سرور','دریافت نتیجه استخراج و CRC سرور','آماده‌سازی تصاویر','اعتبارسنجی پروژه و وابستگی‌ها','آماده‌سازی و تأیید جایگزینی','کنترل Revision پیش از ثبت','ثبت تراکنشی SQL و بازگشت به فهرست');
-chooseRepositoryZip=function(){
+function chooseRepositoryZip(){
  if(busy||!v76ValidateCanSwitch())return;
  const V=window.V13;
  if(V.saveBlocked||V.saveError||V.persistencePending){alert('ابتدا وضعیت ذخیره را مشخص کنید.');return;}
@@ -97,7 +96,7 @@ chooseRepositoryZip=function(){
 };
 window.v268ImportRepositoryZip=chooseRepositoryZip;
 window.V268ZipTransport={readRepositoryZip:serverReadZip,importRepositoryZip:(file,owner,_root,progress)=>serverImportZip(file,owner,progress)};
-v345ExportProjectZip=async function(projectId){
+async function v345ExportProjectZip(projectId){
  const V=window.V13;
  if(busy||V.persistencePending||V.saveError||V.saveBlocked||V.diskOperationActive)return false;
  const owner=state,revision=V.workspaceRevision;
@@ -147,20 +146,20 @@ window.V13.deleteManagedProject=async function(id){
   const unchanged=()=>state===owner&&JSON.stringify(owner)===ownerPayload&&revision===V.workspaceRevision&&!V.persistencePending&&!V.saveError&&!V.saveBlocked;
   if(!unchanged())fail('Workspace تغییر کرده است.');
   await progress.step(2,'شناسایی پروژه','شناسه پروژه در فهرست بررسی شد. فایل محلی حذف نمی‌شود.');
-  await progress.step(3,'تأیید کاربر','حذف پروژه از SQL؛ تصاویر مشترک و بکاپ‌ها حفظ می‌شوند.');
-  if(!confirm('پروژه «'+project.name+'» و صفحات آن از SQL حذف شوند؟ بکاپ‌ها و فایل‌های Asset مشترک حفظ می‌شوند.')){
+  await progress.step(3,'تأیید کاربر','حذف پروژه از پایگاه داده؛ تصاویر مشترک و بکاپ‌ها حفظ می‌شوند.');
+  if(!confirm('پروژه «'+project.name+'» و صفحات آن از پایگاه داده حذف شوند؟ بکاپ‌ها و فایل‌های Asset مشترک حفظ می‌شوند.')){
    progress.note('cancelled','کاربر حذف را تأیید نکرد.');return false;
   }
-  await progress.step(4,'آماده‌سازی','کنترل Revision و ثبت اتمیک حذف در SQL.');
+  await progress.step(4,'آماده‌سازی','کنترل Revision و ثبت اتمیک حذف در پایگاه داده.');
   if(!unchanged())fail('Workspace تغییر کرده است.');
-  await progress.step(5,'ثبت در SQL Server','در انتظار تأیید تراکنش و CAS؛ این مرحله درصد زمانی ندارد.');
+  await progress.step(5,'ثبت در '+V.storageLabel,'در انتظار تأیید تراکنش و CAS؛ این مرحله درصد زمانی ندارد.');
   if(!unchanged())fail('Workspace تغییر کرده است.');
   V.serverDeleteProjectId=id;
   try{ok=await v276DeleteProjectRegistry(id,null,progress);}
   finally{delete V.serverDeleteProjectId;}
   if(!ok){progress.note('error','ثبت یا تکمیل رابط تأیید نشد؛ وضعیت ذخیره را بررسی کنید.');return false;}
   await progress.step(7,'تأیید نهایی','حذف تراکنشی پروژه و بازسازی فهرست تأیید شد.');
-  progress.note('success','پروژه از SQL حذف شد؛ فایل‌های Asset و بکاپ‌ها حفظ شدند.');
+  progress.note('success','پروژه از پایگاه داده حذف شد؛ فایل‌های Asset و بکاپ‌ها حفظ شدند.');
   return true;
  }catch(e){v348DeleteNotice(progress,'error',String(e?.message||e));return false;}
  finally{delete V.serverDeleteProjectId;busy=false;v348DeleteActive=false;progress?.finish(ok===true);}

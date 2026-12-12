@@ -287,10 +287,10 @@
 
   V.renderObjects = function (objects, options) {
     var opts = options || {};
+    var selectedTokens=opts.selectedIds instanceof Set?opts.selectedIds:new Set(Array.isArray(opts.selectedIds)?opts.selectedIds:[]);
     return (Array.isArray(objects) ? objects : []).filter(o=>V.graphicsCore.scene.shouldPaint(o,opts)).map(function (o) {
       var editable = !!opts.editableOrigin && (o.origin === opts.editableOrigin);
       var objectToken=V.graphicsCore.scene.key(o);
-      var selectedTokens=opts.selectedIds instanceof Set?opts.selectedIds:new Set(Array.isArray(opts.selectedIds)?opts.selectedIds:[]);
       var selected = editable && (selectedTokens.has(objectToken)||objectToken === opts.selectedId);
       var type = o.type || 'shape';
       var linked=linkedTextStyle(o),typography=effectiveTypography(o,opts,linked);

@@ -11,7 +11,7 @@
  const groups=[
    ['فایل',[['v137library','طراحی قالب‌ها'],['v76projects','پروژه‌ها']]],
    ['عملیات',[['image-library','کتابخانه تصاویر'],['v93styles','کتابخانه استایل مرکزی'],
-     ['library','کتابخانه تحقیق Work'],['settings','تنظیمات و داده‌ها']]]
+     ['v353components','کامپوننت‌های من'],['library','کتابخانه تحقیق Work'],['settings','تنظیمات و داده‌ها']]]
  ];
  menuGroups.splice(0,menuGroups.length,...groups);
  const originalGo=go;

@@ -1,6 +1,8 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),test=require('node:test');
-const read=f=>fs.readFileSync(require.resolve('./parts/scripts/'+f),'utf8');
+const {readEditorPart}=require('./assemble-editor.cjs');
+const root=require('node:path').resolve(__dirname,'../..');
+const read=f=>readEditorPart(root,'parts/scripts/'+f);
 
 test('legacy number choices remain first and new silhouettes share the same validation and picker contract',()=>{
  const boot=read('app-bootstrap.js'),editor=read('editor-engine.js'),render=read('page-renderer.js');

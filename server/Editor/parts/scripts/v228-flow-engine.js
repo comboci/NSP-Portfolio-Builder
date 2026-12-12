@@ -53,10 +53,8 @@
    ?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
  }
  async function sign(projection){
-  if(!globalThis.crypto?.subtle)throw Error('اعتبارسنجی امن صحنه در این محیط مرورگر در دسترس نیست.');
   const bytes=new TextEncoder().encode(projection);
-  const digest=new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',bytes));
-  return 'v2:'+Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('');
+  return 'v2:'+await globalThis.NspSha256.hex(bytes);
  }
  async function signature(page){return sign(sceneProjection(page));}
  async function isClean(page){

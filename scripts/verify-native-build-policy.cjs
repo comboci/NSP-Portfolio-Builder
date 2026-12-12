@@ -18,7 +18,7 @@ assert.ok(xml.includes('<DefaultItemExcludes>$(DefaultItemExcludes);tests/**;art
 assert.doesNotMatch(xml,/<(?:SkipCompilerExecution|BuildProjectReferences|DisableFastUpToDateCheck|NoRestore|NoBuild|EnableDefaultCompileItems|IncludeSourceRevisionInInformationalVersion)>/);
 const embedded=[
   ['Sqlite/schema3.sql','NSP.Portfolio.Server.sqlite-schema3.sql'],
-  ...['workspace-client.js','sha256-http.js','storage-bridge.js','repository-bridge.js'].map(x=>['Editor/'+x,'NSP.Portfolio.Server.'+x])
+  ...['workspace-client.js'].map(x=>['Editor/'+x,'NSP.Portfolio.Server.'+x])
 ];
 const linked=[
   ['../deployment.manifest.json','deployment.manifest.json'],

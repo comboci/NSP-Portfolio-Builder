@@ -1,8 +1,7 @@
-// MIG-002: install the server transport before V348 starts its storage IIFE.
-// Server storage is authoritative. The template has no browser database or
-// local project folder journal. All writes retain the server CAS contract.
-// A rejected write can resume after the same local manager signs in again.
-// Keep the editor, the original request payload and its expected revision in place.
+// Explicit server transport. The storage queue owns the revision and mutation
+// receipts; this adapter never writes editor globals or overrides functions.
+(function(root){
+'use strict';
 let pendingAccountLogin=null;
 function reauthenticateForSave(){
  const account=document.querySelector('a[data-nsp-local-account]')?.dataset.nspLocalAccount;
@@ -68,56 +67,35 @@ function reauthenticateForSave(){
  });
  return pendingAccountLogin;
 }
-const serverWorkspaceClient=window.NspWorkspaceApi.createWorkspaceClient(undefined,reauthenticateForSave);
-V.storageBackend='sqlserver';
-openBrowser=async function(){
- db={mode:'sqlserver'}; // compatibility sentinel for read-only recovery UI
- if(document.readyState==='loading')
-  await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
-};
-readBrowserSnapshot=async function(){
- const snapshot=await serverWorkspaceClient.read();
- browserRevision=snapshot.revision;
- V.workspaceRevision=browserRevision;
- return snapshot;
-};
-browserCompareAndWriteRaw=async function(payload,diskOperation=null){
- const deleteId=V.serverDeleteProjectId;
- if(deleteId)delete V.serverDeleteProjectId;
- if(diskOperation!==null)throw Error('LOCAL_DISK_OPERATION_DISABLED');
- const next=deleteId?await serverWorkspaceClient.deleteProject(browserRevision,deleteId,payload):
-  await serverWorkspaceClient.save(browserRevision,payload,diskOperation);
- browserRevision=next;V.workspaceRevision=next;
- return next;
-};
-request=async function(store,method,...args){
- if(store==='projects'&&method==='get'&&args[0]===KEY)
-  return (await serverWorkspaceClient.read()).payload;
- if(store==='backups'&&method==='getAll')return serverWorkspaceClient.listBackups();
- if(store==='backups'&&method==='get')return serverWorkspaceClient.readBackup(args[0]);
- throw Error('SERVER_UNSUPPORTED_STORAGE_OPERATION: '+store+'/'+method);
-};
-createBrowserBackup=async function(name,rawOnly=false){
- return serverWorkspaceClient.createBackup(name,browserRevision,rawOnly);
-};
-V.diskWorkspaceReceipt=async()=>{throw Error('LOCAL_DISK_OPERATION_DISABLED');};
 
-// Retain V348 mergeSavedPage validation and queue semantics. A newly appended
-// component dependency requires full save; ordinary page writes are scoped.
-const serverFullWrite=write;
-write=async function(payload,diskOperation=null,pageScope=null){
- if(!pageScope||diskOperation||V.serverDeleteProjectId)return serverFullWrite(payload,diskOperation);
- if(V.saveBlocked)throw Error('WRITE_CONFLICT: ذخیره مسدود است.');
- const {projectId,portfolioId,pageId}=pageScope;
- const owner=(root)=>root.activeWorkspaceId===projectId?root:root.projectWorkspaces?.find(p=>p.id===projectId)?.data;
- const prior=owner(JSON.parse(lastPayload)),next=owner(JSON.parse(payload));
+function planPage(previousPayload,payload,scope){
+ const {projectId,portfolioId,pageId}=scope;
+ const owner=root=>root.activeWorkspaceId===projectId?root:root.projectWorkspaces?.find(p=>p.id===projectId)?.data;
+ const prior=owner(JSON.parse(previousPayload)),next=owner(JSON.parse(payload));
  const currentPage=next?.portfolios?.find(p=>p.id===portfolioId)?.pages?.find(p=>p.id===pageId);
  if(!prior||!currentPage)throw Error('INVALID_PAGE: مالکیت صفحه تأیید نشد.');
- if(JSON.stringify(prior.customComponents||[])!==JSON.stringify(next.customComponents||[]))
-  return serverFullWrite(payload,null);
- return V.guardWorkspaceWrite(null,browserRevision,async()=>{
-  const revision=await serverWorkspaceClient.savePage(browserRevision,projectId,portfolioId,pageId,JSON.stringify(currentPage));
-  browserRevision=revision;V.workspaceRevision=revision;
-  return revision;
+ if(JSON.stringify(prior.customComponents||[])!==JSON.stringify(next.customComponents||[]))return {kind:'full'};
+ return {kind:'page',projectId,portfolioId,pageId,payload:JSON.stringify(currentPage)};
+}
+function create(workspaceKey,client=root.NspWorkspaceApi.createWorkspaceClient(undefined,reauthenticateForSave)){
+ return Object.freeze({
+  async open(){
+   if(document.readyState==='loading')await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
+  },
+  read:()=>client.read(),
+  async request(store,method,...args){
+   if(store==='projects'&&method==='get'&&args[0]===workspaceKey)return (await client.read()).payload;
+   if(store==='backups'&&method==='getAll')return client.listBackups();
+   if(store==='backups'&&method==='get')return client.readBackup(args[0]);
+   throw Error('SERVER_UNSUPPORTED_STORAGE_OPERATION: '+store+'/'+method);
+  },
+  createBackup:(name,revision,rawOnly=false)=>client.createBackup(name,revision,rawOnly),
+  write(revision,payload,deleteId,diskOperation=null){
+   if(diskOperation!==null)throw Error('LOCAL_DISK_OPERATION_DISABLED');
+   return deleteId?client.deleteProject(revision,deleteId,payload):client.save(revision,payload,diskOperation);
+  },
+  writePage(revision,plan){return client.savePage(revision,plan.projectId,plan.portfolioId,plan.pageId,plan.payload);}
  });
-};
+}
+root.NspServerStorage=Object.freeze({create,planPage});
+})(globalThis);

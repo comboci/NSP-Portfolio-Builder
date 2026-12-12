@@ -2,7 +2,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),{createHash}=require('node:crypto');
-const {assembleEditor}=require('./assemble-editor.cjs');
+const {assembleEditor,readEditorPart,scopedFragments}=require('./assemble-editor.cjs');
 const root=path.resolve(__dirname,'../..');
 const marker=ref=>'<!-- NSP:include '+ref+' -->';
 function fixture(run){
@@ -16,8 +16,13 @@ test('every checked-in module is referenced exactly once; no includes survive',(
  const refs=[...template.matchAll(/<!-- NSP:include ([^\r\n]+?) -->/g)].map(m=>m[1]);
  assert.equal(new Set(refs).size,refs.length);
  const files=fs.readdirSync(path.join(__dirname,'parts'),{recursive:true,withFileTypes:true}).filter(f=>f.isFile()).map(f=>path.relative(__dirname,path.join(f.parentPath,f.name)).split(path.sep).join('/')).sort();
- assert.deepEqual(refs.filter(x=>x.startsWith('parts/')).sort(),files);
- assert.ok(refs.includes('@iran-map')&&refs.includes('@world-map'));
+ const fragments=Object.values(scopedFragments).flat().filter(x=>x.startsWith('parts/'));
+ assert.deepEqual([...refs.filter(x=>x.startsWith('parts/')),...fragments].sort(),files);
+ assert.ok(refs.includes('@iran-map')&&refs.includes('@world-map')&&refs.includes('@sha256-http')&&refs.includes('@storage-bridge'));
+ for(const owner of Object.keys(scopedFragments)){
+  assert.ok(refs.includes(owner));
+  const body=readEditorPart(root,owner);assert.ok(!body.includes('// NSP:compose'));new Function(body);
+ }
  const html=assembleEditor(root);assert.equal(html,assembleEditor(root));
  assert.ok(html.startsWith('<!doctype html>'));assert.ok(html.endsWith('</body></html>\n'));
  assert.ok(!html.includes('<!-- NSP:include'));
@@ -47,4 +52,32 @@ test('duplicate, invalid, missing or unresolved includes fail closed',()=>fixtur
  f.template(marker('parts/scripts/missing.js'));assert.throws(f.read,/ENOENT/);
  f.template('<html>');assert.throws(f.read,/Missing/);
  f.template(marker('parts/scripts/a.js')+'<!-- NSP:include bad');assert.throws(f.read,/unresolved/);
+}));
+
+test('scoped composition is exact, ordered and owner-bound',()=>fixture(f=>{
+ const owner='parts/scripts/editor-engine.js',prefix='server/Editor/';
+ const first='parts/fragments/editor-inspector.js',second='parts/fragments/editor-pointer.js';
+ f.template(marker(owner));
+ f.put(prefix+first,'const a=1;\n');f.put(prefix+second,'const b=a+1;\n');
+ f.put(prefix+owner,'(function(){\n// NSP:compose '+first+'\n// NSP:compose '+second+'\n})();\n');
+ assert.equal(f.read(),'(function(){\nconst a=1;\nconst b=a+1;\n})();\n');
+ f.put(prefix+owner,'// NSP:compose '+second+'\n// NSP:compose '+first+'\n');assert.throws(f.read,/Invalid scoped composition/);
+ f.put(prefix+owner,'// NSP:compose '+first+'\n');assert.throws(f.read,/Invalid scoped composition/);
+ f.put(prefix+owner,'// NSP:compose '+first+'\n// NSP:compose '+second+'\n// NSP:compose '+second+'\n');assert.throws(f.read,/Invalid scoped composition/);
+ f.template(marker(first));assert.throws(f.read,/Invalid editor include/);
+ f.template(marker('parts/scripts/example.js'));f.put(prefix+'parts/scripts/example.js','// NSP:compose '+first+'\n');
+ assert.throws(f.read,/Invalid scoped composition/);
+ f.template(marker(owner));f.put(prefix+owner,'// NSP:compose '+first+'\n// NSP:compose '+second+'\n');
+ f.put(prefix+second,'// NSP:compose ../secret.js\n');assert.throws(f.read,/Unresolved scoped composition/);
+}));
+test('release version binds from manifest, never from authored historical UI version',()=>fixture(f=>{
+ const token='@@NSP_BROWSER_VERSION@@';
+ f.template(token+':'+token+':'+token+marker('parts/scripts/a.js'));
+ f.put('server/Editor/parts/scripts/a.js','x');f.put('deployment.manifest.json','{"version":"363.0.0"}');
+ assert.equal(f.read(),'363:363:363x');
+ f.put('deployment.manifest.json','{"version":"352.0.0"}');assert.throws(f.read,/Invalid editor release version/);
+ f.put('deployment.manifest.json','{"version":"363.1.0"}');assert.throws(f.read,/Invalid editor release version/);
+ f.put('deployment.manifest.json','{"version":"2147483648.0.0"}');assert.throws(f.read,/Invalid editor release version/);
+ f.put('deployment.manifest.json','{"version":"363.0.0"}');f.template(token+marker('parts/scripts/a.js'));
+ assert.throws(f.read,/Invalid editor release version/);
 }));

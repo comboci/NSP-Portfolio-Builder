@@ -2,6 +2,8 @@
 (function(){
 'use strict';
 const V=window.V13;
+const transport=window.NspServerStorage.create(KEY);
+const storageLabel=V.storageLabel;
 let ready=false,db=null,queue=Promise.resolve(),revision=0,completed=0,lastError='',lastPayload='',pending=0,browserRevision=0;
 // TASK-038: a later successful write must never conceal an earlier failed scope.
 const failedWrites=new Map();
@@ -31,7 +33,7 @@ function v136RecordIncident(operation,scope,error,outcome){
  const allowedScopes=['startup','page','project','public-image','browser','backup','restore','storage'];
  const safeScope=allowedScopes.includes(scope)?scope:'storage';
  const revisionNumber=browserRevision;
- storageIncidents.push({at:new Date().toISOString(),backend:'serverdb',
+ storageIncidents.push({at:new Date().toISOString(),backend:V.storageBackend,
   operation:['startup','write','retry','backup','restore'].includes(operation)?operation:'write',
   scope:safeScope,revision:Number.isSafeInteger(revisionNumber)?revisionNumber:null,
   code:error?v136ErrorCode(error,operation):'NONE',outcome:outcome==='succeeded'?'succeeded':'failed',
@@ -47,7 +49,7 @@ function v136DownloadObject(value,name){
 V.exportStorageDiagnostics=function(){
  const report={kind:'NSP_REDACTED_DIAGNOSTICS_NOT_BACKUP',appVersion:V.appVersion,
   exportedAt:new Date().toISOString(),sourceVersion:'V136',
-  backend:'serverdb',
+  backend:V.storageBackend,
   workspaceRevision:Number.isSafeInteger(V.workspaceRevision)?V.workspaceRevision:null,
   startupReady:ready,readOnlyRecovery:!!V.saveBlocked,incidents:storageIncidents.map(x=>({...x}))};
  v136DownloadObject(report,'NSP_Redacted_Diagnostics_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json');
@@ -78,10 +80,11 @@ function writeAcknowledged(scope,rev,payload,page){
  lastPayload=payload;
  if(!failedWrites.size)V.lastSavedAt=new Date().toISOString();
 }
+function uncertainWrite(error){return /WRITE_UNCERTAIN/.test(String(error?.code||'')+' '+String(error?.message||error));}
 function writeRejected(item,error,ticket){
  v136RecordIncident('write',item.kind==='page'?'page':item.kind==='public-image'?'public-image':'project',error,'failed');
  const message=String(error?.message||error);
-  if(message.includes('WRITE_CONFLICT')||message.includes('JOURNAL_PENDING')||message.includes('JOURNAL_REVISION_UNCERTAIN'))V.saveBlocked=true;
+  if(/WRITE_UNCERTAIN|WRITE_CONFLICT|JOURNAL_PENDING|JOURNAL_REVISION_UNCERTAIN/.test(String(error?.code||'')+' '+message))V.saveBlocked=true;
  failedWrites.set(item.scope,{...item,message});
  lastError=failureMessage();
  V.dirty=true;
@@ -114,22 +117,34 @@ function status(){
  V.persistenceState=V.saveBlocked?'recovery':!ready?'loading':lastError?'error':pending?'saving':'saved';
   V.persistencePending=pending>0;V.dirty=pending>0||!!lastError||!!V.saveBlocked;
   if(lastError)V.saveError=lastError;else if(!pending)V.saveError='';
-  badge.textContent='Server Database'+': '+({loading:'loading…',recovery:'recovery required',error:'ERROR — retry / JSON backup',saving:'saving…',saved:'saved'}[V.persistenceState]);
+  badge.textContent=storageLabel+': '+({loading:'loading…',recovery:'recovery required',error:'ERROR — retry / JSON backup',saving:'saving…',saved:'saved'}[V.persistenceState]);
   v13UpdateSaveStatus();V.editor?.refreshStorageStatus?.();
 }
-function request(){throw Error('SERVER_TRANSPORT_REQUIRED');}
-function openBrowser(){throw Error('SERVER_TRANSPORT_REQUIRED');}
-
+const request=(store,method,...args)=>transport.request(store,method,...args);
+async function openBrowser(){
+ db={mode:V.storageBackend}; // compatibility sentinel for read-only recovery UI
+ await transport.open();
+}
 let vGeLegacyFullSaveRequired=false;
-function readBrowserSnapshot(){throw Error('SERVER_TRANSPORT_REQUIRED');}
-function browserCompareAndWriteRaw(){throw Error('SERVER_TRANSPORT_REQUIRED');}
+function acceptRevision(next){browserRevision=next;V.workspaceRevision=next;return next;}
+async function readBrowserSnapshot(){
+ const snapshot=await transport.read();acceptRevision(snapshot.revision);return snapshot;
+}
+async function browserCompareAndWriteRaw(payload,diskOperation=null){
+ const deleteId=V.serverDeleteProjectId;
+ if(deleteId)delete V.serverDeleteProjectId;
+ return acceptRevision(await transport.write(browserRevision,payload,deleteId,diskOperation));
+}
 async function browserCompareAndWrite(payload,diskOperation=null){
  if(typeof V.guardWorkspaceWrite!=='function')throw Error('JOURNAL_GUARD_UNAVAILABLE: بررسی Journal آماده نیست.');
  return V.guardWorkspaceWrite(diskOperation,browserRevision,receipt=>browserCompareAndWriteRaw(payload,receipt));
 }
-async function write(payload,diskOperation=null){
+async function write(payload,diskOperation=null,pageScope=null){
  if(V.saveBlocked)throw Error('WRITE_CONFLICT: ذخیره مسدود شده؛ ابتدا داده تازه را بازیابی کنید');
- return browserCompareAndWrite(payload,diskOperation);
+ if(!pageScope||diskOperation||V.serverDeleteProjectId)return browserCompareAndWrite(payload,diskOperation);
+ const plan=window.NspServerStorage.planPage(lastPayload,payload,pageScope);
+ if(plan.kind==='full')return browserCompareAndWrite(payload,null);
+ return V.guardWorkspaceWrite(null,browserRevision,async()=>acceptRevision(await transport.writePage(browserRevision,plan)));
 }
 let v290WriteGeneration=0;
 function enqueue(payload,page=null,diskOperation=null,ticket=null){
@@ -143,13 +158,13 @@ function enqueue(payload,page=null,diskOperation=null,ticket=null){
   ticket.cleanQueueAtStart=!pending&&!failedWrites.size&&!lastError&&completed===rev-1;
  }
  pending++;
- // Rendering/status errors are not Server Database transaction failures.
+ // Rendering/status errors are not پایگاه داده سرور transaction failures.
  const notify=()=>{try{status();}catch(error){console.warn('[NSP] Storage status UI failed.',error);}};
  let committed=false;
  const attempt=queue.catch(()=>{}).then(async()=>{
   if(generation!==v290WriteGeneration)throw Error('WRITE_PREDECESSOR_FAILED: Snapshot بعد از خطای قبلی تأیید نشد؛ پس از بازگشت تغییر قبلی دوباره ذخیره کنید.');
   const next=page?mergeSavedPage(payload,page):payload;
-  await write(next,diskOperation);committed=true;
+  await write(next,diskOperation,page);committed=true;
   if(ticket)ticket.state='COMMITTED';
   lastPayload=next;completed=rev;
   writeAcknowledged(scope,rev,next,page);
@@ -160,7 +175,7 @@ function enqueue(payload,page=null,diskOperation=null,ticket=null){
    V.dirty=true;
    if(ticket)ticket.message=lastError;
   }else{
-   if(ticket){ticket.state='REJECTED';ticket.message=String(error?.message||error);}
+   if(ticket){ticket.state=uncertainWrite(error)?'UNKNOWN':'REJECTED';ticket.message=String(error?.message||error);}
    writeRejected(item,error,ticket);
   }
  }).finally(()=>{pending--;notify();});
@@ -363,7 +378,7 @@ V.exportDraft=function(){
  }catch(e){alert('خروجی پیش‌نویس انجام نشد: '+String(e));return false;}
 };
 // Raw recovery preserves even an existing empty textual payload.
-function createBrowserBackup(){throw Error('SERVER_TRANSPORT_REQUIRED');}
+function createBrowserBackup(name,rawOnly=false){return transport.createBackup(name,browserRevision,rawOnly);}
 V.createBackup=async function(){
  const name=prompt('نام نسخهٔ پشتیبان:','Backup '+new Date().toLocaleString());
  if(!name?.trim())return;
@@ -375,7 +390,7 @@ V.createBackup=async function(){
   await createBrowserBackup(name.trim());
   alert('پشتیبان نام‌دار از وضعیت تأییدشدهٔ پایگاه داده ساخته شد.');
  }catch(e){
-  if(String(e?.message||e).includes('WRITE_CONFLICT')){V.saveBlocked=true;lastError=String(e?.message||e);status();}
+  if(/WRITE_CONFLICT|WRITE_UNCERTAIN/.test(String(e?.code||'')+' '+String(e?.message||e))){V.saveBlocked=true;lastError=String(e?.message||e);status();}
   alert('بکاپ نام‌دار ایجاد نشد؛ '+String(e?.message||e));
  }
 };
@@ -501,13 +516,14 @@ reset=async function(){if(!confirm('تمام داده‌های فعلی برنا
 V.restoreBackup=async function(){
  try{
   // Listing and export are read-only even during a storage error.
-  if(!db)throw Error('پایگاه مرورگر در دسترس نیست.');
+  if(!db)throw Error('پایگاه سرور در دسترس نیست.');
   const rows=await request('backups','getAll');
   if(!rows.length)return alert('پشتیبانی موجود نیست.');
   const answer=prompt(rows.map((row,i)=>(i+1)+' — '+row.name+' — '+row.createdAt+
    ' — '+(row.workspaceRevision==null?'Revision نامشخص':'Revision '+row.workspaceRevision)+(row.rawOnly?' — RAW ONLY':'')).join('\n'));
-  const row=rows[Number(answer)-1];
+  let row=rows[Number(answer)-1];
   if(!row)return;
+  row=await request('backups','get',row.id);
   const action=prompt('۱: دریافت دادهٔ خام (بدون تغییر Workspace)\n۲: بازیابی Workspace (با تأیید و کنترل ذخیره)','۱');
   const choice=String(action??'').trim();
   if(choice==='1'||choice==='۱'){vGeDownloadRawStorage(row.payload);return;}
@@ -554,7 +570,7 @@ V.recoverBrowserConflict=function(){
  if(!V.saveBlocked)return alert('در حال حاضر تعارض ذخیرهٔ مرورگر گزارش نشده است.');
  if(!confirm('پیش از بازخوانی، از تغییرات این پنجره خروجی JSON بگیرید. ادامه می‌دهید؟'))return;
  if(V.exportDraft()!==true)return;
- if(confirm('آیا فایل JSON حاوی تغییرات ذخیره‌نشده را دریافت و نگهداری کرده‌اید؟ تأیید باعث بازخوانی نسخه جدید پایگاه مرورگر می‌شود.')){
+ if(confirm('آیا فایل JSON حاوی تغییرات ذخیره‌نشده را دریافت و نگهداری کرده‌اید؟ تأیید باعث بازخوانی نسخه جدید پایگاه سرور می‌شود.')){
   window.location.reload();
  }
 };
@@ -565,7 +581,7 @@ function showBrowserStorageRecovery(error,readRevision=false){
  v136RecordIncident('startup','startup',error,'failed');
  ready=false;V.saveBlocked=true;
  const problem=String(error?.message||error);
- V.startupNotice='Server Database بارگذاری نشده و هیچ منبع جانشینی خودکار انتخاب نشد.';
+ V.startupNotice='پایگاه داده سرور بارگذاری نشده و هیچ منبع جانشینی خودکار انتخاب نشد.';
  lastError='BROWSER_STORAGE_UNAVAILABLE: '+problem;
  cover.replaceChildren();cover.style.cssText+=';padding:20px;overflow:auto;direction:rtl';
  const panel=document.createElement('section');panel.setAttribute('role','alertdialog');
@@ -574,21 +590,22 @@ function showBrowserStorageRecovery(error,readRevision=false){
  const title=document.createElement('h2');title.textContent='بازیابی منبع ذخیره‌سازی';panel.appendChild(title);
  function paragraph(msg,host=panel){const p=document.createElement('p');p.textContent=msg;p.style.cssText='white-space:pre-wrap;line-height:1.8;font-size:13px';host.appendChild(p);return p;}
  function button(label,fn,host=panel){const b=document.createElement('button');b.type='button';b.className='btn';b.style.cssText='margin:4px;white-space:normal';b.textContent=label;b.onclick=fn;host.appendChild(b);return b;}
- paragraph('وضعیت جاری Server Database قابل بارگذاری نیست. ویرایش و ذخیره عادی قفل است. مشاهده و دریافت پشتیبان تغییری ایجاد نمی‌کند؛ بازیابی فقط با تأیید صریح و کنترل نسخه انجام می‌شود.');
+ paragraph('وضعیت جاری پایگاه داده سرور قابل بارگذاری نیست. ویرایش و ذخیره عادی قفل است. مشاهده و دریافت پشتیبان تغییری ایجاد نمی‌کند؛ بازیابی فقط با تأیید صریح و کنترل نسخه انجام می‌شود.');
  paragraph('خطا: '+problem);
  if(db){
-  button('دریافت دادهٔ خام فعلی Server Database (نه Recovery)',async()=>{
+  button('دریافت دادهٔ خام فعلی پایگاه داده سرور (نه Recovery)',async()=>{
    try{vGeDownloadRawStorage(await request('projects','get',KEY));}
    catch(error){alert('دریافت دادهٔ خام انجام نشد؛ '+String(error?.message||error));}
   });
   const checkpoints=document.createElement('div');panel.appendChild(checkpoints);
   let recoveryWriteActive=false;
-  button('نمایش بکاپ‌های معتبر مرورگر',async event=>{
+  button('نمایش بکاپ‌های معتبر سرور',async event=>{
    const trigger=event.currentTarget;trigger.disabled=true;checkpoints.replaceChildren();
    try{
     const rows=await request('backups','getAll');
     let valid=0;
-    for(const row of rows){
+    for(const item of rows){
+     const row=await request('backups','get',item.id);
      let candidate;
      try{if(row.rawOnly)throw Error('RAW_ONLY');normalizeRestoreWorkspace(row.payload);candidate=row;}catch(_){
       const line=document.createElement('div');checkpoints.appendChild(line);
@@ -621,7 +638,7 @@ function showBrowserStorageRecovery(error,readRevision=false){
         window.location.reload();
        }catch(error){
         if(replaced){alert('Workspace در پایگاه جایگزین شد؛ بازخوانی خودکار انجام نشد. صفحه را Reload کنید.');return;}
-        alert('داده جایگزین نشد: '+String(error?.message||error));restoreButton.disabled=false;recoveryWriteActive=false;
+        alert('نتیجه جایگزینی تأیید نشد: '+String(error?.message||error));restoreButton.disabled=false;recoveryWriteActive=false;
        }
       },line);
     }
@@ -641,7 +658,7 @@ function showBrowserStorageRecovery(error,readRevision=false){
  // V336-STARTUP-01: a validated snapshot must not enter the corrupt-storage replacement screen
  // because editor reset, route restoration, dashboard fallback or status rendering throws.
  function showBrowserStartupUiFailure(error){
-  const message='STARTUP_UI_FAILED: دادهٔ Server Database خوانده و اعتبارسنجی شد، اما رابط آماده نشد؛ هیچ بازیابی خودکار یا جایگزینی داده انجام نشد.';
+  const message='STARTUP_UI_FAILED: دادهٔ پایگاه داده سرور خوانده و اعتبارسنجی شد، اما رابط آماده نشد؛ هیچ بازیابی خودکار یا جایگزینی داده انجام نشد.';
   V.startupNotice=message;
   V.blockMutationRecovery(message);
   console.warn('[NSP] Startup UI failed after storage validation.',error);

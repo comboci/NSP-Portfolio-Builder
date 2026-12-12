@@ -1,6 +1,8 @@
 'use strict';
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const read=p=>fs.readFileSync(path.join(__dirname,p),'utf8');
+const {readEditorPart}=require('./assemble-editor.cjs');
+const root=path.resolve(__dirname,'../..');
+const read=p=>p.startsWith('parts/scripts/')?readEditorPart(root,p):fs.readFileSync(path.join(__dirname,p),'utf8');
 const query=read('parts/scripts/v355-data-query.js'),hotel=read('hotel-context.js'),tray=read('parts/scripts/nsp-tray.js');
 test('V355 query and hotel modules parse and the authoring copy matches',()=>{
  for(const source of [query,hotel,tray])assert.doesNotThrow(()=>new Function(source));

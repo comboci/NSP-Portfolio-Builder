@@ -15,68 +15,12 @@ internal sealed class EditorShell
     {
         ClientScript = Resource("workspace-client.js");
         var html = File.ReadAllText(Path.Combine(root,"index.html")).Replace("\r\n","\n");
-        const string marker = "<script id=\"v74-storage\">";
-        int start=html.IndexOf(marker,StringComparison.Ordinal);
-        if(start<0 || html.IndexOf(marker,start+marker.Length,StringComparison.Ordinal)>=0)
-            throw new InvalidOperationException("MIG-002 storage script marker missing or ambiguous.");
-        int end=html.IndexOf("</script>",start,StringComparison.Ordinal);
-        if(end<0)throw new InvalidOperationException("MIG-002 storage script is not closed.");
-        var storage=html[start..end];
-        storage=ReplaceOnce(storage," (async()=>{\n  let readRevision=false,snapshot;",
-            Resource("storage-bridge.js")+"\n (async()=>{\n  let readRevision=false,snapshot;");
-        storage=ReplaceOnce(storage,"  const row=rows[Number(answer)-1];\n  if(!row)return;",
-            "  let row=rows[Number(answer)-1];\n  if(!row)return;\n  row=await request('backups','get',row.id);");
-        storage=ReplaceOnce(storage,"    for(const row of rows){",
-            "    for(const item of rows){\n     const row=await request('backups','get',item.id);");
-        storage=ReplaceOnce(storage,
-            "if(message.includes('WRITE_CONFLICT')||message.includes('JOURNAL_PENDING')||message.includes('JOURNAL_REVISION_UNCERTAIN'))V.saveBlocked=true;",
-            "if(message.includes('WRITE_UNCERTAIN')||message.includes('WRITE_CONFLICT')||message.includes('JOURNAL_PENDING')||message.includes('JOURNAL_REVISION_UNCERTAIN'))V.saveBlocked=true;");
-        storage=ReplaceOnce(storage,
-            "if(ticket){ticket.state='REJECTED';ticket.message=String(error?.message||error);}",
-            "if(ticket){ticket.state=error?.code==='WRITE_UNCERTAIN'?'UNKNOWN':'REJECTED';ticket.message=String(error?.message||error);}");
-        storage=ReplaceOnce(storage,
-            "if(String(error?.message||error).includes('WRITE_CONFLICT')){",
-            "if(/WRITE_CONFLICT|WRITE_UNCERTAIN/.test(String(error?.message||error))){");
-        storage=ReplaceOnce(storage,"alert('داده جایگزین نشد: '+",
-            "alert('نتیجه جایگزینی تأیید نشد: '+");
-        storage=ReplaceOnce(storage,"await write(next,diskOperation);committed=true;",
-            "await write(next,diskOperation,page);committed=true;");
-        storage=storage.Replace("Server Database","SQL Server",StringComparison.Ordinal)
-            .Replace("'serverdb'","'sqlserver'",StringComparison.Ordinal)
-            .Replace("پایگاه مرورگر","پایگاه سرور",StringComparison.Ordinal)
-            .Replace("پشتیبان‌های معتبر مرورگر","پشتیبان‌های معتبر سرور",StringComparison.Ordinal)
-            .Replace("بکاپ‌های معتبر مرورگر","بکاپ‌های معتبر سرور",StringComparison.Ordinal)
-            .Replace("SQL Server مرورگر","SQL Server / MIG-003",StringComparison.Ordinal);
-        Html=html[..start]+"<script src=\"./workspace-client.js\"></script>\n"+storage+html[end..];
-        Html=ReplaceOnce(Html,"addZipImportButton();\n})();",
-            "addZipImportButton();\n"+Resource("repository-bridge.js")+"\n})();");
-        Html=ReplaceOnce(Html,"<meta name=\"application-version\" content=\"352\">",
-            "<meta name=\"application-version\" content=\"352\"><meta name=\"nsp-persistence-mode\" content=\"sqlserver-mig003\">");
-        // MIG-004: exactly the candidate measured in run 46845764705.
-        // Allocate the selection Set once per render invocation, not per object.
-        // Keep the standalone editor source intact; fail closed if either anchor drifts.
-        const string renderEntry = "  V.renderObjects = function (objects, options) {\n    var opts = options || {};";
-        const string selectionSet = "      var selectedTokens=opts.selectedIds instanceof Set?opts.selectedIds:new Set(Array.isArray(opts.selectedIds)?opts.selectedIds:[]);";
-        Html=ReplaceOnce(Html,selectionSet+"\n","");
-        Html=ReplaceOnce(Html,renderEntry,renderEntry+"\n    "+selectionSet.Trim());
-        Html=ReplaceOnce(Html,"<meta name=\"nsp-persistence-mode\" content=\"sqlserver-mig003\">",
-            "<meta name=\"nsp-persistence-mode\" content=\"sqlserver-mig003\"><meta name=\"nsp-renderer-revision\" content=\"mig004-selection-set\">");
-        // HTTP on a LAN IP is not a secure context; retain SHA-256 content fingerprints.
-        Html=ReplaceOnce(Html,"  if(!globalThis.crypto?.subtle)throw Error('اعتبارسنجی امن صحنه در این محیط مرورگر در دسترس نیست.');\n  const bytes=new TextEncoder().encode(projection);\n  const digest=new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',bytes));\n  return 'v2:'+Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('');","  const bytes=new TextEncoder().encode(projection);\n  return 'v2:'+await globalThis.NspSha256.hex(bytes);");
-        Html=ReplaceOnce(Html,"async function digest(bytes){\n if(globalThis.crypto?.subtle){\n  const hash=new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',bytes));\n  return [...hash].map(n=>n.toString(16).padStart(2,'0')).join('');\n }\n // Fallback is a filename hint only. Every pre-existing file is compared\n // byte-for-byte before it is reused, never overwritten based on a hash.\n let a=2166136261,b=0x9e3779b9;\n for(const v of bytes){a=Math.imul(a^v,16777619);b=Math.imul(b^v,2246822519)}\n return [a>>>0,b>>>0,bytes.length].map(n=>n.toString(16)).join('-');\n}","async function digest(bytes){return globalThis.NspSha256.hex(bytes);}");
-        // Map content verification must be available before the first map render.
-        Html=ReplaceOnce(Html,"<script id=\"nsp-resume-map\">",
-            "<script>\n"+Resource("sha256-http.js")+"\n</script>\n<script id=\"nsp-resume-map\">");
-        // Keep SQL Server compatibility markers for SQL deployments; reflect SQLite
-        // accurately when the explicit SQLite provider is selected.
-        if(databaseProvider=="SQLite")
-            Html=Html.Replace("sqlserver-mig003","sqlite-mig006",StringComparison.Ordinal)
-                .Replace("'sqlserver'","'sqlite'",StringComparison.Ordinal)
-                .Replace("SQL Server","SQLite",StringComparison.Ordinal)
-                .Replace("SQL؛","SQLite؛",StringComparison.Ordinal)
-                .Replace("SQL.","SQLite.",StringComparison.Ordinal)
-                .Replace("SQL ","SQLite ",StringComparison.Ordinal);
-        Html=UiV354.Apply(Html);
+        // Authored module behavior is assembled at build time. The only
+        // dynamic binding is the declared provider metadata slot.
+        var expectedVersion="<meta name=\"application-version\" content=\""+PortfolioRelease.BrowserVersion+"\">";
+        if(html.Split(expectedVersion,StringSplitOptions.None).Length!=2)
+            throw new InvalidDataException("Editor source and assembly version differ.");
+        Html=BindProvider(html,databaseProvider);
         if(Html.Contains("indexedDB.open(",StringComparison.Ordinal)||
            Html.Contains("showDirectoryPicker(",StringComparison.Ordinal)||
            Html.Contains("createWritable(",StringComparison.Ordinal))
@@ -87,8 +31,8 @@ internal sealed class EditorShell
             var descriptor=Block(Html,"<script id=\"nsp-"+kind+"-map-data\" type=\"application/json\">","</script>").Body;
             Assets.RegisterMap(kind,descriptor,Path.Combine(root,"maps",file));
         }
-        // Patch first, split second. Preserve parser-blocking classic-script
-        // order and original IDs; no ESM, bundler, dynamic import or new toolchain.
+        // Structural extraction only: never rewrite script or style bodies.
+        // Preserve parser-blocking classic-script order and original IDs.
         Html=Externalize(Html,"<script id=\"nsp-app-bootstrap\">","</script>","js","application/javascript; charset=utf-8",
             url=>"<script id=\"nsp-app-bootstrap\" src=\""+url+"\"></script>");
         Html=Externalize(Html,"<script id=\"nsp-editor-engine\">","</script>","js","application/javascript; charset=utf-8",
@@ -131,11 +75,18 @@ internal sealed class EditorShell
         using var reader=new StreamReader(stream);
         return reader.ReadToEnd();
     }
-    private static string ReplaceOnce(string source,string oldValue,string replacement)
+    private static string BindProvider(string html,string provider)
     {
-        int position=source.IndexOf(oldValue,StringComparison.Ordinal);
-        if(position<0||source.IndexOf(oldValue,position+oldValue.Length,StringComparison.Ordinal)>=0)
-            throw new InvalidOperationException("MIG-002 anchor missing or ambiguous: "+oldValue);
-        return source[..position]+replacement+source[(position+oldValue.Length)..];
+        const string slot="<!-- NSP:provider-config -->";
+        var mode=provider switch
+        {
+            "SqlServer"=>"sqlserver-mig003",
+            "SQLite"=>"sqlite-mig006",
+            _=>throw new InvalidDataException("Unsupported editor database provider.")
+        };
+        int start=html.IndexOf(slot,StringComparison.Ordinal);
+        if(start<0||html.IndexOf(slot,start+slot.Length,StringComparison.Ordinal)>=0)
+            throw new InvalidDataException("Missing or duplicate editor provider metadata slot.");
+        return html[..start]+"<meta name=\"nsp-persistence-mode\" content=\""+mode+"\">"+html[(start+slot.Length)..];
     }
 }

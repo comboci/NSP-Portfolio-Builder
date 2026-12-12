@@ -807,24 +807,18 @@ function componentFromSelection(list,name){
     'صفحات نمونهٔ مستقیم: '+(positions.join('، ')||'—')].join('\n'));
   }catch(error){alert(String(error.message||error));}
  }
- function toolbox(){
-  const tool=document.querySelector('[data-v13-editor] .v18-insert-tools')||
-    document.querySelector('[data-v13-editor] .v13-tools');
-  const live=V.editor?.currentPage?.(),draftId=V.editor?.catalogDefinitionId?.();
-  const commonDraft=draftId&&(state.customComponents||[]).some(x=>x.id===draftId&&!x.nspBase)&&!V.nsp?.definitionEditor?.isDraft?.();
-  if(!tool||(!live&&!commonDraft))return;
-  const entries=components().filter(d=>!d.nspBase&&(!commonDraft||d.id!==draftId)),bar=document.createElement('div');bar.className='v137-tools v227-components';
-  bar.innerHTML=(commonDraft?'':'<button class="btn v227-new-component" type="button" data-v137-action="new-component">＋ کامپوننت از انتخاب</button>')+
-   '<strong>کامپوننت‌های من ('+entries.length+')</strong>'+
-   (entries.length?'<div class="v227-component-grid">'+entries.map(c=>
-    '<div class="v227-component-item"><button type="button" class="v227-component-button" draggable="true" data-v137-action="insert-component" data-v137-id="'+html(c.id)+'" title="درج یا کشیدن کامپوننت به صفحه">'+
-    '<span class="v227-component-icon" aria-hidden="true">▣</span><span>'+html(c.name)+' · v'+(c.geRevision||1)+'</span></button>'+
-    '<div class="v227-component-actions"><button type="button" data-v137-action="edit-component" data-v137-id="'+html(c.id)+'">ویرایش</button>'+
-    '<button type="button" data-v137-action="component-dependencies" data-v137-id="'+html(c.id)+'">وابستگی</button>'+
-    '<button type="button" data-v137-action="delete-component" data-v137-id="'+html(c.id)+'">حذف</button></div></div>'
-   ).join('')+'</div>':'<p class="muted">کامپوننتی ساخته نشده است.</p>');
-  tool.appendChild(bar);
- }
+function componentsPage(){
+ const entries=components().filter(d=>!d.nspBase);
+ return '<section class="panel v353-components-library"><h2>کامپوننت‌های من ('+entries.length+')</h2>'+
+  '<p class="muted">برای ساخت کامپوننت جدید، آبجکت‌های صفحه را انتخاب کنید و از منوی انتخاب «تبدیل انتخاب به کامپوننت» استفاده کنید. برای درج کامپوننت ذخیره‌شده روی نام آن کلیک کنید.</p>'+
+  (entries.length?'<div class="v227-component-grid">'+entries.map(c=>
+   '<div class="v227-component-item"><button type="button" class="v227-component-button" data-v137-action="insert-component" data-v137-id="'+html(c.id)+'" title="درج کامپوننت در صفحه">'+
+   '<span class="v227-component-icon" aria-hidden="true">▣</span><span>'+html(c.name)+' · v'+(c.geRevision||1)+'</span></button>'+
+   '<div class="v227-component-actions"><button type="button" data-v137-action="edit-component" data-v137-id="'+html(c.id)+'">ویرایش</button>'+
+   '<button type="button" data-v137-action="component-dependencies" data-v137-id="'+html(c.id)+'">وابستگی</button>'+
+   '<button type="button" data-v137-action="delete-component" data-v137-id="'+html(c.id)+'">حذف</button></div></div>'
+  ).join('')+'</div>':'<p class="muted">کامپوننتی ساخته نشده است.</p>')+'</section>';
+}
 
  dashboard=function(){
   return '<h2>پروژه‌ها و پورتفولیوها</h2><div class="grid">'+
@@ -843,17 +837,34 @@ function componentFromSelection(list,name){
   if(to==='pages')to='visual';
   return beforeGo(to==='templates'?'v137library':to);
  };
- const beforeRender=render;render=function(){
-  if(tab==='v137library'){
-   const view=tab;tab='dashboard';const result=beforeRender.apply(this,arguments);tab=view;
-   document.getElementById('app').innerHTML=library();
-   document.querySelectorAll('#nav .nav-subitem').forEach(b=>b.classList.toggle('active',(b.getAttribute('onclick')||'').includes("go('"+view+"')")));
-   document.querySelector('#nav>button.active')?.classList.remove('active');
-   return result;
-  }
+ const beforeRender=render;
+ function renderLibraryRoute(receiver,args,view,content){
+  let result;
+  tab='dashboard';
+  try{result=beforeRender.apply(receiver,args);}finally{tab=view;}
+  document.getElementById('app').innerHTML=content();
+  document.querySelectorAll('#nav .nav-subitem').forEach(b=>b.classList.toggle('active',(b.getAttribute('onclick')||'').includes("go('"+view+"')")));
+  document.querySelector('#nav>button.active')?.classList.remove('active');
+  return result;
+ }
+ // Resolve the definition only after an authorized navigation completes.
+ // A cancelled or superseded route must not edit another project or page.
+ async function withComponentPage(id,action){
+  const owner=state,workspace=state.activeWorkspaceId,portfolio=state.activePortfolioId,pageId=selected;
+  const definition=components().find(c=>c.id===id&&!c.nspBase);
+  if(!definition)return false;
+  if(tab==='v353components'&&await go('visual')===false)return false;
+  if(tab!=='visual'||state!==owner||state.activeWorkspaceId!==workspace||state.activePortfolioId!==portfolio||
+     selected!==pageId||!allowed()||components().find(c=>c.id===id)!==definition)return false;
+  const current=V.editor?.currentPage?.();
+  if(!current||current.projectId!==workspace||current.portfolioId!==portfolio||current.pageId!==pageId)return false;
+  return action(definition);
+ }
+ render=function(){
+  if(tab==='v353components'){return renderLibraryRoute(this,arguments,tab,componentsPage);}
+  if(tab==='v137library'){return renderLibraryRoute(this,arguments,tab,library);}
   const result=beforeRender.apply(this,arguments);
   if(tab==='visual'){
-   toolbox();
    document.querySelectorAll('[data-v13-editor] [data-v13-action="add"]:not(:disabled)')
     .forEach(button=>{button.draggable=true;});
   }
@@ -885,8 +896,8 @@ function componentFromSelection(list,name){
    case 'move-template':await moveTemplate(id);break;
    case 'delete-template':await deleteTemplate(id);break;
    case 'new-component':await newComponent();break;
-   case 'insert-component':V.editor?.insertCustom?.(components().find(c=>c.id===id));break;
-   case 'edit-component':await editComponent(id);break;
+   case 'insert-component':await withComponentPage(id,def=>V.editor?.insertCustom?.(def));break;
+   case 'edit-component':await withComponentPage(id,()=>editComponent(id));break;
    case 'component-dependencies':commonDependencies(id);break;
    case 'delete-component':await deleteComponent(id);break;
    case 'duplicate-instance':V.editor.runComponentAction('duplicate');break;

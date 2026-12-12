@@ -10,6 +10,7 @@
     <ParameterGroup>
       <ProjectDirectory ParameterType="System.String" Required="true" />
       <OutputFile ParameterType="System.String" Required="true" />
+      <ProductVersion ParameterType="System.String" Required="true" />
     </ParameterGroup>
     <Task>
       <Using Namespace="System.IO" />
@@ -24,6 +25,33 @@
         Func<string,string> read = file => utf8.GetString(File.ReadAllBytes(file)).Replace("\r\n", "\n");
         var seen = new HashSet<string>(StringComparer.Ordinal);
         var template = read(Path.Combine(editor, "portfolio-editor.html.in"));
+        const string versionToken = "@@NSP_BROWSER_VERSION@@";
+        var versionMatch = Regex.Match(ProductVersion, @"\A([1-9][0-9]*)\.0\.0\z");
+        int major;
+        if (!versionMatch.Success || !Int32.TryParse(versionMatch.Groups[1].Value, out major) || major < 355 ||
+            Regex.Matches(template, Regex.Escape(versionToken)).Count != 3)
+            throw new InvalidDataException("Invalid editor release version contract.");
+        template = template.Replace(versionToken, major.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        var scopedFragments = new Dictionary<string, string[]>(StringComparer.Ordinal) {
+            { "parts/scripts/app-bootstrap.js", new[] { "parts/fragments/workspace-model.js" } },
+            { "parts/scripts/editor-engine.js", new[] { "parts/fragments/editor-inspector.js", "parts/fragments/editor-pointer.js" } },
+            { "parts/scripts/v265-repository-projects.js", new[] { "repository-bridge.js" } }
+        };
+        var aliases = new Dictionary<string, string>(StringComparer.Ordinal) {
+            { "@sha256-http", "sha256-http.js" }, { "@storage-bridge", "storage-bridge.js" }
+        };
+        const string composePattern = @"(?m)^// NSP:compose ([^\r\n]+)\n";
+        Func<string, string> readPart = reference => {
+            var source = read(Path.Combine(editor, reference));
+            string[] expected;
+            if (!scopedFragments.TryGetValue(reference, out expected)) expected = new string[0];
+            var actual = Regex.Matches(source, composePattern).Cast<Match>().Select(m => m.Groups[1].Value).ToArray();
+            if (!actual.SequenceEqual(expected, StringComparer.Ordinal))
+                throw new InvalidDataException("Invalid scoped composition: " + reference);
+            var composed = Regex.Replace(source, composePattern, m => read(Path.Combine(editor, m.Groups[1].Value)));
+            if (composed.Contains("// NSP:compose")) throw new InvalidDataException("Unresolved scoped composition: " + reference);
+            return composed;
+        };
         var html = Regex.Replace(template, @"<!-- NSP:include ([^\r\n]+?) -->", match => {
             var reference = match.Groups[1].Value;
             if (!seen.Add(reference)) throw new InvalidDataException("Duplicate editor include: " + reference);
@@ -39,11 +67,13 @@
                         stream.Length.ToString(System.Globalization.CultureInfo.InvariantCulture) + "}";
                 }
             }
+            string alias;
+            if (aliases.TryGetValue(reference, out alias)) return read(Path.Combine(editor, alias));
             if (!Regex.IsMatch(reference, @"\Apart[s]/(?:scripts/[a-z0-9-]+\.js|styles/[a-z0-9-]+\.css|data/[a-z0-9-]+\.json)\z"))
                 throw new InvalidDataException("Invalid editor include: " + reference);
-            return read(Path.Combine(editor, reference));
+            return readPart(reference);
         });
-        if (seen.Count == 0 || html.Contains("<!-- NSP:include")) throw new InvalidDataException("Missing or unresolved editor includes");
+        if (seen.Count == 0 || html.Contains("<!-- NSP:include") || html.Contains("// NSP:compose") || html.Contains(versionToken)) throw new InvalidDataException("Missing or unresolved editor includes");
         var bytes = utf8.GetBytes(html);
         var output = Path.GetFullPath(Path.Combine(ProjectDirectory, OutputFile));
         Directory.CreateDirectory(Path.GetDirectoryName(output));
@@ -61,7 +91,7 @@
   <!-- Validate even on no-build publish; unchanged bytes keep their existing timestamp.
        Run before AssignTargetPaths so the generated Content is available to SDK copy targets. -->
   <Target Name="PreparePortfolioEditor" BeforeTargets="AssignTargetPaths">
-    <AssemblePortfolioEditor ProjectDirectory="$(MSBuildProjectDirectory)" OutputFile="$(PortfolioEditorGenerated)" />
+    <AssemblePortfolioEditor ProjectDirectory="$(MSBuildProjectDirectory)" OutputFile="$(PortfolioEditorGenerated)" ProductVersion="$(Version)" />
     <ItemGroup><FileWrites Include="$(PortfolioEditorGenerated)" /></ItemGroup>
   </Target>
 </Project>

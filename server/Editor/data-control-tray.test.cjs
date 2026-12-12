@@ -62,7 +62,7 @@ test('the custom menu contains actions, not a redundant Properties item',()=>{
 });
 
 test('ordinary selection, insertion and pointer gestures never force the Properties dock open',()=>{
- const engine=fs.readFileSync(path.join(__dirname,'parts/scripts/editor-engine.js'),'utf8');
+ const engine=require('./assemble-editor.cjs').readEditorPart(path.resolve(__dirname,'../..'),'parts/scripts/editor-engine.js');
  function between(start,end){
   const a=engine.indexOf(start),b=engine.indexOf(end,a+start.length);
   assert.ok(a>=0&&b>a,'missing source range: '+start);
@@ -91,7 +91,7 @@ test('Properties cannot open by hover and the portfolio Page Number action is ex
  const dock=fs.readFileSync(path.join(__dirname,'parts/scripts/v16-docking-controller.js'),'utf8');
  assert.match(dock,/id==='properties'\|\|prefs\.pinned\[id\]/);
  assert.match(script,/trayButton\('Page Number'/);
- const engine=fs.readFileSync(path.join(__dirname,'parts/scripts/editor-engine.js'),'utf8');
+ const engine=require('./assemble-editor.cjs').readEditorPart(path.resolve(__dirname,'../..'),'parts/scripts/editor-engine.js');
  assert.match(engine,/if\(existing\)\{if\(ownObject\(c,existing\)\)/);
  assert.match(engine,/V\.editor\.openPageNumber=async function/);
  const action=engine.slice(engine.indexOf('V.editor.openPageNumber=async function'),engine.indexOf("  document.addEventListener('click',event=>{",engine.indexOf('V.editor.openPageNumber=async function')));
