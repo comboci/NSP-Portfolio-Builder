@@ -110,3 +110,67 @@ test('missing or changed direct dependency in the reference Build cannot qualify
   const changed=Buffer.from(original);changed[0]^=1;fs.writeFileSync(file,changed);
   assert.throws(f.verify,/Published bytes differ: Microsoft\.Data\.Sqlite\.dll/);
 }));
+
+// Model the SDK's portable dependency layout: root managed DLLs, culture
+// satellites, and RID-specific files retaining the runtimes/ path.
+function withTransitive(f,run){
+  const build=path.join(f.source,'server/bin/Release/net10.0');
+  const deps=JSON.parse(f.deps),target=deps.targets[deps.runtimeTarget.name];
+  target['Microsoft.Data.Sqlite/10.0.15'].dependencies={'Fixture.Transitive':'1.2.3'};
+  target['Fixture.Transitive/1.2.3']={
+    runtime:{'lib/net10.0/Fixture.Transitive.dll':{}},
+    resources:{'lib/net10.0/fr/Fixture.Transitive.resources.dll':{locale:'fr'}},
+    runtimeTargets:{'runtimes/win-x64/native/fixture.dll':{rid:'win-x64',assetType:'native'},'runtimes/linux-x64/native/libfixture.so':{rid:'linux-x64',assetType:'native'}}
+  };
+  deps.libraries['Fixture.Transitive/1.2.3']={type:'package',sha512:'sha512-fixture',path:'fixture.transitive/1.2.3'};
+  const assets=['Fixture.Transitive.dll','fr/Fixture.Transitive.resources.dll','runtimes/win-x64/native/fixture.dll','runtimes/linux-x64/native/libfixture.so'];
+  for(const root of [build,f.publish]){
+    f.put(root,'NSP.Portfolio.Server.deps.json',JSON.stringify(deps));
+    for(const asset of assets)f.put(root,asset,'bytes:'+asset);
+    f.seal(root);
+  }
+  run({build,deps,assets});
+}
+test('valid transitive runtime payload and independently formatted deps manifest qualify',()=>fixture(f=>withTransitive(f,({deps})=>{
+  f.put(f.publish,'NSP.Portfolio.Server.deps.json',JSON.stringify(deps,null,2));f.seal(f.publish);
+  assert.equal(f.verify().status,'LINKED_CONTENT_AND_BUILT_DLL_MATCH');
+})));
+test('missing or altered transitive, native or satellite binaries fail qualification',()=>fixture(f=>withTransitive(f,({assets})=>{
+  for(const asset of assets){
+    const file=path.join(f.publish,asset),original=fs.readFileSync(file),stat=fs.statSync(file);
+    const changed=Buffer.from(original);changed[0]^=1;fs.writeFileSync(file,changed);fs.utimesSync(file,stat.atime,stat.mtime);
+    assert.throws(f.verify,/Published bytes differ/);
+    fs.rmSync(file);assert.throws(f.verify);
+    fs.writeFileSync(file,original);
+  }
+})));
+test('resealing after removing or changing a transitive graph entry cannot qualify',()=>fixture(f=>withTransitive(f,({deps})=>{
+  for(const mutate of [
+    t=>{delete t['Microsoft.Data.Sqlite/10.0.15'].dependencies;delete t['Fixture.Transitive/1.2.3'];},
+    t=>{t['Microsoft.Data.Sqlite/10.0.15'].dependencies['Fixture.Transitive']='9.0.0';},
+    t=>{delete t['Fixture.Transitive/1.2.3'].runtimeTargets;}
+  ]){
+    const altered=structuredClone(deps);mutate(altered.targets[altered.runtimeTarget.name]);
+    f.put(f.publish,'NSP.Portfolio.Server.deps.json',JSON.stringify(altered));f.seal(f.publish);
+    assert.throws(f.verify,/runtime dependency/i);
+  }
+})));
+test('unsafe runtime asset paths are rejected even if both receipts are resealed',()=>fixture(f=>withTransitive(f,({build,deps})=>{
+  const target=deps.targets[deps.runtimeTarget.name]['Fixture.Transitive/1.2.3'];
+  for(const bad of ['../outside.dll','C:/outside.dll','runtimes/win-x64/native/../outside.dll','runtimes\\win-x64\\native\\outside.dll']){
+    target.runtimeTargets={[bad]:{rid:'win-x64',assetType:'native'}};
+    for(const root of [build,f.publish]){f.put(root,'NSP.Portfolio.Server.deps.json',JSON.stringify(deps));f.seal(root);}
+    assert.throws(f.verify,/Unsafe runtime asset path/);
+  }
+})));
+test('extra stale binary not declared in the build is rejected',()=>fixture(f=>withTransitive(f,()=>{
+  for(const extra of ['Old.Transitive.dll','runtimes/win-x64/native/old.dll','fr/Old.resources.dll']){
+    const p=f.put(f.publish,extra,'stale');assert.throws(f.verify,/Unexpected runtime binary/);fs.rmSync(p);
+  }
+})));
+
+test('an unresolved transitive edge is rejected even when both manifests agree',()=>fixture(f=>withTransitive(f,({build,deps})=>{
+  delete deps.targets[deps.runtimeTarget.name]['Fixture.Transitive/1.2.3'];
+  for(const root of [build,f.publish]){f.put(root,'NSP.Portfolio.Server.deps.json',JSON.stringify(deps));f.seal(root);}
+  assert.throws(f.verify,/Unresolved runtime dependency edge/);
+})));

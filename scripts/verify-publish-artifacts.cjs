@@ -9,6 +9,93 @@ function plainDirectory(file){
   assert.ok(fs.lstatSync(file).isDirectory(),'Expected a plain directory');
   return fs.realpathSync(file);
 }
+// The default portable SDK layout is the only profile qualified here. The
+// reference Build is assumed current; this is not trusted NuGet provenance.
+const portableTarget='.NETCoreApp,Version=v10.0';
+const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+function safeAssetPath(value){
+  assert.ok(typeof value==='string'&&value.length>0&&value.split('/').every(part=>part&&part!=='.'&&part!=='..'&&!/[\\:\x00-\x1f<>"|?*]/.test(part)&&!/[. ]$/.test(part)),'Unsafe runtime asset path: '+value);
+  return value;
+}
+function runtimeGraph(deps){
+  assert.equal(deps.runtimeTarget?.name,portableTarget,'Runtime dependency target is not default portable net10.0');
+  const target=deps.targets?.[portableTarget];
+  assert.ok(record(target)&&record(deps.libraries),'Runtime dependency graph is missing');
+  const nodes=new Map(),assets=new Set();
+  for(const [key,entry] of Object.entries(target)){
+    const library=deps.libraries[key];
+    assert.ok(record(entry)&&Object.hasOwn(deps.libraries,key)&&record(library)&&typeof library.type==='string','Invalid runtime dependency library: '+key);
+    const node={type:library.type,path:library.path,sha512:library.sha512};
+    for(const section of ['dependencies','runtime','native','resources','runtimeTargets']){
+      const entries=entry[section]===undefined?{}:entry[section];
+      assert.ok(record(entries),'Invalid runtime dependency section: '+key+'/'+section);
+      node[section]=entries;
+      for(const [asset,meta] of Object.entries(entries)){
+        if(section==='dependencies'){
+          assert.ok(typeof meta==='string'&&meta.length>0,'Invalid runtime dependency edge: '+key+'/'+asset);
+          continue;
+        }
+        safeAssetPath(asset);
+        assert.ok(record(meta),'Invalid runtime dependency asset metadata: '+asset);
+        const name=asset.split('/').at(-1);
+        if(name==='_._')continue; // NuGet empty-asset placeholder, not a copied file.
+        let destination=name;
+        if(section==='runtimeTargets'){
+          assert.ok(asset.startsWith('runtimes/')&&typeof meta.rid==='string'&&meta.rid.length>0&&['runtime','native'].includes(meta.assetType),'Invalid runtime dependency RID asset: '+asset);
+          destination=asset;
+        }else if(section==='resources'){
+          const locale=safeAssetPath(meta.locale);
+          assert.ok(!locale.includes('/'),'Unsafe runtime asset path: '+locale);
+          destination=locale+'/'+name;
+        }
+        if(meta.localPath!==undefined)destination=safeAssetPath(meta.localPath);
+        assets.add(destination);
+      }
+    }
+    nodes.set(key,node);
+  }
+  for(const [key,node] of nodes)for(const [name,version] of Object.entries(node.dependencies))
+    assert.ok(nodes.has(name+'/'+version),'Unresolved runtime dependency edge: '+key+' -> '+name+'/'+version);
+  return {nodes,assets};
+}
+// Check the actual binary inventory as well as assets named in deps.json, so
+// an undeclared stale copy-local binary cannot silently qualify a publish.
+function runtimeBinaryPaths(root){
+  const files=new Set();
+  function scanRuntime(dir,relative){
+    assert.ok(fs.lstatSync(dir).isDirectory(),'Non-plain runtime directory: '+relative);
+    for(const name of fs.readdirSync(dir)){
+      const full=path.join(dir,name),rel=relative+'/'+name,stat=fs.lstatSync(full);
+      safeAssetPath(rel);
+      if(stat.isDirectory())scanRuntime(full,rel);
+      else{assert.ok(stat.isFile(),'Non-plain runtime binary: '+rel);files.add(rel);}
+    }
+  }
+  for(const name of fs.readdirSync(root)){
+    const full=path.join(root,name),stat=fs.lstatSync(full);
+    if(name.toLowerCase()==='runtimes')scanRuntime(full,name);
+    else if(/\.(?:dll|dylib|so(?:\.\d+)*)$/i.test(name)){
+      assert.ok(stat.isFile(),'Non-plain runtime binary: '+name);files.add(safeAssetPath(name));
+    }else if(stat.isDirectory()){
+      for(const child of fs.readdirSync(full))if(/\.resources\.dll$/i.test(child)){
+        const rel=safeAssetPath(name+'/'+child);
+        assert.ok(fs.lstatSync(path.join(full,child)).isFile(),'Non-plain runtime binary: '+rel);files.add(rel);
+      }
+    }
+  }
+  return files;
+}
+function verifyRuntimeDependencyParity(build,publish,deps,compare){
+  const reference=runtimeGraph(JSON.parse(bytes(build,app+'.deps.json').toString('utf8')));
+  const candidate=runtimeGraph(deps);
+  assert.deepEqual(candidate.nodes,reference.nodes,'Runtime dependency graph differs from reference Build');
+  assert.deepEqual(candidate.assets,reference.assets,'Runtime dependency assets differ from reference Build');
+  const before=runtimeBinaryPaths(build),after=runtimeBinaryPaths(publish);
+  for(const relative of after)assert.ok(before.has(relative),'Unexpected runtime binary: '+relative);
+  for(const relative of before)assert.ok(after.has(relative),'Missing published runtime binary: '+relative);
+  for(const relative of new Set([...reference.assets,...before]))compare(relative);
+  return {target:portableTarget,libraries:reference.nodes.size,declaredAssets:reference.assets.size,binaryFiles:before.size};
+}
 function verifyPublishedArtifacts(source,publish){
   assert.ok(path.isAbsolute(source)&&path.isAbsolute(publish),'Absolute source and publish directories required');
   source=plainDirectory(source);publish=plainDirectory(publish);
@@ -48,6 +135,9 @@ function verifyPublishedArtifacts(source,publish){
     // Standard portable folder publish must retain the actual built direct DLL bytes.
     compare('server/bin/Release/net10.0/'+name+'.dll',name+'.dll');
   }
+  const dependencyParity=verifyRuntimeDependencyParity(path.join(source,'server/bin/Release/net10.0'),publish,deps,relative=>{
+    if(!compared.includes(relative))compare('server/bin/Release/net10.0/'+relative,relative);
+  });
   bytes(publish,'web.config'); // GWD/SDK may transform this file; do not assert source equality.
   function walk(dir,relative=''){
     for(const name of fs.readdirSync(dir)){
@@ -62,9 +152,9 @@ function verifyPublishedArtifacts(source,publish){
     }
   }
   walk(publish);
-  return {status:'LINKED_CONTENT_AND_BUILT_DLL_MATCH',version:manifest.version,compared,
+  return {status:'LINKED_CONTENT_AND_BUILT_DLL_MATCH',version:manifest.version,compared,dependencyParity,
     artifactEvidence:{managedInputSha256:publishedEvidence.managed,editorInputSha256:publishedEvidence.editor,verifiedFiles:publishedEvidence.files.size},
-    scope:'default Release net10.0 folder publish; byte evidence, direct package metadata/target edges and direct DLL byte parity, not full source/SDK provenance or runtime acceptance'};
+    scope:'default Release net10.0 folder publish; byte evidence, selected runtime graph and portable binary parity versus reference Build, not full source/SDK provenance or runtime acceptance'};
 }
 module.exports={verifyPublishedArtifacts};
 if(require.main===module){
