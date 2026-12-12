@@ -376,7 +376,7 @@ app.MapGet("/api/v1/assets/{digest}",async(string digest,IPortfolioAssetStore st
     try
     {
         var asset=await store.FindAsync(digest,ct);
-        return asset is null?Results.NotFound():Results.File(asset.AbsolutePath,asset.MediaType,
+        return asset is null?Results.NotFound():Results.File(asset.Content,asset.MediaType,
             enableRangeProcessing:true);
     }
     catch(Exception e){logger.LogError(e,"Asset lookup failed");return Results.Problem(

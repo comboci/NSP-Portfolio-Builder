@@ -7,7 +7,7 @@ using System.Data.Common;
 namespace NSP.Portfolio.Server;
 
 public sealed record AssetUploaded(string Sha256,string MediaType,long Bytes,string Url);
-public sealed record AssetLocated(string AbsolutePath,string MediaType);
+public sealed record AssetLocated(Stream Content,string MediaType);
 
 public sealed partial class PortfolioAssets(PortfolioDatabase database,string storageRoot) : IPortfolioAssetStore
 {
@@ -43,8 +43,7 @@ public sealed partial class PortfolioAssets(PortfolioDatabase database,string st
     public async Task<AssetUploaded> AddAsync(string projectId,IFormFile file,CancellationToken ct)
     {
         if(!Configured)throw new InvalidOperationException("Asset storage is not configured.");
-        if(string.IsNullOrWhiteSpace(projectId)||projectId.Length>150)
-            throw new ArgumentException("Project ID required.");
+        WorkspaceJson.ValidateId(projectId);
         if(file.Length is <=0 or >MaxAssetBytes)throw new ArgumentException("Image exceeds 24 MiB or is empty.");
         var type=file.ContentType.ToLowerInvariant();
         if(!Extensions.ContainsKey(type))throw new ArgumentException("Unsupported image format.");
@@ -57,39 +56,25 @@ public sealed partial class PortfolioAssets(PortfolioDatabase database,string st
         }
         if(!ValidImage(type,bytes))throw new ArgumentException("Image signature does not match media type.");
         var digest=Convert.ToHexStringLower(SHA256.HashData(bytes));
-        var target=AssetPath(digest,type);
-        Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-        // Immutable, content-addressed asset. Concurrent uploads are idempotent.
-        if(!File.Exists(target))
-        {
-            var temp=target+"."+Guid.NewGuid().ToString("N")+".tmp";
-            try
-            {
-                await File.WriteAllBytesAsync(temp,bytes,ct);
-                try{File.Move(temp,target,false);}
-                catch(IOException) when(File.Exists(target)) { /* Same digest already stored. */ }
-            }
-            finally{if(File.Exists(temp))File.Delete(temp);}
-        }
+        // Resolve the exact owner before creating or registering any physical asset.
         await using var db=await database.OpenAsync(ct);
         await using var tx=await database.BeginAsync(db,ct);
         await using(var project=database.Command(
-            database.Select("SELECT COUNT(*) FROM dbo.PB_Project WITH (UPDLOCK,HOLDLOCK) WHERE Id=@project","SELECT COUNT(*) FROM PB_Project WHERE Id=@project"),db,tx))
+            database.Select("SELECT COUNT(*) FROM dbo.PB_Project WITH (UPDLOCK,HOLDLOCK) WHERE Id COLLATE Latin1_General_100_BIN2=@project AND DATALENGTH(Id)=DATALENGTH(@project)","SELECT COUNT(*) FROM PB_Project WHERE Id COLLATE BINARY=@project"),db,tx))
         {
             PortfolioDatabase.Add(project,"@project",DbType.String,150,projectId);
             if(Convert.ToInt32(await project.ExecuteScalarAsync(ct))!=1)
                 throw new KeyNotFoundException("Project not found.");
         }
+        // Use the same DB identity and file-integrity checks as inline images.
+        await RegisterInlineAsync(db,tx,[new(digest,type,bytes.LongLength)],ct);
+        await PersistInlineAsync(digest,type,bytes,ct);
         await using(var insert=database.Command(database.Select(@"
-IF NOT EXISTS(SELECT 1 FROM dbo.PB_Asset WITH(UPDLOCK,HOLDLOCK) WHERE Sha256=@sha)
- INSERT dbo.PB_Asset(Sha256,MediaType,Bytes) VALUES(@sha,@type,@bytes);
 IF NOT EXISTS(SELECT 1 FROM dbo.PB_ProjectAsset WITH(UPDLOCK,HOLDLOCK) WHERE ProjectId=@project AND AssetSha256=@sha)
- INSERT dbo.PB_ProjectAsset(ProjectId,AssetSha256) VALUES(@project,@sha);","INSERT INTO PB_Asset(Sha256,MediaType,Bytes) VALUES(@sha,@type,@bytes) ON CONFLICT(Sha256) DO NOTHING; INSERT INTO PB_ProjectAsset(ProjectId,AssetSha256) VALUES(@project,@sha) ON CONFLICT(ProjectId,AssetSha256) DO NOTHING;"),db,tx))
+ INSERT dbo.PB_ProjectAsset(ProjectId,AssetSha256) VALUES(@project,@sha);","INSERT INTO PB_ProjectAsset(ProjectId,AssetSha256) VALUES(@project,@sha) ON CONFLICT(ProjectId,AssetSha256) DO NOTHING;"),db,tx))
         {
             PortfolioDatabase.Add(insert,"@project",DbType.String,150,projectId);
             PortfolioDatabase.Add(insert,"@sha",DbType.AnsiStringFixedLength,64,digest);
-            PortfolioDatabase.Add(insert,"@type",DbType.AnsiString,40,type);
-            PortfolioDatabase.Add(insert,"@bytes",DbType.Int64,0,bytes.LongLength);
             await insert.ExecuteNonQueryAsync(ct);
         }
         await tx.CommitAsync(ct);
@@ -99,12 +84,18 @@ IF NOT EXISTS(SELECT 1 FROM dbo.PB_ProjectAsset WITH(UPDLOCK,HOLDLOCK) WHERE Pro
     public async Task<AssetLocated?> FindAsync(string digest,CancellationToken ct)
     {
         if(!Configured||!DigestRegex().IsMatch(digest))return null;
-        await using var db=await database.OpenAsync(ct);
-        await using var cmd=database.Command(database.Select("SELECT MediaType FROM dbo.PB_Asset WHERE Sha256=@sha","SELECT MediaType FROM PB_Asset WHERE Sha256=@sha"),db);
-        PortfolioDatabase.Add(cmd,"@sha",DbType.AnsiStringFixedLength,64,digest);
-        string? mediaType=(await cmd.ExecuteScalarAsync(ct)) as string;
-        if(mediaType is null||!Extensions.ContainsKey(mediaType))return null;
-        var path=AssetPath(digest,mediaType);
-        return File.Exists(path)?new(path,mediaType):null;
+        string mediaType;
+        long length;
+        await using(var db=await database.OpenAsync(ct))
+        await using(var cmd=database.Command(database.Select("SELECT MediaType,Bytes FROM dbo.PB_Asset WHERE Sha256=@sha","SELECT MediaType,Bytes FROM PB_Asset WHERE Sha256=@sha"),db))
+        {
+            PortfolioDatabase.Add(cmd,"@sha",DbType.AnsiStringFixedLength,64,digest);
+            await using var reader=await cmd.ExecuteReaderAsync(ct);
+            if(!await reader.ReadAsync(ct))return null;
+            mediaType=reader.GetString(0);length=reader.GetInt64(1);
+        }
+        // Serve the same open stream that was verified. The HTTP result owns
+        // and disposes it; never reopen the file by path after verification.
+        return new(await OpenVerifiedAssetAsync(digest,mediaType,length,ct),mediaType);
     }
 }

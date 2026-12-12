@@ -2,6 +2,7 @@
 const assert=require('node:assert/strict');
 const {execFileSync}=require('node:child_process');
 const fs=require('node:fs');
+const {createHash}=require('node:crypto');
 const path=require('node:path');
 const root=process.env.NSP_TEST_API_ROOT||'http://127.0.0.1:5098/api/';
 const sqlite=process.env.Portfolio__DatabaseProvider==='SQLite';
@@ -35,7 +36,36 @@ function sql(query){
  assert.equal(JSON.parse((await http('v1/workspace')).payload).globalImageLibrary[0].src,image);
  assert.match(sql("SET NOCOUNT ON; SELECT COUNT(*) FROM dbo.PB_Asset"),/^1$/);
  assert.match(sql("SET NOCOUNT ON; SELECT CASE WHEN Payload LIKE '%$nspStoredImageV3%' AND Payload NOT LIKE '%data:image/png;base64,iVBOR%' THEN 1 ELSE 0 END FROM dbo.PB_Workspace"),/^1$/);
- const files=fs.readdirSync(path.join(process.env.Portfolio__DataRoot,'assets'),{recursive:true}).filter(x=>String(x).endsWith('.png'));assert.equal(files.length,1);
+ const assetRoot=path.join(process.env.Portfolio__DataRoot,'assets');
+ const pngFiles=()=>fs.readdirSync(assetRoot,{recursive:true}).filter(x=>String(x).endsWith('.png'));
+ const files=pngFiles();assert.equal(files.length,1);
+ const original=Buffer.from(image.split(',')[1],'base64');
+ const digest=createHash('sha256').update(original).digest('hex');
+ const assetFile=path.join(assetRoot,digest.slice(0,2),digest+'.png');
+ const assetForm=(project,bytes)=>{const f=new FormData();f.append('projectId',project);f.append('file',new Blob([bytes],{type:'image/png'}),'fixture.png');return f;};
+ const unseen=Buffer.concat([original,Buffer.from([0])]);
+ await http('v1/assets','POST',assetForm('missing',unseen),404);
+ await http('v1/assets','POST',assetForm('P1',unseen),404);
+ assert.deepEqual(pngFiles(),files,'rejected owner must not create physical assets');
+ assert.match(sql("SET NOCOUNT ON; SELECT COUNT(*) FROM dbo.PB_Asset"),/^1$/);
+ const registered=await http('v1/assets','POST',assetForm('p1',original));
+ assert.equal(registered.sha256,digest);assert.equal(registered.bytes,original.length);
+ assert.match(sql("SET NOCOUNT ON; SELECT COUNT(*) FROM dbo.PB_ProjectAsset"),/^1$/);
+ const response=await fetch(root+'v1/assets/'+digest);
+ assert.equal(response.status,200);assert.deepEqual(Buffer.from(await response.arrayBuffer()),original);
+ const range=await fetch(root+'v1/assets/'+digest,{headers:{Range:'bytes=0-7'}});
+ assert.equal(range.status,206);assert.deepEqual(Buffer.from(await range.arrayBuffer()),original.subarray(0,8));
+ const damaged=Buffer.from(original);damaged[damaged.length-1]^=1;
+ try{
+  fs.writeFileSync(assetFile,damaged);
+  await http('v1/assets/'+digest,'GET',null,503);
+  await http('v1/assets','POST',assetForm('p2',original),503);
+  assert.deepEqual(fs.readFileSync(assetFile),damaged,'integrity error must not overwrite existing data');
+  assert.match(sql("SET NOCOUNT ON; SELECT COUNT(*) FROM dbo.PB_ProjectAsset"),/^1$/);
+ }finally{fs.writeFileSync(assetFile,original);}
+ const recoveredAsset=await fetch(root+'v1/assets/'+digest);
+ assert.equal(recoveredAsset.status,200);assert.deepEqual(Buffer.from(await recoveredAsset.arrayBuffer()),original);
+
  const update={expectedRevision:1,projectId:'p1',portfolioId:'f1',pageId:'g1',payload:JSON.stringify(page('g1','new title'))};
  assert.equal((await http('v1/pages','PUT',update)).revision,2);
  await http('v1/pages','PUT',update,409);

@@ -80,11 +80,28 @@ public sealed partial class PortfolioAssets
             }
             finally{if(File.Exists(temp))File.Delete(temp);}
         }
-        var info=new FileInfo(target);
-        if(info.Length!=bytes.LongLength)throw new IOException("Asset file length mismatch.");
-        await using var stream=File.OpenRead(target);
-        if(Convert.ToHexStringLower(await SHA256.HashDataAsync(stream,ct))!=hash)
-            throw new IOException("Asset hash mismatch; existing data not overwritten.");
+        await using var stream=await OpenVerifiedAssetAsync(hash,type,bytes.LongLength,ct);
+    }
+
+    private async Task<FileStream> OpenVerifiedAssetAsync(string hash,string type,long length,CancellationToken ct)
+    {
+        if(length is <=0 or >MaxAssetBytes)throw new IOException("Invalid asset length in metadata.");
+        var path=AssetPath(hash,type);
+        var stream=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read,65536,
+            FileOptions.Asynchronous|FileOptions.SequentialScan);
+        try
+        {
+            if(stream.Length!=length)throw new IOException("Asset file length mismatch.");
+            if(Convert.ToHexStringLower(await SHA256.HashDataAsync(stream,ct))!=hash||stream.Length!=length)
+                throw new IOException("Asset hash mismatch; existing data not overwritten.");
+            stream.Position=0;
+            return stream;
+        }
+        catch
+        {
+            await stream.DisposeAsync();
+            throw;
+        }
     }
 
     internal async Task RegisterInlineAsync(DbConnection db,DbTransaction tx,IReadOnlyList<InlineImage> images,CancellationToken ct)
