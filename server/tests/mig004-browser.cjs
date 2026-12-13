@@ -17,7 +17,7 @@ const anchor="      var selectedTokens=opts.selectedIds instanceof Set?opts.sele
 const start="  V.renderObjects = function (objects, options) {\n    var opts = options || {};";
 const optimizedEntry=start+'\n    '+anchor.trim();
 const objectToken="      var objectToken=V.graphicsCore.scene.key(o);";
-const regressionCasesPerRun=9;
+const regressionCasesPerRun=10;
 function assertProduction(html){
  assert.equal(html.split(optimizedEntry).length,2,'served optimized renderer entry');
  assert.equal(html.split(anchor+'\n').length,1,'legacy selection allocation still present');
@@ -37,7 +37,7 @@ async function api(route,method='GET',body){
  const response=await fetch(new URL('api/v1/'+route,url),{method,headers,...(body===undefined?{}:{body:JSON.stringify(body)})});
  assert.equal(response.status,200,route+' HTTP '+response.status);return response.json();
 }
-async function fresh(browser,mode){
+async function fresh(browser,mode,{allowRecoveryUnload=false}={}){
  const context=await browser.newContext({viewport:{width:1600,height:1050},deviceScaleFactor:1,locale:'fa-IR',acceptDownloads:true});
  const errors=[],dialogs=[],requests=[],network=[],consoleMessages=[];
  await context.route('**/*',async route=>{
@@ -55,7 +55,7 @@ async function fresh(browser,mode){
  page.on('console',m=>{if(['error','warning'].includes(m.type()))consoleMessages.push(m.text().slice(0,1000));});
  page.on('requestfailed',r=>network.push({url:r.url(),error:r.failure()?.errorText}));
  page.on('response',r=>{if(r.url().includes('/api/')||r.status()>=400)network.push({url:r.url(),status:r.status()});});
- page.on('dialog',async d=>{dialogs.push({type:d.type(),message:d.message()});if(d.type()==='confirm')await d.accept();else if(d.type()==='prompt')await d.accept('MIG004 QA backup');else await d.dismiss();});
+ page.on('dialog',async d=>{dialogs.push({type:d.type(),message:d.message()});if(d.type()==='confirm'||(allowRecoveryUnload&&d.type()==='beforeunload'))await d.accept();else if(d.type()==='prompt')await d.accept('MIG004 QA backup');else await d.dismiss();});
  await page.addInitScript(()=>{
   window.__nspLocalPersistenceAttempts=0;
   const denied=()=>{window.__nspLocalPersistenceAttempts++;throw Error('Unexpected local persistence API');};
@@ -77,7 +77,7 @@ async function fresh(browser,mode){
   console.error('STARTUP_DIAGNOSTICS '+JSON.stringify(result.startupFailure));
   await context.close();throw e;
  }
- return {context,page,errors,dialogs,requests,loadMs:Date.now()-t};
+ return {browser,context,page,errors,dialogs,requests,loadMs:Date.now()-t};
 }
 async function ready(page){
  await page.waitForFunction(()=>window.V13?.persistenceState==='saved'&&!V13.persistencePending&&!V13.saveBlocked||
@@ -318,6 +318,56 @@ async function verifyRegression(h,mode){
   const m=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,dir:document.documentElement.dir,workspace:state.activeWorkspaceId}));
   assert.equal(m.dir,'rtl');assert.equal(m.workspace,'qa-project');assert.deepEqual(h.errors,[]);
   await page.screenshot({path:path.join(out,mode+'-mobile.png')});return m;
+ });
+ await check(mode,'reopening active portfolio is read-only; real competing edit still conflicts',async()=>{
+  await page.setViewportSize({width:1600,height:1050});await seed(page);
+  await open(page,'qa-pf','qa-page-1');
+  const winner='First editor saved',before=await api('workspace');
+  const other=await fresh(h.browser,mode,{allowRecoveryUnload:true}),second=other.page;
+  try{
+   const status=[];
+   second.on('response',r=>{if(r.request().method()==='PUT'&&r.url().includes('/api/v1/'))status.push(r.status());});
+   // Use the Projects UI button that normally opens this exact portfolio.
+   await second.evaluate(()=>go('v76projects'));
+   const project=second.locator('.v223-project-entry').filter({hasText:'MIG004 QA'}).first();
+   const target=project.locator('.v223-pf-item').filter({has:second.getByText('QA portfolio',{exact:true})});
+   if(!await target.count())await project.locator('.v223-project-name').click();
+   await target.getByRole('button',{name:'باز کردن',exact:true}).click();
+   await second.waitForFunction(()=>V13.editor.currentPage()?.pageId==='qa-page-1');
+   await flush(second);
+   assert.equal((await api('workspace')).revision,before.revision,'read-only open advanced the shared revision');
+   assert.deepEqual(status,[],'opening the active portfolio sent a write');
+   assert.equal(await second.locator('[data-v107-recover]').isVisible(),false);
+   const rename=async(p,value)=>{
+    await p.locator('[data-v13-canvas-host] [data-v13-object-id="qa-text"]').first().click();
+    await p.evaluate(()=>V13.dock.show('properties'));
+    const field=p.locator('[data-v16-panel="properties"] [data-v13-property="name"]').first();
+    await field.fill(value);await field.press('Tab');
+   };
+   await rename(page,winner);await flush(page);
+   await rename(second,'Unsaved stale draft');
+   await second.waitForFunction(()=>V13.saveBlocked===true);
+   assert.deepEqual(status,[409],'stale edit should conflict once, without retry');
+   const saved=JSON.parse((await api('workspace')).payload);
+   assert.equal(saved.portfolios.find(x=>x.id==='qa-pf').pages[0].visualObjects.find(o=>o.id==='qa-text').name,winner);
+   const recover=second.locator('[data-v107-recover]');
+   await recover.waitFor({state:'visible'});
+   assert.equal(await second.locator('[data-v107-retry]').isVisible(),false);
+   const [draft]=await Promise.all([second.waitForEvent('download'),second.waitForEvent('load'),recover.click()]);
+   const draftPath=await draft.path();
+   const exported=JSON.parse(fs.readFileSync(draftPath,'utf8'));
+   assert.equal(exported.exportKind,'UNSAVED_DRAFT_NOT_RECOVERY');
+   assert.equal(exported.state.portfolios.find(x=>x.id==='qa-pf').pages[0].visualObjects.find(o=>o.id==='qa-text').name,'Unsaved stale draft');
+   await ready(second);
+   await open(second,'qa-pf','qa-page-1');
+   assert.equal(await second.evaluate(()=>state.pages[0].visualObjects.find(o=>o.id==='qa-text').name),winner);
+   const beforeSwitch=(await api('workspace')).revision;
+   await open(second,'qa-perf-pf','qa-perf-0');
+   const afterSwitch=await api('workspace');
+   assert.equal(afterSwitch.revision,beforeSwitch+1,'a real portfolio switch must persist once');
+   assert.equal(JSON.parse(afterSwitch.payload).activePortfolioId,'qa-perf-pf');
+   return {readOnlyOpen:true,staleWrites:[409],persisted:winner,realSwitchWrites:1};
+  }finally{await other.context.close();}
  });
 }
 async function renderBench(h){

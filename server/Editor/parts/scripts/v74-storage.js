@@ -573,8 +573,9 @@ importData=async function(event){
 function backupPayload(){v78SyncGlobal();v13SyncPages();return JSON.stringify(state);}
 const settingsBefore=settingsView;settingsView=function(){return settingsBefore()+'<div class="panel"><h3>Backup / Restore</h3><div class="toolbar"><button class="btn" onclick="download()">Backup قابل‌انتقال JSON + تصاویر</button><button class="btn" onclick="document.getElementById(\'importFile\').click()">بازیابی کل Workspace از JSON</button><button class="btn" onclick="V13.createBackup()">پشتیبان نام‌گذاری‌شده</button><button class="btn" onclick="V13.exportDraft()">خروجی پیش‌نویس JSON (غیر Recovery)</button><button class="btn" onclick="V13.restoreBackup()">بازیابی پشتیبان</button></div></div>';};
 // A stale tab must export its unsaved edits before loading the newer database state.
+V.canRecoverBrowserConflict=()=>ready&&V.saveBlocked&&!pending&&/WRITE_CONFLICT|WRITE_UNCERTAIN/.test(lastError);
 V.recoverBrowserConflict=function(){
- if(!V.saveBlocked)return alert('در حال حاضر تعارض ذخیرهٔ مرورگر گزارش نشده است.');
+ if(!V.canRecoverBrowserConflict())return alert('در حال حاضر تعارض ذخیرهٔ قابل بازیابی گزارش نشده است.');
  if(!confirm('پیش از بازخوانی، از تغییرات این پنجره خروجی JSON بگیرید. ادامه می‌دهید؟'))return;
  if(V.exportDraft()!==true)return;
  if(confirm('آیا فایل JSON حاوی تغییرات ذخیره‌نشده را دریافت و نگهداری کرده‌اید؟ تأیید باعث بازخوانی نسخه جدید پایگاه سرور می‌شود.')){

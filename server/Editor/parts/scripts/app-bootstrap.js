@@ -823,6 +823,9 @@ async function v8SelectPortfolio(id){
  const portfolio=state.portfolios.find(p=>p.id===id);
  if(!portfolio||!v329CanMutate())return false;
  const owner=state,previousActive=owner.activePortfolioId,previousPages=owner.pages,previousSelected=selected;
+ // Reopening the exact same active portfolio is navigation, not a document
+ // mutation. Do not advance the shared revision and conflict with another tab.
+ if(previousActive===id&&previousPages===portfolio.pages)return true;
  v13SyncPages();
  owner.activePortfolioId=id;owner.pages=portfolio.pages;selected=owner.pages[0]?.id;
  if(!await v329PersistChange(owner,()=>{owner.activePortfolioId=previousActive;owner.pages=previousPages;selected=previousSelected;v13SyncPages();},{contextChange:true}))return false;
