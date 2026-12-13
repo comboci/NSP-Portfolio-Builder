@@ -324,13 +324,19 @@ V.saveProject=async function(){
  try{await V.flushStorage();alert('ذخیره کامل پروژه در پایگاه داده تأیید شد.');return true;}
  catch(error){alert('ذخیره پروژه کامل نشد؛ پیش از خروج نسخه JSON تهیه کنید.\n'+String(error));return false;}
 };
+let storageRetryActive=false;
+V.canRetryStorage=()=>ready&&!V.saveBlocked&&!pending&&!storageRetryActive&&!!lastError;
 V.retryStorage=async function(){
  if(!ready||V.saveBlocked){
   alert('تلاش مجدد ایمن ممکن نیست؛ تعارض نسخه یا عدم آمادگی پایگاه داده. ابتدا JSON خروجی بگیرید و پروژه را دوباره بارگذاری کنید.');
   return false;
  }
+ // A second click must not wait behind the first and enqueue a new write.
+ if(!V.canRetryStorage())return false;
+ storageRetryActive=true;
  const owner=state;
  try{
+  status();
   await queue;
   if(state!==owner||!ready||V.saveBlocked||V.persistencePending)throw Error('وضعیت Workspace هنگام Retry تغییر کرد؛ دوباره تلاش کنید.');
   const failures=[...failedWrites.values()].sort((a,b)=>a.rev-b.rev);
@@ -367,7 +373,7 @@ V.retryStorage=async function(){
   v136RecordIncident('retry','storage',error,'failed');
   alert('هنوز تغییرات ذخیره‌نشده وجود دارد؛ پیش از خروج خروجی JSON بگیرید.\n'+String(error?.message||error));
   return false;
- }
+ }finally{storageRetryActive=false;status();}
 };
 function hasUnsavedTemplateDraft(){
  return !!V.editor?.hasDrafts?.();

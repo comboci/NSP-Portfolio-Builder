@@ -17,7 +17,7 @@ const anchor="      var selectedTokens=opts.selectedIds instanceof Set?opts.sele
 const start="  V.renderObjects = function (objects, options) {\n    var opts = options || {};";
 const optimizedEntry=start+'\n    '+anchor.trim();
 const objectToken="      var objectToken=V.graphicsCore.scene.key(o);";
-const regressionCasesPerRun=10;
+const regressionCasesPerRun=11;
 function assertProduction(html){
  assert.equal(html.split(optimizedEntry).length,2,'served optimized renderer entry');
  assert.equal(html.split(anchor+'\n').length,1,'legacy selection allocation still present');
@@ -368,6 +368,43 @@ async function verifyRegression(h,mode){
    assert.equal(JSON.parse(afterSwitch.payload).activePortfolioId,'qa-perf-pf');
    return {readOnlyOpen:true,staleWrites:[409],persisted:winner,realSwitchWrites:1};
   }finally{await other.context.close();}
+ });
+ await check(mode,'a pending storage Retry cannot replay the page write twice',async()=>{
+  await seed(page);await open(page,'qa-pf','qa-page-1');
+  const pages='**/api/v1/pages',clicks=[],retry=page.locator('[data-v107-retry]'),title='QA single manual retry';
+  let release,started;
+  const held=new Promise(resolve=>{release=resolve;}),inFlight=new Promise(resolve=>{started=resolve;});
+  const intercept=async route=>{
+   if(route.request().method()!=='PUT')return route.continue();
+   clicks.push(route.request().postDataJSON().pageId);
+   if(clicks.length===1)return route.fulfill({status:400,contentType:'application/json',body:'{}'});
+   if(clicks.length===2){started();await held;}
+   return route.continue();
+  };
+  await page.route(pages,intercept);
+  try{
+   const before=await api('workspace');
+   await page.locator('[data-v13-canvas-host] [data-v13-object-id="qa-text"]').first().click();
+   await page.evaluate(()=>V13.dock.show('properties'));
+   const field=page.locator('[data-v16-panel="properties"] [data-v13-property="name"]').first();
+   await field.fill(title);await field.press('Tab');
+   await page.waitForFunction(()=>V13.persistenceState==='error');
+   assert.equal((await api('workspace')).revision,before.revision);
+   await retry.click();
+   let timeout;try{await Promise.race([inFlight,new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('retry request did not start')),5000);})]);}
+   finally{clearTimeout(timeout);}
+   assert.equal(await page.evaluate(()=>V13.persistencePending),true);
+   assert.equal(await retry.isEnabled(),false,'Retry must not accept another click during an in-flight write');
+   assert.equal(await page.evaluate(()=>V13.canRetryStorage?.()),false);
+   assert.equal(await page.evaluate(()=>V13.retryStorage()),false);
+   release();
+   await page.waitForFunction(()=>V13.persistenceState==='saved'&&!V13.persistencePending);
+   const saved=await api('workspace');
+   assert.deepEqual(clicks,['qa-page-1','qa-page-1']);
+   assert.equal(saved.revision,before.revision+1);
+   assert.equal(JSON.parse(saved.payload).portfolios.find(x=>x.id==='qa-pf').pages[0].visualObjects.find(o=>o.id==='qa-text').name,title);
+   return {requests:clicks.length,successfulWrites:1,duplicateRetryDisabled:true};
+  }finally{release();await page.unroute(pages,intercept);}
  });
 }
 async function renderBench(h){
