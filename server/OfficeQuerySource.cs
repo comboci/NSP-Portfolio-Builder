@@ -250,7 +250,7 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
     {
         var entity=Entity(request.Entity);
         var allowed=entity=="projects"?ProjectFields:PartyFields;
-        var fields=ValidateFields(request.Fields,allowed);
+        var fields=ValidateFields(request.Fields,entity=="projects" ? new HashSet<string>(ProjectFields,StringComparer.Ordinal){"executedSystems"} : allowed);
         ValidateFilter(request.Filter,allowed);
         if(request.Sort is string sort&&(!allowed.Contains(sort)||sort=="systemId"))
             throw new ArgumentException("Invalid root sort field.");
@@ -313,7 +313,7 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
             // Only these display fields have documented legacy fallbacks.
             if(projection is not null)
                 foreach(var field in projection)
-                    if(!fields.ContainsKey(field)&&!OptionalFields.Contains(field))
+                    if(!fields.ContainsKey(field)&&!OptionalFields.Contains(field)&&!(entity=="projects"&&field=="executedSystems"))
                         throw new ArgumentException("Office "+entity+": unavailable output field: "+field+".");
         }
         var entity=Entity(request.Entity);
@@ -340,10 +340,44 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
         var ids=new HashSet<long>();foreach(var item in items.EnumerateArray())if(!ids.Add(RowId(item)))throw new InvalidDataException("Duplicate Office row ID.");
         return(items,more);
     }
+    // Apply the same rule to old saved profiles, previews and Hotel Context refreshes.
+    private static Request PortfolioScope(Request request)
+    {
+        if(Entity(request.Entity)!="projects")return request;
+        static bool Marked(JsonElement n)=>n.ValueKind==JsonValueKind.Object&&
+            n.TryGetProperty("field",out var f)&&f.ValueEquals("useInPortfolio")&&
+            n.TryGetProperty("operator",out var op)&&op.ValueEquals("eq")&&
+            n.TryGetProperty("value",out var v)&&v.ValueKind==JsonValueKind.True;
+        ValidateFilter(request.Filter,ProjectFields);
+        var flag=JsonSerializer.SerializeToElement(new{field="useInPortfolio",@operator="eq",value=true});
+        if(request.Filter is not {ValueKind:JsonValueKind.Object} root)return request with{Filter=flag};
+        if(Marked(root))return request;
+        var children=new List<JsonElement>{flag};
+        if(root.TryGetProperty("logic",out var logic)&&logic.ValueEquals("and")){
+            var existing=root.GetProperty("children").EnumerateArray().ToArray();
+            if(existing.Any(Marked))return request;
+            children.AddRange(existing);
+        }else children.Add(root);
+        return request with{Filter=JsonSerializer.SerializeToElement(new{logic="and",children})};
+    }
+    private static object[] ExecutedSystems(JsonElement row)
+    {
+        var labels=OfficeDataContract.Systems(row)??Array.Empty<string>();
+        if(!row.TryGetProperty("systemIds",out var ids))
+            return labels.Select(name=>(object)new{id=(long?)null,name}).ToArray();
+        if(ids.ValueKind!=JsonValueKind.Array||ids.GetArrayLength()!=labels.Length)
+            throw new InvalidDataException("Inconsistent Office system lists.");
+        return ids.EnumerateArray().Select((v,i)=>{
+            if(v.ValueKind!=JsonValueKind.Number||!v.TryGetInt64(out var id)||id<=0||id>9007199254740991L)
+                throw new InvalidDataException("Invalid Office system identifier.");
+            return (object)new{id,name=labels[i]};
+        }).ToArray();
+    }
     internal Task<object> Preview(Request request,CancellationToken caller)
     {
         var entity=Entity(request.Entity);
         if(request.Page is <1 or >10000)throw new ArgumentException("Invalid preview page.");
+        request=PortfolioScope(request);
         var spec=PreparePreview(request);
         return connection.Run<object>(async (s,ct)=>{
         s.RequireSource(request.ConnectionId);
@@ -361,6 +395,7 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
         var result=new Dictionary<string,object?>(StringComparer.Ordinal);
         foreach(var name in fields??PreviewFields)
         {
+            if(name=="executedSystems"){result[name]=ExecutedSystems(row);continue;}
             if(name=="id"){result[name]=id.ToString(CultureInfo.InvariantCulture);continue;}
             if(name=="portfolioExportName"){result[name]=DisplayProjectName(row);continue;}
             if(!row.TryGetProperty(name=="systemId"?"systemNames":name,out var value))
@@ -438,6 +473,7 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
     internal Task<object> Snapshot(Request request,CancellationToken caller)
     {
         if(Entity(request.Entity)!="projects"||!Id(request.ProfileId)||!Id(request.Revision))throw new ArgumentException("Select a saved Projects data profile.");
+        request=PortfolioScope(request);
         var spec=PreparePreview(request);
         return connection.Run<object>(async (s,ct)=>{
             s.RequireSource(request.ConnectionId);

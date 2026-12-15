@@ -6,13 +6,11 @@
  const entities=[['projects','Projects'],['persons','Persons'],['companies','Companies']];
  const names={id:'ID',projectCode:'Project Code',projectName:'Project Name',propertyName:'Hotel / Property Name',portfolioExportName:'Portfolio Export Name',description:'Description',website:'Website',displayName:'Display Name',legalName:'Legal Name',countryId:'Country ID',countryCode:'Country Code',country:'Country',provinceId:'Province ID',province:'Province',cityId:'City ID',city:'City',hotelStars:'Hotel Stars',portfolioYear:'Portfolio Year',useInPortfolio:'Use in Portfolio',systemId:'Executed System'};
  const ops={eq:'Equals',ne:'Not equal',in:'In list',contains:'Contains',startsWith:'Starts with',gt:'Greater than',gte:'At least',lt:'Less than',lte:'At most',isNull:'Is empty',isNotNull:'Is not empty'};
+ const fixedFields=['id','projectCode','projectName','propertyName','portfolioExportName','description','country','province','city','hotelStars','portfolioYear','systemId'];
+ const fa={id:'شناسه',projectCode:'کد پروژه',projectName:'نام پروژه',propertyName:'نام هتل / ملک',portfolioExportName:'نام خروجی رزومه',description:'توضیحات',country:'کشور',province:'استان',city:'شهر',hotelStars:'تعداد ستاره',portfolioYear:'سال رزومه',systemId:'سیستم‌های اجراشده',countryId:'شناسه کشور',cityId:'شناسه شهر',provinceId:'شناسه استان',countryCode:'کد کشور',useInPortfolio:'شرط قدیمی رزومه'};
+ const verbs={eq:'برابر است با',ne:'مخالف است با',in:'یکی از',contains:'شامل (Like)',startsWith:'شروع می‌شود با',gt:'بزرگ‌تر از',gte:'بزرگ‌تر یا مساوی',lt:'کوچک‌تر از',lte:'کوچک‌تر یا مساوی',isNull:'خالی است',isNotNull:'خالی نیست'};
+ const projected=k=>k==='systemId'?'executedSystems':k;
  const optionalDisplayFields=new Set(['portfolioExportName','description','website']);
- const schemaNotes=data=>[
-  ...(data.missingOptionalFields?.length?['فیلدهای نمایشی اختیاری موجود نیستند: '+data.missingOptionalFields.join(', ')+'؛ نام نمایشی از portfolioExportName سپس propertyName سپس projectName و توضیح/وب‌سایت خالی خوانده می‌شود.']:[]),
-  ...(!Object.keys(data.options||{}).length?['فهرست گزینه‌ها ارائه نشده؛ ورود مقدار معتبر به‌صورت دستی ممکن است.']:[]),
-  ...(typeof data.optionsWarning==='string'?[data.optionsWarning.slice(0,200)]:[]),
-  ...(data.entity==='projects'&&data.supportsRelated!==true?['فیلتر و اتصال مرتبط پشتیبانی نمی‌شود؛ تعریف ذخیره‌شده تغییر نمی‌کند.']:[])
- ].join(' · ');
  const idOk=x=>typeof x==='string'&&/^[a-z0-9][a-z0-9_.:-]{0,127}$/i.test(x);
  const only=(o,keys)=>Object.keys(o).every(k=>keys.includes(k));
  const globalQueries=(scope=state)=>scope?.globalQueries||[];
@@ -25,7 +23,6 @@
  const textField=(v,cb,attrs={})=>{const n=make('input',{type:'text',value:v??'',...attrs});if(cb)n.oninput=()=>cb(n.value);return n;};
  const statusText=(el,t)=>{el.textContent=t;};
  const groupNode=()=>({logic:'and',children:[]});
- const leafNode=()=>({field:'',operator:'eq',value:''});
  const clone=x=>JSON.parse(JSON.stringify(x));
  function checkFilter(node,depth=1,budget={count:0}){
   if(!node||typeof node!=='object'||Array.isArray(node)||++budget.count>40||depth>4)throw Error('Invalid or excessively complex data filter.');
@@ -270,7 +267,7 @@
   const r={entity:part.entity,profileId:x.id,revision:x.revision,filter:part.filter,sort:part.sort,descending:part.descending};
   // Output projection and related row ordering belong to Preview, not the
   // full Hotel Context snapshot (which needs fixed downstream metadata).
-  if(includeRows&&part.fields!=null)r.fields=part.fields.slice();
+  if(includeRows&&part.fields!=null)r.fields=part.entity==='projects'?fixedFields.map(projected):part.fields.slice();
   if(part.entity==='projects'&&x.relationMode==='related'){
    const related={logic:x.relationLogic,includeRows};
    for(const p of selectedParts(x))if(p.entity!=='projects'){
@@ -424,10 +421,11 @@
   function scalar(value){
    if(f.type==='boolean'){if(!['true','false'].includes(value))throw Error('Choose True or False.');return value==='true';}
    if(f.type==='integer'||f.type==='system'){
-    if(!/^-?\d+$/.test(value.trim())||!Number.isSafeInteger(Number(value))||f.type==='system'&&Number(value)<=0)throw Error('Enter a valid integer for '+names[f.name]+'.');
+    value=value.replace(/[۰-۹٠-٩]/g,d=>String(d.charCodeAt(0)&15));
+    if(!/^-?\d+$/.test(value.trim())||!Number.isSafeInteger(Number(value))||f.type==='system'&&Number(value)<=0)throw Error('عدد صحیح وارد کنید برای '+(fa[f.name]||names[f.name])+'.');
     return Number(value);
    }
-   value=value.trim();if(!value||value.length>300)throw Error('Enter 1–300 characters for '+names[f.name]+'.');return value;
+   value=value.trim();if(!value||value.length>300)throw Error('بین ۱ تا ۳۰۰ نویسه وارد کنید. '+names[f.name]+'.');return value;
   }
   let value;if(node.operator==='in'){
    const parts=String(node.value).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
@@ -446,7 +444,7 @@
   return 'Profile '+i;
  }
  const newPart=entity=>({entity,sort:'id',descending:false,filter:groupNode(),fields:null});
- function fresh(){return {portfolioOnly:true,id:'',name:defaultName(),selected:['projects'],parts:{projects:newPart('projects')},relationMode:'related',relationLogic:'and'};}
+ function fresh(){return {id:'',name:defaultName(),selected:['projects'],parts:{projects:newPart('projects')},relationMode:'related',relationLogic:'and'};}
  function draftFrom(x){
   if(!x)return fresh();
   const selected=selectedParts(x).map(p=>p.entity),parts={};
@@ -454,19 +452,20 @@
   const group=parts.projects?.filter;
   const index=group?.logic==='and'?group.children.findIndex(n=>n.field==='useInPortfolio'&&n.operator==='eq'&&n.value==='true'):-1;
   if(index>=0)group.children.splice(index,1);
-  return {portfolioOnly:index>=0,id:x.id,name:x.name,selected,parts,relationMode:x.relationMode||'related',relationLogic:x.relationLogic||'and'};
+  if(index>=0&&group.children.length===1&&group.children[0].children)parts.projects.filter=group.children[0];
+  return {id:x.id,name:x.name,selected,parts,relationMode:x.relationMode||'related',relationLogic:x.relationLogic||'and'};
  }
  function currentQuery(){
   if(!validConnectionId(officeConnectionId)||!draft?.selected.length||draft.selected.some(e=>schemas.get(e)?.connectionId!==officeConnectionId))throw Error('Connect and load the schema of every selected data type.');
   const name=draft.name.trim();
-  if(!name||name.length>100)throw Error('Enter a Query Name.');
+  if(!name||name.length>100)throw Error('نام کوئری را وارد کنید.');
   const parts=draft.selected.map(entity=>{
    const data=schemas.get(entity),p=draft.parts[entity],fields=data.fields;
    if(!fields.some(x=>x.name===p.sort&&x.sortable))throw Error(titleFor(entity)+': فیلد مرتب‌سازی در دسترس نیست: '+p.sort);
-   const projection=p.fields===null?fields.map(f=>f.name):p.fields.slice();
+   const projection=entity==='projects'?fixedFields.slice():p.fields===null?fields.map(f=>f.name):p.fields.slice();
    if(!projection.length||projection.some(k=>!fields.some(f=>f.name===k)&&!optionalDisplayFields.has(k)))throw Error('Choose valid fields for '+titleFor(entity)+'.');
    let group=p.filter;
-   if(entity==='projects'&&draft.portfolioOnly){
+   if(entity==='projects'){
     const flag={field:'useInPortfolio',operator:'eq',value:'true'};
     const rest=group.logic==='and'||!group.children.length?group.children:[group];
     group={logic:'and',children:[flag,...rest]};
@@ -492,18 +491,38 @@
   }
 
   host.replaceChildren();
-  host.append(make('p',{class:'muted',text:'Saved Queries are shared by every project and portfolio. NSPOffice data is read-only.'}));
-  const header=make('div',{class:'v355-query-header'});
-  function headerFocus(){host.querySelector('.v355-query-header input')?.focus();}
-  function editQuery(id){if(queryBusy)return;selectedProfile=id;draft=draftFrom(globalQueries().find(x=>x.id===id));schemas=new Map();queryEpoch++;queryBuilder(host);headerFocus();}
+  host.dir='rtl';host.classList.add('pb367');
+  host.append(make('style',{text:`
+  .pb367.v355-query{direction:rtl;text-align:right}
+  .pb367 .v355-query-preview :is(td,th){text-align:right;padding:10px;vertical-align:middle}
+  .pb367 .v355-query-preview th{background:#edf4f7;color:#284557}
+  .pb367 .pb-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+  .pb367 .pb-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end;margin:16px 0}
+  .pb367 .pb-form label{display:grid;gap:6px;min-width:0}
+  .pb367 :is(select,input,textarea){width:100%;min-width:0;direction:rtl;text-align:right}
+  .pb367 .pb-line label{flex:1;min-width:180px}
+  .pb367 .pb-table{overflow:auto;max-width:100%}
+  .pb367 .pb-table table{min-width:100%;width:max-content}
+  .pb367 .pb-table td{max-width:360px;white-space:normal;overflow-wrap:anywhere}
+  .pb367 .pb-detail{background:#f2f9fa;white-space:pre-wrap}
+  .pb367 .pb-tag{display:inline-block;background:#def4ef;color:#00665f;padding:4px 10px;margin:4px;border-radius:6px}
+  .pb367 .pb-hide{display:none}
+  .pb367 details>summary{cursor:pointer;font-weight:bold}
+  .pb367 .pb-error{color:#a82c35}
+  @media(max-width:850px){.pb367 .pb-form{grid-template-columns:1fr}}
+  `}));
+  const shelf=make('details',{},[make('summary',{text:'کوئری‌های ذخیره‌شده'})]);shelf.open=!draft;
+  const header=make('div',{class:'pb-line'});
+  function headerFocus(){host.querySelector('.pb-line input')?.focus();}
+  function editQuery(id){if(queryBusy)return;selectedProfile=id;draft=draftFrom(globalQueries().find(x=>x.id===id));schemas=new Map();queryEpoch++;queryBuilder(host,true);headerFocus();}
   const grid=make('table',{class:'v355-query-preview','aria-label':'Saved Queries'}),head=make('thead'),headRow=make('tr');
-  for(const label of ['Query Name','Actions'])headRow.append(make('th',{text:label}));head.append(headRow);grid.append(head);
+  for(const label of ['نام کوئری','عملیات'])headRow.append(make('th',{text:label}));head.append(headRow);grid.append(head);
   const body=make('tbody'),editButtons=[];
   for(const q of globalQueries()){
-   const edit=btn('Edit',()=>editQuery(q.id));editButtons.push(edit);
+   const edit=btn('ویرایش',()=>editQuery(q.id));editButtons.push(edit);
    const row=make('tr');row.append(make('td',{text:q.name}),make('td',{},[edit]));body.append(row);
   }
-  grid.append(body);const newButton=btn('New Query',()=>editQuery(''));host.append(make('h3',{text:'Saved Queries'}),newButton,grid);
+  grid.append(body);const newButton=btn('＋ کوئری جدید',()=>editQuery(''));shelf.append(grid);host.append(newButton,shelf);
   const oldRows=allPortfolios(state).flatMap(legacyProfiles);
   if(migrationOwner===state&&migrationNote)host.append(make('p',{class:'muted','aria-live':'polite',text:migrationNote}));
   if(oldRows.length){
@@ -517,61 +536,24 @@
    legacy.append(retry);host.append(legacy);
   }
   if(!draft)return;
-  host.append(make('h3',{text:draft.id?'Edit Query':'New Query'}));
-  const nameInput=field(header,'Query Name',textField(draft.name,v=>draft.name=v,{maxlength:100}));
+  if(!draft.selected.includes('projects'))host.append(make('p',{text:'کوئری مستقل قدیمی'}));
+  const nameInput=field(header,'نام کوئری',textField(draft.name,v=>draft.name=v,{maxlength:100}));
   host.append(header);
-  const draftRegions=[header];
-  const actions=make('div',{class:'toolbar'}),message=make('p',{role:'status',text:''}),filterHost=make('div',{class:'v355-filter-host'}),output=make('div',{'data-v355-preview':''});
+  const message=make('p',{role:'status',text:''}),filterHost=make('div',{class:'v355-filter-host'}),output=make('div',{'data-v355-preview':''});
   const footer=make('div',{class:'toolbar v365-actions'});
-  host.append(actions,filterHost,footer,message,output);
-  const load=btn('Connect',()=>void loadSchema(true)),preview=btn('Preview',()=>void runPreview(1)),save=btn('Save Query',()=>void saveProfile(),{class:'btn primary'}),remove=btn('Delete Query',()=>void deleteProfile(),{class:'btn danger'});
-  const previewBottom=btn('Preview',()=>void runPreview(1)),saveBottom=btn('Save Query',()=>void saveProfile(),{class:'btn primary'});
-  actions.append(load,preview,save);
-  footer.append(previewBottom,saveBottom,remove);
-  const rowsByNode=new WeakMap();
-  function validDraft(){
-   for(const line of filterHost.querySelectorAll('.v365-error'))line.remove();
-   for(const row of filterHost.querySelectorAll('.v365-invalid'))row.classList.remove('v365-invalid');
-   for(const entity of draft.selected){
-    const fields=schemas.get(entity)?.fields;
-    if(!fields)continue;
-    function inspect(group){
-     for(const node of group.children){
-      if(node.children){if(!inspect(node))return false;continue;}
-      try{compile(node,fields);}
-      catch(error){
-       const row=rowsByNode.get(node);
-       const reason=!node.field?'Choose a field or remove this condition.':
-        !String(node.value??'').trim()&&!['isNull','isNotNull'].includes(node.operator)&&fields.some(f=>f.name===node.field)?
-        'Choose or enter a value for '+names[node.field]+', or remove this condition.':error.message;
-       statusText(message,titleFor(entity)+' · '+reason);
-       if(row){
-        row.classList.add('v365-invalid');
-        const cell=row.children[node.field?2:0];
-        cell.append(make('div',{class:'v365-error',role:'alert',text:reason}));
-        row.scrollIntoView({block:'center'});
-        (cell.querySelector('select,input,textarea')||row.querySelector('select'))?.focus();
-       }
-       return false;
-      }
-     }
-     return true;
-    }
-    if(!inspect(draft.parts[entity].filter))return false;
-   }
-   return true;
-  }
+  host.append(filterHost,footer,message,output);
+  const load=btn('اتصال مجدد',()=>void loadSchema(true)),preview=btn('پیش‌نمایش',()=>void runPreview(1)),save=btn('ذخیره کوئری',()=>void saveProfile(),{class:'btn primary'}),remove=btn('حذف کوئری',()=>void deleteProfile(),{class:'btn danger'});
+  header.append(load);
+  footer.append(make('small',{text:'فقط شرط‌های داخل جدول اعمال می‌شوند.'}),preview,save);
+  if(draft.id)footer.append(remove);
   function invalidatePreview(){
-   if(!output.childElementCount){if(filterHost.querySelector('.v365-invalid'))statusText(message,'');return;}
-   output.replaceChildren();statusText(message,'Query changed. Run Preview again.');
+   if(!output.childElementCount)return;
+   output.replaceChildren();statusText(message,'شرط‌ها تغییر کردند. دوباره پیش‌نمایش بگیرید.');
   }
-  // Invalidate a completed preview on every draft input/change, including output fields and sort.
-  for(const region of [...draftRegions,filterHost]){
-   region.addEventListener('input',invalidatePreview);region.addEventListener('change',invalidatePreview);
-  }
+  header.addEventListener('input',invalidatePreview);
   function updateButtons(){
    const off=queryBusy||!validConnectionId(officeConnectionId)||!draft.selected.length||draft.selected.some(e=>schemas.get(e)?.connectionId!==officeConnectionId);
-   previewBottom.disabled=saveBottom.disabled=preview.disabled=save.disabled=off;remove.disabled=queryBusy||!draft.id;load.disabled=queryBusy||!draft.selected.length;
+   preview.disabled=save.disabled=off;remove.disabled=queryBusy||!draft.id;load.disabled=queryBusy||!draft.selected.length;
    newButton.disabled=nameInput.disabled=queryBusy;
    for(const control of editButtons)control.disabled=queryBusy;
    // Lock nested draft editors without overriding their own disabled states.
@@ -591,124 +573,105 @@
    const items=options.items.map(x=>[String(x.value),x.label]);
    for(const x of selected)if(!items.some(a=>a[0]===x))items.push([x,x+' (saved value)']);
    const wrap=make('div',{}),select=make('select',{...(multiple?{multiple:'',size:Math.min(8,Math.max(3,items.length))}:{}),'aria-label':names[f.name]},
-    [...(!multiple?[make('option',{value:'',text:'Choose value'})]:[]),...items.map(([v,label])=>make('option',{value:v,text:label,...(selected.has(v)?{selected:''}:{})}))]);
+    [...(!multiple?[make('option',{value:'',text:'انتخاب مقدار'})]:[]),...items.map(([v,label])=>make('option',{value:v,text:label,...(selected.has(v)?{selected:''}:{})}))]);
    select.onchange=()=>{
     const values=Array.from(select.selectedOptions).map(x=>x.value).filter(Boolean);
     if(multiple&&values.length>20){alert('Maximum 20 values in one condition. Use additional OR groups.');for(const o of select.options)o.selected=selected.has(o.value);return;}
     selected.clear();values.forEach(v=>selected.add(v));node.value=multiple?values.join('\n'):values[0]||'';if(custom)custom.value=node.value;
    };
-   const search=textField('',v=>{const term=v.trim().toLocaleLowerCase();for(const opt of select.options)opt.hidden=!!term&&!opt.textContent.toLocaleLowerCase().includes(term)&&!opt.selected;},{placeholder:'Search values','aria-label':'Search '+names[f.name]});
+   const search=textField('',v=>{const term=v.trim().toLocaleLowerCase();for(const opt of select.options)opt.hidden=!!term&&!opt.textContent.toLocaleLowerCase().includes(term)&&!opt.selected;},{placeholder:'جست‌وجو','aria-label':'Search '+names[f.name]});
    let custom=null;wrap.append(search,select);
    if(!options.complete){
-    wrap.append(make('small',{class:'muted',text:'List is partial. Enter missing values manually.'}));
-    custom=multiple?make('textarea',{rows:2,placeholder:'One value per line (max 20)'}):textField(node.value,null,{placeholder:'Manual value'});
+    wrap.append(make('small',{class:'muted',text:'لیست ناقص است. مقدار دلخواه را وارد کنید.'}));
+    custom=multiple?make('textarea',{rows:2,placeholder:'One value per line (max 20)'}):textField(node.value,null,{placeholder:'مقدار دستی'});
     custom.value=node.value;custom.oninput=()=>{node.value=custom.value;selected.clear();for(const o of select.options)o.selected=false;};wrap.append(custom);
    }
    return wrap;
   }
-  const foreign=new Set(['countryId','provinceId','cityId']);
-  function drawGroup(group,data,depth=1,root=true,removeSelf=null){
-   const box=make('fieldset',{class:'v355-filter-group'},[make('legend',{text:root?'Match records':'Condition group'})]);
-   const head=make('div',{class:'toolbar'});
-   head.append(selector([['and','AND — all conditions'],['or','OR — any condition']],group.logic,v=>group.logic=v),
-    btn('+ Condition',()=>{if(group.children.length<20){group.children.push(leafNode());drawFilters();}}));
-   if(depth<3)head.append(btn('+ Group',()=>{if(group.children.length<20){group.children.push(groupNode());drawFilters();}}));
-   if(removeSelf)head.append(btn('Remove Group',removeSelf,{class:'btn danger'}));box.append(head);
-   if(!group.children.length)box.append(make('small',{class:'muted',text:root?'All — no filters on this data type.':'Add at least one condition.'}));
-   const scroll=make('div',{class:'v365-scroll'}),table=make('table',{class:'v355-query-preview v365-conditions'}),body=make('tbody');
-   const headings=make('tr');
-   for(const text of ['Field','Operator','Value','Actions'])headings.append(make('th',{text,scope:'col'}));
-   table.append(make('thead',{},[headings]),body);scroll.append(table);box.append(scroll);
-   for(const [index,node] of group.children.entries()){
-    const remove=()=>{group.children.splice(index,1);drawFilters();};
-    if(node.children){body.append(make('tr',{},[make('td',{colspan:4},[drawGroup(node,data,depth+1,false,remove)])]));continue;}
-    const row=make('tr'),fields=data.fields,f=fields.find(x=>x.name===node.field);
-    const fieldCell=make('td'),opCell=make('td'),valueCell=make('td'),actionCell=make('td');
-    row.append(fieldCell,opCell,valueCell,actionCell);body.append(row);rowsByNode.set(node,row);
-    const visibleFields=fields.filter(x=>!foreign.has(x.name)).concat(fields.filter(x=>foreign.has(x.name)));
-    fieldCell.append(selector([['','Choose field'],...(!f&&node.field?[[node.field,node.field+' (در دسترس نیست)']]:[]),...visibleFields.map(x=>[x.name,foreign.has(x.name)&&data.options?.[x.name]?.items?.length?names[x.name.slice(0,-2)]+' (lookup)':names[x.name]])],node.field,v=>{node.field=v;node.operator=fields.find(x=>x.name===v)?.operators[0]||'eq';node.value='';drawFilters();}));
-    if(!f&&node.field)fieldCell.append(make('small',{class:'muted',text:'فیلد شرط موجود نیست: '+node.field+'؛ اجرای کوئری تا رفع این وابستگی متوقف است.'}));
-    const operators=selector((f?.operators||['eq']).map(x=>[x,ops[x]]),node.operator,v=>{node.operator=v;node.value='';drawFilters();});
-    operators.disabled=!f;opCell.append(operators);
-    let value;
-    if(['isNull','isNotNull'].includes(node.operator))value=make('span',{class:'muted',text:'No value'});
-    else if(f?.type==='boolean')value=selector([['','Select value'],['true','True'],['false','False']],node.value,v=>node.value=v);
-    else value=f?valuePicker(f,node,data,remove):null;
-    if(!value&&node.operator==='in'){value=make('textarea',{rows:3,placeholder:'One value per line (max 20)','aria-label':'Filter values'});value.value=node.value;value.oninput=()=>node.value=value.value;}
-    if(!value)value=textField(node.value,v=>node.value=v,{maxlength:300,placeholder:f?.type==='integer'||f?.type==='system'?'Integer':'Value','aria-label':'Filter value'});
-    valueCell.append(value);
-    actionCell.append(btn('Edit',()=>{(valueCell.querySelector('select,input,textarea')||fieldCell.querySelector('select')).focus();}),btn('Remove',remove,{class:'btn danger'}));
-    row.addEventListener('input',()=>{if(row.classList.contains('v365-invalid'))statusText(message,'');row.classList.remove('v365-invalid');row.querySelector('.v365-error')?.remove();});
+  function conditionGrid(group,data,project,depth=0){
+   const wrap=make('div',{}),bar=make('div',{class:'pb-line'}),form=make('div',{class:'pb-form'}),error=make('div',{role:'alert',class:'pb-error'});
+   bar.append(make('b',{text:depth?'گروه شرط‌ها':'شرط‌های جست‌وجو'}));
+   field(bar,'تطبیق رکوردها',selector([['and','همه شرط‌ها (AND)'],['or','حداقل یکی (OR)']],group.logic,v=>{group.logic=v;invalidatePreview();}));
+   const choices=data.fields.filter(f=>f.operators.length&&(project?fixedFields.includes(f.name)&&f.name!=='id':!f.name.endsWith('Id')&&f.name!=='id'));
+   const label=k=>fa[k]||names[k]||k;
+   let editing=null,pending;
+   function reset(){
+    editing=null;
+    const f=choices.find(f=>f.name==='city')||choices[0];
+    pending={field:f?.name||'',operator:f?.operators.includes('contains')?'contains':f?.operators[0],value:''};
+    renderForm();
    }
-   return box;
+   function renderForm(){
+    error.textContent='';form.replaceChildren();
+    const f=data.fields.find(x=>x.name===pending.field);
+    const list=choices.map(x=>[x.name,label(x.name)]);
+    if(!list.some(([k])=>k===pending.field))list.unshift([pending.field,label(pending.field)]);
+    field(form,'فیلد',selector(list,pending.field,k=>{
+     const x=data.fields.find(t=>t.name===k);
+     pending={field:k,operator:x?.operators.includes('contains')?'contains':x?.operators[0],value:''};renderForm();
+    }));
+    field(form,'عملگر',selector((f?.operators||[]).map(k=>[k,verbs[k]||k]),pending.operator,v=>{pending.operator=v;pending.value='';renderForm();}));
+    const op=pending.operator;
+    let input;
+    if(!f||['isNull','isNotNull'].includes(op))input=make('span',{text:'—'});
+    else if(f.name==='hotelStars'&&op!=='in')input=selector([['','انتخاب'],...[1,2,3,4,5].map(n=>[String(n),String(n)])],pending.value,v=>pending.value=v);
+    else if(f.type==='boolean')input=selector([['','انتخاب'],['true','بله'],['false','خیر']],pending.value,v=>pending.value=v);
+    else if(['country','city','province'].includes(f.name)&&op!=='in'){
+     const key='geo-'+uid(),options=make('datalist',{id:key});
+     for(const x of data.options?.[f.name]?.items||data.options?.[f.name+'Id']?.items||[]){
+      if(x.label)options.append(make('option',{value:x.label}));
+     }
+     input=make('div',{},[textField(pending.value,v=>pending.value=v,{list:key,placeholder:'تایپ یا انتخاب کنید'}),options]);
+    }else input=valuePicker(f,pending,data);
+    if(!input&&op==='in'){input=make('textarea',{placeholder:'هر مقدار در یک خط'});input.value=pending.value;input.oninput=()=>pending.value=input.value;}
+    if(!input)input=textField(pending.value,v=>pending.value=v,{placeholder:'مقدار شرط'});
+    form.append(make('label',{},[make('span',{text:'مقدار'}),input]));
+    const add=btn(editing?'ثبت ویرایش':'＋ افزودن شرط',()=>{
+     if(queryBusy)return;
+     try{
+      const normalized=toDraft(compile(pending,data.fields));
+      const next=group.children.slice();
+      if(editing)next[next.indexOf(editing)]=normalized;else next.push(normalized);
+      const old=group.children;group.children=next;
+      try{currentQuery();}catch(e){group.children=old;throw e;}
+      drawFilters();
+     }catch(e){error.textContent=String(e.message);}
+    },{class:'btn primary'});
+    const buttons=make('div',{},[add]);if(editing)buttons.append(btn('انصراف',reset));form.append(buttons);
+   }
+   const table=make('table',{class:'v355-query-preview'}),tr=make('tr'),body=make('tbody');
+   for(const text of ['ردیف','فیلد','عملگر','مقدار','عملیات'])tr.append(make('th',{text}));
+   table.append(make('thead',{},[tr]),body);
+   group.children.forEach((n,i)=>{
+    const row=make('tr'),actions=make('td');
+    row.append(make('td',{text:String(i+1)}));
+    if(n.children)row.append(make('td',{colspan:3},[conditionGrid(n,data,project,depth+1)]));
+    else{
+     const options=data.options?.[n.field]?.items||[];
+     const value=String(n.value).split('\n').map(v=>options.find(o=>String(o.value)===v)?.label||(n.field==='systemId'?data.systemOptions?.find(o=>String(o.id)===v)?.name:null)||v).join('، ');
+     row.append(make('td',{text:label(n.field)}),make('td',{text:verbs[n.operator]}),make('td',{text:value||'—'}));
+     actions.append(btn('ویرایش',()=>{editing=n;pending=clone(n);renderForm();form.scrollIntoView({block:'nearest'});}));
+    }
+    actions.append(btn('حذف',()=>{group.children.splice(i,1);drawFilters();}));
+    row.append(actions);body.append(row);
+   });
+   if(!group.children.length)body.append(make('tr',{},[make('td',{colspan:5,text:'هنوز شرطی اضافه نشده است.'})]));
+   reset();wrap.append(bar,form,error,make('div',{class:'pb-table'},[table]));return wrap;
   }
   function drawFilters(){
    invalidatePreview();filterHost.replaceChildren();
    for(const entity of draft.selected){
-    const data=schemas.get(entity),part=draft.parts[entity],primary=entity==='projects';
-    const linked=!primary&&draft.selected.includes('projects')&&draft.relationMode==='related';
-    const section=make('fieldset',{class:'v355-filter-group'},[make('legend',{text:primary?'Portfolio records':(linked?'Related ':'')+titleFor(entity)})]);
-    if(primary){
-     const only=make('input',{type:'checkbox'});
-     only.checked=!!draft.portfolioOnly;
-     only.onchange=()=>{draft.portfolioOnly=only.checked;invalidatePreview();};
-     section.append(make('label',{},[only,make('span',{text:'Only projects marked “Use in Portfolio” · فقط پروژه‌های دارای تیک استفاده در پورتفولیو'})]));
-    }else if(draft.selected.includes('projects')){
-     section.append(btn('Remove '+titleFor(entity),()=>{
-      if(queryBusy)return;
-      draft.selected=draft.selected.filter(k=>k!==entity);queryEpoch++;queryBuilder(host);
-     }));
-    }
-    if(!data){section.append(make('p',{class:'muted',text:'Connect to load the actual Office fields.'}));filterHost.append(section);continue;}
-    const note=schemaNotes(data);if(note)section.append(make('p',{class:'muted',text:note}));
-    const fields=data.fields.map(f=>f.name),common=fields.filter(k=>!foreign.has(k)),chosen=new Set(part.fields??(draft.id?fields:common));
-    if(!draft.id&&part.fields===null)part.fields=[...chosen];
-    const projection=make('fieldset',{class:'v355-filter-group'},[make('legend',{text:'Output fields'})]);
-    const choices=make('div',{class:'v365-choices'}),keys=make('details'),keyChoices=make('div',{class:'v365-choices'});
-    keys.append(make('summary',{text:'Reference IDs'}),keyChoices);
-    projection.append(make('div',{class:'toolbar'},[
-     btn('All Fields',()=>{part.fields=fields.slice();drawFilters();}),
-     btn('Clear',()=>{part.fields=[];drawFilters();})
-    ]),choices,keys);
-    for(const f of data.fields){
-     const input=make('input',{type:'checkbox',...(chosen.has(f.name)?{checked:''}:{})});
-     input.onchange=()=>{if(input.checked)chosen.add(f.name);else chosen.delete(f.name);part.fields=[...fields.filter(k=>chosen.has(k)),...[...chosen].filter(k=>!fields.includes(k))];};
-     (foreign.has(f.name)?keyChoices:choices).append(make('label',{},[input,make('span',{text:names[f.name]})]));
-    }
-    for(const k of chosen)if(!fields.includes(k))projection.append(make('p',{class:'muted',text:'فیلد نمایشی ذخیره‌شده موجود نیست: '+k+(optionalDisplayFields.has(k)?'؛ از جایگزین نمایشی سازگار استفاده می‌شود و تعریف اصلی حفظ می‌شود.':'؛ این وابستگی باید صریحاً اصلاح شود.')}));
-    section.append(projection,drawGroup(part.filter,data));
-    const sorts=data.fields.filter(f=>f.sortable).map(f=>[f.name,names[f.name]]),sortsHost=make('div',{class:'v355-query-header'});
-    if(!sorts.some(x=>x[0]===part.sort))sorts.unshift([part.sort,part.sort+' (در دسترس نیست)']);
-    field(sortsHost,'Sort By',selector(sorts,part.sort,v=>part.sort=v));
-    field(sortsHost,'Order',selector([['asc','Ascending'],['desc','Descending']],part.descending?'desc':'asc',v=>part.descending=v==='desc'));
-    section.append(sortsHost);filterHost.append(section);
-   }
-   if(draft.selected.includes('projects')){
-    const controls=make('div',{class:'v355-query-header'});
-    const available=entities.filter(([k])=>!draft.selected.includes(k));
-    if(draft.selected.length>1&&draft.relationMode==='separate'){
-     controls.append(make('p',{text:'Legacy query with separate results.'}),btn('Use related records instead',()=>{
-      draft.relationMode='related';drawFilters();
-     }));
-    }else{
-     if(available.length&&schemas.get('projects')?.supportsRelated===true){
-      field(controls,'Optional filter',selector([['','Add a related condition…'],...available],'',v=>{
-       if(queryBusy||!available.some(([k])=>k===v))return;
-       draft.parts[v]??=newPart(v);draft.selected.push(v);draft.relationMode='related';
-       queryEpoch++;queryBuilder(host,true);
-      }));
-     }
-     if(draft.selected.length>1)controls.append(make('p',{class:'muted',text:'Only projects with matching linked records are included.'}));
-     if(draft.selected.length===3)field(controls,'Match linked records',selector([['and','Both types'],['or','Either type']],draft.relationLogic,v=>draft.relationLogic=v));
-    }
-    if(controls.childElementCount)filterHost.append(controls);
+    const data=schemas.get(entity);
+    if(!data)continue;
+    if(entity!=='projects')filterHost.append(make('h4',{text:titleFor(entity)+' · کوئری قدیمی'}));
+    filterHost.append(conditionGrid(draft.parts[entity].filter,data,entity==='projects'));
    }
    updateButtons();
   }
   async function loadSchema(force=false){
    if(queryBusy||!draft.selected.length)return;
    const epoch=++queryEpoch,owner=state,selected=draft.selected.slice(),job=startQueryRead();
-   invalidatePreview();queryBusy=true;updateButtons();statusText(message,'Loading Office fields…');
+   invalidatePreview();queryBusy=true;updateButtons();statusText(message,'در حال اتصال به Office…');
    try{
     const expected=await checkOfficeConnection();
     if(epoch!==queryEpoch||state!==owner||!host.isConnected)return;
@@ -717,7 +680,7 @@
     if(await checkOfficeConnection()!==expected)throw Error('Office connection changed; Connect again.');
     if(epoch!==queryEpoch||state!==owner||!host.isConnected)return;
     schemas=new Map(rows.filter(r=>r.status==='fulfilled').map(r=>[r.value.entity,r.value]));queryConnectionDirty=false;
-    statusText(message,rows.map((r,i)=>titleFor(selected[i])+': '+(r.status==='fulfilled'?'متصل · '+schemaNotes(r.value):String(r.reason?.message||'در دسترس نیست'))).join(' · '));
+    statusText(message,rows.map(r=>r.status==='fulfilled'?'متصل به Office':String(r.reason?.message||'اتصال برقرار نشد')).join(' · '));
    }catch(error){if(epoch===queryEpoch&&host.isConnected){schemas=new Map();statusText(message,String(error.message||error));}}
    finally{stopQueryRead(job);finishQuery(epoch,host,drawFilters);}
   }
@@ -733,12 +696,30 @@
    };
    const relationKeys=related.map(p=>p.entity==='persons'?'relatedPersons':'relatedCompanies');
    const table=make('table',{class:'v355-query-preview'}),head=make('thead'),row=make('tr');
-   for(const name of part.fields)row.append(make('th',{text:names[name]}));
+   const project=part.entity==='projects',columns=project?fixedFields.filter(k=>!['description','systemId'].includes(k)):part.fields;
+   if(project)row.append(make('th',{text:'جزئیات'}));
+   for(const name of columns)row.append(make('th',{text:fa[name]||names[name]}));
    for(const p of related)row.append(make('th',{text:'Related '+titleFor(p.entity)}));
    head.append(row);table.append(head);const body=make('tbody');
    for(const item of r.items){
-    exactFields(item,part.fields,relationKeys);
-    const tr=make('tr');for(const key of part.fields)tr.append(make('td',{text:display(item[key])}));
+    exactFields(item,project?fixedFields.map(projected):part.fields,relationKeys);
+    const tr=make('tr');let details;
+    if(project){
+     if(!Array.isArray(item.executedSystems))throw Error('ساختار سیستم‌های اجراشده معتبر نیست.');
+     const cell=make('td',{colspan:columns.length+related.length+1,class:'pb-detail'});
+     cell.append(make('b',{text:'توضیحات'}),make('div',{text:item.description||'—'}),make('b',{text:'سیستم‌های اجراشده ('+item.executedSystems.length+')'}));
+     for(const system of item.executedSystems){
+      if(typeof system?.name!=='string')throw Error('نام سیستم نامعتبر است.');
+      cell.append(make('span',{class:'pb-tag',text:system.name}));
+     }
+     details=make('tr',{class:'pb-hide'},[cell]);
+     const toggle=btn('◀',()=>{
+      const hidden=details.classList.toggle('pb-hide');toggle.textContent=hidden?'◀':'▼';toggle.setAttribute('aria-expanded',String(!hidden));
+     });
+     toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','جزئیات '+item.projectName);
+     tr.append(make('td',{},[toggle]));
+    }
+    for(const key of columns)tr.append(make('td',{text:display(item[key])}));
     for(const p of related){
      const key=p.entity==='persons'?'relatedPersons':'relatedCompanies',items=item[key];
      if(!Array.isArray(items))throw Error('Invalid related-party preview.');
@@ -751,35 +732,35 @@
      }
      tr.append(td);
     }
-    body.append(tr);
+    body.append(tr);if(details)body.append(details);
    }
    table.append(body);return table;
   }
   async function runPreview(page){
-   if(queryBusy||!validDraft())return;let x;
+   if(queryBusy)return;let x;
    try{x=currentQuery();}catch(error){statusText(message,error.message);return;}
    const epoch=++queryEpoch,owner=state,signature=JSON.stringify(draft),expected=officeConnectionId,parts=x.relationMode==='related'?[primaryPart(x.selections)]:x.selections;
    const job=startQueryRead();job.expected=expected;
-   queryBusy=true;updateButtons();statusText(message,'Querying Office…');output.replaceChildren();
+   queryBusy=true;updateButtons();statusText(message,'در حال دریافت اطلاعات…');output.replaceChildren();
    try{
     if(await checkOfficeConnection()!==expected)throw Error('Office connection changed; Connect again.');
     if(epoch!==queryEpoch||state!==owner||!host.isConnected)return;
     const results=await Promise.all(parts.map(p=>api('office-query/preview','POST',{...requestFor(x,p,true),page,connectionId:expected},job.controller.signal)));
     if(await checkOfficeConnection()!==expected)throw Error('Office connection changed; Connect again.');
     if(epoch!==queryEpoch||state!==owner||!host.isConnected)return;
-    if(JSON.stringify(draft)!==signature){statusText(message,'Query changed. Run Preview again.');return;}
+    if(JSON.stringify(draft)!==signature){statusText(message,'شرط‌ها تغییر کردند. دوباره پیش‌نمایش بگیرید.');return;}
     results.forEach((r,i)=>{
      if(r?.connectionId!==expected||r.entity!==parts[i].entity||r.page!==page||!Array.isArray(r.items)||r.items.length>50||typeof r.hasMore!=='boolean')throw Error('Invalid query preview.');
-     output.append(make('h3',{text:titleFor(parts[i].entity)+' · '+r.items.length+' rows'}),resultTable(x,parts[i],r));
+     output.append(make('h3',{text:'پیش‌نمایش نتایج · '+r.items.length+' ردیف در این صفحه'}),make('div',{class:'pb-table'},[resultTable(x,parts[i],r)]));
     });
-    const prev=btn('Previous',()=>void runPreview(page-1)),next=btn('Next',()=>void runPreview(page+1));prev.disabled=page<=1;next.disabled=!results.some(r=>r.hasMore);
-    output.append(make('div',{class:'toolbar'},[prev,make('span',{text:'Page '+page}),next]));
-    output.scrollIntoView({block:'nearest'});statusText(message,'Preview loaded. No Office data was changed.');
+    const prev=btn('قبلی',()=>void runPreview(page-1)),next=btn('بعدی',()=>void runPreview(page+1));prev.disabled=page<=1;next.disabled=!results.some(r=>r.hasMore);
+    output.append(make('div',{class:'toolbar'},[prev,make('span',{text:'صفحه '+page}),next]));
+    output.scrollIntoView({block:'nearest'});statusText(message,'پیش‌نمایش به‌روز شد.');
    }catch(error){if(epoch===queryEpoch&&host.isConnected){output.replaceChildren();statusText(message,error.message);}}
    finally{stopQueryRead(job);finishQuery(epoch,host,updateButtons);}
   }
   async function saveProfile(){
-   if(queryBusy||!v329CanMutate()||!validDraft())return;let x;
+   if(queryBusy||!v329CanMutate())return;let x;
    const owner=state,old=owner.globalQueries,epoch=queryEpoch,expected=officeConnectionId;
    try{
     x=currentQuery();if(bound(x.id)&&x.entity!=='projects')throw Error('A bound query must keep Projects selected.');
@@ -792,7 +773,7 @@
     if(!await v329PersistChange(owner,()=>{if(old===undefined)delete owner.globalQueries;else owner.globalQueries=old;}))throw Error('Query was not saved.');
     if(state!==owner||epoch!==queryEpoch)return;
     selectedProfile=x.id;draft=draftFrom(x);queryBusy=false;
-    if(host.isConnected){queryBuilder(host);statusText(host.querySelector('[role=status]'),'Saved globally.');}
+    if(host.isConnected){queryBuilder(host);statusText(host.querySelector('[role=status]'),'کوئری ذخیره شد.');}
    }catch(error){if(epoch===queryEpoch&&host.isConnected)statusText(message,error.message);}
    finally{finishQuery(epoch,host,updateButtons);}
   }
@@ -814,7 +795,7 @@
   if(connectNow)void loadSchema(true);
  }
  const settingsBefore=settingsView;
- settingsView=function(){return settingsBefore.apply(this,arguments)+'<section class="panel v355-office" data-v355-office-settings></section><section class="panel"><h3>Data Query Builder</h3><p class="muted">Define shared queries for Projects, Persons and Companies.</p><button type="button" class="btn" data-v355-open-query>Open Data Query Builder</button></section>';};
+ settingsView=function(){return settingsBefore.apply(this,arguments)+'<section class="panel v355-office" data-v355-office-settings></section><section class="panel"><h3>Data Query Builder</h3><p class="muted">تعریف کوئری‌های مشترک رزومه</p><button type="button" class="btn" data-v355-open-query>Open Data Query Builder</button></section>';};
  const group=menuGroups.find(g=>g[0]==='عملیات');if(group&&!group[1].some(x=>x[0]===route))group[1].push([route,'Data Query Builder']);
  let officeQueryVisible=false;
  function mount(){
@@ -825,7 +806,7 @@
   if(tab===route){
    if(enteredQuery&&!queryBusy&&draft){draft=null;selectedProfile='';schemas=new Map();}
    const app=document.getElementById('app');if(!app)return;
-   app.replaceChildren(make('h2',{text:'Data Query Builder'}));
+   app.replaceChildren(make('h2',{text:'ساخت کوئری رزومه'}));
    const host=make('section',{class:'panel v355-query','data-v355-query':''});app.append(host);queryBuilder(host);
    if(enteredQuery)void readOfficeStatus().catch(()=>{});
   }
