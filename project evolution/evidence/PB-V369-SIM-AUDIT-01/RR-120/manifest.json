@@ -4,12 +4,33 @@
   "input_commit": "f963b8bd9c1f4292de706dfa5e319f6f8d63794c",
   "input_tree": "c17c941f98f8cf82fb236c41986318ff12de4926",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-15T23:58:05.239084+03:30",
+  "recorded_at_tehran": "2026-12-16T00:00:54.340605+03:30",
   "started_at": "2026-12-15T20:28:05.232126+00:00",
-  "recorded_at": "2026-12-15T20:28:05.232126+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Qualify actual available Chrome and try isolated installed Playwright Firefox; explicitly test browser fallbacks and record engine/version limitations.",
+  "recorded_at": "2026-12-15T20:30:54.334753+00:00",
+  "status": "BLOCKED",
+  "observed": "Actual Chrome 151.0.7922.34 and Firefox 153.0 passed dashboard, native project ZIP chooser and editor in real V373 and SQLite. Chrome also passed these in isolated insecure alias without clipboard or File System Access; Firefox lacked showSaveFilePicker and still used the native chooser. Clipboard fallback itself unqualified because blank-canvas context menu did not appear; no full pass. 10 real screenshots.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-120/browser-artifacts.txt",
+      "size": 2044,
+      "sha256": "20c97b75200de215d4eb06efe7adbb6c51f2c8ad6ffcb9ecb437a95d84b84605"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-120/results.json",
+      "size": 2270,
+      "sha256": "c83e03074d50367e6528bd48a9de970a5456e0a907d493ffef5211280427aed5"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-120/secure-browser-results.json",
+      "size": 1472,
+      "sha256": "7f47fc3fc06b649dd14b2323880eddd409d0352665f2164396e2d38f73841b67"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-120/browser_compat_matrix.cjs",
+      "size": 8914,
+      "sha256": "1efc574b40b2d890cd3621b1cff4e10dc86cb0ef510c9cc3c0c6706b6891a917"
+    }
+  ]
 }
