@@ -5708,14 +5708,14 @@
         "Create component from multi-object selection, name and save to library, insert into another page.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual multi-object selection → create and name Common Component → library insertion on a distinct page → exact persisted definition and linked instances.",
+      "observed": "V385 true Chromium and SQLite. Actual Shift-click selected text and shape; named component modal Cancel performed no write. Actual Save created v1 with exact 246×134 envelope and two relative child positions; only selected items replaced. Operations → My Components visible v1 entry inserted a fresh independent instance with same definition on a different page. Existing third page and unrelated shape exact; both instances and definition direct SQLite exact and actual reload rendered both children. Eleven linked screenshots.",
       "expected": "Stored definition, valid independent instance and correct version identity.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -5748,21 +5748,23 @@
         "Edit component definition and create revised instance; inspect old instance behavior, update/revert and reload.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual common component definition editing, archived and live revisions, fresh V2 instance, explicit revert/relink then SQLite and reload.",
       "expected": "Revision semantics match actual contract; no accidental changes to pinned instances.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-163/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -13581,10 +13583,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-162",
+    "current_task": "RR-163",
     "execution_summary": {
-      "NOT_RUN": 130,
-      "PASS": 89,
+      "NOT_RUN": 129,
+      "PASS": 90,
       "FAIL": 13,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -13612,12 +13614,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-162",
-      "recorded_at": "2026-12-15T23:24:44.054190+00:00",
+      "task": "RR-163",
+      "recorded_at": "2026-12-15T23:27:49.072292+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "2629962132c48b681e5630ac51232f97ff27bc5d",
-      "input_tree": "9b7f95a9c4b3fb0e46e0f5b66fbf3b8d9bd963ef",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-162/manifest.json"
+      "input_commit": "7e8592b8e5af1a34e1725388cb42ee8cd00f30b9",
+      "input_tree": "6fa86cdd1aa6ce8284c5bb56df8d0354e53fc28f",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-163/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
