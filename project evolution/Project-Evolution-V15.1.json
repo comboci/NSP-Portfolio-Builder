@@ -3908,14 +3908,14 @@
         "Exercise delegated click/change/input/submit/drag/drop, checkbox/radio/select, nested labels and context menu in actual browser.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual browser test event bridging from visible Ant controls to retained native input/change/click/submit and discrete persisted domain result; assess canvas pointer gestures and context menu separately.",
+      "observed": "Partial real V372 parity: text/nested label, checkbox, actual select and submit dispatch exact native events; one Workspace 200 and one revision increment, values match SQLite. No context menu surfaced on tested blank-canvas click; object drag could not be qualified and radio not done. Retain failed/NOT_RUN subchecks rather than full pass.",
       "expected": "Exactly one intended domain mutation per gesture; native and Ant control state remain synchronized.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -3948,21 +3948,23 @@
         "Open confirm/prompt/destructive action, switch route or workspace while busy, cancel and repeat; test async response and focus restore.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual V373 shows prompt, blocks indicated route while open; cancel no mutation. Delayed confirm produces one real successful create only after dispatch. Delete confirmation cancel no mutation and approve deletes only target in one revision. Real stale revision rejected HTTP409 and competing payload unchanged. Full pass not claimed because focus restoration failed, tracked RR-305.",
       "expected": "No unconfirmed writes, stale dialogs cannot mutate new workspace; no inaccessible modal.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
       "status": "open",
-      "execution_status": "NOT_RUN",
+      "execution_status": "FAIL",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-118/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -3986,21 +3988,23 @@
         "Mount module, edit then close/cancel; unmount/remount 20 times, including startup failure, parallel separate containers and pending request.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual module lifecycle 20 repeated mounts plus parallel containers, failure cleanup, unconfirmed edit and pending request teardown.",
       "expected": "No host DOM/CSS leakage, no duplicate event/timer/observer/URL, no discarded unconfirmed work; reusable mount.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -11432,6 +11436,92 @@
         "server/Frontend/src/portfolio.css",
         "server/Frontend/src/runtime.ts"
       ]
+    },
+    {
+      "id": "RR-304",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 214,
+      "phase": "19-FOLLOW-UP",
+      "title": "Request project deletion confirmation before opening the progress dialog",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Visible tools and canvas of actually opened Portfolio page",
+      "reproduction_steps": [
+        "Create synthetic project in disposable SQLite. Click its actual project Delete action.",
+        "Observe absence of confirmation and automatic cancellation on V372, then apply correction before showing progress.",
+        "On candidate verify real cancel preserves exact payload and deliberate confirmation only deletes selected synthetic project in one atomic revision."
+      ],
+      "observed": "V373 visibly asks before progress where exact V372 automatically cancelled. On real Chrome actual Cancel made no SQLite changes and approved synthetic delete returned one HTTP200, one revision increment and preserved both other synthetic projects; native Release build zero errors. Baseline image and candidate images included.",
+      "expected": "Confirmation is visible before progress. Cancel produces no persistent mutation. Approval persists only the explicitly named isolated project deletion and preserves other projects.",
+      "severity": "high",
+      "source_commit": "80675c903863a4be8860032e13af4c1d297137ea",
+      "fix_commit": null,
+      "fix_version": "373.0.0",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-118"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-304/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Frontend/src/portfolio.css",
+        "server/Frontend/src/runtime.ts"
+      ]
+    },
+    {
+      "id": "RR-305",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 215,
+      "phase": "19-FOLLOW-UP",
+      "title": "Restore focus to the initiating project action after cancelling an asynchronous prompt",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Visible tools and canvas of actually opened Portfolio page",
+      "reproduction_steps": [
+        "Open the project creation prompt from Add Project inside actual Chrome and enter synthetic draft.",
+        "Cancel; wait for modal teardown; inspect actual shadow-root focused control.",
+        "On fix confirm focus returns to initiating control unless it was legitimately removed."
+      ],
+      "observed": "Actual Chrome Add Project prompt cancellation did not restore focus to initiating Add Project button after modal teardown plus bounded readiness. No workspace mutation; distinct accessibility issue open.",
+      "expected": "Closing prompt restores keyboard focus to its initiating visible control without stealing focus from a newer user action.",
+      "severity": "high",
+      "source_commit": "80675c903863a4be8860032e13af4c1d297137ea",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-118"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-305/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Frontend/src/portfolio.css",
+        "server/Frontend/src/runtime.ts"
+      ]
     }
   ],
   "defects": [],
@@ -12385,11 +12475,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-117",
+    "current_task": "RR-119",
     "execution_summary": {
-      "NOT_RUN": 175,
-      "PASS": 33,
-      "FAIL": 3,
+      "NOT_RUN": 173,
+      "PASS": 34,
+      "FAIL": 6,
       "BLOCKED": 1,
       "IN_PROGRESS": 1
     },
@@ -12416,12 +12506,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-117",
-      "recorded_at": "2026-12-15T20:17:45.533846+00:00",
+      "task": "RR-119",
+      "recorded_at": "2026-12-15T20:25:30.339359+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "80675c903863a4be8860032e13af4c1d297137ea",
-      "input_tree": "21ad24d75b0f781d7ff871a4e3fdc4fb1cb50977",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-117/manifest.json"
+      "input_commit": "9affac9a58bce3e19d0ba81cb66822ac75c37ddf",
+      "input_tree": "65ef136f6f5bcdc7a215a7e8160092ed0850dc2d",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

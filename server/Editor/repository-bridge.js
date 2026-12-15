@@ -140,16 +140,17 @@ window.V13.deleteManagedProject=async function(id){
  const owner=state,revision=V.workspaceRevision,ownerPayload=JSON.stringify(owner);
  busy=true;v348DeleteActive=true;let progress=null,ok=false;
  try{
-  progress=v348CreateDeleteProgress();
-  await progress.step(0,'شروع','بررسی وضعیت Workspace سروری.');
   await vPb03AssertClear();
   const unchanged=()=>state===owner&&JSON.stringify(owner)===ownerPayload&&revision===V.workspaceRevision&&!V.persistencePending&&!V.saveError&&!V.saveBlocked;
   if(!unchanged())fail('Workspace تغییر کرده است.');
+  // The React interaction guard rejects a confirmation behind another dialog.
+  // Ask first; a progress dialog is only opened after the user has responded.
+  const approved=await (typeof V.ui?.confirmAsync==='function'?V.ui.confirmAsync('پروژه «'+project.name+'» و صفحات آن از پایگاه داده حذف شوند؟ بکاپ‌ها و فایل‌های Asset مشترک حفظ می‌شوند.'):Promise.resolve(confirm('پروژه «'+project.name+'» و صفحات آن از پایگاه داده حذف شوند؟ بکاپ‌ها و فایل‌های Asset مشترک حفظ می‌شوند.')));
+  progress=v348CreateDeleteProgress();
+  if(!approved){progress.note('cancelled','کاربر حذف را تأیید نکرد.');return false;}
+  await progress.step(0,'شروع','بررسی وضعیت Workspace سروری.');
   await progress.step(2,'شناسایی پروژه','شناسه پروژه در فهرست بررسی شد. فایل محلی حذف نمی‌شود.');
-  await progress.step(3,'تأیید کاربر','حذف پروژه از پایگاه داده؛ تصاویر مشترک و بکاپ‌ها حفظ می‌شوند.');
-  if(!confirm('پروژه «'+project.name+'» و صفحات آن از پایگاه داده حذف شوند؟ بکاپ‌ها و فایل‌های Asset مشترک حفظ می‌شوند.')){
-   progress.note('cancelled','کاربر حذف را تأیید نکرد.');return false;
-  }
+  await progress.step(3,'تأیید کاربر','حذف پروژه تأیید شد؛ تصاویر مشترک و بکاپ‌ها حفظ می‌شوند.');
   await progress.step(4,'آماده‌سازی','کنترل Revision و ثبت اتمیک حذف در پایگاه داده.');
   if(!unchanged())fail('Workspace تغییر کرده است.');
   await progress.step(5,'ثبت در '+V.storageLabel,'در انتظار تأیید تراکنش و CAS؛ این مرحله درصد زمانی ندارد.');
