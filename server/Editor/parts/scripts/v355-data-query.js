@@ -446,12 +446,15 @@
   return 'Profile '+i;
  }
  const newPart=entity=>({entity,sort:'id',descending:false,filter:groupNode(),fields:null});
- function fresh(){return {id:'',name:defaultName(),selected:['projects'],parts:{projects:newPart('projects')},relationMode:'related',relationLogic:'and'};}
+ function fresh(){return {portfolioOnly:true,id:'',name:defaultName(),selected:['projects'],parts:{projects:newPart('projects')},relationMode:'related',relationLogic:'and'};}
  function draftFrom(x){
   if(!x)return fresh();
   const selected=selectedParts(x).map(p=>p.entity),parts={};
   for(const p of selectedParts(x)){const filter=toDraft(p.filter);parts[p.entity]={...clone(p),filter:filter.children?filter:{logic:'and',children:[filter]}};}
-  return {id:x.id,name:x.name,selected,parts,relationMode:x.relationMode||'related',relationLogic:x.relationLogic||'and'};
+  const group=parts.projects?.filter;
+  const index=group?.logic==='and'?group.children.findIndex(n=>n.field==='useInPortfolio'&&n.operator==='eq'&&n.value==='true'):-1;
+  if(index>=0)group.children.splice(index,1);
+  return {portfolioOnly:index>=0,id:x.id,name:x.name,selected,parts,relationMode:x.relationMode||'related',relationLogic:x.relationLogic||'and'};
  }
  function currentQuery(){
   if(!validConnectionId(officeConnectionId)||!draft?.selected.length||draft.selected.some(e=>schemas.get(e)?.connectionId!==officeConnectionId))throw Error('Connect and load the schema of every selected data type.');
@@ -462,10 +465,16 @@
    if(!fields.some(x=>x.name===p.sort&&x.sortable))throw Error(titleFor(entity)+': فیلد مرتب‌سازی در دسترس نیست: '+p.sort);
    const projection=p.fields===null?fields.map(f=>f.name):p.fields.slice();
    if(!projection.length||projection.some(k=>!fields.some(f=>f.name===k)&&!optionalDisplayFields.has(k)))throw Error('Choose valid fields for '+titleFor(entity)+'.');
-   return {entity,filter:compile(p.filter,fields,true),sort:p.sort,descending:p.descending,fields:projection};
+   let group=p.filter;
+   if(entity==='projects'&&draft.portfolioOnly){
+    const flag={field:'useInPortfolio',operator:'eq',value:'true'};
+    const rest=group.logic==='and'||!group.children.length?group.children:[group];
+    group={logic:'and',children:[flag,...rest]};
+   }
+   return {entity,filter:compile(group,fields,true),sort:p.sort,descending:p.descending,fields:projection};
   });
   const main=primaryPart(parts),relationMode=draft.selected.includes('projects')&&parts.length>1?draft.relationMode:'separate';
-  if(relationMode==='related'&&schemas.get('projects')?.supportsRelated!==true)throw Error('اتصال و فیلتر مرتبط در Office پشتیبانی نمی‌شود؛ تعریف ذخیره‌شده حفظ شده است. برای کوئری مستقل، حالت Separate datasets را صریحاً انتخاب کنید.');
+  if(relationMode==='related'&&schemas.get('projects')?.supportsRelated!==true)throw Error('اتصال و فیلتر مرتبط در Office پشتیبانی نمی‌شود؛ تعریف ذخیره‌شده حفظ شده است.');
   return {id:draft.id||'query-'+uid(),revision:uid(),name,entity:main.entity,filter:main.filter,sort:main.sort,descending:main.descending,
    selections:parts,relationMode,relationLogic:draft.relationLogic};
  }
@@ -476,7 +485,7 @@
   if(queryConnectionDirty||queryHost!==host){queryConnectionDirty=false;if(queryHost?.isConnected)queryBuilder(queryHost);}
   else if(host.isConnected)refresh();
  }
- function queryBuilder(host){
+ function queryBuilder(host,connectNow=false){
   queryHost=host;queryConnectionDirty=false;
   if(queryOwner!==state||queryWorkspace!==state.activeWorkspaceId){
    stopQueryRead();queryOwner=state;queryWorkspace=state.activeWorkspaceId;selectedProfile='';draft=null;schemas=new Map();queryEpoch++;queryBusy=false;
@@ -488,11 +497,11 @@
   function headerFocus(){host.querySelector('.v355-query-header input')?.focus();}
   function editQuery(id){if(queryBusy)return;selectedProfile=id;draft=draftFrom(globalQueries().find(x=>x.id===id));schemas=new Map();queryEpoch++;queryBuilder(host);headerFocus();}
   const grid=make('table',{class:'v355-query-preview','aria-label':'Saved Queries'}),head=make('thead'),headRow=make('tr');
-  for(const label of ['Query Name','Data Types','Actions'])headRow.append(make('th',{text:label}));head.append(headRow);grid.append(head);
+  for(const label of ['Query Name','Actions'])headRow.append(make('th',{text:label}));head.append(headRow);grid.append(head);
   const body=make('tbody'),editButtons=[];
   for(const q of globalQueries()){
    const edit=btn('Edit',()=>editQuery(q.id));editButtons.push(edit);
-   const row=make('tr');row.append(make('td',{text:q.name}),make('td',{text:selectedParts(q).map(p=>titleFor(p.entity)).join(', ')}),make('td',{},[edit]));body.append(row);
+   const row=make('tr');row.append(make('td',{text:q.name}),make('td',{},[edit]));body.append(row);
   }
   grid.append(body);const newButton=btn('New Query',()=>editQuery(''));host.append(make('h3',{text:'Saved Queries'}),newButton,grid);
   const oldRows=allPortfolios(state).flatMap(legacyProfiles);
@@ -510,34 +519,8 @@
   if(!draft)return;
   host.append(make('h3',{text:draft.id?'Edit Query':'New Query'}));
   const nameInput=field(header,'Query Name',textField(draft.name,v=>draft.name=v,{maxlength:100}));
-  const typeBox=make('fieldset',{class:'v355-filter-group v365-types'},[make('legend',{text:'Data Types'})]),typeInputs=[];
-  for(const [id,label] of entities){
-   const input=make('input',{type:'checkbox',...(draft.selected.includes(id)?{checked:''}:{})});
-   input.onchange=()=>{
-    if(queryBusy){input.checked=draft.selected.includes(id);return;}
-    if(input.checked){if(!draft.selected.includes(id))draft.selected.push(id);draft.parts[id]??=newPart(id);}
-    else if(id==='projects'&&draft.id&&bound(draft.id)){input.checked=true;return;}
-    else draft.selected=draft.selected.filter(x=>x!==id);
-    queryEpoch++;queryBuilder(host);
-   };
-   typeInputs.push([id,input]);typeBox.append(make('label',{},[input,make('span',{text:label})]));
-  }
-  host.append(header,typeBox);
-  const mixed=draft.selected.includes('projects')&&draft.selected.length>1;
-  const relationInputs=[],draftRegions=[header];
-  if(mixed){
-   const relation=make('div',{class:'v355-query-header'});draftRegions.push(relation);
-   const relationship=field(relation,'Relationship',selector([['related','Related to matching projects'],['separate','Separate datasets']],draft.relationMode,v=>{
-    if(queryBusy){relationship.value=draft.relationMode;return;}
-    draft.relationMode=v;queryEpoch++;queryBuilder(host);
-   }));relationInputs.push(relationship);
-   if(draft.relationMode==='related'&&draft.selected.length===3){
-    const logic=field(relation,'Persons / Companies',selector([['and','AND — both types must match'],['or','OR — either type may match']],draft.relationLogic,v=>{
-     if(queryBusy){logic.value=draft.relationLogic;return;}draft.relationLogic=v;
-    }));relationInputs.push(logic);
-   }
-   host.append(relation,make('p',{class:'muted',text:draft.relationMode==='related'?'Project filters apply to projects. Related persons/companies must satisfy their own filters through a current project role, owner or employer link.':'Each selected type is queried separately; no artificial joins.'}));
-  }
+  host.append(header);
+  const draftRegions=[header];
   const actions=make('div',{class:'toolbar'}),message=make('p',{role:'status',text:''}),filterHost=make('div',{class:'v355-filter-host'}),output=make('div',{'data-v355-preview':''});
   const footer=make('div',{class:'toolbar v365-actions'});
   host.append(actions,filterHost,footer,message,output);
@@ -589,8 +572,8 @@
   function updateButtons(){
    const off=queryBusy||!validConnectionId(officeConnectionId)||!draft.selected.length||draft.selected.some(e=>schemas.get(e)?.connectionId!==officeConnectionId);
    previewBottom.disabled=saveBottom.disabled=preview.disabled=save.disabled=off;remove.disabled=queryBusy||!draft.id;load.disabled=queryBusy||!draft.selected.length;
-   newButton.disabled=nameInput.disabled=queryBusy;for(const [id,input] of typeInputs)input.disabled=queryBusy||id==='projects'&&!!draft.id&&bound(draft.id);
-   for(const control of [...editButtons,...relationInputs])control.disabled=queryBusy;
+   newButton.disabled=nameInput.disabled=queryBusy;
+   for(const control of editButtons)control.disabled=queryBusy;
    // Lock nested draft editors without overriding their own disabled states.
    filterHost.inert=queryBusy;output.inert=queryBusy;
   }
@@ -662,7 +645,20 @@
   function drawFilters(){
    invalidatePreview();filterHost.replaceChildren();
    for(const entity of draft.selected){
-    const data=schemas.get(entity),part=draft.parts[entity],section=make('fieldset',{class:'v355-filter-group'},[make('legend',{text:titleFor(entity)})]);
+    const data=schemas.get(entity),part=draft.parts[entity],primary=entity==='projects';
+    const linked=!primary&&draft.selected.includes('projects')&&draft.relationMode==='related';
+    const section=make('fieldset',{class:'v355-filter-group'},[make('legend',{text:primary?'Portfolio records':(linked?'Related ':'')+titleFor(entity)})]);
+    if(primary){
+     const only=make('input',{type:'checkbox'});
+     only.checked=!!draft.portfolioOnly;
+     only.onchange=()=>{draft.portfolioOnly=only.checked;invalidatePreview();};
+     section.append(make('label',{},[only,make('span',{text:'Only projects marked “Use in Portfolio” · فقط پروژه‌های دارای تیک استفاده در پورتفولیو'})]));
+    }else if(draft.selected.includes('projects')){
+     section.append(btn('Remove '+titleFor(entity),()=>{
+      if(queryBusy)return;
+      draft.selected=draft.selected.filter(k=>k!==entity);queryEpoch++;queryBuilder(host);
+     }));
+    }
     if(!data){section.append(make('p',{class:'muted',text:'Connect to load the actual Office fields.'}));filterHost.append(section);continue;}
     const note=schemaNotes(data);if(note)section.append(make('p',{class:'muted',text:note}));
     const fields=data.fields.map(f=>f.name),common=fields.filter(k=>!foreign.has(k)),chosen=new Set(part.fields??(draft.id?fields:common));
@@ -686,6 +682,26 @@
     field(sortsHost,'Sort By',selector(sorts,part.sort,v=>part.sort=v));
     field(sortsHost,'Order',selector([['asc','Ascending'],['desc','Descending']],part.descending?'desc':'asc',v=>part.descending=v==='desc'));
     section.append(sortsHost);filterHost.append(section);
+   }
+   if(draft.selected.includes('projects')){
+    const controls=make('div',{class:'v355-query-header'});
+    const available=entities.filter(([k])=>!draft.selected.includes(k));
+    if(draft.selected.length>1&&draft.relationMode==='separate'){
+     controls.append(make('p',{text:'Legacy query with separate results.'}),btn('Use related records instead',()=>{
+      draft.relationMode='related';drawFilters();
+     }));
+    }else{
+     if(available.length&&schemas.get('projects')?.supportsRelated===true){
+      field(controls,'Optional filter',selector([['','Add a related condition…'],...available],'',v=>{
+       if(queryBusy||!available.some(([k])=>k===v))return;
+       draft.parts[v]??=newPart(v);draft.selected.push(v);draft.relationMode='related';
+       queryEpoch++;queryBuilder(host,true);
+      }));
+     }
+     if(draft.selected.length>1)controls.append(make('p',{class:'muted',text:'Only projects with matching linked records are included.'}));
+     if(draft.selected.length===3)field(controls,'Match linked records',selector([['and','Both types'],['or','Either type']],draft.relationLogic,v=>draft.relationLogic=v));
+    }
+    if(controls.childElementCount)filterHost.append(controls);
    }
    updateButtons();
   }
@@ -795,6 +811,7 @@
    finally{finishQuery(epoch,host,updateButtons);}
   }
   drawFilters();
+  if(connectNow)void loadSchema(true);
  }
  const settingsBefore=settingsView;
  settingsView=function(){return settingsBefore.apply(this,arguments)+'<section class="panel v355-office" data-v355-office-settings></section><section class="panel"><h3>Data Query Builder</h3><p class="muted">Define shared queries for Projects, Persons and Companies.</p><button type="button" class="btn" data-v355-open-query>Open Data Query Builder</button></section>';};
