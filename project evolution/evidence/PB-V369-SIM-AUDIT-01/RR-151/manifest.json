@@ -4,12 +4,43 @@
   "input_commit": "035995bc780746a2bd2fd96f32f6577bf5231c83",
   "input_tree": "93055473ebd5169c63ba2a6d19531bcd321ea778",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T02:02:07.446794+03:30",
+  "recorded_at_tehran": "2026-12-16T02:04:21.964770+03:30",
   "started_at": "2026-12-15T22:32:07.442479+00:00",
-  "recorded_at": "2026-12-15T22:32:07.442479+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Started actual overlapping canvas, z-order, independent layer visibility and PDF appearance test; layer lock/unlock availability is being verified, not assumed.",
+  "recorded_at": "2026-12-15T22:34:21.956505+00:00",
+  "status": "BLOCKED",
+  "observed": "Offered controls PASS in real V382 Chromium/SQLite: overlap hit test red→blue→red for send-back/bring-front; moved only red to new local layer; hide/show left blue and per-object visibility untouched and survived Reload. Two 4-page native PDFs and six independent pixel samples confirmed correct overlap/white mask/peer ink. Registered layer lock/unlock subcase BLOCKED: actual selected-layer Properties only offers name and visibility; no real layer-level lock action. Object locking RR-150 is not a substitute. Gap separately RR-325.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-151/results.json",
+      "size": 1494,
+      "sha256": "0da15ae4082d17ae9b1e22e6a7a608ff715f8e3af829dd2d979284edfd99e278"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-151/layers_actual.cjs",
+      "size": 17453,
+      "sha256": "f4c7e87ec93f20135b66d9e08f26b0f86995f0f3723acf49f7e2c59431052502"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-151/pdf.sha256",
+      "size": 167,
+      "sha256": "9263ee5668db9b47ffab74ead7e40d6ebcb7158800ecf0ac90107bad3e609f6e"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-151/physical-layer-verification.json",
+      "size": 815,
+      "sha256": "12b843c217cade106bfe242e96b49a34dc13a804dbb1b3548772d84ffd2d0aec"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-151/verify_layer_pdf.py",
+      "size": 961,
+      "sha256": "4f0d7b1167cc744bf666de52c760c06e939df987dc2c6e58cb92f5c481724e4f"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-151/populated-kestrel.log",
+      "size": 458,
+      "sha256": "3033998eac508f82fa0cd465d829938344d35fb47fd67cc2a80126cbb761ad96"
+    }
+  ]
 }

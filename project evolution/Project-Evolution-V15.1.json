@@ -5268,14 +5268,14 @@
         "Create overlapping objects, bring forward/back, move to layer, hide/show, lock/unlock layer.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Started actual overlapping canvas, z-order, independent layer visibility and PDF appearance test; layer lock/unlock availability is being verified, not assumed.",
+      "observed": "Offered controls PASS in real V382 Chromium/SQLite: overlap hit test red→blue→red for send-back/bring-front; moved only red to new local layer; hide/show left blue and per-object visibility untouched and survived Reload. Two 4-page native PDFs and six independent pixel samples confirmed correct overlap/white mask/peer ink. Registered layer lock/unlock subcase BLOCKED: actual selected-layer Properties only offers name and visibility; no real layer-level lock action. Object locking RR-150 is not a substitute. Gap separately RR-325.",
       "expected": "Screen and PDF order match resolved scene; layer state persisted independently.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "BLOCKED",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -5308,21 +5308,23 @@
         "Group multiple mixed objects, drag/resize group then ungroup and undo.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Started next registered grouped objects and Region member transforms; remain on native Chromium/SQLite fixture.",
       "expected": "Relative offsets and transforms preserved; children/IDs intact, no orphan group links.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-152/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12393,6 +12395,48 @@
         "server/Editor/parts/scripts/v241-context-ui.js",
         "server/Frontend/src/legacy-surface.tsx"
       ]
+    },
+    {
+      "id": "RR-325",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 235,
+      "phase": "19-FOLLOW-UP",
+      "title": "Layer-level locking and unlocking is not offered in V382",
+      "type": "coverage_gap",
+      "screen_or_flow": "Page Designer → Layers → selected local layer Properties",
+      "reproduction_steps": [
+        "Create and select a local layer in the actual V382 Page Designer.",
+        "Inspect both the layer controls and actual selected-layer Properties list.",
+        "Attempt functional lock/unlock only if a real layer-level action is provided; do not substitute tested object locks."
+      ],
+      "observed": "Real selected local-layer properties shows name and visibility only; no layer-level lock/unlock control. Did not count independent object locks or alter schema/product scope.",
+      "expected": "If a layer-lock feature is offered/approved, exclusively block actions on that layer and restore them on unlocking without mutating unrelated layers.",
+      "severity": "medium",
+      "source_commit": "e1b11af2171c256b30eea71745fa3e8bbdf98db0",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "BLOCKED",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-151"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-325/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Editor/parts/scripts/editor-engine.js"
+      ]
     }
   ],
   "defects": [],
@@ -13346,12 +13390,12 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-151",
+    "current_task": "RR-152",
     "execution_summary": {
-      "NOT_RUN": 142,
+      "NOT_RUN": 141,
       "PASS": 74,
       "FAIL": 13,
-      "BLOCKED": 4,
+      "BLOCKED": 6,
       "IN_PROGRESS": 1
     },
     "source_scope_count": 307,
@@ -13377,12 +13421,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-151",
-      "recorded_at": "2026-12-15T22:32:07.442479+00:00",
+      "task": "RR-152",
+      "recorded_at": "2026-12-15T22:34:22.133117+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "035995bc780746a2bd2fd96f32f6577bf5231c83",
-      "input_tree": "93055473ebd5169c63ba2a6d19531bcd321ea778",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-151/manifest.json"
+      "input_commit": "e0580badbcd3739b37f472bc0f7f8e3e7437e542",
+      "input_tree": "25d8bfcafa6cd5ac80991bf1fcd87470265eff6c",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-152/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
