@@ -61,8 +61,11 @@ export class PortfolioRuntime {
   // Only the standalone page owns the document. Print an exact native clone
   // outside Shadow DOM so @page and physical dimensions retain their original
   // document semantics. Screen scaling and Ant styles never enter this copy.
-  const host=document.createElement('div'),sheet=document.createElement('style');host.className='pb-standalone-print';host.append(snapshot.cloneNode(true));
-  sheet.textContent='.pb-standalone-print{display:none}@media print{'+css+'\nbody>*{display:none!important}body>.pb-standalone-print{display:block!important}.pb-standalone-print #v37-print-snapshot{display:block!important} }';
+  const host=snapshot.cloneNode(true) as HTMLElement,sheet=document.createElement('style');
+  // The print isolation styles allow only this exact direct-child snapshot.
+  // An extra wrapper is hidden by the guarded body print rules.
+  host.classList.add('pb-standalone-print');
+  sheet.textContent='.pb-standalone-print{display:none}@media print{'+css+'\nbody>*{display:none!important}body>#v37-print-snapshot.pb-standalone-print{display:block!important} }';
   document.head.append(sheet);document.body.append(host);
   const previouslyActive=document.body.classList.contains('v37-print-active');document.body.classList.add('v37-print-active');
   let active=true;
@@ -73,7 +76,12 @@ export class PortfolioRuntime {
  }
  notify(error:unknown){this.notifications.error(error instanceof Error?error.message:String(error));}
  requestInteraction(kind:'prompt'|'confirm',title:string,initial=''):Promise<any>{
-  if(this.interaction||this.auxiliary.some(n=>n instanceof HTMLDialogElement?n.open:n.matches('.v13-dialog-backdrop,[role=dialog]'))){this.notify('ابتدا پنجرهٔ باز را تعیین تکلیف کنید.');return Promise.resolve(kind==='prompt'?null:false);}
+  // A checked print can prompt once from its own frozen preview. No other
+  // operation or pre-existing dialog gets the nested-confirmation exception.
+  const printWarning=kind==='confirm'&&/^\d+ هشدار پیش‌بررسی چاپ شناسایی شد\. با این وضعیت چاپ ادامه پیدا کند؟$/.test(title)&&
+    this.body.querySelector(':scope > #v37-print-snapshot')!==null;
+  if(this.interaction||this.auxiliary.some(n=>n instanceof HTMLDialogElement?n.open:
+    n.matches('.v13-dialog-backdrop,[role=dialog]')&&!(printWarning&&n.id==='v222-print-root'))){this.notify('ابتدا پنجرهٔ باز را تعیین تکلیف کنید.');return Promise.resolve(kind==='prompt'?null:false);}
   const owner=this.engine.workspace,revision=this.engine.storage.workspaceRevision,stamp=JSON.stringify(owner);
   this.engine.storage.uiBusy=true;
   return new Promise(resolve=>{this.interaction={kind,title:String(title),initial:String(initial),finish:value=>{

@@ -89,7 +89,9 @@
      '<div class="v222-print-content">'+markup+'</div>';
    document.body.appendChild(root);previewRoot=root;focusOrigin=previous;
    for(const el of document.body.children){
-    if(el===root||el.matches('script,style,[data-checked-print-recovery]'))continue;
+    // The React shell renders this very dialog in its portal container.
+    // Keep that container interactive while the editor background is inert.
+    if(el===root||el.matches('script,style,[data-checked-print-recovery],.pb-portals'))continue;
     inertBackground.set(el,el.inert);el.inert=true;
    }
    previewSnapshot={owner:state,pages,markup,context};
