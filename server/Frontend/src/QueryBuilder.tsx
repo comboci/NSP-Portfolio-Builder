@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import type {ReactNode} from 'react';
-import {Alert,Button,Empty,Form,Input,Modal,Popconfirm,Select,Segmented,Space,Table,Tag,Typography} from 'antd';
+import {Alert,AutoComplete,Button,Empty,Form,Input,Modal,Popconfirm,Select,Segmented,Space,Table,Tag,Typography} from 'antd';
 import {DeleteOutlined,EditOutlined,ExpandOutlined,PlusOutlined,ReloadOutlined,SearchOutlined} from '@ant-design/icons';
 import type {Condition,Entity,Filter,Group,Query,Schema,ScopeToken,Selection} from './contracts';
 import type {PortfolioRuntime} from './runtime';
@@ -11,50 +11,93 @@ const count=(filter:Filter|null):number=>filter?isGroup(filter)?filter.children.
 const entities:Record<Entity,string>={projects:'پروژه‌ها',persons:'اشخاص',companies:'شرکت‌ها'};
 const projectFields=['id','projectCode','projectName','propertyName','portfolioExportName','description','country','province','city','hotelStars','portfolioYear','executedSystems'];
 const fallbackFields=new Set(['portfolioExportName','description','website']);
-function newQuery():Query{return {id:'',revision:'draft',name:'',entity:'projects',filter:null,sort:'id',descending:false,selections:[{entity:'projects',filter:null,sort:'id',descending:false,fields:null}],relationMode:'separate',relationLogic:'and'};}
+function newQuery(existing:Query[]):Query{let i=1;const names=new Set(existing.map(q=>q.name.trim().toLocaleLowerCase()));while(names.has(('Profile '+i).toLocaleLowerCase()))i++;return {id:'',revision:'draft',name:'Profile '+i,entity:'projects',filter:null,sort:'id',descending:false,selections:[{entity:'projects',filter:null,sort:'id',descending:false,fields:null}],relationMode:'separate',relationLogic:'and'};}
 function updatePart(query:Query,entity:Entity,change:(part:Selection)=>void):Query{
  const next=copy(query),parts=next.selections||[{entity:next.entity,filter:next.filter,sort:next.sort,descending:next.descending}];
  const part=parts.find(p=>p.entity===entity)!;change(part);if(next.selections)next.selections=parts;
  const primary=parts.find(p=>p.entity==='projects')||parts[0];Object.assign(next,{entity:primary.entity,filter:primary.filter,sort:primary.sort,descending:primary.descending});return next;
 }
+// The eligibility predicate is enforced by the server, not a user-visible
+// condition. Hide only a redundant, positive top-level conjunct; retain all
+// other legacy predicates exactly, including nested OR conditions.
+const portfolioFlag=(f:Filter):boolean=>!isGroup(f)&&f.field==='useInPortfolio'&&f.operator==='eq'&&f.value===true;
+function visibleFilter(filter:Filter|null):Filter|null{
+ if(!filter||portfolioFlag(filter))return null;
+ if(!isGroup(filter)||filter.logic!=='and')return filter;
+ const children=filter.children.filter(f=>!portfolioFlag(f));
+ if(children.length===filter.children.length)return filter;
+ if(!children.length)return null;
+ return children.length===1&&isGroup(children[0])?children[0]:{logic:'and',children};
+}
+function editableQuery(input:Query):Query{
+ const q=copy(input);
+ return (q.selections||[q]).some(p=>p.entity==='projects')?updatePart(q,'projects',p=>{p.filter=visibleFilter(p.filter);}):q;
+}
+const storedProjectFields=projectFields.map(f=>f==='executedSystems'?'systemId':f);
+const technicalFields=new Set(['id','countryId','provinceId','cityId','countryCode','useInPortfolio']);
+function executableQuery(input:Query):Query{
+ const q=copy(input);
+ const parts=q.selections||[{entity:q.entity,filter:q.filter,sort:q.sort,descending:q.descending}];
+ for(const part of parts){
+  if(part.filter&&isGroup(part.filter)&&!part.filter.children.length)part.filter=null;
+  if(part.entity!=='projects')continue;
+  const flag:Condition={field:'useInPortfolio',operator:'eq',value:true};
+  const f=part.filter;
+  if(!f)part.filter=flag;
+  else if(isGroup(f)&&f.logic==='and'){
+   if(!f.children.some(portfolioFlag))part.filter={logic:'and',children:[flag,...f.children]};
+  }else if(!portfolioFlag(f))part.filter={logic:'and',children:[flag,f]};
+  (part as Selection).fields=storedProjectFields.slice();
+ }
+ const primary=parts.find(p=>p.entity==='projects')||parts[0];
+ Object.assign(q,{entity:primary.entity,filter:primary.filter,sort:primary.sort,descending:primary.descending});
+ if(q.selections||parts.some(p=>p.entity==='projects')){
+  q.selections=parts;q.relationMode=q.relationMode||'separate';q.relationLogic=q.relationLogic||'and';
+ }
+ return q;
+}
+function filterDraft(node:Filter):unknown{return isGroup(node)?{...node,children:node.children.map(filterDraft)}:{...node,value:node.operator==='in'?(node.value as unknown[]).map(String).join('\n'):node.value==null?'':String(node.value)};}
 function groupAt(root:Filter|null,path:number[]):Group{
  if(!root||!isGroup(root))throw Error('گروه شرط معتبر نیست.');let group=root;
  for(const index of path){const node=group.children[index];if(!node||!isGroup(node))throw Error('گروه شرط تغییر کرده است.');group=node;}return group;
 }
-interface Composer {field:string;operator:string;value:string;path:number[];edit:number|null}
+interface Composer {field:string;operator:string;value:string;path:number[];edit:number|null;newGroup?:boolean}
 const blank=():Composer=>({field:'',operator:'eq',value:'',path:[],edit:null});
 
 export function QueryBuilder({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
  const service=runtime.query,[search,setSearch]=useState(''),[editing,setEditing]=useState<{query:Query;readOnly:boolean;token:ScopeToken}|null>(null);
- const [error,setError]=useState('');
- const rows=service.list().filter(q=>q.name.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()));
+ const [error,setError]=useState(''),[migrationBusy,setMigrationBusy]=useState(false);
+ const writable=runtime.services.permissions?.canWrite?.()!==false;
+ const allQueries=service.list(),rows=allQueries.filter(q=>q.name.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()));
+ async function retryMigration(){if(migrationBusy||!writable)return;setMigrationBusy(true);setError('');try{const result=await service.migrate();if(!result.ok)throw Error(result.message||'انتقال کوئری‌ها تأیید نشد.');runtime.changed();}catch(e){setError((e as Error).message);}finally{setMigrationBusy(false);}}
  const open=(query:Query,readOnly=false)=>{setError('');setEditing({query:copy(query),readOnly,token:service.token()});};
  async function remove(query:Query){try{await service.remove(query,service.token());runtime.changed();}catch(e){setError((e as Error).message);}}
  return <>
-  <div className="pb-page-title"><Typography.Title level={2}>کوئری‌های رزومه</Typography.Title><Button type="primary" icon={<PlusOutlined/>} onClick={()=>open(newQuery())}>کوئری جدید</Button></div>
+  <div className="pb-page-title"><Typography.Title level={2}>کوئری‌های رزومه</Typography.Title><Button type="primary" icon={<PlusOutlined/>} disabled={!writable||migrationBusy} onClick={()=>open(newQuery(allQueries))}>کوئری جدید</Button></div>
   <Input.Search aria-label="جست‌وجوی کوئری" allowClear placeholder="جست‌وجوی نام کوئری" value={search} onChange={event=>setSearch(event.target.value)} className="pb-search"/>
   {error&&<Alert type="error" showIcon message={error}/>}
+  {service.legacyCount()>0&&<Alert type="warning" showIcon message="کوئری‌های قدیمی هنوز به فهرست مشترک منتقل نشده‌اند؛ اطلاعات اصلی حفظ شده‌اند." action={<Button size="small" disabled={!writable||!!editing} loading={migrationBusy} onClick={()=>void retryMigration()}>تلاش مجدد</Button>}/>}
   <Table size="small" rowKey="id" dataSource={rows} scroll={{x:'max-content'}} pagination={{pageSize:15,showSizeChanger:true}} locale={{emptyText:<Empty description="کوئری ذخیره‌شده‌ای وجود ندارد."/>}} columns={[
    {title:'نام کوئری',dataIndex:'name'},
-   {title:'تعداد شرط',render:(_value,q)=>service.parts(q).reduce((sum,p)=>sum+count(p.filter),0)},
-   {title:'عملیات',key:'actions',render:(_value,q)=><Space wrap><Button icon={<SearchOutlined/>} onClick={()=>open(q,true)}>پیش‌نمایش</Button><Button icon={<EditOutlined/>} onClick={()=>open(q)}>ویرایش</Button><Popconfirm title={'کوئری «'+q.name+'» حذف شود؟'} description="کوئری متصل به Hotel Context حذف نخواهد شد." okText="حذف" cancelText="انصراف" onConfirm={()=>remove(q)}><Button danger icon={<DeleteOutlined/>}>حذف</Button></Popconfirm></Space>}
+   {title:'تعداد شرط',render:(_value,q)=>service.parts(q).reduce((sum,p)=>sum+count(p.entity==='projects'?visibleFilter(p.filter):p.filter),0)},
+   {title:'عملیات',key:'actions',render:(_value,q)=><Space wrap><Button icon={<SearchOutlined/>} onClick={()=>open(q,true)}>پیش‌نمایش</Button><Button disabled={!writable||migrationBusy} icon={<EditOutlined/>} onClick={()=>open(q)}>ویرایش</Button><Popconfirm title={'کوئری «'+q.name+'» حذف شود؟'} description="کوئری متصل به Hotel Context حذف نخواهد شد." okText="حذف" cancelText="انصراف" onConfirm={()=>remove(q)}><Button disabled={!writable||migrationBusy} danger icon={<DeleteOutlined/>}>حذف</Button></Popconfirm></Space>}
   ]}/>
   {editing&&<QueryEditor key={editing.query.id||'new'} runtime={runtime} initial={editing.query} readOnly={editing.readOnly} token={editing.token} close={()=>{setEditing(null);runtime.navigationBlocked=false;runtime.changed();}}/>}
  </>;
 }
 
 function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRuntime;initial:Query;readOnly:boolean;token:ScopeToken;close:()=>void}){
- const service=runtime.query,[query,setQuery]=useState(copy(initial)),[schemas,setSchemas]=useState<Partial<Record<Entity,Schema>>>({});
+ const service=runtime.query,[query,setQuery]=useState(()=>editableQuery(initial)),[schemas,setSchemas]=useState<Partial<Record<Entity,Schema>>>({});
  const [connection,setConnection]=useState<string|null>(null),[statuses,setStatuses]=useState<Partial<Record<Entity,string>>>({});
  const [error,setError]=useState(''),[busy,setBusy]=useState(false),[loading,setLoading]=useState(false),[maximized,setMaximized]=useState(false);
  const [composers,setComposers]=useState<Partial<Record<Entity,Composer>>>({}),[composerErrors,setComposerErrors]=useState<Partial<Record<Entity,string>>>({});
  const [results,setResults]=useState<Awaited<ReturnType<typeof service.preview>>|null>(null),[page,setPage]=useState(1);
- const serial=useRef(0),controller=useRef<AbortController|null>(null),saved=useRef(copy(initial)),busyRef=useRef(false);
- const signature=JSON.stringify(query),pending=Object.values(composers).some(c=>c?.field||c?.value);
+ const serial=useRef(0),controller=useRef<AbortController|null>(null),saved=useRef(editableQuery(initial)),busyRef=useRef(false);
+ const signature=JSON.stringify(query),pending=Object.values(composers).some(c=>c?.field||c?.value||c?.newGroup);
  const dirty=!readOnly&&(signature!==JSON.stringify(saved.current)||pending);
  const valid=()=>service.current(token);
- useEffect(()=>{runtime.navigationBlocked=dirty;return()=>{runtime.navigationBlocked=false;};},[dirty,runtime]);
+ useEffect(()=>{runtime.navigationBlocked=true;return()=>{runtime.navigationBlocked=false;};},[runtime]);
  useEffect(()=>()=>{serial.current++;controller.current?.abort();},[]);
  const parts=service.parts(query);
  const known=parts.every(p=>schemas[p.entity]?.connectionId===connection);
@@ -78,7 +121,8 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
   if(!query.name.trim())throw Error('نام کوئری را وارد کنید.');
   if(!known||!connection)throw Error('schema همهٔ موجودیت‌های مورد استفاده باید تأیید شود.');
   if(query.relationMode==='related'&&schemas.projects?.supportsRelated!==true)throw Error('این کوئری به اتصال مرتبط نیاز دارد؛ Office آن را پشتیبانی نمی‌کند. تعریف یا شروط حذف نشده‌اند.');
-  for(const part of parts){
+  const prepared=executableQuery(query);
+  for(const part of service.parts(prepared)){
    const schema=schemas[part.entity]!;
    if(!schema.fields.some(f=>f.name===part.sort&&f.sortable))throw Error(entities[part.entity]+': فیلد مرتب‌سازی موجود نیست: '+part.sort);
    const visit=(filter:Filter|null)=>{
@@ -87,37 +131,42 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
     if(!field)throw Error(entities[part.entity]+': فیلد شرط موجود نیست: '+filter.field);
     if(!field.operators.includes(filter.operator))throw Error('عملگر '+filter.operator+' برای '+filter.field+' در دسترس نیست.');
    };visit(part.filter);
+   if(part.filter)service.compile(filterDraft(part.filter),schema.fields,true);
    if(part.fields?.some(field=>!schema.fields.some(f=>f.name===field)&&!fallbackFields.has(field)))throw Error('وابستگی نمایشی کوئری در Office موجود نیست.');
   }
+  return prepared;
  }
- async function preview(nextPage=1,selected=query){
+ async function preview(nextPage=1){
   if(busyRef.current)return;busyRef.current=true;setBusy(true);setError('');setResults(null);
   const epoch=++serial.current;controller.current?.abort();const abort=new AbortController();controller.current=abort;
-  try{validate();const response=await service.preview(selected,nextPage,connection!,abort.signal,token);if(epoch===serial.current&&valid()&&!abort.signal.aborted){setPage(nextPage);setResults(response);}}
+  try{const prepared=validate();const response=await service.preview(prepared,nextPage,connection!,abort.signal,token);if(epoch===serial.current&&valid()&&!abort.signal.aborted){setPage(nextPage);setResults(response);}}
   catch(e){if(epoch===serial.current&&!abort.signal.aborted)setError((e as Error).message);}
   finally{busyRef.current=false;if(epoch===serial.current)setBusy(false);}
  }
  const autoPreview=useRef(false);
- useEffect(()=>{if(readOnly&&known&&connection&&!autoPreview.current&&!loading){autoPreview.current=true;void preview(1,initial);}},[known,connection,loading]);
+ useEffect(()=>{if(readOnly&&known&&connection&&!autoPreview.current&&!loading){autoPreview.current=true;void preview(1);}},[known,connection,loading]);
  async function save(){
   if(busyRef.current)return;busyRef.current=true;setBusy(true);setError('');
-  try{validate();const next=await service.save(query,connection!,initial.id?initial.revision:null,token);saved.current=next;setQuery(next);runtime.navigationBlocked=false;close();}
+  try{const prepared=validate();const next=await service.save(prepared,connection!,initial.id?initial.revision:null,token);saved.current=next;setQuery(next);runtime.navigationBlocked=false;close();}
   catch(e){setError((e as Error).message);}
   finally{busyRef.current=false;setBusy(false);}
  }
  const setComposer=(entity:Entity,value:Composer)=>setComposers(before=>({...before,[entity]:value}));
  function commit(entity:Entity){
+  if(busyRef.current||loading||!known||readOnly)return;
   const composer=composers[entity]||blank();
   try{
    const condition=service.compile({field:composer.field,operator:composer.operator,value:composer.value},schemas[entity]!.fields) as Condition;
    const next=updatePart(query,entity,part=>{
     if(!part.filter)part.filter={logic:'and',children:[]};else if(!isGroup(part.filter))part.filter={logic:'and',children:[part.filter]};
     const group=groupAt(part.filter,composer.path);
-    if(composer.edit!==null)group.children[composer.edit]=condition;else group.children.push(condition);
-    // Domain compilation enforces depth, node/value limits without touching pending input.
-    const draft=(node:Filter):unknown=>isGroup(node)?{...node,children:node.children.map(draft)}:{...node,value:node.operator==='in'?(node.value as unknown[]).map(String).join('\n'):node.value==null?'':String(node.value)};
-    service.compile(draft(part.filter),schemas[entity]!.fields,true);
-   });change(next);setComposer(entity,blank());setComposerErrors(before=>({...before,[entity]:''}));
+    if(composer.newGroup)group.children.push({logic:'and',children:[condition]});
+    else if(composer.edit!==null){if(!group.children[composer.edit]||isGroup(group.children[composer.edit]))throw Error('ردیف شرط تغییر کرده است.');group.children[composer.edit]=condition;}
+    else group.children.push(condition);
+   });
+   const effective=service.parts(executableQuery(next)).find(p=>p.entity===entity)?.filter;
+   if(effective)service.compile(filterDraft(effective),schemas[entity]!.fields,true);
+   change(next);setComposer(entity,blank());setComposerErrors(before=>({...before,[entity]:''}));
   }catch(e){setComposerErrors(before=>({...before,[entity]:(e as Error).message}));}
  }
  function remove(entity:Entity,path:number[],index:number){
@@ -132,13 +181,13 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
   const group:Group=root&&isGroup(root)?root:{logic:'and',children:root?[root]:[]};
   return <section className="pb-condition-group" key={path.join('.')}>
    <Space wrap><Segmented aria-label="ترکیب شروط" options={[{label:'همه (AND)',value:'and'},{label:'یکی (OR)',value:'or'}]} disabled={readOnly||busy} value={group.logic} onChange={logic=>change(updatePart(query,entity,part=>{if(!part.filter||!isGroup(part.filter))part.filter={logic:logic as 'and'|'or',children:part.filter?[part.filter]:[]};else groupAt(part.filter,path).logic=logic as 'and'|'or';}))}/>
-    {!readOnly&&<Button size="small" onClick={()=>setComposer(entity,{...blank(),path})}>افزودن شرط به این گروه</Button>}
-    {!readOnly&&path.length<2&&<Button size="small" onClick={()=>{const next=updatePart(query,entity,part=>{if(!part.filter||!isGroup(part.filter))part.filter={logic:'and',children:part.filter?[part.filter]:[]};groupAt(part.filter,path).children.push({logic:'and',children:[]});});change(next);setComposer(entity,{...blank(),path:[...path,group.children.length]});}}>گروه جدید</Button>}
+    {!readOnly&&path.length>0&&<Button size="small" disabled={busy||loading} onClick={()=>setComposer(entity,{...blank(),path})}>افزودن شرط به این گروه</Button>}
+    {!readOnly&&path.length<2&&<Button size="small" disabled={busy||loading} onClick={()=>setComposer(entity,{...blank(),path,newGroup:true})}>گروه جدید</Button>}
    </Space>
-   <Table size="small" pagination={false} rowKey="index" locale={{emptyText:'هنوز شرطی اضافه نشده است؛ فقط محدودیت اجباری رزومه اعمال می‌شود.'}} dataSource={group.children.map((filter,index)=>({filter,index}))} columns={[
+   <Table size="small" pagination={false} rowKey="index" locale={{emptyText:'هنوز شرطی اضافه نشده است.'}} dataSource={group.children.map((filter,index)=>({filter,index}))} columns={[
     {title:'فیلد',render:(_v,row)=>isGroup(row.filter)?'گروه شرط':service.labels[row.filter.field]||row.filter.field},
     {title:'عملگر',render:(_v,row)=>isGroup(row.filter)?row.filter.logic.toUpperCase():service.operators[row.filter.operator]||row.filter.operator},
-    {title:'مقدار',render:(_v,row)=>isGroup(row.filter)?count(row.filter)+' شرط':Array.isArray(row.filter.value)?row.filter.value.join('، '):String(row.filter.value??'—')},
+    {title:'مقدار',render:(_v,row)=>{if(isGroup(row.filter))return count(row.filter)+' شرط';const f=row.filter,data=schemas[entity];const label=(v:unknown)=>data?.options?.[f.field]?.items.find(o=>String(o.value)===String(v))?.label||(f.field==='systemId'?data?.systemOptions?.find(o=>String(o.id)===String(v))?.name:undefined)||String(v??'—');return Array.isArray(f.value)?f.value.map(label).join('، '):label(f.value);}},
     ...(!readOnly?[{title:'عملیات',key:'actions',render:(_v:unknown,row:{filter:Filter;index:number})=><Space><Button size="small" disabled={busy||isGroup(row.filter)} icon={<EditOutlined/>} onClick={()=>{if(isGroup(row.filter))return;const f=row.filter;setComposer(entity,{path,edit:row.index,field:f.field,operator:f.operator,value:Array.isArray(f.value)?f.value.map(String).join('\n'):f.value==null?'':String(f.value)});}}>ویرایش</Button><Popconfirm title="این شرط حذف شود؟" okText="حذف" cancelText="انصراف" onConfirm={()=>remove(entity,path,row.index)}><Button size="small" disabled={busy} danger icon={<DeleteOutlined/>}/></Popconfirm></Space>}]:[])
    ]}/>
    {group.children.map((filter,index)=>isGroup(filter)?drawGroup(entity,filter,[...path,index]):null)}
@@ -157,7 +206,12 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
    let options=schema?.options?.[composer.field]?.items;
    if(!options&&field?.type==='system'&&schema?.systemOptions?.length)options=schema.systemOptions.map(s=>({value:s.id,label:s.name||s.code||s.id}));
    if(!options&&composer.field==='hotelStars')options=[1,2,3,4,5].map(value=>({value,label:String(value)}));
-   const set=(change:Partial<Composer>)=>setComposer(part.entity,{...composer,...change});
+   const partial=schema?.options?.[composer.field]?.complete===false||field?.type==='system'&&!schema?.options?.[composer.field];
+   const geography=['country','province','city'].includes(composer.field);
+   const choices=schema?.fields.filter(f=>!technicalFields.has(f.name)||composer.edit!==null&&f.name===composer.field).map(f=>({value:f.name,label:service.labels[f.name]||f.name}));
+   const selectOptions=(options||[]).map(o=>({value:String(o.value),label:o.label}));
+   for(const v of composer.value.split('\n').filter(Boolean))if(!selectOptions.some(o=>o.value===v))selectOptions.push({value:v,label:v});
+   const set=(change:Partial<Composer>)=>{setComposer(part.entity,{...composer,...change});setComposerErrors(before=>({...before,[part.entity]:''}));};
    const nullOperator=['isNull','isNotNull'].includes(composer.operator),multiple=composer.operator==='in';
    return <section className="pb-query-part" key={part.entity}>
     {parts.length>1&&<Typography.Title level={5}>{entities[part.entity]}</Typography.Title>}
@@ -165,19 +219,25 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
     {schema?.optionsWarning&&<Alert type="warning" showIcon message={schema.optionsWarning}/>}
     {schema&&!Object.keys(schema.options||{}).length&&<Typography.Text type="secondary">فهرست کامل گزینه‌ها ارائه نشده است؛ برای فیلدهای بدون فهرست، مقدار معتبر را دستی وارد کنید.</Typography.Text>}
     {!readOnly&&<div className="pb-condition-composer">
-     <Form.Item label="فیلد"><Select showSearch optionFilterProp="label" placeholder="انتخاب فیلد" disabled={busy||!schema} value={composer.field||undefined} options={schema?.fields.filter(f=>f.name!=='useInPortfolio').map(f=>({value:f.name,label:service.labels[f.name]||f.name}))} onChange={value=>set({field:value,operator:schema?.fields.find(f=>f.name===value)?.operators[0]||'eq',value:''})}/></Form.Item>
+     <Form.Item label="فیلد"><Select showSearch optionFilterProp="label" placeholder="انتخاب فیلد" disabled={busy||!schema} value={composer.field||undefined} options={choices} onChange={value=>{const f=schema?.fields.find(f=>f.name===value);set({field:value,operator:f?.operators.includes('contains')?'contains':f?.operators[0]||'eq',value:''});}}/></Form.Item>
      <Form.Item label="عملگر"><Select disabled={busy||!field} value={composer.operator} options={field?.operators.map(op=>({value:op,label:service.operators[op]||op}))} onChange={operator=>set({operator,value:''})}/></Form.Item>
      <Form.Item label="مقدار" validateStatus={composerErrors[part.entity]?'error':undefined} help={composerErrors[part.entity]}>
-      {nullOperator?<Typography.Text type="secondary">بدون مقدار</Typography.Text>:field?.type==='boolean'?<Select disabled={busy} value={composer.value||undefined} options={[{value:'true',label:'بله'},{value:'false',label:'خیر'}]} onChange={value=>set({value})}/>:options&&['eq','ne','in'].includes(composer.operator)?<Select showSearch optionFilterProp="label" mode={multiple?'multiple':undefined} disabled={busy} value={multiple?composer.value.split('\n').filter(Boolean):composer.value||undefined} options={options.map(o=>({value:String(o.value),label:o.label}))} onChange={value=>set({value:Array.isArray(value)?value.join('\n'):value})}/>:multiple?<Input.TextArea value={composer.value} rows={2} placeholder="هر مقدار در یک خط؛ حداکثر ۲۰ مقدار" onChange={e=>set({value:e.target.value})}/>:<Input disabled={busy||!field} value={composer.value} inputMode={field?.type==='integer'||field?.type==='system'?'numeric':'text'} placeholder={field?.type==='system'?'شناسه سیستم':'مقدار شرط'} maxLength={300} onChange={e=>set({value:e.target.value})}/>}
-     </Form.Item><Button type="primary" disabled={busy||!field} icon={<PlusOutlined/>} onClick={()=>commit(part.entity)}>{composer.edit===null?'افزودن شرط':'ثبت ویرایش شرط'}</Button>
+      {nullOperator?<Typography.Text type="secondary">بدون مقدار</Typography.Text>:field?.type==='boolean'?<Select disabled={busy||loading} value={composer.value||undefined} options={[{value:'true',label:'بله'},{value:'false',label:'خیر'}]} onChange={value=>set({value})}/>:!multiple&&((geography&&(!options?.length||partial||['contains','startsWith'].includes(composer.operator)))||(partial&&options?.length))?<AutoComplete disabled={busy||loading} value={composer.value} options={selectOptions} filterOption={(term,option)=>String(option?.label??option?.value??'').toLocaleLowerCase().includes(term.toLocaleLowerCase())} onChange={value=>set({value})} placeholder="تایپ یا انتخاب مقدار"/>:options?.length&&['eq','ne','in'].includes(composer.operator)?<Select showSearch optionFilterProp="label" mode={multiple?(partial?'tags':'multiple'):undefined} disabled={busy||loading} value={multiple?composer.value.split('\n').filter(Boolean):composer.value||undefined} options={selectOptions} onChange={value=>set({value:Array.isArray(value)?value.join('\n'):value})}/>:multiple?<Input.TextArea disabled={busy||loading||!field} value={composer.value} rows={2} placeholder="هر مقدار در یک خط؛ حداکثر ۲۰ مقدار" onChange={e=>set({value:e.target.value})}/>:<Input disabled={busy||loading||!field} value={composer.value} inputMode={field?.type==='integer'||field?.type==='system'?'numeric':'text'} placeholder={field?.type==='system'?'شناسه سیستم':'مقدار شرط'} maxLength={300} onChange={e=>set({value:e.target.value})}/>} 
+     </Form.Item><Space><Button type="primary" disabled={busy||loading||!field} icon={<PlusOutlined/>} onClick={()=>commit(part.entity)}>{composer.newGroup?'افزودن گروه با شرط':composer.edit===null?'افزودن شرط':'ثبت ویرایش شرط'}</Button>{(composer.edit!==null||composer.newGroup||composer.path.length>0)&&<Button disabled={busy||loading} onClick={()=>{setComposer(part.entity,blank());setComposerErrors(before=>({...before,[part.entity]:''}));}}>انصراف</Button>}</Space>
     </div>}
     {drawGroup(part.entity,part.filter)}
    </section>;
   })}
-  {!readOnly&&<Typography.Paragraph type="secondary">فقط شرط‌های ثبت‌شده در جدول اعمال می‌شوند. ورودی تکمیل‌نشده روی پیش‌نمایش یا ذخیره اثر ندارد. محدودیت useInPortfolio=true روی سرور و بیرون OR اعمال می‌شود.</Typography.Paragraph>}
+  {!readOnly&&<Typography.Paragraph type="secondary">فقط شرط‌های ثبت‌شده در جدول اعمال می‌شوند.</Typography.Paragraph>}
   {results&&<section aria-label="نتیجه پیش‌نمایش">{results.map(result=>{
    const fields=result.entity==='projects'?projectFields:(service.parts(query).find(p=>p.entity===result.entity)?.fields||Object.keys(result.items[0]||{}));
-   return <section key={result.entity}><Typography.Title level={5}>{entities[result.entity]}</Typography.Title><Table size="small" rowKey={(row,index)=>String(row.id??index)} dataSource={result.items} scroll={{x:'max-content',y:360}} sticky pagination={false} locale={{emptyText:'هیچ رکوردی مطابق شروط یافت نشد.'}} columns={fields.filter(f=>f!=='description').map(key=>({key,title:service.labels[key==='executedSystems'?'systemId':key]||key,dataIndex:key,render:(value:unknown)=>key==='executedSystems'?Array.isArray(value)?value.map((system:any)=><Tag key={String(system.id)} title={'شناسه: '+String(system.id)}>{String(system.name??'')}</Tag>):'':typeof value==='object'?Array.isArray(value)?value.map(String).join('، '):'':String(value??'')}))} expandable={{rowExpandable:row=>!!row.description,expandedRowRender:row=><Typography.Paragraph className="pb-description">{String(row.description??'')}</Typography.Paragraph>}}/></section>;
+   const project=result.entity==='projects';
+   const renderDetails=(row:Record<string,unknown>)=><Space direction="vertical" size={6} style={{width:'100%'}}>
+    <Typography.Text strong>توضیحات</Typography.Text><Typography.Paragraph className="pb-description">{String(row.description??'—')||'—'}</Typography.Paragraph>
+    {project&&<><Typography.Text strong>سیستم‌های اجراشده</Typography.Text><Space wrap>{Array.isArray(row.executedSystems)&&row.executedSystems.length?row.executedSystems.map((system:{id:number|null;name:string},i:number)=><Tag key={String(system.id)+'-'+i}>{system.name}</Tag>):<Typography.Text type="secondary">—</Typography.Text>}</Space>
+     {(['relatedPersons','relatedCompanies'] as const).map(key=>Array.isArray(row[key])?<div key={key}><Typography.Text strong>{key==='relatedPersons'?'اشخاص مرتبط':'شرکت‌های مرتبط'}</Typography.Text>{(row[key] as {party:Record<string,unknown>;roles:string[]}[]).map((link,i)=><div key={String(link.party.id??i)}>{Object.entries(link.party).map(([field,v])=><span key={field}>{service.labels[field]||field}: {String(v??'—')} · </span>)}{link.roles.join('، ')}</div>)}</div>:null)}</>}
+   </Space>;
+   return <section key={result.entity}><Typography.Title level={5}>{entities[result.entity]}</Typography.Title><Table size="small" rowKey={(row,index)=>String(row.id??index)} dataSource={result.items} scroll={{x:'max-content',y:360}} sticky pagination={false} locale={{emptyText:'هیچ رکوردی مطابق شروط یافت نشد.'}} columns={fields.filter(f=>!['description','executedSystems','relatedPersons','relatedCompanies'].includes(f)).map(key=>({key,title:service.labels[key]||key,dataIndex:key,render:(value:unknown)=>typeof value==='object'?Array.isArray(value)?value.map(String).join('، '):'':String(value??'')}))} expandable={{rowExpandable:row=>project||!!row.description,expandedRowRender:renderDetails}}/></section>;
   })}<Space className="pb-pagination"><Button disabled={page<=1||busy} onClick={()=>void preview(page-1)}>قبلی</Button><span>صفحه {page.toLocaleString('fa-IR')}</span><Button disabled={busy||!results.some(r=>r.hasMore)} onClick={()=>void preview(page+1)}>بعدی</Button></Space></section>}
  </Modal>;
 }

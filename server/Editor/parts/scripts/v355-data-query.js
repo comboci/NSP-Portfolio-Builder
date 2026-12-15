@@ -872,7 +872,7 @@
    if(!v329CanMutate())throw Error('ابتدا وضعیت ذخیره را تعیین تکلیف کنید.');
    const before=state.globalQueries;state.globalQueries=globalQueries().filter(q=>q.id!==query.id);v78SyncGlobal();
    if(!await v329PersistChange(state,()=>{owner.owner.globalQueries=before;}))throw Error('حذف کوئری تأیید نشد.');
-  },migrate:migrateLegacyQueries
+  },legacyCount:()=>allPortfolios(state).flatMap(legacyProfiles).length,migrate:migrateLegacyQueries
  };
  N.disposeQueryUi=()=>{stopQueryRead();officeStatusController?.abort();};
  mount();

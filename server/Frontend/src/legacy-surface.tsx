@@ -30,6 +30,9 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
  }
  if(node instanceof HTMLTextAreaElement)return <Input.TextArea ref={ref} value={node.value} disabled={node.disabled} readOnly={node.readOnly} rows={node.rows||3} maxLength={node.maxLength>0?node.maxLength:undefined} placeholder={node.placeholder} aria-label={title} onChange={e=>input(e.target.value)} onBlur={()=>runtime.fire(node,'change')} onKeyDown={keyboard} onKeyUp={keyboard}/>;
  if(!(node instanceof HTMLInputElement))return null;
+ // A real, original file input must receive the trusted click; replacing it
+ // with an Ant text input would lose FileList, accept and multiple semantics.
+ if(node.type==='file')return <Button ref={ref} id={visibleId} disabled={disabled||runtime.services.permissions?.canWrite?.()===false} onClick={event=>{event.stopPropagation();node.click();}}>{title||'انتخاب فایل'}</Button>;
  const common={id:visibleId,disabled:node.disabled,readOnly:node.readOnly,placeholder:node.placeholder,'aria-label':title,onKeyDown:keyboard,onKeyUp:keyboard,onClick:(event:React.MouseEvent)=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}};
  if(node.type==='checkbox')return <Checkbox ref={ref} checked={node.checked} disabled={node.disabled} aria-label={title} onChange={()=>runtime.fire(node,'click')}/>;
  if(node.type==='radio')return <Radio ref={ref} name={node.name} checked={node.checked} disabled={node.disabled} aria-label={title} onChange={()=>runtime.fire(node,'click')}/>;
@@ -97,7 +100,7 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  };
  const events={onClick:forward,onDoubleClick:forward,onContextMenu:forward,onDragStart:forward,onDragOver:forward,onDrop:forward,onDragEnd:forward};
  if(node.matches('button,input,select,textarea')){
-  if(node instanceof HTMLInputElement&&['file','hidden'].includes(node.type))return null;
+  if(node instanceof HTMLInputElement&&node.type==='hidden')return null;
   return <LegacyControl node={node} runtime={runtime}/>;
  }
  if(node instanceof HTMLTableElement)return <LegacyTable node={node} runtime={runtime}/>;
@@ -106,7 +109,8 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  if(node.tagName==='FORM')return <Form layout="vertical" onFinish={()=>{node.dispatchEvent(new SubmitEvent('submit',{bubbles:true,cancelable:true}));runtime.changed();}}>{children}</Form>;
  if(node.tagName==='LABEL'){
   const label=[...node.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim();
-  const control=node.querySelector('input,select,textarea');
+  const control=node instanceof HTMLLabelElement?node.control||node.querySelector('input,select,textarea'):node.querySelector('input,select,textarea');
+  if(control instanceof HTMLInputElement&&control.type==='file')return <Button type={node.classList.contains('primary')?'primary':'default'} disabled={control.disabled||runtime.services.permissions?.canWrite?.()===false} onClick={event=>{event.stopPropagation();control.click();}}>{label||commandLabel(node)||'انتخاب فایل'}</Button>;
   return <Form.Item label={label||undefined} htmlFor={control?'pb-'+runtime.id+'-'+nodeKey(control):undefined} className="pb-field"><Nodes nodes={[...node.childNodes].filter(n=>n.nodeType!==Node.TEXT_NODE)} runtime={runtime}/></Form.Item>;
  }
  if(/^H[1-6]$/.test(node.tagName))return <Typography.Title level={Math.max(2,Math.min(5,Number(node.tagName[1]))) as 2|3|4|5}>{children}</Typography.Title>;

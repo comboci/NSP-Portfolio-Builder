@@ -32,9 +32,9 @@ export function enginePlugin(root) {
    const html=read('portfolio-editor.html.in').replaceAll('@@NSP_BROWSER_VERSION@@',String(version))
     .replace(/<!-- NSP:include ([^\r\n]+?) -->/g,(_,name)=>include(name));
    const scripts=[],data=[];
-   let markup=html.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,'');
-   const css=[...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(x=>x[1]).join('\n');
-   markup=markup.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi,(_,attrs,body)=>{
+   // Extract classic scripts first: they contain authored HTML templates
+   // with <style> strings (e.g. Work research). Those are not shell CSS.
+   let markup=html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi,(_,attrs,body)=>{
     if(/type="application\/json"/.test(attrs)){data.push('<script'+attrs+'>'+body+'</script>');return '';}
     const src=/src="([^"]+)"/.exec(attrs)?.[1];
     if(src){
@@ -44,6 +44,8 @@ export function enginePlugin(root) {
     }else scripts.push(body);
     return '';
    });
+   const css=[...markup.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(x=>x[1]).join('\n');
+   markup=markup.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,'');
    const head=/<head>([\s\S]*?)<\/head>/i.exec(markup)?.[1]||'';
    const body=/<body>([\s\S]*?)<\/body>/i.exec(markup)?.[1]||'';
    markup=head.replace(/<title>[\s\S]*?<\/title>/gi,'')+body+data.join('');

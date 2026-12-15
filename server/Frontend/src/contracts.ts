@@ -16,7 +16,7 @@ export interface QueryService {
  preview(query:Query,page:number,source:string,signal:AbortSignal,token:ScopeToken):Promise<{entity:Entity;items:Record<string,unknown>[];hasMore:boolean;page:number;connectionId:string}[]>;
  save(query:Query,source:string,baseRevision:string|null,token:ScopeToken):Promise<Query>;
  remove(query:Query,token:ScopeToken):Promise<void>;
- migrate():Promise<{ok:boolean;message?:string}>;
+ legacyCount():number;migrate():Promise<{ok:boolean;message?:string}>;
 }
 // The compatibility boundary is intentionally the only untyped part of the
 // module. Existing workspace shapes are owned and validated by the domain.

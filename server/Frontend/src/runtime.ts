@@ -212,9 +212,11 @@ export class PortfolioRuntime {
    }
    runtime.bindActions(globals);runtime.changed();
   });
+  // Register cleanup before legacy initialization, which can fail after
+  // installing timers, observers or fonts.
+  this.cleanups.push(()=>{observer.disconnect();timers.forEach(clearTimeout);intervals.forEach(clearInterval);frames.forEach(cancelAnimationFrame);observers.forEach(o=>o.disconnect());fontFaces.forEach(f=>document.fonts.delete(f));});
   this.engine=boot(environment);
   observer.observe(this.body,{subtree:true,childList:true,attributes:true,characterData:true});
-  this.cleanups.push(()=>{observer.disconnect();timers.forEach(clearTimeout);intervals.forEach(clearInterval);frames.forEach(cancelAnimationFrame);observers.forEach(o=>o.disconnect());fontFaces.forEach(f=>document.fonts.delete(f));});
   const unroute=runtime.services.routing?.subscribe?.(()=>{routeState=runtime.services.routing?.read();runtime.shadow.dispatchEvent(new PopStateEvent('popstate',{state:routeState}));});if(unroute)this.cleanups.push(unroute);
   if(runtime.services.standalone)this.listen(window,'popstate',()=>{routeState=history.state?.portfolio??null;runtime.shadow.dispatchEvent(new PopStateEvent('popstate',{state:routeState}));});
   const stopHostShortcut=(event:Event)=>event.stopPropagation();
@@ -255,5 +257,5 @@ export class PortfolioRuntime {
  }
  get screen(){return this.shadow.getElementById('app') as HTMLElement;}
  get auxiliary(){return [...this.body.children].filter((el):el is HTMLElement=>el instanceof HTMLElement&&![this.head,this.source,this.reactHost,this.portals,this.printHost].includes(el)) as HTMLElement[];}
- dispose(){if(this.disposed)return;this.disposed=true;this.engine?.dispose();for(const request of this.requests)request.abort();this.cleanups.reverse().forEach(fn=>fn());this.objectUrls.forEach(u=>URL.revokeObjectURL(u));this.listeners.clear();if(this.shadow.fullscreenElement===this.body)void document.exitFullscreen().catch(()=>{});this.body.remove();}
+ dispose(){if(this.disposed)return;this.disposed=true;const clean=(fn:()=>void)=>{try{fn();}catch{console.error('Portfolio module cleanup step failed.');}};clean(()=>this.engine?.dispose());for(const request of this.requests)clean(()=>request.abort());this.requests.clear();this.cleanups.reverse().forEach(clean);this.cleanups=[];this.objectUrls.forEach(u=>clean(()=>URL.revokeObjectURL(u)));this.objectUrls.clear();this.listeners.clear();this.eventWrappers.clear();if(this.shadow.fullscreenElement===this.body)void document.exitFullscreen().catch(()=>{});this.body.remove();}
 }
