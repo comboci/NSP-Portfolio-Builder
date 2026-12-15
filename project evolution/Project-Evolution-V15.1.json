@@ -4468,14 +4468,14 @@
         "Add first and subsequent pages to empty and populated portfolio; test Add Page from all visible entry points.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Use actual editor empty/nonempty Add Page and visible Entry Points; independently verify each SQLite mutation and active page selection.",
+      "observed": "V374 real editor showed a single visible Add Page action in both empty and populated states. Three clicks added exactly one independently identified page each, correct defaults and selected SQLite parent/page. Three HTTP200 and three single revisions, exact selected page restored after reload. Four actual screenshots. Template-derived pages are a separate route/scenario.",
       "expected": "One new independent page per action with expected default and active selection; correct DB receipt.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -4508,21 +4508,23 @@
         "Rename via page row/inspector; reload and navigate back.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual V375 Chromium Page row right-click now opens real bounded native menu; async title edit writes exact target via /api/v1/pages HTTP200 and one revision. Immutable comparison confirms every other field on text/image page and the sibling portfolio unchanged. Actual reload and navigate-away/back show exact title. Three real retest images plus linked baseline screenshot.",
       "expected": "Only target title changes; text/objects unchanged.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-132/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -4546,21 +4548,23 @@
         "Move pages up/down and drag where supported, test endpoints and cancel.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Inspect exact task and run actual page workflow on disposable SQLite, retaining screenshots and exact outcome.",
       "expected": "Exact persisted order, no duplicate page IDs, page-number updates correctly.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-133/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -11607,7 +11611,7 @@
       "expected": "Existing export implementation receives only the chosen project ID, actual server builds valid ZIP and real browser downloads resulting bytes.",
       "severity": "high",
       "source_commit": "f963b8bd9c1f4292de706dfa5e319f6f8d63794c",
-      "fix_commit": null,
+      "fix_commit": "efb0f3014bb29bcfff3661f3191183937b5d83ce",
       "fix_version": "374.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -11650,7 +11654,7 @@
       "expected": "Cancel leaves workspace intact. Approved replacement updates one existing selected project once, without creating a duplicate.",
       "severity": "high",
       "source_commit": "f963b8bd9c1f4292de706dfa5e319f6f8d63794c",
-      "fix_commit": null,
+      "fix_commit": "efb0f3014bb29bcfff3661f3191183937b5d83ce",
       "fix_version": "374.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -11661,6 +11665,49 @@
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-308/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Frontend/src/portfolio.css",
+        "server/Frontend/src/runtime.ts"
+      ]
+    },
+    {
+      "id": "RR-309",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 219,
+      "phase": "19-FOLLOW-UP",
+      "title": "Show the native page-card context menu without unmasking legacy surfaces",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Visible tools and canvas of actually opened Portfolio page",
+      "reproduction_steps": [
+        "Open an actual populated page in a private SQLite project and right-click its visible page title.",
+        "Verify real V374 underlying page menu exists but computed hidden.",
+        "Reveal only exact native menu class inside the shadow root, retain legacy styling boundary, and confirm real Rename works without changing images/objects."
+      ],
+      "observed": "Actual V374 right-click produced native menu display:none/0x0. V375 exception only for page-card native menu; measured fixed 380x522.5 within Chromium viewport, with real screenshot and actual async rename. Corrected both styles and host prompt sequencing; all other page fields unchanged in real SQLite. Release zero errors.",
+      "expected": "Visible and styled page menu with keyboard/browser events and exact scope; no broader hidden surfaces revealed.",
+      "severity": "high",
+      "source_commit": "efb0f3014bb29bcfff3661f3191183937b5d83ce",
+      "fix_commit": null,
+      "fix_version": "375.0.0",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-132"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-309/manifest.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -12628,10 +12675,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-131",
+    "current_task": "RR-133",
     "execution_summary": {
-      "NOT_RUN": 161,
-      "PASS": 45,
+      "NOT_RUN": 159,
+      "PASS": 48,
       "FAIL": 8,
       "BLOCKED": 3,
       "IN_PROGRESS": 1
@@ -12659,12 +12706,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-131",
-      "recorded_at": "2026-12-15T20:55:37.054784+00:00",
+      "task": "RR-133",
+      "recorded_at": "2026-12-15T21:03:43.005529+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "1928a7de18333e144948daf19c5ac813d9c750f0",
-      "input_tree": "da8e050214a548e817ab017a100a8840a0c740da",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-131/manifest.json"
+      "input_commit": "efb0f3014bb29bcfff3661f3191183937b5d83ce",
+      "input_tree": "cd2037ba70f24940670f7b430a6d644a4ed71a7b",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-133/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

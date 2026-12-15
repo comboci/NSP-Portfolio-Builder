@@ -3714,13 +3714,15 @@
   };
   V.editor.historyState=()=>{if(!E.current)return null;const h=history(E.current);return {past:h.past.length,future:h.future.length,scope:key(E.current)};};
   V.editor.toggleFullscreen=v282ToggleFullscreen;
-  V.editor.renamePage=function(id){
+  V.editor.renamePage=async function(id){
     if(tab!=='visual'||V.pageEditScope!=='project'||V.saveBlocked||V.saveError||V.persistencePending)return false;
     const c={type:'page',id,portfolioId:state.activePortfolioId},r=record(c);
     if(!r)return false;
     if(locked(c)){alert('ابتدا قفل این صفحه را باز کنید.');return false;}
-    const answer=prompt('نام جدید صفحه:',r.title||'صفحه');
-    if(answer===null)return false;
+    const owner=state,revision=V.workspaceRevision;
+    const answer=await prompt('نام جدید صفحه:',r.title||'صفحه');
+    if(answer===null||owner!==state||revision!==V.workspaceRevision||record(c)!==r||
+       tab!=='visual'||V.pageEditScope!=='project'||V.saveBlocked||V.saveError||V.persistencePending)return false;
     const name=answer.trim();
     if(!name){alert('نام صفحه نمی‌تواند خالی باشد.');return false;}
     if(name===r.title)return true;

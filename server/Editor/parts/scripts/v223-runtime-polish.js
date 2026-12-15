@@ -83,7 +83,7 @@
   const source=state.pages?.find(p=>p.id===id);
   if(!source||!scope||scope.owner!==state||scope.portfolioId!==state.activePortfolioId||scope.page!==source||
      tab!=='visual'||V.pageEditScope!=='project')return;
-  if(action==='rename'){V.editor.renamePage(id);return;}
+  if(action==='rename'){await V.editor.renamePage(id);return;}
   if(action==='orientation'||action==='paper'){await v244ApplyPageFormat(id,action,btn.dataset.v244Value);return;}
   if(action==='template'){V.templateChooser?.open(id);return;}
   if(action==='copy'){await V.duplicatePageAfter(id);return;}
