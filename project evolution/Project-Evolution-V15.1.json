@@ -4188,14 +4188,14 @@
         "Duplicate populated project with portfolio/pages/assets; edit the copy and original independently.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Copy the populated synthetic project with portfolio/page/assets in actual V373 browser and verify source/copy mutations stay isolated.",
+      "observed": "Actual Chrome source and copy had distinct project and portfolio IDs; scoped page ID and content correctly reused inside distinct parent identities. Each private portfolio changed independently; shared image remained retrievable with exact digest, no duplicated catalog. Copied project failed scoped PB_ProjectAsset association; RR-306 tracks the gap, so no full pass.",
       "expected": "Distinct IDs and independent private content; intentional shared references remain correct.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -4228,21 +4228,23 @@
         "Create visibly different layouts and images in A/B; switch rapidly with pending saves.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Exercise actual project ownership switch with A/B distinct page layouts and separate PNGs; delay a real write and check no stale or mixed state after normal UI navigation.",
       "expected": "Correct active project and selection, no data leakage or stale response from A to B.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-125/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -11532,6 +11534,49 @@
         "server/Frontend/src/portfolio.css",
         "server/Frontend/src/runtime.ts"
       ]
+    },
+    {
+      "id": "RR-306",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 216,
+      "phase": "19-FOLLOW-UP",
+      "title": "Retain scoped registration of assets actually referenced by a copied project",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Visible tools and canvas of actually opened Portfolio page",
+      "reproduction_steps": [
+        "Use existing RR-124 verified populated fixture with an uploaded scoped PNG.",
+        "Copy project using actual UI; inspect its image digest and related registered asset associations directly in disposable SQLite.",
+        "If needed, implement a transactional explicit copy contract limited to target newly created within the same confirmed operation and only intended referenced assets; do not broaden asset access."
+      ],
+      "observed": "Confirmed twice on actual isolated SQLite: copied page points at exact intended shared image digest which remains physically retrievable; scoped relation exists for source only. No unsupported claim of inaccessible image, no schema or authorization change.",
+      "expected": "Copied page remains functional and its legitimate scoped asset association is explicit, with no duplication of physical bytes or access broadening.",
+      "severity": "high",
+      "source_commit": "f963b8bd9c1f4292de706dfa5e319f6f8d63794c",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-124"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Frontend/src/portfolio.css",
+        "server/Frontend/src/runtime.ts"
+      ]
     }
   ],
   "defects": [],
@@ -12485,11 +12530,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-124",
+    "current_task": "RR-125",
     "execution_summary": {
-      "NOT_RUN": 168,
+      "NOT_RUN": 167,
       "PASS": 37,
-      "FAIL": 6,
+      "FAIL": 8,
       "BLOCKED": 3,
       "IN_PROGRESS": 1
     },
@@ -12516,12 +12561,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-124",
-      "recorded_at": "2026-12-15T20:35:58.720441+00:00",
+      "task": "RR-125",
+      "recorded_at": "2026-12-15T20:39:24.720346+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "e2eba4b8fc703883f50dee301533012234653153",
-      "input_tree": "e357b28bea4234a4b1c04b4a4ce38d73d710df68",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-124/manifest.json"
+      "input_commit": "7e5ce44331c28409ad389a0fcdda1922b37fd620",
+      "input_tree": "c8c687560c957588973d271a6cdfab758e93a335",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-125/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

@@ -4,12 +4,33 @@
   "input_commit": "e2eba4b8fc703883f50dee301533012234653153",
   "input_tree": "e357b28bea4234a4b1c04b4a4ce38d73d710df68",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T00:05:58.727539+03:30",
+  "recorded_at_tehran": "2026-12-16T00:08:43.142350+03:30",
   "started_at": "2026-12-15T20:35:58.720441+00:00",
-  "recorded_at": "2026-12-15T20:35:58.720441+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Copy the populated synthetic project with portfolio/page/assets in actual V373 browser and verify source/copy mutations stay isolated.",
+  "recorded_at": "2026-12-15T20:38:43.137402+00:00",
+  "status": "FAIL",
+  "observed": "Actual Chrome source and copy had distinct project and portfolio IDs; scoped page ID and content correctly reused inside distinct parent identities. Each private portfolio changed independently; shared image remained retrievable with exact digest, no duplicated catalog. Copied project failed scoped PB_ProjectAsset association; RR-306 tracks the gap, so no full pass.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-124/browser-artifacts.txt",
+      "size": 832,
+      "sha256": "b8dc0c9a5d7e2685236028f43a533e861c8070bd15404b6d40fb398fdcbc1f9a"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-124/results.json",
+      "size": 4036,
+      "sha256": "63ee61cd1ada74fe4b4ca68088f92d19a64429d6abcc0ff6c3ea4cdeed74896b"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-124/project_copy_actual.cjs",
+      "size": 13474,
+      "sha256": "bbb9a3f851be97790c7ce5d23772a1b5f0dbef7a8aa8edf1b8983d3f1cf65e7c"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-124/initial-missing-shared-link.json",
+      "size": 1155,
+      "sha256": "a6d0586614bed882a2e6ab8eab4269e1527d4fbb637408cea1cf8ac5275ec146"
+    }
+  ]
 }
