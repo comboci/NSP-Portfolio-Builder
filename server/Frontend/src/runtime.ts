@@ -256,6 +256,6 @@ export class PortfolioRuntime {
   return accepted;
  }
  get screen(){return this.shadow.getElementById('app') as HTMLElement;}
- get auxiliary(){return [...this.body.children].filter((el):el is HTMLElement=>el instanceof HTMLElement&&![this.head,this.source,this.reactHost,this.portals,this.printHost].includes(el)) as HTMLElement[];}
+ get auxiliary(){return [...this.body.children].filter((el):el is HTMLElement=>el instanceof HTMLElement&&[this.head,this.source,this.reactHost,this.portals,this.printHost].every(host=>host!==el)) as HTMLElement[];}
  dispose(){if(this.disposed)return;this.disposed=true;const clean=(fn:()=>void)=>{try{fn();}catch{console.error('Portfolio module cleanup step failed.');}};clean(()=>this.engine?.dispose());for(const request of this.requests)clean(()=>request.abort());this.requests.clear();this.cleanups.reverse().forEach(clean);this.cleanups=[];this.objectUrls.forEach(u=>clean(()=>URL.revokeObjectURL(u)));this.objectUrls.clear();this.listeners.clear();this.eventWrappers.clear();if(this.shadow.fullscreenElement===this.body)void document.exitFullscreen().catch(()=>{});this.body.remove();}
 }

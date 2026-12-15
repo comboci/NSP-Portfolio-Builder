@@ -31,6 +31,8 @@ for(const [entry,name,external] of [
  ['account.tsx','portfolio-account',[]],
  ['index.tsx','portfolio-module',['react','react-dom','react-dom/client','react/jsx-runtime','antd','@ant-design/icons','@ant-design/cssinjs']]
 ])await build({configFile:false,root:frontend,base:'./',plugins:[enginePlugin(root)],esbuild:{jsx:'automatic'},
+ // Browser library outputs must not depend on a Node process global.
+ define:{'process.env.NODE_ENV':JSON.stringify('production')},
  build:{outDir:dist,emptyOutDir:false,target:'es2022',minify:true,lib:{entry:path.join(frontend,'src',entry),formats:['es'],fileName:()=>name+'.js'},
   rollupOptions:{external,output:{inlineDynamicImports:true}},sourcemap:false}});
 const receipt={schemaVersion:1,inputIdentity,files:Object.fromEntries(outputNames.map(name=>[name,hash(fs.readFileSync(path.join(dist,name)))]))};
