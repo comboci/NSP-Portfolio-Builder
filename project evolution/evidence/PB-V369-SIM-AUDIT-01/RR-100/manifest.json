@@ -4,12 +4,43 @@
   "input_commit": "158e29f12a5f7dbe29022f40b7043416cc43397e",
   "input_tree": "3c4031f6b4ab074f430dd6b985bd82cb08e95ae1",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-15T22:53:38.861819+03:30",
+  "recorded_at_tehran": "2026-12-15T22:56:19.898950+03:30",
   "started_at": "2026-12-15T19:23:38.848127+00:00",
-  "recorded_at": "2026-12-15T19:23:38.848127+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Freeze code-only reusable LAB runner; compare two throwaway clean DB clones and connect actual V370 server to only the synthetic Office HTTP service; preserve browser evidence and output binding.",
+  "recorded_at": "2026-12-15T19:26:19.890867+00:00",
+  "status": "PASS",
+  "observed": "Two independent exact SQLite seed clones with same initial SHA both ran real V370 Kestrel+Playwright against loopback-only Office simulator. Test/Save and actual Preview returned exactly the registered 40 IDs on both; SQLite revision and payload SHA unchanged, Queries screen shown twice. Code-only LAB frozen; original Resume 3 import not yet run.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-100/results.json",
+      "size": 4374,
+      "sha256": "0f7d1e0954d086fd104e42a5249a42db030766601480ce57397bd4660b3178d3"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-100/office-http.ndjson",
+      "size": 4755,
+      "sha256": "e87d764ff725bbaac1f210fea096221eefd0e6bc65de509e0318f07ff5670a10"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-100/browser-artifacts.txt",
+      "size": 456,
+      "sha256": "59d94df536acb4a648ef66a8548460fe75e70300aba85c12e9f662bc99484bc9"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-100/reproduction.md",
+      "size": 2762,
+      "sha256": "de00acd3c4ab1970a00088381326ab609aab106b763bd48d9d7cef1e734c526f"
+    },
+    {
+      "lab_relative_path": "output/RR-100/RR-100-V370-queries-clone-1.png",
+      "size": 42867,
+      "sha256": "59188ef7d50bf9cbd520758c41c0f5de24bf89674fccd6857a06465abbd5a74b"
+    },
+    {
+      "lab_relative_path": "output/RR-100/RR-100-V370-queries-clone-2.png",
+      "size": 42862,
+      "sha256": "dfb30fbded9069e636eb3682d42f88832bf1051e32485742ce170689c9c60b2a"
+    }
+  ]
 }

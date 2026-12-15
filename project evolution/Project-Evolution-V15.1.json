@@ -3229,14 +3229,14 @@
         "Create automated browser/API runner, per-case clean DB clone/reset and fault toggles; ensure only LAB processes are stopped; capture baseline DB hash, screenshots, trace, run manifest and independent expected-result oracle.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Freeze code-only reusable LAB runner; compare two throwaway clean DB clones and connect actual V370 server to only the synthetic Office HTTP service; preserve browser evidence and output binding.",
+      "observed": "Two independent exact SQLite seed clones with same initial SHA both ran real V370 Kestrel+Playwright against loopback-only Office simulator. Test/Save and actual Preview returned exactly the registered 40 IDs on both; SQLite revision and payload SHA unchanged, Queries screen shown twice. Code-only LAB frozen; original Resume 3 import not yet run.",
       "expected": "Repeatable reset and launch produces same seeded state; simulator baseline committed as code only, no real customer data or database in Git.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
       "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "execution_status": "PASS",
       "execution_mode": "lab_setup",
       "prerequisites": [
         "RR-091"
@@ -3268,21 +3268,23 @@
         "Use a separate fresh SQLite LAB account-mode instance without anonymous bypass; follow actual LocalPortfolioAccounts initialization and login UI.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Use separate disposable account-mode SQLite initialization, login through actual browser and verify sanitized metadata, credential hashing and session behavior.",
       "expected": "First login works per source policy; credential hash stored, no plaintext password in DB, logs or exported state.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-101/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -10902,7 +10904,7 @@
       "expected": "Build compiles without assertions that weaken checks; auxiliary filter still excludes exactly five structural hosts, retaining other HTMLElement children; all release-version fields agree.",
       "severity": "critical",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
-      "fix_commit": null,
+      "fix_commit": "10d66959634df73689f32bc074bd920c79e0223a",
       "fix_version": "370.0.0",
       "status": "source_fixed_pending_owner_runtime",
       "execution_status": "PASS",
@@ -10948,7 +10950,7 @@
       "expected": "XML parses, native Release build runs the exact same targets/commands, artifact proof passes. No executable behavior change from the comment correction.",
       "severity": "critical",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
-      "fix_commit": null,
+      "fix_commit": "10d66959634df73689f32bc074bd920c79e0223a",
       "fix_version": "370.0.0",
       "status": "source_fixed_pending_owner_runtime",
       "execution_status": "PASS",
@@ -10990,7 +10992,7 @@
       "expected": "Production constant replaced at build time (no browser global shim). Genuine Chrome renders dashboard initially and after reload without reevaluating unavailable Node globals; new served bytes match proof.",
       "severity": "critical",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
-      "fix_commit": null,
+      "fix_commit": "10d66959634df73689f32bc074bd920c79e0223a",
       "fix_version": "370.0.0",
       "status": "source_fixed_pending_owner_runtime",
       "execution_status": "PASS",
@@ -11031,7 +11033,7 @@
       "expected": "Declare toolbar function locally in its IIFE; no global alias or API change. Strict module boots on real Chrome.",
       "severity": "critical",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
-      "fix_commit": null,
+      "fix_commit": "10d66959634df73689f32bc074bd920c79e0223a",
       "fix_version": "370.0.0",
       "status": "source_fixed_pending_owner_runtime",
       "execution_status": "PASS",
@@ -11072,7 +11074,7 @@
       "expected": "Render alert in active shadow root when attached, otherwise ordinary container. Real Chrome regression with a benign synthetic mount fault must show warning text.",
       "severity": "critical",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
-      "fix_commit": null,
+      "fix_commit": "10d66959634df73689f32bc074bd920c79e0223a",
       "fix_version": "370.0.0",
       "status": "source_fixed_pending_owner_runtime",
       "execution_status": "PASS",
@@ -11114,7 +11116,7 @@
       "expected": "Actual app header starts at the top of initial desktop viewport; document not expanded by hidden source; in-flow imperative objects and hidden engine layout geometry retain contract.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
-      "fix_commit": null,
+      "fix_commit": "10d66959634df73689f32bc074bd920c79e0223a",
       "fix_version": "370.0.0",
       "status": "source_fixed_pending_owner_runtime",
       "execution_status": "PASS",
@@ -12088,10 +12090,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-100",
+    "current_task": "RR-101",
     "execution_summary": {
-      "NOT_RUN": 191,
-      "PASS": 15,
+      "NOT_RUN": 190,
+      "PASS": 16,
       "FAIL": 0,
       "BLOCKED": 0,
       "IN_PROGRESS": 1
@@ -12119,12 +12121,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-100",
-      "recorded_at": "2026-12-15T19:23:38.848127+00:00",
+      "task": "RR-101",
+      "recorded_at": "2026-12-15T19:26:20.006810+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "158e29f12a5f7dbe29022f40b7043416cc43397e",
-      "input_tree": "3c4031f6b4ab074f430dd6b985bd82cb08e95ae1",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-100/manifest.json"
+      "input_commit": "10d66959634df73689f32bc074bd920c79e0223a",
+      "input_tree": "7667ff7d1000f02d098360e72f2a1e9c3dfa3503",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-101/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -12135,6 +12137,9 @@
       "RR-296",
       "RR-297"
     ],
-    "follow_up_count": 7
+    "follow_up_count": 7,
+    "candidate_commit": "10d66959634df73689f32bc074bd920c79e0223a",
+    "candidate_tree": "7667ff7d1000f02d098360e72f2a1e9c3dfa3503",
+    "candidate_version": "370.0.0"
   }
 }
