@@ -4228,14 +4228,14 @@
         "Create visibly different layouts and images in A/B; switch rapidly with pending saves.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Exercise actual project ownership switch with A/B distinct page layouts and separate PNGs; delay a real write and check no stale or mixed state after normal UI navigation.",
+      "observed": "Actual V373 Chromium, two differently laid-out projects with independent synthetic PNG bytes. During real delayed A rename, attempted B activation left revision/payload unchanged and issued no second write; after response, active IDs A→B→A→B and text/decoded image SHA always matched their exact project, without cross-project bleed. Five screenshots and complete JSON receipt.",
       "expected": "Correct active project and selection, no data leakage or stale response from A to B.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -4268,21 +4268,23 @@
         "Add portfolios within one project, use default names and explicit names; create first page.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual standalone V373 Chrome created default and explicitly named portfolios under one exact synthetic project. Distinct portfolio IDs; first page created only under explicitly named portfolio, projected composite IDs and integrity/FKs checked in SQLite. Actual editor restored the page after reload without another revision. Four real images.",
       "expected": "Correct hierarchy and unique IDs, saved and reloadable.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-126/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -4306,21 +4308,23 @@
         "Rename and duplicate selected portfolio with page-level objects; compare copy and original.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Rename and duplicate one actual populated portfolio with page objects in real V373 UI; verify new page/object IDs and original controls, image digest and independence.",
       "expected": "Changes isolated, references remapped correctly, no loss of controls.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-127/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12530,10 +12534,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-125",
+    "current_task": "RR-127",
     "execution_summary": {
-      "NOT_RUN": 167,
-      "PASS": 37,
+      "NOT_RUN": 165,
+      "PASS": 39,
       "FAIL": 8,
       "BLOCKED": 3,
       "IN_PROGRESS": 1
@@ -12561,12 +12565,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-125",
-      "recorded_at": "2026-12-15T20:39:24.720346+00:00",
+      "task": "RR-127",
+      "recorded_at": "2026-12-15T20:43:12.187232+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "7e5ce44331c28409ad389a0fcdda1922b37fd620",
-      "input_tree": "c8c687560c957588973d271a6cdfab758e93a335",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-125/manifest.json"
+      "input_commit": "1af472db773c3e9d79126fed7e3c197926c89c06",
+      "input_tree": "4b7e6725296edacc355458a18e65464454dc60ee",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-127/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

@@ -4,12 +4,33 @@
   "input_commit": "7e5ce44331c28409ad389a0fcdda1922b37fd620",
   "input_tree": "c8c687560c957588973d271a6cdfab758e93a335",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T00:09:24.725687+03:30",
+  "recorded_at_tehran": "2026-12-16T00:11:21.245939+03:30",
   "started_at": "2026-12-15T20:39:24.720346+00:00",
-  "recorded_at": "2026-12-15T20:39:24.720346+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Exercise actual project ownership switch with A/B distinct page layouts and separate PNGs; delay a real write and check no stale or mixed state after normal UI navigation.",
+  "recorded_at": "2026-12-15T20:41:21.234358+00:00",
+  "status": "PASS",
+  "observed": "Actual V373 Chromium, two differently laid-out projects with independent synthetic PNG bytes. During real delayed A rename, attempted B activation left revision/payload unchanged and issued no second write; after response, active IDs A→B→A→B and text/decoded image SHA always matched their exact project, without cross-project bleed. Five screenshots and complete JSON receipt.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-125/browser-artifacts.txt",
+      "size": 997,
+      "sha256": "3c0deae347ae633abb6a8f5d9077df67f9c3b4e491051c9015703694c908be80"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-125/results.json",
+      "size": 1019,
+      "sha256": "c50c349803b2c2266c46c8093a85b631d1855a7dce21e1da115a7c0871b7f0ab"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-125/project_switch_actual.cjs",
+      "size": 11398,
+      "sha256": "17a7e7c3ac0c0fe80dae94d76863c07bc6945bda9a3398ba3895de4e06aaf315"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-125/harness-object-image-url-filter.json",
+      "size": 377,
+      "sha256": "9b5e89cf593cf97b232f1828ee41ccb13a57d815b21a90610e8f63104745b32c"
+    }
+  ]
 }
