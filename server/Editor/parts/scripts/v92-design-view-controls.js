@@ -12,6 +12,13 @@
     if(!views.has(id))views.set(id,{zoom:1,pan:false,left:0,top:0});
     return {id,editor,c,view:views.get(id)};
   }
+  // Window capture sees the Shadow host as target. The live scroll pane is
+  // still in the trusted event path; keep it scoped to this editor instance.
+  function gestureScroll(event,ctx=context()){
+    if(!ctx)return null;
+    const path=typeof event.composedPath==='function'?event.composedPath():[event.target];
+    return path.find(node=>node?.classList?.contains('v13-canvas-scroll')&&ctx.editor.contains(node))||null;
+  }
   function mount(){
     const ctx=context();if(!ctx)return;
     const bar=ctx.editor.querySelector('.v13-tools'),
@@ -109,10 +116,9 @@
     else if(action==='print'&&typeof printAll==='function')printAll();
   });
   window.addEventListener('wheel',event=>{
-    if(!event.ctrlKey||event.altKey)return;
-    const scroll=event.target.closest?.('.v13-canvas-scroll');
-    const ctx=context();
-    if(!scroll||!ctx||!ctx.editor.contains(scroll))return;
+    if(!(event.ctrlKey||event.shiftKey)||event.altKey)return;
+    const ctx=context(),scroll=gestureScroll(event,ctx);
+    if(!scroll)return;
     event.preventDefault();event.stopImmediatePropagation();
     const delta=event.deltaMode===1?event.deltaY*16:event.deltaMode===2?event.deltaY*scroll.clientHeight:event.deltaY;
     if(!delta)return;
@@ -128,8 +134,8 @@
   window.addEventListener('pointerdown',event=>{
     if(event.button!==0&&event.button!==1)return;
     const ctx=context();if(!ctx||(event.button===0&&!ctx.view.pan))return;
-    const scroll=event.target.closest?.('.v13-canvas-scroll');
-    if(!scroll||!ctx.editor.contains(scroll))return;
+    const scroll=gestureScroll(event,ctx);
+    if(!scroll)return;
     event.preventDefault();event.stopImmediatePropagation();
     panDrag={scroll,id:ctx.id,pointerId:event.pointerId,x:event.clientX,y:event.clientY,left:scroll.scrollLeft,top:scroll.scrollTop};
     scroll.classList.add('v92-pan-dragging');
@@ -152,11 +158,11 @@
   window.addEventListener('pointerup',stopPan,true);
   window.addEventListener('pointercancel',stopPan,true);
   window.addEventListener('auxclick',event=>{
-    if(event.button!==1||!event.target.closest?.('.v13-canvas-scroll'))return;
+    if(event.button!==1||!gestureScroll(event))return;
     event.preventDefault();event.stopImmediatePropagation();
   },true);
   window.addEventListener('click',event=>{
-    const ctx=context();if(!ctx?.view.pan||!event.target.closest?.('.v13-canvas-scroll'))return;
+    const ctx=context();if(!ctx?.view.pan||!gestureScroll(event,ctx))return;
     event.preventDefault();event.stopImmediatePropagation();
   },true);
   window.addEventListener('keydown',event=>{

@@ -5588,14 +5588,14 @@
         "Navigate multiple pages, zoom/pan, scroll thumbnails, change viewport and return.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual Chromium and SQLite continuous canvas, zoom/pan, thumbnail and responsive hit testing in progress.",
+      "observed": "V385 actual Chromium 15 states: toolbar 100→125%, trusted Ctrl 125→153%, advertised Shift 153→171%, middle drag 135px, scroll alone no activation, click next and last of 14 thumbnails, 640px list scroll, 1440→1024→1440, exact hit coordinates and Reload. Zero HTTP content mutations, reference exact in real SQLite revision 22, integrity/FK pass. 14 actual screenshots.",
       "expected": "Document coords unchanged; zoom/scroll not saved as content, correct hit-testing.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -5628,21 +5628,23 @@
         "Perform sequence of structural/property changes, undo/redo across pages and project switch, then reload.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual browser Undo/Redo structural and geometry history isolation across pages/projects, then SQLite and reload.",
       "expected": "History follows owning scope; no stale commands applied to another project or lost committed data.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-160/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12578,6 +12580,48 @@
         "server/Editor/parts/scripts/page-renderer.js",
         "server/Frontend/src/portfolio.css"
       ]
+    },
+    {
+      "id": "RR-329",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 239,
+      "phase": "19-FOLLOW-UP",
+      "title": "Keep real canvas wheel zoom across React Shadow DOM retargeting",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Continuous canvas / physical wheel, pan, and active document isolation",
+      "reproduction_steps": [
+        "Open the actual isolated Browser editor and click the second document at 100%.",
+        "Use toolbar to reach 125%, then a trusted Ctrl+wheel over the real selected document. Compare actual rendered scale before and after and record original composed event path.",
+        "Retest native wheel and pan gestures, ensure tools stay scoped to current canvas and view gestures never persist document content."
+      ],
+      "observed": "Baseline V384 trusted Ctrl-wheel received on live canvas remained at 125%; actual middle pan already positive 135px. V385 current-editor-only trusted composed path restores Ctrl to 153%, displayed Shift to 171%; middle pan still 135; document unchanged in SQLite. Passed real full 15-state suite.",
+      "expected": "Ctrl-wheel over the actual current canvas zooms the document, and trusted pan gestures work only on it. Unrelated scrollers and saved document unaffected.",
+      "severity": "high",
+      "source_commit": "e179830a791c24f45786971847d3042293f952b1",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-159"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-329/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Editor/parts/scripts/v92-design-view-controls.js"
+      ]
     }
   ],
   "defects": [],
@@ -13531,10 +13575,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-159",
+    "current_task": "RR-160",
     "execution_summary": {
-      "NOT_RUN": 134,
-      "PASS": 84,
+      "NOT_RUN": 133,
+      "PASS": 86,
       "FAIL": 13,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -13562,12 +13606,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-159",
-      "recorded_at": "2026-12-15T23:05:17.557150+00:00",
+      "task": "RR-160",
+      "recorded_at": "2026-12-15T23:13:28.829872+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "c0507b3db37f97aeae00998bb6debc6d86e8d2c9",
-      "input_tree": "140fed8ac385df13e7d281a35b0a5d9d52a2b4e5",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-159/manifest.json"
+      "input_commit": "e179830a791c24f45786971847d3042293f952b1",
+      "input_tree": "588b42b8a04778c513c3dab4ff715740d78a9c85",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-160/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
