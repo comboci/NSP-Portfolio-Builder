@@ -5348,14 +5348,14 @@
         "Reproduce RR-081/085 using Region, linked text, unlinked fully contained line and outside image; move/delete/undo.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Starting registered RR-081/085 legacy Region containment, movement, cascade deletion and Undo, with protected outside image and real SQLite.",
+      "observed": "Reconstructed documented RR-081/085 legacy placement with synthetic stands-ins (not original V230 file import). Actual drag +23/+40 moved Region, linked text, and fully enclosed unlinked line on another layer; no reassignment of the independent layer and outside image exact. Undo restored legacy arrangement. Accepted actual cascade confirmation removed only Region+linked text+fully contained line; outside image unchanged. Undo restored exact four objects, links and layer; Reload and direct PB_Page confirmed, SQLite integrity/FK passed.",
       "expected": "Contained behavior matches documented policy, outside image remains, undo restores.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -5388,21 +5388,23 @@
         "Select via shift-click and drag marquee at multiple zoom levels, move selection and clear.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Started actual Shift-click and directional marquee at real canvas zoom levels, movement and clear/cross-page isolation.",
       "expected": "Exact selected IDs, stable bounds, no cross-page selection.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-154/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -13392,10 +13394,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-153",
+    "current_task": "RR-154",
     "execution_summary": {
-      "NOT_RUN": 140,
-      "PASS": 75,
+      "NOT_RUN": 139,
+      "PASS": 76,
       "FAIL": 13,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -13423,12 +13425,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-153",
-      "recorded_at": "2026-12-15T22:36:03.077922+00:00",
+      "task": "RR-154",
+      "recorded_at": "2026-12-15T22:38:11.303668+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "f163dfdbf785c97cbc10c06c7ba198fd3c494c7b",
-      "input_tree": "fd4bd2a293c08bba07e77926d4841309aa3988b4",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-153/manifest.json"
+      "input_commit": "49207a1593ed8f7c1ccef6b53b45cefbcb1f4568",
+      "input_tree": "b9fc54e167834f5382ac3873b1dafc5ca0332123",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-154/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
