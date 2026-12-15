@@ -4,12 +4,48 @@
   "input_commit": "0712f2b392de23b32a7a0884639627480a0cbd35",
   "input_tree": "e14fb888f3f6086bfa147544b0a1ff6747739ff4",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-15T22:59:18.188411+03:30",
+  "recorded_at_tehran": "2026-12-15T23:03:43.831352+03:30",
   "started_at": "2026-12-15T19:29:18.184446+00:00",
-  "recorded_at": "2026-12-15T19:29:18.184446+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Use an isolated fresh account-mode instance to exercise ordinary wrong-login behavior and actual one-minute retry window; retain browser images without secrets.",
+  "recorded_at": "2026-12-15T19:33:43.825634+00:00",
+  "status": "PASS",
+  "observed": "Ten bounded synthetic negative attempts returned 401; existing and missing account same public body, no session. 11th attempt 429; real 61.563s later valid login on a fresh page of same live server returned 200. One stale-form automation observation with no HTTP is not cleared and was registered as RR-298.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-102/results.json",
+      "size": 1688,
+      "sha256": "8a2122a91d183c350772f8335f9501d32f94062c557144837dd7f0eee191c083"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-102/same-form-no-post-observation.json",
+      "size": 1499,
+      "sha256": "09369fb5ede9af29ae055d967de8188694eaeb79856d31a36e54e4d90b8cfa79"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-102/browser-artifacts.txt",
+      "size": 595,
+      "sha256": "0f6faa10edf777c0937122974802ae78f152e7fdb64041edb6810f6faf0ab509"
+    },
+    {
+      "lab_relative_path": "output/RR-102/RR-102-V370-final-wrong-credential.png",
+      "size": 17767,
+      "sha256": "f2f826b9b6ddaaa136118dc04563d452172d494b0e3ac428d7bde3db3ee699d8"
+    },
+    {
+      "lab_relative_path": "output/RR-102/RR-102-V370-final-unknown-user.png",
+      "size": 19154,
+      "sha256": "dc8aa9b808804e6b2065277a6e81c8e722f8ffb413d324765afb8add98c99d5d"
+    },
+    {
+      "lab_relative_path": "output/RR-102/RR-102-V370-final-rate-limited.png",
+      "size": 19815,
+      "sha256": "79389fb6b61dde7b3255eecd963542704ad199aa49f86cdcb8ee6ef4f6754741"
+    },
+    {
+      "lab_relative_path": "output/RR-102/RR-102-V370-final-valid-retry-dashboard.png",
+      "size": 49799,
+      "sha256": "2433f8659401b62fb1fcf026e7f9f7ab6fcea81784b0cf9e588d9c8311133177"
+    }
+  ]
 }

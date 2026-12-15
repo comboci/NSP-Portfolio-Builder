@@ -3308,14 +3308,14 @@
         "Submit wrong user/password and rapid failures; test valid login after documented rate-limit window.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Use an isolated fresh account-mode instance to exercise ordinary wrong-login behavior and actual one-minute retry window; retain browser images without secrets.",
+      "observed": "Ten bounded synthetic negative attempts returned 401; existing and missing account same public body, no session. 11th attempt 429; real 61.563s later valid login on a fresh page of same live server returned 200. One stale-form automation observation with no HTTP is not cleared and was registered as RR-298.",
       "expected": "No session for wrong password; correct status and usable retry; no account enumeration or credential logging.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -3348,21 +3348,23 @@
         "Change synthetic admin password; reject short/same/wrong-current password; login old then new and reload.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Use another private account-mode DB; run real browser password change, invalid current/same/short forms, old/new credential outcomes and persisted workspace integrity.",
       "expected": "Only new password works; existing project data unchanged; session/password UX correct.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-103/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -11142,6 +11144,48 @@
       "source_paths": [
         "server/Frontend/src/portfolio.css"
       ]
+    },
+    {
+      "id": "RR-298",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 208,
+      "phase": "19-FOLLOW-UP",
+      "title": "Verify same-form retry after local login budget expiry",
+      "type": "follow_up",
+      "screen_or_flow": "Existing login page kept open through one-minute 429 window",
+      "reproduction_steps": [
+        "Repeat documented isolated 429 threshold; preserve exact same browser page and observe DOM submit/post after real expiry.",
+        "Contrast independent fresh-page control. If confirmed product defect, fix narrowly with actual browser regression."
+      ],
+      "observed": "One real browser attempt on still-open form yielded no captured HTTP response after waiting; fresh-page control on the same live server passed. Product cause not confirmed; isolated harness behavior might explain prior observation.",
+      "expected": "Actual Chrome can resubmit same displayed form after expiry or displays a clear reload instruction; compare captured DOM events and HTTP. Never bypass/reset the server limiter to manufacture pass.",
+      "severity": "medium",
+      "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-102"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-102/same-form-no-post-observation.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Frontend/src/account.tsx",
+        "server/LocalPortfolioAccounts.cs"
+      ]
     }
   ],
   "defects": [],
@@ -12084,7 +12128,8 @@
       "RR-294",
       "RR-295",
       "RR-296",
-      "RR-297"
+      "RR-297",
+      "RR-298"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -12092,10 +12137,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-102",
+    "current_task": "RR-103",
     "execution_summary": {
       "NOT_RUN": 189,
-      "PASS": 17,
+      "PASS": 18,
       "FAIL": 0,
       "BLOCKED": 0,
       "IN_PROGRESS": 1
@@ -12123,12 +12168,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-102",
-      "recorded_at": "2026-12-15T19:29:18.184446+00:00",
+      "task": "RR-103",
+      "recorded_at": "2026-12-15T19:33:43.904525+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "0712f2b392de23b32a7a0884639627480a0cbd35",
-      "input_tree": "e14fb888f3f6086bfa147544b0a1ff6747739ff4",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-102/manifest.json"
+      "input_commit": "215faa2f27d55329bdfcd6fe2150c363e51b6165",
+      "input_tree": "6563047fcc6fc67b819f43f53661c8bb635e42ce",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-103/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -12137,9 +12182,10 @@
       "RR-294",
       "RR-295",
       "RR-296",
-      "RR-297"
+      "RR-297",
+      "RR-298"
     ],
-    "follow_up_count": 7,
+    "follow_up_count": 8,
     "candidate_commit": "10d66959634df73689f32bc074bd920c79e0223a",
     "candidate_tree": "7667ff7d1000f02d098360e72f2a1e9c3dfa3503",
     "candidate_version": "370.0.0"
