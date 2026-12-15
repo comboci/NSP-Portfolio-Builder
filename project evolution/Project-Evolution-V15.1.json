@@ -4628,14 +4628,14 @@
         "Delete first/middle/last disposable page and cancel; test undo when supported.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Delete first, middle and last synthetic pages with actual context-menu confirmation and check undo behavior, selection, shared numbering and sibling isolation.",
+      "observed": "Real V376 Chromium and SQLite: cancel preserved exact revision and payload; middle, first, and last active-page deletion each wrote one HTTP 200, preserved sibling scopes and exact order, and selected the next/fallback page. No committed Undo exists in this page-delete route; failure rollback is distinct. Initial harness-only verdict error corrected and retained separately.",
       "expected": "Only target page removed; active selection and numbering valid; no cross-portfolio damage.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -4668,21 +4668,23 @@
         "Set A4 portrait/landscape and custom allowed dimensions; compare editor scene and PDF dimensions.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Started physical paper/orientation and document-geometry audit on actual Chromium and SQLite.",
       "expected": "Physical document sizes and geometry stable, no scaling of stored objects from viewport changes.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-136/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12804,10 +12806,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-135",
+    "current_task": "RR-136",
     "execution_summary": {
-      "NOT_RUN": 158,
-      "PASS": 50,
+      "NOT_RUN": 157,
+      "PASS": 51,
       "FAIL": 10,
       "BLOCKED": 3,
       "IN_PROGRESS": 1
@@ -12835,12 +12837,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-135",
-      "recorded_at": "2026-12-15T21:15:47.611782+00:00",
+      "task": "RR-136",
+      "recorded_at": "2026-12-15T21:19:20.830013+00:00",
       "execution_status": "IN_PROGRESS",
       "input_commit": "b3beca2bf2170bbfe4b50f38f8f15ebbeb5f1786",
       "input_tree": "6a3ea61ed4138f4a9e6b123208e86beb351cafe0",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-135/manifest.json"
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-136/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
