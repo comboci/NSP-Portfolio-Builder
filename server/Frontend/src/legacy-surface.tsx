@@ -61,6 +61,10 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
  // with an Ant text input would lose FileList, accept and multiple semantics.
  if(node.type==='file')return <Button ref={ref} id={visibleId} disabled={disabled||runtime.services.permissions?.canWrite?.()===false} onClick={event=>{event.stopPropagation();node.click();}}>{title||'انتخاب فایل'}</Button>;
  const common={id:visibleId,disabled:node.disabled,readOnly:node.readOnly,placeholder:node.placeholder,'aria-label':title,onKeyDown:keyboard,onKeyUp:keyboard,onClick:(event:React.MouseEvent)=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}};
+ // The canvas inspector consumes the map checkbox's authoritative DOM change.
+ // React's delegated checkbox change may be retargeted away in the embedded editor.
+ if(node.type==='checkbox'&&node.dataset.v13Property?.startsWith('map.'))
+  return <Checkbox ref={ref} checked={node.checked} disabled={node.disabled} aria-label={title} onClick={event=>{event.stopPropagation();runtime.fire(node,'change',!node.checked);}}/>;
  if(node.type==='checkbox')return <Checkbox ref={ref} checked={node.checked} disabled={node.disabled} aria-label={title} onChange={()=>runtime.fire(node,'click')}/>;
  // The visual and hidden original radio groups must not share an HTML name:
  // checking the mirror otherwise unchecks the authoritative original (and vice versa).
