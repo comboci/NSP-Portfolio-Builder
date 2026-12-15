@@ -5,6 +5,7 @@ const V=window.V13;
 const transport=window.NspServerStorage.create(KEY);
 const storageLabel=V.storageLabel;
 let ready=false,db=null,queue=Promise.resolve(),revision=0,completed=0,lastError='',lastPayload='',pending=0,browserRevision=0;
+let recoveryCode='';
 // TASK-038: a later successful write must never conceal an earlier failed scope.
 const failedWrites=new Map();
 const badge=document.createElement('div');badge.className='nsp-storage-status no-print';badge.style.cssText='position:fixed;bottom:4px;left:8px;z-index:99999;background:#fff;padding:4px;border:1px solid #ccd6da;font-size:11px';document.body.appendChild(badge);
@@ -16,12 +17,21 @@ document.body.appendChild(cover);
 // TASK-044 / V136: diagnostics are in-memory and strictly metadata-only.
 // Never export project/portfolio identifiers, file paths, user content, image bytes or raw errors.
 const storageIncidents=[];
+// Prefer transport codes. Only locally thrown, untyped errors may use an
+// anchored code prefix; server detail text is never a control channel.
+function writeErrorCode(error){
+ if(typeof error?.code==='string')return error.code;
+ const match=/^(WRITE_UNCERTAIN|WRITE_CONFLICT|JOURNAL_PENDING|JOURNAL_REVISION_UNCERTAIN):/.exec(String(error?.message||error));
+ return match?.[1]||'';
+}
+const recoveryError=error=>['WRITE_UNCERTAIN','WRITE_CONFLICT','JOURNAL_PENDING','JOURNAL_REVISION_UNCERTAIN'].includes(writeErrorCode(error));
 function v136ErrorCode(error,operation){
  const raw=String(error?.code||'').toUpperCase();
  const msg=String(error?.message||error||'').toUpperCase();
  if(raw==='BROWSER_DB_BLOCKED'||msg.includes('BROWSER_DB_BLOCKED'))return 'BROWSER_DB_BLOCKED';
  if(raw==='BROWSER_REVISION_INVALID'||msg.includes('BROWSER_REVISION_INVALID'))return 'BROWSER_REVISION_INVALID';
- if(msg.includes('WRITE_CONFLICT'))return 'WRITE_CONFLICT';
+ if(raw==='SERVER_REJECTED')return 'SERVER_REJECTED';
+ if(writeErrorCode(error)==='WRITE_CONFLICT')return 'WRITE_CONFLICT';
  if(msg.includes('RECOVERY_READ_ONLY'))return 'MISSING_ASSET_READ_ONLY';
  if(msg.includes('SQLITE_BUSY')||msg.includes('DATABASE IS LOCKED'))return 'DATABASE_BUSY';
  if(msg.includes('DISK I/O')||msg.includes('SQLITE_IOERR'))return 'STORAGE_IO_ERROR';
@@ -80,36 +90,42 @@ function writeAcknowledged(scope,rev,payload,page){
  lastPayload=payload;
  if(!failedWrites.size)V.lastSavedAt=new Date().toISOString();
 }
-function uncertainWrite(error){return /WRITE_UNCERTAIN/.test(String(error?.code||'')+' '+String(error?.message||error));}
+function uncertainWrite(error){return writeErrorCode(error)==='WRITE_UNCERTAIN';}
 function writeRejected(item,error,ticket){
  v136RecordIncident('write',item.kind==='page'?'page':item.kind==='public-image'?'public-image':'project',error,'failed');
  const message=String(error?.message||error);
-  if(/WRITE_UNCERTAIN|WRITE_CONFLICT|JOURNAL_PENDING|JOURNAL_REVISION_UNCERTAIN/.test(String(error?.code||'')+' '+message))V.saveBlocked=true;
+  if(recoveryError(error)){V.saveBlocked=true;recoveryCode=writeErrorCode(error);}
  failedWrites.set(item.scope,{...item,message});
  lastError=failureMessage();
  V.dirty=true;
  let handled=false;
- if(ticket&&error?.code==='AUTHENTICATION_REQUIRED'){
-  ticket.handleAuthRejection=rolled=>{
+ if(ticket){
+  ticket.handleRejection=rolled=>{
    handled=true; // v329 displays the outcome after its own rollback decision.
+   const definitive=error?.code==='AUTHENTICATION_REQUIRED'||error?.code==='SERVER_REJECTED'&&error.definitiveRejection===true;
+   if(!definitive)return false;
    if(!rolled||!ticket.cleanQueueAtStart||V.saveBlocked||pending||revision!==item.rev||completed!==revision-1||
-      failedWrites.size!==1||failedWrites.get(item.scope)?.rev!==item.rev||!lastPayload)return;
+      failedWrites.size!==1||failedWrites.get(item.scope)?.rev!==item.rev||!lastPayload)return false;
    try{
     const prior=JSON.parse(lastPayload),current={...state};
     // Full save stamps the candidate before sending it. Restore that metadata only
     // if every other field has returned to the last acknowledged workspace.
     if(Object.hasOwn(prior,'savedAt'))current.savedAt=prior.savedAt;else delete current.savedAt;
-    if(JSON.stringify(current)!==lastPayload)return;
+    // Key order can change during undo/catalog synchronization. Compare all
+    // values canonically, preserving array order and every ownership boundary.
+    const canonical=value=>JSON.stringify(value,(_key,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+    if(canonical(current)!==canonical(prior))return false;
     if(Object.hasOwn(prior,'savedAt'))state.savedAt=prior.savedAt;else delete state.savedAt;
     failedWrites.delete(item.scope);lastError='';
     completed=revision; // Queue settled by proven rollback; no server revision or receipt changed.
     status();
-   }catch(error){console.warn('[NSP] Could not reconcile rejected save with acknowledged workspace.',error);}
+    return true;
+   }catch(error){console.warn('[NSP] Could not reconcile rejected save with acknowledged workspace.',error);return false;}
   };
  }
  window.setTimeout(()=>{
   if(!handled&&failedWrites.get(item.scope)?.rev===item.rev)
-   alert('ذخیره تأیید نشد؛ حتی با موفقیت ذخیره‌های دیگر، این تغییر هنوز ثبت نشده است. در صورت تعارض نسخه، داده فعلی را به صورت JSON ذخیره و دوباره بارگذاری کنید.\n'+lastError);
+   alert('ذخیره تأیید نشد؛ حتی با موفقیت ذخیره‌های دیگر، این تغییر هنوز ثبت نشده است. در صورت تعارض نسخه، داده فعلی را به صورت JSON ذخیره و دوباره بارگذاری کنید.\n'+message);
  },0);
 }
 function status(){
@@ -219,10 +235,10 @@ save=function(forceProject=false,diskOperation=null,ticket=null,deleteId=null){i
    if(ticket.state==='NOT_QUEUED')return !ticket.promise&&revision===initialRevision&&pending===initialPending&&notQueuedPayload!==null&&stamp()===notQueuedPayload;
    return ticket.state==='REJECTED'&&revision===ticket.revision&&pending===0&&stamp()===ticket.payload;
   };
-  return {state:ticket.state==='QUEUED'?'UNKNOWN':ticket.state,message:ticket.message,handleAuthRejection:ticket.handleAuthRejection,canRollback:canRollbackNow(),canRollbackNow,ownerCurrent:state===owner};
+  return {state:ticket.state==='QUEUED'?'UNKNOWN':ticket.state,message:ticket.message,handleRejection:ticket.handleRejection,canRollback:canRollbackNow(),canRollbackNow,ownerCurrent:state===owner};
  };
-V.blockMutationRecovery=function(message){
- V.saveBlocked=true;lastError=String(message);V.dirty=true;
+V.blockMutationRecovery=function(message,code=recoveryCode){
+ V.saveBlocked=true;recoveryCode=code;lastError=String(message);V.dirty=true;
  try{status();}catch(error){console.warn('[NSP] Recovery status UI failed.',error);}
 };
 V.flushStorage=async function(){
@@ -309,7 +325,7 @@ V.persistPageMutation=async function(projectId,portfolioId,page){
  const canRollbackNow=()=>state===owner&&stamp!==null&&capture()===stamp&&(
   ticket.state==='NOT_QUEUED'&&!ticket.promise&&revision===initialRevision&&pending===initialPending||
   ticket.state==='REJECTED'&&initialPending===0&&revision===ticket.revision&&pending===0);
- return {state:ticket.state==='QUEUED'?'UNKNOWN':ticket.state,message:ticket.message,handleAuthRejection:ticket.handleAuthRejection,canRollbackNow,ownerCurrent:state===owner};
+ return {state:ticket.state==='QUEUED'?'UNKNOWN':ticket.state,message:ticket.message,handleRejection:ticket.handleRejection,canRollbackNow,ownerCurrent:state===owner};
 };
 V.savePage=async function(projectId,portfolioId,page){
  const owner=state,stamp=JSON.stringify(page),outcome=await V.persistPageMutation(projectId,portfolioId,page);
@@ -403,7 +419,7 @@ V.createBackup=async function(){
   await createBrowserBackup(name.trim());
   alert('پشتیبان نام‌دار از وضعیت تأییدشدهٔ پایگاه داده ساخته شد.');
  }catch(e){
-  if(/WRITE_CONFLICT|WRITE_UNCERTAIN/.test(String(e?.code||'')+' '+String(e?.message||e))){V.saveBlocked=true;lastError=String(e?.message||e);status();}
+  if(recoveryError(e)){V.saveBlocked=true;recoveryCode=writeErrorCode(e);lastError=String(e?.message||e);status();}
   alert('بکاپ نام‌دار ایجاد نشد؛ '+String(e?.message||e));
  }
 };
@@ -494,7 +510,7 @@ async function restore(payload,confirmed=false){
   await createBrowserBackup('Before restore '+new Date().toISOString());
   await write(nextPayload);committed=true;
   state=candidate;lastPayload=nextPayload;selected=state.pages[0]?.id;vGeLegacyFullSaveRequired=false;
-  failedWrites.clear();completed=revision;lastError='';V.saveBlocked=false;V.startupNotice=migration.message||'';V.recoveryMissingAssets=[];
+  failedWrites.clear();completed=revision;lastError='';V.saveBlocked=false;recoveryCode='';V.startupNotice=migration.message||'';V.recoveryMissingAssets=[];
   v13ResetEditorContext(true);V.media?.clearLibraryHistory?.();
  }catch(error){
   if(committed){
@@ -502,8 +518,8 @@ async function restore(payload,confirmed=false){
    V.blockMutationRecovery(message);
    restoreFailure=Error(message);
   }else{
-   if(/WRITE_CONFLICT|WRITE_UNCERTAIN/.test(String(error?.code||'')+' '+String(error?.message||error))){
-    V.blockMutationRecovery(String(error?.message||error));
+   if(recoveryError(error)){
+    V.blockMutationRecovery(String(error?.message||error),writeErrorCode(error));
    }
    restoreFailure=error;
   }
@@ -579,7 +595,7 @@ importData=async function(event){
 function backupPayload(){v78SyncGlobal();v13SyncPages();return JSON.stringify(state);}
 const settingsBefore=settingsView;settingsView=function(){return settingsBefore()+'<div class="panel"><h3>Backup / Restore</h3><div class="toolbar"><button class="btn" onclick="download()">Backup قابل‌انتقال JSON + تصاویر</button><button class="btn" onclick="document.getElementById(\'importFile\').click()">بازیابی کل Workspace از JSON</button><button class="btn" onclick="V13.createBackup()">پشتیبان نام‌گذاری‌شده</button><button class="btn" onclick="V13.exportDraft()">خروجی پیش‌نویس JSON (غیر Recovery)</button><button class="btn" onclick="V13.restoreBackup()">بازیابی پشتیبان</button></div></div>';};
 // A stale tab must export its unsaved edits before loading the newer database state.
-V.canRecoverBrowserConflict=()=>ready&&V.saveBlocked&&!pending&&/WRITE_CONFLICT|WRITE_UNCERTAIN/.test(lastError);
+V.canRecoverBrowserConflict=()=>ready&&V.saveBlocked&&!pending&&['WRITE_CONFLICT','WRITE_UNCERTAIN'].includes(recoveryCode);
 V.recoverBrowserConflict=function(){
  if(!V.canRecoverBrowserConflict())return alert('در حال حاضر تعارض ذخیرهٔ قابل بازیابی گزارش نشده است.');
  if(!confirm('پیش از بازخوانی، از تغییرات این پنجره خروجی JSON بگیرید. ادامه می‌دهید؟'))return;
@@ -702,7 +718,7 @@ function showBrowserStorageRecovery(error,readRevision=false){
     vGeLegacyFullSaveRequired=raw.activeWorkspaceId==null||raw.activePortfolioId!==state.activePortfolioId;
    }else if(browserRevision!==0)throw Error('دادهٔ Workspace با وجود Revision قبلی موجود نیست؛ پروژهٔ تازه ایجاد نشد.');
   }catch(error){showBrowserStorageRecovery(error,readRevision);return;}
-  V.saveBlocked=false;V.startupNotice=vGeLegacyFullSaveRequired?'شناسه یا پورتفولیوی فعال نسخهٔ قدیمی هنوز با وضعیت نرمال‌شده یکسان نیست؛ ابتدا ذخیرهٔ کامل پروژه را انجام دهید.':'';
+  V.saveBlocked=false;recoveryCode='';V.startupNotice=vGeLegacyFullSaveRequired?'شناسه یا پورتفولیوی فعال نسخهٔ قدیمی هنوز با وضعیت نرمال‌شده یکسان نیست؛ ابتدا ذخیرهٔ کامل پروژه را انجام دهید.':'';
   ready=true;
   try{
    if(snapshot.exists){

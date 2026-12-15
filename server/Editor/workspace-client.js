@@ -3,6 +3,66 @@ function createWorkspaceClient(fetcher = globalThis.fetch.bind(globalThis), reau
  const fail=(code,message)=>Object.assign(new Error(code+": "+message),{code});
  const validRevision=n=>Number.isSafeInteger(n)&&n>=0;
  const validReceipt=s=>s===null||(typeof s==="string"&&s.length>0&&s.length<=150&&!/[\x00-\x1f\x7f]/.test(s));
+ // Only source-defined validation messages may enter the UI. Never echo an
+ // arbitrary response body, JSON parser excerpt, payload value or stack trace.
+ const validationDetails=new Set([
+  'Expected revision is invalid.','Disk operation receipt is invalid.',
+  'Workspace write request is required.','Workspace request requires application/json.',
+  'Invalid workspace HTTP request body.','Workspace HTTP request is too large.',
+  'Workspace must be nonempty and <=16 million UTF-16 characters.',
+  'Invalid project registry flag.','Duplicate visual object identity.',
+  'Invalid active portfolio identity.','Duplicate portfolio identity.','Duplicate page identity.',
+  'Active portfolio does not exist.','Page mirror does not match the active portfolio.',
+  'Empty project registry contains project data.','Duplicate project identity.',
+  'Missing inactive project data.','Nested project registry is not supported.',
+  'Invalid page-first workspace.','Duplicate project ID.','Duplicate portfolio ID.','Duplicate page ID.',
+  'Too many pages in workspace.','Project data must be an object.','Invalid scoped identity.',
+  'Duplicate JSON property.','Reserved internal asset marker.','Inline image exceeds 24 MiB.',
+  'Invalid image base64.','Invalid inline image signature or size.','Conflicting image identity.',
+  'Expected JSON object.','Invalid workspace.','Invalid page write.','Page identity mismatch.',
+  'Invalid page payload.','Invalid pages.','Invalid project data.','Invalid server deletion.',
+  'Deletion must remove exactly the requested project, no other project.',
+  'Page not found in the specified project/portfolio.',
+  'Project deletion would change unrelated workspace data. Save the current workspace and retry.',
+  'Project registry is empty.',
+  'SQL Server identity collision: the database key collation cannot represent these distinct identifiers. No workspace change was committed.'
+ ]);
+ const safeValidation=message=>typeof message==='string'&&message.length<=300&&(
+  validationDetails.has(message)||
+  /^(?:Missing|Invalid) collection: (?:portfolios|pages|visualObjects|projectWorkspaces|templates|styleLibrary|globalImageAlbums|templateCategories|globalQueries|globalImageLibrary)$/.test(message)||
+  /^Expected object: (?:page|visual object|project data|portfolio|inactive project)$/.test(message)||
+  /^Duplicate property in (?:page|visual object|project data|portfolio|inactive project)\.$/.test(message)||
+  /^Missing(?: or duplicate)? (?:project|portfolio|page) (?:collection|identity)\.$/.test(message));
+ async function rejection(response){
+  let detail='',definitiveRejection=false;
+  if([400,413,415,422].includes(response.status)){
+   try{
+    // Bound the body before decoding; Content-Length is not trusted.
+    const reader=response.body?.getReader();let text='',bytes=0;
+    if(reader){
+     const decoder=new TextDecoder();
+     try{for(;;){const part=await reader.read();if(part.done)break;bytes+=part.value.byteLength;if(bytes>8192)break;text+=decoder.decode(part.value,{stream:true});}text+=decoder.decode();}
+     finally{await reader.cancel();}
+     if(bytes>8192)text='';
+    }
+    if(text==='Missing anti-CSRF header.'){
+     detail='Missing anti-CSRF header.';definitiveRejection=true;
+    }else if(text){
+     const result=JSON.parse(text);
+     if(['INVALID_WORKSPACE','INVALID_JSON','INVALID_PAGE','INVALID_DELETE'].includes(result?.error)){
+      definitiveRejection=true;detail=result.error;
+      if(result.error==='INVALID_JSON'){
+       detail+=': ساختار JSON معتبر نیست.';
+       if(Number.isSafeInteger(result.lineNumber)&&result.lineNumber>=0&&Number.isSafeInteger(result.bytePositionInLine)&&result.bytePositionInLine>=0)
+        detail+=' line='+result.lineNumber+', byte='+result.bytePositionInLine;
+      }
+      else if(safeValidation(result.message))detail+=': '+result.message;
+     }
+    }
+   }catch{/* Unknown responses remain bounded generic rejections. */}
+  }
+  return Object.assign(fail('SERVER_REJECTED','HTTP '+response.status+(detail?' · '+detail:'. پاسخ شناخته‌شدهٔ اعتبارسنجی دریافت نشد؛ وضعیت درخواست و آمادگی سرور را بررسی کنید.')),{definitiveRejection});
+ }
  async function request(path,method="GET",body) {
   const write=method!=="GET";
   const init={method,credentials:"same-origin",cache:"no-store",
@@ -28,7 +88,7 @@ function createWorkspaceClient(fetcher = globalThis.fetch.bind(globalThis), reau
    if(response.status===409)throw fail("WRITE_CONFLICT","The server revision changed. Export the draft and reload; no automatic overwrite.");
    if(write&&![400,403,404,413,415,422].includes(response.status))
     throw fail("WRITE_UNCERTAIN","The server did not confirm the outcome (HTTP "+response.status+").");
-   throw fail("SERVER_REJECTED","HTTP "+response.status+". Check database readiness, authentication, and request size.");
+   throw await rejection(response);
   }
   try{return await response.json();}
   catch(error){throw fail(write?"WRITE_UNCERTAIN":"INVALID_SERVER_RESPONSE","Invalid JSON response; no fallback or automatic retry.");}

@@ -15,13 +15,16 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
         var r=d.RootElement;
         ValidateSchema(r,entity);
         var options=new List<object>();
+        string? optionsWarning=null;
         if(entity=="projects"&&(!r.TryGetProperty("options",out var suppliedOptions)||suppliedOptions.ValueKind==JsonValueKind.Null))
         {
             // Optional dictionary. A dedicated account without BaseData.View
             // may still query by explicit system ID; never broaden its grants.
             try
             {
-                using var definitions=await s.Json("api/v1/base/systems?includeInactive=true",HttpMethod.Get,null,ct);
+                using var dictionaryDeadline=CancellationTokenSource.CreateLinkedTokenSource(ct);
+                dictionaryDeadline.CancelAfter(TimeSpan.FromSeconds(5));
+                using var definitions=await s.Json("api/v1/base/systems?includeInactive=true",HttpMethod.Get,null,dictionaryDeadline.Token);
                 if(definitions.RootElement.ValueKind!=JsonValueKind.Array||definitions.RootElement.GetArrayLength()>1000)
                     throw new InvalidDataException("Invalid Office system dictionary.");
                 var ids=new HashSet<long>();
@@ -33,13 +36,22 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
                     options.Add(new{id=id.ToString(CultureInfo.InvariantCulture),name=Text(item,"name"),code=Text(item,"code")});
                 }
             }
-            catch(HttpRequestException e) when(e.StatusCode is System.Net.HttpStatusCode.Forbidden or System.Net.HttpStatusCode.NotFound){}
+            catch(HttpRequestException e) when(e.StatusCode!=System.Net.HttpStatusCode.Unauthorized)
+            {options.Clear();optionsWarning="فهرست اختیاری سیستم‌ها در دسترس نیست؛ مقدار شناسه را دستی وارد کنید.";}
+            catch(Exception e) when(e is JsonException or InvalidDataException or InvalidOperationException or KeyNotFoundException or FormatException or OfficeConnection.OfficeTimeoutException)
+            {options.Clear();optionsWarning="فهرست اختیاری سیستم‌ها معتبر یا در دسترس نیست؛ مقدار شناسه را دستی وارد کنید.";}
+            catch(OperationCanceledException) when(!ct.IsCancellationRequested)
+            {options.Clear();optionsWarning="دریافت فهرست اختیاری سیستم‌ها پایان نیافت؛ مقدار شناسه را دستی وارد کنید.";}
         }
-        return new{version=1,entity,connectionId=s.SourceId,fields=r.GetProperty("fields").Clone(),
+        var known=KnownFields(r,entity);
+        var choices=new Dictionary<string,JsonElement>(StringComparer.Ordinal);
+        if(r.TryGetProperty("options",out var supplied)&&supplied.ValueKind==JsonValueKind.Object)
+            foreach(var entry in supplied.EnumerateObject())if(known.ContainsKey(entry.Name))choices.Add(entry.Name,entry.Value.Clone());
+        return new{version=1,entity,connectionId=s.SourceId,fields=known.Values.ToArray(),missingOptionalFields=MissingOptionalFields(r,entity),
             maxDepth=r.GetProperty("maxDepth").GetInt32(),maxNodes=r.GetProperty("maxNodes").GetInt32(),
             maxValues=r.GetProperty("maxValues").GetInt32(),maxPageSize=r.GetProperty("maxPageSize").GetInt32(),
-            maxPage=r.GetProperty("maxPage").GetInt32(),systemOptions=options,
-            options=r.TryGetProperty("options",out var choices)?choices.Clone():(JsonElement?)null,
+            maxPage=r.GetProperty("maxPage").GetInt32(),systemOptions=options,optionsWarning,
+            options=choices,
             supportsRelated=r.TryGetProperty("supportsRelated",out var related)&&related.ValueKind==JsonValueKind.True};
     },caller,OfficeConnection.RequireIdentity(expectedSource),TimeSpan.FromSeconds(60));
     // The existing Office v1 contract rejects unmapped JSON members.
@@ -48,6 +60,16 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
     private static readonly string[] SharedFields=["id","countryId","countryCode","country","provinceId","province","cityId","city"];
     private static readonly HashSet<string> ProjectFields=new([..SharedFields,"projectCode","projectName","propertyName","portfolioExportName","description","hotelStars","portfolioYear","useInPortfolio","systemId"],StringComparer.Ordinal);
     private static readonly HashSet<string> PartyFields=new([..SharedFields,"displayName","legalName","website"],StringComparer.Ordinal);
+    private static readonly HashSet<string> OptionalFields=new(["portfolioExportName","description","website"],StringComparer.Ordinal);
+    private static HashSet<string> AllowedFields(string entity)=>Entity(entity)=="projects"?ProjectFields:PartyFields;
+    private static Dictionary<string,JsonElement> KnownFields(JsonElement root,string entity)=>root.GetProperty("fields").EnumerateArray()
+        .Where(f=>AllowedFields(entity).Contains(f.GetProperty("name").GetString()!))
+        .ToDictionary(f=>f.GetProperty("name").GetString()!,f=>f.Clone(),StringComparer.Ordinal);
+    internal static string[] MissingOptionalFields(JsonElement root,string entity)
+    {
+        var known=KnownFields(root,entity);
+        return AllowedFields(entity).Where(f=>OptionalFields.Contains(f)&&!known.ContainsKey(f)).Order(StringComparer.Ordinal).ToArray();
+    }
     private static readonly HashSet<string> IntegerPartyFields=new(["id","countryId","provinceId","cityId"],StringComparer.Ordinal);
     private static string FieldType(string field)=>field switch
     {
@@ -68,31 +90,39 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
     internal static void ValidateSchema(JsonElement root,string entity)
     {
         OfficeDataContract.Object(root);
-        var allowed=Entity(entity)=="projects"?ProjectFields:PartyFields;
+        var allowed=AllowedFields(entity);
         if(root.GetProperty("version").GetInt32()!=1||root.GetProperty("entity").GetString()!=entity||
            root.GetProperty("fields") is not {ValueKind:JsonValueKind.Array} fields||
-           fields.GetArrayLength()!=allowed.Count||
+           fields.GetArrayLength() is <1 or >100||
            root.GetProperty("maxDepth").GetInt32()!=4||root.GetProperty("maxNodes").GetInt32()!=40||
            root.GetProperty("maxValues").GetInt32()!=20||root.GetProperty("maxPageSize").GetInt32()!=200||
            root.GetProperty("maxPage").GetInt32()!=10000)
             throw new InvalidDataException("Unsupported Office query schema or limits.");
-        var seen=new HashSet<string>(StringComparer.Ordinal);
+        var seen=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var types=new Dictionary<string,string>(StringComparer.Ordinal);
         foreach(var f in fields.EnumerateArray())
         {
             OfficeDataContract.Object(f);
             string name=f.GetProperty("name").GetString()??"";
             string type=f.GetProperty("type").GetString()??"";
-            if(!allowed.Contains(name)||!seen.Add(name)||type!=FieldType(name)||
-               f.GetProperty("sortable").GetBoolean()!=(name!="systemId"))
+            bool known=allowed.Contains(name);
+            if(name.Length is <1 or >128||!name.All(c=>char.IsAsciiLetterOrDigit(c)||c=='_')||!seen.Add(name)||
+               type is not ("text" or "integer" or "boolean" or "system")||known&&type!=FieldType(name))
                 throw new InvalidDataException("Invalid Office field contract.");
-            if(f.GetProperty("nullable").GetBoolean()!=NullableField(name))
+            var sortable=f.GetProperty("sortable").GetBoolean();
+            var nullable=f.GetProperty("nullable").GetBoolean();
+            if(known&&(nullable!=NullableField(name)||name=="systemId"&&sortable||name=="id"&&!sortable))
                 throw new InvalidDataException("Invalid Office field nullability.");
-            var expected=Operators(type,NullableField(name));
+            var expected=Operators(type,nullable);
             var ops=f.GetProperty("operators");
-            if(ops.ValueKind!=JsonValueKind.Array||ops.GetArrayLength()!=expected.Length||
-               !expected.ToHashSet(StringComparer.Ordinal).SetEquals(ops.EnumerateArray().Select(v=>v.GetString()??"")))
+            if(ops.ValueKind!=JsonValueKind.Array||ops.GetArrayLength() is <1 or >20||
+               ops.EnumerateArray().Any(v=>v.ValueKind!=JsonValueKind.String||!expected.Contains(v.GetString(),StringComparer.Ordinal))||
+               ops.EnumerateArray().Select(v=>v.GetString()).Distinct(StringComparer.Ordinal).Count()!=ops.GetArrayLength())
                 throw new InvalidDataException("Invalid Office filter operators.");
+            types.Add(name,type);
         }
+        if(allowed.Any(name=>!OptionalFields.Contains(name)&&!types.ContainsKey(name)))
+            throw new InvalidDataException("Missing mandatory Office query field.");
         if(root.TryGetProperty("supportsRelated",out var related)&&
            (related.ValueKind is not (JsonValueKind.True or JsonValueKind.False)||related.GetBoolean()&&entity!="projects"))
             throw new InvalidDataException("Invalid Office related capability.");
@@ -101,7 +131,7 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
             OfficeDataContract.Object(options);
             foreach(var entry in options.EnumerateObject())
             {
-                if(!allowed.Contains(entry.Name))throw new InvalidDataException("Unknown Office filter option.");
+                if(!types.TryGetValue(entry.Name,out var type))throw new InvalidDataException("Unknown Office filter option.");
                 OfficeDataContract.Object(entry.Value);
                 _=entry.Value.GetProperty("complete").GetBoolean();
                 var items=entry.Value.GetProperty("items");
@@ -110,7 +140,7 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
                 foreach(var item in items.EnumerateArray())
                 {
                     OfficeDataContract.Object(item);
-                    var value=item.GetProperty("value");var type=FieldType(entry.Name);
+                    var value=item.GetProperty("value");
                     bool valid=type=="text"?value.ValueKind==JsonValueKind.String&&value.GetString()!.Length<=300:
                         type=="boolean"?value.ValueKind is JsonValueKind.True or JsonValueKind.False:
                         value.ValueKind==JsonValueKind.Number&&value.TryGetInt64(out long number)&&
@@ -251,6 +281,46 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
         if(related.Companies is { } companies)relation["companies"]=new{filter=companies.Filter};
         return new{filter=request.Filter,sort=request.Sort??"id",descending=request.Descending,page,pageSize,related=relation};
     }
+    // Validate the real source capabilities again for every read. A saved v1
+    // definition is not proof that this Office installation supports its fields.
+    private static async Task ValidateCapabilities(OfficeConnection.Session session,Request request,PreviewSpec spec,CancellationToken ct)
+    {
+        async Task<Dictionary<string,JsonElement>> Load(string entity)
+        {
+            using var schema=await session.Json("api/v1/portfolio/query/"+entity+"/schema?includeOptions=false",HttpMethod.Get,null,ct);
+            ValidateSchema(schema.RootElement,entity);
+            if(entity=="projects"&&spec.Related is not null&&
+               (!schema.RootElement.TryGetProperty("supportsRelated",out var related)||related.ValueKind!=JsonValueKind.True))
+                throw new ArgumentException("Office projects: related filters and joins are unsupported; the saved query was not changed.");
+            return KnownFields(schema.RootElement,entity);
+        }
+        static void Check(string entity,Dictionary<string,JsonElement> fields,JsonElement? filter,string sort,string[]? projection)
+        {
+            void Visit(JsonElement node)
+            {
+                if(node.TryGetProperty("children",out var children))
+                {foreach(var child in children.EnumerateArray())Visit(child);return;}
+                var name=node.GetProperty("field").GetString()!;
+                var op=node.GetProperty("operator").GetString()!;
+                if(!fields.TryGetValue(name,out var field))
+                    throw new ArgumentException("Office "+entity+": unavailable filter field: "+name+". The saved query was not changed.");
+                if(!field.GetProperty("operators").EnumerateArray().Any(v=>v.GetString()==op))
+                    throw new ArgumentException("Office "+entity+": unsupported operator "+op+" for "+name+".");
+            }
+            if(filter is {ValueKind:JsonValueKind.Object} f)Visit(f);
+            if(!fields.TryGetValue(sort,out var order)||!order.GetProperty("sortable").GetBoolean())
+                throw new ArgumentException("Office "+entity+": unavailable sort field: "+sort+". The saved query was not changed.");
+            // Only these display fields have documented legacy fallbacks.
+            if(projection is not null)
+                foreach(var field in projection)
+                    if(!fields.ContainsKey(field)&&!OptionalFields.Contains(field))
+                        throw new ArgumentException("Office "+entity+": unavailable output field: "+field+".");
+        }
+        var entity=Entity(request.Entity);
+        Check(entity,await Load(entity),request.Filter,request.Sort??"id",spec.Fields);
+        if(spec.Related?.Persons is { } persons)Check("persons",await Load("persons"),persons.Filter,persons.Sort,persons.Fields);
+        if(spec.Related?.Companies is { } companies)Check("companies",await Load("companies"),companies.Filter,companies.Sort,companies.Fields);
+    }
     private static long RowId(JsonElement row)
     {
         OfficeDataContract.Object(row);
@@ -277,6 +347,7 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
         var spec=PreparePreview(request);
         return connection.Run<object>(async (s,ct)=>{
         s.RequireSource(request.ConnectionId);
+        await ValidateCapabilities(s,request,spec,ct);
         using var d=await s.Json("api/v1/portfolio/query/"+entity,HttpMethod.Post,Body(request,spec,request.Page,50,true),ct);
         var (items,more)=Verify(d.RootElement,entity,request.Page,50);
         return new{entity,connectionId=s.SourceId,page=request.Page,hasMore=more,items=items.EnumerateArray().Select(r=>ProjectPreviewRow(r,spec)).ToArray()};
@@ -291,8 +362,11 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
         foreach(var name in fields??PreviewFields)
         {
             if(name=="id"){result[name]=id.ToString(CultureInfo.InvariantCulture);continue;}
+            if(name=="portfolioExportName"){result[name]=DisplayProjectName(row);continue;}
             if(!row.TryGetProperty(name=="systemId"?"systemNames":name,out var value))
             {
+                if(name is "description" or "website")result[name]="";
+                else
                 if(fields is not null)result[name]=null; // nullable/omitted upstream field
                 continue;
             }
@@ -311,7 +385,7 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
         if(fields is null)
         {
             // Compatibility for callers without an explicit projection.
-            result["name"]=Text(row,"portfolioExportName")??Text(row,"projectName")??Text(row,"displayName");
+            result["name"]=DisplayProjectName(row)??Text(row,"displayName");
             result["stars"]=Number(row,"hotelStars");result["year"]=Number(row,"portfolioYear");
         }
         return result;
@@ -367,6 +441,7 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
         var spec=PreparePreview(request);
         return connection.Run<object>(async (s,ct)=>{
             s.RequireSource(request.ConnectionId);
+            await ValidateCapabilities(s,request,spec,ct);
             var records=new List<object>();var ids=new HashSet<long>();long inputBytes=0;
             const int size=200;
             for(int page=1;;page++)
@@ -381,13 +456,13 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
                     if(!ids.Add(id)||ids.Count>2000)throw new InvalidDataException("Duplicate IDs or over 2000 records; refine the query.");
                     var key=id.ToString(CultureInfo.InvariantCulture);
                     var (lat,lon)=OfficeDataContract.Coordinates(row);
-                    records.Add(new{recordId=key,projectId=key,hotelName=Text(row,"propertyName"),
-                        projectName=Text(row,"portfolioExportName")??Text(row,"projectName"),
+                    records.Add(new{recordId=key,projectId=key,hotelName=DisplayProjectName(row),
+                        projectName=DisplayProjectName(row),
                         countryCode=Text(row,"countryCode")?.ToUpperInvariant(),country=Text(row,"country"),
                         cityFa=Text(row,"city"),provinceFa=Text(row,"province"),
                         latitude=lat,longitude=lon,
                         stars=OfficeDataContract.Integer(row,"hotelStars",1,5),projectYear=OfficeDataContract.Integer(row,"portfolioYear",0,3000),
-                        description=OfficeDataContract.Text(row,"description",60000),lastModified=OfficeDataContract.Timestamp(row),
+                        description=OfficeDataContract.Text(row,"description",60000)??"",lastModified=OfficeDataContract.Timestamp(row),
                         implementedSystems=OfficeDataContract.Systems(row)});
                 }
                 if(!more)break;
@@ -397,5 +472,11 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
         },caller,OfficeConnection.RequireIdentity(request.ConnectionId),TimeSpan.FromSeconds(90));
     }
     private static string? Text(JsonElement row,string name)=>OfficeDataContract.Text(row,name);
+    private static string? DisplayProjectName(JsonElement row)
+    {
+        foreach(var field in new[]{"portfolioExportName","propertyName","projectName"})
+            if(Text(row,field) is string text&&!string.IsNullOrWhiteSpace(text))return text;
+        return null;
+    }
     private static double? Number(JsonElement row,string name)=>OfficeDataContract.Integer(row,name,name=="hotelStars"?1:0,name=="hotelStars"?5:3000);
 }

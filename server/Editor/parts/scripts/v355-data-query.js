@@ -6,6 +6,13 @@
  const entities=[['projects','Projects'],['persons','Persons'],['companies','Companies']];
  const names={id:'ID',projectCode:'Project Code',projectName:'Project Name',propertyName:'Hotel / Property Name',portfolioExportName:'Portfolio Export Name',description:'Description',website:'Website',displayName:'Display Name',legalName:'Legal Name',countryId:'Country ID',countryCode:'Country Code',country:'Country',provinceId:'Province ID',province:'Province',cityId:'City ID',city:'City',hotelStars:'Hotel Stars',portfolioYear:'Portfolio Year',useInPortfolio:'Use in Portfolio',systemId:'Executed System'};
  const ops={eq:'Equals',ne:'Not equal',in:'In list',contains:'Contains',startsWith:'Starts with',gt:'Greater than',gte:'At least',lt:'Less than',lte:'At most',isNull:'Is empty',isNotNull:'Is not empty'};
+ const optionalDisplayFields=new Set(['portfolioExportName','description','website']);
+ const schemaNotes=data=>[
+  ...(data.missingOptionalFields?.length?['فیلدهای نمایشی اختیاری موجود نیستند: '+data.missingOptionalFields.join(', ')+'؛ نام نمایشی از portfolioExportName سپس propertyName سپس projectName و توضیح/وب‌سایت خالی خوانده می‌شود.']:[]),
+  ...(!Object.keys(data.options||{}).length?['فهرست گزینه‌ها ارائه نشده؛ ورود مقدار معتبر به‌صورت دستی ممکن است.']:[]),
+  ...(typeof data.optionsWarning==='string'?[data.optionsWarning.slice(0,200)]:[]),
+  ...(data.entity==='projects'&&data.supportsRelated!==true?['فیلتر و اتصال مرتبط پشتیبانی نمی‌شود؛ تعریف ذخیره‌شده تغییر نمی‌کند.']:[])
+ ].join(' · ');
  const idOk=x=>typeof x==='string'&&/^[a-z0-9][a-z0-9_.:-]{0,127}$/i.test(x);
  const only=(o,keys)=>Object.keys(o).every(k=>keys.includes(k));
  const globalQueries=(scope=state)=>scope?.globalQueries||[];
@@ -267,7 +274,7 @@
   if(part.entity==='projects'&&x.relationMode==='related'){
    const related={logic:x.relationLogic,includeRows};
    for(const p of selectedParts(x))if(p.entity!=='projects'){
-    related[p.entity]={filter:p.filter,...(includeRows?{sort:p.sort,descending:p.descending,...(p.fields!=null?{fields:p.fields.slice()}:{})}:{})};
+    related[p.entity]={filter:p.filter,sort:p.sort,descending:p.descending,...(includeRows&&p.fields!=null?{fields:p.fields.slice()}:{})};
    }
    r.related=related;
   }
@@ -315,7 +322,9 @@
     data.fields.some(f=>!f||!Object.hasOwn(names,f.name)||!['text','integer','boolean','system'].includes(f.type)||typeof f.sortable!=='boolean'||!Array.isArray(f.operators)||!f.operators.length||f.operators.some(o=>!Object.hasOwn(ops,o))))throw Error('Unsupported NSPOffice query schema.');
   if(data.options!=null&&(!data.options||typeof data.options!=='object'||Array.isArray(data.options)||Object.entries(data.options).some(([k,v])=>
     !data.fields.some(f=>f.name===k)||!v||typeof v.complete!=='boolean'||!Array.isArray(v.items)||v.items.length>1000||
-    v.items.some(x=>!x||typeof x.label!=='string'||x.label.length>500||!(typeof x.value==='string'&&x.value.length<=300||Number.isSafeInteger(x.value))))))throw Error('Invalid Office filter options.');
+    v.items.some(x=>!x||typeof x.label!=='string'||x.label.length>500||!(typeof x.value==='string'&&x.value.length<=300||Number.isSafeInteger(x.value)||typeof x.value==='boolean')))))throw Error('Invalid Office filter options.');
+  if(data.supportsRelated!==undefined&&typeof data.supportsRelated!=='boolean'||data.missingOptionalFields!==undefined&&
+    (!Array.isArray(data.missingOptionalFields)||data.missingOptionalFields.some(k=>!optionalDisplayFields.has(k))))throw Error('Invalid Office capabilities.');
   return data;
  }
  async function schema(entity,expected,signal){
@@ -342,7 +351,7 @@
    try{const r=await api(commit?'office-connection':'office-connection/test',commit?'PUT':'POST',payload);
     if(r?.status!=='Connected'||r.saved!==commit)throw Error('Connection was not confirmed.');
     if(commit){if(!validConnectionId(r.connectionId))throw Error('Saved connection identity was not confirmed.');officeConfigurationPending=false;observedConnection=r.connectionId;resetOfficeStatus(r.connectionId);password.placeholder='Saved securely — leave blank to retain';}
-    const checks=Array.isArray(r.checks)?r.checks.map(c=>String(c.entity)+': '+(c.ok?'OK':String(c.detail||'Unavailable'))).join(' · '):
+    const checks=Array.isArray(r.checks)?r.checks.map(c=>String(c.entity)+': '+(c.ok?'OK · '+String(c.detail||''):String(c.detail||'Unavailable'))).join(' · '):
      'Projects: '+(r.projects?'Yes':'No')+' · Persons/Companies: '+(r.parties?'Yes':'No');
     statusText(message,(commit?'Connected · Saved':'Connected · Test only (not saved)')+' · '+checks+
      (r.supportsRelated?' · Related query API: available':' · Related query API: update or verify Office'));
@@ -379,7 +388,8 @@
    return {logic:node.logic,children:node.children.map(n=>compile(n,fields,false,depth+1,budget))};
   }
   const f=fields.find(x=>x.name===node.field);
-  if(!f||!f.operators.includes(node.operator))throw Error('Choose a valid field and operator.');
+  if(!f)throw Error('فیلد شرط در Office موجود نیست: '+node.field+'؛ شرط ذخیره‌شده حذف نشده است.');
+  if(!f.operators.includes(node.operator))throw Error('عملگر '+node.operator+' برای فیلد '+node.field+' پشتیبانی نمی‌شود.');
   if(['isNull','isNotNull'].includes(node.operator))return {field:f.name,operator:node.operator};
   function scalar(value){
    if(f.type==='boolean'){if(!['true','false'].includes(value))throw Error('Choose True or False.');return value==='true';}
@@ -419,13 +429,13 @@
   if(!name||name.length>100)throw Error('Enter a Query Name.');
   const parts=draft.selected.map(entity=>{
    const data=schemas.get(entity),p=draft.parts[entity],fields=data.fields;
-   if(!fields.some(x=>x.name===p.sort&&x.sortable))throw Error('Choose a valid sort field for '+titleFor(entity)+'.');
+   if(!fields.some(x=>x.name===p.sort&&x.sortable))throw Error(titleFor(entity)+': فیلد مرتب‌سازی در دسترس نیست: '+p.sort);
    const projection=p.fields===null?fields.map(f=>f.name):p.fields.slice();
-   if(!projection.length||projection.some(k=>!fields.some(f=>f.name===k)))throw Error('Choose valid fields for '+titleFor(entity)+'.');
+   if(!projection.length||projection.some(k=>!fields.some(f=>f.name===k)&&!optionalDisplayFields.has(k)))throw Error('Choose valid fields for '+titleFor(entity)+'.');
    return {entity,filter:compile(p.filter,fields,true),sort:p.sort,descending:p.descending,fields:projection};
   });
   const main=primaryPart(parts),relationMode=draft.selected.includes('projects')&&parts.length>1?draft.relationMode:'separate';
-  if(relationMode==='related'&&schemas.get('projects')?.supportsRelated!==true)throw Error('Update the NSPOffice API for related queries or choose Separate datasets.');
+  if(relationMode==='related'&&schemas.get('projects')?.supportsRelated!==true)throw Error('اتصال و فیلتر مرتبط در Office پشتیبانی نمی‌شود؛ تعریف ذخیره‌شده حفظ شده است. برای کوئری مستقل، حالت Separate datasets را صریحاً انتخاب کنید.');
   return {id:draft.id||'query-'+uid(),revision:uid(),name,entity:main.entity,filter:main.filter,sort:main.sort,descending:main.descending,
    selections:parts,relationMode,relationLogic:draft.relationLogic};
  }
@@ -551,7 +561,8 @@
     const remove=()=>{group.children.splice(index,1);drawFilters();};
     if(node.children){box.append(drawGroup(node,data,depth+1,false,remove));continue;}
     const row=make('div',{class:'v355-filter-row'}),fields=data.fields,f=fields.find(x=>x.name===node.field);
-    row.append(selector([['','Choose field'],...fields.map(x=>[x.name,names[x.name]])],node.field,v=>{node.field=v;node.operator=fields.find(x=>x.name===v)?.operators[0]||'eq';node.value='';drawFilters();}));
+    row.append(selector([['','Choose field'],...(!f&&node.field?[[node.field,node.field+' (در دسترس نیست)']]:[]),...fields.map(x=>[x.name,names[x.name]])],node.field,v=>{node.field=v;node.operator=fields.find(x=>x.name===v)?.operators[0]||'eq';node.value='';drawFilters();}));
+    if(!f&&node.field)row.append(make('small',{class:'muted',text:'فیلد شرط موجود نیست: '+node.field+'؛ اجرای کوئری تا رفع این وابستگی متوقف است.'}));
     const operators=selector((f?.operators||['eq']).map(x=>[x,ops[x]]),node.operator,v=>{node.operator=v;node.value='';drawFilters();});
     operators.disabled=!f;row.append(operators);
     let value;
@@ -569,16 +580,18 @@
    for(const entity of draft.selected){
     const data=schemas.get(entity),part=draft.parts[entity],section=make('fieldset',{class:'v355-filter-group'},[make('legend',{text:titleFor(entity)})]);
     if(!data){section.append(make('p',{class:'muted',text:'Connect to load the actual Office fields.'}));filterHost.append(section);continue;}
+    const note=schemaNotes(data);if(note)section.append(make('p',{class:'muted',text:note}));
     const fields=data.fields.map(f=>f.name),chosen=new Set(part.fields??fields);
     const projection=make('fieldset',{class:'v355-filter-group'},[make('legend',{text:'Output fields'}),btn('All Fields',()=>{part.fields=null;drawFilters();})]);
     for(const f of data.fields){
      const input=make('input',{type:'checkbox',...(chosen.has(f.name)?{checked:''}:{})});
-     input.onchange=()=>{if(input.checked)chosen.add(f.name);else chosen.delete(f.name);part.fields=fields.filter(k=>chosen.has(k));};
+     input.onchange=()=>{if(input.checked)chosen.add(f.name);else chosen.delete(f.name);part.fields=[...chosen];};
      projection.append(make('label',{},[input,make('span',{text:names[f.name]})]));
     }
-    for(const k of chosen)if(!fields.includes(k))projection.append(make('p',{class:'muted',text:'Unavailable saved field: '+k+'. Choose All Fields to reset.'}));
+    for(const k of chosen)if(!fields.includes(k))projection.append(make('p',{class:'muted',text:'فیلد نمایشی ذخیره‌شده موجود نیست: '+k+(optionalDisplayFields.has(k)?'؛ از جایگزین نمایشی سازگار استفاده می‌شود و تعریف اصلی حفظ می‌شود.':'؛ این وابستگی باید صریحاً اصلاح شود.')}));
     section.append(projection,drawGroup(part.filter,data));
     const sorts=data.fields.filter(f=>f.sortable).map(f=>[f.name,names[f.name]]),sortsHost=make('div',{class:'v355-query-header'});
+    if(!sorts.some(x=>x[0]===part.sort))sorts.unshift([part.sort,part.sort+' (در دسترس نیست)']);
     field(sortsHost,'Sort By',selector(sorts,part.sort,v=>part.sort=v));
     field(sortsHost,'Order',selector([['asc','Ascending'],['desc','Descending']],part.descending?'desc':'asc',v=>part.descending=v==='desc'));
     section.append(sortsHost);filterHost.append(section);
@@ -593,10 +606,11 @@
     const expected=await checkOfficeConnection();
     if(epoch!==queryEpoch||state!==owner||!host.isConnected)return;
     job.expected=expected;
-    const rows=await Promise.all(selected.map(e=>schema(e,expected,job.controller.signal)));
+    const rows=await Promise.allSettled(selected.map(e=>schema(e,expected,job.controller.signal)));
     if(await checkOfficeConnection()!==expected)throw Error('Office connection changed; Connect again.');
     if(epoch!==queryEpoch||state!==owner||!host.isConnected)return;
-    schemas=new Map(rows.map(s=>[s.entity,s]));queryConnectionDirty=false;statusText(message,'Connected · Fields and values loaded.');
+    schemas=new Map(rows.filter(r=>r.status==='fulfilled').map(r=>[r.value.entity,r.value]));queryConnectionDirty=false;
+    statusText(message,rows.map((r,i)=>titleFor(selected[i])+': '+(r.status==='fulfilled'?'متصل · '+schemaNotes(r.value):String(r.reason?.message||'در دسترس نیست'))).join(' · '));
    }catch(error){if(epoch===queryEpoch&&host.isConnected){schemas=new Map();statusText(message,String(error.message||error));}}
    finally{stopQueryRead(job);finishQuery(epoch,host,drawFilters);}
   }

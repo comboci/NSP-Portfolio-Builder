@@ -1045,19 +1045,11 @@ function v76InitProjects(){
 }
 function v76CoreSnapshot(){
  v13SyncPages();
- const core=v13Copy(state);
- delete core.activeWorkspaceId;
- delete core.activeWorkspaceName;
- delete core.activeWorkspaceCreator;delete core.activeWorkspaceCreatedAt;
- delete core.projectRegistryEmpty;
- delete core.projectWorkspaces;
- delete core.globalTemplates;
- delete core.globalImageLibrary;
- delete core.globalImageAlbums;
- delete core.styleLibrary; // Central, not part of an individual project.
- delete core.globalQueries; // Central catalog stays at workspace root, never copied into inactive projects.
- delete core.templateCategories; // Categories live in the system-wide template catalog.
- return core;
+ // Omit the registry and shared catalogs before cloning; never copy all
+ // inactive projects and image catalogs into a per-project snapshot.
+ const omitted=new Set(['activeWorkspaceId','activeWorkspaceName','activeWorkspaceCreator','activeWorkspaceCreatedAt',
+  'projectRegistryEmpty','projectWorkspaces','globalTemplates','globalImageLibrary',...v78GlobalFields]);
+ return v13Copy(Object.fromEntries(Object.entries(state).filter(([field])=>!omitted.has(field))));
 }
 function v76ListProjects(){
  v76InitProjects();
@@ -1237,13 +1229,14 @@ async function v329PersistChange(owner,undo,{contextChange=false,diskOperation=n
   try{undo();v78SyncGlobal();rolled=true;}
   catch(error){V.blockMutationRecovery('بازگردانی کامل نشد؛ داده را حفاظت کنید.');}
  }
- if(!rolled||(outcome.state==='REJECTED'&&state!==owner)){
+ const reconciled=outcome.handleRejection?.(rolled)===true;
+ if(!rolled||(outcome.state==='REJECTED'&&state!==owner&&!reconciled)){
   // A rejected root replacement belongs to the candidate owner, not to the restored root.
   // Never retry that failed scope against a different active project.
-  V.blockMutationRecovery('ثبت یا مالکیت نامطمئن است؛ پیش از بازخوانی داده را حفاظت کنید.');
+  V.blockMutationRecovery('ثبت یا مالکیت نامطمئن است؛ پیش از بازخوانی داده را حفاظت کنید.\n'+String(outcome.message||''));
   if(contextChange&&state===owner){try{v13ResetEditorContext(true);}catch(error){console.warn('[NSP] Context recovery failed.',error);}}
  }
- outcome.handleAuthRejection?.(rolled && state===owner);
+ if(!outcome.handleRejection)outcome.handleAuthRejection?.(rolled && state===owner);
  v329Refresh();
  alert((rolled?'عملیات ثبت نشد؛ فقط تغییر همان عملیات بازگردانده شد.':'نتیجهٔ ثبت قطعی نیست؛ بازگردانی حدسی انجام نشد.')+'\n'+String(outcome.message||''));
  return false;
@@ -1275,7 +1268,8 @@ async function v77Persist(undo){
    return true;
   }
    const rolledBack=outcome.canRollbackNow?.()&&revert();
-   if(!rolledBack||(outcome.state==='REJECTED'&&state!==owner))V.blockMutationRecovery?.('نتیجه یا مالکیت ثبت نامطمئن است؛ داده در حافظه حفظ شد. پیش از خروج JSON تهیه کنید.');
+   const reconciled=outcome.handleRejection?.(!!rolledBack)===true;
+   if(!rolledBack||(outcome.state==='REJECTED'&&state!==owner&&!reconciled))V.blockMutationRecovery?.('نتیجه یا مالکیت ثبت نامطمئن است؛ داده در حافظه حفظ شد. پیش از خروج JSON تهیه کنید.\n'+String(outcome.message||''));
   refresh();
   alert((rolledBack?'این تغییر ثبت نشد و فقط تغییر همان عملیات بازگردانده شد.':'تأیید ثبت کامل نیست؛ از بازگردانی حدسی جلوگیری شد. پیش از خروج داده را حفاظت کنید.')+'\n'+String(outcome.message||''));
   return false;

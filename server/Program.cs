@@ -291,16 +291,23 @@ app.MapGet("/api/v1/workspace",async(IPortfolioWorkspaceStore store,ILogger<Prog
     catch(Exception e){logger.LogError(e,"Workspace read failed");return Results.Problem(
         title:"Workspace unavailable",statusCode:503);}
 });
-app.MapPut("/api/v1/workspace",async(WorkspaceWrite update,HttpContext ctx,
+app.MapPut("/api/v1/workspace",async(HttpContext ctx,
     IPortfolioWorkspaceStore store,ILogger<Program> logger,CancellationToken ct)=>{
     try
     {
+        // Read inside this boundary so malformed request envelopes receive the
+        // same safe, structured rejection as malformed workspace payloads.
+        if(!ctx.Request.HasJsonContentType())return Results.Json(new{error="INVALID_WORKSPACE",message="Workspace request requires application/json."},statusCode:415);
+        var update=await ctx.Request.ReadFromJsonAsync<WorkspaceWrite>(ct)
+            ??throw new ArgumentException("Workspace write request is required.");
         var revision=await store.SaveAsync(update,ctx.User.Identity?.Name??"loopback-dev",ct);
         return Results.Ok(new {revision});
     }
     catch(RevisionConflictException e){return Results.Conflict(new {error="WRITE_CONFLICT",message=e.Message});}
     catch(ArgumentException e){return Results.BadRequest(new {error="INVALID_WORKSPACE",message=e.Message});}
-    catch(System.Text.Json.JsonException e){return Results.BadRequest(new {error="INVALID_JSON",message=e.Message});}
+    catch(System.Text.Json.JsonException e){return Results.BadRequest(new {error="INVALID_JSON",message="Workspace request or payload JSON is invalid.",lineNumber=e.LineNumber,bytePositionInLine=e.BytePositionInLine});}
+    catch(BadHttpRequestException e) when(e.StatusCode is 400 or 413)
+    {return Results.Json(new{error="INVALID_WORKSPACE",message=e.StatusCode==413?"Workspace HTTP request is too large.":"Invalid workspace HTTP request body."},statusCode:e.StatusCode);}
     catch(Exception e){logger.LogError(e,"Workspace save failed");return Results.Problem(
         title:"Workspace save failed",statusCode:503);}
 });
