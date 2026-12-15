@@ -3828,7 +3828,7 @@
         "Exercise Tab/Shift+Tab, Enter, Escape, Ctrl+A/C/V/Z, keyboard focus in modal, canvas and host outside module.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Run actual Chromium keystrokes, focus, clipboard and undo inside Portfolio modal and outside the mounted host; exercise native canvas separately.",
+      "observed": "Parent keyboard workflow continues while RR-301 V372 candidate is reproduced; primary canvas keyboard focus is separate from native text editing.",
       "expected": "Focus stays appropriate; commands fire once; host shortcuts not captured when outside module.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
@@ -11299,6 +11299,49 @@
         "server/Frontend/src/portfolio.css",
         "server/Frontend/src/runtime.ts"
       ]
+    },
+    {
+      "id": "RR-301",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 211,
+      "phase": "19-FOLLOW-UP",
+      "title": "Preserve keyboard and native edit history in mirrored input and isolated modal focus",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Visible tools and canvas of actually opened Portfolio page",
+      "reproduction_steps": [
+        "Use actual released frontend mounted inside private host over disposable SQLite. Open existing synthetic page into native editor.",
+        "With Page Number form focused, press Ctrl+A, Backspace, type, copy, paste and Undo; verify exact intermediate text and no side effects.",
+        "Verify native modal escapes properly and app-level shortcuts do not capture host input. Regard object-context canvas tests as separate assertions."
+      ],
+      "observed": "V371 clear/typing and undo defect recorded with actual real browser image; latest V372 candidate under regression. Do not qualify until repeated pass.",
+      "expected": "Browser keeps selection, cleared value, normal copy/paste and undo history. Tab and Escape belong to modal while active and host shortcuts outside module are independent.",
+      "severity": "high",
+      "source_commit": "0a9136deb419c403d586dd21b109f4f80554eb4f",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-115"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-301/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Frontend/src/portfolio.css",
+        "server/Frontend/src/runtime.ts"
+      ]
     }
   ],
   "defects": [],
@@ -12258,7 +12301,7 @@
       "PASS": 31,
       "FAIL": 0,
       "BLOCKED": 1,
-      "IN_PROGRESS": 1
+      "IN_PROGRESS": 2
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -12284,7 +12327,7 @@
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
       "task": "RR-115",
-      "recorded_at": "2026-12-15T20:02:50.424091+00:00",
+      "recorded_at": "2026-12-15T20:09:19.967850+00:00",
       "execution_status": "IN_PROGRESS",
       "input_commit": "2b2d0be70fa6406a3fdfdae5fe031cd217e24192",
       "input_tree": "17559d4e7f74102b829e8e90b2049e20616b40b6",
