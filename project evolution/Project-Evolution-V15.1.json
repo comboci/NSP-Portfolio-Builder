@@ -5428,14 +5428,14 @@
         "Use all horizontal/vertical align/distribute and text alignment controls on known coordinates.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Starting actual alignment and distribution menu verification with a geometry oracle and real SQLite.",
+      "observed": "Final V383 Release package tested together: all six geometric alignments and both distributions match independent affine coordinates on three actual objects; each visible Undo restored baseline precisely. All nine visible Word-style text modes persisted and exactly one correct visible Inspector radio stayed checked, not simply present. Reverse click from Inspector set toolbar pressed and SQLite state; real Reload retained it and SQLite integrity/FK verified. Baseline missing geometry menu RR-326 and stale Inspector state RR-327 fixed separately.",
       "expected": "Coordinates match independent affine oracle; toolbar/properties consistent.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -5468,21 +5468,23 @@
         "Drag near page/object guides at multiple zooms, toggle grid/snap; inspect stored coordinates.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Started the next registered graphics control in real Chromium and SQLite; no task skipping.",
       "expected": "Snap tolerance consistent, guide-only state not persisted into document geometry.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-156/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12443,6 +12445,90 @@
       "source_paths": [
         "server/Editor/parts/scripts/editor-engine.js"
       ]
+    },
+    {
+      "id": "RR-326",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 236,
+      "phase": "19-FOLLOW-UP",
+      "title": "Restore the existing geometric alignment/distribution controls to Page Designer toolbar",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Page Designer aligned object multi-selection → Align menu",
+      "reproduction_steps": [
+        "Select three known movable objects in real V382 and open Align.",
+        "Observe text controls only and no rendered geometric options.",
+        "Wire the existing renderer and confirm eight geometry operations and real SQLite readback."
+      ],
+      "observed": "V382 rendered no geometric options when three editable objects selected; V383 restores existing geometry UI via existing toolbar. All 8 actual movements matched oracle and each immediate Undo restored baseline.",
+      "expected": "Geometric alignment/distribution is discoverable and its existing bounds/reference rules operate on selected objects.",
+      "severity": "high",
+      "source_commit": "3a69b146a51ad2695a95d44abc7af84a18d2cdf1",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-155"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-326/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Editor/parts/scripts/editor-engine.js"
+      ]
+    },
+    {
+      "id": "RR-327",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 237,
+      "phase": "19-FOLLOW-UP",
+      "title": "Separate native and visible radio names so the text Inspector shows the saved selection",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Page Designer text → toolbar alignment and Properties → selected actual radio",
+      "reproduction_steps": [
+        "Select exactly a Text object in actual editor and apply left alignment from the visible toolbar.",
+        "Observe actual save succeeds, while old visible Inspector and original radio group lose their checked state.",
+        "Verify every alignment and direction value is selected in Properties; reverse click from Inspector and verify toolbar and actual reload."
+      ],
+      "observed": "Actual visible mirror radio no longer unchecks original because HTML names are separated. Existing canvas-refresh also synchronizes currently selected text values without panel rebuild. Actual nine toolbar modes + selected visible Inspector state, reverse user click Inspector→toolbar, SQLite and Reload proven.",
+      "expected": "Hidden anchors and visible Ant radio controls keep separate native group names and synchronize through the authorized original action.",
+      "severity": "high",
+      "source_commit": "3a69b146a51ad2695a95d44abc7af84a18d2cdf1",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-155"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-327/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Frontend/src/legacy-surface.tsx"
+      ]
     }
   ],
   "defects": [],
@@ -13396,10 +13482,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-155",
+    "current_task": "RR-156",
     "execution_summary": {
-      "NOT_RUN": 138,
-      "PASS": 77,
+      "NOT_RUN": 137,
+      "PASS": 80,
       "FAIL": 13,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -13427,12 +13513,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-155",
-      "recorded_at": "2026-12-15T22:38:51.739121+00:00",
+      "task": "RR-156",
+      "recorded_at": "2026-12-15T22:47:22.704369+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "49207a1593ed8f7c1ccef6b53b45cefbcb1f4568",
-      "input_tree": "b9fc54e167834f5382ac3873b1dafc5ca0332123",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-155/manifest.json"
+      "input_commit": "3a69b146a51ad2695a95d44abc7af84a18d2cdf1",
+      "input_tree": "af0097bc7aa2083075987e4d3ccab2092dd4f6e1",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-156/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
