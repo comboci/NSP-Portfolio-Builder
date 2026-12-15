@@ -4548,14 +4548,14 @@
         "Move pages up/down and drag where supported, test endpoints and cancel.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Inspect exact task and run actual page workflow on disposable SQLite, retaining screenshots and exact outcome.",
+      "observed": "Actual V376 Chromium real SQLite: Up and Down one HTTP200 and one revision each; first/last invalid controls disabled. Cancelled real drag left order unchanged; physically dropping page 3 before page 1 created one revision and no duplicate IDs, live page number became 1, SQLite Position rows and reload matched. Five screenshots plus V375 actual failure.",
       "expected": "Exact persisted order, no duplicate page IDs, page-number updates correctly.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -4588,21 +4588,23 @@
         "Copy page containing local and master-origin objects and bindings.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Test real native Duplicate Page using local stored image/text objects, verify their remapped identity and that multiple current shared/legacy representations have the appropriate behavior.",
       "expected": "New page/objects independent where required; correct shared template semantics.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-134/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -11697,7 +11699,7 @@
       "expected": "Visible and styled page menu with keyboard/browser events and exact scope; no broader hidden surfaces revealed.",
       "severity": "high",
       "source_commit": "efb0f3014bb29bcfff3661f3191183937b5d83ce",
-      "fix_commit": null,
+      "fix_commit": "305c237efe39fa867a2c1a0ab9c4571f51a8d148",
       "fix_version": "375.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -11708,6 +11710,49 @@
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-309/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Frontend/src/portfolio.css",
+        "server/Frontend/src/runtime.ts"
+      ]
+    },
+    {
+      "id": "RR-310",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 220,
+      "phase": "19-FOLLOW-UP",
+      "title": "Consume native page drag only once at the actual page-card drop target",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Visible tools and canvas of actually opened Portfolio page",
+      "reproduction_steps": [
+        "Build a disposable portfolio with three actual pages, enable shared page numbering, and test native up/down baseline.",
+        "Drag actual visible third page card to first; record trusted and mirrored events and current SQLite order.",
+        "After fix verify one exact reorder and revision, cancellation persists unchanged, and selected page number follows order."
+      ],
+      "observed": "Actual V375 trusted and mirrored Drop were emitted but order/revision unchanged. V376 only consumes drag state from authentic nonempty native page-row target, preserving exact ownership/epoch guards. Browser physical drag from third to first persisted once (Revision 19→20), real ordinal updated to 1. Cancel and adjacent arrows passed; exact SQLite order and reload confirmed.",
+      "expected": "Only accepted target page Card Drop consumes buffered source. Exact order, numbering and DB remain consistent; intentional cancel does not write.",
+      "severity": "high",
+      "source_commit": "305c237efe39fa867a2c1a0ab9c4571f51a8d148",
+      "fix_commit": null,
+      "fix_version": "376.0.0",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-133"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-310/manifest.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -12675,10 +12720,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-133",
+    "current_task": "RR-134",
     "execution_summary": {
-      "NOT_RUN": 159,
-      "PASS": 48,
+      "NOT_RUN": 158,
+      "PASS": 50,
       "FAIL": 8,
       "BLOCKED": 3,
       "IN_PROGRESS": 1
@@ -12706,12 +12751,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-133",
-      "recorded_at": "2026-12-15T21:03:43.005529+00:00",
+      "task": "RR-134",
+      "recorded_at": "2026-12-15T21:09:10.422348+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "efb0f3014bb29bcfff3661f3191183937b5d83ce",
-      "input_tree": "cd2037ba70f24940670f7b430a6d644a4ed71a7b",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-133/manifest.json"
+      "input_commit": "305c237efe39fa867a2c1a0ab9c4571f51a8d148",
+      "input_tree": "eae8392c930d7c5af08149884c321b566c07e74d",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-134/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

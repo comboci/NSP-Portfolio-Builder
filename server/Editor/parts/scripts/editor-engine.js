@@ -1883,8 +1883,11 @@
   },true);
   document.addEventListener('drop',event=>{
     const item=event.target.closest('[data-v85-page]');
+    // A bridged visual card reports the physical drop before its native
+    // counterpart. Only the page-row event can consume the buffered drag.
+    if(!item)return;
     const source=v85DragPageScope;v85DragPageScope=null;
-    if(!item||!v342ThumbnailCurrent(source))return;
+    if(!v342ThumbnailCurrent(source))return;
     const target=v342ThumbnailScope(item.dataset.v85Page);
     if(!target)return;
     event.preventDefault();
