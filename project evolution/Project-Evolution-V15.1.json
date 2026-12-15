@@ -5388,14 +5388,14 @@
         "Select via shift-click and drag marquee at multiple zoom levels, move selection and clear.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Started actual Shift-click and directional marquee at real canvas zoom levels, movement and clear/cross-page isolation.",
+      "observed": "Actual trusted Shift-click selected exactly text+shape. Same marquee started LTR (fully contained text only) and RTL (intersecting text+shape) at actual 100% and 125%; normalized selection bounds [76,115,280,83] stable. Drag at 125% moved only selected pair by +21/+16 (within one pixel rounding) leaving others exact. Blank click cleared. Opening actual new page left it unselected and empty, and previous page objects remained saved. Real SQLite integrity/FK passed.",
       "expected": "Exact selected IDs, stable bounds, no cross-page selection.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -5428,21 +5428,23 @@
         "Use all horizontal/vertical align/distribute and text alignment controls on known coordinates.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Starting actual alignment and distribution menu verification with a geometry oracle and real SQLite.",
       "expected": "Coordinates match independent affine oracle; toolbar/properties consistent.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-155/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -13394,10 +13396,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-154",
+    "current_task": "RR-155",
     "execution_summary": {
-      "NOT_RUN": 139,
-      "PASS": 76,
+      "NOT_RUN": 138,
+      "PASS": 77,
       "FAIL": 13,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -13425,12 +13427,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-154",
-      "recorded_at": "2026-12-15T22:38:11.303668+00:00",
+      "task": "RR-155",
+      "recorded_at": "2026-12-15T22:38:51.739121+00:00",
       "execution_status": "IN_PROGRESS",
       "input_commit": "49207a1593ed8f7c1ccef6b53b45cefbcb1f4568",
       "input_tree": "b9fc54e167834f5382ac3873b1dafc5ca0332123",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-154/manifest.json"
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-155/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
