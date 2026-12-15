@@ -14,15 +14,35 @@ const commandLabel=(node:HTMLElement)=>node.textContent?.trim()||node.getAttribu
 const isHidden=(node:HTMLElement)=>node.hidden||node.style.display==='none'&&!node.hasAttribute('data-pb-original');
 
 export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:PortfolioRuntime}){
- useSyncExternalStore(runtime.subscribe,runtime.snapshot);
+ const epoch=useSyncExternalStore(runtime.subscribe,runtime.snapshot);
  const field=node as HTMLInputElement;
- const ref=(visible:any)=>runtime.bindFocus(node,visible?.nativeElement||visible?.input||visible?.resizableTextArea?.textArea||visible);
+ const originalText=()=>node instanceof HTMLInputElement||node instanceof HTMLTextAreaElement?node.value:'';
+ const visibleText=useRef<HTMLInputElement|HTMLTextAreaElement|null>(null);
+ const mirroredText=useRef(originalText());
+ // Let the browser own the live editor value, caret and undo stack. Mirror
+ // explicit changes made by the legacy engine without replaying local input.
+ useLayoutEffect(()=>{
+  const value=originalText();
+  if(value===mirroredText.current)return;
+  mirroredText.current=value;
+  const control=visibleText.current;if(control&&control.value!==value)control.value=value;
+ },[node,epoch]);
+ const ref=(visible:any)=>{
+  const control=visible?.input||visible?.resizableTextArea?.textArea||visible?.nativeElement||visible;
+  visibleText.current=control instanceof HTMLInputElement||control instanceof HTMLTextAreaElement?control:null;
+  runtime.bindFocus(node,control);
+ };
  const disabled=(field.disabled||runtime.services.permissions?.canWrite?.()===false&&node.matches('button.danger,button.primary'));
  const title=node.getAttribute('aria-label')||node.title||node.closest('label')?.textContent?.trim()||undefined;
  const visibleId='pb-'+runtime.id+'-'+nodeKey(node);
  const input=(v:unknown)=>runtime.fire(node,'input',v);
+ const textInput=(value:string)=>{input(value);mirroredText.current=originalText();};
  const commit=(v:unknown)=>{runtime.fire(node,'input',v);runtime.fire(node,'change');};
- const keyboard=(event:React.KeyboardEvent)=>{event.stopPropagation();if(!runtime.fire(node,event.type,undefined,event.nativeEvent))event.preventDefault();};
+ const keyboard=(event:React.KeyboardEvent)=>{
+  // Escape must reach the containing Ant modal; the runtime still keeps it inside the shadow root.
+  if(event.key!=='Escape')event.stopPropagation();
+  if(!runtime.fire(node,event.type,undefined,event.nativeEvent))event.preventDefault();
+ };
  if(node instanceof HTMLButtonElement){
   return <Button ref={ref} title={title} aria-label={title} disabled={disabled} danger={node.classList.contains('danger')} type={node.classList.contains('primary')?'primary':'default'}
    id={visibleId} onKeyDown={keyboard} onKeyUp={keyboard} onClick={event=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}}>{commandLabel(node)}</Button>;
@@ -32,7 +52,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    value={node.multiple?[...node.selectedOptions].map(x=>x.value):node.value} style={{minWidth:100,width:'100%'}}
    options={[...node.options].map(o=>({value:o.value,label:o.text,disabled:o.disabled||o.hidden}))} onChange={commit}/>;
  }
- if(node instanceof HTMLTextAreaElement)return <Input.TextArea ref={ref} value={node.value} disabled={node.disabled} readOnly={node.readOnly} rows={node.rows||3} maxLength={node.maxLength>0?node.maxLength:undefined} placeholder={node.placeholder} aria-label={title} onChange={e=>input(e.target.value)} onBlur={()=>runtime.fire(node,'change')} onKeyDown={keyboard} onKeyUp={keyboard}/>;
+ if(node instanceof HTMLTextAreaElement)return <Input.TextArea ref={ref} defaultValue={originalText()} disabled={node.disabled} readOnly={node.readOnly} rows={node.rows||3} maxLength={node.maxLength>0?node.maxLength:undefined} placeholder={node.placeholder} aria-label={title} onChange={e=>textInput(e.target.value)} onBlur={()=>runtime.fire(node,'change')} onKeyDown={keyboard} onKeyUp={keyboard}/>;
  if(!(node instanceof HTMLInputElement))return null;
  // A real, original file input must receive the trusted click; replacing it
  // with an Ant text input would lose FileList, accept and multiple semantics.
@@ -42,10 +62,10 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
  if(node.type==='radio')return <Radio ref={ref} name={node.name} checked={node.checked} disabled={node.disabled} aria-label={title} onChange={()=>runtime.fire(node,'click')}/>;
  if(node.type==='range')return <Slider min={Number(node.min)||0} max={Number(node.max)||100} step={node.step==='any'?0.1:Number(node.step)||1} value={Number(node.value)} disabled={node.disabled} onChange={input} onChangeComplete={()=>runtime.fire(node,'change')}/>;
  if(node.type==='number')return <InputNumber ref={ref} {...common} value={node.value===''?null:Number(node.value)} min={node.min?Number(node.min):undefined} max={node.max?Number(node.max):undefined} step={node.step==='any'?0.1:Number(node.step)||1} style={{width:'100%'}} onChange={input} onBlur={()=>runtime.fire(node,'change')}/>;
- if(node.type==='password')return <Input.Password ref={ref} {...common} autoComplete={node.autocomplete} value={node.value} maxLength={node.maxLength>0?node.maxLength:undefined} onChange={e=>input(e.target.value)} onBlur={()=>runtime.fire(node,'change')}/>;
+ if(node.type==='password')return <Input.Password ref={ref} {...common} autoComplete={node.autocomplete} defaultValue={originalText()} maxLength={node.maxLength>0?node.maxLength:undefined} onChange={e=>textInput(e.target.value)} onBlur={()=>runtime.fire(node,'change')}/>;
  const list=node.getAttribute('list'),datalist=list?runtime.shadow.getElementById(list):null;
  if(datalist)return <AutoComplete value={node.value} options={[...datalist.querySelectorAll('option')].map(o=>({value:o.value,label:o.label||o.value}))} onChange={input} onSelect={commit} filterOption={(term,option)=>String(option?.label).toLocaleLowerCase().includes(term.toLocaleLowerCase())}><Input {...common} onBlur={()=>runtime.fire(node,'change')}/></AutoComplete>;
- return <Input ref={ref} {...common} type={['color','date','time','email','url','search'].includes(node.type)?node.type:'text'} value={node.value} maxLength={node.maxLength>0?node.maxLength:undefined} autoComplete={node.autocomplete} onChange={e=>input(e.target.value)} onBlur={()=>runtime.fire(node,'change')} onPressEnter={()=>{runtime.fire(node,'change');if(node.form)node.form.requestSubmit();}}/>;
+ return <Input ref={ref} {...common} type={['color','date','time','email','url','search'].includes(node.type)?node.type:'text'} defaultValue={originalText()} maxLength={node.maxLength>0?node.maxLength:undefined} autoComplete={node.autocomplete} onChange={e=>textInput(e.target.value)} onBlur={()=>runtime.fire(node,'change')} onPressEnter={()=>{runtime.fire(node,'change');if(node.form)node.form.requestSubmit();}}/>;
 }
 
 // Canvas, document preview, rich text and crop geometry remain native objects.

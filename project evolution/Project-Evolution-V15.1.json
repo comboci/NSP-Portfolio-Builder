@@ -3828,14 +3828,14 @@
         "Exercise Tab/Shift+Tab, Enter, Escape, Ctrl+A/C/V/Z, keyboard focus in modal, canvas and host outside module.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Parent keyboard workflow continues while RR-301 V372 candidate is reproduced; primary canvas keyboard focus is separate from native text editing.",
+      "observed": "Partial coverage: verified normal settled modal, real clipboard, text undo, Tab/Shift+Tab, Escape and isolated host Enter. The independent real canvas focus path failed and first-frame input race remains. Those are RR-302 and RR-303. Confirmed narrow V372 text/Escape improvements RR-301; no full pass.",
       "expected": "Focus stays appropriate; commands fire once; host shortcuts not captured when outside module.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -3868,21 +3868,23 @@
         "Enumerate every runtime-rendered on* handler from all visited screens, parse with actual interpreter and invoke representative safe paths incl conditions, assignments and callbacks.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Enumerate actually rendered authored handler events during visited browser routes; parse through exact source interpreter and run representative benign conditional, assignment and callback controls.",
       "expected": "Unsupported AST or missing binding produces a logged defect; no eval fallback, no swallowed exception or lost action.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-116/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -11305,22 +11307,22 @@
       "mission": "PB-V369-SIM-AUDIT-01",
       "sequence": 211,
       "phase": "19-FOLLOW-UP",
-      "title": "Preserve keyboard and native edit history in mirrored input and isolated modal focus",
+      "title": "Preserve native post-open text edit history and allow Escape in mirrored controls",
       "type": "confirmed_defect",
       "screen_or_flow": "Visible tools and canvas of actually opened Portfolio page",
       "reproduction_steps": [
         "Use actual released frontend mounted inside private host over disposable SQLite. Open existing synthetic page into native editor.",
-        "With Page Number form focused, press Ctrl+A, Backspace, type, copy, paste and Undo; verify exact intermediate text and no side effects.",
+        "After Chromium has finished the dialog entry animation, press Ctrl+A, Backspace, type, copy, paste and Undo; verify exact intermediate text and no side effects.",
         "Verify native modal escapes properly and app-level shortcuts do not capture host input. Regard object-context canvas tests as separate assertions."
       ],
-      "observed": "V371 clear/typing and undo defect recorded with actual real browser image; latest V372 candidate under regression. Do not qualify until repeated pass.",
-      "expected": "Browser keeps selection, cleared value, normal copy/paste and undo history. Tab and Escape belong to modal while active and host shortcuts outside module are independent.",
+      "observed": "Exact V371 frontend isolated settled control failed native Undo after real clipboard Paste; candidate V372 three fresh settled Chrome cases pass clear, type, Ctrl+A/C/V/Z, Tab/Shift+Tab and Escape; host Enter fires once. Actual standalone login, editor and unsaved write-fault regression PASS. First animated-frame issue is independently RR-303, native canvas focus is RR-302. No indiscriminate full RR-115 pass.",
+      "expected": "After dialog opening animation, legacy input clears, types, pastes and undoes without reverting or changing unrelated state. Escape reaches the anticipated containing modal.",
       "severity": "high",
       "source_commit": "0a9136deb419c403d586dd21b109f4f80554eb4f",
       "fix_commit": null,
-      "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "fix_version": "372.0.0",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-115"
@@ -11328,6 +11330,92 @@
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-301/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Frontend/src/portfolio.css",
+        "server/Frontend/src/runtime.ts"
+      ]
+    },
+    {
+      "id": "RR-302",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 212,
+      "phase": "19-FOLLOW-UP",
+      "title": "Keep canvas keyboard focus with native pointer gestures in a narrow or embedded host",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Visible tools and canvas of actually opened Portfolio page",
+      "reproduction_steps": [
+        "Enter authored standalone module in synthetic host and open existing editable page. Focus an outside host control.",
+        "Click blank native canvas normally, check document and shadow focus, use real browser clipboard text and ordinary Ctrl+V.",
+        "Select object through normal UI; verify internal object copy/paste then one Undo."
+      ],
+      "observed": "Real V372 canvas remained without focus after normal click in synthetic host and Ctrl+V produced zero objects. Isolated tabindex and local pointer-focus trials did not pass and were withdrawn (no canvas source change in V372). Direct native canvas object commands remain unqualified.",
+      "expected": "Canvas pointer transfer focuses the stable accessible canvas without stealing focus of text fields. Object commands apply once and host control remains independent.",
+      "severity": "high",
+      "source_commit": "0a9136deb419c403d586dd21b109f4f80554eb4f",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-115"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-302/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Frontend/src/portfolio.css",
+        "server/Frontend/src/runtime.ts"
+      ]
+    },
+    {
+      "id": "RR-303",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 213,
+      "phase": "19-FOLLOW-UP",
+      "title": "Do not lose keyboard edits during first modal animation frames",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Visible tools and canvas of actually opened Portfolio page",
+      "reproduction_steps": [
+        "Enter Page Number dialog in actual real Chrome.",
+        "Before opening animation completes, perform Ctrl+A then Backspace and record real selection and beforeinput/input values.",
+        "Compare after-animations control; repair only verified first-frame lifecycle defect."
+      ],
+      "observed": "Confirmed intermittent first Backspace reset while modal entry animation still running. After-animation controls pass. Candidate does not claim this timing gap fixed.",
+      "expected": "An enabled visible input never loses the first edit while the modal is opening, or clearly cannot be edited until ready.",
+      "severity": "high",
+      "source_commit": "0a9136deb419c403d586dd21b109f4f80554eb4f",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-115"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-303/manifest.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -12295,13 +12383,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-115",
+    "current_task": "RR-116",
     "execution_summary": {
-      "NOT_RUN": 177,
-      "PASS": 31,
-      "FAIL": 0,
+      "NOT_RUN": 176,
+      "PASS": 32,
+      "FAIL": 3,
       "BLOCKED": 1,
-      "IN_PROGRESS": 2
+      "IN_PROGRESS": 1
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -12326,12 +12414,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-115",
-      "recorded_at": "2026-12-15T20:09:19.967850+00:00",
+      "task": "RR-116",
+      "recorded_at": "2026-12-15T20:15:13.021334+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "2b2d0be70fa6406a3fdfdae5fe031cd217e24192",
-      "input_tree": "17559d4e7f74102b829e8e90b2049e20616b40b6",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/manifest.json"
+      "input_commit": "f8dee81e4c3244f5aa6914ec41df0d47e223fc97",
+      "input_tree": "9d06699925b51a966081c3e00cd06237cb9919d8",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-116/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
