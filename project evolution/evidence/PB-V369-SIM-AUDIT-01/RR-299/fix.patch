@@ -1,0 +1,18 @@
+diff --git a/server/Frontend/src/legacy-surface.tsx b/server/Frontend/src/legacy-surface.tsx
+index 9e853ab..983089c 100644
+--- a/server/Frontend/src/legacy-surface.tsx
++++ b/server/Frontend/src/legacy-surface.tsx
+@@ -4,8 +4,12 @@ import {Alert,AutoComplete,Button,Checkbox,Collapse,Form,Input,InputNumber,Menu,
+ import type {PortfolioRuntime} from './runtime';
+ 
+ const ids=new WeakMap<Node,string>();let serial=0;
+-export const nodeKey=(node:Node)=>{let id=ids.get(node);if(!id){id='node-'+ ++serial;ids.set(node,id);}return id;};
+ const nativeMarkers=new WeakMap<Node,HTMLElement>();
++// A moved native surface and its inert source marker are the same React item.
++export const nodeKey=(node:Node)=>{
++ const identity=nativeMarkers.get(node)??node;
++ let id=ids.get(identity);if(!id){id='node-'+ ++serial;ids.set(identity,id);}return id;
++};
+ const commandLabel=(node:HTMLElement)=>node.textContent?.trim()||node.getAttribute('aria-label')||node.title||'عملیات';
+ const isHidden=(node:HTMLElement)=>node.hidden||node.style.display==='none'&&!node.hasAttribute('data-pb-original');
+ 

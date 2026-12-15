@@ -29,7 +29,7 @@ export class PortfolioRuntime {
   this.prefix=new URL(services.baseUrl,location.href);
   if(this.prefix.origin!==location.origin||!this.prefix.pathname.endsWith('/'))throw Error('Portfolio requires a same-origin backend base ending in /.');
   this.notifications=services.notifications||{error:text=>window.alert(text),info:text=>window.alert(text)};
-  this.body.className='pb-runtime-body';this.body.dir='rtl';this.body.tabIndex=-1;
+  this.body.className='pb-runtime-body';this.body.dataset.pbRuntimeHost='';this.body.dir='rtl';this.body.tabIndex=-1;
   this.source.className='pb-source pb-engine-source pb-imperative';this.head.className='pb-source';
   this.reactHost.dataset.pbReactRoot='';this.portals.dataset.pbReactRoot='';this.portals.className='pb-portals';
   this.printHost.className='pb-print-host';this.body.append(this.head,this.source,this.reactHost,this.portals,this.printHost);shadow.append(this.body);

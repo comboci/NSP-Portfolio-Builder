@@ -1,0 +1,30 @@
+{
+  "scope": "disposable synthetic account",
+  "initExit": 0,
+  "checks": {
+    "savedLogout": {
+      "http": 200,
+      "workspaceAfterLogout": 401,
+      "formerSessionAfterLogout": 401
+    },
+    "cookieExpiry": {
+      "clientExpiredCookie": true,
+      "sessionHttp": 401,
+      "loginRedirect": true,
+      "serverElapsed8h": "NOT_RUN"
+    }
+  },
+  "health": {
+    "status": "ready",
+    "service": "NSP.Portfolio.Server",
+    "schema": 3,
+    "databaseProvider": "SQLite",
+    "version": "371.0.0",
+    "browserVersion": 371,
+    "protocol": "http",
+    "releaseId": null,
+    "commit": null
+  },
+  "status": "PASS",
+  "utc": "2026-12-15T19:44:19.675Z"
+}

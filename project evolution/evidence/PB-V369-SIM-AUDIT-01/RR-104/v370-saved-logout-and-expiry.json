@@ -1,0 +1,31 @@
+{
+  "scope": "disposable synthetic account",
+  "initExit": 0,
+  "checks": {
+    "savedLogout": {
+      "http": 200,
+      "workspaceAfterLogout": 401,
+      "formerSessionAfterLogout": 401
+    },
+    "cookieExpiry": {
+      "clientExpiredCookie": true,
+      "sessionHttp": 401,
+      "loginRedirect": true,
+      "serverElapsed8h": "NOT_RUN"
+    }
+  },
+  "health": {
+    "status": "ready",
+    "service": "NSP.Portfolio.Server",
+    "schema": 3,
+    "databaseProvider": "SQLite",
+    "version": "370.0.0",
+    "browserVersion": 370,
+    "protocol": "http",
+    "releaseId": null,
+    "commit": null
+  },
+  "status": "FAIL",
+  "error": "TimeoutError: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'باز کردن', exact: true }).first() to be visible\n",
+  "utc": "2026-12-15T19:36:49.457Z"
+}

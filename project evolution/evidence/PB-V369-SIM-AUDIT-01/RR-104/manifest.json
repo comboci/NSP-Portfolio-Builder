@@ -4,12 +4,38 @@
   "input_commit": "215faa2f27d55329bdfcd6fe2150c363e51b6165",
   "input_tree": "6563047fcc6fc67b819f43f53661c8bb635e42ce",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-15T23:04:33.075738+03:30",
+  "recorded_at_tehran": "2026-12-15T23:15:17.884978+03:30",
   "started_at": "2026-12-15T19:34:33.070931+00:00",
-  "recorded_at": "2026-12-15T19:34:33.070931+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Verify conventional logout, cookie expiry and observable pending edit guard in real browser against isolated account-mode SQLite.",
+  "recorded_at": "2026-12-15T19:45:17.879439+00:00",
+  "status": "PASS",
+  "observed": "Real logout 200; prior-session and workspace both 401 on exact V371. Explicitly expired cookie caused real browser reauthentication. In real editor, deliberately failed writes left Page Number draft visible and SQLite unchanged, account navigation did not occur. Natural eight-hour server expiry NOT_RUN; no operational claims.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-104/v371-editor-draft-guard.json",
+      "size": 1263,
+      "sha256": "49a455928c7127e655913bf1925d09767aea7f49662cacec72008501e0ab8738"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-104/v371-saved-logout-expiry.json",
+      "size": 663,
+      "sha256": "09b6274e30321fd0588c3bbac9ec48e994f5d049ef386e7cb004d6950017f7a8"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-104/browser-artifacts.txt",
+      "size": 1480,
+      "sha256": "6c92648cae80d156f58b1aadd8a9d9a57a6e8857edcbe4c6a0981abeb4f5d9c6"
+    },
+    {
+      "lab_relative_path": "output/RR-104-v371-saved/RR-104-V371-login-required-after-logout.png",
+      "size": 15172,
+      "sha256": "54d77f459be45bdf2870c01f7bc975f370800981779b32264272f328cbe5fa6f"
+    },
+    {
+      "lab_relative_path": "output/RR-104-unsaved-v371-visible/RR-104-V371-unsaved-page-number-guard.png",
+      "size": 99244,
+      "sha256": "38380192bc2b67158d774d3e35273d9d7d1a2ecd5d2113a50829ce4100650429"
+    }
+  ]
 }
