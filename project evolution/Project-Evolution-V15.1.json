@@ -5148,14 +5148,14 @@
         "Rotate via control, inspect numerical angle and bounds, perform combined translation/resize.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Started real rotation, selection handles, coordinate bounds, combined drag/resize and reload geometry-oracle verification.",
+      "observed": "Actual V382 real rotation knob with Shift snapped to 30°, initial geometry unchanged; real transformed AABB and eight handles independently matched trigonometric oracle accounting for the 2px border. Actual rotated object translated +26/+35, then local east handle added 30px width (96→126), keeping 80px height, the physical west anchor and angle. Reload preserved entire object and all transformed handles; authoritative PB_Page verified raw geometry, SQLite integrity/FK passed.",
       "expected": "Transform matches geometry oracle and persists; selection handles align.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -5188,21 +5188,23 @@
         "Use toolbar/context menu and shortcuts to copy/cut/paste selected objects in same page and cross-page where supported.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Started actual selected-object clipboard flows in same-page and destination-page contexts with browser shortcuts and visible controls.",
       "expected": "New IDs and correct geometry/reference remap; cut removes once, source unchanged on copy.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-149/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -13297,10 +13299,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-148",
+    "current_task": "RR-149",
     "execution_summary": {
-      "NOT_RUN": 145,
-      "PASS": 70,
+      "NOT_RUN": 144,
+      "PASS": 71,
       "FAIL": 13,
       "BLOCKED": 4,
       "IN_PROGRESS": 1
@@ -13328,12 +13330,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-148",
-      "recorded_at": "2026-12-15T22:22:10.062112+00:00",
+      "task": "RR-149",
+      "recorded_at": "2026-12-15T22:23:40.605244+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "e1b11af2171c256b30eea71745fa3e8bbdf98db0",
-      "input_tree": "cfdd0f5633dba4b22ebda6c9a73b788fe8054382",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-148/manifest.json"
+      "input_commit": "4c98a2a0e81a52be9a8ef1679557865da596d632",
+      "input_tree": "045aed9dc339a1d4733bd8e5f6e817ffdd35e181",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-149/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
