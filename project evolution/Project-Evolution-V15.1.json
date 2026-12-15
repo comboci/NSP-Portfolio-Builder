@@ -4308,14 +4308,14 @@
         "Rename and duplicate selected portfolio with page-level objects; compare copy and original.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Rename and duplicate one actual populated portfolio with page objects in real V373 UI; verify new page/object IDs and original controls, image digest and independence.",
+      "observed": "Actual V373 populated portfolio renamed and duplicated in Chromium. Distinct portfolio, page and two object IDs; exact text/image/geometry preserved, including an image rehydrated from its real content store. Renaming copy did not change source. SQLite composite page IDs agreed and actual copied native editor displayed both objects and Page Number control. Three real images.",
       "expected": "Changes isolated, references remapped correctly, no loss of controls.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -4348,21 +4348,23 @@
         "Delete non-active and active disposable portfolios; test last remaining portfolio policy and cancel.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual V373 Chrome over disposable SQLite. Cancel no change. Delete non-active kept current portfolio; delete active moved to remaining valid fallback; delete last kept project with null activePortfolioId and zero pages. Each confirmed delete returned one 200 and one revision, removed only corresponding SQLite portfolio/pages, FK intact and independent other project unchanged.",
       "expected": "Correct fallback active portfolio; only targeted records removed, no orphan references.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-128/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -4386,21 +4388,23 @@
         "Expand/collapse rows, filter names, paginate, select nested page and restore after reload/back.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Test an actual paginated project registry with filtering, exact row actions, expanding/collapsing, nested page selection and reload/back on disposable SQLite.",
       "expected": "Actions target exact IDs independent of list order/filter; no stale index mapping.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-129/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12534,10 +12538,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-127",
+    "current_task": "RR-129",
     "execution_summary": {
-      "NOT_RUN": 165,
-      "PASS": 39,
+      "NOT_RUN": 163,
+      "PASS": 41,
       "FAIL": 8,
       "BLOCKED": 3,
       "IN_PROGRESS": 1
@@ -12565,12 +12569,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-127",
-      "recorded_at": "2026-12-15T20:43:12.187232+00:00",
+      "task": "RR-129",
+      "recorded_at": "2026-12-15T20:46:40.681839+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "1af472db773c3e9d79126fed7e3c197926c89c06",
-      "input_tree": "4b7e6725296edacc355458a18e65464454dc60ee",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-127/manifest.json"
+      "input_commit": "a58b45036bd823c91851c739d28c85e5e3c4d610",
+      "input_tree": "a2fc52f1eaf14af5aa64223a5e9eee1e6c455cee",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-129/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
