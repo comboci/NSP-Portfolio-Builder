@@ -5028,7 +5028,7 @@
         "Draw line, adjust endpoints, thickness, color, rotation and move between layers.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual V381 line inserted; endpoints via x=118/y=142/w=165 and 24°; exact RGB 166/40/69 and CSS stroke 6px. Browser Layers transferred to the newly created local layer. Toolbar Undo preserved geometry/style and restored original layer; Ctrl+Y worked and persisted through real reload. Native A4 4-page PDF independently measured 24.01° and correct painted endpoints, RGB and stroke. Toolbar Redo remained ineffective after two actual attempts including after settled save; separate RR-321, not counted as passing.",
+      "observed": "Actual V381/V382 line; exact x=118/y=142/w=165/24°, RGB 166/40/69 and CSS 6px, actual layer transfer, Undo and Ctrl+Y persisted after reload. Four-page native A4 PDF measured 24.01° and correct ink/endpoints. RR-321 corrected previous toolbar assessment: offscreen guard blocked mutation as designed; true toolbar Redo worked and persisted when the edited page was onscreen. No product fix for the guard.",
       "expected": "Endpoints and style maintained through save, undo and PDF.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
@@ -5228,14 +5228,14 @@
         "Delete individual and multi-selected objects, cancel, attempt locked item changes; undo/redo.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Started real toolbar/keyboard delete scope, cancellation of Region deletion, locked item drag/delete no-ops, and exact visible Undo/Redo.",
+      "observed": "Actual V382 Chromium/SQLite: one selected shape delete removed only it; genuine Undo exact and Redo removed only that shape. Native Region/children confirmation explicitly dismissed; exact object collection unchanged. Locked text drag and Delete no-op with no writes; unlocked. Multi-select shape+image only, Delete, exact Undo and only-two Redo. Reload and direct PB_Page confirmed exact survivors, integrity OK/FK 0. The visible Redo control worked for both delete cases.",
       "expected": "Only intended objects affected; lock respected, undo restores exact object state.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -5268,21 +5268,23 @@
         "Create overlapping objects, bring forward/back, move to layer, hide/show, lock/unlock layer.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Started actual overlapping canvas, z-order, independent layer visibility and PDF appearance test; layer lock/unlock availability is being verified, not assumed.",
       "expected": "Screen and PDF order match resolved scene; layer state persisted independently.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-151/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12226,21 +12228,21 @@
       "mission": "PB-V369-SIM-AUDIT-01",
       "sequence": 231,
       "phase": "19-FOLLOW-UP",
-      "title": "Repair ineffective visible Redo button after line layer history Undo",
-      "type": "confirmed_defect",
+      "title": "Verify viewport guard and genuine line layer Redo",
+      "type": "verification_correction",
       "screen_or_flow": "Page Designer affected visible Redo button",
       "reproduction_steps": [
         "In V381 move an actual line into another local layer and wait for save.",
         "Use visible Undo, then the visible Redo after save settlement. Compare API/SQLite to Ctrl+Y on the same state."
       ],
-      "observed": "Reproduced twice in actual Chromium V381: visible Redo did not reapply the layer transfer immediately or after waited prior save; same native Ctrl+Y did. No code fixed yet.",
-      "expected": "Visible Redo restores the same line and layer as keyboard Redo and persists it to SQLite.",
+      "observed": "Correction: earlier visible Redo no-op was the intentional offscreen-page guard, not a product defect. On identical actual line transfer, scrolled canvas to 0 (edited page not visible): true toolbar click did not mutate. Returned to canvas scroll 2325 (edited page visibly in viewport): true toolbar Redo persisted same layer and object; actual reload and PDF path continued. No product code changed for this result; prior raw negative evidence preserved.",
+      "expected": "Offscreen safety prevents mutation; the visible viewport allows Redo to restore the same layer.",
       "severity": "high",
       "source_commit": "6cddb8bb11d117f1caf228926aa33f17327ef329",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-145"
@@ -13344,11 +13346,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-150",
+    "current_task": "RR-151",
     "execution_summary": {
-      "NOT_RUN": 143,
-      "PASS": 72,
-      "FAIL": 14,
+      "NOT_RUN": 142,
+      "PASS": 74,
+      "FAIL": 13,
       "BLOCKED": 4,
       "IN_PROGRESS": 1
     },
@@ -13375,12 +13377,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-150",
-      "recorded_at": "2026-12-15T22:29:28.096916+00:00",
+      "task": "RR-151",
+      "recorded_at": "2026-12-15T22:32:07.442479+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "152af3329a92fb948bd8e0b0d1b8f38cb0a893ef",
-      "input_tree": "22b2744dd2e094331356e091be923ef582894fea",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-150/manifest.json"
+      "input_commit": "035995bc780746a2bd2fd96f32f6577bf5231c83",
+      "input_tree": "93055473ebd5169c63ba2a6d19531bcd321ea778",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-151/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

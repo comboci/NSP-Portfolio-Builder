@@ -4,12 +4,28 @@
   "input_commit": "152af3329a92fb948bd8e0b0d1b8f38cb0a893ef",
   "input_tree": "22b2744dd2e094331356e091be923ef582894fea",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T01:59:28.100717+03:30",
+  "recorded_at_tehran": "2026-12-16T02:01:19.861816+03:30",
   "started_at": "2026-12-15T22:29:28.096916+00:00",
-  "recorded_at": "2026-12-15T22:29:28.096916+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Started real toolbar/keyboard delete scope, cancellation of Region deletion, locked item drag/delete no-ops, and exact visible Undo/Redo.",
+  "recorded_at": "2026-12-15T22:31:19.855958+00:00",
+  "status": "PASS",
+  "observed": "Actual V382 Chromium/SQLite: one selected shape delete removed only it; genuine Undo exact and Redo removed only that shape. Native Region/children confirmation explicitly dismissed; exact object collection unchanged. Locked text drag and Delete no-op with no writes; unlocked. Multi-select shape+image only, Delete, exact Undo and only-two Redo. Reload and direct PB_Page confirmed exact survivors, integrity OK/FK 0. The visible Redo control worked for both delete cases.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-150/results.json",
+      "size": 669,
+      "sha256": "2baab68afac4d8345ff6abcedf339dee444bf878a14b34d1ca3b5b497b98519f"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-150/delete_lock_actual.cjs",
+      "size": 16704,
+      "sha256": "d07ea248815109e46f5a98fa623cfedae7fa36e14907a8f37895c740672dc8b6"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-150/populated-kestrel.log",
+      "size": 458,
+      "sha256": "3033998eac508f82fa0cd465d829938344d35fb47fd67cc2a80126cbb761ad96"
+    }
+  ]
 }
