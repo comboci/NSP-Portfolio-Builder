@@ -4,12 +4,43 @@
   "input_commit": "10d66959634df73689f32bc074bd920c79e0223a",
   "input_tree": "7667ff7d1000f02d098360e72f2a1e9c3dfa3503",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-15T22:56:20.011847+03:30",
+  "recorded_at_tehran": "2026-12-15T22:59:18.113348+03:30",
   "started_at": "2026-12-15T19:26:20.006810+00:00",
-  "recorded_at": "2026-12-15T19:26:20.006810+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Use separate disposable account-mode SQLite initialization, login through actual browser and verify sanitized metadata, credential hashing and session behavior.",
+  "recorded_at": "2026-12-15T19:29:18.107600+00:00",
+  "status": "PASS",
+  "observed": "Two actual V370 first-install local logins succeeded with anonymous bypass disabled. SQLite has one enabled manager, IdentityV3 PBKDF2 210000 iterations, integrity ok, no credential data in actual workspace projection or plaintext in checked logs. Authenticated Chrome dashboard visible; fixture cookies/secret bytes excluded.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-101/results.json",
+      "size": 1000,
+      "sha256": "345ba520ea4bf0f9fade7dfab1038e52871675457ffc48d285fa14d0d4ee9a63"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-101/browser-artifacts.txt",
+      "size": 514,
+      "sha256": "0a2d1229c29769a09d08a115526a8b53b2b7bef4d7eb57249b91444298f1bfb4"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-101/qualification-note.txt",
+      "size": 642,
+      "sha256": "c264486a94935b7b2208ac98aafa4d96e031a5a17ae6655f155b37d0c7a93f50"
+    },
+    {
+      "lab_relative_path": "output/RR-101/RR-101-V370-login-export-projection-run.png",
+      "size": 15233,
+      "sha256": "84a9b3f8437e48765a4e32a5e5ddf0a6a4a465cb95c71acd0115b19871d705e7"
+    },
+    {
+      "lab_relative_path": "output/RR-101/RR-101-V370-manager-dashboard.png",
+      "size": 49799,
+      "sha256": "2433f8659401b62fb1fcf026e7f9f7ab6fcea81784b0cf9e588d9c8311133177"
+    },
+    {
+      "lab_relative_path": "output/RR-101/RR-101-V370-post-login-actions.zip",
+      "size": 38786,
+      "sha256": "8e17293fec2c316d1ceabd3d591bede6571f662cef23c7cc698b927546381772"
+    }
+  ]
 }
