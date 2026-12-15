@@ -5108,14 +5108,14 @@
         "Drag text/shape/image using pointer, resize all handles including edges, test snap and minimum size.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Started actual trusted pointer move/resize gesture lab: text, shape and image; measure eight edge/corner handles, grid snap and min size.",
+      "observed": "Actual V382 Chromium+SQLite: trusted pointer moved text, rectangle and visibly bound image exactly +22/+14 with unchanged size. All four corners and four edges advanced the rectangle by independently predicted offsets (8/8); attempted negative resize clamped width to 1 without altering height. One visible Undo reverted minimum resize; actual during-drag grid overlay matched the final right edge and vertical midpoint; one visible Undo reverted only snapped movement. Reload + DB integrity/FK verified. First harness offscreen/focus attempts did not constitute product failures.",
       "expected": "Coordinates match expected deltas, no jump/negative/NaN, one history entry per gesture.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -5148,21 +5148,23 @@
         "Rotate via control, inspect numerical angle and bounds, perform combined translation/resize.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Started real rotation, selection handles, coordinate bounds, combined drag/resize and reload geometry-oracle verification.",
       "expected": "Transform matches geometry oracle and persists; selection handles align.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-148/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12273,8 +12275,8 @@
       "expected": "The real selectable picker dialog opens, and a permitted selection updates only the intended object; closing without selection is a no-op.",
       "severity": "high",
       "source_commit": "a990cf69fad956d679a2dec9208c74db8c0d820b",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "e1b11af2171c256b30eea71745fa3e8bbdf98db0",
+      "fix_version": "382.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -12316,8 +12318,8 @@
       "expected": "The authorized ordinary image control removes the source fields, not the object or the originals. The action is not offered for an Office-bound image; locked/inherited rules remain.",
       "severity": "high",
       "source_commit": "a990cf69fad956d679a2dec9208c74db8c0d820b",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "e1b11af2171c256b30eea71745fa3e8bbdf98db0",
+      "fix_version": "382.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -13295,10 +13297,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-147",
+    "current_task": "RR-148",
     "execution_summary": {
-      "NOT_RUN": 146,
-      "PASS": 69,
+      "NOT_RUN": 145,
+      "PASS": 70,
       "FAIL": 13,
       "BLOCKED": 4,
       "IN_PROGRESS": 1
@@ -13326,12 +13328,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-147",
-      "recorded_at": "2026-12-15T22:18:53.990083+00:00",
+      "task": "RR-148",
+      "recorded_at": "2026-12-15T22:22:10.062112+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "a990cf69fad956d679a2dec9208c74db8c0d820b",
-      "input_tree": "248bbcda00be6854913141b20d43866eac7d2d3c",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-147/manifest.json"
+      "input_commit": "e1b11af2171c256b30eea71745fa3e8bbdf98db0",
+      "input_tree": "cfdd0f5633dba4b22ebda6c9a73b788fe8054382",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-148/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
