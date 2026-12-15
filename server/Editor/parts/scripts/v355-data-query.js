@@ -341,33 +341,63 @@
   const reload=btn('Reload Settings',()=>void loadSettings());
   actions.append(test,save,reload);host.append(title,note,form,actions,message);
   let busy=false,ready=false,observedConnection=null;
-  const buttons=()=>{test.disabled=save.disabled=busy||!ready;reload.disabled=busy;};
+  let savedIdentity=null, testedIdentity=null;
+  const identity=()=>JSON.stringify([url.value.trim(),username.value.trim()]);
+  const clearTest=()=>{
+   password.value='';testedIdentity=null;
+   password.placeholder=identity()===savedIdentity?'Saved securely — leave blank to retain':'Enter password';
+   if(ready&&!busy)statusText(message,'Connection details changed. Test or save again.');
+  };
+  const forgetPassword=()=>{password.value='';testedIdentity=null;};
+  const detach=new MutationObserver(()=>{
+   if(!host.isConnected||!host.contains(password)){
+    forgetPassword();detach.disconnect();window.removeEventListener('pagehide',forgetPassword);
+   }
+  });
+  detach.observe(document.body,{childList:true,subtree:true});
+  window.addEventListener('pagehide',forgetPassword);
+  for(const input of [url,username])input.addEventListener('input',clearTest);
+  password.addEventListener('input',()=>{testedIdentity=null;});
+  const buttons=()=>{test.disabled=save.disabled=busy||!ready;reload.disabled=busy;url.disabled=username.disabled=password.disabled=busy;};
   async function submit(commit){
-   if(busy||!ready||officeConfigurationPending)return;busy=true;buttons();statusText(message,commit?'Testing and saving…':'Testing…');
+   if(busy||!ready||officeConfigurationPending)return;
+   const target=identity();
+   if(testedIdentity!==null&&testedIdentity!==target)clearTest();
+   if(!password.value&&target!==savedIdentity){
+    statusText(message,'Enter the password for this server and user.');password.focus();return;
+   }
+   busy=true;buttons();statusText(message,commit?'Testing and saving…':'Testing…');
    if(commit){officeConfigurationPending=true;resetOfficeStatus(null);}
    const payload={baseUrl:url.value.trim(),userName:username.value.trim(),password:password.value,
     expectedConnectionId:observedConnection};
-   password.value='';
+   testedIdentity=null;
    try{const r=await api(commit?'office-connection':'office-connection/test',commit?'PUT':'POST',payload);
     if(r?.status!=='Connected'||r.saved!==commit)throw Error('Connection was not confirmed.');
+    if(commit)savedIdentity=target;
+    else if(host.isConnected&&target===identity()&&password.value===payload.password)testedIdentity=target;
     if(commit){if(!validConnectionId(r.connectionId))throw Error('Saved connection identity was not confirmed.');officeConfigurationPending=false;observedConnection=r.connectionId;resetOfficeStatus(r.connectionId);password.placeholder='Saved securely — leave blank to retain';}
     const checks=Array.isArray(r.checks)?r.checks.map(c=>String(c.entity)+': '+(c.ok?'OK · '+String(c.detail||''):String(c.detail||'Unavailable'))).join(' · '):
      'Projects: '+(r.projects?'Yes':'No')+' · Persons/Companies: '+(r.parties?'Yes':'No');
     statusText(message,(commit?'Connected · Saved':'Connected · Test only (not saved)')+' · '+checks+
      (r.supportsRelated?' · Related query API: available':' · Related query API: update or verify Office'));
    }catch(error){
-    if(commit){ready=false;resetOfficeStatus(null);}
-    statusText(message,String(error.message||error)+(commit?' · Reload Settings before another save.':''));
+    const invalidInput=error.status===400||
+     (error.status===503&&/^Enter (the password for the new server or user|a valid Office (password|user name))\.$/.test(error.message))||
+     (error.status===502&&/^Office request failed \(HTTP (401|403)\)$/.test(error.message));
+    const reloadNeeded=error.code==='OFFICE_SOURCE_CHANGED'||(commit&&!invalidInput);
+    if(reloadNeeded){ready=false;resetOfficeStatus(null);}
+    statusText(message,String(error.message||error)+(reloadNeeded?' · Reload Settings before another save.':''));
    }
-   finally{if(commit)officeConfigurationPending=false;payload.password='';busy=false;buttons();}
+   finally{if(testedIdentity===null)password.value='';if(commit)officeConfigurationPending=false;payload.password='';busy=false;buttons();}
   }
   async function loadSettings(){
-   if(busy||officeConfigurationPending)return;busy=true;ready=false;buttons();
+   if(busy||officeConfigurationPending)return;testedIdentity=savedIdentity=null;password.value='';busy=true;ready=false;buttons();
    try{
     const r=await readOfficeStatus();
     if(!host.isConnected)return;
     url.value=r.baseUrl||'http://localhost:8085';username.value=r.userName||'';password.value='';
     observedConnection=r.configured?r.connectionId:null;
+    testedIdentity=null;savedIdentity=r.configured&&r.passwordSet?identity():null;
     password.placeholder=r.passwordSet?'Saved securely — leave blank to retain':'Enter password';
     ready=true;statusText(message,(r.configured?'Configured · ':'Not Connected · ')+r.status);
    }catch(error){if(host.isConnected)statusText(message,String(error.message||error));}
