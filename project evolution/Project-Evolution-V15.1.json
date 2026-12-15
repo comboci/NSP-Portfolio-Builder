@@ -3348,14 +3348,14 @@
         "Change synthetic admin password; reject short/same/wrong-current password; login old then new and reload.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Use another private account-mode DB; run real browser password change, invalid current/same/short forms, old/new credential outcomes and persisted workspace integrity.",
+      "observed": "Actual password change from local account UI succeeded, three invalid requests rejected without hash/stamp mutation, password hash and session stamp changed only after valid action, old password/session revoked, new password survived real browser reload, unchanged SQLite workspace revision/payload and clean integrity.",
       "expected": "Only new password works; existing project data unchanged; session/password UX correct.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -3388,21 +3388,23 @@
         "Logout from account page with saved and unsaved editor work; expire cookie in test service; reopen protected API/UI.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Verify conventional logout, cookie expiry and observable pending edit guard in real browser against isolated account-mode SQLite.",
       "expected": "Protected data not served after logout; draft protected when required; reauthentication follows current policy.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-104/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12137,10 +12139,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-103",
+    "current_task": "RR-104",
     "execution_summary": {
-      "NOT_RUN": 189,
-      "PASS": 18,
+      "NOT_RUN": 188,
+      "PASS": 19,
       "FAIL": 0,
       "BLOCKED": 0,
       "IN_PROGRESS": 1
@@ -12168,12 +12170,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-103",
-      "recorded_at": "2026-12-15T19:33:43.904525+00:00",
+      "task": "RR-104",
+      "recorded_at": "2026-12-15T19:34:33.070931+00:00",
       "execution_status": "IN_PROGRESS",
       "input_commit": "215faa2f27d55329bdfcd6fe2150c363e51b6165",
       "input_tree": "6563047fcc6fc67b819f43f53661c8bb635e42ce",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-103/manifest.json"
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-104/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

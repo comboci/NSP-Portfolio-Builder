@@ -1,0 +1,47 @@
+{
+  "scope": "disposable synthetic account",
+  "initExit": 0,
+  "invalidCases": [
+    {
+      "name": "short",
+      "http": 400,
+      "accountStateUnchanged": true
+    },
+    {
+      "name": "same",
+      "http": 400,
+      "accountStateUnchanged": true
+    },
+    {
+      "name": "wrongCurrent",
+      "http": 400,
+      "accountStateUnchanged": true
+    }
+  ],
+  "health": {
+    "status": "ready",
+    "service": "NSP.Portfolio.Server",
+    "schema": 3,
+    "databaseProvider": "SQLite",
+    "version": "370.0.0",
+    "browserVersion": 370,
+    "protocol": "http",
+    "releaseId": null,
+    "commit": null
+  },
+  "actual": {
+    "changeHttp": 200,
+    "oldPasswordHttp": 401,
+    "newPasswordHttp": 200,
+    "previousSessionHttp": 401,
+    "credentialHashChanged": true,
+    "sessionStampChanged": true,
+    "sameWorkspacePayload": true,
+    "revision": 1,
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0,
+    "pageErrors": []
+  },
+  "status": "PASS",
+  "utc": "2026-12-15T19:33:51.393Z"
+}
