@@ -4828,14 +4828,14 @@
         "Open pages from list, canvas thumbnails, next/previous, history and reload; try missing/deleted target.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Started the next isolated page/template test after verified template apply/replace/undo.",
+      "observed": "Real V380 browser/SQLite: same page IDs selected from list and by adjacent canvas in both directions; viewing/scrolling without click left active editor unchanged. Back, Forward, F5, and rapid actual two-popstate traversals reached exact latest page with one active editor and no normal navigation writes. Deleted active target safely fell back to first; real Back to deleted route showed project list without resurrecting or changing DB. FK and integrity checks passed.",
       "expected": "Correct active page/route and safe fallback; stale callbacks cannot select wrong page.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -4868,21 +4868,23 @@
         "Enumerate actual enabled object/toolbox entries and object schemas at runtime; add at least one of every supported type to a fresh page.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Started the next verified-input object audit after completing page navigation and stale route fallbacks.",
       "expected": "Every offered object can be created or has a documented reproducible defect; coverage matrix tied to object type IDs.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-141/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12048,7 +12050,7 @@
       "expected": "Only the true chooser’s own guarded confirmation may replace. Cancel changes nothing. Undo restores previous page-template identity, object ownership and geometry without touching any sibling or master.",
       "severity": "high",
       "source_commit": "1411f18a6111c96335e954304c4c5c974184853c",
-      "fix_commit": null,
+      "fix_commit": "7a636c353912633b42d3db02e9f15d0863982d3a",
       "fix_version": "380.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -13027,10 +13029,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-140",
+    "current_task": "RR-141",
     "execution_summary": {
-      "NOT_RUN": 153,
-      "PASS": 59,
+      "NOT_RUN": 152,
+      "PASS": 60,
       "FAIL": 11,
       "BLOCKED": 3,
       "IN_PROGRESS": 1
@@ -13058,12 +13060,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-140",
-      "recorded_at": "2026-12-15T21:44:58.765618+00:00",
+      "task": "RR-141",
+      "recorded_at": "2026-12-15T21:47:14.927626+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "1411f18a6111c96335e954304c4c5c974184853c",
-      "input_tree": "4edf66bd3342b704436f238b9aa9dc87acbcf094",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-140/manifest.json"
+      "input_commit": "7a636c353912633b42d3db02e9f15d0863982d3a",
+      "input_tree": "7bcde3ba60664efa6a493bbbf22b842b1f9907ea",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-141/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
