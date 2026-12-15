@@ -1,0 +1,22 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 92 packages in 11s
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+src/runtime.ts(259,184): error TS2345: Argument of type 'HTMLElement' is not assignable to parameter of type 'HTMLDivElement'.
+  Property 'align' is missing in type 'HTMLElement' but required in type 'HTMLDivElement'.
+file:///workspace/scratch/00df90d88790/pb-v369-sim-audit-01.aBHDcgnQ/repo/server/Frontend/build/build.mjs:22
+function command(program,args){const result=spawnSync(program,args,{cwd:frontend,stdio:'inherit',shell:process.platform==='win32'&&program==='npm'});if(result.status!==0)throw Error('Frontend tool failed: '+program);}
+                                                                                                                                                                                ^
+
+Error: Frontend tool failed: /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node
+    at command (file:///workspace/scratch/00df90d88790/pb-v369-sim-audit-01.aBHDcgnQ/repo/server/Frontend/build/build.mjs:22:177)
+    at file:///workspace/scratch/00df90d88790/pb-v369-sim-audit-01.aBHDcgnQ/repo/server/Frontend/build/build.mjs:27:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.24.0

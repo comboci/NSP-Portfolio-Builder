@@ -1,0 +1,13 @@
+diff --git a/server/Frontend/Frontend.targets b/server/Frontend/Frontend.targets
+index e72e8b1..698f36d 100644
+--- a/server/Frontend/Frontend.targets
++++ b/server/Frontend/Frontend.targets
+@@ -4,7 +4,7 @@
+     <Content Include="Editor/portfolio-shell.html.in" Link="EditorSource/portfolio-shell.html" TargetPath="EditorSource/portfolio-shell.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+   </ItemGroup>
+   <!-- The user runs the eventual normal build. Unchanged source/output hashes
+-       skip both npm and Vite. --verify never installs or builds anything. -->
++       skip both npm and Vite. Verify-only mode never installs or builds anything. -->
+   <Target Name="PreparePortfolioFrontend" BeforeTargets="PreparePortfolioEditor;AssignTargetPaths;ComputeFilesToPublish">
+     <Exec WorkingDirectory="$(MSBuildProjectDirectory)/Frontend" Command="node build/build.mjs" Condition="'$(NoBuild)' != 'true'" />
+     <Exec WorkingDirectory="$(MSBuildProjectDirectory)/Frontend" Command="node build/build.mjs --verify" Condition="'$(NoBuild)' == 'true'" />
