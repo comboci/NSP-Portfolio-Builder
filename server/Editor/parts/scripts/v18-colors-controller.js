@@ -94,6 +94,9 @@
     if(commit(w,color,false,false))setOpen(w,false);
   }
   function mountOne(input) {
+    // Ant mirrors are React-owned children of portal mounts. Moving one into
+    // a legacy widget makes React's subsequent unmount remove the wrong child.
+    if(input.closest('.pb-ant-island,[data-pb-visible-control]'))return;
     const previous=input.previousElementSibling,label=previous?.tagName==='LABEL'?previous:previous?.querySelector('label')||input.parentElement?.querySelector('label');
     const title=label?.textContent.trim()||'رنگ';
     const id='v18-color-'+(++serial),root=document.createElement('div');

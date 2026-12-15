@@ -6,6 +6,7 @@ const kinds=['hotelText','hotelView','hotelGrid'],fields=['name','city','stars',
 const bounds=(x,min,max,def)=>x==null||x===''||!Number.isFinite(Number(x))?def:Math.max(min,Math.min(max,Number(x)));
 const e=(v,list,def)=>list.includes(v)?v:def,clr=(s,d)=>/^(#[0-9a-f]{6}|transparent)$/i.test(String(s))?s:d;
 const order=v=>Array.isArray(v)?[...new Set(v.filter(x=>fields.includes(x)))]:fields.slice();
+const supportsHotelPagination=kind=>['hotelText','hotelView','hotelGrid'].includes(kind);
 const builtins=N.builtins=[],fieldNames={name:'نام هتل',city:'شهر',stars:'ستاره‌ها',year:'سال اجرا',systems:'سیستم‌ها',province:'استان',country:'کشور',description:'توضیح',resumeText:'متن رزومه'};
 const hotelKeys=['hotelName','projectName','city','stars','year'];
 const systems=p=>N.collections(p).filter(c=>c.type==='systems').flatMap(c=>c.entries);
@@ -321,7 +322,7 @@ function panel(o,off){
  field(f,'Hotel Context',selector([['','— دادهٔ محلی / بدون اتصال —'],...N.collections(p).filter(c=>c.type==='hotelContext').map(c=>[c.id,c.name])],o.hotelContextId||'',null,{'data-nsp-hprop':'hotelContextId'}));
  inp('فیلتر نام، شهر یا سال','contextFilter',v.contextFilter,'text');
  pick('مرتب‌سازی','sort',[['selected','ترتیب پایدار'],['name','نام'],['year','سال']]);
- if(['hotelText','hotelView'].includes(o.nspBase)){check('صفحه‌بندی خودکار','paginate',v.paginate);f.append(btn('تولید / بازآرایی صفحات',()=>{void N.generateHotelPages?.(p,V.editor.currentPage()?.pageId,o.id);},{'data-nsp-generate-pages':o.id}),btn('مستقل‌سازی صفحات ادامه',()=>{void N.detachHotelPages?.(p,V.editor.currentPage()?.pageId,o.id);},{'data-nsp-detach-pages':o.id}));}
+ if(supportsHotelPagination(o.nspBase)){check('صفحه‌بندی خودکار','paginate',v.paginate);f.append(btn('تولید / بازآرایی صفحات',()=>{void N.generateHotelPages?.(p,V.editor.currentPage()?.pageId,o.id);},{'data-nsp-generate-pages':o.id}),btn('مستقل‌سازی صفحات ادامه',()=>{void N.detachHotelPages?.(p,V.editor.currentPage()?.pageId,o.id);},{'data-nsp-detach-pages':o.id}));}
  if(o.nspBase==='hotelText'&&!o.hotelContextId){
   const editor=make('textarea',{rows:'6',placeholder:'هر هتل یک سطر','data-nsp-hprop':'manualText'});
   editor.value=v.manualText;
@@ -369,5 +370,5 @@ document.addEventListener('change',ev=>{
 });
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-nsp-hotel-seq]');if(!b)return;const o=V.editor.nspSelected(),a=o?.hotelIds?.slice(),i=a?.indexOf(b.dataset.nspHotelId);if(i==null||i<0)return;const k=b.dataset.nspHotelSeq,j=i+(k==='up'?-1:1);
  if(k==='remove')a.splice(i,1);else if(j>=0&&j<a.length)[a[i],a[j]]=[a[j],a[i]];V.editor.nspPatch({hotelIds:a});});
-Object.assign(N,{kinds,fields,roles,fonts,toolDefinitions:definitions,cleanOptions:options,validateHotels,validateInstances,addHotel,editHotel,removeHotel,mountTray,mountSection,builtin,slot,insert,createInstance,effectiveDefinitions,renderScene,renderContent:content,propPanel:panel,layoutText,layoutTools:tools,records,systems:systemRows,unresolvedSystems});
+Object.assign(N,{kinds,fields,roles,fonts,supportsHotelPagination,toolDefinitions:definitions,cleanOptions:options,validateHotels,validateInstances,addHotel,editHotel,removeHotel,mountTray,mountSection,builtin,slot,insert,createInstance,effectiveDefinitions,renderScene,renderContent:content,propPanel:panel,layoutText,layoutTools:tools,records,systems:systemRows,unresolvedSystems});
 })();

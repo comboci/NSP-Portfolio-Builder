@@ -5908,14 +5908,14 @@
         "Insert real Hotel Grid; vary rows/columns/card capacity, filter records and resize.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Real Hotel Grid rows, columns, record filter, fit, resize and dynamic pagination contract.",
+      "observed": "V386 actual Chromium and SQLite: exact 1/2 column geometry and readable text, cap warnings without data loss, true resize 480→300 with no React error, explicit signed 2+2+1 and stable repeats; auto filter after owning save 2+1 and same retained continuation ID, unmodified siblings, actual selected pages, reload and SQLite. Real V386 adjacent Hotel View 4 states unchanged and zero warnings. Local build verified; 33 actual screenshots in verified archive.",
       "expected": "Each hotel shown once per intended layout, correct dynamic pagination and readable card bounds.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -5948,21 +5948,23 @@
         "Insert Iran/world map; bind hotel context with domestic/foreign coordinates and missing locations.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual Iran/world map, domestic/foreign/missing coordinates, marker and count oracles, local print parity and SQLite.",
       "expected": "Correct map asset identity, markers/counts, no invented locations; print parity.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-168/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12638,6 +12640,92 @@
       "source_paths": [
         "server/Editor/parts/scripts/v92-design-view-controls.js"
       ]
+    },
+    {
+      "id": "RR-330",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 240,
+      "phase": "19-FOLLOW-UP",
+      "title": "Keep the legacy color decorator out of React-owned controls",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Hotel Grid actual pointer resize / v18 color fields / React Ant portal",
+      "reproduction_steps": [
+        "Arrange five valid fixture hotels in a 2-column Grid, pin Properties, and use actual south handle to reduce height 480→300.",
+        "Before the fix, capture NotFoundError and React ownership instrumentation without suppressing the real exception; verify persisted height and toolbar Retry.",
+        "Retest native resize with Inspector open; no DOM removal violation and correct two-card row/SQLite."
+      ],
+      "observed": "Confirmed V385 React crash and UI Retry on two actual Grid resizes. v18 legacy decorated React color mirrors and moved them into native DIV. V386 ignores React-owned nodes; same true resize with inspector stayed functional, zero invalid DOM removal, exact saved frame/receipt and real screenshot.",
+      "expected": "Native color enhancement never reparents a React-owned mirror; real resize stays usable and preserves expected colors/content.",
+      "severity": "high",
+      "source_commit": "0f5ecc0ff39fa5dd393b46085488af60f6e5331d",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-167"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-330/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Editor/parts/scripts/v18-colors-controller.js"
+      ]
+    },
+    {
+      "id": "RR-331",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 241,
+      "phase": "19-FOLLOW-UP",
+      "title": "Expose the existing guarded continuation contract for Hotel Grid",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Hotel Grid record capacity / requested dynamic page reflow",
+      "reproduction_steps": [
+        "Arrange five valid fixture hotels in the actual Grid. Prove column/row capacity, filtering and resize, and baseline absence of auto/explicit page controls.",
+        "Safely admit Hotel Grid into the existing one-owner, signed continuation transaction; use the shared renderer as the capacity oracle, do not change defaults.",
+        "Verify exact 2+2+1 record groups on resize, scope, stable continuation IDs, legitimate filter/reflow and continued reload."
+      ],
+      "observed": "V385 no Grid generation controls. V386 admits Grid to guarded signed one-owner transactions and serializes automatic property changes behind owning page save. Explicit 2+2+1 after resize with stable IDs, then automatic filter 2+1 with retained correct ID and only old surplus continuation removed. Physical Chromium pages and SQLite exact after reload; unrelated content unchanged. Automatic pointer-resize reflow not claimed (manual generation was used after resize).",
+      "expected": "Registered RR-167 dynamic pagination: explicit Grid reflow and automatic property reflow use the existing owned, signed continuation model with no duplicate or foreign-page mutation.",
+      "severity": "high",
+      "source_commit": "0f5ecc0ff39fa5dd393b46085488af60f6e5331d",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-167"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-331/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Editor/parts/scripts/nsp-hotels.js",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js",
+        "server/Editor/parts/scripts/editor-engine.js"
+      ]
     }
   ],
   "defects": [],
@@ -13591,10 +13679,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-167",
+    "current_task": "RR-168",
     "execution_summary": {
-      "NOT_RUN": 125,
-      "PASS": 94,
+      "NOT_RUN": 124,
+      "PASS": 97,
       "FAIL": 13,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -13622,12 +13710,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-167",
-      "recorded_at": "2026-12-15T23:37:49.434713+00:00",
+      "task": "RR-168",
+      "recorded_at": "2026-12-15T23:45:51.994028+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "072295492522a23a1aea4a1819df5c13879ba82e",
-      "input_tree": "2d012d08f2ed2542c61115beea85061c2afb3a55",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-167/manifest.json"
+      "input_commit": "0f5ecc0ff39fa5dd393b46085488af60f6e5331d",
+      "input_tree": "5aa224336d1b2af6d852c2bd4f549b95f7a90639",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-168/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

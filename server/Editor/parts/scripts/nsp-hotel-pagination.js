@@ -12,10 +12,10 @@
  async function generate(p,pageId,objectId){
   if(!p||busy.has(p)||p!==N.pfc())return false;
   const owner=state,workspace=state.activeWorkspaceId,page=p.pages.find(pg=>pg.id===pageId),o=page?.visualObjects?.find(x=>x.id===objectId);
-  if(!page||!o||!['hotelText','hotelView'].includes(o.nspBase)||protectedObject(page,o))return false;
+  if(!page||!o||!N.supportsHotelPagination(o.nspBase)||protectedObject(page,o))return false;
   if(!o.hotelContextId){alert('ابتدا Hotel Context را انتخاب کنید.');return false;}
   if(page.nspRepeat||page.flowGenerated||page.visualObjects.some(x=>x.flowId||x.flowFullText!=null||x.flowContinuationId)){alert('این صفحه به جریان دیگری تعلق دارد؛ از یک صفحهٔ مبدأ مستقل استفاده کنید.');return false;}
-  if(page.visualObjects.some(x=>x.id!==objectId&&['hotelText','hotelView'].includes(x.nspBase)&&x.nspOptions?.paginate)||p.pages.some(pg=>pg.nspRepeat?.sourcePageId===pageId&&pg.nspRepeat.sourceObjectId!==objectId)){alert('Hotel Names و Hotel View نمی‌توانند هم‌زمان مالک صفحه‌بندی یک صفحه باشند.');return false;}
+  if(page.visualObjects.some(x=>x.id!==objectId&&N.supportsHotelPagination(x.nspBase)&&x.nspOptions?.paginate)||p.pages.some(pg=>pg.nspRepeat?.sourcePageId===pageId&&pg.nspRepeat.sourceObjectId!==objectId)){alert('در هر صفحه فقط یک کنترل هتل می‌تواند مالک صفحه‌بندی باشد.');return false;}
   const context=N.collections(p).find(c=>c.id===o.hotelContextId&&c.type==='hotelContext');
   if(!context?.snapshot){alert('Hotel Context دادهٔ بارگذاری‌شده ندارد.');return false;}
   const pages=p.pages,old=managed(p,pageId,objectId),sourceStamp=stable(page),dataStamp=stable(context.snapshot);
@@ -69,10 +69,37 @@
   if(await V.gePageTxn({type:'page',id:pageId,portfolioId:p.id},p.pages,next,'مستقل‌سازی صفحات هتل'))render();
  }
  N.generateHotelPages=generate;N.detachHotelPages=detach;
+ // A property event queues a page write. Start page transactions only after
+ // that receipt; an early microtask would be denied by the pending-save guard.
+ // Serialize each portfolio and recheck ownership after every wait.
+ function afterSaved(p,action){
+  if(!p||p!==N.pfc())return Promise.resolve(false);
+  const owner=state,workspace=state.activeWorkspaceId,previous=pending.get(p)||Promise.resolve();
+  const current=()=>state===owner&&state.activeWorkspaceId===workspace&&N.storeBy(p.id)===p&&N.pfc()===p;
+  const next=previous.catch(()=>false).then(async()=>{
+   if(!current())return false;
+   try{await V.flushStorage();}catch{return false;}
+   return current()?action(current):false;
+  });
+  pending.set(p,next);
+  const retire=()=>{if(pending.get(p)===next)pending.delete(p);};
+  void next.then(retire,retire);
+  return next;
+ }
+ N.queueHotelPagination=(p,pageId,objectId)=>afterSaved(p,()=>{
+  const page=p.pages.find(pg=>pg.id===pageId),o=page?.visualObjects?.find(x=>x.id===objectId);
+  return !page?.nspRepeat&&o?.nspOptions?.paginate&&o.hotelContextId&&N.supportsHotelPagination(o.nspBase)
+   ?generate(p,pageId,objectId):false;
+ });
  N.scheduleHotelPagination=(p,ids)=>{
-  if(!p||p!==N.pfc()||!ids.size)return;const previous=pending.get(p)||Promise.resolve();
-  const next=previous.catch(()=>false).then(async()=>{for(const pg of p.pages.slice())for(const o of pg.visualObjects||[])if(!pg.nspRepeat&&o.nspOptions?.paginate&&o.hotelContextId&&ids.has(o.hotelContextId))await generate(p,pg.id,o.id);});
-  pending.set(p,next);void next.finally(()=>{if(pending.get(p)===next)pending.delete(p);});
+  if(!ids.size)return;
+  void afterSaved(p,async current=>{
+   for(const pg of p.pages.slice())for(const o of pg.visualObjects||[]){
+    if(!current())return false;
+    if(!pg.nspRepeat&&o.nspOptions?.paginate&&o.hotelContextId&&ids.has(o.hotelContextId)&&N.supportsHotelPagination(o.nspBase))await generate(p,pg.id,o.id);
+   }
+   return true;
+  });
  };
  document.addEventListener('click',event=>{const b=event.target.closest?.('[data-nsp-generate-pages],[data-nsp-detach-pages]');if(!b||b.matches(':disabled'))return;const p=N.pfc(),page=V.editor.currentPage(),o=V.editor.nspSelected();if(!p||!page||!o)return;const id=b.dataset.nspGeneratePages||b.dataset.nspDetachPages;if(id!==o.id)return;void (b.hasAttribute('data-nsp-generate-pages')?generate:detach)(p,page.pageId,id);});
 })(V13);

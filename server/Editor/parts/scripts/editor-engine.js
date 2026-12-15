@@ -3625,15 +3625,15 @@
       next.hotelContextId=patch.hotelContextId;
       next.nspOptions=V.nsp.cleanOptions({...o.nspOptions,...next.nspOptions,contextRecordIds:[]});
     }
-    if(next.nspOptions?.paginate&&['hotelText','hotelView'].includes(o.nspBase)&&objects(c,true).some(x=>x.id!==o.id&&['hotelText','hotelView'].includes(x.nspBase)&&x.nspOptions?.paginate)){
-      alert('در هر صفحه فقط یکی از Hotel Names و Hotel View می‌تواند مالک تولید صفحات باشد.');return false;
+    if(next.nspOptions?.paginate&&V.nsp.supportsHotelPagination(o.nspBase)&&objects(c,true).some(x=>x.id!==o.id&&V.nsp.supportsHotelPagination(x.nspBase)&&x.nspOptions?.paginate)){
+      alert('در هر صفحه فقط یک کنترل هتل می‌تواند مالک تولید صفحات باشد.');return false;
     }
     if(patch.hotelIds){if(!Array.isArray(patch.hotelIds)||patch.hotelIds.some(id=>!(p.nspHotels||[]).some(h=>h.id===id)))return false;next.hotelIds=[...new Set(patch.hotelIds)].slice(0,o.nspBase==='hotelView'?1:100);}
     const before=objectSnapshot(c);
     writeObjectValues(c,o,next);const ok=commit(c,before,false,[c.id]);
     const host=document.querySelector('[data-nsp-hotel-props]'),updated=currentObject(c);
     if(host&&updated){const t=document.createElement('template');t.innerHTML=V.nsp.propPanel(updated,locked(c)||objectLocked(c,updated));if(t.content.firstElementChild)host.replaceWith(t.content.firstElementChild);}
-    if(ok&&next.nspOptions?.paginate)queueMicrotask(()=>{void V.nsp.generateHotelPages?.(p,c.id,o.id);});
+    if(ok&&next.nspOptions?.paginate&&V.nsp.supportsHotelPagination(o.nspBase))void V.nsp.queueHotelPagination(p,c.id,o.id);
     return ok;
   };
   document.addEventListener('click',event=>{
