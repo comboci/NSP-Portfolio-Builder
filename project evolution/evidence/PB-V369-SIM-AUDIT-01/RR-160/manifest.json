@@ -4,12 +4,33 @@
   "input_commit": "e179830a791c24f45786971847d3042293f952b1",
   "input_tree": "588b42b8a04778c513c3dab4ff715740d78a9c85",
   "attempt": 2,
-  "recorded_at_tehran": "2026-12-16T02:43:28.834866+03:30",
+  "recorded_at_tehran": "2026-12-16T02:48:00.670318+03:30",
   "started_at": "2026-12-15T23:13:28.829872+00:00",
-  "recorded_at": "2026-12-15T23:13:28.829872+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Actual browser Undo/Redo structural and geometry history isolation across pages/projects, then SQLite and reload.",
+  "recorded_at": "2026-12-15T23:18:00.666150+00:00",
+  "status": "PASS",
+  "observed": "V385 actual Chromium and SQLite: two geometry edits and structural deletion in project A; exact Undo/Redo stays on the owning page. Project B initially has no A history but can edit, Undo and Redo its own page; A stays exact. Real Save and Return and fresh Reload retain all three committed pages, but session history is correctly unavailable. Exact three project/portfolio/page scopes in SQLite aggregate and scoped metadata; integrity/FK passed. Seventeen linked screenshots.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-160/results.json",
+      "size": 2727,
+      "sha256": "9471c2120fe49744301ae60aac8646f115d1897aec4f0a4696fb9f856fa84dfa"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-160/populated-kestrel.log",
+      "size": 458,
+      "sha256": "3033998eac508f82fa0cd465d829938344d35fb47fd67cc2a80126cbb761ad96"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-160/history_isolation_actual.cjs",
+      "size": 19196,
+      "sha256": "9b1a6f5223fed86528496f29edd2781ec92ee0f5fcf7e0f7be9cb576b6aca86e"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-160/library-artifacts.tsv",
+      "size": 3126,
+      "sha256": "de4d3d3aac2468992737df38fe6b6851caae145f734ac5521e3fabc29fd6e4b5"
+    }
+  ]
 }

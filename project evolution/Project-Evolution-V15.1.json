@@ -5628,14 +5628,14 @@
         "Perform sequence of structural/property changes, undo/redo across pages and project switch, then reload.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual browser Undo/Redo structural and geometry history isolation across pages/projects, then SQLite and reload.",
+      "observed": "V385 actual Chromium and SQLite: two geometry edits and structural deletion in project A; exact Undo/Redo stays on the owning page. Project B initially has no A history but can edit, Undo and Redo its own page; A stays exact. Real Save and Return and fresh Reload retain all three committed pages, but session history is correctly unavailable. Exact three project/portfolio/page scopes in SQLite aggregate and scoped metadata; integrity/FK passed. Seventeen linked screenshots.",
       "expected": "History follows owning scope; no stale commands applied to another project or lost committed data.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -5668,21 +5668,23 @@
         "Enumerate registered NSP object/base types from actual toolbox and registry; instantiate each using valid fixture data.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual Toolbox and registry inventory; script discovers each standard and fully classified custom type and checks visible instantiation, exact identity and reload, leaving unavailable paths explicit.",
       "expected": "Coverage records every real type, insertion/selection/render and no unknown-type fallback; add child tasks for unlisted types.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-161/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12598,8 +12600,8 @@
       "expected": "Ctrl-wheel over the actual current canvas zooms the document, and trusted pan gestures work only on it. Unrelated scrollers and saved document unaffected.",
       "severity": "high",
       "source_commit": "e179830a791c24f45786971847d3042293f952b1",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "6aa5db81a7cbd5e7284f4ae16dfd158dc654017a",
+      "fix_version": "V385",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -13575,10 +13577,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-160",
+    "current_task": "RR-161",
     "execution_summary": {
-      "NOT_RUN": 133,
-      "PASS": 86,
+      "NOT_RUN": 132,
+      "PASS": 87,
       "FAIL": 13,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -13606,12 +13608,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-160",
-      "recorded_at": "2026-12-15T23:13:28.829872+00:00",
+      "task": "RR-161",
+      "recorded_at": "2026-12-15T23:18:00.741557+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "e179830a791c24f45786971847d3042293f952b1",
-      "input_tree": "588b42b8a04778c513c3dab4ff715740d78a9c85",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-160/manifest.json"
+      "input_commit": "6aa5db81a7cbd5e7284f4ae16dfd158dc654017a",
+      "input_tree": "2c7c4dbf5b02b77695db8b984b5044d1514a069c",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-161/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
