@@ -4,12 +4,28 @@
   "input_commit": "de37a4ab14ea1208a9c5c5fc3b9213938aedbec5",
   "input_tree": "8c93af2f2afaf08e29db697100d2294d0424e5c2",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T00:02:15.822256+03:30",
+  "recorded_at_tehran": "2026-12-16T00:03:44.613244+03:30",
   "started_at": "2026-12-15T20:32:15.815705+00:00",
-  "recorded_at": "2026-12-15T20:32:15.815705+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Rename exactly one persisted same-name project via real UI and check whitespace, cancel and persistence after reload.",
+  "recorded_at": "2026-12-15T20:33:44.606768+00:00",
+  "status": "PASS",
+  "observed": "Actual Chrome V373 selected one real same-name project by its precise SQLite ID. Whitespace and Cancel generated no PUT and no SQLite payload/revision difference. Valid rename only changed that selected ID in one HTTP200, API and actual SQLite row names matched after reload; the other same-name and default project stayed unchanged. Four actual images.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-122/browser-artifacts.txt",
+      "size": 816,
+      "sha256": "aef922f78f2ed2961a7947e4b3a00fe0bb5285eb1ea62c2dcde1e38ac91b242e"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-122/results.json",
+      "size": 1346,
+      "sha256": "be87aa97e37099db8440bd2a2d4cc6bceb1209d6a28733643404add4a1446d55"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-122/project_rename_actual.cjs",
+      "size": 8144,
+      "sha256": "63b71593f129808f7e72ca10c677ed0618e79d3affdd61be3743628dfc28f211"
+    }
+  ]
 }
