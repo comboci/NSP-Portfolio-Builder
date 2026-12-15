@@ -3628,14 +3628,14 @@
         "Use non-root same-origin mock path and malformed/cross-origin API URLs, abort mid-body and redirect attempts.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Check normal non-root local host request routing, cancellation and public asset loading; inspect URL/credential and redirect guards defensively without unsafe reproduction.",
+      "observed": "Partial browser evidence: genuine module queried non-root backend with expected same-origin credentials/mode and redirect:error, plus host public image 200. Defensive source guards inspected; active URL boundary/redirect attempt not executed, external module asset and mid-body cancellation not qualified. Do not mark as a full pass. No defect or production access claimed.",
       "expected": "Requests remain within declared backend, unsafe credentials not forwarded, cancellation releases resources; expected external public assets remain usable.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "BLOCKED",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -3668,21 +3668,23 @@
         "Open real served app in Chromium with console/network capture; inspect dashboard counters against empty SQLite then populated fixture.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Real V371 standalone cold launch in separate Chromium contexts and private SQLite clones. Empty dashboard exactly 0 projects and no phantom registry entries; populated fixture exactly 2 projects. All four dashboard counters matched SQLite workspace and project API, no browser/console errors, no revision change, screenshots attached.",
       "expected": "No unhandled exception, no phantom projects, correct persisted counters.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-111/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -3706,21 +3708,23 @@
         "Enumerate all reachable items dynamically from actual menu; open each, wait for content and return; record route→screenshot matrix.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Enumerate all actually rendered sidebar leaves in live V371 Chromium, save screenshot of each route and verify return to dashboard.",
       "expected": "Every visible menu renders intended content or explicit unavailable state; no dead routes/duplicate menu entries.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-112/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12242,12 +12246,12 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-110",
+    "current_task": "RR-112",
     "execution_summary": {
-      "NOT_RUN": 182,
-      "PASS": 27,
+      "NOT_RUN": 180,
+      "PASS": 28,
       "FAIL": 0,
-      "BLOCKED": 0,
+      "BLOCKED": 1,
       "IN_PROGRESS": 1
     },
     "source_scope_count": 307,
@@ -12273,12 +12277,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-110",
-      "recorded_at": "2026-12-15T19:53:23.886096+00:00",
+      "task": "RR-112",
+      "recorded_at": "2026-12-15T19:56:12.006208+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "97f7dc3c0ae93cb0e0e6121793e6c8ba53b9c90f",
-      "input_tree": "0769ea43b94951e569c15783d87f6f79388cee78",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-110/manifest.json"
+      "input_commit": "2d8490248c90af4f1fc963b7ee3a3f23b04c413a",
+      "input_tree": "4d254b94e92145bd4aa25d537d81828a4b55da4d",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-112/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
