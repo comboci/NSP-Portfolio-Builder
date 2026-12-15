@@ -4788,14 +4788,14 @@
         "Apply template to page with independent override objects; replace and undo; compare master vs local state.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Started actual template application, replacement policy, and SQLite persistence checks after RR-138.",
+      "observed": "V380 actual Chromium and SQLite: applied master A then canceled B with exact unchanged payload, replaced B with one HTTP 200 and exact new scoped object ID; preserved local object coordinates, shared number definition, sibling pages and both master definitions. Visible undo wrote HTTP 200, restored exact A object ID/template/layout and number, then reload matched stored state. SQLite integrity and foreign-key check passed.",
       "expected": "Correct inheritance, override and page-number preservation; no unwanted object loss.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -4828,21 +4828,23 @@
         "Open pages from list, canvas thumbnails, next/previous, history and reload; try missing/deleted target.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Started the next isolated page/template test after verified template apply/replace/undo.",
       "expected": "Correct active page/route and safe fallback; stale callbacks cannot select wrong page.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-140/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -11920,7 +11922,7 @@
       "expected": "The visible preview must represent each frozen native document page and its object geometry, without changing the physical PDF.",
       "severity": "high",
       "source_commit": "7ef0df598a5383fb0426ce212d256cefe0fb2817",
-      "fix_commit": null,
+      "fix_commit": "1411f18a6111c96335e954304c4c5c974184853c",
       "fix_version": "379.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -12026,6 +12028,50 @@
       "created_at": "2026-12-15",
       "updated_at": "2026-12-15",
       "source_paths": [
+        "server/Editor/parts/scripts/v137-page-first-model.js"
+      ]
+    },
+    {
+      "id": "RR-317",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 227,
+      "phase": "19-FOLLOW-UP",
+      "title": "Allow checked template replacement and record exact page-local undo",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Actual editor page template chooser and history",
+      "reproduction_steps": [
+        "Apply first template to real isolated page with independent object and portfolio-wide number.",
+        "Replace through chooser, cancel once then confirm, observe exact state and note V379 nested-confirmation failure.",
+        "Use page history undo and reload; verify old template ID, exact original generated object ID, independent object and the shared number."
+      ],
+      "observed": "V379 template chooser blocked its own destructive confirmation, so exact SQLite state did not change. V380 allows only the chooser’s intended replacement confirmation, records successful writes in page-local editor history, restores prior pageTemplateId and rendered cloned object through real Undo. No second application write or unrelated owner/sibling change.",
+      "expected": "Only the true chooser’s own guarded confirmation may replace. Cancel changes nothing. Undo restores previous page-template identity, object ownership and geometry without touching any sibling or master.",
+      "severity": "high",
+      "source_commit": "1411f18a6111c96335e954304c4c5c974184853c",
+      "fix_commit": null,
+      "fix_version": "380.0.0",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-139"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-317/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Frontend/src/runtime.ts",
+        "server/Editor/parts/scripts/editor-engine.js",
         "server/Editor/parts/scripts/v137-page-first-model.js"
       ]
     }
@@ -12981,10 +13027,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-139",
+    "current_task": "RR-140",
     "execution_summary": {
-      "NOT_RUN": 154,
-      "PASS": 57,
+      "NOT_RUN": 153,
+      "PASS": 59,
       "FAIL": 11,
       "BLOCKED": 3,
       "IN_PROGRESS": 1
@@ -13012,12 +13058,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-139",
-      "recorded_at": "2026-12-15T21:41:03.714450+00:00",
+      "task": "RR-140",
+      "recorded_at": "2026-12-15T21:44:58.765618+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "7e1f0f9deddbe0837b3799dd7290b4e6b2014f82",
-      "input_tree": "86e4c3fb433d4b5213460db845fbfc7300a5c5de",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-139/manifest.json"
+      "input_commit": "1411f18a6111c96335e954304c4c5c974184853c",
+      "input_tree": "4edf66bd3342b704436f238b9aa9dc87acbcf094",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-140/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

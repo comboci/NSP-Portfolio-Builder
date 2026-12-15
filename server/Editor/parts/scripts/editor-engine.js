@@ -635,7 +635,7 @@
     const doc=documentFor(c),parents=ge13Ancestors(o,[],ge13DocGraph(c,doc));
     return !!o.locked||!parents||parents.some(p=>p.locked);
   }
-  const v274PageMetaFields=['title','designGuides','guidesVisible','pageNumberVisibility'];
+  const v274PageMetaFields=['title','designGuides','guidesVisible','pageNumberVisibility','pageTemplateId'];
   function objectSnapshot(c) {
     const r=record(c)||{},pageMeta={};
     for(const field of v274PageMetaFields)if(Object.prototype.hasOwnProperty.call(r,field)&&r[field]!==undefined)pageMeta[field]=copy(r[field]);
@@ -3716,6 +3716,24 @@
     return await go('v76projects')!==false;
   };
   V.editor.historyState=()=>{if(!E.current)return null;const h=history(E.current);return {past:h.past.length,future:h.future.length,scope:key(E.current)};};
+  // Record existing transactional template persistence in page-local history
+  // without repeating its write or weakening the persistence/scope guard.
+  V.editor.beginTemplatePageHistory=function(owner,portfolioId,target){
+    const c={type:'page',portfolioId,id:target?.id};
+    if(owner!==state||owner.activePortfolioId!==portfolioId||record(c)!==target||locked(c))return null;
+    const before=objectSnapshot(c),h=history(c),oldPast=h.past.slice(),oldFuture=h.future.slice();
+    return ()=>{
+      if(owner!==state||owner.activePortfolioId!==portfolioId||record(c)!==target||history(c)!==h||
+         h.past.length!==oldPast.length||h.future.length!==oldFuture.length||
+         !h.past.every((x,i)=>x===oldPast[i])||!h.future.every((x,i)=>x===oldFuture[i]))return false;
+      const after=objectSnapshot(c);
+      if(v91ContentSnapshot(before)===v91ContentSnapshot(after))return false;
+      const entry=ge11HistoryEntry(before,h.past[h.past.length-1],'اعمال قالب صفحه');
+      ge20Remember(entry,after);
+      h.past.push(entry);if(h.past.length>100)h.past.shift();h.future=[];
+      return true;
+    };
+  };
   V.editor.toggleFullscreen=v282ToggleFullscreen;
   V.editor.renamePage=async function(id){
     if(tab!=='visual'||V.pageEditScope!=='project'||V.saveBlocked||V.saveError||V.persistencePending)return false;

@@ -80,8 +80,10 @@ export class PortfolioRuntime {
   // operation or pre-existing dialog gets the nested-confirmation exception.
   const printWarning=kind==='confirm'&&/^\d+ هشدار پیش‌بررسی چاپ شناسایی شد\. با این وضعیت چاپ ادامه پیدا کند؟$/.test(title)&&
     this.body.querySelector(':scope > #v37-print-snapshot')!==null;
+  const replaceTemplate=kind==='confirm'&&title==='عناصر قالب فعلی صفحه جایگزین شوند؟ آبجکت‌های مستقل حفظ می‌شوند.';
   if(this.interaction||this.auxiliary.some(n=>n instanceof HTMLDialogElement?n.open:
-    n.matches('.v13-dialog-backdrop,[role=dialog]')&&!(printWarning&&n.id==='v222-print-root'))){this.notify('ابتدا پنجرهٔ باز را تعیین تکلیف کنید.');return Promise.resolve(kind==='prompt'?null:false);}
+    n.matches('.v13-dialog-backdrop,[role=dialog]')&&!(printWarning&&n.id==='v222-print-root')&&
+    !(replaceTemplate&&n.matches('.v235-template-overlay[data-v235-template-overlay]')))){this.notify('ابتدا پنجرهٔ باز را تعیین تکلیف کنید.');return Promise.resolve(kind==='prompt'?null:false);}
   const owner=this.engine.workspace,revision=this.engine.storage.workspaceRevision,stamp=JSON.stringify(owner);
   this.engine.storage.uiBusy=true;
   return new Promise(resolve=>{this.interaction={kind,title:String(title),initial:String(initial),finish:value=>{

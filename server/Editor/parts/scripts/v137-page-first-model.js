@@ -186,12 +186,15 @@
  }
  async function persistTemplateToPage(owner,portfolioId,target,template){
   if(owner!==state||owner.activePortfolioId!==portfolioId||!owner.pages.includes(target)||!v329CanMutate())return false;
+  const completeHistory=V.editor.beginTemplatePageHistory?.(owner,portfolioId,target);
   const previous=copy(target),undoNumber=V.preparePortfolioNumberMutation(owner);
   if(!undoNumber)return false;
   const undo=()=>{Object.keys(target).forEach(k=>delete target[k]);Object.assign(target,previous);undoNumber();};
   try{writeTemplateToPage(template,target);}catch(error){undo();alert(String(error?.message||error));return false;}
   const pageScope=undoNumber.changed?null:[owner.activeWorkspaceId,portfolioId,target];
-  return v329PersistChange(owner,undo,{pageScope});
+  const persisted=await v329PersistChange(owner,undo,{pageScope});
+  if(persisted)completeHistory?.();
+  return persisted;
  }
  async function applyTemplate(id){
   if(!allowed())return;
