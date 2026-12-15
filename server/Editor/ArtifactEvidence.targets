@@ -102,6 +102,11 @@
         var links=new SortedDictionary<string,string>(StringComparer.Ordinal) {
             {"deployment.manifest.json",Path.Combine(project,"..","deployment.manifest.json")},
             {"EditorSource/index.html",Path.GetFullPath(Path.Combine(project,EditorFile))},
+            {"EditorSource/portfolio-shell.html",Path.Combine(project,"Editor","portfolio-shell.html.in")},
+            {"EditorSource/frontend/portfolio-app.js",Path.Combine(project,"Frontend","dist","portfolio-app.js")},
+            {"EditorSource/frontend/portfolio-module.js",Path.Combine(project,"Frontend","dist","portfolio-module.js")},
+            {"EditorSource/frontend/portfolio-account.js",Path.Combine(project,"Frontend","dist","portfolio-account.js")},
+            {"EditorSource/frontend/frontend-proof.json",Path.Combine(project,"Frontend","dist","frontend-proof.json")},
             {"EditorSource/Portfolio Instruction/feature.js",Path.Combine(project,"..","Portfolio Instruction","feature.js")},
             {"EditorSource/Portfolio Instruction/feature.json",Path.Combine(project,"..","Portfolio Instruction","feature.json")},
             {"EditorSource/Portfolio Instruction/SECTIONS_STRUCTURE.json",Path.Combine(project,"..","Portfolio Instruction","SECTIONS_STRUCTURE.json")},
@@ -209,7 +214,7 @@
       <!-- Current project uses authored local C# and fixed embedded resources;
            exclude SDK/generated obj/bin and local evidence roots. -->
       <PortfolioManagedInput Include="**/*.cs" Exclude="$(DefaultItemExcludes);$(BaseIntermediateOutputPath)**;$(BaseOutputPath)**;$(PortfolioManagedSource)" />
-      <PortfolioManagedInput Include="$(MSBuildProjectFullPath);Editor/EditorAssembly.targets;Editor/ArtifactEvidence.targets;../global.json;$(ProjectAssetsFile);Sqlite/schema3.sql;Editor/workspace-client.js;Editor/Fonts/*.woff2" />
+      <PortfolioManagedInput Include="$(MSBuildProjectFullPath);Frontend/Frontend.targets;Editor/EditorAssembly.targets;Editor/ArtifactEvidence.targets;../global.json;$(ProjectAssetsFile);Sqlite/schema3.sql;Editor/workspace-client.js;Editor/Fonts/*.woff2" />
     </ItemGroup>
     <PreparePortfolioManagedIdentity ProjectDirectory="$(MSBuildProjectDirectory)" InputFiles="@(PortfolioManagedInput)" MarkerFile="$(PortfolioManagedSource)" VerifyOnly="$(PortfolioVerifyOnly)"
       Settings="$(NETCoreSdkVersion)|$(Configuration)|$(TargetFramework)|$(RuntimeIdentifier)|$(PlatformTarget)|$(DefineConstants)|$(Optimize)|$(DebugType)|$(LangVersion)|$(Nullable)|$(ImplicitUsings)|$(Version)|$(AssemblyName)">

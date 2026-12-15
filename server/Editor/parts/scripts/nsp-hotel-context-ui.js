@@ -24,7 +24,7 @@
   (prior.source.kind||'legacy')===(next.source.kind||'legacy')&&
   ((next.source.kind||'legacy')!=='query'||prior.source.revision===next.source.revision);
  const currentSnapshot=(p,c)=>N.currentSnapshot?N.currentSnapshot(p,c):!!c?.snapshot&&c.snapshot.source.profileId===c.sourceProfileId;
- const usable=()=>!V.saveBlocked&&!V.saveError&&!V.persistencePending&&!V.diskOperationActive&&!V.printPending&&!V.printCheckPending&&typeof V.persistWorkspaceMutation==='function';
+ const usable=()=>!V.uiBusy&&!V.saveBlocked&&!V.saveError&&!V.persistencePending&&!V.diskOperationActive&&!V.printPending&&!V.printCheckPending&&typeof V.persistWorkspaceMutation==='function';
  const refreshStamp=new WeakMap();let activePortfolio=null,liveTimer=null,liveOwner=null;
  const get=(url,signal)=>N.officeResource(url,{},'json',signal);
  function assertJob(job){if(job.controller.signal.aborted)throw Error('Office request cancelled; previous data retained.');}

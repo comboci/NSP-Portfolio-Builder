@@ -1,0 +1,25 @@
+{
+  "name": "@nsp/portfolio-module",
+  "version": "368.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": { "types": "./src/contracts.ts", "import": "./dist/portfolio-module.js" } },
+  "scripts": { "build": "node build/build.mjs", "verify:assets": "node build/build.mjs --verify" },
+  "engines": { "node": ">=22.12.0" },
+  "dependencies": {
+    "@ant-design/cssinjs": "1.24.0",
+    "@ant-design/icons": "5.6.1",
+    "@babel/parser": "7.29.8",
+    "antd": "5.29.3",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  },
+  "peerDependencies": { "react": "^19.2.8", "react-dom": "^19.2.8", "antd": "^5.29.3" },
+  "x-lock-provenance": "Dependency records retained from the local NSPOffice ClientApp lock; no package resolution or restore was run for this source-only change."
+}

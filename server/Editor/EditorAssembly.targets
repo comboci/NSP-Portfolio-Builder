@@ -149,7 +149,7 @@
   <!-- Validate even on no-build publish; unchanged bytes keep their existing timestamp.
        Run before AssignTargetPaths so the generated Content is available to SDK copy targets. -->
   <ItemGroup>
-    <PortfolioEditorInput Include="Editor/portfolio-editor.html.in;Editor/EditorAssembly.targets;Editor/sha256-http.js;Editor/storage-bridge.js;Editor/repository-bridge.js;Editor/parts/**/*.js;Editor/parts/**/*.css;Editor/parts/**/*.json;../docs/map-sources/iran-provinces.vector.json;../docs/map-sources/world-countries.vector.json" />
+    <PortfolioEditorInput Include="Editor/portfolio-editor.html.in;Editor/portfolio-shell.html.in;Frontend/Frontend.targets;Frontend/dist/frontend-proof.json;Editor/EditorAssembly.targets;Editor/sha256-http.js;Editor/storage-bridge.js;Editor/repository-bridge.js;Editor/parts/**/*.js;Editor/parts/**/*.css;Editor/parts/**/*.json;../docs/map-sources/iran-provinces.vector.json;../docs/map-sources/world-countries.vector.json" />
   </ItemGroup>
   <Target Name="PreparePortfolioEditor" BeforeTargets="AssignTargetPaths;ComputeFilesToPublish">
     <AssemblePortfolioEditor ProjectDirectory="$(MSBuildProjectDirectory)" OutputFile="$(PortfolioEditorGenerated)" ProductVersion="$(Version)" InputFiles="@(PortfolioEditorInput)" VerifyOnly="$(PortfolioVerifyOnly)">

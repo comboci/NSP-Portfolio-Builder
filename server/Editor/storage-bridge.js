@@ -4,6 +4,7 @@
 'use strict';
 let pendingAccountLogin=null;
 function reauthenticateForSave(){
+ if(typeof root.V13?.hostServices?.reauthenticate==='function'&&root.V13.hostServices.hasReauthentication===true)return root.V13.hostServices.reauthenticate();
  const account=document.querySelector('a[data-nsp-local-account]')?.dataset.nspLocalAccount;
  if(!account)return false;
  if(pendingAccountLogin)return pendingAccountLogin;

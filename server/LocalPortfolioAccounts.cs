@@ -226,6 +226,8 @@ internal sealed class LocalPortfolioAccounts
     internal static string AddAccountLink(string html,string userName)
     {
         var accountName=System.Net.WebUtility.HtmlEncode(userName);
+        if(html.Contains("id=\"portfolio-root\"",StringComparison.Ordinal))
+            return html.Replace("</head>","<meta name=\"nsp-local-account\" content=\""+accountName+"\"></head>",StringComparison.Ordinal);
         var link="<a href=\"./account\" data-nsp-local-account=\""+accountName+"\" style=\"position:fixed;bottom:8px;right:8px;z-index:2147483647;background:#fff;color:#123;padding:6px;border:1px solid #789;border-radius:4px;font:12px Tahoma,sans-serif\">حساب کاربری</a>";
         int index=html.LastIndexOf("</body>",StringComparison.OrdinalIgnoreCase);
         return index<0?html+link:html.Insert(index,link);
@@ -235,30 +237,14 @@ internal sealed class LocalPortfolioAccounts
     {
         var nonce=Convert.ToBase64String(RandomNumberGenerator.GetBytes(24));
         ctx.Response.Headers["Content-Security-Policy"]="default-src 'none'; script-src 'nonce-"+nonce+
-            "'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'";
+            "' 'self'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'";
         return Results.Content(html.Replace("<script>","<script nonce=\""+nonce+"\">",StringComparison.Ordinal),"text/html; charset=utf-8");
     }
 
-    private const string LoginHtml="""
-<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NSP Portfolio - ورود</title>
-<style>body{font:16px Tahoma,Arial,sans-serif;background:#eef2f5;color:#243447}main{max-width:360px;margin:12vh auto;background:white;padding:25px;border-radius:12px}input,button{box-sizing:border-box;width:100%;padding:12px;margin:8px 0}button{cursor:pointer}p{min-height:1.5em}</style>
-<main><h2>ورود به Portfolio Builder</h2><form id="login" method="post"><label>نام کاربری<input id="name" autocomplete="username" required maxlength="128"></label><label>رمز عبور<input id="password" type="password" autocomplete="current-password" required maxlength="256"></label><button>ورود</button></form><p id="status" role="status"></p></main>
-<script>
-document.getElementById('login').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('button'),s=document.getElementById('status');b.disabled=true;
-try{const r=await fetch('/api/v1/auth/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-NSP-Write':'1'},body:JSON.stringify({userName:document.getElementById('name').value,password:document.getElementById('password').value})});if(!r.ok){s.textContent=r.status===429?'تعداد تلاش‌ها زیاد است.':'ورود ناموفق بود.';return;}location.replace('/');}catch{s.textContent='ارتباط با سرور برقرار نشد.';}finally{b.disabled=false;document.getElementById('password').value='';}});
-</script></html>
-""";
-    private const string AccountHtml="""
-<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NSP Portfolio - حساب</title>
-<style>body{font:16px Tahoma,Arial,sans-serif;background:#eef2f5;color:#243447}main{max-width:420px;margin:12vh auto;background:white;padding:25px;border-radius:12px}input,button{box-sizing:border-box;width:100%;padding:12px;margin:8px 0}button{cursor:pointer}</style>
-<main><h2>حساب کاربری</h2><p>تغییر رمز عبور اختیاری است. برای افزایش امنیت، انتخاب رمز قوی توصیه می‌شود.</p><form id="change" method="post"><label>رمز فعلی<input id="old" type="password" autocomplete="current-password" required maxlength="256"></label><label>رمز جدید (حداقل ۱۲ نویسه)<input id="new" type="password" autocomplete="new-password" required minlength="12" maxlength="256"></label><button>تغییر رمز</button></form><button id="logout">خروج</button><a href="/">بازگشت</a><p id="status" role="status"></p></main>
-<script>
-const post=(url,data)=>fetch(url,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-NSP-Write':'1'},body:JSON.stringify(data)});
-document.getElementById('change').addEventListener('submit',async e=>{e.preventDefault();const b=e.currentTarget.querySelector('button'),s=document.getElementById('status');b.disabled=true;
-try{const r=await post('/api/v1/auth/password',{currentPassword:document.getElementById('old').value,newPassword:document.getElementById('new').value});if(r.ok)location.replace('/');else s.textContent='تغییر رمز ناموفق بود. رمز فعلی و رمز جدید را بررسی کنید.';}catch{s.textContent='ارتباط با سرور برقرار نشد.';}finally{b.disabled=false;document.getElementById('old').value='';document.getElementById('new').value='';}});
-document.getElementById('logout').onclick=async()=>{try{const r=await post('/api/v1/auth/logout',{});if(r.ok)location.replace('/login');}catch{document.getElementById('status').textContent='خروج ناموفق بود.';}};
-</script></html>
-""";
+    private static string AccountShell(bool login)=>"""
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NSP Portfolio — حساب کاربری</title><style>body{margin:0;background:#f3f6fa;font-family:Tahoma,Arial,sans-serif}</style></head>
+<body><div id="portfolio-account-root" data-screen="SCREEN"><p role="status">در حال بارگذاری…</p></div><script type="module" src="./portfolio-ui/portfolio-account.js"></script><noscript>جاوااسکریپت باید فعال باشد.</noscript></body></html>
+""".Replace("SCREEN",login?"login":"account",StringComparison.Ordinal);
+    private static readonly string LoginHtml=AccountShell(true);
+    private static readonly string AccountHtml=AccountShell(false);
 }

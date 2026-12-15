@@ -14,6 +14,11 @@ internal static class PortfolioArtifactProof
     internal static readonly string[] RequiredFiles=[
         "deployment.manifest.json",
         "EditorSource/index.html",
+        "EditorSource/portfolio-shell.html",
+        "EditorSource/frontend/portfolio-app.js",
+        "EditorSource/frontend/portfolio-module.js",
+        "EditorSource/frontend/portfolio-account.js",
+        "EditorSource/frontend/frontend-proof.json",
         "EditorSource/Portfolio Instruction/feature.js",
         "EditorSource/Portfolio Instruction/feature.json",
         "EditorSource/Portfolio Instruction/SECTIONS_STRUCTURE.json",

@@ -154,6 +154,10 @@ app.Use(async(context,next)=>{
             await context.Response.WriteAsync(writeStatus==400?"Missing anti-CSRF header.":"Cross-origin writes are blocked.");return;
         }
     }
+    // The standalone login/account bundle contains presentation only. Keep all
+    // workspace, editor engine, maps and other release assets behind their gate.
+    if((HttpMethods.IsGet(context.Request.Method)||HttpMethods.IsHead(context.Request.Method))&&context.Request.Path=="/portfolio-ui/portfolio-account.js")
+    {await editor.Assets.ServeAlias(context,"frontend/portfolio-account.js").ExecuteAsync(context);return;}
     PortfolioRole role;
     if(accounts is not null)
     {
@@ -202,6 +206,8 @@ app.MapGet("/api/v1/session",(HttpContext ctx)=>Results.Ok(new{
 }));
 app.MapMethods("/editor-static-{name}",["GET","HEAD"],(HttpContext ctx,string name)=>editor.Assets.Serve(ctx,name));
 app.MapMethods("/workspace-client.js",["GET","HEAD"],(HttpContext ctx)=>editor.Assets.ServeAlias(ctx,"workspace-client.js"));
+app.MapMethods("/portfolio-ui/{name}",["GET","HEAD"],(HttpContext ctx,string name)=>
+    name is "portfolio-app.js" or "portfolio-module.js"?editor.Assets.ServeAlias(ctx,"frontend/"+name):Results.NotFound());
 app.MapMethods("/fonts/source-sans-pro-bold.woff2",["GET","HEAD"],(HttpContext ctx)=>editor.Assets.ServeAlias(ctx,"font/source-sans-pro-bold.woff2"));
 app.MapMethods("/fonts/source-sans-pro-semibold.woff2",["GET","HEAD"],(HttpContext ctx)=>editor.Assets.ServeAlias(ctx,"font/source-sans-pro-semibold.woff2"));
 // The existing manager-only access and anti-CSRF middleware covers every route.

@@ -84,5 +84,6 @@ internal sealed class EditorStaticAssets
     internal static bool IsStaticRequest(PathString path)
         =>(path.Value?.StartsWith("/editor-static-",StringComparison.Ordinal)??false)||
           path=="/workspace-client.js"||path.StartsWithSegments("/fonts")||
+          path.StartsWithSegments("/portfolio-ui")||
           path.StartsWithSegments("/Portfolio Instruction");
 }

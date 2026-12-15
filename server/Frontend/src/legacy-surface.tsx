@@ -1,0 +1,153 @@
+import React,{useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react';
+import {createPortal} from 'react-dom';
+import {Alert,AutoComplete,Button,Checkbox,Collapse,Form,Input,InputNumber,Menu,Modal,Radio,Select,Slider,Table,Tag,Typography} from 'antd';
+import type {PortfolioRuntime} from './runtime';
+
+const ids=new WeakMap<Node,string>();let serial=0;
+export const nodeKey=(node:Node)=>{let id=ids.get(node);if(!id){id='node-'+ ++serial;ids.set(node,id);}return id;};
+const nativeMarkers=new WeakMap<Node,HTMLElement>();
+const commandLabel=(node:HTMLElement)=>node.textContent?.trim()||node.getAttribute('aria-label')||node.title||'عملیات';
+const isHidden=(node:HTMLElement)=>node.hidden||node.style.display==='none'&&!node.hasAttribute('data-pb-original');
+
+export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:PortfolioRuntime}){
+ useSyncExternalStore(runtime.subscribe,runtime.snapshot);
+ const field=node as HTMLInputElement;
+ const ref=(visible:any)=>runtime.bindFocus(node,visible?.nativeElement||visible?.input||visible?.resizableTextArea?.textArea||visible);
+ const disabled=(field.disabled||runtime.services.permissions?.canWrite?.()===false&&node.matches('button.danger,button.primary'));
+ const title=node.getAttribute('aria-label')||node.title||node.closest('label')?.textContent?.trim()||undefined;
+ const visibleId='pb-'+runtime.id+'-'+nodeKey(node);
+ const input=(v:unknown)=>runtime.fire(node,'input',v);
+ const commit=(v:unknown)=>{runtime.fire(node,'input',v);runtime.fire(node,'change');};
+ const keyboard=(event:React.KeyboardEvent)=>{event.stopPropagation();if(!runtime.fire(node,event.type,undefined,event.nativeEvent))event.preventDefault();};
+ if(node instanceof HTMLButtonElement){
+  return <Button ref={ref} title={title} aria-label={title} disabled={disabled} danger={node.classList.contains('danger')} type={node.classList.contains('primary')?'primary':'default'}
+   id={visibleId} onKeyDown={keyboard} onKeyUp={keyboard} onClick={event=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}}>{commandLabel(node)}</Button>;
+ }
+ if(node instanceof HTMLSelectElement){
+  return <Select ref={ref} id={visibleId} aria-label={title} disabled={node.disabled} showSearch optionFilterProp="label" mode={node.multiple?'multiple':undefined}
+   value={node.multiple?[...node.selectedOptions].map(x=>x.value):node.value} style={{minWidth:100,width:'100%'}}
+   options={[...node.options].map(o=>({value:o.value,label:o.text,disabled:o.disabled||o.hidden}))} onChange={commit}/>;
+ }
+ if(node instanceof HTMLTextAreaElement)return <Input.TextArea ref={ref} value={node.value} disabled={node.disabled} readOnly={node.readOnly} rows={node.rows||3} maxLength={node.maxLength>0?node.maxLength:undefined} placeholder={node.placeholder} aria-label={title} onChange={e=>input(e.target.value)} onBlur={()=>runtime.fire(node,'change')} onKeyDown={keyboard} onKeyUp={keyboard}/>;
+ if(!(node instanceof HTMLInputElement))return null;
+ const common={id:visibleId,disabled:node.disabled,readOnly:node.readOnly,placeholder:node.placeholder,'aria-label':title,onKeyDown:keyboard,onKeyUp:keyboard,onClick:(event:React.MouseEvent)=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}};
+ if(node.type==='checkbox')return <Checkbox ref={ref} checked={node.checked} disabled={node.disabled} aria-label={title} onChange={()=>runtime.fire(node,'click')}/>;
+ if(node.type==='radio')return <Radio ref={ref} name={node.name} checked={node.checked} disabled={node.disabled} aria-label={title} onChange={()=>runtime.fire(node,'click')}/>;
+ if(node.type==='range')return <Slider min={Number(node.min)||0} max={Number(node.max)||100} step={node.step==='any'?0.1:Number(node.step)||1} value={Number(node.value)} disabled={node.disabled} onChange={input} onChangeComplete={()=>runtime.fire(node,'change')}/>;
+ if(node.type==='number')return <InputNumber ref={ref} {...common} value={node.value===''?null:Number(node.value)} min={node.min?Number(node.min):undefined} max={node.max?Number(node.max):undefined} step={node.step==='any'?0.1:Number(node.step)||1} style={{width:'100%'}} onChange={input} onBlur={()=>runtime.fire(node,'change')}/>;
+ if(node.type==='password')return <Input.Password ref={ref} {...common} autoComplete={node.autocomplete} value={node.value} maxLength={node.maxLength>0?node.maxLength:undefined} onChange={e=>input(e.target.value)} onBlur={()=>runtime.fire(node,'change')}/>;
+ const list=node.getAttribute('list'),datalist=list?runtime.shadow.getElementById(list):null;
+ if(datalist)return <AutoComplete value={node.value} options={[...datalist.querySelectorAll('option')].map(o=>({value:o.value,label:o.label||o.value}))} onChange={input} onSelect={commit} filterOption={(term,option)=>String(option?.label).toLocaleLowerCase().includes(term.toLocaleLowerCase())}><Input {...common} onBlur={()=>runtime.fire(node,'change')}/></AutoComplete>;
+ return <Input ref={ref} {...common} type={['color','date','time','email','url','search'].includes(node.type)?node.type:'text'} value={node.value} maxLength={node.maxLength>0?node.maxLength:undefined} autoComplete={node.autocomplete} onChange={e=>input(e.target.value)} onBlur={()=>runtime.fire(node,'change')} onPressEnter={()=>{runtime.fire(node,'change');if(node.form)node.form.requestSubmit();}}/>;
+}
+
+// Canvas, document preview, rich text and crop geometry remain native objects.
+// Every input/tool around them is a real Ant control connected to the SAME
+// original node, so existing delegated events and revision guards remain valid.
+export function ImperativeSurface({node,runtime}:{node:HTMLElement;runtime:PortfolioRuntime}){
+ const mount=useRef<HTMLDivElement>(null),[controls,setControls]=useState<{node:HTMLElement;mount:HTMLElement}[]>([]);
+ useLayoutEffect(()=>{
+  const target=mount.current;if(!target)return;
+  const marker=document.createComment('portfolio imperative surface');nativeMarkers.set(marker,node);
+  const parent=node.parentNode;parent?.insertBefore(marker,node);target.append(node);
+  const slots=new Map<HTMLElement,HTMLElement>();let scheduled=false;
+  function enhance(){
+   scheduled=false;
+   for(const original of node.querySelectorAll<HTMLElement>('button,input:not([type=file]):not([type=hidden]),select,textarea')){
+    if(original.closest('.pb-ant-island,[contenteditable=true],[data-v13-canvas-host],.paper,.print-zone')||isHidden(original)&&!slots.has(original))continue;
+    if(!slots.has(original)){
+     const slot=document.createElement('span');slot.className='pb-ant-island';original.after(slot);slots.set(original,slot);
+     original.setAttribute('data-pb-original','');original.style.display='none';
+    }
+   }
+   for(const [original,slot] of slots)if(!node.contains(original)){slot.remove();slots.delete(original);}
+   setControls([...slots].map(([original,slot])=>({node:original,mount:slot})));
+  }
+  const observer=new MutationObserver(records=>{
+   if(records.every(r=>(r.target as Element).closest?.('.pb-ant-island')))return;
+   if(!scheduled){scheduled=true;queueMicrotask(()=>{enhance();runtime.changed();});}
+  });
+  enhance();observer.observe(node,{subtree:true,childList:true,attributes:true,characterData:true});
+  const layout=requestAnimationFrame(()=>runtime.layout());
+  return()=>{cancelAnimationFrame(layout);observer.disconnect();for(const [original,slot] of slots){original.style.removeProperty('display');original.removeAttribute('data-pb-original');slot.remove();}if(marker.parentNode){marker.replaceWith(node);}else node.remove();};
+ },[node,runtime]);
+ return <div ref={mount} className={'pb-imperative '+runtime.body.className} data-native-route={runtime.engine.route}>{controls.map(x=>createPortal(<LegacyControl node={x.node} runtime={runtime}/>,x.mount,nodeKey(x.node)))}</div>;
+}
+
+function LegacyTable({node,runtime}:{node:HTMLTableElement;runtime:PortfolioRuntime}){
+ const rows=[...node.rows],head=rows.find(row=>[...row.cells].every(c=>c.tagName==='TH'));
+ const data=rows.filter(row=>row!==head&&row.parentElement?.tagName!=='THEAD').map(row=>({key:nodeKey(row),cells:[...row.cells],source:row}));
+ const count=Math.max(head?.cells.length||0,...data.map(r=>r.cells.length),0);
+ const columns=Array.from({length:count},(_,index)=>({key:String(index),title:head?.cells[index]?.textContent||'',
+  render:(_value:unknown,row:typeof data[number])=>({children:<Nodes nodes={[...(row.cells[index]?.childNodes||[])]} runtime={runtime}/>,props:{colSpan:row.cells[index]?.colSpan||1,rowSpan:row.cells[index]?.rowSpan||1}})}));
+ return <div className="pb-table"><Table size="small" columns={columns} dataSource={data} rowKey="key" pagination={false} scroll={{x:'max-content'}} sticky locale={{emptyText:'رکوردی وجود ندارد.'}}/></div>;
+}
+export function Nodes({nodes,runtime}:{nodes:Node[];runtime:PortfolioRuntime}){return <>{nodes.map(node=><NodeView node={node} runtime={runtime} key={nodeKey(node)}/>)}</>;}
+export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):React.ReactNode{
+ const imperative=nativeMarkers.get(node);if(imperative)return <ImperativeSurface node={imperative} runtime={runtime}/>;
+ if(node.nodeType===Node.TEXT_NODE)return node.textContent;
+ if(node instanceof SVGElement)return <ImperativeSurface node={node as unknown as HTMLElement} runtime={runtime}/>;
+ if(!(node instanceof HTMLElement))return null;
+ if(isHidden(node)||['SCRIPT','STYLE','META','DATALIST','OPTION'].includes(node.tagName)||node.hasAttribute('data-pb-original'))return null;
+ if(node.matches('[data-v13-editor],.v72-crop-stage,.ge08-editor,.print-zone,.paper,#v37-print-snapshot,[contenteditable=true],canvas,svg'))return <ImperativeSurface node={node} runtime={runtime}/>;
+ const children=<Nodes nodes={[...node.childNodes]} runtime={runtime}/>;
+ const forward=(event:React.SyntheticEvent)=>{
+  if((event.target as Element).closest?.('.pb-imperative,.pb-ant-island,[data-pb-visible-control]'))return;
+  event.stopPropagation();if(!runtime.fire(node,event.type,undefined,event.nativeEvent))event.preventDefault();
+ };
+ const events={onClick:forward,onDoubleClick:forward,onContextMenu:forward,onDragStart:forward,onDragOver:forward,onDrop:forward,onDragEnd:forward};
+ if(node.matches('button,input,select,textarea')){
+  if(node instanceof HTMLInputElement&&['file','hidden'].includes(node.type))return null;
+  return <LegacyControl node={node} runtime={runtime}/>;
+ }
+ if(node instanceof HTMLTableElement)return <LegacyTable node={node} runtime={runtime}/>;
+ if(node instanceof HTMLDetailsElement){const summary=node.querySelector(':scope > summary');return <Collapse size="small" ghost activeKey={node.open?['open']:[]} onChange={keys=>{node.open=keys.includes('open');node.dispatchEvent(new Event('toggle'));runtime.changed();}} items={[{key:'open',label:summary?.textContent||'جزئیات',children:<Nodes nodes={[...node.childNodes].filter(n=>n!==summary)} runtime={runtime}/>} ]}/>;}
+ if(node.tagName==='SUMMARY')return null;
+ if(node.tagName==='FORM')return <Form layout="vertical" onFinish={()=>{node.dispatchEvent(new SubmitEvent('submit',{bubbles:true,cancelable:true}));runtime.changed();}}>{children}</Form>;
+ if(node.tagName==='LABEL'){
+  const label=[...node.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim();
+  const control=node.querySelector('input,select,textarea');
+  return <Form.Item label={label||undefined} htmlFor={control?'pb-'+runtime.id+'-'+nodeKey(control):undefined} className="pb-field"><Nodes nodes={[...node.childNodes].filter(n=>n.nodeType!==Node.TEXT_NODE)} runtime={runtime}/></Form.Item>;
+ }
+ if(/^H[1-6]$/.test(node.tagName))return <Typography.Title level={Math.max(2,Math.min(5,Number(node.tagName[1]))) as 2|3|4|5}>{children}</Typography.Title>;
+ if(node.tagName==='A'){
+  const link=node as HTMLAnchorElement;const href=link.getAttribute('href')||'';
+  if(/^(?:javascript|vbscript|data):/i.test(href))return <span>{children}</span>;
+  return <Typography.Link href={runtime.asset(href)} rel="noopener noreferrer" target={link.target} onClick={event=>{event.preventDefault();event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}}>{children}</Typography.Link>;
+ }
+ if(node instanceof HTMLImageElement)return <img {...events} draggable={node.draggable} src={runtime.asset(node.getAttribute('src')||'')} alt={node.alt||''} className="pb-media" loading="lazy"/>;
+ if(node.classList.contains('tag')||node.classList.contains('pb-tag'))return <Tag>{children}</Tag>;
+ if(node.getAttribute('role')==='status'&&node.textContent?.trim())return <Alert type={/خطا|نامعتبر|Failed|Error|نشد/i.test(node.textContent)?'error':'info'} showIcon message={children}/>;
+ if(node.tagName==='FIELDSET')return <section className="pb-section">{children}</section>;
+ if(node.tagName==='LEGEND')return <Typography.Title level={5}>{children}</Typography.Title>;
+ if(node.tagName==='HR')return <hr className="pb-divider"/>;
+ if(node.tagName==='BR')return <br/>;
+ if(['B','STRONG','SMALL','EM','CODE','PRE','P','UL','OL','LI','SPAN'].includes(node.tagName))return React.createElement(node.tagName.toLowerCase(),{...events,draggable:node.draggable,className:node.classList.contains('muted')?'pb-muted':undefined},children);
+ const toolbar=node.classList.contains('toolbar')||/toolbar|actions|tools|buttons/.test(node.className);
+ const grid=node.classList.contains('grid')||node.classList.contains('columns');
+ return <section {...events} draggable={node.draggable} className={toolbar?'pb-actions':grid?'pb-grid':'pb-section'}>{children}</section>;
+}
+
+export function LegacyScreen({runtime}:{runtime:PortfolioRuntime}){
+ useSyncExternalStore(runtime.subscribe,runtime.snapshot);
+ return <Nodes nodes={[...(runtime.screen?.childNodes||[])]} runtime={runtime}/>;
+}
+export function LegacyDialogs({runtime}:{runtime:PortfolioRuntime}){
+ useSyncExternalStore(runtime.subscribe,runtime.snapshot);
+ const dialogs=runtime.auxiliary.filter(node=>node instanceof HTMLDialogElement?node.open:node.matches('[role=dialog],.v13-modal-overlay,.v13-review-overlay,.v13-dialog-backdrop'));
+ const top=dialogs.at(-1);
+ if(!top)return null;
+ const close=()=>{
+  if(top instanceof HTMLDialogElement){const cancel=new Event('cancel',{cancelable:true});if(top.dispatchEvent(cancel))top.close('cancel');}
+  else{const button=[...top.querySelectorAll<HTMLElement>('button')].find(x=>/انصراف|بستن|لغو|Cancel|Close/.test(commandLabel(x)));if(button)runtime.fire(button,'click');}
+ };
+ return <Modal open centered width="min(1000px, 96vw)" getContainer={()=>runtime.portals} title={top.querySelector('h2,h3')?.textContent||'جزئیات'} footer={null} onCancel={close} maskClosable={false} destroyOnClose className="pb-dialog"><Nodes nodes={[...top.childNodes]} runtime={runtime}/></Modal>;
+}
+export function LegacyContextMenus({runtime}:{runtime:PortfolioRuntime}){
+ useSyncExternalStore(runtime.subscribe,runtime.snapshot);
+ const menu=runtime.auxiliary.find(node=>node.matches('#v137-menu,.v211-context-menu'));
+ if(!menu)return null;
+ const buttons=[...menu.querySelectorAll<HTMLButtonElement>('button')].filter(button=>!button.hidden);
+ const x=Number(menu.dataset.v236X)||runtime.lastPointer.x,y=Number(menu.dataset.v236Y)||runtime.lastPointer.y;
+ return <div data-pb-visible-control="" className="pb-context-menu" style={{left:Math.max(8,Math.min(innerWidth-272,x)),top:Math.max(8,Math.min(innerHeight-80,y))}}><Menu selectable={false} items={buttons.map((button,index)=>({key:String(index),label:commandLabel(button),disabled:button.disabled,danger:/danger/.test(button.className)}))} onClick={({key})=>runtime.fire(buttons[Number(key)],'click')}/></div>;
+}

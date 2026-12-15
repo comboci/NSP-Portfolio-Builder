@@ -51,6 +51,13 @@ internal sealed class EditorShell
             using var buffer=new MemoryStream();stream.CopyTo(buffer);
             Assets.RegisterAlias("font/"+key,buffer.ToArray(),"font/woff2");
         }
+        // The assembled classic document is retained only as verified domain,
+        // geometry and map input. It is not booted beside the React frontend.
+        foreach(var file in new[]{"portfolio-app.js","portfolio-module.js","portfolio-account.js"})
+            Assets.RegisterAliasFile("frontend/"+file,Path.Combine(root,"frontend",file),"application/javascript; charset=utf-8");
+        var shell=File.ReadAllText(Path.Combine(root,"portfolio-shell.html"))
+            .Replace("@@NSP_BROWSER_VERSION@@",PortfolioRelease.BrowserVersion.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        Html=BindProvider(shell,databaseProvider);
     }
     public string Catalogue(string file)=>Path.Combine(root,"Portfolio Instruction",file);
     private static (int Start,int End,string Body) Block(string html,string opening,string closing)

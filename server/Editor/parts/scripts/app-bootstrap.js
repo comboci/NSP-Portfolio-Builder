@@ -983,7 +983,7 @@ async function ge13ReflowLayoutStyle(id){
    alert('تأیید ذخیره: '+done+'؛ بدون تغییر: '+unchanged+'؛ مسدود: '+blocked+'؛ ذخیره نامطمئن: '+unconfirmed+'؛ بررسی‌نشده: '+(tasks.length-done-unchanged-blocked-unconfirmed));
  }
 }
-function v93EditStyle(id,field,value){
+async function v93EditStyle(id,field,value){
  if(!v93CanChangeStyles())return;
  const st=v93FindStyle(id);if(!st||!['name','fontFamily','fontSize','color','fontWeight'].includes(field))return;
  const draft={...st,[field]:value};
@@ -1001,7 +1001,7 @@ function v93EditStyle(id,field,value){
  }
  catch(e){alert(e.message);render();}
 }
-function v93DeleteStyle(id){
+async function v93DeleteStyle(id){
  if(!v93CanChangeStyles())return;
  const st=v93FindStyle(id);if(!st)return;const uses=v93StyleUses(id);
  if(uses){alert('این استایل هنوز به '+uses+' متن متصل است.');return;}
@@ -2128,7 +2128,7 @@ async function v111PrintPortfolio(projectId,portfolioId){
  if(!target)return alert('پورتفولیوی انتخاب‌شده پیدا نشد.');
  return window.v30PrintPortfolio(portfolioId);
 }
-function v111ChoosePrintPortfolio(projectId){
+async function v111ChoosePrintPortfolio(projectId){
  const project=v76ListProjects().find(p=>p.id===projectId);
  if(!project)return;
  const items=project.data.portfolios||[];
@@ -2146,7 +2146,7 @@ function v225CurrentAuthor(){
  try{return String(localStorage.getItem('nsp-portfolio-page-author')||'').trim().slice(0,80)||'کاربر محلی';}
  catch(e){return 'کاربر محلی';}
 }
-function v225SetAuthor(){
+async function v225SetAuthor(){
  const current=v225CurrentAuthor();
  const next=prompt('نام سازندهٔ صفحه‌های جدید (در همین مرورگر، بدون احراز هویت):',current==='کاربر محلی'?'':current);
  if(next===null)return;

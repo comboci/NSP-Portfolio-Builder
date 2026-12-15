@@ -5,11 +5,11 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>
     <AssemblyName>NSP.Portfolio.Server</AssemblyName>
-    <Version>367.0.0</Version>
+    <Version>368.0.0</Version>
     <!-- These are local diagnostic/evidence roots, not application inputs.
          Keep the SDK's default exclusions and native incremental decisions.
          Do not exclude the embedded scripts/schema or linked EditorSource. -->
-    <DefaultItemExcludes>$(DefaultItemExcludes);tests/**;artifacts/**;outputs/**;TestResults/**;Editor/**/*.test.cjs;Editor/parts/**</DefaultItemExcludes>
+    <DefaultItemExcludes>$(DefaultItemExcludes);tests/**;artifacts/**;outputs/**;TestResults/**;Editor/**/*.test.cjs;Editor/parts/**;Frontend/**</DefaultItemExcludes>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.8" />
@@ -27,6 +27,7 @@
     <Content Include="../docs/map-sources/iran-provinces.vector.json" Link="EditorSource/maps/iran-provinces.vector.json" TargetPath="EditorSource/maps/iran-provinces.vector.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../docs/map-sources/world-countries.vector.json" Link="EditorSource/maps/world-countries.vector.json" TargetPath="EditorSource/maps/world-countries.vector.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
+  <Import Project="Frontend/Frontend.targets" />
   <Import Project="Editor/EditorAssembly.targets" />
   <Import Project="Editor/ArtifactEvidence.targets" />
 </Project>

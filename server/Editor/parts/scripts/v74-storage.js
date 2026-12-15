@@ -129,6 +129,7 @@ function writeRejected(item,error,ticket){
  },0);
 }
 function status(){
+ V.startupReady=ready;
   if(failedWrites.size&&!V.saveBlocked)lastError=failureMessage();
  V.persistenceState=V.saveBlocked?'recovery':!ready?'loading':lastError?'error':pending?'saving':'saved';
   V.persistencePending=pending>0;V.dirty=pending>0||!!lastError||!!V.saveBlocked;

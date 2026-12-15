@@ -804,6 +804,7 @@
    const host=document.querySelector('[data-v355-office-settings]');if(host&&!host.dataset.v355Mounted){host.dataset.v355Mounted='1';writeConnection(host);}
   }
   if(tab===route){
+   if(V.ui?.reactQuery)return; // The module owns presentation; domain APIs below remain shared.
    if(enteredQuery&&!queryBusy&&draft){draft=null;selectedProfile='';schemas=new Map();}
    const app=document.getElementById('app');if(!app)return;
    app.replaceChildren(make('h2',{text:'ساخت کوئری رزومه'}));
@@ -815,5 +816,64 @@
  window.addEventListener('focus',()=>{if(tab===route||tab==='visual'||tab==='settings')void readOfficeStatus().catch(()=>{});});
  const before=render;render=function(){const result=before.apply(this,arguments);mount();return result;};
  Object.assign(N,{dataProfiles:profiles,dataProfile:profile,validateProfiles,validateGlobalQueries,validateContext,portableProfiles,migrateLegacyQueries,prepareImportedQueries,prepareRestoredQueries,sourceKind:kind,dataMode:mode,currentSnapshot,queryRequest:requestFor,officeApi:api,officeResource,officeConnectionId:()=>officeConnectionId,checkOfficeConnection,openQueryBuilder:async()=>{stopQueryRead();queryOwner=state;queryWorkspace=state.activeWorkspaceId;selectedProfile='';draft=null;schemas=new Map();queryEpoch++;queryBusy=false;await go(route);}});
+ // Presentation-independent API for the Ant module. No React state enters the
+ // workspace, and every write keeps the existing operation receipt/rollback.
+ const token=()=>({owner:state,workspace:state.activeWorkspaceId});
+ const current=t=>t?.owner===state&&t.workspace===state.activeWorkspaceId;
+ const requireToken=t=>{if(!current(t))throw Error('پروژهٔ جاری تغییر کرده است؛ تغییرات قبلی حفظ شدند.');};
+ N.queryUi={
+  list:()=>clone(globalQueries()),parts:x=>clone(selectedParts(x)),token,current,
+  check:checkOfficeConnection,schema,fields:fixedFields.slice(),labels:{...names,...fa},operators:{...verbs},compile,
+  async preview(x,page,expected,signal,owner){
+   requireToken(owner);x=clone(x);if(!x.id)x.id='query-preview-'+uid();validateQueryArray([x],1);
+   if(await checkOfficeConnection()!==expected)throw Error('اتصال Office تغییر کرده است.');
+   requireToken(owner);if(signal.aborted)throw Error('درخواست لغو شد.');
+   const parts=x.relationMode==='related'?[primaryPart(selectedParts(x))]:selectedParts(x);
+   const results=await Promise.all(parts.map(part=>{
+    const request=requestFor(x,part,true);
+    if(part.entity==='projects')request.fields=fixedFields.map(projected); // Display-only; never change the saved definition.
+    return api('office-query/preview','POST',{...request,page,connectionId:expected},signal);
+   }));
+   requireToken(owner);
+   if(signal.aborted||await checkOfficeConnection()!==expected)throw Error('اتصال یا درخواست تغییر کرده است؛ پاسخ قبلی اعمال نشد.');
+   results.forEach((r,i)=>{
+    if(r?.entity!==parts[i].entity||r.connectionId!==expected||r.page!==page||!Array.isArray(r.items)||r.items.length>50||typeof r.hasMore!=='boolean')throw Error('پاسخ پیش‌نمایش با درخواست یکسان نیست.');
+    if(r.hasMore&&r.items.length!==50)throw Error('صفحهٔ پیش‌نمایش ناقص است.');
+    const related=x.relationMode==='related'&&parts[i].entity==='projects'?selectedParts(x).filter(p=>p.entity!=='projects'):[];
+    const keys=parts[i].entity==='projects'?fixedFields.map(projected):parts[i].fields;
+    const extras=related.map(p=>p.entity==='persons'?'relatedPersons':'relatedCompanies');
+    const seen=new Set();
+    for(const row of r.items){
+     if(!row||typeof row!=='object'||Array.isArray(row)||keys&&(Object.keys(row).length!==keys.length+extras.length||[...keys,...extras].some(k=>!Object.hasOwn(row,k))))throw Error('فیلدهای پاسخ پیش‌نمایش با درخواست یکسان نیستند.');
+     if(Object.hasOwn(row,'id')){if(typeof row.id!=='string'||!/^\d+$/.test(row.id)||BigInt(row.id)<=0n||seen.has(row.id))throw Error('شناسهٔ پاسخ پیش‌نمایش معتبر یا یکتا نیست.');seen.add(row.id);}
+     if(parts[i].entity==='projects'&&(!Array.isArray(row.executedSystems)||row.executedSystems.length>100||row.executedSystems.some(s=>!s||typeof s.name!=='string'||s.name.length>300||s.id!==null&&!(Number.isSafeInteger(s.id)&&s.id>0))))throw Error('پاسخ سیستم‌های اجراشده معتبر نیست.');
+     for(const part of related){const links=row[part.entity==='persons'?'relatedPersons':'relatedCompanies'];if(!Array.isArray(links)||links.length>1000||links.some(link=>!link?.party||typeof link.party!=='object'||Array.isArray(link.party)||!Array.isArray(link.roles)||link.roles.some(role=>typeof role!=='string')||part.fields&&(Object.keys(link.party).length!==part.fields.length||part.fields.some(k=>!Object.hasOwn(link.party,k)))))throw Error('پاسخ موجودیت‌های مرتبط معتبر نیست.');}
+    }
+   });
+   return results;
+  },
+  async save(input,expected,baseRevision,owner){
+   requireToken(owner);if(!v329CanMutate())throw Error('ابتدا وضعیت ذخیره را تعیین تکلیف کنید.');
+   const previous=globalQueries().find(q=>q.id===input.id);
+   if((previous?.revision??null)!==baseRevision)throw Error('کوئری در این فاصله تغییر کرده است؛ پیش‌نویس شما حفظ شد.');
+   const nextQuery={...clone(input),id:input.id||'query-'+uid(),revision:uid(),name:input.name.trim()};
+   if(bound(nextQuery.id)&&nextQuery.entity!=='projects')throw Error('کوئری متصل به Hotel Context باید Projects را حفظ کند.');
+   const before=state.globalQueries,next=[...globalQueries().filter(q=>q.id!==nextQuery.id),nextQuery];validateQueryArray(next,500);
+   if(await checkOfficeConnection()!==expected)throw Error('اتصال Office تغییر کرده است؛ ذخیره انجام نشد.');
+   requireToken(owner);
+   if(state.globalQueries!==before||!v329CanMutate())throw Error('وضعیت ذخیره یا کوئری‌ها تغییر کرده است؛ پیش‌نویس حفظ شد.');
+   state.globalQueries=next;v78SyncGlobal();
+   if(!await v329PersistChange(state,()=>{if(before===undefined)delete owner.owner.globalQueries;else owner.owner.globalQueries=before;}))throw Error('ثبت کوئری تأیید نشد؛ پیش‌نویس حفظ شد.');
+   return clone(nextQuery);
+  },
+  async remove(query,owner){
+   requireToken(owner);if(bound(query.id))throw Error('این کوئری به Hotel Context متصل است؛ ابتدا اتصال آن را صریحاً جدا کنید.');
+   if(globalQueries().find(q=>q.id===query.id)?.revision!==query.revision)throw Error('کوئری تغییر کرده است؛ حذف انجام نشد.');
+   if(!v329CanMutate())throw Error('ابتدا وضعیت ذخیره را تعیین تکلیف کنید.');
+   const before=state.globalQueries;state.globalQueries=globalQueries().filter(q=>q.id!==query.id);v78SyncGlobal();
+   if(!await v329PersistChange(state,()=>{owner.owner.globalQueries=before;}))throw Error('حذف کوئری تأیید نشد.');
+  },migrate:migrateLegacyQueries
+ };
+ N.disposeQueryUi=()=>{stopQueryRead();officeStatusController?.abort();};
  mount();
 })(V13);
