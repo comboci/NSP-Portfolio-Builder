@@ -5468,14 +5468,14 @@
         "Drag near page/object guides at multiple zooms, toggle grid/snap; inspect stored coordinates.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Started the next registered graphics control in real Chromium and SQLite; no task skipping.",
+      "observed": "Actual physical pointer and seeded 100mm ruler guide: stored x snapped to 283.333 at 100% and 125% inside 8-screen-px band, while 150% outside band retained intended displacement. Separate object alignment snapped to peer edge. Grid toggle nominal 5mm selected nearest valid right-edge anchor; disabling snap retained free displacement. Visual grid/Smart preferences made zero workspace revisions or persisted geometry changes; exact Undo restored each gesture, Reload preserved design guide and document shape. Actual Chromium, SQLite integrity/FK passed.",
       "expected": "Snap tolerance consistent, guide-only state not persisted into document geometry.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -5508,21 +5508,23 @@
         "Paste long RTL/LTR text causing continuation pages; edit/shorten/delete, undo and reload.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Started next registered graphics audit from the last actual checkpoint.",
       "expected": "No lost/duplicated text, generated pages correct, no overflow silently hidden.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-157/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12463,8 +12465,8 @@
       "expected": "Geometric alignment/distribution is discoverable and its existing bounds/reference rules operate on selected objects.",
       "severity": "high",
       "source_commit": "3a69b146a51ad2695a95d44abc7af84a18d2cdf1",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "4b84149e47fa21955330d558107a706c9fdda7b7",
+      "fix_version": "383.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -12505,8 +12507,8 @@
       "expected": "Hidden anchors and visible Ant radio controls keep separate native group names and synchronize through the authorized original action.",
       "severity": "high",
       "source_commit": "3a69b146a51ad2695a95d44abc7af84a18d2cdf1",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "4b84149e47fa21955330d558107a706c9fdda7b7",
+      "fix_version": "383.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -13482,10 +13484,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-156",
+    "current_task": "RR-157",
     "execution_summary": {
-      "NOT_RUN": 137,
-      "PASS": 80,
+      "NOT_RUN": 136,
+      "PASS": 81,
       "FAIL": 13,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -13513,12 +13515,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-156",
-      "recorded_at": "2026-12-15T22:47:22.704369+00:00",
+      "task": "RR-157",
+      "recorded_at": "2026-12-15T22:51:25.000751+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "3a69b146a51ad2695a95d44abc7af84a18d2cdf1",
-      "input_tree": "af0097bc7aa2083075987e4d3ccab2092dd4f6e1",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-156/manifest.json"
+      "input_commit": "4b84149e47fa21955330d558107a706c9fdda7b7",
+      "input_tree": "b0bec1a7c9edf06060cb76b707ace0a90bbc12e2",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-157/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

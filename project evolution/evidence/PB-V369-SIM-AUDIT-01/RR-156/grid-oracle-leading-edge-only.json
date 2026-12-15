@@ -1,0 +1,73 @@
+{
+  "status": "FAIL",
+  "cases": [
+    {
+      "label": "smart-guide-100",
+      "scale": 1,
+      "targetX": 289.333,
+      "expectedX": 283.333,
+      "storedX": 283.33333333333337,
+      "lines": [
+        {
+          "kind": "ge04-align",
+          "x1": 283.33333333333337,
+          "x2": 283.33333333333337
+        }
+      ]
+    },
+    {
+      "label": "smart-guide-125",
+      "scale": 1.25,
+      "targetX": 289.333,
+      "expectedX": 283.333,
+      "storedX": 283.33333333333337,
+      "lines": [
+        {
+          "kind": "ge04-align",
+          "x1": 283.33333333333337,
+          "x2": 283.33333333333337
+        }
+      ]
+    },
+    {
+      "label": "beyond-tolerance-150",
+      "scale": 1.5,
+      "targetX": 290.333,
+      "expectedX": 290.333,
+      "storedX": 290.3330078125,
+      "lines": []
+    },
+    {
+      "label": "object-edge-smart-guide",
+      "scale": 1,
+      "targetX": 80,
+      "expectedX": 76,
+      "storedX": 76,
+      "lines": [
+        {
+          "kind": "ge04-align",
+          "x1": 76,
+          "x2": 76
+        },
+        {
+          "kind": "ge04-gap",
+          "x1": 124,
+          "x2": 124
+        },
+        {
+          "kind": "ge04-gap",
+          "x1": 121,
+          "x2": 127
+        },
+        {
+          "kind": "ge04-gap",
+          "x1": 121,
+          "x2": 127
+        }
+      ]
+    }
+  ],
+  "error": "AssertionError [ERR_ASSERTION]: {\"label\":\"grid-snap-enabled\",\"wantX\":325.8333333333333,\"then\":{\"visible\":true,\"locked\":false,\"rotation\":0,\"fontSize\":20,\"text\":\"\",\"color\":\"#152638\",\"background\":\"#5c448a\",\"layerId\":\"default\",\"layerOwnerId\":\"5200d712-00ab-4c47-b66f-c22243664c17\",\"layerOrigin\":\"page\",\"id\":\"rr156-shape\",\"type\":\"shape\",\"shape\":\"rectangle\",\"name\":\"RR147 Rectangle\",\"x\":329,\"y\":246.02693602693603,\"w\":96,\"h\":80,\"borderColor\":\"#1c2843\",\"borderWidth\":2},\"lines\":[{\"kind\":\"ge04-align grid\",\"x1\":425,\"x2\":425},{\"kind\":\"ge04-align grid\",\"x1\":0,\"x2\":595}]}",
+  "stack": "AssertionError [ERR_ASSERTION]: {\"label\":\"grid-snap-enabled\",\"wantX\":325.8333333333333,\"then\":{\"visible\":true,\"locked\":false,\"rotation\":0,\"fontSize\":20,\"text\":\"\",\"color\":\"#152638\",\"background\":\"#5c448a\",\"layerId\":\"default\",\"layerOwnerId\":\"5200d712-00ab-4c47-b66f-c22243664c17\",\"layerOrigin\":\"page\",\"id\":\"rr156-shape\",\"type\":\"shape\",\"shape\":\"rectangle\",\"name\":\"RR147 Rectangle\",\"x\":329,\"y\":246.02693602693603,\"w\":96,\"h\":80,\"borderColor\":\"#1c2843\",\"borderWidth\":2},\"lines\":[{\"kind\":\"ge04-align grid\",\"x1\":425,\"x2\":425},{\"kind\":\"ge04-align grid\",\"x1\":0,\"x2\":595}]}\n    at drive (/workspace/scratch/00df90d88790/pb-v369-sim-audit-01.aBHDcgnQ/repo/server/tests/PB-V369-SIM-AUDIT-01/smart_guides_actual.cjs:147:36)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async /workspace/scratch/00df90d88790/pb-v369-sim-audit-01.aBHDcgnQ/repo/server/tests/PB-V369-SIM-AUDIT-01/smart_guides_actual.cjs:165:3",
+  "utc": "2026-12-15T22:50:06.619Z"
+}
