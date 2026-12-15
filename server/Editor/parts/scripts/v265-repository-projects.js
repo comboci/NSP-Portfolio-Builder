@@ -446,11 +446,19 @@ function v280ProgressDialog(fileName){
   label.textContent='پروژه با موفقیت اضافه شد.';detail.textContent='در حال نمایش لیست پروژه‌ها';
   await new Promise(resolve=>setTimeout(resolve,450));
  }
+ async function confirmReplacement(message){
+  if(closed)return false;
+  // A native progress dialog must not block the host's confirmation surface.
+  if(dialog.open)dialog.close();
+  const accepted=await confirm(message);
+  if(accepted&&!closed)dialog.showModal();
+  return accepted;
+ }
  function close(){
   if(closed)return;closed=true;
   if(dialog.open)dialog.close();dialog.remove();
  }
- return {update,success,close};
+ return {update,success,close,confirmReplacement};
 }
 // NSP:compose repository-bridge.js
 function addZipImportButton(){

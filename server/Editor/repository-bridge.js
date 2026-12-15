@@ -55,7 +55,7 @@ async function serverReadZip(file,progress=null){
   return new Blob([bytes]);
  }};
 }
-async function serverImportZip(file,owner,progress){
+async function serverImportZip(file,owner,progress,confirmReplacement){
  await vPb03AssertClear();
  const zip=await serverReadZip(file,progress);
  await progress?.(3);
@@ -64,7 +64,11 @@ async function serverImportZip(file,owner,progress){
  const plan=v277PrepareOpen(hydrated.payload,owner);
  if(!plan)return false;
  await progress?.(5);
- if(plan.duplicate&&!confirm('پروژه «'+plan.target.activeWorkspaceName+'» از ZIP جایگزین شود؟ پشتیبان‌های قبلی حفظ می‌شوند.'))return false;
+ if(plan.duplicate){
+  const message='پروژه «'+plan.target.activeWorkspaceName+'» از ZIP جایگزین شود؟ پشتیبان‌های قبلی حفظ می‌شوند.';
+  const accepted=confirmReplacement?await confirmReplacement(message):await confirm(message);
+  if(!accepted)return false;
+ }
  if(!v277PlanCurrent(plan))fail('Workspace تغییر کرده است.');
  await progress?.(6);
  if(!v277PlanCurrent(plan))fail('Workspace تغییر کرده است.');
@@ -86,7 +90,7 @@ function chooseRepositoryZip(){
   try{
    if(busy||!canApplyBackupImport(owner))return;
    busy=true;acquired=true;progress=v280ProgressDialog(file.name);
-   if(await serverImportZip(file,owner,progress.update))await progress.success();
+   if(await serverImportZip(file,owner,progress.update,progress.confirmReplacement))await progress.success();
   }catch(e){error=e;}
   finally{progress?.close();if(acquired)busy=false;}
   if(error)showServerZipError('ورود ZIP تأیید نشد',error);
