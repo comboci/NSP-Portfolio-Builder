@@ -3240,6 +3240,13 @@
     if(action==='add'){add(c,b.dataset.v13Type);return;}
     if(action==='add-once'){if(c.type==='page'&&['text','image'].includes(b.dataset.v13Type))add(c,b.dataset.v13Type,{once:true});return;}
     if(action==='choose-object-image'){chooseObjectImage(c);return;}
+    if(action==='clear-object-image'){
+      const o=currentObject(c);
+      if(selectedTokens(c).length===1&&o?.type==='image'&&!o.nspBinding&&!locked(c)&&!objectLocked(c,o)&&ownObject(c,o)){
+        V.media.clearCell();
+      }
+      return;
+    }
     if(action==='undo'||action==='redo'){undo(c,action==='redo');return;}
     if(action==='recover-text-flow'){if(c&&!E.inline&&!E.drag&&!locked(c))await V.textFlow?.recoverPage?.(c);return;}
     if(action==='reflow-text'){const o=currentObject(c);if(o?.type==='text'&&!objectLocked(c,o)&&!locked(c))V.textFlow?.schedule?.(c,o.id,{resume:true});return;}

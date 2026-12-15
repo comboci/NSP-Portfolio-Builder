@@ -316,7 +316,7 @@ function cell(o){const t=tile(o);if(!t)return o;const i=Number(document.getEleme
 function writeCell(values){const o=V.mediaContext?.selected();if(!o)return false;const t=tile(o);if(!t)return M.update(values);const i=Math.min(cellIndex,tileCount(t)-1);const old=t.cells[i];t.cells[i]=Object.assign(typeof old==='string'?{assetId:old}:old||{},values);return M.update({tilesJson:JSON.stringify(t)});}
 M.adjust=function(k,v){const o=cell(V.mediaContext?.selected());if(!o)return;const e=settings(o);if(!Object.hasOwn(defaults,k))return;if(k==='shape')e[k]=v;else{const n=Number(v);if(!Number.isFinite(n))return;const limits={grayscale:[0,100],sepia:[0,100],blur:[0,12],sharpen:[0,100]};e[k]=limits[k]?cap(n,limits[k][0],limits[k][1]):n;}writeCell({imageEdit:JSON.stringify(e)});};
 M.fit=function(value){writeCell({objectFit:value});};
-M.clearCell=function(){writeCell({assetId:'',src:''});};
+M.clearCell=function(){return writeCell({assetId:'',src:'',image:'',dataUrl:'',imageFileName:''});};
 M.resetEdit=function(){writeCell({imageEdit:'{}'});};
 M.resetFilters=function(){
  const o=cell(V.mediaContext?.selected());if(!o)return;

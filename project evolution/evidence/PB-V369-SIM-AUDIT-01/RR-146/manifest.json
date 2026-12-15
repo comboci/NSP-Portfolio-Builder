@@ -3,13 +3,34 @@
   "task": "RR-146",
   "input_commit": "7ecef42672c32bd56b4aac32f435d652dd87e541",
   "input_tree": "4336c2294057be7dbaa1ca206748c7374efa3396",
-  "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T01:41:45.838321+03:30",
-  "started_at": "2026-12-15T22:11:45.833207+00:00",
-  "recorded_at": "2026-12-15T22:11:45.833207+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Started actual local image upload/search/placement, replacement, locked resize and clear/reload through live V381 Chromium/SQLite.",
+  "attempt": 3,
+  "recorded_at_tehran": "2026-12-16T01:48:53.703504+03:30",
+  "started_at": "2026-12-15T22:18:24.825939+00:00",
+  "recorded_at": "2026-12-15T22:18:53.697806+00:00",
+  "status": "PASS",
+  "observed": "Real V382 Chromium + SQLite isolated: locally uploaded two fixture PNGs, exact independently decoded 64x32 pixels and two distinct asset IDs after insertion/replacement, Escape preserved replacement, locked resize 220x150→260x177.272727, and reload retained the new asset/size. Real guarded Clear action with edited page onscreen removed all five source fields; second reload and authoritative PB_Page confirmed blank source, unchanged geometry, both originals retained, integrity ok/FK violations 0. V381 hidden-picker and missing source-only action are separately recorded as RR-322/323. Release build verified, operational/owner acceptance not run.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-146/results.json",
+      "size": 3040,
+      "sha256": "7fdb62b700213b8b55f5b5db0f3fb25beac603be5272d9054cefe115d1646a3b"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-146/image_object_actual.cjs",
+      "size": 16737,
+      "sha256": "426e806070850eac5f6f2e2245f3fbe47a6cd5a82d7fcf270ecd5eef45e62079"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-146/fixture.sha256",
+      "size": 177,
+      "sha256": "74e4dd1697dee0d4844785b31287120b6c8369802a5edaa1af1cb9166db7c94b"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-146/release-build.log",
+      "size": 99797,
+      "sha256": "be0299d17600d1eee11baa4c566fd7783e61864a70b6c56f823f5451c0c6972e"
+    }
+  ]
 }

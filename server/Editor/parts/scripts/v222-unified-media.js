@@ -375,7 +375,8 @@
    V.media.closePicker();
    const owner=state;
    const overlay=document.createElement('div'),panel=document.createElement('section');
-   overlay.className='v81-picker-backdrop';panel.className='v81-picker-dialog v222-picker';
+   // Keep this attributable, focus-trapped chooser as the editor's native surface.
+   overlay.className='v81-picker-backdrop pb-imperative';panel.className='v81-picker-dialog v222-picker';
    panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','انتخاب تصویر');
    overlay.appendChild(panel);
    const p={overlay,panel,folder:'',focus:document.activeElement,key:null};

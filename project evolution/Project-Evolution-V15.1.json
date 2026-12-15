@@ -5068,14 +5068,14 @@
         "Insert local fixture image, replace, resize while maintaining chosen aspect ratio and clear source.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Started actual local image upload/search/placement, replacement, locked resize and clear/reload through live V381 Chromium/SQLite.",
+      "observed": "Real V382 Chromium + SQLite isolated: locally uploaded two fixture PNGs, exact independently decoded 64x32 pixels and two distinct asset IDs after insertion/replacement, Escape preserved replacement, locked resize 220x150→260x177.272727, and reload retained the new asset/size. Real guarded Clear action with edited page onscreen removed all five source fields; second reload and authoritative PB_Page confirmed blank source, unchanged geometry, both originals retained, integrity ok/FK violations 0. V381 hidden-picker and missing source-only action are separately recorded as RR-322/323. Release build verified, operational/owner acceptance not run.",
       "expected": "Correct asset ID and visual content; no stale image on reload.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -5108,21 +5108,23 @@
         "Drag text/shape/image using pointer, resize all handles including edges, test snap and minimum size.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Started actual trusted pointer move/resize gesture lab: text, shape and image; measure eight edge/corner handles, grid snap and min size.",
       "expected": "Coordinates match expected deltas, no jump/negative/NaN, one history entry per gesture.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-147/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12253,6 +12255,93 @@
       "source_paths": [
         "server/Editor/parts/scripts/editor-engine.js"
       ]
+    },
+    {
+      "id": "RR-322",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 232,
+      "phase": "19-FOLLOW-UP",
+      "title": "Expose the image picker created by the real editor inspector",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Page Designer Image object → Properties → Custom → Select/Replace Image",
+      "reproduction_steps": [
+        "Upload two synthetic images in the isolated library.",
+        "Open a new ordinary Image object and use its visible Select Image button.",
+        "On V381 the trusted click creates a complete chooser but host styling hides it. Recheck visibility, asset selection, cancellation and persistence on the candidate."
+      ],
+      "observed": "V381 had a trusted button press and built the chooser with both assets but the host hid it. V382 renders only that dedicated native overlay in the host; authenticated actual picker selects/replaces sources and Escape keeps the selected source unchanged.",
+      "expected": "The real selectable picker dialog opens, and a permitted selection updates only the intended object; closing without selection is a no-op.",
+      "severity": "high",
+      "source_commit": "a990cf69fad956d679a2dec9208c74db8c0d820b",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-146"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-322/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Frontend/src/portfolio.css",
+        "server/Editor/parts/scripts/v222-unified-media.js"
+      ]
+    },
+    {
+      "id": "RR-323",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 233,
+      "phase": "19-FOLLOW-UP",
+      "title": "Let ordinary local Image objects clear their source without deleting assets",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Page Designer ordinary Image → Properties → Custom",
+      "reproduction_steps": [
+        "Bind an ordinary local Image object to a synthetic library record via the repaired real picker.",
+        "Verify the old inspector only offers choose/replace.",
+        "Use Clear Image on an editable, onscreen ordinary object; reload and confirm the image reference is absent while both library originals and geometry are retained."
+      ],
+      "observed": "V382 guarded inspector Clear on an owned, unbound image removed all source fields, not the object/geometry or either original asset. Direct PB_Page and reload verified. Offscreen guard unchanged; scope excludes Office-bound images.",
+      "expected": "The authorized ordinary image control removes the source fields, not the object or the originals. The action is not offered for an Office-bound image; locked/inherited rules remain.",
+      "severity": "high",
+      "source_commit": "a990cf69fad956d679a2dec9208c74db8c0d820b",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-146"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-323/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Editor/parts/fragments/editor-inspector.js",
+        "server/Editor/parts/scripts/editor-engine.js",
+        "server/Editor/parts/scripts/v72-media-upgrade.js"
+      ]
     }
   ],
   "defects": [],
@@ -13206,10 +13295,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-146",
+    "current_task": "RR-147",
     "execution_summary": {
-      "NOT_RUN": 147,
-      "PASS": 66,
+      "NOT_RUN": 146,
+      "PASS": 69,
       "FAIL": 13,
       "BLOCKED": 4,
       "IN_PROGRESS": 1
@@ -13237,12 +13326,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-146",
-      "recorded_at": "2026-12-15T22:11:45.833207+00:00",
+      "task": "RR-147",
+      "recorded_at": "2026-12-15T22:18:53.990083+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "7ecef42672c32bd56b4aac32f435d652dd87e541",
-      "input_tree": "4336c2294057be7dbaa1ca206748c7374efa3396",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-146/manifest.json"
+      "input_commit": "a990cf69fad956d679a2dec9208c74db8c0d820b",
+      "input_tree": "248bbcda00be6854913141b20d43866eac7d2d3c",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-147/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
