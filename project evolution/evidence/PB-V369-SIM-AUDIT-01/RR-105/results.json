@@ -1,0 +1,57 @@
+{
+  "scope": "two synthetic local accounts on real Portfolio Builder / SQLite; Office synthetic loopback only",
+  "initExit": 0,
+  "roleCases": [
+    {
+      "role": "reader",
+      "method": "GET",
+      "route": "/api/v1/workspace",
+      "status": 403
+    },
+    {
+      "role": "reader",
+      "method": "GET",
+      "route": "/api/v1/office-query/projects/schema",
+      "status": 403
+    },
+    {
+      "role": "reader",
+      "method": "POST",
+      "route": "/api/v1/office-query/preview",
+      "status": 403
+    },
+    {
+      "role": "reader",
+      "method": "PUT",
+      "route": "/api/v1/workspace",
+      "status": 403
+    },
+    {
+      "role": "reader",
+      "method": "POST",
+      "route": "/api/v1/projects/delete",
+      "status": 403
+    },
+    {
+      "role": "manager",
+      "officePreviewCount": 40,
+      "createHttp": 200
+    }
+  ],
+  "health": {
+    "status": "ready",
+    "service": "NSP.Portfolio.Server",
+    "schema": 3,
+    "databaseProvider": "SQLite",
+    "version": "371.0.0",
+    "browserVersion": 371,
+    "protocol": "http",
+    "releaseId": null,
+    "commit": null
+  },
+  "readOnlyNoMutation": true,
+  "sqliteIntegrity": "ok",
+  "finalRevision": 2,
+  "status": "PASS",
+  "utc": "2026-12-15T19:46:40.859Z"
+}

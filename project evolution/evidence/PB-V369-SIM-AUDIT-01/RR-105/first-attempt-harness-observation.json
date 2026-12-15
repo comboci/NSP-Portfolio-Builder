@@ -1,0 +1,50 @@
+{
+  "scope": "two synthetic local accounts on real Portfolio Builder / SQLite; Office synthetic loopback only",
+  "initExit": 0,
+  "roleCases": [
+    {
+      "role": "reader",
+      "method": "GET",
+      "route": "/api/v1/workspace",
+      "status": 403
+    },
+    {
+      "role": "reader",
+      "method": "GET",
+      "route": "/api/v1/office-query/projects/schema",
+      "status": 403
+    },
+    {
+      "role": "reader",
+      "method": "POST",
+      "route": "/api/v1/office-query/preview",
+      "status": 403
+    },
+    {
+      "role": "reader",
+      "method": "PUT",
+      "route": "/api/v1/workspace",
+      "status": 403
+    },
+    {
+      "role": "reader",
+      "method": "POST",
+      "route": "/api/v1/projects/delete",
+      "status": 403
+    }
+  ],
+  "health": {
+    "status": "ready",
+    "service": "NSP.Portfolio.Server",
+    "schema": 3,
+    "databaseProvider": "SQLite",
+    "version": "371.0.0",
+    "browserVersion": 371,
+    "protocol": "http",
+    "releaseId": null,
+    "commit": null
+  },
+  "status": "FAIL",
+  "error": "Error: locator.waitFor: Error: strict mode violation: getByText('RR105 Synthetic Manager Project', { exact: true }) resolved to 2 elements:\n    1) <span>RR105 Synthetic Manager Project</span> aka locator('#app').getByText('RR105 Synthetic Manager')\n    2) <td class=\"ant-table-cell\">RR105 Synthetic Manager Project</td> aka getByRole('cell', { name: 'RR105 Synthetic Manager' })\n\nCall log:\n  - waiting for getByText('RR105 Synthetic Manager Project', { exact: true }) to be visible\n",
+  "utc": "2026-12-15T19:46:19.078Z"
+}

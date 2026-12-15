@@ -4,12 +4,33 @@
   "input_commit": "0ecb1619928c36be6f2c1082ec516de0322745cb",
   "input_tree": "e751bb774bab50bffcc33305c5ddb066b84ab620",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-15T23:15:17.942812+03:30",
+  "recorded_at_tehran": "2026-12-15T23:17:19.374502+03:30",
   "started_at": "2026-12-15T19:45:17.936780+00:00",
-  "recorded_at": "2026-12-15T19:45:17.936780+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Use independently seeded disposable manager and reader accounts; compare genuine UI and normal HTTP permission gates and verify no unauthorized DB mutation.",
+  "recorded_at": "2026-12-15T19:47:19.369202+00:00",
+  "status": "PASS",
+  "observed": "Two actual V371 account roles tested in real Chrome and SQLite. Reader summary visible, five Workspace/query/write/delete routes 403 and no mutation. Manager Preview returned exact 40 synthetic IDs, UI created named sample project with HTTP 200; reader saw refreshed summary only. SQLite integrity ok.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-105/results.json",
+      "size": 1250,
+      "sha256": "e832b76ddf7aa7e40c2bdfe788425561f7f8050bc97bb5b602fa670437eaba29"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-105/browser-artifacts.txt",
+      "size": 519,
+      "sha256": "3eb6c74a506397c37b45375f8719a4b8c719b2f351906b21179e808ebe111700"
+    },
+    {
+      "lab_relative_path": "output/RR-105/RR-105-V371-manager-created-synthetic-project.png",
+      "size": 63321,
+      "sha256": "5b007e6f7daa186bba0d2b41d61e499b676591047ce099630bbdd377fd757eac"
+    },
+    {
+      "lab_relative_path": "output/RR-105/RR-105-V371-reader-sees-updated-summary.png",
+      "size": 35896,
+      "sha256": "e752e278684f3dbbaa4f2e6da2f3cc434b6334a09aeb3fc3a222e0c324ca7b1f"
+    }
+  ]
 }

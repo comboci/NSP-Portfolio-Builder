@@ -1,0 +1,65 @@
+{
+  "scope": "known write route and benign existing payload, authorized disposable loopback LAB",
+  "cases": [
+    {
+      "name": "Origin absent; write marker absent",
+      "http": 400,
+      "revision": 1,
+      "unchanged": true
+    },
+    {
+      "name": "Same origin; write marker absent",
+      "http": 400,
+      "revision": 1,
+      "unchanged": true
+    },
+    {
+      "name": "Same origin; incorrect write marker",
+      "http": 400,
+      "revision": 1,
+      "unchanged": true
+    },
+    {
+      "name": "Foreign Origin metadata on local URL",
+      "http": 403,
+      "revision": 1,
+      "unchanged": true
+    },
+    {
+      "name": "Cross-site Fetch Metadata on local URL",
+      "http": 403,
+      "revision": 1,
+      "unchanged": true
+    },
+    {
+      "name": "Advertised same-origin client",
+      "http": 200,
+      "revision": 2
+    },
+    {
+      "name": "Documented native client with X-NSP-Write and no Origin",
+      "http": 200,
+      "revision": 3,
+      "expectedAllow": true
+    }
+  ],
+  "health": {
+    "status": "ready",
+    "service": "NSP.Portfolio.Server",
+    "schema": 3,
+    "databaseProvider": "SQLite",
+    "version": "371.0.0",
+    "browserVersion": 371,
+    "protocol": "http",
+    "releaseId": null,
+    "commit": null
+  },
+  "sqlite": {
+    "revision": 3,
+    "payloadSha256": "1dcd15ea7006e51a5cfd74b3e8c2bd1dc96f6723c366ae9a7d606c0ebf3aea6f",
+    "integrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "status": "PASS",
+  "utc": "2026-12-15T19:47:41.399Z"
+}

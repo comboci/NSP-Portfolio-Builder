@@ -3428,14 +3428,14 @@
         "Use local/host reader versus manager and attempt write/delete/query/read operations via UI and direct APIs.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Use independently seeded disposable manager and reader accounts; compare genuine UI and normal HTTP permission gates and verify no unauthorized DB mutation.",
+      "observed": "Two actual V371 account roles tested in real Chrome and SQLite. Reader summary visible, five Workspace/query/write/delete routes 403 and no mutation. Manager Preview returned exact 40 synthetic IDs, UI created named sample project with HTTP 200; reader saw refreshed summary only. SQLite integrity ok.",
       "expected": "Read/write behavior matches actual policy; backend not merely hidden-button enforcement; no unauthorized mutation.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -3468,21 +3468,23 @@
         "Send benign write requests with absent or foreign Origin and missing write header; retry legitimate same-origin call.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Native V371 protected write route: five normal negative cases with incorrect/missing marker or mismatched browser origin returned 400/403 and SQLite revision/payload unchanged. Same-origin write returned 200; no-Origin native client with explicit marker allowed as documented. SQLite readback exact; nonscreen API-only case.",
       "expected": "Rejected cross-origin writes, legitimate write succeeds; no DB revision advance on rejected write.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-106/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -3506,21 +3508,23 @@
         "Run a disposable Production-mode process with loopback bypass requested; compare Development allowed and Production denied.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Use two isolated real Kestrel processes, actual Chrome and fresh SQLite DBs to establish Development-only bypass policy without changing deployment settings.",
       "expected": "Development-only bypass fails closed in Production; no changes to deployed config.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-107/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -11208,7 +11212,7 @@
       "expected": "Opening a genuine saved page renders editor and native/React bridge remains stable through user changes. Existing dashboard, logout and no-error checks continue.",
       "severity": "critical",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
-      "fix_commit": null,
+      "fix_commit": "aab63e27e96ab3c847599b122eb8694981c4d35f",
       "fix_version": "371.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -11254,7 +11258,7 @@
       "expected": "Actual native editor binds to stable imperative wrapper but remains visible (nonzero geometry); only original runtime host hides unsupported direct children. Operable editor control and genuine persistence fault workflow observed.",
       "severity": "critical",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
-      "fix_commit": null,
+      "fix_commit": "aab63e27e96ab3c847599b122eb8694981c4d35f",
       "fix_version": "371.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -12232,10 +12236,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-105",
+    "current_task": "RR-107",
     "execution_summary": {
-      "NOT_RUN": 187,
-      "PASS": 22,
+      "NOT_RUN": 185,
+      "PASS": 24,
       "FAIL": 0,
       "BLOCKED": 0,
       "IN_PROGRESS": 1
@@ -12263,12 +12267,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-105",
-      "recorded_at": "2026-12-15T19:45:17.936780+00:00",
+      "task": "RR-107",
+      "recorded_at": "2026-12-15T19:48:09.867278+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "0ecb1619928c36be6f2c1082ec516de0322745cb",
-      "input_tree": "e751bb774bab50bffcc33305c5ddb066b84ab620",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-105/manifest.json"
+      "input_commit": "aab63e27e96ab3c847599b122eb8694981c4d35f",
+      "input_tree": "f640cecc996c7a8065a5d341b281e207e28f9272",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-107/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -12283,8 +12287,8 @@
       "RR-300"
     ],
     "follow_up_count": 10,
-    "candidate_commit": "10d66959634df73689f32bc074bd920c79e0223a",
-    "candidate_tree": "7667ff7d1000f02d098360e72f2a1e9c3dfa3503",
-    "candidate_version": "370.0.0"
+    "candidate_commit": "aab63e27e96ab3c847599b122eb8694981c4d35f",
+    "candidate_tree": "f640cecc996c7a8065a5d341b281e207e28f9272",
+    "candidate_version": "371.0.0"
   }
 }
