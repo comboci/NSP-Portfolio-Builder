@@ -4988,14 +4988,14 @@
         "Insert each non-rectangle basic shape offered; modify size and fill, compare scene and print.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Started the next registered object acceptance from a fresh fixture after rectangle geometry/style/undo.",
+      "observed": "No non-rectangle basic shape insertion control is exposed in the actual V381 toolbox, so direct user creation could not be run and is not marked passed. Separately verified supported Circle/ellipse schema via ordinary isolated Workspace CAS fixture; unchanged type after actual editor fill and resizing to 145×80, actual reload rendered 50% radius with exact RGB. Real 4-page PDF independently matched ellipse color at three interior points and white bounding-box corners, no rectangular substitution. This is not product scope approval to add a tool.",
       "expected": "Supported shapes render and persist; no silent substitution.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "BLOCKED",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -5028,21 +5028,23 @@
         "Draw line, adjust endpoints, thickness, color, rotation and move between layers.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Advanced to the next registered object test; ellipse direct UI insertion absence separately recorded.",
       "expected": "Endpoints and style maintained through save, undo and PDF.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-145/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12143,7 +12145,7 @@
       "expected": "The already-selected text can receive the second trusted click and open the genuine editor without rewriting on no-motion selection.",
       "severity": "high",
       "source_commit": "7a636c353912633b42d3db02e9f15d0863982d3a",
-      "fix_commit": null,
+      "fix_commit": "6cddb8bb11d117f1caf228926aa33f17327ef329",
       "fix_version": "381.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -13120,12 +13122,12 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-144",
+    "current_task": "RR-145",
     "execution_summary": {
-      "NOT_RUN": 149,
+      "NOT_RUN": 148,
       "PASS": 64,
       "FAIL": 12,
-      "BLOCKED": 3,
+      "BLOCKED": 4,
       "IN_PROGRESS": 1
     },
     "source_scope_count": 307,
@@ -13151,12 +13153,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-144",
-      "recorded_at": "2026-12-15T22:04:05.619607+00:00",
+      "task": "RR-145",
+      "recorded_at": "2026-12-15T22:06:06.150552+00:00",
       "execution_status": "IN_PROGRESS",
       "input_commit": "549e558eb685364d825ccb92ecd0d1e694042bf9",
       "input_tree": "5e4d397b6bfe4df64eafc6c5a1cef8386ac5bbff",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-144/manifest.json"
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-145/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
