@@ -4748,14 +4748,14 @@
         "Create, rename, copy, delete template in library; test editable inherited objects and preview.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Started real template create, rename, copy, delete, preview and inherited geometries on a new SQLite clone.",
+      "observed": "V379 actual Chromium and SQLite: ordinary blank template created, a source copied to distinct ID and renamed, settled preview displayed native teal shape at exact frame, inherited shape dragged x85 to x118 and saved by UI; SQLite-backed API read x118 while source remained byte-equivalent. Copy deleted, source remained; new and copy separate; all writes HTTP 200, database integrity and FK checks passed.",
       "expected": "Correct template IDs, independent copy and valid referenced resources.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -4788,21 +4788,23 @@
         "Apply template to page with independent override objects; replace and undo; compare master vs local state.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Started actual template application, replacement policy, and SQLite persistence checks after RR-138.",
       "expected": "Correct inheritance, override and page-number preservation; no unwanted object loss.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-139/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -11914,14 +11916,14 @@
         "Repeat the reported UI action and capture exact rendered state against the known fixture and persisted identities.",
         "Repair only the proven adapter/preview issue and rerun success plus ordinary controls."
       ],
-      "observed": "Visible V377 Ant PDF preview displayed sequence labels without document page outlines or the known shape. The exact same app-approved snapshot emitted the correct three physical pages with the measured colored shape; preview fidelity is a distinct defect. Retest pending.",
+      "observed": "V378 and prior showed no measurable document object in visible preview despite correct print. V379 preserves actual preview articles and native sizing; Chromium displays the template object and all three portfolio preview articles with calibrated color; four PDF regressions (standard and custom geometry, both orientations) again had exact three-page physical sizes and nonblank object projection. Host print and printer acceptance not claimed.",
       "expected": "The visible preview must represent each frozen native document page and its object geometry, without changing the physical PDF.",
       "severity": "high",
       "source_commit": "7ef0df598a5383fb0426ce212d256cefe0fb2817",
       "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "fix_version": "379.0.0",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-136"
@@ -11940,8 +11942,7 @@
       "created_at": "2026-12-15",
       "updated_at": "2026-12-15",
       "source_paths": [
-        "server/Frontend/src/legacy-surface.tsx",
-        "server/Editor/parts/scripts/v222-navigation-print.js"
+        "server/Frontend/src/legacy-surface.tsx"
       ]
     },
     {
@@ -12003,7 +12004,7 @@
       "expected": "Folder/library/template decorations keep intrinsic small dimensions even when legacy styles are mirrored away.",
       "severity": "high",
       "source_commit": "7ef0df598a5383fb0426ce212d256cefe0fb2817",
-      "fix_commit": null,
+      "fix_commit": "7e1f0f9deddbe0837b3799dd7290b4e6b2014f82",
       "fix_version": "378.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -12980,11 +12981,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-138",
+    "current_task": "RR-139",
     "execution_summary": {
-      "NOT_RUN": 155,
-      "PASS": 55,
-      "FAIL": 12,
+      "NOT_RUN": 154,
+      "PASS": 57,
+      "FAIL": 11,
       "BLOCKED": 3,
       "IN_PROGRESS": 1
     },
@@ -13011,12 +13012,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-138",
-      "recorded_at": "2026-12-15T21:36:29.172289+00:00",
+      "task": "RR-139",
+      "recorded_at": "2026-12-15T21:41:03.714450+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "7ef0df598a5383fb0426ce212d256cefe0fb2817",
-      "input_tree": "38f913a78e68eb1f8324572492f8945cd1c96fb2",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-138/manifest.json"
+      "input_commit": "7e1f0f9deddbe0837b3799dd7290b4e6b2014f82",
+      "input_tree": "86e4c3fb433d4b5213460db845fbfc7300a5c5de",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-139/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

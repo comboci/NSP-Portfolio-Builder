@@ -119,7 +119,10 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  if(node instanceof SVGElement)return <ImperativeSurface node={node as unknown as HTMLElement} runtime={runtime}/>;
  if(!(node instanceof HTMLElement))return null;
  if(isHidden(node)||['SCRIPT','STYLE','META','DATALIST','OPTION'].includes(node.tagName)||node.hasAttribute('data-pb-original'))return null;
- if(node.matches('[data-v13-editor],.v72-crop-stage,.ge08-editor,.print-zone,.paper,#v37-print-snapshot,[contenteditable=true],canvas,svg'))return <ImperativeSurface node={node} runtime={runtime}/>;
+ // Keep checked preview articles intact: recursively mirroring them as
+ // generic sections discards the page sizing variables and object geometry.
+ const previewPage=node.matches('article.v13-document[data-v13-page-id]')&&node.closest('dialog,#v222-print-root,#v225-portfolio-preview');
+ if(previewPage||node.matches('[data-v13-editor],.v72-crop-stage,.ge08-editor,.print-zone,.paper,#v37-print-snapshot,[contenteditable=true],canvas,svg'))return <ImperativeSurface node={node} runtime={runtime}/>;
  const children=<Nodes nodes={[...node.childNodes]} runtime={runtime}/>;
  const forward=(event:React.SyntheticEvent)=>{
   if((event.target as Element).closest?.('.pb-imperative,.pb-ant-island,[data-pb-visible-control]'))return;
