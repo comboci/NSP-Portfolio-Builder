@@ -1,5 +1,7 @@
 # NSP Portfolio Builder — Project Evolution V15.1
 
+> **ماموریت فعال جدید — 2026-12-15:** [PB-V369-SIM-AUDIT-01](PB-V369-SIM-AUDIT-01-RUNBOOK.md) · V369.0.0 · مبنا `b2ff30f8e36a5518b8129aa5b54b5dded2565325` · ۲۰۰ تسک RR-091..RR-290 در فایل canonical `Project-Evolution-V15.1.json` ثبت شده‌اند. شروع RR-091، اجرای پیوستهٔ Dot در LAB واقعی SQLite و مرورگر با Office simulator. [Fixture و رزومهٔ ۳](PB-V369-SIM-AUDIT-01-FIXTURE.json). همهٔ تسک‌ها NOT_RUN و پذیرش مالک باز است؛ سوابق تاریخی زیر دست‌نخورده‌اند.
+
 > **وضعیت جاری مهاجرت (2026-12-02):** اصلاح دستور مالک: [HTTP-only / Server 0.4.3 / V348 / Schema 3](MIG-005-HTTP-CORRECTION-FA.md). HTTPS قبلی لغو شد؛ Build/SQL/HTTP CI PASS، بسته HTTP منتشر شد؛ Browser HTTP 7/7 و A/B 14/14 PASS، GWD V304 Build/contract PASS؛ IIS fixture و پذیرش سرور طبق گزارش.
 >
 > **سوابق قبلی (پیشنهاد HTTPS منسوخ):** [MIG-005 — HTTPS deployment](MIG-005-HTTPS-DEPLOYMENT-FA.md)، Server 0.4.1 / V348 / Schema 3؛ Build/Publish، SQL Restore و HTTPS CI PASS؛ بسته تأییدشده منتشر شد؛ پذیرش مرورگر نهایی و سرور مالک طبق گزارش؛ GWD فعلی HTTP-only است و فعال‌سازی HTTPS از آن BLOCKED.
