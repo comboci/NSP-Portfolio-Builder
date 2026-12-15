@@ -4988,14 +4988,14 @@
         "Insert each non-rectangle basic shape offered; modify size and fill, compare scene and print.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "No non-rectangle basic shape insertion control is exposed in the actual V381 toolbox, so direct user creation could not be run and is not marked passed. Separately verified supported Circle/ellipse schema via ordinary isolated Workspace CAS fixture; unchanged type after actual editor fill and resizing to 145×80, actual reload rendered 50% radius with exact RGB. Real 4-page PDF independently matched ellipse color at three interior points and white bounding-box corners, no rectangular substitution. This is not product scope approval to add a tool.",
+      "observed": "Supported V381 ellipse persisted through actual editor size/fill edit and reload, with 50% radius; real four-page PDF independently verified the three colored points and white bounding-box corners. Registered requirement tests non-rectangle basic shapes offered: none was offered, so direct insertion is not counted and is isolated in RR-320. No product expansion or owner acceptance claimed.",
       "expected": "Supported shapes render and persist; no silent substitution.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "BLOCKED",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -5028,14 +5028,14 @@
         "Draw line, adjust endpoints, thickness, color, rotation and move between layers.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Advanced to the next registered object test; ellipse direct UI insertion absence separately recorded.",
+      "observed": "Actual V381 line inserted; endpoints via x=118/y=142/w=165 and 24°; exact RGB 166/40/69 and CSS stroke 6px. Browser Layers transferred to the newly created local layer. Toolbar Undo preserved geometry/style and restored original layer; Ctrl+Y worked and persisted through real reload. Native A4 4-page PDF independently measured 24.01° and correct painted endpoints, RGB and stroke. Toolbar Redo remained ineffective after two actual attempts including after settled save; separate RR-321, not counted as passing.",
       "expected": "Endpoints and style maintained through save, undo and PDF.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -5068,21 +5068,23 @@
         "Insert local fixture image, replace, resize while maintaining chosen aspect ratio and clear source.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Started actual local image upload/search/placement, replacement, locked resize and clear/reload through live V381 Chromium/SQLite.",
       "expected": "Correct asset ID and visual content; no stale image on reload.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-146/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12169,6 +12171,88 @@
       "source_paths": [
         "server/Editor/parts/scripts/editor-engine.js"
       ]
+    },
+    {
+      "id": "RR-320",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 230,
+      "phase": "19-FOLLOW-UP",
+      "title": "Track direct ellipse tool coverage separately from supported ellipse rendering",
+      "type": "coverage_gap",
+      "screen_or_flow": "Page Designer actual toolbox",
+      "reproduction_steps": [
+        "Open every visible basic shape insertion row of the actual Page Designer toolbox.",
+        "Compare direct insertion controls with the internal ellipse object known to render."
+      ],
+      "observed": "Direct circle/ellipse creation not available in the actual V381 basic toolbox; internal ellipse renderer with fixture-edit/print passed separately in RR-144. This is a coverage gap, not a failed offered button or implicit scope approval for adding a new tool.",
+      "expected": "If exposed or approved as product scope, direct ellipse insertion creates and preserves the ellipse shape; do not claim coverage before a real control exists.",
+      "severity": "medium",
+      "source_commit": "6cddb8bb11d117f1caf228926aa33f17327ef329",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "BLOCKED",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-144"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-320/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Editor/parts/scripts/editor-engine.js"
+      ]
+    },
+    {
+      "id": "RR-321",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 231,
+      "phase": "19-FOLLOW-UP",
+      "title": "Repair ineffective visible Redo button after line layer history Undo",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Page Designer affected visible Redo button",
+      "reproduction_steps": [
+        "In V381 move an actual line into another local layer and wait for save.",
+        "Use visible Undo, then the visible Redo after save settlement. Compare API/SQLite to Ctrl+Y on the same state."
+      ],
+      "observed": "Reproduced twice in actual Chromium V381: visible Redo did not reapply the layer transfer immediately or after waited prior save; same native Ctrl+Y did. No code fixed yet.",
+      "expected": "Visible Redo restores the same line and layer as keyboard Redo and persists it to SQLite.",
+      "severity": "high",
+      "source_commit": "6cddb8bb11d117f1caf228926aa33f17327ef329",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-145"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-321/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Editor/parts/scripts/editor-engine.js"
+      ]
     }
   ],
   "defects": [],
@@ -13122,11 +13206,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-145",
+    "current_task": "RR-146",
     "execution_summary": {
-      "NOT_RUN": 148,
-      "PASS": 64,
-      "FAIL": 12,
+      "NOT_RUN": 147,
+      "PASS": 66,
+      "FAIL": 13,
       "BLOCKED": 4,
       "IN_PROGRESS": 1
     },
@@ -13153,12 +13237,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-145",
-      "recorded_at": "2026-12-15T22:06:06.150552+00:00",
+      "task": "RR-146",
+      "recorded_at": "2026-12-15T22:11:45.833207+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "549e558eb685364d825ccb92ecd0d1e694042bf9",
-      "input_tree": "5e4d397b6bfe4df64eafc6c5a1cef8386ac5bbff",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-145/manifest.json"
+      "input_commit": "7ecef42672c32bd56b4aac32f435d652dd87e541",
+      "input_tree": "4336c2294057be7dbaa1ca206748c7374efa3396",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-146/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
