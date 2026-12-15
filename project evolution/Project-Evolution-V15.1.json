@@ -5788,14 +5788,14 @@
         "Create logo collection/variant with imported fixture image; bind image object, switch variant, reload.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Real image upload, logo collection and two variants, bound image, switch variant, decoded pixels, reload and exact SQLite.",
+      "observed": "Actual V385 Chromium: real image upload/import two independently hashed 64×32 synthetic assets, named logo collection and separate red/blue variants. Real image control binding samples red [194,41,69,255], switches to blue [29,112,181,255], exact blue after reload. Geometry unchanged; bound data has only correct logo control and variant identities without direct stale media fields. Direct SQLite exact collection, page binding, revision, integrity and FKs. Eight real screenshots.",
       "expected": "Correct binding identity, image asset display and persisted reference.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -5828,21 +5828,23 @@
         "Add GRMS and IPTV variants with Persian/English names and logo images; edit/replace/delete unused variant.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Real bilingual systems and logo assets, replace/delete unused and prevent used dependency deletion.",
       "expected": "System entries and assets match expected values; used dependencies protected.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-165/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -13585,10 +13587,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-164",
+    "current_task": "RR-165",
     "execution_summary": {
-      "NOT_RUN": 128,
-      "PASS": 91,
+      "NOT_RUN": 127,
+      "PASS": 92,
       "FAIL": 13,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -13616,12 +13618,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-164",
-      "recorded_at": "2026-12-15T23:30:42.019762+00:00",
+      "task": "RR-165",
+      "recorded_at": "2026-12-15T23:33:09.932354+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "ea74ad04633808079b1dae7d49e72086bc3f5877",
-      "input_tree": "a003e939582720bf8ef2cb8157af11ef9f778463",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-164/manifest.json"
+      "input_commit": "24885416071548516177230ad554c8eb174e1373",
+      "input_tree": "ff793c7d7ba94759b9870ce94c3d455620d515f0",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-165/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
