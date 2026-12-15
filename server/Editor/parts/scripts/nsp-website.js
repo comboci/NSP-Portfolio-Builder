@@ -38,7 +38,7 @@
   }
   return [...clipped];
  }
- function panel(o,off){const s=clean(o.websiteOptions);let out='<fieldset class="nsp-property"><legend>Our Website</legend>';
+ function panel(o,off){const s=clean(o.websiteOptions);let out='<fieldset class="nsp-property"><legend>Our Website</legend><p class="muted" role="note" data-nsp-website-capture-policy>این شیء فقط عنوان و پیوند را در PDF قرار می‌دهد. بازکردن خودکار، عکس‌برداری و به‌روزرسانی محتوای وب پشتیبانی نمی‌شود.</p>';
   for(const [k,label] of [['url','Website URL'],['displayText','Display Text'],['showGlobe','Show Globe Icon'],['showWWW','Show WWW'],['iconPosition','Globe Icon Position'],['fontFamily','Font Family'],['fontSize','Font Size'],['fontColor','Font Color'],['iconColor','Icon Color'],['iconSize','Icon Size'],['spacing','Icon/Text Spacing'],['alignment','Text Alignment'],['opacity','Opacity']]){
    const attr=' data-v13-property="website.'+k+'" '+(off?'disabled':'');out+='<label>'+label+'</label>';
    const choices=k==='iconPosition'?['left','right','top','bottom']:k==='alignment'?['left','center','right']:null;
