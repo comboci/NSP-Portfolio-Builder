@@ -1,0 +1,48 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {spawn,spawnSync}=require('node:child_process'),{chromium}=require('/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const lab=fs.realpathSync(process.env.PB_LAB), repo=path.join(lab,'repo'), out=path.join(lab,'output/RR-109');
+const app='http://127.0.0.1:'+process.env.PB_APP_PORT, host='http://127.0.0.1:'+process.env.PB_OFFICE_PORT;
+assert.equal(fs.readFileSync(path.join(lab,'.pb-disposable'),'utf8').trim(),'PB-V369-SIM-AUDIT-01');
+assert.deepEqual(fs.readFileSync('/proc/net/dev','utf8').trimEnd().split('\n').slice(2).map(x=>x.split(':')[0].trim()),['lo']);
+const data=fs.mkdtempSync(path.join(lab,'data','rr109-')), dll=path.join(repo,'server/bin/Release/net10.0/NSP.Portfolio.Server.dll');
+const env={...process.env,Portfolio__DataRoot:data,Portfolio__AllowAnonymousLoopback:'true',ASPNETCORE_ENVIRONMENT:'Development',DOTNET_ENVIRONMENT:'Development'};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const r={status:'FAIL',scope:'genuine native frontend module, synthetic host roles, actual private Kestrel and SQLite'};
+let browser,page;const workers=[];
+function child(bin,args,log){const f=fs.openSync(path.join(out,log),'w');workers.push(spawn(bin,args,{env,stdio:['ignore',f,f],cwd:path.join(repo,'server')}));fs.closeSync(f);}
+async function ready(url){for(let i=0;i<80;i++){try{const p=await fetch(url);if(p.ok)return p;}catch{}await wait(100);}throw Error('Not ready '+url);}
+const workspace=async()=>await (await ready(app+'/api/v1/workspace')).json();
+(async()=>{try{
+ const init=spawnSync('dotnet',[dll,'--initialize-sqlite'],{env,encoding:'utf8',timeout:12000});
+ assert.equal(init.status,0,init.stderr);
+ child('dotnet',[dll],'kestrel.log');await ready(app+'/api/health');
+ child('python3',[path.join(__dirname,'embedded_host_proxy.py')],'proxy.log');await ready(host+'/');
+ browser=await chromium.launch({executablePath:path.join(lab,'tools/chrome-headless-shell-linux64/chrome-headless-shell'),headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--disable-background-networking']});
+ page=await browser.newPage({locale:'fa-IR',viewport:{width:1440,height:950},serviceWorkers:'block'});page.setDefaultTimeout(12000);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(host+'/',{waitUntil:'domcontentloaded'});
+ await page.getByRole('heading',{name:'داشبورد پورتفولیو',exact:true}).waitFor();
+ const hostButton=page.getByRole('button',{name:'Host-only counter',exact:true});await hostButton.click();assert.equal(await page.locator('#host-counter').textContent(),'1');
+ const projects=page.getByRole('heading',{name:'پروژه‌ها و پورتفولیوها',exact:true});
+ await page.locator('.pb-content button').filter({hasText:'پروژه‌ها و پورتفولیوها'}).click();await projects.waitFor();
+ const add=page.locator('.pb-content button').filter({hasText:/افزودن پروژه/}).first();
+ const before=await workspace();assert(await add.isEnabled());await add.click();
+ const modal=page.getByRole('dialog',{name:'ورود مقدار',exact:true});const name='RR109 Embedded QA Project';
+ await modal.getByRole('textbox').fill(name);
+ const [write]=await Promise.all([page.waitForResponse(re=>new URL(re.url()).pathname==='/backend/api/v1/workspace'&&re.request().method()==='PUT'),modal.getByRole('button',{name:'تأیید',exact:true}).click()]);
+ assert.equal(write.status(),200);await page.getByRole('cell',{name,exact:true}).waitFor();
+ const after=await workspace();assert(after.revision>before.revision);r.manager={createHttp:write.status(),initialRevision:before.revision,revision:after.revision};
+ await page.screenshot({path:path.join(out,'embedded-manager.png')});
+ const requestsAtSwitch=await page.evaluate(()=>globalThis.pbQa.requests.filter(x=>x.method==='PUT'&&x.path==='/backend/api/v1/workspace').length);assert(requestsAtSwitch>=1);r.manager.workspaceWrites=requestsAtSwitch;
+ await page.getByRole('button',{name:'Switch to reader',exact:true}).click();
+ await page.locator('#host-role').filter({hasText:'Reader'}).waitFor();
+ await projects.waitFor();
+ await page.waitForFunction(()=>!globalThis.pbQa.canWrite());
+ const addCount=await add.count();if(addCount)assert(await add.isDisabled());
+ await page.getByRole('cell',{name,exact:true}).waitFor();await hostButton.click();assert.equal(await page.locator('#host-counter').textContent(),'2');
+ const final=await workspace();assert.deepEqual([final.revision,final.payload],[after.revision,after.payload]);
+ const calls=await page.evaluate(()=>globalThis.pbQa.requests);assert.equal(calls.filter(x=>x.method==='PUT'&&x.path==='/backend/api/v1/workspace').length,requestsAtSwitch);assert.deepEqual(errors,[]);
+ r.reader={createControl:addCount?'disabled':'not present',stableRevision:final.revision};r.hostCounter=2;r.observedCalls=calls;await page.screenshot({path:path.join(out,'embedded-reader.png')});r.status='PASS';
+}catch(e){r.error=String(e);process.exitCode=1;if(page)await page.screenshot({path:path.join(out,'embedded-failure.png')}).catch(()=>{});
+}finally{if(browser)await Promise.race([browser.close().catch(()=>{}),wait(1500)]);for(const p of workers.reverse())p.kill('SIGTERM');r.utc=new Date().toISOString();fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(r,null,2)+'\n');console.log(JSON.stringify(r));}})();

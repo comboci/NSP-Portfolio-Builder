@@ -1,0 +1,51 @@
+{
+  "scope": "disposable two-process Development/Production-mode lab and real Chrome; not deployment",
+  "cases": [
+    {
+      "mode": "Development",
+      "explicitBypassRequested": true,
+      "initExit": 0,
+      "health": {
+        "status": "ready",
+        "service": "NSP.Portfolio.Server",
+        "schema": 3,
+        "databaseProvider": "SQLite",
+        "version": "371.0.0",
+        "browserVersion": 371,
+        "protocol": "http",
+        "releaseId": null,
+        "commit": null
+      },
+      "http": {
+        "root": 200,
+        "session": 200,
+        "workspace": 200
+      },
+      "anonymousBypass": true
+    },
+    {
+      "mode": "Production",
+      "explicitBypassRequested": true,
+      "initExit": 0,
+      "health": {
+        "status": "ready",
+        "service": "NSP.Portfolio.Server",
+        "schema": 3,
+        "databaseProvider": "SQLite",
+        "version": "371.0.0",
+        "browserVersion": 371,
+        "protocol": "http",
+        "releaseId": null,
+        "commit": null
+      },
+      "http": {
+        "root": 302,
+        "session": 401,
+        "workspace": 401
+      },
+      "anonymousBypass": false
+    }
+  ],
+  "status": "PASS",
+  "utc": "2026-12-15T19:48:14.092Z"
+}
