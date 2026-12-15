@@ -5188,14 +5188,14 @@
         "Use toolbar/context menu and shortcuts to copy/cut/paste selected objects in same page and cross-page where supported.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Started actual selected-object clipboard flows in same-page and destination-page contexts with browser shortcuts and visible controls.",
+      "observed": "Real V382 toolbar and shortcut copy/cut/paste/duplicate succeeded. Same-page copy preserved exact source; +18 offset with new ID, cut removed only selected copy and re-paste issued another ID. Cross-page Region and child each got new IDs with child→new parent remap; Duplicate and Ctrl+C/V also remapped. Ctrl+X removed only selected child; paste standalone assigned new ID and no stale block reference. Reload source unchanged, health SQLite, integrity/FK passed. Independent mouse context variant did not display menu twice; recorded separately RR-324, not claimed passing.",
       "expected": "New IDs and correct geometry/reference remap; cut removes once, source unchanged on copy.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -5228,21 +5228,23 @@
         "Delete individual and multi-selected objects, cancel, attempt locked item changes; undo/redo.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Started real toolbar/keyboard delete scope, cancellation of Region deletion, locked item drag/delete no-ops, and exact visible Undo/Redo.",
       "expected": "Only intended objects affected; lock respected, undo restores exact object state.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-150/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12346,6 +12348,49 @@
         "server/Editor/parts/scripts/editor-engine.js",
         "server/Editor/parts/scripts/v72-media-upgrade.js"
       ]
+    },
+    {
+      "id": "RR-324",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 234,
+      "phase": "19-FOLLOW-UP",
+      "title": "Object context menu missing on trusted right-click of a visible Region child",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Page Designer selected/visible Region child → physical right-click",
+      "reproduction_steps": [
+        "On a fresh disposable V382 page, copy a Region and child and reload the resulting actual page.",
+        "Hit-test a visible child text, right-click the physical target and observe the context menu.",
+        "Confirm real context entry or capture missing legacy/React popup; do not conflate with verified toolbar/shortcut paths."
+      ],
+      "observed": "Actual visible child hit succeeded, but physical right-click after Reload produced neither visible nor native/React menu DOM; repeated twice. Verified toolbar and Ctrl shortcuts work independently. Root cause not fixed.",
+      "expected": "The visible child shows an attributable object context menu anchored at the clicked object.",
+      "severity": "high",
+      "source_commit": "e1b11af2171c256b30eea71745fa3e8bbdf98db0",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-149"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-324/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Editor/parts/scripts/v241-context-ui.js",
+        "server/Frontend/src/legacy-surface.tsx"
+      ]
     }
   ],
   "defects": [],
@@ -13299,11 +13344,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-149",
+    "current_task": "RR-150",
     "execution_summary": {
-      "NOT_RUN": 144,
-      "PASS": 71,
-      "FAIL": 13,
+      "NOT_RUN": 143,
+      "PASS": 72,
+      "FAIL": 14,
       "BLOCKED": 4,
       "IN_PROGRESS": 1
     },
@@ -13330,12 +13375,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-149",
-      "recorded_at": "2026-12-15T22:23:40.605244+00:00",
+      "task": "RR-150",
+      "recorded_at": "2026-12-15T22:29:28.096916+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "4c98a2a0e81a52be9a8ef1679557865da596d632",
-      "input_tree": "045aed9dc339a1d4733bd8e5f6e817ffdd35e181",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-149/manifest.json"
+      "input_commit": "152af3329a92fb948bd8e0b0d1b8f38cb0a893ef",
+      "input_tree": "22b2744dd2e094331356e091be923ef582894fea",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-150/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

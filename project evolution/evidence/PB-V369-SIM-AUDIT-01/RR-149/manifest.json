@@ -4,12 +4,33 @@
   "input_commit": "4c98a2a0e81a52be9a8ef1679557865da596d632",
   "input_tree": "045aed9dc339a1d4733bd8e5f6e817ffdd35e181",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T01:53:40.609691+03:30",
+  "recorded_at_tehran": "2026-12-16T01:59:27.890990+03:30",
   "started_at": "2026-12-15T22:23:40.605244+00:00",
-  "recorded_at": "2026-12-15T22:23:40.605244+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Started actual selected-object clipboard flows in same-page and destination-page contexts with browser shortcuts and visible controls.",
+  "recorded_at": "2026-12-15T22:29:27.879476+00:00",
+  "status": "PASS",
+  "observed": "Real V382 toolbar and shortcut copy/cut/paste/duplicate succeeded. Same-page copy preserved exact source; +18 offset with new ID, cut removed only selected copy and re-paste issued another ID. Cross-page Region and child each got new IDs with child→new parent remap; Duplicate and Ctrl+C/V also remapped. Ctrl+X removed only selected child; paste standalone assigned new ID and no stale block reference. Reload source unchanged, health SQLite, integrity/FK passed. Independent mouse context variant did not display menu twice; recorded separately RR-324, not claimed passing.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-149/results.json",
+      "size": 890,
+      "sha256": "3af8a9ce88612425d3cace038584cf562f60338cc4a98c87a83f1c41cceafd89"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-149/clipboard_actual.cjs",
+      "size": 18335,
+      "sha256": "364e329625a5255b54e781523ffe9ebe5bac47a271d2c0e26d7c664c3f7b6c15"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-149/populated-kestrel.log",
+      "size": 458,
+      "sha256": "3033998eac508f82fa0cd465d829938344d35fb47fd67cc2a80126cbb761ad96"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-149/context-menu-baseline.json",
+      "size": 1176,
+      "sha256": "4ed8b64e535fa49c195a0227b1c9c0e288014a71cbdae025f2327445632f539d"
+    }
+  ]
 }
