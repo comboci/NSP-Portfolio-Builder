@@ -481,11 +481,12 @@
   if(queryOwner!==state||queryWorkspace!==state.activeWorkspaceId){
    stopQueryRead();queryOwner=state;queryWorkspace=state.activeWorkspaceId;selectedProfile='';draft=null;schemas=new Map();queryEpoch++;queryBusy=false;
   }
-  if(!draft)draft=draftFrom(globalQueries().find(x=>x.id===selectedProfile));
+
   host.replaceChildren();
   host.append(make('p',{class:'muted',text:'Saved Queries are shared by every project and portfolio. NSPOffice data is read-only.'}));
   const header=make('div',{class:'v355-query-header'});
-  function editQuery(id){if(queryBusy)return;selectedProfile=id;draft=draftFrom(globalQueries().find(x=>x.id===id));schemas=new Map();queryEpoch++;queryBuilder(host);}
+  function headerFocus(){host.querySelector('.v355-query-header input')?.focus();}
+  function editQuery(id){if(queryBusy)return;selectedProfile=id;draft=draftFrom(globalQueries().find(x=>x.id===id));schemas=new Map();queryEpoch++;queryBuilder(host);headerFocus();}
   const grid=make('table',{class:'v355-query-preview','aria-label':'Saved Queries'}),head=make('thead'),headRow=make('tr');
   for(const label of ['Query Name','Data Types','Actions'])headRow.append(make('th',{text:label}));head.append(headRow);grid.append(head);
   const body=make('tbody'),editButtons=[];
@@ -506,8 +507,10 @@
    });
    legacy.append(retry);host.append(legacy);
   }
+  if(!draft)return;
+  host.append(make('h3',{text:draft.id?'Edit Query':'New Query'}));
   const nameInput=field(header,'Query Name',textField(draft.name,v=>draft.name=v,{maxlength:100}));
-  const typeBox=make('fieldset',{class:'v355-filter-group'},[make('legend',{text:'Data Types'})]),typeInputs=[];
+  const typeBox=make('fieldset',{class:'v355-filter-group v365-types'},[make('legend',{text:'Data Types'})]),typeInputs=[];
   for(const [id,label] of entities){
    const input=make('input',{type:'checkbox',...(draft.selected.includes(id)?{checked:''}:{})});
    input.onchange=()=>{
@@ -536,11 +539,47 @@
    host.append(relation,make('p',{class:'muted',text:draft.relationMode==='related'?'Project filters apply to projects. Related persons/companies must satisfy their own filters through a current project role, owner or employer link.':'Each selected type is queried separately; no artificial joins.'}));
   }
   const actions=make('div',{class:'toolbar'}),message=make('p',{role:'status',text:''}),filterHost=make('div',{class:'v355-filter-host'}),output=make('div',{'data-v355-preview':''});
-  host.append(actions,message,filterHost,output);
+  const footer=make('div',{class:'toolbar v365-actions'});
+  host.append(actions,filterHost,footer,message,output);
   const load=btn('Connect',()=>void loadSchema(true)),preview=btn('Preview',()=>void runPreview(1)),save=btn('Save Query',()=>void saveProfile(),{class:'btn primary'}),remove=btn('Delete Query',()=>void deleteProfile(),{class:'btn danger'});
-  actions.append(load,preview,save,remove);
+  const previewBottom=btn('Preview',()=>void runPreview(1)),saveBottom=btn('Save Query',()=>void saveProfile(),{class:'btn primary'});
+  actions.append(load,preview,save);
+  footer.append(previewBottom,saveBottom,remove);
+  const rowsByNode=new WeakMap();
+  function validDraft(){
+   for(const line of filterHost.querySelectorAll('.v365-error'))line.remove();
+   for(const row of filterHost.querySelectorAll('.v365-invalid'))row.classList.remove('v365-invalid');
+   for(const entity of draft.selected){
+    const fields=schemas.get(entity)?.fields;
+    if(!fields)continue;
+    function inspect(group){
+     for(const node of group.children){
+      if(node.children){if(!inspect(node))return false;continue;}
+      try{compile(node,fields);}
+      catch(error){
+       const row=rowsByNode.get(node);
+       const reason=!node.field?'Choose a field or remove this condition.':
+        !String(node.value??'').trim()&&!['isNull','isNotNull'].includes(node.operator)&&fields.some(f=>f.name===node.field)?
+        'Choose or enter a value for '+names[node.field]+', or remove this condition.':error.message;
+       statusText(message,titleFor(entity)+' · '+reason);
+       if(row){
+        row.classList.add('v365-invalid');
+        const cell=row.children[node.field?2:0];
+        cell.append(make('div',{class:'v365-error',role:'alert',text:reason}));
+        row.scrollIntoView({block:'center'});
+        (cell.querySelector('select,input,textarea')||row.querySelector('select'))?.focus();
+       }
+       return false;
+      }
+     }
+     return true;
+    }
+    if(!inspect(draft.parts[entity].filter))return false;
+   }
+   return true;
+  }
   function invalidatePreview(){
-   if(!output.childElementCount)return;
+   if(!output.childElementCount){if(filterHost.querySelector('.v365-invalid'))statusText(message,'');return;}
    output.replaceChildren();statusText(message,'Query changed. Run Preview again.');
   }
   // Invalidate a completed preview on every draft input/change, including output fields and sort.
@@ -549,7 +588,7 @@
   }
   function updateButtons(){
    const off=queryBusy||!validConnectionId(officeConnectionId)||!draft.selected.length||draft.selected.some(e=>schemas.get(e)?.connectionId!==officeConnectionId);
-   preview.disabled=save.disabled=off;remove.disabled=queryBusy||!draft.id;load.disabled=queryBusy||!draft.selected.length;
+   previewBottom.disabled=saveBottom.disabled=preview.disabled=save.disabled=off;remove.disabled=queryBusy||!draft.id;load.disabled=queryBusy||!draft.selected.length;
    newButton.disabled=nameInput.disabled=queryBusy;for(const [id,input] of typeInputs)input.disabled=queryBusy||id==='projects'&&!!draft.id&&bound(draft.id);
    for(const control of [...editButtons,...relationInputs])control.disabled=queryBusy;
    // Lock nested draft editors without overriding their own disabled states.
@@ -557,6 +596,11 @@
   }
   function valuePicker(f,node,data,removeCondition){
    let options=data.options?.[f.name];
+   if(!options?.items?.length&&['city','province','country'].includes(f.name)){
+    const lookup=data.options?.[f.name+'Id'];
+    if(lookup?.items?.length&&lookup.items.every(x=>typeof x.label==='string'&&x.label!==String(x.value)))options={complete:false,items:[...new Set(lookup.items.map(x=>x.label))].map(label=>({label,value:label}))};
+   }
+   if(!options?.items?.length)options=null;
    if(!options&&f.type==='system'&&Array.isArray(data.systemOptions)&&data.systemOptions.length)
     options={complete:false,items:data.systemOptions.map(x=>({value:x.id,label:x.name||x.code||x.id}))};
    if(!options||!['eq','ne','in'].includes(node.operator))return null;
@@ -568,17 +612,18 @@
    select.onchange=()=>{
     const values=Array.from(select.selectedOptions).map(x=>x.value).filter(Boolean);
     if(multiple&&values.length>20){alert('Maximum 20 values in one condition. Use additional OR groups.');for(const o of select.options)o.selected=selected.has(o.value);return;}
-    selected.clear();values.forEach(v=>selected.add(v));node.value=multiple?values.join('\n'):values[0]||'';
+    selected.clear();values.forEach(v=>selected.add(v));node.value=multiple?values.join('\n'):values[0]||'';if(custom)custom.value=node.value;
    };
    const search=textField('',v=>{const term=v.trim().toLocaleLowerCase();for(const opt of select.options)opt.hidden=!!term&&!opt.textContent.toLocaleLowerCase().includes(term)&&!opt.selected;},{placeholder:'Search values','aria-label':'Search '+names[f.name]});
-   wrap.append(search,select,btn('All — remove filter',removeCondition));
+   let custom=null;wrap.append(search,select);
    if(!options.complete){
     wrap.append(make('small',{class:'muted',text:'List is partial. Enter missing values manually.'}));
-    const custom=multiple?make('textarea',{rows:2,placeholder:'One value per line (max 20)'}):textField(node.value,null,{placeholder:'Manual value'});
-    custom.value=node.value;custom.oninput=()=>{node.value=custom.value;};wrap.append(custom);
+    custom=multiple?make('textarea',{rows:2,placeholder:'One value per line (max 20)'}):textField(node.value,null,{placeholder:'Manual value'});
+    custom.value=node.value;custom.oninput=()=>{node.value=custom.value;selected.clear();for(const o of select.options)o.selected=false;};wrap.append(custom);
    }
    return wrap;
   }
+  const foreign=new Set(['countryId','provinceId','cityId']);
   function drawGroup(group,data,depth=1,root=true,removeSelf=null){
    const box=make('fieldset',{class:'v355-filter-group'},[make('legend',{text:root?'Match records':'Condition group'})]);
    const head=make('div',{class:'toolbar'});
@@ -587,21 +632,30 @@
    if(depth<3)head.append(btn('+ Group',()=>{if(group.children.length<20){group.children.push(groupNode());drawFilters();}}));
    if(removeSelf)head.append(btn('Remove Group',removeSelf,{class:'btn danger'}));box.append(head);
    if(!group.children.length)box.append(make('small',{class:'muted',text:root?'All — no filters on this data type.':'Add at least one condition.'}));
+   const scroll=make('div',{class:'v365-scroll'}),table=make('table',{class:'v355-query-preview v365-conditions'}),body=make('tbody');
+   const headings=make('tr');
+   for(const text of ['Field','Operator','Value','Actions'])headings.append(make('th',{text,scope:'col'}));
+   table.append(make('thead',{},[headings]),body);scroll.append(table);box.append(scroll);
    for(const [index,node] of group.children.entries()){
     const remove=()=>{group.children.splice(index,1);drawFilters();};
-    if(node.children){box.append(drawGroup(node,data,depth+1,false,remove));continue;}
-    const row=make('div',{class:'v355-filter-row'}),fields=data.fields,f=fields.find(x=>x.name===node.field);
-    row.append(selector([['','Choose field'],...(!f&&node.field?[[node.field,node.field+' (در دسترس نیست)']]:[]),...fields.map(x=>[x.name,names[x.name]])],node.field,v=>{node.field=v;node.operator=fields.find(x=>x.name===v)?.operators[0]||'eq';node.value='';drawFilters();}));
-    if(!f&&node.field)row.append(make('small',{class:'muted',text:'فیلد شرط موجود نیست: '+node.field+'؛ اجرای کوئری تا رفع این وابستگی متوقف است.'}));
+    if(node.children){body.append(make('tr',{},[make('td',{colspan:4},[drawGroup(node,data,depth+1,false,remove)])]));continue;}
+    const row=make('tr'),fields=data.fields,f=fields.find(x=>x.name===node.field);
+    const fieldCell=make('td'),opCell=make('td'),valueCell=make('td'),actionCell=make('td');
+    row.append(fieldCell,opCell,valueCell,actionCell);body.append(row);rowsByNode.set(node,row);
+    const visibleFields=fields.filter(x=>!foreign.has(x.name)).concat(fields.filter(x=>foreign.has(x.name)));
+    fieldCell.append(selector([['','Choose field'],...(!f&&node.field?[[node.field,node.field+' (در دسترس نیست)']]:[]),...visibleFields.map(x=>[x.name,foreign.has(x.name)&&data.options?.[x.name]?.items?.length?names[x.name.slice(0,-2)]+' (lookup)':names[x.name]])],node.field,v=>{node.field=v;node.operator=fields.find(x=>x.name===v)?.operators[0]||'eq';node.value='';drawFilters();}));
+    if(!f&&node.field)fieldCell.append(make('small',{class:'muted',text:'فیلد شرط موجود نیست: '+node.field+'؛ اجرای کوئری تا رفع این وابستگی متوقف است.'}));
     const operators=selector((f?.operators||['eq']).map(x=>[x,ops[x]]),node.operator,v=>{node.operator=v;node.value='';drawFilters();});
-    operators.disabled=!f;row.append(operators);
+    operators.disabled=!f;opCell.append(operators);
     let value;
     if(['isNull','isNotNull'].includes(node.operator))value=make('span',{class:'muted',text:'No value'});
     else if(f?.type==='boolean')value=selector([['','Select value'],['true','True'],['false','False']],node.value,v=>node.value=v);
     else value=f?valuePicker(f,node,data,remove):null;
     if(!value&&node.operator==='in'){value=make('textarea',{rows:3,placeholder:'One value per line (max 20)','aria-label':'Filter values'});value.value=node.value;value.oninput=()=>node.value=value.value;}
     if(!value)value=textField(node.value,v=>node.value=v,{maxlength:300,placeholder:f?.type==='integer'||f?.type==='system'?'Integer':'Value','aria-label':'Filter value'});
-    row.append(value,btn('Remove',remove,{class:'btn danger'}));box.append(row);
+    valueCell.append(value);
+    actionCell.append(btn('Edit',()=>{(valueCell.querySelector('select,input,textarea')||fieldCell.querySelector('select')).focus();}),btn('Remove',remove,{class:'btn danger'}));
+    row.addEventListener('input',()=>{if(row.classList.contains('v365-invalid'))statusText(message,'');row.classList.remove('v365-invalid');row.querySelector('.v365-error')?.remove();});
    }
    return box;
   }
@@ -611,12 +665,19 @@
     const data=schemas.get(entity),part=draft.parts[entity],section=make('fieldset',{class:'v355-filter-group'},[make('legend',{text:titleFor(entity)})]);
     if(!data){section.append(make('p',{class:'muted',text:'Connect to load the actual Office fields.'}));filterHost.append(section);continue;}
     const note=schemaNotes(data);if(note)section.append(make('p',{class:'muted',text:note}));
-    const fields=data.fields.map(f=>f.name),chosen=new Set(part.fields??fields);
-    const projection=make('fieldset',{class:'v355-filter-group'},[make('legend',{text:'Output fields'}),btn('All Fields',()=>{part.fields=null;drawFilters();})]);
+    const fields=data.fields.map(f=>f.name),common=fields.filter(k=>!foreign.has(k)),chosen=new Set(part.fields??(draft.id?fields:common));
+    if(!draft.id&&part.fields===null)part.fields=[...chosen];
+    const projection=make('fieldset',{class:'v355-filter-group'},[make('legend',{text:'Output fields'})]);
+    const choices=make('div',{class:'v365-choices'}),keys=make('details'),keyChoices=make('div',{class:'v365-choices'});
+    keys.append(make('summary',{text:'Reference IDs'}),keyChoices);
+    projection.append(make('div',{class:'toolbar'},[
+     btn('All Fields',()=>{part.fields=fields.slice();drawFilters();}),
+     btn('Clear',()=>{part.fields=[];drawFilters();})
+    ]),choices,keys);
     for(const f of data.fields){
      const input=make('input',{type:'checkbox',...(chosen.has(f.name)?{checked:''}:{})});
-     input.onchange=()=>{if(input.checked)chosen.add(f.name);else chosen.delete(f.name);part.fields=[...chosen];};
-     projection.append(make('label',{},[input,make('span',{text:names[f.name]})]));
+     input.onchange=()=>{if(input.checked)chosen.add(f.name);else chosen.delete(f.name);part.fields=[...fields.filter(k=>chosen.has(k)),...[...chosen].filter(k=>!fields.includes(k))];};
+     (foreign.has(f.name)?keyChoices:choices).append(make('label',{},[input,make('span',{text:names[f.name]})]));
     }
     for(const k of chosen)if(!fields.includes(k))projection.append(make('p',{class:'muted',text:'فیلد نمایشی ذخیره‌شده موجود نیست: '+k+(optionalDisplayFields.has(k)?'؛ از جایگزین نمایشی سازگار استفاده می‌شود و تعریف اصلی حفظ می‌شود.':'؛ این وابستگی باید صریحاً اصلاح شود.')}));
     section.append(projection,drawGroup(part.filter,data));
@@ -679,7 +740,7 @@
    table.append(body);return table;
   }
   async function runPreview(page){
-   if(queryBusy)return;let x;
+   if(queryBusy||!validDraft())return;let x;
    try{x=currentQuery();}catch(error){statusText(message,error.message);return;}
    const epoch=++queryEpoch,owner=state,signature=JSON.stringify(draft),expected=officeConnectionId,parts=x.relationMode==='related'?[primaryPart(x.selections)]:x.selections;
    const job=startQueryRead();job.expected=expected;
@@ -697,12 +758,12 @@
     });
     const prev=btn('Previous',()=>void runPreview(page-1)),next=btn('Next',()=>void runPreview(page+1));prev.disabled=page<=1;next.disabled=!results.some(r=>r.hasMore);
     output.append(make('div',{class:'toolbar'},[prev,make('span',{text:'Page '+page}),next]));
-    statusText(message,'Preview loaded. No Office data was changed.');
+    output.scrollIntoView({block:'nearest'});statusText(message,'Preview loaded. No Office data was changed.');
    }catch(error){if(epoch===queryEpoch&&host.isConnected){output.replaceChildren();statusText(message,error.message);}}
    finally{stopQueryRead(job);finishQuery(epoch,host,updateButtons);}
   }
   async function saveProfile(){
-   if(queryBusy||!v329CanMutate())return;let x;
+   if(queryBusy||!v329CanMutate()||!validDraft())return;let x;
    const owner=state,old=owner.globalQueries,epoch=queryEpoch,expected=officeConnectionId;
    try{
     x=currentQuery();if(bound(x.id)&&x.entity!=='projects')throw Error('A bound query must keep Projects selected.');
@@ -729,7 +790,7 @@
     owner.globalQueries=globalQueries(owner).filter(q=>q.id!==id);v78SyncGlobal();
     if(!await v329PersistChange(owner,()=>{owner.globalQueries=old;}))throw Error('Query was not deleted.');
     if(state!==owner||epoch!==queryEpoch)return;
-    selectedProfile='';draft=fresh();queryBusy=false;if(host.isConnected)queryBuilder(host);
+    selectedProfile='';draft=null;queryBusy=false;if(host.isConnected)queryBuilder(host);
    }catch(error){if(epoch===queryEpoch&&host.isConnected)statusText(message,error.message);}
    finally{finishQuery(epoch,host,updateButtons);}
   }
@@ -745,6 +806,7 @@
    const host=document.querySelector('[data-v355-office-settings]');if(host&&!host.dataset.v355Mounted){host.dataset.v355Mounted='1';writeConnection(host);}
   }
   if(tab===route){
+   if(enteredQuery&&!queryBusy&&draft){draft=null;selectedProfile='';schemas=new Map();}
    const app=document.getElementById('app');if(!app)return;
    app.replaceChildren(make('h2',{text:'Data Query Builder'}));
    const host=make('section',{class:'panel v355-query','data-v355-query':''});app.append(host);queryBuilder(host);
