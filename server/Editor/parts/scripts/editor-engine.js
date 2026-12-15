@@ -3009,7 +3009,7 @@
       contentKey:v91ContentSnapshot(before),original:copy(found),originals:dragList.map(copy),
       startX:event.clientX,startY:event.clientY,startDocX:(event.clientX-rect.left)/scaleX,startDocY:(event.clientY-rect.top)/scaleY,scaleX,scaleY,
       resize:list.length===1?(['nw','n','ne','e','se','s','sw','w'].includes(direction)?direction:handle?'se':''):'',
-      elements,surface,width:doc.width,height:doc.height,pending:null,hadMovement:false};
+      elements,surface,width:doc.width,height:doc.height,pending:null,hadMovement:false,alreadySelectedText:found.type==='text'&&!handle&&existingSelection.length===1&&existingSelection[0]===token};
     if(!geCapture(d)){render();return;}
     list.forEach(o=>elements.get(objectToken(o))?.classList.add('v13-is-selected','is-selected'));event.preventDefault();
   }
@@ -3128,7 +3128,12 @@
     if(cancelled||locked(c)||d.viewportStale||!geViewport(d,documentFor(c)))return refreshUI();
     const changes=d.pending;
     if(!changes?.length){
-      if(event&&!d.hadMovement)E.lastCanvasClick={context:key(c),token:d.token,time:Date.now(),x:event.clientX,y:event.clientY};
+      if(event&&!d.hadMovement){
+        E.lastCanvasClick={context:key(c),token:d.token,time:Date.now(),x:event.clientX,y:event.clientY};
+        // The selected text and inspector are already current. Rebuilding the
+        // entire editor here detaches this hit target before the second press.
+        if(d.alreadySelectedText)return;
+      }
       return refreshUI();
     }
     const rollback=objectSnapshot(c),doc=documentFor(c);

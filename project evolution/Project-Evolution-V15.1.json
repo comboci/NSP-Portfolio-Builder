@@ -4908,14 +4908,14 @@
         "Add English/Persian text, edit multiline, font family/size/weight/color, text direction and alignment; reload.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Started the next registered isolated object test after toolbox inventory.",
+      "observed": "Actual V381 Chromium UI and SQLite: inserted text, trusted double-click opened inline edit, multiline English and Persian digits/letters persisted exactly without mojibake. Same reloaded object had Arial 26 px, rich-bold run covering all 37 characters (rendered 700), exact #477db3 RGB, LTR and centered alignment, measured 220×75 CSS box. Browser inputs and actual workspace receipts used. SQLite integrity/foreign keys passed.",
       "expected": "Content and formatting exact, no mojibake; actual rendered text bounds and DB match.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -4948,21 +4948,23 @@
         "Insert rectangle; change fill, stroke, corner, opacity and width/height; reload.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "V381 real rectangle toolbox and inspector: fill #3a8f5a, border #8e2144 and 4px, radius 13px, opacity 0.67, width 160px and height 90px persisted. Undo restored only previous 75px height, redo restored exact saved object; real reload matched computed CSS geometry/colors and stored values. SQLite integrity and foreign keys checked.",
       "expected": "Geometry and style persisted, visible preview correct, undo works.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-143/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -4986,21 +4988,23 @@
         "Insert each non-rectangle basic shape offered; modify size and fill, compare scene and print.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Started the next registered object acceptance from a fresh fixture after rectangle geometry/style/undo.",
       "expected": "Supported shapes render and persist; no silent substitution.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-144/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12121,6 +12125,48 @@
         "server/Frontend/src/legacy-surface.tsx",
         "server/Editor/parts/scripts/nsp-tray.js"
       ]
+    },
+    {
+      "id": "RR-319",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 229,
+      "phase": "19-FOLLOW-UP",
+      "title": "Keep an already-selected text hit target through a no-motion first press",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Text object inline edit on a real native editor canvas",
+      "reproduction_steps": [
+        "Insert a normal text object on a disposable active page and ensure the new selected object is the true hit target.",
+        "Perform trusted double click; capture first/second pointer targets and inline textarea.",
+        "Retest trusted click, edit Unicode text, save and reload."
+      ],
+      "observed": "V380 true pointer first targeted the exact selected text, then after full UI repaint the second true pointer did not. V381 suppresses only redundant repaint on a stationary click of already-selected text, receives true second press and opens native textarea. Drag or changed selection were not modified; freshly inserted text edit and reload passed.",
+      "expected": "The already-selected text can receive the second trusted click and open the genuine editor without rewriting on no-motion selection.",
+      "severity": "high",
+      "source_commit": "7a636c353912633b42d3db02e9f15d0863982d3a",
+      "fix_commit": null,
+      "fix_version": "381.0.0",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-142"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-319/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Editor/parts/scripts/editor-engine.js"
+      ]
     }
   ],
   "defects": [],
@@ -13074,10 +13120,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-142",
+    "current_task": "RR-144",
     "execution_summary": {
-      "NOT_RUN": 151,
-      "PASS": 61,
+      "NOT_RUN": 149,
+      "PASS": 64,
       "FAIL": 12,
       "BLOCKED": 3,
       "IN_PROGRESS": 1
@@ -13105,12 +13151,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-142",
-      "recorded_at": "2026-12-15T21:55:02.671966+00:00",
+      "task": "RR-144",
+      "recorded_at": "2026-12-15T22:04:05.619607+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "abe479bf2d0690c908be796aea75ca94adf1f2a7",
-      "input_tree": "75664be1d1ea043b424eef9122dafbc0044ba083",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-142/manifest.json"
+      "input_commit": "549e558eb685364d825ccb92ecd0d1e694042bf9",
+      "input_tree": "5e4d397b6bfe4df64eafc6c5a1cef8386ac5bbff",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-144/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
