@@ -3988,14 +3988,14 @@
         "Mount module, edit then close/cancel; unmount/remount 20 times, including startup failure, parallel separate containers and pending request.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual module lifecycle 20 repeated mounts plus parallel containers, failure cleanup, unconfirmed edit and pending request teardown.",
+      "observed": "Actual V373 module: all 20 sequential mounts removed shadow children, parallel containers remained independent, injected startup failure cleaned up, actual unsaved prompt blocked unmount while retaining draft, pending request aborted on clean unmount, and host sampled CSS/DOM and actual SQLite were unchanged after initial legitimate Revision 0→1. 24 genuine images in linked verified archive. Full memory/timer/observer/object-URL count was not instrumented; full pass not claimed.",
       "expected": "No host DOM/CSS leakage, no duplicate event/timer/observer/URL, no discarded unconfirmed work; reusable mount.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "BLOCKED",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -4028,21 +4028,23 @@
         "Repeat core dashboard/menu/editor smoke on available Chromium and Firefox; test fallback if browser lacks Clipboard/file picker/secure context.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Qualify actual available Chrome and try isolated installed Playwright Firefox; explicitly test browser fallbacks and record engine/version limitations.",
       "expected": "Record real browser/version; supported fallbacks work or exact limitation remains BLOCKED, never claim browser not run.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-120/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -11454,7 +11456,7 @@
       "expected": "Confirmation is visible before progress. Cancel produces no persistent mutation. Approval persists only the explicitly named isolated project deletion and preserves other projects.",
       "severity": "high",
       "source_commit": "80675c903863a4be8860032e13af4c1d297137ea",
-      "fix_commit": null,
+      "fix_commit": "f963b8bd9c1f4292de706dfa5e319f6f8d63794c",
       "fix_version": "373.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -12475,12 +12477,12 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-119",
+    "current_task": "RR-120",
     "execution_summary": {
-      "NOT_RUN": 173,
+      "NOT_RUN": 172,
       "PASS": 34,
       "FAIL": 6,
-      "BLOCKED": 1,
+      "BLOCKED": 2,
       "IN_PROGRESS": 1
     },
     "source_scope_count": 307,
@@ -12506,12 +12508,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-119",
-      "recorded_at": "2026-12-15T20:25:30.339359+00:00",
+      "task": "RR-120",
+      "recorded_at": "2026-12-15T20:28:05.232126+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "9affac9a58bce3e19d0ba81cb66822ac75c37ddf",
-      "input_tree": "65ef136f6f5bcdc7a215a7e8160092ed0850dc2d",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/manifest.json"
+      "input_commit": "f963b8bd9c1f4292de706dfa5e319f6f8d63794c",
+      "input_tree": "c17c941f98f8cf82fb236c41986318ff12de4926",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-120/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
