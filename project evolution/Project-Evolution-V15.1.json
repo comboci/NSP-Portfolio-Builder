@@ -2880,18 +2880,20 @@
         "Read main and compare V369 b2ff30f with V368 f014905; create dedicated checkout; inventory SDK, Node, Chromium, npm, Playwright, Python, available disk/ports; pin exact tree and package lock.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Exact V369 commit/tree and package lock verified in clean LAB; registered main changes documentation only; SDK 10.0.100, Node 24.24.0, npm 11.21.3, Chrome 151.0.7922.34, Playwright 1.62.1 and Python/SQLite recorded; private loopback port available. Product runtime not started.",
       "expected": "Recorded Git HEAD/tree and tool versions, clean isolated workspace, no production process, credential or database touched.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "lab_setup",
       "prerequisites": [],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-091/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -2915,20 +2917,22 @@
         "Create new sentinel-marked absolute LAB root, fresh DB directory, disposable downloads/logs, localhost-only ports; sanitize inherited connection strings and auth/config; assert all writable paths are descendants of LAB.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Prelaunch guard rejected direct out-of-LAB input (exit 64). Loopback bind verified on two separate ports in network namespace; no route to documentation IP, host paths and inherited canary absent, verified disposable SQLite DataRoot. No product process launched.",
       "expected": "Negative test with out-of-LAB path refuses to run; production path/IIS/GWD/Office never opened.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "lab_setup",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-092/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -2952,20 +2956,22 @@
         "Read csproj, Frontend.targets, EditorAssembly.targets, Program.cs and manifest; map actual compiled scripts, runtime assets, API and active database schema to test inventory.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Native CSProj/MSBuild, served React shell, engine composition, guarded API/SQLite/runtime paths and all 307 tracked registered review files mapped; follow-up RR-291 added for two uncovered active map JSON assets.",
       "expected": "Exact active source inventory and SHA; distinguish historical Tauri/SQL Server paths and generated assets from active V369.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "lab_setup",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-093/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -2989,20 +2995,22 @@
         "Retrieve Library Resume3-Office-Live.zip using FIXTURE.json reference; verify SHA256, ZIP CRC, member paths, JSON and schema; save untouched original under LAB.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Original Library ZIP bytes exactly match pinned SHA256 and length; all six member CRCs and paths verified, schema 2/V361 backup with four expected pages, two controls, one exact saved query and five images. Application import not yet run.",
       "expected": "Hash matches manifest and 4 authored pages, 2 controls, one saved Resume 3 query and 5 image members; any mismatch is explicit BLOCKED_REAL_FIXTURE, never substitute silently.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "lab_setup",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-094/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -3026,20 +3034,22 @@
         "Implement a localhost HTTP fixture service from actual Office v1 auth/schema/query/image contracts; use synthetic rows from FIXTURE.json; log sanitized request/response, stable paging, controllable faults and zero outbound traffic.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Build isolated loopback Office HTTP fixture to the source contract, using exact registered synthetic rows and independent oracle.",
       "expected": "A real listening mock with independent oracle; authorized reads only, no real Office connection or imported live credentials.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "lab_setup",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-095/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -10821,6 +10831,49 @@
       },
       "created_at": "2026-12-15",
       "updated_at": "2026-12-15"
+    },
+    {
+      "id": "RR-291",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 201,
+      "phase": "19-FOLLOW-UP",
+      "title": "Active map JSON assets and renderer contract",
+      "type": "follow_up",
+      "screen_or_flow": "Native assembly, digest-pinned map assets and rendered map boundaries",
+      "reproduction_steps": [
+        "Read both pinned active map JSON assets; record blob SHA, line count, geometry checks, coordinate bounds and feature counts.",
+        "Verify both live map payloads match descriptor digests; exercise both map controls in real browser; preserve visual screenshots and do not call historical assets active without a reachable mapping."
+      ],
+      "observed": "NOT_RUN — direct Vite/MSBuild template inputs omitted from initial 307-path inventory.",
+      "expected": "Both direct active JSON assets reviewed and digest/acquisition/render integrity is proven against the actual served build.",
+      "severity": "high",
+      "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "source_and_runtime",
+      "prerequisites": [
+        "RR-093",
+        "RR-099"
+      ],
+      "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
+      "evidence": [],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "docs/map-sources/iran-provinces.vector.json",
+        "docs/map-sources/world-countries.vector.json"
+      ],
+      "source_audit_focus": "review all remaining included source/config; compare actual assembler/import graph and add child tasks for any missed runtime files; classify native/historical separately",
+      "notes": "Added by RR-093 reachability inventory; no original IDs changed."
     }
   ],
   "defects": [],
@@ -11551,7 +11604,7 @@
   },
   "pb_v369_sim_audit_01": {
     "mission": "PB-V369-SIM-AUDIT-01",
-    "status": "open",
+    "status": "in_progress",
     "registered_at": "2026-12-15",
     "source_version": "369.0.0",
     "baseline_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
@@ -11756,7 +11809,8 @@
       "RR-287",
       "RR-288",
       "RR-289",
-      "RR-290"
+      "RR-290",
+      "RR-291"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -11764,13 +11818,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": null,
+    "current_task": "RR-095",
     "execution_summary": {
-      "NOT_RUN": 200,
-      "PASS": 0,
+      "NOT_RUN": 196,
+      "PASS": 4,
       "FAIL": 0,
       "BLOCKED": 0,
-      "IN_PROGRESS": 0
+      "IN_PROGRESS": 1
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -11793,6 +11847,18 @@
       "17-SOURCE-LINE-AUDIT": 30,
       "18-FINAL": 10
     },
-    "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1"
+    "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
+    "checkpoint": {
+      "task": "RR-095",
+      "recorded_at": "2026-12-15T19:09:16.766872+00:00",
+      "execution_status": "IN_PROGRESS",
+      "input_commit": "35e44629fe57c251e80e334ea6cb749781e8e554",
+      "input_tree": "0a58e41cc349b12bcac554162fcd460dab0c9dee",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-095/manifest.json"
+    },
+    "follow_up_ids": [
+      "RR-291"
+    ],
+    "follow_up_count": 1
   }
 }
