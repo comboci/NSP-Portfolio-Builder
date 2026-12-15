@@ -45,7 +45,10 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
  };
  if(node instanceof HTMLButtonElement){
   return <Button ref={ref} title={title} aria-label={title} disabled={disabled} danger={node.classList.contains('danger')} type={node.classList.contains('primary')?'primary':'default'}
-   id={visibleId} onKeyDown={keyboard} onKeyUp={keyboard} onClick={event=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}}>{commandLabel(node)}</Button>;
+   id={visibleId} onKeyDown={keyboard} onKeyUp={keyboard} onClick={event=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}}
+   onContextMenu={node.matches('.v206-tree-title,.v206-tree-leaf,.v206-tree-all')?event=>{
+    event.stopPropagation();if(!runtime.fire(node,'contextmenu',undefined,event.nativeEvent))event.preventDefault();
+   }:undefined}>{commandLabel(node)}</Button>;
  }
  if(node instanceof HTMLSelectElement){
   return <Select ref={ref} id={visibleId} aria-label={title} disabled={node.disabled} showSearch optionFilterProp="label" mode={node.multiple?'multiple':undefined}

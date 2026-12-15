@@ -4708,14 +4708,14 @@
         "Create root/subgroup, rename/move, search and delete empty group; reject invalid/cyclic/nonempty delete.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Started actual template library group creation, rename/move, search, deletion, and rejection controls on a disposable SQLite database.",
+      "observed": "Actual V378 three-dot user path: created root and subgroup; exact ID preserved on rename/move; excluded cycle target, rejected invalid numeric target and both nonempty cases (child and template) without revision/payload writes; searched real linked template positive and negative, deleted the empty group and verified SQLite identity, integrity and no orphans. Advertised right-click group route still separate RR-315 FAIL, not represented as passed.",
       "expected": "Tree parent identity persists; no orphan templates.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -4748,21 +4748,23 @@
         "Create, rename, copy, delete template in library; test editable inherited objects and preview.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Started real template create, rename, copy, delete, preview and inherited geometries on a new SQLite clone.",
       "expected": "Correct template IDs, independent copy and valid referenced resources.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-138/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -11873,7 +11875,7 @@
       "expected": "Preview actions reachable; a guarded warning confirmation may proceed; only the checked snapshot prints, preserving each page’s physical size and content.",
       "severity": "high",
       "source_commit": "b3beca2bf2170bbfe4b50f38f8f15ebbeb5f1786",
-      "fix_commit": null,
+      "fix_commit": "7ef0df598a5383fb0426ce212d256cefe0fb2817",
       "fix_version": "377.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -11897,6 +11899,133 @@
       "source_paths": [
         "server/Editor/parts/scripts/v222-navigation-print.js",
         "server/Frontend/src/runtime.ts"
+      ]
+    },
+    {
+      "id": "RR-314",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 224,
+      "phase": "19-FOLLOW-UP",
+      "title": "Render the actual checked-document pages in the visible React PDF preview",
+      "type": "confirmed_defect",
+      "screen_or_flow": "PDF Preview modal in the page editor",
+      "reproduction_steps": [
+        "Open the relevant normal application route in isolated Chromium.",
+        "Repeat the reported UI action and capture exact rendered state against the known fixture and persisted identities.",
+        "Repair only the proven adapter/preview issue and rerun success plus ordinary controls."
+      ],
+      "observed": "Visible V377 Ant PDF preview displayed sequence labels without document page outlines or the known shape. The exact same app-approved snapshot emitted the correct three physical pages with the measured colored shape; preview fidelity is a distinct defect. Retest pending.",
+      "expected": "The visible preview must represent each frozen native document page and its object geometry, without changing the physical PDF.",
+      "severity": "high",
+      "source_commit": "7ef0df598a5383fb0426ce212d256cefe0fb2817",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-136"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-314/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Frontend/src/legacy-surface.tsx",
+        "server/Editor/parts/scripts/v222-navigation-print.js"
+      ]
+    },
+    {
+      "id": "RR-315",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 225,
+      "phase": "19-FOLLOW-UP",
+      "title": "Forward library tree context menus from the visible Ant group, root and template buttons",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Template groups and template library tree",
+      "reproduction_steps": [
+        "Open the relevant normal application route in isolated Chromium.",
+        "Repeat the reported UI action and capture exact rendered state against the known fixture and persisted identities.",
+        "Repair only the proven adapter/preview issue and rerun success plus ordinary controls."
+      ],
+      "observed": "V378 narrow forwarding made root via All Templates work and captured one genuine native and one mirrored context event for the group title, but no group menu DOM was created. Three-dot group route works. Group/template right-click full closure pending; no claim of a fix commit.",
+      "expected": "Right-clicking supported tree targets opens their scoped native menu at pointer; three-dot menu and ordinary click remain available.",
+      "severity": "high",
+      "source_commit": "7ef0df598a5383fb0426ce212d256cefe0fb2817",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-137"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-315/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Frontend/src/legacy-surface.tsx"
+      ]
+    },
+    {
+      "id": "RR-316",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 226,
+      "phase": "19-FOLLOW-UP",
+      "title": "Bound decorative template-library search icons",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Template groups and template library tree",
+      "reproduction_steps": [
+        "Open the relevant normal application route in isolated Chromium.",
+        "Repeat the reported UI action and capture exact rendered state against the known fixture and persisted identities.",
+        "Repair only the proven adapter/preview issue and rerun success plus ordinary controls."
+      ],
+      "observed": "Actual intermediate negative search screenshot showed folder SVG filling the viewport. V378 explicit intrinsic sizes fixed reopened real search; visible bounded folder measured exactly 28 by 24, and exact no-match result/correct template identities remained intact.",
+      "expected": "Folder/library/template decorations keep intrinsic small dimensions even when legacy styles are mirrored away.",
+      "severity": "high",
+      "source_commit": "7ef0df598a5383fb0426ce212d256cefe0fb2817",
+      "fix_commit": null,
+      "fix_version": "378.0.0",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-137"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-316/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Editor/parts/scripts/v137-page-first-model.js"
       ]
     }
   ],
@@ -12851,11 +12980,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-137",
+    "current_task": "RR-138",
     "execution_summary": {
-      "NOT_RUN": 156,
-      "PASS": 53,
-      "FAIL": 10,
+      "NOT_RUN": 155,
+      "PASS": 55,
+      "FAIL": 12,
       "BLOCKED": 3,
       "IN_PROGRESS": 1
     },
@@ -12882,12 +13011,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-137",
-      "recorded_at": "2026-12-15T21:28:20.471028+00:00",
+      "task": "RR-138",
+      "recorded_at": "2026-12-15T21:36:29.172289+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "1a04ed77f63bd9ab52bf431d33a5a6996b03c41c",
-      "input_tree": "a6f16a28dc2f02f20c003d332b17301a6863dd42",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-137/manifest.json"
+      "input_commit": "7ef0df598a5383fb0426ce212d256cefe0fb2817",
+      "input_tree": "38f913a78e68eb1f8324572492f8945cd1c96fb2",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-138/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

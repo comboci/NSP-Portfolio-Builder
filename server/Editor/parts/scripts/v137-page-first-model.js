@@ -515,17 +515,17 @@
  }
 
  // RR-022: inline decorative assets avoid external requests and leave the data model untouched.
- const v213FolderIcon='<svg class="v213-tree-icon v213-folder-icon" aria-hidden="true" viewBox="0 0 28 24" fill="none" xmlns="http://www.w3.org/2000/svg">'+
+ const v213FolderIcon='<svg class="v213-tree-icon v213-folder-icon" aria-hidden="true" width="28" height="24" viewBox="0 0 28 24" fill="none" xmlns="http://www.w3.org/2000/svg">'+
   '<path d="M2.8 6.5V4.9A2.1 2.1 0 0 1 4.9 2.8h7.2l2.7 3H24a2 2 0 0 1 2 2v11.6a2.3 2.3 0 0 1-2.3 2.3H4.5a2 2 0 0 1-2-2V7.1" fill="#F9BD34" stroke="#B6781A" stroke-width="1.3"/>'+
   '<path d="M3.5 7.1h21.7v2.3H3.5z" fill="#FFE89A"/><path d="M4.2 10.1h20.2v10.2H4.2z" fill="#FDD45A"/>'+
   '<path d="M4.6 19.7h19.4" stroke="#C1852B" stroke-width="1.1" opacity=".75"/></svg>';
- const v213TemplateIcon='<svg class="v213-tree-icon v213-template-icon" aria-hidden="true" viewBox="0 0 26 25" fill="none" xmlns="http://www.w3.org/2000/svg">'+
+ const v213TemplateIcon='<svg class="v213-tree-icon v213-template-icon" aria-hidden="true" width="26" height="25" viewBox="0 0 26 25" fill="none" xmlns="http://www.w3.org/2000/svg">'+
   '<rect x="3" y="2.5" width="20" height="20" rx="2.3" fill="#EEF7FA" stroke="#53718D" stroke-width="1.6"/>'+
   '<rect x="5.6" y="5.3" width="14.8" height="14.6" rx=".7" fill="#E4F3FF"/>'+
   '<circle cx="16.6" cy="9.4" r="2" fill="#F7C247"/>'+
   '<path d="m6 18 5.4-6.8 3.7 3.5 2.2-2.1 3.1 5.4V20H6z" fill="#4EAC83"/>'+
   '<path d="m6 18 5.4-6.8 3.7 3.5" stroke="#32775C" stroke-width=".9"/></svg>';
- const v213LibraryIcon='<svg class="v213-tree-icon v213-library-icon" aria-hidden="true" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">'+
+ const v213LibraryIcon='<svg class="v213-tree-icon v213-library-icon" aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">'+
   '<path d="m4 7 9-4 9 4-9 4z" fill="#B5E5C2" stroke="#3B9583"/>'+
   '<path d="m4 12 9 4 9-4M4 17l9 4 9-4" stroke="#D2F4E3" stroke-width="2.7" stroke-linejoin="round"/>'+
   '<path d="m4 12 9 4 9-4M4 17l9 4 9-4" stroke="#407F74" stroke-width=".8" stroke-linejoin="round"/></svg>';
