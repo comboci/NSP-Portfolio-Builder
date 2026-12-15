@@ -3748,14 +3748,14 @@
         "Run 1920x1080, 1366x768, 1024x768, 768x1024, 390x844 and narrow embedded host; exercise sidebar, drawer, scrolling and modal maximize.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Run five standalone viewport widths and a genuinely narrow embedded container; exercise actual drawer, menu, query max controls and inspect persisted canvas geometry.",
+      "observed": "Actual Chrome standalone in all five viewport sizes, normal query route and maximized primary save button inside viewport; modal closed. Actual module at 360 px selected drawer and editor; scrolled real canvas into view and expanded to 890 px; persisted page geometry exact, no browser failure. Thirteen screenshots. Transient animation measurement and test selector controls retained separately; product untouched.",
       "expected": "Controls accessible without clipped primary actions; canvas document coordinates not changed by viewport.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -3788,21 +3788,23 @@
         "Enter Persian, Arabic, English, mixed digits and long labels across fields/tables/dialogs; inspect alignment and focus order.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Five mixed-locale values entered in actual project modal; Persian, Arabic, English, mixed digits and long bidirectional text persisted exactly, reproduced after reload, search returned only matching row, all table cells RTL with no clipped text and Tab reached Cancel. Five PUT HTTP 200; no browser errors and seven screenshots.",
       "expected": "Correct typography, no mangled strings, readable layout and consistent language.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-114/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -3826,21 +3828,23 @@
         "Exercise Tab/Shift+Tab, Enter, Escape, Ctrl+A/C/V/Z, keyboard focus in modal, canvas and host outside module.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Run actual Chromium keystrokes, focus, clipboard and undo inside Portfolio modal and outside the mounted host; exercise native canvas separately.",
       "expected": "Focus stays appropriate; commands fire once; host shortcuts not captured when outside module.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12248,10 +12252,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-113",
+    "current_task": "RR-115",
     "execution_summary": {
-      "NOT_RUN": 179,
-      "PASS": 29,
+      "NOT_RUN": 177,
+      "PASS": 31,
       "FAIL": 0,
       "BLOCKED": 1,
       "IN_PROGRESS": 1
@@ -12279,12 +12283,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-113",
-      "recorded_at": "2026-12-15T19:58:03.236281+00:00",
+      "task": "RR-115",
+      "recorded_at": "2026-12-15T20:02:50.424091+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "413da0c39fe89ea7405a01c52771d1930ebe41cb",
-      "input_tree": "53c484839457940c5d5d9c527a686a7ab56557e8",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-113/manifest.json"
+      "input_commit": "2b2d0be70fa6406a3fdfdae5fe031cd217e24192",
+      "input_tree": "17559d4e7f74102b829e8e90b2049e20616b40b6",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
