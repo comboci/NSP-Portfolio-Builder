@@ -126,6 +126,8 @@
   }
   function measureTextFrame(o, pageStyle={}, fullRuns=o.geTextRuns||[]) {
     const host=document.createElement('div'),surface=document.createElement('div');
+    host.className='pb-imperative';
+    host.setAttribute('data-v13-text-measure','');
     host.setAttribute('aria-hidden','true');
     host.inert=true;
     Object.assign(host.style,{position:'fixed',left:'-100000px',top:'0',visibility:'hidden',pointerEvents:'none'});
@@ -142,6 +144,9 @@
     try{
       const style=getComputedStyle(frame),px=k=>parseFloat(style[k])||0;
       const available=frame.getBoundingClientRect().height-px('borderTopWidth')-px('borderBottomWidth')-px('paddingTop')-px('paddingBottom');
+      // A hidden/unmounted zero-size frame cannot prove that text fits.
+      if(!Number.isFinite(available)||available<=0||inner.clientWidth<1)
+        throw Error('چیدمان کادر برای اندازه‌گیری متن در دسترس نیست.');
       return {
         ready:(text,timeout=1500)=>checkTypography(inner,text,timeout),
         fits(text,offset=0,strictScroll=false){

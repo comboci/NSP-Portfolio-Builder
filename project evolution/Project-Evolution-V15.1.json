@@ -5508,14 +5508,14 @@
         "Paste long RTL/LTR text causing continuation pages; edit/shorten/delete, undo and reload.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Started next registered graphics audit from the last actual checkpoint.",
+      "observed": "Real Chromium + SQLite V384 twice: exact 932 UTF16 Persian/Latin via Clipboard, grapheme-safe bold, explicit Reflow created eight signed continuation pages with exact text and unchanged IDs after reload. Short edit removed only those pages and left three originals unchanged; real Delete, Undo and reload restored exact text. Direct PB_Page and SQLite integrity/FK validated. Explicit Reflow is intentional.",
       "expected": "No lost/duplicated text, generated pages correct, no overflow silently hidden.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -5548,21 +5548,23 @@
         "Build supported auto-layout/container arrangement; modify children/order/size and resize parent.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Real Chromium and SQLite Region Auto Layout exercises next.",
       "expected": "Deterministic reflow, constrained geometry, no overlap beyond design rules.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-158/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12531,6 +12533,49 @@
       "source_paths": [
         "server/Frontend/src/legacy-surface.tsx"
       ]
+    },
+    {
+      "id": "RR-328",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 238,
+      "phase": "19-FOLLOW-UP",
+      "title": "Keep the inert offscreen text measurement surface measurable",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Page Designer explicitly authorized Rich Text Flow → text-fit probe",
+      "reproduction_steps": [
+        "Paste the synthetic 932 UTF-16 mixed text into an actual 300×120 text frame and commit.",
+        "Click the explicit Flow tool. Inspect actual browser probe display and dimensions; V383 returns zero and no continuation.",
+        "Retest positive frame measurement, signed continuation, lossless join, shortening and Reload."
+      ],
+      "observed": "V383 direct hidden host display none gave zero frame/text measurement and silently prevented explicit reflow; V384 allows dedicated inert off-canvas host layout only and rejects zero-frame measurements. Actual display block, frame height 120px, text width 300px; full long/short/reload/undo passed twice.",
+      "expected": "Inert, aria-hidden offscreen text probe gets real layout. Zero frames cannot return a false fit; explicit authorization policy unchanged.",
+      "severity": "high",
+      "source_commit": "4faa55b476d272253be5de902db968f548c86ae9",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-157"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-328/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "source_paths": [
+        "server/Editor/parts/scripts/page-renderer.js",
+        "server/Frontend/src/portfolio.css"
+      ]
     }
   ],
   "defects": [],
@@ -13484,10 +13529,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-157",
+    "current_task": "RR-158",
     "execution_summary": {
-      "NOT_RUN": 136,
-      "PASS": 81,
+      "NOT_RUN": 135,
+      "PASS": 83,
       "FAIL": 13,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -13515,12 +13560,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-157",
-      "recorded_at": "2026-12-15T22:51:25.000751+00:00",
+      "task": "RR-158",
+      "recorded_at": "2026-12-15T22:59:56.696940+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "4b84149e47fa21955330d558107a706c9fdda7b7",
-      "input_tree": "b0bec1a7c9edf06060cb76b707ace0a90bbc12e2",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-157/manifest.json"
+      "input_commit": "4faa55b476d272253be5de902db968f548c86ae9",
+      "input_tree": "db8527f8f69fa0ef2556431d087130762bc6030f",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-158/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
