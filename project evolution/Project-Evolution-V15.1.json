@@ -5548,14 +5548,14 @@
         "Build supported auto-layout/container arrangement; modify children/order/size and resize parent.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Real Chromium and SQLite Region Auto Layout exercises next.",
+      "observed": "Verified the final 23:04:02 UTC V384 run, not any earlier harness error: visible constraints retained original size until Apply; read-only preview; exact row, constrained reactive column; real resize 360→420 gives unbounded children 336→396 and capped member stays 95; exact grid, real member z-order then explicit grid reflow, overflow atomic/no write, exact reload and direct SQLite with integrity/FK. Eleven real screenshots.",
       "expected": "Deterministic reflow, constrained geometry, no overlap beyond design rules.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -5588,21 +5588,23 @@
         "Navigate multiple pages, zoom/pan, scroll thumbnails, change viewport and return.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual Chromium and SQLite continuous canvas, zoom/pan, thumbnail and responsive hit testing in progress.",
       "expected": "Document coords unchanged; zoom/scroll not saved as content, correct hit-testing.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-159/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12551,8 +12553,8 @@
       "expected": "Inert, aria-hidden offscreen text probe gets real layout. Zero frames cannot return a false fit; explicit authorization policy unchanged.",
       "severity": "high",
       "source_commit": "4faa55b476d272253be5de902db968f548c86ae9",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "c0507b3db37f97aeae00998bb6debc6d86e8d2c9",
+      "fix_version": "V384",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -13529,10 +13531,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-158",
+    "current_task": "RR-159",
     "execution_summary": {
-      "NOT_RUN": 135,
-      "PASS": 83,
+      "NOT_RUN": 134,
+      "PASS": 84,
       "FAIL": 13,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -13560,12 +13562,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-158",
-      "recorded_at": "2026-12-15T22:59:56.696940+00:00",
+      "task": "RR-159",
+      "recorded_at": "2026-12-15T23:05:17.557150+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "4faa55b476d272253be5de902db968f548c86ae9",
-      "input_tree": "db8527f8f69fa0ef2556431d087130762bc6030f",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-158/manifest.json"
+      "input_commit": "c0507b3db37f97aeae00998bb6debc6d86e8d2c9",
+      "input_tree": "140fed8ac385df13e7d281a35b0a5d9d52a2b4e5",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-159/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
