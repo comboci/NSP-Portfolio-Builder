@@ -63,15 +63,18 @@ async function addControl(p,type){
  if(p===pfc()&&pageId===V.editor.currentPage()?.pageId)selectDataTarget(p,{control:id});
  return id;
 }
-let trayMenuCleanup=null;
+let trayMenuCleanup=null,trayMenuScope=null;
 function closeTrayMenu(){
+ trayMenuScope=null;
  if(trayMenuCleanup){const cleanup=trayMenuCleanup;trayMenuCleanup=null;cleanup();}
 }
 function openTrayMenu(editor,p,anchor,control){
  closeTrayMenu();
- const menu=make('div',{class:'nsp-tray-menu','data-nsp-tray-menu':'',role:'menu','aria-label':'Data Context actions'});
+ const scope={owner:state,workspace:state.activeWorkspaceId,portfolio:p,id:control?.id};trayMenuScope=scope;
+ const current=()=>tab==='visual'&&state===scope.owner&&state.activeWorkspaceId===scope.workspace&&state.activePortfolioId===p.id&&storeBy(p.id)===p&&collections(p).some(x=>x.id===scope.id);
+ const menu=make('div',{class:'nsp-tray-menu pb-imperative no-print','data-nsp-tray-menu':'',role:'menu','aria-label':'Data Context actions'});
  function action(title,icon,fn){
-  const item=trayButton(title,icon,()=>{closeTrayMenu();fn();},{role:'menuitem'});
+  const item=trayButton(title,icon,()=>{const allowed=current();closeTrayMenu();if(allowed)fn();},{role:'menuitem'});
   menu.append(item);return item;
  }
  if(control){
@@ -79,14 +82,17 @@ function openTrayMenu(editor,p,anchor,control){
   action('Refresh','refresh',()=>{if(control.type==='hotelContext')void N.refreshHotelContext?.(p,control.id);else{N.patch();V.editor.nspRefresh?.(p.pages.map(pg=>pg.id));}});
   action('Set Data Source','source',()=>{selectDataTarget(p,{control:control.id});V.dock?.show?.('properties');requestAnimationFrame(()=>{const node=document.querySelector('[data-nsp-control-properties] [data-nsp-data-source]');node?.scrollIntoView({block:'nearest'});node?.focus();});});
  }
- editor.querySelector('[data-nsp-tray]').append(menu);
- const rect=anchor.getBoundingClientRect();
+ // The tray is rebuilt on normal Ant/editor render. Keep this native transient
+ // widget in the current runtime body and guard its action against any scope change.
+ document.body.append(menu);
+ const visible=anchor.nextElementSibling?.querySelector('[data-pb-visible-control]')||anchor;
+ const rect=visible.getBoundingClientRect();
  const left=Math.max(8,Math.min(window.innerWidth-230,rect.left+rect.width/2-105));
- menu.style.left=left+'px';
- const dismiss=e=>{if(!menu.contains(e.target)&&!anchor.contains(e.target))closeTrayMenu();};
+ menu.style.left=left+'px';menu.style.bottom='calc(var(--nsp-tray-height, 44px) + 6px)';menu.style.zIndex='1400';
+ const dismiss=e=>{if(!menu.contains(e.target)&&!visible.contains(e.target))closeTrayMenu();};
  document.addEventListener('pointerdown',dismiss,true);
  trayMenuCleanup=()=>{menu.remove();document.removeEventListener('pointerdown',dismiss,true);};
- menu.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeTrayMenu();anchor.focus();}});
+ menu.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeTrayMenu();const active=[...(document.querySelector('[data-nsp-tray]')?.querySelectorAll('[data-nsp-control]')||[])].find(n=>n.dataset.nspControl===scope.id);(active?.nextElementSibling?.querySelector('[data-pb-visible-control]')||active||visible).focus();}});
  menu.querySelector('button')?.focus();
 }
 const heightKey='nsp-portfolio-data-tray-height';
@@ -114,6 +120,7 @@ function setTypeFooter(editor,type){
  footer.textContent='Type: '+type;if(!old)panel.append(footer);
 }
 function patch(){
+ if(trayMenuScope&&(tab!=='visual'||trayMenuScope.owner!==state||trayMenuScope.workspace!==state.activeWorkspaceId||trayMenuScope.portfolio.id!==state.activePortfolioId||storeBy(trayMenuScope.portfolio.id)!==trayMenuScope.portfolio||!collections(trayMenuScope.portfolio).some(x=>x.id===trayMenuScope.id)))closeTrayMenu();
  const editor=document.querySelector('[data-v13-editor]');if(!editor)return;
  const slot=editor.querySelector('[data-v220-toolbox-slot]'),p=pfc(),draft=N.definitionEditor?.isDraft?.();
  if(slot){
@@ -154,8 +161,6 @@ function patch(){
   slot.querySelector('[data-nsp-tools]').append(host);
   const dataGroup=slot.querySelector('[data-nsp-data-tools]');dataGroup.append(dataHost);dataGroup.hidden=!p||!!draft;
  }
- // A rerender invalidates the tray and its anchor; release the old context menu.
- closeTrayMenu();
  editor.querySelector('[data-nsp-tray]')?.remove();
  if(!p){setTypeFooter(editor,'');N.scheduleLiveHotelContexts?.(null);return;}
  const u=view(p),target=V.editor.nspDataTarget();
@@ -181,12 +186,9 @@ function patch(){
   controlButton.oncontextmenu=e=>{
    e.preventDefault();
    e.stopPropagation();
-   // Selection rebuilds the editor: use its new live button as the menu anchor.
-   selectDataTarget(p,{control:c.id});
-   const activeEditor=document.querySelector('[data-v13-editor]');
-   const anchor=Array.from(activeEditor?.querySelectorAll('[data-nsp-control]')||[])
-    .find(button=>button.getAttribute('data-nsp-control')===c.id);
-   if(activeEditor&&anchor)openTrayMenu(activeEditor,p,anchor,c);
+   // Opening the menu is not an edit or selection change. The requested
+   // command, if still in scope, owns any later selection or mutation.
+   openTrayMenu(editor,p,controlButton,c);
   };
   row.append(controlButton);
  }

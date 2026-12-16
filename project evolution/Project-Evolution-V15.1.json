@@ -8348,14 +8348,14 @@
         "Use single dynamic page with 40 marked records; refresh and compare generated page sequence and identity.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Verify actual Hotel View pagination for the genuine already-imported Resume 3 workspace using 40 synthetic Office rows, matching order/stable IDs/unchanged fixed intro.",
+      "observed": "Genuine previously imported Resume 3 displayed 43 pages. Real original browser automatic fetch then manual Refresh 200 with later loadedAt; exact 40 distinct ordered hotel IDs 1001–1040, 39 continuations, stable 43-page ID sequence and 3 exactly unchanged introductory pages. Actual SQLite ordinals match and integrity/FKs clean. Optional additional sample navigation harness locator timed out after those assertions; real 43-page Live screenshot captured, no visual/PDF claim.",
       "expected": "One intended page per record, fixed intro unaffected, stable order and no duplicated generated pages.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -8428,7 +8428,7 @@
         "Bind Hotel View/Grid/map/logo then attempt remove/rename/switch data source; undo and reload.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual Hotel Context, Grid/View/map and Logo binding guards; validate action menus, rename/switch, neighboring Undo, persistence and independent safe deletion.",
+      "observed": "On V399 standalone deletion and reload verified: click and keyboard guards hold across View/Grid/map/logo; unbound removal revision 69. Actual rename and source switch already observed; awaiting page Undo regression before overall PASS.",
       "expected": "Dependencies protected, explicit actions atomic, old snapshots not applied to new controls.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
@@ -13700,6 +13700,48 @@
         "server/Editor/parts/scripts/nsp-tray.js",
         "server/Editor/parts/scripts/v72-media-upgrade.js"
       ]
+    },
+    {
+      "id": "RR-352",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 262,
+      "phase": "19-FOLLOW-UP",
+      "title": "Expose actual Data Context tray commands for right click and keyboard",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Data Context, live/static snapshots, hotel images and pagination",
+      "reproduction_steps": [
+        "Use disposable actual React Portfolio editor with bound Hotel Context, bound Logo and one unused control.",
+        "Right-click and Shift+F10 in the bottom tray. Verify true actions are routed to existing dependency checks and no unsafe direct deletion is introduced."
+      ],
+      "observed": "V398 failed on the actual visible tray. V399 bridges native right-click and Shift+F10, serves a 210x110 menu fully in viewport, and honors exact dependency guards. An independent follow-up pointer action opened Set Data Source and saved normal input; reload retained dependent controls. Build Release successful. Product revision/hash to be recorded after independent main readback.",
+      "expected": "Mouse and accessible keyboard show existing tray menu. Bound controls still reject deletion, unbound removal needs confirmation and affects only exact control.",
+      "severity": "high",
+      "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-230"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-352/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Frontend/src/legacy-surface.tsx",
+        "server/Editor/parts/scripts/nsp-tray.js"
+      ]
     }
   ],
   "defects": [],
@@ -14696,7 +14738,8 @@
       "RR-348",
       "RR-349",
       "RR-350",
-      "RR-351"
+      "RR-351",
+      "RR-352"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -14707,10 +14750,10 @@
     "current_task": "RR-230",
     "execution_summary": {
       "NOT_RUN": 63,
-      "PASS": 170,
+      "PASS": 172,
       "FAIL": 20,
       "BLOCKED": 6,
-      "IN_PROGRESS": 2
+      "IN_PROGRESS": 1
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -14736,7 +14779,7 @@
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
       "task": "RR-230",
-      "recorded_at": "2026-12-16T02:13:27.912504+00:00",
+      "recorded_at": "2026-12-16T02:24:13.624919+00:00",
       "execution_status": "IN_PROGRESS",
       "input_commit": "62c9adf8f862c120f872447958293c0961fc9121",
       "input_tree": "d8efea316da8719e030bb8dfb1877da05754572a",
@@ -14803,9 +14846,10 @@
       "RR-348",
       "RR-349",
       "RR-350",
-      "RR-351"
+      "RR-351",
+      "RR-352"
     ],
-    "follow_up_count": 61,
+    "follow_up_count": 62,
     "candidate_commit": "62c9adf8f862c120f872447958293c0961fc9121",
     "candidate_tree": "d8efea316da8719e030bb8dfb1877da05754572a",
     "candidate_version": "398.0.0"

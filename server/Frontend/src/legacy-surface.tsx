@@ -68,10 +68,20 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   const thumbnail=node.matches('[data-v222-view-image]')?node.querySelector(':scope > img[src]'):null;
   const previewImage=thumbnail instanceof HTMLImageElement?thumbnail:null;
   const label=previewImage?.alt?'پیش‌نمایش تصویر '+previewImage.alt:title;
+  const trayControl=node.hasAttribute('data-nsp-control');
+  const trayAction=node.closest('[data-nsp-tray-menu]')&&node.getAttribute('role')==='menuitem';
+  const contextCommand=trayControl||node.matches('.v206-tree-title,.v206-tree-leaf,.v206-tree-all');
   return <Button ref={ref} className={workClasses(node)||undefined} title={label} aria-label={label} disabled={disabled} danger={node.classList.contains('danger')} type={node.classList.contains('primary')?'primary':'default'}
    style={previewImage?{height:'auto',minHeight:32,padding:4}:undefined}
-   id={visibleId} onKeyDown={keyboard} onKeyUp={keyboard} onClick={event=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}}
-   onContextMenu={node.matches('.v206-tree-title,.v206-tree-leaf,.v206-tree-all')?event=>{
+   id={visibleId} role={trayAction?'menuitem':undefined} aria-haspopup={trayControl?'menu':undefined}
+   onKeyDown={event=>{
+    if(trayControl&&(event.key==='ContextMenu'||event.shiftKey&&event.key==='F10')){
+     event.preventDefault();event.stopPropagation();const rect=event.currentTarget.getBoundingClientRect();
+     runtime.fire(node,'contextmenu',undefined,new MouseEvent('contextmenu',{clientX:rect.left+rect.width/2,clientY:rect.top+rect.height/2}));return;
+    }
+    keyboard(event);
+   }} onKeyUp={keyboard} onClick={event=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}}
+   onContextMenu={contextCommand?event=>{
     event.stopPropagation();if(!runtime.fire(node,'contextmenu',undefined,event.nativeEvent))event.preventDefault();
    }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:commandLabel(node)}</Button>;
  }

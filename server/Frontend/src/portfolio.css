@@ -1,7 +1,7 @@
 :host{display:block;min-width:0;color:#1f2937;font:14px Tahoma,Arial,sans-serif;direction:rtl}
 *{box-sizing:border-box}.pb-runtime-body{min-width:0;container:portfolio / inline-size}.pb-source{display:none!important}
 .pb-source.pb-engine-source{display:block!important;position:fixed;inset:0;visibility:hidden;pointer-events:none;z-index:-1;overflow:hidden}
-[data-pb-runtime-host]>:not(.pb-source):not([data-pb-react-root]):not(.pb-print-host):not(.v223-page-context):not(.v81-picker-backdrop.pb-imperative):not([data-v13-text-measure].pb-imperative[aria-hidden=true][inert]){display:none!important}
+[data-pb-runtime-host]>:not(.pb-source):not([data-pb-react-root]):not(.pb-print-host):not(.v223-page-context):not(.nsp-tray-menu.pb-imperative):not(.v81-picker-backdrop.pb-imperative):not([data-v13-text-measure].pb-imperative[aria-hidden=true][inert]){display:none!important}
 /* Preserve the page menu's native pointer and keyboard handlers in the shadow host. */
 [data-pb-runtime-host]>.v223-page-context{position:fixed;z-index:1150;min-width:min(210px,90vw);max-width:min(380px,90vw);max-height:55dvh;overflow:auto;padding:7px;background:#fff;border:1px solid #b6d1c5;border-radius:9px;box-shadow:0 11px 28px #0c322729;direction:rtl}
 
@@ -20,3 +20,9 @@
 @container portfolio (max-width:767px){.pb-sidebar{display:none!important}.pb-mobile-trigger{display:inline-flex}.pb-header{padding:10px 12px!important}.pb-content{padding:12px}.pb-page-title{align-items:flex-start}.pb-condition-composer{grid-template-columns:1fr}.pb-condition-composer>.ant-btn{margin-top:0}.pb-field{min-width:0}.pb-grid{grid-template-columns:1fr}.pb-statistics{gap:8px}.pb-statistics>.ant-statistic{padding:12px}.pb-imperative .v13-editor-grid{display:flex!important;flex-direction:column!important}.pb-imperative .v13-inspector{width:100%!important;max-height:32dvh}.pb-imperative .v13-canvas-scroll{height:60dvh}.pb-actions .ant-btn{min-height:36px}}
 @media(max-width:767px){.pb-query-dialog,.pb-dialog{top:0!important;padding:0!important;margin:0!important;max-width:100vw!important;width:100vw!important}.pb-query-dialog .ant-modal-content,.pb-dialog .ant-modal-content{border-radius:0;height:100dvh;max-height:100dvh}.pb-query-dialog .ant-modal-body{max-height:calc(100dvh - 172px)!important}.pb-query-dialog .ant-modal-footer{padding-bottom:env(safe-area-inset-bottom)}.pb-query-heading>.ant-form-item{width:100%}}
 @media print{.pb-app,.pb-engine-source{display:none!important}.pb-runtime-body{display:contents!important}.pb-print-host{display:contents!important}.pb-runtime-body>#v37-print-snapshot{display:block!important}.pb-portals{display:none!important}.pb-imperative{display:contents!important}}
+
+/* The data context menu is a native overlay, not part of the rebuilt tray. */
+[data-pb-runtime-host]>.nsp-tray-menu.pb-imperative{position:fixed;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(32px,auto);height:max-content;min-height:0;max-height:calc(100dvh - 56px);overflow:auto;width:210px;max-width:calc(100vw - 16px);box-sizing:border-box;padding:4px;gap:2px;background:#fff;color:#183244;border:1px solid #c6d4d9;border-radius:8px;box-shadow:0 8px 18px #143c4522;direction:ltr}
+[data-pb-runtime-host]>.nsp-tray-menu.pb-imperative>button{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;height:auto;min-height:32px;padding:4px 8px;border:0;background:transparent;color:inherit;text-align:left;direction:ltr}
+[data-pb-runtime-host]>.nsp-tray-menu.pb-imperative>button:is(:focus-visible,:hover){background:#e5f1f2}
+[data-pb-runtime-host]>.nsp-tray-menu.pb-imperative>button>svg{width:16px;height:16px;flex:none}
