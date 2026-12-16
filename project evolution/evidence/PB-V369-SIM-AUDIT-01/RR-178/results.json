@@ -1,0 +1,169 @@
+{
+  "status": "PASS",
+  "cases": [],
+  "browser": [
+    {
+      "name": "empty",
+      "mime": "image/png",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": {
+        "visibleMessage": "تصویر قابل خواندن نیست",
+        "stopped": null
+      },
+      "storageDelta": [],
+      "sameRevision": true,
+      "zeroRowsAndFiles": true
+    },
+    {
+      "name": "truncated",
+      "mime": "image/png",
+      "bytes": 4,
+      "sha256": "0f4636c78f65d3639ece5a064b5ae753e3408614a14fb18ab4d7540d2c248543",
+      "evidence": {
+        "visibleMessage": "تصویر قابل خواندن نیست",
+        "stopped": null
+      },
+      "storageDelta": [],
+      "sameRevision": true,
+      "zeroRowsAndFiles": true
+    },
+    {
+      "name": "unsupported",
+      "mime": "text/plain",
+      "bytes": 33,
+      "sha256": "0ddf93aef54b27bf13ba129abfbb69d8675a1d62c4869338db436a948d904e2b",
+      "evidence": {
+        "visibleMessage": "فقط PNG، JPEG، WebP و GIF پشتیبانی می‌شود",
+        "stopped": null
+      },
+      "storageDelta": [],
+      "sameRevision": true,
+      "zeroRowsAndFiles": true
+    },
+    {
+      "name": "mismatch",
+      "mime": "image/jpeg",
+      "bytes": 260,
+      "sha256": "54cf09253b4a7b32f0c7d5409a803ded8d0ec6aee7d84daf00735b08e2b75036",
+      "evidence": {
+        "visibleMessage": "عملیات ثبت نشد؛ فقط تغییر همان عملیات بازگردانده شد. SERVER_REJECTED: HTTP 400 · INVALID_WORKSPACE: Invalid inline image signature or size.",
+        "stopped": [
+          "PUT",
+          "/api/v1/workspace",
+          400
+        ]
+      },
+      "storageDelta": [
+        [
+          "PUT",
+          "/api/v1/workspace",
+          400
+        ]
+      ],
+      "sameRevision": true,
+      "zeroRowsAndFiles": true
+    },
+    {
+      "name": "oversized",
+      "mime": "image/png",
+      "bytes": 26217748,
+      "sha256": "03c36f9088ceff95f983230be3479714e6e9dbf694ff3d04447a366f3722dc44",
+      "evidence": {
+        "visibleMessage": "عملیات ثبت نشد؛ فقط تغییر همان عملیات بازگردانده شد. SERVER_REJECTED: HTTP 400 · INVALID_WORKSPACE: Workspace must be nonempty and <=16 million UTF-16 characters.",
+        "stopped": [
+          "PUT",
+          "/api/v1/workspace",
+          400
+        ]
+      },
+      "storageDelta": [
+        [
+          "PUT",
+          "/api/v1/workspace",
+          400
+        ]
+      ],
+      "sameRevision": true,
+      "zeroRowsAndFiles": true
+    }
+  ],
+  "api": [
+    {
+      "case": "empty",
+      "status": 400,
+      "body": {
+        "error": "INVALID_ASSET",
+        "message": "Image exceeds 24 MiB or is empty."
+      }
+    },
+    {
+      "case": "truncated",
+      "status": 400,
+      "body": {
+        "error": "INVALID_ASSET",
+        "message": "Image signature does not match media type."
+      }
+    },
+    {
+      "case": "unsupported",
+      "status": 400,
+      "body": {
+        "error": "INVALID_ASSET",
+        "message": "Unsupported image format."
+      }
+    },
+    {
+      "case": "mismatch",
+      "status": 400,
+      "body": {
+        "error": "INVALID_ASSET",
+        "message": "Image signature does not match media type."
+      }
+    },
+    {
+      "case": "oversized",
+      "status": 400,
+      "body": {
+        "error": "INVALID_ASSET",
+        "message": "Image exceeds 24 MiB or is empty."
+      }
+    }
+  ],
+  "sqlite": {
+    "validAssets": [
+      {
+        "Sha256": "54cf09253b4a7b32f0c7d5409a803ded8d0ec6aee7d84daf00735b08e2b75036",
+        "MediaType": "image/png",
+        "Bytes": 260
+      }
+    ],
+    "exactLinks": [
+      {
+        "ProjectId": "d3348bef-8ca0-4101-b289-4a8b67f7c1ba",
+        "AssetSha256": "54cf09253b4a7b32f0c7d5409a803ded8d0ec6aee7d84daf00735b08e2b75036"
+      }
+    ],
+    "validPhysicalCopies": 1,
+    "integrity": "ok",
+    "fkViolations": 0
+  },
+  "duplicates": {
+    "browserRevisionUnchanged": true,
+    "api": [
+      {
+        "sha256": "54cf09253b4a7b32f0c7d5409a803ded8d0ec6aee7d84daf00735b08e2b75036",
+        "mediaType": "image/png",
+        "bytes": 260,
+        "url": "/api/v1/assets/54cf09253b4a7b32f0c7d5409a803ded8d0ec6aee7d84daf00735b08e2b75036"
+      },
+      {
+        "sha256": "54cf09253b4a7b32f0c7d5409a803ded8d0ec6aee7d84daf00735b08e2b75036",
+        "mediaType": "image/png",
+        "bytes": 260,
+        "url": "/api/v1/assets/54cf09253b4a7b32f0c7d5409a803ded8d0ec6aee7d84daf00735b08e2b75036"
+      }
+    ]
+  },
+  "finishedAt": "2026-12-16T00:29:48.414Z"
+}

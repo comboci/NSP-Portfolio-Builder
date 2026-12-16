@@ -6308,14 +6308,14 @@
         "Import valid supported SVG and deliberately malformed/disallowed fixtures in lab; inspect converted editable primitives.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Starting actual editable SVG import and malformed/inert unsupported vector controls on disposable V391; no external requests or exploit payload activities.",
+      "observed": "V391 genuine Vector Path and SVG chooser: exact editable structured group of seven primitives (rect/circle/ellipse/line/polyline/polygon/path), object frame resize 220→244 without changing primitives, concrete paints/viewBox/transform preserved. Ordinary malformed XML, unsupported inert text and invalid negative geometry each displayed specific refusal and wrote zero revisions. Real PDF had all seven independent vector paints with no raster image objects; browser preview and exact reopened SQLite equivalent, no external requests. No active exploit/script reproduction performed; source parser whitelist inspected separately from these safe format controls.",
       "expected": "Valid shapes retained per contract; unsafe/invalid content refused, no script execution.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -6348,21 +6348,23 @@
         "Upload zero-size, truncated image, mismatched MIME, oversized and duplicate bytes; compare API and DB.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual V391 browser and multipart API: empty, ordinary truncation, non-image MIME, mismatched declared JPEG type, and genuine 5120x1280 PNG above the cap were refused without new authoritative revision, rows, links or physical files. Browser workspace envelope refused the large image before asset scope limit; direct asset endpoint explicitly rejected above 24 MiB. Valid 260-byte PNG exact digest; browser duplicate bytes under changed name no second catalog ID, API duplicate returns identical receipt, one storage row/link/file. SQLite integrity/FK clean. Fixtures benign conventional format validation only.",
       "expected": "Rejected invalid files produce no orphan rows/files; valid files persist with correct digest.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-178/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -6371,7 +6373,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-179",
@@ -6386,21 +6388,23 @@
         "Download original image via UI and export project containing it, verify hash and file role.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Starting actual gallery original-image download and media export/transfer using synthetic fixture content, real Chromium, and cryptographic verification of resulting bytes and metadata.",
       "expected": "Exact original bytes, valid download UX, no credential or unrelated image in package.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-179/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -6409,7 +6413,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-180",
@@ -14082,10 +14086,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-177",
+    "current_task": "RR-179",
     "execution_summary": {
-      "NOT_RUN": 116,
-      "PASS": 111,
+      "NOT_RUN": 114,
+      "PASS": 113,
       "FAIL": 16,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -14113,12 +14117,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-177",
-      "recorded_at": "2026-12-16T00:26:33.535129+00:00",
+      "task": "RR-179",
+      "recorded_at": "2026-12-16T00:30:30.390969+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "f2664680b25974171cdbd48edeb28c189aafecd1",
-      "input_tree": "4602e24768014eea78e31f08dcd46372852e99fb",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-177/manifest.json"
+      "input_commit": "252ca9420b1a2a606a106cede1c6f1bd5cee438e",
+      "input_tree": "09b642ae857ff945adc9a68138275da51f19d403",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-179/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
