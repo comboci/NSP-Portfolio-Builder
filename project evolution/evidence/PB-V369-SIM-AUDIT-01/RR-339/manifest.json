@@ -4,23 +4,68 @@
   "input_commit": "564b3ac3c9218950b7846b705cf08aa892099adb",
   "input_tree": "2efc89d7700f751a2b7ee10a9f006eb38ec5f5e9",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T03:49:28.785872+03:30",
+  "recorded_at_tehran": "2026-12-16T10:00:32.714575+03:30",
   "started_at": "2026-12-16T00:19:28.780898+00:00",
-  "recorded_at": "2026-12-16T00:19:28.780898+00:00",
-  "status": "FAIL",
-  "observed": "Actual V391 after two confirmed source-private catalog deletions retained two orphan IDs in the source album; independent target/shared original bytes unaffected. Cleanup and Undo/redo regression pending.",
+  "recorded_at": "2026-12-16T06:30:32.704988+00:00",
+  "status": "PASS",
+  "observed": "V409 actually retained 2 orphan IDs after removing 2 private images. V410 atomically deletes only intended private memberships, visible root count 2 and no orphans. Real Chromium + SQLite two deletes, two Undo and two Redo exact by root/nested/unrelated controls rev40 to 46; shared recipient and public originals still reopen and match their stored bytes. Mixed normal delete/Undo verified private restoration only, public archival and original bytes retained (rev37 to 39). Real SQLite refusal HTTP 503 left version 40, image and all album memberships unchanged including Reload. 45 linked actual PNGs.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
   "artifacts": [
     {
-      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-339/v391-stale-source-album-memberships.json",
-      "size": 750,
-      "sha256": "2c889dcfdbd00183afe59626d2eaac330e2980c30015e9d3ae206e69cd4aebce"
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-339/V409-two-dangling-memberships-real.json",
+      "size": 1693,
+      "sha256": "0b59c6e283bfb8280a9fb75928924b37076b6c1caef28ff89d9c3c2bf2934e65"
     },
     {
-      "lab_relative_path": "output/RR-174/06-2-source-private-original-removed.png",
-      "size": 84254,
-      "sha256": "85d1591879b1c1461a2fa190365c0457a469f819116b4bfd7a488be312d8726a"
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-339/V410-real-private-album-history.json",
+      "size": 2828,
+      "sha256": "3264367ad686222a4d9c16dfb1c3fb4ee08c9284d4c70ea5bc1ed422cb66c875"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-339/V410-real-atomic-fault.json",
+      "size": 936,
+      "sha256": "a8f06ee99afb57cf2698dfe72bbb3dfb94a735b0d0475e7c02f187b32ba20ddf"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-339/V410-real-mixed-album-history.json",
+      "size": 284,
+      "sha256": "c5cd3f064b5daf9aa065bcf2670ee89ea4f0acab86538e842e05bbf342cde451"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-339/V410-offline-verifier.json",
+      "size": 263,
+      "sha256": "514a3d5bce1e4c11eaf7b1eaa89a172bc2d85eb5e8928007d85c8ebde0137dbe"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-339/rr339-source-album-actual.cjs",
+      "size": 16312,
+      "sha256": "04c564b70ea9876195531ad4cf291a60a1dfda4d219f84bf9d30cbfb97d67b1e"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-339/rr339-membership-history-actual.cjs",
+      "size": 20252,
+      "sha256": "64cf252a67175c399e6066e1b0097c2b1874e781eee5a7cffbd233a9256dc335"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-339/rr339-ordinary-atomic-write-fault.cjs",
+      "size": 14669,
+      "sha256": "c35a8ccf843ecbbadf19946f14b4bcd2bfd03f91eb2db038df5e068c114be3ed"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-339/rr339-mixed-album-actual.cjs",
+      "size": 11822,
+      "sha256": "f76d69b70ee53969077a1b52db9b66338a87fc7a2dcd6ae6e73df2f5c6c96de7"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-339/current-assessment.md",
+      "size": 1810,
+      "sha256": "aa759f8d8de3eed1c9ded9b6fbeab085535e9c02f6f30007c0692bb61805d466"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-339/current-linked-screenshots.tsv",
+      "size": 9940,
+      "sha256": "fc28656da45ba8a56f9998168ecf1354e4e797c8ecda6afd164029b436ed2fd2"
     }
   ]
 }

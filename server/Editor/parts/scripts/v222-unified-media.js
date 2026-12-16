@@ -94,6 +94,7 @@
    checkProject();
    if(chosenFolder&&!folder(chosenFolder))chosenFolder='';
    const imagesHere=visibleImages(chosenFolder), matchCount=pruneHiddenSelections(imagesHere);
+   const history=V.media.libraryHistoryStatus?.()||{};
    return '<section class="v222-explorer" data-v222-explorer>'+
      '<div class="v222-explorer-heading"><h2>کتابخانه تصاویر</h2><p class="muted">افزودن عکس و مدیریت پوشه از منوی ⋮ کنار پوشه یا کلیک راست انجام می‌شود.</p></div>'+
      '<div class="v222-layout"><aside class="v222-tree-sidebar">'+tree()+'</aside>'+
@@ -103,6 +104,8 @@
      '<button class="btn" data-v222-action="all">انتخاب همه</button>'+
      '<button class="btn" data-v222-action="none">لغو انتخاب</button>'+
      '<button class="btn danger" data-v222-action="delete" '+(!selected.size?'disabled':'')+'>حذف انتخاب‌شده ('+selected.size+')</button>'+
+     '<button class="btn" data-v222-action="undo-private" '+(!history.undo?'disabled':'')+'>واگرد کتابخانه خصوصی</button>'+
+     '<button class="btn" data-v222-action="redo-private" '+(!history.redo?'disabled':'')+'>انجام دوباره کتابخانه خصوصی</button>'+
      '<button class="btn danger" type="button" data-v222-action="reset" title="ریست کتابخانه عمومی و تصاویر خصوصی پروژه فعلی">ریست کتابخانه تصاویر</button></div>'+
      (imagesHere.length?'<div class="v222-image-grid">'+imagesHere.map(card).join('')+'</div><p class="v222-empty" data-v222-no-matches '+(matchCount?'hidden':'')+'>تصویری مطابق جست‌وجو نیست.</p>':
        '<p class="v222-empty">این پوشه تصویری ندارد. از ⋮ پوشه گزینهٔ «افزودن تصویر» را انتخاب کنید.</p>')+
@@ -358,6 +361,9 @@
      if(kind==='all'){visibleImages(chosenFolder).filter(x=>searchMatch(x.name)).forEach(x=>selected.add(x.id));render();}
      if(kind==='none'){selected.clear();render();}
      if(kind==='delete')removeSelected();
+     if(kind==='undo-private'||kind==='redo-private'){
+       if(!action.disabled)void V.media.libraryUndo(kind==='redo-private').then(ok=>{if(ok){selected.clear();render();}});
+     }
      if(kind==='reset')v278ResetImages();
      return;
    }

@@ -13134,7 +13134,7 @@
       "expected": "Accessible names are the adjacent field labels only, options are independently discoverable, and real persistence/number rendering still pass.",
       "severity": "high",
       "source_commit": "dfdf5c8d21e5ce6106a6819fed60ac0de359d1ad",
-      "fix_commit": null,
+      "fix_commit": "d3c723ed1b4f6254a1f3e03938b33a4b507875c8",
       "fix_version": "V409",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -13300,14 +13300,14 @@
         "Inspect the surviving source album badge and workspace metadata; V391 keeps two dangling private ids despite actual assets no longer in source.",
         "Make cleanup scoped and atomic, preserving other albums, assets and independently retained recipient/public copies; verify Undo captures the exact intended memberships."
       ],
-      "observed": "Actual V391 after two confirmed source-private catalog deletions retained two orphan IDs in the source album; independent target/shared original bytes unaffected. Cleanup and Undo/redo regression pending.",
+      "observed": "V409 actually retained 2 orphan IDs after removing 2 private images. V410 atomically deletes only intended private memberships, visible root count 2 and no orphans. Real Chromium + SQLite two deletes, two Undo and two Redo exact by root/nested/unrelated controls rev40 to 46; shared recipient and public originals still reopen and match their stored bytes. Mixed normal delete/Undo verified private restoration only, public archival and original bytes retained (rev37 to 39). Real SQLite refusal HTTP 503 left version 40, image and all album memberships unchanged including Reload. 45 linked actual PNGs.",
       "expected": "Remove or otherwise explicitly account for every source membership removed with the logical reference, make visual count exact, preserve Undo/redo and no other scope changes.",
       "severity": "high",
       "source_commit": "564b3ac3c9218950b7846b705cf08aa892099adb",
       "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "fix_version": "V410",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-174"
@@ -16850,11 +16850,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-335",
+    "current_task": "RR-339",
     "execution_summary": {
       "NOT_RUN": 31,
-      "PASS": 216,
-      "FAIL": 50,
+      "PASS": 217,
+      "FAIL": 49,
       "BLOCKED": 9,
       "IN_PROGRESS": 2
     },
@@ -16881,12 +16881,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-335",
-      "recorded_at": "2026-12-16T06:22:50.528343+00:00",
+      "task": "RR-339",
+      "recorded_at": "2026-12-16T06:30:32.704988+00:00",
       "execution_status": "PASS",
-      "input_commit": "dfdf5c8d21e5ce6106a6819fed60ac0de359d1ad",
-      "input_tree": "9ed0dcce3d1a13573e1cb43c0d4d767cf8787ff2",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-335/manifest.json"
+      "input_commit": "564b3ac3c9218950b7846b705cf08aa892099adb",
+      "input_tree": "2efc89d7700f751a2b7ee10a9f006eb38ec5f5e9",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-339/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -16999,9 +16999,9 @@
       "RR-398"
     ],
     "follow_up_count": 108,
-    "candidate_commit": "e653540b4a756860d06b73e969f7b918bc0c6762",
-    "candidate_tree": "dbc8f5fa296583075c3baf9694f2fb280f8805c0",
-    "candidate_version": "408.0.0",
+    "candidate_commit": "d3c723ed1b4f6254a1f3e03938b33a4b507875c8",
+    "candidate_tree": "9bc3a0e74e6802d6434868e96f2631a5ce8bc70e",
+    "candidate_version": "409.0.0",
     "latest_interim_build_source_commit": "ad4466621d216740d9ba153144aa251744d736bc",
     "latest_interim_build_dll_sha256": "3c48e6960cef26ab88b0d63a9244951131f5da6d9b28c612eed96f4acfbc6fca"
   }

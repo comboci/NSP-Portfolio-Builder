@@ -12,6 +12,32 @@ let past=[],future=[],busy=false;
 let libraryOwner=state;
 function syncHistory(){if(libraryOwner!==state){past=[];future=[];libraryOwner=state;}}
 M.clearLibraryHistory=function(){past=[];future=[];libraryOwner=state;};
+ // Preserve only memberships of affected image IDs, not whole albums whose
+ // names and other members can change outside this library history.
+ const albumRows=owner=>Array.isArray(owner.imageAlbums)?owner.imageAlbums:[];
+ function captureMemberships(albums,ids){
+  const result=new Map();
+  for(const album of albums){
+   const positions=(Array.isArray(album.imageIds)?album.imageIds:[]).flatMap((id,i)=>ids.has(id)?[[id,i]]:[]);
+   if(positions.length)result.set(album.id,positions);
+  }
+  return result;
+ }
+ function putMemberships(owner,albums,removed,restore=null,remaining=new Set()){
+  let changed=false;
+  const next=albums.map(album=>{
+   const prior=album.imageIds;if(!Array.isArray(prior))return album;
+   const ids=prior.filter(id=>!removed.has(id));
+   for(const [id,i] of restore?.get(album.id)||[])
+    if(remaining.has(id)&&!ids.includes(id))ids.splice(Math.min(i,ids.length),0,id);
+   if(ids.length===prior.length&&ids.every((id,i)=>id===prior[i]))return album;
+   changed=true;return {...album,imageIds:ids};
+  });
+  if(changed)owner.imageAlbums=next;
+ }
+ const historyEntry=(images,positions)=>positions?.size?{images,positions}:images;
+ M.libraryHistoryStatus=function(){syncHistory();return {undo:past.length>0,redo:future.length>0};};
+
  // V335-LIB-01: queue admission is not a transaction receipt. Only move history after commit.
  async function commitPrivateLibrary(owner,before,applyHistory,refresh=true,after=null,undoExtra=null){
   syncHistory();
@@ -25,15 +51,17 @@ M.clearLibraryHistory=function(){past=[];future=[];libraryOwner=state;};
    return true;
   });
  }
- function changed(owner,before,{refresh=true,after=null}={}){
-  return commitPrivateLibrary(owner,before,()=>{past.push(before);if(past.length>50)past.shift();future=[];},refresh,after);
+ function changed(owner,before,{refresh=true,after=null,albumBefore=null,removed=null}={}){
+  const entry=albumBefore&&removed?historyEntry(before,captureMemberships(albumBefore,removed)):before;
+  return commitPrivateLibrary(owner,before,()=>{past.push(entry);if(past.length>50)past.shift();future=[];},refresh,after,
+   albumBefore?()=>{owner.imageAlbums=albumBefore;}:null);
  }
  M.libraryUndo=async function(redo){
   if(busy||!v329CanMutate())return false;
   syncHistory();
   const from=redo?future:past,to=redo?past:future;
   if(!from.length)return false;
-  const owner=state,before=clone(list()),next=from[from.length-1];
+  const owner=state,before=clone(list()),entry=from[from.length-1],next=Array.isArray(entry)?entry:entry.images,albums=albumRows(owner);
   // Library history writes the whole workspace. Unlike the conservative reference
   // count below, this guard must distinguish unknown dependencies from known uses.
   try{v111AssetIds([owner,V.mediaContext?.references?.()]);}
@@ -46,7 +74,10 @@ M.clearLibraryHistory=function(){past=[];future=[];libraryOwner=state;};
   busy=true;
   try{
    owner.imageLibrary=clone(next).concat(keep);
-   return await commitPrivateLibrary(owner,before,()=>{if(from[from.length-1]!==next)throw Error('گام تاریخچه تغییر کرده است.');to.push(before);from.pop();});
+   const remaining=new Set(owner.imageLibrary.map(a=>a.id)),removed=new Set(before.filter(a=>!remaining.has(a.id)).map(a=>a.id));
+   const opposite=historyEntry(before,captureMemberships(albums,removed));
+   putMemberships(owner,albums,removed,entry.positions,remaining);
+   return await commitPrivateLibrary(owner,before,()=>{if(from[from.length-1]!==entry)throw Error('گام تاریخچه تغییر کرده است.');to.push(opposite);from.pop();},true,null,()=>{owner.imageAlbums=albums;});
   }finally{busy=false;}
  };
 M.references=function(id){let count=0;const seen=new WeakSet();function visit(x){if(!x||typeof x!=='object'||seen.has(x))return;seen.add(x);if(x.assetId===id)count++;if(x.tilesJson!=null&&x.tilesJson!==''){try{const ids=v111AssetIds({tilesJson:x.tilesJson});if(ids.has(id))count++;}catch{count++;/* Unknown Tile dependencies: fail closed for every candidate deletion. */}}Object.entries(x).forEach(([k,v])=>{if(!['imageLibrary','globalImageLibrary','projectWorkspaces'].includes(k))visit(v);});}visit(state);visit(state.globalTemplates);visit(V.mediaContext?.references());return count;};
@@ -55,8 +86,8 @@ M.references=function(id){let count=0;const seen=new WeakSet();function visit(x)
   if(!list().some(a=>a.id===id)){alert('تصویر عمومی قابل حذف یا خصوصی‌سازی نیست.');return false;}
   if(M.references(id)){alert('تصویر در سند، پیش‌نویس یا تاریخچهٔ Undo استفاده شده است؛ ابتدا ارتباط‌ها را حذف کنید.');return false;}
   if(!confirm('تصویر از کتابخانه حذف شود؟'))return false;
-  const owner=state,before=clone(list());busy=true;
-  try{owner.imageLibrary=list().filter(a=>a.id!==id);return await changed(owner,before);}finally{busy=false;}
+  const owner=state,before=clone(list()),albumBefore=albumRows(owner),removed=new Set([id]);busy=true;
+  try{owner.imageLibrary=list().filter(a=>a.id!==id);putMemberships(owner,albumBefore,removed);return await changed(owner,before,{albumBefore,removed});}finally{busy=false;}
  };
  M.bulkRemove=async function(ids){
   if(busy||!v329CanMutate())return false;
@@ -64,10 +95,10 @@ M.references=function(id){let count=0;const seen=new WeakSet();function visit(x)
   const blocked=items.filter(a=>targets.has(a.id)&&M.references(a.id)>0);
   if(!allowed.length){alert('تصاویر انتخاب‌شده در پروژه استفاده شده‌اند و قابل حذف نیستند.');return false;}
   if(!confirm(allowed.length+' تصویر از کتابخانهٔ این پروژه حذف شود؟'+(blocked.length?' '+blocked.length+' تصویر استفاده‌شده باقی می‌ماند.':'')))return false;
-  const owner=state,before=clone(items),idsToDelete=new Set(allowed.map(a=>a.id));busy=true;
+  const owner=state,before=clone(items),idsToDelete=new Set(allowed.map(a=>a.id)),albumBefore=albumRows(owner);busy=true;
   try{
-   owner.imageLibrary=items.filter(a=>!idsToDelete.has(a.id));
-   const ok=await changed(owner,before,{after:()=>window.v77ClearImageSelection?.()});
+   owner.imageLibrary=items.filter(a=>!idsToDelete.has(a.id));putMemberships(owner,albumBefore,idsToDelete);
+   const ok=await changed(owner,before,{after:()=>window.v77ClearImageSelection?.(),albumBefore,removed:idsToDelete});
    if(ok&&blocked.length)alert(blocked.length+' تصویر استفاده‌شده حذف نشد.');
    return ok;
   }finally{busy=false;}
@@ -76,7 +107,7 @@ M.references=function(id){let count=0;const seen=new WeakSet();function visit(x)
  // Private history still describes only the intentionally reversible private removal.
  M.bulkRemoveMixed=async function(privateIds,publicIds,clearSelection){
   if(busy||!v329CanMutate())return false;
-  const owner=state,privateBefore=list(),publicBefore=publicList();
+  const owner=state,privateBefore=list(),publicBefore=publicList(),albumBefore=albumRows(owner);
   const priv=new Set(privateIds),pub=new Set(publicIds);
   const allowed=privateBefore.filter(asset=>priv.has(asset.id)&&!M.references(asset.id));
   const protectedCount=privateBefore.filter(asset=>priv.has(asset.id)).length-allowed.length;
@@ -90,10 +121,11 @@ M.references=function(id){let count=0;const seen=new WeakSet();function visit(x)
   busy=true;
   try{
    owner.globalImageLibrary=publicBefore.map(asset=>pub.has(asset.id)&&!asset.catalogArchived?{...asset,catalogArchived:true}:asset);
-   if(removeIds.size)owner.imageLibrary=privateBefore.filter(asset=>!removeIds.has(asset.id));
+   if(removeIds.size){owner.imageLibrary=privateBefore.filter(asset=>!removeIds.has(asset.id));putMemberships(owner,albumBefore,removeIds);}
+   const entry=historyEntry(privateBefore,captureMemberships(albumBefore,removeIds));
    return await commitPrivateLibrary(owner,privateBefore,()=>{
-    if(removeIds.size){past.push(privateBefore);if(past.length>50)past.shift();future=[];}
-   },true,clearSelection,()=>{owner.globalImageLibrary=publicBefore;});
+    if(removeIds.size){past.push(entry);if(past.length>50)past.shift();future=[];}
+   },true,clearSelection,()=>{owner.globalImageLibrary=publicBefore;owner.imageAlbums=albumBefore;});
   }finally{busy=false;}
  };
  M.rename=async function(id){
