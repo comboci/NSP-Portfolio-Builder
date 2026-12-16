@@ -288,6 +288,50 @@ function TemplateChooserFocus({runtime,source,children}:{runtime:PortfolioRuntim
  },[runtime,source]);
  return <div ref={frame} tabIndex={-1} data-pb-template-focus>{children}</div>;
 }
+// The Page Number form uses a shadow portal; Ant's sentinels see the
+// outer shadow host instead of the locally focused control.
+function PageNumberFocus({runtime,source,children}:{runtime:PortfolioRuntime;source:HTMLDialogElement;children:React.ReactNode}){
+ const frame=useRef<HTMLDivElement>(null);
+ useLayoutEffect(()=>{
+  const panel=frame.current;if(!panel)return;
+  const {activeWorkspaceId,activePortfolioId}=runtime.engine.workspace,route=runtime.engine.route;
+  const trigger='button[aria-label="Configure Page Number"]';
+  const available=(el:HTMLElement)=>el.isConnected&&el.tabIndex>=0&&el.getClientRects().length>0&&
+   !el.matches(':disabled,[aria-disabled="true"]')&&!el.closest('[hidden],[inert],[aria-hidden="true"]')&&getComputedStyle(el).visibility==='visible';
+  const context=()=>runtime.engine.storage.editor?.currentPage?.() as {projectId:string;portfolioId:string;pageId:string}|null|undefined;
+  const openedOn=context();
+  const ownedTrigger=(el:HTMLElement)=>el.matches(trigger)&&runtime.originalFor(el)?.hasAttribute('data-nsp-page-number')===true&&available(el);
+  const activeAtOpen=runtime.shadow.activeElement;
+  const opener=activeAtOpen instanceof HTMLElement&&ownedTrigger(activeAtOpen)?activeAtOpen:null;
+  const key=(event:Event)=>{
+   if(!(event instanceof KeyboardEvent)||event.key!=='Tab'||event.altKey||event.ctrlKey||event.metaKey||!source.open||!source.isConnected||runtime.interaction)return;
+   const dialog=panel.closest('.ant-modal');if(!dialog?.contains(runtime.shadow.activeElement))return;
+   const stops=[...panel.querySelectorAll<HTMLElement>('button,input,select,textarea,a[href],[tabindex],[contenteditable="true"]')].filter(available);
+   const first=stops[0]||panel,last=stops.at(-1)||panel,active=runtime.shadow.activeElement;
+   if(!active||!stops.includes(active as HTMLElement)||(event.shiftKey?active===first:active===last)){
+    event.preventDefault();event.stopPropagation();(event.shiftKey?last:first).focus({preventScroll:true});
+   }
+  };
+  runtime.shadow.addEventListener('keydown',key,true);
+  return ()=>{
+   runtime.shadow.removeEventListener('keydown',key,true);
+   requestAnimationFrame(()=>{
+    if(!opener||!openedOn?.pageId||(source.open&&source.isConnected)||runtime.interaction||runtime.engine.route!==route||
+      runtime.engine.workspace.activeWorkspaceId!==activeWorkspaceId||runtime.engine.workspace.activePortfolioId!==activePortfolioId)return;
+    const now=context();
+    if(now?.projectId!==openedOn.projectId||now?.portfolioId!==openedOn.portfolioId||now?.pageId!==openedOn.pageId)return;
+    if(document.activeElement!==document.body&&document.activeElement!==runtime.shadow.host)return;
+    if(runtime.shadow.activeElement||runtime.auxiliary.some(node=>node!==source&&(node instanceof HTMLDialogElement?node.open:node.matches('[role=dialog],.v13-modal-overlay,.v13-review-overlay,.v13-dialog-backdrop'))))return;
+    if(ownedTrigger(opener)){opener.focus({preventScroll:true});return;}
+    // A repaint may replace the DOM mirror, but there must be one canonical
+    // control for the same editor page and a known opener to restore.
+    const matches=[...runtime.shadow.querySelectorAll<HTMLElement>(trigger)].filter(ownedTrigger);
+    if(matches.length===1)matches[0].focus({preventScroll:true});
+   });
+  };
+ },[runtime,source]);
+ return <div ref={frame} tabIndex={-1}>{children}</div>;
+}
 export function LegacyDialogs({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
  const dialogs=runtime.auxiliary.filter(node=>node instanceof HTMLDialogElement?node.open:node.matches('[role=dialog],.v13-modal-overlay,.v13-review-overlay,.v13-dialog-backdrop'));
@@ -312,7 +356,7 @@ export function LegacyDialogs({runtime}:{runtime:PortfolioRuntime}){
  // shadow host, not an actively edited Name field. Do not animate this form
  // into an editable state followed by a second automatic focus move.
  const pageNumber=top instanceof HTMLDialogElement&&top.getAttribute('aria-label')==='Portfolio Page Number';
- return <Modal open centered transitionName={pageNumber||templateChooser?'':undefined} focusTriggerAfterClose={!templateChooser} afterOpenChange={templateChooser?focusTemplateAfterAnt:undefined} modalRender={templateChooser?node=><TemplateChooserFocus runtime={runtime} source={top}>{node}</TemplateChooserFocus>:undefined} width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={top.querySelector('h2,h3')?.textContent||'جزئیات'} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':'pb-dialog'}><Nodes nodes={[...top.childNodes]} runtime={runtime}/></Modal>;
+ return <Modal open centered transitionName={pageNumber||templateChooser?'':undefined} focusTriggerAfterClose={!templateChooser&&!pageNumber} afterOpenChange={templateChooser?focusTemplateAfterAnt:undefined} modalRender={templateChooser?node=><TemplateChooserFocus runtime={runtime} source={top}>{node}</TemplateChooserFocus>:pageNumber?node=><PageNumberFocus runtime={runtime} source={top}>{node}</PageNumberFocus>:undefined} width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={top.querySelector('h2,h3')?.textContent||'جزئیات'} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':'pb-dialog'}><Nodes nodes={[...top.childNodes]} runtime={runtime}/></Modal>;
 }
 export function LegacyContextMenus({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
