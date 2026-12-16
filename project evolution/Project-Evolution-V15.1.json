@@ -10134,14 +10134,14 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: selection, transform, undo, drag lifecycle, input validation, layer ownership, transaction boundaries. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Next exact registered source audit begun.",
+      "observed": "All 4,902 exact V400 engine/Inspector/pointer lines reviewed. Source-only gap: selected save/navigation entrypoints continue while inline IME finish is deferred. RR-377 registered; previous RR-353 Undo issue remains distinct and browser reproduction of new finding remains pending.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. selection, transform, undo, drag lifecycle, input validation, layer ownership, transaction boundaries.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
@@ -10179,20 +10179,22 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: affine math, resolved scene, snapping, rich text, auto-layout, component revisions, print policy, mirror parity. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Next registered exact source audit begun.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. affine math, resolved scene, snapping, rich text, auto-layout, component revisions, print policy, mirror parity.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-271/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -10201,7 +10203,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "graphics-core/affine.js",
         "graphics-core/auto-layout.js",
@@ -14831,6 +14833,46 @@
       "source_paths": [
         "server/Editor/parts/fragments/workspace-model.js"
       ]
+    },
+    {
+      "id": "RR-377",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 287,
+      "phase": "19-FOLLOW-UP",
+      "title": "Never confirm Save or leave the page while inline native text composition is unfinished",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Ordinary inline text composition, Ctrl+S and save/back in actual isolated editor",
+      "reproduction_steps": [
+        "Enter the normal text editor, begin a composition then invoke Ctrl+S and separately Save & Back; inspect actual browser cues and SQLite receipts, without claiming physical IME coverage for simulated browser events.",
+        "Finish or cancel composition explicitly, verify exact durable editable text after reload and preserve conventional keyboard/pointer behavior."
+      ],
+      "observed": "Source-only: individual inline text finish defers during composition, but several save/navigation callers continue without checking whether draft is still live. Browser reproduction and data effect pending.",
+      "expected": "A pending composition cannot be discarded by a successful receipt or unguarded navigation; after completion an ordinary explicit save must attest the new text.",
+      "severity": "medium",
+      "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-244",
+        "RR-270"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/editor-engine.js"
+      ]
     }
   ],
   "defects": [],
@@ -15844,11 +15886,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-270",
+    "current_task": "RR-271",
     "execution_summary": {
       "NOT_RUN": 33,
       "PASS": 200,
-      "FAIL": 44,
+      "FAIL": 45,
       "BLOCKED": 7,
       "IN_PROGRESS": 2
     },
@@ -15875,12 +15917,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-270",
-      "recorded_at": "2026-12-16T04:14:03.764706+00:00",
+      "task": "RR-271",
+      "recorded_at": "2026-12-16T04:17:42.011073+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "7583c420ccf19c01515181a2c8187c1bfbdb99c8",
-      "input_tree": "6f2f68e3fdc41cbf19dcefdae688c0803473277e",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/manifest.json"
+      "input_commit": "df8326a86cbffc39b838d9181658a82a6c804ba2",
+      "input_tree": "443a6672a21afd14941e2d463759bb47dcb81acb",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-271/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
