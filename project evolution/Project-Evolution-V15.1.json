@@ -15389,8 +15389,8 @@
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
       "fix_commit": "8f169c4fc5573bd3e632ce20db482f1a99e9a42e",
       "fix_version": "V433",
-      "status": "source_fixed_pending_owner_runtime",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-275"
@@ -15398,7 +15398,24 @@
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/valid-baseline-checkpoint.json",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V433-defensive-candidate-receipt.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V433-defensive-candidate-receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V435-real-regression/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V435-real-regression/artifact.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V435-real-regression/browser-03/receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V435-real-regression/publish-verifier.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V435-real-regression/release-sha256.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V435-real-regression/identity.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V435-real-regression/browser-03/01-valid-file-import.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V435-real-regression/browser-03/02-deliberate-order-write-same-in-ui-and-sql.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V435-real-regression/browser-03/03-valid-export.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V435-real-regression/browser-03/04-reject-string.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V435-real-regression/browser-03/05-reject-null.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V435-real-regression/browser-03/06-reject-object.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V435-real-regression/browser-03/07-reject-numeric-array.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V435-real-regression/browser-03/08-reject-blank-array.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V435-real-regression/browser-03/09-last-good-export-still-identical.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V435-real-regression/browser-03/10-optional-omission-accepted.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V435-real-regression/browser-03/11-exact-order-after-real-reload.png"
       ],
       "owner_verification": {
         "status": "pending",
@@ -15413,7 +15430,7 @@
         "server/Editor/parts/scripts/v261-editorial-sections.js",
         "Portfolio Instruction/SECTIONS_STRUCTURE.json"
       ],
-      "notes": "undefined Rebuilt exact V432 and independently verified only the supported valid-catalogue path, ten sections, content and decision metadata, non-default order and SQLite integrity/reload. Defect acceptance and V433 publication are not verified. V433 defensive validation unit contract and real supported positive/optional omission, export, reload and SQLite were verified. Negative browser retest and owner acceptance were not run; retain IN_PROGRESS."
+      "notes": "undefined Rebuilt exact V432 and independently verified only the supported valid-catalogue path, ten sections, content and decision metadata, non-default order and SQLite integrity/reload. Defect acceptance and V433 publication are not verified. V433 defensive validation unit contract and real supported positive/optional omission, export, reload and SQLite were verified. Negative browser retest and owner acceptance were not run; retain IN_PROGRESS. Fresh isolated exact-source V435 build and genuine Chromium/SQLite: all five malformed optional page-ID classes refused with unchanged order, transaction count and last-good byte hashes; ordinary optional omission and actual reload preserved ten-section order. Exactly PUT bootstrap 0→1 and intended reorder 1→2. Owner, Windows and operational acceptance are separate."
     },
     {
       "id": "RR-386",
@@ -17864,12 +17881,12 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-277",
+    "current_task": "RR-385",
     "execution_summary": {
-      "PASS": 277,
+      "PASS": 278,
       "BLOCKED": 11,
       "FAIL": 25,
-      "IN_PROGRESS": 2,
+      "IN_PROGRESS": 1,
       "NOT_RUN": 11
     },
     "source_scope_count": 307,

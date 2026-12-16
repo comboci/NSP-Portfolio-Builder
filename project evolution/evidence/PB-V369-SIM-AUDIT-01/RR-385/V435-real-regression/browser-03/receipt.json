@@ -1,0 +1,307 @@
+{
+  "status": "OBSERVED",
+  "screenshots": [
+    {
+      "name": "01-valid-file-import",
+      "bytes": 129198,
+      "sha256": "824e3f65dd8978338ad9fdc03e3d155ff30d854f49db707b2d48ede4d6401bd2"
+    },
+    {
+      "name": "02-deliberate-order-write-same-in-ui-and-sql",
+      "bytes": 125364,
+      "sha256": "b0f80159c3929bd3c6dc73d5e08d1e4270f59dc1ccde1f65b89bc28a6b4aa432"
+    },
+    {
+      "name": "03-valid-export",
+      "bytes": 129037,
+      "sha256": "bf97973c15e890734dad24901b1a961cb059ba82f6821d57b34ee56b04fb3157"
+    },
+    {
+      "name": "04-reject-string",
+      "bytes": 128552,
+      "sha256": "5d1bc316e3ef13ff151d9b5cbb2f1548c2cd285bcabb9e9143176cfc40b52e74"
+    },
+    {
+      "name": "05-reject-null",
+      "bytes": 127841,
+      "sha256": "6d8ad24c8283151e4a546ddae93bfa4f0694d2e0b44772c69f4d160037fbffb5"
+    },
+    {
+      "name": "06-reject-object",
+      "bytes": 128417,
+      "sha256": "c162393d306ccd681daac79c7b5d0ec1bcc8da546a1cc45d391833c3213183b3"
+    },
+    {
+      "name": "07-reject-numeric-array",
+      "bytes": 128462,
+      "sha256": "cc5fe23fd84fb0cb075e67155f8772b254e5ffc5ebb028ef9c96fd5783d759fc"
+    },
+    {
+      "name": "08-reject-blank-array",
+      "bytes": 128632,
+      "sha256": "38731d5e5dd756179ad6310cb90a759690ee09e05036e68297a07bff81fcd621"
+    },
+    {
+      "name": "09-last-good-export-still-identical",
+      "bytes": 129037,
+      "sha256": "bf97973c15e890734dad24901b1a961cb059ba82f6821d57b34ee56b04fb3157"
+    },
+    {
+      "name": "10-optional-omission-accepted",
+      "bytes": 130158,
+      "sha256": "bbd54fe08049e64e011677a5f514b7c4a8384282f278b4fa86d52011536c44c8"
+    },
+    {
+      "name": "11-exact-order-after-real-reload",
+      "bytes": 125610,
+      "sha256": "c76195140352a49daac8db93d3e0a90ffd0560e53d89aabec687464aedfa920a"
+    }
+  ],
+  "pageErrors": [],
+  "requests": [
+    {
+      "path": "/api/v1/workspace",
+      "method": "PUT",
+      "expectedRevision": 0,
+      "catalogOrder": null
+    },
+    {
+      "path": "/api/v1/workspace",
+      "method": "PUT",
+      "expectedRevision": 1,
+      "catalogOrder": [
+        "COVER",
+        "BINDER_COVER",
+        "IDENTITY_PAGES",
+        "COMPANY_INTRO",
+        "CHALLENGES_VALUE",
+        "HOTEL_OVERVIEW",
+        "GRMS",
+        "IPTV",
+        "PUBLIC_AREAS",
+        "CASE_STUDIES"
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "path": "/api/v1/workspace",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/workspace",
+      "method": "PUT",
+      "status": 200
+    },
+    {
+      "path": "/Portfolio%20Instruction/SECTIONS_STRUCTURE.json",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/workspace",
+      "method": "PUT",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/workspace",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/Portfolio%20Instruction/SECTIONS_STRUCTURE.json",
+      "method": "GET",
+      "status": 200
+    }
+  ],
+  "cases": [
+    {
+      "name": "string",
+      "section": "BINDER_COVER",
+      "notice": "خطا: فایل قابل بارگذاری نیست: شناسه‌های صفحه در سکشن BINDER_COVER باید فهرست متن‌های غیرخالی باشند.",
+      "unchangedSQLite": true,
+      "unchangedOrder": true,
+      "totalMutationRequests": 2
+    },
+    {
+      "name": "null",
+      "section": "COVER",
+      "notice": "خطا: فایل قابل بارگذاری نیست: شناسه‌های صفحه در سکشن COVER باید فهرست متن‌های غیرخالی باشند.",
+      "unchangedSQLite": true,
+      "unchangedOrder": true,
+      "totalMutationRequests": 2
+    },
+    {
+      "name": "object",
+      "section": "IDENTITY_PAGES",
+      "notice": "خطا: فایل قابل بارگذاری نیست: شناسه‌های صفحه در سکشن IDENTITY_PAGES باید فهرست متن‌های غیرخالی باشند.",
+      "unchangedSQLite": true,
+      "unchangedOrder": true,
+      "totalMutationRequests": 2
+    },
+    {
+      "name": "numeric-array",
+      "section": "COMPANY_INTRO",
+      "notice": "خطا: فایل قابل بارگذاری نیست: شناسه‌های صفحه در سکشن COMPANY_INTRO باید فهرست متن‌های غیرخالی باشند.",
+      "unchangedSQLite": true,
+      "unchangedOrder": true,
+      "totalMutationRequests": 2
+    },
+    {
+      "name": "blank-array",
+      "section": "CHALLENGES_VALUE",
+      "notice": "خطا: فایل قابل بارگذاری نیست: شناسه‌های صفحه در سکشن CHALLENGES_VALUE باید فهرست متن‌های غیرخالی باشند.",
+      "unchangedSQLite": true,
+      "unchangedOrder": true,
+      "totalMutationRequests": 2
+    }
+  ],
+  "scope": "Genuine Portfolio Builder V435, Chromium and new disposable SQLite. Ordinary human-edit catalog JSON only.",
+  "artifactSHA256": "4762849a135d0044227b7a136606a03544b2c2c889ed8c0018cb01b998d7a243",
+  "namespace": "net:[4026532308]",
+  "origin": "http://127.0.0.1:36521",
+  "canonicalSHA256": "fed053f87d3c67d29ec1d18b4e1e174da6ff338dd79c935f4944b490144b9caa",
+  "fresh": {
+    "exists": false,
+    "revision": 0,
+    "payloadSHA256": null,
+    "order": null,
+    "integrity": "ok",
+    "foreignKeyViolations": []
+  },
+  "health": {
+    "status": "ready",
+    "service": "NSP.Portfolio.Server",
+    "schema": 3,
+    "databaseProvider": "SQLite",
+    "version": "435.0.0",
+    "browserVersion": 435,
+    "protocol": "http",
+    "releaseId": null,
+    "commit": null
+  },
+  "browser": "151.0.7922.34",
+  "catalogIds": [
+    "BINDER_COVER",
+    "COVER",
+    "IDENTITY_PAGES",
+    "COMPANY_INTRO",
+    "CHALLENGES_VALUE",
+    "HOTEL_OVERVIEW",
+    "GRMS",
+    "IPTV",
+    "PUBLIC_AREAS",
+    "CASE_STUDIES"
+  ],
+  "intentionalReorder": {
+    "before": {
+      "exists": true,
+      "revision": 1,
+      "payloadSHA256": "50fa3fd0261c8c05bae27df607aa004f20f28376be1d797e7480a0b5d11f61c0",
+      "order": null,
+      "integrity": "ok",
+      "foreignKeyViolations": []
+    },
+    "after": {
+      "exists": true,
+      "revision": 2,
+      "payloadSHA256": "b8115d586c89953c98671d32edc583b060218de786c77d06741b38abe7f2bf39",
+      "order": [
+        "COVER",
+        "BINDER_COVER",
+        "IDENTITY_PAGES",
+        "COMPANY_INTRO",
+        "CHALLENGES_VALUE",
+        "HOTEL_OVERVIEW",
+        "GRMS",
+        "IPTV",
+        "PUBLIC_AREAS",
+        "CASE_STUDIES"
+      ],
+      "integrity": "ok",
+      "foreignKeyViolations": []
+    },
+    "http": 200,
+    "writes": [
+      {
+        "path": "/api/v1/workspace",
+        "method": "PUT",
+        "expectedRevision": 1,
+        "catalogOrder": [
+          "COVER",
+          "BINDER_COVER",
+          "IDENTITY_PAGES",
+          "COMPANY_INTRO",
+          "CHALLENGES_VALUE",
+          "HOTEL_OVERVIEW",
+          "GRMS",
+          "IPTV",
+          "PUBLIC_AREAS",
+          "CASE_STUDIES"
+        ]
+      }
+    ]
+  },
+  "exports": {
+    "last-good-before": "06ac5d6f56f5be1891378a95e541a03f85290caaccface0f39c3f0e3d38ac282",
+    "last-good-after": "06ac5d6f56f5be1891378a95e541a03f85290caaccface0f39c3f0e3d38ac282",
+    "omitted-page-ids": "21bf8bf5f3e2b84d9a7695610c6a7c3307340399868dc225a850a7061332ce3e"
+  },
+  "omitted": {
+    "accepted": true,
+    "absentInExport": true
+  },
+  "reloadRecognized": "recover saved route or reopen via known navigation",
+  "afterReload": {
+    "exists": true,
+    "revision": 2,
+    "payloadSHA256": "b8115d586c89953c98671d32edc583b060218de786c77d06741b38abe7f2bf39",
+    "order": [
+      "COVER",
+      "BINDER_COVER",
+      "IDENTITY_PAGES",
+      "COMPANY_INTRO",
+      "CHALLENGES_VALUE",
+      "HOTEL_OVERVIEW",
+      "GRMS",
+      "IPTV",
+      "PUBLIC_AREAS",
+      "CASE_STUDIES"
+    ],
+    "integrity": "ok",
+    "foreignKeyViolations": []
+  },
+  "visibleOrderAfterReload": [
+    "COVER",
+    "BINDER_COVER",
+    "IDENTITY_PAGES",
+    "COMPANY_INTRO",
+    "CHALLENGES_VALUE",
+    "HOTEL_OVERVIEW",
+    "GRMS",
+    "IPTV",
+    "PUBLIC_AREAS",
+    "CASE_STUDIES"
+  ],
+  "finalSqlite": {
+    "exists": true,
+    "revision": 2,
+    "payloadSHA256": "b8115d586c89953c98671d32edc583b060218de786c77d06741b38abe7f2bf39",
+    "order": [
+      "COVER",
+      "BINDER_COVER",
+      "IDENTITY_PAGES",
+      "COMPANY_INTRO",
+      "CHALLENGES_VALUE",
+      "HOTEL_OVERVIEW",
+      "GRMS",
+      "IPTV",
+      "PUBLIC_AREAS",
+      "CASE_STUDIES"
+    ],
+    "integrity": "ok",
+    "foreignKeyViolations": []
+  },
+  "utc": "2026-12-16T21:23:48.975Z"
+}
