@@ -269,7 +269,8 @@ function renderScene(o,scope){
  const projected=N.applySlots?.(n,a,scope,renderTools)||a;
  const fitIssues=[];
  const draw=n.nspBase==='hotelView'||n.nspBase==='hotelGrid'?projected.map(p=>{
-  const keepWords=n.nspOptions.cardKeepWords&&p.nspLayoutPart==='name';
+  // Keep actual Hotel View system caption words atomic; leave heading, icons, Grid, and user styling alone.
+  const keepWords=(n.nspOptions.cardKeepWords&&p.nspLayoutPart==='name')||(n.nspBase==='hotelView'&&p.nspSystemCaption===true);
   const fit=v331FitCardText(keepWords?{...p,nspKeepWords:true}:p,keepWords);
   if(!fit.ok)fitIssues.push('متن یکی از فیلدهای کارت هتل در کادر نهایی با حداقل اندازهٔ فونت جا نمی‌شود یا قابل اندازه‌گیری نیست؛ کادر را بزرگ کنید.');
   return fit.primitive;

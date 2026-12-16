@@ -73,7 +73,7 @@
      if(useIcon)out.push(withPart(tools.primitive(base+'-system-icon-'+j,'image',sx+(rtl?colW-iconSide:0),sy,iconSide,iconSide,{assetId:sys.assetId,objectFit:'contain'}),'systems'));
      if(mode==='text'||mode==='both'){
       const label=tools.systemCaption(sys,opt),inset=useIcon?iconSide+gap:0;
-      emit('system-name-'+j,label,sy,boxH,Math.min(body*.84,boxH*.72),ink,sx+(rtl?0:inset),colW-inset,{fontWeight:'bold'});
+      emit('system-name-'+j,label,sy,boxH,Math.min(body*.84,boxH*.72),ink,sx+(rtl?0:inset),colW-inset,{fontWeight:'bold',nspSystemCaption:true});
      }
     });
    }else{
