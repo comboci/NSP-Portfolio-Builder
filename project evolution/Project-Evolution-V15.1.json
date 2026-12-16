@@ -9418,14 +9418,14 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: all SQL parameterization, transaction/CAS/receipt boundaries, concurrency, error mapping, disposal, ownership. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Read every line of relational persistence, with ordinary current SQLite regression receipts and independent status of uncovered cases.",
+      "observed": "All 519 exact lines read and mapped; SQLite CAS/restart/receipt/CRUD evidence references reconciled. Source SQL Server behavior not executed by this audit. Open nested semantic and portable ownership boundaries RR-354/RR-306, plus unmeasured receipt growth RR-370.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. all SQL parameterization, transaction/CAS/receipt boundaries, concurrency, error mapping, disposal, ownership.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
       "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "execution_status": "PASS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
@@ -9461,20 +9461,22 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: validation, permissions, bounds, duplicate IDs, definitive versus uncertain writes, rollback. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "182/182 exact source lines and ownership/case/CAS controls pinned; RR-246 normal scoped deletion proof positive. Separate mismatch remains between allowed persisted shape and the editor semantic load of ordinary fixture data (RR-354; early RR-245 prep). No security exploitation attempted.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. validation, permissions, bounds, duplicate IDs, definitive versus uncertain writes, rollback.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
       "status": "open",
-      "execution_status": "NOT_RUN",
+      "execution_status": "FAIL",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-255/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -9483,7 +9485,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/WorkspaceWritePolicy.cs"
       ],
@@ -9502,20 +9504,22 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: canonical shape, validation depth/size, global versus per-project ownership, legacy compatibility. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "All 117 exact lines reviewed, existing 101-overlay C# checks and browser/SQLite canonical save/recovery receipts reconciled. No nested query-semantic claim.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. canonical shape, validation depth/size, global versus per-project ownership, legacy compatibility.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "PASS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-256/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -9524,7 +9528,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/WorkspaceJson.cs"
       ],
@@ -9543,20 +9547,22 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: asset path/digest, reference counts, atomic writes, orphan cleanup and projection parity. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "348/348 exact asset/projection source lines read; independent physical bytes/index parity positive. Legitimate copied/reimported asset registration gap remains RR-306 (not an access-broadening claim). Potential physical orphan after post-file/pre-commit failure is source-only and independently tracked RR-371; no cleanup or exploit test.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. asset path/digest, reference counts, atomic writes, orphan cleanup and projection parity.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
       "status": "open",
-      "execution_status": "NOT_RUN",
+      "execution_status": "FAIL",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-257/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -9565,7 +9571,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/PortfolioAssets.cs",
         "server/WorkspaceImages.cs",
@@ -9586,20 +9592,22 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: archive validation, traversal, limits, atomic import/export and relative image paths. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "148/148 pinned lines reviewed defensively and linked real ordinary validation/transfer evidence. Malicious archive or exploitation not executed, RR-242 remains explicitly partial/blocked, UI distinct same-name follow-up RR-361 unchanged.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. archive validation, traversal, limits, atomic import/export and relative image paths.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "PASS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-258/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -9608,7 +9616,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/ProjectZip.cs"
       ],
@@ -9627,20 +9635,22 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: credential lifecycle, cookie scope, identity, SSRF/source boundaries, timeouts, concurrency, retry and redaction. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "424/424 exact connector source lines completely reviewed defensively; scope, credentials, cookie identity, queue/deadlines and permissions reconciled with ordinary loopback/real suite controls. Remaining unplanned transport failure RR-366, no operation on live Office or exploit reproduction.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. credential lifecycle, cookie scope, identity, SSRF/source boundaries, timeouts, concurrency, retry and redaction.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "PASS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-259/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -9649,7 +9659,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/OfficeConnection.cs"
       ],
@@ -9668,20 +9678,22 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: mandatory portfolio filter, schema, typed operators, projection, executed system pairing, relation semantics, paging limits. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Complete pinned defensive query DTO, filters, projections, ordering, identity and pagination source review.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. mandatory portfolio filter, schema, typed operators, projection, executed system pairing, relation semantics, paging limits.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-260/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -9690,7 +9702,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/OfficeDataContract.cs",
         "server/OfficeQuerySource.cs"
@@ -14519,6 +14531,87 @@
         "server/SqliteRecovery.cs",
         "server/LocalPortfolioAccounts.cs"
       ]
+    },
+    {
+      "id": "RR-370",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 280,
+      "phase": "19-FOLLOW-UP",
+      "title": "Measure long-run SQLite operation receipt growth without weakening exact retry identity",
+      "type": "performance_investigation",
+      "screen_or_flow": "Normal authorized workspace mutation and exact idempotent reconciliation",
+      "reproduction_steps": [
+        "Measure bounded normal per-operation workspace saves and safe retry counts in a disposable SQLite fixture; correlate size, startup and query latency.",
+        "Review expected idempotent retention across restarts; no deletion or policy enforcement unless proven compatible with verified older clients."
+      ],
+      "observed": "Source has durable per-operation receipts without a lifecycle ceiling in this store. Actual long-period measurement not run.",
+      "expected": "Distinguish measured growth from intended durable retention, and never prune valid retries without a documented proof/compatibility policy.",
+      "severity": "low",
+      "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-185",
+        "RR-254"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/PortfolioSqlStore.cs"
+      ]
+    },
+    {
+      "id": "RR-371",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 281,
+      "phase": "19-FOLLOW-UP",
+      "title": "Classify potential staged physical asset orphans without deleting content",
+      "type": "defensive_durability_follow_up",
+      "screen_or_flow": "Immutable media and pre-commit storage rollback on lab copies",
+      "reproduction_steps": [
+        "Run only a normal lab inventory and ordinary after-file write failure boundary when a safe control exists. Do not write or delete from any operational asset store.",
+        "Distinguish referenced, registered, temporary partial and physically unreferenced media, including named backups and both owners from RR-190."
+      ],
+      "observed": "Documented source boundary between immutable file move and transaction commit; actual post-file rollback case not yet witnessed.",
+      "expected": "Verify conservative asset inventory and durable recovery without automatically deleting ambiguous data or dangling any backup.",
+      "severity": "medium",
+      "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-190",
+        "RR-257"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/WorkspaceImages.cs",
+        "server/PortfolioAssets.cs"
+      ]
     }
   ],
   "defects": [],
@@ -15532,11 +15625,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-254",
+    "current_task": "RR-260",
     "execution_summary": {
-      "NOT_RUN": 42,
-      "PASS": 192,
-      "FAIL": 36,
+      "NOT_RUN": 38,
+      "PASS": 196,
+      "FAIL": 38,
       "BLOCKED": 7,
       "IN_PROGRESS": 2
     },
@@ -15563,12 +15656,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-254",
-      "recorded_at": "2026-12-16T03:58:18.212363+00:00",
+      "task": "RR-260",
+      "recorded_at": "2026-12-16T04:01:59.353380+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "c639d072bbbf308ef097161a745d11a31aebe218",
-      "input_tree": "62fd2cc78a54e46f4e2a3ff9a56bc7e35daddaaf",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-254/manifest.json"
+      "input_commit": "ceeb9bd83d39f31a44e2b25f83f8d74372206114",
+      "input_tree": "5e5e3def379a3dd3b599a718bfc9ee4c9e0772ee",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-260/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

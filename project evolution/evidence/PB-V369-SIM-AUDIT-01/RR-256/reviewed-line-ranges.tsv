@@ -1,0 +1,6 @@
+path	first_line	last_line	reviewed_logic_and_assessment
+server/WorkspaceJson.cs	1	17	Scoped DTOs, bounded document parse, compact serialization for JSON boundaries (not HTML markup), typed string reads.
+server/WorkspaceJson.cs	18	45	Exact active/inactive owner lookup and ordinal page indices. Duplicate or absent requested IDs rejected rather than choosing the first match.
+server/WorkspaceJson.cs	46	84	Batched state overlays preserve original transaction order, exact requested owner/portfolio/page identity, last overlay precedence, one deep-cloned mirror per active owner; byte-for-byte no-overlay pass-through.
+server/WorkspaceJson.cs	85	110	Cancellable documented scan avoids second DOM for ordinary reference-only payload. Decoded property validation and special image candidate fast path; full compactor separately reviews remainder.
+server/WorkspaceJson.cs	111	117	Scoped identifier guard is ordinal-compatible, rejects blank/control/length/untrimmed IDs.

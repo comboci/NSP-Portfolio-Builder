@@ -1,0 +1,11 @@
+path	first_line	last_line	reviewed_logic_and_assessment
+server/OfficeConnection.cs	1	48	One app-scoped Office configuration and session; stored protected values separated from workspace, bounded process limits, non-disclosing connection identity and cleared temporary serialization bytes.
+server/OfficeConnection.cs	49	75	Separate management policy, constrained application-root URLs and configured private/loopback boundaries with explicit insecure LAN transport opt-in.
+server/OfficeConnection.cs	76	112	Separate data/key folders, conservative filesystem/link and size guards, restricted owner storage on Linux and platform key protection on Windows. Actual Windows GWD ACL not accepted here.
+server/OfficeConnection.cs	113	143	Explicit saved precedence over optional operator configuration, revalidate configured root, reuse password only for unchanged application root and user, source identity renews.
+server/OfficeConnection.cs	144	184	One gate with bounded queue and deadline including wait, distinguishes caller cancellation from deadline, status contains no password and matches verified source identity.
+server/OfficeConnection.cs	185	235	Normalized error diagnostics, explicit per-source CAS for ordinary save, separate test-only candidate, actual three Office probes before persistence, staged protected file and session invalidation.
+server/OfficeConnection.cs	236	286	Session actions under same gate, compare exact source before and after action, scoped single retry for the established authentication failure only. Unexpected transport failure tracked RR-366, blanket retry not part of the contract.
+server/OfficeConnection.cs	287	325	Validate desktop principal and require matching independent authenticated identity, bounded rejection cooldown and scope, no live Office signed-in runtime exercised.
+server/OfficeConnection.cs	326	377	Session-local cookie ownership and strict application-relative endpoint construction, fixed transport source, bounded header/body deadlines and reply limits; custom HTTP client also forbids redirects/proxies at reviewed Program host boundary.
+server/OfficeConnection.cs	378	424	Typed JSON parsing, first cookie witness/auditable login, distinct JSON/img limits, read-only bounded probe with no row returned and safe diagnostics/disposal.

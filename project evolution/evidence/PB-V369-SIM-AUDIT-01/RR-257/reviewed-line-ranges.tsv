@@ -1,0 +1,11 @@
+path	first_line	last_line	reviewed_logic_and_assessment
+server/PortfolioAssets.cs	1	45	Fixed digest/type path keys, dedicated storage and ancestor/link checks; manager auth is in endpoint middleware, not per-asset digest request.
+server/PortfolioAssets.cs	46	59	File header/type classification and upload envelope checks. Header validation is not a comprehensive codec decoding promise.
+server/PortfolioAssets.cs	60	100	Actual upload validates project and bytes before DB asset write, bounded read, persisted immutable bytes and exact scoped owning edge, transactional metadata.
+server/PortfolioAssets.cs	101	118	Scoped manager read outside open relationship transaction; stream is verified and served without reopening a pathname.
+server/WorkspaceImages.cs	1	43	Prepared compact workspace marker only internal; candidate recognition, no writes, bounded parsing, cancellation and decoded original values.
+server/WorkspaceImages.cs	44	83	Reject unsupported compact input when required, deduplicate exact bytes and preserve formats, no resource sharing inferred from payload alone.
+server/WorkspaceImages.cs	84	112	Physical file and DB transaction are distinct; maintain safe immutable staging and subsequent content proof. Explicitly documented possible physical orphan if DB commit fails after successful file promotion.
+server/WorkspaceImages.cs	113	157	Hash and length checked against opened stream; reliable disposal; native DB registration guard across both providers and parameterized exact metadata.
+server/WorkspaceImages.cs	158	213	Restore or proof of all nested stored references, per-request cache and type/path/digest checks. RR-306 legitimate copy ownership link gap is independent of physical asset bytes.
+server/WorkspaceIndexDiff.cs	1	17	Pure exact ordinal diff and full expected/actual relation readback; overlays cleared on full workspace publication by call site already read in RR-254.

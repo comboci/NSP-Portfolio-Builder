@@ -1,0 +1,13 @@
+path	first_line	last_line	reviewed_logic_and_assessment
+server/PortfolioSqlStore.cs	1	41	Provider-neutral DTOs and explicit readiness catalog checks; canonical workspace plus projected relational indexes, no separate source of truth.
+server/PortfolioSqlStore.cs	42	82	Consistent transaction for revision and page overlays; exact scoped payload and bounded overlay revision; compact asset expansion after read transaction.
+server/PortfolioSqlStore.cs	83	126	Ordinary page-only validation and CAS writer lock before exact project/portfolio/page conditional update; asset publication, workspace revision, scoped receipt commit together.
+server/PortfolioSqlStore.cs	127	141	Shared project list returns summary counts and position; no workspace payload through reader route.
+server/PortfolioSqlStore.cs	142	188	Bounded input and parameterized scope; parse/compile inline assets before writer lock without file writes; SQLite idempotency receipt maps exact operation identity, base and hash.
+server/PortfolioSqlStore.cs	189	217	CAS and exact optional delete semantics validated against prior locked readonly expansion; legacy receipt ineligible for proof and conflicting transaction fails, never merges data silently.
+server/PortfolioSqlStore.cs	218	269	Transactional pre-restore backup, revision and relational sync; provider data errors reject legacy ordinal collisions; atomically persist receipt and new revision.
+server/PortfolioSqlStore.cs	270	301	Named backup validates structural and asset bindings under current CAS; raw label retained, bounded named snapshot metadata, data copied with revision.
+server/PortfolioSqlStore.cs	302	340	Bounded list, explicit positive backup ID, distinguishes raw reads from named restored workspace, explicit confirmation and automatic prior checkpoint.
+server/PortfolioSqlStore.cs	341	415	Validate every scoped ID, cap page count, ordinal deduplication across same parent and maintain explicit empty registry independent of template default.
+server/PortfolioSqlStore.cs	416	485	Build old/new ordinal differential from compact rows, consistent writer lock, upsert before scoped prune, guarantee old overlays do not shadow full snapshots, re-read verified complete positions/names.
+server/PortfolioSqlStore.cs	486	519	Async disposable typed parameter helper, fixed lengths for SQL compile/plan reuse; exact dictionary identity under transaction. No user-supplied SQL names or clauses.

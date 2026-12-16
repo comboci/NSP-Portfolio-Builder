@@ -1,0 +1,7 @@
+path	first_line	last_line	reviewed_logic_and_assessment
+server/ProjectZip.cs	1	32	Archive size, format and fixed relative package names/sidecar scope defined; no real extraction path produced; defensive source inspection only.
+server/ProjectZip.cs	33	53	Integrity checksum computation and byte-bounded read with cancellation/disposal.
+server/ProjectZip.cs	54	64	Initial product/kind/version/object-envelope validation; deep domain/object validation belongs to later UI and transactional workspace layers.
+server/ProjectZip.cs	65	95	Archive count, normalized allowed identities and entry properties checked before bound read, exact size plus CRC and no direct filesystem writes.
+server/ProjectZip.cs	96	113	Known sidecars discarded; sole project definition and current per-image aggregate limits; response contains only bounded data, not executable content or committed workspace mutation.
+server/ProjectZip.cs	114	148	Export scopes the actual project and uniquely named images, length/aggregate checks, supported fixed relative layout and final total check before response.
