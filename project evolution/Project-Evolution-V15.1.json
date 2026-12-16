@@ -8708,14 +8708,14 @@
         "Load mock role images for each record, verify GRMS/IPTV/other labels and logo mapping plus missing cases.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Real genuine template over independent isolated Office role fixture: 154 known generated PNG bytes across 40 records, deliberate 6 missing role cases, preserve original GRMS/IPTV logos and verify systems labels and actual page outputs.",
+      "observed": "V399: actual 154 generated PNGs verified by bytes, role and project ownership with exact SQLite state. 6 deliberately absent roles; 38 rendered large-photo regions had oracle RGB and two without large stayed white. Original GRMS/IPTV logo bytes and exact role labels matched all 40 browser pages. Independent third unmapped system showed actual text and only two mapped logo images. Word-breaking defect for crowded third system recorded RR-356 separately. No generated color block claimed as a real hotel photo.",
       "expected": "Actual correct fixture roles and systems; no synthetic image passed off as original customer photo.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -8748,21 +8748,23 @@
         "Render the three unchanged intro pages and compare page dimensions, text, coordinates and available V361 reference; separate legitimate dynamic differences.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Ran exact V361 and V399 in separate SQLite labs and captured all three genuine unoccluded fixed intro pages at DPR1 and DPR2. Full authored data 299 objects/layout/dimensions/text/styles/order equal; only 3 cover photo IDs rebound with exact original byte hashes. DPR1 raw large-channel pixel differences 7.168%, 2.715%, 1.479%; DPR2 residual remains after a controlled phase alignment. No strict visual parity claimed; RR-357 classifies the residual before closing.",
       "expected": "No unintended intro redesign, clipping or geometry shift; objective diff plus screenshots.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
       "status": "open",
-      "execution_status": "NOT_RUN",
+      "execution_status": "FAIL",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-238/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -8771,7 +8773,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-239",
@@ -13855,8 +13857,90 @@
         "Rerun the authorized genuine import checkpoint against the standard isolated Office fixture in the current actual release.",
         "Use an adequately wide Chromium viewport and verify each whole paper lies inside its viewport with unoccluded corners and center before every screenshot."
       ],
-      "observed": "NOT_RUN — RR-234 verifies actual page generation and renders; visual review found side-panel occlusion in its editor screenshots. Full-frame display evidence pending.",
+      "observed": "Supplement genuine 43-page rendering capture: each source sheet is verified to be fully inside wide Chromium viewport and all five test points hit the correct paper, before physical screenshot; no layout data changes.",
       "expected": "All 43 sheets individually captured; actual browser hit test at four corners and center verifies no clipping/overlay, with each screenshot and its hashes retained. No claim of PDF/physical print acceptance.",
+      "severity": "medium",
+      "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-234"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-355/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/v288-continuous-canvas.js"
+      ]
+    },
+    {
+      "id": "RR-356",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 266,
+      "phase": "19-FOLLOW-UP",
+      "title": "Keep full system-label words when a third system shares a Hotel View row",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Data Context, live/static snapshots, hotel images and pagination",
+      "reproduction_steps": [
+        "Use the already captured authorized isolated genuine Resume3 label scenario with three declared synthetic systems.",
+        "Audit label packing constraints, preserve word boundaries, and retest ordinary two- and three-system cases."
+      ],
+      "observed": "Screenshot visually confirms English system labels Management and Interactive split in the middle of words when third unmapped text appears; template cardKeepWords true. Correct system identity/logo count is independently PASS under RR-237; typography follow-up only.",
+      "expected": "A third normal text system fits via row/column wrap without splitting recognized English words or substituting logos; retain the exact three names and existing images.",
+      "severity": "medium",
+      "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-237"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-356/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/nsp-hotels.js"
+      ]
+    },
+    {
+      "id": "RR-357",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 267,
+      "phase": "19-FOLLOW-UP",
+      "title": "Separate visual renderer raster differences from genuine introductory layout drift",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Data Context, live/static snapshots, hotel images and pagination",
+      "reproduction_steps": [
+        "Use the captured RR-238 genuine isolated heritage/current files and the exact archive; no production changes.",
+        "Validate print-native/page-local rendering at matched raster origin and profile, clarify whether any residual represents actual content or clipping."
+      ],
+      "observed": "NOT_RUN as follow-up. Measured real V361 vs V399 browser RGB discrepancies remain after an independent DPR2 control; complete authored data and photo bytes are identical. Product cause is not yet classified.",
+      "expected": "Compare in equivalent pixel-aligned print or render origins, identify residuals and classify as antialiasing, font/renderer drift or other measured effect before certifying exact visual fidelity.",
       "severity": "medium",
       "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
       "fix_commit": null,
@@ -13865,7 +13949,7 @@
       "execution_status": "NOT_RUN",
       "execution_mode": "runtime",
       "prerequisites": [
-        "RR-234"
+        "RR-238"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [],
@@ -13879,6 +13963,8 @@
       "created_at": "2026-12-15",
       "updated_at": "2026-12-16",
       "source_paths": [
+        "server/Frontend/src/portfolio.css",
+        "server/Editor/parts/scripts/page-renderer.js",
         "server/Editor/parts/scripts/v288-continuous-canvas.js"
       ]
     }
@@ -14881,7 +14967,9 @@
       "RR-352",
       "RR-353",
       "RR-354",
-      "RR-355"
+      "RR-355",
+      "RR-356",
+      "RR-357"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -14889,11 +14977,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-237",
+    "current_task": "RR-355",
     "execution_summary": {
-      "NOT_RUN": 57,
-      "PASS": 178,
-      "FAIL": 23,
+      "NOT_RUN": 56,
+      "PASS": 179,
+      "FAIL": 25,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
     },
@@ -14920,12 +15008,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-237",
-      "recorded_at": "2026-12-16T02:47:26.559513+00:00",
+      "task": "RR-355",
+      "recorded_at": "2026-12-16T02:59:03.780367+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "1e15f45112f71c55d9dde179842e0e0091b8c69f",
-      "input_tree": "9b41fca1cb6d3cb2ce8a5c508a265839d07aea48",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-237/manifest.json"
+      "input_commit": "9fe5b85e6e36bd2d44d6aa6ddb331987c0baa914",
+      "input_tree": "e5c78276c49608dc5d009fee64c9d83ac8c8d541",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-355/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -14992,7 +15080,9 @@
       "RR-352",
       "RR-353",
       "RR-354",
-      "RR-355"
+      "RR-355",
+      "RR-356",
+      "RR-357"
     ],
     "follow_up_count": 62,
     "candidate_commit": "62c9adf8f862c120f872447958293c0961fc9121",
