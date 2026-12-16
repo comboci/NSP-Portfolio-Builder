@@ -10353,14 +10353,14 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: saved query validation, migration collision, source identity, preview, fixed projection, revision and persistence. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Next exact registered source audit begun.",
+      "observed": "All 883 V400 source lines reviewed. Exact VM confirmed stable correctly projected preview and import collision, but domain still returns row if owner/cancel changes during last status await. React outer guard retained; RR-383 registered. No browser failure inferred.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. saved query validation, migration collision, source identity, preview, fixed projection, revision and persistence.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
@@ -10396,20 +10396,22 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: all actual routes, media, docking, nav, text flow, context menus, history, async events and unreachable branches. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Next exact registered source audit begun.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. all actual routes, media, docking, nav, text flow, context menus, history, async events and unreachable branches.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-275/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -10418,7 +10420,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/Editor/parts/scripts/finish-initialization.js",
         "server/Editor/parts/scripts/navigation-icons.js",
@@ -15078,6 +15080,46 @@
         "server/Editor/parts/scripts/page-renderer.js",
         "server/Editor/parts/scripts/v82-print-preflight.js"
       ]
+    },
+    {
+      "id": "RR-383",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 293,
+      "phase": "19-FOLLOW-UP",
+      "title": "Recheck Saved Query domain ownership and cancellation after final Office status await",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Query Preview domain response and current React presentation guard",
+      "reproduction_steps": [
+        "Pin current source, drive ordinary pending final Office-status response in disposable Node/HTTP. Assert domain rejects both cancellation and workspace change, preserves viable stable preview.",
+        "Run real isolated React preview/cancel/scope regression with before/after UI evidence and no writes."
+      ],
+      "observed": "Exact Node isolated synthetic async witness after final status request began: stable 1 returned, changed workspace token 1 returned and cancelled controller 1 returned. Current React presentation already checks token/epoch/abort before painting; no visible leak or release network outcome claimed.",
+      "expected": "Domain bridge discards late responses if owner/token or abort changes while final status recheck is pending; existing presentation guard remains, stable preview unchanged.",
+      "severity": "low",
+      "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-274"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/v355-data-query.js",
+        "server/Frontend/src/QueryBuilder.tsx"
+      ]
     }
   ],
   "defects": [],
@@ -16091,11 +16133,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-274",
+    "current_task": "RR-275",
     "execution_summary": {
       "NOT_RUN": 35,
       "PASS": 200,
-      "FAIL": 48,
+      "FAIL": 49,
       "BLOCKED": 7,
       "IN_PROGRESS": 2
     },
@@ -16122,12 +16164,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-274",
-      "recorded_at": "2026-12-16T04:25:09.667569+00:00",
+      "task": "RR-275",
+      "recorded_at": "2026-12-16T04:26:50.102562+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "d400ca21e407c954941efa3497038d7ff8e9e167",
-      "input_tree": "d69869ec5883ae594ee17cb4bb8a3ba82ef9044d",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-274/manifest.json"
+      "input_commit": "52d25f9899e9bc3a48b4c6b3d55ac2d6867f025a",
+      "input_tree": "f0dd26ee71360cc242d911912792c8948a1ce887",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-275/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
