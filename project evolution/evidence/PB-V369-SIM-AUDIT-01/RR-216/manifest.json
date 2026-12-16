@@ -4,12 +4,48 @@
   "input_commit": "ef28947ed32ee5e44ee7b394dc85e053150f5f50",
   "input_tree": "c5db8036d7f53a673dfb9a8719558d3e887a1ff9",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T05:08:07.410490+03:30",
+  "recorded_at_tehran": "2026-12-16T05:09:22.750505+03:30",
   "started_at": "2026-12-16T01:38:07.405953+00:00",
-  "recorded_at": "2026-12-16T01:38:07.405953+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Two explicitly synthetic disposable project imports exercise collision and no ambiguous cached-source reassignment.",
+  "recorded_at": "2026-12-16T01:39:22.744622+00:00",
+  "status": "PASS",
+  "observed": "Two actual synthetic native imports with same legacy ID, different filters and revisions. First retained original ID; second deterministic alias, exact revision and its binding survived. Unmatched older snapshot kept historical profile/revision instead of aliasing to wrong definition. Actual shared registry shows both; SQLite revision 32 and integrity/foreign keys clean. Equal-revision historical workspace restore is a distinct case, not asserted here.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/server/tests/PB-V369-SIM-AUDIT-01/office_legacy_query_collision_actual.cjs",
+      "size": 9899,
+      "sha256": "39087210440b46b515664727ef094bdb2e85cd795026fa08f5850e88802a7d49"
+    },
+    {
+      "lab_relative_path": "repo/server/tests/PB-V369-SIM-AUDIT-01/rr216_collision_fixture.py",
+      "size": 2241,
+      "sha256": "5307c484881f3534203e71e9c3f37c4521a772f27917d92607852c73761a2408"
+    },
+    {
+      "lab_relative_path": "output/RR-216/results.json",
+      "size": 1611,
+      "sha256": "0400ad7d6f4c9dfec09e49c5f756491e1ef0162e474651239103bdd0a429d955"
+    },
+    {
+      "lab_relative_path": "output/RR-216/populated-kestrel.log",
+      "size": 458,
+      "sha256": "3033998eac508f82fa0cd465d829938344d35fb47fd67cc2a80126cbb761ad96"
+    },
+    {
+      "lab_relative_path": "output/RR-216/01-actual-synthetic-import.png",
+      "size": 78443,
+      "sha256": "c35d559bc352ccc7746439094ac28aae4929948721d8329e8e18c6e5284050eb"
+    },
+    {
+      "lab_relative_path": "output/RR-216/02-actual-synthetic-import.png",
+      "size": 88403,
+      "sha256": "8899f9a98cd22cf4986fefb739afe21017c8170b8ccd109e5db3fd5a03f1ed54"
+    },
+    {
+      "lab_relative_path": "output/RR-216/03-both-independent-migrated-definitions.png",
+      "size": 93333,
+      "sha256": "8c1249d3556170ec2af2f000b89c969b7865d126c20a565e82d163413929d550"
+    }
+  ]
 }
