@@ -1,0 +1,147 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "expectedIds": [
+        1001,
+        1002,
+        1004,
+        1005,
+        1008,
+        1009,
+        1011,
+        1012,
+        1014,
+        1015,
+        1018,
+        1019,
+        1021,
+        1022,
+        1024,
+        1025,
+        1028,
+        1029,
+        1031,
+        1032,
+        1034,
+        1035,
+        1038,
+        1039
+      ],
+      "first": {
+        "ids": [
+          1001,
+          1002,
+          1004,
+          1005,
+          1008,
+          1009,
+          1011,
+          1012,
+          1014,
+          1015,
+          1018,
+          1019,
+          1021,
+          1022,
+          1024,
+          1025,
+          1028,
+          1029,
+          1031,
+          1032,
+          1034,
+          1035,
+          1038,
+          1039
+        ],
+        "filter": {
+          "logic": "and",
+          "children": [
+            {
+              "field": "useInPortfolio",
+              "operator": "eq",
+              "value": true
+            },
+            {
+              "logic": "or",
+              "children": [
+                {
+                  "field": "hotelStars",
+                  "operator": "eq",
+                  "value": 3
+                },
+                {
+                  "field": "hotelStars",
+                  "operator": "eq",
+                  "value": 5
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "withUnmarkedCode": {
+        "ids": [
+          1001,
+          1002,
+          1004,
+          1005,
+          1008,
+          1009,
+          1011,
+          1012,
+          1014,
+          1015,
+          1018,
+          1019,
+          1021,
+          1022,
+          1024,
+          1025,
+          1028,
+          1029,
+          1031,
+          1032,
+          1034,
+          1035,
+          1038,
+          1039
+        ],
+        "filter": {
+          "logic": "and",
+          "children": [
+            {
+              "field": "useInPortfolio",
+              "operator": "eq",
+              "value": true
+            },
+            {
+              "logic": "or",
+              "children": [
+                {
+                  "field": "hotelStars",
+                  "operator": "eq",
+                  "value": 3
+                },
+                {
+                  "field": "hotelStars",
+                  "operator": "eq",
+                  "value": 5
+                },
+                {
+                  "field": "projectCode",
+                  "operator": "contains",
+                  "value": "LAB-043"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "unmarked1043Excluded": true,
+      "workspaceRevision": 23
+    }
+  ],
+  "utc": "2026-12-16T01:20:22.557Z"
+}

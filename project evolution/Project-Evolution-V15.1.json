@@ -7428,14 +7428,14 @@
         "Use real mock options and partial/missing options, select Iran, province and city with names and manually enter supported text.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual query composer configured complete country/province/city options, partial list user input and missing list user input, compare actual dataset.",
+      "observed": "Actual Chromium selected Iran, Khorasan Razavi and Mashhad names from complete synthetic lists. Valid manual Mashhad also worked with partial city choices and no geography list. Three real previews returned same 12 eligible IDs; exact typed values confirmed in HTTP, no workspace mutation.",
       "expected": "Human names, correct typed predicate; technical IDs not offered as new fields; partial list fallback works.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -7468,21 +7468,23 @@
         "Add city contains مشهد and stars=5 with AND, verify expected intersection independently.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Real Chromium supplied two visible author conditions AND (city contains Mashhad, stars numeric 5) with exactly 12 registered. Extended independent controls: Mashhad three-star1201, Tehran five-star1202, and same-city/five-star but unmarked1203 all excluded; no workspace mutation.",
       "expected": "Exact oracle mashhad_five_star_ids; only added conditions apply.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-206/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -7491,7 +7493,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-207",
@@ -7506,21 +7508,23 @@
         "Add stars=3 OR stars=5, then OR conditions matching unmarked distractors.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual Chromium star3 OR star5 exact union. Added projectCode condition matching only unmarked LAB-043; exact union unchanged. Actual wire is AND internal eligibility with nested OR all 3 conditions. No workspace mutation.",
       "expected": "Union only within mandatory marked active set; OR cannot bypass scope.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-207/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -7529,7 +7533,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-208",
@@ -7544,21 +7548,23 @@
         "Exercise every advertised eq/ne/contains/startsWith/in/gt/gte/lt/lte/isNull/isNotNull for compatible fields; use Persian digits.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Eleven actual browser eq/ne/contains/startsWith/in/gt/gte/lt/lte/isNull/isNotNull cases exact registered independent output. Persian ۱۴۰۰ numeric 1400, multi-text list exact. Intentionally omitted numeric not compared. No workspace mutation.",
       "expected": "Results match independent fixture predicates, invalid operators/values rejected locally/server.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-208/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -7567,7 +7573,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-209",
@@ -7582,21 +7588,23 @@
         "Type unfinished condition without Add, preview/save; create group without completing, then Add, edit/cancel/remove nested conditions.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual UI pending conditions/empty group ignored before Add; valid nested group, cancellation, edit and removal persist truthfully.",
       "expected": "Unadded/empty pending state never enters filter; valid grouped logic persists, no empty-group crash.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-209/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -7605,7 +7613,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-210",
@@ -14519,10 +14527,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-205",
+    "current_task": "RR-209",
     "execution_summary": {
-      "NOT_RUN": 88,
-      "PASS": 144,
+      "NOT_RUN": 84,
+      "PASS": 148,
       "FAIL": 20,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -14550,12 +14558,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-205",
-      "recorded_at": "2026-12-16T01:18:31.956787+00:00",
+      "task": "RR-209",
+      "recorded_at": "2026-12-16T01:23:18.869234+00:00",
       "execution_status": "IN_PROGRESS",
       "input_commit": "1723ef30c31b5118b6c48ca9eb2e252bbeb59085",
       "input_tree": "871003b074f02609805741d52cd3e69bd0a62e23",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-205/manifest.json"
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-209/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
