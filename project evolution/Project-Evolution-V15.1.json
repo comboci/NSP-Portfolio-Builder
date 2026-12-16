@@ -10492,15 +10492,20 @@
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "source_verified",
+      "execution_status": "PASS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-275/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-275/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-275/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-275/verified-ranges.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-275/editorial.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-275/editorial-offline.cjs",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-275/verify.py"
       ],
       "owner_verification": {
         "status": "pending",
@@ -10540,7 +10545,8 @@
         "server/Editor/parts/scripts/v84-editor-scope.js",
         "server/Editor/parts/scripts/v92-design-view-controls.js"
       ],
-      "source_audit_focus": "all actual routes, media, docking, nav, text flow, context menus, history, async events and unreachable branches"
+      "source_audit_focus": "all actual routes, media, docking, nav, text flow, context menus, history, async events and unreachable branches",
+      "notes": "Exact source audit PASS only: 27 paths and 6,031 current lines, six fresh syntax checks and seven ordinary offline editorial controls. Runtime RR385 stays IN_PROGRESS; V435 post-restart browser/SQLite receipt unavailable, not PASS."
     },
     {
       "id": "RR-276",
@@ -17837,11 +17843,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-274",
+    "current_task": "RR-275",
     "execution_summary": {
-      "PASS": 276,
+      "PASS": 277,
       "BLOCKED": 11,
-      "FAIL": 26,
+      "FAIL": 25,
       "IN_PROGRESS": 2,
       "NOT_RUN": 11
     },
