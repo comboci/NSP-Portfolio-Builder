@@ -9310,7 +9310,7 @@
         "Run 30 Office preview/refresh/image cycles including faults and route changes; track heap/network handles/timers.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "All prescribed cycle IDs 1–30 eventually witnessed: 26 first-browser complete, then normal Preview unexpectedly 502, then 27–30 completed in a separate new browser from durable SQLite. All six planned upstream/image faults protected last valid data, zero outstanding requests at completed sample boundaries. DOM grew 10831 to 42701 after five same-browser route round trips and reset on new browser; timer/cause not certified. Strict continuous stability not met; RR-365/366.",
+      "observed": "Exact V438 real Chromium/SQLite reproduction. Six 43-page routes keep 220 painted dashboard elements, but post-GC DOM 84,308 to 368,858, listeners 826 to 1,960, zero pending/SQLite writes. Compact three-fixed-page repeat grows 54,278 to 219,254. Projects-only remains 27,761 to 27,762; editor without Hotel Context reproduces 27,761 to 82,281 in two rounds. Scoped timer/observer and weak-slot checks do not assign a retaining owner. Real 40-image baseline completed. First full-size scored Preview and Refresh both 200; media batch interrupted by 70-second harness bound with healthy traffic, not new unplanned 502. Continued cycles and causally verified correction not yet proven. Retain FAIL; no code change; no Office/owner/physical/production claim.",
       "expected": "No growing leaked requests/observers, no stale snapshots; report measured growth and exact counts.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
@@ -9325,7 +9325,28 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/V438-route-retention-checkpoint/43-page-receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/V438-route-retention-checkpoint/RR247-checkpoint-matrix.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/V438-route-retention-checkpoint/RR247-current-assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/V438-route-retention-checkpoint/RR247-native-picture-inventory.tsv",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/V438-route-retention-checkpoint/compact-live-as-of-checkpoint.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/V438-route-retention-checkpoint/retired-slot-receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/V438-route-retention-checkpoint/route-discrimination-receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/V438-route-retention-checkpoint/unique-native/d3e0f4271a38.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/V438-route-retention-checkpoint/unique-native/831e5171abd7.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/V438-route-retention-checkpoint/unique-native/ec96022595a3.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/V438-route-retention-checkpoint/unique-native/73ca2e20bddb.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/V438-route-retention-checkpoint/unique-native/7beb2da17870.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/V438-route-retention-checkpoint/unique-native/8e0ee32b6b61.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/V438-route-retention-checkpoint/unique-native/6df2a440a994.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/V438-route-retention-checkpoint/unique-native/f1e2e3b5220b.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/V438-route-retention-checkpoint/unique-native/b1c944ceed2e.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/V438-route-retention-checkpoint/unique-native/f151a43b69dc.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/V438-route-retention-checkpoint/unique-native/37e06277e7eb.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/V438-route-retention-checkpoint/unique-native/0241b091f1f8.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/V438-route-retention-checkpoint/unique-native/5b81e94d3d2d.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/V438-route-retention-checkpoint/PNG-mapping.tsv"
       ],
       "owner_verification": {
         "status": "pending",
@@ -9335,7 +9356,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-17"
     },
     {
       "id": "RR-248",
@@ -18088,7 +18109,7 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-241",
+    "current_task": "RR-247",
     "execution_summary": {
       "PASS": 285,
       "BLOCKED": 11,
