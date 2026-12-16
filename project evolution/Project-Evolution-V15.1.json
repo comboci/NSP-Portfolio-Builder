@@ -6228,14 +6228,14 @@
         "Bind image to object/logo, attempt delete then remove binding and delete; test cancel.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Starting actual bind image/logo, blocked delete, constructive unbind/cancel and safe-deletion permission tests, separate from RR-174 retention and active follow-ups.",
+      "observed": "Actual V391 Image object bound to a real synthetic private JPEG from the real picker; exact source dimensions rendered. Confirmed Delete while bound was refused with observable usage warning and zero writes; actual image still rendered. Cleared only image link, kept object ID/frame valid, fresh reload, Cancel Delete zero writes; confirmed deletion of unbound logical source committed once and unbound object remained valid after reopening. Actual SQLite object and library matched; original content-addressed file was not physically collected by logical removal and still matched exact original digest. RR-339 stale album membership repeated separately. No production or GC acceptance inferred.",
       "expected": "Referenced bytes protected; safe cleanup only after policy permits; no broken object.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -6268,21 +6268,23 @@
         "Apply rectangular/circular masks and crop, zoom/position, replace image, compare preview and PDF.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Starting actual rectangle/circle masks, crop, zoom/position, replace, undo/reload and browser PDF raster parity against deterministic source bytes on isolated V391.",
       "expected": "Correct crop geometry, source bytes preserved, undo/reload and print match.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-176/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -6291,7 +6293,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-177",
@@ -14078,10 +14080,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-175",
+    "current_task": "RR-176",
     "execution_summary": {
-      "NOT_RUN": 118,
-      "PASS": 109,
+      "NOT_RUN": 117,
+      "PASS": 110,
       "FAIL": 16,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -14109,12 +14111,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-175",
-      "recorded_at": "2026-12-16T00:19:29.010258+00:00",
+      "task": "RR-176",
+      "recorded_at": "2026-12-16T00:21:47.285682+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "564b3ac3c9218950b7846b705cf08aa892099adb",
-      "input_tree": "2efc89d7700f751a2b7ee10a9f006eb38ec5f5e9",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-175/manifest.json"
+      "input_commit": "1ece34a6c1565141a8554c1d9bb149b82aef5a1e",
+      "input_tree": "0f61a014af2537fa61ac039c582bb55fb53e1492",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-176/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
