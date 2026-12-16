@@ -10788,7 +10788,15 @@
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/recheck/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/recheck/build-path.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/recheck/checkout-identity.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/recheck/offline-tooling.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/recheck/release-scope-delta.txt",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/recheck/static-audit.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/recheck/static-audit.py",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/recheck/v435-sdk-readonly.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -10812,7 +10820,8 @@
         "deployment/Test-NSPPortfolioPackage.ps1",
         "deployment/Test-NSPPortfolioRestore.ps1"
       ],
-      "source_audit_focus": "read-only audit, artifact identity, backup/rollback, HTTP/no IIS during lab, CI triggers; do not dispatch workflows"
+      "source_audit_focus": "read-only audit, artifact identity, backup/rollback, HTTP/no IIS during lab, CI triggers; do not dispatch workflows",
+      "notes": "Checkpoint: 11 exact pinned files/1201 lines unchanged; 25 offline controls passed but RR388/389/390 remain unrepaired. Complete exact clean V435 checkout recovered and SDK/MSBuild metadata verified; no publish, PowerShell IIS or runner workflow executed. Original FAIL remains."
     },
     {
       "id": "RR-279",
