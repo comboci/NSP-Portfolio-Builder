@@ -10732,15 +10732,23 @@
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/retest-RR415/RR-279-reconciliation-assessment.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/retest-RR415/source-matrix.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/retest-RR415/current-safe-controls.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/retest-RR415/current-catalogue-controls.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/retest-RR415/server-actual-app-snapshot-actual.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/retest-RR415/legacy-migrated-actual.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/retest-RR415/map-after.sha256",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/retest-RR415/tool-versions.txt"
       ],
       "owner_verification": {
         "status": "pending",
@@ -10791,7 +10799,8 @@
         "scripts/verify-publish-artifacts.cjs",
         "scripts/verify-publish-artifacts.test.cjs"
       ],
-      "source_audit_focus": "reproducible tooling, limits, data schema, safe test fixtures, no accidental changes to unrelated files"
+      "source_audit_focus": "reproducible tooling, limits, data schema, safe test fixtures, no accidental changes to unrelated files",
+      "notes": "Exact 410869b reconciliation passed source scope only. Historical FAIL and proof remain. RR-391, RR-392, RR-393 and product/owner acceptance independent and explicitly unchanged."
     },
     {
       "id": "RR-280",
@@ -17679,11 +17688,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-415",
+    "current_task": "RR-279",
     "execution_summary": {
-      "PASS": 262,
+      "PASS": 263,
       "BLOCKED": 10,
-      "FAIL": 37,
+      "FAIL": 36,
       "IN_PROGRESS": 2,
       "NOT_RUN": 14
     },
