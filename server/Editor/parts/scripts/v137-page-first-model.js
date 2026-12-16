@@ -221,7 +221,7 @@
    if(!source)return false;
    document.querySelector('[data-v235-template-overlay]')?.remove();
    const focus=document.activeElement,root=document.createElement('div');
-   root.className='v235-template-overlay no-print';root.dataset.v235TemplateOverlay='1';
+   root.className='v235-template-overlay no-print';root.dataset.v235TemplateOverlay='1';root.dataset.v235TemplatePage=pageId;
    root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');
    root.setAttribute('aria-label','انتخاب قالب صفحه');
    let chosenGroup='all',query='',busy=false;

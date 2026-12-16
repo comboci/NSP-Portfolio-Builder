@@ -223,6 +223,68 @@ export function LegacyScreen({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
  return <Nodes nodes={[...(runtime.screen?.childNodes||[])]} runtime={runtime}/>;
 }
+
+// Ant 5 sentinel handling reads the outer document. In this one shadow-hosted
+// chooser, enforce the visible modal boundaries using the local active element.
+function TemplateChooserFocus({runtime,source,children}:{runtime:PortfolioRuntime;source:HTMLElement;children:React.ReactNode}){
+ const frame=useRef<HTMLDivElement>(null);
+ useLayoutEffect(()=>{
+  const panel=frame.current;if(!panel)return;
+  const workspaceId=runtime.engine.workspace.activeWorkspaceId;
+  const portfolioId=runtime.engine.workspace.activePortfolioId;
+  const page=source.dataset.v235TemplatePage;
+  const old=runtime.shadow.activeElement;
+  const available=(e:HTMLElement)=>e.isConnected&&e.tabIndex>=0&&e.getClientRects().length>0&&
+   !e.matches(':disabled,[aria-disabled="true"]')&&!e.closest('[hidden],[inert],[aria-hidden="true"]')&&getComputedStyle(e).visibility==='visible';
+  const stops=()=>[...panel.querySelectorAll<HTMLElement>('button,input,select,textarea,a[href],[tabindex],[contenteditable="true"]')].filter(available);
+  let initial=0, attempts=0;
+  const enter=()=>{
+   if(!source.isConnected||runtime.interaction)return;
+   const nodes=stops(),search=nodes.find(x=>x instanceof HTMLInputElement&&
+    (x.type==='search'||x.getAttribute('aria-label')==='جستجو در قالب‌ها'||x.placeholder==='نام قالب یا دسته‌بندی'));
+   if(search){search.focus({preventScroll:true});if(runtime.shadow.activeElement===search)return;}
+   if(++attempts<30){initial=requestAnimationFrame(enter);return;}
+   (nodes[0]||panel).focus({preventScroll:true});
+  };
+  initial=requestAnimationFrame(enter);
+  const key=(event:KeyboardEvent)=>{
+   if(event.key!=='Tab'||event.altKey||event.ctrlKey||event.metaKey||!source.isConnected||runtime.interaction)return;
+   const nodes=stops(),first=nodes[0]||panel,last=nodes.at(-1)||panel,active=runtime.shadow.activeElement;
+   if(!active||!panel.contains(active)||(event.shiftKey?active===first:active===last)){
+    event.preventDefault();event.stopPropagation();(event.shiftKey?last:first).focus({preventScroll:true});
+   }
+  };
+  let lastInside:HTMLElement|null=null;
+  let duringInteraction=!!runtime.interaction, resume=0;
+  const remember=(event:FocusEvent)=>{const e=event.target;if(e instanceof HTMLElement&&available(e))lastInside=e;};
+  panel.addEventListener('keydown',key,true);panel.addEventListener('focusin',remember);
+  const unsubscribe=runtime.subscribe(()=>{
+   const nested=!!runtime.interaction;
+   if(duringInteraction&&!nested){
+    cancelAnimationFrame(resume);
+    resume=requestAnimationFrame(()=>{
+     if(!source.isConnected||runtime.interaction||panel.contains(runtime.shadow.activeElement))return;
+     if(lastInside&&available(lastInside))lastInside.focus({preventScroll:true});else enter();
+    });
+   }
+   duringInteraction=nested;
+  });
+  return ()=>{
+   unsubscribe();cancelAnimationFrame(resume);
+   cancelAnimationFrame(initial);panel.removeEventListener('keydown',key,true);panel.removeEventListener('focusin',remember);
+   requestAnimationFrame(()=>{
+    if(source.isConnected||runtime.interaction||runtime.engine.workspace.activeWorkspaceId!==workspaceId||
+     runtime.engine.workspace.activePortfolioId!==portfolioId||!page)return;
+    if(document.activeElement!==document.body&&document.activeElement!==runtime.shadow.host)return;
+    if(runtime.auxiliary.some(x=>x!==source&&x.matches('[role=dialog],.v13-modal-overlay,.v13-review-overlay,.v13-dialog-backdrop')))return;
+    const card=[...runtime.shadow.querySelectorAll<HTMLElement>('[data-v85-page]')].find(x=>x.dataset.v85Page===page&&available(x));
+    const opener=old instanceof HTMLElement&&!panel.contains(old)&&available(old)&&old.closest('[data-v85-page]')?.getAttribute('data-v85-page')===page?old:null;
+    (opener||card)?.focus({preventScroll:true});
+   });
+  };
+ },[runtime,source]);
+ return <div ref={frame} tabIndex={-1} data-pb-template-focus>{children}</div>;
+}
 export function LegacyDialogs({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
  const dialogs=runtime.auxiliary.filter(node=>node instanceof HTMLDialogElement?node.open:node.matches('[role=dialog],.v13-modal-overlay,.v13-review-overlay,.v13-dialog-backdrop'));
@@ -233,11 +295,21 @@ export function LegacyDialogs({runtime}:{runtime:PortfolioRuntime}){
   else{const button=[...top.querySelectorAll<HTMLElement>('button')].find(x=>/انصراف|بستن|لغو|Cancel|Close/.test(commandLabel(x)));if(button)runtime.fire(button,'click');}
  };
  const printPreview=top.id==='v222-print-root';
+ const templateChooser=top.matches('[data-v235-template-overlay][data-v235-template-page]');
+ const focusTemplateAfterAnt=(opened:boolean)=>{
+  // rc-dialog moves focus just before this notification; target the visible
+  // search again after that panel focus, within this chooser's own portal.
+  if(!opened||!templateChooser)return;
+  requestAnimationFrame(()=>{
+   if(!top.isConnected||runtime.interaction)return;
+   runtime.portals.querySelector<HTMLInputElement>('[data-pb-template-focus] input[type=search]')?.focus({preventScroll:true});
+  });
+ };
  // rc-dialog's delayed entry focus checks the outer document, which sees the
  // shadow host, not an actively edited Name field. Do not animate this form
  // into an editable state followed by a second automatic focus move.
  const pageNumber=top instanceof HTMLDialogElement&&top.getAttribute('aria-label')==='Portfolio Page Number';
- return <Modal open centered transitionName={pageNumber?'':undefined} width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={top.querySelector('h2,h3')?.textContent||'جزئیات'} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':'pb-dialog'}><Nodes nodes={[...top.childNodes]} runtime={runtime}/></Modal>;
+ return <Modal open centered transitionName={pageNumber||templateChooser?'':undefined} focusTriggerAfterClose={!templateChooser} afterOpenChange={templateChooser?focusTemplateAfterAnt:undefined} modalRender={templateChooser?node=><TemplateChooserFocus runtime={runtime} source={top}>{node}</TemplateChooserFocus>:undefined} width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={top.querySelector('h2,h3')?.textContent||'جزئیات'} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':'pb-dialog'}><Nodes nodes={[...top.childNodes]} runtime={runtime}/></Modal>;
 }
 export function LegacyContextMenus({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
