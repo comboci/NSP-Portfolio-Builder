@@ -7068,14 +7068,14 @@
         "Delay headers/body, abort mid-response, stop/restart mock while loading schema/preview.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual Office query/browser faults: paced loopback delayed header/body, controlled response cutoff, stop/start simulator, real timeout and recovery.",
+      "observed": "Actual Chromium/loopback Office: 504 at 20.222s with retry and no stale schema; retry real rows. Delayed/truncated response and stopped simulator both 502 with prior rows cleared. Restart reauthenticated and fresh rows loaded. Actual canceled delayed schema reopened in181ms, unchanged workspace rev20.",
       "expected": "No hanging UI or stale data; clear retryable error; cancellation frees requests.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -7108,21 +7108,23 @@
         "Inject session expiry, denied permission, rate limit and server error separately; verify retry rules.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual isolated Office 401 one-time caused exactly one authenticated refresh and two actual queries; persistent 401 exhausted one retry only. 403/429/503 each one query, zero relogins and exact upstream status retained in app diagnostic. Projects 403 per-entity, Persons/Companies successful, SQLite rev20 untouched.",
       "expected": "Only authorized retry/relogin per policy; no unauthorized broadening; explicit per-entity diagnostics.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-197/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -7131,7 +7133,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-198",
@@ -7146,21 +7148,23 @@
         "Return wrong page/entity, duplicate IDs, missing projection, invalid booleans/system arrays and oversized responses.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Confirmed baseline missing requested required field; checked candidate strict type/presence and ongoing actual regression.",
       "expected": "Invalid upstream data rejected, prior snapshot preserved; no fake successful refresh.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-198/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -7169,7 +7173,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-199",
@@ -13482,8 +13486,8 @@
       "expected": "Both visible and source password inputs clear immediately, local warning asks for re-entry, no request to new identity without typed credentials; unchanged test-then-save for same identity.",
       "severity": "high",
       "source_commit": "f215c643e27495b9edd9110118de80fd29a6feeb",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "b5601ed2b2dcd350f97b8af73b3bb6ee6bda6da7",
+      "fix_version": "V395",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -13506,6 +13510,47 @@
       "source_paths": [
         "server/Frontend/src/legacy-surface.tsx",
         "server/Editor/parts/scripts/v355-data-query.js"
+      ]
+    },
+    {
+      "id": "RR-349",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 259,
+      "phase": "19-FOLLOW-UP",
+      "title": "Reject Office rows missing required projected identity fields",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Actual Office Query Builder preview response",
+      "reproduction_steps": [
+        "Use only registered loopback synthetic source and actual PB SQLite.",
+        "Observe wrong-page/duplicate/data-type/size controls, omit required name and optional description separately; no unrelated scope."
+      ],
+      "observed": "V395 actual requested required project name missing: response HTTP 200 and projectName null, independently confirmed. No workspace mutation; untouched optional-description expected pass.",
+      "expected": "Actual response is rejected for omitted or mistyped required project metadata and workspace remains unchanged. Exact ordinary optional fallback is preserved.",
+      "severity": "high",
+      "source_commit": "b5601ed2b2dcd350f97b8af73b3bb6ee6bda6da7",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-198"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-349/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/OfficeQuerySource.cs"
       ]
     }
   ],
@@ -14460,11 +14505,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-196",
+    "current_task": "RR-198",
     "execution_summary": {
-      "NOT_RUN": 97,
-      "PASS": 134,
-      "FAIL": 20,
+      "NOT_RUN": 95,
+      "PASS": 136,
+      "FAIL": 21,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
     },
@@ -14491,12 +14536,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-196",
-      "recorded_at": "2026-12-16T01:06:07.225130+00:00",
+      "task": "RR-198",
+      "recorded_at": "2026-12-16T01:11:08.781758+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "302354c6502104bc3be32952fa419874b61cc6c9",
-      "input_tree": "7c8740c6a29decbebf7fdc7e3d3a21319a420e5c",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-196/manifest.json"
+      "input_commit": "b5601ed2b2dcd350f97b8af73b3bb6ee6bda6da7",
+      "input_tree": "b6d62945e5ab874ec0fe761842eccc73147096ee",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-198/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

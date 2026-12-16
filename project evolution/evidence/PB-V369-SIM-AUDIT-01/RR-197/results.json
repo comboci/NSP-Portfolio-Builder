@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "controls": [
+    {
+      "case": "expired once",
+      "officeFault": 401,
+      "portalHTTP": 200,
+      "actualQueries": 2,
+      "verifiedRelogins": 1,
+      "detail": null
+    },
+    {
+      "case": "permission denied",
+      "officeFault": 403,
+      "portalHTTP": 502,
+      "actualQueries": 1,
+      "verifiedRelogins": 0,
+      "detail": "Office request failed (HTTP 403)"
+    },
+    {
+      "case": "rate limited",
+      "officeFault": 429,
+      "portalHTTP": 502,
+      "actualQueries": 1,
+      "verifiedRelogins": 0,
+      "detail": "Office request failed (HTTP 429)"
+    },
+    {
+      "case": "source unavailable",
+      "officeFault": 503,
+      "portalHTTP": 502,
+      "actualQueries": 1,
+      "verifiedRelogins": 0,
+      "detail": "Office request failed (HTTP 503)"
+    },
+    {
+      "case": "expired twice",
+      "officeFault": 401,
+      "portalHTTP": 502,
+      "actualQueries": 2,
+      "verifiedRelogins": 1,
+      "detail": "Office request failed (HTTP 401)"
+    }
+  ],
+  "perEntity": [
+    {
+      "entity": "projects",
+      "ok": false,
+      "detail": "read query: HTTP 403: permission or account access denied",
+      "supportsRelated": false
+    },
+    {
+      "entity": "persons",
+      "ok": true,
+      "detail": "Schema and read query verified",
+      "supportsRelated": false
+    },
+    {
+      "entity": "companies",
+      "ok": true,
+      "detail": "Schema and read query verified",
+      "supportsRelated": false
+    }
+  ],
+  "workspaceRevision": 20,
+  "localOnly": true
+}

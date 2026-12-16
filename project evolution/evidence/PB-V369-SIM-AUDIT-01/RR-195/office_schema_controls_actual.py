@@ -59,7 +59,7 @@ with (out/'isolated-simulator.log').open('w') as log:
     def schema():return request(app+'/api/v1/office-query/projects/schema?connectionId='+cid)
     def preview(**x):return request(app+'/api/v1/office-query/preview',{'entity':'projects','connectionId':cid,'sort':'id','page':1,'fields':['id','projectName','propertyName','portfolioExportName','description'],**x})
     def field(n,op,v):return {'field':n,'operator':op,'value':v}
-    def queries():return (out/'isolated-simulator.log').read_text().count('"POST /api/v1/portfolio/query/projects HTTP')
+    def queries():return sum(1 for row in map(json.loads,(out/'isolated-simulator.log').read_text().splitlines()) if row.get('method')=='POST' and row.get('route')=='/api/v1/portfolio/query/projects')
     ms,modern,_=schema();assert ms==200 and modern['supportsRelated']
     controls=[]
     for variant in ('duplicate','wrong-known-type','too-many-options','missing-mandatory','bad-operator','unknown'):
