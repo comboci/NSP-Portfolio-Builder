@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "expectedIds": [
+        1001,
+        1004,
+        1008,
+        1011,
+        1014,
+        1018,
+        1021,
+        1024,
+        1028,
+        1031,
+        1034,
+        1038
+      ],
+      "actualIds": [
+        1001,
+        1004,
+        1008,
+        1011,
+        1014,
+        1018,
+        1021,
+        1024,
+        1028,
+        1031,
+        1034,
+        1038
+      ],
+      "excludedSameCityIds": [
+        1041,
+        1044,
+        1048
+      ],
+      "actualFilter": {
+        "logic": "and",
+        "children": [
+          {
+            "field": "useInPortfolio",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "field": "city",
+            "operator": "contains",
+            "value": "مشهد"
+          }
+        ]
+      },
+      "noMutation": true,
+      "sqliteRevision": 23
+    }
+  ],
+  "utc": "2026-12-16T01:17:54.466Z"
+}
