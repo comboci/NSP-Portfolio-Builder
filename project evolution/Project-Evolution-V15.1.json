@@ -9046,14 +9046,14 @@
         "Export populated multi-project LAB data using actual UI/API; import into fresh isolated DB, compare canonical normalized records/assets.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual V399 loopback UI exported 4/4; 3/4 imported into a fresh SQLite database and re-exported with exact normalized document and all media hashes; independent reload and SQLite integrity checked. Distinct-ID same-name project was safely rejected after HTTP 200 extraction without overwrite; this workflow limitation is RR-361. Original input and unrelated destination default unchanged.",
+      "observed": "Exact V438 product V438 at 0c0e667d, real Chromium, two isolated SQLite databases, original registered Resume3 clone: four UI export/import/re-export pairs match canonical ordered document and exact media digests, including 43 pages and 40 typed records for Resume3. Fresh default unaffected; approved writes revisions 1–5. Duplicate normalized display name and Cancel untouched; explicit alias preserves authored title and incoming ID. Same-ID replacement Cancel/reload unchanged. Seven physical images, seven matching rows, only two intended private edges; A managed/library digest deduplicated. Separate actual Chromium raster through the valid project-scoped endpoint after reopen; no in-canvas IMG claim. Evidence only; no code change; owner/production and RR398 remain independent.",
       "expected": "Semantic equality after documented ID remap, image hashes match, no unrelated shared data.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -9061,7 +9061,31 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/roundtrip-04/01-source-native-export-0.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/roundtrip-04/01-source-native-export-1.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/roundtrip-04/01-source-native-export-2.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/roundtrip-04/01-source-native-export-3.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/roundtrip-04/05-incoming-committed-0.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/roundtrip-04/06-target-reexported-and-verified-0.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/roundtrip-04/05-incoming-committed-1.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/roundtrip-04/06-target-reexported-and-verified-1.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/roundtrip-04/05-incoming-committed-2.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/roundtrip-04/06-target-reexported-and-verified-2.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/roundtrip-04/02-same-name-distinct-id-choice-no-mutation.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/roundtrip-04/03-same-normalized-name-rejected-unmodified.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/roundtrip-04/04-same-name-cancel-preserves-every-project.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/roundtrip-04/05-incoming-committed-3.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/roundtrip-04/06-target-reexported-and-verified-3.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/roundtrip-04/07-same-id-replacement-requires-confirmation.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/roundtrip-04/08-after-browser-reload-all-source-identities.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/roundtrip-06-direct-scoped-asset/01-exact-restored-owner-visible-after-restart.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/roundtrip-06-direct-scoped-asset/02-restored-scoped-image-actual-chromium-raster.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/RR241-native-picture-inventory.tsv",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/RR241-assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/RR241-final-matrix.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/roundtrip-04/receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/V438-exact-roundtrip/roundtrip-06-direct-scoped-asset/receipt.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -9071,7 +9095,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-17"
     },
     {
       "id": "RR-242",
@@ -18064,11 +18088,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-240",
+    "current_task": "RR-241",
     "execution_summary": {
-      "PASS": 284,
+      "PASS": 285,
       "BLOCKED": 11,
-      "FAIL": 19,
+      "FAIL": 18,
       "IN_PROGRESS": 1,
       "NOT_RUN": 11
     },
