@@ -17040,6 +17040,55 @@
         "server/Editor/parts/scripts/page-renderer.js"
       ],
       "notes": "Independent fresh real browser validation is required. Do not clear active preedit to mask an inconsistent display. Isolated V435 browser preserved both partial keyboard actions, but real lock/context/explicit-discard and post-composition write not evidenced. Recovered real screenshots, not an application defect verdict or permission to change code."
+    },
+    {
+      "id": "RR-417",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 327,
+      "phase": "19-FOLLOW-UP",
+      "title": "Release the thumbnail observer when its native signed-in editor leaves the route",
+      "type": "runtime_follow_up",
+      "screen_or_flow": "Native editor thumbnail sidebar to Dashboard and back",
+      "reproduction_steps": [
+        "Reproduce in exact V438 with the disposable three fixed pages, then cover the original 43-page Resume3 clone: watch ordinary attached sidebar rows and return to Dashboard in the same actual Chromium/SQLite process.",
+        "Verify independent exact observer retirement with one scoped fix only; confirm stable editor thumbnail paint, focus, scroll, same-route re-render or reparent, fresh editor re-entry, no write, no new timers or observer registry growth.",
+        "Record ordinary native traces, genuine screenshots, build, and API/SQLite unchanged evidence. Do not mask the separate retained native generations or call RR-247 PASS."
+      ],
+      "observed": "Read-only diagnostic established newest thumbnail IntersectionObserver continues to observe three detached rows after Dashboard until next editor mount. Disconnected-only browser A/B retires it but yields exactly same accumulated native CDP nodes (27,761 → 55,021 → 82,281) and visible screenshots; earlier generations remain reachable. No product fix, no regression stage yet.",
+      "expected": "No live observer with detached targets after genuine route leave; attached same-route and moved sidebar behavior remain sound. Re-entry paints each thumbnail and attaches exactly one scoped observer. Native generation growth remains tracked independently under RR-247/RR-403.",
+      "severity": "medium",
+      "source_commit": "0c0e667d91be47bb0792f4faa8874392562f0383",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence_required": "Exact product baseline, genuine browser screenshots/CDP, scoped observer lifecycles, no writes SQLite/API and native regression.",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-417/V438-native-observer-diagnostic/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-417/V438-native-observer-diagnostic/diagnostic-03-native-surfaces/receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-417/V438-native-observer-diagnostic/native-f1e2e3b5220b.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-417/V438-native-observer-diagnostic/native-5b81e94d3d2d.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-417/V438-native-observer-diagnostic/diagnostic-04-intersection/receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-417/V438-native-observer-diagnostic/diagnostic-05-intersection-disconnect-ab/receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-417/V438-native-observer-diagnostic/PNG-mapping.tsv"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Not operational/owner acceptance."
+      },
+      "created_at": "2026-12-17",
+      "updated_at": "2026-12-17",
+      "source_paths": [
+        "server/Editor/parts/scripts/v134-thumbnail-virtualization.js"
+      ],
+      "notes": "Discovered by RR-247. Diagnostic already observed the defect; this NOT_RUN is solely the unexecuted product correction and regression. Do not overlap execution while RR-247 is active."
     }
   ],
   "defects": [],
@@ -18101,7 +18150,8 @@
       "RR-413",
       "RR-414",
       "RR-415",
-      "RR-416"
+      "RR-416",
+      "RR-417"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -18115,7 +18165,7 @@
       "BLOCKED": 11,
       "FAIL": 18,
       "IN_PROGRESS": 1,
-      "NOT_RUN": 11
+      "NOT_RUN": 12
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -18274,9 +18324,10 @@
       "RR-413",
       "RR-414",
       "RR-415",
-      "RR-416"
+      "RR-416",
+      "RR-417"
     ],
-    "follow_up_count": 126,
+    "follow_up_count": 127,
     "candidate_commit": "0c0e667d91be47bb0792f4faa8874392562f0383",
     "candidate_tree": "40da8763b4d63b711dfb8da3f642b2d566bb0e02",
     "candidate_version": "V438",
