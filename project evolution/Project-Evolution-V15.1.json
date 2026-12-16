@@ -16346,7 +16346,7 @@
       "reproduction_steps": [
         "Use an isolated ordinary unavailable font asset and verify the actual Preview control and visible status; compare healthy route in same build. Determine whether expected refusal, a wait or test locator behavior; do not print through a guard."
       ],
-      "observed": "Healthy exact V435 opens the actual 15-page portal. Ordinary unavailable two fonts again yield 63 warnings plus 18 DPI; the real Preview facade button detached while click was being attempted, so intended unavailable-font preview outcome is still unproven. No native PDF in this follow-up.",
+      "observed": "The actual frozen preview opens and shows all 15 matching ordered pages even when both existing font assets are temporarily unavailable. The visible Persian preflight reports 0 errors/81 warnings with explicit substitute-font wording, versus 0/18 with both fonts loaded; the independent typed Graphics report confirms 63 font failures plus 18 DPI. Real keyboard activation succeeded after the fault-case pointer lookup did not; earlier combined case remains an actionability observation, not a refusal. Source seed unchanged. No native print in this follow-up.",
       "expected": "Visible explicit outcome for frozen preview with missing authored fonts; normal preview unchanged; never silently report that a failed-font PDF was run.",
       "severity": "medium",
       "source_commit": "4f7a7b306db35063f848b058916fb7d57e7fd38b",
@@ -16358,8 +16358,8 @@
       ],
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-409"
@@ -16367,7 +16367,8 @@
       "evidence_required": "Exact product source review plus real UI screenshot/receipt of ordinary unavailable-font preview outcome.",
       "evidence": [
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-409/V435-native-font-qualification.json",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-410/V435-preview-failure-triage-checkpoint.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-410/V435-preview-failure-triage-checkpoint.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-410/V435-visible-preview-healthy-and-unavailable-fonts.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -17441,12 +17442,12 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-410",
+    "current_task": "RR-290",
     "execution_summary": {
-      "PASS": 256,
+      "PASS": 257,
       "BLOCKED": 10,
       "FAIL": 37,
-      "IN_PROGRESS": 3,
+      "IN_PROGRESS": 2,
       "NOT_RUN": 14
     },
     "source_scope_count": 307,
@@ -17473,12 +17474,12 @@
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
       "task": "RR-410",
-      "recorded_at": "2026-12-16T17:14:07.548Z",
-      "execution_status": "IN_PROGRESS",
-      "input_commit": "4007ace11cdfe8e682da8f518e10e0ad084a0013",
-      "input_tree": "ca0fc8ce79221fcc0f7c38cbc6b11e70a276438e",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-410/V435-preview-failure-triage-checkpoint.json",
-      "scope": "Actual healthy preview screenshot and ordinary asset-failure typed review; intended unavailable-font frozen-preview outcome remains unproven."
+      "recorded_at": "2026-12-16T17:18:40.394Z",
+      "execution_status": "PASS",
+      "input_commit": "57329c063568432723dffd021aeb94845d776a05",
+      "input_tree": "bdb61435def7edd913b3f5ae7acfe01aaedeb10f",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-410/V435-visible-preview-healthy-and-unavailable-fonts.json",
+      "scope": "Paired exact real V435 isolated previews with healthy fonts versus explicit ordinary missing-font fallback warning. Real native print deliberately not invoked for this task."
     },
     "follow_up_ids": [
       "RR-291",
