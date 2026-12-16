@@ -8148,14 +8148,14 @@
         "Switch to three-star profile or edit its revision while a previous refresh is pending.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Delay old five-star live refresh, cancel it and immediately switch active control to the existing three-star query while old isolated upstream reply is pending; verify no mixed or stale rows.",
+      "observed": "Actual request for old 5-star source delayed at real isolated Office body. Source selector protected while pending; Cancel Refresh caused browser net::ERR_ABORTED; switched to saved 3-star source before real held response completed. Exact 12 registered three-star IDs plus new query revision persisted, no mixed data and late real five-star response did not overwrite SQLite revision 40.",
       "expected": "Only current definition's result applied; old response discarded, no mixed data.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -8188,21 +8188,23 @@
         "Switch static/live modes according to UI, reload with mock unavailable, then recover connection.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual simulator process stopped. Static survived real reload with exact prior snapshot and zero snapshot requests. Live explicitly warned cached refresh failed and preserved snapshot. Restarted same isolated simulator, actual Refresh 200 and fresh loadedAt, exact same 12 records and source bindings in SQLite revision 44.",
       "expected": "Static data stable; live refresh policy explicit; no silent replacement or data loss.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-224/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -8211,7 +8213,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-225",
@@ -8226,21 +8228,23 @@
         "Load small/large/square/rectangle fixture photos per record; verify correct role, file identity, size and digest.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Load all four registered photo roles for each of three image-bearing synthetic Office records; verify name/identity, dimensions, bytes and persisted mapping in actual browser and SQLite.",
       "expected": "Correct role-specific image visible and persisted; no cross-project/image mismatch.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-225/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -8249,7 +8253,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-226",
@@ -14646,10 +14650,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-223",
+    "current_task": "RR-225",
     "execution_summary": {
-      "NOT_RUN": 70,
-      "PASS": 163,
+      "NOT_RUN": 68,
+      "PASS": 165,
       "FAIL": 20,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -14677,12 +14681,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-223",
-      "recorded_at": "2026-12-16T01:50:35.020438+00:00",
+      "task": "RR-225",
+      "recorded_at": "2026-12-16T01:52:48.088386+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "c043cfc1dc5788e93a5dd3874b37d5b12da34b64",
-      "input_tree": "cc5b29032ff7bc828b328800ff092ba847faff86",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-223/manifest.json"
+      "input_commit": "c90e779e0c1e081af2d94af98130da4c406a2b31",
+      "input_tree": "84c340df2d01930a30c71251f86dffb660fc36b0",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-225/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

@@ -4,12 +4,73 @@
   "input_commit": "c043cfc1dc5788e93a5dd3874b37d5b12da34b64",
   "input_tree": "cc5b29032ff7bc828b328800ff092ba847faff86",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T05:20:35.024679+03:30",
+  "recorded_at_tehran": "2026-12-16T05:21:23.789162+03:30",
   "started_at": "2026-12-16T01:50:35.020438+00:00",
-  "recorded_at": "2026-12-16T01:50:35.020438+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Delay old five-star live refresh, cancel it and immediately switch active control to the existing three-star query while old isolated upstream reply is pending; verify no mixed or stale rows.",
+  "recorded_at": "2026-12-16T01:51:23.782313+00:00",
+  "status": "PASS",
+  "observed": "Actual request for old 5-star source delayed at real isolated Office body. Source selector protected while pending; Cancel Refresh caused browser net::ERR_ABORTED; switched to saved 3-star source before real held response completed. Exact 12 registered three-star IDs plus new query revision persisted, no mixed data and late real five-star response did not overwrite SQLite revision 40.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/server/tests/PB-V369-SIM-AUDIT-01/hotel_context_switch_pending_actual.cjs",
+      "size": 17607,
+      "sha256": "821ac2b72a586daddee4fa9d7eb1f8291a2d9cf06b09dc34310640aff87fef1f"
+    },
+    {
+      "lab_relative_path": "output/RR-223/results.json",
+      "size": 1021,
+      "sha256": "e37f1a9364144f5e7c83330766aa826f5a96a49d444a766cf7190200698516a7"
+    },
+    {
+      "lab_relative_path": "output/RR-223/isolated-simulator.log",
+      "size": 3327,
+      "sha256": "c2eeb77770bfe48e49105688cb58a0273546b6723f95e206c5f5d4f19879b624"
+    },
+    {
+      "lab_relative_path": "output/RR-223/populated-kestrel.log",
+      "size": 13227,
+      "sha256": "7855625680200a1b6778f3519d47df22f89ede9c74ce0e848fbe5a23009d6e35"
+    },
+    {
+      "lab_relative_path": "output/RR-223/01-real-settings-ready-masked.png",
+      "size": 124236,
+      "sha256": "256ccfc04752db7359e44ee56f36bf9262bef2c3a99cde50d0bde976ae2d71dc"
+    },
+    {
+      "lab_relative_path": "output/RR-223/02-real-test-only-password-retained-masked.png",
+      "size": 132428,
+      "sha256": "145db8189c5c83ba85ad993fa72d5a493c044b4b85cfe57def54bb359c40b25b"
+    },
+    {
+      "lab_relative_path": "output/RR-223/03-real-save-password-cleared.png",
+      "size": 131917,
+      "sha256": "995afee023e5295c1807cffd4c055490f582df078ee9077cd227dbfd424039bb"
+    },
+    {
+      "lab_relative_path": "output/RR-223/04-real-reload-saved-identity-and-empty-password.png",
+      "size": 105045,
+      "sha256": "b9648a824c9b74f93004474cac40fe6c7275cc204137f6c73403a386c30b759a"
+    },
+    {
+      "lab_relative_path": "output/RR-223/05-five-star-before-delayed-refresh.png",
+      "size": 102181,
+      "sha256": "537502e511c712be4869c7531a89486728cdfb6044dd125167a5db14be1d0c81"
+    },
+    {
+      "lab_relative_path": "output/RR-223/06-pending-five-star-source-protected-with-cancel.png",
+      "size": 102078,
+      "sha256": "37d7939a442bc7c88657048f761bd2b0c57e7cdd1acab4e43fb0e6e663a04e6d"
+    },
+    {
+      "lab_relative_path": "output/RR-223/07-newly-bound-three-star-exact-results.png",
+      "size": 102293,
+      "sha256": "30e89ed80d849dc3eb346904494f5ede4327e53ef4fcc3e2e811906bf573429c"
+    },
+    {
+      "lab_relative_path": "output/RR-223/08-late-old-response-did-not-replace-new-three-star.png",
+      "size": 102293,
+      "sha256": "30e89ed80d849dc3eb346904494f5ede4327e53ef4fcc3e2e811906bf573429c"
+    }
+  ]
 }
