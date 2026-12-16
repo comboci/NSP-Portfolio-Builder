@@ -16209,12 +16209,14 @@
       "phase": "19-FOLLOW-UP",
       "severity": "low",
       "source_commit": "69de518b6b9ffaba3b95fd3f73c7e6bded11ee50",
-      "fix_commit": null,
+      "fix_commit": "580f48698aa96749c79252becd15f97a9dfed1d0",
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "verified",
+      "execution_status": "PASS",
       "execution_mode": "source_audit",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-407/exact-detached-restore-fixture.json"
+      ],
       "prerequisites": [
         "RR-383"
       ],
@@ -16237,7 +16239,7 @@
         "Run PB-AUD-08 from exact current and former application base. Supply the true detached workspace replacement planner in the fixture rather than a weaker stub and verify migration-before-write, failure rollback and unchanged ownership.",
         "Keep RR-375 real Restore Runtime evidence separate; do not mistake a missing mock dependency for a failed application Restore."
       ],
-      "observed": "Existing PB-AUD-08 test failed on both verified V429 parent and V431 prepared source from ReferenceError prepareWorkspaceReplacement is not defined. Test does not reach the normal application Restore command.",
+      "observed": "Inherited PB-AUD-08 failed on exact V429 and V434 with a missing fixture dependency. It now executes the exact authored replacement planner and archived-scene walker rather than an inline surrogate. On both release inputs: migration runs on detached active/inactive backup before writing, declined/missing planner/missing archived backup style make no write or ownership change (even if destination has the style), failed and uncertain writes preserve the owner and uncertain write blocks recovery, and a confirmed valid backup writes once without legacy definitions. Full query suite on both is 23/24; only the separately tracked Hotel Context maintained-source alias mismatch (RR-408) remains. No application Restore implementation or product version changed, and this scoped source-only PASS is not a new browser/SQL Service Restore qualification.",
       "expected": "The exact inherited assertion runs against the current detached planner and verifies unchanged security, ordinary validation and rollback contract.",
       "source_paths": [
         "server/Editor/v355-query.test.cjs",
@@ -17391,13 +17393,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-407",
+    "current_task": "RR-408",
     "execution_summary": {
-      "PASS": 253,
+      "PASS": 254,
       "BLOCKED": 10,
       "FAIL": 37,
       "IN_PROGRESS": 2,
-      "NOT_RUN": 17
+      "NOT_RUN": 16
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -17422,13 +17424,13 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-406",
-      "recorded_at": "2026-12-16T16:55:29.249Z",
+      "task": "RR-407",
+      "recorded_at": "2026-12-16T16:57:30.004Z",
       "execution_status": "PASS",
-      "input_commit": "162fda75f4ecb9b1d43f21cdba031797840ad94a",
-      "input_tree": "e483aa49006ce3986485982cd1946419b9a18ffa",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-406/V434-original-graphics-requalification.json",
-      "scope": "Exact V434 73-page original-backed requalification with layout evidence and synthetic last-page fit/overflow controls; warning remediation and physical print separate."
+      "input_commit": "1cbdf931344911c1b2b1c1005b03b55e1383e0c7",
+      "input_tree": "f27f5f154502895983084052db2477326026f9f1",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-407/exact-detached-restore-fixture.json",
+      "scope": "Exact inherited detached planner verification across V429 and V434; separate known RR-408 failure remains."
     },
     "follow_up_ids": [
       "RR-291",
