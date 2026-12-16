@@ -9036,14 +9036,14 @@
         "Seed 100+ pages and many objects/assets with known expected counts; measure startup/render/save memory and latency.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Seed a disposable 120-page portfolio through normal workspace PUT; measure real dashboard, editor and last-page SQLite save.",
+      "observed": "Actual V400 120-page portfolio and 1,343 authored atoms with 317 existing assets: dashboard 1.835 s, editor plus last page 74.821 s, observed browser action to HTTP 200 save 37.165 s; exact SQLite revision 90 and all IDs/object counts/assets unchanged except intended rename. Browser heap and DOM sampled. Single LAB run not a speed acceptance; latency investigation RR-363.",
       "expected": "Measured baseline, no crash/lost records, bottlenecks evidenced; no invented speed claims.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -9076,21 +9076,23 @@
         "Run deterministic 100 create/edit/delete cycles across projects/pages/objects with intermittent reload.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "100 deterministic normal CRUD cycles ran serially through live Kestrel/SQLite: all 300 HTTP writes 200, revision 20 to 320. Every record and object verified before deleting; every baseline compared afterward. 12 real browser reload observations. SQLite integrity and no synthetic orphan rows; original unchanged.",
       "expected": "Final logical state matches operation oracle; integrity and orphan checks clean.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-246/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -9099,7 +9101,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-247",
@@ -9114,21 +9116,23 @@
         "Run 30 Office preview/refresh/image cycles including faults and route changes; track heap/network handles/timers.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "30 normal read and Refresh/Load Images stress cycles on isolated Office HTTP provider; controlled 503 and ordinary missing media, real screenshots and retained-state checks.",
       "expected": "No growing leaked requests/observers, no stale snapshots; report measured growth and exact counts.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -9137,7 +9141,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-248",
@@ -14201,6 +14205,49 @@
         "server/Program.cs",
         "server/SqliteRecovery.cs"
       ]
+    },
+    {
+      "id": "RR-363",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 273,
+      "phase": "19-FOLLOW-UP",
+      "title": "Profile high DOM and latency in the large page-first workspace",
+      "type": "performance_investigation",
+      "screen_or_flow": "Dashboard to editor and last-page rename on normal 120-page SQLite workspace",
+      "reproduction_steps": [
+        "Use the registered 120-page isolated workload and comparison controls at 43 pages.",
+        "Independently time editor mount separately from last-page scroll and SQLite request, compare native DOM/React work and per-proc load."
+      ],
+      "observed": "Single witnessed V400 baseline, not an SLA: 74.821 s to last editor page and 37.165 s to rename receipt; 128,780 CDP DOM nodes at the editor sample. Root causes and repeatability not determined.",
+      "expected": "Identify whether offscreen pages, normal fitting/inspection, nested React observation, server roundtrip or host contention drive measured latency; keep original correctness and form no SLA from a single sample.",
+      "severity": "medium",
+      "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-245"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-363/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/editor-engine.js",
+        "server/Frontend/src/legacy-surface.tsx",
+        "server/Frontend/src/runtime.ts"
+      ]
     }
   ],
   "defects": [],
@@ -15214,13 +15261,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-245",
+    "current_task": "RR-247",
     "execution_summary": {
-      "NOT_RUN": 49,
-      "PASS": 184,
+      "NOT_RUN": 47,
+      "PASS": 186,
       "FAIL": 31,
       "BLOCKED": 7,
-      "IN_PROGRESS": 1
+      "IN_PROGRESS": 2
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -15245,12 +15292,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-245",
-      "recorded_at": "2026-12-16T03:31:27.203731+00:00",
+      "task": "RR-247",
+      "recorded_at": "2026-12-16T03:38:48.474734+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "9606882ac6a058e875254ddeeec53f43b2b8068c",
-      "input_tree": "e1ca3fbf62a767d419b998e876cd6c214634ac72",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-245/manifest.json"
+      "input_commit": "f1fb5113cbf9b44aea904d775c6399794e07ce58",
+      "input_tree": "a0833c1a0c89a6ba2c44552eaa06a966a7c3e2b0",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

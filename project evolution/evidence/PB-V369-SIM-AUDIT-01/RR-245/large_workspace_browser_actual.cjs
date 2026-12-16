@@ -1,0 +1,58 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{randomUUID,createHash}=require('node:crypto'),{spawn}=require('node:child_process'),{once}=require('node:events'),{DatabaseSync}=require('node:sqlite');
+const {chromium}=require('/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const lab=fs.realpathSync(process.env.PB_LAB),repo=path.join(lab,'repo'),out=path.join(lab,'output/RR-245'),seed=fs.realpathSync(process.argv[2]);
+assert.equal(fs.readFileSync(path.join(lab,'.pb-disposable'),'utf8').trim(),'PB-V369-SIM-AUDIT-01');
+assert(seed.startsWith(path.join(lab,'data')+path.sep));assert.deepEqual(fs.readFileSync('/proc/net/dev','utf8').trimEnd().split('\n').slice(2).map(x=>x.split(':')[0].trim()),['lo']);
+const url='http://127.0.0.1:'+process.env.PB_APP_PORT, dll=path.join(repo,'server/bin/Release/net10.0/NSP.Portfolio.Server.dll'), wait=ms=>new Promise(r=>setTimeout(r,ms));
+const sha=b=>createHash('sha256').update(b).digest('hex'), r={status:'FAIL',timingsMs:{},samples:{}};let server,browser,page;
+fs.mkdirSync(out,{recursive:true});
+async function json(route){for(let i=0;i<120;i++){try{const x=await fetch(url+route);if(x.ok)return x.json();}catch{}await wait(100);}throw Error('No response '+route);}
+const files=folder=>fs.readdirSync(folder,{recursive:true,withFileTypes:true}).filter(x=>x.isFile()).map(x=>[path.relative(folder,path.join(x.parentPath,x.name)),sha(fs.readFileSync(path.join(x.parentPath,x.name)))]).sort();
+(async()=>{try{
+ const originalHash=sha(fs.readFileSync(seed)), data=fs.mkdtempSync(path.join(lab,'data','rr245-large-')), db=path.join(data,'database/Portfolio.db');
+ fs.mkdirSync(path.dirname(db));const x=new DatabaseSync(seed,{readOnly:true});x.prepare('VACUUM INTO ?').run(db);x.close();
+ const ready=new DatabaseSync(db);assert.equal(ready.prepare('PRAGMA journal_mode=WAL').get().journal_mode,'wal');ready.close();fs.cpSync(path.join(path.dirname(path.dirname(seed)),'assets'),path.join(data,'assets'),{recursive:true});
+ const beforeAssets=files(path.join(data,'assets'));
+ const stamp=performance.now();const log=fs.openSync(path.join(out,'kestrel.log'),'w');server=spawn('dotnet',[dll],{cwd:path.join(repo,'server'),env:{...process.env,Portfolio__DataRoot:data},stdio:['ignore',log,log]});fs.closeSync(log);
+ const health=await json('/api/health');assert.equal(health.databaseProvider,'SQLite');r.timingsMs.kestrelHealth=Math.round(performance.now()-stamp);
+ const snapshot=await json('/api/v1/workspace');const model=JSON.parse(snapshot.payload), id=model.activeWorkspaceId, pf=model.portfolios.find(x=>x.id===model.activePortfolioId);
+ assert.equal(pf.pages.length,43);const existing=pf.pages.map(p=>[p.id,p.title,p.visualObjects.length]);
+ const cover=pf.pages[0];assert.equal(cover.visualObjects.length,52);const prototype=cover.visualObjects.filter(x=>x.type==='text'||x.type==='block').slice(0,12);assert.equal(prototype.length,12);
+ const pages=Array.from({length:77},(_,i)=>{
+  const clone=structuredClone(cover);clone.id=randomUUID();clone.title='RR245 Synthetic Load '+String(i+1).padStart(3,'0');clone.locked=false;clone.contentLocked=false;
+  for(const field of ['snapshot','layers','layerOrder','nspRepeat','createdAt','createdBy','pageOrder'])delete clone[field];
+  clone.visualObjects=structuredClone(prototype);clone.visualObjects.forEach(o=>{o.id=randomUUID();o.locked=false;delete o.layerOwnerId;delete o.layerOrigin;});
+  clone.objectOrder=clone.visualObjects.map(o=>JSON.stringify(['page',clone.id,o.id]));
+  return clone;
+ });
+ pf.pages.push(...pages);model.pages=pf.pages;const payload=JSON.stringify(model);r.normalPayloadUtf16=payload.length;assert(payload.length<16000000);const body=JSON.stringify({expectedRevision:snapshot.revision,payload});
+ const t=performance.now(),seeded=await fetch(url+'/api/v1/workspace',{method:'PUT',headers:{accept:'application/json','content-type':'application/json','X-NSP-Write':'1'},body});r.seedHttp=seeded.status;const seededAck=await seeded.text();assert.equal(seeded.status,200,JSON.stringify(seededAck));r.timingsMs.ordinarySeedWrite=Math.round(performance.now()-t);
+ const measured=await json('/api/v1/workspace');assert.equal(measured.revision,snapshot.revision+1);const authoritative=JSON.parse(measured.payload).portfolios.find(p=>p.id===pf.id);
+ assert.deepEqual(authoritative.pages.slice(0,43).map(p=>[p.id,p.title,p.visualObjects.length]),existing);assert.equal(authoritative.pages.length,120);
+ const objects=authoritative.pages.reduce((a,p)=>a+p.visualObjects.length,0);assert.equal(objects,existing.reduce((a,p)=>a+p[2],0)+77*12);
+ r.counts={pages:120,addedPages:77,authoredAtoms:objects,originalMediaFiles:beforeAssets.length,normalFixtureWriteRevision:measured.revision};
+ browser=await chromium.launch({executablePath:path.join(lab,'tools/chrome-headless-shell-linux64/chrome-headless-shell'),headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--disable-background-networking']});
+ const context=await browser.newContext({locale:'fa-IR',viewport:{width:1920,height:1200},serviceWorkers:'block'});page=await context.newPage();page.setDefaultTimeout(45000);
+ const session=await context.newCDPSession(page);await session.send('Performance.enable');
+ const memory=async()=>{const m=Object.fromEntries((await session.send('Performance.getMetrics')).metrics.map(a=>[a.name,a.value]));const proc=fs.readFileSync('/proc/'+server.pid+'/status','utf8');return {chromiumJSHeapUsedBytes:m.JSHeapUsedSize,chromiumJSHeapTotalBytes:m.JSHeapTotalSize,domNodes:m.Nodes,jsEventListeners:m.JSEventListeners,kestrelRssKb:Number(proc.match(/^VmRSS:\s+(\d+)/m)?.[1])};};
+ const shot=n=>page.screenshot({path:path.join(out,n+'.png'),animations:'disabled'});
+ const start=performance.now();await page.goto(url+'/',{waitUntil:'domcontentloaded'});await page.getByRole('heading',{name:'داشبورد پورتفولیو',exact:true}).waitFor();r.timingsMs.browserDashboard=Math.round(performance.now()-start);r.samples.dashboard=await memory();await shot('01-real-dashboard-with-large-workspace');
+ const project=page.locator('.pb-sidebar'), group=project.locator('.ant-menu-submenu-title').filter({hasText:/^فایل$/});if(await group.getAttribute('aria-expanded')!=='true')await group.click();
+ await project.locator('[role=menuitem]').filter({hasText:/^پروژه‌ها$/}).click();
+ const row=page.locator('.pb-content tr[data-row-key="'+id+'"]'), expand=row.locator('button.ant-table-row-expand-icon');if(await expand.getAttribute('aria-expanded')!=='true')await expand.click();
+ const open=row.locator('xpath=following-sibling::tr[1]').locator('button').filter({hasText:/^باز کردن$/}).nth(model.portfolios.findIndex(p=>p.id===pf.id));
+ const editor=page.locator('.pb-content [data-v13-editor]').first(), editStart=performance.now();await open.click({noWaitAfter:true});await editor.waitFor();
+ const last=pages.at(-1), card=page.locator('.pb-content').getByText('120. '+last.title,{exact:true}).filter({visible:true}).first();await card.waitFor();
+ await card.click();await page.locator('.v287-page-slot[data-v287-active=true] [data-v13-page-id="'+last.id+'"]').waitFor();r.timingsMs.editorAndLastPage=Math.round(performance.now()-editStart);r.samples.editor=await memory();await shot('02-last-real-page-in-large-workspace');
+ await card.click({button:'right'});await page.locator('.v223-page-context button').filter({hasText:/^تغییر نام صفحه/}).click();
+ const form=page.getByRole('dialog',{name:'ورود مقدار',exact:true});const newTitle=last.title+' confirmed save';await form.getByRole('textbox').fill(newTitle);
+ const real=page.waitForResponse(x=>x.request().method()==='PUT'&&new URL(x.url()).pathname==='/api/v1/pages');
+ const writing=performance.now();await form.getByRole('button',{name:'تأیید',exact:true}).click();const ack=await real;assert.equal(ack.status(),200);r.timingsMs.lastPageSaveReceipt=Math.round(performance.now()-writing);
+ const final=await json('/api/v1/workspace');assert.equal(final.revision,measured.revision+1);const docs=JSON.parse(final.payload).portfolios.find(y=>y.id===pf.id).pages;
+ assert.deepEqual(docs.map(p=>[p.id,p.title,p.visualObjects.length]),authoritative.pages.map(p=>[p.id,p.id===last.id?newTitle:p.title,p.visualObjects.length]));
+ assert.deepEqual(files(path.join(data,'assets')),beforeAssets);assert.equal(sha(fs.readFileSync(seed)),originalHash);
+ const q=new DatabaseSync(db,{readOnly:true});assert.equal(q.prepare('PRAGMA integrity_check').get().integrity_check,'ok');assert.deepEqual(q.prepare('PRAGMA foreign_key_check').all(),[]);assert.equal(q.prepare('SELECT count(*) c FROM PB_Page WHERE ProjectId=? AND PortfolioId=?').get(id,pf.id).c,120);q.close();
+ await page.locator('.pb-content').getByText('120. '+newTitle,{exact:true}).filter({visible:true}).first().waitFor();await shot('03-actual-save-confirmed-in-large-workspace');r.samples.afterSave=await memory();r.finalRevision=final.revision;r.status='PASS';
+}catch(e){r.error=e.stack;process.exitCode=1;if(page)await page.screenshot({path:path.join(out,'current-failure.png'),animations:'disabled'}).catch(()=>{});}
+finally{if(browser)await Promise.race([browser.close(),wait(2000)]);if(server&&server.exitCode===null&&server.signalCode===null){const e=once(server,'exit');server.kill('SIGTERM');await Promise.race([e,wait(2000)]);}r.utc=new Date().toISOString();fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(r,null,2)+'\n');console.log(JSON.stringify(r));}})();
