@@ -28,14 +28,24 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
  const originalText=()=>node instanceof HTMLInputElement||node instanceof HTMLTextAreaElement?node.value:'';
  const visibleText=useRef<HTMLInputElement|HTMLTextAreaElement|null>(null);
  const mirroredText=useRef(originalText());
+ const [credentialMirror,setCredentialMirror]=useState({value:originalText(),reset:0});
  // Let the browser own the live editor value, caret and undo stack. Mirror
  // explicit changes made by the legacy engine without replaying local input.
  useLayoutEffect(()=>{
   const value=originalText();
   if(value===mirroredText.current)return;
   mirroredText.current=value;
+  if(node instanceof HTMLInputElement&&node.type==='password')setCredentialMirror(previous=>({...previous,value}));
   const control=visibleText.current;if(control&&control.value!==value)control.value=value;
  },[node,epoch]);
+ // When a credential's identity changes, clear the actual mirrored input
+ // synchronously as well as the engine's source value, before the next click.
+ useLayoutEffect(()=>{
+  if(!(node instanceof HTMLInputElement)||node.type!=='password')return;
+  const clear=()=>{mirroredText.current='';if(visibleText.current)visibleText.current.value='';setCredentialMirror(previous=>({value:'',reset:previous.reset+1}));};
+  node.addEventListener('pb-clear-credential',clear);
+  return()=>node.removeEventListener('pb-clear-credential',clear);
+ },[node]);
  const ref=(visible:any)=>{
   const control=visible?.input||visible?.resizableTextArea?.textArea||visible?.nativeElement||visible;
   visibleText.current=control instanceof HTMLInputElement||control instanceof HTMLTextAreaElement?control:null;
@@ -86,7 +96,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
  if(node.type==='radio')return <Radio ref={ref} name={node.name?'pb-visible-'+runtime.id+'-'+node.name:undefined} value={node.value} checked={node.checked} disabled={node.disabled} aria-label={title} onChange={()=>runtime.fire(node,'click')}/>;
  if(node.type==='range')return <Slider min={Number(node.min)||0} max={Number(node.max)||100} step={node.step==='any'?0.1:Number(node.step)||1} value={Number(node.value)} disabled={node.disabled} onChange={input} onChangeComplete={()=>runtime.fire(node,'change')}/>;
  if(node.type==='number')return <InputNumber ref={ref} {...common} value={node.value===''?null:Number(node.value)} min={node.min?Number(node.min):undefined} max={node.max?Number(node.max):undefined} step={node.step==='any'?0.1:Number(node.step)||1} style={{width:'100%'}} onChange={input} onBlur={()=>runtime.fire(node,'change')}/>;
- if(node.type==='password')return <Input.Password ref={ref} {...common} autoComplete={node.autocomplete} defaultValue={originalText()} maxLength={node.maxLength>0?node.maxLength:undefined} onChange={e=>textInput(e.target.value)} onBlur={()=>runtime.fire(node,'change')}/>;
+ if(node.type==='password')return <Input.Password key={credentialMirror.reset} ref={ref} {...common} autoComplete={node.autocomplete} value={credentialMirror.value} maxLength={node.maxLength>0?node.maxLength:undefined} onChange={e=>{textInput(e.target.value);setCredentialMirror(previous=>({...previous,value:originalText()}));}} onBlur={()=>runtime.fire(node,'change')}/>;
  const list=node.getAttribute('list'),datalist=list?runtime.shadow.getElementById(list):null;
  if(datalist)return <AutoComplete value={node.value} options={[...datalist.querySelectorAll('option')].map(o=>({value:o.value,label:o.label||o.value}))} onChange={input} onSelect={commit} filterOption={(term,option)=>String(option?.label).toLocaleLowerCase().includes(term.toLocaleLowerCase())}><Input {...common} onBlur={()=>runtime.fire(node,'change')}/></AutoComplete>;
  return <Input ref={ref} {...common} type={['color','date','time','email','url','search'].includes(node.type)?node.type:'text'} defaultValue={originalText()} maxLength={node.maxLength>0?node.maxLength:undefined} autoComplete={node.autocomplete} onChange={e=>textInput(e.target.value)} onBlur={()=>runtime.fire(node,'change')} onPressEnter={()=>{runtime.fire(node,'change');if(node.form)node.form.requestSubmit();}}/>;

@@ -3,13 +3,49 @@
   "task": "RR-193",
   "input_commit": "f215c643e27495b9edd9110118de80fd29a6feeb",
   "input_tree": "07fdc7af02aa8abc95d6afba44e3958375b1068e",
-  "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T04:30:57.947159+03:30",
-  "started_at": "2026-12-16T01:00:57.942016+00:00",
-  "recorded_at": "2026-12-16T01:00:57.942016+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Use two separate synthetic loopback Office instances with distinct accounts. Edit identity during held read, verify credential re-entry, actual B save and stale A rejection without new Office network requests.",
+  "attempt": 2,
+  "recorded_at_tehran": "2026-12-16T04:34:28.972637+03:30",
+  "started_at": "2026-12-16T01:02:28.252393+00:00",
+  "recorded_at": "2026-12-16T01:04:28.966533+00:00",
+  "status": "PASS",
+  "observed": "Actual V395 loopback A and B distinct account/server IDs. A real query in flight during edit; no B request until typing new credentials, mirror/original passwords both empty. A serialized read 200, then B accepted save, stale A 409 with zero upstream calls, new read B only HTTP200. Same-identity RR192 regression passed in same run; workspace remains rev20.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "output/RR-193/results.json",
+      "size": 670,
+      "sha256": "88339da93752741bd7319cabb1c73adcc60f3abe983b4f6a96b1155cf6e883e1"
+    },
+    {
+      "lab_relative_path": "output/RR-193/01-real-settings-ready-masked.png",
+      "size": 111923,
+      "sha256": "380ddfcd8b57d0ca884caf015ce651f2b8cb9300cdd957a6a253e3721febe559"
+    },
+    {
+      "lab_relative_path": "output/RR-193/02-real-test-only-password-retained-masked.png",
+      "size": 118843,
+      "sha256": "04a11604af4f8366982137a39f1f8f13d5a7621fac058732afc87a61b374ab54"
+    },
+    {
+      "lab_relative_path": "output/RR-193/03-real-save-password-cleared.png",
+      "size": 118374,
+      "sha256": "6dba056fbb0e43ee1a9d7b715993cee732d09cc9ddf4a8f8d94ad3534dca442e"
+    },
+    {
+      "lab_relative_path": "output/RR-193/04-real-reload-saved-identity-and-empty-password.png",
+      "size": 93150,
+      "sha256": "f145377b23b82c4496778379af1b0182ef89c2fec601094f748289b9016e686c"
+    },
+    {
+      "lab_relative_path": "output/RR-193/05-identity-switch-requires-reentry.png",
+      "size": 95951,
+      "sha256": "be201da48545d5f4316374bd6f3cea816fc3d27a869543973e9f18f9676d767e"
+    },
+    {
+      "lab_relative_path": "output/RR-193/06-source-b-saved-without-leak.png",
+      "size": 101464,
+      "sha256": "80595fa12e00fb939aaebdd9598382a47a734eee3f559295800dc891ea3a75eb"
+    }
+  ]
 }

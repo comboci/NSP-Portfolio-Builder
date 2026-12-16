@@ -338,14 +338,17 @@
   const reload=btn('Reload Settings',()=>void loadSettings());
   actions.append(test,save,reload);host.append(title,note,form,actions,message);
   let busy=false,ready=false,observedConnection=null;
-  let savedIdentity=null, testedIdentity=null;
+  let savedIdentity=null, testedIdentity=null, passwordIdentity=null;
   const identity=()=>JSON.stringify([url.value.trim(),username.value.trim()]);
+  const clearPassword=()=>{
+   password.value='';passwordIdentity=null;password.dispatchEvent(new Event('pb-clear-credential'));
+  };
   const clearTest=()=>{
-   password.value='';testedIdentity=null;
+   clearPassword();testedIdentity=null;
    password.placeholder=identity()===savedIdentity?'Saved securely — leave blank to retain':'Enter password';
    if(ready&&!busy)statusText(message,'Connection details changed. Test or save again.');
   };
-  const forgetPassword=()=>{password.value='';testedIdentity=null;};
+  const forgetPassword=()=>{clearPassword();testedIdentity=null;};
   const detach=new MutationObserver(()=>{
    if(!host.isConnected||!host.contains(password)){
     forgetPassword();detach.disconnect();window.removeEventListener('pagehide',forgetPassword);
@@ -354,12 +357,13 @@
   detach.observe(document.body,{childList:true,subtree:true});
   window.addEventListener('pagehide',forgetPassword);
   for(const input of [url,username])input.addEventListener('input',clearTest);
-  password.addEventListener('input',()=>{testedIdentity=null;});
+  password.addEventListener('input',()=>{testedIdentity=null;passwordIdentity=identity();});
   const buttons=()=>{test.disabled=save.disabled=busy||!ready;reload.disabled=busy;url.disabled=username.disabled=password.disabled=busy;};
   async function submit(commit){
    if(busy||!ready||officeConfigurationPending)return;
    const target=identity();
    if(testedIdentity!==null&&testedIdentity!==target)clearTest();
+   if(passwordIdentity!==target)clearPassword();
    if(!password.value&&target!==savedIdentity){
     statusText(message,'Enter the password for this server and user.');password.focus();return;
    }
@@ -385,10 +389,10 @@
     if(reloadNeeded){ready=false;resetOfficeStatus(null);}
     statusText(message,String(error.message||error)+(reloadNeeded?' · Reload Settings before another save.':''));
    }
-   finally{if(testedIdentity===null)password.value='';if(commit)officeConfigurationPending=false;payload.password='';busy=false;buttons();}
+   finally{if(testedIdentity===null)clearPassword();if(commit)officeConfigurationPending=false;payload.password='';busy=false;buttons();}
   }
   async function loadSettings(){
-   if(busy||officeConfigurationPending)return;testedIdentity=savedIdentity=null;password.value='';busy=true;ready=false;buttons();
+   if(busy||officeConfigurationPending)return;testedIdentity=savedIdentity=null;clearPassword();busy=true;ready=false;buttons();
    try{
     const r=await readOfficeStatus();
     if(!host.isConnected)return;

@@ -6948,14 +6948,14 @@
         "Switch between two independent simulator instances/users while testing/saving and while queries in flight.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Use two separate synthetic loopback Office instances with distinct accounts. Edit identity during held read, verify credential re-entry, actual B save and stale A rejection without new Office network requests.",
+      "observed": "Actual V395 loopback A and B distinct account/server IDs. A real query in flight during edit; no B request until typing new credentials, mirror/original passwords both empty. A serialized read 200, then B accepted save, stale A 409 with zero upstream calls, new read B only HTTP200. Same-identity RR192 regression passed in same run; workspace remains rev20.",
       "expected": "No reuse of old credentials or stale connection identity; reentry required and correct safe failure.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -6988,21 +6988,23 @@
         "Serve current schema with options/related capabilities, then legacy schema lacking optional fields/options/supportsRelated.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual Portfolio/isolated Office: modern advertises two options and related returns two correct projects/person 2001. Legacy missing optional fields explicitly reported; old hotel name fallback and blank description correct, optional system dictionary populates, and with HTTP503 warning plus manual ID still works. Unsupported filter/join both explicit HTTP400 and no upstream unfiltered query, SQLite revision unchanged.",
       "expected": "Supported fields usable; optional display fallback valid, unsupported filtering/join reported without silent dropping.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-194/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -7011,7 +7013,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-195",
@@ -7026,21 +7028,23 @@
         "Inject duplicate/unknown fields, wrong type, excessive options, missing mandatory field and invalid operators.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual SQLite/Office simulator: five malformed schemas duplicate, wrong type, 1001 options, missing mandatory, invalid operator returned 502 on schema and compilation, no upstream query. Known extension rule quarantined well-formed unknown field from visible normalized schema and request using it received 400 with no dispatch. Normal schema and preview restored; no workspace write.",
       "expected": "Invalid schema rejected; no query compiled with unavailable capability.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-195/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -7049,7 +7053,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-196",
@@ -7064,21 +7068,23 @@
         "Delay headers/body, abort mid-response, stop/restart mock while loading schema/preview.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual Office query/browser faults: paced loopback delayed header/body, controlled response cutoff, stop/start simulator, real timeout and recovery.",
       "expected": "No hanging UI or stale data; clear retryable error; cancellation frees requests.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-196/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -7087,7 +7093,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-197",
@@ -13459,6 +13465,48 @@
         "server/Editor/repository-bridge.js",
         "server/ProjectZip.cs"
       ]
+    },
+    {
+      "id": "RR-348",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 258,
+      "phase": "19-FOLLOW-UP",
+      "title": "Clear mirrored credential input immediately when Office identity changes",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Settings > NSPOffice Connection > change Server URL or User Name while retaining typed password",
+      "reproduction_steps": [
+        "On two isolated fake Office sources type an A secret, change form URL/user to B with a read in flight, compare only input lengths and network counts.",
+        "Retest browser once rendered field and identity guard are repaired."
+      ],
+      "observed": "Actual V394 browser and original lengths 36/0, no request to alternate. Actual V395 controlled field both 0/0 on identity change and no request until reentry; same-identity Test→Save positive and password cleared after Save/reload. No credential values captured.",
+      "expected": "Both visible and source password inputs clear immediately, local warning asks for re-entry, no request to new identity without typed credentials; unchanged test-then-save for same identity.",
+      "severity": "high",
+      "source_commit": "f215c643e27495b9edd9110118de80fd29a6feeb",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-193"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-348/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Frontend/src/legacy-surface.tsx",
+        "server/Editor/parts/scripts/v355-data-query.js"
+      ]
     }
   ],
   "defects": [],
@@ -14412,10 +14460,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-193",
+    "current_task": "RR-196",
     "execution_summary": {
-      "NOT_RUN": 100,
-      "PASS": 130,
+      "NOT_RUN": 97,
+      "PASS": 134,
       "FAIL": 20,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -14443,12 +14491,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-193",
-      "recorded_at": "2026-12-16T01:00:57.942016+00:00",
+      "task": "RR-196",
+      "recorded_at": "2026-12-16T01:06:07.225130+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "f215c643e27495b9edd9110118de80fd29a6feeb",
-      "input_tree": "07fdc7af02aa8abc95d6afba44e3958375b1068e",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-193/manifest.json"
+      "input_commit": "302354c6502104bc3be32952fa419874b61cc6c9",
+      "input_tree": "7c8740c6a29decbebf7fdc7e3d3a21319a420e5c",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-196/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
