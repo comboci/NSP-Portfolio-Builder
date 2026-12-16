@@ -6,6 +6,8 @@ import {PortfolioApp} from './PortfolioApp';
 import {PortfolioRuntime} from './runtime';
 import type {PortfolioHandle,PortfolioServices} from './contracts';
 import styles from './portfolio.css?inline';
+import centralStyleStyles from '../../Editor/parts/styles/v93-central-style.css?inline';
+import workFeatureStyles from '../../Editor/parts/styles/work-feature.css?inline';
 export type {PortfolioHandle,PortfolioServices} from './contracts';
 
 const mounts=new WeakMap<HTMLElement,PortfolioHandle>();
@@ -13,7 +15,7 @@ export function mountPortfolio(container:HTMLElement,services:PortfolioServices)
  if(mounts.has(container))throw Error('Portfolio is already mounted in this container.');
  const shadow=container.shadowRoot||container.attachShadow({mode:'open'});
  if(shadow.childNodes.length)throw Error('Portfolio requires an empty module container.');
- const css=document.createElement('style');css.textContent=styles;shadow.append(css);
+ const css=document.createElement('style');css.textContent=styles+"\n"+workFeatureStyles+"\n"+centralStyleStyles;shadow.append(css);
  let runtime:PortfolioRuntime;
  try{runtime=new PortfolioRuntime(shadow,services);}catch(error){shadow.replaceChildren();throw error;}
  let root:ReturnType<typeof createRoot>|undefined;

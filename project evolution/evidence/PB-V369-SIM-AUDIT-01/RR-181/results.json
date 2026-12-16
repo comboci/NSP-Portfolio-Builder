@@ -1,0 +1,950 @@
+{
+  "status": "PASS",
+  "health": {
+    "status": "ready",
+    "service": "NSP.Portfolio.Server",
+    "schema": 3,
+    "databaseProvider": "SQLite",
+    "version": "393.0.0",
+    "browserVersion": 393,
+    "protocol": "http",
+    "releaseId": null,
+    "commit": null
+  },
+  "httpStatus": 200,
+  "sqliteInspectorVersion": "3.46.1",
+  "schemaReference": "server/Sqlite/schema3.sql",
+  "schemaSha256": "cbcfbd4d054003deab61bdbf6c920b5d1a7d591ba91c80c9bbd9d10f62d03e08",
+  "actualMasterSqlExactAfterWhitespaceNormalization": true,
+  "databaseFileName": "Portfolio.db",
+  "applicationId": 1314082896,
+  "userVersion": 3,
+  "schemaVersionRows": [
+    1,
+    2,
+    3
+  ],
+  "journalMode": "wal",
+  "integrity": "ok",
+  "foreignKeyCheck": [],
+  "tableDetails": {
+    "PB_Asset": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1,
+          "hidden": 0
+        },
+        {
+          "cid": 1,
+          "name": "MediaType",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0,
+          "hidden": 0
+        },
+        {
+          "cid": 2,
+          "name": "Bytes",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0,
+          "hidden": 0
+        },
+        {
+          "cid": 3,
+          "name": "CreatedAtUtc",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "strftime('%Y-%m-%d %H:%M:%f','now')",
+          "pk": 0,
+          "hidden": 0
+        }
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_PB_Asset_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0
+        }
+      ]
+    },
+    "PB_Backup": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1,
+          "hidden": 0
+        },
+        {
+          "cid": 1,
+          "name": "Name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0,
+          "hidden": 0
+        },
+        {
+          "cid": 2,
+          "name": "WorkspaceRevision",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0,
+          "hidden": 0
+        },
+        {
+          "cid": 3,
+          "name": "Payload",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0,
+          "hidden": 0
+        },
+        {
+          "cid": 4,
+          "name": "CreatedBy",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0,
+          "hidden": 0
+        },
+        {
+          "cid": 5,
+          "name": "CreatedAtUtc",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "strftime('%Y-%m-%d %H:%M:%f','now')",
+          "pk": 0,
+          "hidden": 0
+        },
+        {
+          "cid": 6,
+          "name": "RawOnly",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0,
+          "hidden": 0
+        }
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "IX_PB_Backup_Recent",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        }
+      ]
+    },
+    "PB_Page": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "ProjectId",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1,
+          "hidden": 0
+        },
+        {
+          "cid": 1,
+          "name": "PortfolioId",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2,
+          "hidden": 0
+        },
+        {
+          "cid": 2,
+          "name": "Id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 3,
+          "hidden": 0
+        },
+        {
+          "cid": 3,
+          "name": "Title",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0,
+          "hidden": 0
+        },
+        {
+          "cid": 4,
+          "name": "Position",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0,
+          "hidden": 0
+        },
+        {
+          "cid": 5,
+          "name": "PagePayload",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0,
+          "hidden": 0
+        },
+        {
+          "cid": 6,
+          "name": "PageRevision",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0,
+          "hidden": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "PB_Portfolio",
+          "from": "ProjectId",
+          "to": "ProjectId",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        },
+        {
+          "id": 0,
+          "seq": 1,
+          "table": "PB_Portfolio",
+          "from": "PortfolioId",
+          "to": "Id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "IX_PB_Page_Position",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_PB_Page_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0
+        }
+      ]
+    },
+    "PB_Portfolio": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "ProjectId",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1,
+          "hidden": 0
+        },
+        {
+          "cid": 1,
+          "name": "Id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2,
+          "hidden": 0
+        },
+        {
+          "cid": 2,
+          "name": "Name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0,
+          "hidden": 0
+        },
+        {
+          "cid": 3,
+          "name": "Position",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0,
+          "hidden": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "PB_Project",
+          "from": "ProjectId",
+          "to": "Id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "IX_PB_Portfolio_Position",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_PB_Portfolio_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0
+        }
+      ]
+    },
+    "PB_Project": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1,
+          "hidden": 0
+        },
+        {
+          "cid": 1,
+          "name": "Name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0,
+          "hidden": 0
+        },
+        {
+          "cid": 2,
+          "name": "Position",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0,
+          "hidden": 0
+        },
+        {
+          "cid": 3,
+          "name": "UpdatedAtUtc",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "strftime('%Y-%m-%d %H:%M:%f','now')",
+          "pk": 0,
+          "hidden": 0
+        }
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "IX_PB_Project_Position",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_PB_Project_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0
+        }
+      ]
+    },
+    "PB_ProjectAsset": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "ProjectId",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1,
+          "hidden": 0
+        },
+        {
+          "cid": 1,
+          "name": "AssetSha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2,
+          "hidden": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "PB_Asset",
+          "from": "AssetSha256",
+          "to": "Sha256",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "PB_Project",
+          "from": "ProjectId",
+          "to": "Id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "IX_PB_ProjectAsset_Sha",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_PB_ProjectAsset_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0
+        }
+      ]
+    },
+    "PB_Schema": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Version",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1,
+          "hidden": 0
+        },
+        {
+          "cid": 1,
+          "name": "AppliedAtUtc",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "strftime('%Y-%m-%d %H:%M:%f','now')",
+          "pk": 0,
+          "hidden": 0
+        }
+      ],
+      "foreignKeys": [],
+      "indexes": []
+    },
+    "PB_Workspace": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "Id",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1,
+          "hidden": 0
+        },
+        {
+          "cid": 1,
+          "name": "Revision",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0,
+          "hidden": 0
+        },
+        {
+          "cid": 2,
+          "name": "Payload",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0,
+          "hidden": 0
+        },
+        {
+          "cid": 3,
+          "name": "UpdatedAtUtc",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "strftime('%Y-%m-%d %H:%M:%f','now')",
+          "pk": 0,
+          "hidden": 0
+        },
+        {
+          "cid": 4,
+          "name": "UpdatedBy",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0,
+          "hidden": 0
+        },
+        {
+          "cid": 5,
+          "name": "LastDiskOperation",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0,
+          "hidden": 0
+        }
+      ],
+      "foreignKeys": [],
+      "indexes": []
+    },
+    "sqlite_sequence": {
+      "columns": [
+        {
+          "cid": 0,
+          "name": "name",
+          "type": "",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0,
+          "hidden": 0
+        },
+        {
+          "cid": 1,
+          "name": "seq",
+          "type": "",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0,
+          "hidden": 0
+        }
+      ],
+      "foreignKeys": [],
+      "indexes": []
+    }
+  },
+  "indexDetails": {
+    "IX_PB_Backup_Recent": [
+      {
+        "seqno": 0,
+        "cid": 5,
+        "name": "CreatedAtUtc",
+        "desc": 1,
+        "coll": "BINARY",
+        "key": 1
+      },
+      {
+        "seqno": 1,
+        "cid": 0,
+        "name": "Id",
+        "desc": 1,
+        "coll": "BINARY",
+        "key": 1
+      },
+      {
+        "seqno": 2,
+        "cid": -1,
+        "name": null,
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 0
+      }
+    ],
+    "IX_PB_Page_Position": [
+      {
+        "seqno": 0,
+        "cid": 0,
+        "name": "ProjectId",
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 1
+      },
+      {
+        "seqno": 1,
+        "cid": 1,
+        "name": "PortfolioId",
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 1
+      },
+      {
+        "seqno": 2,
+        "cid": 4,
+        "name": "Position",
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 1
+      },
+      {
+        "seqno": 3,
+        "cid": 2,
+        "name": "Id",
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 1
+      },
+      {
+        "seqno": 4,
+        "cid": -1,
+        "name": null,
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 0
+      }
+    ],
+    "IX_PB_Portfolio_Position": [
+      {
+        "seqno": 0,
+        "cid": 0,
+        "name": "ProjectId",
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 1
+      },
+      {
+        "seqno": 1,
+        "cid": 3,
+        "name": "Position",
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 1
+      },
+      {
+        "seqno": 2,
+        "cid": 1,
+        "name": "Id",
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 1
+      },
+      {
+        "seqno": 3,
+        "cid": -1,
+        "name": null,
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 0
+      }
+    ],
+    "IX_PB_ProjectAsset_Sha": [
+      {
+        "seqno": 0,
+        "cid": 1,
+        "name": "AssetSha256",
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 1
+      },
+      {
+        "seqno": 1,
+        "cid": -1,
+        "name": null,
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 0
+      }
+    ],
+    "IX_PB_Project_Position": [
+      {
+        "seqno": 0,
+        "cid": 2,
+        "name": "Position",
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 1
+      },
+      {
+        "seqno": 1,
+        "cid": 0,
+        "name": "Id",
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 1
+      },
+      {
+        "seqno": 2,
+        "cid": -1,
+        "name": null,
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 0
+      }
+    ],
+    "sqlite_autoindex_PB_Asset_1": [
+      {
+        "seqno": 0,
+        "cid": 0,
+        "name": "Sha256",
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 1
+      },
+      {
+        "seqno": 1,
+        "cid": -1,
+        "name": null,
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 0
+      }
+    ],
+    "sqlite_autoindex_PB_Page_1": [
+      {
+        "seqno": 0,
+        "cid": 0,
+        "name": "ProjectId",
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 1
+      },
+      {
+        "seqno": 1,
+        "cid": 1,
+        "name": "PortfolioId",
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 1
+      },
+      {
+        "seqno": 2,
+        "cid": 2,
+        "name": "Id",
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 1
+      },
+      {
+        "seqno": 3,
+        "cid": -1,
+        "name": null,
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 0
+      }
+    ],
+    "sqlite_autoindex_PB_Portfolio_1": [
+      {
+        "seqno": 0,
+        "cid": 0,
+        "name": "ProjectId",
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 1
+      },
+      {
+        "seqno": 1,
+        "cid": 1,
+        "name": "Id",
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 1
+      },
+      {
+        "seqno": 2,
+        "cid": -1,
+        "name": null,
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 0
+      }
+    ],
+    "sqlite_autoindex_PB_ProjectAsset_1": [
+      {
+        "seqno": 0,
+        "cid": 0,
+        "name": "ProjectId",
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 1
+      },
+      {
+        "seqno": 1,
+        "cid": 1,
+        "name": "AssetSha256",
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 1
+      },
+      {
+        "seqno": 2,
+        "cid": -1,
+        "name": null,
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 0
+      }
+    ],
+    "sqlite_autoindex_PB_Project_1": [
+      {
+        "seqno": 0,
+        "cid": 0,
+        "name": "Id",
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 1
+      },
+      {
+        "seqno": 1,
+        "cid": -1,
+        "name": null,
+        "desc": 0,
+        "coll": "BINARY",
+        "key": 0
+      }
+    ]
+  },
+  "triggers": [],
+  "sqliteMaster": [
+    {
+      "type": "index",
+      "name": "IX_PB_Backup_Recent",
+      "tbl_name": "PB_Backup",
+      "sql": "CREATE INDEX IX_PB_Backup_Recent ON PB_Backup(CreatedAtUtc DESC,Id DESC)"
+    },
+    {
+      "type": "index",
+      "name": "IX_PB_Page_Position",
+      "tbl_name": "PB_Page",
+      "sql": "CREATE INDEX IX_PB_Page_Position ON PB_Page(ProjectId,PortfolioId,Position,Id)"
+    },
+    {
+      "type": "index",
+      "name": "IX_PB_Portfolio_Position",
+      "tbl_name": "PB_Portfolio",
+      "sql": "CREATE INDEX IX_PB_Portfolio_Position ON PB_Portfolio(ProjectId,Position,Id)"
+    },
+    {
+      "type": "index",
+      "name": "IX_PB_ProjectAsset_Sha",
+      "tbl_name": "PB_ProjectAsset",
+      "sql": "CREATE INDEX IX_PB_ProjectAsset_Sha ON PB_ProjectAsset(AssetSha256)"
+    },
+    {
+      "type": "index",
+      "name": "IX_PB_Project_Position",
+      "tbl_name": "PB_Project",
+      "sql": "CREATE INDEX IX_PB_Project_Position ON PB_Project(Position,Id)"
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_PB_Asset_1",
+      "tbl_name": "PB_Asset",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_PB_Page_1",
+      "tbl_name": "PB_Page",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_PB_Portfolio_1",
+      "tbl_name": "PB_Portfolio",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_PB_ProjectAsset_1",
+      "tbl_name": "PB_ProjectAsset",
+      "sql": null
+    },
+    {
+      "type": "index",
+      "name": "sqlite_autoindex_PB_Project_1",
+      "tbl_name": "PB_Project",
+      "sql": null
+    },
+    {
+      "type": "table",
+      "name": "PB_Asset",
+      "tbl_name": "PB_Asset",
+      "sql": "CREATE TABLE PB_Asset(Sha256 TEXT COLLATE BINARY NOT NULL PRIMARY KEY CHECK(length(Sha256)=64), MediaType TEXT NOT NULL, Bytes INTEGER NOT NULL CHECK(Bytes>0), CreatedAtUtc TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f','now')))"
+    },
+    {
+      "type": "table",
+      "name": "PB_Backup",
+      "tbl_name": "PB_Backup",
+      "sql": "CREATE TABLE PB_Backup(Id INTEGER PRIMARY KEY AUTOINCREMENT, Name TEXT NOT NULL, WorkspaceRevision INTEGER NOT NULL, Payload TEXT NOT NULL CHECK(json_valid(Payload)), CreatedBy TEXT NOT NULL, CreatedAtUtc TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f','now')), RawOnly INTEGER NOT NULL DEFAULT 0 CHECK(RawOnly IN (0,1)))"
+    },
+    {
+      "type": "table",
+      "name": "PB_Page",
+      "tbl_name": "PB_Page",
+      "sql": "CREATE TABLE PB_Page(ProjectId TEXT COLLATE BINARY NOT NULL, PortfolioId TEXT COLLATE BINARY NOT NULL, Id TEXT COLLATE BINARY NOT NULL, Title TEXT NOT NULL, Position INTEGER NOT NULL, PagePayload TEXT CHECK(PagePayload IS NULL OR json_valid(PagePayload)), PageRevision INTEGER CHECK(PageRevision IS NULL OR PageRevision>=1), PRIMARY KEY(ProjectId,PortfolioId,Id), FOREIGN KEY(ProjectId,PortfolioId) REFERENCES PB_Portfolio(ProjectId,Id) ON DELETE CASCADE)"
+    },
+    {
+      "type": "table",
+      "name": "PB_Portfolio",
+      "tbl_name": "PB_Portfolio",
+      "sql": "CREATE TABLE PB_Portfolio(ProjectId TEXT COLLATE BINARY NOT NULL, Id TEXT COLLATE BINARY NOT NULL, Name TEXT NOT NULL, Position INTEGER NOT NULL, PRIMARY KEY(ProjectId,Id), FOREIGN KEY(ProjectId) REFERENCES PB_Project(Id) ON DELETE CASCADE)"
+    },
+    {
+      "type": "table",
+      "name": "PB_Project",
+      "tbl_name": "PB_Project",
+      "sql": "CREATE TABLE PB_Project(Id TEXT COLLATE BINARY NOT NULL PRIMARY KEY, Name TEXT NOT NULL, Position INTEGER NOT NULL, UpdatedAtUtc TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f','now')))"
+    },
+    {
+      "type": "table",
+      "name": "PB_ProjectAsset",
+      "tbl_name": "PB_ProjectAsset",
+      "sql": "CREATE TABLE PB_ProjectAsset(ProjectId TEXT COLLATE BINARY NOT NULL, AssetSha256 TEXT COLLATE BINARY NOT NULL, PRIMARY KEY(ProjectId,AssetSha256), FOREIGN KEY(ProjectId) REFERENCES PB_Project(Id) ON DELETE CASCADE, FOREIGN KEY(AssetSha256) REFERENCES PB_Asset(Sha256))"
+    },
+    {
+      "type": "table",
+      "name": "PB_Schema",
+      "tbl_name": "PB_Schema",
+      "sql": "CREATE TABLE PB_Schema(Version INTEGER NOT NULL PRIMARY KEY, AppliedAtUtc TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f','now')))"
+    },
+    {
+      "type": "table",
+      "name": "PB_Workspace",
+      "tbl_name": "PB_Workspace",
+      "sql": "CREATE TABLE PB_Workspace(Id INTEGER NOT NULL PRIMARY KEY CHECK(Id=1), Revision INTEGER NOT NULL CHECK(Revision>=1), Payload TEXT NOT NULL CHECK(json_valid(Payload)), UpdatedAtUtc TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%f','now')), UpdatedBy TEXT NOT NULL, LastDiskOperation TEXT)"
+    },
+    {
+      "type": "table",
+      "name": "sqlite_sequence",
+      "tbl_name": "sqlite_sequence",
+      "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+    }
+  ],
+  "connectionPolicySource": [
+    "ForeignKeys=true",
+    "PRAGMA foreign_keys",
+    "PRAGMA synchronous=FULL",
+    "Mode=SqliteOpenMode.ReadWrite"
+  ]
+}

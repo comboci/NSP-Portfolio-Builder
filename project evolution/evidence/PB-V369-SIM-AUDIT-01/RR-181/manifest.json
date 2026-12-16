@@ -1,0 +1,31 @@
+{
+  "mission": "PB-V369-SIM-AUDIT-01",
+  "task": "RR-181",
+  "input_commit": "a60c04edbc150522f5e4d0c78a373f0687fd1ad5",
+  "input_tree": "d5031938156eecb7682f9b669fb0811c3b32bac5",
+  "attempt": 1,
+  "recorded_at_tehran": "2026-12-16T04:13:20.293526+03:30",
+  "started_at": "2026-12-16T00:42:59.378973+00:00",
+  "recorded_at": "2026-12-16T00:43:20.285048+00:00",
+  "status": "PASS",
+  "observed": "Actual V393 initialized a fresh isolated DB via explicit CLI, then real Kestrel health HTTP 200 on SQLite. sqlite_master precisely matches schema3.sql (8 app tables, 5 explicit indexes, 19 total incl internal indexes/sqlite_sequence, no triggers or views). Five FK-column edges, PB schema rows [1,2,3], application_id 1314082896, user_version 3, WAL, integrity ok, zero FK violations. Independent read-only PRAGMA inventory; no visual output.",
+  "fixture_identity": "Resume3 ZIP only after RR-094",
+  "db_identity": "none for setup-only stages; see linked result for later stages",
+  "artifacts": [
+    {
+      "lab_relative_path": "output/RR-181/results.json",
+      "size": 21910,
+      "sha256": "0f6c5521a837ab05201175f1da8965153e607c2ceccad340b046e6bd4ac65a0c"
+    },
+    {
+      "lab_relative_path": "output/RR-181/actual-initialize.log",
+      "size": 51,
+      "sha256": "af8f07859d433cc9ff87af0bd97d62113a62cbf86336f8485c9069a272794ddc"
+    },
+    {
+      "lab_relative_path": "output/RR-181/actual-kestrel.log",
+      "size": 458,
+      "sha256": "3033998eac508f82fa0cd465d829938344d35fb47fd67cc2a80126cbb761ad96"
+    }
+  ]
+}

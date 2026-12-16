@@ -569,6 +569,8 @@ let workFeatureData = (window.NSP_FEATURE_LIBRARY && Array.isArray(window.NSP_FE
 let workFeatureSelectedId = '';
 let workFeatureFilterText = '';
 let workFeatureOrigin = workFeatureData ? 'feature.js (آفلاین)' : 'بارگذاری نشده';
+let workFeatureSource = workFeatureData ? 'Portfolio Instruction/feature.js' : null;
+let workFeatureImportEpoch = 0;
 let workFeatureFetchAttempted = false;
 const workFeatureReviewKey = 'nsp-portfolio-feature-review-v1';
 let workFeatureReviews = {};
@@ -588,16 +590,19 @@ function workFeatureFind(id){
 async function workFeatureTryFetch(){
  if(workFeatureFetchAttempted || !/^https?:$/.test(location.protocol))return;
  workFeatureFetchAttempted=true;
+ const startedImportEpoch=workFeatureImportEpoch;
  try{
   const res=await fetch('./Portfolio%20Instruction/feature.json',{cache:'no-store'});
   if(!res.ok)throw Error('HTTP '+res.status);
   const data=await res.json();
   if(!workFeatureValid(data))throw Error('ساختار feature.json معتبر نیست');
-  workFeatureData=data;workFeatureOrigin='feature.json (نسخهٔ اصلی)';
+  if(startedImportEpoch!==workFeatureImportEpoch)return;
+  workFeatureData=data;workFeatureOrigin='feature.json (نسخهٔ اصلی)';workFeatureSource='Portfolio Instruction/feature.json';
   if(!workFeatureFind(workFeatureSelectedId))workFeatureSelectedId='';
   const dest=document.getElementById('work-feature-content');
   if(dest)dest.innerHTML=workFeatureBrowser();
  }catch(e){
+  if(startedImportEpoch!==workFeatureImportEpoch)return;
   const status=document.getElementById('work-feature-source-status');
   if(status)status.textContent=(workFeatureData?'نمایش نسخهٔ آفلاین؛ ':'داده بارگذاری نشد؛ ')+'دسترسی به JSON: '+String(e.message||e);
  }
@@ -713,7 +718,7 @@ function workFeatureExportSummary(){
   const match=workFeatureFind(id);if(!match)return null;
   return {source_id:id,company:match.catalog.company,catalog:match.catalog.title,source_file:match.catalog.filename,page:match.feature.page,category_id:match.feature.category_id,keyword_en:match.feature.keyword_or_phrase_en,meaning_fa:match.feature.meaning_fa,...decision};
  }).filter(Boolean);
- const data={schema:'nsp-portfolio-feature-review-v1',createdAt:new Date().toISOString(),source:'Portfolio Instruction/feature.json',decisions:selected,summary:{reviewed:selected.filter(x=>x.decision!=='unreviewed').length,selected:selected.filter(x=>x.decision==='selected').length,pendingValidation:selected.filter(x=>x.decision==='needs_validation').length}};
+ const data={schema:'nsp-portfolio-feature-review-v1',createdAt:new Date().toISOString(),source:workFeatureSource,decisions:selected,summary:{reviewed:selected.filter(x=>x.decision!=='unreviewed').length,selected:selected.filter(x=>x.decision==='selected').length,pendingValidation:selected.filter(x=>x.decision==='needs_validation').length}};
  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='NSP_Feature_Review_Summary.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
@@ -722,7 +727,7 @@ async function workFeatureImportJSON(input){
  try{
   if(file.size>5*1024*1024)throw Error('حجم فایل بیش از پنج مگابایت است');
   const obj=JSON.parse(await file.text());if(!workFeatureValid(obj))throw Error('ساختار feature.json سازگار نیست');
-  workFeatureData=obj;workFeatureOrigin='JSON انتخاب‌شده از دستگاه';workFeatureSelectedId='';workFeatureFilterText='';
+  workFeatureImportEpoch++;workFeatureData=obj;workFeatureOrigin='JSON انتخاب‌شده از دستگاه';workFeatureSource=file.name;workFeatureSelectedId='';workFeatureFilterText='';
   const root=document.getElementById('work-feature-content');if(root)root.innerHTML=workFeatureBrowser();
  }catch(e){alert('خواندن feature.json ممکن نشد: '+String(e.message||e));}finally{input.value='';}
 }

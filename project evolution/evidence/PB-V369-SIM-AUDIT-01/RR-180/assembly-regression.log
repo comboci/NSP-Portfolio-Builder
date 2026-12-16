@@ -1,0 +1,32 @@
+✔ every checked-in module is referenced exactly once; no includes survive (110.882935ms)
+✔ assembly retains wrappers/order/whitespace and emits an exact map byte descriptor (1.338914ms)
+✔ duplicate, invalid, missing or unresolved includes fail closed (0.521823ms)
+✔ scoped composition is exact, ordered and owner-bound (0.711665ms)
+✔ release version binds from manifest, never from authored historical UI version (0.846354ms)
+✔ explicit storage adapter owns no editor state and preserves exact transport contracts (3.825969ms)
+✔ authored queue write path acknowledges only the exact successful revision; page, dependency and delete routes remain separate (1.947386ms)
+✖ unknown write receipts cannot become definite rollback tickets in authored queue (0.911501ms)
+✔ My Components command waits for navigation and rejects stale workspace, page, or definition (0.705535ms)
+✔ library route restores route state even when underlying rendering fails (0.57337ms)
+✔ server shell binds data only and all former behavior patches are authored (2.676707ms)
+✔ provider and product version bind explicitly without touching workspace data (1.732868ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 11
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 226.022079
+
+✖ failing tests:
+
+test at server/Editor/editor-architecture.test.cjs:93:1
+✖ unknown write receipts cannot become definite rollback tickets in authored queue (0.911501ms)
+  ReferenceError [Error]: writeErrorCode is not defined
+      at uncertainWrite (eval at queue (/workspace/scratch/00df90d88790/pb-v369-sim-audit-01.aBHDcgnQ/repo/server/Editor/editor-architecture.test.cjs:87:12), <anonymous>:4:32)
+      at eval (eval at queue (/workspace/scratch/00df90d88790/pb-v369-sim-audit-01.aBHDcgnQ/repo/server/Editor/editor-architecture.test.cjs:87:12), <anonymous>:73:28)
+      at async eval (eval at queue (/workspace/scratch/00df90d88790/pb-v369-sim-audit-01.aBHDcgnQ/repo/server/Editor/editor-architecture.test.cjs:87:12), <anonymous>:83:34)
+      at async TestContext.<anonymous> (/workspace/scratch/00df90d88790/pb-v369-sim-audit-01.aBHDcgnQ/repo/server/Editor/editor-architecture.test.cjs:94:19)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)

@@ -13,6 +13,15 @@ export const nodeKey=(node:Node)=>{
 const commandLabel=(node:HTMLElement)=>node.textContent?.trim()||node.getAttribute('aria-label')||node.title||'عملیات';
 const isHidden=(node:HTMLElement)=>node.hidden||node.style.display==='none'&&!node.hasAttribute('data-pb-original');
 
+// Work's authored catalog selectors carry layout and bidi meaning. Retain
+// only these application-owned class tokens inside the Work root.
+const workClasses=(node:HTMLElement)=>node.closest('.work-research')?
+ [...node.classList].filter(c=>c==='work-research'||/^work-(?:feature-)?[a-z]+(?:-[a-z]+)*$/.test(c)||c==='active'&&node.matches('.work-feature-node')).join(' '):'';
+const retainedPresentation=(base:string,node:HTMLElement)=>[
+ base,workClasses(node),
+ node.closest('.v93-style-library')?[...node.classList].filter(c=>['v93-style-library','v93-style-grid','v93-style-card'].includes(c)).join(' '):''
+].filter(Boolean).join(' ');
+
 export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:PortfolioRuntime}){
  const epoch=useSyncExternalStore(runtime.subscribe,runtime.snapshot);
  const field=node as HTMLInputElement;
@@ -49,7 +58,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   const thumbnail=node.matches('[data-v222-view-image]')?node.querySelector(':scope > img[src]'):null;
   const previewImage=thumbnail instanceof HTMLImageElement?thumbnail:null;
   const label=previewImage?.alt?'پیش‌نمایش تصویر '+previewImage.alt:title;
-  return <Button ref={ref} title={label} aria-label={label} disabled={disabled} danger={node.classList.contains('danger')} type={node.classList.contains('primary')?'primary':'default'}
+  return <Button ref={ref} className={workClasses(node)||undefined} title={label} aria-label={label} disabled={disabled} danger={node.classList.contains('danger')} type={node.classList.contains('primary')?'primary':'default'}
    style={previewImage?{height:'auto',minHeight:32,padding:4}:undefined}
    id={visibleId} onKeyDown={keyboard} onKeyUp={keyboard} onClick={event=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}}
    onContextMenu={node.matches('.v206-tree-title,.v206-tree-leaf,.v206-tree-all')?event=>{
@@ -146,14 +155,14 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
   return <LegacyControl node={node} runtime={runtime}/>;
  }
  if(node instanceof HTMLTableElement)return <LegacyTable node={node} runtime={runtime}/>;
- if(node instanceof HTMLDetailsElement){const summary=node.querySelector(':scope > summary');return <Collapse size="small" ghost activeKey={node.open?['open']:[]} onChange={keys=>{node.open=keys.includes('open');node.dispatchEvent(new Event('toggle'));runtime.changed();}} items={[{key:'open',label:summary?.textContent||'جزئیات',children:<Nodes nodes={[...node.childNodes].filter(n=>n!==summary)} runtime={runtime}/>} ]}/>;}
+ if(node instanceof HTMLDetailsElement){const summary=node.querySelector(':scope > summary');return <Collapse className={workClasses(node)||undefined} size="small" ghost activeKey={node.open?['open']:[]} onChange={keys=>{node.open=keys.includes('open');node.dispatchEvent(new Event('toggle'));runtime.changed();}} items={[{key:'open',label:summary?.textContent||'جزئیات',children:<Nodes nodes={[...node.childNodes].filter(n=>n!==summary)} runtime={runtime}/>} ]}/>;}
  if(node.tagName==='SUMMARY')return null;
  if(node.tagName==='FORM')return <Form layout="vertical" onFinish={()=>{node.dispatchEvent(new SubmitEvent('submit',{bubbles:true,cancelable:true}));runtime.changed();}}>{children}</Form>;
  if(node.tagName==='LABEL'){
   const label=[...node.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim();
   const control=node instanceof HTMLLabelElement?node.control||node.querySelector('input,select,textarea'):node.querySelector('input,select,textarea');
   if(control instanceof HTMLInputElement&&control.type==='file')return <Button type={node.classList.contains('primary')?'primary':'default'} disabled={control.disabled||runtime.services.permissions?.canWrite?.()===false} onClick={event=>{event.stopPropagation();control.click();}}>{label||commandLabel(node)||'انتخاب فایل'}</Button>;
-  return <Form.Item label={label||undefined} htmlFor={control?'pb-'+runtime.id+'-'+nodeKey(control):undefined} className="pb-field"><Nodes nodes={[...node.childNodes].filter(n=>n.nodeType!==Node.TEXT_NODE)} runtime={runtime}/></Form.Item>;
+  return <Form.Item label={label||undefined} htmlFor={control?'pb-'+runtime.id+'-'+nodeKey(control):undefined} className={retainedPresentation("pb-field",node)}><Nodes nodes={[...node.childNodes].filter(n=>n.nodeType!==Node.TEXT_NODE)} runtime={runtime}/></Form.Item>;
  }
  if(/^H[1-6]$/.test(node.tagName))return <Typography.Title level={Math.max(2,Math.min(5,Number(node.tagName[1]))) as 2|3|4|5}>{children}</Typography.Title>;
  if(node.tagName==='A'){
@@ -161,17 +170,17 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
   if(/^(?:javascript|vbscript|data):/i.test(href))return <span>{children}</span>;
   return <Typography.Link href={runtime.asset(href)} rel="noopener noreferrer" target={link.target} onClick={event=>{event.preventDefault();event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}}>{children}</Typography.Link>;
  }
- if(node instanceof HTMLImageElement)return <img {...events} draggable={node.draggable} src={runtime.asset(node.getAttribute('src')||'')} alt={node.alt||''} className="pb-media" loading="lazy"/>;
+ if(node instanceof HTMLImageElement)return <img {...events} draggable={node.draggable} src={runtime.asset(node.getAttribute('src')||'')} alt={node.alt||''} className={retainedPresentation("pb-media",node)} loading="lazy"/>;
  if(node.classList.contains('tag')||node.classList.contains('pb-tag'))return <Tag>{children}</Tag>;
  if(node.getAttribute('role')==='status'&&node.textContent?.trim())return <Alert type={/خطا|نامعتبر|Failed|Error|نشد/i.test(node.textContent)?'error':'info'} showIcon message={children}/>;
  if(node.tagName==='FIELDSET')return <section className="pb-section">{children}</section>;
  if(node.tagName==='LEGEND')return <Typography.Title level={5}>{children}</Typography.Title>;
  if(node.tagName==='HR')return <hr className="pb-divider"/>;
  if(node.tagName==='BR')return <br/>;
- if(['B','STRONG','SMALL','EM','CODE','PRE','P','UL','OL','LI','SPAN'].includes(node.tagName))return React.createElement(node.tagName.toLowerCase(),{...events,draggable:node.draggable,className:node.classList.contains('muted')?'pb-muted':undefined},children);
+ if(['B','STRONG','SMALL','EM','CODE','PRE','P','UL','OL','LI','SPAN'].includes(node.tagName))return React.createElement(node.tagName.toLowerCase(),{...events,draggable:node.draggable,className:retainedPresentation(node.classList.contains('muted')?'pb-muted':'',node)||undefined},children);
  const toolbar=node.classList.contains('toolbar')||/toolbar|actions|tools|buttons/.test(node.className);
  const grid=node.classList.contains('grid')||node.classList.contains('columns');
- return <section {...events} draggable={node.draggable} className={toolbar?'pb-actions':grid?'pb-grid':'pb-section'}>{children}</section>;
+ return <section {...events} draggable={node.draggable} className={retainedPresentation(toolbar?'pb-actions':grid?'pb-grid':'pb-section',node)}>{children}</section>;
 }
 
 export function LegacyScreen({runtime}:{runtime:PortfolioRuntime}){
