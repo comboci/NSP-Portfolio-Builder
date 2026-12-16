@@ -147,7 +147,9 @@ const count=q=>Array.isArray(q)?q.length:0;
   assert.equal(pEdited.pages.flatMap(p=>p.visualObjects).length,prev.pages.flatMap(p=>p.visualObjects).length+1);
   await activeDoc.locator('[data-v13-object-id="'+newShape.id+'"]:visible').first().waitFor();await shot('08b-shape-before-page-undo');
   const undo=page.getByRole('button',{name:/واگرد.*Ctrl|Undo.*Ctrl/}).filter({visible:true}).first();await undo.waitFor();
-  const [undoResult]=await Promise.all([newPuts(),undo.click()]);assert.equal(undoResult.status(),200);
+  r.undoButtons=await page.getByRole('button',{name:/واگرد.*Ctrl|Undo.*Ctrl/}).filter({visible:true}).evaluateAll(xs=>xs.map(x=>[x.title,x.disabled,x.__portfolioOriginal?.dataset.v13Action,x.__portfolioOriginal?.dataset.v18History]));
+  await activeDoc.locator('[data-v13-object-id="'+newShape.id+'"]:visible').first().click();
+  try{const [u]=await Promise.all([newPuts(),page.keyboard.press('Control+z')]);r.undoHttp=u.status();assert.equal(u.status(),200);}catch(e){r.undoNoResponse=String(e);r.afterUndoRevision=(await live()).w.revision;r.shapeStillVisible=await activeDoc.locator('[data-v13-object-id="'+newShape.id+'"]:visible').first().count();throw e;}
   const undone=await live(), pUndone=undone.m.portfolios.find(p=>p.id===pfId);assert.deepEqual(pUndone.pages,prev.pages);
   assert.deepEqual(pUndone.nspDataControls,prev.nspDataControls);await shot('08-page-undo-restores-shape-with-control-data-intact');
   await page.reload({waitUntil:'domcontentloaded'});await editor.waitFor();assert.deepEqual((await live()).w,undone.w);await shot('09-reload-stable-after-switch-and-undo');

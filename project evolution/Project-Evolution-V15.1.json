@@ -8428,14 +8428,14 @@
         "Bind Hotel View/Grid/map/logo then attempt remove/rename/switch data source; undo and reload.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "On V399 standalone deletion and reload verified: click and keyboard guards hold across View/Grid/map/logo; unbound removal revision 69. Actual rename and source switch already observed; awaiting page Undo regression before overall PASS.",
+      "observed": "V399 isolated real: dependency rejection exact, free deletion + reload durable, rename preserves control ID+snapshot, and switch from Legacy to unselected Saved Query marks old snapshot Cached — source changed and disables Refresh. Full PASS withheld because real editor Undo failed after adding a Shape to a blank page; RR-353 tracks it.",
       "expected": "Dependencies protected, explicit actions atomic, old snapshots not applied to new controls.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -8468,21 +8468,23 @@
         "Use file/project import UI and untouched verified Library ZIP; never import into operational database.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "V399 isolated genuine Chromium import POST 200 and workspace PUT 200, SQLite revision 46, exact SHA/CRC of original V361 Library ZIP (662600 bytes), 4 authored pages/52,149,98,3 objects, 2 exact controls and original migrated live query once, 5 media byte hashes exact, no fallback used. Reload unchanged and SQLite integrity/foreign keys clean.",
       "expected": "Genuine fixture imported under LAB, 4 authored pages, 2 data controls and migrated saved query preserved; fallback labeled separately.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-231/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -8491,7 +8493,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-232",
@@ -8506,21 +8508,23 @@
         "Inspect 3 fixed intro pages and 1 dynamic Hotel View page, object counts, page geometry and image/logo references.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Compare original authored page/object geometry and all referenced media after real import; open and capture each actual page; live Office data refresh is assessed separately.",
       "expected": "Matches original JSON inventory in FIXTURE.json; missing assets or geometry differences documented.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-232/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -8529,7 +8533,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-233",
@@ -13713,12 +13717,12 @@
         "Use disposable actual React Portfolio editor with bound Hotel Context, bound Logo and one unused control.",
         "Right-click and Shift+F10 in the bottom tray. Verify true actions are routed to existing dependency checks and no unsafe direct deletion is introduced."
       ],
-      "observed": "V398 failed on the actual visible tray. V399 bridges native right-click and Shift+F10, serves a 210x110 menu fully in viewport, and honors exact dependency guards. An independent follow-up pointer action opened Set Data Source and saved normal input; reload retained dependent controls. Build Release successful. Product revision/hash to be recorded after independent main readback.",
+      "observed": "V398 failed on the actual visible tray. V399 bridges native right-click and Shift+F10, serves a 210x110 menu fully in viewport, and honors exact dependency guards. An independent follow-up pointer action opened Set Data Source and saved normal input; reload retained dependent controls. Build Release successful. Git main confirmed at 405c5b4cf704be7b091b048e2866136f387b1a8b.",
       "expected": "Mouse and accessible keyboard show existing tray menu. Bound controls still reject deletion, unbound removal needs confirmation and affects only exact control.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
+      "fix_version": "399.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -13741,6 +13745,50 @@
       "source_paths": [
         "server/Frontend/src/legacy-surface.tsx",
         "server/Editor/parts/scripts/nsp-tray.js"
+      ]
+    },
+    {
+      "id": "RR-353",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 263,
+      "phase": "19-FOLLOW-UP",
+      "title": "Undo does not persist a new shape removal after a Hotel Context source switch",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Data Context, live/static snapshots, hotel images and pagination",
+      "reproduction_steps": [
+        "Use isolated RR-230 synthetic fixture and recorded actual harness. Rename bound Hotel Context, switch legacy to an unselected Saved Query, add one blank page and add a Shape through the real editor.",
+        "Use the active enabled Undo toolbar button, then independently use Control+Z with focus in the shape. Capture actual revision, toast/DOM, and reload before fixing. Compare against a standard clean page."
+      ],
+      "observed": "V399 Chromium and real SQLite: enabled Undo toolbar and focused Control+Z independently left new shape visible; no workspace PUT, last revision remained 73. Defect narrowed to actual scenario; exact cause unresolved.",
+      "expected": "Real canvas Undo restores only the prior objects for the same page with an atomic write; it leaves controls and all other pages unchanged. If recovered via explicit conflict report, capture reason and preserve prior state.",
+      "severity": "high",
+      "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-230"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "V399 main 405c5b4cf704be7b091b048e2866136f387b1a8b",
+        "server/Editor/parts/scripts/editor-engine.js",
+        "server/Editor/parts/scripts/nsp-tray.js",
+        "server/Frontend/src/legacy-surface.tsx"
       ]
     }
   ],
@@ -14739,7 +14787,8 @@
       "RR-349",
       "RR-350",
       "RR-351",
-      "RR-352"
+      "RR-352",
+      "RR-353"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -14747,11 +14796,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-230",
+    "current_task": "RR-232",
     "execution_summary": {
-      "NOT_RUN": 63,
-      "PASS": 172,
-      "FAIL": 20,
+      "NOT_RUN": 61,
+      "PASS": 173,
+      "FAIL": 22,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
     },
@@ -14778,12 +14827,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-230",
-      "recorded_at": "2026-12-16T02:24:13.624919+00:00",
+      "task": "RR-232",
+      "recorded_at": "2026-12-16T02:27:08.195022+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "62c9adf8f862c120f872447958293c0961fc9121",
-      "input_tree": "d8efea316da8719e030bb8dfb1877da05754572a",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/manifest.json"
+      "input_commit": "9379860152d8a999fbe9ac089e1d119b25a0b543",
+      "input_tree": "ec65af7d02ca92e8afcfc7f6ba8a94ea74f25c7d",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-232/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -14847,7 +14896,8 @@
       "RR-349",
       "RR-350",
       "RR-351",
-      "RR-352"
+      "RR-352",
+      "RR-353"
     ],
     "follow_up_count": 62,
     "candidate_commit": "62c9adf8f862c120f872447958293c0961fc9121",

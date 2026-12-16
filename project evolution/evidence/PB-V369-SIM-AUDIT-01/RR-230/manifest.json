@@ -4,11 +4,11 @@
   "input_commit": "62c9adf8f862c120f872447958293c0961fc9121",
   "input_tree": "d8efea316da8719e030bb8dfb1877da05754572a",
   "attempt": 4,
-  "recorded_at_tehran": "2026-12-16T05:54:13.631696+03:30",
+  "recorded_at_tehran": "2026-12-16T05:55:54.003518+03:30",
   "started_at": "2026-12-16T02:24:13.624919+00:00",
-  "recorded_at": "2026-12-16T02:24:13.624919+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "On V399 standalone deletion and reload verified: click and keyboard guards hold across View/Grid/map/logo; unbound removal revision 69. Actual rename and source switch already observed; awaiting page Undo regression before overall PASS.",
+  "recorded_at": "2026-12-16T02:25:53.998828+00:00",
+  "status": "FAIL",
+  "observed": "V399 isolated real: dependency rejection exact, free deletion + reload durable, rename preserves control ID+snapshot, and switch from Legacy to unselected Saved Query marks old snapshot Cached — source changed and disables Refresh. Full PASS withheld because real editor Undo failed after adding a Shape to a blank page; RR-353 tracks it.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
   "artifacts": [
@@ -18,14 +18,19 @@
       "sha256": "f112ab0b5e37f6d88f71c7f7d86db03e41c9b434daacf09936713cb987accb5c"
     },
     {
-      "lab_relative_path": "output/RR-230/04-unbound-control-removed-only-exact-id.png",
-      "size": 49194,
-      "sha256": "ffe0e0b96ba73f3219554789b37740153f1cb06f3911bb639adc1b84a9f9b10c"
+      "lab_relative_path": "output/RR-230/rename-switch-undo/results.json",
+      "size": 2356,
+      "sha256": "3d66a2a674af8937e2d4418bd290fdd6844a1d6bd06ff72bd5466a3e50212065"
     },
     {
-      "lab_relative_path": "output/RR-230/05-reload-retains-existing-dependent-controls.png",
-      "size": 39638,
-      "sha256": "2347ceba76c95d2724a6eaeb1a26beb3090c7e5d7012a4df5c677db223223d75"
+      "lab_relative_path": "output/RR-230/rename-switch-undo/06-rename-preserved-bound-control.png",
+      "size": 97745,
+      "sha256": "e908455d99e624c594601c2f1ee9adc3aed2aefa85b88b544782b714e605665c"
+    },
+    {
+      "lab_relative_path": "output/RR-230/rename-switch-undo/07-source-switch-mismatched-cache-not-active.png",
+      "size": 95069,
+      "sha256": "189be6937af3d765db3e62ee2445d3f7a18f71fb24497d72ea7f50131cbb2966"
     }
   ]
 }
