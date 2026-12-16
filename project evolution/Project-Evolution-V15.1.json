@@ -14410,13 +14410,13 @@
         "Pin same V400 artifact, use exact RR-247 browser and seeded snapshot, and run a route-only comparison without unnecessary refreshes.",
         "Sample connected shadow/imperative trees vs post-GC detached nodes, listeners/observer/timer count with scoped instrumentation; repeat independent sessions and preserve functional refresh/image behavior."
       ],
-      "observed": "Repeated measurable DOM retention in the stressed current browser: 10831 baseline, 42701 nodes after five route round trips, GC forced; next browser back to 10853 before reentry. No pending browser requests; observer/native owner not attributed.",
+      "observed": "Verified partial V420 fix: two independent exact route runs lower post-GC DOM growth 27,514→24,139 (12.27%) and listener growth 1,895→915 (51.72%), actual Refresh and keyboard Load Images 40/40, 52 HTTP 200. Residual owner/growth remains open (RR-403), so not marked complete. Exact V400 reproduced without Playwright handles; actual safe structural traces and zero route writes.",
       "expected": "Identify actual retaining owner and compare lifecycle before/after. Do not infer a native memory leak from one aggregate sample or zero HTTP requests.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
       "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
+      "fix_version": "V420",
+      "status": "runtime_partial_remaining_retention_open",
       "execution_status": "FAIL",
       "execution_mode": "runtime",
       "prerequisites": [
@@ -15982,6 +15982,49 @@
         "server/Editor/parts/scripts/v82-print-preflight.js",
         "server/Editor/parts/scripts/page-renderer.js"
       ]
+    },
+    {
+      "id": "RR-403",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 313,
+      "phase": "19-FOLLOW-UP",
+      "title": "Attribute residual route-only detached DOM after the verified V420 focus-mirror reduction",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Hotel Context and query integration stress",
+      "reproduction_steps": [
+        "Use exact two current V420 no-ElementHandle route measurements from RR-365 and repeat read-only after forced GC; control app observers/timers/network and preserve same dataset.",
+        "Investigate remaining ownership through separate targeted, bounded retaining-edge probes and a measured single-change A/B. Do not report weak-map structural chains as GC ownership or assume all residual nodes are leaks. Retest actual Refresh, keyboard image and focus on the final product build."
+      ],
+      "observed": "V420 demonstrably reduces part of measured current route growth, but 24,139 residual post-GC DOM nodes across five cycles are not attributed to a definitive strong owner. Connected dashboard element count remains 220; no route-time write.",
+      "expected": "Defensible attributed residual ownership (or explicit bounded inconclusive result) and measured safe fix where confirmed; no premature closure.",
+      "severity": "medium",
+      "source_commit": "3920df07af12b16a0040f3ab676c95d7ebfcad6d",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-365"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-365/paired-v419-v420-lifecycle-summary.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Frontend/src/runtime.ts",
+        "server/Frontend/src/legacy-surface.tsx",
+        "server/Editor/parts/scripts/v288-continuous-canvas.js"
+      ]
     }
   ],
   "defects": [],
@@ -17029,7 +17072,8 @@
       "RR-399",
       "RR-400",
       "RR-401",
-      "RR-402"
+      "RR-402",
+      "RR-403"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -17037,11 +17081,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-364",
+    "current_task": "RR-365",
     "execution_summary": {
-      "NOT_RUN": 32,
-      "PASS": 231,
-      "FAIL": 38,
+      "NOT_RUN": 33,
+      "PASS": 232,
+      "FAIL": 37,
       "BLOCKED": 9,
       "IN_PROGRESS": 1
     },
@@ -17068,12 +17112,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-364",
-      "recorded_at": "2026-12-16T07:56:32.638524+00:00",
-      "execution_status": "PASS",
-      "input_commit": "2aeabc09f4f22e413f21e20905d0ec508dfc46f8",
-      "input_tree": "6b012209108e479eab8186368f5a06acd6c6c64b",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-364/manifest.json"
+      "task": "RR-365",
+      "recorded_at": "2026-12-16T08:11:08.179673+00:00",
+      "execution_status": "FAIL",
+      "input_commit": "dae2c821a2a96ba3b836615f00a89b8f8aab590e",
+      "input_tree": "91963b3ffdf5ede084ccecae71e471df57e7f89f",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-365/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -17187,9 +17231,10 @@
       "RR-399",
       "RR-400",
       "RR-401",
-      "RR-402"
+      "RR-402",
+      "RR-403"
     ],
-    "follow_up_count": 112,
+    "follow_up_count": 113,
     "candidate_commit": "3920df07af12b16a0040f3ab676c95d7ebfcad6d",
     "candidate_tree": "f0fc5410fca99365076403d865a7920cb4b3da53",
     "candidate_version": "419.0.0",

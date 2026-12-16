@@ -19,7 +19,9 @@ export class PortfolioRuntime {
  private listeners=new Set<()=>void>();private epoch=0;private scheduled=false;private disposed=false;
  private cleanups:(()=>void)[]=[];private bindings:Record<string,any>={};
  private handlers=new WeakMap<Element,Map<string,string>>();
- private focusTargets=new WeakMap<Element,HTMLElement>();
+ // A still-live legacy original must not own a detached React mirror.
+ private focusTargets=new WeakMap<Element,WeakRef<HTMLElement>>();
+ private visibleFocusTarget(original:Element){const target=this.focusTargets.get(original)?.deref();return target?.isConnected?target:null;}
  private originals=new WeakMap<HTMLElement,()=>void>();
  private requests=new Set<AbortController>();private objectUrls=new Set<string>();
  private eventWrappers=new Map<EventTarget,Map<EventListenerOrEventListenerObject,Map<string,EventListener>>>();
@@ -136,7 +138,7 @@ export class PortfolioRuntime {
     // Modal focus is retargeted to the outer shadow host. Restore only after
     // teardown and only if no intervening user or host action owns focus.
     if(this.shadow.activeElement||document.activeElement!==document.body&&document.activeElement!==this.shadow.host)return;
-    const target=original?this.focusTargets.get(original)||trigger:trigger;
+    const target=original?this.visibleFocusTarget(original)||trigger:trigger;
     if(this.reactHost.contains(target)&&target.getClientRects().length&&!target.matches(':disabled,[aria-disabled=true]')&&!target.closest('[inert],[hidden]'))
       target.focus({preventScroll:true});
    });
@@ -300,10 +302,10 @@ export class PortfolioRuntime {
   }
   const runtimeError=(_node:HTMLElement,error:unknown)=>this.notify(error);
  }
- bindFocus(original:HTMLElement,visible:HTMLElement|null){if(!(visible instanceof HTMLElement))return;visible.dataset.pbVisibleControl='';this.focusTargets.set(original,visible);(visible as any).__portfolioOriginal=original;if(!this.originals.has(original)){const native=original.focus.bind(original);this.originals.set(original,native);original.focus=options=>{const target=this.focusTargets.get(original);target?.isConnected?target.focus(options):native(options);};}}
+ bindFocus(original:HTMLElement,visible:HTMLElement|null){if(!(visible instanceof HTMLElement))return;visible.dataset.pbVisibleControl='';this.focusTargets.set(original,new WeakRef(visible));(visible as any).__portfolioOriginal=original;if(!this.originals.has(original)){const native=original.focus.bind(original);this.originals.set(original,native);original.focus=options=>{const target=this.visibleFocusTarget(original);target?target.focus(options):native(options);};}}
  originalFor(visible:HTMLElement|null):HTMLElement|null{for(let node=visible;node;node=node.parentElement)if((node as any).__portfolioOriginal)return (node as any).__portfolioOriginal;return null;}
  fire(original:HTMLElement,type:string,value?:unknown,native?:Event){
-  if(type==='click')this.lastActionRect=this.focusTargets.get(original)?.getBoundingClientRect()||null;
+  if(type==='click')this.lastActionRect=this.visibleFocusTarget(original)?.getBoundingClientRect()||null;
   if(type==='contextmenu'&&native instanceof MouseEvent)this.lastPointer={x:native.clientX,y:native.clientY};
   if(value!==undefined){if(original instanceof HTMLInputElement&&(original.type==='checkbox'||original.type==='radio'))original.checked=!!value;else if(original instanceof HTMLSelectElement&&original.multiple){for(const option of original.options)option.selected=(value as string[]).includes(option.value);}else (original as HTMLInputElement).value=String(value??'');}
   let accepted=true;
