@@ -10585,14 +10585,14 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: assertions, actual executed target, real browser/DB versus mocks, false-pass prevention, missing V369 coverage. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Next exact registered source audit begun.",
+      "observed": "Complete 39 exact test source files, 4141 lines. 59 ordinary Node controls passed. Static disposable preflight gap RR-386 and exact mobile test callback synthetic false success RR-387; no product mobile overflow or external write claimed.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. assertions, actual executed target, real browser/DB versus mocks, false-pass prevention, missing V369 coverage.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
@@ -10666,20 +10666,22 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: read-only audit, artifact identity, backup/rollback, HTTP/no IIS during lab, CI triggers; do not dispatch workflows. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Next in order: exact registered source inventory and defensive review.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. read-only audit, artifact identity, backup/rollback, HTTP/no IIS during lab, CI triggers; do not dispatch workflows.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -10688,7 +10690,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         ".github/workflows/portfolio-browser-mig004.yml",
         ".github/workflows/portfolio-server.yml",
@@ -15204,6 +15206,91 @@
         "server/Editor/parts/scripts/v261-editorial-sections.js",
         "Portfolio Instruction/SECTIONS_STRUCTURE.json"
       ]
+    },
+    {
+      "id": "RR-386",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 296,
+      "phase": "19-FOLLOW-UP",
+      "title": "Require independent disposable-target verification before migration harness writes",
+      "type": "confirmed_defect",
+      "screen_or_flow": "CI suite target preflight",
+      "reproduction_steps": [
+        "Repeat the exact linked control on a disposable workspace before and after the narrow fix; preserve original behavior and publish verified results only.",
+        "Capture real browser output and persisted/unchanged revision where visually applicable."
+      ],
+      "observed": "MIG004 uses an arbitrary configured target and matching health/renderer, not an independently verified dedicated test identity, before seeding via writes. MIG003 trusts supplied endpoint and storage configuration. No actual wrong-target request issued.",
+      "expected": "Require explicit opt-in and allowlisted local target plus independently verified disposable identity; prohibit any mutation when checks fail. Preserve valid hosted CI setup. Verify with benign synthetic refused configurations and ordinary isolated run, not with a real deployment.",
+      "severity": "medium",
+      "source_commit": "b65f48a5544b9e36ece63f5d24b4b505b99d638c",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-277"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/assessment.md"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/tests/mig004-browser.cjs",
+        "server/tests/mig003-sql.cjs",
+        ".github/workflows/portfolio-browser-mig004.yml",
+        ".github/workflows/portfolio-server.yml"
+      ]
+    },
+    {
+      "id": "RR-387",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 297,
+      "phase": "19-FOLLOW-UP",
+      "title": "Prevent false success in mobile viewport browser regression",
+      "type": "confirmed_defect",
+      "screen_or_flow": "MIG004 Chromium mobile layout regression",
+      "reproduction_steps": [
+        "Repeat the exact linked control on a disposable workspace before and after the narrow fix; preserve original behavior and publish verified results only.",
+        "Capture real browser output and persisted/unchanged revision where visually applicable."
+      ],
+      "observed": "Exact mobile callback passes synthetic width 390 and scrollWidth 820 because it records but never tests width. This is a coverage defect, not demonstrated product overflow.",
+      "expected": "Assert intended shell layout stays within viewport while intentional nested scrollers remain usable. Demonstrate a benign fake overflow fails and capture matching real Chromium result and screenshot with a legitimate fixture.",
+      "severity": "medium",
+      "source_commit": "b65f48a5544b9e36ece63f5d24b4b505b99d638c",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-277"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/assessment.md"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/tests/mig004-browser.cjs"
+      ]
     }
   ],
   "defects": [],
@@ -16217,11 +16304,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-277",
+    "current_task": "RR-278",
     "execution_summary": {
-      "NOT_RUN": 35,
+      "NOT_RUN": 36,
       "PASS": 201,
-      "FAIL": 50,
+      "FAIL": 51,
       "BLOCKED": 7,
       "IN_PROGRESS": 2
     },
@@ -16248,12 +16335,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-277",
-      "recorded_at": "2026-12-16T04:38:29.634563+00:00",
+      "task": "RR-278",
+      "recorded_at": "2026-12-16T04:42:52.040587+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "edad9ac655c6796924ccb0ddc4eef95b4252c0d0",
-      "input_tree": "3be60749c5667b51c5a1d1952ad6a920daabe0a5",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/manifest.json"
+      "input_commit": "b65f48a5544b9e36ece63f5d24b4b505b99d638c",
+      "input_tree": "a8e0572cff3092c177a8897552f03fd2e8dfc7f1",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
