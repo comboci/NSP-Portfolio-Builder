@@ -8828,14 +8828,14 @@
         "Create records with missing name fallback, stars/year/location/description/images/system metadata; run refresh and document field/record gaps.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Use actual original Resume3 with one incomplete marked synthetic hotel, verify exact source identity/name fallback and actual missing data after refresh; report any silent gaps without assuming PASS.",
+      "observed": "Actual isolated V399 refresh preserves exact 40 marked IDs and known 1001 name fallback; raw SQLite retained null/blank stars/year/location/description/systems, no invented values, and original fixed pages remained equal. Explicit source-ID fields report absent; current inspector only Loaded; actual card has an empty Year label. Follow-up RR-360.",
       "expected": "Each missing item reported with source ID; no fabricated value, wrong hotel, or silent omission; fixed template still usable.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -8868,21 +8868,23 @@
         "Export populated multi-project LAB data using actual UI/API; import into fresh isolated DB, compare canonical normalized records/assets.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual V399 loopback UI exported 4/4; 3/4 imported into a fresh SQLite database and re-exported with exact normalized document and all media hashes; independent reload and SQLite integrity checked. Distinct-ID same-name project was safely rejected after HTTP 200 extraction without overwrite; this workflow limitation is RR-361. Original input and unrelated destination default unchanged.",
       "expected": "Semantic equality after documented ID remap, image hashes match, no unrelated shared data.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
       "status": "open",
-      "execution_status": "NOT_RUN",
+      "execution_status": "FAIL",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -8891,7 +8893,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-242",
@@ -8906,21 +8908,23 @@
         "Use harmless crafted ZIP traversal names, duplicate members, invalid manifest, oversized and missing image fixtures.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual ordinary malformed-archive controls on isolated SQLite; no exploit reproduction.",
       "expected": "Reject before writing outside staging or partial mutation; LAB boundary enforced and DB unchanged.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-242/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -8929,7 +8933,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-243",
@@ -14057,6 +14061,90 @@
         "server/Frontend/src/legacy-surface.tsx",
         "server/Editor/parts/scripts/v222-navigation-print.js"
       ]
+    },
+    {
+      "id": "RR-360",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 270,
+      "phase": "19-FOLLOW-UP",
+      "title": "Report incomplete Hotel Context fields with source record identity",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Data Context, live/static snapshots, hotel images and pagination",
+      "reproduction_steps": [
+        "Use isolated marked test record with normal optional hotel, year, system, location and photo fields absent.",
+        "Open actual Hotel Context inspector and visible record. Preserve current known source-name fallback and non-fabrication behavior while surfacing missing fields."
+      ],
+      "observed": "Reproduced with ordinary incomplete isolated source record 1001: V399 stores genuine null/empty fields and accepted name fallback, but inspector only Loaded and count 40 with no per-record missing-data indication. Preview shows bare Year label. No other records lost.",
+      "expected": "Clearly distinguish missing fields from zero, show original record ID and exact information gaps without losing the other 39 valid records, and avoid orphaned empty field labels.",
+      "severity": "medium",
+      "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-240"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-360/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/nsp-hotel-context-ui.js",
+        "server/Editor/parts/scripts/nsp-hotels.js"
+      ]
+    },
+    {
+      "id": "RR-361",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 271,
+      "phase": "19-FOLLOW-UP",
+      "title": "Preserve distinct same-name workspace projects during ZIP restore",
+      "type": "functional_gap",
+      "screen_or_flow": "Projects, Export ZIP, Import ZIP to a fresh SQLite store",
+      "reproduction_steps": [
+        "In the disposable lab, export two real projects which already share a display name but have distinct workspace IDs.",
+        "Import both archives into a fresh isolated SQLite; the second currently stops at name collision while preserving the existing project."
+      ],
+      "observed": "Existing same-name projects retain distinct exported workspace IDs, but the actual import refuses the second. The destination project remains unchanged; follow-up must preserve the guard and provide an explicit alternate-name path.",
+      "expected": "Preserve the existing project verbatim; allow restoring the distinct archive with an explicit different display name, preserving the source identity where otherwise collision-free and never overwriting implicitly.",
+      "severity": "medium",
+      "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-241"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-361/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/v265-repository-projects.js",
+        "server/Editor/repository-bridge.js"
+      ]
     }
   ],
   "defects": [],
@@ -15061,7 +15149,8 @@
       "RR-356",
       "RR-357",
       "RR-358",
-      "RR-359"
+      "RR-359",
+      "RR-360"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -15069,11 +15158,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-240",
+    "current_task": "RR-242",
     "execution_summary": {
-      "NOT_RUN": 54,
+      "NOT_RUN": 52,
       "PASS": 180,
-      "FAIL": 28,
+      "FAIL": 32,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
     },
@@ -15100,12 +15189,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-240",
-      "recorded_at": "2026-12-16T03:10:45.487177+00:00",
+      "task": "RR-242",
+      "recorded_at": "2026-12-16T03:22:11.479838+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "0ceaa1b38ee3c3df554058d87f8cbc1493f0ddb1",
-      "input_tree": "c9fe39fb486ca100ad45cd5a633c19aa7536bf64",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-240/manifest.json"
+      "input_commit": "9c649696bd6d1cb5a28f5762a0499299b480d249",
+      "input_tree": "04565a97a19e025440f929eebb8479033f2c914d",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-242/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -15176,7 +15265,8 @@
       "RR-356",
       "RR-357",
       "RR-358",
-      "RR-359"
+      "RR-359",
+      "RR-360"
     ],
     "follow_up_count": 62,
     "candidate_commit": "62c9adf8f862c120f872447958293c0961fc9121",

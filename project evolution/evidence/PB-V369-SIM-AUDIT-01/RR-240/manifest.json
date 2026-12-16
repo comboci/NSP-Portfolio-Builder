@@ -4,12 +4,33 @@
   "input_commit": "0ceaa1b38ee3c3df554058d87f8cbc1493f0ddb1",
   "input_tree": "c9fe39fb486ca100ad45cd5a633c19aa7536bf64",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T06:40:45.491063+03:30",
+  "recorded_at_tehran": "2026-12-16T06:43:38.279769+03:30",
   "started_at": "2026-12-16T03:10:45.487177+00:00",
-  "recorded_at": "2026-12-16T03:10:45.487177+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Use actual original Resume3 with one incomplete marked synthetic hotel, verify exact source identity/name fallback and actual missing data after refresh; report any silent gaps without assuming PASS.",
+  "recorded_at": "2026-12-16T03:13:38.274420+00:00",
+  "status": "FAIL",
+  "observed": "Actual isolated V399 refresh preserves exact 40 marked IDs and known 1001 name fallback; raw SQLite retained null/blank stars/year/location/description/systems, no invented values, and original fixed pages remained equal. Explicit source-ID fields report absent; current inspector only Loaded; actual card has an empty Year label. Follow-up RR-360.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "output/RR-240/results.json",
+      "size": 2491,
+      "sha256": "a5b69870f292af8d5ec0a9c905787d6f5c21a98b4328c61c14aea7a042bc3009"
+    },
+    {
+      "lab_relative_path": "output/RR-240/isolated-simulator.log",
+      "size": 2016,
+      "sha256": "75442061da5246a0cac2b3834dc55a2b05e4716dbe73dc910af83118d4ac9966"
+    },
+    {
+      "lab_relative_path": "output/RR-240/06-real-inspector-missing-field-report-state.png",
+      "size": 1072021,
+      "sha256": "0cb48f7fb5ecbddad6f9fa9f2392e8fe864269f03969ee2bd7ba8c0b907a4492"
+    },
+    {
+      "lab_relative_path": "output/RR-240/07-actual-incomplete-record-1001.png",
+      "size": 27115,
+      "sha256": "4b61c67525dfb02585a824a53695d3c2de1f05a56aa8b9edd09632418662abcc"
+    }
+  ]
 }
