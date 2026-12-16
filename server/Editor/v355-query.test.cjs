@@ -351,18 +351,33 @@ async function auditRestoreMigration(querySource,storageSource,assert){
  const backup={activeWorkspaceId:'backup',globalQueries:[],globalTemplates:{globalQueries:[]},styleLibrary:[],
   portfolios:[{nspDataProfiles:[first],nspDataControls:[auditContext('legacy','r1')]}],pages:[],
   projectWorkspaces:[{id:'inactive',data:{portfolios:[{nspDataProfiles:[second],nspDataControls:[auditContext('legacy','r2')]}]}}]};
- const start=storageSource.indexOf('async function restore(payload,confirmed=false){'),end=storageSource.indexOf('reset=async function()',start);
- assert.ok(start>=0&&end>start);
+ // Execute the authored detached planner, not an inline approximation.
+ const start=storageSource.indexOf('function prepareWorkspaceReplacement(payload){'),restoreAt=storageSource.indexOf('async function restore(payload,confirmed=false){',start),end=storageSource.indexOf('reset=async function()',restoreAt);
+ assert.ok(start>=0&&restoreAt>start&&end>restoreAt);
+ const boot=read('parts/scripts/app-bootstrap.js'),scenesAt=boot.indexOf('function backupScenes('),scenesEnd=boot.indexOf('// Check portable dependency identity',scenesAt);
+ assert.ok(scenesAt>=0&&scenesEnd>scenesAt);
+ const backupScenes=new Function(boot.slice(scenesAt,scenesEnd)+'\nreturn backupScenes;')();
  let writes=[],events=[],failWrite=false,uncertain=false,accept=true;
- const owner={activeWorkspaceId:'current',globalQueries:[auditDefinition('destination','Destination','r9','Tabriz')]};
+ const owner={activeWorkspaceId:'current',styleLibrary:[{id:'owner-only-style'}],globalQueries:[auditDefinition('destination','Destination','r9','Tabriz')]};
  const V={nsp:logic,flushStorage:async()=>{},blockMutationRecovery:()=>{V.saveBlocked=true;},media:{clearLibraryHistory:()=>{}},requireNoPendingDiskOperation:async()=>{}};
  const environment=new Function('V','initial','normalizeRestoreWorkspace','v78GlobalFields','v13Copy','backupScenes','hasUnsavedTemplateDraft','confirm','v290RestoreSummary','cover','document','save','createBrowserBackup','write','v13ResetEditorContext','status','render',
-  "let state=initial,ready=true,browserRevision=1,revision=1,lastPayload='',selected=null,vGeLegacyFullSaveRequired=false,completed=0,lastError='';const failedWrites=new Map();\n"+
+  "let state=initial,ready=true,browserRevision=1,revision=1,lastPayload='',selected=null,vGeLegacyFullSaveRequired=false,completed=0,lastError='',recoveryCode='';const failedWrites=new Map();\n"+
   storageSource.slice(storageSource.indexOf('function writeErrorCode('),storageSource.indexOf('function v136ErrorCode('))+'\n'+storageSource.slice(start,end)+'\nreturn {restore,state:()=>state};')(
-  V,owner,JSON.parse,['globalQueries'],v=>JSON.parse(JSON.stringify(v)),()=>[],()=>false,()=>accept,()=>'',{remove(){},textContent:''},{body:{appendChild(){}},querySelector(){return null;}},
+  V,owner,JSON.parse,['globalQueries'],v=>JSON.parse(JSON.stringify(v)),backupScenes,()=>false,()=>accept,()=>'',{remove(){},textContent:''},{body:{appendChild(){}},querySelector(){return null;}},
   ()=>{events.push('save-current');return true;},async()=>{events.push('backup-current');},async payload=>{events.push('write');if(uncertain)throw Object.assign(Error('no definitive receipt'),{code:'WRITE_UNCERTAIN'});if(failWrite)throw Error('simulated write rejection');writes.push(JSON.parse(payload));},
   ()=>{},()=>{},()=>{});
  const raw=JSON.stringify(backup),old=JSON.stringify(owner);
+ // Identity/normalization, SQL writes, and UI remain separate fixture boundaries.
+ const blocked=JSON.parse(raw);
+ blocked.projectWorkspaces[0].data.customComponents=[{geCommonRevisions:[{objects:[{type:'text',styleId:'owner-only-style'}]}]}];
+ await assert.rejects(()=>environment.restore(JSON.stringify(blocked),true),/owner-only-style/);
+ assert.equal(JSON.stringify(owner),old);assert.equal(environment.state(),owner);assert.deepEqual(events,[]);assert.deepEqual(writes,[]);
+ const realPrepare=logic.prepareRestoredQueries;
+ try{
+  delete logic.prepareRestoredQueries;
+  await assert.rejects(()=>environment.restore(raw,true),/Query migration is unavailable/);
+ }finally{logic.prepareRestoredQueries=realPrepare;}
+ assert.equal(environment.state(),owner);assert.deepEqual(events,[]);assert.deepEqual(writes,[]);
  accept=false;await environment.restore(raw);assert.equal(writes.length,0);assert.equal(events.length,0);assert.equal(environment.state(),owner);
  accept=true;failWrite=true;await assert.rejects(()=>environment.restore(raw,true),/simulated write rejection/);
  assert.equal(writes.length,0);assert.equal(environment.state(),owner);assert.equal(JSON.stringify(owner),old);
