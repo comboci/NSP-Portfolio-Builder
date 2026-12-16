@@ -10248,14 +10248,14 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: dependency protection, async scope, snapshot modes, system/logo binding, generated page identity. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Next exact registered source audit begun.",
+      "observed": "Nine pinned sources fully reviewed. VM confirmed legacy pagination mirror lacks deployed queue and post-save guard; no live product failure inferred. Follow-up RR-380 registered; prior RR-356 source corroborated.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. dependency protection, async scope, snapshot modes, system/logo binding, generated page identity.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
@@ -10299,20 +10299,22 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: actual render/print equivalence, sanitization, fonts, dimensions, maps and overflow. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Next exact registered source audit begun.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. actual render/print equivalence, sanitization, fonts, dimensions, maps and overflow.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-273/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -10321,7 +10323,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/Editor/parts/scripts/nsp-illustrator-primitives.js",
         "server/Editor/parts/scripts/nsp-resume-map.js",
@@ -14957,6 +14959,46 @@
         "graphics-core/rich-text.js",
         "server/Editor/parts/scripts/nsp-graphics-core-rich-text.js"
       ]
+    },
+    {
+      "id": "RR-380",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 290,
+      "phase": "19-FOLLOW-UP",
+      "title": "Synchronize the non-runtime Hotel Pagination source mirror",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Hotel pagination bundled input and legacy authoring copy",
+      "reproduction_steps": [
+        "Compare exact canonical/deployed module bytes and actual generated editor include. Run a pinned empty queue/no-op and a controlled owner-change wait across both interfaces.",
+        "Verify existing actual Hotel Names/View/Grid regressions and separate any authentic visual reruns."
+      ],
+      "observed": "Pinned modules: deployed queue flushes once and returns false for an empty request; old authoring copy has no queue entry and does not match supported Grid or post-save owner checks. Runtime bundle only includes the deployed path.",
+      "expected": "Retain one authoritative implementation or keep the legacy source mirror exact, verify equivalent post-save queue, ownership guards and supported modes; do not disturb deployed pagination.",
+      "severity": "low",
+      "source_commit": "ec3394c5035e4bdfcf2b2d83995b8d3fd389fe82",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "source_audit",
+      "prerequisites": [
+        "RR-272"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/hotel-pagination.js",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js"
+      ]
     }
   ],
   "defects": [],
@@ -15970,11 +16012,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-272",
+    "current_task": "RR-273",
     "execution_summary": {
       "NOT_RUN": 34,
       "PASS": 200,
-      "FAIL": 46,
+      "FAIL": 47,
       "BLOCKED": 7,
       "IN_PROGRESS": 2
     },
@@ -16001,12 +16043,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-272",
-      "recorded_at": "2026-12-16T04:19:09.471868+00:00",
+      "task": "RR-273",
+      "recorded_at": "2026-12-16T04:22:40.189400+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "df8326a86cbffc39b838d9181658a82a6c804ba2",
-      "input_tree": "443a6672a21afd14941e2d463759bb47dcb81acb",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-272/manifest.json"
+      "input_commit": "67ba2d0ec49aaf80d5bc27e434fff7f2dd12f761",
+      "input_tree": "dffd4544ee77404fc3e92c2f7fbf93c67eff04ac",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-273/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
