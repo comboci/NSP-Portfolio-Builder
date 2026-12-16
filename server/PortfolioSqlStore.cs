@@ -162,6 +162,30 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
         }
         await using var db=await database.OpenAsync(ct);
         await using var tx=await database.BeginAsync(db,ct);
+        string? sqliteReceiptHash = null;
+        if(database.IsSqlite && update.DiskOperation is { } operation)
+        {
+            // Lazy additive upgrade for existing schema-3 SQLite files. The
+            // receipt and workspace change commit inside the same writer lock.
+            await using var create=database.Command("""
+                CREATE TABLE IF NOT EXISTS PB_OperationReceipt(
+                    OperationId TEXT COLLATE BINARY NOT NULL PRIMARY KEY,
+                    BaseRevision INTEGER NOT NULL,
+                    PayloadSha256 TEXT NOT NULL CHECK(length(PayloadSha256)=64),
+                    CommittedRevision INTEGER NOT NULL CHECK(CommittedRevision=BaseRevision+1))
+                """,db,tx);
+            await create.ExecuteNonQueryAsync(ct);
+            sqliteReceiptHash=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(update.Payload)));
+            await using var prior=database.Command("SELECT BaseRevision,PayloadSha256,CommittedRevision FROM PB_OperationReceipt WHERE OperationId=@id",db,tx);
+            PortfolioDatabase.Add(prior,"@id",DbType.String,150,operation);
+            await using var row=await prior.ExecuteReaderAsync(ct);
+            if(await row.ReadAsync(ct))
+            {
+                if(row.GetInt64(0)==update.ExpectedRevision && row.GetString(1)==sqliteReceiptHash)
+                    return row.GetInt64(2); // no state changes
+                throw new RevisionConflictException("WRITE_CONFLICT: operation receipt already belongs to another request.");
+            }
+        }
         long current = 0;
         bool exists = false;
         await using (var read = database.Command(
@@ -169,6 +193,12 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
         {
             var result = await read.ExecuteScalarAsync(ct);
             if (result is not null && result != DBNull.Value) { current = Convert.ToInt64(result); exists = true; }
+        }
+        if(sqliteReceiptHash is not null && exists)
+        {
+            await using var legacy=database.Command("SELECT LastDiskOperation FROM PB_Workspace WHERE Id=1",db,tx);
+            if((await legacy.ExecuteScalarAsync(ct) as string)==update.DiskOperation)
+                throw new RevisionConflictException("WRITE_CONFLICT: existing legacy operation has no comparable receipt.");
         }
         if (current != update.ExpectedRevision)
             throw new RevisionConflictException($"WRITE_CONFLICT: expected {update.ExpectedRevision}, actual {current}.");
@@ -222,6 +252,18 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
             throw new ArgumentException("SQL Server identity collision: the database key collation cannot represent these distinct identifiers. No workspace change was committed.",e);
         }
         await assets.CommitInlineAsync(db,tx,compact,ct);
+        if(sqliteReceiptHash is not null)
+        {
+            await using var receiptInsert=database.Command("""
+                INSERT INTO PB_OperationReceipt(OperationId,BaseRevision,PayloadSha256,CommittedRevision)
+                VALUES(@id,@base,@hash,@next)
+                """,db,tx);
+            PortfolioDatabase.Add(receiptInsert,"@id",DbType.String,150,update.DiskOperation!);
+            PortfolioDatabase.Add(receiptInsert,"@base",DbType.Int64,0,current);
+            PortfolioDatabase.Add(receiptInsert,"@hash",DbType.String,64,sqliteReceiptHash);
+            PortfolioDatabase.Add(receiptInsert,"@next",DbType.Int64,0,next);
+            await receiptInsert.ExecuteNonQueryAsync(ct);
+        }
         await tx.CommitAsync(ct);
         return next;
     }

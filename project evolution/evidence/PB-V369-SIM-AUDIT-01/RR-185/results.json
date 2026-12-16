@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "cases": [],
+  "result": {
+    "base": 20,
+    "realCommit": {
+      "status": 200,
+      "body": {
+        "revision": 21
+      }
+    },
+    "recoveredByActualClient": true,
+    "replay": {
+      "status": 200,
+      "body": {
+        "revision": 21
+      },
+      "state": {
+        "revision": 21,
+        "operation": "rr185-lab-operation-2eb828ea-5907-4b00-9550-9c17b23ad66a",
+        "workspaceSHA": "9ab87d14c27f01daca77882736c49577f589ea3db095d9d2a9b077feddf12d61",
+        "name": "RR185 synthetic accepted one"
+      }
+    },
+    "conflictingStale": {
+      "status": 409,
+      "body": {
+        "error": "WRITE_CONFLICT",
+        "message": "WRITE_CONFLICT: operation receipt already belongs to another request."
+      },
+      "state": {
+        "revision": 21,
+        "operation": "rr185-lab-operation-2eb828ea-5907-4b00-9550-9c17b23ad66a",
+        "workspaceSHA": "9ab87d14c27f01daca77882736c49577f589ea3db095d9d2a9b077feddf12d61",
+        "name": "RR185 synthetic accepted one"
+      }
+    },
+    "conflictingFresh": {
+      "status": 409,
+      "body": {
+        "error": "WRITE_CONFLICT",
+        "message": "WRITE_CONFLICT: operation receipt already belongs to another request."
+      },
+      "state": {
+        "revision": 21,
+        "operation": "rr185-lab-operation-2eb828ea-5907-4b00-9550-9c17b23ad66a",
+        "workspaceSHA": "9ab87d14c27f01daca77882736c49577f589ea3db095d9d2a9b077feddf12d61",
+        "name": "RR185 synthetic accepted one"
+      }
+    },
+    "sqlite": {
+      "revision": 21,
+      "operation": "rr185-lab-operation-2eb828ea-5907-4b00-9550-9c17b23ad66a",
+      "workspaceSHA": "9ab87d14c27f01daca77882736c49577f589ea3db095d9d2a9b077feddf12d61",
+      "name": "RR185 synthetic accepted one",
+      "integrity": "ok",
+      "fk": []
+    },
+    "persistence": {
+      "afterRestart": {
+        "status": 200,
+        "body": {
+          "revision": 21
+        },
+        "state": {
+          "revision": 22,
+          "operation": "rr185-following-5361ead3-abfb-4830-9f63-3b0500586ad9",
+          "workspaceSHA": "0c03bb1a2cba9735a95a3a22db28f75ed7e9009bade4b76ffefb2ae8a08895ab",
+          "name": "RR185 unrelated following write"
+        }
+      },
+      "afterReject": {
+        "status": 409,
+        "body": {
+          "error": "WRITE_CONFLICT",
+          "message": "WRITE_CONFLICT: operation receipt already belongs to another request."
+        },
+        "state": {
+          "revision": 22,
+          "operation": "rr185-following-5361ead3-abfb-4830-9f63-3b0500586ad9",
+          "workspaceSHA": "0c03bb1a2cba9735a95a3a22db28f75ed7e9009bade4b76ffefb2ae8a08895ab",
+          "name": "RR185 unrelated following write"
+        }
+      },
+      "ledger": {
+        "BaseRevision": 20,
+        "PayloadSha256": "9AB87D14C27F01DACA77882736C49577F589EA3DB095D9D2A9B077FEDDF12D61",
+        "CommittedRevision": 21
+      },
+      "onlyTwoActualMutations": true
+    }
+  },
+  "utc": "2026-12-16T00:50:09.424Z"
+}

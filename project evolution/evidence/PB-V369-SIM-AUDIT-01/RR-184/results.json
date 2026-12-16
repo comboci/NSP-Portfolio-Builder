@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "barrier": [
+        {
+          "i": 1,
+          "base": 20,
+          "timestamp": "2026-12-16T00:47:33.686Z"
+        },
+        {
+          "i": 0,
+          "base": 20,
+          "timestamp": "2026-12-16T00:47:34.040Z"
+        }
+      ],
+      "receipts": [
+        {
+          "i": 0,
+          "name": "RR184 first independent editor",
+          "status": 200,
+          "receipt": {
+            "revision": 21
+          }
+        },
+        {
+          "i": 1,
+          "name": "RR184 second independent editor",
+          "status": 409,
+          "receipt": {
+            "error": "WRITE_CONFLICT",
+            "message": "WRITE_CONFLICT: expected 20, actual 21."
+          }
+        }
+      ],
+      "finalRevision": 21,
+      "sqliteName": "RR184 first independent editor",
+      "sqliteIntegrity": "ok",
+      "foreignKeyViolations": 0,
+      "reconciledByReload": true
+    }
+  ],
+  "browserConflictLabels": [
+    "نیازمند بازیابی",
+    "ذخیره پروژه d3348bef-8ca0-4101-b289-4a8b67f7c1ba: WRITE_CONFLICT: The server revision changed. Export the draft and reload; no automatic overwrite.",
+    "عملیات ثبت نشد؛ فقط تغییر همان عملیات بازگردانده شد.\nWRITE_CONFLICT: The server revision changed. Export the draft and reload; no automatic overwrite."
+  ],
+  "utc": "2026-12-16T00:47:35.263Z"
+}

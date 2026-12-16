@@ -4,12 +4,38 @@
   "input_commit": "a60c04edbc150522f5e4d0c78a373f0687fd1ad5",
   "input_tree": "d5031938156eecb7682f9b669fb0811c3b32bac5",
   "attempt": 2,
-  "recorded_at_tehran": "2026-12-16T04:14:24.133888+03:30",
+  "recorded_at_tehran": "2026-12-16T04:15:45.695368+03:30",
   "started_at": "2026-12-16T00:44:24.129794+00:00",
-  "recorded_at": "2026-12-16T00:44:24.129794+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Actual full Workspace CAS receipt, changed metadata and shared catalog through Chromium, compare against canonical SQLite and ensure no nested project copies. Runtime in progress.",
+  "recorded_at": "2026-12-16T00:45:45.688882+00:00",
+  "status": "PASS",
+  "observed": "Actual V393 Chromium renamed one exact duplicated-name project and added one global central style. 2 full PUT /api/v1/workspace HTTP 200 receipts 20->21->22, both request text SHA256 exactly canonical PB_Workspace bytes. Preserved 2 portfolio rows and 5 page rows; two other projects have no duplicate shared catalog; fresh reload displays style, SQLite integrity ok and zero FK violations.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "output/RR-182/results.json",
+      "size": 1536,
+      "sha256": "6b936e846ead8527c6149bedb15ca723879161b29a0e2b5323862b989f6c8218"
+    },
+    {
+      "lab_relative_path": "output/RR-182/populated-kestrel.log",
+      "size": 458,
+      "sha256": "3033998eac508f82fa0cd465d829938344d35fb47fd67cc2a80126cbb761ad96"
+    },
+    {
+      "lab_relative_path": "output/RR-182/01-confirmed-project-metadata-full-receipt.png",
+      "size": 72911,
+      "sha256": "1baf0f56ef490368cd02151819ca40db9c34bc62d6b1a3e698bab0fd59ccc6bd"
+    },
+    {
+      "lab_relative_path": "output/RR-182/02-global-catalog-full-receipt.png",
+      "size": 86065,
+      "sha256": "290ab23977b88f728c6f0c77829a84bbfe59e23c39aafb1c9f66d057b84b7c12"
+    },
+    {
+      "lab_relative_path": "output/RR-182/03-shared-style-after-reload.png",
+      "size": 70942,
+      "sha256": "949064efc815fc37ad512600026173aea167ec02858b9ceaf85d7831fed58878"
+    }
+  ]
 }

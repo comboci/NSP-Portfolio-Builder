@@ -1,0 +1,62 @@
+{
+  "status": "FAIL",
+  "cases": [],
+  "result": {
+    "base": 20,
+    "realCommit": {
+      "status": 200,
+      "body": {
+        "revision": 21
+      }
+    },
+    "recoveredByActualClient": true,
+    "replay": {
+      "status": 409,
+      "body": {
+        "error": "WRITE_CONFLICT",
+        "message": "WRITE_CONFLICT: expected 20, actual 21."
+      },
+      "state": {
+        "revision": 21,
+        "operation": "rr185-lab-operation-71c438da-71d0-4fb3-8bf7-f54d6d2465d8",
+        "workspaceSHA": "9ab87d14c27f01daca77882736c49577f589ea3db095d9d2a9b077feddf12d61",
+        "name": "RR185 synthetic accepted one"
+      }
+    },
+    "conflictingStale": {
+      "status": 409,
+      "body": {
+        "error": "WRITE_CONFLICT",
+        "message": "WRITE_CONFLICT: expected 20, actual 21."
+      },
+      "state": {
+        "revision": 21,
+        "operation": "rr185-lab-operation-71c438da-71d0-4fb3-8bf7-f54d6d2465d8",
+        "workspaceSHA": "9ab87d14c27f01daca77882736c49577f589ea3db095d9d2a9b077feddf12d61",
+        "name": "RR185 synthetic accepted one"
+      }
+    },
+    "conflictingFresh": {
+      "status": 200,
+      "body": {
+        "revision": 22
+      },
+      "state": {
+        "revision": 22,
+        "operation": "rr185-lab-operation-71c438da-71d0-4fb3-8bf7-f54d6d2465d8",
+        "workspaceSHA": "9827ce13f2c77d8e479eb6fcadd35f6924a6142b771577b90e493ec02d7b7ad1",
+        "name": "RR185 different payload same operation"
+      }
+    },
+    "sqlite": {
+      "revision": 22,
+      "operation": "rr185-lab-operation-71c438da-71d0-4fb3-8bf7-f54d6d2465d8",
+      "workspaceSHA": "9827ce13f2c77d8e479eb6fcadd35f6924a6142b771577b90e493ec02d7b7ad1",
+      "name": "RR185 different payload same operation",
+      "integrity": "ok",
+      "fk": []
+    }
+  },
+  "error": "Actual operation receipt did not provide idempotent acknowledged replay and reject conflicting operation reuse",
+  "utc": "2026-12-16T00:48:21.293Z"
+}

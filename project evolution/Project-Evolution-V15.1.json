@@ -6508,14 +6508,14 @@
         "Modify project metadata and shared catalog through UI, capture full workspace request/receipt and DB transaction.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual full Workspace CAS receipt, changed metadata and shared catalog through Chromium, compare against canonical SQLite and ensure no nested project copies. Runtime in progress.",
+      "observed": "Actual V393 Chromium renamed one exact duplicated-name project and added one global central style. 2 full PUT /api/v1/workspace HTTP 200 receipts 20->21->22, both request text SHA256 exactly canonical PB_Workspace bytes. Preserved 2 portfolio rows and 5 page rows; two other projects have no duplicate shared catalog; fresh reload displays style, SQLite integrity ok and zero FK violations.",
       "expected": "Canonical state equals acknowledged payload; no redundant catalog copies in project snapshots.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -6548,21 +6548,23 @@
         "Edit only a page property, capture page-scoped route and compare untouched pages/catalog rows.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual Chromium page title-only change issued exactly one PUT /api/v1/pages HTTP 200, 20->21. Exact project+folio+page IDs and matching request/PB_Page payload SHA; same raw Workspace bytes and other 4 page rows, assets, project link, backup, project and portfolio tables. Materialized Workspace differs only the chosen title; fresh browser and reopened route show corrected value; SQLite integrity ok and no FK issues.",
       "expected": "Minimal intended write, correct revision and receipt, no unrelated bytes changed.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-183/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -6571,7 +6573,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-184",
@@ -6586,21 +6588,23 @@
         "Open two isolated browser sessions on same LAB DB, race two writes at same base revision.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Two independent real Chromium sessions submitted different names against same base 20; loopback Kestrel returned HTTP 200 revision 21 and HTTP 409 WRITE_CONFLICT. Visible loser showed needs recovery, draft not applied. Fresh reload and real SQLite show only winner; integrity ok, no FK violations.",
       "expected": "One valid winner, stale write rejected/reconciled, no silent overwrite.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-184/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -6609,7 +6613,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-185",
@@ -6624,21 +6628,23 @@
         "Replay identical operation ID with same and conflicting payload through current API; simulate retry after lost reply.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual V394 HTTP and read-only SQLite: response lost after first HTTP 200; existing client recovered exact committed revision 21. Replay returns same revision; conflicts with stale/fresh new payload 409, zero extra mutation. Later distinct operation 22 stable after real restart/replay of original, durable receipt proves base, exact SHA and original revision. No visual output; SQL Server unchanged.",
       "expected": "Identical replay safe; mismatched payload rejected; no duplicate mutation.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-185/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -6647,7 +6653,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-186",
@@ -6662,21 +6668,23 @@
         "Inject a known validation rejection while creating project/page; record response and rollback, then make valid edit.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual Chromium sent benign invalid registry boolean to real server; HTTP 400 INVALID_WORKSPACE, clear visible rollback, no DB or revision change. Same browser made following valid project save HTTP 200 revision 21; rejected name absent, exact accepted name present in SQLite, FK clean.",
       "expected": "Only failed operation reverted; exact reason visible, valid retry works, no unrelated save masking.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-186/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -6685,7 +6693,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-187",
@@ -6700,21 +6708,23 @@
         "Drop response after commit and before commit in separate cases; reload/reconcile via supported recovery path.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Separate before- and after-commit lost browser response cases; verify browser draft and operator-confirmed reload, independent SQLite durable state.",
       "expected": "Distinguishes committed/not committed/unknown; preserves draft, no blind overwrite.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-187/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -6723,7 +6733,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-188",
@@ -13199,8 +13209,8 @@
       "expected": "Actual Work catalog uses two columns wide and one narrow; English is LTR and Persian RTL; the central style directory uses its authored field grid while browser links and saves work.",
       "severity": "high",
       "source_commit": "a60c04edbc150522f5e4d0c78a373f0687fd1ad5",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "456fc6fdaadfa4e72d1dbf14c967462406e43768",
+      "fix_version": "V393",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -13243,8 +13253,8 @@
       "expected": "Generated review export names the actual catalog origin without exposing local paths, and local author choice remains authoritative over initial bundled fetch.",
       "severity": "high",
       "source_commit": "a60c04edbc150522f5e4d0c78a373f0687fd1ad5",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "456fc6fdaadfa4e72d1dbf14c967462406e43768",
+      "fix_version": "V393",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -13310,6 +13320,48 @@
         "server/Editor/parts/scripts/v74-storage.js"
       ],
       "subtype": "unit_harness"
+    },
+    {
+      "id": "RR-345",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 255,
+      "phase": "19-FOLLOW-UP",
+      "title": "Persist exact SQLite operation receipt and reject conflicting reuse",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Actual SQLite PUT workspace with operation receipt; interrupted client response",
+      "reproduction_steps": [
+        "On isolated SQLite send metadata with original operation ID, lose response at the client after real server commit.",
+        "Read exact receipt and replay identical bytes plus conflicting copies with stale/fresh base; inspect durable SQLite."
+      ],
+      "observed": "V394 SQLite now returns prior receipt for identical bytes and original base before checking CAS; differing body/base rejected with 409. Exact history survived later change and actual process restart, without modifying state after stale replay. Legacy last-only receipt is refused rather than guessed. SQL Server unchanged/not run.",
+      "expected": "Exact original receipt retry returns same revision without mutation; a different payload at any base is rejected; known lost reply recovery can read exact revision.",
+      "severity": "high",
+      "source_commit": "456fc6fdaadfa4e72d1dbf14c967462406e43768",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-185"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-345/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/PortfolioSqlStore.cs",
+        "server/Editor/workspace-client.js"
+      ]
     }
   ],
   "defects": [],
@@ -14263,10 +14315,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-182",
+    "current_task": "RR-187",
     "execution_summary": {
-      "NOT_RUN": 111,
-      "PASS": 119,
+      "NOT_RUN": 106,
+      "PASS": 125,
       "FAIL": 17,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -14294,12 +14346,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-182",
-      "recorded_at": "2026-12-16T00:44:24.129794+00:00",
+      "task": "RR-187",
+      "recorded_at": "2026-12-16T00:51:20.232535+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "a60c04edbc150522f5e4d0c78a373f0687fd1ad5",
-      "input_tree": "d5031938156eecb7682f9b669fb0811c3b32bac5",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-182/manifest.json"
+      "input_commit": "456fc6fdaadfa4e72d1dbf14c967462406e43768",
+      "input_tree": "680c1b78586b285f5f1b634497f0bc4c192f7f67",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-187/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

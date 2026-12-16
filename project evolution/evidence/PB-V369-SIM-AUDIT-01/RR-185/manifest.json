@@ -1,0 +1,31 @@
+{
+  "mission": "PB-V369-SIM-AUDIT-01",
+  "task": "RR-185",
+  "input_commit": "456fc6fdaadfa4e72d1dbf14c967462406e43768",
+  "input_tree": "680c1b78586b285f5f1b634497f0bc4c192f7f67",
+  "attempt": 3,
+  "recorded_at_tehran": "2026-12-16T04:20:47.332144+03:30",
+  "started_at": "2026-12-16T00:49:10.447090+00:00",
+  "recorded_at": "2026-12-16T00:50:47.327154+00:00",
+  "status": "PASS",
+  "observed": "Actual V394 HTTP and read-only SQLite: response lost after first HTTP 200; existing client recovered exact committed revision 21. Replay returns same revision; conflicts with stale/fresh new payload 409, zero extra mutation. Later distinct operation 22 stable after real restart/replay of original, durable receipt proves base, exact SHA and original revision. No visual output; SQL Server unchanged.",
+  "fixture_identity": "Resume3 ZIP only after RR-094",
+  "db_identity": "none for setup-only stages; see linked result for later stages",
+  "artifacts": [
+    {
+      "lab_relative_path": "output/RR-185/results.json",
+      "size": 2979,
+      "sha256": "e354b5c8ff7c093253bd6fdc3eba3d707dc896c49c33590744bb2977705af784"
+    },
+    {
+      "lab_relative_path": "output/RR-185/restarted-kestrel.log",
+      "size": 458,
+      "sha256": "3033998eac508f82fa0cd465d829938344d35fb47fd67cc2a80126cbb761ad96"
+    },
+    {
+      "lab_relative_path": "output/RR-185/RR185-operation-receipt-build.txt",
+      "size": 456,
+      "sha256": "0cb81cabf624ee6b771b6eacf4ac6d5fb98341203972151b76158c43add15ced"
+    }
+  ]
+}
