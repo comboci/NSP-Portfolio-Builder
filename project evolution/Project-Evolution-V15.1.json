@@ -14668,21 +14668,23 @@
         "Run only a normal lab inventory and ordinary after-file write failure boundary when a safe control exists. Do not write or delete from any operational asset store.",
         "Distinguish referenced, registered, temporary partial and physically unreferenced media, including named backups and both owners from RR-190."
       ],
-      "observed": "Documented source boundary between immutable file move and transaction commit; actual post-file rollback case not yet witnessed.",
+      "observed": "Actual V420 isolated planned local SQLite attachment refusal returned 503 after the complete immutable PNG appeared; registry/ownership/workspace rolled back, both RR-190 owners unchanged and normal unregistered read 404. Normally retrying returned 200 with exactly the same existing physical file and expected new link; owner read verified bytes. Explicit partial fixture retained, not counted as a whole asset. Separate RR-369 named backup witness referenced all 24 registered physical assets despite zero project links; no orphan cleanup or operational access. Nonvisual HTTP/SQLite/byte evidence.",
       "expected": "Verify conservative asset inventory and durable recovery without automatically deleting ambiguous data or dangling any backup.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-190",
         "RR-257"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-371/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -17128,10 +17130,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-370",
+    "current_task": "RR-371",
     "execution_summary": {
-      "NOT_RUN": 33,
-      "PASS": 234,
+      "NOT_RUN": 32,
+      "PASS": 235,
       "FAIL": 37,
       "BLOCKED": 9,
       "IN_PROGRESS": 1
@@ -17159,12 +17161,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-370",
-      "recorded_at": "2026-12-16T08:32:27.693422+00:00",
+      "task": "RR-371",
+      "recorded_at": "2026-12-16T08:35:47.881776+00:00",
       "execution_status": "PASS",
-      "input_commit": "92f583e9c5178d6652ed7dfb394ecdcb47961785",
-      "input_tree": "ea987fa428e40ce00bfab13e0a27f35e0010e5fc",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-370/manifest.json"
+      "input_commit": "cf5fad94a50a781d7fa2c68477dc2ef939779917",
+      "input_tree": "5fd3f5196d1392941189c453eb6686266c21b869",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-371/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
