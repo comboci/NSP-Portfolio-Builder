@@ -1,0 +1,132 @@
+{
+  "status": "OBSERVED",
+  "mode": "recovery",
+  "assemblySha256": "7f29cba8ff70e67e862f5d2f08d65a82732505ecddf706924383d5cb6e106588",
+  "screenshots": [
+    {
+      "label": "01-startup-recovery-two-ordinary-historical-backups",
+      "sha256": "0a92ba19f0a89d8abf1b406a0f2fc42a26345ae551303c93aa09e0e73c75ce65"
+    },
+    {
+      "label": "02-startup-raw-download-left-recovery-and-sqlite-unchanged",
+      "sha256": "9f7a73787ead4a3e0ca7f1b8016151d57b9ad87d6f961f512e9669154271f4b6"
+    },
+    {
+      "label": "03-startup-recovery-rejects-missing-archive-style",
+      "sha256": "dd5fc03d2ab4708e3a1825e3155ed48503504a7fc8c59575b0dc7a11e11e3828"
+    },
+    {
+      "label": "04-startup-confirmation-includes-legacy-query-preparation",
+      "sha256": "3511b377f5c855f13b015d022d3d9dfc869d0b5517b0c8cddd301f725be119fa"
+    },
+    {
+      "label": "05-startup-recovery-completed-and-reopened-dashboard",
+      "sha256": "52d94780d198557790cba02332446936d3dd476fd43f0ac76a82085af1e106d8"
+    }
+  ],
+  "network": [
+    {
+      "route": "/api/v1/backups",
+      "method": "POST",
+      "status": 200,
+      "expectedRevision": 1189,
+      "rawOnly": true
+    },
+    {
+      "route": "/api/v1/workspace",
+      "method": "PUT",
+      "status": 200,
+      "expectedRevision": 1189,
+      "rawOnly": null
+    }
+  ],
+  "fixture": {
+    "badId": 3,
+    "goodId": 4,
+    "legacyId": "query-a57b4e62-0eef-4ffd-81b9-a453ed017628",
+    "expectedTitle": "RR375 ordinary restored workspace"
+  },
+  "before": {
+    "revision": 1189,
+    "workspaceSha256": "0737f34f4580f6970e4bf985ca5d364c15e463b541af906b95970d6458fba4b8",
+    "backups": [
+      {
+        "id": 1,
+        "name": "RR369 isolated retain one",
+        "rawOnly": 0,
+        "rev": 1188,
+        "sha256": "bbb193e79138a325dbe5e2730659fa144ddf2da0ba07ee45456541f622e04b02"
+      },
+      {
+        "id": 2,
+        "name": "RR369 isolated retain two",
+        "rawOnly": 0,
+        "rev": 1189,
+        "sha256": "493bf7bf40a8b81986f4bbfd75f19a536e48a936ed00dfe9b427471d38955abe"
+      },
+      {
+        "id": 3,
+        "name": "RR375 historical missing archived style",
+        "rawOnly": 0,
+        "rev": 1189,
+        "sha256": "a4012694df022614600cd4625b75920498c589338e04fc741759f3ba011d5872"
+      },
+      {
+        "id": 4,
+        "name": "RR375 historical valid legacy query",
+        "rawOnly": 0,
+        "rev": 1189,
+        "sha256": "a4652f2635af8fae1f4fb570546322f34a5cfe1eaf5c7a115419e2c6312fae8e"
+      }
+    ]
+  },
+  "rawReadOnly": {
+    "filename": "NSP_Raw_Storage_NOT_RECOVERY_2026-12-16T08-55-18-301Z.raw.txt",
+    "size": 71,
+    "sha256": "0737f34f4580f6970e4bf985ca5d364c15e463b541af906b95970d6458fba4b8",
+    "unchanged": true
+  },
+  "afterRejected": {
+    "revision": 1189,
+    "workspaceSha256": "0737f34f4580f6970e4bf985ca5d364c15e463b541af906b95970d6458fba4b8",
+    "backups": [
+      {
+        "id": 1,
+        "name": "RR369 isolated retain one",
+        "rawOnly": 0,
+        "rev": 1188,
+        "sha256": "bbb193e79138a325dbe5e2730659fa144ddf2da0ba07ee45456541f622e04b02"
+      },
+      {
+        "id": 2,
+        "name": "RR369 isolated retain two",
+        "rawOnly": 0,
+        "rev": 1189,
+        "sha256": "493bf7bf40a8b81986f4bbfd75f19a536e48a936ed00dfe9b427471d38955abe"
+      },
+      {
+        "id": 3,
+        "name": "RR375 historical missing archived style",
+        "rawOnly": 0,
+        "rev": 1189,
+        "sha256": "a4012694df022614600cd4625b75920498c589338e04fc741759f3ba011d5872"
+      },
+      {
+        "id": 4,
+        "name": "RR375 historical valid legacy query",
+        "rawOnly": 0,
+        "rev": 1189,
+        "sha256": "a4652f2635af8fae1f4fb570546322f34a5cfe1eaf5c7a115419e2c6312fae8e"
+      }
+    ]
+  },
+  "afterConfirmed": {
+    "revision": 1190,
+    "workspaceSha256": "37d9ea2da02af60556c8de89cf8a39027525d22800a18cc90766d3926ef66b3e",
+    "exactRawBackupSha256": "0737f34f4580f6970e4bf985ca5d364c15e463b541af906b95970d6458fba4b8",
+    "migratedQueryId": "query-a57b4e62-0eef-4ffd-81b9-a453ed017628",
+    "storedLegacyListSize": 0,
+    "oneReplaceAndNoSecondMigrationWrite": true
+  },
+  "utc": "2026-12-16T08:55:21.014Z"
+}

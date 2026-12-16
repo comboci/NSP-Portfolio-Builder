@@ -477,14 +477,14 @@ function vGeDownloadRawStorage(payload){
  link.href=url;link.download='NSP_Raw_Storage_NOT_RECOVERY_'+new Date().toISOString().replace(/[:.]/g,'-')+'.raw.txt';
  link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
-async function restore(payload,confirmed=false){
+// Detached preflight used by both explicitly authorized replacement flows.
+function prepareWorkspaceReplacement(payload){
  const candidate=normalizeRestoreWorkspace(payload);
  // Migrate on the detached, validated backup BEFORE replacement. Never write
  // legacy definitions first and repair them with a second workspace save.
  if(typeof V.nsp?.prepareRestoredQueries!=='function')throw Error('Query migration is unavailable; Restore was not started.');
  const migration=V.nsp.prepareRestoredQueries(candidate);
  candidate.globalTemplates=Object.fromEntries(v78GlobalFields.map(field=>[field,v13Copy(candidate[field]||[])]));
- const nextPayload=JSON.stringify(candidate);
  // Explicit Restore must not install a pinned/archived revision with a dangling style.
  // Use the backup's own catalog; do not borrow a same-ID style from the current workspace.
  // Startup and RAW recovery remain able to read historical data without rewriting it.
@@ -494,6 +494,10 @@ async function restore(payload,confirmed=false){
    .find(object=>object.styleId&&!styles.has(object.styleId));
   if(missing)throw Error('استایل وابسته به بازبینی بایگانی‌شده در پشتیبان موجود نیست: '+missing.styleId);
  }
+ return {candidate,migration,nextPayload:JSON.stringify(candidate)};
+}
+async function restore(payload,confirmed=false){
+ const {candidate,migration,nextPayload}=prepareWorkspaceReplacement(payload);
  if(!ready||V.saveBlocked||V.saveError||V.persistencePending)throw Error('ابتدا ذخیره و تعارض قبلی را تعیین تکلیف کنید؛ بازیابی شروع نشد.');
  if(hasUnsavedTemplateDraft())throw Error('پیش از Restore، پیش‌نویس قالب/صفحه را ذخیره کنید یا از آن خروجی JSON مستقل بگیرید.');
  const owner=state,ownerPayload=JSON.stringify(owner),expectedRevision=browserRevision,expectedWrite=revision;
@@ -666,13 +670,19 @@ function showBrowserStorageRecovery(error,readRevision=false){
        const restoreButton=e.currentTarget;
        let replaced=false;
        try{
-        const normalized=normalizeRestoreWorkspace(candidate.payload);
-        if(!confirm(v290RestoreSummary(normalized,null)))return;
-        const replacement=JSON.stringify(normalized);
+        const expectedRevision=browserRevision;
+        const prepared=prepareWorkspaceReplacement(candidate.payload);
+        const summary=v290RestoreSummary(prepared.candidate,null)+(prepared.migration.message?'\n'+prepared.migration.message:'');
+        if(!confirm(summary))return;
         recoveryWriteActive=true;restoreButton.disabled=true;
+        const assertRevision=()=>{if(browserRevision!==expectedRevision)
+         throw Error('نسخهٔ Workspace تغییر کرد؛ برای تطبیق دوباره بارگذاری کنید.');};
+        assertRevision();
         await V.requireNoPendingDiskOperation?.();
+        assertRevision();
         await createBrowserBackup('Before recovery (raw) '+new Date().toISOString(),true);
-        await browserCompareAndWrite(replacement);replaced=true;
+        assertRevision();
+        await browserCompareAndWrite(prepared.nextPayload);replaced=true;
         window.location.reload();
        }catch(error){
         if(replaced){alert('Workspace در پایگاه جایگزین شد؛ بازخوانی خودکار انجام نشد. صفحه را Reload کنید.');return;}

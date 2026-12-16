@@ -14799,7 +14799,7 @@
       "expected": "Recognize only explicitly supported operators, and reject unsupported operations without mutating the value; preserve existing arithmetic and visible click flows.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
-      "fix_commit": null,
+      "fix_commit": "4cf1c9a281d9a28784d3c9bc264fa3063d0df591",
       "fix_version": "V423",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -14837,21 +14837,23 @@
         "Compare ordinary Restore to recovery replacement using legitimate historical named backups with incomplete archived dependencies, retaining SQLite before and after.",
         "Verify correct migrated backup recovery with explicit confirmation, CAS and RAW checkpoint; keep read-only exports available and avoid altering production."
       ],
-      "observed": "Source-only difference: normal Restore validates archived styles and prepares detached query migration before replacement; startup recovery confirms a merely normalized candidate and saves before migration. No actual data loss established.",
+      "observed": "V424 shared detached archived-style and query migration preflight. Real both Restore and startup Recovery reject the same missing archived style without SQLite or backup writes. Valid normal Restore reached rev1191 after ordinary safety checkpoint; startup RAW downloaded exact 71 bytes with no change, then explicit confirmation made one RAW checkpoint and one CAS PUT 1189→1190 with migrated catalog before save and clean dashboard reopen. Five source controls/16 artifact inputs; nine actual pictures.",
       "expected": "Apply identical detached dependency checks/preparation to both forms before durable replacement while preserving explicit CAS and independent read-only RAW functionality.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
       "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "fix_version": "V424",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-243",
         "RR-268"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-375/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -17136,10 +17138,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-374",
+    "current_task": "RR-375",
     "execution_summary": {
-      "NOT_RUN": 29,
-      "PASS": 238,
+      "NOT_RUN": 28,
+      "PASS": 239,
       "FAIL": 37,
       "BLOCKED": 9,
       "IN_PROGRESS": 1
@@ -17167,12 +17169,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-374",
-      "recorded_at": "2026-12-16T08:50:08.992988+00:00",
+      "task": "RR-375",
+      "recorded_at": "2026-12-16T08:56:37.390867+00:00",
       "execution_status": "PASS",
-      "input_commit": "6fe296fa94e70e4902b88cd14309ffbe9a554372",
-      "input_tree": "f7c424247da6cd88b107b361c118c6d4a13a4d06",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-374/manifest.json"
+      "input_commit": "4cf1c9a281d9a28784d3c9bc264fa3063d0df591",
+      "input_tree": "b45df945e30fe63d423826ea9dcea10afa42be4d",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-375/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -17291,9 +17293,9 @@
       "RR-404"
     ],
     "follow_up_count": 114,
-    "candidate_commit": "6fe296fa94e70e4902b88cd14309ffbe9a554372",
-    "candidate_tree": "f7c424247da6cd88b107b361c118c6d4a13a4d06",
-    "candidate_version": "422.0.0",
+    "candidate_commit": "4cf1c9a281d9a28784d3c9bc264fa3063d0df591",
+    "candidate_tree": "b45df945e30fe63d423826ea9dcea10afa42be4d",
+    "candidate_version": "423.0.0",
     "latest_interim_build_source_commit": "ad4466621d216740d9ba153144aa251744d736bc",
     "latest_interim_build_dll_sha256": "3c48e6960cef26ab88b0d63a9244951131f5da6d9b28c612eed96f4acfbc6fca"
   }
