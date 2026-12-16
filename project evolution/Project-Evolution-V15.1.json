@@ -10220,15 +10220,24 @@
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "source_verified",
+      "execution_status": "PASS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-271/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-271/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-271/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-271/editor-hash.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-271/grapheme.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-271/historical-check.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-271/pair-readback.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-271/parity.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-271/reconcile.py",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-271/twenty-seven-path-matrix.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-271/website.log"
       ],
       "owner_verification": {
         "status": "pending",
@@ -10268,7 +10277,8 @@
         "server/Editor/parts/scripts/nsp-graphics-core-smart-guides.js",
         "server/Editor/parts/scripts/nsp-graphics-diagnostics-center.js"
       ],
-      "source_audit_focus": "affine math, resolved scene, snapping, rich text, auto-layout, component revisions, print policy, mirror parity"
+      "source_audit_focus": "affine math, resolved scene, snapping, rich text, auto-layout, component revisions, print policy, mirror parity",
+      "notes": "Exact-source audit PASS only: 27 files/2,435 current lines, all 15 mirrors and 11 composition payloads verified, 21 normal controls passed. Revalidated 23 historical PNGs, not a fresh browser, SQL, PDF export, printer, or release acceptance."
     },
     {
       "id": "RR-272",
@@ -17782,11 +17792,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-416",
+    "current_task": "RR-271",
     "execution_summary": {
-      "PASS": 270,
+      "PASS": 271,
       "BLOCKED": 11,
-      "FAIL": 32,
+      "FAIL": 31,
       "IN_PROGRESS": 2,
       "NOT_RUN": 11
     },
