@@ -10104,21 +10104,49 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: DOM scope, listeners, timers, cleanup even on failed init, request body cancellation, routing, mount/unmount and print. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Reviewed 372 exact lifecycle lines. Source proves listener cleanup closures/empty maps and disconnected style elements may remain retained until full disposal; root cause of measured RR-247 DOM growth not established. Existing RR-365 provides distinct follow-up.",
+      "observed": "Full 436-line exact V438 source audit. Real Chromium authenticated host reproduced an old public handle removing a new same-container mount. Exact native Release V439 separates terminal handle/runtime/root ownership and clears terminal style bookkeeping; normal draft blocks teardown and keeps authored text, successful teardown cancels real pending body and releases tracked runtime resources, second teardown and stale navigate return false, new mount remains at 29 shadow children and real editor works. Native 2-page printing 96-DPI raster matches same V438 fixture pixel for pixel; standalone serves direct verified V439 and genuine SQLite rev5 identical with integrity/FK clean. No hosted CI/deployment or production. Separately confirmed same-mounted editor retention is unresolved in RR247/RR365; stale thumbnail observer RR417 independent.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. DOM scope, listeners, timers, cleanup even on failed init, request body cancellation, routing, mount/unmount and print.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
-      "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "fix_commit": "bc6e99f4c6d474af5e7533bfa73d852614848e1b",
+      "fix_version": "V439",
+      "status": "source_verified",
+      "execution_status": "PASS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/RR263-V439-change-hashes.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/RR263-assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/V439-file-manifest.sha256",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/V439-frontend-proof.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/V439-independent-node-verify.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/V439-native-verify.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/V439-release-build-receipt.txt",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/V439-source-scope.tsv",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/V439-vs-V438-native-print-raster.txt",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/baselineV438/02b-native-draft-blocked-unmount.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/baselineV438/03b-baseline-stale-handle-outcome.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/baselineV438/original-native-print-and-route-receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/baselineV438/receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/handle-host-release-build.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/historicalWeak/receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/line-ranges.tsv",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/releaseV439/01-real-embedded-host-dashboard.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/releaseV439/02-real-editor-1.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/releaseV439/02-real-editor-2.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/releaseV439/02b-native-draft-blocked-unmount.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/releaseV439/03-real-host-after-unmount.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/releaseV439/03b-candidate-new-editor-survives-stale-handle.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/releaseV439/04-native-print-preview.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/releaseV439/05-native-print-preflight.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/releaseV439/06-native-print-only-frozen-snapshot.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/releaseV439/07-native-afterprint-restores-screen.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/releaseV439/receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/V439-exact-lifecycle/source-matrix.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -10128,7 +10156,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-16",
+      "updated_at": "2026-12-17",
       "source_paths": [
         "server/Frontend/src/contracts.ts",
         "server/Frontend/src/env.d.ts",
@@ -18214,11 +18242,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-257",
+    "current_task": "RR-263",
     "execution_summary": {
-      "PASS": 286,
+      "PASS": 287,
       "BLOCKED": 11,
-      "FAIL": 17,
+      "FAIL": 16,
       "IN_PROGRESS": 1,
       "NOT_RUN": 12
     },
@@ -18383,10 +18411,10 @@
       "RR-417"
     ],
     "follow_up_count": 127,
-    "candidate_commit": "0c0e667d91be47bb0792f4faa8874392562f0383",
-    "candidate_tree": "40da8763b4d63b711dfb8da3f642b2d566bb0e02",
-    "candidate_version": "V438",
-    "latest_interim_build_source_commit": "0c0e667d91be47bb0792f4faa8874392562f0383",
-    "latest_interim_build_dll_sha256": "46b7cb3b2a51a4950644baf950551c0067ef1da5277afddb781caf25e51e1eb8"
+    "candidate_commit": "bc6e99f4c6d474af5e7533bfa73d852614848e1b",
+    "candidate_tree": "9580a21bbb303099ea1f46f71979d18cc5cc9f24",
+    "candidate_version": "V439",
+    "latest_interim_build_source_commit": "bc6e99f4c6d474af5e7533bfa73d852614848e1b",
+    "latest_interim_build_dll_sha256": "a7907c9483f6284807d33ad246cfbe3e775d042e17e7585500a007254b3e4816"
   }
 }
