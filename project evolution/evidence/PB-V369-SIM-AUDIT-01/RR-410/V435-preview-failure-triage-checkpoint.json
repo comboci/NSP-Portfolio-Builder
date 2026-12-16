@@ -1,0 +1,106 @@
+{
+  "recordedAt": "2026-12-16T17:14:07.548Z",
+  "source": "4007ace11cdfe8e682da8f518e10e0ad084a0013",
+  "version": "V435",
+  "productSource": "4f7a7b306db35063f848b058916fb7d57e7fd38b",
+  "browserEnvironment": "real Chromium with isolated HTTP simulator and real SQLite clone",
+  "faultAttempt": {
+    "status": "FAIL",
+    "error": "locator.click: Timeout 65000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'پیش‌نمایش PDF همهٔ صفحات', exact: true }).filter({ visible: true }).first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" data-pb-visible-control=\"\" title=\"پیش‌نمایش PDF همهٔ صفحات\" aria-label=\"پیش‌نمایش PDF همهٔ صفحات\" id=\"pb-ecedb003-ae5b-41ff-94a0-d5cdf098a9a6-node-2434\" class=\"ant-btn css-aixxtf ant-btn-default ant-btn-color-default ant-btn-variant-outlined ant-btn-rtl\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n\n    at /workspace/scratch/00df90d88790/pb-v369-sim-audit-01.aBHDcgnQ/output/RR-410/probe-v435-preview.cjs:108:17",
+    "utc": "2026-12-16T17:13:23.447Z",
+    "receipt": {
+      "documentFacesAtDashboard": [
+        {
+          "family": "Source Sans Pro",
+          "weight": "700",
+          "status": "error"
+        },
+        {
+          "family": "Source Sans Pro Semibold",
+          "weight": "400",
+          "status": "error"
+        }
+      ],
+      "documentFacesAfterNavigate": [
+        {
+          "family": "Source Sans Pro",
+          "weight": "700",
+          "status": "error"
+        },
+        {
+          "family": "Source Sans Pro Semibold",
+          "weight": "400",
+          "status": "error"
+        }
+      ],
+      "actualFontRequests": [
+        {
+          "path": "/fonts/source-sans-pro-bold.woff2",
+          "error": {
+            "errorText": "net::ERR_FAILED"
+          }
+        },
+        {
+          "path": "/fonts/source-sans-pro-semibold.woff2",
+          "error": {
+            "errorText": "net::ERR_FAILED"
+          }
+        }
+      ],
+      "center": {
+        "summary": {
+          "total": 81,
+          "error": 0,
+          "warning": 81,
+          "info": 0,
+          "geometry": 0,
+          "text": 63,
+          "images": 18,
+          "components": 0,
+          "structure": 0
+        },
+        "reportMeta": {
+          "totalInput": 81,
+          "invalid": 0,
+          "duplicates": 0,
+          "truncated": 0
+        },
+        "sha256": "69469742a2966b26d94c068ec9eb3fb4f2ba4c75589d377e13deec5dd91783eb",
+        "scannedPages": 15,
+        "incompletePages": 12
+      },
+      "before": {
+        "editor": false,
+        "legacyDialog": false,
+        "legacyArticles": 0,
+        "status": []
+      }
+    }
+  },
+  "healthyVisible": "Exact V435 healthy React portal screenshot visibly shows 15 pages. Earlier test locator expected legacy aria name; portal actually presents Details. Healthy scoped native control remains independently verified RR-409.",
+  "nativePdf": "NOT_RUN in RR-410",
+  "inconclusiveReason": "Failure-path preview React facade detached before click action completed. This is a genuine recorded harness or UI lifecycle observation, not proof of missing-font policy or user failure.",
+  "next": "Probe healthy and unavailable conditions without prior full diagnostic scan, then run scan->editor repeat if needed; allow bounded reconnect of real preview menu and capture actual visible status/native browser dialogs. Do not generate PDF through a guard.",
+  "screenshots": [
+    {
+      "name": "initial-healthy-portal-actual.png",
+      "id": "libfile_fde3_f-2f761d1c614881918ffe5f6c18afe3f1_317e8287f95c8191a03fafe039353f96"
+    },
+    {
+      "name": "current-failure(20261216-171344).png",
+      "id": "libfile_fde3_f-5ae13092c70c8191bb4be6bbc336a5aa_317e8287f95c8191a03fafe039353f96"
+    }
+  ],
+  "sourceRead": {
+    "preview": {
+      "blob": "a7536780915ed0753f7f4f7e15dda4d464360a8a",
+      "lines": "67–99",
+      "finding": "Actual open does not await fonts; guards include print pending and unavailable save revision."
+    },
+    "preflight": {
+      "blob": "87ebfca93f86dbb91b842c440752505d64ba93a5",
+      "lines": "424–465,500–528",
+      "finding": "Asset readiness and font issue reporting occurs after preview is open."
+    }
+  }
+}
