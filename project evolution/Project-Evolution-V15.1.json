@@ -16680,7 +16680,7 @@
       "fix_commit": null,
       "fix_version": null,
       "status": "open",
-      "execution_status": "NOT_RUN",
+      "execution_status": "BLOCKED",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -16693,7 +16693,10 @@
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/ordinary-reset-observed.json",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/ordinary-guard.log",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/reset-contract.cjs",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/historical-check.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/historical-check.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-416/V435-observed-actions-and-blocker.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-416/verified-attempts-manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-416/SHA256SUMS"
       ],
       "owner_verification": {
         "status": "pending",
@@ -16709,7 +16712,7 @@
         "server/Editor/parts/scripts/app-bootstrap.js",
         "server/Editor/parts/scripts/page-renderer.js"
       ],
-      "notes": "Independent fresh real browser validation is required. Do not clear active preedit to mask an inconsistent display."
+      "notes": "Independent fresh real browser validation is required. Do not clear active preedit to mask an inconsistent display. Isolated V435 browser preserved both partial keyboard actions, but real lock/context/explicit-discard and post-composition write not evidenced. Recovered real screenshots, not an application defect verdict or permission to change code."
     }
   ],
   "defects": [],
@@ -17782,10 +17785,10 @@
     "current_task": "RR-416",
     "execution_summary": {
       "PASS": 270,
-      "BLOCKED": 10,
+      "BLOCKED": 11,
       "FAIL": 32,
       "IN_PROGRESS": 2,
-      "NOT_RUN": 12
+      "NOT_RUN": 11
     },
     "source_scope_count": 307,
     "phase_counts": {
