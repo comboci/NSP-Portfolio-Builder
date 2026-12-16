@@ -8588,7 +8588,7 @@
         "Refresh Hotel Context with standard 40-marked-record simulator and render entire document.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual V399 Chromium and SQLite against isolated standard Office HTTP simulator: untouched 3 fixed plus 40 uniquely bound genuine Resume 3 Hotel View pages, IDs 1001..1040 in oracle order; registered Hotel View capacity one (product pagination chunks one row), manual second refresh 200 kept all page IDs and DB order. All 43 real page canvases were individually rendered and captured at 1191x842; not production/PDF acceptance.",
+      "observed": "Actual V399 Chromium and SQLite against isolated standard Office HTTP simulator: untouched 3 fixed plus 40 uniquely bound genuine Resume 3 Hotel View pages, IDs 1001..1040 in oracle order; registered Hotel View capacity one (product pagination chunks one row), manual second refresh 200 kept all page IDs and DB order. All 43 real page canvases were individually rendered and captured at 1191x842; not production/PDF acceptance. The 43 editor screenshot clips captured the real pages, but side panels occluded some sheet edges in the 1440px viewport. RR-355 verifies complete unoccluded screenshots; no all-pixel evidence claimed here.",
       "expected": "Expected 3 fixed + 40 dynamic pages = 43 if original template capacity remains one; confirm from template not hardcoded count alone.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
@@ -8628,14 +8628,14 @@
         "On a disposable copy bind five-star profile and regenerate all pages.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Independent disposable copy of actual Resume3: seed deterministic five-star marked query as fixture, bind through visible live Hotel Context UI, validate exact 12 expected hotels, 3 protected fixed pages, capture all 15 genuine canvas pages.",
+      "observed": "Actual V399 Chromium + isolated Office HTTP + independent SQLite copy from genuine archive: real Live inspector bound canonical five-star AND marked query, exact 12 five-star record IDs in correct order, 3 original intro pages unchanged, 15 distinct rendered papers with 15 screenshots incl. wide viewport. Original source SQLite seed SHA unchanged; successful result separate from discarded fixture validation issue RR-354.",
       "expected": "Page count and hotel order equal five-star oracle; no three-star or unmarked hotel cards.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -8668,21 +8668,23 @@
         "On independent disposable copy bind three-star profile and regenerate.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Independently restore the same unchanged genuine import seed, bind canonical marked three-star query in real browser and verify no effects on original or previous five-star SQLite copy.",
       "expected": "Page count and hotel order equal three-star oracle; original resume and five-star copy unaffected.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-236/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -8691,7 +8693,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-237",
@@ -13796,6 +13798,87 @@
         "server/Editor/parts/scripts/nsp-tray.js",
         "server/Frontend/src/legacy-surface.tsx"
       ]
+    },
+    {
+      "id": "RR-354",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 264,
+      "phase": "19-FOLLOW-UP",
+      "title": "Reject inconsistent saved-query definitions before workspace SQLite persistence",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Data Context, live/static snapshots, hotel images and pagination",
+      "reproduction_steps": [
+        "Review the captured isolated validation mismatch and existing contracts; do not reuse the discarded fixture.",
+        "Align defensive source validation before persistence and verify ordinary correctly formed queries still save and reload."
+      ],
+      "observed": "Observed in one discarded, isolated fixture setup: server returned success but browser later blocked opening persisted workspace with Invalid query relationship. Original Resume 3 and production untouched. Defensive consistency validation follow-up; no repeat on other target.",
+      "expected": "Server validates saved-query primary/selection consistency before storage and preserves last healthy revision on validation error; ordinary valid query remains accepted.",
+      "severity": "high",
+      "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-235"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-354/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Program.cs",
+        "server/Editor/parts/scripts/v355-data-query.js"
+      ]
+    },
+    {
+      "id": "RR-355",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 265,
+      "phase": "19-FOLLOW-UP",
+      "title": "Capture all genuine Resume 3 pages with verified unoccluded browser frames",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Data Context, live/static snapshots, hotel images and pagination",
+      "reproduction_steps": [
+        "Rerun the authorized genuine import checkpoint against the standard isolated Office fixture in the current actual release.",
+        "Use an adequately wide Chromium viewport and verify each whole paper lies inside its viewport with unoccluded corners and center before every screenshot."
+      ],
+      "observed": "NOT_RUN — RR-234 verifies actual page generation and renders; visual review found side-panel occlusion in its editor screenshots. Full-frame display evidence pending.",
+      "expected": "All 43 sheets individually captured; actual browser hit test at four corners and center verifies no clipping/overlay, with each screenshot and its hashes retained. No claim of PDF/physical print acceptance.",
+      "severity": "medium",
+      "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-234"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/v288-continuous-canvas.js"
+      ]
     }
   ],
   "defects": [],
@@ -14794,7 +14877,9 @@
       "RR-350",
       "RR-351",
       "RR-352",
-      "RR-353"
+      "RR-353",
+      "RR-354",
+      "RR-355"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -14802,11 +14887,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-235",
+    "current_task": "RR-236",
     "execution_summary": {
       "NOT_RUN": 58,
-      "PASS": 176,
-      "FAIL": 22,
+      "PASS": 177,
+      "FAIL": 23,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
     },
@@ -14833,12 +14918,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-235",
-      "recorded_at": "2026-12-16T02:36:24.653243+00:00",
+      "task": "RR-236",
+      "recorded_at": "2026-12-16T02:44:19.624826+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "c68ed06af1c653ed7eb5e7be782c9debb54275ce",
-      "input_tree": "850894cb61516c93f87ecf45b309d3f8f9ad9c8b",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-235/manifest.json"
+      "input_commit": "1e15f45112f71c55d9dde179842e0e0091b8c69f",
+      "input_tree": "9b41fca1cb6d3cb2ce8a5c508a265839d07aea48",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-236/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -14903,7 +14988,9 @@
       "RR-350",
       "RR-351",
       "RR-352",
-      "RR-353"
+      "RR-353",
+      "RR-354",
+      "RR-355"
     ],
     "follow_up_count": 62,
     "candidate_commit": "62c9adf8f862c120f872447958293c0961fc9121",
