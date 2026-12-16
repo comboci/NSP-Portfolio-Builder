@@ -10299,14 +10299,14 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: actual render/print equivalence, sanitization, fonts, dimensions, maps and overflow. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Next exact registered source audit begun.",
+      "observed": "All 2,103 reviewed lines match exact V400. Actual Node controls witnessed Iran map Country selection returns zero for valid input (RR-381) and three page-number shapes omit the common print diagnostics hook (RR-382). No new browser or PDF outcome claimed.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. actual render/print equivalence, sanitization, fonts, dimensions, maps and overflow.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
@@ -10353,20 +10353,22 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: saved query validation, migration collision, source identity, preview, fixed projection, revision and persistence. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Next exact registered source audit begun.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. saved query validation, migration collision, source identity, preview, fixed projection, revision and persistence.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-274/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -10375,7 +10377,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/Editor/parts/scripts/v355-data-query.js"
       ],
@@ -14999,6 +15001,83 @@
         "server/Editor/hotel-pagination.js",
         "server/Editor/parts/scripts/nsp-hotel-pagination.js"
       ]
+    },
+    {
+      "id": "RR-381",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 291,
+      "phase": "19-FOLLOW-UP",
+      "title": "Make Iran Resume Country grouping explicit and truthful",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Iran Resume > Properties > Data > Group By",
+      "reproduction_steps": [
+        "Compare Country, Province, City in the actual isolated browser/print for the same synthetic records, checking per-identity de-duplication and persisted options. Capture screenshots of both failure and repair."
+      ],
+      "observed": "Pinned ordinary Node witness: selected Country exists, Canadian or live data not used. One valid synthetic Iranian hotel gives 1 group in Province but zero groups and one unmapped in Country while status remains Loaded.",
+      "expected": "A supported Country choice should count valid Iranian entities once, or the UI must not offer unsupported grouping and existing data must receive an explicit safe compatibility policy. Keep international, province and city cases.",
+      "severity": "medium",
+      "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-273"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/nsp-resume-map.js"
+      ]
+    },
+    {
+      "id": "RR-382",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 292,
+      "phase": "19-FOLLOW-UP",
+      "title": "Run font and overflow preflight for every page-number shape",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Page Number shapes and Graphics Review Center / actual PDF",
+      "reproduction_steps": [
+        "In actual isolated browser compare small/high-digit shaped number plus default, making sure real missing font and certified fitting controls remain distinct. Confirm searchable PDF text and include visible screenshots."
+      ],
+      "observed": "Exact V400 renderer emits numeric text for all 8 variants, but circle/rounded/corner lack the direct text class used by both print overflow and font issue checks. No browser clipping or substitution claimed.",
+      "expected": "All page-number variants should enter the same diagnostics without changing intended geometry, searchable text, numbering or print appearance.",
+      "severity": "medium",
+      "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-273"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/page-renderer.js",
+        "server/Editor/parts/scripts/v82-print-preflight.js"
+      ]
     }
   ],
   "defects": [],
@@ -16012,11 +16091,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-273",
+    "current_task": "RR-274",
     "execution_summary": {
-      "NOT_RUN": 34,
+      "NOT_RUN": 35,
       "PASS": 200,
-      "FAIL": 47,
+      "FAIL": 48,
       "BLOCKED": 7,
       "IN_PROGRESS": 2
     },
@@ -16043,12 +16122,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-273",
-      "recorded_at": "2026-12-16T04:22:40.189400+00:00",
+      "task": "RR-274",
+      "recorded_at": "2026-12-16T04:25:09.667569+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "67ba2d0ec49aaf80d5bc27e434fff7f2dd12f761",
-      "input_tree": "dffd4544ee77404fc3e92c2f7fbf93c67eff04ac",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-273/manifest.json"
+      "input_commit": "d400ca21e407c954941efa3497038d7ff8e9e167",
+      "input_tree": "d69869ec5883ae594ee17cb4bb8a3ba82ef9044d",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-274/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
