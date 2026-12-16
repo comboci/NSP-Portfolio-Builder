@@ -101,6 +101,17 @@
      '</section>';
  }
  function removePopup(){popup?.remove();popup=null;popupOwner=null;}
+ // Move only selected, direct memberships between two current albums of
+ // the same scope and catalog. Asset records and unrelated albums are untouched.
+ function moveSource(destination){
+   const source=folder(chosenFolder);
+   if(!source||!destination||source.id===destination.id||source.scope!==destination.scope||
+      (source.catalogKind||'images')!==(destination.catalogKind||'images'))return null;
+   const catalog=source.scope==='private'?local():shared().filter(item=>(item.catalogKind||'images')===(source.catalogKind||'images'));
+   const allowed=new Set(catalog.filter(item=>!item.catalogArchived).map(item=>item.id));
+   const ids=(source.imageIds||[]).filter(id=>selected.has(id)&&allowed.has(id));
+   return ids.length?{source,ids}:null;
+ }
  function popupAt(id,x,y){
    removePopup();
    const a=folder(id),name=a?.name||'کتابخانه تصاویر';
@@ -110,7 +121,8 @@
      ['new-folder',a?'افزودن زیرپوشه':'پوشه جدید'],
      ['upload','افزودن تصویر'],
      ...(a?[['rename-folder','تغییر نام پوشه'],['delete-folder','حذف پوشه']]:[]),
-     ...(a&&selected.size?[['put-selected','افزودن تصاویر انتخاب‌شده به این پوشه']]:[])
+     ...(a&&selected.size?[['put-selected','افزودن تصاویر انتخاب‌شده به این پوشه']]:[]),
+     ...(moveSource(a)?[['move-selected','انتقال تصاویر انتخاب‌شده به این پوشه']]:[])
    ];
    menu.innerHTML='<b>'+H(name)+'</b>'+list.map(([action,text])=>
      '<button type="button" data-v222-menu-action="'+action+'" data-v222-folder-id="'+H(id)+'">'+text+'</button>').join('');
@@ -165,6 +177,18 @@
      if(folders().some(x=>x.parentId===id))return alert('ابتدا زیرپوشه‌ها را حذف یا منتقل کنید.');
      if(!confirm('پوشه «'+a.name+'» حذف شود؟ تصاویر داخل آن حذف نمی‌شوند.'))return;
      mutate(()=>{const arr=store(scope),index=arr.findIndex(x=>x.id===rawId);if(index>=0)arr.splice(index,1);if(chosenFolder===id)chosenFolder='';});
+     return;
+   }
+   if(action==='move-selected'){
+     const request=moveSource(a);if(!request)return alert('پوشهٔ مبدأ یا تصاویر انتخاب‌شده تغییر کرده‌اند.');
+     mutate(()=>{
+       const from=store(scope).find(x=>x.id===request.source.rawId),to=store(scope).find(x=>x.id===rawId);
+       if(!from||!to)throw Error('پوشهٔ مبدأ یا مقصد دیگر در محدودهٔ جاری وجود ندارد.');
+       const moved=new Set(request.ids);
+       from.imageIds=(from.imageIds||[]).filter(id=>!moved.has(id));
+       to.imageIds=[...new Set([...(to.imageIds||[]),...moved])];
+       chosenFolder=id;
+     });
      return;
    }
    if(action==='put-selected'){

@@ -6108,14 +6108,14 @@
         "Upload same test asset to public library, add album and move/rename assets.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Starting actual public media add/album/move/rename/dedup and distinction from private image catalog with synthetic test images only; no production exposure.",
+      "observed": "V390 genuine public folder creation and chooser explicitly confirmed deliberate publication of previously audited synthetic PNG. New public ID distinct from private with identical bytes, exactly one PB_Asset hash, duplicate no revision, rename kept ID/hash, true one-revision membership transfer preserved source album and excluded cross-scope/same folder. Public appeared from another synthetic project, all four private records unchanged and three unrelated private hashes absent from global. Exact reopened album memberships in actual SQLite, integrity/FK pass. No public Internet or production data.",
       "expected": "Public visibility and intended dedup/ownership; private asset not leaked.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -6148,21 +6148,23 @@
         "Create nested albums, search/filter, select multiple, rename/move and reload.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Starting actual nested album creation, search/filter and multi-selection, rename/move and persisted parent-mapping checks on disposable verified V390.",
       "expected": "Correct filtered assets, selection and album parent identities, no stale count.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-173/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -6171,7 +6173,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-174",
@@ -12924,8 +12926,8 @@
       "expected": "Visible accessible button retains the actual safe original thumbnail, not generic text alone, without changing import scope or persisted source bytes.",
       "severity": "high",
       "source_commit": "43adde4c91ccdc42a1a67ce7110565cb00544fa4",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "4404ee50f89847cbc9b21ecd0273a89519152338",
+      "fix_version": "V389",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -12947,6 +12949,48 @@
       "updated_at": "2026-12-16",
       "source_paths": [
         "server/Frontend/src/legacy-surface.tsx",
+        "server/Editor/parts/scripts/v222-unified-media.js"
+      ]
+    },
+    {
+      "id": "RR-337",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 247,
+      "phase": "19-FOLLOW-UP",
+      "title": "Move selected album memberships atomically without copying",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Unified Image Library: album context menu, selected direct members",
+      "reproduction_steps": [
+        "Create two real public albums in the isolated library and upload one synthetic PNG to the source.",
+        "Select the public image and open the destination album menu. On V389 Add leaves the asset in both albums; no move is offered.",
+        "Retest the dedicated Move on real Chromium: remove direct source membership, place in target, no gallery record/bytes changes, one receipt, deny crossing private or catalog scope."
+      ],
+      "observed": "Actual V389 only copied memberships and lacked true Move. V390 same-scope compatible album command atomically removed selected direct source membership and added target in one workspace revision, source folder retained, separate Add still offered. Same-album and cross-public/private destinations offered no Move and performed zero writes. Both source and target exact after reload and direct SQLite. Underlying shared asset hash/ID unchanged.",
+      "expected": "Atomic move offers only same-scope compatible albums, preserves private/public and catalog boundaries, keeps the source album, and only moves selected direct membership; existing Add remains a separate operation.",
+      "severity": "high",
+      "source_commit": "4404ee50f89847cbc9b21ecd0273a89519152338",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-172"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-337/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "source_paths": [
         "server/Editor/parts/scripts/v222-unified-media.js"
       ]
     }
@@ -13902,10 +13946,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-172",
+    "current_task": "RR-173",
     "execution_summary": {
-      "NOT_RUN": 121,
-      "PASS": 104,
+      "NOT_RUN": 120,
+      "PASS": 106,
       "FAIL": 14,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -13933,12 +13977,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-172",
-      "recorded_at": "2026-12-16T00:09:01.990439+00:00",
+      "task": "RR-173",
+      "recorded_at": "2026-12-16T00:12:53.623009+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "43adde4c91ccdc42a1a67ce7110565cb00544fa4",
-      "input_tree": "93dce1b28284a09d471ec2aa4c0b0bd552aa9ec3",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-172/manifest.json"
+      "input_commit": "4404ee50f89847cbc9b21ecd0273a89519152338",
+      "input_tree": "be359585a4ba21775d5bbefd8c2eeb0fd4adc07d",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-173/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
