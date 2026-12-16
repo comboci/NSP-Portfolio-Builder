@@ -3828,14 +3828,14 @@
         "Exercise Tab/Shift+Tab, Enter, Escape, Ctrl+A/C/V/Z, keyboard focus in modal, canvas and host outside module.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Partial coverage: verified normal settled modal, real clipboard, text undo, Tab/Shift+Tab, Escape and isolated host Enter. The independent real canvas focus path failed and first-frame input race remains. Those are RR-302 and RR-303. Confirmed narrow V372 text/Escape improvements RR-301; no full pass.",
+      "observed": "Exact V436 socket-isolated product in real embedded Chromium let Tab/Shift+Tab leave the Page Number dialog and failed to return focus on Escape, with no writes. Exact V437 guarded same-page owning opener and retained real forward/reverse wrap, Escape and Cancel focus, same-page Save repaint/return, and intentional host navigation/unmount never stole focus. Six cold opens, native clipboard/select/Undo, field Enter once with reload, canvas real paste/copy/paste/undo and host isolation verified with independent SQLite. See 28 fresh candidate screenshots, two receipts and scope limitations. Owner, Windows and operation/deployment are separate.",
       "expected": "Focus stays appropriate; commands fire once; host shortcuts not captured when outside module.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
-      "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "fix_commit": "9e02294a4bed991417d9666a5f79c9c0f4eb5017",
+      "fix_version": "V437",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -3843,7 +3843,47 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/final-native-verifier.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/final-node-verifier.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/final-source-matrix.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/final-ownership-assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/final-restore-controls.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-03-boundaries/receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-09-exact-final-full/receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-12-exact-final-ownership/receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-09-exact-final-full/cold-keyboard-1.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-09-exact-final-full/cold-keyboard-2.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-09-exact-final-full/cold-keyboard-3.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-09-exact-final-full/cold-pointer-1.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-09-exact-final-full/cold-pointer-2.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-09-exact-final-full/cold-pointer-3.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-09-exact-final-full/modal-native-clipboard.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-09-exact-final-full/modal-native-undo.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-09-exact-final-full/modal-focus-after-tab-reverse.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-09-exact-final-full/modal-cycle-actual.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-09-exact-final-full/modal-enter-single-save.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-09-exact-final-full/modal-enter-reload.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-09-exact-final-full/canvas-native-focus.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-09-exact-final-full/canvas-native-paste.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-09-exact-final-full/canvas-copy-paste.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-09-exact-final-full/canvas-undo.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-09-exact-final-full/canvas-reload.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-09-exact-final-full/host-outside-shortcuts.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-12-exact-final-ownership/forward-before-last-cancel.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-12-exact-final-ownership/forward-after-wrap-close.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-12-exact-final-ownership/reverse-after-wrap-cancel.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-12-exact-final-ownership/escape-return-opener.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-12-exact-final-ownership/cancel-return-opener.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-12-exact-final-ownership/save-return-opener.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-12-exact-final-ownership/outside-keeps-own-focus.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-12-exact-final-ownership/host-route-change-existing-open-overlay.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-12-exact-final-ownership/host-route-change-no-stale-opener.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-12-exact-final-ownership/host-unmount-no-stale-opener.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-03-boundaries/modal-escaped-forward.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-03-boundaries/modal-dismissed-forward.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-03-boundaries/modal-escaped-reverse.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/V437-final-page-owned-focus/keyboard-03-boundaries/modal-dismissed-reverse.png"
       ],
       "owner_verification": {
         "status": "pending",
@@ -3853,7 +3893,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-17"
     },
     {
       "id": "RR-116",
@@ -3987,7 +4027,10 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-118/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-118/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-118/V436-embedded-modal-stays-open/receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-118/V436-embedded-modal-stays-open/baseline-host-navigate-open-overlay.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-118/V436-embedded-modal-stays-open/baseline-escape-after-host-navigate.png"
       ],
       "owner_verification": {
         "status": "pending",
@@ -3997,7 +4040,8 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-17",
+      "notes": " True V436 embedded host navigate(dashboard) navigated while leaving the authored Page Number dialog open over Dashboard; later Escape closed it with no workspace write. This independent lifecycle defect is outside RR115 focus remediation; remains FAIL and next ordinary guard flow to test."
     },
     {
       "id": "RR-119",
@@ -17925,11 +17969,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-117",
+    "current_task": "RR-115",
     "execution_summary": {
-      "PASS": 279,
+      "PASS": 280,
       "BLOCKED": 11,
-      "FAIL": 24,
+      "FAIL": 23,
       "IN_PROGRESS": 1,
       "NOT_RUN": 11
     },
@@ -18093,10 +18137,10 @@
       "RR-416"
     ],
     "follow_up_count": 126,
-    "candidate_commit": "310cfb78999546138155063ae3f828984f40fecb",
-    "candidate_tree": "078a74fb3dc056e7dc4cee06836f453b45172e87",
-    "candidate_version": "V436",
-    "latest_interim_build_source_commit": "310cfb78999546138155063ae3f828984f40fecb",
-    "latest_interim_build_dll_sha256": "9c4bd64ec7b576073c209973f7b7560e5a11ea0929ea3479edfc16c1df7aa153"
+    "candidate_commit": "9e02294a4bed991417d9666a5f79c9c0f4eb5017",
+    "candidate_tree": "19780cf86eb6da9a9e1c0cc14999363bd1eca5d1",
+    "candidate_version": "V437",
+    "latest_interim_build_source_commit": "9e02294a4bed991417d9666a5f79c9c0f4eb5017",
+    "latest_interim_build_dll_sha256": "339253ecb08e6fd89c58bd1785da722c4d20b5d1e036c441d0ad45af8daa6e2e"
   }
 }
