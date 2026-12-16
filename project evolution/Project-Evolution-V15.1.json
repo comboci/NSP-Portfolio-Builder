@@ -15998,14 +15998,14 @@
         "Use the typed per-page exact RR-364 report. Independently diagnose the intended Font-family resolution with any already available authorized face assets and render a density comparison using the original photo at its authored scale.",
         "Do not replace originals, paper settings, glyph outlines, or deploy. Identify which of 214 font fallback-not-disambiguated and 57 effective DPI findings can be cleared with evidence versus require better source or operational owner review."
       ],
-      "observed": "In both actual V419 15-page PDFs, original photos compute at 99.31, 70.945, and 144.617 minimum-axis effective DPI at authored scale. The 300-ppi PDF image objects are resampled placements, not higher source resolution. Source Sans Pro is not listed among fonts embedded in either PDF. The separate real Chromium control loads the authorized Source Sans Pro WOFF2 Bold and Semibold for Latin and selects Noto Sans Arabic for the Persian sample. No source was altered; app print font selection is not fixed or cleared. Rendering all affected objects through the exact product font pipeline and physical print acceptance are outstanding.",
+      "observed": "Exact V433 native Chromium produced both 15-page A4 landscape variants with correct fixture order, but Source Sans Pro Bold and Semibold were not embedded despite both authorized WOFF2 endpoints returning 200 with correct bytes. On the same three-star fixture, diagnostic document-level FontFace registration alone lowered real preflight 81→18 and embedded both intended fonts, preserving the Persian fallback, unchanged 18 DPI findings, all 15 page sizes and all hotel IDs. Page 4 switched from wrapped Liberation Serif to the authored SourceSansPro-Bold title on one line. The unchanged authored source samples independently calculate 99.31, 70.945, and 144.617 DPI. Root cause evidenced by separate Chromium CSS context test. Diagnosis passes; shipped fix RR-409 and physical printer/owner acceptance remain NOT_RUN.",
       "expected": "Separate evidence-backed font resolution, source quality remediation recommendations and operator print acceptance; unchanged source bytes and fully repeated output where possible.",
       "severity": "medium",
       "source_commit": "3920df07af12b16a0040f3ab676c95d7ebfcad6d",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-364",
@@ -16014,7 +16014,8 @@
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-364/actual-271-classification-summary.json",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-402/native-font-and-density-checkpoint.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-402/native-font-and-density-checkpoint.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-402/V433-native-font-registration-diagnosis.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -16279,6 +16280,51 @@
         "server/Editor/parts/scripts/nsp-hotel-context.js",
         "server/Editor/v355-query.test.cjs"
       ]
+    },
+    {
+      "id": "RR-409",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 319,
+      "phase": "19-FOLLOW-UP",
+      "title": "Register bundled Source Sans Pro faces for the actual shadow-host editor and native print",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Resume 3 preflight and native print from the mounted React Portfolio Builder",
+      "reproduction_steps": [
+        "Rebuild exact current source. Use the existing authorized two WOFF2 faces through same-origin routes and preserve authored faces, glyphs, assets, page size and Persian fallback; do not install new fonts or suppress warnings.",
+        "Compare the native baseline three-star 81-warning run to a real application build (not browser diagnostic injection). Verify proper Bold/Semibold embedding, remaining 18 DPI, 15 A4 landscape pages, exact IDs, unchanged source, then repeat adjacent five-star and full typed standard variant; separately check fonts and cleanup across mount, repeated open/close, and asset-load failure.",
+        "Keep physical Windows/GWD printer and release acceptance separate."
+      ],
+      "observed": "V433 exact app makes the scoped legacy CSS known only within the mounted shadow shell; its faces are not used in the editor/preflight. Controlled Chromium found the same semibold bytes unregistered in Shadow CSS, while direct document registration and FontFace work. The exact actual V433 PDF diagnostic added only the two authorized faces to the test Chromium document; 63 net font warnings disappeared, 18 DPI remained, and both fonts were embedded. No product modification yet.",
+      "expected": "Narrow lifecycle-managed registration of the authorized bundled faces behind the same-origin Portfolio base, with actual preflight and PDF using them when suitable; retain accurate fallback and image warnings and preserve authored media.",
+      "severity": "medium",
+      "source_commit": "8f169c4fc5573bd3e632ce20db482f1a99e9a42e",
+      "source_paths": [
+        "server/Frontend/src/runtime.ts",
+        "server/Editor/parts/styles/page-geometry.css",
+        "server/Editor/parts/scripts/page-renderer.js",
+        "server/Editor/parts/scripts/v82-print-preflight.js"
+      ],
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-402"
+      ],
+      "evidence_required": "Exact build, asset hashes, real Chromium diagnostic and native PDFs, independent font/page/content receipts, screenshots, and mount/cleanup/failure regression.",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-402/V433-native-font-registration-diagnosis.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review isolated real product print and test the physical printer as needed."
+        ]
+      },
+      "notes": "A diagnostic browser with test-only registration is not a shipped patch or owner acceptance.",
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16"
     }
   ],
   "defects": [],
@@ -17332,7 +17378,8 @@
       "RR-405",
       "RR-406",
       "RR-407",
-      "RR-408"
+      "RR-408",
+      "RR-409"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -17340,13 +17387,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-402",
+    "current_task": "RR-404",
     "execution_summary": {
-      "PASS": 249,
+      "PASS": 250,
       "BLOCKED": 10,
       "FAIL": 37,
-      "IN_PROGRESS": 3,
-      "NOT_RUN": 19
+      "IN_PROGRESS": 2,
+      "NOT_RUN": 20
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -17372,12 +17419,12 @@
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
       "task": "RR-402",
-      "recorded_at": "2026-12-16T16:29:28.148Z",
-      "execution_status": "IN_PROGRESS",
-      "input_commit": "619d83e003c5fe3fb1bcf1141aac0ad54ba13fae",
-      "input_tree": "d06fbd54a3a0251b07ff29a45a6f9490d1393d90",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-402/native-font-and-density-checkpoint.json",
-      "scope": "Independent original cover DPI and actual native PDF font inventory, plus distinct Chromium control; product rerender NOT_RUN."
+      "recorded_at": "2026-12-16T16:35:46.309Z",
+      "execution_status": "PASS",
+      "input_commit": "d28a7815c62f47af7e061d7c98373d1f5a2952a4",
+      "input_tree": "e1eb53be6bd054afef27ea242008a185669c0eef",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-402/V433-native-font-registration-diagnosis.json",
+      "scope": "Exact V433 native PDF diagnosis and diagnostic session only intervention; correction remains RR-409 NOT_RUN."
     },
     "follow_up_ids": [
       "RR-291",
@@ -17497,9 +17544,10 @@
       "RR-405",
       "RR-406",
       "RR-407",
-      "RR-408"
+      "RR-408",
+      "RR-409"
     ],
-    "follow_up_count": 118,
+    "follow_up_count": 119,
     "candidate_commit": "8f169c4fc5573bd3e632ce20db482f1a99e9a42e",
     "candidate_tree": "1148da64dc780e7c46883d69f10dccc83f51c7e6",
     "candidate_version": "V433",
