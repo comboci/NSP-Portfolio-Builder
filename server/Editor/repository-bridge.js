@@ -73,7 +73,7 @@ async function serverImportZip(file,owner,progress,confirmReplacement){
  await progress?.(6);
  if(!v277PlanCurrent(plan))fail('Workspace تغییر کرده است.');
  await progress?.(7);
- const committed=await v277CommitOpen(plan);
+ const committed=await v277CommitOpen(plan,null,true);
  if(committed)for(const [src,entry] of hydrated.originals)originalImages.set(src,entry);
  return committed;
 }

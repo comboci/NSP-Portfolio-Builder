@@ -233,12 +233,13 @@ function v277PrepareOpen(payload,owner){
 function v277PlanCurrent(plan){
   return !!plan&&canApplyBackupImport(plan.owner)&&window.V13.workspaceRevision===plan.revision&&JSON.stringify(plan.owner)===plan.ownerPayload;
 }
-async function v277CommitOpen(plan,diskOperation=null){
+async function v277CommitOpen(plan,diskOperation=null,nativeZip=false){
  if(!v277PlanCurrent(plan))fail('پروژه در زمان ورود تغییر کرده است؛ دوباره اقدام کنید.');
  const {original,oldSelected,target}=plan,V=window.V13;
  state=target;selected=state.pages[0]?.id||null;
  let outcome;
- try{outcome=await V.persistWorkspaceMutation(diskOperation);}
+ try{outcome=nativeZip&&!plan.duplicate?await V.persistWorkspaceMutation(diskOperation,null,{targetProjectId:target.activeWorkspaceId}):
+  await V.persistWorkspaceMutation(diskOperation);}
  catch(error){outcome={state:'UNKNOWN',message:String(error?.message||error),canRollback:false};}
  if(outcome.state!=='COMMITTED'){
    if(state===target&&outcome.canRollbackNow?.()){

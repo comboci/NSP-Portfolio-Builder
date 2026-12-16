@@ -155,6 +155,41 @@ internal static class WorkspaceWritePolicy
         return sourceRefs;
     }
 
+    internal static HashSet<string> ProjectImportInlineReferences(string? previous,string candidate,string target,CancellationToken ct)
+    {
+        using var nextDoc=JsonDocument.Parse(candidate,new JsonDocumentOptions{MaxDepth=256});
+        using var previousDoc=previous is null?null:JsonDocument.Parse(previous,new JsonDocumentOptions{MaxDepth=256});
+        var next=nextDoc.RootElement;
+        var expected=new HashSet<string>(StringComparer.Ordinal);
+        if(previousDoc is not null)
+        {
+            var prior=previousDoc.RootElement;
+            foreach(var old in Array(prior,"projectWorkspaces",false))expected.Add(Identity(old,"id"));
+            if(!EmptyRegistry(prior))expected.Add(Identity(prior,"activeWorkspaceId"));
+        }
+        if(EmptyRegistry(next)||Identity(next,"activeWorkspaceId")!=target||expected.Contains(target)||
+            !expected.SetEquals(Array(next,"projectWorkspaces",false).Select(x=>Identity(x,"id"))))
+            throw new ArgumentException("ZIP import must add exactly its new active target to the current registry.");
+        var result=new HashSet<string>(StringComparer.Ordinal);
+        void Visit(JsonElement node)
+        {
+            ct.ThrowIfCancellationRequested();
+            if(node.ValueKind==JsonValueKind.Object)
+                foreach(var prop in node.EnumerateObject())
+                {
+                    if(prop.Name is "src" or "thumbnail" && prop.Value.ValueKind==JsonValueKind.Object&&
+                        Text(prop.Value,"$nspStoredImageV3") is { } digest)
+                        result.Add(digest);
+                    else Visit(prop.Value);
+                }
+            else if(node.ValueKind==JsonValueKind.Array)
+                foreach(var child in node.EnumerateArray())Visit(child);
+        }
+        foreach(var prop in next.EnumerateObject())
+            if(!NonProjectFields.Contains(prop.Name))Visit(prop.Value);
+        return result;
+    }
+
     private static HashSet<string> ReferencedProjectDigests(JsonElement data,CancellationToken ct)
     {
         const string prefix="/api/v1/assets/";

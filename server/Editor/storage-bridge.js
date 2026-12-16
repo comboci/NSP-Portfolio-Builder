@@ -91,10 +91,10 @@ function create(workspaceKey,client=root.NspWorkspaceApi.createWorkspaceClient(u
    throw Error('SERVER_UNSUPPORTED_STORAGE_OPERATION: '+store+'/'+method);
   },
   createBackup:(name,revision,rawOnly=false)=>client.createBackup(name,revision,rawOnly),
-  write(revision,payload,deleteId,diskOperation=null,projectCopy=null){
+  write(revision,payload,deleteId,diskOperation=null,projectScope=null){
    if(diskOperation!==null)throw Error('LOCAL_DISK_OPERATION_DISABLED');
-   if(projectCopy&&deleteId)throw Error('INVALID_WORKSPACE: mixed project scope.');
-   return deleteId?client.deleteProject(revision,deleteId,payload):projectCopy?client.save(revision,payload,diskOperation,projectCopy):client.save(revision,payload,diskOperation);
+   if(projectScope&&deleteId)throw Error('INVALID_WORKSPACE: mixed project scope.');
+   return deleteId?client.deleteProject(revision,deleteId,payload):projectScope?client.save(revision,payload,diskOperation,projectScope):client.save(revision,payload,diskOperation);
   },
   writePage(revision,plan){return client.savePage(revision,plan.projectId,plan.portfolioId,plan.pageId,plan.payload);}
  });

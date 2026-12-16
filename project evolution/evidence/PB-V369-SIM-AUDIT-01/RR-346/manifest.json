@@ -4,23 +4,68 @@
   "input_commit": "f215c643e27495b9edd9110118de80fd29a6feeb",
   "input_tree": "07fdc7af02aa8abc95d6afba44e3958375b1068e",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T04:28:36.689575+03:30",
+  "recorded_at_tehran": "2026-12-16T10:10:20.995739+03:30",
   "started_at": "2026-12-16T00:58:36.684503+00:00",
-  "recorded_at": "2026-12-16T00:58:36.684503+00:00",
-  "status": "FAIL",
-  "observed": "Actual V394 native ZIP reimport contains exact original library-backed SVG-free PNG bytes; legitimate page references exist but no PB_ProjectAsset importing owner row. Unrelated owner edge unchanged, no SQL orphans or FK violations.",
+  "recorded_at": "2026-12-16T06:40:20.989649+00:00",
+  "status": "PASS",
+  "observed": "V411 real native ZIP lacked owning edge despite exact decoded source. Narrow V412 new-owner native path: transport and atomic workspace HTTP 200, exactly one validated target PNG association, copy edge and unrelated owner unchanged, one physical 386-byte file exact to verified ZIP member and SQLite, no physical duplicate or FK issue. Refusing association in isolated SQLite gave HTTP 503, rev24 unchanged, no new logical owner/edge. 7/7 source tests and 18 real visual captures.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
   "artifacts": [
     {
-      "lab_relative_path": "output/RR-190/results.json",
-      "size": 10415,
-      "sha256": "cdcce1c2f2da276ddfbe7279901b60defef3b147e5a23704acb1aef7158b8c37"
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-346/V411-actual-missing-import-link.json",
+      "size": 10829,
+      "sha256": "00585c1522f21dc4f1b5bfc1431c4330dc6901ce80f156e220c2373936b1eb35"
     },
     {
-      "lab_relative_path": "output/RR-190/06-reimported-isolated-owner.png",
-      "size": 89253,
-      "sha256": "7ed656bc72ed031c54963f428b9b8bd208d6febf8a3c24a9df54f581793412d8"
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-346/V412-actual-native-import.json",
+      "size": 11235,
+      "sha256": "572dacba7fec1fa4da6a713a9a2af20d846b3dbca32a166128a806db5cddd765"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-346/V412-actual-atomic-import-fault.json",
+      "size": 9699,
+      "sha256": "0a0dd03e2b98690657bae26c93aed5555db600ab8605c8d2c83c448534dafd06"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-346/V412-offline-verifier.json",
+      "size": 263,
+      "sha256": "19f8419428685fa01fce551277c1e729274a2d075f069b3604d1aa79b3ccb1fa"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-346/V412-source-tests.log",
+      "size": 842,
+      "sha256": "8d9c5327d6b4ed0a464e8718884a05a82994f525da82b4154de36c04acefc182"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-346/V412-exact-physical-asset-readback.json",
+      "size": 708,
+      "sha256": "4e378025c685d7a6312f7ecf0db3af90d77a0819f579eb5a419e0463defb43a9"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-346/rr346-native-import-actual.cjs",
+      "size": 15951,
+      "sha256": "552cab81e359716dcb47de25ce483aa0f50160e8d334d4a9622a49fd1c46dddd"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-346/rr346-native-import-verified.cjs",
+      "size": 16317,
+      "sha256": "dce950758d251449ff95f75c0064a780ebfce86e12d1fb68e3b8226f9bb6f9ad"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-346/rr346-native-import-db-failure.cjs",
+      "size": 15953,
+      "sha256": "6c1315f3791e505de0f6a5f922dc074d0312960f770a85ce9069da25fcff0c1d"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-346/current-linked-screenshots.tsv",
+      "size": 3877,
+      "sha256": "50d03f8b3ce7771f36be71495d1974071a537c76880891b3972ef4b7024801ee"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-346/current-assessment.md",
+      "size": 1610,
+      "sha256": "adefaa785c56be7d1632daaed94db4f767eef0d456ee7db2d1cbee0cdda0be91"
     }
   ]
 }

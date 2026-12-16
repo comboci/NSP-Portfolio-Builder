@@ -11,7 +11,8 @@ namespace NSP.Portfolio.Server;
 public sealed record WorkspaceSnapshot(bool Exists, long Revision, string? Payload, string? LastDiskOperation);
 public sealed record ProjectSummary(string Id, string Name, int Portfolios, int Pages, int Position);
 public sealed record ProjectCopyAssetScope(string SourceProjectId,string TargetProjectId);
-public sealed record WorkspaceWrite(long ExpectedRevision, string Payload, string? DiskOperation = null, ProjectCopyAssetScope? ProjectCopy = null);
+public sealed record ProjectImportAssetScope(string TargetProjectId);
+public sealed record WorkspaceWrite(long ExpectedRevision, string Payload, string? DiskOperation = null, ProjectCopyAssetScope? ProjectCopy = null, ProjectImportAssetScope? ProjectImport = null);
 public sealed record BackupWrite(string Name, long ExpectedRevision, bool RawOnly = false);
 public sealed record RestoreWrite(long ExpectedRevision,bool Confirm);
 public sealed record BackupSummary(long Id, string Name, long WorkspaceRevision, DateTime CreatedAtUtc, bool RawOnly);
@@ -155,9 +156,15 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
         {
             WorkspaceJson.ValidateId(copy.SourceProjectId);
             WorkspaceJson.ValidateId(copy.TargetProjectId);
-            if(copy.SourceProjectId==copy.TargetProjectId||update.DiskOperation is not null||
+            if(copy.SourceProjectId==copy.TargetProjectId||update.ProjectImport is not null||update.DiskOperation is not null||
                 deleteProjectId is not null||restoreCheckpointName is not null)
                 throw new ArgumentException("Invalid project copy scope.");
+        }
+        if(update.ProjectImport is { } import)
+        {
+            WorkspaceJson.ValidateId(import.TargetProjectId);
+            if(update.DiskOperation is not null||deleteProjectId is not null||restoreCheckpointName is not null)
+                throw new ArgumentException("Invalid ZIP import scope.");
         }
         List<IndexedProject> projection;
         CompactWorkspace compact;
@@ -247,6 +254,15 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
             if(!prior.Exists||prior.Revision!=current)throw new RevisionConflictException("WRITE_CONFLICT: copy revision changed.");
             copiedDigests=WorkspaceWritePolicy.ProjectCopyReferences(prior.Payload!,compact.Payload,copyScope,ct);
         }
+        HashSet<string>? importedDigests=null;
+        if(update.ProjectImport is { } importScope)
+        {
+            var prior=exists?await ReadLockedAsync(db,tx,ct):null;
+            if(prior is not null&&(!prior.Exists||prior.Revision!=current))
+                throw new RevisionConflictException("WRITE_CONFLICT: ZIP import revision changed.");
+            importedDigests=WorkspaceWritePolicy.ProjectImportInlineReferences(prior?.Payload,compact.Payload,importScope.TargetProjectId,ct);
+            importedDigests.IntersectWith(compact.Images.Select(x=>x.Identity.Digest));
+        }
         long next = current + 1;
         await using (var cmd = database.Command(exists ?
             database.Select("UPDATE dbo.PB_Workspace SET Revision=@revision,Payload=@payload,LastDiskOperation=COALESCE(@receipt,LastDiskOperation),UpdatedAtUtc=SYSUTCDATETIME(),UpdatedBy=@actor WHERE Id=1","UPDATE PB_Workspace SET Revision=@revision,Payload=@payload,LastDiskOperation=COALESCE(@receipt,LastDiskOperation),UpdatedAtUtc=strftime('%Y-%m-%d %H:%M:%f','now'),UpdatedBy=@actor WHERE Id=1") :
@@ -271,6 +287,8 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
         await assets.CommitInlineAsync(db,tx,compact,ct);
         if(copiedDigests is not null)
             await CopyReferencedProjectAssetsAsync(db,tx,update.ProjectCopy!,copiedDigests,ct);
+        if(importedDigests is not null)
+            await AssociateImportedAssetsAsync(db,tx,update.ProjectImport!.TargetProjectId,importedDigests,ct);
         if(sqliteReceiptHash is not null)
         {
             await using var receiptInsert=database.Command("""
@@ -299,6 +317,21 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
                 "INSERT INTO PB_ProjectAsset(ProjectId,AssetSha256) SELECT @target,AssetSha256 FROM PB_ProjectAsset WHERE ProjectId COLLATE BINARY=@source AND AssetSha256=@sha"),db,tx);
             PortfolioDatabase.Add(command,"@target",DbType.String,150,scope.TargetProjectId);
             PortfolioDatabase.Add(command,"@source",DbType.String,150,scope.SourceProjectId);
+            PortfolioDatabase.Add(command,"@sha",DbType.AnsiStringFixedLength,64,digest);
+            await command.ExecuteNonQueryAsync(ct);
+        }
+    }
+
+    private async Task AssociateImportedAssetsAsync(DbConnection db,DbTransaction tx,string projectId,HashSet<string> digests,CancellationToken ct)
+    {
+        // Digests must come from validated inline bytes belonging to the new
+        // active import. No URL, client-supplied hash, or other owner's edge qualifies.
+        foreach(var digest in digests.Order(StringComparer.Ordinal))
+        {
+            await using var command=database.Command(database.Select(
+                "INSERT dbo.PB_ProjectAsset(ProjectId,AssetSha256) VALUES(@target,@sha)",
+                "INSERT INTO PB_ProjectAsset(ProjectId,AssetSha256) VALUES(@target,@sha)"),db,tx);
+            PortfolioDatabase.Add(command,"@target",DbType.String,150,projectId);
             PortfolioDatabase.Add(command,"@sha",DbType.AnsiStringFixedLength,64,digest);
             await command.ExecuteNonQueryAsync(ct);
         }

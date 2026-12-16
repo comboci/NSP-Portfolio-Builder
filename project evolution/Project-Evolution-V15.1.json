@@ -6830,14 +6830,14 @@
         "After create/copy/delete/import loops, compare canonical JSON, relational projections, asset references and orphan queries.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual V404 six-step rerun: normal Copy and post-deletion retaining its correct explicit association now pass; unrelated scoped asset stayed excluded from ZIP. Normal reimport renders/references the exact expected image but lacks a new scoped owning row; overall FAIL remains for reimport only, separately tracked by RR-398.",
+      "observed": "Actual V412 reran normal create/copy/export/delete/reimport; formerly failing reimport now has exact justified association. Canonical reference, one physical verified PNG, independent unrelated owner and SQLite integrity controls all pass. RR-398 separate follow-up remains in sequence.",
       "expected": "No foreign-owner data, orphan rows or duplicate IDs; actual DB hashes and SQL verification recorded.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "fix_version": "V412",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -6846,7 +6846,8 @@
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-190/manifest.json",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/V404-RR190-lifecycle-results.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/V404-RR190-lifecycle-results.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-346/manifest.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -13347,7 +13348,7 @@
       "expected": "The owner can visibly identify exactly which project will receive a permanent share when display names are equal; only the confirmed scope is affected.",
       "severity": "high",
       "source_commit": "564b3ac3c9218950b7846b705cf08aa892099adb",
-      "fix_commit": null,
+      "fix_commit": "79cb017580efd27e851252cadf9f8034848ac472",
       "fix_version": "V411",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -13598,14 +13599,14 @@
         "Use only the disposable exact private fixtures; compare canonical project data, ZIP manifest and independently read SQLite.",
         "Record actual current result, repair only the proven case and verify preserved unrelated owner scope."
       ],
-      "observed": "Actual V394 native ZIP reimport contains exact original library-backed SVG-free PNG bytes; legitimate page references exist but no PB_ProjectAsset importing owner row. Unrelated owner edge unchanged, no SQL orphans or FK violations.",
+      "observed": "V411 real native ZIP lacked owning edge despite exact decoded source. Narrow V412 new-owner native path: transport and atomic workspace HTTP 200, exactly one validated target PNG association, copy edge and unrelated owner unchanged, one physical 386-byte file exact to verified ZIP member and SQLite, no physical duplicate or FK issue. Refusing association in isolated SQLite gave HTTP 503, rev24 unchanged, no new logical owner/edge. 7/7 source tests and 18 real visual captures.",
       "expected": "Restore justified scoped association for imported checked assets, no unrelated owner grants or physical duplication.",
       "severity": "high",
       "source_commit": "f215c643e27495b9edd9110118de80fd29a6feeb",
       "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "fix_version": "V412",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-190"
@@ -16850,11 +16851,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-344",
+    "current_task": "RR-346",
     "execution_summary": {
       "NOT_RUN": 31,
-      "PASS": 219,
-      "FAIL": 47,
+      "PASS": 221,
+      "FAIL": 45,
       "BLOCKED": 9,
       "IN_PROGRESS": 2
     },
@@ -16881,12 +16882,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-344",
-      "recorded_at": "2026-12-16T06:34:18.817865+00:00",
+      "task": "RR-346",
+      "recorded_at": "2026-12-16T06:40:20.989649+00:00",
       "execution_status": "PASS",
-      "input_commit": "a60c04edbc150522f5e4d0c78a373f0687fd1ad5",
-      "input_tree": "d5031938156eecb7682f9b669fb0811c3b32bac5",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-344/manifest.json"
+      "input_commit": "f215c643e27495b9edd9110118de80fd29a6feeb",
+      "input_tree": "07fdc7af02aa8abc95d6afba44e3958375b1068e",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-346/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -16999,9 +17000,9 @@
       "RR-398"
     ],
     "follow_up_count": 108,
-    "candidate_commit": "60e1577a8ef65be59c58e748254d508f8fc2618b",
-    "candidate_tree": "91a0efc956b4c2fd6ae55da0d3dec11e399c0bf1",
-    "candidate_version": "410.0.0",
+    "candidate_commit": "79cb017580efd27e851252cadf9f8034848ac472",
+    "candidate_tree": "0c1bb67550fb65ab822e8dea418bbb678e42285a",
+    "candidate_version": "411.0.0",
     "latest_interim_build_source_commit": "ad4466621d216740d9ba153144aa251744d736bc",
     "latest_interim_build_dll_sha256": "3c48e6960cef26ab88b0d63a9244951131f5da6d9b28c612eed96f4acfbc6fca"
   }
