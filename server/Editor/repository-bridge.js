@@ -113,7 +113,16 @@ async function v345ExportProjectZip(projectId){
   dialog.append(title,status,bar);dialog.addEventListener('cancel',e=>e.preventDefault());
   document.body.appendChild(dialog);dialog.showModal();
   status.textContent='آماده‌سازی پروژه و تصاویر';await v348YieldPaint();
-  const raw=projectPayload(projectId),packed=await pack(raw,originalImages,digest,null,async(_stage,done,total,name)=>{
+  const raw=projectPayload(projectId);
+  await includeManagedPageImages(raw,async sha=>{
+   const scoped='./api/v1/projects/'+encodeURIComponent(projectId)+'/assets/'+sha;
+   const response=await fetch(scoped,{credentials:'same-origin',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(15000)});
+   if(!response.ok)fail('اصل تصویر مدیریت‌شده در محدودهٔ این پروژه در دسترس نیست.');
+   const content=await response.blob(),ext=extByMime[content.type];
+   if(!ext||!content.size||content.size>maxAsset)fail('نوع یا حجم تصویر مدیریت‌شده معتبر نیست.');
+   return decodeImage(content,'nsp-'+sha+'.'+ext);
+  });
+  const packed=await pack(raw,originalImages,digest,null,async(_stage,done,total,name)=>{
    status.textContent='آماده‌سازی تصاویر: '+done+' از '+total+(name?' — '+name:'');await v348YieldPaint();
   });
   const unchanged=()=>state===owner&&V.workspaceRevision===revision&&!V.persistencePending&&!V.saveError&&!V.saveBlocked;

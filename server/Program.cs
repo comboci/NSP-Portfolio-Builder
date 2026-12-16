@@ -402,6 +402,17 @@ app.MapGet("/api/v1/assets/{digest}",async(string digest,IPortfolioAssetStore st
     catch(Exception e){logger.LogError(e,"Asset lookup failed");return Results.Problem(
         title:"Asset unavailable",statusCode:503);}
 });
+app.MapGet("/api/v1/projects/{projectId}/assets/{digest}",async(string projectId,string digest,IPortfolioAssetStore store,
+    ILogger<Program> logger,CancellationToken ct)=>{
+    try
+    {
+        var asset=await store.FindForProjectAsync(projectId,digest,ct);
+        return asset is null?Results.NotFound():Results.File(asset.Content,asset.MediaType,enableRangeProcessing:true);
+    }
+    catch(ArgumentException){return Results.BadRequest(new {error="INVALID_ASSET_SCOPE"});}
+    catch(Exception e){logger.LogError(e,"Project scoped asset lookup failed");return Results.Problem(
+        title:"Asset unavailable",statusCode:503);}
+});
 app.MapPost("/api/v1/transport/zip/import",async(HttpRequest request,ILogger<Program> logger,CancellationToken ct)=>{
     try
     {

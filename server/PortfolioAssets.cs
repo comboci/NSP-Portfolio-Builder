@@ -98,15 +98,30 @@ IF NOT EXISTS(SELECT 1 FROM dbo.PB_ProjectAsset WITH(UPDLOCK,HOLDLOCK) WHERE Pro
         return new(digest,type,bytes.LongLength,"/api/v1/assets/"+digest);
     }
 
-    public async Task<AssetLocated?> FindAsync(string digest,CancellationToken ct)
+    public Task<AssetLocated?> FindAsync(string digest,CancellationToken ct)
+        =>FindVerifiedAsync(digest,null,ct);
+
+    public Task<AssetLocated?> FindForProjectAsync(string projectId,string digest,CancellationToken ct)
+    {
+        WorkspaceJson.ValidateId(projectId);
+        return FindVerifiedAsync(digest,projectId,ct);
+    }
+
+    private async Task<AssetLocated?> FindVerifiedAsync(string digest,string? projectId,CancellationToken ct)
     {
         if(!Configured||!DigestRegex().IsMatch(digest))return null;
         string mediaType;
         long length;
+        var query=projectId is null?database.Select(
+            "SELECT MediaType,Bytes FROM dbo.PB_Asset WHERE Sha256=@sha","SELECT MediaType,Bytes FROM PB_Asset WHERE Sha256=@sha"):
+            database.Select(
+            "SELECT a.MediaType,a.Bytes FROM dbo.PB_Asset a WHERE a.Sha256=@sha AND EXISTS(SELECT 1 FROM dbo.PB_ProjectAsset p WHERE p.AssetSha256=a.Sha256 AND p.ProjectId COLLATE Latin1_General_100_BIN2=@project AND DATALENGTH(p.ProjectId)=DATALENGTH(@project))",
+            "SELECT a.MediaType,a.Bytes FROM PB_Asset a WHERE a.Sha256=@sha AND EXISTS(SELECT 1 FROM PB_ProjectAsset p WHERE p.AssetSha256=a.Sha256 AND p.ProjectId COLLATE BINARY=@project)");
         await using(var db=await database.OpenAsync(ct))
-        await using(var cmd=database.Command(database.Select("SELECT MediaType,Bytes FROM dbo.PB_Asset WHERE Sha256=@sha","SELECT MediaType,Bytes FROM PB_Asset WHERE Sha256=@sha"),db))
+        await using(var cmd=database.Command(query,db))
         {
             PortfolioDatabase.Add(cmd,"@sha",DbType.AnsiStringFixedLength,64,digest);
+            if(projectId is not null)PortfolioDatabase.Add(cmd,"@project",DbType.String,150,projectId);
             await using var reader=await cmd.ExecuteReaderAsync(ct);
             if(!await reader.ReadAsync(ct))return null;
             mediaType=reader.GetString(0);length=reader.GetInt64(1);

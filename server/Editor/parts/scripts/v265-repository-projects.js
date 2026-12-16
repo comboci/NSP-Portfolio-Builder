@@ -27,7 +27,7 @@ function imageName(path){
 }
 function fileMime(name){const m=mimeByExt[name.split('.').pop().toLowerCase()];if(!m)fail('نوع تصویر پشتیبانی نمی‌شود.');return m}
 function arrays(payload){
- if(payload?.manifest?.requiredCapabilities?.some(cap=>!['illustrator-vector-path-v1','illustrator-positioned-text-v1','illustrator-vector-clip-v1','illustrator-design-space-v1','resume-map-v1','our-website-v1','structured-svg-v1','hotel-context-v1'].includes(cap)))fail('این پروژه به ابزار طراحی جدیدتری نیاز دارد.');
+ if(payload?.manifest?.requiredCapabilities?.some(cap=>!['illustrator-vector-path-v1','illustrator-positioned-text-v1','illustrator-vector-clip-v1','illustrator-design-space-v1','resume-map-v1','our-website-v1','structured-svg-v1','hotel-context-v1','managed-page-image-v1'].includes(cap)))fail('این پروژه به ابزار طراحی جدیدتری نیاز دارد.');
  if(payload?.app!=='NSP Portfolio Builder'||payload.kind!=='NSP-Project-Backup'||payload.schemaVersion!==2||!Array.isArray(payload.project?.data?.portfolios))fail('فایل، پروژه کامل NSP با Schema 2 نیست.');
  const privateImages=payload.project.data.imageLibrary??[],publicImages=payload.publicImages??[];
  if(!Array.isArray(privateImages)||!Array.isArray(publicImages))fail('کتابخانه تصاویر نامعتبر است.');
@@ -61,6 +61,52 @@ async function decodeImage(blob,name){
   return {src,width:canvas.width,height:canvas.height};
  }finally{URL.revokeObjectURL(url)}
 }
+const managedUri=/^\/api\/v1\/assets\/([0-9a-f]{64})$/;
+const portableManagedPrefix='nsp-zip-managed:';
+const managedHolderId=sha=>'zip-managed-'+sha;
+function managedPages(payload){
+ const d=payload?.project?.data;
+ return [...(d?.portfolios||[]).flatMap(p=>p.pages||[]),...(d?.pages||[])];
+}
+async function includeManagedPageImages(payload,load){
+ const local=payload.project.data.imageLibrary??=([]);
+ const assets=new Map(arrays(payload).map(a=>[a.id,a]));
+ const checked=new Map();
+ for(const p of managedPages(payload)){
+  const match=typeof p.image==='string'&&p.image.match(managedUri);
+  if(!match)continue;
+  const sha=match[1],id=managedHolderId(sha);
+  if(!checked.has(sha)){
+   const loaded=await load(sha),source=dataBytes(loaded.src),prior=assets.get(id);
+   if(await digest(source.bytes)!==sha)fail('هش تصویر مدیریت‌شده هنگام خروجی یکسان نیست.');
+   if(prior){
+    if(!local.includes(prior)||await digest(dataBytes(prior.src).bytes)!==sha)
+     fail('شناسهٔ تصویر مدیریت‌شده با تصویر دیگری تداخل دارد.');
+   }else{
+    const holder={id,name:'ZIP managed '+sha.slice(0,8)+'.'+source.ext,src:loaded.src,width:loaded.width,height:loaded.height,catalogArchived:true};
+    local.push(holder);assets.set(id,holder);
+   }
+   checked.set(sha,true);
+  }
+  p.image=portableManagedPrefix+sha;
+ }
+ if(checked.size)payload.manifest={...payload.manifest,requiredCapabilities:[...new Set([...(payload.manifest?.requiredCapabilities||[]),'managed-page-image-v1'])]};
+}
+async function restoreManagedPageImages(payload){
+ const local=new Map((payload.project.data.imageLibrary||[]).map(a=>[a.id,a]));
+ const checked=new Set();
+ for(const p of managedPages(payload)){
+  if(typeof p.image!=='string'||!p.image.startsWith(portableManagedPrefix))continue;
+  const sha=p.image.slice(portableManagedPrefix.length);
+  if(!/^[0-9a-f]{64}$/.test(sha))fail('شناسه تصویر مدیریت‌شده در ZIP معتبر نیست.');
+  if(!checked.has(sha)){
+   const holder=local.get(managedHolderId(sha));
+   if(!holder||await digest(dataBytes(holder.src).bytes)!==sha)fail('اصل تصویر مدیریت‌شده از فایل ZIP تأیید نشد.');
+   checked.add(sha);
+  }
+  p.image='/api/v1/assets/'+sha;
+ }
+}
 async function hydrate(raw,readFile,convert=decodeImage,progress=null){
  const payload=JSON.parse(JSON.stringify(raw)),cache=new Map(),originals=new Map();
  const assets=arrays(payload);let total=0,done=0;
@@ -85,6 +131,7 @@ async function hydrate(raw,readFile,convert=decodeImage,progress=null){
   a.src=src;a.width=width;a.height=height;a.size=dataBytes(src).bytes.length;delete a.path;delete a.thumbnail;
   if(!originals.has(src))originals.set(src,{name,blob});
  }
+ await restoreManagedPageImages(payload);
  // Limit the expanded transport too, including repeated Base64 image data.
  v290BackupJSONBlob(JSON.stringify(payload));
  if(progress)await progress(3,assets.length,assets.length);

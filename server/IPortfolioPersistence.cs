@@ -22,4 +22,5 @@ public interface IPortfolioAssetStore
 {
     Task<AssetUploaded> AddAsync(string projectId,IFormFile file,CancellationToken ct);
     Task<AssetLocated?> FindAsync(string digest,CancellationToken ct);
+    Task<AssetLocated?> FindForProjectAsync(string projectId,string digest,CancellationToken ct);
 }

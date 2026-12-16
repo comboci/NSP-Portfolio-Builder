@@ -6834,7 +6834,7 @@
       "expected": "No foreign-owner data, orphan rows or duplicate IDs; actual DB hashes and SQL verification recorded.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
-      "fix_commit": null,
+      "fix_commit": "1ed28022bd07149b8989c27fb01f710cb44f508b",
       "fix_version": "V412",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -13603,7 +13603,7 @@
       "expected": "Restore justified scoped association for imported checked assets, no unrelated owner grants or physical duplication.",
       "severity": "high",
       "source_commit": "f215c643e27495b9edd9110118de80fd29a6feeb",
-      "fix_commit": null,
+      "fix_commit": "1ed28022bd07149b8989c27fb01f710cb44f508b",
       "fix_version": "V412",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -13641,14 +13641,14 @@
         "Use only the disposable exact private fixtures; compare canonical project data, ZIP manifest and independently read SQLite.",
         "Record actual current result, repair only the proven case and verify preserved unrelated owner scope."
       ],
-      "observed": "Actual V394 managed-URL-only archive passed CRC but archived only project.json preserving server-relative managed image path. Library-backed image exact digest independently archived; do not conflate direct embedded arbitrary object with valid library portability.",
+      "observed": "V412 true ZIP with one legitimate directly managed page image had zero Image entries. V413 verified exact scoped bytes embedded once; an independent freshly initialized SQLite host returned prior image 404, native import 200, workspace 200, then exact stored SHA and sole target association, visible 160x96 raster. Other registered project scoped read returns 404, and ordinary library plus direct managed references deduplicate to the same ZIP member with one logical association. 10 linked real PNGs, 7/7 source tests, no SQL Server/production.",
       "expected": "Convert eligible managed original to portable project member or explicitly warn/deny nonportable URLs; retain exact source owner constraint.",
       "severity": "high",
       "source_commit": "f215c643e27495b9edd9110118de80fd29a6feeb",
       "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "fix_version": "V413",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-190"
@@ -16851,11 +16851,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-346",
+    "current_task": "RR-347",
     "execution_summary": {
       "NOT_RUN": 31,
-      "PASS": 221,
-      "FAIL": 45,
+      "PASS": 222,
+      "FAIL": 44,
       "BLOCKED": 9,
       "IN_PROGRESS": 2
     },
@@ -16882,12 +16882,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-346",
-      "recorded_at": "2026-12-16T06:40:20.989649+00:00",
+      "task": "RR-347",
+      "recorded_at": "2026-12-16T06:45:26.394103+00:00",
       "execution_status": "PASS",
       "input_commit": "f215c643e27495b9edd9110118de80fd29a6feeb",
       "input_tree": "07fdc7af02aa8abc95d6afba44e3958375b1068e",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-346/manifest.json"
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-347/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -17000,9 +17000,9 @@
       "RR-398"
     ],
     "follow_up_count": 108,
-    "candidate_commit": "79cb017580efd27e851252cadf9f8034848ac472",
-    "candidate_tree": "0c1bb67550fb65ab822e8dea418bbb678e42285a",
-    "candidate_version": "411.0.0",
+    "candidate_commit": "1ed28022bd07149b8989c27fb01f710cb44f508b",
+    "candidate_tree": "e3396788d776842d8c744a692c4c621a3392a0dd",
+    "candidate_version": "412.0.0",
     "latest_interim_build_source_commit": "ad4466621d216740d9ba153144aa251744d736bc",
     "latest_interim_build_dll_sha256": "3c48e6960cef26ab88b0d63a9244951131f5da6d9b28c612eed96f4acfbc6fca"
   }
