@@ -9116,14 +9116,14 @@
         "Run 30 Office preview/refresh/image cycles including faults and route changes; track heap/network handles/timers.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "30 normal read and Refresh/Load Images stress cycles on isolated Office HTTP provider; controlled 503 and ordinary missing media, real screenshots and retained-state checks.",
+      "observed": "All prescribed cycle IDs 1–30 eventually witnessed: 26 first-browser complete, then normal Preview unexpectedly 502, then 27–30 completed in a separate new browser from durable SQLite. All six planned upstream/image faults protected last valid data, zero outstanding requests at completed sample boundaries. DOM grew 10831 to 42701 after five same-browser route round trips and reset on new browser; timer/cause not certified. Strict continuous stability not met; RR-365/366.",
       "expected": "No growing leaked requests/observers, no stale snapshots; report measured growth and exact counts.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -9156,21 +9156,23 @@
         "In isolated checkout compare cold/warm/no-change frontend/.NET build; modify one source then rebuild and verify proof.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual native cold build and warm no-change proof, then verify-only refusal and actual changed-byte recompilation in an isolated exact tracked source snapshot.",
       "expected": "Unchanged frontend skips npm/Vite; changed bytes invalidate proof, no stale artifact accepted.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-248/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -9179,7 +9181,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-249",
@@ -14215,11 +14217,12 @@
       "type": "performance_investigation",
       "screen_or_flow": "Dashboard to editor and last-page rename on normal 120-page SQLite workspace",
       "reproduction_steps": [
-        "Use the registered 120-page isolated workload and comparison controls at 43 pages.",
-        "Independently time editor mount separately from last-page scroll and SQLite request, compare native DOM/React work and per-proc load."
+        "Pin exact current product build commit and artifact hash. Compare per-run small 43-page V400 fixture with the 120-page fixture of RR-245 on fresh independent browsers and SQLite roots; repeat and record host load, no speed gate assumed.",
+        "Capture measured boundaries separately: first useful actual editor paint, page-120 navigation/last-page actionable, rename click, outbound PUT, HTTP response, visible save receipt, and authoritative SQLite readback. Use ordinary V400 PUT witness from RR-244.",
+        "Compare measured DOM and retained heap/observer samples with bounded profiling, document positive control and likely hot paths without claiming causation from a single sample."
       ],
       "observed": "Single witnessed V400 baseline, not an SLA: 74.821 s to last editor page and 37.165 s to rename receipt; 128,780 CDP DOM nodes at the editor sample. Root causes and repeatability not determined.",
-      "expected": "Identify whether offscreen pages, normal fitting/inspection, nested React observation, server roundtrip or host contention drive measured latency; keep original correctness and form no SLA from a single sample.",
+      "expected": "Repeatable comparable raw measurements on exact same product artifact; attribute work separately to navigation, render, browser event and authoritative save stages; preserve per-page exact data and identify likely bottleneck without an invented SLA.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
       "fix_commit": null,
@@ -14247,6 +14250,134 @@
         "server/Editor/parts/scripts/editor-engine.js",
         "server/Frontend/src/legacy-surface.tsx",
         "server/Frontend/src/runtime.ts"
+      ]
+    },
+    {
+      "id": "RR-364",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 274,
+      "phase": "19-FOLLOW-UP",
+      "title": "Classify all 271 native print warnings and rerun both genuine 15-page variants on fixed preview",
+      "type": "acceptance_follow_up",
+      "screen_or_flow": "Graphics Review Center + physical PDF of separate genuine 5-star and 3-star 15-page cases",
+      "reproduction_steps": [
+        "Pin exact current artifact. On authentic standard Resume3, use actual Graphics Review Center to capture all 271 warning rows beyond the preview limit of 80. Classify by existing issue code, severity, page and corrective decision; reconcile count with native Print.",
+        "Independently open the genuine 5-star and 3-star 15-page SQLite variants and exercise both standalone preview check and actual print. Assert exact PDF page IDs/order, A4 landscape and known hotels; save real browser/PDF evidence."
+      ],
+      "observed": "Not run. V400 43-page standalone and print both returned 271 warnings, but only the first 80 display in preview. The two genuine 15-page variants were run only on V399.",
+      "expected": "No false complete acceptance from counts or the 80-item preview. Every warning classified with its impact, both 15-page variants independently reproduced on fixed preview, owner/printer acceptance remains separate.",
+      "severity": "medium",
+      "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-239",
+        "RR-358",
+        "RR-359"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/v82-print-preflight.js",
+        "server/Frontend/src/legacy-surface.tsx"
+      ]
+    },
+    {
+      "id": "RR-365",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 275,
+      "phase": "19-FOLLOW-UP",
+      "title": "Isolate retained DOM after repeated dashboard / Hotel Context route switches",
+      "type": "performance_investigation",
+      "screen_or_flow": "Hotel Context and query integration stress",
+      "reproduction_steps": [
+        "Pin same V400 artifact, use exact RR-247 browser and seeded snapshot, and run a route-only comparison without unnecessary refreshes.",
+        "Sample connected shadow/imperative trees vs post-GC detached nodes, listeners/observer/timer count with scoped instrumentation; repeat independent sessions and preserve functional refresh/image behavior."
+      ],
+      "observed": "Repeated measurable DOM retention in the stressed current browser: 10831 baseline, 42701 nodes after five route round trips, GC forced; next browser back to 10853 before reentry. No pending browser requests; observer/native owner not attributed.",
+      "expected": "Identify actual retaining owner and compare lifecycle before/after. Do not infer a native memory leak from one aggregate sample or zero HTTP requests.",
+      "severity": "medium",
+      "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-247"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-365/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Frontend/src/runtime.ts",
+        "server/Frontend/src/legacy-surface.tsx",
+        "server/Editor/parts/scripts/editor-engine.js"
+      ]
+    },
+    {
+      "id": "RR-366",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 276,
+      "phase": "19-FOLLOW-UP",
+      "title": "Classify unexpected healthy-cycle Office reply interruption independently of intentional faults",
+      "type": "transport_investigation",
+      "screen_or_flow": "Hotel Context and query integration stress",
+      "reproduction_steps": [
+        "Read RR-247 HTTP status and sanitized simulator/Kestrel evidence, then repeat alone on the same isolated artifact.",
+        "Distinguish benign fixture transport interruption from adapter handling; use only ordinary controlled failure modes and do not alter live Office."
+      ],
+      "observed": "Unexpected 502 at first normal cycle 27; actual .NET HTTP transport ResponseEnded. Later reread from durable SQLite with new isolated server/browser passed cycle 27. Source of interruption remains unresolved.",
+      "expected": "Attribute the failure by independent evidence; preserve the last valid query, avoid silent successful status and do not weaken endpoint checks.",
+      "severity": "medium",
+      "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-247"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-366/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/OfficeConnection.cs",
+        "server/OfficeQuerySource.cs",
+        "server/tests/PB-V369-SIM-AUDIT-01/rr226_office_fixture.py"
       ]
     }
   ],
@@ -15261,11 +15392,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-247",
+    "current_task": "RR-248",
     "execution_summary": {
       "NOT_RUN": 47,
       "PASS": 186,
-      "FAIL": 31,
+      "FAIL": 34,
       "BLOCKED": 7,
       "IN_PROGRESS": 2
     },
@@ -15292,12 +15423,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-247",
-      "recorded_at": "2026-12-16T03:38:48.474734+00:00",
+      "task": "RR-248",
+      "recorded_at": "2026-12-16T03:47:30.363913+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "f1fb5113cbf9b44aea904d775c6399794e07ce58",
-      "input_tree": "a0833c1a0c89a6ba2c44552eaa06a966a7c3e2b0",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/manifest.json"
+      "input_commit": "dae2c821a2a96ba3b836615f00a89b8f8aab590e",
+      "input_tree": "91963b3ffdf5ede084ccecae71e471df57e7f89f",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-248/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

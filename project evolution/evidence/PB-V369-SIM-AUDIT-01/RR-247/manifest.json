@@ -4,12 +4,28 @@
   "input_commit": "f1fb5113cbf9b44aea904d775c6399794e07ce58",
   "input_tree": "a0833c1a0c89a6ba2c44552eaa06a966a7c3e2b0",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T07:08:48.479074+03:30",
+  "recorded_at_tehran": "2026-12-16T07:17:30.296716+03:30",
   "started_at": "2026-12-16T03:38:48.474734+00:00",
-  "recorded_at": "2026-12-16T03:38:48.474734+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "30 normal read and Refresh/Load Images stress cycles on isolated Office HTTP provider; controlled 503 and ordinary missing media, real screenshots and retained-state checks.",
+  "recorded_at": "2026-12-16T03:47:30.291995+00:00",
+  "status": "FAIL",
+  "observed": "All prescribed cycle IDs 1–30 eventually witnessed: 26 first-browser complete, then normal Preview unexpectedly 502, then 27–30 completed in a separate new browser from durable SQLite. All six planned upstream/image faults protected last valid data, zero outstanding requests at completed sample boundaries. DOM grew 10831 to 42701 after five same-browser route round trips and reset on new browser; timer/cause not certified. Strict continuous stability not met; RR-365/366.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/first-browser-session-26-complete-transport-failure.json",
+      "size": 13875,
+      "sha256": "a11ba2d487b2f2146fb55c39efaca3fdc7a48414b7a951c5c1c91338754bb1a5"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/resumed-browser-session-27-through-30.json",
+      "size": 2613,
+      "sha256": "7b41155c97bf0ef93ec250c4f3aaedcbaf6060e5755cba7d25acc0b15226513e"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/actual-unplanned-27-transport-log-excerpt.txt",
+      "size": 444,
+      "sha256": "d88634de6f1afe5c1f1ae44db53ac2609e803702892be0c14daf1f732284fb0c"
+    }
+  ]
 }
