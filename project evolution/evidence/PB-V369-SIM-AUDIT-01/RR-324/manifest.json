@@ -3,24 +3,224 @@
   "task": "RR-324",
   "input_commit": "152af3329a92fb948bd8e0b0d1b8f38cb0a893ef",
   "input_tree": "22b2744dd2e094331356e091be923ef582894fea",
-  "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T01:59:28.012702+03:30",
-  "started_at": "2026-12-15T22:29:28.007937+00:00",
-  "recorded_at": "2026-12-15T22:29:28.007937+00:00",
-  "status": "FAIL",
-  "observed": "Actual visible child hit succeeded, but physical right-click after Reload produced neither visible nor native/React menu DOM; repeated twice. Verified toolbar and Ctrl shortcuts work independently. Root cause not fixed.",
+  "attempt": 2,
+  "recorded_at_tehran": "2026-12-16T09:37:53.642916+03:30",
+  "started_at": "2026-12-16T06:04:16.219679+00:00",
+  "recorded_at": "2026-12-16T06:07:53.614677+00:00",
+  "status": "PASS",
+  "observed": "V406 real menu transient on exact Region child after Reload. V407 real 1440/900 pointer menu remains visible and its Copy action writes nothing. Same trusted clipboard tests, Region child remap, Cut selected child only and standalone Paste remained good. Source uses keep-viewport selection; 33 images linked.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
   "artifacts": [
     {
-      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-149/results.json",
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-324/V406-actual-region-child-baseline.json",
+      "size": 1896,
+      "sha256": "033383175e10c6bd26b009cbc4a3fc8efb4707450eb7f746e8f11006eeb0de50"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-324/context-menu-baseline.json",
+      "size": 1176,
+      "sha256": "4ed8b64e535fa49c195a0227b1c9c0e288014a71cbdae025f2327445632f539d"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-324/results.json",
       "size": 890,
       "sha256": "3af8a9ce88612425d3cace038584cf562f60338cc4a98c87a83f1c41cceafd89"
     },
     {
-      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-149/context-menu-baseline.json",
-      "size": 1176,
-      "sha256": "4ed8b64e535fa49c195a0227b1c9c0e288014a71cbdae025f2327445632f539d"
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-324/V407-desktop-results.json",
+      "size": 2902,
+      "sha256": "afc00dd1749faf6083b8eb10da3513ddd0aa713ba3598263b7d06bfe35651d18"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-324/V407-narrow-results.json",
+      "size": 2818,
+      "sha256": "e4f7bb5710faf7b424306a441369310a0a545e8f44b90dd096a9f0552338386e"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-324/V407-offline-verification.json",
+      "size": 263,
+      "sha256": "e0f6870a5c1a562ea8f7e143497d6fd4f41d6e6254303678914ad8bb51695b1a"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-324/current-assessment.md",
+      "size": 1498,
+      "sha256": "9c80367e0c33362c84d1b193c00f3749785d4dafc32a5fe4df4eda47f85d8166"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-324/rr324-replay-physical-region-child.cjs",
+      "size": 20403,
+      "sha256": "b75dda70dc91451de46f295c0e3bf2b8ce675164ef5fb45ec9acbe598b05c620"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-324/current-linked-screenshots.tsv",
+      "size": 6339,
+      "sha256": "c3ba453665ff1902bb6118c2f9e5b01cfe38f52d66d3f18ff9b86a5a70fc2cec"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V406-first-replay/clipboard-reloaded.png",
+      "size": 91683,
+      "sha256": "3d5991b113f930c35351d5fd52ecdc8bc60250254bcd9c65074b9436dcdb18c0"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V406-first-replay/cross-page-region-and-remapped-child.png",
+      "size": 78168,
+      "sha256": "4bb8aa7fcf26f8c27f56b87746b9de89e0611faaa6c6d2e2099fe938bee53d6e"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V406-first-replay/duplicate-region-relationships.png",
+      "size": 80441,
+      "sha256": "1ee57ae1a02caac4f584daddf41519287b4b003a88f4a44fa81a4268d64a2234"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V406-first-replay/keyboard-copy-paste.png",
+      "size": 93373,
+      "sha256": "a97a08adf737b90d5a91589351d70ba13c42fb2eb798000537e4ef7d3b25f775"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V406-first-replay/keyboard-cut-child-only.png",
+      "size": 90503,
+      "sha256": "ec85e25b3b45b60d41b29e665632b837f8504893f0b87857bf1f0aa2ee4d1b62"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V406-first-replay/keyboard-cut-paste-child-standalone.png",
+      "size": 93524,
+      "sha256": "b27aacd0f26fc798aa463788b9cbcd0180a889438ee9225bb189da41a3008fe0"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V406-first-replay/object-context-menu-missing.png",
+      "size": 76175,
+      "sha256": "79c824ece551295f3322834bd2183ffe93dd123e527d01343e69a6a55c41a9c2"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V406-first-replay/paste-cut-clipboard.png",
+      "size": 91690,
+      "sha256": "4c39e4e787da170bd95bac0e8b62ca264f2425ecd358b75adb4be588838d2db5"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V406-first-replay/toolbar-copy-source-unchanged.png",
+      "size": 98375,
+      "sha256": "778f73ff23ff9fa814da39aa400c7e52895d66a7b91fccdee2fd3bf8938d7a14"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V406-first-replay/toolbar-cut-removed-once.png",
+      "size": 91792,
+      "sha256": "573b65ab01fad2d4c7c918073f76331701e346da7c63eedf1950b8f289944136"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V406-first-replay/toolbar-paste-new-id.png",
+      "size": 92046,
+      "sha256": "2f2f8252076e32d3445c9dbe7964302015c8eff4a2fdd95af30cba4c14260892"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V407-candidate/clipboard-reloaded.png",
+      "size": 91638,
+      "sha256": "8c79b9d858ffb1ad6e8323220584498fcadcc80f89fca625b9f1dc8d8653799c"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V407-candidate/cross-page-region-and-remapped-child.png",
+      "size": 78167,
+      "sha256": "a97185cf69994d1292b8f82696dc7c8de162460e5568fe4bfa08c985ad0ff2ce"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V407-candidate/duplicate-region-relationships.png",
+      "size": 80442,
+      "sha256": "79b00511d9b2b289353ac7e048f474090a74ac08ec4750ccb689ad526b804e64"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V407-candidate/keyboard-copy-paste.png",
+      "size": 93514,
+      "sha256": "64bcc430770d74196022e8b0c417d495c8449d5342ab78adfbee1cd1f94a8d0a"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V407-candidate/keyboard-cut-child-only.png",
+      "size": 90503,
+      "sha256": "ec85e25b3b45b60d41b29e665632b837f8504893f0b87857bf1f0aa2ee4d1b62"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V407-candidate/keyboard-cut-paste-child-standalone.png",
+      "size": 93514,
+      "sha256": "64bcc430770d74196022e8b0c417d495c8449d5342ab78adfbee1cd1f94a8d0a"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V407-candidate/object-context-menu.png",
+      "size": 98915,
+      "sha256": "a8cd26e62ab55c0e0ecad5a1f01f8aa251179ba18b8a9990e7ca109ece82125a"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V407-candidate/paste-cut-clipboard.png",
+      "size": 91690,
+      "sha256": "4c39e4e787da170bd95bac0e8b62ca264f2425ecd358b75adb4be588838d2db5"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V407-candidate/toolbar-copy-source-unchanged.png",
+      "size": 98330,
+      "sha256": "903d134a785a0ff22d19e52fe050686998cc9897e960cab8e94617f04e28fce1"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V407-candidate/toolbar-cut-removed-once.png",
+      "size": 91745,
+      "sha256": "0831693be5741c743c9558aeb2352ca4f3d84b9d3497285169c4fd9f7ed2b579"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V407-candidate/toolbar-paste-new-id.png",
+      "size": 92046,
+      "sha256": "2f2f8252076e32d3445c9dbe7964302015c8eff4a2fdd95af30cba4c14260892"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V407-narrow/clipboard-reloaded.png",
+      "size": 77168,
+      "sha256": "bf0a5509a572bedc8e6bc5f69f535d6873d39ec1c8a9bc83c32cfc17c440f202"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V407-narrow/cross-page-region-and-remapped-child.png",
+      "size": 73596,
+      "sha256": "6d56dc4b19be7e0c2c43e64c91ea4ad36890e1cbf64f042ac195f4ce7ab8b3aa"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V407-narrow/duplicate-region-relationships.png",
+      "size": 76534,
+      "sha256": "63a245fa2367b858d8aff0549edae213b75896cddc6f8f88a233d09339e32227"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V407-narrow/keyboard-copy-paste.png",
+      "size": 78154,
+      "sha256": "be0a745bcb7fabdbc48e297062efba5989ef4b6b83ad48712f911e9b3c9e6925"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V407-narrow/keyboard-cut-child-only.png",
+      "size": 78154,
+      "sha256": "be0a745bcb7fabdbc48e297062efba5989ef4b6b83ad48712f911e9b3c9e6925"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V407-narrow/keyboard-cut-paste-child-standalone.png",
+      "size": 78154,
+      "sha256": "be0a745bcb7fabdbc48e297062efba5989ef4b6b83ad48712f911e9b3c9e6925"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V407-narrow/object-context-menu.png",
+      "size": 93425,
+      "sha256": "be9c27cc5679e1763cd869a47f6bf94d4636027c11ad8df5485a06f4fccc5160"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V407-narrow/paste-cut-clipboard.png",
+      "size": 80629,
+      "sha256": "3bcfe9697b7a07fb3e4862847ff7839b35ccee16ce1b88afffe3e50f4b75ecbc"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V407-narrow/toolbar-copy-source-unchanged.png",
+      "size": 86997,
+      "sha256": "ceef1232e38531e78c4d269a9f8db59482bbf0ac8233f18dd0e725543ef66827"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V407-narrow/toolbar-cut-removed-once.png",
+      "size": 78296,
+      "sha256": "ae622e8ac4f6bbfed624a15e42d9ce1233ed8426ea853bfe174775f807f1e9fd"
+    },
+    {
+      "lab_relative_path": "output/RR-324/V407-narrow/toolbar-paste-new-id.png",
+      "size": 80680,
+      "sha256": "6959f52041d23f88bc736222469fcb91f214df010d833b09253d62d210f16f08"
     }
   ]
 }

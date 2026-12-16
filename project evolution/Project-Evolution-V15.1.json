@@ -12411,8 +12411,8 @@
       "expected": "Exactly one visible offered control per object/tool action; current adaptation still forwards the real action once.",
       "severity": "high",
       "source_commit": "7a636c353912633b42d3db02e9f15d0863982d3a",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "95250779613eba637b265ed348bff32e407a6de2",
+      "fix_version": "406.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -12661,14 +12661,14 @@
         "Hit-test a visible child text, right-click the physical target and observe the context menu.",
         "Confirm real context entry or capture missing legacy/React popup; do not conflate with verified toolbar/shortcut paths."
       ],
-      "observed": "Actual visible child hit succeeded, but physical right-click after Reload produced neither visible nor native/React menu DOM; repeated twice. Verified toolbar and Ctrl shortcuts work independently. Root cause not fixed.",
+      "observed": "V406 real menu transient on exact Region child after Reload. V407 real 1440/900 pointer menu remains visible and its Copy action writes nothing. Same trusted clipboard tests, Region child remap, Cut selected child only and standalone Paste remained good. Source uses keep-viewport selection; 33 images linked.",
       "expected": "The visible child shows an attributable object context menu anchored at the clicked object.",
       "severity": "high",
       "source_commit": "e1b11af2171c256b30eea71745fa3e8bbdf98db0",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-149"
@@ -12685,7 +12685,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/Editor/parts/scripts/v241-context-ui.js",
         "server/Frontend/src/legacy-surface.tsx"
@@ -16850,11 +16850,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-318",
+    "current_task": "RR-324",
     "execution_summary": {
       "NOT_RUN": 32,
-      "PASS": 213,
-      "FAIL": 52,
+      "PASS": 214,
+      "FAIL": 51,
       "BLOCKED": 9,
       "IN_PROGRESS": 2
     },
@@ -16881,12 +16881,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-318",
-      "recorded_at": "2026-12-16T06:01:54.818109+00:00",
+      "task": "RR-324",
+      "recorded_at": "2026-12-16T06:07:53.614677+00:00",
       "execution_status": "PASS",
-      "input_commit": "abe479bf2d0690c908be796aea75ca94adf1f2a7",
-      "input_tree": "75664be1d1ea043b424eef9122dafbc0044ba083",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-318/manifest.json"
+      "input_commit": "152af3329a92fb948bd8e0b0d1b8f38cb0a893ef",
+      "input_tree": "22b2744dd2e094331356e091be923ef582894fea",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-324/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -16999,9 +16999,9 @@
       "RR-398"
     ],
     "follow_up_count": 108,
-    "candidate_commit": "c16e9833c682836f79b07724ec0a0412d7660294",
-    "candidate_tree": "4bb76ad5decf4c875e2b690d64544f0dfdcbbd4f",
-    "candidate_version": "405.0.0",
+    "candidate_commit": "95250779613eba637b265ed348bff32e407a6de2",
+    "candidate_tree": "75c0d399f7529af71c917aef1ebaf19ee28d367b",
+    "candidate_version": "406.0.0",
     "latest_interim_build_source_commit": "ad4466621d216740d9ba153144aa251744d736bc",
     "latest_interim_build_dll_sha256": "3c48e6960cef26ab88b0d63a9244951131f5da6d9b28c612eed96f4acfbc6fca"
   }

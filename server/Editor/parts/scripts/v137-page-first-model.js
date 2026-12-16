@@ -944,7 +944,10 @@ function componentsPage(){
  },true);
  document.addEventListener('contextmenu',function(e){
   const node=e.target.closest('[data-v13-editor] [data-v13-object-token]');
-  const object=node&&V.editor?.selectContextObject?.(node.dataset.v13ObjectToken);
+  // Keep the active continuous-canvas slot and scroll anchor intact.
+  // Rebuilding the viewport here schedules a scroll event that dismisses
+  // the newly opened object menu immediately after a genuine right-click.
+  const object=node&&V.editor?.selectContextObject?.(node.dataset.v13ObjectToken,true);
   if(!object||!V.editor.currentPage())return;
   e.preventDefault();document.getElementById('v137-menu')?.remove();
   const menu=document.createElement('div');menu.id='v137-menu';menu.className='no-print v236-object-menu';
