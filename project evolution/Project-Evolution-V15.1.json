@@ -10923,14 +10923,14 @@
         "For every confirmed finding, retain baseline failing reproduction and rerun against repaired exact SHA; verify no adjacent regression.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Independent reproduction and fix-evidence ledger review is active. No outstanding defect presumed closed.",
+      "observed": "235 prior witness files independently hash/size verified. 45 recorded PASS (including evidence-only and separate tooling case), 19 FAIL and 24 NOT_RUN; unresolved remain open. No freshly replayed or fixed defect implied by this index.",
       "expected": "Each fix linked to defect and actual failing-before/passing-after evidence; unresolved defects remain open.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "qualification",
       "prerequisites": [
         "RR-091",
@@ -10963,21 +10963,23 @@
         "Build final source in fresh isolated checkout after fixes, verify exact version and tree/asset proof and run full appropriate test suites.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Building a fresh interim exact current source candidate in isolated lab; this cannot be final acceptance while repair queue is open.",
       "expected": "Final SHA actually compiled, not stale DLL/JS; all required tests actual results and failures visible.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "qualification",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-284/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -10986,7 +10988,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-285",
@@ -16700,11 +16702,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-283",
+    "current_task": "RR-284",
     "execution_summary": {
-      "NOT_RUN": 40,
+      "NOT_RUN": 39,
       "PASS": 201,
-      "FAIL": 56,
+      "FAIL": 57,
       "BLOCKED": 7,
       "IN_PROGRESS": 2
     },
@@ -16731,12 +16733,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-283",
-      "recorded_at": "2026-12-16T04:54:24.631046+00:00",
+      "task": "RR-284",
+      "recorded_at": "2026-12-16T04:55:42.908088+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "f4462452f52a3b24b9918a8135da8beaa664b9ae",
-      "input_tree": "063d786c8b4a66a1952f83f9d60acf038191d84e",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-283/manifest.json"
+      "input_commit": "ad4466621d216740d9ba153144aa251744d736bc",
+      "input_tree": "9ccf3f312e95bc13c44096ade7622e267a98ab23",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-284/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
