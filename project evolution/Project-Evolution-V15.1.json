@@ -15267,9 +15267,9 @@
       "expected": "Optional page IDs must use the supported array format (or explicit documented migration), malformed import shows feedback and retains last-good document and order. Verify normal browser import/export and controls.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
-      "fix_commit": null,
-      "fix_version": null,
-      "status": "in_progress",
+      "fix_commit": "8f169c4fc5573bd3e632ce20db482f1a99e9a42e",
+      "fix_version": "V433",
+      "status": "source_fixed_pending_owner_runtime",
       "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
@@ -15277,7 +15277,8 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/valid-baseline-checkpoint.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/valid-baseline-checkpoint.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V433-defensive-candidate-receipt.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -15292,7 +15293,7 @@
         "server/Editor/parts/scripts/v261-editorial-sections.js",
         "Portfolio Instruction/SECTIONS_STRUCTURE.json"
       ],
-      "notes": "undefined Rebuilt exact V432 and independently verified only the supported valid-catalogue path, ten sections, content and decision metadata, non-default order and SQLite integrity/reload. Defect acceptance and V433 publication are not verified."
+      "notes": "undefined Rebuilt exact V432 and independently verified only the supported valid-catalogue path, ten sections, content and decision metadata, non-default order and SQLite integrity/reload. Defect acceptance and V433 publication are not verified. V433 defensive validation unit contract and real supported positive/optional omission, export, reload and SQLite were verified. Negative browser retest and owner acceptance were not run; retain IN_PROGRESS."
     },
     {
       "id": "RR-386",
@@ -17368,12 +17369,12 @@
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
       "task": "RR-385",
-      "recorded_at": "2026-12-16T15:54:26.823Z",
+      "recorded_at": "2026-12-16T16:01:20.403Z",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "83b4079b6d57b5f6c7ad436aeac860ba8d600fda",
-      "input_tree": "b983acaa6aea67e2c063f9a3c51573611cfaf6a9",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/valid-baseline-checkpoint.json",
-      "scope": "supported catalogue roundtrip only"
+      "input_commit": "8f169c4fc5573bd3e632ce20db482f1a99e9a42e",
+      "input_tree": "1148da64dc780e7c46883d69f10dccc83f51c7e6",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V433-defensive-candidate-receipt.json",
+      "scope": "defensive source contract and supported Chromium/SQLite paths only"
     },
     "follow_up_ids": [
       "RR-291",
@@ -17496,10 +17497,10 @@
       "RR-408"
     ],
     "follow_up_count": 118,
-    "candidate_commit": "7a0b458b047c5c70b32fd88a85447ed264200cbd",
-    "candidate_tree": "8f9657e940c23d85169b1019a5a9ad11297ed56b",
-    "candidate_version": "426.0.0",
-    "latest_interim_build_source_commit": "ad4466621d216740d9ba153144aa251744d736bc",
-    "latest_interim_build_dll_sha256": "3c48e6960cef26ab88b0d63a9244951131f5da6d9b28c612eed96f4acfbc6fca"
+    "candidate_commit": "8f169c4fc5573bd3e632ce20db482f1a99e9a42e",
+    "candidate_tree": "1148da64dc780e7c46883d69f10dccc83f51c7e6",
+    "candidate_version": "V433",
+    "latest_interim_build_source_commit": "8f169c4fc5573bd3e632ce20db482f1a99e9a42e",
+    "latest_interim_build_dll_sha256": "2e26e13b8a51c93211f704a7ad54d16353aa106a989fd4f84c35c5ad1a938d51"
   }
 }
