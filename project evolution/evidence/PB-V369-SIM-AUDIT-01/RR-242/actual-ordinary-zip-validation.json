@@ -1,0 +1,33 @@
+{
+  "status": "PASS_ORDINARY_VALIDATION_ONLY",
+  "cases": [
+    {
+      "name": "ordinary-nonarchive.zip",
+      "actualHttp": 400,
+      "message": "ورود ZIP تأیید نشد\nورود ZIP تأیید نشد\n\nZIP server HTTP 400؛ Central Directory corrupt.\n\nتأیید",
+      "workspaceRevisionUnchanged": 46,
+      "assetBytesUnchanged": true,
+      "actualScreenshot": "01-actual-ordinary-invalid-archive-result.png"
+    },
+    {
+      "name": "ordinary-no-project.zip",
+      "actualHttp": 400,
+      "message": "ورود ZIP تأیید نشد\nورود ZIP تأیید نشد\n\nZIP server HTTP 400؛ Missing project.json.\n\nتأیید",
+      "workspaceRevisionUnchanged": 46,
+      "assetBytesUnchanged": true,
+      "actualScreenshot": "02-actual-ordinary-invalid-archive-result.png"
+    },
+    {
+      "name": "ordinary-invalid-json.zip",
+      "actualHttp": 400,
+      "message": "ورود ZIP تأیید نشد\nورود ZIP تأیید نشد\n\nZIP server HTTP 400؛ Expected depth to be zero at the end of the JSON payload. There is an open JSON object or array that should be closed. LineNumber: 0 | BytePositionInLine: 1.\n\nتأیید",
+      "workspaceRevisionUnchanged": 46,
+      "assetBytesUnchanged": true,
+      "actualScreenshot": "03-actual-ordinary-invalid-archive-result.png"
+    }
+  ],
+  "notRun": [
+    "No attack payloads, security traversal reproducers, or endpoint-exhaustion tests performed."
+  ],
+  "utc": "2026-12-16T03:23:14.412Z"
+}

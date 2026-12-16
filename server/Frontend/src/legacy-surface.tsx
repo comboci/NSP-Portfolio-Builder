@@ -174,6 +174,18 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
   if(node instanceof HTMLInputElement&&node.type==='hidden')return null;
   return <LegacyControl node={node} runtime={runtime}/>;
  }
+ if(node.matches('.v222-print-content')){
+  // Imperative pages move from the hidden source to React slots. Their
+  // measured dimensions are not intrinsic to those slots under RTL layout.
+  const widths=[...node.childNodes].map(child=>{
+   const article=nativeMarkers.get(child)??child;
+   if(!(article instanceof HTMLElement)||!article.matches('article.v13-document'))return 0;
+   const width=article.style.getPropertyValue('--v13-width').trim();
+   return /^\d+(?:\.\d+)?px$/.test(width)?parseFloat(width):0;
+  });
+  const widest=Math.max(0,...widths);
+  return <section className="pb-print-preview-pages" tabIndex={0} aria-label="صفحات پیش‌نمایش؛ در صورت نیاز افقی پیمایش کنید"><div className="pb-print-paper-track" style={{minWidth:widest?'max(100%, '+widest+'px)':undefined}}>{children}</div></section>;
+ }
  if(node instanceof HTMLTableElement)return <LegacyTable node={node} runtime={runtime}/>;
  if(node instanceof HTMLDetailsElement){const summary=node.querySelector(':scope > summary');return <Collapse className={workClasses(node)||undefined} size="small" ghost activeKey={node.open?['open']:[]} onChange={keys=>{node.open=keys.includes('open');node.dispatchEvent(new Event('toggle'));runtime.changed();}} items={[{key:'open',label:summary?.textContent||'جزئیات',children:<Nodes nodes={[...node.childNodes].filter(n=>n!==summary)} runtime={runtime}/>} ]}/>;}
  if(node.tagName==='SUMMARY')return null;
@@ -216,7 +228,8 @@ export function LegacyDialogs({runtime}:{runtime:PortfolioRuntime}){
   if(top instanceof HTMLDialogElement){const cancel=new Event('cancel',{cancelable:true});if(top.dispatchEvent(cancel))top.close('cancel');}
   else{const button=[...top.querySelectorAll<HTMLElement>('button')].find(x=>/انصراف|بستن|لغو|Cancel|Close/.test(commandLabel(x)));if(button)runtime.fire(button,'click');}
  };
- return <Modal open centered width="min(1000px, 96vw)" getContainer={()=>runtime.portals} title={top.querySelector('h2,h3')?.textContent||'جزئیات'} footer={null} onCancel={close} maskClosable={false} destroyOnClose className="pb-dialog"><Nodes nodes={[...top.childNodes]} runtime={runtime}/></Modal>;
+ const printPreview=top.id==='v222-print-root';
+ return <Modal open centered width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={top.querySelector('h2,h3')?.textContent||'جزئیات'} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':'pb-dialog'}><Nodes nodes={[...top.childNodes]} runtime={runtime}/></Modal>;
 }
 export function LegacyContextMenus({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);

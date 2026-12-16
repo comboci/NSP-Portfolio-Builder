@@ -488,20 +488,27 @@
    return {issues,incomplete:!ready||excluded>0||issues.some(i=>['diagnosticIncomplete','fontUnverified','fontLoadFailed'].includes(i.type))};
   }finally{root.remove();}
  }});
- V.inspectPrintPreview=async function(root,pages,ctx){
+ V.inspectPrintPreview=async function(root,pages,ctx,markup){
   const host=root.querySelector('[data-ge10-print-report]');
-  if(!host)return;
+  if(!host||V.printPending||V.printCheckPending)return;
   if(!contextCurrent(ctx)){host.hidden=false;host.textContent='پیش‌نمایش قدیمی یا ذخیره در حال انجام است؛ پیش‌نمایش را دوباره باز کنید.';return;}
+  // The UI may portal painted document nodes out of the legacy dialog.
+  // Validate an independent immutable snapshot from the exact same pages and
+  // markup as the native print path, not the presentation or its placeholders.
+  const measured=createPrintSnapshot(pages,markup,ctx);
+  if(!measured)return;
+  measured.dataset.printMeasure='true';V.printCheckPending=true;
+  try{
   const token=String(++reportToken);host.dataset.job=token;host.hidden=false;
   host.textContent='در حال بررسی خروجی…';
   let readiness='';
-  try{await waitForPrintAssets(root);}catch(error){readiness=String(error?.message||error);}
+  try{await waitForPrintAssets(measured);}catch(error){readiness=String(error?.message||error);}
   if(!contextCurrent(ctx)||!root.isConnected||host.dataset.job!==token)return;
   if(pageStamp(pages)!==ctx.sourceStamp){host.textContent='صفحات پیش‌نمایش تغییر کرده‌اند؛ دوباره باز کنید.';return;}
   let issues=[];
-  try{assertPrintPages(root,pages);issues=collectIssues(root,pages,{settings:JSON.parse(ctx.options),context:ctx});}
+  try{assertPrintPages(measured,pages);issues=collectIssues(measured,pages,{settings:JSON.parse(ctx.options),context:ctx});}
   catch(error){readiness=String(error?.message||error);}
-  await appendFontIssues(issues,root,pages);
+  await appendFontIssues(issues,measured,pages);
   if(!contextCurrent(ctx)||!root.isConnected||host.dataset.job!==token||pageStamp(pages)!==ctx.sourceStamp)return;
   const errorCount=issues.filter(issue=>issue.severity==='error').length+(readiness?1:0);
   const rows=(readiness?'<li>خطا: '+safeText(readiness)+'</li>':'')+
@@ -509,6 +516,7 @@
   host.innerHTML='<strong>'+errorCount+' خطا، '+(issues.length+(readiness?1:0)-errorCount)+' هشدار</strong>'+
    (rows?'<ol>'+rows+'</ol>':'')+(issues.length>80?'<p>نمایش محدود به ۸۰ مورد؛ گزارش کامل را از مرکز بررسی گرافیک باز کنید.</p>':'')+
    '<p>برای انتخاب عنصر و موقعیت آن، مرکز بررسی گرافیک را در همان پورتفولیو باز کنید.</p>';
+  }finally{measured.remove();V.printCheckPending=false;}
  };
  const uncheckedNotice=document.createElement('p');
  uncheckedNotice.id='nsp-unchecked-print-notice';

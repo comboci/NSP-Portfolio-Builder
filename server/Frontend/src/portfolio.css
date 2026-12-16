@@ -26,3 +26,11 @@
 [data-pb-runtime-host]>.nsp-tray-menu.pb-imperative>button{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;height:auto;min-height:32px;padding:4px 8px;border:0;background:transparent;color:inherit;text-align:left;direction:ltr}
 [data-pb-runtime-host]>.nsp-tray-menu.pb-imperative>button:is(:focus-visible,:hover){background:#e5f1f2}
 [data-pb-runtime-host]>.nsp-tray-menu.pb-imperative>button>svg{width:16px;height:16px;flex:none}
+
+
+/* Keep browser-only preview scrolling from cropping authored paper or changing
+   the immutable print snapshot's physical dimensions. */
+.pb-print-preview-pages{direction:ltr;overflow:auto;max-width:100%;min-width:0;max-height:calc(100dvh - 180px);overscroll-behavior:contain;background:#edf1f4;padding:8px 0}
+.pb-print-paper-track{width:100%;min-width:100%;max-width:none;direction:ltr}
+.pb-print-paper-track .pb-imperative{direction:ltr;display:block;min-width:0;max-width:none;margin-block:6px 14px}
+.pb-print-paper-track .v13-document{margin-inline:auto;max-width:none}

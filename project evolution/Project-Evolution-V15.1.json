@@ -8908,14 +8908,14 @@
         "Use harmless crafted ZIP traversal names, duplicate members, invalid manifest, oversized and missing image fixtures.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual ordinary malformed-archive controls on isolated SQLite; no exploit reproduction.",
+      "observed": "Three real ordinary invalid archives each returned HTTP 400 and showed exact browser error; workspace revision 46, project records, asset files and SQLite integrity stayed unchanged. Source inspected defensively. Explicit exploit-reproduction scope was not executed; no claim of full security acceptance.",
       "expected": "Reject before writing outside staging or partial mutation; LAB boundary enforced and DB unchanged.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "BLOCKED",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -8948,21 +8948,23 @@
         "Create official backup of LAB DB/assets, restore into separate new root, compare SQL integrity and state.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual official offline V400 backup and restore commands complete on separate SQLite root at revision 88; same logical schema and rows across every table, 317 registered files match original and manifest hashes, SQLite integrity and FK checks pass. Existing destination is not overwritten; expected refusal exited by unhandled .NET exception (-6), recorded separately for CLI hardening. No accounts or named backups in this fixture.",
       "expected": "Backup/restore actually tested, consistent logical records and asset bytes, original retained.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-243/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -8971,7 +8973,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-244",
@@ -8986,21 +8988,23 @@
         "Inject failed save, use actual draft export and recovery controls, import/reconcile on disposable clone.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual isolated save interruption, exact unsaved draft export, authoritative reload and explicit recovery/confirmed import.",
       "expected": "Unsaved data protected and labeled; not mistaken for committed backup.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-244/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -9009,7 +9013,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-245",
@@ -13988,14 +13992,14 @@
         "Use actual isolated original Resume3 43-page browser preview and compare to the genuine PDF from the same authorized fixture.",
         "Correct narrowly and preserve preflight safety, exact page order and actual exported dimensions."
       ],
-      "observed": "Real UI standalone Preflight displays 1 error / 0 warnings (count or page IDs do not match frozen copy), while independent native print from same exact seed displayed 271 warnings and produced correct 43 matching pages. Actual screenshot evidence; preserve strict safeguards when diagnosing mismatch.",
+      "observed": "Actual V400, genuine 43-page Resume3: independent Check shows 0 errors and 271 warnings, exactly the same as ordinary native Print. Same frozen page IDs; Chromium real PDF contains all 43 nonblank A4 landscape pages and all 40 registered test hotels in exact order. No production or owner acceptance.",
       "expected": "Preflight preview and actual native print produce identical identity/order validation and diagnostic results. Do not weaken true mismatches.",
       "severity": "high",
       "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-239"
@@ -14031,14 +14035,14 @@
         "Use actual isolated original Resume3 43-page browser preview and compare to the genuine PDF from the same authorized fixture.",
         "Correct narrowly and preserve preflight safety, exact page order and actual exported dimensions."
       ],
-      "observed": "Real V399 A4 43-page preview default at desktop wide viewport visually omits left of original cover, unlike correctly generated physical PDF shown by Poppler. Potential scroll/fit usability; not loss in emitted PDF.",
+      "observed": "Actual V400: original 1191px A4 paper wholly visible at desktop width 1440; at mobile width 520 the real UI has 1191px independent scroll width. At x=0 the left paper edge is exactly at the viewport; actual wheel to x=719 reaches its right edge. Physical 43-page PDF remained A4 and unchanged in dimensions and content order.",
       "expected": "Default view shows the full paper or provides clear accessible fit controls without changing emitted PDF dimensions or the document data.",
       "severity": "medium",
       "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-239"
@@ -14144,6 +14148,48 @@
       "source_paths": [
         "server/Editor/parts/scripts/v265-repository-projects.js",
         "server/Editor/repository-bridge.js"
+      ]
+    },
+    {
+      "id": "RR-362",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 272,
+      "phase": "19-FOLLOW-UP",
+      "title": "Return controlled nonzero exit for ordinary offline recovery refusal",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Offline administrative CLI only",
+      "reproduction_steps": [
+        "Run official isolated restore drill successfully.",
+        "Repeat into the same existing isolated destination; the no-overwrite guard works but the unhandled .NET exception terminates by signal."
+      ],
+      "observed": "Expected existing-target refusal preserves all bytes but the offline CLI aborts with exit -6 and unhandled stack. Guard behavior passed; its process failure handling needs controlled exit.",
+      "expected": "Preserve the refusal and failure result; return controlled nonzero process exit and a concise explanation, without abort/core dump or logging unrelated data.",
+      "severity": "low",
+      "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-243"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-362/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Program.cs",
+        "server/SqliteRecovery.cs"
       ]
     }
   ],
@@ -15158,12 +15204,12 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-242",
+    "current_task": "RR-244",
     "execution_summary": {
-      "NOT_RUN": 52,
-      "PASS": 180,
-      "FAIL": 32,
-      "BLOCKED": 6,
+      "NOT_RUN": 50,
+      "PASS": 183,
+      "FAIL": 31,
+      "BLOCKED": 7,
       "IN_PROGRESS": 1
     },
     "source_scope_count": 307,
@@ -15189,12 +15235,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-242",
-      "recorded_at": "2026-12-16T03:22:11.479838+00:00",
+      "task": "RR-244",
+      "recorded_at": "2026-12-16T03:29:39.513133+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "9c649696bd6d1cb5a28f5762a0499299b480d249",
-      "input_tree": "04565a97a19e025440f929eebb8479033f2c914d",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-242/manifest.json"
+      "input_commit": "9606882ac6a058e875254ddeeec53f43b2b8068c",
+      "input_tree": "e1ca3fbf62a767d419b998e876cd6c214634ac72",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-244/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

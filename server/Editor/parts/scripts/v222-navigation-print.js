@@ -123,7 +123,7 @@
    if(button.hasAttribute('data-v222-print-preview')){openPreview(button);return;}
    if(button.hasAttribute('data-v222-close-preview')){if(!V.printPending&&!V.printCheckPending)closePreview();return;}
    if(button.hasAttribute('data-ge10-preview-check')){
-    if(previewRoot&&previewSnapshot)void V.inspectPrintPreview(previewRoot,previewSnapshot.pages,previewSnapshot.context);
+    if(previewRoot&&previewSnapshot)void V.inspectPrintPreview(previewRoot,previewSnapshot.pages,previewSnapshot.context,previewSnapshot.markup);
     return;
    }
    printCurrent(button);
