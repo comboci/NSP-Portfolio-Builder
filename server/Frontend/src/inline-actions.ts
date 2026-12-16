@@ -56,7 +56,16 @@ function value(n:any,c:Context):any{
    throw Error('Unsupported command operator.');
   }
   case 'UnaryExpression':{if(n.operator==='typeof'){try{return typeof value(n.argument,c);}catch{return 'undefined';}}const a=value(n.argument,c);switch(n.operator){case '!':return !a;case '+':return +a;case '-':return -a;case 'void':return undefined;}throw Error('Unsupported unary command.');}
-  case 'AssignmentExpression':{const right=value(n.right,c);if(n.operator==='=')return assign(n.left,right,c);const old=value(n.left,c);return assign(n.left,n.operator==='+='?old+right:n.operator==='-='?old-right:right,c);}
+  case 'AssignmentExpression':{
+   const op=n.operator;
+   // An unknown compound operator is not a plain assignment. Reject it before
+   // evaluating either operand, so it cannot silently replace a valid value.
+   if(op!=='='&&op!=='+='&&op!=='-='&&op!=='*=')throw Error('Unsupported authored assignment operator.');
+   const right=value(n.right,c);
+   if(op==='=')return assign(n.left,right,c);
+   const old=value(n.left,c);
+   return assign(n.left,op==='+='?old+right:op==='-='?old-right:old*right,c);
+  }
   case 'UpdateExpression':{const old=value(n.argument,c),next=n.operator==='++'?old+1:old-1;assign(n.argument,next,c);return n.prefix?next:old;}
   case 'SequenceExpression':return n.expressions.reduce((_last:any,e:any)=>value(e,c),undefined);
   case 'ArrowFunctionExpression':case 'FunctionExpression':return function(this:unknown,...args:unknown[]){const locals={...c.locals};n.params.forEach((p:any,i:number)=>{if(p.type!=='Identifier')throw Error('Unsupported callback parameter.');locals[p.name]=args[i];});const nested={...c,locals,self:n.type==='ArrowFunctionExpression'?c.self:this};try{return n.body.type==='BlockStatement'?statement(n.body,nested):value(n.body,nested);}catch(e){if(e instanceof Returned)return e.value;throw e;}};

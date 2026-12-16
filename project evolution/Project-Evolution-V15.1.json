@@ -14757,7 +14757,7 @@
       "expected": "Only show Saved after a verified workspace revision and group error/recovery messaging by actual durable state.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
-      "fix_commit": null,
+      "fix_commit": "6fe296fa94e70e4902b88cd14309ffbe9a554372",
       "fix_version": "V422",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -14795,21 +14795,23 @@
         "Compile the pinned adapter and verify 6 plus 2, minus 2, and multiplied by 2.",
         "Inspect existing authored dispatches, then verify intentional semantics or clear rejection for unsupported operators and actual representative click regression."
       ],
-      "observed": "Actual isolated V400 interpreter produces 8/4/2 for expected 8/4/12; no existing visible command using the unimplemented arithmetic syntax has been identified.",
+      "observed": "V423 explicitly supports multiplication assignment (6 *= 2 changes baseline 2 to correct 12), preserves equals/add/subtract, and rejects every remaining compound operator before either operand can act. Nineteen pure direct interpreter controls; bounded scan 129 literal event handlers across 77 source files none use compound syntax. Actual normal authored Add Project click received HTTP 200, new row and SQLite rev1188, with three screenshots and separate 16 artifact byte checks.",
       "expected": "Recognize only explicitly supported operators, and reject unsupported operations without mutating the value; preserve existing arithmetic and visible click flows.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
       "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "fix_version": "V423",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-116",
         "RR-266"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-374/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -17134,10 +17136,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-373",
+    "current_task": "RR-374",
     "execution_summary": {
-      "NOT_RUN": 30,
-      "PASS": 237,
+      "NOT_RUN": 29,
+      "PASS": 238,
       "FAIL": 37,
       "BLOCKED": 9,
       "IN_PROGRESS": 1
@@ -17165,12 +17167,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-373",
-      "recorded_at": "2026-12-16T08:45:38.764256+00:00",
+      "task": "RR-374",
+      "recorded_at": "2026-12-16T08:50:08.992988+00:00",
       "execution_status": "PASS",
-      "input_commit": "a8ef993ba2026da4740c70611bdc8b84e2152de3",
-      "input_tree": "7cf18ce8c60934d756f3c67753722c1fca7c7dce",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-373/manifest.json"
+      "input_commit": "6fe296fa94e70e4902b88cd14309ffbe9a554372",
+      "input_tree": "f7c424247da6cd88b107b361c118c6d4a13a4d06",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-374/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -17289,9 +17291,9 @@
       "RR-404"
     ],
     "follow_up_count": 114,
-    "candidate_commit": "a8ef993ba2026da4740c70611bdc8b84e2152de3",
-    "candidate_tree": "7cf18ce8c60934d756f3c67753722c1fca7c7dce",
-    "candidate_version": "421.0.0",
+    "candidate_commit": "6fe296fa94e70e4902b88cd14309ffbe9a554372",
+    "candidate_tree": "f7c424247da6cd88b107b361c118c6d4a13a4d06",
+    "candidate_version": "422.0.0",
     "latest_interim_build_source_commit": "ad4466621d216740d9ba153144aa251744d736bc",
     "latest_interim_build_dll_sha256": "3c48e6960cef26ab88b0d63a9244951131f5da6d9b28c612eed96f4acfbc6fca"
   }
