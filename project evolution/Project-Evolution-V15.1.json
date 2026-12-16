@@ -8792,14 +8792,14 @@
         "Use real browser print/preflight for the complete 43-page fixture and variants; extract page count, text/geometry/fonts and sample visual pages.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Technical partial success: actual native V399 Chromium created fresh 43/15/15 PDFs; Poppler verified exact ordered record IDs, 73 A4 landscape pages and nonblank raster on every page. 73-page searchable word bounds inside page (9 image/outline intro pages reported no searchable words). Native warnings 271/85/81. Strict ready-to-print acceptance withheld: actual standalone preflight contradictory error (RR-358) and initial preview cropped unlike exported cover (RR-359). No physical printer claim.",
+      "observed": "Technical V419 recheck RR-364 with actual 43/15/15 separate PDFs: 73 nonblank A4 pages, ordered exact 40/12/12 hotel IDs, no searchable words outside page, zero native critical clipping errors, consistent standalone/Print warnings. Font/DPI warnings 271/85/81 remain classified, owner physical print acceptance NOT_RUN.",
       "expected": "Correct order, physical size, no blank pages or clipped critical text; PDF is genuine generated output, not prior file.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -8807,7 +8807,9 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-239/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-239/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-364/V419-exact-native-reconciliation.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-364/V419-actual-73-page-bbox.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -8825,7 +8827,8 @@
         ],
         "fix_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
         "scope": "Standalone and physical standard 43-page case PASS, 271 warnings remain; RR-239 V399 strict baseline status unchanged. V400 15-page variants and owner printing not rerun."
-      }
+      },
+      "previous_execution_observation": "Technical partial success: actual native V399 Chromium created fresh 43/15/15 PDFs; Poppler verified exact ordered record IDs, 73 A4 landscape pages and nonblank raster on every page. 73-page searchable word bounds inside page (9 image/outline intro pages reported no searchable words). Native warnings 271/85/81. Strict ready-to-print acceptance withheld: actual standalone preflight contradictory error (RR-358) and initial preview cropped unlike exported cover (RR-359). No physical printer claim."
     },
     {
       "id": "RR-240",
@@ -14363,14 +14366,14 @@
         "Pin exact current artifact. On authentic standard Resume3, use actual Graphics Review Center to capture all 271 warning rows beyond the preview limit of 80. Classify by existing issue code, severity, page and corrective decision; reconcile count with native Print.",
         "Independently open the genuine 5-star and 3-star 15-page SQLite variants and exercise both standalone preview check and actual print. Assert exact PDF page IDs/order, A4 landscape and known hotels; save real browser/PDF evidence."
       ],
-      "observed": "Not run. V400 43-page standalone and print both returned 271 warnings, but only the first 80 display in preview. The two genuine 15-page variants were run only on V399.",
+      "observed": "Actual V419 Graphics Center exported all 271 classified warnings (214 potential font fallback +57 effective DPI) in two fully matching runs. All 80 visible preview rows reconciled, native Print warnings match 271/85/81, genuine independent 43/15/15 PDF renders exact page ID and 40/12/12 hotel order, 73 nonblank A4 pages, exact SQLite inputs untouched, loopback Office all 200. Quality/physical acceptance still pending.",
       "expected": "No false complete acceptance from counts or the 80-item preview. Every warning classified with its impact, both 15-page variants independently reproduced on fixed preview, owner/printer acceptance remains separate.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-239",
@@ -14378,7 +14381,9 @@
         "RR-359"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-364/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -15934,6 +15939,49 @@
         "server/Frontend/src/runtime.ts",
         "server/Frontend/src/legacy-surface.tsx"
       ]
+    },
+    {
+      "id": "RR-402",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 312,
+      "phase": "19-FOLLOW-UP",
+      "title": "Recheck actual Resume 3 font-resolution and image DPI warnings without substituting authored media",
+      "type": "candidate_quality_follow_up",
+      "screen_or_flow": "Graphics Review Center + physical PDF of separate genuine 5-star and 3-star 15-page cases",
+      "reproduction_steps": [
+        "Use the typed per-page exact RR-364 report. Independently diagnose the intended Font-family resolution with any already available authorized face assets and render a density comparison using the original photo at its authored scale.",
+        "Do not replace originals, paper settings, glyph outlines, or deploy. Identify which of 214 font fallback-not-disambiguated and 57 effective DPI findings can be cleared with evidence versus require better source or operational owner review."
+      ],
+      "observed": "V419 confirms 214 warnings about font fallback not disambiguated, and 57 measured effective DPI below 150 after crop/scale. Actual PDFs valid and diagnostics complete; no quality problem assumed fixed.",
+      "expected": "Separate evidence-backed font resolution, source quality remediation recommendations and operator print acceptance; unchanged source bytes and fully repeated output where possible.",
+      "severity": "medium",
+      "source_commit": "3920df07af12b16a0040f3ab676c95d7ebfcad6d",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-364",
+        "RR-400"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-364/actual-271-classification-summary.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/v82-print-preflight.js",
+        "server/Editor/parts/scripts/page-renderer.js"
+      ]
     }
   ],
   "defects": [],
@@ -16980,7 +17028,8 @@
       "RR-398",
       "RR-399",
       "RR-400",
-      "RR-401"
+      "RR-401",
+      "RR-402"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -16988,10 +17037,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-363",
+    "current_task": "RR-364",
     "execution_summary": {
       "NOT_RUN": 32,
-      "PASS": 230,
+      "PASS": 231,
       "FAIL": 38,
       "BLOCKED": 9,
       "IN_PROGRESS": 1
@@ -17019,12 +17068,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-363",
-      "recorded_at": "2026-12-16T07:46:57.636282+00:00",
+      "task": "RR-364",
+      "recorded_at": "2026-12-16T07:56:32.638524+00:00",
       "execution_status": "PASS",
-      "input_commit": "f1fb5113cbf9b44aea904d775c6399794e07ce58",
-      "input_tree": "a0833c1a0c89a6ba2c44552eaa06a966a7c3e2b0",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-363/manifest.json"
+      "input_commit": "2aeabc09f4f22e413f21e20905d0ec508dfc46f8",
+      "input_tree": "6b012209108e479eab8186368f5a06acd6c6c64b",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-364/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -17137,9 +17186,10 @@
       "RR-398",
       "RR-399",
       "RR-400",
-      "RR-401"
+      "RR-401",
+      "RR-402"
     ],
-    "follow_up_count": 111,
+    "follow_up_count": 112,
     "candidate_commit": "3920df07af12b16a0040f3ab676c95d7ebfcad6d",
     "candidate_tree": "f0fc5410fca99365076403d865a7920cb4b3da53",
     "candidate_version": "419.0.0",
