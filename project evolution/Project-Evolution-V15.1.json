@@ -9523,7 +9523,7 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: endpoint authorization, CSRF, same-origin, login/session, status codes, async cancellation, no unsafe production defaults. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Defensive read and complete exact coverage 871/871 lines across Program, role/access, local account and security policy files. 203 relevant C# suite assertions recorded under RR-250. Strict no unsafe production-local defaults not fully met: explicit local first-install test credential uses optional rotation (LAN default remains closed); RR-368. No exploit reproduction or production probing.",
+      "observed": "Exact current V438 defensive review: 882 lines covered; 870 exact prior lines retained and 12 changed Program.cs lines freshly audited. True loopback Chromium and native schema-3 SQLite verified normal login, one benign randomly wrong password rejected, distinct newly generated Manager and Reader authorized sessions, ordinary logout and reader summary. Normal initialized workspace rev1 remained intact; SQL integrity and foreign keys clean. Separate ordinary offline recovery usage returns exit 2 without interacting with data. No reusable credential exercised or disclosed, no access workarounds, no production or GWD. Established owner-approved optional shared local first-install bootstrap flow remains unchanged. Strict condition not met until safe unique per-install production-local setup policy selected and verified; RR-368 remains separate. No product fix or source/code change.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. endpoint authorization, CSRF, same-origin, login/session, status codes, async cancellation, no unsafe production defaults.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
@@ -9537,7 +9537,18 @@
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-251/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-251/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-251/V438-exact-defensive-recheck/01-ordinary-anonymous-navigation-login.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-251/V438-exact-defensive-recheck/02-ordinary-wrong-input-rejected.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-251/V438-exact-defensive-recheck/03-native-manager-dashboard.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-251/V438-exact-defensive-recheck/04-account-normal-signout-control.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-251/V438-exact-defensive-recheck/05-ordinary-logout-returns-login.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-251/V438-exact-defensive-recheck/06-native-reader-summary-only.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-251/V438-exact-defensive-recheck/RR251-assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-251/V438-exact-defensive-recheck/line-ranges.tsv",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-251/V438-exact-defensive-recheck/offline-recovery-ordinary-usage.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-251/V438-exact-defensive-recheck/receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-251/V438-exact-defensive-recheck/source-matrix.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -9547,7 +9558,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-16",
+      "updated_at": "2026-12-17",
       "source_paths": [
         "server/LocalPortfolioAccounts.cs",
         "server/PortfolioAccess.cs",
@@ -18191,7 +18202,7 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-247",
+    "current_task": "RR-251",
     "execution_summary": {
       "PASS": 285,
       "BLOCKED": 11,

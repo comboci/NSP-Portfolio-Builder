@@ -1,0 +1,246 @@
+{
+  "release": "0c0e667d91be47bb0792f4faa8874392562f0383",
+  "commit": "fdcec971a81c8d89a57051e80df8a11bdf9411b0",
+  "artifactSHA256": "46b7cb3b2a51a4950644baf950551c0067ef1da5277afddb781caf25e51e1eb8",
+  "scope": "normal standalone loopback access on generated seeded credentials only, no reusable default credentials, no adversarial tests",
+  "state": "OBSERVED",
+  "screenshots": [
+    {
+      "name": "01-ordinary-anonymous-navigation-login",
+      "bytes": 15354,
+      "sha256": "4927171d0f7a983c2929143ec312c72c0b0ac2c3d68abf2ebac15805fa300489"
+    },
+    {
+      "name": "02-ordinary-wrong-input-rejected",
+      "bytes": 17484,
+      "sha256": "494e241409cf9a5da7e93ec25250fd5fc8a49c0132680bb73339ff46da209347"
+    },
+    {
+      "name": "03-native-manager-dashboard",
+      "bytes": 52719,
+      "sha256": "380d75551936392040e4b67bb1899e9cf33750c1107d68c6e42447ae5f98f9e3"
+    },
+    {
+      "name": "04-account-normal-signout-control",
+      "bytes": 23510,
+      "sha256": "4771ac1d8e09d6b98afc1b4f927ccad60fd3b1b03706e43779838ba020a6d9c1"
+    },
+    {
+      "name": "05-ordinary-logout-returns-login",
+      "bytes": 15354,
+      "sha256": "4927171d0f7a983c2929143ec312c72c0b0ac2c3d68abf2ebac15805fa300489"
+    },
+    {
+      "name": "06-native-reader-summary-only",
+      "bytes": 30701,
+      "sha256": "cde0bd341b1ca88db42e07ca8e07a04b6845cd1afce496fadab2faf6677ddadd"
+    }
+  ],
+  "checks": {
+    "sqliteSeed": {
+      "cliCreatedSchemaWithoutProvisioningAccount": true,
+      "syntheticRoles": [
+        "manager",
+        "reader"
+      ],
+      "generatedFreshDistinctASPNetHashes": true,
+      "baselineIntegrity": "ok",
+      "workspaceRowsAtStart": 0
+    },
+    "wrongInput": {
+      "status": 401,
+      "anonymousNoCookie": true,
+      "passwordFieldCleared": true
+    },
+    "firstDashboard": {
+      "exactWorkspaceRevision": 1,
+      "createdProjectCount": 1,
+      "createdPortfolioCount": 1,
+      "pageCount": 0,
+      "automaticExpected": true
+    },
+    "manager": {
+      "loginStatus": 200,
+      "sessionStatus": 200,
+      "role": "manager",
+      "scope": "shared-workspace",
+      "cookie": {
+        "httpOnly": true,
+        "sameSite": "Strict",
+        "secure": false,
+        "expectedHttpOnlyContext": true
+      }
+    },
+    "account": {
+      "status": 200,
+      "noncePolicy": true,
+      "denyFrames": true,
+      "noStore": true
+    },
+    "logout": {
+      "status": 200,
+      "accountCookieRemoved": true,
+      "ordinaryHomeRedirectAfterLogout": true
+    },
+    "reader": {
+      "loginStatus": 200,
+      "sessionStatus": 200,
+      "summaryResponse": true,
+      "role": "reader",
+      "visibleSummaryRows": [
+        [
+          "پورتفولیوی NSP",
+          "1",
+          "0"
+        ]
+      ],
+      "editorNotMounted": true
+    },
+    "finalSQLite": {
+      "unchangedCredentialRowsAndRoles": true,
+      "unchangedWorkspaceAfterAutomaticInitialization": true,
+      "integrity": "ok",
+      "foreignKeyCount": 0
+    }
+  },
+  "traffic": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/portfolio-ui/portfolio-account.js",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/portfolio-ui/portfolio-app.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/fonts/source-sans-pro-bold.woff2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/fonts/source-sans-pro-semibold.woff2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/workspace",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/workspace",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/account",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/portfolio-ui/portfolio-account.js",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/portfolio-ui/portfolio-account.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/portfolio-ui/portfolio-account.js",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/session",
+      "status": 200
+    }
+  ],
+  "health": {
+    "status": "ready",
+    "service": "NSP.Portfolio.Server",
+    "schema": 3,
+    "databaseProvider": "SQLite",
+    "version": "438.0.0",
+    "browserVersion": 438,
+    "protocol": "http",
+    "releaseId": null,
+    "commit": null
+  },
+  "browser": "151.0.7922.34",
+  "utc": "2026-12-16T23:28:17.647Z"
+}
