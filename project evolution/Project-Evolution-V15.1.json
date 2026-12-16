@@ -8508,14 +8508,14 @@
         "Inspect 3 fixed intro pages and 1 dynamic Hotel View page, object counts, page geometry and image/logo references.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Compare original authored page/object geometry and all referenced media after real import; open and capture each actual page; live Office data refresh is assessed separately.",
+      "observed": "Real V399 Chromium rendered all four exact authored papers (1191x842 A4 landscape); three fixed and exact Hotel View bound on fourth. SQLite retained exact registered counts 52/149/98/3, all object IDs/types/geometry, ordering, original page/coordinate styles and three photo+two system-logo metadata/byte links. Passive preview DOM counts separate from authored counts; no pixel/PDF equivalence or live data claimed here.",
       "expected": "Matches original JSON inventory in FIXTURE.json; missing assets or geometry differences documented.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -8548,21 +8548,23 @@
         "Open saved Resume 3 - Use in Portfolio query, connect mock and preview, save only if needed; bind Hotel Context.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual Portfolio Builder V399 and isolated HTTP Office simulator: exact original saved query filter/revision, preview POST 200 and all eligible IDs 1001..1040 in one real rendered results table, no workspace write during preview. Original Hotel Context resolved to that exact query and Live mode (actual inspector), unchanged definition; real SQLite integrity and foreign keys clean.",
       "expected": "Exact all-eligible oracle; profile identity, filters and live mode consistent.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-233/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -8571,7 +8573,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-234",
@@ -8586,21 +8588,23 @@
         "Refresh Hotel Context with standard 40-marked-record simulator and render entire document.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Run new genuine 40-record refresh from four original pages. Check exact one-record-per-Hotel-View capacity/source and stable repeat, actual render screenshot for every page, SQLite ordered page ownership and absence of unrelated changes.",
       "expected": "Expected 3 fixed + 40 dynamic pages = 43 if original template capacity remains one; confirm from template not hardcoded count alone.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-234/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -8609,7 +8613,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-235",
@@ -14796,10 +14800,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-232",
+    "current_task": "RR-234",
     "execution_summary": {
-      "NOT_RUN": 61,
-      "PASS": 173,
+      "NOT_RUN": 59,
+      "PASS": 175,
       "FAIL": 22,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -14827,12 +14831,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-232",
-      "recorded_at": "2026-12-16T02:27:08.195022+00:00",
+      "task": "RR-234",
+      "recorded_at": "2026-12-16T02:32:27.040747+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "9379860152d8a999fbe9ac089e1d119b25a0b543",
-      "input_tree": "ec65af7d02ca92e8afcfc7f6ba8a94ea74f25c7d",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-232/manifest.json"
+      "input_commit": "4346480c326e0bbe764325e13af74185d0f7c616",
+      "input_tree": "c633328fad64a818db5130e88f938bd6db3ec63f",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-234/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
