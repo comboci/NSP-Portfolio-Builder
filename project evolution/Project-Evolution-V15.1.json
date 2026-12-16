@@ -15005,21 +15005,23 @@
         "Apply formatting using a selection intersecting the Iran flag grapheme in ordinary rich text; compare boundaries, actual browser rendering and SQLite record after reload.",
         "Preserve existing intact Persian/ZWNJ, combining marks and plain-text fallback across page, print and paste."
       ],
-      "observed": "Actual exact core with flag input: local grapheme segmenter finds one segment (4 UTF-16 units); isSafeBoundary accepts interior boundary at 2 and applyFormat ends there. Browser rendering effect not yet verified.",
+      "observed": "Exact real V426 vs V427 Chromium editor, ordinary Bold and PUT /api/v1/pages 200 with SQLite rev1189: prior partial flag persisted and reopened as a half span [1,3], candidate whole flag [1,5] rendered/reopened intact. Actual print preview whole span; trusted plain Paste of Persian/ZWNJ/combining/flag exact at rev1190. 13 source/deployed regression controls, 16 artifact checks, 21 linked real PNGs. No native printer or owner acceptance claim.",
       "expected": "Normalize, splice and render whole grapheme boundaries without weakening existing Persian mark/joiner guard.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-250",
         "RR-271"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-379/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -17189,10 +17191,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-378",
+    "current_task": "RR-379",
     "execution_summary": {
-      "NOT_RUN": 26,
-      "PASS": 242,
+      "NOT_RUN": 25,
+      "PASS": 243,
       "FAIL": 37,
       "BLOCKED": 9,
       "IN_PROGRESS": 1
@@ -17220,12 +17222,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-378",
-      "recorded_at": "2026-12-16T09:16:43.731396+00:00",
+      "task": "RR-379",
+      "recorded_at": "2026-12-16T09:24:50.482021+00:00",
       "execution_status": "PASS",
-      "input_commit": "7a0b458b047c5c70b32fd88a85447ed264200cbd",
-      "input_tree": "8f9657e940c23d85169b1019a5a9ad11297ed56b",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-378/manifest.json"
+      "input_commit": "680daecd6e063d92ccbe02289b58d2c72da3be3b",
+      "input_tree": "60393ded7118b3858f3e6fa85be7804984169c23",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-379/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

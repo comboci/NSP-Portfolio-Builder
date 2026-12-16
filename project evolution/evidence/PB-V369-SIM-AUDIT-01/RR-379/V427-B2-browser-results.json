@@ -1,0 +1,109 @@
+{
+  "status": "OBSERVED",
+  "version": "427.0.0",
+  "action": "format",
+  "scope": "Normal styled selection in actual Chromium editor, HTTP and durable isolated SQLite",
+  "screenshots": [
+    {
+      "name": "01-real-inline-editor-partial-utf16-selection",
+      "sha256": "00974dab419fdf03336b9f261f884e114306f919553f21d77c841c92f626e91d"
+    },
+    {
+      "name": "02-real-bold-button-receipt-before-commit",
+      "sha256": "138866cc81b786b3a68d7ecdb4322249570348a7afcd4ae8164427a926551b5e"
+    },
+    {
+      "name": "03-visible-entire-flag-after-save",
+      "sha256": "f43efba4e521dce53f8bce838c1f45b42c0891563359c255de744d87c8374343"
+    },
+    {
+      "name": "04-visible-durable-entire-flag-after-reload",
+      "sha256": "217c3220bde3939aa450ba01c914f05c03d129a05cc408726a9049d9b905ce92"
+    }
+  ],
+  "writes": [
+    {
+      "method": "PUT",
+      "route": "/api/v1/pages",
+      "status": 200
+    }
+  ],
+  "actualAssemblySHA256": "9ac4b4ded56efd5efa7949063580836bc27f1d069b502a86b64db86fc30f9226",
+  "initialSeed": 1188,
+  "before": {
+    "range": {
+      "begin": 1,
+      "end": 3,
+      "text": "A🇮🇷Z"
+    },
+    "sqlite": {
+      "revision": 1188,
+      "pageRevision": null,
+      "text": "A🇮🇷Z",
+      "runs": [],
+      "pageHash": "1aa0301422380752843bd1e7a50d6efae408881cc464a16de12aa8060a5b825a"
+    }
+  },
+  "formatted": {
+    "inline": true,
+    "beforeWrite": {
+      "revision": 1188,
+      "pageRevision": null,
+      "text": "A🇮🇷Z",
+      "runs": [],
+      "pageHash": "1aa0301422380752843bd1e7a50d6efae408881cc464a16de12aa8060a5b825a"
+    }
+  },
+  "saved": {
+    "sqlite": {
+      "revision": 1189,
+      "pageRevision": 1189,
+      "text": "A🇮🇷Z",
+      "runs": [
+        {
+          "start": 1,
+          "end": 5,
+          "style": {
+            "bold": true
+          }
+        }
+      ],
+      "pageHash": "6f45d98289eafc1c2480511e06cbf6a7427212764c236668e55cfe295dc14588"
+    },
+    "response": {
+      "status": 200,
+      "route": "/api/v1/pages"
+    },
+    "rendered": [
+      {
+        "text": "🇮🇷",
+        "weight": "700"
+      }
+    ]
+  },
+  "reloaded": {
+    "sqlite": {
+      "revision": 1189,
+      "pageRevision": 1189,
+      "text": "A🇮🇷Z",
+      "runs": [
+        {
+          "start": 1,
+          "end": 5,
+          "style": {
+            "bold": true
+          }
+        }
+      ],
+      "pageHash": "6f45d98289eafc1c2480511e06cbf6a7427212764c236668e55cfe295dc14588"
+    },
+    "text": "A🇮🇷Z",
+    "rendered": [
+      {
+        "text": "🇮🇷",
+        "weight": "700"
+      }
+    ]
+  },
+  "utc": "2026-12-16T09:23:20.214Z"
+}

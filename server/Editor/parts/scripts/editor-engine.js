@@ -2927,7 +2927,8 @@
       try{
        ge07Synchronize(edit);
        const {selectionStart:a,selectionEnd:b}=input,plain=input.value.slice(a,b);
-       const runs=ge07Rich.normalizeRuns(plain,ge07Rich.sliceRuns(edit.runs,a,b));
+       if(!ge07Rich.isSafeBoundary(edit.input.value,a)||!ge07Rich.isSafeBoundary(edit.input.value,b))return;
+       const runs=ge07Rich.normalizeRuns(plain,ge07Rich.sliceRuns(edit.runs,a,b,edit.input.value));
        const data=JSON.stringify({text:plain,runs});
        if(data.length>350000)return;
        event.clipboardData.setData('text/plain',plain);
@@ -2947,9 +2948,9 @@
         if(!ge07Rich.isSafeBoundary(old,a)||!ge07Rich.isSafeBoundary(old,b))throw Error('grapheme');
         const shift=(rows,d)=>rows.map(t=>({...t,start:t.start+d,end:t.end+d}));
         const normalized=ge07Rich.normalizeRuns(next,[
-         ...ge07Rich.sliceRuns(edit.runs,0,a),
+         ...ge07Rich.sliceRuns(edit.runs,0,a,old),
          ...shift(ge07Rich.normalizeRuns(plain,item.runs),a),
-         ...shift(ge07Rich.sliceRuns(edit.runs,b,old.length),a+plain.length)]);
+         ...shift(ge07Rich.sliceRuns(edit.runs,b,old.length,old),a+plain.length)]);
         event.preventDefault();input.setRangeText(plain,a,b,'end');edit.lastValue=next;
         edit.runs=normalized;edit.styled=true;
         text.innerHTML=vGe07RenderedText(o,next||' ',normalized);

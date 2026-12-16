@@ -11,12 +11,24 @@
  const after=(s,i)=>i<s.length?String.fromCodePoint(s.codePointAt(i)):'';
  const ar=c=>!!c&&(arabic.test(c)||joiner(c));
  function textCheck(text){if(typeof text!=='string'||text.length>MAX_TEXT)throw Error('Invalid rich text length.');}
- function safe(text,i){
+ function legacySafe(text,i){
   if(i<=0||i>=text.length)return true;
   const l=text.charCodeAt(i-1),r=text.charCodeAt(i);
   if(l>=0xd800&&l<=0xdbff&&r>=0xdc00&&r<=0xdfff)return false;
   const a=before(text,i),b=after(text,i);
   return !modifier(b)&&!joiner(a)&&!(ar(a)&&ar(b));
+ }
+ const segmenter=typeof Intl!=='undefined'&&typeof Intl.Segmenter==='function'?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
+ let segmentText,segments;
+ function safe(text,i){
+  if(i<=0||i>=text.length)return true;
+  if(!legacySafe(text,i))return false;
+  const l=text.charCodeAt(i-1),r=text.charCodeAt(i);
+  if(l<128&&r<128)return l!==13||r!==10;
+  // Without UAX segmentation, conservatively keep ambiguous Unicode together.
+  if(!segmenter)return false;
+  if(segmentText!==text){segmentText=text;segments=segmenter.segment(text);}
+  return typeof segments.containing==='function'&&segments.containing(i)?.index===i;
  }
  function boundary(text,i,step){while(!safe(text,i))i+=step;return i;}
  function style(input,patch=false){
@@ -44,13 +56,17 @@
  function normalizeRuns(text,runs=[]){
   textCheck(text);
   if(!Array.isArray(runs)||runs.length>MAX_RUNS)throw Error('Too many inline runs.');
-  const out=[];let end=0;
+  const legacy=[];let end=0;
   for(const r of runs){
    if(!r||Object.keys(r).some(k=>!['start','end','style'].includes(k))||
      !Number.isInteger(r.start)||!Number.isInteger(r.end)||r.start<end||r.end<=r.start||r.end>text.length||
-     !safe(text,r.start)||!safe(text,r.end))throw Error('Invalid or overlapping inline run.');
-   append(out,r.start,r.end,style(r.style));end=r.end;
+     !legacySafe(text,r.start)||!legacySafe(text,r.end))throw Error('Invalid or overlapping inline run.');
+   append(legacy,r.start,r.end,style(r.style));end=r.end;
   }
+  // An old partial-grapheme style is not proof of the intended whole style.
+  // Merge equal adjacent legacy runs first; leave disputed clusters plain.
+  const out=[];
+  for(const r of legacy)append(out,boundary(text,r.start,1),boundary(text,r.end,-1),r.style);
   return out;
  }
  function applyFormat(text,runs,start,end,patch){
@@ -98,9 +114,14 @@
   }
   return normalizeRuns(newText,out);
  }
- function sliceRuns(runs,start,end){
+ function sliceRuns(runs,start,end,text){
   if(!Array.isArray(runs)||runs.length>MAX_RUNS||!Number.isInteger(start)||!Number.isInteger(end)||start<0||end<start)
    throw Error('Invalid inline slice.');
+  if(text!==undefined){
+   textCheck(text);
+   if(end>text.length)throw Error('Invalid inline slice.');
+   if(!safe(text,start)||!safe(text,end))return [];
+  }
   const out=[];
   for(const r of runs)if(r.end>start&&r.start<end)append(out,Math.max(start,r.start)-start,Math.min(end,r.end)-start,style(r.style));
   return out;
@@ -116,6 +137,7 @@
     const c=after(text,i),latinLetter=latin.test(c)&&!arabic.test(c);
     const track=latinLetter||mark.test(c)&&!arabic.test(c)&&prev===true;
     if(prev!==null&&prev!==track){
+     if(!safe(text,i)){i+=c.length;continue;}
      if(out.length>=MAX_PARTS)return false;
      out.push({text:text.slice(a,i),style:st,tracking:prev?tracking:0});a=i;
     }

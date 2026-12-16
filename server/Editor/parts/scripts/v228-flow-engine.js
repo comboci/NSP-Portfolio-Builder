@@ -108,7 +108,7 @@
  function split(text,obj,style){
   const full=String(text??'');
   if(!full)return [''];
-  const probe=V.textTypography.measureFrame(obj,style,obj.geFlowRuns||obj.geTextRuns||[]);
+  const probe=V.textTypography.measureFrame(obj,style,obj.geFlowRuns||obj.geTextRuns||[],full);
   try{return splitWithFit(full,probe.fits);}finally{probe.dispose();}
  }
  const sameSource=(p,sourcePageId,sourceObjectId)=>p.flowGenerated?.sourcePageId===sourcePageId&&
@@ -271,7 +271,7 @@
    if(!stillCurrent())return false;
    if(!full)chunks=[''];
    else{
-    const probe=V.textTypography.measureFrame(shown,doc.style,runs);
+    const probe=V.textTypography.measureFrame(shown,doc.style,runs,full);
     try{
      const font=await probe.ready(full);
      if(!stillCurrent())return false;
@@ -288,7 +288,7 @@
   if(idx<0)return false;
   const masterText=master.visualObjects[idx];masterText.text=chunks[0];
   const useRuns=origin.geTextRuns!==undefined||origin.geFlowRuns!==undefined;
-  if(useRuns)masterText.geTextRuns=rich.sliceRuns(runs,0,chunks[0].length);
+  if(useRuns)masterText.geTextRuns=rich.sliceRuns(runs,0,chunks[0].length,full);
   if(chunks.length>1){
    masterText.flowFullText=full;masterText.flowId=flowId;masterText.geFlowStyleMetrics=vGeStyleMetrics(origin.styleId);
    if(useRuns)masterText.geFlowRuns=runs;
@@ -309,7 +309,7 @@
     if(!other){omit.add(raw.id);continue;}
     let probe;
     try{
-     probe=V.textTypography.measureFrame(other,doc.style,raw.geTextRuns||[]);
+     probe=V.textTypography.measureFrame(other,doc.style,raw.geTextRuns||[],String(raw.text??''));
      const text=String(raw.text??''),font=await probe.ready(text);
      if(!stillCurrent())return false;
      if(font.reason==='deadline'||!probe.fits(text,0))omit.add(raw.id);
@@ -352,7 +352,7 @@
      .some(([x,y])=>x<bounds.x-.01||y<bounds.y-.01||x>bounds.x+bounds.w+.01||y>bounds.y+bounds.h+.01))
      throw Error('اندازهٔ تازه در کادر قدیمی صفحهٔ ادامه جا نمی‌شود. نسخهٔ موجود حفظ شد.');
     target.text=chunks[i];
-    if(useRuns)target.geTextRuns=rich.sliceRuns(runs,offset,offset+chunks[i].length);
+    if(useRuns)target.geTextRuns=rich.sliceRuns(runs,offset,offset+chunks[i].length,full);
     else delete target.geTextRuns;
     offset+=chunks[i].length;
     delete target.geFlowRuns;delete target.geFlowStyleMetrics;delete target.flowFullText;delete target.flowId;

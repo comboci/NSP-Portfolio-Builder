@@ -1,0 +1,55 @@
+{
+  "status": "NOT_FINISHED",
+  "version": "426.0.0",
+  "action": "format",
+  "scope": "Normal styled selection in actual Chromium editor, HTTP and durable isolated SQLite",
+  "screenshots": [
+    {
+      "name": "01-real-inline-editor-partial-utf16-selection",
+      "sha256": "0d0de0ebaa3b4cb78e9158764d93ed3545e9ccaeff2c79f64c701b4362aac331"
+    },
+    {
+      "name": "02-real-bold-button-receipt-before-commit",
+      "sha256": "639143fb0da919870d490ae185bcb089413d2fcddec895245431e59c64975d16"
+    },
+    {
+      "name": "unexpected-state",
+      "sha256": "508f8598cd03c5bf50e45ef901b3443b1bc5ff305c4cf42bfd0e81742c468595"
+    }
+  ],
+  "writes": [
+    {
+      "method": "PUT",
+      "route": "/api/v1/pages",
+      "status": 200
+    }
+  ],
+  "actualAssemblySHA256": "00041a6a5919c4a0452104924b62072c15aa430f6964c100568d6d012f235638",
+  "initialSeed": 1188,
+  "before": {
+    "range": {
+      "begin": 1,
+      "end": 3,
+      "text": "A🇮🇷Z"
+    },
+    "sqlite": {
+      "revision": 1188,
+      "pageRevision": null,
+      "text": "A🇮🇷Z",
+      "runs": [],
+      "pageHash": "1aa0301422380752843bd1e7a50d6efae408881cc464a16de12aa8060a5b825a"
+    }
+  },
+  "formatted": {
+    "inline": true,
+    "beforeWrite": {
+      "revision": 1188,
+      "pageRevision": null,
+      "text": "A🇮🇷Z",
+      "runs": [],
+      "pageHash": "1aa0301422380752843bd1e7a50d6efae408881cc464a16de12aa8060a5b825a"
+    }
+  },
+  "error": "page.waitForResponse: Timeout 18000ms exceeded while waiting for event \"response\"\n    at /workspace/scratch/00df90d88790/pb-v369-sim-audit-01.aBHDcgnQ/output/RR-379/rr379-real-browser-grapheme.cjs:63:18",
+  "utc": "2026-12-16T09:22:38.464Z"
+}

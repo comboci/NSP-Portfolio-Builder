@@ -124,7 +124,7 @@
     return String(value).split(/(\s+)/u).map(part=>/\S/u.test(part)
       ?'<span style="white-space:nowrap">'+html(part)+'</span>':html(part)).join('');
   }
-  function measureTextFrame(o, pageStyle={}, fullRuns=o.geTextRuns||[]) {
+  function measureTextFrame(o, pageStyle={}, fullRuns=o.geTextRuns||[], fullText=String(o.flowFullText??o.text??'')) {
     const host=document.createElement('div'),surface=document.createElement('div');
     host.className='pb-imperative';
     host.setAttribute('data-v13-text-measure','');
@@ -150,7 +150,7 @@
       return {
         ready:(text,timeout=1500)=>checkTypography(inner,text,timeout),
         fits(text,offset=0,strictScroll=false){
-          const runs=fullRuns.length?V.graphicsCore.richText.sliceRuns(fullRuns,offset,offset+text.length):[];
+          const runs=fullRuns.length?V.graphicsCore.richText.sliceRuns(fullRuns,offset,offset+text.length,fullText):[];
           inner.innerHTML=renderFitText(o,text,runs);
           return inner.getBoundingClientRect().height<=available+.02 && inner.scrollWidth<=inner.clientWidth+1&&
             (!strictScroll||inner.scrollHeight<=Math.min(inner.clientHeight,available)+1);
@@ -167,7 +167,7 @@
         // Unlike requiredHeight(), this can use the currently rendered fallback font;
         // the original strict font-evidence gate and print preflight remain unchanged.
         measuredHeight(text,offset=0){
-          const runs=fullRuns.length?V.graphicsCore.richText.sliceRuns(fullRuns,offset,offset+text.length):[];
+          const runs=fullRuns.length?V.graphicsCore.richText.sliceRuns(fullRuns,offset,offset+text.length,fullText):[];
           inner.innerHTML=renderFitText(o,text,runs);
           const height=inner.getBoundingClientRect().height;
           if(!Number.isFinite(height)||inner.clientWidth<1||inner.scrollWidth>inner.clientWidth+1)
@@ -176,7 +176,7 @@
         },
         // A13: same rich-text renderer at proposed width, with no provisional font metrics.
          requiredHeight(text,offset=0){
-           const runs=fullRuns.length?V.graphicsCore.richText.sliceRuns(fullRuns,offset,offset+text.length):[];
+           const runs=fullRuns.length?V.graphicsCore.richText.sliceRuns(fullRuns,offset,offset+text.length,fullText):[];
            inner.innerHTML=renderFitText(o,text,runs);
            const height=inner.getBoundingClientRect().height;
            const fonts=document.fonts,nodes=[inner,...inner.querySelectorAll('.ge07-rich-run')];

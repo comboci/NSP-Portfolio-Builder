@@ -1,0 +1,168 @@
+{
+  "status": "OBSERVED",
+  "version": "427.0.0",
+  "action": "format",
+  "scope": "Normal styled selection in actual Chromium editor, HTTP and durable isolated SQLite",
+  "screenshots": [
+    {
+      "name": "01-real-inline-editor-partial-utf16-selection",
+      "sha256": "00974dab419fdf03336b9f261f884e114306f919553f21d77c841c92f626e91d"
+    },
+    {
+      "name": "02-real-bold-button-receipt-before-commit",
+      "sha256": "138866cc81b786b3a68d7ecdb4322249570348a7afcd4ae8164427a926551b5e"
+    },
+    {
+      "name": "03-visible-entire-flag-after-save",
+      "sha256": "f43efba4e521dce53f8bce838c1f45b42c0891563359c255de744d87c8374343"
+    },
+    {
+      "name": "04-visible-durable-entire-flag-after-reload",
+      "sha256": "7f4618a5f7edc65282ca8fda23e7d72e1fe64b8117454d71e7901f8d2cfbda06"
+    },
+    {
+      "name": "05-visible-real-print-preview-full-flag",
+      "sha256": "82ec1de1cd037d87a8c54e44a3bc3a086cf241892cc2e6484aca9a512e17769e"
+    },
+    {
+      "name": "06-visible-native-plain-paste-persian-flag",
+      "sha256": "0b5c9268550a14c3b2e37777c641711889b05c6803ee848e8b0513789f0d991c"
+    },
+    {
+      "name": "07-visible-real-pasted-text-after-save",
+      "sha256": "2de1adb9d21da564091011e31b8eef42ac2b698e78e3682dd627db57ec7199ed"
+    }
+  ],
+  "writes": [
+    {
+      "method": "PUT",
+      "route": "/api/v1/pages",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "route": "/api/v1/pages",
+      "status": 200
+    }
+  ],
+  "actualAssemblySHA256": "9ac4b4ded56efd5efa7949063580836bc27f1d069b502a86b64db86fc30f9226",
+  "initialSeed": 1188,
+  "before": {
+    "range": {
+      "begin": 1,
+      "end": 3,
+      "text": "A🇮🇷Z"
+    },
+    "sqlite": {
+      "revision": 1188,
+      "pageRevision": null,
+      "text": "A🇮🇷Z",
+      "runs": [],
+      "pageHash": "1aa0301422380752843bd1e7a50d6efae408881cc464a16de12aa8060a5b825a"
+    }
+  },
+  "formatted": {
+    "inline": true,
+    "beforeWrite": {
+      "revision": 1188,
+      "pageRevision": null,
+      "text": "A🇮🇷Z",
+      "runs": [],
+      "pageHash": "1aa0301422380752843bd1e7a50d6efae408881cc464a16de12aa8060a5b825a"
+    }
+  },
+  "saved": {
+    "sqlite": {
+      "revision": 1189,
+      "pageRevision": 1189,
+      "text": "A🇮🇷Z",
+      "runs": [
+        {
+          "start": 1,
+          "end": 5,
+          "style": {
+            "bold": true
+          }
+        }
+      ],
+      "pageHash": "6f45d98289eafc1c2480511e06cbf6a7427212764c236668e55cfe295dc14588"
+    },
+    "response": {
+      "status": 200,
+      "route": "/api/v1/pages"
+    },
+    "rendered": [
+      {
+        "text": "🇮🇷",
+        "weight": "700"
+      }
+    ]
+  },
+  "reloaded": {
+    "sqlite": {
+      "revision": 1189,
+      "pageRevision": 1189,
+      "text": "A🇮🇷Z",
+      "runs": [
+        {
+          "start": 1,
+          "end": 5,
+          "style": {
+            "bold": true
+          }
+        }
+      ],
+      "pageHash": "6f45d98289eafc1c2480511e06cbf6a7427212764c236668e55cfe295dc14588"
+    },
+    "text": "A🇮🇷Z",
+    "rendered": [
+      {
+        "text": "🇮🇷",
+        "weight": "700"
+      }
+    ]
+  },
+  "realPrintPreview": {
+    "visible": true,
+    "visualRuns": [
+      {
+        "text": "🇮🇷",
+        "weight": "700"
+      }
+    ],
+    "text": "A🇮🇷Z",
+    "nativePrint": false
+  },
+  "realPlainPaste": {
+    "clipboard": {
+      "isTrusted": true,
+      "types": [
+        "text/plain"
+      ],
+      "text": " سَلام می‌روم Á 🇮🇷"
+    },
+    "http": 200,
+    "sqlite": {
+      "revision": 1190,
+      "pageRevision": 1190,
+      "text": "A🇮🇷Z سَلام می‌روم Á 🇮🇷",
+      "runs": [
+        {
+          "start": 1,
+          "end": 5,
+          "style": {
+            "bold": true
+          }
+        }
+      ],
+      "pageHash": "688963f6d526d197150bd483ab23d206f1d08c45a68a04b4cd1e9d5639fdd24c"
+    },
+    "rendered": [
+      {
+        "text": "🇮🇷",
+        "weight": "700"
+      }
+    ]
+  },
+  "utc": "2026-12-16T09:23:47.202Z"
+}
