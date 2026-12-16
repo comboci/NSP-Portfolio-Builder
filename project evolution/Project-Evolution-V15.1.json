@@ -11003,14 +11003,14 @@
         "On final SHA repeat login, create/edit/delete, save/reload, all/5-star/3-star queries, actual Resume 3 refresh/images/PDF and backup restore.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Running critical end-to-end flows against fresh isolated interim V400. Final post-fix acceptance remains separate.",
+      "observed": "Fresh interim V400: real project rename, simulator query and original Resume3 import, and 43-page verified Chromium PDF pass their scoped controls. Strict final E2E gate remains unaccepted (271 warnings and two current variant runs pending RR-364; remaining fixes). Browser screenshots independently captured and Library index follows.",
       "expected": "Final candidate reproduces required expected outputs; no carried-forward stale success.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "qualification",
       "prerequisites": [
         "RR-091",
@@ -11043,21 +11043,23 @@
         "Re-run PRAGMA integrity_check/foreign_key_check, asset reference audit, permissions/CSRF, no external Office calls and no credential leakage scan.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Isolated defensive final checks: ordinary role/save marker, database integrity and evidence scan, no exploit reproduction.",
       "expected": "All isolated safety invariants pass; evidence sanitized; any unsafe condition blocks acceptance.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "qualification",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-286/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -11066,7 +11068,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-287",
@@ -16704,11 +16706,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-285",
+    "current_task": "RR-286",
     "execution_summary": {
-      "NOT_RUN": 38,
+      "NOT_RUN": 37,
       "PASS": 201,
-      "FAIL": 57,
+      "FAIL": 58,
       "BLOCKED": 8,
       "IN_PROGRESS": 2
     },
@@ -16735,12 +16737,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-285",
-      "recorded_at": "2026-12-16T04:57:15.557052+00:00",
+      "task": "RR-286",
+      "recorded_at": "2026-12-16T05:01:16.478532+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "ad4466621d216740d9ba153144aa251744d736bc",
-      "input_tree": "9ccf3f312e95bc13c44096ade7622e267a98ab23",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-285/manifest.json"
+      "input_commit": "fb5c0c930a98fe7cc9a1499a481eb9430872e867",
+      "input_tree": "f431f7cb271a4ebdcd63dfd848419e29fe545f69",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-286/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
