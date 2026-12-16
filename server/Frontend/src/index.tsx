@@ -23,15 +23,26 @@ export function mountPortfolio(container:HTMLElement,services:PortfolioServices)
   runtime.start();root=createRoot(runtime.reactHost);
   root.render(<StyleProvider container={shadow} cache={createCache()} autoClear><ConfigProvider direction="rtl" locale={faIR} componentSize="middle" getPopupContainer={()=>runtime.portals} theme={{token:{fontFamily:'Tahoma, Arial, sans-serif',colorPrimary:'#315fce',colorBgLayout:'#f3f6fa',controlHeight:36,borderRadius:8},components:{Table:{headerBg:'#edf3fb'},Menu:{itemBorderRadius:10}}}}><App message={{getContainer:()=>runtime.portals}} notification={{getContainer:()=>runtime.portals}}><PortfolioApp runtime={runtime}/></App></ConfigProvider></StyleProvider>);
  }catch(error){try{root?.unmount();}finally{try{runtime.dispose();}finally{shadow.replaceChildren();}}throw error;}
- const mountedRoot=root!;
+ const handle=portfolioHandle(container,shadow,runtime,root!);
+ mounts.set(container,handle);return handle;
+}
+
+// A host may legitimately keep its opaque handle after teardown. Do not let
+// that closed handle hold the disposed runtime or React root alive, or let it
+// route a later mount that happens to reuse the same host element.
+function portfolioHandle(container:HTMLElement,shadow:ShadowRoot,initialRuntime:PortfolioRuntime,initialRoot:ReturnType<typeof createRoot>):PortfolioHandle{
+ let liveRuntime:PortfolioRuntime|undefined=initialRuntime, liveRoot:ReturnType<typeof createRoot>|undefined=initialRoot;
  let unmounting=false;
- const handle:PortfolioHandle={navigate:destination=>runtime.navigate(destination),async unmount(){
-  if(unmounting)return false;unmounting=true;
+ return {navigate:destination=>liveRuntime?.navigate(destination)??Promise.resolve(false),async unmount(){
+  const runtime=liveRuntime,root=liveRoot;
+  if(unmounting||!runtime||!root)return false;
+  unmounting=true;
   try{
    if(runtime.navigationBlocked){runtime.notify('ابتدا کوئری باز را ذخیره یا با انصراف صریح ببندید.');return false;}
    if(!await runtime.engine.close()){runtime.notify('خروج تأیید نشد؛ پیش‌نویس و وضعیت بازیابی حفظ شدند.');return false;}
-   mountedRoot.unmount();runtime.dispose();shadow.replaceChildren();mounts.delete(container);return true;
+   root.unmount();runtime.dispose();shadow.replaceChildren();mounts.delete(container);
+   liveRuntime=undefined;liveRoot=undefined;
+   return true;
   }catch(error){runtime.notify(error);return false;}finally{unmounting=false;}
  }};
- mounts.set(container,handle);return handle;
 }
