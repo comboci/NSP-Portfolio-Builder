@@ -217,7 +217,7 @@ internal static class OfficeIntegrationTests
                     if(fixture.UnauthorizedQueries>0){fixture.UnauthorizedQueries--;return new(HttpStatusCode.Unauthorized);}
                     using var body=JsonDocument.Parse(await request.Content!.ReadAsStringAsync(ct));
                     return Reply(new{version=1,entity="projects",page=body.RootElement.GetProperty("page").GetInt32(),
-                        pageSize=body.RootElement.GetProperty("pageSize").GetInt32(),hasMore=false,items=new[]{new{id=1}}});
+                        pageSize=body.RootElement.GetProperty("pageSize").GetInt32(),hasMore=false,items=new[]{new{id=1,projectCode="QA-1",projectName="Fixture project",useInPortfolio=true}}});
                 }
                 throw new InvalidOperationException("Unexpected fake Office endpoint.");
             }

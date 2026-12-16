@@ -18,7 +18,7 @@ function setup(){
  const live={getAttribute:k=>k==='data-nsp-control'?'control-1':null};
  const editor={querySelectorAll:()=>[live]};
  const sandbox={
-  p,u,row,
+  p,u,row,editor,
   collections:()=>[{id:'control-1',type:'systems',name:'System Logos'}],
   trayButton:(name,kind,onclick,attrs)=>({name,kind,onclick,attrs}),
   selectDataTarget:(_,target)=>selected.push(target.control),
@@ -35,7 +35,7 @@ test('left click selects the data control without opening an actions menu',()=>{
  assert.deepEqual(x.selected,['control-1']);
  assert.equal(x.calls.length,0);
 });
-test('right click suppresses native menu and opens actions on rerendered button',()=>{
+test('right click suppresses native menu and opens scoped actions without changing selection',()=>{
  const x=setup();
  let prevented=0,stopped=0;
  x.button.oncontextmenu({
@@ -44,10 +44,10 @@ test('right click suppresses native menu and opens actions on rerendered button'
  });
  assert.equal(prevented,1);
  assert.equal(stopped,1);
- assert.deepEqual(x.selected,['control-1']);
+ assert.deepEqual(x.selected,[]);
  assert.equal(x.calls.length,1);
  assert.equal(x.calls[0].owner,x.p);
- assert.equal(x.calls[0].anchor,x.live);
+ assert.equal(x.calls[0].anchor,x.button);
  assert.equal(x.calls[0].control.id,'control-1');
 });
 test('the custom menu contains actions, not a redundant Properties item',()=>{
@@ -58,7 +58,7 @@ test('the custom menu contains actions, not a redundant Properties item',()=>{
  assert.doesNotMatch(open,/text:'تبدیل به…'/); // Convert To was removed before V354.
  assert.doesNotMatch(open,/action\('ویژگی‌ها'/);
  assert.match(open,/trayMenuCleanup=\(\)=>\{menu.remove\(\);document.removeEventListener/);
- assert.match(script,/closeTrayMenu\(\);\s*editor.querySelector\('\[data-nsp-tray\]'\)/);
+ assert.match(script,/if\(trayMenuScope&&[^\n]*activeWorkspaceId[^\n]*activePortfolioId[^\n]*\)closeTrayMenu\(\)/);
 });
 
 test('ordinary selection, insertion and pointer gestures never force the Properties dock open',()=>{

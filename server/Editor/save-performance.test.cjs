@@ -66,9 +66,9 @@ test('delete identity belongs to its queued operation and cannot leak to adjacen
 });
 function queueHarness(failure){
  const calls=[],V={saveBlocked:false,dirty:false};
- const body=section('function uncertainWrite(','function status()')+'\n'+section('let v290WriteGeneration=','save=function(');
+ const body=section('function writeErrorCode(','function v136ErrorCode(')+'\n'+section('function uncertainWrite(','function status()')+'\n'+section('let v290WriteGeneration=','save=function(');
  const run=new Function('V','failure','calls',
-  "let revision=0,completed=0,pending=0,lastError='',lastPayload='saved',queue=Promise.resolve();const failedWrites=new Map(),state={activeWorkspaceId:'project'};const window={setTimeout(){}};"+
+  "let revision=0,completed=0,pending=0,lastError='',recoveryCode='',lastPayload='saved',queue=Promise.resolve();const failedWrites=new Map(),state={activeWorkspaceId:'project'};const window={setTimeout(){}};"+
   "const scopeFor=(p,id)=>p?'page:'+p.pageId:'project:'+id;const failureMessage=()=>[...failedWrites.values()].map(x=>x.message).join(';');const v136RecordIncident=()=>{};const status=()=>{};const writeAcknowledged=()=>{};"+
   "const mergeSavedPage=(payload,scope)=>({payload:'merged:'+payload,plan:{kind:'page',...scope,payload}});const write=async(...args)=>{calls.push(args);if(failure&&calls.length===1)throw failure;};\n"+
   body+"\nreturn async()=>{const a={},b={},c={};enqueue('first',null,null,a,'delete-me');enqueue('second',{projectId:'project',portfolioId:'portfolio',pageId:'p1'},null,b);enqueue('third',null,null,c);await queue;return {states:[a.state,b.state,c.state],blocked:V.saveBlocked,pending,completed,lastPayload,failures:[...failedWrites.values()].map(x=>x.kind)};};")(V,failure,calls);

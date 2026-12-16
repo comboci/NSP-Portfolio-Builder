@@ -82,10 +82,10 @@ test('authored queue write path acknowledges only the exact successful revision;
 });
 function queue(error){
  const V={saveBlocked:false,dirty:false};
- const body=section(storageSource,'function uncertainWrite(','function status()')+'\n'+
+ const body=section(storageSource,'function writeErrorCode(','function v136ErrorCode(')+'\n'+section(storageSource,'function uncertainWrite(','function status()')+'\n'+
   section(storageSource,'let v290WriteGeneration=','save=function(');
  const run=new Function('V','error',
-  "let revision=0,completed=0,pending=0,lastError='',lastPayload='saved',queue=Promise.resolve();const failedWrites=new Map(),state={activeWorkspaceId:'project'};const window={setTimeout(){}};let sends=0;"+
+  "let revision=0,completed=0,pending=0,lastError='',recoveryCode='',lastPayload='saved',queue=Promise.resolve();const failedWrites=new Map(),state={activeWorkspaceId:'project'};const window={setTimeout(){}};let sends=0;"+
   "const scopeFor=(p,id)=>p?'page:'+p.pageId:'project:'+id;const failureMessage=()=>[...failedWrites.values()].map(x=>x.message).join(';');const v136RecordIncident=()=>{};const status=()=>{};const writeAcknowledged=()=>{};const mergeSavedPage=p=>p;const write=async()=>{sends++;if(error)throw error;};\n"+
   body+"\nreturn async()=>{const ticket={};await enqueue('candidate',null,null,ticket);return {ticket:ticket.state,blocked:V.saveBlocked,pending,sends};};")(V,error);
  return run();

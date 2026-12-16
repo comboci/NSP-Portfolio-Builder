@@ -9236,14 +9236,14 @@
         "Run appropriate real Node tests, C# DeploymentPolicy tests and actual browser/SQLite suites on current source; adapt outdated harness selectors to React without weakening assertions.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Run the underlying real Node, graphics parity, C# DeploymentPolicy executable and a separate actual browser/SQLite suite; label scope and any exclusions.",
+      "observed": "V400: 138 scoped Node tests PASS, 203 actual DeploymentPolicy executable assertions PASS, 11 graphics source byte matches, actual Chromium/SQLite draft failure/confirmed restore PASS. Stale fixture code and incomplete test-source archive caused initial failures; corrected tests and authoring mirror without changing shipped logic. One traversal-specific Node scenario deliberately not executed; C# synthetic handler results not credited as browser runtime.",
       "expected": "Per-suite exit code, pass/fail counts and exact SHA; no source-only/mock proof substituted for actual tests.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -9276,20 +9276,22 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: endpoint authorization, CSRF, same-origin, login/session, status codes, async cancellation, no unsafe production defaults. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Defensive source audit of all four authorized access and route files, with exact source identities and complete contiguous line coverage; do not reproduce exploit paths.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. endpoint authorization, CSRF, same-origin, login/session, status codes, async cancellation, no unsafe production defaults.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-251/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -9298,7 +9300,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/LocalPortfolioAccounts.cs",
         "server/PortfolioAccess.cs",
@@ -14400,8 +14402,8 @@
       "expected": "Accept the exact current 16-file receipt, enforce all five shell/frontend linked byte comparisons, reject ordinary tampered or missing bytes; keep unrelated data outside publish artifact.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "0e1bc6ec83381c8c7c5edb590e3be868f9d41e5a",
+      "fix_version": "V400 tooling only",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -15441,10 +15443,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-250",
+    "current_task": "RR-251",
     "execution_summary": {
-      "NOT_RUN": 45,
-      "PASS": 189,
+      "NOT_RUN": 44,
+      "PASS": 190,
       "FAIL": 34,
       "BLOCKED": 7,
       "IN_PROGRESS": 2
@@ -15472,12 +15474,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-250",
-      "recorded_at": "2026-12-16T03:50:43.373026+00:00",
+      "task": "RR-251",
+      "recorded_at": "2026-12-16T03:55:15.820864+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "dae2c821a2a96ba3b836615f00a89b8f8aab590e",
-      "input_tree": "91963b3ffdf5ede084ccecae71e471df57e7f89f",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-250/manifest.json"
+      "input_commit": "0e1bc6ec83381c8c7c5edb590e3be868f9d41e5a",
+      "input_tree": "9e41fa2f128a884389b14e20651bce653f82a83f",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-251/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

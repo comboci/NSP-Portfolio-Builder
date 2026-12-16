@@ -32,10 +32,10 @@ test('source credentials are not in the project payload and writes carry the CSR
 
 
 test('query UI has explicit Connect, a generated name and a saved query grid',()=>{
- assert.match(query,/btn\('Connect'/);
+ assert.match(query,/btn\('اتصال مجدد'/);
  assert.match(query,/return 'Profile '\+i/);
  assert.match(query,/aria-label':'Saved Queries'/);
- assert.match(query,/btn\('Edit',\(\)=>editQuery\(q\.id\)\)/);
+ assert.match(query,/btn\('ویرایش',\(\)=>editQuery\(q\.id\)\)/);
 });
 
 test('multi-source queries preserve filters and distinguish related and independent datasets',()=>{
@@ -131,6 +131,9 @@ function auditQueryUi(source){
  const make=(tag,attrs={},children=[])=>{
   const n={tag,attrs,children:[],textContent:attrs.text||'',value:attrs.value??'',checked:Object.hasOwn(attrs,'checked'),
    disabled:false,inert:false,isConnected:true,listeners:{},
+   classList:{add(...v){const all=new Set((n.attrs.class||'').split(' ').filter(Boolean));v.forEach(x=>all.add(x));n.attrs.class=[...all].join(' ');},toggle(x){const fields=new Set((n.attrs.class||'').split(' ').filter(Boolean));const add=!fields.has(x);if(add)fields.add(x);else fields.delete(x);n.attrs.class=[...fields].join(' ');return add;}},
+   querySelector(selector){return selector==='.pb-line input'?find(this,k=>k.tag==='input'):null;},
+   setAttribute(key,value){this.attrs[key]=value;},focus(){this.focused=true;},scrollIntoView(){this.scrolled=true;},
    get childElementCount(){return this.children.length;},
    append(...items){this.children.push(...items);},
    replaceChildren(...items){this.children=items;},
@@ -152,50 +155,57 @@ function auditQueryUi(source){
  if(start<0||end<=start)throw Error('Missing Query Builder source boundary');
  const ui=new Function('V','state','fetch','uid','v329CanMutate','confirm','alert',source.slice(start,end)+'\nreturn {queryBuilder,adoptOfficeConnection,currentSnapshot};')({nsp:{make,btn,field,selector}},state,fetch,()=>String(++uidCounter),()=>true,()=>true,()=>{});
  const find=(root,predicate)=>{if(predicate(root))return root;for(const child of root.children||[]){const result=find(child,predicate);if(result)return result;}};
- const byText=(root,label)=>find(root,n=>n.tag==='button'&&n.textContent===label);
- const byLabel=(root,label)=>find(root,n=>n.tag==='label'&&n.children[0]?.textContent===label)?.children[1];
+ const actualLabel={Edit:'ویرایش',Connect:'اتصال مجدد',Preview:'پیش‌نمایش','Save Query':'ذخیره کوئری'};
+ const byText=(root,label)=>find(root,n=>n.tag==='button'&&n.textContent===(actualLabel[label]??label));
+ const byLabel=(root,label)=>find(root,n=>n.tag==='label'&&n.children[0]?.textContent===(label==='Query Name'?'نام کوئری':label))?.children[1];
  const byClass=(root,cls)=>find(root,n=>n.attrs?.class===cls);
  const output=root=>find(root,n=>Object.hasOwn(n.attrs||{},'data-v355-preview'));
  const status=root=>find(root,n=>n.attrs?.role==='status');
  const mount=()=>{const host=make('section');ui.queryBuilder(host);return host;};
  const open=()=>{const host=mount();byText(host,'Edit').onclick();return host;};
  const settle=async()=>{for(let i=0;i<32;i++)await Promise.resolve();};
- const schema=(sourceId=connectionId)=>{for(const r of pending.splice(0)){const entity=r.path.split('/').at(-2);r.resolve({version:1,entity,connectionId:sourceId,supportsRelated:true,fields:[{name:'id',type:'integer',sortable:true,operators:['eq']},{name:'city',type:'text',sortable:true,operators:['eq']}]});}};
+ const projectFields=['id','projectCode','projectName','propertyName','portfolioExportName','description','country','province','city','hotelStars','portfolioYear','systemId','useInPortfolio'];
+ const schema=(sourceId=connectionId)=>{for(const r of pending.splice(0)){
+  const entity=r.path.split('/').at(-2);
+  const fields=(entity==='projects'?projectFields:['id','city']).map(name=>({name,type:name==='useInPortfolio'?'boolean':name==='systemId'?'system':['id','hotelStars','portfolioYear'].includes(name)?'integer':'text',sortable:true,operators:['eq']}));
+  r.resolve({version:1,entity,connectionId:sourceId,supportsRelated:true,fields});
+ }};
  return {mount,open,byText,byLabel,byClass,output,status,pending,settle,schema,state,currentSnapshot:ui.currentSnapshot,setConnection:id=>{connectionId=id;},observeConnection:ui.adoptOfficeConnection};
 }
 
 async function auditBusyRelationship(source,assert){
- const h=auditQueryUi(source),host=h.open(),relationship=h.byLabel(host,'Relationship'),logic=h.byLabel(host,'Persons / Companies');
- h.byText(host,'Connect').onclick();await h.settle();
- assert.equal(h.pending.length,3);assert.equal(relationship.disabled,true);assert.equal(logic.disabled,true);
- assert.equal(h.byClass(host,'v355-filter-host').inert,true);
- relationship.value='separate';relationship.onchange();assert.equal(relationship.value,'related');
- logic.value='or';logic.onchange();assert.equal(logic.value,'and');
+ const h=auditQueryUi(source),host=h.open(),original=JSON.stringify(h.state.globalQueries);
+ await h.settle();
+ const filter=h.byClass(host,'v355-filter-host');
+ assert.equal(h.pending.length,3);assert.equal(h.byText(host,'Connect').disabled,true);
+ assert.equal(h.byText(host,'Preview').disabled,true);assert.equal(h.byText(host,'Save Query').disabled,true);
+ assert.equal(h.byLabel(host,'Query Name').disabled,true);assert.equal(filter.inert,true);
+ h.byText(host,'Preview').onclick();await h.settle();assert.equal(h.pending.length,3,'an inert editor cannot dispatch Preview');
  h.schema();await h.settle();
- assert.equal(relationship.disabled,false);assert.equal(logic.disabled,false);
- assert.equal(h.byText(host,'Preview').disabled,false);
- assert.equal(h.byClass(host,'v355-filter-host').inert,false);
- relationship.value='separate';relationship.onchange();
- assert.equal(h.byLabel(host,'Relationship').value,'separate');assert.equal(h.byText(host,'Connect').disabled,false);
+ assert.equal(h.byText(host,'Preview').disabled,false);assert.equal(filter.inert,false);
+ assert.equal(h.byLabel(host,'Query Name').disabled,false);assert.equal(JSON.stringify(h.state.globalQueries),original);
+ h.byText(host,'Preview').onclick();await h.settle();
+ assert.equal(h.pending.length,1);const body=JSON.parse(h.pending[0].body);
+ assert.equal(body.related.logic,'and');assert.ok(body.related.persons&&body.related.companies);
+ h.pending.shift().resolve({entity:'projects',page:1,items:[],hasMore:false});await h.settle();
 }
-
 async function auditPreviewDraft(source,assert){
  const h=auditQueryUi(source),host=h.open();
  h.byText(host,'Connect').onclick();await h.settle();h.schema();await h.settle();
  h.byText(host,'Preview').onclick();await h.settle();assert.equal(h.pending.length,1);
  const filter=h.byClass(host,'v355-filter-host'),out=h.output(host);
  assert.equal(filter.inert,true);
- // Deliberately bypass the DOM interaction lock to prove the response signature guard.
- const sort=h.byLabel(filter,'Sort By');sort.value='city';sort.onchange();
+ // Inject an ordinary draft title update to exercise the stale-response signature guard.
+ const nameDuring=h.byLabel(host,'Query Name');nameDuring.value='Changed during request';nameDuring.oninput();
  h.pending.shift().resolve({entity:'projects',page:1,items:[],hasMore:false});await h.settle();
  assert.equal(out.childElementCount,0);assert.equal(filter.inert,false);
- assert.match(h.status(host).textContent,/Query changed/);
- h.byText(host,'Preview').onclick();await h.settle();assert.equal(JSON.parse(h.pending[0].body).sort,'city');
+ assert.match(h.status(host).textContent,/شرط‌ها تغییر کردند/);
+ h.byText(host,'Preview').onclick();await h.settle();assert.equal(JSON.parse(h.pending[0].body).sort,'id');
  h.pending.shift().resolve({entity:'projects',page:1,items:[],hasMore:false});await h.settle();
  assert.ok(out.childElementCount>0);
  const name=h.byLabel(host,'Query Name');name.value='Changed';name.oninput();
- for(const cb of h.byClass(host,'v355-query-header').listeners.input)cb();
- assert.equal(out.childElementCount,0);assert.match(h.status(host).textContent,/Run Preview again/);
+ for(const cb of h.byClass(host,'pb-line').listeners.input)cb();
+ assert.equal(out.childElementCount,0);assert.match(h.status(host).textContent,/دوباره پیش‌نمایش/);
 }
 
 async function auditRemount(source,assert){
@@ -208,7 +218,7 @@ async function auditRemount(source,assert){
  h.byText(replacement,'Connect').onclick();await h.settle();h.schema();await h.settle();
  assert.equal(h.byText(replacement,'Preview').disabled,false);
 }
-test('PB-AUD-01 locks both relationship controls and recovers after deferred schema',()=>auditBusyRelationship(query,assert));
+test('PB-AUD-01 locks the current interactive form while preserving the saved related query under deferred schema',()=>auditBusyRelationship(query,assert));
 test('PB-AUD-09 rejects changed-draft preview and invalidates completed output',()=>auditPreviewDraft(query,assert));
 test('PB-AUD-01 releases replacement view after an in-flight request',()=>auditRemount(query,assert));
 
@@ -348,7 +358,7 @@ async function auditRestoreMigration(querySource,storageSource,assert){
  const V={nsp:logic,flushStorage:async()=>{},blockMutationRecovery:()=>{V.saveBlocked=true;},media:{clearLibraryHistory:()=>{}},requireNoPendingDiskOperation:async()=>{}};
  const environment=new Function('V','initial','normalizeRestoreWorkspace','v78GlobalFields','v13Copy','backupScenes','hasUnsavedTemplateDraft','confirm','v290RestoreSummary','cover','document','save','createBrowserBackup','write','v13ResetEditorContext','status','render',
   "let state=initial,ready=true,browserRevision=1,revision=1,lastPayload='',selected=null,vGeLegacyFullSaveRequired=false,completed=0,lastError='';const failedWrites=new Map();\n"+
-  storageSource.slice(start,end)+'\nreturn {restore,state:()=>state};')(
+  storageSource.slice(storageSource.indexOf('function writeErrorCode('),storageSource.indexOf('function v136ErrorCode('))+'\n'+storageSource.slice(start,end)+'\nreturn {restore,state:()=>state};')(
   V,owner,JSON.parse,['globalQueries'],v=>JSON.parse(JSON.stringify(v)),()=>[],()=>false,()=>accept,()=>'',{remove(){},textContent:''},{body:{appendChild(){}},querySelector(){return null;}},
   ()=>{events.push('save-current');return true;},async()=>{events.push('backup-current');},async payload=>{events.push('write');if(uncertain)throw Object.assign(Error('no definitive receipt'),{code:'WRITE_UNCERTAIN'});if(failWrite)throw Error('simulated write rejection');writes.push(JSON.parse(payload));},
   ()=>{},()=>{},()=>{});
@@ -390,13 +400,13 @@ function auditProjectionRequest(source,assert){
  const company={entity:'companies',filter:null,sort:'legalName',descending:false,fields:['website','city']};
  const x={id:'q',revision:'r1',selections:[project,person,company],relationMode:'related',relationLogic:'or'};
  const preview=requestFor(x,project,true);
- assert.deepEqual(preview.fields,['propertyName']);
+ assert.deepEqual(preview.fields,['id','projectCode','projectName','propertyName','portfolioExportName','description','country','province','city','hotelStars','portfolioYear','executedSystems']);
  assert.deepEqual(preview.related,{logic:'or',includeRows:true,persons:{filter:person.filter,sort:'cityId',descending:true,fields:['displayName']},companies:{filter:null,sort:'legalName',descending:false,fields:['website','city']}});
  preview.fields.push('id');preview.related.persons.fields.push('id');
  assert.deepEqual(project.fields,['propertyName']);assert.deepEqual(person.fields,['displayName']);
  const snapshot=requestFor(x);
  assert.equal(Object.hasOwn(snapshot,'fields'),false);
- assert.deepEqual(snapshot.related,{logic:'or',includeRows:false,persons:{filter:person.filter},companies:{filter:null}});
+ assert.deepEqual(snapshot.related,{logic:'or',includeRows:false,persons:{filter:person.filter,sort:'cityId',descending:true},companies:{filter:null,sort:'legalName',descending:false}});
  const separate=requestFor({...x,relationMode:'separate'},company,true);
  assert.deepEqual(separate.fields,company.fields);assert.equal(separate.related,undefined);
  assert.equal(separate.sort,'legalName');
@@ -411,9 +421,9 @@ async function auditProjectionUi(source,assert){
   h.pending.shift().resolve({entity:'projects',page:1,items:rows,hasMore:false});
   await h.settle();
  };
- const row={id:'1',relatedPersons:[{party:{id:'10'},roles:['Owner']}],relatedCompanies:[{party:{id:'2'},roles:['Employer']}]};
+ const row={id:'1',projectCode:null,projectName:'QA Hotel',propertyName:null,portfolioExportName:null,description:null,country:null,province:null,city:null,hotelStars:null,portfolioYear:null,executedSystems:[],relatedPersons:[{party:{id:'10'},roles:['Owner']}],relatedCompanies:[{party:{id:'2'},roles:['Employer']}]};
  await run([row]);assert.ok(h.output(host).childElementCount>0);
- await run([{...row,projectName:'unrequested'}]);assert.equal(h.output(host).childElementCount,0);assert.match(h.status(host).textContent,/projection mismatch/);
+ await run([{...row,unrequested:'unexpected'}]);assert.equal(h.output(host).childElementCount,0);assert.match(h.status(host).textContent,/projection mismatch/);
  await run([{...row,relatedPersons:[{party:{id:'10',city:'unrequested'},roles:['Owner']}]}]);assert.equal(h.output(host).childElementCount,0);
  await run([{...row,relatedCompanies:[{party:{},roles:['Employer']}]}]);assert.equal(h.output(host).childElementCount,0);
  await run([row]);assert.ok(h.output(host).childElementCount>0);

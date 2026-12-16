@@ -115,6 +115,8 @@ function integratedNumberHarness(sceneSource,editorSource,modelSource){
  first.visualObjects[0].templateSourceId='old-template';
  const state={activeWorkspaceId:'qa',activePortfolioId:p.id,pages:p.pages,portfolios:[p]};
  const V={graphicsCore:{scene},resolvePage:resolve,pageOwner:pg=>p.pages.includes(pg)?p:null};
+ const completedTemplateHistories=[];
+ V.editor={beginTemplatePageHistory:(owner,portfolioId,target)=>{assert.equal(owner,state);assert.equal(portfolioId,p.id);return()=>completedTemplateHistories.push(target.id);}};
  const copy=x=>JSON.parse(JSON.stringify(x));
  let reject=false,throwTemplate=false,receipts=[],uidCounter=0;
  const persist=async(owner,undo,opts={})=>{
@@ -136,20 +138,20 @@ function integratedNumberHarness(sceneSource,editorSource,modelSource){
  // The real template body reads resolved layers; supply the page-local layer
  // list while preserving the original Scene fixture.
  V.resolvePage=(pg,opts)=>({...resolve(pg),layers:[]});
- return {V,state,p,first,second,third,scene,resolve,tx,tpl,hist,receipts,setReject:x=>reject=x,setThrow:x=>throwTemplate=x};
+ return {V,state,p,first,second,third,scene,resolve,tx,tpl,hist,receipts,completedTemplateHistories,setReject:x=>reject=x,setThrow:x=>throwTemplate=x};
 }
 async function auditIntegratedTemplateNumber(sceneSource,editorSource,modelSource,assert){
  const h=integratedNumberHarness(sceneSource,editorSource,modelSource),{p,first,second,scene,resolve}=h;
  assert.ok(h.tpl,'Shared template persistence entry required');
  const before=JSON.stringify(p);
  h.setThrow(true);assert.equal(await h.tpl(h.state,p.id,first,{id:'fresh',objects:[],style:{}}),false);
- assert.equal(JSON.stringify(p),before);assert.equal(h.receipts.length,0);
+ assert.equal(JSON.stringify(p),before);assert.equal(h.receipts.length,0);assert.equal(h.completedTemplateHistories.length,0);
  h.setThrow(false);h.setReject(true);
  assert.equal(await h.tpl(h.state,p.id,first,{id:'fresh',objects:[],style:{}}),false);
- assert.equal(JSON.stringify(p),before);assert.equal(h.receipts.at(-1).pageScope,null);
+ assert.equal(JSON.stringify(p),before);assert.equal(h.receipts.at(-1).pageScope,null);assert.equal(h.completedTemplateHistories.length,0);
  h.setReject(false);
  assert.equal(await h.tpl(h.state,p.id,first,{id:'fresh',objects:[],style:{}}),true);
- assert.equal(first.visualObjects.some(o=>o.type==='pageNumber'),false);
+ assert.equal(first.visualObjects.some(o=>o.type==='pageNumber'),false);assert.deepEqual(h.completedTemplateHistories,[first.id]);
  assert.equal(p.pageNumberDefinition.pageNumberDigits,'fa');
  assert.equal(scene.sharedPageNumber(second,resolve(second),p,resolve).objects.at(-1).pageNumberShape,'resume-tab');
  assert.equal(h.receipts.at(-1).pageScope,null);

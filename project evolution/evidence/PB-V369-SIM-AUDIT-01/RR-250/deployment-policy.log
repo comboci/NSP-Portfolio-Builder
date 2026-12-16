@@ -1,0 +1,204 @@
+PASS manager configured
+PASS explicit Windows manager
+PASS manager group
+PASS manager precedence
+PASS explicit reader
+PASS reader group
+PASS unlisted authenticated denied
+PASS unauthenticated name cannot impersonate
+PASS nameless identity denied
+PASS explicit dev loopback
+PASS dev bypass not for unlisted authenticated user
+PASS empty policy fail closed
+PASS empty policy denies Windows user
+PASS reader GET /
+PASS reader GET /api/v1/session
+PASS reader GET /api/v1/projects
+PASS reader blocked /api/v1/workspace
+PASS reader blocked /api/v1/backups
+PASS reader blocked /api/v1/backups/1
+PASS reader blocked /api/v1/assets/digest
+PASS reader blocked /workspace-client.js
+PASS reader blocked /Portfolio Instruction/feature.js
+PASS reader blocked /editor-static-test.json
+PASS reader blocked /editor-static-test.js
+PASS reader blocked /editor-static-test.css
+PASS reader cannot POST
+PASS reader cannot PUT
+PASS reader cannot DELETE
+PASS reader cannot PATCH
+PASS reader cannot OPTIONS
+PASS manager workspace write
+PASS none cannot load UI
+PASS separate asset root read/write
+PASS missing asset root not ready
+PASS application path overlap blocked
+PASS relative data root blocked
+PASS health probe leaves no file
+PASS local Office credential configuration allowed
+PASS non-loopback host cannot configure Office credentials by default
+PASS forwarded peer cannot configure Office credentials by default
+PASS Office rejects endpoint outside canonical API contract
+PASS Office rejects endpoint outside canonical API contract
+PASS Office rejects endpoint outside canonical API contract
+PASS Office rejects endpoint outside canonical API contract
+PASS Office identity is opaque and fixed-length
+PASS Office environment identity stable within process
+PASS status and session share the identity
+PASS same URL, different account changes Office identity
+PASS same URL and account, changed credentials change Office identity
+PASS test-only does not publish candidate identity
+PASS test-only preserves active connection
+PASS explicit save rotates identity even for identical settings
+PASS save receipt equals active connection
+PASS saved identity survives service restart
+PASS reopened session uses saved identity
+PASS stale settings save cannot overwrite current connection
+PASS resave rotates identity and invalidates prior snapshots
+PASS old source rejected under the server connection gate
+PASS current source accepted
+PASS complete v1 projects schema accepted
+PASS complete v1 persons schema accepted
+PASS complete v1 companies schema accepted
+PASS incomplete field schema rejected
+PASS wrong field type rejected
+PASS unsafe JS filter choice rejected
+PASS invalid filter rejected locally
+PASS invalid filter rejected locally
+PASS invalid filter rejected locally
+PASS invalid filter rejected locally
+PASS invalid filter rejected locally
+PASS duplicate upstream row rejected
+PASS non-scalar projected field rejected
+PASS invalid latitude rejected
+PASS unpaired coordinate rejected
+PASS Int64 identity lossless
+PASS missing source rejected
+PASS stale identity rejected before login
+PASS missing/stale identity sent no upstream request
+PASS legacy snapshot preserves exact Int64
+PASS legacy snapshot pinned
+PASS nonexistent legacy profile not treated as empty
+PASS duplicate legacy project rejected
+PASS verified assigned image returned
+PASS changed image assignment rejected before return
+PASS wrong signature with correct byte count rejected
+PASS gate wait has finite deadline
+PASS expired waiter does not release another caller's gate
+PASS action shares operation deadline
+PASS caller cancellation distinct from timeout
+PASS gate reusable after timeout/cancel
+PASS one 401 reauthenticates and replays bounded read
+PASS second 401 rejected
+PASS no second retry
+PASS terminal 401 discarded active cookie
+PASS 403 not retried
+PASS forbidden does not trigger login
+PASS source changes during action reject result
+PASS changed source observed
+PASS auth/me must match login identity
+PASS no upstream data query after mismatched identity
+PASS explicit root projection does not leak aliases or ID
+PASS executed system display names retain the existing contract
+PASS related numeric descending, ID tie-break, null last
+PASS related text ascending independent of persons sort and projection
+PASS related person output exact projection
+PASS related roles retained
+PASS strict Office v1 receives no unsupported projection or sort members
+PASS snapshot still receives full upstream project records
+PASS exact independent projection preserves Int64 identity and null field
+PASS legacy callers without fields retain aliases
+PASS empty projection rejected
+PASS duplicate field rejected
+PASS wrong entity field rejected
+PASS unregistered field rejected
+PASS invalid related sort rejected
+PASS wrong related projection rejected
+PASS invalid related sort direction rejected
+PASS duplicate related JSON member rejected
+PASS ascending sort, stable tie, unselected relation omitted
+PASS valid multi-project workspace
+PASS malformed registry rejected
+PASS missing portfolio pages rejected
+PASS missing inactive portfolios rejected
+PASS stale active page mirror rejected
+PASS false empty registry rejected
+PASS untrimmed identity rejected
+PASS truncated page rejected
+PASS nested registry rejected
+PASS incomplete scoped page rejected
+PASS inactive project deletion preserves active project
+PASS deletion cannot alter surviving page
+PASS active deletion promotes an unchanged project
+PASS active deletion cannot change promoted project
+PASS deletion cannot remove shared assets
+PASS last project deletion keeps an empty registry and shared catalog
+PASS local peer and loopback host
+PASS mapped loopback peer
+PASS IPv6 loopback
+PASS remote peer cannot use loopback host
+PASS non-loopback host cannot grant local privilege
+PASS explicit development-only browser alias
+PASS unlisted development alias rejected
+PASS remote peer cannot use development alias
+PASS forwarded request cannot grant local privilege
+PASS missing write marker
+PASS native client without browser headers allowed
+PASS exact browser origin
+PASS reject browser site same-site
+PASS reject browser site cross-site
+PASS reject browser site invalid
+PASS different port is cross-origin
+PASS opaque origin rejected
+PASS duplicate Origin rejected
+PASS duplicate write marker rejected
+PASS cookie instance scopes differ
+PASS unique opaque session tickets
+PASS local-only session cannot be replayed remotely
+PASS remote-enabled session
+PASS restart rejects a still-valid previous process session
+PASS session identity and stamp bound
+PASS session capacity bounded
+PASS logout revokes only the target session
+PASS password change revokes all account sessions only
+PASS server-side session expiry
+PASS expired sessions release capacity
+PASS per-peer login limit
+PASS bounded remote zone and peer entries
+PASS remote budget does not consume localhost budget
+PASS budget resets after one minute
+PASS unchanged index row has no write
+PASS ordinal title and trailing space change detected
+PASS title case change detected
+PASS position change detected
+PASS case-distinct key is not merged
+PASS overlay metadata differs
+PASS full save clears outstanding overlay even with unchanged title
+PASS exact index metadata proof
+PASS uncleared overlay fails final proof
+PASS missing index row fails final proof
+PASS wrong index title fails final proof
+PASS reference-only and text data skip second JSON DOM
+PASS escaped image field and case-insensitive scheme detected
+PASS thumbnail detected
+PASS escaped reserved marker rejected before fast path
+PASS duplicate decoded field rejected before fast path
+PASS batch overlay preserves sequential output and last-write order
+PASS active page mirror exact after 101 overlays
+PASS inactive active-portfolio mirror exact
+PASS last overlay wins
+PASS unrelated inactive page retained
+PASS no-overlay payload is byte identical
+PASS wrong-case project overlay rejected
+PASS missing page rejected
+PASS mismatched payload ID rejected
+PASS duplicate page identity rejected
+PASS exact critical artifact bytes accepted
+PASS stale compiled identity rejected
+PASS version mismatch rejected
+PASS duplicate evidence entry rejected
+PASS unregistered path rejected
+PASS same-length timestamp-preserved corruption rejected
+PASS GWD-owned mutable files remain separate
+PASS missing immutable file rejected
+PASS deployment policy: 203 assertions

@@ -30,7 +30,7 @@ internal static class PortfolioSecurityPolicyTests
         check(!PortfolioSecurityPolicy.IsDevelopmentLoopback(Request("192.168.1.40","portfolio-ci.test:5098"),["portfolio-ci.test"]),"remote peer cannot use development alias");
         ctx.Request.Headers["X-Forwarded-For"]="127.0.0.1";
         check(!PortfolioSecurityPolicy.IsLocalRequest(ctx),"forwarded request cannot grant local privilege");
-        ctx.Request.Headers.Clear();
+        ctx=Request(); // New baseline request retains its ordinary Host header.
         check(PortfolioSecurityPolicy.WriteStatus(ctx.Request)==400,"missing write marker");
         ctx.Request.Headers["X-NSP-Write"]="1";
         check(PortfolioSecurityPolicy.WriteStatus(ctx.Request)==0,"native client without browser headers allowed");
@@ -75,7 +75,9 @@ internal static class PortfolioSecurityPolicyTests
         check(sessions.Issue("admin","new",true) is not null,"expired sessions release capacity");
 
         var budget=new LocalLoginBudget(clock,perPeer:2,perZone:3,maxPeers:2);
-        var a=Request("192.168.1.10","portfolio.lan"),b=Request("192.168.1.11","portfolio.lan"),c=Request("192.168.1.12","portfolio.lan");
+        var a=Request("192.168.1.10","portfolio.lan");
+        var b=Request("192.168.1.11","portfolio.lan");
+        var c=Request("192.168.1.12","portfolio.lan");
         check(budget.TryAcquire(a)&&budget.TryAcquire(a)&&!budget.TryAcquire(a),"per-peer login limit");
         check(budget.TryAcquire(b)&&!budget.TryAcquire(c),"bounded remote zone and peer entries");
         check(budget.TryAcquire(Request()),"remote budget does not consume localhost budget");

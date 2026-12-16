@@ -11,10 +11,10 @@ internal static class OfficeProjectionTests
     public static void Run(Action<bool,string> check)
     {
         var related=Json("""{"logic":"or","includeRows":true,"persons":{"filter":null,"fields":["displayName"],"sort":"cityId","descending":true},"companies":{"filter":null,"fields":["legalName"],"sort":"displayName","descending":false}}""");
-        var request=new OfficeQuerySource.Request("projects","q","r",null,"projectName",Related:related,Fields:["propertyName","systemId"]);
+        var request=new OfficeQuerySource.Request("projects","q","r",null,"projectName",Related:related,Fields:["propertyName","executedSystems"]);
         var spec=OfficeQuerySource.PreparePreview(request);
         var source=Json("""
-        {"id":100,"propertyName":"Hotel","projectName":"Unselected","description":"Unselected","systemNames":["GRMS","BMS"],
+        {"id":100,"projectCode":"QA-100","useInPortfolio":true,"propertyName":"Hotel","projectName":"Unselected","description":"Unselected","systemNames":["GRMS","BMS"],
          "relatedPersons":[{"party":{"id":10,"displayName":"Ten","cityId":2,"website":"hidden"},"roles":["Owner"]},
           {"party":{"id":20,"displayName":"Twenty","cityId":10},"roles":["Employer"]},
           {"party":{"id":9,"displayName":"Nine","cityId":10},"roles":["Other","Owner"]},
@@ -24,8 +24,8 @@ internal static class OfficeProjectionTests
           {"party":{"id":3,"displayName":"alpha","legalName":"Three"},"roles":["Other"]}]}
         """);
         var result=Output(OfficeQuerySource.ProjectPreviewRow(source,spec));
-        check(Keys(result)=="propertyName,systemId,relatedPersons,relatedCompanies","explicit root projection does not leak aliases or ID");
-        check(result.GetProperty("systemId")[0].GetString()=="GRMS","executed system display names retain the existing contract");
+        check(Keys(result)=="propertyName,executedSystems,relatedPersons,relatedCompanies","explicit root projection does not leak aliases or ID");
+        check(result.GetProperty("executedSystems")[0].GetProperty("name").GetString()=="GRMS","executed system display names retain the existing contract");
         check(PartyValues(result,"relatedPersons","displayName").SequenceEqual(new[]{"Nine","Twenty","Ten","Null"}),"related numeric descending, ID tie-break, null last");
         check(PartyValues(result,"relatedCompanies","legalName").SequenceEqual(new[]{"Three","Eight","B"}),"related text ascending independent of persons sort and projection");
         check(result.GetProperty("relatedPersons").EnumerateArray().All(p=>Keys(p.GetProperty("party"))=="displayName"),"related person output exact projection");
