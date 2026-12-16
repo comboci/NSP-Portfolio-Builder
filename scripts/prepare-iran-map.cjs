@@ -1,6 +1,13 @@
 /* Authoring only: prepare the pinned ODbL geometry and embed it. No build or app execution. */
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),file=p=>path.join(root,p);
+// This tool authors maps only. Validate every map include before preparing outputs.
+const mapIncludes=['@world-map','@iran-map','parts/scripts/nsp-resume-map.js'];
+const template=fs.readFileSync(file('server/Editor/portfolio-editor.html.in'),'utf8');
+for(const token of mapIncludes){
+ if(template.split('<!-- NSP:include '+token+' -->').length!==2)throw Error('Missing or ambiguous editor include: '+token);
+}
+
 const source=JSON.parse(fs.readFileSync(file('docs/map-sources/geoboundaries-irn-adm1-source.geojson'),'utf8').replace(/^\uFEFF/,''));
 // Stable local IDs retain upstream historical codes; they are not current ISO identifiers.
 const names={
@@ -67,24 +74,54 @@ const countryRows=countries.features.map(f=>{
 }).sort((a,b)=>b.area-a.area||a.id.localeCompare(b.id));
 const worldData={revision:'Natural Earth 1:110m admin0',projection:'Equirectangular',width:1000,height:500,provinces:countryRows,cities:[],cityCatalog:'iran-shared-v1'};
 const worldEncoded=JSON.stringify(worldData);
-fs.writeFileSync(file('docs/map-sources/world-countries.vector.json'),worldEncoded+'\n');
-fs.writeFileSync(file('docs/map-sources/iran-provinces.vector.json'),encoded+'\n');
-// The split source keeps original script wrappers and order in the template.
-// Regenerate only the designated authored modules; no build or runtime dependency.
-const template=fs.readFileSync(file('server/Editor/portfolio-editor.html.in'),'utf8');
-const modules={
- 'nsp-resume-map':'graphics-core/resume-map.js',
- 'nsp-website':'graphics-core/website.js',
- 'nsp-svg-import':'graphics-core/svg-import.js',
- 'nsp-text-overflow':'graphics-core/text-overflow.js',
- 'nsp-hotel-context-ui':'server/Editor/hotel-context.js',
- 'nsp-hotel-pagination':'server/Editor/hotel-pagination.js'
-};
-for(const token of ['@world-map','@iran-map',...Object.keys(modules).map(name=>'parts/scripts/'+name+'.js')]){
- if(template.split('<!-- NSP:include '+token+' -->').length!==2)throw Error('Missing or ambiguous editor include: '+token);
-}
-for(const [name,source] of Object.entries(modules)){
- const target=file('server/Editor/parts/scripts/'+name+'.js');
- const body='\n'+fs.readFileSync(file(source),'utf8').replace(/\r\n/g,'\n');
- const temporary=target+'.nsp-authoring.tmp';fs.writeFileSync(temporary,body);fs.renameSync(temporary,target);
+
+const outputs=[
+ ['docs/map-sources/world-countries.vector.json',worldEncoded+'\n'],
+ ['docs/map-sources/iran-provinces.vector.json',encoded+'\n'],
+ ['server/Editor/parts/scripts/nsp-resume-map.js','\n'+fs.readFileSync(file('graphics-core/resume-map.js'),'utf8').replace(/\r\n/g,'\n')]
+];
+
+// Stage new bytes and the original file beside each target before any replacement.
+const jobs=outputs.map(([name,body])=>{
+ const target=file(name),next=Buffer.from(body,'utf8');
+ const info=fs.lstatSync(target,{throwIfNoEntry:false});
+ if(info&&!info.isFile())throw Error('Not a regular map authoring target: '+name);
+ const previous=info?fs.readFileSync(target):null;
+ return {target,next,previous,mode:info?info.mode&0o777:undefined};
+}).filter(job=>!job.previous?.equals(job.next));
+const staged=[],published=[];
+let retainBackups=false;
+try{
+ for(const job of jobs){
+  const dir=fs.mkdtempSync(path.join(path.dirname(job.target),'.nsp-map-authoring-'));
+  const stage={...job,dir,nextPath:path.join(dir,'next'),previousPath:path.join(dir,'previous')};
+  staged.push(stage);
+  fs.writeFileSync(stage.nextPath,stage.next);
+  if(stage.previous){
+   fs.writeFileSync(stage.previousPath,stage.previous);
+   fs.chmodSync(stage.nextPath,stage.mode);fs.chmodSync(stage.previousPath,stage.mode);
+  }
+ }
+ for(const stage of staged){
+  fs.renameSync(stage.nextPath,stage.target);
+  published.push(stage);
+ }
+}catch(error){
+ const failures=[];
+ for(const stage of published.reverse()){
+  try{
+   if(stage.previous)fs.renameSync(stage.previousPath,stage.target);
+   else fs.unlinkSync(stage.target);
+  }catch(rollbackError){failures.push(rollbackError);}
+ }
+ if(failures.length){
+  retainBackups=true;
+  throw new AggregateError([error,...failures],'Map authoring rollback incomplete; staging retained at '+staged.map(s=>s.dir).join(', '));
+ }
+ throw error;
+}finally{
+ if(!retainBackups)for(const {dir} of staged){
+  try{fs.rmSync(dir,{recursive:true,force:true});}
+  catch(error){console.warn('Could not remove map authoring staging '+dir+': '+error.message);}
+ }
 }

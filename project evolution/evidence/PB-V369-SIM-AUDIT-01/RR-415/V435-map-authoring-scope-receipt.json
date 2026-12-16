@@ -1,0 +1,328 @@
+{
+  "scope": "No app, browser, CI, deployment or repository generation. All execution is processes inside a disposable source clone; ordinary rename I/O interruption modeled at second replacement, not a process or disk crash.",
+  "main": "7d26bec41d78a86d7c426e0bae4527a1a9a5d63c",
+  "tree": "c440a00d636b4c361a43651b79b72eec628bb5df",
+  "baselineToolSha256": "a077528d21f379740ba73c22859d4579ebb3690fb4712378e8f6805384d7c20c",
+  "candidateToolSha256": "49a125e5f3dc881ef44f543f3544563a0b10c6f76d88f73379bcd4937468baac",
+  "node": "v24.24.0",
+  "currentBaselineNote": "Pinned latest Website and Hotel Pagination data are currently identical to their canonical sources; the committed generator replaces both file inodes, not their content, on those exact bytes. Independent ordinary authored marker fixture shows actual bytes lost if there is a legitimate unrelated difference.",
+  "mapResults": [
+    {
+      "path": "docs/map-sources/iran-provinces.vector.json",
+      "sha256": "228b628904c1fa726ce2dc8c90de6522a44ba8aa2f2c1e307f2e1e6fb98994ef",
+      "bytes": 9615839,
+      "dimensions": [
+        1000,
+        908.12
+      ],
+      "regionCount": 31,
+      "cityCount": 69673,
+      "pathCount": 73,
+      "sameBytesAsPinnedAndBaseline": true
+    },
+    {
+      "path": "docs/map-sources/world-countries.vector.json",
+      "sha256": "44143a18e245f68903230236013ddbc11dc06c97e48f92891fd7060d251fe8c1",
+      "bytes": 163691,
+      "dimensions": [
+        1000,
+        500
+      ],
+      "regionCount": 177,
+      "cityCount": 0,
+      "pathCount": 288,
+      "sameBytesAsPinnedAndBaseline": true
+    }
+  ],
+  "resumeMapMirror": {
+    "path": "server/Editor/parts/scripts/nsp-resume-map.js",
+    "sha256": "2facb9ab6d445830e6174efe5165d41760ad228e94eb6c92c353179a406698ce",
+    "equalsExactCanonicalAndPinned": true
+  },
+  "cases": [
+    {
+      "case": "verified-old-omitted-map-include",
+      "version": "as-committed",
+      "exit": 1,
+      "changedBytes": [
+        "docs/map-sources/iran-provinces.vector.json",
+        "docs/map-sources/world-countries.vector.json"
+      ],
+      "untouchedNonMapFiles": true,
+      "beforeWatched": {
+        "docs/map-sources/iran-provinces.vector.json": "5d04a21b3f669a17649932624afad0948c893707f9308bd578f634dee162a3e0",
+        "docs/map-sources/world-countries.vector.json": "c60d22b9efae7630e7f92dc6e8ac3ebb8014dc9929e193c9b41be81e28a22cc9",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js": "61eff90f4377de23be1d55def959bb1f542161acfbe75ea0b1298886df5114da",
+        "server/Editor/parts/scripts/nsp-resume-map.js": "db49d3cd8f09a3ec93b859dfd40eb4a632d956f19bdc1fa3524884dbcf35cae2",
+        "server/Editor/parts/scripts/nsp-website.js": "6e794c6a941f09f5592a6c4771f88252a77f46ac54239871bde22cab82278d83"
+      },
+      "afterWatched": {
+        "docs/map-sources/iran-provinces.vector.json": "228b628904c1fa726ce2dc8c90de6522a44ba8aa2f2c1e307f2e1e6fb98994ef",
+        "docs/map-sources/world-countries.vector.json": "44143a18e245f68903230236013ddbc11dc06c97e48f92891fd7060d251fe8c1",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js": "61eff90f4377de23be1d55def959bb1f542161acfbe75ea0b1298886df5114da",
+        "server/Editor/parts/scripts/nsp-resume-map.js": "db49d3cd8f09a3ec93b859dfd40eb4a632d956f19bdc1fa3524884dbcf35cae2",
+        "server/Editor/parts/scripts/nsp-website.js": "6e794c6a941f09f5592a6c4771f88252a77f46ac54239871bde22cab82278d83"
+      },
+      "replacedUnrelatedInodes": [],
+      "stderr": "<disposable-lab>/verified-old-omitted-map-include/scripts/prepare-iran-map.cjs:84\n if(template.split('<!-- NSP:include '+token+' -->').length!==2)throw Error('Missing or ambiguous editor include: '+token);\n                                                                ^\n\nError: Missing or ambiguous editor include: @iran-map\n    at Object.<anonymous> (<disposable-lab>/verified-old-omitted-map-include/scripts/prepare-iran-map.cjs:84:71)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\n\nNode.js v24.24.0\n"
+    },
+    {
+      "case": "verified-old-normal-authored-inputs",
+      "version": "as-committed",
+      "exit": 0,
+      "changedBytes": [
+        "docs/map-sources/iran-provinces.vector.json",
+        "docs/map-sources/world-countries.vector.json",
+        "server/Editor/parts/scripts/nsp-resume-map.js"
+      ],
+      "untouchedNonMapFiles": true,
+      "beforeWatched": {
+        "docs/map-sources/iran-provinces.vector.json": "5d04a21b3f669a17649932624afad0948c893707f9308bd578f634dee162a3e0",
+        "docs/map-sources/world-countries.vector.json": "c60d22b9efae7630e7f92dc6e8ac3ebb8014dc9929e193c9b41be81e28a22cc9",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js": "61eff90f4377de23be1d55def959bb1f542161acfbe75ea0b1298886df5114da",
+        "server/Editor/parts/scripts/nsp-resume-map.js": "db49d3cd8f09a3ec93b859dfd40eb4a632d956f19bdc1fa3524884dbcf35cae2",
+        "server/Editor/parts/scripts/nsp-website.js": "6e794c6a941f09f5592a6c4771f88252a77f46ac54239871bde22cab82278d83"
+      },
+      "afterWatched": {
+        "docs/map-sources/iran-provinces.vector.json": "228b628904c1fa726ce2dc8c90de6522a44ba8aa2f2c1e307f2e1e6fb98994ef",
+        "docs/map-sources/world-countries.vector.json": "44143a18e245f68903230236013ddbc11dc06c97e48f92891fd7060d251fe8c1",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js": "61eff90f4377de23be1d55def959bb1f542161acfbe75ea0b1298886df5114da",
+        "server/Editor/parts/scripts/nsp-resume-map.js": "2facb9ab6d445830e6174efe5165d41760ad228e94eb6c92c353179a406698ce",
+        "server/Editor/parts/scripts/nsp-website.js": "6e794c6a941f09f5592a6c4771f88252a77f46ac54239871bde22cab82278d83"
+      },
+      "replacedUnrelatedInodes": [
+        "server/Editor/parts/scripts/nsp-website.js",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js"
+      ],
+      "stderr": ""
+    },
+    {
+      "case": "verified-old-with-independent-ordinary-authored-mirror",
+      "version": "as-committed",
+      "exit": 0,
+      "changedBytes": [
+        "docs/map-sources/iran-provinces.vector.json",
+        "docs/map-sources/world-countries.vector.json",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js",
+        "server/Editor/parts/scripts/nsp-resume-map.js",
+        "server/Editor/parts/scripts/nsp-website.js"
+      ],
+      "untouchedNonMapFiles": false,
+      "beforeWatched": {
+        "docs/map-sources/iran-provinces.vector.json": "5d04a21b3f669a17649932624afad0948c893707f9308bd578f634dee162a3e0",
+        "docs/map-sources/world-countries.vector.json": "c60d22b9efae7630e7f92dc6e8ac3ebb8014dc9929e193c9b41be81e28a22cc9",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js": "b32161e9e39ff6d715519e9e6b5cfb34494ced07ed9d4b46920272a84e69e398",
+        "server/Editor/parts/scripts/nsp-resume-map.js": "db49d3cd8f09a3ec93b859dfd40eb4a632d956f19bdc1fa3524884dbcf35cae2",
+        "server/Editor/parts/scripts/nsp-website.js": "82e7aa1d137c6e87b76c209ce1760dd4387e8c3b06b9c04d95a09ec1edda4097"
+      },
+      "afterWatched": {
+        "docs/map-sources/iran-provinces.vector.json": "228b628904c1fa726ce2dc8c90de6522a44ba8aa2f2c1e307f2e1e6fb98994ef",
+        "docs/map-sources/world-countries.vector.json": "44143a18e245f68903230236013ddbc11dc06c97e48f92891fd7060d251fe8c1",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js": "61eff90f4377de23be1d55def959bb1f542161acfbe75ea0b1298886df5114da",
+        "server/Editor/parts/scripts/nsp-resume-map.js": "2facb9ab6d445830e6174efe5165d41760ad228e94eb6c92c353179a406698ce",
+        "server/Editor/parts/scripts/nsp-website.js": "6e794c6a941f09f5592a6c4771f88252a77f46ac54239871bde22cab82278d83"
+      },
+      "replacedUnrelatedInodes": [
+        "server/Editor/parts/scripts/nsp-website.js",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js"
+      ],
+      "stderr": ""
+    },
+    {
+      "case": "verified-candidate-with-independent-ordinary-authored-mirror",
+      "version": "candidate",
+      "exit": 0,
+      "changedBytes": [
+        "docs/map-sources/iran-provinces.vector.json",
+        "docs/map-sources/world-countries.vector.json",
+        "server/Editor/parts/scripts/nsp-resume-map.js"
+      ],
+      "untouchedNonMapFiles": true,
+      "beforeWatched": {
+        "docs/map-sources/iran-provinces.vector.json": "5d04a21b3f669a17649932624afad0948c893707f9308bd578f634dee162a3e0",
+        "docs/map-sources/world-countries.vector.json": "c60d22b9efae7630e7f92dc6e8ac3ebb8014dc9929e193c9b41be81e28a22cc9",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js": "b32161e9e39ff6d715519e9e6b5cfb34494ced07ed9d4b46920272a84e69e398",
+        "server/Editor/parts/scripts/nsp-resume-map.js": "db49d3cd8f09a3ec93b859dfd40eb4a632d956f19bdc1fa3524884dbcf35cae2",
+        "server/Editor/parts/scripts/nsp-website.js": "82e7aa1d137c6e87b76c209ce1760dd4387e8c3b06b9c04d95a09ec1edda4097"
+      },
+      "afterWatched": {
+        "docs/map-sources/iran-provinces.vector.json": "228b628904c1fa726ce2dc8c90de6522a44ba8aa2f2c1e307f2e1e6fb98994ef",
+        "docs/map-sources/world-countries.vector.json": "44143a18e245f68903230236013ddbc11dc06c97e48f92891fd7060d251fe8c1",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js": "b32161e9e39ff6d715519e9e6b5cfb34494ced07ed9d4b46920272a84e69e398",
+        "server/Editor/parts/scripts/nsp-resume-map.js": "2facb9ab6d445830e6174efe5165d41760ad228e94eb6c92c353179a406698ce",
+        "server/Editor/parts/scripts/nsp-website.js": "82e7aa1d137c6e87b76c209ce1760dd4387e8c3b06b9c04d95a09ec1edda4097"
+      },
+      "replacedUnrelatedInodes": [],
+      "stderr": ""
+    },
+    {
+      "case": "verified-candidate-@world-mapmissing",
+      "version": "candidate",
+      "exit": 1,
+      "changedBytes": [],
+      "untouchedNonMapFiles": true,
+      "beforeWatched": {
+        "docs/map-sources/iran-provinces.vector.json": "5d04a21b3f669a17649932624afad0948c893707f9308bd578f634dee162a3e0",
+        "docs/map-sources/world-countries.vector.json": "c60d22b9efae7630e7f92dc6e8ac3ebb8014dc9929e193c9b41be81e28a22cc9",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js": "61eff90f4377de23be1d55def959bb1f542161acfbe75ea0b1298886df5114da",
+        "server/Editor/parts/scripts/nsp-resume-map.js": "db49d3cd8f09a3ec93b859dfd40eb4a632d956f19bdc1fa3524884dbcf35cae2",
+        "server/Editor/parts/scripts/nsp-website.js": "6e794c6a941f09f5592a6c4771f88252a77f46ac54239871bde22cab82278d83"
+      },
+      "afterWatched": {
+        "docs/map-sources/iran-provinces.vector.json": "5d04a21b3f669a17649932624afad0948c893707f9308bd578f634dee162a3e0",
+        "docs/map-sources/world-countries.vector.json": "c60d22b9efae7630e7f92dc6e8ac3ebb8014dc9929e193c9b41be81e28a22cc9",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js": "61eff90f4377de23be1d55def959bb1f542161acfbe75ea0b1298886df5114da",
+        "server/Editor/parts/scripts/nsp-resume-map.js": "db49d3cd8f09a3ec93b859dfd40eb4a632d956f19bdc1fa3524884dbcf35cae2",
+        "server/Editor/parts/scripts/nsp-website.js": "6e794c6a941f09f5592a6c4771f88252a77f46ac54239871bde22cab82278d83"
+      },
+      "replacedUnrelatedInodes": [],
+      "stderr": "<disposable-lab>/verified-candidate-@world-mapmissing/scripts/prepare-iran-map.cjs:8\n if(template.split('<!-- NSP:include '+token+' -->').length!==2)throw Error('Missing or ambiguous editor include: '+token);\n                                                                ^\n\nError: Missing or ambiguous editor include: @world-map\n    at Object.<anonymous> (<disposable-lab>/verified-candidate-@world-mapmissing/scripts/prepare-iran-map.cjs:8:71)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\n\nNode.js v24.24.0\n"
+    },
+    {
+      "case": "verified-candidate-@iran-mapduplicate",
+      "version": "candidate",
+      "exit": 1,
+      "changedBytes": [],
+      "untouchedNonMapFiles": true,
+      "beforeWatched": {
+        "docs/map-sources/iran-provinces.vector.json": "5d04a21b3f669a17649932624afad0948c893707f9308bd578f634dee162a3e0",
+        "docs/map-sources/world-countries.vector.json": "c60d22b9efae7630e7f92dc6e8ac3ebb8014dc9929e193c9b41be81e28a22cc9",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js": "61eff90f4377de23be1d55def959bb1f542161acfbe75ea0b1298886df5114da",
+        "server/Editor/parts/scripts/nsp-resume-map.js": "db49d3cd8f09a3ec93b859dfd40eb4a632d956f19bdc1fa3524884dbcf35cae2",
+        "server/Editor/parts/scripts/nsp-website.js": "6e794c6a941f09f5592a6c4771f88252a77f46ac54239871bde22cab82278d83"
+      },
+      "afterWatched": {
+        "docs/map-sources/iran-provinces.vector.json": "5d04a21b3f669a17649932624afad0948c893707f9308bd578f634dee162a3e0",
+        "docs/map-sources/world-countries.vector.json": "c60d22b9efae7630e7f92dc6e8ac3ebb8014dc9929e193c9b41be81e28a22cc9",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js": "61eff90f4377de23be1d55def959bb1f542161acfbe75ea0b1298886df5114da",
+        "server/Editor/parts/scripts/nsp-resume-map.js": "db49d3cd8f09a3ec93b859dfd40eb4a632d956f19bdc1fa3524884dbcf35cae2",
+        "server/Editor/parts/scripts/nsp-website.js": "6e794c6a941f09f5592a6c4771f88252a77f46ac54239871bde22cab82278d83"
+      },
+      "replacedUnrelatedInodes": [],
+      "stderr": "<disposable-lab>/verified-candidate-@iran-mapduplicate/scripts/prepare-iran-map.cjs:8\n if(template.split('<!-- NSP:include '+token+' -->').length!==2)throw Error('Missing or ambiguous editor include: '+token);\n                                                                ^\n\nError: Missing or ambiguous editor include: @iran-map\n    at Object.<anonymous> (<disposable-lab>/verified-candidate-@iran-mapduplicate/scripts/prepare-iran-map.cjs:8:71)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\n\nNode.js v24.24.0\n"
+    },
+    {
+      "case": "verified-candidate-nsp-resume-map.jsmissing",
+      "version": "candidate",
+      "exit": 1,
+      "changedBytes": [],
+      "untouchedNonMapFiles": true,
+      "beforeWatched": {
+        "docs/map-sources/iran-provinces.vector.json": "5d04a21b3f669a17649932624afad0948c893707f9308bd578f634dee162a3e0",
+        "docs/map-sources/world-countries.vector.json": "c60d22b9efae7630e7f92dc6e8ac3ebb8014dc9929e193c9b41be81e28a22cc9",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js": "61eff90f4377de23be1d55def959bb1f542161acfbe75ea0b1298886df5114da",
+        "server/Editor/parts/scripts/nsp-resume-map.js": "db49d3cd8f09a3ec93b859dfd40eb4a632d956f19bdc1fa3524884dbcf35cae2",
+        "server/Editor/parts/scripts/nsp-website.js": "6e794c6a941f09f5592a6c4771f88252a77f46ac54239871bde22cab82278d83"
+      },
+      "afterWatched": {
+        "docs/map-sources/iran-provinces.vector.json": "5d04a21b3f669a17649932624afad0948c893707f9308bd578f634dee162a3e0",
+        "docs/map-sources/world-countries.vector.json": "c60d22b9efae7630e7f92dc6e8ac3ebb8014dc9929e193c9b41be81e28a22cc9",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js": "61eff90f4377de23be1d55def959bb1f542161acfbe75ea0b1298886df5114da",
+        "server/Editor/parts/scripts/nsp-resume-map.js": "db49d3cd8f09a3ec93b859dfd40eb4a632d956f19bdc1fa3524884dbcf35cae2",
+        "server/Editor/parts/scripts/nsp-website.js": "6e794c6a941f09f5592a6c4771f88252a77f46ac54239871bde22cab82278d83"
+      },
+      "replacedUnrelatedInodes": [],
+      "stderr": "<disposable-lab>/verified-candidate-nsp-resume-map.jsmissing/scripts/prepare-iran-map.cjs:8\n if(template.split('<!-- NSP:include '+token+' -->').length!==2)throw Error('Missing or ambiguous editor include: '+token);\n                                                                ^\n\nError: Missing or ambiguous editor include: parts/scripts/nsp-resume-map.js\n    at Object.<anonymous> (<disposable-lab>/verified-candidate-nsp-resume-map.jsmissing/scripts/prepare-iran-map.cjs:8:71)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\n\nNode.js v24.24.0\n"
+    },
+    {
+      "case": "verified-candidate-ordinary-replacement-failure",
+      "version": "candidate",
+      "exit": 1,
+      "changedBytes": [],
+      "untouchedNonMapFiles": true,
+      "beforeWatched": {
+        "docs/map-sources/iran-provinces.vector.json": "5d04a21b3f669a17649932624afad0948c893707f9308bd578f634dee162a3e0",
+        "docs/map-sources/world-countries.vector.json": "c60d22b9efae7630e7f92dc6e8ac3ebb8014dc9929e193c9b41be81e28a22cc9",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js": "61eff90f4377de23be1d55def959bb1f542161acfbe75ea0b1298886df5114da",
+        "server/Editor/parts/scripts/nsp-resume-map.js": "db49d3cd8f09a3ec93b859dfd40eb4a632d956f19bdc1fa3524884dbcf35cae2",
+        "server/Editor/parts/scripts/nsp-website.js": "6e794c6a941f09f5592a6c4771f88252a77f46ac54239871bde22cab82278d83"
+      },
+      "afterWatched": {
+        "docs/map-sources/iran-provinces.vector.json": "5d04a21b3f669a17649932624afad0948c893707f9308bd578f634dee162a3e0",
+        "docs/map-sources/world-countries.vector.json": "c60d22b9efae7630e7f92dc6e8ac3ebb8014dc9929e193c9b41be81e28a22cc9",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js": "61eff90f4377de23be1d55def959bb1f542161acfbe75ea0b1298886df5114da",
+        "server/Editor/parts/scripts/nsp-resume-map.js": "db49d3cd8f09a3ec93b859dfd40eb4a632d956f19bdc1fa3524884dbcf35cae2",
+        "server/Editor/parts/scripts/nsp-website.js": "6e794c6a941f09f5592a6c4771f88252a77f46ac54239871bde22cab82278d83"
+      },
+      "replacedUnrelatedInodes": [],
+      "stderr": "<disposable-lab>/verified-candidate-ordinary-replacement-failure/scripts/prepare-iran-map.cjs:121\n throw error;\n ^\n\nError: ordinary disposable rename failure after first target\n    at fs.renameSync (<disposable-lab>/ordinary-rename-fixture.cjs:4:18)\n    at Object.<anonymous> (<disposable-lab>/verified-candidate-ordinary-replacement-failure/scripts/prepare-iran-map.cjs:106:6)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\n\nNode.js v24.24.0\n"
+    },
+    {
+      "case": "verified-candidate-unrelated-missing-marker",
+      "version": "candidate",
+      "exit": 0,
+      "changedBytes": [
+        "docs/map-sources/iran-provinces.vector.json",
+        "docs/map-sources/world-countries.vector.json",
+        "server/Editor/parts/scripts/nsp-resume-map.js"
+      ],
+      "untouchedNonMapFiles": true,
+      "beforeWatched": {
+        "docs/map-sources/iran-provinces.vector.json": "5d04a21b3f669a17649932624afad0948c893707f9308bd578f634dee162a3e0",
+        "docs/map-sources/world-countries.vector.json": "c60d22b9efae7630e7f92dc6e8ac3ebb8014dc9929e193c9b41be81e28a22cc9",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js": "61eff90f4377de23be1d55def959bb1f542161acfbe75ea0b1298886df5114da",
+        "server/Editor/parts/scripts/nsp-resume-map.js": "db49d3cd8f09a3ec93b859dfd40eb4a632d956f19bdc1fa3524884dbcf35cae2",
+        "server/Editor/parts/scripts/nsp-website.js": "6e794c6a941f09f5592a6c4771f88252a77f46ac54239871bde22cab82278d83"
+      },
+      "afterWatched": {
+        "docs/map-sources/iran-provinces.vector.json": "228b628904c1fa726ce2dc8c90de6522a44ba8aa2f2c1e307f2e1e6fb98994ef",
+        "docs/map-sources/world-countries.vector.json": "44143a18e245f68903230236013ddbc11dc06c97e48f92891fd7060d251fe8c1",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js": "61eff90f4377de23be1d55def959bb1f542161acfbe75ea0b1298886df5114da",
+        "server/Editor/parts/scripts/nsp-resume-map.js": "2facb9ab6d445830e6174efe5165d41760ad228e94eb6c92c353179a406698ce",
+        "server/Editor/parts/scripts/nsp-website.js": "6e794c6a941f09f5592a6c4771f88252a77f46ac54239871bde22cab82278d83"
+      },
+      "replacedUnrelatedInodes": [],
+      "stderr": ""
+    },
+    {
+      "case": "verified-candidate-pinned-map-success",
+      "version": "candidate",
+      "exit": 0,
+      "changedBytes": [
+        "docs/map-sources/iran-provinces.vector.json",
+        "docs/map-sources/world-countries.vector.json",
+        "server/Editor/parts/scripts/nsp-resume-map.js"
+      ],
+      "untouchedNonMapFiles": true,
+      "beforeWatched": {
+        "docs/map-sources/iran-provinces.vector.json": "5d04a21b3f669a17649932624afad0948c893707f9308bd578f634dee162a3e0",
+        "docs/map-sources/world-countries.vector.json": "c60d22b9efae7630e7f92dc6e8ac3ebb8014dc9929e193c9b41be81e28a22cc9",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js": "61eff90f4377de23be1d55def959bb1f542161acfbe75ea0b1298886df5114da",
+        "server/Editor/parts/scripts/nsp-resume-map.js": "db49d3cd8f09a3ec93b859dfd40eb4a632d956f19bdc1fa3524884dbcf35cae2",
+        "server/Editor/parts/scripts/nsp-website.js": "6e794c6a941f09f5592a6c4771f88252a77f46ac54239871bde22cab82278d83"
+      },
+      "afterWatched": {
+        "docs/map-sources/iran-provinces.vector.json": "228b628904c1fa726ce2dc8c90de6522a44ba8aa2f2c1e307f2e1e6fb98994ef",
+        "docs/map-sources/world-countries.vector.json": "44143a18e245f68903230236013ddbc11dc06c97e48f92891fd7060d251fe8c1",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js": "61eff90f4377de23be1d55def959bb1f542161acfbe75ea0b1298886df5114da",
+        "server/Editor/parts/scripts/nsp-resume-map.js": "2facb9ab6d445830e6174efe5165d41760ad228e94eb6c92c353179a406698ce",
+        "server/Editor/parts/scripts/nsp-website.js": "6e794c6a941f09f5592a6c4771f88252a77f46ac54239871bde22cab82278d83"
+      },
+      "replacedUnrelatedInodes": [],
+      "stderr": ""
+    },
+    {
+      "case": "verified-candidate-pinned-map-success",
+      "version": "candidate-no-op-rerun",
+      "exit": 0,
+      "changedBytes": [],
+      "untouchedNonMapFiles": true,
+      "beforeWatched": {
+        "docs/map-sources/iran-provinces.vector.json": "228b628904c1fa726ce2dc8c90de6522a44ba8aa2f2c1e307f2e1e6fb98994ef",
+        "docs/map-sources/world-countries.vector.json": "44143a18e245f68903230236013ddbc11dc06c97e48f92891fd7060d251fe8c1",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js": "61eff90f4377de23be1d55def959bb1f542161acfbe75ea0b1298886df5114da",
+        "server/Editor/parts/scripts/nsp-resume-map.js": "2facb9ab6d445830e6174efe5165d41760ad228e94eb6c92c353179a406698ce",
+        "server/Editor/parts/scripts/nsp-website.js": "6e794c6a941f09f5592a6c4771f88252a77f46ac54239871bde22cab82278d83"
+      },
+      "afterWatched": {
+        "docs/map-sources/iran-provinces.vector.json": "228b628904c1fa726ce2dc8c90de6522a44ba8aa2f2c1e307f2e1e6fb98994ef",
+        "docs/map-sources/world-countries.vector.json": "44143a18e245f68903230236013ddbc11dc06c97e48f92891fd7060d251fe8c1",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js": "61eff90f4377de23be1d55def959bb1f542161acfbe75ea0b1298886df5114da",
+        "server/Editor/parts/scripts/nsp-resume-map.js": "2facb9ab6d445830e6174efe5165d41760ad228e94eb6c92c353179a406698ce",
+        "server/Editor/parts/scripts/nsp-website.js": "6e794c6a941f09f5592a6c4771f88252a77f46ac54239871bde22cab82278d83"
+      },
+      "replacedUnrelatedInodes": [],
+      "stderr": ""
+    }
+  ]
+}
