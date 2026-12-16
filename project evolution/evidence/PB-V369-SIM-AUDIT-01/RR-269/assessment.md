@@ -1,0 +1,4 @@
+# RR-269 — Workspace model and bootstrap
+Both exact V400 paths reviewed through all 2,776 lines. Live witnesses retain RR-121/122/123/125–133 and synthetic real project transfer RR-231/241; known RR-124 copied asset ownership and RR-134 media/copy follow-ups were not closed by this audit.
+
+One independently verified model inconsistency: workspace-model.js:498–499 ensures each unpinned component block's parent exists but does not check a cyclic parent relation; the pinned branch already checks that topology at 318–325. Under a VM with the exact model and exact Illustrator primitive module, valid two-level Region accepted, ordinary missing-parent model rejected, ordinary circular two-block model incorrectly accepted. This is an editor model-only integrity observation, not a browser/database or access claim. RR-376 is separately registered; RR-354 remains the broader server semantic gate.

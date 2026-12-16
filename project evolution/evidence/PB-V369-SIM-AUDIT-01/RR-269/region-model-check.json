@@ -1,0 +1,35 @@
+{
+  "status": "FAIL",
+  "throughExactClientModel": true,
+  "valid": {
+    "accepted": true,
+    "parents": [
+      [
+        "outer",
+        null
+      ],
+      [
+        "inner",
+        "outer"
+      ]
+    ]
+  },
+  "missing": {
+    "accepted": false,
+    "message": "والد Region Block در تعریف کامپوننت پیدا نشد."
+  },
+  "circular": {
+    "accepted": true,
+    "parents": [
+      [
+        "outer",
+        "inner"
+      ],
+      [
+        "inner",
+        "outer"
+      ]
+    ]
+  },
+  "serverOrDatabaseRun": false
+}

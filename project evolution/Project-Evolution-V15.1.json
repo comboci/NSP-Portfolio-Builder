@@ -10090,14 +10090,14 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: normalization and model invariants, project/portfolio CRUD, imports, menu mapping, ownership, global catalogs. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Next exact registered source audit begun.",
+      "observed": "2,776 exact V400 model/bootstrap lines read. Actual exact-model check: nested Region accepted, missing parent rejected, circular Region relation incorrectly accepted. RR-376 registered; model level only. RR-306 and RR-354 remain independent.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. normalization and model invariants, project/portfolio CRUD, imports, menu mapping, ownership, global catalogs.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
@@ -10134,20 +10134,22 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: selection, transform, undo, drag lifecycle, input validation, layer ownership, transaction boundaries. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Next exact registered source audit begun.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. selection, transform, undo, drag lifecycle, input validation, layer ownership, transaction boundaries.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -10156,7 +10158,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/Editor/parts/fragments/editor-inspector.js",
         "server/Editor/parts/fragments/editor-pointer.js",
@@ -14790,6 +14792,45 @@
       "source_paths": [
         "server/Editor/parts/scripts/v74-storage.js"
       ]
+    },
+    {
+      "id": "RR-376",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 286,
+      "phase": "19-FOLLOW-UP",
+      "title": "Reject circular Region parent relations in ordinary custom component models",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Isolated editor normalize/import of ordinary custom component Region hierarchy",
+      "reproduction_steps": [
+        "Run exact client model with a nested valid component, missing parent, and circular parent relation.",
+        "Align normal/pinned validation; rerun authentic nested component editor save/import, with actual visible screenshots and SQLite readback."
+      ],
+      "observed": "Actual V400 model test accepts circular parents despite correctly rejecting missing parent; pinned branch has a cycle check. Browser/server effect not verified.",
+      "expected": "Accept legitimate Region trees; reject inconsistent topology clearly without rewriting prior owned projects or backup.",
+      "severity": "medium",
+      "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-269"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/fragments/workspace-model.js"
+      ]
     }
   ],
   "defects": [],
@@ -15803,11 +15844,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-269",
+    "current_task": "RR-270",
     "execution_summary": {
       "NOT_RUN": 33,
       "PASS": 200,
-      "FAIL": 43,
+      "FAIL": 44,
       "BLOCKED": 7,
       "IN_PROGRESS": 2
     },
@@ -15834,12 +15875,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-269",
-      "recorded_at": "2026-12-16T04:11:06.647617+00:00",
+      "task": "RR-270",
+      "recorded_at": "2026-12-16T04:14:03.764706+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "4ef4f9f2471671721406f47c2a99c3ac01bb922f",
-      "input_tree": "d58c536cda3d2f7380d59ac3dc4fa6450d09171b",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-269/manifest.json"
+      "input_commit": "7583c420ccf19c01515181a2c8187c1bfbdb99c8",
+      "input_tree": "6f2f68e3fdc41cbf19dcefdae688c0803473277e",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
