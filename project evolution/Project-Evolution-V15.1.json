@@ -11849,8 +11849,8 @@
       "expected": "Closing prompt restores keyboard focus to its initiating visible control without stealing focus from a newer user action.",
       "severity": "high",
       "source_commit": "80675c903863a4be8860032e13af4c1d297137ea",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "5f2b26ff86430d9ea4a7aca869b33da572ac5a82",
+      "fix_version": "403.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -11888,22 +11888,21 @@
         "Copy project using actual UI; inspect its image digest and related registered asset associations directly in disposable SQLite.",
         "If needed, implement a transactional explicit copy contract limited to target newly created within the same confirmed operation and only intended referenced assets; do not broaden asset access."
       ],
-      "observed": "Confirmed twice on actual isolated SQLite: copied page points at exact intended shared image digest which remains physically retrievable; scoped relation exists for source only. No unsupported claim of inaccessible image, no schema or authorization change. V394 RR-190 reconfirmed independently: two distinct owner assets, copied reference correct bytes but no copied PB_ProjectAsset edge. No SQL orphan and no owner crossover.",
+      "observed": "V403 actual ordinary browser project Copy HTTP 200. Exact expected synthetic image bytes present; newly created copy lacks registered edge. Unreferenced registered image and physical catalog unaffected. Implementing transactional scoped projection and normal regression.",
       "expected": "Copied page remains functional and its legitimate scoped asset association is explicit, with no duplication of physical bytes or access broadening.",
       "severity": "high",
       "source_commit": "f963b8bd9c1f4292de706dfa5e319f6f8d63794c",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-124"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/manifest.json",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-190/results.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/manifest.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -11913,7 +11912,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/Frontend/src/portfolio.css",
         "server/Frontend/src/runtime.ts"
@@ -16794,13 +16793,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-305",
+    "current_task": "RR-306",
     "execution_summary": {
       "NOT_RUN": 33,
       "PASS": 207,
-      "FAIL": 57,
+      "FAIL": 56,
       "BLOCKED": 8,
-      "IN_PROGRESS": 2
+      "IN_PROGRESS": 3
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -16825,12 +16824,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-305",
-      "recorded_at": "2026-12-16T05:31:51.516707+00:00",
-      "execution_status": "PASS",
-      "input_commit": "9affac9a58bce3e19d0ba81cb66822ac75c37ddf",
-      "input_tree": "65ef136f6f5bcdc7a215a7e8160092ed0850dc2d",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-305/manifest.json"
+      "task": "RR-306",
+      "recorded_at": "2026-12-16T05:34:22.139539+00:00",
+      "execution_status": "IN_PROGRESS",
+      "input_commit": "7e5ce44331c28409ad389a0fcdda1922b37fd620",
+      "input_tree": "c8c687560c957588973d271a6cdfab758e93a335",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -16942,9 +16941,9 @@
       "RR-397"
     ],
     "follow_up_count": 107,
-    "candidate_commit": "a37ab43c9cfac567c4f716d382d84b503866431d",
-    "candidate_tree": "01bbeca8f1dd9d14893291bc785ec1ea90d39c3c",
-    "candidate_version": "402.0.0",
+    "candidate_commit": "5f2b26ff86430d9ea4a7aca869b33da572ac5a82",
+    "candidate_tree": "0af9aa684232e208f09ab368646c57b78b6a1803",
+    "candidate_version": "403.0.0",
     "latest_interim_build_source_commit": "ad4466621d216740d9ba153144aa251744d736bc",
     "latest_interim_build_dll_sha256": "3c48e6960cef26ab88b0d63a9244951131f5da6d9b28c612eed96f4acfbc6fca"
   }
