@@ -10396,14 +10396,14 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: all actual routes, media, docking, nav, text flow, context menus, history, async events and unreachable branches. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Next exact registered source audit begun.",
+      "observed": "Complete source audit of 27 pinned files and 5,933 lines. Real Chromium modal focus escape confirmed with exact SQLite unchanged (RR-384); benign exact Node Editorial sections optional field terminates rendering (RR-385). Follow-ups registered, no unrelated changes.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. all actual routes, media, docking, nav, text flow, context menus, history, async events and unreachable branches.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
@@ -10465,20 +10465,22 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: CSS scoping, layout, print, RTL, scroll, mobile; seed validity and no hidden data substitutions. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Next exact registered source audit begun.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. CSS scoping, layout, print, RTL, scroll, mobile; seed validity and no hidden data substitutions.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-276/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -10487,7 +10489,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/Editor/parts/data/seed.json",
         "server/Editor/parts/styles/base.css",
@@ -15120,6 +15122,86 @@
         "server/Editor/parts/scripts/v355-data-query.js",
         "server/Frontend/src/QueryBuilder.tsx"
       ]
+    },
+    {
+      "id": "RR-384",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 294,
+      "phase": "19-FOLLOW-UP",
+      "title": "Keep keyboard focus in the actual template chooser until it closes",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Editor page card > template chooser > Tab and Shift+Tab",
+      "reproduction_steps": [
+        "Repeat the exact linked control on a disposable workspace before and after the narrow fix; preserve original behavior and publish verified results only.",
+        "Capture real browser output and persisted/unchanged revision where visually applicable."
+      ],
+      "observed": "Published V400 Chromium recorded true focus in policy editor behind visible Ant/legacy template dialog after walking forward Tab. Escape closed, no browser PUT, actual SQLite revision 25 and FK clean. Two actual PNG and detailed active root audit recorded.",
+      "expected": "Focus starts in the live visible dialog, stays there during cycling or ancillary actions and returns to the initiating control on close, preserving cancellation and successful replacement (including RR-318).",
+      "severity": "medium",
+      "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-275"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/v137-page-first-model.js",
+        "server/Frontend/src/legacy-surface.tsx"
+      ]
+    },
+    {
+      "id": "RR-385",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 295,
+      "phase": "19-FOLLOW-UP",
+      "title": "Reject malformed optional page IDs before replacing editorial sections document",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Catalog structure > SECTIONS_STRUCTURE.json import",
+      "reproduction_steps": [
+        "Repeat the exact linked control on a disposable workspace before and after the narrow fix; preserve original behavior and publish verified results only.",
+        "Capture real browser output and persisted/unchanged revision where visually applicable."
+      ],
+      "observed": "Actual pure module with exact normal dedicated JSON renders; changing only BINDER_COVER page_ids to a nonempty string passes validate, then render .join throws without rejection. No visual failure claimed.",
+      "expected": "Optional page IDs must use the supported array format (or explicit documented migration), malformed import shows feedback and retains last-good document and order. Verify normal browser import/export and controls.",
+      "severity": "medium",
+      "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-275"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/v261-editorial-sections.js",
+        "Portfolio Instruction/SECTIONS_STRUCTURE.json"
+      ]
     }
   ],
   "defects": [],
@@ -16133,11 +16215,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-275",
+    "current_task": "RR-276",
     "execution_summary": {
-      "NOT_RUN": 35,
+      "NOT_RUN": 36,
       "PASS": 200,
-      "FAIL": 49,
+      "FAIL": 50,
       "BLOCKED": 7,
       "IN_PROGRESS": 2
     },
@@ -16164,12 +16246,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-275",
-      "recorded_at": "2026-12-16T04:26:50.102562+00:00",
+      "task": "RR-276",
+      "recorded_at": "2026-12-16T04:34:42.623310+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "52d25f9899e9bc3a48b4c6b3d55ac2d6867f025a",
-      "input_tree": "f0dd26ee71360cc242d911912792c8948a1ce887",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-275/manifest.json"
+      "input_commit": "e63492186dcb59a90ed1a605c6bc78935ddf1d1d",
+      "input_tree": "f78d059b8646b8ab04856855e7b5891010984a02",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-276/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
