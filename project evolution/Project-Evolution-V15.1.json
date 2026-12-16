@@ -6828,14 +6828,14 @@
         "After create/copy/delete/import loops, compare canonical JSON, relational projections, asset references and orphan queries.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual lab project/media create, copy, delete and archive import lifecycle with canonical/projection/asset ownership and orphan accounting.",
+      "observed": "Ran all six real lifecycle inventories through create, copy, ZIP, delete, reimport. SQLite canonical/projection counts, identities, exact files, zero hard SQL orphan and FK violations all passed; unrelated private digest remained linked only to its owner and out of ZIP. Confirmed known RR-306: copy and reimported page references outlive original ownership links without explicit owning rows. No unrelated scope broadened; missing legitimate relationship prevents overall PASS.",
       "expected": "No foreign-owner data, orphan rows or duplicate IDs; actual DB hashes and SQL verification recorded.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -6868,21 +6868,23 @@
         "Read actual OfficeConnection and source Office controller where permitted; implement auth/login and auth/me with correct synthetic cookies and account fields.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Read-only parity source: actual NSPOffice AuthController blob 3d7b12e. Exact synthetic desktop login/me matching and NSPOffice.Auth; script tests direct no cookie / wrong credential 401. Actual PB test normal 200 and three independently rejected login-ID/me-ID/missing-cookie cases 503 plus wrong password upstream401. Saved config and canonical revision20 stay unchanged; loopback-only, no live Office or visual output.",
       "expected": "Valid simulator session verified; mismatch account and missing cookie rejected; real Office never contacted.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-191/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -6891,7 +6893,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-192",
@@ -6906,21 +6908,23 @@
         "From Settings enter mock URL/user/password, Test Connection then Save without retyping, reload.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual Settings browser Test 200 without saved file; retained masked password, immediate Save 200 with no retyping. Password field empty after Save and reload; exact URL, user and stable 64hex source ID. Server connection settings protected in mode0600 without plaintext or response credential leak; workspace unchanged rev20.",
       "expected": "V364 regression passes; stored identity correct, password cleared after save, no plaintext leakage.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-192/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -6929,7 +6933,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-193",
@@ -6944,21 +6948,23 @@
         "Switch between two independent simulator instances/users while testing/saving and while queries in flight.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Use two separate synthetic loopback Office instances with distinct accounts. Edit identity during held read, verify credential re-entry, actual B save and stale A rejection without new Office network requests.",
       "expected": "No reuse of old credentials or stale connection identity; reentry required and correct safe failure.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-193/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -6967,7 +6973,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-194",
@@ -11680,7 +11686,7 @@
         "Copy project using actual UI; inspect its image digest and related registered asset associations directly in disposable SQLite.",
         "If needed, implement a transactional explicit copy contract limited to target newly created within the same confirmed operation and only intended referenced assets; do not broaden asset access."
       ],
-      "observed": "Confirmed twice on actual isolated SQLite: copied page points at exact intended shared image digest which remains physically retrievable; scoped relation exists for source only. No unsupported claim of inaccessible image, no schema or authorization change.",
+      "observed": "Confirmed twice on actual isolated SQLite: copied page points at exact intended shared image digest which remains physically retrievable; scoped relation exists for source only. No unsupported claim of inaccessible image, no schema or authorization change. V394 RR-190 reconfirmed independently: two distinct owner assets, copied reference correct bytes but no copied PB_ProjectAsset edge. No SQL orphan and no owner crossover.",
       "expected": "Copied page remains functional and its legitimate scoped asset association is explicit, with no duplication of physical bytes or access broadening.",
       "severity": "high",
       "source_commit": "f963b8bd9c1f4292de706dfa5e319f6f8d63794c",
@@ -11694,7 +11700,8 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-190/results.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -13368,6 +13375,90 @@
         "server/PortfolioSqlStore.cs",
         "server/Editor/workspace-client.js"
       ]
+    },
+    {
+      "id": "RR-346",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 256,
+      "phase": "19-FOLLOW-UP",
+      "title": "Register legitimate project-scoped image edge after native ZIP import",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Visible tools and canvas of actually opened Portfolio page",
+      "reproduction_steps": [
+        "Use only the disposable exact private fixtures; compare canonical project data, ZIP manifest and independently read SQLite.",
+        "Record actual current result, repair only the proven case and verify preserved unrelated owner scope."
+      ],
+      "observed": "Actual V394 native ZIP reimport contains exact original library-backed SVG-free PNG bytes; legitimate page references exist but no PB_ProjectAsset importing owner row. Unrelated owner edge unchanged, no SQL orphans or FK violations.",
+      "expected": "Restore justified scoped association for imported checked assets, no unrelated owner grants or physical duplication.",
+      "severity": "high",
+      "source_commit": "f215c643e27495b9edd9110118de80fd29a6feeb",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-190"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-346/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/repository-bridge.js",
+        "server/PortfolioAssets.cs"
+      ]
+    },
+    {
+      "id": "RR-347",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 257,
+      "phase": "19-FOLLOW-UP",
+      "title": "Handle isolated managed URL image in portable project ZIP",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Visible tools and canvas of actually opened Portfolio page",
+      "reproduction_steps": [
+        "Use only the disposable exact private fixtures; compare canonical project data, ZIP manifest and independently read SQLite.",
+        "Record actual current result, repair only the proven case and verify preserved unrelated owner scope."
+      ],
+      "observed": "Actual V394 managed-URL-only archive passed CRC but archived only project.json preserving server-relative managed image path. Library-backed image exact digest independently archived; do not conflate direct embedded arbitrary object with valid library portability.",
+      "expected": "Convert eligible managed original to portable project member or explicitly warn/deny nonportable URLs; retain exact source owner constraint.",
+      "severity": "high",
+      "source_commit": "f215c643e27495b9edd9110118de80fd29a6feeb",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-190"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-347/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/repository-bridge.js",
+        "server/ProjectZip.cs"
+      ]
     }
   ],
   "defects": [],
@@ -14321,11 +14412,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-190",
+    "current_task": "RR-193",
     "execution_summary": {
-      "NOT_RUN": 103,
-      "PASS": 128,
-      "FAIL": 17,
+      "NOT_RUN": 100,
+      "PASS": 130,
+      "FAIL": 20,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
     },
@@ -14352,12 +14443,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-190",
-      "recorded_at": "2026-12-16T00:54:50.959271+00:00",
+      "task": "RR-193",
+      "recorded_at": "2026-12-16T01:00:57.942016+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "50710b5212be4dcb5b7a165795ece4638a4b422e",
-      "input_tree": "bc5389335608baf6cf7256a0523338b82a00bc16",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-190/manifest.json"
+      "input_commit": "f215c643e27495b9edd9110118de80fd29a6feeb",
+      "input_tree": "07fdc7af02aa8abc95d6afba44e3958375b1068e",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-193/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

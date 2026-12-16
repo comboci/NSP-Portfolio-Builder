@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "officeReference": {
+    "path": "src/NSPOffice.Api/Controllers/AuthController.cs",
+    "blob": "3d7b12e33be104cb93d1f95691a47176e2b7e66d",
+    "routes": [
+      "POST /api/v1/auth/login",
+      "GET /api/v1/auth/me"
+    ],
+    "sourceLines": [
+      [
+        17,
+        29
+      ],
+      [
+        113,
+        137
+      ],
+      [
+        149,
+        155
+      ]
+    ]
+  },
+  "directSimulator": {
+    "loginStatus": 200,
+    "cookieNames": [
+      "NSPOffice.Auth"
+    ],
+    "meStatus": 200,
+    "noCookieStatus": 401,
+    "wrongPasswordStatus": 401,
+    "identityExact": true
+  },
+  "portfolioActual": [
+    {
+      "case": "normal",
+      "status": 200,
+      "detail": null,
+      "authenticated": true,
+      "configurationUnchanged": true,
+      "workspaceUnchanged": true
+    },
+    {
+      "case": "login-different",
+      "status": 503,
+      "detail": "Office login returned a different account.",
+      "authenticated": false,
+      "configurationUnchanged": true,
+      "workspaceUnchanged": true
+    },
+    {
+      "case": "me-different",
+      "status": 503,
+      "detail": "Office session identity differs from login.",
+      "authenticated": false,
+      "configurationUnchanged": true,
+      "workspaceUnchanged": true
+    },
+    {
+      "case": "missing-cookie",
+      "status": 503,
+      "detail": "Office did not issue its authentication cookie.",
+      "authenticated": false,
+      "configurationUnchanged": true,
+      "workspaceUnchanged": true
+    },
+    {
+      "case": "wrong-password",
+      "status": 503,
+      "detail": "Office login: HTTP 401: credentials or session rejected",
+      "authenticated": false,
+      "configurationUnchanged": true,
+      "workspaceUnchanged": true
+    }
+  ],
+  "localOnly": true,
+  "sqlite": {
+    "revision": 20,
+    "payloadSHA": "d8e58fdad1a5b788526ea870cc4f56bd0813c2ec963344491f293d76a99369ed",
+    "integrity": "ok",
+    "foreignKeys": []
+  }
+}

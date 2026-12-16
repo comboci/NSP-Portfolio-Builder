@@ -4,12 +4,53 @@
   "input_commit": "50710b5212be4dcb5b7a165795ece4638a4b422e",
   "input_tree": "bc5389335608baf6cf7256a0523338b82a00bc16",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T04:24:50.964245+03:30",
+  "recorded_at_tehran": "2026-12-16T04:27:54.740967+03:30",
   "started_at": "2026-12-16T00:54:50.959271+00:00",
-  "recorded_at": "2026-12-16T00:54:50.959271+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Actual lab project/media create, copy, delete and archive import lifecycle with canonical/projection/asset ownership and orphan accounting.",
+  "recorded_at": "2026-12-16T00:57:54.734916+00:00",
+  "status": "FAIL",
+  "observed": "Ran all six real lifecycle inventories through create, copy, ZIP, delete, reimport. SQLite canonical/projection counts, identities, exact files, zero hard SQL orphan and FK violations all passed; unrelated private digest remained linked only to its owner and out of ZIP. Confirmed known RR-306: copy and reimported page references outlive original ownership links without explicit owning rows. No unrelated scope broadened; missing legitimate relationship prevents overall PASS.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "output/RR-190/results.json",
+      "size": 10415,
+      "sha256": "cdcce1c2f2da276ddfbe7279901b60defef3b147e5a23704acb1aef7158b8c37"
+    },
+    {
+      "lab_relative_path": "output/RR-190/01-created-separate-owner.png",
+      "size": 80524,
+      "sha256": "6669c70310c9e4cb6ccd51d8c17440207d88dbdc9ffa77dd3aea99d448a59d8e"
+    },
+    {
+      "lab_relative_path": "output/RR-190/02-copied-image-owner.png",
+      "size": 103059,
+      "sha256": "6940a6fa60e987cbeedd056c964d5f5123727b3389852dcde1fa91c54e460bc1"
+    },
+    {
+      "lab_relative_path": "output/RR-190/03-export-contains-only-scoped-image.png",
+      "size": 103110,
+      "sha256": "8d81d3e0b9a7e86c351e712e9777baf61576e377e0be694834be775db106f12a"
+    },
+    {
+      "lab_relative_path": "output/RR-190/04-separate-project-confirmation.png",
+      "size": 103887,
+      "sha256": "e4852e49b52b6a48a33e86de90030d45102098fec448b161b3b206584eda468b"
+    },
+    {
+      "lab_relative_path": "output/RR-190/05-copy-survives-deletion.png",
+      "size": 89531,
+      "sha256": "f7113252e6c60054d00b47fc06c809331fd9da3ab21b43883e6eb91fa7762525"
+    },
+    {
+      "lab_relative_path": "output/RR-190/06-reimported-isolated-owner.png",
+      "size": 89253,
+      "sha256": "7ed656bc72ed031c54963f428b9b8bd208d6febf8a3c24a9df54f581793412d8"
+    },
+    {
+      "lab_relative_path": "output/RR-190/rr190-original-private-export.zip",
+      "size": 8737,
+      "sha256": "9299c4189542ac529903d738e729deea0d53b9bedb993ea8b70f89e3bb82ba66"
+    }
+  ]
 }
