@@ -10179,14 +10179,14 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: affine math, resolved scene, snapping, rich text, auto-layout, component revisions, print policy, mirror parity. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Next registered exact source audit begun.",
+      "observed": "Reviewed 27 exact V400 graphics inputs; checked all 15 canonical/deployed pairs. Actual ordinary controls confirmed one website mirror divergence and one rich-text grapheme split. RR-378 and RR-379 registered separately; no new browser visual claim.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. affine math, resolved scene, snapping, rich text, auto-layout, component revisions, print policy, mirror parity.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
@@ -10248,20 +10248,22 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: dependency protection, async scope, snapshot modes, system/logo binding, generated page identity. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Next exact registered source audit begun.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. dependency protection, async scope, snapshot modes, system/logo binding, generated page identity.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-272/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -10270,7 +10272,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/Editor/hotel-context.js",
         "server/Editor/hotel-pagination.js",
@@ -14873,6 +14875,88 @@
       "source_paths": [
         "server/Editor/parts/scripts/editor-engine.js"
       ]
+    },
+    {
+      "id": "RR-378",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 288,
+      "phase": "19-FOLLOW-UP",
+      "title": "Synchronize maintained website graphics mirror to deployed renderer",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Canonical vs deployed Our Website engine, explicit caption and overflow witness",
+      "reproduction_steps": [
+        "Use the same explicit custom caption in both sources and compare text/overflow API without opening the destination.",
+        "Keep shipped browser source unchanged if possible and rerun exact source parity and scoped website browser regression."
+      ],
+      "observed": "Actual Node execution: canonical prepends www to About us; deployed correctly preserves explicit caption, and only deployed offers overflow detection. Fourteen other graphics pairs are equal except leading blank line.",
+      "expected": "Canonical authoring and deployed mirror exact behavioral/source parity without regressing proven website behavior.",
+      "severity": "medium",
+      "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-250",
+        "RR-271"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "graphics-core/website.js",
+        "server/Editor/parts/scripts/nsp-website.js"
+      ]
+    },
+    {
+      "id": "RR-379",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 289,
+      "phase": "19-FOLLOW-UP",
+      "title": "Never split a single Unicode grapheme across styled rich text fragments",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Ordinary inline rich formatting and archived/text render shape",
+      "reproduction_steps": [
+        "Apply formatting using a selection intersecting the Iran flag grapheme in ordinary rich text; compare boundaries, actual browser rendering and SQLite record after reload.",
+        "Preserve existing intact Persian/ZWNJ, combining marks and plain-text fallback across page, print and paste."
+      ],
+      "observed": "Actual exact core with flag input: local grapheme segmenter finds one segment (4 UTF-16 units); isSafeBoundary accepts interior boundary at 2 and applyFormat ends there. Browser rendering effect not yet verified.",
+      "expected": "Normalize, splice and render whole grapheme boundaries without weakening existing Persian mark/joiner guard.",
+      "severity": "medium",
+      "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-250",
+        "RR-271"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "graphics-core/rich-text.js",
+        "server/Editor/parts/scripts/nsp-graphics-core-rich-text.js"
+      ]
     }
   ],
   "defects": [],
@@ -15886,11 +15970,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-271",
+    "current_task": "RR-272",
     "execution_summary": {
-      "NOT_RUN": 33,
+      "NOT_RUN": 34,
       "PASS": 200,
-      "FAIL": 45,
+      "FAIL": 46,
       "BLOCKED": 7,
       "IN_PROGRESS": 2
     },
@@ -15917,12 +16001,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-271",
-      "recorded_at": "2026-12-16T04:17:42.011073+00:00",
+      "task": "RR-272",
+      "recorded_at": "2026-12-16T04:19:09.471868+00:00",
       "execution_status": "IN_PROGRESS",
       "input_commit": "df8326a86cbffc39b838d9181658a82a6c804ba2",
       "input_tree": "443a6672a21afd14941e2d463759bb47dcb81acb",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-271/manifest.json"
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-272/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
