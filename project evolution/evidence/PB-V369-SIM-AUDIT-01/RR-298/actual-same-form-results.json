@@ -1,0 +1,83 @@
+{
+  "scope": "one isolated synthetic account, documented peer budget only",
+  "initExit": 0,
+  "attempts": [
+    {
+      "case": "registered synthetic admin with wrong credential",
+      "status": 401
+    },
+    {
+      "case": "nonexistent synthetic account",
+      "status": 401,
+      "samePublicBody": true
+    },
+    {
+      "case": "rate budget negative control 3",
+      "status": 401
+    },
+    {
+      "case": "rate budget negative control 4",
+      "status": 401
+    },
+    {
+      "case": "rate budget negative control 5",
+      "status": 401
+    },
+    {
+      "case": "rate budget negative control 6",
+      "status": 401
+    },
+    {
+      "case": "rate budget negative control 7",
+      "status": 401
+    },
+    {
+      "case": "rate budget negative control 8",
+      "status": 401
+    },
+    {
+      "case": "rate budget negative control 9",
+      "status": 401
+    },
+    {
+      "case": "rate budget negative control 10",
+      "status": 401
+    },
+    {
+      "case": "documented threshold exceeded",
+      "status": 429
+    },
+    {
+      "case": "valid login after prescribed policy window",
+      "status": 200
+    }
+  ],
+  "health": {
+    "status": "ready",
+    "service": "NSP.Portfolio.Server",
+    "schema": 3,
+    "databaseProvider": "SQLite",
+    "version": "400.0.0",
+    "browserVersion": 400,
+    "protocol": "http",
+    "releaseId": null,
+    "commit": null
+  },
+  "policyWindowMs": 60000,
+  "retryViaFreshPage": false,
+  "originalDomRetainedUntilRetry": true,
+  "enabledBeforeRetry": true,
+  "retryElapsedMs": 61844,
+  "finalNavigation": [
+    "/",
+    "/"
+  ],
+  "pageErrors": [],
+  "state": {
+    "allRejectedAttemptsNoSession": true,
+    "genericExistingVsMissingResponse": true,
+    "workableRetry": true
+  },
+  "status": "PASS",
+  "utc": "2026-12-16T05:10:56.594Z"
+}
