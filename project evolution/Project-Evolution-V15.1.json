@@ -16442,21 +16442,22 @@
         "On the exact V435 source use the committed verifier and witness its actual exit at the exclusion-list guard. Independently evaluate SDK items without changing the product or publishing.",
         "Correct the verifier to require the existing expected exclusion semantics including Frontend/** while preserving all subsequent native item and output controls. Verify the complete script and that an ordinary missing required exclusion remains rejected in a disposable fixture."
       ],
-      "observed": "The exact committed policy verifier stopped with exit 1 at its stale exclusion list comparison. Independent native SDK evaluation showed expected exclusions, correct four generated frontend content files, and no raw Frontend or current Editor parts in evaluated compile/content/resources.",
+      "observed": "Exact V435 committed verifier formerly stopped at line 17. Narrow token-aware guard keeps all required SDK/author exclusions including Frontend/** and rejects missing, duplicate, and unexpected tokens. Complete actual verifier with --evaluate passed; 16/16 benign regression outcomes matched including a preserved downstream resource check. No restore, build, hosted CI, runtime or deployment.",
       "expected": "The unchanged actual exclusion policy with its intended Frontend protection reaches every remaining committed verification rule; missing a required exclusion is still rejected. No release acceptance is implied.",
       "severity": "high",
       "source_commit": "4f7a7b306db35063f848b058916fb7d57e7fd38b",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "IN_PROGRESS",
+      "status": "source_fixed_pending_owner_runtime",
+      "execution_status": "PASS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-409"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-249/"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-249/",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-412/V435-native-policy-gate-verified.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -17540,10 +17541,10 @@
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
     "current_task": "RR-412",
     "execution_summary": {
-      "PASS": 258,
+      "PASS": 259,
       "BLOCKED": 10,
       "FAIL": 37,
-      "IN_PROGRESS": 3,
+      "IN_PROGRESS": 2,
       "NOT_RUN": 14
     },
     "source_scope_count": 307,

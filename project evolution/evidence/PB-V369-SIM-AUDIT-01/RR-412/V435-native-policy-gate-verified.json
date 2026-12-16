@@ -1,0 +1,208 @@
+{
+  "task": "RR-412",
+  "execution_status": "PASS",
+  "observed_local_tehran": "2026-12-16T21:27:57+03:30",
+  "tested_code_equivalent_main": "66437fa50940d693791a81d907157bc02ed14376",
+  "registration_parent": "242f9dbf4563fa5d864680b4d25d2933ba09177b",
+  "parent_delta_from_tested_only": [
+    "project evolution/Project-Evolution-V15.1.json"
+  ],
+  "baseline": {
+    "exit": 1,
+    "line": 17,
+    "exact_policy_blob": "219b0776d2ec78ca1bc78dadfcda2fbbbd78b65e",
+    "independent_msbuild_counts": {
+      "Compile": 24,
+      "Content": 15,
+      "EmbeddedResource": 4
+    },
+    "expected_default_exclusions": [
+      "tests/**",
+      "artifacts/**",
+      "outputs/**",
+      "TestResults/**",
+      "Editor/**/*.test.cjs",
+      "Editor/parts/**",
+      "Frontend/**"
+    ],
+    "already_retained_publish_frontend": [
+      {
+        "source": "Frontend/dist/portfolio-app.js",
+        "target": "EditorSource/frontend/portfolio-app.js",
+        "bytes": 6831907,
+        "sha256": "713c070f66e22b40918608fdef01a34317eda8fd977d70ea6ec001a8bb6ad1ac",
+        "sameCheckedPublishBytes": true
+      },
+      {
+        "source": "Frontend/dist/portfolio-module.js",
+        "target": "EditorSource/frontend/portfolio-module.js",
+        "bytes": 5170008,
+        "sha256": "12e2572dfe6cabec1f742fac1b970f46707f51341ca643520c8b0f4a8fd4b06c",
+        "sameCheckedPublishBytes": true
+      },
+      {
+        "source": "Frontend/dist/portfolio-account.js",
+        "target": "EditorSource/frontend/portfolio-account.js",
+        "bytes": 866767,
+        "sha256": "bf033e7c57af11de2275a697cbd4df7ba8387aca489d16a9d85f153c6f8bf1e1",
+        "sameCheckedPublishBytes": true
+      },
+      {
+        "source": "Frontend/dist/frontend-proof.json",
+        "target": "EditorSource/frontend/frontend-proof.json",
+        "bytes": 412,
+        "sha256": "7030d55d956a6a8c098eabedbcbdd00d8533b65f59d2f3b11611496e5c63d0a3",
+        "sameCheckedPublishBytes": true
+      }
+    ]
+  },
+  "candidate": {
+    "file_sha256": "de0f7ae997c25e76c24261669dd6e85983519a441c7c1bb95328a4a7f54f9e53",
+    "test_command": "node scripts/verify-native-build-policy.cjs --evaluate",
+    "full_output": [
+      "PASS static SDK, native compiler, embedded and linked content contracts",
+      "PASS native SDK item evaluation; compile/publish and runtime NOT_RUN"
+    ],
+    "full_exit": 0,
+    "bench": {
+      "scope": "benign temporary project declaration variants in loopback-only disposable clone; complete verifier unchanged downstream",
+      "candidateSha256": "de0f7ae997c25e76c24261669dd6e85983519a441c7c1bb95328a4a7f54f9e53",
+      "projectRestoredSha256": "ad9991e36f54c1c30362e28ddc76b32400088231099601bc962abb74d217b81d",
+      "cases": [
+        {
+          "case": "unchanged-original-project",
+          "expectedExit": 0,
+          "actualExit": 0,
+          "matched": true,
+          "output": "PASS static SDK, native compiler, embedded and linked content contracts\nPASS native SDK item evaluation; compile/publish and runtime NOT_RUN\n"
+        },
+        {
+          "case": "missing $(DefaultItemExcludes)",
+          "expectedExit": 1,
+          "actualExit": 1,
+          "matched": true,
+          "output": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: DefaultItemExcludes missing required token: $(DefaultItemExcludes)\n    at Object.<anonymous> (<disposable-rr412>/scripts/verify-native-build-policy.cjs:22:49)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+        },
+        {
+          "case": "missing tests/**",
+          "expectedExit": 1,
+          "actualExit": 1,
+          "matched": true,
+          "output": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: DefaultItemExcludes missing required token: tests/**\n    at Object.<anonymous> (<disposable-rr412>/scripts/verify-native-build-policy.cjs:22:49)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+        },
+        {
+          "case": "missing artifacts/**",
+          "expectedExit": 1,
+          "actualExit": 1,
+          "matched": true,
+          "output": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: DefaultItemExcludes missing required token: artifacts/**\n    at Object.<anonymous> (<disposable-rr412>/scripts/verify-native-build-policy.cjs:22:49)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+        },
+        {
+          "case": "missing outputs/**",
+          "expectedExit": 1,
+          "actualExit": 1,
+          "matched": true,
+          "output": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: DefaultItemExcludes missing required token: outputs/**\n    at Object.<anonymous> (<disposable-rr412>/scripts/verify-native-build-policy.cjs:22:49)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+        },
+        {
+          "case": "missing TestResults/**",
+          "expectedExit": 1,
+          "actualExit": 1,
+          "matched": true,
+          "output": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: DefaultItemExcludes missing required token: TestResults/**\n    at Object.<anonymous> (<disposable-rr412>/scripts/verify-native-build-policy.cjs:22:49)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+        },
+        {
+          "case": "missing Editor/**/*.test.cjs",
+          "expectedExit": 1,
+          "actualExit": 1,
+          "matched": true,
+          "output": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: DefaultItemExcludes missing required token: Editor/**/*.test.cjs\n    at Object.<anonymous> (<disposable-rr412>/scripts/verify-native-build-policy.cjs:22:49)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+        },
+        {
+          "case": "missing Editor/parts/**",
+          "expectedExit": 1,
+          "actualExit": 1,
+          "matched": true,
+          "output": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: DefaultItemExcludes missing required token: Editor/parts/**\n    at Object.<anonymous> (<disposable-rr412>/scripts/verify-native-build-policy.cjs:22:49)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+        },
+        {
+          "case": "missing Frontend/**",
+          "expectedExit": 1,
+          "actualExit": 1,
+          "matched": true,
+          "output": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: DefaultItemExcludes missing required token: Frontend/**\n    at Object.<anonymous> (<disposable-rr412>/scripts/verify-native-build-policy.cjs:22:49)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+        },
+        {
+          "case": "lookalike substring",
+          "expectedExit": 1,
+          "actualExit": 1,
+          "matched": true,
+          "output": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: DefaultItemExcludes missing required token: Frontend/**\n    at Object.<anonymous> (<disposable-rr412>/scripts/verify-native-build-policy.cjs:22:49)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+        },
+        {
+          "case": "unexpected token",
+          "expectedExit": 1,
+          "actualExit": 1,
+          "matched": true,
+          "output": "node:assert:152\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: DefaultItemExcludes must not contain unexpected or duplicate tokens\n\n9 !== 8\n\n    at Object.<anonymous> (<disposable-rr412>/scripts/verify-native-build-policy.cjs:23:8)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 9,\n  expected: 8,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+        },
+        {
+          "case": "duplicate token",
+          "expectedExit": 1,
+          "actualExit": 1,
+          "matched": true,
+          "output": "node:assert:152\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: DefaultItemExcludes must not contain unexpected or duplicate tokens\n\n9 !== 8\n\n    at Object.<anonymous> (<disposable-rr412>/scripts/verify-native-build-policy.cjs:23:8)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 9,\n  expected: 8,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+        },
+        {
+          "case": "format or order only",
+          "expectedExit": 0,
+          "actualExit": 0,
+          "matched": true,
+          "output": "PASS static SDK, native compiler, embedded and linked content contracts\nPASS native SDK item evaluation; compile/publish and runtime NOT_RUN\n"
+        },
+        {
+          "case": "named XML comment ignored",
+          "expectedExit": 0,
+          "actualExit": 0,
+          "matched": true,
+          "output": "PASS static SDK, native compiler, embedded and linked content contracts\nPASS native SDK item evaluation; compile/publish and runtime NOT_RUN\n"
+        },
+        {
+          "case": "two property entries rejected",
+          "expectedExit": 1,
+          "actualExit": 1,
+          "matched": true,
+          "output": "node:assert:152\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: expected one project DefaultItemExcludes property\n\n2 !== 1\n\n    at Object.<anonymous> (<disposable-rr412>/scripts/verify-native-build-policy.cjs:19:8)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 2,\n  expected: 1,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+        },
+        {
+          "case": "downstream embedded link still required",
+          "expectedExit": 1,
+          "actualExit": 1,
+          "matched": true,
+          "output": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(xml.includes('<EmbeddedResource Include=\"'+file+'\" LogicalName=\"'+name+'\" />'))\n\n    at Object.<anonymous> (<disposable-rr412>/scripts/verify-native-build-policy.cjs:35:10)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+        }
+      ]
+    }
+  },
+  "workflows": {
+    "inspection_parent": "242f9dbf4563fa5d864680b4d25d2933ba09177b",
+    "tracked": [
+      {
+        "file": ".github/workflows/portfolio-browser-mig004.yml",
+        "blob": "c328ac49ca7d097baf0c04054082ecf5ebd79b10",
+        "triggers": [
+          "workflow_dispatch"
+        ]
+      },
+      {
+        "file": ".github/workflows/portfolio-server.yml",
+        "blob": "a40043095e8e37f095eba606d6b76e8b0d687321",
+        "triggers": [
+          "workflow_dispatch"
+        ]
+      }
+    ],
+    "production_deploy_trigger": "None in tracked workflows; no workflow dispatched."
+  },
+  "scope": "Exact tool and source verification on isolated temporary project variants using real SDK, no restore, build, browser, deployment or CI run. Product files unchanged and RR-279/RR-393/global acceptance gates preserved."
+}

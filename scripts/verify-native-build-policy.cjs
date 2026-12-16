@@ -14,7 +14,13 @@ assert.match(xml,/<TargetFramework>net10\.0<\/TargetFramework>/);
 assert.ok(xml.includes('<Version>'+manifest.version+'</Version>'));
 assert.equal(manifest.backend.project,'server/NSP.Portfolio.Server.csproj');
 assert.equal(manifest.database.provider,'SQLite');
-assert.ok(xml.includes('<DefaultItemExcludes>$(DefaultItemExcludes);tests/**;artifacts/**;outputs/**;TestResults/**;Editor/**/*.test.cjs;Editor/parts/**</DefaultItemExcludes>'));
+const requiredExclusions=['$(DefaultItemExcludes)','tests/**','artifacts/**','outputs/**','TestResults/**','Editor/**/*.test.cjs','Editor/parts/**','Frontend/**'];
+const exclusionProperties=[...xml.replace(/<!--[^]*?-->/g,'').matchAll(/<DefaultItemExcludes(\s[^>]*)?>([^<]*)<\/DefaultItemExcludes>/g)];
+assert.equal(exclusionProperties.length,1,'expected one project DefaultItemExcludes property');
+assert.equal(exclusionProperties[0][1]?.trim()||'','','DefaultItemExcludes must be unconditional');
+const exclusions=exclusionProperties[0][2].split(';').map(token=>token.trim()).filter(Boolean);
+for(const required of requiredExclusions)assert.ok(exclusions.includes(required),'DefaultItemExcludes missing required token: '+required);
+assert.equal(exclusions.length,requiredExclusions.length,'DefaultItemExcludes must not contain unexpected or duplicate tokens');
 assert.doesNotMatch(xml,/<(?:SkipCompilerExecution|BuildProjectReferences|DisableFastUpToDateCheck|NoRestore|NoBuild|EnableDefaultCompileItems|IncludeSourceRevisionInInformationalVersion)>/);
 const embedded=[
   ['Sqlite/schema3.sql','NSP.Portfolio.Server.sqlite-schema3.sql'],
