@@ -16429,6 +16429,50 @@
         "server/Editor/portfolio-editor.html.in"
       ],
       "notes": "Scoped runtime smoke is independent technical evidence, not a bypass, replacement, or closure of RR-280 or RR-394. No live Office, IIS, production or owner acceptance."
+    },
+    {
+      "id": "RR-412",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 322,
+      "phase": "19-FOLLOW-UP",
+      "title": "Correct an obsolete exact-text check in the native build policy verifier",
+      "type": "source_tool_follow_up",
+      "screen_or_flow": "Native publish toolchain, exact committed CI verifier, isolated read-only SDK item evaluation",
+      "reproduction_steps": [
+        "On the exact V435 source use the committed verifier and witness its actual exit at the exclusion-list guard. Independently evaluate SDK items without changing the product or publishing.",
+        "Correct the verifier to require the existing expected exclusion semantics including Frontend/** while preserving all subsequent native item and output controls. Verify the complete script and that an ordinary missing required exclusion remains rejected in a disposable fixture."
+      ],
+      "observed": "The exact committed policy verifier stopped with exit 1 at its stale exclusion list comparison. Independent native SDK evaluation showed expected exclusions, correct four generated frontend content files, and no raw Frontend or current Editor parts in evaluated compile/content/resources.",
+      "expected": "The unchanged actual exclusion policy with its intended Frontend protection reaches every remaining committed verification rule; missing a required exclusion is still rejected. No release acceptance is implied.",
+      "severity": "high",
+      "source_commit": "4f7a7b306db35063f848b058916fb7d57e7fd38b",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "IN_PROGRESS",
+      "execution_mode": "source_audit",
+      "prerequisites": [
+        "RR-409"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-249/"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "scripts/verify-native-build-policy.cjs",
+        "server/NSP.Portfolio.Server.csproj",
+        "server/Frontend.targets"
+      ],
+      "notes": "Independent proof and stale verification-tool defect only. Preserve existing RR-279/RR-393 and final owner gates; no deployment. No browser image applicable to this machine-readable verifier."
     }
   ],
   "defects": [],
@@ -17485,7 +17529,8 @@
       "RR-408",
       "RR-409",
       "RR-410",
-      "RR-411"
+      "RR-411",
+      "RR-412"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -17493,12 +17538,12 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-411",
+    "current_task": "RR-412",
     "execution_summary": {
       "PASS": 258,
       "BLOCKED": 10,
       "FAIL": 37,
-      "IN_PROGRESS": 2,
+      "IN_PROGRESS": 3,
       "NOT_RUN": 14
     },
     "source_scope_count": 307,
@@ -17653,9 +17698,10 @@
       "RR-408",
       "RR-409",
       "RR-410",
-      "RR-411"
+      "RR-411",
+      "RR-412"
     ],
-    "follow_up_count": 121,
+    "follow_up_count": 122,
     "candidate_commit": "4f7a7b306db35063f848b058916fb7d57e7fd38b",
     "candidate_tree": "1351c13d13abc63f8328e7129b4b8500194113b5",
     "candidate_version": "V435",
