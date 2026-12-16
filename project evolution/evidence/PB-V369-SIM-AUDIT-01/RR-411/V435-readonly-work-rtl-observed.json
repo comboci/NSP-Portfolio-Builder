@@ -1,0 +1,262 @@
+{
+  "task": "RR-411",
+  "scope": "Independent ordinary Work and bidi smoke only; not full RR-394 or global release acceptance. No remote runtime, Office, IIS, owner acceptance or product changes.",
+  "execution_status": "PASS",
+  "recorded_at": "2026-12-16T17:48:59Z",
+  "time_tehran": "2026-12-16 21:18:59 +0330 (runner clock)",
+  "source": {
+    "release_commit": "4f7a7b306db35063f848b058916fb7d57e7fd38b",
+    "release_tree": "1351c13d13abc63f8328e7129b4b8500194113b5",
+    "audited_docs_head": "edc320f06076450e0b67afa92dfac58efcbb0c3a",
+    "head_tree": "bfb4d5050f24f48079200ddeb25e59af9ec6d3df",
+    "diff_paths": [
+      "project evolution/Project-Evolution-V15.1.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-290/V435-exact-queue-and-open-acceptance-checkpoint.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V435-lean-delete-environment-blocker.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-409/V435-native-font-qualification.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-410/V435-preview-failure-triage-checkpoint.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-410/V435-visible-preview-healthy-and-unavailable-fonts.json"
+    ],
+    "tracked_clone_status_unchanged": true
+  },
+  "publish": {
+    "status": "PUBLISH_VERIFIED",
+    "version": "435.0.0",
+    "exact_rerun_sha256": {
+      "NSP.Portfolio.Server.dll": "843b2e8a7d7d3159e15b4ff380066c4e5367e989c6e31c0c3dfa614c105f6d51",
+      "portfolio-app.js": "713c070f66e22b40918608fdef01a34317eda8fd977d70ea6ec001a8bb6ad1ac",
+      "chrome-headless-shell": "e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f"
+    },
+    "artifact_verifier_sha256": "0e31e38c30c4e3929444a08d17460a28342f1b909e68f736c13f3b695c59aa97"
+  },
+  "source_proof": {
+    "scope": "read-only exact-source observation; no runtime, no RR-394 PASS, no tracked edits",
+    "main": "74a4aa403fd06520a36d9cb08d24333591a68928",
+    "inputs": {
+      "server/Editor/parts/styles/work-feature.css": "5b364cadc693fe31a34ec84b645bb09185da464d",
+      "server/Editor/portfolio-editor.html.in": "56bcfe966d7c0ed0c1e52219680641e81d4b45bd",
+      "server/Frontend/src/index.tsx": "0edfeb2b14baac4d9bf8b7feb1d99f986eb9d507",
+      "server/Frontend/src/legacy-surface.tsx": "f0c859a18ad9c3fcf63b30c3dd8d13bbbfb42a9d",
+      "server/Editor/parts/scripts/app-bootstrap.js": "740215ba3f2020ea876e63a9c8dbf46530029ef9"
+    },
+    "physicalCssLines": 49,
+    "coverage": [
+      [
+        1,
+        5,
+        "scope, hero, toolbar wrapping and upload appearance"
+      ],
+      [
+        6,
+        9,
+        "two-column min-widths, bounded scrolling and search sizing"
+      ],
+      [
+        10,
+        20,
+        "catalog grouping, grouping controls, active row, right alignment and English subtype bidi"
+      ],
+      [
+        21,
+        27,
+        "empty/detail/status/metadata typography with break behavior"
+      ],
+      [
+        28,
+        31,
+        "parallel panels and explicit EN LTR, FA RTL with pre-wrap"
+      ],
+      [
+        32,
+        42,
+        "scoped content blocks, intentional 530px internal table scroller, responsive image and review presentation"
+      ],
+      [
+        43,
+        44,
+        "viewport 940px single-column fallback, blank separator"
+      ],
+      [
+        45,
+        49,
+        "React scoped specificity restoring panel borders/padding against generic resets"
+      ]
+    ],
+    "paths": [
+      "server/Frontend/src/index.tsx:10,18 imports and inserts exact CSS inside runtime Shadow DOM; :24 applies fa-IR + RTL",
+      "server/Editor/portfolio-editor.html.in:6 includes identical authored file into the assembled legacy document",
+      "server/Frontend/src/legacy-surface.tsx:18-22,74,194,201,209,216,219 retains Work class names in React projections",
+      "server/Editor/parts/scripts/app-bootstrap.js:10 navigation and :684-686 rendered Work library feature layout; :662-668 bilingual details"
+    ],
+    "limitations": [
+      "Application CSS reaches both consumers in source; computed UI not yet observed for pinned main.",
+      "React converts legacy details/summary to Ant Collapse (:194), and native search input to Ant wrapper; direct-child selectors on summary and direct legacy-only layout are not evidence of equivalent current presentation. No new defect presumed.",
+      "No external sources clicked, no import/export/review-write controls needed in planned check."
+    ],
+    "cssSha256": "4802ce73468f54628c9c79ef0205c385fdf134c262d7b111822ed3f1ad907d99",
+    "cssBytes": 6020
+  },
+  "runtime": {
+    "scope": "ordinary browser positive witness, no writes, not full RR-394 acceptance",
+    "version": "435.0.0",
+    "network": [
+      [
+        "GET",
+        "/",
+        true
+      ],
+      [
+        "GET",
+        "/portfolio-ui/portfolio-app.js",
+        true
+      ],
+      [
+        "GET",
+        "/api/v1/session",
+        true
+      ],
+      [
+        "GET",
+        "/fonts/source-sans-pro-bold.woff2",
+        true
+      ],
+      [
+        "GET",
+        "/fonts/source-sans-pro-semibold.woff2",
+        true
+      ],
+      [
+        "GET",
+        "/api/v1/workspace",
+        true
+      ],
+      [
+        "GET",
+        "/Portfolio%20Instruction/feature.json",
+        true
+      ],
+      [
+        "GET",
+        "/Portfolio%20Instruction/assets/honeywell-cover.webp",
+        true
+      ],
+      [
+        "GET",
+        "/Portfolio%20Instruction/assets/honeywell-cover.webp",
+        true
+      ]
+    ],
+    "errors": [],
+    "views": [
+      {
+        "label": "wide",
+        "width": 1366,
+        "display": "grid",
+        "direction": "rtl",
+        "tracks": 2,
+        "parallelTracks": 2,
+        "tree": {
+          "x": 742.09375,
+          "y": 473.078125,
+          "w": 369.90625,
+          "h": 702
+        },
+        "detail": {
+          "x": 24,
+          "y": 473.078125,
+          "w": 704.09375,
+          "h": 702
+        },
+        "treeOverflow": "auto",
+        "panelPadding": "14px",
+        "panelBorder": "1px",
+        "enDirection": "ltr",
+        "faDirection": "rtl"
+      },
+      {
+        "label": "narrow",
+        "width": 860,
+        "display": "grid",
+        "direction": "rtl",
+        "tracks": 1,
+        "parallelTracks": 1,
+        "tree": {
+          "x": 16,
+          "y": 603.453125,
+          "w": 598,
+          "h": 11674.71875
+        },
+        "detail": {
+          "x": 16,
+          "y": 12308.171875,
+          "w": 598,
+          "h": 1130.84375
+        },
+        "treeOverflow": "auto",
+        "panelPadding": "14px",
+        "panelBorder": "1px",
+        "enDirection": "ltr",
+        "faDirection": "rtl"
+      }
+    ],
+    "readOnlyWorkspace": {
+      "revision": 1187,
+      "sha256": "4cc02281736f0413efa7f0097849a78c2c08317142e2beb638053cfb805b35b4"
+    },
+    "status": "OBSERVED_POSITIVE_ONLY"
+  },
+  "actual_screenshots": [
+    {
+      "file": "work-rtl-wide.png",
+      "sha256": "969f22f6391d71976e6ea5182a3e0dc481b4e3519391ff1405ad66d4d88d413a",
+      "bytes": 162962,
+      "library_file_id": "libfile_fde3_f-f62af3b88fb081918236f87436cc28b0_317e8287f95c8191a03fafe039353f96",
+      "scope": "actual positive browser observation"
+    },
+    {
+      "file": "work-rtl-narrow.png",
+      "sha256": "f70918ae43a7f5ce44054dc2a03e505d38149776e303e88e6c2920b4889d9834",
+      "bytes": 115504,
+      "library_file_id": "libfile_fde3_f-2f2699405cb48191ac8159bcda9674b1_317e8287f95c8191a03fafe039353f96",
+      "scope": "actual positive browser observation"
+    },
+    {
+      "file": "first-browser-menu-locator.png",
+      "sha256": "953bb68448a9ecfbfb5d33765b9a9fff62740dd9bc3966706f3151d0a47e82da",
+      "bytes": 64407,
+      "library_file_id": "libfile_fde3_f-201ae9407404819192e715decc0423c9_317e8287f95c8191a03fafe039353f96",
+      "scope": "earlier harness locator only"
+    }
+  ],
+  "sqlite": {
+    "unchanged_before_after": true,
+    "actual_state": {
+      "revision": 1187,
+      "payloadSha256": "06d1d968304e771497913ef239d1726786613d50cf665462fe4850d10a033cae",
+      "integrity": "ok",
+      "foreignKeyViolations": []
+    },
+    "seed_file_sha256": "ccdaba6ebd7ef3d28ca7316b3d681380780b266c07138fc754e699c77f9fccdd",
+    "seed_hash_verified_after": true,
+    "notes": "HTTP workspace response and stored SQLite payload have separate digests; each stable within its interface."
+  },
+  "attempts": [
+    {
+      "outcome": "No browser launched",
+      "reason": "Disposable VACUUM copy needed WAL initialized; failed closed before browser."
+    },
+    {
+      "outcome": "Earlier harness locator timed out",
+      "reason": "Menu was visible but exact accessible name did not match; corrected only locator."
+    },
+    {
+      "outcome": "Genuine positive control observed, exit 0",
+      "reason": "Single loopback namespace, one renderer; actual layout and computed directions at two widths."
+    }
+  ],
+  "limitations": [
+    "React projected Work was runtime-tested; legacy inclusion was source-verified only.",
+    "Compact tree was 11,674.72px high as measured, placing detail lower on the page. Placement and computed direction verified; no claim of ergonomics or complete mobile acceptance."
+  ],
+  "witness_sha256": "cfc3a079f4370235a4c0818076dd5ab6e614fb05d4a7498602b4933492c6762f"
+}
