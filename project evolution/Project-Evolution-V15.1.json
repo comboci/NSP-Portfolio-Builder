@@ -11083,14 +11083,14 @@
         "Compare measured cold/warm and stress timings/heap/requests against baseline; inspect resource cleanup and retained temporary files.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Current build performance/control comparison begins with separate first useful paint, last actionable page, save request/response, visible result and SQLite confirmation.",
+      "observed": "Actual same-build 43/120 comparison confirms delayed visible save title (21.754/37.372s) despite HTTP response in 1.102/1.985s. Last-page active DOM appears at 49.943/75.563s but viewport still shows cover in both (RR-397); clean SQL confirmation and stopped own processes. Root cause remains under RR-363/365.",
       "expected": "Measured evidence and explicit regressions; no fabricated performance result or untracked live process.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "qualification",
       "prerequisites": [
         "RR-091",
@@ -11123,21 +11123,23 @@
         "Inspect source diff and HEAD; preserve concurrent changes; increment actual app version only for code fixes; commit verified narrow fixes and evidence to main fast-forward with [skip ci] as applicable.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Release number, exact main tree, ancestry, test evidence/current product distinction; no deploy.",
       "expected": "No force push, no untested source falsely accepted, four version declarations consistent, exact remote HEAD/tree verified.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "qualification",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-288/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -11146,7 +11148,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-289",
@@ -15695,6 +15697,49 @@
         "server/Editor/parts/scripts/editor-engine.js",
         "server/Frontend/src/legacy-surface.tsx"
       ]
+    },
+    {
+      "id": "RR-397",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 307,
+      "phase": "19-FOLLOW-UP",
+      "title": "Make selected page actually visible in the editor and measure viewport-ready rendering",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Continuous Page Designer first genuine paint and last-page navigation",
+      "reproduction_steps": [
+        "Repeat the exact linked control on a disposable workspace before and after the narrow fix; preserve original behavior and publish verified results only.",
+        "Capture real browser output and persisted/unchanged revision where visually applicable."
+      ],
+      "observed": "Real V400 tests 43/120 switch to expected last active DOM ID, but viewport after switch still renders front cover (identical PNG SHA); 120 first visibility locator returned active page at y=3735900.75 CSS px. Final SQLite last-page rename did persist. Timing/viewport issue, cause not proven.",
+      "expected": "Can actually see and interact with selected target page in viewport; assert document ID from hit tests/geometry, then measure first useful paint and last-page actionability separately from DOM and save/UI timing. Verify 43/120 exact fresh Chrome, screenshot genuine viewport state and unchanged other pages. Preserve deliberate scrollable regions.",
+      "severity": "high",
+      "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-287"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-287/assessment.md"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/editor-engine.js",
+        "server/Editor/parts/scripts/v134-thumbnail-virtualization.js",
+        "server/Frontend/src/legacy-surface.tsx"
+      ]
     }
   ],
   "defects": [],
@@ -16708,11 +16753,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-287",
+    "current_task": "RR-288",
     "execution_summary": {
       "NOT_RUN": 36,
       "PASS": 201,
-      "FAIL": 59,
+      "FAIL": 60,
       "BLOCKED": 8,
       "IN_PROGRESS": 2
     },
@@ -16739,12 +16784,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-287",
-      "recorded_at": "2026-12-16T05:02:38.788196+00:00",
+      "task": "RR-288",
+      "recorded_at": "2026-12-16T05:07:45.348244+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "fb5c0c930a98fe7cc9a1499a481eb9430872e867",
-      "input_tree": "f431f7cb271a4ebdcd63dfd848419e29fe545f69",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-287/manifest.json"
+      "input_commit": "9ad3afe2f80b72e923698b117e78bae02b1199a4",
+      "input_tree": "e86bce75a612dd7d8ffe78a0d634a4cdfdfb4456",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-288/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
