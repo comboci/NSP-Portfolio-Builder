@@ -1,0 +1,341 @@
+{
+  "recordedAt": "2026-12-16T16:48:28.020Z",
+  "task": "RR-405",
+  "canonicalSourceFix": "958f697934dead7d4ec6229adc83695da4a89558",
+  "canonicalSourceFixTree": "ce25c08cbd83867186ac4afa4a8aef69cdf3a010",
+  "verifiedVersion": "434.0.0",
+  "authoringOnly": true,
+  "unchangedShippedBundleSha256": "55b0eeb21c08e2133de153f80bda4be5e5102875a6d74028bbf519bcf5da9bdd",
+  "candidateModuleSha256": "4a7041772e5217987b3e538a14a0e0d8c2a8a9ad7e40748d800bc2fcd545733d",
+  "candidateManagedSha256": "4fc2dec5627327a93fe14d5670ce0166f876e2d624c214ef5a2c2040a5659407",
+  "nativePublishVerifier": "PUBLISH_VERIFIED",
+  "generator": {
+    "baselineCanonical": {
+      "sha256": "0c4ef2452976e133726114887dd75ca00ffe24f8c6415190d68b771fce5dd943",
+      "gitBlob": "6cf7008c31d429803aad20c6e8eaac13bf5b2a8a",
+      "bytes": 28583,
+      "lines": 312
+    },
+    "baselineGenerated": {
+      "sha256": "a2bbcef20fac18dd7a1990bc9180871789e37ed9513ad7e1afc0addf01f4a453",
+      "gitBlob": "7d7ba8c7c02418066392dbdd54518e8735eb907b",
+      "bytes": 28584,
+      "lines": 313
+    },
+    "currentShipped": {
+      "sha256": "2facb9ab6d445830e6174efe5165d41760ad228e94eb6c92c353179a406698ce",
+      "gitBlob": "7a5bef87b138ef1407e5123e92f58c7f8b1ab649",
+      "bytes": 30110,
+      "lines": 338
+    },
+    "candidateCanonical": {
+      "sha256": "fdb04d5ffbe298e83826807ae0b57f3907a3d363829935eacc250b9c9d1ef1d8",
+      "gitBlob": "b9ccfeb57fb2d07cde3c7b6e03ed9d94088bb76a",
+      "bytes": 30109,
+      "lines": 337
+    },
+    "candidateGenerated": {
+      "sha256": "2facb9ab6d445830e6174efe5165d41760ad228e94eb6c92c353179a406698ce",
+      "gitBlob": "7a5bef87b138ef1407e5123e92f58c7f8b1ab649",
+      "bytes": 30110,
+      "lines": 338
+    },
+    "byteEquality": true,
+    "syntaxCheck": true,
+    "isolatedGenerator": true
+  },
+  "generatorWriteScope": "Full original generator ran only inside a dedicated disposable /dev/shm copy with no external network; no generated assets or unrelated paths staged.",
+  "browser": {
+    "status": "PASS",
+    "cases": [
+      {
+        "name": "01-unbound",
+        "inspector": {
+          "texts": [
+            "Not Connected",
+            "Last Loaded: —",
+            "City markers indicate city totals, not hotel coordinates."
+          ],
+          "refreshNative": {
+            "target": "",
+            "disabled": true
+          },
+          "visibleRefresh": {
+            "display": "flex",
+            "disabled": true
+          }
+        },
+        "visual": "World Resume · Not Connected",
+        "savedContext": "",
+        "nativeValue": "",
+        "workspaceRevision": 24
+      },
+      {
+        "name": "02-bound-no-reselect",
+        "inspector": {
+          "texts": [
+            "Cached",
+            "Last Loaded: 2026-12-15T00:00:00.000Z",
+            "City markers indicate city totals, not hotel coordinates."
+          ],
+          "refreshNative": {
+            "target": "rr168-context",
+            "disabled": false
+          },
+          "visibleRefresh": {
+            "display": "flex",
+            "disabled": false
+          }
+        },
+        "visual": "World Resume · Cached · Unmapped: 1",
+        "savedContext": "rr168-context",
+        "nativeValue": "rr168-context",
+        "workspaceRevision": 25
+      },
+      {
+        "name": "03-reselected",
+        "inspector": {
+          "texts": [
+            "Cached",
+            "Last Loaded: 2026-12-15T00:00:00.000Z",
+            "City markers indicate city totals, not hotel coordinates."
+          ],
+          "refreshNative": {
+            "target": "rr168-context",
+            "disabled": false
+          },
+          "visibleRefresh": {
+            "display": "flex",
+            "disabled": false
+          }
+        },
+        "visual": "World Resume · Cached · Unmapped: 1",
+        "savedContext": "rr168-context",
+        "nativeValue": "rr168-context",
+        "workspaceRevision": 25
+      },
+      {
+        "name": "04-reloaded",
+        "inspector": {
+          "texts": [
+            "Cached",
+            "Last Loaded: 2026-12-15T00:00:00.000Z",
+            "City markers indicate city totals, not hotel coordinates."
+          ],
+          "refreshNative": {
+            "target": "rr168-context",
+            "disabled": false
+          },
+          "visibleRefresh": {
+            "display": "flex",
+            "disabled": false
+          }
+        },
+        "visual": "World Resume · Cached · Unmapped: 1",
+        "savedContext": "rr168-context",
+        "nativeValue": "rr168-context",
+        "workspaceRevision": 25
+      },
+      {
+        "name": "05-refresh-waiting",
+        "inspector": {
+          "texts": [
+            "Loading",
+            "Last Loaded: 2026-12-15T00:00:00.000Z",
+            "City markers indicate city totals, not hotel coordinates."
+          ],
+          "refreshNative": {
+            "target": "rr168-context",
+            "disabled": true
+          },
+          "visibleRefresh": {
+            "display": "flex",
+            "disabled": true
+          }
+        },
+        "visual": "World Resume · Loading · Unmapped: 1",
+        "savedContext": "rr168-context",
+        "nativeValue": "rr168-context",
+        "workspaceRevision": 25
+      },
+      {
+        "name": "06-refresh-failed-cached",
+        "inspector": {
+          "texts": [
+            "Cached",
+            "Last Loaded: 2026-12-15T00:00:00.000Z",
+            "City markers indicate city totals, not hotel coordinates."
+          ],
+          "refreshNative": {
+            "target": "rr168-context",
+            "disabled": false
+          },
+          "visibleRefresh": {
+            "display": "flex",
+            "disabled": false
+          }
+        },
+        "visual": "World Resume · Cached · Unmapped: 1",
+        "savedContext": "rr168-context",
+        "nativeValue": "rr168-context",
+        "workspaceRevision": 25
+      },
+      {
+        "name": "07-portable-no-provider",
+        "inspector": {
+          "texts": [
+            "Cached",
+            "Last Loaded: 2026-12-15T00:00:00.000Z",
+            "City markers indicate city totals, not hotel coordinates."
+          ],
+          "refreshNative": {
+            "target": "rr333-portable-only",
+            "disabled": true
+          },
+          "visibleRefresh": {
+            "display": "flex",
+            "disabled": true
+          }
+        },
+        "visual": "World Resume · Cached · Unmapped: 1",
+        "savedContext": "rr333-portable-only",
+        "nativeValue": "rr333-portable-only",
+        "workspaceRevision": 27
+      },
+      {
+        "name": "08-portable-no-provider-reselected",
+        "inspector": {
+          "texts": [
+            "Cached",
+            "Last Loaded: 2026-12-15T00:00:00.000Z",
+            "City markers indicate city totals, not hotel coordinates."
+          ],
+          "refreshNative": {
+            "target": "rr333-portable-only",
+            "disabled": true
+          },
+          "visibleRefresh": {
+            "display": "flex",
+            "disabled": true
+          }
+        },
+        "visual": "World Resume · Cached · Unmapped: 1",
+        "savedContext": "rr333-portable-only",
+        "nativeValue": "rr333-portable-only",
+        "workspaceRevision": 27
+      },
+      {
+        "name": "09-simulator-linked-manual-refresh",
+        "inspector": {
+          "texts": [
+            "Not Connected",
+            "Last Loaded: —",
+            "City markers indicate city totals, not hotel coordinates."
+          ],
+          "refreshNative": {
+            "target": "rr333-real-static",
+            "disabled": false
+          },
+          "visibleRefresh": {
+            "display": "flex",
+            "disabled": false
+          }
+        },
+        "visual": "World Resume · Not Connected",
+        "savedContext": "rr333-real-static",
+        "nativeValue": "rr333-real-static",
+        "workspaceRevision": 29
+      },
+      {
+        "name": "10-simulator-loaded-without-reselect",
+        "inspector": {
+          "texts": [
+            "Loaded",
+            "Last Loaded: 2026-12-16T16:47:33.6101382+00:00",
+            "City markers indicate city totals, not hotel coordinates.",
+            "این منبع شناسهٔ هتل ندارد؛ برای شمارش از Count Mode: Projects استفاده کنید."
+          ],
+          "refreshNative": {
+            "target": "rr333-real-static",
+            "disabled": false
+          },
+          "visibleRefresh": {
+            "display": "flex",
+            "disabled": false
+          }
+        },
+        "visual": "World Resume · Loaded · Unmapped: 40",
+        "savedContext": "rr333-real-static",
+        "nativeValue": "rr333-real-static",
+        "workspaceRevision": 30
+      }
+    ],
+    "version": "434.0.0",
+    "apiSha256": "4fc2dec5627327a93fe14d5670ce0166f876e2d624c214ef5a2c2040a5659407",
+    "seedSha256": "cb8aa624aee4910b2cf6264425f32cd60af4093bf98d9b63f82e00f85f12a4f2",
+    "providerStatus": {
+      "configured": false
+    },
+    "refresh": {
+      "actualStatusChecks": 1,
+      "hotelFetchAttempts": 0
+    },
+    "sql": {
+      "revision": 27,
+      "pageDeltaRevision": 27,
+      "exactCachedSnapshot": true,
+      "integrity": "ok"
+    },
+    "summary": {
+      "pendingEqual": true,
+      "failedRetainsCached": true,
+      "availableImmediately": true,
+      "portableBoundCached": true,
+      "immediateEqual": true,
+      "reselectEqual": true,
+      "reloadEqual": true,
+      "contextlessDisabled": true,
+      "noProviderDisabled": true,
+      "remainingErrors": []
+    },
+    "configuredSimulator": {
+      "literalLoopback": true,
+      "officeSettingsStatus": 200,
+      "snapshotStatus": 200,
+      "records": 40,
+      "connectionIdentityMatched": true,
+      "exactSQLiteResponseMatch": true,
+      "revision": [
+        29,
+        30
+      ],
+      "noAutomaticStaticFetch": true,
+      "errors": []
+    },
+    "sourceSeedUnchanged": true,
+    "finishedAt": "2026-12-16T16:47:35.759Z",
+    "screenshotsSha256": {
+      "status-10-simulator-loaded-without-reselect.png": "6bb771b85e246e36d4584b8bdb5aae4da365ab7f69391f0f41ab7e795256e9ac",
+      "status-09-simulator-linked-manual-refresh.png": "202944392afab7d9e5a724e35da50373c6f4900c7db0e1af367f0b83058a014e",
+      "status-08-portable-no-provider-reselected.png": "42c5cdce5035c18a6e22e7d7ed2771513469b872de382699dc3b86ea594ebc99",
+      "status-07-portable-no-provider.png": "40ac5280187cc017232123d409b1bf67ed3c17e6423691fd717b7c3e5b389d63",
+      "status-06-refresh-failed-cached.png": "3606b4f8d058f95cf258c87d3c1e928639c363115a582fad8b32382c0158d3ab",
+      "status-05-refresh-waiting.png": "fee994f56fb2ce50d6abecd6dbf94d6b8344f97024be132b8cb6a65ff2046437",
+      "status-04-reloaded.png": "8a896eb34ef63f4af7c37360dcdbb623ee471c8b689c22ae53cabcf10b2ca799",
+      "status-03-reselected.png": "42c5cdce5035c18a6e22e7d7ed2771513469b872de382699dc3b86ea594ebc99",
+      "status-02-bound-no-reselect.png": "acb2d1a4b5271b155879a13d23582a1072ac031ed3a61ee91ae58f39a6d79ac5",
+      "status-01-unbound.png": "67c389e02b210a12311d4ae728385ba848cda96b21ddc34bc6618b2f3075ee52",
+      "01-real-insert-worldResume.png": "1e5d5583beb04951d34be238991d6746338868114819b4dd0316d492de9fa6d6",
+      "01-real-insert-iranResume.png": "d59b2539565319bf78760d0c5974cf2e6f81140c02dfcbd61bc0398cf1d2a86d"
+    },
+    "illustratedStatesLibraryId": "libfile_fde3_f-aa9b8545ef8481919fa5a24f5549057a_317e8287f95c8191a03fafe039353f96",
+    "illustratedStatesSha256": "b83a596445ba81c26f8e06aee298e1c7d73b6b61e27ecc65e598dbc660c9af98"
+  },
+  "fixtureIsolation": {
+    "loopbackOnly": true,
+    "sqlProvider": "real SQLite",
+    "officeSimulator": true,
+    "sourceSeedUnchanged": true
+  },
+  "productionAndOwnerAcceptance": "NOT_RUN"
+}

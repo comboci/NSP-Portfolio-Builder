@@ -16129,14 +16129,14 @@
         "Compare exact maintained and shipped Resume Map source including status predicates, read-only controls and syncPanel from the verified RR-333 work.",
         "Align canonical source without reverting shipped runtime and rerun legitimate connection-state Refresh controls in isolated product; no operational generator runs."
       ],
-      "observed": "RR-378 raw/equivalent pair scan: Resume Map canonical still lacks runtime V408 canRefresh, scope-aware live status and syncPanel (e653540). Current runtime is not changed; regenerating now could erase the verified inspector correction. RR-391 separately governs generator write scope.",
+      "observed": "Only the maintained graphics-core source changed; an isolated run of the actual generator now recreates the byte-identical shipped V434 Resume Map module (7a5bef87...), preserving canRefresh, aria-live status and syncPanel. Exact offline rebuild produced the same prior standalone app JS SHA256. Chromium and real SQLite passed 10 states, with disabled loading, cached recovery, immediate state synchronization, disabled providerless state, and actual loopback Office simulator manual refresh HTTP 200 returning 40 records with exact persisted payload; no unexpected browser errors. No geometry, shipped modules, or version changed.",
       "expected": "Canonical source regenerates exact shipped bytes and preserves existing RR-333 browser behavior. No unrelated map asset or runtime edits.",
       "severity": "medium",
       "source_commit": "7a0b458b047c5c70b32fd88a85447ed264200cbd",
-      "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "fix_commit": "958f697934dead7d4ec6229adc83695da4a89558",
+      "fix_version": "V434",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-333",
@@ -16144,7 +16144,8 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-378/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-378/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-405/V434-resume-map-source-parity-and-runtime.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -17388,13 +17389,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-405",
+    "current_task": "RR-406",
     "execution_summary": {
-      "PASS": 251,
+      "PASS": 252,
       "BLOCKED": 10,
       "FAIL": 37,
       "IN_PROGRESS": 2,
-      "NOT_RUN": 19
+      "NOT_RUN": 18
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -17419,13 +17420,13 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-404",
-      "recorded_at": "2026-12-16T16:41:31.532Z",
+      "task": "RR-405",
+      "recorded_at": "2026-12-16T16:48:28.020Z",
       "execution_status": "PASS",
-      "input_commit": "fcb18f6514acecd4e7d98182877e2c812ee3b1d3",
-      "input_tree": "a3deadb17665a85ac756bcd6063396805903e997",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-404/V434-named-backup-success-severity.json",
-      "scope": "Exact isolated V433 red baseline; exact rebuilt V434 native Chromium with real HTTP/SQLite durable success and normal validation failure."
+      "input_commit": "9624afeb4e4becb866459b5934800970b8f24f3e",
+      "input_tree": "5ba38852cc88b00c0afe4cda162b26762e5ef6e5",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-405/V434-resume-map-source-parity-and-runtime.json",
+      "scope": "Authoring-only exact generator parity and native V434 Chromium/SQLite isolated Office refresh controls; no deployed code change."
     },
     "follow_up_ids": [
       "RR-291",
