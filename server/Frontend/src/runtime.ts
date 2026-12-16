@@ -43,6 +43,41 @@ export class PortfolioRuntime {
   // real Ant control. They never reach the host or ordinary React screens.
   styles.textContent='@scope (.pb-imperative, .v223-page-context) to (.pb-ant-island) {\n'+this.rebaseCss(legacyCss).replace(/:root/g,':scope').replace(/\bbody(?=[\s.>:{,#])/g,':scope')+'\n}';
   shadow.append(styles);this.cleanups.push(()=>styles.remove());
+
+  // Legacy pointer selection can replace the editor node while handling the
+  // gesture. Keep the embedding application's previous input out of the
+  // shortcut path, then reattach focus to the same canvas after that render.
+  let canvasFocusGesture=0;
+  const isInteractive='input,textarea,select,button,a,[contenteditable],[data-v18-inline-editor]';
+  this.listen(shadow,'pointerdown',event=>{
+   const gesture=++canvasFocusGesture;
+   if(!(event instanceof PointerEvent)||event.button!==0||!event.isPrimary)return;
+   const target=event.composedPath()[0];
+   if(!(target instanceof Element)||target.closest(isInteractive))return;
+   const surface=target.closest('[data-v13-canvas-host] [data-v13-surface]');
+   const original=surface?.closest('.v13-canvas-scroll');
+   if(!(original instanceof HTMLElement)||!original.isConnected)return;
+   const route=this.engine.route;
+   function focus(canvas:HTMLElement){
+    if(!canvas.hasAttribute('tabindex'))canvas.tabIndex=-1;
+    if(!canvas.hasAttribute('aria-label'))canvas.setAttribute('aria-label','بوم طراحی صفحه');
+    if(!canvas.hasAttribute('role'))canvas.setAttribute('role','region');
+    canvas.focus({preventScroll:true});
+   }
+   focus(original);
+   const restore=()=>{
+    if(gesture!==canvasFocusGesture||this.disposed||route!==this.engine.route||this.interaction)return;
+    if(document.activeElement!==document.body&&document.activeElement!==shadow.host)return;
+    const focused=shadow.activeElement;
+    if(focused?.closest(isInteractive)||focused?.closest('[role=dialog]'))return;
+    const current=original.isConnected&&original.getClientRects().length?original:
+      [...shadow.querySelectorAll<HTMLElement>('.pb-content [data-v13-editor] .v13-canvas-scroll')].find(el=>el.getClientRects().length>0);
+    if(current&&current!==focused)focus(current);
+   };
+   queueMicrotask(restore);
+   requestAnimationFrame(restore);
+  },{capture:true});
+
  }
  setNotifications(value:typeof this.notifications){this.notifications=value;}
  private rebaseCss(css:string){return css.replace(/url\(\s*(['"]?)([^'"\)]+)\1\s*\)/g,(_match,quote:string,url:string)=>/^#|^(?:data|blob|https?):/i.test(url)?'url('+quote+url+quote+')':'url("'+new URL(url,this.prefix).href+'")');}

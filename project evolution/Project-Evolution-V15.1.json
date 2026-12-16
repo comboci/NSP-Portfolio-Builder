@@ -11716,14 +11716,14 @@
         "Click blank native canvas normally, check document and shadow focus, use real browser clipboard text and ordinary Ctrl+V.",
         "Select object through normal UI; verify internal object copy/paste then one Undo."
       ],
-      "observed": "Reproduce exact current V400 embedded/narrow canvas focus and object commands; previous withdrawn trials not accepted.",
+      "observed": "V400 baseline host input received actual paste without workspace change. Isolated V401 at 900 and 1440px: real canvas focus, three successful save requests, SQLite revisions 2→3→4→5 and exact object counts 0→1→2→1; host typing independent. Windows/IIS owner verification pending.",
       "expected": "Canvas pointer transfer focuses the stable accessible canvas without stealing focus of text fields. Object commands apply once and host control remains independent.",
       "severity": "high",
       "source_commit": "0a9136deb419c403d586dd21b109f4f80554eb4f",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-115"
@@ -16797,10 +16797,10 @@
     "current_task": "RR-302",
     "execution_summary": {
       "NOT_RUN": 33,
-      "PASS": 204,
+      "PASS": 205,
       "FAIL": 59,
       "BLOCKED": 8,
-      "IN_PROGRESS": 3
+      "IN_PROGRESS": 2
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -16826,8 +16826,8 @@
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
       "task": "RR-302",
-      "recorded_at": "2026-12-16T05:11:41.893525+00:00",
-      "execution_status": "IN_PROGRESS",
+      "recorded_at": "2026-12-16T05:20:11.255741+00:00",
+      "execution_status": "PASS",
       "input_commit": "f8dee81e4c3244f5aa6914ec41df0d47e223fc97",
       "input_tree": "9d06699925b51a966081c3e00cd06237cb9919d8",
       "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-302/manifest.json"
