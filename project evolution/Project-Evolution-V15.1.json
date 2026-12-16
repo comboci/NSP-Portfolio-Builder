@@ -15539,8 +15539,8 @@
       "source_commit": "35ae2d4b6266d89eed8d1b5cfafbd180fae5a4c6",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-279",
@@ -15549,7 +15549,9 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/assessment.md"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-391/RR-391-exact-rerun.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-391/rr391-exact-authoring-regression.py"
       ],
       "owner_verification": {
         "status": "pending",
@@ -15562,7 +15564,8 @@
       "updated_at": "2026-12-16",
       "source_paths": [
         "scripts/prepare-iran-map.cjs"
-      ]
+      ],
+      "notes": "Exact 9d0f21a runtime-tool verification after prerequisites passed; separate from application runtime or owner release. Eleven genuine Node runs on isolated copies, including ordinary rename failure and no-op."
     },
     {
       "id": "RR-392",
@@ -17688,13 +17691,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-279",
+    "current_task": "RR-391",
     "execution_summary": {
-      "PASS": 263,
+      "PASS": 264,
       "BLOCKED": 10,
       "FAIL": 36,
       "IN_PROGRESS": 2,
-      "NOT_RUN": 14
+      "NOT_RUN": 13
     },
     "source_scope_count": 307,
     "phase_counts": {
