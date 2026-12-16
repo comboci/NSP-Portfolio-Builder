@@ -1,0 +1,5570 @@
+{
+  "recordedAt": "2026-12-16T17:19:20.014Z",
+  "inputs": {
+    "main": "47a3c4639d99f88a8517bfec0284d372dee7dd17",
+    "mainTree": "41a38c91e0e5a4a095dea61c6443ecf940612964",
+    "productVersion": "V435",
+    "productSource": "4f7a7b306db35063f848b058916fb7d57e7fd38b",
+    "productTree": "1351c13d13abc63f8328e7129b4b8500194113b5",
+    "registeredSource": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
+    "queueBlob": "aa0430dd58684e272fb308880024e9017c5a0022"
+  },
+  "counts": {
+    "PASS": 257,
+    "BLOCKED": 10,
+    "FAIL": 37,
+    "IN_PROGRESS": 2,
+    "NOT_RUN": 14
+  },
+  "original200": {
+    "PASS": 159,
+    "BLOCKED": 7,
+    "FAIL": 33,
+    "IN_PROGRESS": 1
+  },
+  "followUp120": {
+    "PASS": 98,
+    "BLOCKED": 3,
+    "FAIL": 4,
+    "IN_PROGRESS": 1,
+    "NOT_RUN": 14
+  },
+  "crossCheck": {
+    "uniqueTasks": 320,
+    "orderedTasks": 320,
+    "registeredFollowUps": 120,
+    "passesWithAtLeastOneEvidenceReference": 257,
+    "runnableNonGateTasks": 0,
+    "strictPrerequisitePolicy": true
+  },
+  "gates": [
+    {
+      "id": "RR-385",
+      "task": "Reject malformed optional page IDs before replacing editorial sections document",
+      "status": "IN_PROGRESS",
+      "prerequisites": [
+        {
+          "id": "RR-275",
+          "status": "FAIL"
+        }
+      ],
+      "scope": "runtime"
+    },
+    {
+      "id": "RR-386",
+      "task": "Require independent disposable-target verification before migration harness writes",
+      "status": "NOT_RUN",
+      "prerequisites": [
+        {
+          "id": "RR-277",
+          "status": "FAIL"
+        }
+      ],
+      "scope": "runtime"
+    },
+    {
+      "id": "RR-387",
+      "task": "Prevent false success in mobile viewport browser regression",
+      "status": "NOT_RUN",
+      "prerequisites": [
+        {
+          "id": "RR-277",
+          "status": "FAIL"
+        }
+      ],
+      "scope": "runtime"
+    },
+    {
+      "id": "RR-388",
+      "task": "Reject incomplete activation receipts and write final results atomically",
+      "status": "NOT_RUN",
+      "prerequisites": [
+        {
+          "id": "RR-278",
+          "status": "FAIL"
+        }
+      ],
+      "scope": "runtime"
+    },
+    {
+      "id": "RR-389",
+      "task": "Recover interrupted initial provisioning and release staging without taking over unrelated paths",
+      "status": "NOT_RUN",
+      "prerequisites": [
+        {
+          "id": "RR-278",
+          "status": "FAIL"
+        }
+      ],
+      "scope": "runtime"
+    },
+    {
+      "id": "RR-390",
+      "task": "Align PowerShell package proof with 16 current immutable build records",
+      "status": "NOT_RUN",
+      "prerequisites": [
+        {
+          "id": "RR-278",
+          "status": "FAIL"
+        }
+      ],
+      "scope": "runtime"
+    },
+    {
+      "id": "RR-391",
+      "task": "Prevent map authoring from overwriting unrelated runtime modules",
+      "status": "NOT_RUN",
+      "prerequisites": [
+        {
+          "id": "RR-279",
+          "status": "FAIL"
+        },
+        {
+          "id": "RR-378",
+          "status": "PASS"
+        },
+        {
+          "id": "RR-380",
+          "status": "PASS"
+        }
+      ],
+      "scope": "runtime"
+    },
+    {
+      "id": "RR-392",
+      "task": "Recognize current read-only server SQLite in sqlite-audit",
+      "status": "NOT_RUN",
+      "prerequisites": [
+        {
+          "id": "RR-279",
+          "status": "FAIL"
+        }
+      ],
+      "scope": "runtime"
+    },
+    {
+      "id": "RR-393",
+      "task": "Update SDK policy gate for allowed explicit frontend artifacts",
+      "status": "NOT_RUN",
+      "prerequisites": [
+        {
+          "id": "RR-279",
+          "status": "FAIL"
+        }
+      ],
+      "scope": "runtime"
+    },
+    {
+      "id": "RR-394",
+      "task": "Close unreconciled current work-feature stylesheet audit",
+      "status": "NOT_RUN",
+      "prerequisites": [
+        {
+          "id": "RR-280",
+          "status": "FAIL"
+        }
+      ],
+      "scope": "source_audit"
+    },
+    {
+      "id": "RR-395",
+      "task": "Close exact published country and province vector data audit",
+      "status": "NOT_RUN",
+      "prerequisites": [
+        {
+          "id": "RR-280",
+          "status": "FAIL"
+        }
+      ],
+      "scope": "source_audit"
+    },
+    {
+      "id": "RR-396",
+      "task": "Verify portably supported copy/paste fallback without browser clipboard access",
+      "status": "NOT_RUN",
+      "prerequisites": [
+        {
+          "id": "RR-282",
+          "status": "FAIL"
+        },
+        {
+          "id": "RR-120",
+          "status": "BLOCKED"
+        }
+      ],
+      "scope": "runtime"
+    },
+    {
+      "id": "RR-397",
+      "task": "Make selected page actually visible in the editor and measure viewport-ready rendering",
+      "status": "NOT_RUN",
+      "prerequisites": [
+        {
+          "id": "RR-287",
+          "status": "FAIL"
+        }
+      ],
+      "scope": "runtime"
+    },
+    {
+      "id": "RR-401",
+      "task": "Reduce measured full-document legacy action rebinding at editor updates without losing commands",
+      "status": "NOT_RUN",
+      "prerequisites": [
+        {
+          "id": "RR-363",
+          "status": "PASS"
+        },
+        {
+          "id": "RR-365",
+          "status": "FAIL"
+        }
+      ],
+      "scope": "runtime"
+    },
+    {
+      "id": "RR-403",
+      "task": "Attribute residual route-only detached DOM after the verified V420 focus-mirror reduction",
+      "status": "NOT_RUN",
+      "prerequisites": [
+        {
+          "id": "RR-365",
+          "status": "FAIL"
+        }
+      ],
+      "scope": "runtime"
+    }
+  ],
+  "explicitRunState": {
+    "rr290": "IN_PROGRESS: administrative reconciliation performed; exact full final release qualification and owner acceptance not completed.",
+    "rr385": "IN_PROGRESS; strict parent RR-275 not PASS, no new unsafe probe.",
+    "priorScope": "Historical FAIL/BLOCKED/NOT_RUN values retained; a historical failure is not automatically a fresh V435 reproduction.",
+    "recentRuntime": "RR-409: actual V435 native V434 comparisons in 43/15/15 with Chrome, real SQLite and isolated NSPOffice HTTP simulator. RR-410: healthy/unavailable font Preview, not native printing in that test. This checkpoint does not itself rerun product."
+  },
+  "ownerChecklist": [
+    "Confirm actual authorized NSPOffice integration separately from the isolated HTTP simulator, using owner-designated data and permissions.",
+    "On intended Windows/GWD station validate build delivery and physical printer behavior on fixed 43-/15-/15-page material; verify landscape, typeface and image quality at actual size.",
+    "Confirm any production, IIS, release and deployment in the separate authorized owner process; no production write, release or deployment is claimed here.",
+    "Reconcile unresolved historical source/runtime findings and strict prerequisite states before the dependent follow-up tests.",
+    "After applicable fixes, re-run exact final source in the isolated lab: SQLite and CRUD; actual UI/NSP objects; Query 5/3/AND/OR; Resume 3, Hotel Context, images and PDFs; export/import; auth/permissions; recovery; source coverage."
+  ],
+  "perTask": [
+    {
+      "id": "RR-091",
+      "sequence": 1,
+      "title": "Lock source baseline and tools",
+      "executionStatus": "PASS",
+      "mode": "lab_setup",
+      "prerequisites": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-091/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-092",
+      "sequence": 2,
+      "title": "Safety and path gate",
+      "executionStatus": "PASS",
+      "mode": "lab_setup",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-092/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-093",
+      "sequence": 3,
+      "title": "Read-only source reachability",
+      "executionStatus": "PASS",
+      "mode": "lab_setup",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-093/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-094",
+      "sequence": 4,
+      "title": "Resume 3 input acquisition",
+      "executionStatus": "PASS",
+      "mode": "lab_setup",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-094/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-095",
+      "sequence": 5,
+      "title": "Office simulator foundation",
+      "executionStatus": "PASS",
+      "mode": "lab_setup",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-095/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-096",
+      "sequence": 6,
+      "title": "Prepare genuine frontend",
+      "executionStatus": "PASS",
+      "mode": "lab_setup",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-096/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-097",
+      "sequence": 7,
+      "title": "Build real server",
+      "executionStatus": "PASS",
+      "mode": "lab_setup",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-097/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-098",
+      "sequence": 8,
+      "title": "Initialize fresh SQLite",
+      "executionStatus": "PASS",
+      "mode": "lab_setup",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-098/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-099",
+      "sequence": 9,
+      "title": "Launch real app and browser",
+      "executionStatus": "PASS",
+      "mode": "lab_setup",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-099/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-100",
+      "sequence": 10,
+      "title": "Freeze reusable simulator baseline",
+      "executionStatus": "PASS",
+      "mode": "lab_setup",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-100/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-101",
+      "sequence": 11,
+      "title": "First-install local admin",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-101/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-102",
+      "sequence": 12,
+      "title": "Wrong credentials and retry",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-102/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-103",
+      "sequence": 13,
+      "title": "Password change",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-103/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-104",
+      "sequence": 14,
+      "title": "Logout and expiry",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-104/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-105",
+      "sequence": 15,
+      "title": "Reader and manager permissions",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-105/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-106",
+      "sequence": 16,
+      "title": "CSRF/origin protection",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-106/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-107",
+      "sequence": 17,
+      "title": "Development-only bypass",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-107/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-108",
+      "sequence": 18,
+      "title": "Static asset authorization",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-108/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-109",
+      "sequence": 19,
+      "title": "Module host permissions",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-109/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-110",
+      "sequence": 20,
+      "title": "Host API boundary",
+      "executionStatus": "BLOCKED",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-110/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-111",
+      "sequence": 21,
+      "title": "Cold dashboard launch",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-111/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-112",
+      "sequence": 22,
+      "title": "Navigate every menu",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-112/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-113",
+      "sequence": 23,
+      "title": "Responsive desktop/mobile",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-113/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-114",
+      "sequence": 24,
+      "title": "RTL/LTR and locale",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-114/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-115",
+      "sequence": 25,
+      "title": "Keyboard navigation",
+      "executionStatus": "FAIL",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-115/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-116",
+      "sequence": 26,
+      "title": "Legacy inline actions coverage",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-116/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-117",
+      "sequence": 27,
+      "title": "Native event parity",
+      "executionStatus": "FAIL",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-117/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-118",
+      "sequence": 28,
+      "title": "Dialogs and navigation guards",
+      "executionStatus": "FAIL",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-118/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-119",
+      "sequence": 29,
+      "title": "Mount/unmount/remount",
+      "executionStatus": "BLOCKED",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-120",
+      "sequence": 30,
+      "title": "Browser compatibility",
+      "executionStatus": "BLOCKED",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-120/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-121",
+      "sequence": 31,
+      "title": "Create project",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-121/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-122",
+      "sequence": 32,
+      "title": "Rename project",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-122/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-123",
+      "sequence": 33,
+      "title": "Delete project",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-123/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-124",
+      "sequence": 34,
+      "title": "Copy project",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-124/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/V404-normal-copy-results.json"
+      ],
+      "fixCommit": "d7c9375576647ab845496a580099e6c62fdf05ec",
+      "fixVersion": "404.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-125",
+      "sequence": 35,
+      "title": "Switch projects",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-125/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-126",
+      "sequence": 36,
+      "title": "Create portfolio",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-126/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-127",
+      "sequence": 37,
+      "title": "Rename/copy portfolio",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-127/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-128",
+      "sequence": 38,
+      "title": "Delete portfolio",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-128/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-129",
+      "sequence": 39,
+      "title": "Project/portfolio listing",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-129/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-130",
+      "sequence": 40,
+      "title": "Project ZIP workflow smoke",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-130/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-131",
+      "sequence": 41,
+      "title": "Add page and default selection",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-131/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-132",
+      "sequence": 42,
+      "title": "Rename page",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-132/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-133",
+      "sequence": 43,
+      "title": "Reorder pages",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-133/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-134",
+      "sequence": 44,
+      "title": "Duplicate page",
+      "executionStatus": "BLOCKED",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-134/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-311/assessment.md"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-135",
+      "sequence": 45,
+      "title": "Delete page",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-135/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-136",
+      "sequence": 46,
+      "title": "Page size/orientation",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-136/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-137",
+      "sequence": 47,
+      "title": "Template groups",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-137/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-138",
+      "sequence": 48,
+      "title": "Template CRUD",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-138/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-139",
+      "sequence": 49,
+      "title": "Apply template",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-139/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-140",
+      "sequence": 50,
+      "title": "Page navigation and reload",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-140/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-141",
+      "sequence": 51,
+      "title": "Object toolbox inventory",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-141/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-142",
+      "sequence": 52,
+      "title": "Text object",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-142/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-143",
+      "sequence": 53,
+      "title": "Rectangle object",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-143/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-144",
+      "sequence": 54,
+      "title": "Ellipse and shape tools",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-144/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-145",
+      "sequence": 55,
+      "title": "Line object",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-145/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-146",
+      "sequence": 56,
+      "title": "Image object",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-146/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-147",
+      "sequence": 57,
+      "title": "Drag and resize",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-147/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-148",
+      "sequence": 58,
+      "title": "Rotate and transform",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-148/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-149",
+      "sequence": 59,
+      "title": "Copy cut paste duplicate",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-149/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-150",
+      "sequence": 60,
+      "title": "Delete and lock objects",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-150/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-151",
+      "sequence": 61,
+      "title": "Layers and z-order",
+      "executionStatus": "BLOCKED",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-151/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-152",
+      "sequence": 62,
+      "title": "Group and ungroup",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-152/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-153",
+      "sequence": 63,
+      "title": "Region block containment",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-153/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-154",
+      "sequence": 64,
+      "title": "Multi-select and marquee",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-154/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-155",
+      "sequence": 65,
+      "title": "Alignment and distribution",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-155/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-156",
+      "sequence": 66,
+      "title": "Smart guides and snapping",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-156/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-157",
+      "sequence": 67,
+      "title": "Rich text and auto-flow",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-157/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-158",
+      "sequence": 68,
+      "title": "Auto layout constraints",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-158/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-159",
+      "sequence": 69,
+      "title": "Continuous canvas and zoom",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-159/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-160",
+      "sequence": 70,
+      "title": "Undo redo history isolation",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-160/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-161",
+      "sequence": 71,
+      "title": "NSP component inventory",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-161/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-162",
+      "sequence": 72,
+      "title": "Custom component create",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-162/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-163",
+      "sequence": 73,
+      "title": "Custom component revisions",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-163/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-164",
+      "sequence": 74,
+      "title": "Logo control",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-164/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-165",
+      "sequence": 75,
+      "title": "Systems control",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-165/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-166",
+      "sequence": 76,
+      "title": "Hotel View object",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-166/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-167",
+      "sequence": 77,
+      "title": "Hotel Grid object",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-167/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-168",
+      "sequence": 78,
+      "title": "Map object",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-168/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-169",
+      "sequence": 79,
+      "title": "Website object",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-169/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-170",
+      "sequence": 80,
+      "title": "Page Number and Data Grid",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-170/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-171",
+      "sequence": 81,
+      "title": "Private image import",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-171/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-172",
+      "sequence": 82,
+      "title": "Public image import",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-172/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-173",
+      "sequence": 83,
+      "title": "Image search and album tree",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-173/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-174",
+      "sequence": 84,
+      "title": "Private/public sharing",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-174/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-175",
+      "sequence": 85,
+      "title": "Delete image dependency",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-175/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-176",
+      "sequence": 86,
+      "title": "Image masks and crop",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-176/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-177",
+      "sequence": 87,
+      "title": "SVG import",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-177/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-178",
+      "sequence": 88,
+      "title": "File limits and MIME validation",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-178/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-179",
+      "sequence": 89,
+      "title": "Media download and export",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-179/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-180",
+      "sequence": 90,
+      "title": "Resource/work catalog",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-180/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-181",
+      "sequence": 91,
+      "title": "SQLite schema inventory",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-181/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-182",
+      "sequence": 92,
+      "title": "Full workspace persistence",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-182/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-183",
+      "sequence": 93,
+      "title": "Page-scoped persistence",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-183/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-184",
+      "sequence": 94,
+      "title": "Concurrent compare-and-swap",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-184/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-185",
+      "sequence": 95,
+      "title": "Idempotent operation receipt",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-185/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-186",
+      "sequence": 96,
+      "title": "Definitive HTTP 400",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-186/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-187",
+      "sequence": 97,
+      "title": "Uncertain write recovery",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-187/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-188",
+      "sequence": 98,
+      "title": "SQLite busy/locked and IO faults",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-188/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-189",
+      "sequence": 99,
+      "title": "Restart and WAL durability",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-189/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-190",
+      "sequence": 100,
+      "title": "Data ownership and orphan audit",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-190/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/V404-RR190-lifecycle-results.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-346/manifest.json"
+      ],
+      "fixCommit": "1ed28022bd07149b8989c27fb01f710cb44f508b",
+      "fixVersion": "V412",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-191",
+      "sequence": 101,
+      "title": "Authentication fixture parity",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-191/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-192",
+      "sequence": 102,
+      "title": "Test then Save connection",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-192/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-193",
+      "sequence": 103,
+      "title": "Change server or user",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-193/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-194",
+      "sequence": 104,
+      "title": "Legacy and modern schema",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-194/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-195",
+      "sequence": 105,
+      "title": "Schema contract validation",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-195/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-196",
+      "sequence": 106,
+      "title": "Office timeout and disconnect",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-196/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-197",
+      "sequence": 107,
+      "title": "Office 401/403/429/5xx",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-197/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-198",
+      "sequence": 108,
+      "title": "Office response integrity",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-198/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-199",
+      "sequence": 109,
+      "title": "Mock relation and image endpoint parity",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-199/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-200",
+      "sequence": 110,
+      "title": "Read-only Office guarantee",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-200/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-201",
+      "sequence": 111,
+      "title": "No-condition portfolio query",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-201/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-202",
+      "sequence": 112,
+      "title": "Five-star hotels",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-202/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-203",
+      "sequence": 113,
+      "title": "Three-star hotels",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-203/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-204",
+      "sequence": 114,
+      "title": "City contains Mashhad",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-204/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-205",
+      "sequence": 115,
+      "title": "Country/province/city choices",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-205/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-206",
+      "sequence": 116,
+      "title": "AND conditions",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-206/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-207",
+      "sequence": 117,
+      "title": "OR and mandatory scope",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-207/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-208",
+      "sequence": 118,
+      "title": "Text/numeric operators",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-208/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-209",
+      "sequence": 119,
+      "title": "Pending composer and groups",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-209/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-210",
+      "sequence": 120,
+      "title": "Fixed projection and details",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-210/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-211",
+      "sequence": 121,
+      "title": "Saved Query CRUD",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-211/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-212",
+      "sequence": 122,
+      "title": "Query name validation",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-212/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-213",
+      "sequence": 123,
+      "title": "Query stale revision",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-213/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-214",
+      "sequence": 124,
+      "title": "Bound-query delete protection",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-214/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-215",
+      "sequence": 125,
+      "title": "Legacy Resume 3 migration",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-215/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-216",
+      "sequence": 126,
+      "title": "Conflicting legacy IDs",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-216/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-217",
+      "sequence": 127,
+      "title": "Related Persons/Companies",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-217/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-218",
+      "sequence": 128,
+      "title": "Legacy standalone parties",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-218/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-219",
+      "sequence": 129,
+      "title": "Pagination and order",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-219/manifest.json"
+      ],
+      "fixCommit": "c043cfc1dc5788e93a5dd3874b37d5b12da34b64",
+      "fixVersion": "397.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-220",
+      "sequence": 130,
+      "title": "Query limits and invalid data",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-220/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-221",
+      "sequence": 131,
+      "title": "Hotel Context creation",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-221/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-222",
+      "sequence": 132,
+      "title": "Live refresh",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-222/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-223",
+      "sequence": 133,
+      "title": "Change query and refresh",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-223/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-224",
+      "sequence": 134,
+      "title": "Static snapshot behavior",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-224/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-225",
+      "sequence": 135,
+      "title": "Hotel image role loading",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-225/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-226",
+      "sequence": 136,
+      "title": "Missing/invalid images",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-226/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-227",
+      "sequence": 137,
+      "title": "Bulk image refresh",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-227/manifest.json"
+      ],
+      "fixCommit": "62c9adf8f862c120f872447958293c0961fc9121",
+      "fixVersion": "398.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-228",
+      "sequence": 138,
+      "title": "Hotel View pagination",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-228/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-229",
+      "sequence": 139,
+      "title": "Hotel Grid pagination",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-229/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-230",
+      "sequence": 140,
+      "title": "Context and control dependency deletion",
+      "executionStatus": "FAIL",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-231",
+      "sequence": 141,
+      "title": "Import actual Resume 3 ZIP",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-231/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-232",
+      "sequence": 142,
+      "title": "Baseline template structure",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-232/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-233",
+      "sequence": 143,
+      "title": "Bind Resume 3 query",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-233/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-234",
+      "sequence": 144,
+      "title": "Generate full live resume",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-234/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-235",
+      "sequence": 145,
+      "title": "Five-star Resume 3 variant",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-235/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-236",
+      "sequence": 146,
+      "title": "Three-star Resume 3 variant",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-236/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-237",
+      "sequence": 147,
+      "title": "Resume 3 images and systems",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-237/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-238",
+      "sequence": 148,
+      "title": "Visual fixed page comparison",
+      "executionStatus": "FAIL",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-238/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-239",
+      "sequence": 149,
+      "title": "Print complete PDF",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-239/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-364/V419-exact-native-reconciliation.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-364/V419-actual-73-page-bbox.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-240",
+      "sequence": 150,
+      "title": "Missing data report",
+      "executionStatus": "FAIL",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-240/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-241",
+      "sequence": 151,
+      "title": "Roundtrip project ZIP",
+      "executionStatus": "FAIL",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-241/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-242",
+      "sequence": 152,
+      "title": "Malicious/invalid ZIP handling",
+      "executionStatus": "BLOCKED",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-242/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-243",
+      "sequence": 153,
+      "title": "Full backup and restore",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-243/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-244",
+      "sequence": 154,
+      "title": "Draft export and recovery UI",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-244/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-245",
+      "sequence": 155,
+      "title": "Large workspace load",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-245/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-246",
+      "sequence": 156,
+      "title": "Repeated CRUD stress",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-246/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-247",
+      "sequence": 157,
+      "title": "Repeated refresh stress",
+      "executionStatus": "FAIL",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-247/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-248",
+      "sequence": 158,
+      "title": "Incremental build identity",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-248/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-249",
+      "sequence": 159,
+      "title": "Native publish artifact",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-249/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-250",
+      "sequence": 160,
+      "title": "Existing suites integration",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-250/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-251",
+      "sequence": 161,
+      "title": "API routes and access",
+      "executionStatus": "FAIL",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-251/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-252",
+      "sequence": 162,
+      "title": "Release and deployment identity",
+      "executionStatus": "PASS",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-252/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-253",
+      "sequence": 163,
+      "title": "Database initialization and recovery",
+      "executionStatus": "PASS",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-253/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-254",
+      "sequence": 164,
+      "title": "SQL persistence store",
+      "executionStatus": "PASS",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-254/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-255",
+      "sequence": 165,
+      "title": "Workspace write policy",
+      "executionStatus": "FAIL",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-255/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-256",
+      "sequence": 166,
+      "title": "Workspace JSON",
+      "executionStatus": "PASS",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-256/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-257",
+      "sequence": 167,
+      "title": "Assets and workspace projections",
+      "executionStatus": "FAIL",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-257/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-258",
+      "sequence": 168,
+      "title": "Project ZIP",
+      "executionStatus": "PASS",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-258/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-259",
+      "sequence": 169,
+      "title": "Office connection",
+      "executionStatus": "PASS",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-259/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-260",
+      "sequence": 170,
+      "title": "Office query contract",
+      "executionStatus": "FAIL",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-260/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-261",
+      "sequence": 171,
+      "title": "Office hotel/image source",
+      "executionStatus": "PASS",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-261/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-262",
+      "sequence": 172,
+      "title": "React build pipeline",
+      "executionStatus": "PASS",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-262/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-263",
+      "sequence": 173,
+      "title": "React runtime lifecycle",
+      "executionStatus": "FAIL",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-263/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-264",
+      "sequence": 174,
+      "title": "React shell and accounts",
+      "executionStatus": "FAIL",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-264/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-265",
+      "sequence": 175,
+      "title": "React query screen",
+      "executionStatus": "PASS",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-265/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-266",
+      "sequence": 176,
+      "title": "Legacy adapter and command interpreter",
+      "executionStatus": "FAIL",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-266/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-267",
+      "sequence": 177,
+      "title": "Editor assembly and transport",
+      "executionStatus": "PASS",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-267/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-268",
+      "sequence": 178,
+      "title": "Storage bridge and persistence UI",
+      "executionStatus": "FAIL",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-268/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-269",
+      "sequence": 179,
+      "title": "Workspace model and bootstrap",
+      "executionStatus": "FAIL",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-269/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-270",
+      "sequence": 180,
+      "title": "Editor engine and pointer/inspector",
+      "executionStatus": "FAIL",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-271",
+      "sequence": 181,
+      "title": "Graphics core and mirror",
+      "executionStatus": "FAIL",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-271/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-272",
+      "sequence": 182,
+      "title": "NSP controls and hotels",
+      "executionStatus": "FAIL",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-272/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-273",
+      "sequence": 183,
+      "title": "Renderers and specialized objects",
+      "executionStatus": "FAIL",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-273/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-274",
+      "sequence": 184,
+      "title": "Query domain and migration",
+      "executionStatus": "FAIL",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-274/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-275",
+      "sequence": 185,
+      "title": "Remaining editor scripts",
+      "executionStatus": "FAIL",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-275/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-276",
+      "sequence": 186,
+      "title": "Styles and active editor data",
+      "executionStatus": "PASS",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-276/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-277",
+      "sequence": 187,
+      "title": "Existing test source",
+      "executionStatus": "FAIL",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-278",
+      "sequence": 188,
+      "title": "Deployment and workflow sources",
+      "executionStatus": "FAIL",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-279",
+      "sequence": 189,
+      "title": "Tooling and catalog",
+      "executionStatus": "FAIL",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-280",
+      "sequence": 190,
+      "title": "Residual active source",
+      "executionStatus": "FAIL",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-281",
+      "sequence": 191,
+      "title": "Audit coverage closure",
+      "executionStatus": "FAIL",
+      "mode": "qualification",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-281/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-282",
+      "sequence": 192,
+      "title": "Functional coverage closure",
+      "executionStatus": "FAIL",
+      "mode": "qualification",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-282/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-283",
+      "sequence": 193,
+      "title": "Reproduce all defects independently",
+      "executionStatus": "FAIL",
+      "mode": "qualification",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-283/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-284",
+      "sequence": 194,
+      "title": "Rebuild final candidate",
+      "executionStatus": "BLOCKED",
+      "mode": "qualification",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-284/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-285",
+      "sequence": 195,
+      "title": "Re-run critical end-to-end paths",
+      "executionStatus": "FAIL",
+      "mode": "qualification",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-285/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-286",
+      "sequence": 196,
+      "title": "Integrity and security closeout",
+      "executionStatus": "FAIL",
+      "mode": "qualification",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-286/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-287",
+      "sequence": 197,
+      "title": "Performance and resource closeout",
+      "executionStatus": "FAIL",
+      "mode": "qualification",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-287/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-288",
+      "sequence": 198,
+      "title": "Commit and release consistency",
+      "executionStatus": "PASS",
+      "mode": "qualification",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-288/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-289",
+      "sequence": 199,
+      "title": "Final evidence manifest and remaining work",
+      "executionStatus": "PASS",
+      "mode": "qualification",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-289/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-290",
+      "sequence": 200,
+      "title": "Next-task checkpoint and stop gate",
+      "executionStatus": "IN_PROGRESS",
+      "mode": "qualification",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-290/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-290/V435-exact-queue-and-open-acceptance-checkpoint.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-291",
+      "sequence": 201,
+      "title": "Active map JSON assets and renderer contract",
+      "executionStatus": "PASS",
+      "mode": "source_and_runtime",
+      "prerequisites": [
+        "RR-093",
+        "RR-099"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-291/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-292",
+      "sequence": 202,
+      "title": "Fix V369 tsc mismatch in auxiliary host exclusion",
+      "executionStatus": "PASS",
+      "mode": "lab_setup",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-292/manifest.json"
+      ],
+      "fixCommit": "10d66959634df73689f32bc074bd920c79e0223a",
+      "fixVersion": "370.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-293",
+      "sequence": 203,
+      "title": "Fix native MSBuild XML comment parser failure",
+      "executionStatus": "PASS",
+      "mode": "lab_setup",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-293/manifest.json"
+      ],
+      "fixCommit": "10d66959634df73689f32bc074bd920c79e0223a",
+      "fixVersion": "370.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-294",
+      "sequence": 204,
+      "title": "Fix authentic browser bootstrap failure from Node env in browser library bundle",
+      "executionStatus": "PASS",
+      "mode": "lab_setup",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-294/manifest.json"
+      ],
+      "fixCommit": "10d66959634df73689f32bc074bd920c79e0223a",
+      "fixVersion": "370.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-295",
+      "sequence": 205,
+      "title": "Fix undeclared lexical v28FileMenu in strict editor module",
+      "executionStatus": "PASS",
+      "mode": "lab_setup",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-295/manifest.json"
+      ],
+      "fixCommit": "10d66959634df73689f32bc074bd920c79e0223a",
+      "fixVersion": "370.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-296",
+      "sequence": 206,
+      "title": "Make synchronous mount error visible after Shadow DOM attachment",
+      "executionStatus": "PASS",
+      "mode": "lab_setup",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-296/manifest.json"
+      ],
+      "fixCommit": "10d66959634df73689f32bc074bd920c79e0223a",
+      "fixVersion": "370.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-297",
+      "sequence": 207,
+      "title": "Correct above-viewport blank space from hidden engine source",
+      "executionStatus": "PASS",
+      "mode": "lab_setup",
+      "prerequisites": [
+        "RR-099"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-297/manifest.json"
+      ],
+      "fixCommit": "10d66959634df73689f32bc074bd920c79e0223a",
+      "fixVersion": "370.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-298",
+      "sequence": 208,
+      "title": "Verify same-form retry after local login budget expiry",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-102"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-298/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-299",
+      "sequence": 209,
+      "title": "Stabilize native editor bridge identity on actual portfolio open",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-099"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-299/manifest.json"
+      ],
+      "fixCommit": "aab63e27e96ab3c847599b122eb8694981c4d35f",
+      "fixVersion": "371.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-300",
+      "sequence": 210,
+      "title": "Scope structural-hide CSS to actual runtime host, not native editor bridge",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-299"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-300/manifest.json"
+      ],
+      "fixCommit": "aab63e27e96ab3c847599b122eb8694981c4d35f",
+      "fixVersion": "371.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-301",
+      "sequence": 211,
+      "title": "Preserve native post-open text edit history and allow Escape in mirrored controls",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-115"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-301/manifest.json"
+      ],
+      "fixCommit": "80675c903863a4be8860032e13af4c1d297137ea",
+      "fixVersion": "372.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-302",
+      "sequence": 212,
+      "title": "Keep canvas keyboard focus with native pointer gestures in a narrow or embedded host",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-115"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-302/manifest.json"
+      ],
+      "fixCommit": "1f59036245c3b110b1d9c2d9c22bd8136822bc01",
+      "fixVersion": "401.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-303",
+      "sequence": 213,
+      "title": "Do not lose keyboard edits during first modal animation frames",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-115"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-303/manifest.json"
+      ],
+      "fixCommit": "a37ab43c9cfac567c4f716d382d84b503866431d",
+      "fixVersion": "402.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-304",
+      "sequence": 214,
+      "title": "Request project deletion confirmation before opening the progress dialog",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-118"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-304/manifest.json"
+      ],
+      "fixCommit": "f963b8bd9c1f4292de706dfa5e319f6f8d63794c",
+      "fixVersion": "373.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-305",
+      "sequence": 215,
+      "title": "Restore focus to the initiating project action after cancelling an asynchronous prompt",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-118"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-305/manifest.json"
+      ],
+      "fixCommit": "5f2b26ff86430d9ea4a7aca869b33da572ac5a82",
+      "fixVersion": "403.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-306",
+      "sequence": 216,
+      "title": "Retain scoped registration of assets actually referenced by a copied project",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-124"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/manifest.json"
+      ],
+      "fixCommit": "d7c9375576647ab845496a580099e6c62fdf05ec",
+      "fixVersion": "404.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-307",
+      "sequence": 217,
+      "title": "Bind project ZIP export to the module-local registered export action",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-130"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-307/manifest.json"
+      ],
+      "fixCommit": "efb0f3014bb29bcfff3661f3191183937b5d83ce",
+      "fixVersion": "374.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-308",
+      "sequence": 218,
+      "title": "Allow ZIP replacement confirmation to appear ahead of its existing progress dialog",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-130"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-308/manifest.json"
+      ],
+      "fixCommit": "efb0f3014bb29bcfff3661f3191183937b5d83ce",
+      "fixVersion": "374.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-309",
+      "sequence": 219,
+      "title": "Show the native page-card context menu without unmasking legacy surfaces",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-132"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-309/manifest.json"
+      ],
+      "fixCommit": "305c237efe39fa867a2c1a0ab9c4571f51a8d148",
+      "fixVersion": "375.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-310",
+      "sequence": 220,
+      "title": "Consume native page drag only once at the actual page-card drop target",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-133"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-310/manifest.json"
+      ],
+      "fixCommit": "b3beca2bf2170bbfe4b50f38f8f15ebbeb5f1786",
+      "fixVersion": "376.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-311",
+      "sequence": 221,
+      "title": "Investigate library-bound page image missing from native canvas",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-134"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-311/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-312",
+      "sequence": 222,
+      "title": "Investigate oversized native page thumbnail for rich page images",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-134"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-312/manifest.json"
+      ],
+      "fixCommit": "c16e9833c682836f79b07724ec0a0412d7660294",
+      "fixVersion": "405.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-313",
+      "sequence": 223,
+      "title": "Restore reachable checked print and nonblank physical page isolation",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-136"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-313/manifest.json"
+      ],
+      "fixCommit": "7ef0df598a5383fb0426ce212d256cefe0fb2817",
+      "fixVersion": "377.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-314",
+      "sequence": 224,
+      "title": "Render the actual checked-document pages in the visible React PDF preview",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-136"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-314/manifest.json"
+      ],
+      "fixCommit": "1411f18a6111c96335e954304c4c5c974184853c",
+      "fixVersion": "379.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-315",
+      "sequence": 225,
+      "title": "Forward library tree context menus from the visible Ant group, root and template buttons",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-137"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-315/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-316",
+      "sequence": 226,
+      "title": "Bound decorative template-library search icons",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-137"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-316/manifest.json"
+      ],
+      "fixCommit": "7e1f0f9deddbe0837b3799dd7290b4e6b2014f82",
+      "fixVersion": "378.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-317",
+      "sequence": 227,
+      "title": "Allow checked template replacement and record exact page-local undo",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-139"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-317/manifest.json"
+      ],
+      "fixCommit": "7a636c353912633b42d3db02e9f15d0863982d3a",
+      "fixVersion": "380.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-318",
+      "sequence": 228,
+      "title": "Render one visible toolbox control per offered type",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-141"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-318/manifest.json"
+      ],
+      "fixCommit": "95250779613eba637b265ed348bff32e407a6de2",
+      "fixVersion": "406.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-319",
+      "sequence": 229,
+      "title": "Keep an already-selected text hit target through a no-motion first press",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-142"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-319/manifest.json"
+      ],
+      "fixCommit": "6cddb8bb11d117f1caf228926aa33f17327ef329",
+      "fixVersion": "381.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-320",
+      "sequence": 230,
+      "title": "Track direct ellipse tool coverage separately from supported ellipse rendering",
+      "executionStatus": "BLOCKED",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-144"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-320/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-321",
+      "sequence": 231,
+      "title": "Verify viewport guard and genuine line layer Redo",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-145"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-321/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-322",
+      "sequence": 232,
+      "title": "Expose the image picker created by the real editor inspector",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-146"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-322/manifest.json"
+      ],
+      "fixCommit": "e1b11af2171c256b30eea71745fa3e8bbdf98db0",
+      "fixVersion": "382.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-323",
+      "sequence": 233,
+      "title": "Let ordinary local Image objects clear their source without deleting assets",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-146"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-323/manifest.json"
+      ],
+      "fixCommit": "e1b11af2171c256b30eea71745fa3e8bbdf98db0",
+      "fixVersion": "382.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-324",
+      "sequence": 234,
+      "title": "Object context menu missing on trusted right-click of a visible Region child",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-149"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-324/manifest.json"
+      ],
+      "fixCommit": "5e7ec078cbe676f00624590863ca0e63b3a21d0a",
+      "fixVersion": "V407",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-325",
+      "sequence": 235,
+      "title": "Layer-level locking and unlocking is not offered in V382",
+      "executionStatus": "BLOCKED",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-151"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-325/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-326",
+      "sequence": 236,
+      "title": "Restore the existing geometric alignment/distribution controls to Page Designer toolbar",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-155"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-326/manifest.json"
+      ],
+      "fixCommit": "4b84149e47fa21955330d558107a706c9fdda7b7",
+      "fixVersion": "383.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-327",
+      "sequence": 237,
+      "title": "Separate native and visible radio names so the text Inspector shows the saved selection",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-155"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-327/manifest.json"
+      ],
+      "fixCommit": "4b84149e47fa21955330d558107a706c9fdda7b7",
+      "fixVersion": "383.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-328",
+      "sequence": 238,
+      "title": "Keep the inert offscreen text measurement surface measurable",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-157"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-328/manifest.json"
+      ],
+      "fixCommit": "c0507b3db37f97aeae00998bb6debc6d86e8d2c9",
+      "fixVersion": "V384",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-329",
+      "sequence": 239,
+      "title": "Keep real canvas wheel zoom across React Shadow DOM retargeting",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-159"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-329/manifest.json"
+      ],
+      "fixCommit": "6aa5db81a7cbd5e7284f4ae16dfd158dc654017a",
+      "fixVersion": "V385",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-330",
+      "sequence": 240,
+      "title": "Keep the legacy color decorator out of React-owned controls",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-167"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-330/manifest.json"
+      ],
+      "fixCommit": "7b8a8d26d8476caa45f48142aa64945a3aa15969",
+      "fixVersion": "V386",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-331",
+      "sequence": 241,
+      "title": "Expose the existing guarded continuation contract for Hotel Grid",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-167"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-331/manifest.json"
+      ],
+      "fixCommit": "7b8a8d26d8476caa45f48142aa64945a3aa15969",
+      "fixVersion": "V386",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-332",
+      "sequence": 242,
+      "title": "Persist actual map inspector checkbox toggles",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-168"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-332/manifest.json"
+      ],
+      "fixCommit": "3aa526e48b3da40638aaa00d142c996fe45bd386",
+      "fixVersion": "V387",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-333",
+      "sequence": 243,
+      "title": "Investigate map Inspector connection summary refresh",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-168"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-333/manifest.json"
+      ],
+      "fixCommit": "e653540b4a756860d06b73e969f7b918bc0c6762",
+      "fixVersion": "V408",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-334",
+      "sequence": 244,
+      "title": "State that Our Website does not capture or refresh site content",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-169"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-334/manifest.json"
+      ],
+      "fixCommit": "dfdf5c8d21e5ce6106a6819fed60ac0de359d1ad",
+      "fixVersion": "V388",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-335",
+      "sequence": 245,
+      "title": "Give Page Number dialog selects concise accessible names",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-170"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-335/manifest.json"
+      ],
+      "fixCommit": "d3c723ed1b4f6254a1f3e03938b33a4b507875c8",
+      "fixVersion": "V409",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-336",
+      "sequence": 246,
+      "title": "Render Image Library thumbnails in the React preview buttons",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-171"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-336/manifest.json"
+      ],
+      "fixCommit": "4404ee50f89847cbc9b21ecd0273a89519152338",
+      "fixVersion": "V389",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-337",
+      "sequence": 247,
+      "title": "Move selected album memberships atomically without copying",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-172"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-337/manifest.json"
+      ],
+      "fixCommit": "10b5084ad044758338877a84b0b0998fbf8aa14f",
+      "fixVersion": "V390",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-338",
+      "sequence": 248,
+      "title": "Keep gallery count and Select All inside the active search",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-173"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-338/manifest.json"
+      ],
+      "fixCommit": "564b3ac3c9218950b7846b705cf08aa892099adb",
+      "fixVersion": "V391",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-339",
+      "sequence": 249,
+      "title": "Remove stale private album memberships when originals are deleted",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-174"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-339/manifest.json"
+      ],
+      "fixCommit": "60e1577a8ef65be59c58e748254d508f8fc2618b",
+      "fixVersion": "V410",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-340",
+      "sequence": 250,
+      "title": "Disambiguate same-name image sharing recipients before confirmation",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-174"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-340/manifest.json"
+      ],
+      "fixCommit": "79cb017580efd27e851252cadf9f8034848ac472",
+      "fixVersion": "V411",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-341",
+      "sequence": 251,
+      "title": "Restore direct original-photo download in unified Image Library",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-179"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-341/manifest.json"
+      ],
+      "fixCommit": "a60c04edbc150522f5e4d0c78a373f0687fd1ad5",
+      "fixVersion": "V392",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-342",
+      "sequence": 252,
+      "title": "Restore authored Work catalog and central styles layouts",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-180"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-342/manifest.json"
+      ],
+      "fixCommit": "456fc6fdaadfa4e72d1dbf14c967462406e43768",
+      "fixVersion": "V393",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-343",
+      "sequence": 253,
+      "title": "Report actual source in Work review export",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-180"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-343/manifest.json"
+      ],
+      "fixCommit": "456fc6fdaadfa4e72d1dbf14c967462406e43768",
+      "fixVersion": "V393",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-344",
+      "sequence": 254,
+      "title": "Repair unit harness closure for unknown workspace write receipt",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-180"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-344/manifest.json"
+      ],
+      "fixCommit": "c639d072bbbf308ef097161a745d11a31aebe218",
+      "fixVersion": "V400",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-345",
+      "sequence": 255,
+      "title": "Persist exact SQLite operation receipt and reject conflicting reuse",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-185"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-345/manifest.json"
+      ],
+      "fixCommit": "50710b5212be4dcb5b7a165795ece4638a4b422e",
+      "fixVersion": "V394",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-346",
+      "sequence": 256,
+      "title": "Register legitimate project-scoped image edge after native ZIP import",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-190"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-346/manifest.json"
+      ],
+      "fixCommit": "1ed28022bd07149b8989c27fb01f710cb44f508b",
+      "fixVersion": "V412",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-347",
+      "sequence": 257,
+      "title": "Handle isolated managed URL image in portable project ZIP",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-190"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-347/manifest.json"
+      ],
+      "fixCommit": "988c0b90cd50dc56198e5f2d385f5d404e1b6da6",
+      "fixVersion": "V413",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-348",
+      "sequence": 258,
+      "title": "Clear mirrored credential input immediately when Office identity changes",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-193"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-348/manifest.json"
+      ],
+      "fixCommit": "b5601ed2b2dcd350f97b8af73b3bb6ee6bda6da7",
+      "fixVersion": "V395",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-349",
+      "sequence": 259,
+      "title": "Reject Office rows missing required projected identity fields",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-198"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-349/manifest.json"
+      ],
+      "fixCommit": "b763720165bed567da5c85e015550c60aa311e4a",
+      "fixVersion": "V396",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-350",
+      "sequence": 260,
+      "title": "Keep Cancel active while a read-only Query Preview page is loading",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-219"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-350/manifest.json"
+      ],
+      "fixCommit": "c043cfc1dc5788e93a5dd3874b37d5b12da34b64",
+      "fixVersion": "397.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-351",
+      "sequence": 261,
+      "title": "Commit decoded hotel image roles and snapshot references atomically per hotel",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-227"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-351/manifest.json"
+      ],
+      "fixCommit": "62c9adf8f862c120f872447958293c0961fc9121",
+      "fixVersion": "398.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-352",
+      "sequence": 262,
+      "title": "Expose actual Data Context tray commands for right click and keyboard",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-230"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-352/manifest.json"
+      ],
+      "fixCommit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
+      "fixVersion": "399.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-353",
+      "sequence": 263,
+      "title": "Undo does not persist a new shape removal after a Hotel Context source switch",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-230"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/manifest.json"
+      ],
+      "fixCommit": "c77bd04092b26d16b4043fdf3465ece485d06763",
+      "fixVersion": "V414",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-354",
+      "sequence": 264,
+      "title": "Reject inconsistent saved-query definitions before workspace SQLite persistence",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-235"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-354/manifest.json"
+      ],
+      "fixCommit": "2afa1f1b5f75bb858120256b42581983f9b93bc4",
+      "fixVersion": "V415",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-355",
+      "sequence": 265,
+      "title": "Capture all genuine Resume 3 pages with verified unoccluded browser frames",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-234"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-355/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-356",
+      "sequence": 266,
+      "title": "Keep full system-label words when a third system shares a Hotel View row",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-237"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-356/manifest.json"
+      ],
+      "fixCommit": "42305dd4a611322a23d686d96e6e6d06003edda3",
+      "fixVersion": "V416",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-357",
+      "sequence": 267,
+      "title": "Separate visual renderer raster differences from genuine introductory layout drift",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-238"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-357/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-358",
+      "sequence": 268,
+      "title": "Use the same page identity scope for preview preflight and actual printing",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-239"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-358/manifest.json"
+      ],
+      "fixCommit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fixVersion": "V400",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-359",
+      "sequence": 269,
+      "title": "Default print preview crops the left content of a landscape cover despite correct physical PDF",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-239"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-359/manifest.json"
+      ],
+      "fixCommit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fixVersion": "V400",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-360",
+      "sequence": 270,
+      "title": "Report incomplete Hotel Context fields with source record identity",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-240"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-360/manifest.json"
+      ],
+      "fixCommit": "4b1fa94db04d3916bb6e0ad4a2a31dbba30f5ed4",
+      "fixVersion": "V417",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-361",
+      "sequence": 271,
+      "title": "Preserve distinct same-name workspace projects during ZIP restore",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-241"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-361/manifest.json"
+      ],
+      "fixCommit": "63f761e864d4b97feb871c04a74888a1a5a100bb",
+      "fixVersion": "V418",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-362",
+      "sequence": 272,
+      "title": "Return controlled nonzero exit for ordinary offline recovery refusal",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-243"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-362/manifest.json"
+      ],
+      "fixCommit": "3920df07af12b16a0040f3ab676c95d7ebfcad6d",
+      "fixVersion": "V419",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-363",
+      "sequence": 273,
+      "title": "Profile high DOM and latency in the large page-first workspace",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-245"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-363/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-364",
+      "sequence": 274,
+      "title": "Classify all 271 native print warnings and rerun both genuine 15-page variants on fixed preview",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-239",
+        "RR-358",
+        "RR-359"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-364/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-365",
+      "sequence": 275,
+      "title": "Isolate retained DOM after repeated dashboard / Hotel Context route switches",
+      "executionStatus": "FAIL",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-247"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-365/manifest.json"
+      ],
+      "fixCommit": "fc746e95da2fd20b9def376ce754a8846b665a5e",
+      "fixVersion": "V420",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-366",
+      "sequence": 276,
+      "title": "Classify unexpected healthy-cycle Office reply interruption independently of intentional faults",
+      "executionStatus": "FAIL",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-247"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-366/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-367",
+      "sequence": 277,
+      "title": "Synchronize portable Node publish verifier with native shell and frontend artifact evidence",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-249"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-367/manifest.json"
+      ],
+      "fixCommit": "0e1bc6ec83381c8c7c5edb590e3be868f9d41e5a",
+      "fixVersion": "V400 tooling only",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-368",
+      "sequence": 278,
+      "title": "Resolve the known local first-install test credential default without breaking owner-approved provisioning",
+      "executionStatus": "FAIL",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-251"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-368/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-369",
+      "sequence": 279,
+      "title": "Verify offline SQLite restore with real named backups and bound local test accounts",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-243",
+        "RR-253"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-369/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-370",
+      "sequence": 280,
+      "title": "Measure long-run SQLite operation receipt growth without weakening exact retry identity",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-185",
+        "RR-254"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-370/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-371",
+      "sequence": 281,
+      "title": "Classify potential staged physical asset orphans without deleting content",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-190",
+        "RR-257"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-371/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-372",
+      "sequence": 282,
+      "title": "Enforce Portfolio eligibility on returned Office project data as well as query input",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-207",
+        "RR-260"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-372/manifest.json"
+      ],
+      "fixCommit": "a8ef993ba2026da4740c70611bdc8b84e2152de3",
+      "fixVersion": "V421",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-373",
+      "sequence": 283,
+      "title": "Use honest persistence and recovery status during startup and on a React surface error",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-244",
+        "RR-264"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-373/manifest.json"
+      ],
+      "fixCommit": "6fe296fa94e70e4902b88cd14309ffbe9a554372",
+      "fixVersion": "V422",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-374",
+      "sequence": 284,
+      "title": "Do not silently replace a value on unsupported authored compound assignment",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-116",
+        "RR-266"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-374/manifest.json"
+      ],
+      "fixCommit": "4cf1c9a281d9a28784d3c9bc264fa3063d0df591",
+      "fixVersion": "V423",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-375",
+      "sequence": 285,
+      "title": "Unify detached preflight between ordinary Restore and startup recovery replacement",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-243",
+        "RR-268"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-375/manifest.json"
+      ],
+      "fixCommit": "a58264242c722ca249c82c855e238314c34ae66f",
+      "fixVersion": "V424",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-376",
+      "sequence": 286,
+      "title": "Reject circular Region parent relations in ordinary custom component models",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-269"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-376/manifest.json"
+      ],
+      "fixCommit": "0881ebb31bfe76ac0d475f51d1d38dd107f2d982",
+      "fixVersion": "V425",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-377",
+      "sequence": 287,
+      "title": "Never confirm Save or leave the page while inline native text composition is unfinished",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-244",
+        "RR-270"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-377/manifest.json"
+      ],
+      "fixCommit": "7a0b458b047c5c70b32fd88a85447ed264200cbd",
+      "fixVersion": "V426",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-378",
+      "sequence": 288,
+      "title": "Synchronize maintained website graphics mirror to deployed renderer",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-250",
+        "RR-271"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-378/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": "V426 authoring-only",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-379",
+      "sequence": 289,
+      "title": "Never split a single Unicode grapheme across styled rich text fragments",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-250",
+        "RR-271"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-379/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-380",
+      "sequence": 290,
+      "title": "Synchronize the non-runtime Hotel Pagination source mirror",
+      "executionStatus": "PASS",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-272"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-380/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-381",
+      "sequence": 291,
+      "title": "Make Iran Resume Country grouping explicit and truthful",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-273"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-381/manifest.json"
+      ],
+      "fixCommit": "69de518b6b9ffaba3b95fd3f73c7e6bded11ee50",
+      "fixVersion": "429.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-382",
+      "sequence": 292,
+      "title": "Run font and overflow preflight for every page-number shape",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-273"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-382/manifest.json"
+      ],
+      "fixCommit": "ebc97abfedc3b79a0c71dd23c31b1d32bfbbd5f6",
+      "fixVersion": "430.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-383",
+      "sequence": 293,
+      "title": "Recheck Saved Query domain ownership and cancellation after final Office status await",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-274"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-383/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": "431.0.0",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-384",
+      "sequence": 294,
+      "title": "Keep keyboard focus in the actual template chooser until it closes",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-275"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-384/manifest.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-385",
+      "sequence": 295,
+      "title": "Reject malformed optional page IDs before replacing editorial sections document",
+      "executionStatus": "IN_PROGRESS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-275"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/valid-baseline-checkpoint.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V433-defensive-candidate-receipt.json"
+      ],
+      "fixCommit": "8f169c4fc5573bd3e632ce20db482f1a99e9a42e",
+      "fixVersion": "V433",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-386",
+      "sequence": 296,
+      "title": "Require independent disposable-target verification before migration harness writes",
+      "executionStatus": "NOT_RUN",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-277"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/assessment.md"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-387",
+      "sequence": 297,
+      "title": "Prevent false success in mobile viewport browser regression",
+      "executionStatus": "NOT_RUN",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-277"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/assessment.md"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-388",
+      "sequence": 298,
+      "title": "Reject incomplete activation receipts and write final results atomically",
+      "executionStatus": "NOT_RUN",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-278"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/assessment.md"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-389",
+      "sequence": 299,
+      "title": "Recover interrupted initial provisioning and release staging without taking over unrelated paths",
+      "executionStatus": "NOT_RUN",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-278"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/assessment.md"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-390",
+      "sequence": 300,
+      "title": "Align PowerShell package proof with 16 current immutable build records",
+      "executionStatus": "NOT_RUN",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-278"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/published-v400-proof-powershell-parity.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-391",
+      "sequence": 301,
+      "title": "Prevent map authoring from overwriting unrelated runtime modules",
+      "executionStatus": "NOT_RUN",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-279",
+        "RR-378",
+        "RR-380"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/assessment.md"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-392",
+      "sequence": 302,
+      "title": "Recognize current read-only server SQLite in sqlite-audit",
+      "executionStatus": "NOT_RUN",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-279"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/assessment.md"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-393",
+      "sequence": 303,
+      "title": "Update SDK policy gate for allowed explicit frontend artifacts",
+      "executionStatus": "NOT_RUN",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-279"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/assessment.md"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-394",
+      "sequence": 304,
+      "title": "Close unreconciled current work-feature stylesheet audit",
+      "executionStatus": "NOT_RUN",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-280"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/reachability-and-publish-controls.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-395",
+      "sequence": 305,
+      "title": "Close exact published country and province vector data audit",
+      "executionStatus": "NOT_RUN",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-280"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/reachability-and-publish-controls.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-291/active-map-source-check.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-396",
+      "sequence": 306,
+      "title": "Verify portably supported copy/paste fallback without browser clipboard access",
+      "executionStatus": "NOT_RUN",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-282",
+        "RR-120"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-282/functional-coverage-matrix.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-397",
+      "sequence": 307,
+      "title": "Make selected page actually visible in the editor and measure viewport-ready rendering",
+      "executionStatus": "NOT_RUN",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-287"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-287/assessment.md"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-398",
+      "sequence": 308,
+      "title": "Register exact scoped image assets restored by an ordinary project ZIP reimport",
+      "executionStatus": "FAIL",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-306"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/V404-RR190-lifecycle-results.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/linked-screenshots.tsv"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-399",
+      "sequence": 309,
+      "title": "Recheck the interrupted offscreen ordinary Delete control in an independently stable browser",
+      "executionStatus": "BLOCKED",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-353"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/optional-offscreen-delete-interruption.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/offscreen-delete-environment-blocker.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-400",
+      "sequence": 310,
+      "title": "Verify authored Resume 3 cover vector masks in the current native PDF export variants",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-357",
+        "RR-364"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-357/authored-mask-oracle.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-400/V419-cover-mask-verification.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-401",
+      "sequence": 311,
+      "title": "Reduce measured full-document legacy action rebinding at editor updates without losing commands",
+      "executionStatus": "NOT_RUN",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-363",
+        "RR-365"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-363/V419-paired-large-small-summary.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-402",
+      "sequence": 312,
+      "title": "Recheck actual Resume 3 font-resolution and image DPI warnings without substituting authored media",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-364",
+        "RR-400"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-364/actual-271-classification-summary.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-402/native-font-and-density-checkpoint.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-402/V433-native-font-registration-diagnosis.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-403",
+      "sequence": 313,
+      "title": "Attribute residual route-only detached DOM after the verified V420 focus-mirror reduction",
+      "executionStatus": "NOT_RUN",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-365"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-365/paired-v419-v420-lifecycle-summary.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-404",
+      "sequence": 314,
+      "title": "Show a success toast rather than an error icon after a successful named backup",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-369"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-369/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-404/V434-named-backup-success-severity.json"
+      ],
+      "fixCommit": "4b2df7794d85777231d4febab2a55039425f9640",
+      "fixVersion": "V434",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-405",
+      "sequence": 315,
+      "title": "Retain V408 Resume Map inspector improvements when regenerating the maintained module",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-333",
+        "RR-378"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-378/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-405/V434-resume-map-source-parity-and-runtime.json"
+      ],
+      "fixCommit": "958f697934dead7d4ec6229adc83695da4a89558",
+      "fixVersion": "V434",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-406",
+      "sequence": 316,
+      "title": "Requalify historical Graphics Review text-overflow results after exposing the hidden measurement roots",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-382"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-406/V434-original-graphics-requalification.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-407",
+      "sequence": 317,
+      "title": "Update the inherited detached Restore test fixture to the current replacement planner",
+      "executionStatus": "PASS",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-383"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-407/exact-detached-restore-fixture.json"
+      ],
+      "fixCommit": "580f48698aa96749c79252becd15f97a9dfed1d0",
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-408",
+      "sequence": 318,
+      "title": "Reconcile the maintained Hotel Context source with the verified deployed refresh implementation",
+      "executionStatus": "PASS",
+      "mode": "source_audit",
+      "prerequisites": [
+        "RR-383"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-408/V434-hotel-context-authoring-parity.json"
+      ],
+      "fixCommit": "818a78bf48afda0446f1a5e56271448868c52869",
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-409",
+      "sequence": 319,
+      "title": "Register bundled Source Sans Pro faces for the actual shadow-host editor and native print",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-402"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-402/V433-native-font-registration-diagnosis.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-409/V435-native-font-qualification.json"
+      ],
+      "fixCommit": "4f7a7b306db35063f848b058916fb7d57e7fd38b",
+      "fixVersion": "V435",
+      "ownerStatus": "pending"
+    },
+    {
+      "id": "RR-410",
+      "sequence": 320,
+      "title": "Determine visible frozen-preview behavior when two authorized bundled fonts are temporarily unavailable",
+      "executionStatus": "PASS",
+      "mode": "runtime",
+      "prerequisites": [
+        "RR-409"
+      ],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-409/V435-native-font-qualification.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-410/V435-preview-failure-triage-checkpoint.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-410/V435-visible-preview-healthy-and-unavailable-fonts.json"
+      ],
+      "fixCommit": null,
+      "fixVersion": null,
+      "ownerStatus": "pending"
+    }
+  ]
+}
