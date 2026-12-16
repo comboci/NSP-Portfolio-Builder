@@ -10719,14 +10719,14 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: reproducible tooling, limits, data schema, safe test fixtures, no accidental changes to unrelated files. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Next ordered source inventory, registration and coverage work begun.",
+      "observed": "Read and structurally checked 38 exact paths/64053 physical lines; current browser static syntax + 11 core mirrors passed; actual SQLite false rejection RR-392 and SDK-preflight false rejection RR-393, plus source-only map regeneration safety RR-391. No browser/CI/deployment in this source task.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. reproducible tooling, limits, data schema, safe test fixtures, no accidental changes to unrelated files.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
@@ -10799,20 +10799,22 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: review all remaining included source/config; compare actual assembler/import graph and add child tasks for any missed runtime files; classify native/historical separately. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Next ordered exact source inventory and source coverage.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. review all remaining included source/config; compare actual assembler/import graph and add child tasks for any missed runtime files; classify native/historical separately.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -10821,7 +10823,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/appsettings.json",
         "server/web.config"
@@ -15424,6 +15426,134 @@
         "scripts/build-evidence.cjs",
         "server/PortfolioArtifactProof.cs"
       ]
+    },
+    {
+      "id": "RR-391",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 301,
+      "phase": "19-FOLLOW-UP",
+      "title": "Prevent map authoring from overwriting unrelated runtime modules",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Map authoring generator",
+      "reproduction_steps": [
+        "Repeat the exact linked control on a disposable workspace before and after the narrow fix; preserve original behavior and publish verified results only.",
+        "Capture real browser output and persisted/unchanged revision where visually applicable."
+      ],
+      "observed": "The authoring tool writes both map assets before checking editor include markers and copies stale unrelated canonical modules. Existing Website/Pagination mirror differences witnessed in RR-378/RR-380.",
+      "expected": "Validate targets before mutation, limit map tooling to map outputs, ensure stable/rollback staging and use copied disposable repo. Legacy activity does not justify touching live hosting.",
+      "severity": "medium",
+      "source_commit": "35ae2d4b6266d89eed8d1b5cfafbd180fae5a4c6",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-279",
+        "RR-378",
+        "RR-380"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/assessment.md"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "scripts/prepare-iran-map.cjs"
+      ]
+    },
+    {
+      "id": "RR-392",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 302,
+      "phase": "19-FOLLOW-UP",
+      "title": "Recognize current read-only server SQLite in sqlite-audit",
+      "type": "confirmed_defect",
+      "screen_or_flow": "SQLite diagnostics CLI",
+      "reproduction_steps": [
+        "Repeat the exact linked control on a disposable workspace before and after the narrow fix; preserve original behavior and publish verified results only.",
+        "Capture real browser output and persisted/unchanged revision where visually applicable."
+      ],
+      "observed": "Actual current V400 schema-3 database read-only audit exits 1 and says 40 historical native tables missing; independent exact same DB passed SQLite integrity and foreign key checks, and source SHA unchanged.",
+      "expected": "Distinguish server/legacy/corrupt/unrecognized DB using backend-aware checks; real disposable database verification and unchanged bytes for both variants. No data writes.",
+      "severity": "medium",
+      "source_commit": "35ae2d4b6266d89eed8d1b5cfafbd180fae5a4c6",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-279"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/assessment.md"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "scripts/sqlite-audit.py",
+        "server/Sqlite/schema3.sql"
+      ]
+    },
+    {
+      "id": "RR-393",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 303,
+      "phase": "19-FOLLOW-UP",
+      "title": "Update SDK policy gate for allowed explicit frontend artifacts",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Windows workflow native SDK preflight",
+      "reproduction_steps": [
+        "Repeat the exact linked control on a disposable workspace before and after the narrow fix; preserve original behavior and publish verified results only.",
+        "Capture real browser output and persisted/unchanged revision where visually applicable."
+      ],
+      "observed": "Exact script stops at line 17 because approved Frontend/** exclusion was appended. Independent actual V400 SDK evaluation shows four intended explicit built Content records and zero source leakage. No hosted CI run claimed.",
+      "expected": "Validate exclusions semantically and require expected frontend build-artifact mapping separately. Run current exact script and real read-only SDK evaluation in fixture; update regression that would reject a removed required exclusion or leaked raw source.",
+      "severity": "high",
+      "source_commit": "35ae2d4b6266d89eed8d1b5cfafbd180fae5a4c6",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-279"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/assessment.md"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "scripts/verify-native-build-policy.cjs",
+        "server/NSP.Portfolio.Server.csproj",
+        ".github/workflows/portfolio-server.yml"
+      ]
     }
   ],
   "defects": [],
@@ -16437,11 +16567,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-279",
+    "current_task": "RR-280",
     "execution_summary": {
-      "NOT_RUN": 38,
+      "NOT_RUN": 40,
       "PASS": 201,
-      "FAIL": 52,
+      "FAIL": 53,
       "BLOCKED": 7,
       "IN_PROGRESS": 2
     },
@@ -16468,12 +16598,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-279",
-      "recorded_at": "2026-12-16T04:44:59.992789+00:00",
+      "task": "RR-280",
+      "recorded_at": "2026-12-16T04:50:09.165940+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "8d636e0243d283000250e29bbc7d4078cea596b5",
-      "input_tree": "7db90427390039e2e9d8e3918b166a32f54eb580",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/manifest.json"
+      "input_commit": "35ae2d4b6266d89eed8d1b5cfafbd180fae5a4c6",
+      "input_tree": "d44e95ebdb5a8f15631d0495d77e0f45251a8ae6",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
