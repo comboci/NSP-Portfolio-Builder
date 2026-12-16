@@ -1,0 +1,35 @@
+✔ explicit storage adapter owns no editor state and preserves exact transport contracts (2.359456ms)
+✔ authored queue write path acknowledges only the exact successful revision; page, dependency and delete routes remain separate (0.892572ms)
+✔ unknown write receipts cannot become definite rollback tickets in authored queue (1.818053ms)
+✔ My Components command waits for navigation and rejects stale workspace, page, or definition (0.707649ms)
+✔ library route restores route state even when underlying rendering fails (0.30998ms)
+✔ server shell binds data only and all former behavior patches are authored (1.864723ms)
+✔ provider and product version bind explicitly without touching workspace data (1.259066ms)
+✔ independent page write sends only exact page scope (2.20659ms)
+✔ delete request has explicit project identity and CAS (0.268398ms)
+✔ scoped conflict, uncertain write, invalid scope and no auto-retry (0.993723ms)
+✔ scoped merge prepares the exact page plan once and preserves the acknowledged workspace (3.227853ms)
+✔ new component dependency requires one full save; missing asset or page is never sent (1.294517ms)
+✔ delete identity belongs to its queued operation and cannot leak to adjacent full/page writes (0.453341ms)
+✔ queue order, exact plan forwarding and uncertain predecessor prevent successor transport (1.877242ms)
+✔ generic retry refuses a rejected delete rather than replaying it as a full save (0.31079ms)
+✔ generic retry cannot replay a scoped project copy as an ordinary workspace save (0.134149ms)
+✔ clean server start reads only API (1.756422ms)
+✔ existing snapshot and invalid snapshot rejection (0.647809ms)
+✔ CAS uses exact payload, revision, receipt and anti-CSRF header (0.722851ms)
+✔ conflict and explicit rejection never auto-retry (0.507262ms)
+✔ reauthenticated save retries the original request once with its original revision (0.308097ms)
+✔ a cancelled sign-in or second rejection does not replay another write (0.362918ms)
+✔ lost acknowledgement, 503, malformed ACK, wrong revision are uncertain (0.332252ms)
+✔ SQL unavailable never creates a fresh local workspace (0.206075ms)
+✔ backup metadata, lazy payload read and raw-only classification (0.473271ms)
+✔ disk receipt accepts only exact revision transition (0.460802ms)
+✔ explicit copy scope belongs only to that request and does not leak to a later workspace save (0.297ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 147.351358

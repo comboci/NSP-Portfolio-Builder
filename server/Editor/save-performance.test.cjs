@@ -89,3 +89,7 @@ test('generic retry refuses a rejected delete rather than replaying it as a full
  assert.match(source,/failures\.some\(item=>item\.kind==='delete'\)/);
  assert.doesNotMatch(source,/serverDeleteProjectId/);
 });
+test('generic retry cannot replay a scoped project copy as an ordinary workspace save',()=>{
+ assert.match(source,/failures\.some\(item=>item\.kind==='copy'\)/);
+ assert.match(source,/projectCopy\?'copy':page\?'page':'project'/);
+});

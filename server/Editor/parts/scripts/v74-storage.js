@@ -147,17 +147,18 @@ function acceptRevision(next){browserRevision=next;V.workspaceRevision=next;retu
 async function readBrowserSnapshot(){
  const snapshot=await transport.read();acceptRevision(snapshot.revision);return snapshot;
 }
-async function browserCompareAndWriteRaw(payload,diskOperation=null,deleteId=null){
- return acceptRevision(await transport.write(browserRevision,payload,deleteId,diskOperation));
+async function browserCompareAndWriteRaw(payload,diskOperation=null,deleteId=null,projectCopy=null){
+ return acceptRevision(projectCopy?await transport.write(browserRevision,payload,deleteId,diskOperation,projectCopy):await transport.write(browserRevision,payload,deleteId,diskOperation));
 }
-async function browserCompareAndWrite(payload,diskOperation=null,deleteId=null){
+async function browserCompareAndWrite(payload,diskOperation=null,deleteId=null,projectCopy=null){
  if(typeof V.guardWorkspaceWrite!=='function')throw Error('JOURNAL_GUARD_UNAVAILABLE: بررسی Journal آماده نیست.');
- return V.guardWorkspaceWrite(diskOperation,browserRevision,receipt=>browserCompareAndWriteRaw(payload,receipt,deleteId));
+ return V.guardWorkspaceWrite(diskOperation,browserRevision,receipt=>browserCompareAndWriteRaw(payload,receipt,deleteId,projectCopy));
 }
-async function write(payload,diskOperation=null,pageScope=null,preparedPlan=null,deleteId=null){
+async function write(payload,diskOperation=null,pageScope=null,preparedPlan=null,deleteId=null,projectCopy=null){
  if(V.saveBlocked)throw Error('WRITE_CONFLICT: ذخیره مسدود شده؛ ابتدا داده تازه را بازیابی کنید');
  if(deleteId&&(pageScope||diskOperation))throw Error('INVALID_DELETE: mixed write scope.');
- if(!pageScope||diskOperation||deleteId)return browserCompareAndWrite(payload,diskOperation,deleteId);
+ if(projectCopy&&(deleteId||diskOperation||pageScope))throw Error('INVALID_WORKSPACE: mixed copy scope.');
+ if(!pageScope||diskOperation||deleteId)return browserCompareAndWrite(payload,diskOperation,deleteId,projectCopy);
  // mergeSavedPage has already validated ownership and dependencies using
  // the detached acknowledged snapshot. Avoid parsing BOTH full payloads again.
  const plan=preparedPlan??window.NspServerStorage.planPage(lastPayload,payload,pageScope);
@@ -167,10 +168,10 @@ async function write(payload,diskOperation=null,pageScope=null,preparedPlan=null
  return V.guardWorkspaceWrite(null,browserRevision,async()=>acceptRevision(await transport.writePage(browserRevision,plan)));
 }
 let v290WriteGeneration=0;
-function enqueue(payload,page=null,diskOperation=null,ticket=null,deleteId=null){
+function enqueue(payload,page=null,diskOperation=null,ticket=null,deleteId=null,projectCopy=null){
  const generation=v290WriteGeneration;
- const rev=++revision,projectId=state.activeWorkspaceId,scope=deleteId?'delete:'+JSON.stringify(deleteId):scopeFor(page,projectId);
- const item={scope,rev,kind:deleteId?'delete':page?'page':'project',projectId,
+ const rev=++revision,projectId=state.activeWorkspaceId,scope=deleteId?'delete:'+JSON.stringify(deleteId):projectCopy?'copy:'+JSON.stringify(projectCopy.targetProjectId):scopeFor(page,projectId);
+ const item={scope,rev,kind:deleteId?'delete':projectCopy?'copy':page?'page':'project',projectId,
   portfolioId:page?.portfolioId,pageId:page?.pageId,
   label:page?'صفحه '+page.pageId:'ذخیره پروژه '+String(projectId||'')};
  if(ticket){
@@ -185,7 +186,9 @@ function enqueue(payload,page=null,diskOperation=null,ticket=null,deleteId=null)
   if(generation!==v290WriteGeneration)throw Error('WRITE_PREDECESSOR_FAILED: Snapshot بعد از خطای قبلی تأیید نشد؛ پس از بازگشت تغییر قبلی دوباره ذخیره کنید.');
   const prepared=page?mergeSavedPage(payload,page):null;
   const next=prepared?prepared.payload:payload;
-  await write(next,diskOperation,page,prepared?.plan,deleteId);committed=true;
+  if(projectCopy)await write(next,diskOperation,page,prepared?.plan,deleteId,projectCopy);
+  else await write(next,diskOperation,page,prepared?.plan,deleteId);
+  committed=true;
   if(ticket)ticket.state='COMMITTED';
   lastPayload=next;completed=rev;
   writeAcknowledged(scope,rev,next,page);
@@ -205,10 +208,10 @@ function enqueue(payload,page=null,diskOperation=null,ticket=null,deleteId=null)
  notify();
  return attempt;
 }
-save=function(forceProject=false,diskOperation=null,ticket=null,deleteId=null){if(V.diskOperationActive&&!diskOperation)return false;if(!ready||V.saveBlocked){V.saveError=!ready?'پایگاه داده آماده نیست':'دادهٔ قبلی برای بازیابی محفوظ است';v13UpdateSaveStatus();return false;}const current=!forceProject&&V.editor?.currentPage?.();if(current&&typeof V.queuePageSave==='function'){const p=state.portfolios?.find(x=>x.id===current.portfolioId)?.pages?.find(x=>x.id===current.pageId);return p?V.queuePageSave(current.projectId,current.portfolioId,p):false;}try{v78SyncGlobal();v13SyncPages();state.savedAt=new Date().toISOString();state.schemaVersion=2;const payload=JSON.stringify(state);enqueue(payload,null,diskOperation,ticket,deleteId);return true;}catch(e){lastError=String(e?.message||e);try{status();}catch(ui){console.warn('[NSP] Storage status failed.',ui);}alert('ذخیره انجام نشد؛ خروجی JSON تهیه کنید.\n'+lastError);return false;}};
+save=function(forceProject=false,diskOperation=null,ticket=null,deleteId=null,projectCopy=null){if(V.diskOperationActive&&!diskOperation)return false;if(!ready||V.saveBlocked){V.saveError=!ready?'پایگاه داده آماده نیست':'دادهٔ قبلی برای بازیابی محفوظ است';v13UpdateSaveStatus();return false;}const current=!forceProject&&V.editor?.currentPage?.();if(current&&typeof V.queuePageSave==='function'){const p=state.portfolios?.find(x=>x.id===current.portfolioId)?.pages?.find(x=>x.id===current.pageId);return p?V.queuePageSave(current.projectId,current.portfolioId,p):false;}try{v78SyncGlobal();v13SyncPages();state.savedAt=new Date().toISOString();state.schemaVersion=2;const payload=JSON.stringify(state);enqueue(payload,null,diskOperation,ticket,deleteId,projectCopy);return true;}catch(e){lastError=String(e?.message||e);try{status();}catch(ui){console.warn('[NSP] Storage status failed.',ui);}alert('ذخیره انجام نشد؛ خروجی JSON تهیه کنید.\n'+lastError);return false;}};
 // An operation receipt is separate from the global queue/flush result.
 // Only the original, unchanged candidate with no successor may be rolled back.
- V.persistWorkspaceMutation=async function(diskOperation=null,deleteId=null){
+ V.persistWorkspaceMutation=async function(diskOperation=null,deleteId=null,projectCopy=null){
   const owner=state,ticket={state:'NOT_QUEUED',message:''};
   const initialRevision=revision,initialPending=pending;
   let notQueuedPayload=null;
@@ -218,7 +221,7 @@ save=function(forceProject=false,diskOperation=null,ticket=null,deleteId=null){i
     ticket.message='ابتدا وضعیت ذخیره قبلی را تعیین تکلیف کنید.';
     notQueuedPayload=stamp();
    }else{
-    const accepted=save(true,diskOperation,ticket,deleteId);
+    const accepted=save(true,diskOperation,ticket,deleteId,projectCopy);
     if(!ticket.promise){
      ticket.message=V.saveError||'شروع ذخیره انجام نشد.';
      notQueuedPayload=stamp();
@@ -357,6 +360,8 @@ V.retryStorage=async function(){
   await queue;
   if(state!==owner||!ready||V.saveBlocked||V.persistencePending)throw Error('وضعیت Workspace هنگام Retry تغییر کرد؛ دوباره تلاش کنید.');
   const failures=[...failedWrites.values()].sort((a,b)=>a.rev-b.rev);
+  if(failures.some(item=>item.kind==='copy'))
+   throw Error('کپی پروژه از مسیر Retry عمومی قابل بازپخش نیست؛ وضعیت سرور را بازخوانی و همان عملیات کپی را دوباره انتخاب کنید.');
   if(failures.some(item=>item.kind==='delete'))
    throw Error('حذف پروژه از مسیر Retry عمومی قابل بازپخش نیست؛ داده را حفاظت و وضعیت سرور را بازخوانی کنید.');
   if(failures.some(item=>item.kind==='page'&&item.message.includes('FULL_PROJECT_SAVE_REQUIRED')))

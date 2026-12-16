@@ -65,3 +65,13 @@ test('disk receipt accepts only exact revision transition',async()=>{
  assert.equal(await createWorkspaceClient(async()=>response(200,{...saved,revision:8,lastDiskOperation:'r'})).diskReceipt('r',7),true);
  await assert.rejects(createWorkspaceClient(async()=>response(200,{...saved,revision:9,lastDiskOperation:'r'})).diskReceipt('r',7),{code:'JOURNAL_REVISION_UNCERTAIN'});
 });
+test('explicit copy scope belongs only to that request and does not leak to a later workspace save',async()=>{
+ const calls=[], f=async(url,init)=>{const body=JSON.parse(init.body);calls.push([url,init.method,body]);return response(200,{revision:body.expectedRevision+1});};
+ const api=createWorkspaceClient(f),scope={sourceProjectId:'source-project',targetProjectId:'new-project'};
+ await api.save(7,saved.payload,null,scope);
+ await api.save(8,saved.payload);
+ assert.deepEqual(calls,[
+  ['./api/v1/workspace','PUT',{expectedRevision:7,payload:saved.payload,diskOperation:null,projectCopy:scope}],
+  ['./api/v1/workspace','PUT',{expectedRevision:8,payload:saved.payload,diskOperation:null}]
+ ]);
+});

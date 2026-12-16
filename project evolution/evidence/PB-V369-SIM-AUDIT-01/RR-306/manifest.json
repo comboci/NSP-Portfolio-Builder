@@ -4,11 +4,11 @@
   "input_commit": "7e5ce44331c28409ad389a0fcdda1922b37fd620",
   "input_tree": "c8c687560c957588973d271a6cdfab758e93a335",
   "attempt": 2,
-  "recorded_at_tehran": "2026-12-16T09:04:22.146977+03:30",
+  "recorded_at_tehran": "2026-12-16T09:09:00.182493+03:30",
   "started_at": "2026-12-16T05:34:22.139539+00:00",
-  "recorded_at": "2026-12-16T05:34:22.139539+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "V403 actual ordinary browser project Copy HTTP 200. Exact expected synthetic image bytes present; newly created copy lacks registered edge. Unreferenced registered image and physical catalog unaffected. Implementing transactional scoped projection and normal regression.",
+  "recorded_at": "2026-12-16T05:39:00.173489+00:00",
+  "status": "PASS",
+  "observed": "V404 actual ordinary browser Copy PUT 200, exact new scoped association and no extra relations/files, independent copy/source edits, injected ordinary SQLite write abort PUT 503 physically and relationally non-mutating. 27 Node controls passed. RR-124 passed replay; RR-190 copy post-delete passes but reimport remains FAIL; RR-398 registered.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
   "artifacts": [
@@ -18,9 +18,54 @@
       "sha256": "9694dd97e5141b9a3b3f0054806efcc30d13d38069c908369ffd4488c68911b1"
     },
     {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/V404-normal-copy-results.json",
+      "size": 4742,
+      "sha256": "2989127ec1398336091f0edf940af343e3e525dc9fd4584430833485c501ca01"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/V404-benign-transaction-fault.json",
+      "size": 1217,
+      "sha256": "ee7fef054343369cdf458efc3d0413de7d89a64600b49ad1a2ffe100d927396d"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/V404-RR190-lifecycle-results.json",
+      "size": 11022,
+      "sha256": "5614a92d3735623d45e48490cc35b94b6db83c80e7bdacfc3437987555bbf23d"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/assessment.md",
+      "size": 2213,
+      "sha256": "4fa942b122e828f4b63c4419f6d4d0d03948ac4076642a27ac8d09a1e269a319"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/direct-physical-and-sqlite-readback.json",
+      "size": 618,
+      "sha256": "1ef5916be646a47fb2e4aa79dd7279d859bcab3cbb3b8949092baf0de8549e56"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/current-browser-copy-harness.cjs",
+      "size": 15286,
+      "sha256": "f5cdeddd2e773be4388d2ec63c1ac8edf1c87890f648f874d288dcf52e0b7a07"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/current-ownership-lifecycle-harness.cjs",
+      "size": 16019,
+      "sha256": "6532e613bec1a6cbfdd6337a199edac2c19ec4018bd724169cc6ce9440866118"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/V404-offline-artifact.json",
+      "size": 263,
+      "sha256": "10f743239e34ad4f984c891a07a78970e7a2e467278ec2c1073bae038d64a3ae"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/V404-node-controls.log",
+      "size": 2543,
+      "sha256": "a4983c731974f5ee73ba430546254fb995dd454a08f85df19dcf48e8ad280bdf"
+    },
+    {
       "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/linked-screenshots.tsv",
-      "size": 607,
-      "sha256": "4568375af2a19ba064ae72ecf97ff6467e289408963818b905d6a6477e5df26e"
+      "size": 2808,
+      "sha256": "59d482ad5b561046dc1588678309f271551b95a7d4a57236077c60a3a6b5e3f6"
     },
     {
       "lab_relative_path": "output/RR-306/V403-baseline/project-copy-isolated-edit.png",
@@ -36,6 +81,61 @@
       "lab_relative_path": "output/RR-306/V403-baseline/project-source-isolated-edit.png",
       "size": 93933,
       "sha256": "4c06aeb80f4544b1a4efa26d9fc87c192ce8d258fce51096dc3c646342f27eef"
+    },
+    {
+      "lab_relative_path": "output/RR-306/V404-candidate/project-copy-isolated-edit.png",
+      "size": 78274,
+      "sha256": "417448531c278c2569481d0e43086045c2ca93f4fc375909e254ebd57e6df700"
+    },
+    {
+      "lab_relative_path": "output/RR-306/V404-candidate/project-copy-observed.png",
+      "size": 69196,
+      "sha256": "154bd768e954ebcc424cf9e3b68c4c4e74d4874acca20c17d6ccfe9c69fcecb2"
+    },
+    {
+      "lab_relative_path": "output/RR-306/V404-candidate/project-source-isolated-edit.png",
+      "size": 93866,
+      "sha256": "f677617f0c64e8c075112ce747ca2d89ecb68afbdbb09fc42bfa13b69a92a653"
+    },
+    {
+      "lab_relative_path": "output/RR-306/V404-benign-transaction-fault/copy-after-injected-storage-error.png",
+      "size": 81017,
+      "sha256": "a986a847c00f7b34dd7fc2b8f65c76987a655f2259ff3915353ed68efc4328f4"
+    },
+    {
+      "lab_relative_path": "output/RR-306/V404-benign-transaction-fault/copy-before-injected-storage-error.png",
+      "size": 53077,
+      "sha256": "a0346a833768086f4d848510d482618f6608ceb0e49eba74fa465c27083c5de7"
+    },
+    {
+      "lab_relative_path": "output/RR-306/V404-RR190-lifecycle/01-created-separate-owner.png",
+      "size": 82549,
+      "sha256": "646986efb0da238e77313a166a5021adcf72e2dfc2b6bbd36a41829b5bf3dadc"
+    },
+    {
+      "lab_relative_path": "output/RR-306/V404-RR190-lifecycle/02-copied-image-owner.png",
+      "size": 105673,
+      "sha256": "a41c4fa0ed3628e5a941fff81b70ecd3081b11e97dd19bb0fb04550346070ca2"
+    },
+    {
+      "lab_relative_path": "output/RR-306/V404-RR190-lifecycle/03-export-contains-only-scoped-image.png",
+      "size": 106449,
+      "sha256": "9f9df8ba545327a02a9383976fc882e973984be1ac7175686a655126406d8b91"
+    },
+    {
+      "lab_relative_path": "output/RR-306/V404-RR190-lifecycle/04-separate-project-confirmation.png",
+      "size": 106399,
+      "sha256": "de57c6f32c7a6fb476e8ae1631072d60d86a78f37f614867b7398daa29e877bd"
+    },
+    {
+      "lab_relative_path": "output/RR-306/V404-RR190-lifecycle/05-copy-survives-deletion.png",
+      "size": 88682,
+      "sha256": "811092c42c0c0486f63c2ba527e4445b7182e78b1eb4b9212c97f4686a1547e0"
+    },
+    {
+      "lab_relative_path": "output/RR-306/V404-RR190-lifecycle/06-reimported-isolated-owner.png",
+      "size": 88757,
+      "sha256": "81119263a81fbf500ba324e24c6192f7d96a28399a817fe6c3b98771ac1def05"
     }
   ]
 }

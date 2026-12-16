@@ -133,6 +133,55 @@ internal static class WorkspaceWritePolicy
     {
         if(!condition)throw new ArgumentException("Project deletion would change unrelated workspace data. Save the current workspace and retry.");
     }
+    internal static HashSet<string> ProjectCopyReferences(string previous,string candidate,ProjectCopyAssetScope copy,
+        CancellationToken ct)
+    {
+        using var priorDocument=JsonDocument.Parse(previous,new JsonDocumentOptions{MaxDepth=256});
+        using var nextDocument=JsonDocument.Parse(candidate,new JsonDocumentOptions{MaxDepth=256});
+        var prior=priorDocument.RootElement;var next=nextDocument.RootElement;
+        var priorActive=Identity(prior,"activeWorkspaceId");
+        var nextActive=Identity(next,"activeWorkspaceId");
+        var oldEntries=Array(prior,"projectWorkspaces",false).ToDictionary(p=>Identity(p,"id"),StringComparer.Ordinal);
+        var newEntries=Array(next,"projectWorkspaces",false).ToDictionary(p=>Identity(p,"id"),StringComparer.Ordinal);
+        if(EmptyRegistry(prior)||EmptyRegistry(next)||priorActive!=nextActive||
+            copy.TargetProjectId==priorActive||oldEntries.ContainsKey(copy.TargetProjectId)||
+            !newEntries.Remove(copy.TargetProjectId,out var target)||
+            !newEntries.Keys.ToHashSet(StringComparer.Ordinal).SetEquals(oldEntries.Keys)||
+            (copy.SourceProjectId!=priorActive&&!oldEntries.ContainsKey(copy.SourceProjectId)))
+            throw new ArgumentException("Project copy must add exactly its new target to the current registry.");
+        var source=copy.SourceProjectId==priorActive?prior:oldEntries[copy.SourceProjectId].GetProperty("data");
+        var sourceRefs=ReferencedProjectDigests(source,ct);
+        sourceRefs.IntersectWith(ReferencedProjectDigests(target.GetProperty("data"),ct));
+        return sourceRefs;
+    }
+
+    private static HashSet<string> ReferencedProjectDigests(JsonElement data,CancellationToken ct)
+    {
+        const string prefix="/api/v1/assets/";
+        var result=new HashSet<string>(StringComparer.Ordinal);
+        void Visit(JsonElement value)
+        {
+            ct.ThrowIfCancellationRequested();
+            if(value.ValueKind==JsonValueKind.Object)
+                foreach(var field in value.EnumerateObject())
+                {
+                    if(field.Name is "image" or "src" or "thumbnail" && field.Value.ValueKind==JsonValueKind.String &&
+                        field.Value.GetString() is { } url && url.StartsWith(prefix,StringComparison.Ordinal) &&
+                        url.Length==prefix.Length+64)
+                    {
+                        var digest=url[prefix.Length..];
+                        if(digest.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f'))result.Add(digest);
+                    }
+                    else Visit(field.Value);
+                }
+            else if(value.ValueKind==JsonValueKind.Array)
+                foreach(var child in value.EnumerateArray())Visit(child);
+        }
+        foreach(var field in data.EnumerateObject())
+            if(!NonProjectFields.Contains(field.Name))Visit(field.Value);
+        return result;
+    }
+
     internal static void ValidateDeletion(string previous,string candidate,string target)
     {
         using var priorDocument=JsonDocument.Parse(previous,new JsonDocumentOptions{MaxDepth=256});

@@ -1258,7 +1258,7 @@ async function v329AfterCommit(owner,action){
   alert('ثبت انجام شد، نمایش یا ادامهٔ رابط کامل نشد.\n'+String(error?.message||error));return false;
  }
 }
-async function v77Persist(undo){
+async function v77Persist(undo,projectCopy=null){
  const V=window.V13,owner=state;
  const revert=()=>{if(state!==owner)return false;undo();v78SyncGlobal();return true;};
  const refresh=()=>{try{render();}catch(error){console.warn('[NSP] Mutation UI refresh failed.',error);}};
@@ -1267,7 +1267,7 @@ async function v77Persist(undo){
  }
  v290OptimisticBusy=true;
  try{
-  const outcome=await V.persistWorkspaceMutation();
+  const outcome=projectCopy?await V.persistWorkspaceMutation(null,null,projectCopy):await V.persistWorkspaceMutation();
   if(outcome.state==='COMMITTED'){
    if(state!==owner||V.saveBlocked){alert('ثبت این عملیات انجام شد؛ وضعیت فعلی رابط یا مالک نیازمند بررسی است.');return false;}
    return true;
@@ -1506,7 +1506,7 @@ async function v77CopyProject(id){
  delete core.projectWorkspaces;delete core.activeWorkspaceId;delete core.activeWorkspaceName;delete core.globalTemplates;delete core.globalImageLibrary;delete core.globalImageAlbums;delete core.styleLibrary;delete core.globalQueries;
  const copy={id:uid(),name:src.name+' (کپی)',createdBy:v225CurrentAuthor(),createdAt:new Date().toISOString(),data:core};
  state.projectWorkspaces.push(copy);
- if(await v77Persist(()=>state.projectWorkspaces.pop())){v77ExpandedProjects.add(copy.id);render();}
+ if(await v77Persist(()=>state.projectWorkspaces.pop(),{sourceProjectId:id,targetProjectId:copy.id})){v77ExpandedProjects.add(copy.id);render();}
 }
 async function v77DeleteProject(id){
  if(typeof window.V13.deleteManagedProject!=='function'){alert('مدیریت حذف فایل پروژه آماده نیست.');return false;}

@@ -4188,14 +4188,14 @@
         "Duplicate populated project with portfolio/pages/assets; edit the copy and original independently.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual Chrome source and copy had distinct project and portfolio IDs; scoped page ID and content correctly reused inside distinct parent identities. Each private portfolio changed independently; shared image remained retrievable with exact digest, no duplicated catalog. Copied project failed scoped PB_ProjectAsset association; RR-306 tracks the gap, so no full pass.",
+      "observed": "Original scenario fully replayed on V404: normal browser Copy, distinct project/portfolio IDs, independent edits, exact shared image, new exact scoped SQLite relationship and unchanged physical catalog; prior V403 failure retained. See RR-306.",
       "expected": "Distinct IDs and independent private content; intentional shared references remain correct.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -4203,7 +4203,8 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-124/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-124/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/V404-normal-copy-results.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -4213,7 +4214,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-125",
@@ -6828,7 +6829,7 @@
         "After create/copy/delete/import loops, compare canonical JSON, relational projections, asset references and orphan queries.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Ran all six real lifecycle inventories through create, copy, ZIP, delete, reimport. SQLite canonical/projection counts, identities, exact files, zero hard SQL orphan and FK violations all passed; unrelated private digest remained linked only to its owner and out of ZIP. Confirmed known RR-306: copy and reimported page references outlive original ownership links without explicit owning rows. No unrelated scope broadened; missing legitimate relationship prevents overall PASS.",
+      "observed": "Actual V404 six-step rerun: normal Copy and post-deletion retaining its correct explicit association now pass; unrelated scoped asset stayed excluded from ZIP. Normal reimport renders/references the exact expected image but lacks a new scoped owning row; overall FAIL remains for reimport only, separately tracked by RR-398.",
       "expected": "No foreign-owner data, orphan rows or duplicate IDs; actual DB hashes and SQL verification recorded.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
@@ -6843,7 +6844,8 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-190/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-190/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/V404-RR190-lifecycle-results.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -11888,14 +11890,14 @@
         "Copy project using actual UI; inspect its image digest and related registered asset associations directly in disposable SQLite.",
         "If needed, implement a transactional explicit copy contract limited to target newly created within the same confirmed operation and only intended referenced assets; do not broaden asset access."
       ],
-      "observed": "V403 actual ordinary browser project Copy HTTP 200. Exact expected synthetic image bytes present; newly created copy lacks registered edge. Unreferenced registered image and physical catalog unaffected. Implementing transactional scoped projection and normal regression.",
+      "observed": "V404 actual ordinary browser Copy PUT 200, exact new scoped association and no extra relations/files, independent copy/source edits, injected ordinary SQLite write abort PUT 503 physically and relationally non-mutating. 27 Node controls passed. RR-124 passed replay; RR-190 copy post-delete passes but reimport remains FAIL; RR-398 registered.",
       "expected": "Copied page remains functional and its legitimate scoped asset association is explicit, with no duplication of physical bytes or access broadening.",
       "severity": "high",
       "source_commit": "f963b8bd9c1f4292de706dfa5e319f6f8d63794c",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-124"
@@ -11914,8 +11916,12 @@
       "created_at": "2026-12-15",
       "updated_at": "2026-12-16",
       "source_paths": [
-        "server/Frontend/src/portfolio.css",
-        "server/Frontend/src/runtime.ts"
+        "server/PortfolioSqlStore.cs",
+        "server/WorkspaceWritePolicy.cs",
+        "server/Editor/workspace-client.js",
+        "server/Editor/storage-bridge.js",
+        "server/Editor/parts/scripts/app-bootstrap.js",
+        "server/Editor/parts/scripts/v74-storage.js"
       ]
     },
     {
@@ -15743,6 +15749,53 @@
         "server/Editor/parts/scripts/v134-thumbnail-virtualization.js",
         "server/Frontend/src/legacy-surface.tsx"
       ]
+    },
+    {
+      "id": "RR-398",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 308,
+      "phase": "19-FOLLOW-UP",
+      "title": "Register exact scoped image assets restored by an ordinary project ZIP reimport",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Visible tools and canvas of actually opened Portfolio page",
+      "reproduction_steps": [
+        "Use the ordinary synthetic lifecycle shown in RR-306: export only the project that legitimately refers to the registered PNG.",
+        "Import that benign local ZIP through the normal product UI into a new project and inspect exact retained image reference, capped physical inventory and direct SQLite scoped owning row.",
+        "Establish valid per-import provenance and a scope-limited atomic write if warranted. Check ordinary failure recovery and unaffected projects; no access layer changes."
+      ],
+      "observed": "V404 independent real six-stage lifecycle: after source deletion, copied project retained explicit expected relationship. Normal reimport returned 200, uses correct synthetic image, and preserves unrelated scope, but target owning asset association absent.",
+      "expected": "The one newly reimported project gains only its validated referenced image association, in the same confirmed workspace operation; existing project associations and image bytes are not changed.",
+      "severity": "high",
+      "source_commit": "5f2b26ff86430d9ea4a7aca869b33da572ac5a82",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-306"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/V404-RR190-lifecycle-results.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/linked-screenshots.tsv"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/ProjectZip.cs",
+        "server/Program.cs",
+        "server/WorkspaceWritePolicy.cs",
+        "server/PortfolioSqlStore.cs",
+        "server/Editor/parts/scripts/v265-repository-projects.js"
+      ]
     }
   ],
   "defects": [],
@@ -16785,7 +16838,8 @@
       "RR-394",
       "RR-395",
       "RR-396",
-      "RR-397"
+      "RR-397",
+      "RR-398"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -16796,10 +16850,10 @@
     "current_task": "RR-306",
     "execution_summary": {
       "NOT_RUN": 33,
-      "PASS": 207,
+      "PASS": 209,
       "FAIL": 56,
       "BLOCKED": 8,
-      "IN_PROGRESS": 3
+      "IN_PROGRESS": 2
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -16825,8 +16879,8 @@
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
       "task": "RR-306",
-      "recorded_at": "2026-12-16T05:34:22.139539+00:00",
-      "execution_status": "IN_PROGRESS",
+      "recorded_at": "2026-12-16T05:39:00.173489+00:00",
+      "execution_status": "PASS",
       "input_commit": "7e5ce44331c28409ad389a0fcdda1922b37fd620",
       "input_tree": "c8c687560c957588973d271a6cdfab758e93a335",
       "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/manifest.json"
@@ -16938,9 +16992,10 @@
       "RR-394",
       "RR-395",
       "RR-396",
-      "RR-397"
+      "RR-397",
+      "RR-398"
     ],
-    "follow_up_count": 107,
+    "follow_up_count": 108,
     "candidate_commit": "5f2b26ff86430d9ea4a7aca869b33da572ac5a82",
     "candidate_tree": "0af9aa684232e208f09ab368646c57b78b6a1803",
     "candidate_version": "403.0.0",

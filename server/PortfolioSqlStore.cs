@@ -10,7 +10,8 @@ namespace NSP.Portfolio.Server;
 // never an independently editable second source of truth.
 public sealed record WorkspaceSnapshot(bool Exists, long Revision, string? Payload, string? LastDiskOperation);
 public sealed record ProjectSummary(string Id, string Name, int Portfolios, int Pages, int Position);
-public sealed record WorkspaceWrite(long ExpectedRevision, string Payload, string? DiskOperation = null);
+public sealed record ProjectCopyAssetScope(string SourceProjectId,string TargetProjectId);
+public sealed record WorkspaceWrite(long ExpectedRevision, string Payload, string? DiskOperation = null, ProjectCopyAssetScope? ProjectCopy = null);
 public sealed record BackupWrite(string Name, long ExpectedRevision, bool RawOnly = false);
 public sealed record RestoreWrite(long ExpectedRevision,bool Confirm);
 public sealed record BackupSummary(long Id, string Name, long WorkspaceRevision, DateTime CreatedAtUtc, bool RawOnly);
@@ -150,6 +151,14 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
 
         // Do all shape and ownership checks BEFORE opening a write transaction.
         if(deleteProjectId is not null)WorkspaceJson.ValidateId(deleteProjectId);
+        if(update.ProjectCopy is { } copy)
+        {
+            WorkspaceJson.ValidateId(copy.SourceProjectId);
+            WorkspaceJson.ValidateId(copy.TargetProjectId);
+            if(copy.SourceProjectId==copy.TargetProjectId||update.DiskOperation is not null||
+                deleteProjectId is not null||restoreCheckpointName is not null)
+                throw new ArgumentException("Invalid project copy scope.");
+        }
         List<IndexedProject> projection;
         CompactWorkspace compact;
         using(var document=JsonDocument.Parse(update.Payload,new JsonDocumentOptions{MaxDepth=256}))
@@ -230,6 +239,14 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
             PortfolioDatabase.Add(checkpoint,"@actor",DbType.String,200,actor[..Math.Min(actor.Length,200)]);
             await checkpoint.ExecuteNonQueryAsync(ct);
         }
+        HashSet<string>? copiedDigests=null;
+        if(update.ProjectCopy is { } copyScope)
+        {
+            if(!exists)throw new ArgumentException("Project copy requires an existing workspace.");
+            var prior=await ReadLockedAsync(db,tx,ct);
+            if(!prior.Exists||prior.Revision!=current)throw new RevisionConflictException("WRITE_CONFLICT: copy revision changed.");
+            copiedDigests=WorkspaceWritePolicy.ProjectCopyReferences(prior.Payload!,compact.Payload,copyScope,ct);
+        }
         long next = current + 1;
         await using (var cmd = database.Command(exists ?
             database.Select("UPDATE dbo.PB_Workspace SET Revision=@revision,Payload=@payload,LastDiskOperation=COALESCE(@receipt,LastDiskOperation),UpdatedAtUtc=SYSUTCDATETIME(),UpdatedBy=@actor WHERE Id=1","UPDATE PB_Workspace SET Revision=@revision,Payload=@payload,LastDiskOperation=COALESCE(@receipt,LastDiskOperation),UpdatedAtUtc=strftime('%Y-%m-%d %H:%M:%f','now'),UpdatedBy=@actor WHERE Id=1") :
@@ -252,6 +269,8 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
             throw new ArgumentException("SQL Server identity collision: the database key collation cannot represent these distinct identifiers. No workspace change was committed.",e);
         }
         await assets.CommitInlineAsync(db,tx,compact,ct);
+        if(copiedDigests is not null)
+            await CopyReferencedProjectAssetsAsync(db,tx,update.ProjectCopy!,copiedDigests,ct);
         if(sqliteReceiptHash is not null)
         {
             await using var receiptInsert=database.Command("""
@@ -266,6 +285,23 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
         }
         await tx.CommitAsync(ct);
         return next;
+    }
+
+    private async Task CopyReferencedProjectAssetsAsync(DbConnection db,DbTransaction tx,
+        ProjectCopyAssetScope scope,HashSet<string> digests,CancellationToken ct)
+    {
+        // Do not create file/catalog records or infer association from possession of a digest.
+        // An existing association for the requested source is mandatory.
+        foreach(var digest in digests.Order(StringComparer.Ordinal))
+        {
+            await using var command=database.Command(database.Select(
+                "INSERT dbo.PB_ProjectAsset(ProjectId,AssetSha256) SELECT @target,AssetSha256 FROM dbo.PB_ProjectAsset WITH(HOLDLOCK) WHERE ProjectId COLLATE Latin1_General_100_BIN2=@source AND DATALENGTH(ProjectId)=DATALENGTH(@source) AND AssetSha256=@sha",
+                "INSERT INTO PB_ProjectAsset(ProjectId,AssetSha256) SELECT @target,AssetSha256 FROM PB_ProjectAsset WHERE ProjectId COLLATE BINARY=@source AND AssetSha256=@sha"),db,tx);
+            PortfolioDatabase.Add(command,"@target",DbType.String,150,scope.TargetProjectId);
+            PortfolioDatabase.Add(command,"@source",DbType.String,150,scope.SourceProjectId);
+            PortfolioDatabase.Add(command,"@sha",DbType.AnsiStringFixedLength,64,digest);
+            await command.ExecuteNonQueryAsync(ct);
+        }
     }
 
     public async Task<BackupSummary> CreateBackupAsync(BackupWrite input,string actor,CancellationToken ct)

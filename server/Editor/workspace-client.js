@@ -100,10 +100,12 @@ function createWorkspaceClient(fetcher = globalThis.fetch.bind(globalThis), reau
   return value;
  }
  const read=async()=>checkSnapshot(await request("workspace"));
- async function save(expectedRevision,payload,receipt=null){
+ async function save(expectedRevision,payload,receipt=null,projectCopy=null){
   if(!validRevision(expectedRevision)||expectedRevision>=Number.MAX_SAFE_INTEGER||typeof payload!=="string"||!payload||!validReceipt(receipt))
    throw fail("INVALID_WORKSPACE","Invalid local write request.");
-  const result=await request("workspace","PUT",{expectedRevision,payload,diskOperation:receipt});
+  if(projectCopy&&(receipt!==null||!validId(projectCopy.sourceProjectId)||!validId(projectCopy.targetProjectId)||projectCopy.sourceProjectId===projectCopy.targetProjectId))
+   throw fail("INVALID_WORKSPACE","Invalid project copy scope.");
+  const result=await request("workspace","PUT",{expectedRevision,payload,diskOperation:receipt,...(projectCopy?{projectCopy}: {})});
   if(!result||result.revision!==expectedRevision+1)
    throw fail("WRITE_UNCERTAIN","The returned revision cannot prove the requested commit.");
   return result.revision;
