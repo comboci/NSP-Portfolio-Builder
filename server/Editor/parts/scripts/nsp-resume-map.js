@@ -146,7 +146,9 @@
    const identity=s.countMode==='hotels'?r.hotelId:r.projectId;
    if(!identity){skipped++;continue;}
    let groupId,point,fa,en;
-   if(s.groupBy==='province'&&province){groupId=province.id;point=province.label;fa=province.fa;en=province.en;}
+   // The country summary has one stable national display anchor, never the first hotel's location.
+   if(s.groupBy==='country'){groupId='IR';point=[geometry.width/2,geometry.height/2];fa='ایران';en='Iran';}
+   else if(s.groupBy==='province'&&province){groupId=province.id;point=province.label;fa=province.fa;en=province.en;}
    else if(s.groupBy==='city'&&city){groupId=city.id;point=city.point;fa=city.fa||r.cityFa||city.en;en=city.en;}
    else if(s.groupBy==='city'&&r.latitude!=null&&r.longitude!=null&&(r.cityFa||r.cityEn)){
     groupId='city:'+key(r.cityFa||r.cityEn)+':'+(province?.id||'IR');
@@ -155,7 +157,8 @@
     fa=r.cityFa||r.cityEn;en=r.cityEn||r.cityFa;
    }
    else {skipped++;continue;}
-   const g=groups.get(groupId)||{id:groupId,provinceId:province?.id||city?.provinceId,point,fa,en,identities:new Set()};g.identities.add(identity);groups.set(groupId,g);
+   const region=s.groupBy==='country'?{countryId:'IR'}:{provinceId:province?.id||city?.provinceId};
+   const g=groups.get(groupId)||{id:groupId,...region,point,fa,en,identities:new Set()};g.identities.add(identity);groups.set(groupId,g);
   }
   return {...link,skipped,groups:[...groups.values()].map(g=>({...g,count:g.identities.size})).sort((a,b)=>b.count-a.count||a.id.localeCompare(b.id))};
  }
@@ -233,7 +236,9 @@
   const scale=(s.fitMap?Math.min:Math.max)(aw/data.width,ah/data.height);
   const tx=(w-data.width*scale)/2,ty=pad+(ah-data.height*scale)/2;
   const bound=groupedRecords(s,null,data,link);
-  const occupied=new Set(bound.groups.map(g=>o.type==='worldResume'?g.countryId:g.provinceId));
+  // A national aggregate occupies the national outline as a whole, not an arbitrary province.
+  const iranCountry=o.type!=='worldResume'&&s.groupBy==='country'&&bound.groups.some(g=>g.countryId==='IR');
+  const occupied=new Set(iranCountry?data.provinces.map(p=>p.id):bound.groups.map(g=>o.type==='worldResume'?g.countryId:g.provinceId));
   let svg='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+mapTitle+'" viewBox="0 0 '+w+' '+h+'" width="100%" height="100%" style="display:block;overflow:hidden;background:'+s.mapBackground+'"><title>'+mapTitle+' — '+(o.type==='worldResume'?'Natural Earth':'geoBoundaries / OpenStreetMap contributors')+'</title>';
   svg+='<g transform="translate('+tx+' '+ty+') scale('+scale+')">';
   for(const p of data.provinces){if(!s.showEmptyRegions&&bound.loadedAt&&!occupied.has(p.id))continue;svg+='<g data-province-id="'+p.id+'">'+p.paths.map(d=>'<path d="'+d+'" fill="'+(occupied.has(p.id)?s.selectedRegionColor:s.regionFill)+'" fill-rule="evenodd" stroke="'+(s.showProvinceBorders?s.provinceBorder:'none')+'" stroke-width="'+(s.provinceBorderWidth/scale)+'" stroke-linejoin="round"/>').join('')+'</g>';}

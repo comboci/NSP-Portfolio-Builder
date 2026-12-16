@@ -1,0 +1,593 @@
+{
+  "status": "OBSERVED",
+  "version": "427.0.0",
+  "action": "Iran Resume Group By",
+  "scope": "Actual Iran and World Resume editor grouping, preview and durable isolated SQLite",
+  "screenshots": [
+    {
+      "name": "city-hotels-actual-editor",
+      "sha256": "dab749dc9c652d94a11683bddde746af1a822ee719a7988f03d73d8906e550d9"
+    },
+    {
+      "name": "city-hotels-visible-actual-print-preview",
+      "sha256": "9038081cd1f01777bcdfe4b9adf71a70dbd27b173d3794db4172818cb220765b"
+    },
+    {
+      "name": "province-hotels-actual-editor",
+      "sha256": "d63ceb35e3475ef16f0fb1e5021a428618fe4925b22fe8216b13f60de4ca6e2b"
+    },
+    {
+      "name": "province-hotels-visible-actual-print-preview",
+      "sha256": "69ad26b5ab7ca88eb105c113e910cde5d63a54c3cf6e9799446bdff170e310c0"
+    },
+    {
+      "name": "country-hotels-actual-editor",
+      "sha256": "c00cdb96d1c9011459e636497cf7dcb7d3df5b8dbc7baea1487a1d72cd7336de"
+    },
+    {
+      "name": "country-hotels-visible-actual-print-preview",
+      "sha256": "df3c250c6a983147a064624404781dab28afc04220db0f65fb648df1d4459468"
+    },
+    {
+      "name": "country-projects-actual-editor",
+      "sha256": "d55e675fcdb63b7b62f425e35a2a2c4f33aee085ad364fc44417d4f234242b98"
+    },
+    {
+      "name": "country-projects-visible-actual-print-preview",
+      "sha256": "df3c250c6a983147a064624404781dab28afc04220db0f65fb648df1d4459468"
+    },
+    {
+      "name": "reload-real-durable-iran-group",
+      "sha256": "dddbd68fbf1e81f5cb9ba5f5ecc65b2582dceacf292cd9214450a5bbaa592b42"
+    },
+    {
+      "name": "world-country-control-after-real-reload",
+      "sha256": "dddbd68fbf1e81f5cb9ba5f5ecc65b2582dceacf292cd9214450a5bbaa592b42"
+    }
+  ],
+  "writes": [
+    {
+      "method": "PUT",
+      "route": "/api/v1/pages",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "route": "/api/v1/pages",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "route": "/api/v1/pages",
+      "status": 200
+    }
+  ],
+  "actualAssemblySHA256": "9ac4b4ded56efd5efa7949063580836bc27f1d069b502a86b64db86fc30f9226",
+  "initialSeed": 1188,
+  "cases": [
+    {
+      "group": "city-hotels",
+      "actual": {
+        "regions": 31,
+        "occupied": [
+          "IR-30",
+          "IR-TEHRAN"
+        ],
+        "markers": [
+          {
+            "count": 1,
+            "label": "Mashhad: 1",
+            "point": "translate(325.63076465665335 87.43870854072149)"
+          },
+          {
+            "count": 1,
+            "label": "Tehran: 1",
+            "point": "translate(193.4922146852839 99.48643351098974)"
+          }
+        ]
+      },
+      "chrome": "Iran Resume · Cached · Unmapped: 2",
+      "sqlite": {
+        "revision": 1188,
+        "pageRevision": null,
+        "iran": {
+          "hotelContext": "rr381-geography",
+          "groupBy": "city",
+          "countMode": "hotels",
+          "labelLanguage": "en",
+          "clusterMarkers": false,
+          "showProvinceNames": false
+        },
+        "world": {
+          "hotelContext": "rr381-geography",
+          "groupBy": "country",
+          "countMode": "hotels",
+          "labelLanguage": "en",
+          "clusterMarkers": false,
+          "showProvinceNames": false
+        },
+        "pageHash": "814a73aef6991664852896e7cc6412280419b0fdebc43dbe4fc7fff0a578cf54"
+      },
+      "printPreview": {
+        "regions": 31,
+        "occupied": [
+          "IR-30",
+          "IR-TEHRAN"
+        ],
+        "markers": [
+          {
+            "count": 1,
+            "label": null,
+            "point": "translate(193.4922146852839 99.48643351098974)"
+          },
+          {
+            "count": 1,
+            "label": null,
+            "point": "translate(325.63076465665335 87.43870854072149)"
+          }
+        ]
+      }
+    },
+    {
+      "group": "province-hotels",
+      "actual": {
+        "regions": 31,
+        "occupied": [
+          "IR-30",
+          "IR-TEHRAN"
+        ],
+        "markers": [
+          {
+            "count": 1,
+            "label": "Razavi Khorasan: 1",
+            "point": "translate(316.67132097079684 99.55187640399949)"
+          },
+          {
+            "count": 1,
+            "label": "Tehran: 1",
+            "point": "translate(198.53443377527196 102.25684931506851)"
+          }
+        ]
+      },
+      "chrome": "Iran Resume · Cached · Unmapped: 2",
+      "sqlite": {
+        "revision": 1189,
+        "pageRevision": 1189,
+        "iran": {
+          "mapBackground": "#ffffff",
+          "regionFill": "#e9eff0",
+          "provinceBorder": "#ffffff",
+          "provinceBorderWidth": 0.8,
+          "selectedRegionColor": "#f7931e",
+          "showProvinceBorders": true,
+          "showProvinceNames": false,
+          "showCityNames": false,
+          "showLegend": false,
+          "legendStyle": "compact",
+          "legendPosition": "bottom-left",
+          "legendFontSize": 10,
+          "legendBackground": "#ffffff",
+          "legendTextColor": "#30474b",
+          "fitMap": true,
+          "mapPadding": 16,
+          "labelLanguage": "en",
+          "labelFontFamily": "Calibri",
+          "labelFontSize": 12,
+          "labelColor": "#30474b",
+          "provinceLabelFontSize": 12,
+          "cityLabelFontSize": 10,
+          "labelOffsetX": 0,
+          "labelOffsetY": 0,
+          "avoidLabelOverlap": true,
+          "showMarkers": true,
+          "markerStyle": "pin",
+          "markerColor": "#f7931e",
+          "markerBorderColor": "#ffffff",
+          "markerSize": 12,
+          "markerOpacity": 1,
+          "showHotelCount": true,
+          "countPosition": "inside",
+          "countFontSize": 10,
+          "countTextColor": "#ffffff",
+          "hotelContext": "rr381-geography",
+          "groupBy": "province",
+          "countMode": "hotels",
+          "showEmptyRegions": true,
+          "clusterMarkers": false,
+          "clusterRadius": 24
+        },
+        "world": {
+          "mapBackground": "#ffffff",
+          "regionFill": "#e9eff0",
+          "provinceBorder": "#ffffff",
+          "provinceBorderWidth": 0.8,
+          "selectedRegionColor": "#f7931e",
+          "showProvinceBorders": true,
+          "showProvinceNames": false,
+          "showCityNames": false,
+          "showLegend": false,
+          "legendStyle": "compact",
+          "legendPosition": "bottom-left",
+          "legendFontSize": 10,
+          "legendBackground": "#ffffff",
+          "legendTextColor": "#30474b",
+          "fitMap": true,
+          "mapPadding": 16,
+          "labelLanguage": "en",
+          "labelFontFamily": "Calibri",
+          "labelFontSize": 12,
+          "labelColor": "#30474b",
+          "provinceLabelFontSize": 12,
+          "cityLabelFontSize": 10,
+          "labelOffsetX": 0,
+          "labelOffsetY": 0,
+          "avoidLabelOverlap": true,
+          "showMarkers": true,
+          "markerStyle": "pin",
+          "markerColor": "#f7931e",
+          "markerBorderColor": "#ffffff",
+          "markerSize": 12,
+          "markerOpacity": 1,
+          "showHotelCount": true,
+          "countPosition": "inside",
+          "countFontSize": 10,
+          "countTextColor": "#ffffff",
+          "hotelContext": "rr381-geography",
+          "groupBy": "country",
+          "countMode": "hotels",
+          "showEmptyRegions": true,
+          "clusterMarkers": false,
+          "clusterRadius": 24
+        },
+        "pageHash": "678d87f7c010cecbe4a80bb1c9c5f790315f8005479eb8bfa05f46ff7b961fff"
+      },
+      "printPreview": {
+        "regions": 31,
+        "occupied": [
+          "IR-30",
+          "IR-TEHRAN"
+        ],
+        "markers": [
+          {
+            "count": 1,
+            "label": null,
+            "point": "translate(316.67132097079684 99.55187640399949)"
+          },
+          {
+            "count": 1,
+            "label": null,
+            "point": "translate(198.53443377527196 102.25684931506851)"
+          }
+        ]
+      }
+    },
+    {
+      "group": "country-hotels",
+      "actual": {
+        "regions": 31,
+        "occupied": [],
+        "markers": []
+      },
+      "chrome": "Iran Resume · Cached · Unmapped: 6",
+      "sqlite": {
+        "revision": 1190,
+        "pageRevision": 1190,
+        "iran": {
+          "mapBackground": "#ffffff",
+          "regionFill": "#e9eff0",
+          "provinceBorder": "#ffffff",
+          "provinceBorderWidth": 0.8,
+          "selectedRegionColor": "#f7931e",
+          "showProvinceBorders": true,
+          "showProvinceNames": false,
+          "showCityNames": false,
+          "showLegend": false,
+          "legendStyle": "compact",
+          "legendPosition": "bottom-left",
+          "legendFontSize": 10,
+          "legendBackground": "#ffffff",
+          "legendTextColor": "#30474b",
+          "fitMap": true,
+          "mapPadding": 16,
+          "labelLanguage": "en",
+          "labelFontFamily": "Calibri",
+          "labelFontSize": 12,
+          "labelColor": "#30474b",
+          "provinceLabelFontSize": 12,
+          "cityLabelFontSize": 10,
+          "labelOffsetX": 0,
+          "labelOffsetY": 0,
+          "avoidLabelOverlap": true,
+          "showMarkers": true,
+          "markerStyle": "pin",
+          "markerColor": "#f7931e",
+          "markerBorderColor": "#ffffff",
+          "markerSize": 12,
+          "markerOpacity": 1,
+          "showHotelCount": true,
+          "countPosition": "inside",
+          "countFontSize": 10,
+          "countTextColor": "#ffffff",
+          "hotelContext": "rr381-geography",
+          "groupBy": "country",
+          "countMode": "hotels",
+          "showEmptyRegions": true,
+          "clusterMarkers": false,
+          "clusterRadius": 24
+        },
+        "world": {
+          "mapBackground": "#ffffff",
+          "regionFill": "#e9eff0",
+          "provinceBorder": "#ffffff",
+          "provinceBorderWidth": 0.8,
+          "selectedRegionColor": "#f7931e",
+          "showProvinceBorders": true,
+          "showProvinceNames": false,
+          "showCityNames": false,
+          "showLegend": false,
+          "legendStyle": "compact",
+          "legendPosition": "bottom-left",
+          "legendFontSize": 10,
+          "legendBackground": "#ffffff",
+          "legendTextColor": "#30474b",
+          "fitMap": true,
+          "mapPadding": 16,
+          "labelLanguage": "en",
+          "labelFontFamily": "Calibri",
+          "labelFontSize": 12,
+          "labelColor": "#30474b",
+          "provinceLabelFontSize": 12,
+          "cityLabelFontSize": 10,
+          "labelOffsetX": 0,
+          "labelOffsetY": 0,
+          "avoidLabelOverlap": true,
+          "showMarkers": true,
+          "markerStyle": "pin",
+          "markerColor": "#f7931e",
+          "markerBorderColor": "#ffffff",
+          "markerSize": 12,
+          "markerOpacity": 1,
+          "showHotelCount": true,
+          "countPosition": "inside",
+          "countFontSize": 10,
+          "countTextColor": "#ffffff",
+          "hotelContext": "rr381-geography",
+          "groupBy": "country",
+          "countMode": "hotels",
+          "showEmptyRegions": true,
+          "clusterMarkers": false,
+          "clusterRadius": 24
+        },
+        "pageHash": "04867306f12d258f6b5a52c8fcb1e4bfe2509acdeb7d2416bf38dd4bb82d785e"
+      },
+      "printPreview": {
+        "regions": 31,
+        "occupied": [],
+        "markers": []
+      }
+    },
+    {
+      "group": "country-projects",
+      "actual": {
+        "regions": 31,
+        "occupied": [],
+        "markers": []
+      },
+      "chrome": "Iran Resume · Cached · Unmapped: 6",
+      "sqlite": {
+        "revision": 1191,
+        "pageRevision": 1191,
+        "iran": {
+          "mapBackground": "#ffffff",
+          "regionFill": "#e9eff0",
+          "provinceBorder": "#ffffff",
+          "provinceBorderWidth": 0.8,
+          "selectedRegionColor": "#f7931e",
+          "showProvinceBorders": true,
+          "showProvinceNames": false,
+          "showCityNames": false,
+          "showLegend": false,
+          "legendStyle": "compact",
+          "legendPosition": "bottom-left",
+          "legendFontSize": 10,
+          "legendBackground": "#ffffff",
+          "legendTextColor": "#30474b",
+          "fitMap": true,
+          "mapPadding": 16,
+          "labelLanguage": "en",
+          "labelFontFamily": "Calibri",
+          "labelFontSize": 12,
+          "labelColor": "#30474b",
+          "provinceLabelFontSize": 12,
+          "cityLabelFontSize": 10,
+          "labelOffsetX": 0,
+          "labelOffsetY": 0,
+          "avoidLabelOverlap": true,
+          "showMarkers": true,
+          "markerStyle": "pin",
+          "markerColor": "#f7931e",
+          "markerBorderColor": "#ffffff",
+          "markerSize": 12,
+          "markerOpacity": 1,
+          "showHotelCount": true,
+          "countPosition": "inside",
+          "countFontSize": 10,
+          "countTextColor": "#ffffff",
+          "hotelContext": "rr381-geography",
+          "groupBy": "country",
+          "countMode": "projects",
+          "showEmptyRegions": true,
+          "clusterMarkers": false,
+          "clusterRadius": 24
+        },
+        "world": {
+          "mapBackground": "#ffffff",
+          "regionFill": "#e9eff0",
+          "provinceBorder": "#ffffff",
+          "provinceBorderWidth": 0.8,
+          "selectedRegionColor": "#f7931e",
+          "showProvinceBorders": true,
+          "showProvinceNames": false,
+          "showCityNames": false,
+          "showLegend": false,
+          "legendStyle": "compact",
+          "legendPosition": "bottom-left",
+          "legendFontSize": 10,
+          "legendBackground": "#ffffff",
+          "legendTextColor": "#30474b",
+          "fitMap": true,
+          "mapPadding": 16,
+          "labelLanguage": "en",
+          "labelFontFamily": "Calibri",
+          "labelFontSize": 12,
+          "labelColor": "#30474b",
+          "provinceLabelFontSize": 12,
+          "cityLabelFontSize": 10,
+          "labelOffsetX": 0,
+          "labelOffsetY": 0,
+          "avoidLabelOverlap": true,
+          "showMarkers": true,
+          "markerStyle": "pin",
+          "markerColor": "#f7931e",
+          "markerBorderColor": "#ffffff",
+          "markerSize": 12,
+          "markerOpacity": 1,
+          "showHotelCount": true,
+          "countPosition": "inside",
+          "countFontSize": 10,
+          "countTextColor": "#ffffff",
+          "hotelContext": "rr381-geography",
+          "groupBy": "country",
+          "countMode": "hotels",
+          "showEmptyRegions": true,
+          "clusterMarkers": false,
+          "clusterRadius": 24
+        },
+        "pageHash": "4ac69ef6780cc80ccdb9c63e3f6eeead6207792473af05fa81571a029b70d62e"
+      },
+      "printPreview": {
+        "regions": 31,
+        "occupied": [],
+        "markers": []
+      }
+    }
+  ],
+  "reloaded": {
+    "sqlite": {
+      "revision": 1191,
+      "pageRevision": 1191,
+      "iran": {
+        "mapBackground": "#ffffff",
+        "regionFill": "#e9eff0",
+        "provinceBorder": "#ffffff",
+        "provinceBorderWidth": 0.8,
+        "selectedRegionColor": "#f7931e",
+        "showProvinceBorders": true,
+        "showProvinceNames": false,
+        "showCityNames": false,
+        "showLegend": false,
+        "legendStyle": "compact",
+        "legendPosition": "bottom-left",
+        "legendFontSize": 10,
+        "legendBackground": "#ffffff",
+        "legendTextColor": "#30474b",
+        "fitMap": true,
+        "mapPadding": 16,
+        "labelLanguage": "en",
+        "labelFontFamily": "Calibri",
+        "labelFontSize": 12,
+        "labelColor": "#30474b",
+        "provinceLabelFontSize": 12,
+        "cityLabelFontSize": 10,
+        "labelOffsetX": 0,
+        "labelOffsetY": 0,
+        "avoidLabelOverlap": true,
+        "showMarkers": true,
+        "markerStyle": "pin",
+        "markerColor": "#f7931e",
+        "markerBorderColor": "#ffffff",
+        "markerSize": 12,
+        "markerOpacity": 1,
+        "showHotelCount": true,
+        "countPosition": "inside",
+        "countFontSize": 10,
+        "countTextColor": "#ffffff",
+        "hotelContext": "rr381-geography",
+        "groupBy": "country",
+        "countMode": "projects",
+        "showEmptyRegions": true,
+        "clusterMarkers": false,
+        "clusterRadius": 24
+      },
+      "world": {
+        "mapBackground": "#ffffff",
+        "regionFill": "#e9eff0",
+        "provinceBorder": "#ffffff",
+        "provinceBorderWidth": 0.8,
+        "selectedRegionColor": "#f7931e",
+        "showProvinceBorders": true,
+        "showProvinceNames": false,
+        "showCityNames": false,
+        "showLegend": false,
+        "legendStyle": "compact",
+        "legendPosition": "bottom-left",
+        "legendFontSize": 10,
+        "legendBackground": "#ffffff",
+        "legendTextColor": "#30474b",
+        "fitMap": true,
+        "mapPadding": 16,
+        "labelLanguage": "en",
+        "labelFontFamily": "Calibri",
+        "labelFontSize": 12,
+        "labelColor": "#30474b",
+        "provinceLabelFontSize": 12,
+        "cityLabelFontSize": 10,
+        "labelOffsetX": 0,
+        "labelOffsetY": 0,
+        "avoidLabelOverlap": true,
+        "showMarkers": true,
+        "markerStyle": "pin",
+        "markerColor": "#f7931e",
+        "markerBorderColor": "#ffffff",
+        "markerSize": 12,
+        "markerOpacity": 1,
+        "showHotelCount": true,
+        "countPosition": "inside",
+        "countFontSize": 10,
+        "countTextColor": "#ffffff",
+        "hotelContext": "rr381-geography",
+        "groupBy": "country",
+        "countMode": "hotels",
+        "showEmptyRegions": true,
+        "clusterMarkers": false,
+        "clusterRadius": 24
+      },
+      "pageHash": "4ac69ef6780cc80ccdb9c63e3f6eeead6207792473af05fa81571a029b70d62e"
+    },
+    "iran": {
+      "regions": 31,
+      "occupied": [],
+      "markers": []
+    }
+  },
+  "worldUnchanged": {
+    "regions": 177,
+    "occupied": [
+      "DE",
+      "IR"
+    ],
+    "markers": [
+      {
+        "count": 1,
+        "label": "Germany: 1",
+        "point": "translate(241.50464 96.91232)"
+      },
+      {
+        "count": 2,
+        "label": "Iran: 2",
+        "point": "translate(295.30852 119.2582)"
+      }
+    ]
+  },
+  "utc": "2026-12-16T09:33:41.197Z"
+}
