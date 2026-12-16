@@ -53,7 +53,7 @@ function Dashboard({runtime}:{runtime:PortfolioRuntime}){
 }
 export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
- const {message}=App.useApp();runtime.setNotifications(runtime.services.notifications||{error:text=>void message.error(text),info:text=>void message.info(text)});
+ const {message}=App.useApp();runtime.setNotifications(runtime.services.notifications||{error:text=>void message.error(text),info:text=>void message.info(text),success:text=>void message.success(text)});
  const [collapsed,setCollapsed]=useState(false),[mobileOpen,setMobileOpen]=useState(false);
  const engine=runtime.engine,storage=engine.storage,route=engine.route;
  const ready=storage.startupReady===true,loading=!ready&&!storage.saveBlocked;

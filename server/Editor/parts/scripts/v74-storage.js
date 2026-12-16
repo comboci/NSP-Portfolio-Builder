@@ -425,11 +425,14 @@ V.createBackup=async function(){
   if(save(true)!==true)throw Error(V.saveError||'ذخیره کامل پروژه آغاز نشد');
   await V.flushStorage();
   await createBrowserBackup(name.trim());
-  alert('پشتیبان نام‌دار از وضعیت تأییدشدهٔ پایگاه داده ساخته شد.');
  }catch(e){
   if(recoveryError(e)){V.saveBlocked=true;recoveryCode=writeErrorCode(e);lastError=String(e?.message||e);status();}
   alert('بکاپ نام‌دار ایجاد نشد؛ '+String(e?.message||e));
+  return;
  }
+ const successMessage='پشتیبان نام‌دار از وضعیت تأییدشدهٔ پایگاه داده ساخته شد.';
+ if(typeof V.ui?.success==='function')V.ui.success(successMessage);
+ else alert(successMessage);
 };
 function normalizeRestoreWorkspace(payload){
  const candidate=v13NormalizeProject(JSON.parse(payload));

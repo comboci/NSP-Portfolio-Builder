@@ -34,7 +34,7 @@ export interface PortfolioServices {
  permissions?:{canWrite:()=>boolean};
  routing?:{read:()=>unknown;write:(value:unknown,replace:boolean)=>void;subscribe?:(changed:()=>void)=>()=>void};
  assets?:{resolve:(value:string)=>string};
- notifications?:{error:(text:string)=>void;info:(text:string)=>void};
+ notifications?:{error:(text:string)=>void;info:(text:string)=>void;success?:(text:string)=>void};
  /** Print the already checked, fixed-coordinate snapshot in a host-owned surface. */
  print?:(snapshot:HTMLElement,styles:string,onAfterPrint:()=>void)=>void;
  standalone?:boolean;

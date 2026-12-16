@@ -26,7 +26,7 @@ export class PortfolioRuntime {
  private requests=new Set<AbortController>();private objectUrls=new Set<string>();
  private eventWrappers=new Map<EventTarget,Map<EventListenerOrEventListenerObject,Map<string,EventListener>>>();
  private rawStyles=new Map<HTMLStyleElement,string>();private scopedStyles=new WeakMap<HTMLStyleElement,string>();
- private notifications:{error:(text:string)=>void;info:(text:string)=>void};
+ private notifications:NonNullable<PortfolioServices['notifications']>;
  private prefix:URL;
  constructor(readonly shadow:ShadowRoot,readonly services:PortfolioServices){
   this.prefix=new URL(services.baseUrl,location.href);
@@ -251,6 +251,7 @@ export class PortfolioRuntime {
    if(key==='setTimeout')return schedule;
    const v=Reflect.get(target,key,target);return typeof v==='function'&&!/^[A-Z]/.test(String(key))?v.bind(target):v;
   },set(_target,key,value){if(typeof key==='string'&&Object.getOwnPropertyDescriptor(runtime.bindings,key)?.set)runtime.bindings[key]=value;else own[key as string]=value;return true;},has(target,key){return Object.hasOwn(own,key)||Object.hasOwn(runtime.bindings,key)||key in target;}});
+  const notifySuccess=(text:string)=>{const notifications=runtime.notifications; if(notifications.success)notifications.success(text);else notifications.info(text);};
   const globals={window:win,document:doc,V13:own.V13,Math,Number,String,JSON,Array,Object,Boolean,Date,parseInt,parseFloat,isFinite,location,history:scopedHistory,alert:(text:unknown)=>runtime.notify(String(text)),confirm:(text:string)=>window.confirm(text),prompt:(text:string,initial?:string)=>window.prompt(text,initial)};
   const environment={...globals,fetch:runtime.apiFetch,localStorage:storage(localStorage),sessionStorage:storage(sessionStorage),
    setTimeout:schedule,clearTimeout:(id:ReturnType<typeof setTimeout>)=>{timers.delete(id);clearTimeout(id);},
@@ -259,7 +260,7 @@ export class PortfolioRuntime {
    MutationObserver:class extends MutationObserver{constructor(callback:MutationCallback){super(callback);observers.push(this);}},
    ResizeObserver:class extends ResizeObserver{constructor(callback:ResizeObserverCallback){super(callback);observers.push(this);}},
    bind:(bindings:Record<string,any>)=>{runtime.bindings=bindings;runtime.bindActions(globals);},changed:runtime.changed,
-   ui:{reactQuery:true,alert:globals.alert,confirm:globals.confirm,prompt:globals.prompt,promptAsync:(title:string,value?:string)=>runtime.requestInteraction('prompt',title,value),confirmAsync:(title:string)=>runtime.requestInteraction('confirm',title)},window:win,document:doc,location,
+   ui:{reactQuery:true,alert:globals.alert,success:notifySuccess,confirm:globals.confirm,prompt:globals.prompt,promptAsync:(title:string,value?:string)=>runtime.requestInteraction('prompt',title,value),confirmAsync:(title:string)=>runtime.requestInteraction('confirm',title)},window:win,document:doc,location,
    canNavigate:(_destination:string)=>{if(runtime.navigationBlocked||runtime.interaction){runtime.notify('ابتدا ویرایش یا پنجرهٔ باز را ذخیره یا با انصراف صریح ببندید.');return false;}return true;},
   };
   for(const key of ['setTimeout','clearTimeout','setInterval','clearInterval','requestAnimationFrame','cancelAnimationFrame','MutationObserver','ResizeObserver','localStorage','sessionStorage'])own[key]=(environment as any)[key];
