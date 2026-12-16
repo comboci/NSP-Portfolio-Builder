@@ -10701,7 +10701,12 @@
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/mobile-callback.txt",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/mobile-witness.cjs",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/mobile-witness.json",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/workspace-mock.log"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/workspace-mock.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/harness/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/harness/RR-277-mobile-root.patch",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/harness/results/nested-fit-mobile.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/harness/results/root-overflow-mobile.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/harness/results/receipt.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -10754,7 +10759,7 @@
         "tests/DeploymentPolicy/WorkspaceWritePolicyTests.cs"
       ],
       "source_audit_focus": "assertions, actual executed target, real browser/DB versus mocks, false-pass prevention, missing V369 coverage",
-      "notes": "Checkpoint: exact 39 files / 4,170 lines and 11 mocked positive controls. Two known test-tooling issues unchanged: disposable target identity preflight and missing assertion for mobile root overflow; latter reproduced on the exact callback with a detached normal 390/820 viewport fixture, not a product bug. RR277 remains FAIL; RR386/RR387 remain NOT_RUN without dependency change or fresh integration."
+      "notes": "Checkpoint: exact 39 files / 4,170 lines and 11 mocked positive controls. Two known test-tooling issues unchanged: disposable target identity preflight and missing assertion for mobile root overflow; latter reproduced on the exact callback with a detached normal 390/820 viewport fixture, not a product bug. RR277 remains FAIL; RR386/RR387 remain NOT_RUN without dependency change or fresh integration. Mobile test harness now asserts document-root width after screenshot with a one-pixel tolerance, allowing nested scroll. Real Chromium on local synthetic fixtures verifies accepted and expected rejection boundaries; product/mobile integration RR387 and disposable-target RR386 remain NOT_RUN, RR277 FAIL retained."
     },
     {
       "id": "RR-278",

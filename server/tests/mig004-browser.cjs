@@ -317,7 +317,9 @@ async function verifyRegression(h,mode){
   await page.setViewportSize({width:390,height:844});await page.reload({waitUntil:'load'});await ready(page);
   const m=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,dir:document.documentElement.dir,workspace:state.activeWorkspaceId}));
   assert.equal(m.dir,'rtl');assert.equal(m.workspace,'qa-project');assert.deepEqual(h.errors,[]);
-  await page.screenshot({path:path.join(out,mode+'-mobile.png')});return m;
+  await page.screenshot({path:path.join(out,mode+'-mobile.png')});
+  assert.ok(m.scrollWidth<=m.width+1,`Mobile document overflows horizontally: viewport ${m.width}px, document ${m.scrollWidth}px`);
+  return m;
  });
  await check(mode,'reopening active portfolio is read-only; real competing edit still conflicts',async()=>{
   await page.setViewportSize({width:1600,height:1050});await seed(page);
