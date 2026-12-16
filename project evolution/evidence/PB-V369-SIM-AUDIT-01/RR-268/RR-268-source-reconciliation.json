@@ -1,0 +1,134 @@
+{
+  "task": "RR-268",
+  "main": "1bda898b5438c1f94346eda9ded09fb1abd42440",
+  "tree": "9e4054eb6b856997672dc520559d34f48eb153e6",
+  "registeredBefore": "FAIL",
+  "prerequisite": {
+    "RR-091": "PASS"
+  },
+  "recommendation": "PASS for exact four-file original source scope only; no fresh product restore, HTTP/SQLite, CI, deployment or owner claim.",
+  "coverage": {
+    "prior": 1504,
+    "current": 1643,
+    "currentChangedLinesRereviewed": 169,
+    "exactCarriedCurrentLines": 1474,
+    "matrixSha256": "67ca68f1f5092744d09f2db3049183a5571b1496d1b9769ba471ccc81053db61"
+  },
+  "currentActualControls": {
+    "count": 19,
+    "bridgeControls": 14,
+    "detachedPreflightControls": 5,
+    "bridgeSha256": "dc3402a4413441031575e745d5036ba661eef7846d000ca0ac45bbdca3ff160a",
+    "preflightLogSha256": "ebeab16c0ddb6602841fca92264542054215556f6da10b7742fd5e4e25f937f7",
+    "scope": "Exact current source functions operated with ordinary fixtures and descriptive in-process transport/loader doubles; there was no network or database write."
+  },
+  "historicalBrowser": {
+    "ordinaryRejectionNoNetworkAndSameDatabase": true,
+    "startupRejectedSameDatabase": true,
+    "RAW": {
+      "size": 71,
+      "sha256": "0737f34f4580f6970e4bf985ca5d364c15e463b541af906b95970d6458fba4b8",
+      "unchanged": true
+    },
+    "positiveNormalFinalRevision": 1191,
+    "positiveNormalHttp": [
+      200,
+      200,
+      200
+    ],
+    "positiveStartupCAS": {
+      "expectedRevision": 1189,
+      "finalRevision": 1190,
+      "network": [
+        200,
+        200
+      ]
+    },
+    "screenshotsActuallyRehashed": [
+      {
+        "local_capture": "v424-normal-01/01-normal-restore-rejects-missing-archive-style.png",
+        "sha256": "886c75d43fa82e4238d43f83df002ee486cf4f971909ef3c67819fa79d5f8527",
+        "library_file_id": "libfile_fde3_f-49306bb55cd88191af9dbdbd5800344f_317e8287f95c8191a03fafe039353f96",
+        "actual_attempt": "v424-normal-01"
+      },
+      {
+        "local_capture": "v424-recovery-01/unexpected-state.png",
+        "sha256": "d32e645566ef295e9b63a03b610b487090c38ca5e591dc5e73ff88fcf4056418",
+        "library_file_id": "libfile_fde3_f-9efa01cfd09c8191a2706423f3557437_317e8287f95c8191a03fafe039353f96",
+        "actual_attempt": "v424-recovery-01"
+      },
+      {
+        "local_capture": "v424-recovery-02/01-startup-recovery-two-ordinary-historical-backups.png",
+        "sha256": "0a92ba19f0a89d8abf1b406a0f2fc42a26345ae551303c93aa09e0e73c75ce65",
+        "library_file_id": "libfile_fde3_f-6a28cffff4b88191bda4e5319aba7518_317e8287f95c8191a03fafe039353f96",
+        "actual_attempt": "v424-recovery-02"
+      },
+      {
+        "local_capture": "v424-recovery-02/02-startup-raw-download-left-recovery-and-sqlite-unchanged.png",
+        "sha256": "9f7a73787ead4a3e0ca7f1b8016151d57b9ad87d6f961f512e9669154271f4b6",
+        "library_file_id": "libfile_fde3_f-e8f0ef67f17081919734655d0e28e08c_317e8287f95c8191a03fafe039353f96",
+        "actual_attempt": "v424-recovery-02"
+      },
+      {
+        "local_capture": "v424-recovery-02/03-startup-recovery-rejects-missing-archive-style.png",
+        "sha256": "dd5fc03d2ab4708e3a1825e3155ed48503504a7fc8c59575b0dc7a11e11e3828",
+        "library_file_id": "libfile_fde3_f-50376c86539c81918f6ba46d43d6c692_317e8287f95c8191a03fafe039353f96",
+        "actual_attempt": "v424-recovery-02"
+      },
+      {
+        "local_capture": "v424-recovery-02/04-startup-confirmation-includes-legacy-query-preparation.png",
+        "sha256": "3511b377f5c855f13b015d022d3d9dfc869d0b5517b0c8cddd301f725be119fa",
+        "library_file_id": "libfile_fde3_f-dbaca97390248191b1c074cbf9d47be8_317e8287f95c8191a03fafe039353f96",
+        "actual_attempt": "v424-recovery-02"
+      },
+      {
+        "local_capture": "v424-recovery-02/05-startup-recovery-completed-and-reopened-dashboard.png",
+        "sha256": "52d94780d198557790cba02332446936d3dd476fd43f0ac76a82085af1e106d8",
+        "library_file_id": "libfile_fde3_f-e1a2d7e095d88191b1b3f38473a09797_317e8287f95c8191a03fafe039353f96",
+        "actual_attempt": "v424-recovery-02"
+      },
+      {
+        "local_capture": "v424-normal-positive-01/01-normal-valid-restore-prepared-confirmation.png",
+        "sha256": "538e8b599fcbeb23d0cc7e337e684a2cae73e7389583dbb83e303713225ed6c1",
+        "library_file_id": "libfile_fde3_f-278cf6c7dacc81918f825d55412a3454_317e8287f95c8191a03fafe039353f96",
+        "actual_attempt": "v424-normal-positive-01"
+      },
+      {
+        "local_capture": "v424-normal-positive-01/02-normal-valid-restore-confirmed-durable.png",
+        "sha256": "b852a50ae612c5d78c9e779d39759f84e44da6f2eca7fc29d64d9a6bcbe6b1b6",
+        "library_file_id": "libfile_fde3_f-4883ab1856ac8191957a35b1558c8455_317e8287f95c8191a03fafe039353f96",
+        "actual_attempt": "v424-normal-positive-01"
+      }
+    ],
+    "receiptHashesAndStatuses": {
+      "v424-normal-01": {
+        "status": "OBSERVED",
+        "receiptSha256": "2e7faef04fcd112eb8abc11c063dce70965f9d28dcc6c701c8faa63eac870fba"
+      },
+      "v424-recovery-01": {
+        "status": "NOT_FINISHED",
+        "receiptSha256": "fe10360020a8dcd156522e9032695c5ace6031d16e939c873e15ba3c94d29619"
+      },
+      "v424-recovery-02": {
+        "status": "OBSERVED",
+        "receiptSha256": "5668c2b0474bc63956234e4356675e145bc0396ba9eaed7126de667ca91f511e"
+      },
+      "v424-normal-positive-01": {
+        "status": "OBSERVED",
+        "receiptSha256": "e1e079c0162775cd06b2de137d4708947e488927b2f61d19bcf0ac65366c1586"
+      }
+    }
+  },
+  "separateTasksNotChanged": {
+    "RR-241": "FAIL",
+    "RR-244": "PASS",
+    "RR-306": "PASS",
+    "RR-346": "PASS",
+    "RR-347": "PASS",
+    "RR-361": "PASS",
+    "RR-375": "PASS",
+    "RR-399": "BLOCKED",
+    "RR-404": "PASS",
+    "RR-290": "IN_PROGRESS"
+  }
+}

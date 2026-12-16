@@ -1,0 +1,1457 @@
+{
+  "pinned": {
+    "task": "RR-268",
+    "productCommit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+    "reviewedLines": 1504,
+    "entries": [
+      {
+        "path": "server/Editor/parts/scripts/v265-repository-projects.js",
+        "git_blob": "a56e4a7d47970837f3ad98d888c9f3f790e0ee6b",
+        "sha256": "e59e5718a4aaa427c38d4bc20a82784c00af159f7eb6b8b3f9a0e4db6487a2b5",
+        "lines": 482,
+        "contiguous_reviewed_ranges": [
+          [
+            1,
+            101
+          ],
+          [
+            102,
+            165
+          ],
+          [
+            166,
+            286
+          ],
+          [
+            287,
+            362
+          ],
+          [
+            363,
+            482
+          ]
+        ]
+      },
+      {
+        "path": "server/Editor/parts/scripts/v74-storage.js",
+        "git_blob": "443439849a20aee7a7a936cee89333c2ab5ed432",
+        "sha256": "151cc0a82393bd296080e51d986cd098fb99b8700cf0074182d135f413885504",
+        "lines": 751,
+        "contiguous_reviewed_ranges": [
+          [
+            1,
+            130
+          ],
+          [
+            131,
+            250
+          ],
+          [
+            251,
+            343
+          ],
+          [
+            344,
+            453
+          ],
+          [
+            454,
+            609
+          ],
+          [
+            610,
+            751
+          ]
+        ]
+      },
+      {
+        "path": "server/Editor/repository-bridge.js",
+        "git_blob": "5ba4468ba5bb3103aa9743ac39f47f53bdb9f894",
+        "sha256": "1dfaf01d139ab11de88df1bb54e3ec858080e6ca7dd5cf11c949bc09690abb68",
+        "lines": 169,
+        "contiguous_reviewed_ranges": [
+          [
+            1,
+            57
+          ],
+          [
+            58,
+            137
+          ],
+          [
+            138,
+            169
+          ]
+        ]
+      },
+      {
+        "path": "server/Editor/storage-bridge.js",
+        "git_blob": "59147eb08f2b0ee6ca994117c22914e3a724a8ad",
+        "sha256": "a6b44b07a91e763a5abde37d6336e3cc910e51a26c09e1ec6725a9405d15baa2",
+        "lines": 102,
+        "contiguous_reviewed_ranges": [
+          [
+            1,
+            70
+          ],
+          [
+            71,
+            102
+          ]
+        ]
+      }
+    ]
+  },
+  "current": "1bda898b5438c1f94346eda9ded09fb1abd42440",
+  "rows": [
+    {
+      "path": "server/Editor/parts/scripts/v265-repository-projects.js",
+      "pinned": {
+        "path": "server/Editor/parts/scripts/v265-repository-projects.js",
+        "git_blob": "a56e4a7d47970837f3ad98d888c9f3f790e0ee6b",
+        "sha256": "e59e5718a4aaa427c38d4bc20a82784c00af159f7eb6b8b3f9a0e4db6487a2b5",
+        "lines": 482,
+        "contiguous_reviewed_ranges": [
+          [
+            1,
+            101
+          ],
+          [
+            102,
+            165
+          ],
+          [
+            166,
+            286
+          ],
+          [
+            287,
+            362
+          ],
+          [
+            363,
+            482
+          ]
+        ]
+      },
+      "sha256Current": "a26bf3ddd6f81a8d1359070b55ae1a1f3ac217e3b7bbcebc81bda328d0c210f1",
+      "gitBlobCurrent": "5c617243526bc05197ffcac2ae33d3dc9692e1ad",
+      "currentLines": 578,
+      "opcodes": [
+        [
+          "equal",
+          0,
+          29,
+          0,
+          29
+        ],
+        [
+          "replace",
+          29,
+          30,
+          29,
+          30
+        ],
+        [
+          "equal",
+          30,
+          63,
+          30,
+          63
+        ],
+        [
+          "insert",
+          63,
+          63,
+          63,
+          109
+        ],
+        [
+          "equal",
+          63,
+          87,
+          109,
+          133
+        ],
+        [
+          "insert",
+          87,
+          87,
+          133,
+          134
+        ],
+        [
+          "equal",
+          87,
+          201,
+          134,
+          248
+        ],
+        [
+          "insert",
+          201,
+          201,
+          248,
+          262
+        ],
+        [
+          "equal",
+          201,
+          235,
+          262,
+          296
+        ],
+        [
+          "replace",
+          235,
+          236,
+          296,
+          297
+        ],
+        [
+          "equal",
+          236,
+          240,
+          297,
+          301
+        ],
+        [
+          "replace",
+          240,
+          241,
+          301,
+          303
+        ],
+        [
+          "equal",
+          241,
+          456,
+          303,
+          518
+        ],
+        [
+          "insert",
+          456,
+          456,
+          518,
+          552
+        ],
+        [
+          "equal",
+          456,
+          460,
+          552,
+          556
+        ],
+        [
+          "replace",
+          460,
+          461,
+          556,
+          557
+        ],
+        [
+          "equal",
+          461,
+          482,
+          557,
+          578
+        ]
+      ],
+      "deltaRereview": [
+        {
+          "currentRange": [
+            30,
+            30
+          ],
+          "review": "Recognizes the explicitly versioned managed page-image ZIP capability."
+        },
+        {
+          "currentRange": [
+            64,
+            109
+          ],
+          "review": "Portable managed image references materialize in only the copied project payload; actual bytes hashed/deduped and verified to restore scoped URI."
+        },
+        {
+          "currentRange": [
+            134,
+            134
+          ],
+          "review": "Rehydrates managed refs before transport size check and commit plan."
+        },
+        {
+          "currentRange": [
+            249,
+            262
+          ],
+          "review": "Distinct stable IDs never merged by shared display name; formatting and uniqueness validation for a new display name."
+        },
+        {
+          "currentRange": [
+            297,
+            297
+          ],
+          "review": "Native nonduplicate import passes target-only project scope after stale-plan guards; other paths retain prior call."
+        },
+        {
+          "currentRange": [
+            302,
+            303
+          ],
+          "review": "Native nonduplicate import passes target-only project scope after stale-plan guards; other paths retain prior call."
+        },
+        {
+          "currentRange": [
+            519,
+            552
+          ],
+          "review": "Inline rename inside existing progress dialog, plain text, explicit Escape/cancel, accessible error attributes, removes listeners/restores previous focus. Added chooser exported from same dialog lifecycle."
+        },
+        {
+          "currentRange": [
+            557,
+            557
+          ],
+          "review": "Inline rename inside existing progress dialog, plain text, explicit Escape/cancel, accessible error attributes, removes listeners/restores previous focus. Added chooser exported from same dialog lifecycle."
+        }
+      ],
+      "carriedExactLineSpans": [
+        {
+          "prior": [
+            1,
+            29
+          ],
+          "current": [
+            1,
+            29
+          ]
+        },
+        {
+          "prior": [
+            31,
+            63
+          ],
+          "current": [
+            31,
+            63
+          ]
+        },
+        {
+          "prior": [
+            64,
+            87
+          ],
+          "current": [
+            110,
+            133
+          ]
+        },
+        {
+          "prior": [
+            88,
+            201
+          ],
+          "current": [
+            135,
+            248
+          ]
+        },
+        {
+          "prior": [
+            202,
+            235
+          ],
+          "current": [
+            263,
+            296
+          ]
+        },
+        {
+          "prior": [
+            237,
+            240
+          ],
+          "current": [
+            298,
+            301
+          ]
+        },
+        {
+          "prior": [
+            242,
+            456
+          ],
+          "current": [
+            304,
+            518
+          ]
+        },
+        {
+          "prior": [
+            457,
+            460
+          ],
+          "current": [
+            553,
+            556
+          ]
+        },
+        {
+          "prior": [
+            462,
+            482
+          ],
+          "current": [
+            558,
+            578
+          ]
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/parts/scripts/v74-storage.js",
+      "pinned": {
+        "path": "server/Editor/parts/scripts/v74-storage.js",
+        "git_blob": "443439849a20aee7a7a936cee89333c2ab5ed432",
+        "sha256": "151cc0a82393bd296080e51d986cd098fb99b8700cf0074182d135f413885504",
+        "lines": 751,
+        "contiguous_reviewed_ranges": [
+          [
+            1,
+            130
+          ],
+          [
+            131,
+            250
+          ],
+          [
+            251,
+            343
+          ],
+          [
+            344,
+            453
+          ],
+          [
+            454,
+            609
+          ],
+          [
+            610,
+            751
+          ]
+        ]
+      },
+      "sha256Current": "ee47c52de28e49d2be0478ca67185ce17d3ac08120a845de15a320083bf348b7",
+      "gitBlobCurrent": "750d0f8615d13e2e78c4e8721a0b48d0b7e3de49",
+      "currentLines": 771,
+      "opcodes": [
+        [
+          "equal",
+          0,
+          149,
+          0,
+          149
+        ],
+        [
+          "replace",
+          149,
+          151,
+          149,
+          151
+        ],
+        [
+          "equal",
+          151,
+          152,
+          151,
+          152
+        ],
+        [
+          "replace",
+          152,
+          153,
+          152,
+          153
+        ],
+        [
+          "equal",
+          153,
+          154,
+          153,
+          154
+        ],
+        [
+          "replace",
+          154,
+          155,
+          154,
+          155
+        ],
+        [
+          "equal",
+          155,
+          156,
+          155,
+          156
+        ],
+        [
+          "replace",
+          156,
+          157,
+          156,
+          157
+        ],
+        [
+          "equal",
+          157,
+          159,
+          157,
+          159
+        ],
+        [
+          "replace",
+          159,
+          160,
+          159,
+          161
+        ],
+        [
+          "equal",
+          160,
+          169,
+          161,
+          170
+        ],
+        [
+          "replace",
+          169,
+          170,
+          170,
+          171
+        ],
+        [
+          "equal",
+          170,
+          171,
+          171,
+          172
+        ],
+        [
+          "replace",
+          171,
+          173,
+          172,
+          174
+        ],
+        [
+          "equal",
+          173,
+          187,
+          174,
+          188
+        ],
+        [
+          "replace",
+          187,
+          188,
+          188,
+          191
+        ],
+        [
+          "equal",
+          188,
+          207,
+          191,
+          210
+        ],
+        [
+          "replace",
+          207,
+          208,
+          210,
+          211
+        ],
+        [
+          "equal",
+          208,
+          210,
+          211,
+          213
+        ],
+        [
+          "replace",
+          210,
+          211,
+          213,
+          214
+        ],
+        [
+          "equal",
+          211,
+          220,
+          214,
+          223
+        ],
+        [
+          "replace",
+          220,
+          221,
+          223,
+          224
+        ],
+        [
+          "equal",
+          221,
+          359,
+          224,
+          362
+        ],
+        [
+          "insert",
+          359,
+          359,
+          362,
+          366
+        ],
+        [
+          "equal",
+          359,
+          420,
+          366,
+          427
+        ],
+        [
+          "delete",
+          420,
+          421,
+          427,
+          427
+        ],
+        [
+          "equal",
+          421,
+          424,
+          427,
+          430
+        ],
+        [
+          "insert",
+          424,
+          424,
+          430,
+          431
+        ],
+        [
+          "equal",
+          424,
+          425,
+          431,
+          432
+        ],
+        [
+          "insert",
+          425,
+          425,
+          432,
+          435
+        ],
+        [
+          "equal",
+          425,
+          472,
+          435,
+          482
+        ],
+        [
+          "replace",
+          472,
+          473,
+          482,
+          484
+        ],
+        [
+          "equal",
+          473,
+          479,
+          484,
+          490
+        ],
+        [
+          "delete",
+          479,
+          480,
+          490,
+          490
+        ],
+        [
+          "equal",
+          480,
+          489,
+          490,
+          499
+        ],
+        [
+          "insert",
+          489,
+          489,
+          499,
+          503
+        ],
+        [
+          "equal",
+          489,
+          661,
+          503,
+          675
+        ],
+        [
+          "replace",
+          661,
+          664,
+          675,
+          679
+        ],
+        [
+          "equal",
+          664,
+          665,
+          679,
+          680
+        ],
+        [
+          "insert",
+          665,
+          665,
+          680,
+          683
+        ],
+        [
+          "equal",
+          665,
+          666,
+          683,
+          684
+        ],
+        [
+          "insert",
+          666,
+          666,
+          684,
+          685
+        ],
+        [
+          "equal",
+          666,
+          667,
+          685,
+          686
+        ],
+        [
+          "replace",
+          667,
+          668,
+          686,
+          688
+        ],
+        [
+          "equal",
+          668,
+          751,
+          688,
+          771
+        ]
+      ],
+      "deltaRereview": [
+        {
+          "currentRange": [
+            150,
+            151
+          ],
+          "review": "Project-copy/ZIP project scope traverses separate revision, protected journal, transport and queue receipt logic; disjoint against delete/page/disk; only acknowledged write updates lastPayload/revision."
+        },
+        {
+          "currentRange": [
+            153,
+            153
+          ],
+          "review": "Project-copy/ZIP project scope traverses separate revision, protected journal, transport and queue receipt logic; disjoint against delete/page/disk; only acknowledged write updates lastPayload/revision."
+        },
+        {
+          "currentRange": [
+            155,
+            155
+          ],
+          "review": "Project-copy/ZIP project scope traverses separate revision, protected journal, transport and queue receipt logic; disjoint against delete/page/disk; only acknowledged write updates lastPayload/revision."
+        },
+        {
+          "currentRange": [
+            157,
+            157
+          ],
+          "review": "Project-copy/ZIP project scope traverses separate revision, protected journal, transport and queue receipt logic; disjoint against delete/page/disk; only acknowledged write updates lastPayload/revision."
+        },
+        {
+          "currentRange": [
+            160,
+            161
+          ],
+          "review": "Project-copy/ZIP project scope traverses separate revision, protected journal, transport and queue receipt logic; disjoint against delete/page/disk; only acknowledged write updates lastPayload/revision."
+        },
+        {
+          "currentRange": [
+            171,
+            171
+          ],
+          "review": "Project-copy/ZIP project scope traverses separate revision, protected journal, transport and queue receipt logic; disjoint against delete/page/disk; only acknowledged write updates lastPayload/revision."
+        },
+        {
+          "currentRange": [
+            173,
+            174
+          ],
+          "review": "Project-copy/ZIP project scope traverses separate revision, protected journal, transport and queue receipt logic; disjoint against delete/page/disk; only acknowledged write updates lastPayload/revision."
+        },
+        {
+          "currentRange": [
+            189,
+            191
+          ],
+          "review": "Project-copy/ZIP project scope traverses separate revision, protected journal, transport and queue receipt logic; disjoint against delete/page/disk; only acknowledged write updates lastPayload/revision."
+        },
+        {
+          "currentRange": [
+            211,
+            211
+          ],
+          "review": "Project-copy/ZIP project scope traverses separate revision, protected journal, transport and queue receipt logic; disjoint against delete/page/disk; only acknowledged write updates lastPayload/revision."
+        },
+        {
+          "currentRange": [
+            214,
+            214
+          ],
+          "review": "Project-copy/ZIP project scope traverses separate revision, protected journal, transport and queue receipt logic; disjoint against delete/page/disk; only acknowledged write updates lastPayload/revision."
+        },
+        {
+          "currentRange": [
+            224,
+            224
+          ],
+          "review": "Project-copy/ZIP project scope traverses separate revision, protected journal, transport and queue receipt logic; disjoint against delete/page/disk; only acknowledged write updates lastPayload/revision."
+        },
+        {
+          "currentRange": [
+            363,
+            366
+          ],
+          "review": "Explicit generic-retry refusal for copy/import; same original scope must be reacquired, not replayed as generalized save."
+        },
+        {
+          "currentRange": [
+            431,
+            431
+          ],
+          "review": "Named backup emits success only after flush and confirmed backup, default alert fallback; failed path explicitly returns."
+        },
+        {
+          "currentRange": [
+            433,
+            435
+          ],
+          "review": "Named backup emits success only after flush and confirmed backup, default alert fallback; failed path explicitly returns."
+        },
+        {
+          "currentRange": [
+            483,
+            484
+          ],
+          "review": "Both replacement entry points share detached query migration and archive style dependency validation before write; same snapshot serialized after checks."
+        },
+        {
+          "currentRange": [
+            500,
+            503
+          ],
+          "review": "Both replacement entry points share detached query migration and archive style dependency validation before write; same snapshot serialized after checks."
+        },
+        {
+          "currentRange": [
+            676,
+            679
+          ],
+          "review": "Recovery captures revision, confirms exact detached migration summary, rechecks lease around no-pending and RAW checkpoint, then performs one CAS; no optimistic installed state."
+        },
+        {
+          "currentRange": [
+            681,
+            683
+          ],
+          "review": "Recovery captures revision, confirms exact detached migration summary, rechecks lease around no-pending and RAW checkpoint, then performs one CAS; no optimistic installed state."
+        },
+        {
+          "currentRange": [
+            685,
+            685
+          ],
+          "review": "Recovery captures revision, confirms exact detached migration summary, rechecks lease around no-pending and RAW checkpoint, then performs one CAS; no optimistic installed state."
+        },
+        {
+          "currentRange": [
+            687,
+            688
+          ],
+          "review": "Recovery captures revision, confirms exact detached migration summary, rechecks lease around no-pending and RAW checkpoint, then performs one CAS; no optimistic installed state."
+        }
+      ],
+      "carriedExactLineSpans": [
+        {
+          "prior": [
+            1,
+            149
+          ],
+          "current": [
+            1,
+            149
+          ]
+        },
+        {
+          "prior": [
+            152,
+            152
+          ],
+          "current": [
+            152,
+            152
+          ]
+        },
+        {
+          "prior": [
+            154,
+            154
+          ],
+          "current": [
+            154,
+            154
+          ]
+        },
+        {
+          "prior": [
+            156,
+            156
+          ],
+          "current": [
+            156,
+            156
+          ]
+        },
+        {
+          "prior": [
+            158,
+            159
+          ],
+          "current": [
+            158,
+            159
+          ]
+        },
+        {
+          "prior": [
+            161,
+            169
+          ],
+          "current": [
+            162,
+            170
+          ]
+        },
+        {
+          "prior": [
+            171,
+            171
+          ],
+          "current": [
+            172,
+            172
+          ]
+        },
+        {
+          "prior": [
+            174,
+            187
+          ],
+          "current": [
+            175,
+            188
+          ]
+        },
+        {
+          "prior": [
+            189,
+            207
+          ],
+          "current": [
+            192,
+            210
+          ]
+        },
+        {
+          "prior": [
+            209,
+            210
+          ],
+          "current": [
+            212,
+            213
+          ]
+        },
+        {
+          "prior": [
+            212,
+            220
+          ],
+          "current": [
+            215,
+            223
+          ]
+        },
+        {
+          "prior": [
+            222,
+            359
+          ],
+          "current": [
+            225,
+            362
+          ]
+        },
+        {
+          "prior": [
+            360,
+            420
+          ],
+          "current": [
+            367,
+            427
+          ]
+        },
+        {
+          "prior": [
+            422,
+            424
+          ],
+          "current": [
+            428,
+            430
+          ]
+        },
+        {
+          "prior": [
+            425,
+            425
+          ],
+          "current": [
+            432,
+            432
+          ]
+        },
+        {
+          "prior": [
+            426,
+            472
+          ],
+          "current": [
+            436,
+            482
+          ]
+        },
+        {
+          "prior": [
+            474,
+            479
+          ],
+          "current": [
+            485,
+            490
+          ]
+        },
+        {
+          "prior": [
+            481,
+            489
+          ],
+          "current": [
+            491,
+            499
+          ]
+        },
+        {
+          "prior": [
+            490,
+            661
+          ],
+          "current": [
+            504,
+            675
+          ]
+        },
+        {
+          "prior": [
+            665,
+            665
+          ],
+          "current": [
+            680,
+            680
+          ]
+        },
+        {
+          "prior": [
+            666,
+            666
+          ],
+          "current": [
+            684,
+            684
+          ]
+        },
+        {
+          "prior": [
+            667,
+            667
+          ],
+          "current": [
+            686,
+            686
+          ]
+        },
+        {
+          "prior": [
+            669,
+            751
+          ],
+          "current": [
+            689,
+            771
+          ]
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/repository-bridge.js",
+      "pinned": {
+        "path": "server/Editor/repository-bridge.js",
+        "git_blob": "5ba4468ba5bb3103aa9743ac39f47f53bdb9f894",
+        "sha256": "1dfaf01d139ab11de88df1bb54e3ec858080e6ca7dd5cf11c949bc09690abb68",
+        "lines": 169,
+        "contiguous_reviewed_ranges": [
+          [
+            1,
+            57
+          ],
+          [
+            58,
+            137
+          ],
+          [
+            138,
+            169
+          ]
+        ]
+      },
+      "sha256Current": "1f86e2255d06470098aead73dd0410c08d3b9ad36a385c20bd94908c52e140a8",
+      "gitBlobCurrent": "8e394a949ab036830535ad3a79f8c6730b329134",
+      "currentLines": 191,
+      "opcodes": [
+        [
+          "equal",
+          0,
+          57,
+          0,
+          57
+        ],
+        [
+          "replace",
+          57,
+          58,
+          57,
+          58
+        ],
+        [
+          "equal",
+          58,
+          63,
+          58,
+          63
+        ],
+        [
+          "insert",
+          63,
+          63,
+          63,
+          76
+        ],
+        [
+          "equal",
+          63,
+          75,
+          76,
+          88
+        ],
+        [
+          "replace",
+          75,
+          76,
+          88,
+          89
+        ],
+        [
+          "equal",
+          76,
+          92,
+          89,
+          105
+        ],
+        [
+          "replace",
+          92,
+          93,
+          105,
+          106
+        ],
+        [
+          "equal",
+          93,
+          115,
+          106,
+          128
+        ],
+        [
+          "replace",
+          115,
+          116,
+          128,
+          138
+        ],
+        [
+          "equal",
+          116,
+          169,
+          138,
+          191
+        ]
+      ],
+      "deltaRereview": [
+        {
+          "currentRange": [
+            58,
+            58
+          ],
+          "review": "Server ZIP decoded into detached plan, ordinary name conflict offered a new name only after owner check; rechecks revision/state after chooser and preserves existing workspace."
+        },
+        {
+          "currentRange": [
+            64,
+            76
+          ],
+          "review": "Server ZIP decoded into detached plan, ordinary name conflict offered a new name only after owner check; rechecks revision/state after chooser and preserves existing workspace."
+        },
+        {
+          "currentRange": [
+            89,
+            89
+          ],
+          "review": "Confirmed import uses native target scope only, updates original images only on actual commit, chooser remains progress-scoped."
+        },
+        {
+          "currentRange": [
+            106,
+            106
+          ],
+          "review": "Confirmed import uses native target scope only, updates original images only on actual commit, chooser remains progress-scoped."
+        },
+        {
+          "currentRange": [
+            129,
+            138
+          ],
+          "review": "Export materializes only project-scoped managed images, checks HTTP success/MIME/size and retained hash, uses no-store and ordinary timeout."
+        }
+      ],
+      "carriedExactLineSpans": [
+        {
+          "prior": [
+            1,
+            57
+          ],
+          "current": [
+            1,
+            57
+          ]
+        },
+        {
+          "prior": [
+            59,
+            63
+          ],
+          "current": [
+            59,
+            63
+          ]
+        },
+        {
+          "prior": [
+            64,
+            75
+          ],
+          "current": [
+            77,
+            88
+          ]
+        },
+        {
+          "prior": [
+            77,
+            92
+          ],
+          "current": [
+            90,
+            105
+          ]
+        },
+        {
+          "prior": [
+            94,
+            115
+          ],
+          "current": [
+            107,
+            128
+          ]
+        },
+        {
+          "prior": [
+            117,
+            169
+          ],
+          "current": [
+            139,
+            191
+          ]
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/storage-bridge.js",
+      "pinned": {
+        "path": "server/Editor/storage-bridge.js",
+        "git_blob": "59147eb08f2b0ee6ca994117c22914e3a724a8ad",
+        "sha256": "a6b44b07a91e763a5abde37d6336e3cc910e51a26c09e1ec6725a9405d15baa2",
+        "lines": 102,
+        "contiguous_reviewed_ranges": [
+          [
+            1,
+            70
+          ],
+          [
+            71,
+            102
+          ]
+        ]
+      },
+      "sha256Current": "41eb8881554989720483efe04b71d022a0168647875b2fb1db36704efc93fa5a",
+      "gitBlobCurrent": "1acd5648cd6d6b9c64a62712d82f0581d6564f6d",
+      "currentLines": 103,
+      "opcodes": [
+        [
+          "equal",
+          0,
+          93,
+          0,
+          93
+        ],
+        [
+          "replace",
+          93,
+          94,
+          93,
+          94
+        ],
+        [
+          "equal",
+          94,
+          95,
+          94,
+          95
+        ],
+        [
+          "replace",
+          95,
+          96,
+          95,
+          97
+        ],
+        [
+          "equal",
+          96,
+          102,
+          97,
+          103
+        ]
+      ],
+      "deltaRereview": [
+        {
+          "currentRange": [
+            94,
+            94
+          ],
+          "review": "Authoritative client facade carries explicit project receipt scope; no local fallback and no mixed delete/project scope."
+        },
+        {
+          "currentRange": [
+            96,
+            97
+          ],
+          "review": "Authoritative client facade carries explicit project receipt scope; no local fallback and no mixed delete/project scope."
+        }
+      ],
+      "carriedExactLineSpans": [
+        {
+          "prior": [
+            1,
+            93
+          ],
+          "current": [
+            1,
+            93
+          ]
+        },
+        {
+          "prior": [
+            95,
+            95
+          ],
+          "current": [
+            95,
+            95
+          ]
+        },
+        {
+          "prior": [
+            97,
+            102
+          ],
+          "current": [
+            98,
+            103
+          ]
+        }
+      ]
+    }
+  ],
+  "currentTree": "9e4054eb6b856997672dc520559d34f48eb153e6",
+  "changedLinesRereviewed": 169,
+  "exactCarriedLines": 1474,
+  "currentLines": 1643
+}

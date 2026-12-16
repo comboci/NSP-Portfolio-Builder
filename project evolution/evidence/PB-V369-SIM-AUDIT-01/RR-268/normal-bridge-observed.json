@@ -1,0 +1,138 @@
+{
+  "scope": "Real client-side code evaluated with ordinary known data and in-process transport/asset loader doubles only; no actual HTTP, auth, SQLite mutations, browser or deployment.",
+  "sources": {
+    "bridge": "41eb8881554989720483efe04b71d022a0168647875b2fb1db36704efc93fa5a",
+    "archive": "a26bf3ddd6f81a8d1359070b55ae1a1f3ac217e3b7bbcebc81bda328d0c210f1",
+    "storage": "ee47c52de28e49d2be0478ca67185ce17d3ac08120a845de15a320083bf348b7",
+    "repository": "1f86e2255d06470098aead73dd0410c08d3b9ad36a385c20bd94908c52e140a8"
+  },
+  "records": [
+    {
+      "name": "page plan uses exact ordinary project/folio/page and copies page only",
+      "actual": {
+        "kind": "page",
+        "projectId": "owner",
+        "portfolioId": "folio",
+        "pageId": "p1",
+        "payload": "{\"id\":\"p1\",\"title\":\"Normal edit\"}"
+      }
+    },
+    {
+      "name": "normal component change requires full plan",
+      "actual": {
+        "kind": "full"
+      }
+    },
+    {
+      "name": "ordinary read obtains owned saved payload and revision",
+      "actual": {
+        "revision": 10,
+        "payload": "ordinary saved workspace"
+      }
+    },
+    {
+      "name": "backup listing and normal read do not call write",
+      "actual": [
+        [
+          {
+            "name": "ordinary backup"
+          }
+        ],
+        {
+          "name": "ordinary backup"
+        }
+      ]
+    },
+    {
+      "name": "read-only delegation log first",
+      "actual": [
+        [
+          "read"
+        ],
+        [
+          "list"
+        ],
+        [
+          "get",
+          "ordinary backup"
+        ]
+      ]
+    },
+    {
+      "name": "ordinary full mutation forwards existing arguments only",
+      "actual": 11
+    },
+    {
+      "name": "ordinary import scope kept distinct in prepared client call",
+      "actual": 11
+    },
+    {
+      "name": "page mutation scopes a prepared local request",
+      "actual": 12
+    },
+    {
+      "name": "only in-process prepared bridge calls were made",
+      "actual": [
+        [
+          "save",
+          10,
+          "ordinary edit",
+          null
+        ],
+        [
+          "save",
+          11,
+          "ordinary imported project",
+          null,
+          {
+            "targetProjectId": "imported"
+          }
+        ],
+        [
+          "page",
+          11,
+          "owner",
+          "folio",
+          "p1",
+          "{\"id\":\"p1\",\"title\":\"Normal edit\"}"
+        ]
+      ]
+    },
+    {
+      "name": "normal portable image prepared once across two project aliases",
+      "actual": [
+        "nsp-zip-managed:d8aeb7b31114535bbf9035568464d5eb3dadfabaa70525a487d2c04571203426",
+        "nsp-zip-managed:d8aeb7b31114535bbf9035568464d5eb3dadfabaa70525a487d2c04571203426",
+        1,
+        1,
+        [
+          "managed-page-image-v1"
+        ]
+      ]
+    },
+    {
+      "name": "normal local ZIP preparation restores original managed image references",
+      "actual": [
+        "/api/v1/assets/d8aeb7b31114535bbf9035568464d5eb3dadfabaa70525a487d2c04571203426",
+        "/api/v1/assets/d8aeb7b31114535bbf9035568464d5eb3dadfabaa70525a487d2c04571203426"
+      ]
+    },
+    {
+      "name": "same display name alone yields distinct-name workflow",
+      "actual": "Living Room"
+    },
+    {
+      "name": "new incoming ordinary name accepted without changing old project",
+      "actual": [
+        {
+          "name": "North Suite"
+        },
+        "Living Room"
+      ]
+    },
+    {
+      "name": "exact native archive references scoped commit and startup path references common preflight",
+      "actual": true
+    }
+  ]
+}
