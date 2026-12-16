@@ -9156,14 +9156,14 @@
         "In isolated checkout compare cold/warm/no-change frontend/.NET build; modify one source then rebuild and verify proof.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual native cold build and warm no-change proof, then verify-only refusal and actual changed-byte recompilation in an isolated exact tracked source snapshot.",
+      "observed": "Actual clean V400 tracked snapshot and cache-only deps: absent outputs proved initial compiler/asset rebuild; unchanged build skips npm/Vite and emits identical frontend proof, managed DLL and proof TSV; isolated CSS input changed verify-only refused stale assets, ordinary compile then regenerated module/receipt, restored original tracked source. No runtime or deployment.",
       "expected": "Unchanged frontend skips npm/Vite; changed bytes invalidate proof, no stale artifact accepted.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -9196,21 +9196,23 @@
         "Publish only to new LAB folder, run actual --verify-artifact and existing verifier, compare manifest/version/dependency hashes.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual portable V400 Release native publish to a new lab folder; official offline .NET byte verifier 16 files and independent repaired Node verifier 16 files, 28 runtime libraries and 71 binary assets parity. Complete folder inventory 92 files independently rehashed. No app host, database or IIS started by publish. Initial obsolete Node rejection preserved per RR-367.",
       "expected": "Actual artifact bytes correct; no IIS deployment and no production configuration change.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-249/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -9219,7 +9221,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-250",
@@ -9234,21 +9236,23 @@
         "Run appropriate real Node tests, C# DeploymentPolicy tests and actual browser/SQLite suites on current source; adapt outdated harness selectors to React without weakening assertions.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Run the underlying real Node, graphics parity, C# DeploymentPolicy executable and a separate actual browser/SQLite suite; label scope and any exclusions.",
       "expected": "Per-suite exit code, pass/fail counts and exact SHA; no source-only/mock proof substituted for actual tests.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-250/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -9257,7 +9261,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-251",
@@ -14379,6 +14383,51 @@
         "server/OfficeQuerySource.cs",
         "server/tests/PB-V369-SIM-AUDIT-01/rr226_office_fixture.py"
       ]
+    },
+    {
+      "id": "RR-367",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 277,
+      "phase": "19-FOLLOW-UP",
+      "title": "Synchronize portable Node publish verifier with native shell and frontend artifact evidence",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Offline native publish-only and independent receipt verification",
+      "reproduction_steps": [
+        "Publish exact V400 to isolated folder. Official C# verifies 16 immutable and runtime inputs, but Node expects an older 11-row receipt.",
+        "Verify Node against the same correct output and ordinary changed/missing frontend artifact copies; require precise bytes and no weaker proof."
+      ],
+      "observed": "Restored exact C#/Node contract parity: required shell and four frontend files are strictly linked, mandatory and hashed for all 16 receipt entries. Original same packaged V400 now passes both official .NET and repaired Node verifiers; 24 ordinary verifier tests PASS, including all five changed/missing media/file controls. No runtime code changed.",
+      "expected": "Accept the exact current 16-file receipt, enforce all five shell/frontend linked byte comparisons, reject ordinary tampered or missing bytes; keep unrelated data outside publish artifact.",
+      "severity": "medium",
+      "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-249"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-367/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "scripts/build-evidence.cjs",
+        "scripts/build-evidence.test.cjs",
+        "scripts/verify-publish-artifacts.cjs",
+        "server/Editor/ArtifactEvidence.targets",
+        "server/PortfolioArtifactProof.cs"
+      ]
     }
   ],
   "defects": [],
@@ -15392,10 +15441,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-248",
+    "current_task": "RR-250",
     "execution_summary": {
-      "NOT_RUN": 47,
-      "PASS": 186,
+      "NOT_RUN": 45,
+      "PASS": 189,
       "FAIL": 34,
       "BLOCKED": 7,
       "IN_PROGRESS": 2
@@ -15423,12 +15472,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-248",
-      "recorded_at": "2026-12-16T03:47:30.363913+00:00",
+      "task": "RR-250",
+      "recorded_at": "2026-12-16T03:50:43.373026+00:00",
       "execution_status": "IN_PROGRESS",
       "input_commit": "dae2c821a2a96ba3b836615f00a89b8f8aab590e",
       "input_tree": "91963b3ffdf5ede084ccecae71e471df57e7f89f",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-248/manifest.json"
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-250/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

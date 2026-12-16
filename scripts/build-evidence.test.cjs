@@ -41,3 +41,15 @@ test('symlink artifact rejected, even with correct bytes',()=>fixture(f=>{
  if(process.platform==='win32')return;
  const rel='EditorSource/index.html',p=path.join(f.publish,rel);fs.rmSync(p);fs.symlinkSync(path.join(f.build,rel),p);assert.throws(()=>verifyEvidence(f.publish,version),/invalid file/);
 }));
+
+test('unified receipt requires all five native shell and frontend entries',()=>{
+ const actual=[
+  'EditorSource/portfolio-shell.html',
+  'EditorSource/frontend/portfolio-app.js',
+  'EditorSource/frontend/portfolio-module.js',
+  'EditorSource/frontend/portfolio-account.js',
+  'EditorSource/frontend/frontend-proof.json'
+ ];
+ for(const asset of actual)assert.ok(required.includes(asset),asset);
+ assert.equal(required.length,16);
+});

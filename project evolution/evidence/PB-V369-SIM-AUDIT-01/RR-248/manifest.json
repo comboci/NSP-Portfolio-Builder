@@ -4,12 +4,23 @@
   "input_commit": "dae2c821a2a96ba3b836615f00a89b8f8aab590e",
   "input_tree": "91963b3ffdf5ede084ccecae71e471df57e7f89f",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T07:17:30.367730+03:30",
+  "recorded_at_tehran": "2026-12-16T07:18:53.549587+03:30",
   "started_at": "2026-12-16T03:47:30.363913+00:00",
-  "recorded_at": "2026-12-16T03:47:30.363913+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Actual native cold build and warm no-change proof, then verify-only refusal and actual changed-byte recompilation in an isolated exact tracked source snapshot.",
+  "recorded_at": "2026-12-16T03:48:53.544092+00:00",
+  "status": "PASS",
+  "observed": "Actual clean V400 tracked snapshot and cache-only deps: absent outputs proved initial compiler/asset rebuild; unchanged build skips npm/Vite and emits identical frontend proof, managed DLL and proof TSV; isolated CSS input changed verify-only refused stale assets, ordinary compile then regenerated module/receipt, restored original tracked source. No runtime or deployment.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-248/actual-cold-warm-change-proofs.json",
+      "size": 4361,
+      "sha256": "61ab399d8a052eb9cd9f994220a618474d6fdd8ee0787ee06f1dae8916b2da9c"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-248/04-changed-rebuild.log",
+      "size": 241,
+      "sha256": "f991636acb47faf21ab2f3f94ab581790cb877c53884624a069441a29b5d2d16"
+    }
+  ]
 }

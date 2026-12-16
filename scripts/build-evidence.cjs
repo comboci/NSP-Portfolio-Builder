@@ -7,6 +7,11 @@ const evidenceName='nsp-build-evidence.tsv';
 const app='NSP.Portfolio.Server';
 const linked=Object.freeze([
  ['deployment.manifest.json','deployment.manifest.json'],
+ // Match the native target's complete frontend and shell contract. Do not
+ // normalize stale receipts by allowing unknown or optional path rows.
+ ['server/Editor/portfolio-shell.html.in','EditorSource/portfolio-shell.html'],
+ ...['portfolio-app.js','portfolio-module.js','portfolio-account.js','frontend-proof.json']
+  .map(n=>['server/Frontend/dist/'+n,'EditorSource/frontend/'+n]),
  ...['feature.js','feature.json','SECTIONS_STRUCTURE.json'].map(n=>['Portfolio Instruction/'+n,'EditorSource/Portfolio Instruction/'+n]),
  ...['iran-provinces.vector.json','world-countries.vector.json'].map(n=>['docs/map-sources/'+n,'EditorSource/maps/'+n]),
  ['server/Editor/Fonts/SourceSansPro-LICENSE.txt','Editor/Fonts/SourceSansPro-LICENSE.txt']

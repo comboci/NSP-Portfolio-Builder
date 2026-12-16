@@ -12,6 +12,9 @@ function fixture(run){
   const manifest=JSON.stringify({schemaVersion:1,version,backend:{project:'server/NSP.Portfolio.Server.csproj'},database:{provider:'SQLite',connectionStringName:'PortfolioSqlite',initialization:{mode:'GwdStartupOnceV1',relativeFile:'database/Portfolio.db',healthPath:'/api/health'}}});
   const deps=JSON.stringify({runtimeTarget:{name:'.NETCoreApp,Version=v10.0'},targets:{'.NETCoreApp,Version=v10.0':{[app+'/'+version]:{dependencies:{'Microsoft.Data.SqlClient':'6.1.8','Microsoft.Data.Sqlite':'10.0.15'}},'Microsoft.Data.SqlClient/6.1.8':{},'Microsoft.Data.Sqlite/10.0.15':{}}},libraries:{[app+'/'+version]:{type:'project'},'Microsoft.Data.SqlClient/6.1.8':{type:'package'},'Microsoft.Data.Sqlite/10.0.15':{type:'package'}}});
   const pairs=[['deployment.manifest.json','deployment.manifest.json',manifest],
+    ['server/Editor/portfolio-shell.html.in','EditorSource/portfolio-shell.html','react shell fixture'],
+    ...['portfolio-app.js','portfolio-module.js','portfolio-account.js','frontend-proof.json']
+      .map(n=>['server/Frontend/dist/'+n,'EditorSource/frontend/'+n,'frontend artifact '+n]),
     ...['feature.js','feature.json','SECTIONS_STRUCTURE.json'].map(n=>['Portfolio Instruction/'+n,'EditorSource/Portfolio Instruction/'+n,n]),
     ...['iran-provinces.vector.json','world-countries.vector.json'].map(n=>['docs/map-sources/'+n,'EditorSource/maps/'+n,n]),
     ['server/Editor/Fonts/SourceSansPro-LICENSE.txt','Editor/Fonts/SourceSansPro-LICENSE.txt','license'],
@@ -38,7 +41,7 @@ function fixture(run){
   }finally{fs.rmSync(root,{recursive:true,force:true});}
 }
 test('matching current linked bytes and built DLL are accepted, without startup',()=>fixture(f=>{
-  const result=f.verify();assert.equal(result.status,'LINKED_CONTENT_AND_BUILT_DLL_MATCH');assert.equal(result.compared.length,11);assert.ok(result.compared.includes('Microsoft.Data.SqlClient.dll'));assert.ok(result.compared.includes('Microsoft.Data.Sqlite.dll'));assert.equal(result.artifactEvidence.verifiedFiles,11);
+  const result=f.verify();assert.equal(result.status,'LINKED_CONTENT_AND_BUILT_DLL_MATCH');assert.equal(result.compared.length,16);assert.ok(result.compared.includes('Microsoft.Data.SqlClient.dll'));assert.ok(result.compared.includes('Microsoft.Data.Sqlite.dll'));assert.equal(result.artifactEvidence.verifiedFiles,16);
 }));
 test('same-length timestamp-preserved editor change and stale DLL fail',()=>fixture(f=>{
   const p=path.join(f.publish,'EditorSource/index.html'),stat=fs.statSync(p);
@@ -174,3 +177,18 @@ test('an unresolved transitive edge is rejected even when both manifests agree',
   for(const root of [build,f.publish]){f.put(root,'NSP.Portfolio.Server.deps.json',JSON.stringify(deps));f.seal(root);}
   assert.throws(f.verify,/Unresolved runtime dependency edge/);
 })));
+
+test('missing or changed bytes for every required shell/frontend artifact are rejected',()=>fixture(f=>{
+ const outputs=['EditorSource/portfolio-shell.html',
+  ...['portfolio-app.js','portfolio-module.js','portfolio-account.js','frontend-proof.json'].map(n=>'EditorSource/frontend/'+n)];
+ for(const asset of outputs){
+  const file=path.join(f.publish,asset),before=fs.readFileSync(file);
+  const changed=Buffer.from(before);changed[changed.length-1]^=1;
+  fs.writeFileSync(file,changed);
+  assert.throws(f.verify,error=>error.message.includes('Published bytes differ: '+asset));
+  fs.rmSync(file);
+  assert.throws(f.verify,error=>error.code==='ENOENT'||error.message.includes(asset));
+  fs.writeFileSync(file,before);
+ }
+ assert.equal(f.verify().artifactEvidence.verifiedFiles,16);
+}));

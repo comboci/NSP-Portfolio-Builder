@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "phases": {
+    "00-restore": {
+      "ms": 1790,
+      "exit": 0,
+      "markers": []
+    },
+    "01-cold": {
+      "ms": 34576,
+      "exit": 0,
+      "markers": [
+        "added 92 packages in 5s",
+        "transforming...",
+        "transforming...",
+        "transforming...",
+        "[PFB EDITOR] ASSEMBLED: changed or missing input/output proof.",
+        "[PFB MANAGED] INPUTS_CHANGED: native compiler input marker updated.",
+        "[PFB ARTIFACT] BUILD_VERIFIED"
+      ]
+    },
+    "02-warm-no-change": {
+      "ms": 4716,
+      "exit": 0,
+      "markers": [
+        "[PFB UI] Exact source and assets unchanged.",
+        "[PFB EDITOR] CACHE_HIT: exact inputs and assembled bytes verified; assembly skipped.",
+        "[PFB MANAGED] INPUTS_UNCHANGED",
+        "[PFB ARTIFACT] BUILD_VERIFIED"
+      ]
+    },
+    "03-stale-verify-only": {
+      "ms": 79,
+      "exit": 1,
+      "markers": []
+    },
+    "04-changed-rebuild": {
+      "ms": 24658,
+      "exit": 0,
+      "markers": [
+        "transforming...",
+        "transforming...",
+        "transforming...",
+        "[PFB EDITOR] ASSEMBLED: changed or missing input/output proof.",
+        "[PFB MANAGED] INPUTS_UNCHANGED",
+        "[PFB ARTIFACT] BUILD_VERIFIED"
+      ]
+    },
+    "05-changed-source-verifies": {
+      "ms": 104,
+      "exit": 0,
+      "markers": [
+        "[PFB UI] Exact source and assets unchanged."
+      ]
+    }
+  },
+  "sourceCommit": "dae2c821a2a96ba3b836615f00a89b8f8aab590e",
+  "cacheNote": "Cold checkout and absent outputs/node_modules; hosted package caches are allowed and were not cleared.",
+  "cold": {
+    "source": "e60ff33c2ce0c1a725537a0c79edf3d7ca16e70f1d79d289dc8454a833391548",
+    "frontendInput": "c05107a7d7daa86b0a620047f8341169cb6da1c4bed0402845fef97d10ec4b81",
+    "files": {
+      "portfolio-app.js": "690de3322fe3c9caf9d0e6983a59091ad6ee3b8a1801bf1dc3e1486397aeac66",
+      "portfolio-module.js": "a70b2afee1e93e97be42a17604a35b03eb38f72e6560abee91779ebe02c8e35c",
+      "portfolio-account.js": "bf033e7c57af11de2275a697cbd4df7ba8387aca489d16a9d85f153c6f8bf1e1"
+    },
+    "binary": "c164212e7bc4eddcdbb51ffd9f38f422c3ffbd03397e2fe285776ab9a0c5c75b",
+    "proofTsv": "0d4286bb40f28b69085ddabd6818813ed5bed29a9de40447405c82731d27b758"
+  },
+  "warm": {
+    "source": "e60ff33c2ce0c1a725537a0c79edf3d7ca16e70f1d79d289dc8454a833391548",
+    "frontendInput": "c05107a7d7daa86b0a620047f8341169cb6da1c4bed0402845fef97d10ec4b81",
+    "files": {
+      "portfolio-app.js": "690de3322fe3c9caf9d0e6983a59091ad6ee3b8a1801bf1dc3e1486397aeac66",
+      "portfolio-module.js": "a70b2afee1e93e97be42a17604a35b03eb38f72e6560abee91779ebe02c8e35c",
+      "portfolio-account.js": "bf033e7c57af11de2275a697cbd4df7ba8387aca489d16a9d85f153c6f8bf1e1"
+    },
+    "binary": "c164212e7bc4eddcdbb51ffd9f38f422c3ffbd03397e2fe285776ab9a0c5c75b",
+    "proofTsv": "0d4286bb40f28b69085ddabd6818813ed5bed29a9de40447405c82731d27b758"
+  },
+  "staleInputs": {
+    "source": "4d021f7c28ac7794705c70222ce980686d71786a8c7993f1044d828aa7a80024",
+    "frontendInput": "c05107a7d7daa86b0a620047f8341169cb6da1c4bed0402845fef97d10ec4b81",
+    "files": {
+      "portfolio-app.js": "690de3322fe3c9caf9d0e6983a59091ad6ee3b8a1801bf1dc3e1486397aeac66",
+      "portfolio-module.js": "a70b2afee1e93e97be42a17604a35b03eb38f72e6560abee91779ebe02c8e35c",
+      "portfolio-account.js": "bf033e7c57af11de2275a697cbd4df7ba8387aca489d16a9d85f153c6f8bf1e1"
+    },
+    "binary": "c164212e7bc4eddcdbb51ffd9f38f422c3ffbd03397e2fe285776ab9a0c5c75b",
+    "proofTsv": "0d4286bb40f28b69085ddabd6818813ed5bed29a9de40447405c82731d27b758"
+  },
+  "changed": {
+    "source": "4d021f7c28ac7794705c70222ce980686d71786a8c7993f1044d828aa7a80024",
+    "frontendInput": "d897666d4f48ab6e795810f8e9a5ba81c66be0c9bd1ff91d6b394958d08baff9",
+    "files": {
+      "portfolio-app.js": "227f74c6f038d402af1118434cf957b3d0d48884727ed04e743b322b46e61083",
+      "portfolio-module.js": "4a1e9b215ac6758ea94d52bfdc3a585d8783f763e44a89b1078616a0f6381afe",
+      "portfolio-account.js": "bf033e7c57af11de2275a697cbd4df7ba8387aca489d16a9d85f153c6f8bf1e1"
+    },
+    "binary": "c164212e7bc4eddcdbb51ffd9f38f422c3ffbd03397e2fe285776ab9a0c5c75b",
+    "proofTsv": "8b6dfe2a9d99e4a9e3b17815df86b3eb21786800cd2f3fbb5b90af79d36850b3"
+  },
+  "restoredOriginalTrackedBytes": true,
+  "utc": "2026-12-16T03:48:36.440717+00:00"
+}
