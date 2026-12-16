@@ -15998,14 +15998,14 @@
         "Use the typed per-page exact RR-364 report. Independently diagnose the intended Font-family resolution with any already available authorized face assets and render a density comparison using the original photo at its authored scale.",
         "Do not replace originals, paper settings, glyph outlines, or deploy. Identify which of 214 font fallback-not-disambiguated and 57 effective DPI findings can be cleared with evidence versus require better source or operational owner review."
       ],
-      "observed": "V419 confirms 214 warnings about font fallback not disambiguated, and 57 measured effective DPI below 150 after crop/scale. Actual PDFs valid and diagnostics complete; no quality problem assumed fixed.",
+      "observed": "In both actual V419 15-page PDFs, original photos compute at 99.31, 70.945, and 144.617 minimum-axis effective DPI at authored scale. The 300-ppi PDF image objects are resampled placements, not higher source resolution. Source Sans Pro is not listed among fonts embedded in either PDF. The separate real Chromium control loads the authorized Source Sans Pro WOFF2 Bold and Semibold for Latin and selects Noto Sans Arabic for the Persian sample. No source was altered; app print font selection is not fixed or cleared. Rendering all affected objects through the exact product font pipeline and physical print acceptance are outstanding.",
       "expected": "Separate evidence-backed font resolution, source quality remediation recommendations and operator print acceptance; unchanged source bytes and fully repeated output where possible.",
       "severity": "medium",
       "source_commit": "3920df07af12b16a0040f3ab676c95d7ebfcad6d",
       "fix_commit": null,
       "fix_version": null,
       "status": "open",
-      "execution_status": "NOT_RUN",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-364",
@@ -16013,7 +16013,8 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-364/actual-271-classification-summary.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-364/actual-271-classification-summary.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-402/native-font-and-density-checkpoint.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -17344,8 +17345,8 @@
       "PASS": 249,
       "BLOCKED": 10,
       "FAIL": 37,
-      "IN_PROGRESS": 2,
-      "NOT_RUN": 20
+      "IN_PROGRESS": 3,
+      "NOT_RUN": 19
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -17370,13 +17371,13 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-400",
-      "recorded_at": "2026-12-16T16:20:40.009Z",
-      "execution_status": "PASS",
-      "input_commit": "8f97b937f49a7377aec8c113f43fc571b93835e7",
-      "input_tree": "a97b30a8f9bfe5a75fcea0027a67139b3f7bf1de",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-400/V419-cover-mask-verification.json",
-      "scope": "The three actual V419 native PDF exports retained A4 landscape and all three original authored cover masks and image transforms, each with 100% matching opaque interior and transparent exterior away from the antialias boundary. This is the exact RR-364 acceptance build, not a V433 rerun or physical printer validation."
+      "task": "RR-402",
+      "recorded_at": "2026-12-16T16:29:28.148Z",
+      "execution_status": "IN_PROGRESS",
+      "input_commit": "619d83e003c5fe3fb1bcf1141aac0ad54ba13fae",
+      "input_tree": "d06fbd54a3a0251b07ff29a45a6f9490d1393d90",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-402/native-font-and-density-checkpoint.json",
+      "scope": "Independent original cover DPI and actual native PDF font inventory, plus distinct Chromium control; product rerender NOT_RUN."
     },
     "follow_up_ids": [
       "RR-291",
