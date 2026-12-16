@@ -1,0 +1,2 @@
+# RR-261 hotel resume source review
+All 167 exact source lines were read. RR-226 actual functional fixture observed a controlled missing file, ordinary MIME and dimension mismatch and a mid-read role change without replacing valid stored media, and distinguished genuinely missing roles; RR-237 compared tagged actual role bytes and RR-247 confirmed valid snapshots survive planned missing-file failures. Scope is approved isolated source path and defensive content validation, not any real Office connection, production credentials, or exploit behavior.

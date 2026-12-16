@@ -1,0 +1,13 @@
+path	first_line	last_line	reviewed_logic_and_assessment
+server/OfficeDataContract.cs	1	32	Required object shape, case-insensitive duplicate members disallowed, max bounded text and exact Int64 presence/range.
+server/OfficeDataContract.cs	33	67	Both coordinates in range or absent together, bounded array of names, parse valid time, Int64 IDs serialized as invariant strings.
+server/OfficeQuerySource.cs	1	56	Exact declared entities, source epoch and schema read; bounded optional system dictionary; accessible labels and choices, fallback never widens permissions.
+server/OfficeQuerySource.cs	57	89	Strict supported entity schemas and declared data types, operators, nullability and optional display fields.
+server/OfficeQuerySource.cs	90	153	Exact schema version/limits, known fields and options, typed safe bounds and related capability; new optional schema keys do not become query fields.
+server/OfficeQuerySource.cs	154	199	Depth/node/list/value/time domain constraints, typed operators and case-ordinal allowed keys; null predicates validated.
+server/OfficeQuerySource.cs	200	274	Prepare exact entity/filter/query projection and related independent projections/sort with known members, reject unknown or duplicate wrapper members.
+server/OfficeQuerySource.cs	275	323	Send only actual Office v1 filtering/root sort/paging members; verify current root and related schemas/capabilities before each read.
+server/OfficeQuerySource.cs	324	381	Exact row/response identities and paging shape; append mandatory eligibility condition to ordinary old/saved filter. Returned eligibility bit validated for type but not truth, so downstream trusts that the upstream respected the filter; source finding RR-372.
+server/OfficeQuerySource.cs	382	445	Executed systems label/ID pairing and shape guard when IDs exist; explicit exact local projection, null and legacy name fallbacks; no unknown values invented by renderer.
+server/OfficeQuerySource.cs	446	491	Bounded normalized related records, typed nullable sort, stable party ID tie-break and projection after sort; no extra unselected party output.
+server/OfficeQuerySource.cs	492	537	Bounded saved Projects snapshot with verified source identity, 200/page, total byte/row limit and cross-page duplicate defense, explicit metadata and display priority.
