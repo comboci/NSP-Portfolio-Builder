@@ -1,0 +1,140 @@
+{
+  "interpreter": "7.4.20",
+  "platform": "Unix",
+  "parsed": [
+    "Common",
+    "Activate",
+    "Test-Package"
+  ],
+  "fixtureCases": [
+    {
+      "case": "no prior journal",
+      "expectedRefusal": false,
+      "observedRefusal": false,
+      "message": null
+    },
+    {
+      "case": "prepared only blocks",
+      "expectedRefusal": true,
+      "observedRefusal": true,
+      "message": "Unresolved activation journal: /workspace/shared/pb-rr388-journal-7fcfe4e/fixtures-dIRaNvCI/absent/activation-fixture.json. Inspect IIS and retain all releases before manual recovery. Cannot find path '/workspace/shared/pb-rr388-journal-7fcfe4e/fixtures-dIRaNvCI/absent/activation-fixture.json.result' because it does not exist."
+    },
+    {
+      "case": "unpublished partial temporary file blocks",
+      "expectedRefusal": true,
+      "observedRefusal": true,
+      "message": "Unresolved activation journal: /workspace/shared/pb-rr388-journal-7fcfe4e/fixtures-dIRaNvCI/partial/activation-fixture.json. Inspect IIS and retain all releases before manual recovery. Cannot find path '/workspace/shared/pb-rr388-journal-7fcfe4e/fixtures-dIRaNvCI/partial/activation-fixture.json.result' because it does not exist."
+    },
+    {
+      "case": "zero-byte result blocks",
+      "expectedRefusal": true,
+      "observedRefusal": true,
+      "message": "Unresolved activation journal: /workspace/shared/pb-rr388-journal-7fcfe4e/fixtures-dIRaNvCI/zero/activation-fixture.json. Inspect IIS and retain all releases before manual recovery. Invalid journal file."
+    },
+    {
+      "case": "empty result object blocks",
+      "expectedRefusal": true,
+      "observedRefusal": true,
+      "message": "Unresolved activation journal: /workspace/shared/pb-rr388-journal-7fcfe4e/fixtures-dIRaNvCI/empty/activation-fixture.json. Inspect IIS and retain all releases before manual recovery. Prepared journal or prior path is not verified."
+    },
+    {
+      "case": "truncated JSON result blocks",
+      "expectedRefusal": true,
+      "observedRefusal": true,
+      "message": "Unresolved activation journal: /workspace/shared/pb-rr388-journal-7fcfe4e/fixtures-dIRaNvCI/truncated/activation-fixture.json. Inspect IIS and retain all releases before manual recovery. Journal must contain a JSON object."
+    },
+    {
+      "case": "unknown result status blocks",
+      "expectedRefusal": true,
+      "observedRefusal": true,
+      "message": "Unresolved activation journal: /workspace/shared/pb-rr388-journal-7fcfe4e/fixtures-dIRaNvCI/unknown/activation-fixture.json. Inspect IIS and retain all releases before manual recovery. No verified healthy terminal result."
+    },
+    {
+      "case": "recorded but unverified result requires manual review",
+      "expectedRefusal": true,
+      "observedRefusal": true,
+      "message": "Unresolved activation journal: /workspace/shared/pb-rr388-journal-7fcfe4e/fixtures-dIRaNvCI/not-accepted/activation-fixture.json. Inspect IIS and retain all releases before manual recovery. No verified healthy terminal result."
+    },
+    {
+      "case": "healthy result for different path blocks",
+      "expectedRefusal": true,
+      "observedRefusal": true,
+      "message": "Unresolved activation journal: /workspace/shared/pb-rr388-journal-7fcfe4e/fixtures-dIRaNvCI/wrong-path/activation-fixture.json. Inspect IIS and retain all releases before manual recovery. Healthy result is not verified."
+    },
+    {
+      "case": "healthy result without valid UTC timestamp blocks",
+      "expectedRefusal": true,
+      "observedRefusal": true,
+      "message": "Unresolved activation journal: /workspace/shared/pb-rr388-journal-7fcfe4e/fixtures-dIRaNvCI/wrong-timestamp/activation-fixture.json. Inspect IIS and retain all releases before manual recovery. Healthy result is not verified."
+    },
+    {
+      "case": "older result for same paths cannot complete newer activation",
+      "expectedRefusal": true,
+      "observedRefusal": true,
+      "message": "Unresolved activation journal: /workspace/shared/pb-rr388-journal-7fcfe4e/fixtures-dIRaNvCI/stale-timestamp/activation-fixture.json. Inspect IIS and retain all releases before manual recovery. Healthy result is not verified."
+    },
+    {
+      "case": "singleton array is not a status string",
+      "expectedRefusal": true,
+      "observedRefusal": true,
+      "message": "Unresolved activation journal: /workspace/shared/pb-rr388-journal-7fcfe4e/fixtures-dIRaNvCI/wrong-arrays/activation-fixture.json. Inspect IIS and retain all releases before manual recovery. No verified healthy terminal result."
+    },
+    {
+      "case": "malformed preparation blocks even with healthy result",
+      "expectedRefusal": true,
+      "observedRefusal": true,
+      "message": "Unresolved activation journal: /workspace/shared/pb-rr388-journal-7fcfe4e/fixtures-dIRaNvCI/bad-prepared/activation-fixture.json. Inspect IIS and retain all releases before manual recovery. Journal must contain a JSON object."
+    },
+    {
+      "case": "matching healthy result allows next guard",
+      "expectedRefusal": false,
+      "observedRefusal": false,
+      "message": null
+    },
+    {
+      "case": "atomic writer refuses existing result",
+      "expectedRefusal": true,
+      "observedRefusal": true,
+      "message": "Exception calling \"Move\" with \"2\" argument(s): \"The file '/workspace/shared/pb-rr388-journal-7fcfe4e/fixtures-dIRaNvCI/existing/activation-fixture.json.result' already exists.\""
+    },
+    {
+      "case": "existing receipt bytes preserved and no abandoned temporary",
+      "expectedRefusal": false,
+      "observedRefusal": false,
+      "message": null
+    },
+    {
+      "case": "valid healthy current-release reactivation allowed",
+      "expectedRefusal": false,
+      "observedRefusal": false,
+      "message": null
+    },
+    {
+      "case": "exact former file-only guard incorrectly accepts empty result",
+      "expectedRefusal": false,
+      "observedRefusal": false,
+      "message": null
+    },
+    {
+      "case": "same ordinary empty result now refuses",
+      "expectedRefusal": true,
+      "observedRefusal": true,
+      "message": "Unresolved activation journal: /workspace/shared/pb-rr388-journal-7fcfe4e/fixtures-dIRaNvCI/pre-fix-receipt/activation-fixture.json. Inspect IIS and retain all releases before manual recovery. Prepared journal or prior path is not verified."
+    },
+    {
+      "case": "valid pre-existing rollback without timestamp accepted",
+      "expectedRefusal": false,
+      "observedRefusal": false,
+      "message": null
+    },
+    {
+      "case": "cannot verify restoration of a previously stopped app",
+      "expectedRefusal": true,
+      "observedRefusal": true,
+      "message": "Unresolved activation journal: /workspace/shared/pb-rr388-journal-7fcfe4e/fixtures-dIRaNvCI/wrong-recovered/activation-fixture.json. Inspect IIS and retain all releases before manual recovery. Healthy rollback result is not verified."
+    }
+  ],
+  "IISInvoked": false,
+  "activationInvoked": false,
+  "windowsExecuted": false
+}

@@ -1,0 +1,138 @@
+diff --git a/deployment/Activate-NSPPortfolioRelease.ps1 b/deployment/Activate-NSPPortfolioRelease.ps1
+--- a/deployment/Activate-NSPPortfolioRelease.ps1
++++ b/deployment/Activate-NSPPortfolioRelease.ps1
+@@ -38,8 +38,7 @@
+     [void](Read-NspRelease $next)
+     # Durable evidence before a path switch. Do not automatically delete releases or data.
+     $journal=Join-Path $HostingRoot ('activation-'+[DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfff')+'-'+[guid]::NewGuid().ToString('N')+'.json')
+-    [pscustomobject]@{status='PREPARED';old=$previous;next=$next;priorRunning=$previousRunning;createdUtc=[DateTime]::UtcNow.ToString('O')} |
+-        ConvertTo-Json | Set-Content -LiteralPath $journal -Encoding UTF8
++    Write-NspActivationJson $journal ([pscustomobject]@{status='PREPARED';old=$previous;next=$next;priorRunning=$previousRunning;createdUtc=[DateTime]::UtcNow.ToString('O')})
+     try {
+         Stop-NspOnly $HostingRoot
+         if ($next -ine $previous) { Set-NspReleasePath $HostingRoot $previous $next }
+@@ -47,9 +46,7 @@
+         Start-NspOnly $HostingRoot
+         if (-not (Test-NspHttpHealth $HttpHost $new.releaseId -ExpectedBrowserVersion $new.browserVersion)) { throw 'HTTP readiness or running release identity failed.' }
+         Assert-NspActiveRelease $HostingRoot $next $new.releaseId
+-        [pscustomobject]@{status='HEALTHY';old=$previous;next=$next;checkedUtc=[DateTime]::UtcNow.ToString('O')} |
+-            ConvertTo-Json | Set-Content -LiteralPath ($journal+'.result') -Encoding UTF8
+-        Write-Output 'HTTP health passed. Owner role/access and real browser acceptance remain separate checks.'
++        Write-NspActivationJson ($journal+'.result') ([pscustomobject]@{status='HEALTHY';old=$previous;next=$next;checkedUtc=[DateTime]::UtcNow.ToString('O')})
+     } catch {
+         $original=$_
+         $recovered=$false
+@@ -65,8 +62,10 @@
+                 if(-not $recovered){Stop-NspOnly $HostingRoot}
+             }
+         } catch { Write-Warning ('Rollback not verified: '+$_.Exception.Message);try{Stop-NspOnly $HostingRoot}catch{Write-Warning 'Could not verify dedicated target stopped.'} }
+-        [pscustomobject]@{status=if($recovered){'ROLLED_BACK_HEALTHY'}else{'NOT_ACCEPTED'};old=$previous;attempted=$next;reason=$original.Exception.Message} |
+-            ConvertTo-Json | Set-Content -LiteralPath ($journal+'.result') -Encoding UTF8
++        try {
++            Write-NspActivationJson ($journal+'.result') ([pscustomobject]@{status=if($recovered){'ROLLED_BACK_HEALTHY'}else{'NOT_ACCEPTED'};old=$previous;attempted=$next;reason=$original.Exception.Message;checkedUtc=[DateTime]::UtcNow.ToString('O')})
++        } catch { Write-Warning ('Activation result could not be recorded: '+$_.Exception.Message) }
+         throw $original
+     }
++    Write-Output 'HTTP health passed. Owner role/access and real browser acceptance remain separate checks.'
+ } finally { if($locked){$lock.ReleaseMutex()};$lock.Dispose() }
+diff --git a/deployment/NSPPortfolio.Common.ps1 b/deployment/NSPPortfolio.Common.ps1
+--- a/deployment/NSPPortfolio.Common.ps1
++++ b/deployment/NSPPortfolio.Common.ps1
+@@ -311,10 +311,70 @@
+         }
+     }finally{$sm.Dispose()}
+ }
++function Write-NspActivationJson([string]$Path,$Record) {
++    # Same-directory, exclusive temporary file. Only complete, flushed JSON
++    # receives the final name; never supersede an existing journal or result.
++    $temp=$Path+'.'+[guid]::NewGuid().ToString('N')+'.tmp';$ownsTemp=$false
++    try {
++        $bytes=[Text.UTF8Encoding]::new($false).GetBytes((ConvertTo-Json -InputObject $Record -Depth 4 -Compress -ErrorAction Stop))
++        $stream=[IO.File]::Open($temp,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None);$ownsTemp=$true
++        try { $stream.Write($bytes,0,$bytes.Length);$stream.Flush($true) }
++        finally { $stream.Dispose() }
++        [IO.File]::Move($temp,$Path);$ownsTemp=$false
++    } finally {
++        if($ownsTemp -and [IO.File]::Exists($temp)){[IO.File]::Delete($temp)}
++    }
++}
++function Read-NspActivationJson([string]$Path) {
++    $file=Get-Item -LiteralPath $Path -ErrorAction Stop
++    if($file.PSIsContainer -or ($file.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
++        $file.Length -le 0 -or $file.Length -gt 65536){throw 'Invalid journal file.'}
++    $text=[IO.File]::ReadAllText($file.FullName).Trim()
++    if(!$text.StartsWith('{',[StringComparison]::Ordinal) -or !$text.EndsWith('}',[StringComparison]::Ordinal)){
++        throw 'Journal must contain a JSON object.'
++    }
++    ConvertFrom-Json -InputObject $text -ErrorAction Stop
++}
++function Get-NspJournalMember($Object,[string]$Name) {
++    $member=$Object.PSObject.Properties[$Name]
++    if($null -ne $member -and $member.Name -ceq $Name){return ,$member.Value}
++}
++function Test-NspJournalTime($Value) {
++    if($Value -is [DateTime]){return $Value.Kind -eq [DateTimeKind]::Utc}
++    if($Value -is [DateTimeOffset]){return $Value.Offset -eq [TimeSpan]::Zero}
++    $parsed=[DateTimeOffset]::MinValue
++    return ($Value -is [string] -and $Value -cmatch '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,7})?(?:Z|\+00:00)$' -and
++        [DateTimeOffset]::TryParse($Value,[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::None,[ref]$parsed))
++}
+ function Assert-NspNoInterruptedActivation([string]$HostingRoot) {
+-    foreach($journal in Get-ChildItem -LiteralPath $HostingRoot -Filter 'activation-*.json' -File){
+-        if(-not(Test-Path -LiteralPath ($journal.FullName+'.result') -PathType Leaf)){
+-            throw ('Unresolved activation journal: '+$journal.FullName+'. Inspect IIS and retain all releases before manual recovery.')
+-        }
+-    }
+-}
++    foreach($journal in Get-ChildItem -LiteralPath $HostingRoot -Filter 'activation-*.json' -File -Force){
++        try {
++            $prepared=Read-NspActivationJson $journal.FullName
++            $result=Read-NspActivationJson ($journal.FullName+'.result')
++            $old=Get-NspJournalMember $prepared 'old';$next=Get-NspJournalMember $prepared 'next'
++            $wasRunning=Get-NspJournalMember $prepared 'priorRunning'
++            $preparedStatus=Get-NspJournalMember $prepared 'status';$resultOld=Get-NspJournalMember $result 'old'
++            $created=Get-NspJournalMember $prepared 'createdUtc'
++            if($preparedStatus -isnot [string] -or $preparedStatus -cne 'PREPARED' -or
++                $old -isnot [string] -or [string]::IsNullOrWhiteSpace($old) -or
++                $next -isnot [string] -or [string]::IsNullOrWhiteSpace($next) -or
++                $wasRunning -isnot [bool] -or !(Test-NspJournalTime $created) -or
++                $resultOld -isnot [string] -or $resultOld -cne $old){throw 'Prepared journal or prior path is not verified.'}
++            $terminal=Get-NspJournalMember $result 'status'
++            if($terminal -is [string] -and $terminal -ceq 'HEALTHY'){
++                $resultNext=Get-NspJournalMember $result 'next';$checked=Get-NspJournalMember $result 'checkedUtc'
++                if($resultNext -isnot [string] -or $resultNext -cne $next -or
++                    (!(Test-NspJournalTime $checked) -or [DateTimeOffset]$checked -lt [DateTimeOffset]$created)){throw 'Healthy result is not verified.'}
++            }elseif($terminal -is [string] -and $terminal -ceq 'ROLLED_BACK_HEALTHY'){
++                # Retain compatibility with earlier valid rollback receipts without checkedUtc.
++                $reason=Get-NspJournalMember $result 'reason';$checked=Get-NspJournalMember $result 'checkedUtc'
++                $attempted=Get-NspJournalMember $result 'attempted'
++                if(!$wasRunning -or $old -ieq $next -or $attempted -isnot [string] -or $attempted -cne $next -or
++                    $reason -isnot [string] -or [string]::IsNullOrWhiteSpace($reason) -or
++                    ($null -ne $checked -and (!(Test-NspJournalTime $checked) -or [DateTimeOffset]$checked -lt [DateTimeOffset]$created))){throw 'Healthy rollback result is not verified.'}
++            }else{throw 'No verified healthy terminal result.'}
++        }catch{
++            throw ('Unresolved activation journal: '+$journal.FullName+'. Inspect IIS and retain all releases before manual recovery. '+$_.Exception.Message)
++        }
++    }
++}
+diff --git a/deployment/Test-NSPPortfolioPackage.ps1 b/deployment/Test-NSPPortfolioPackage.ps1
+--- a/deployment/Test-NSPPortfolioPackage.ps1
++++ b/deployment/Test-NSPPortfolioPackage.ps1
+@@ -41,11 +41,15 @@
+     }
+     Check ((Copy-NspRelease $PublishFolder $one) -ieq $dest) 'same immutable release reused'
+     $journal=Join-Path $one 'activation-test.json'
+-    Set-Content -LiteralPath $journal -Value '{}'
++    $now=[DateTime]::UtcNow.ToString('O')
++    Write-NspActivationJson $journal ([pscustomobject]@{status='PREPARED';old=$dest;next=$dest;priorRunning=$true;createdUtc=$now})
+     MustReject {Assert-NspNoInterruptedActivation $one} 'interrupted activation journal blocks retry'
+     Set-Content -LiteralPath ($journal+'.result') -Value '{}'
++    MustReject {Assert-NspNoInterruptedActivation $one} 'empty result is not a completed journal'
++    Remove-Item -LiteralPath ($journal+'.result')
++    Write-NspActivationJson ($journal+'.result') ([pscustomobject]@{status='HEALTHY';old=$dest;next=$dest;checkedUtc=$now})
+     Assert-NspNoInterruptedActivation $one
+-    Check $true 'completed journal recognized'
++    Check $true 'verified completed journal recognized'
+     $file=Join-Path $dest 'EditorSource/index.html'
+     Add-Content -LiteralPath $file -Value 'test-only corruption'
+     MustReject {Read-NspRelease $dest} 'tampered release rejected'
