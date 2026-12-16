@@ -13896,7 +13896,7 @@
       "expected": "Real canvas Undo restores only the prior objects for the same page with an atomic write; it leaves controls and all other pages unchanged. If recovered via explicit conflict report, capture reason and preserve prior state.",
       "severity": "high",
       "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
-      "fix_commit": null,
+      "fix_commit": "c77bd04092b26d16b4043fdf3465ece485d06763",
       "fix_version": "V414",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -13937,14 +13937,14 @@
         "Review the captured isolated validation mismatch and existing contracts; do not reuse the discarded fixture.",
         "Align defensive source validation before persistence and verify ordinary correctly formed queries still save and reload."
       ],
-      "observed": "Observed in one discarded, isolated fixture setup: server returned success but browser later blocked opening persisted workspace with Invalid query relationship. Original Resume 3 and production untouched. Defensive consistency validation follow-up; no repeat on other target.",
+      "observed": "V415 defensive compiled validator 8/8 (5 inconsistent draft relationships refused, 3 valid accepted). Reviewed pre-DB store call path. Independent genuine Chromium ordinary Projects query with default useInPortfolio filter saves HTTP 200, exact SQLite and reload; original discarded fixture and negative HTTP NOT_RUN.",
       "expected": "Server validates saved-query primary/selection consistency before storage and preserves last healthy revision on validation error; ordinary valid query remains accepted.",
       "severity": "high",
       "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
       "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "fix_version": "V415",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-235"
@@ -13964,7 +13964,8 @@
       "updated_at": "2026-12-16",
       "source_paths": [
         "server/Program.cs",
-        "server/Editor/parts/scripts/v355-data-query.js"
+        "server/Editor/parts/scripts/v355-data-query.js",
+        "server/WorkspaceWritePolicy.cs"
       ]
     },
     {
@@ -16895,11 +16896,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-353",
+    "current_task": "RR-354",
     "execution_summary": {
       "NOT_RUN": 32,
-      "PASS": 223,
-      "FAIL": 43,
+      "PASS": 224,
+      "FAIL": 42,
       "BLOCKED": 9,
       "IN_PROGRESS": 2
     },
@@ -16926,12 +16927,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-353",
-      "recorded_at": "2026-12-16T07:03:39.396267+00:00",
+      "task": "RR-354",
+      "recorded_at": "2026-12-16T07:12:13.303015+00:00",
       "execution_status": "PASS",
-      "input_commit": "9379860152d8a999fbe9ac089e1d119b25a0b543",
-      "input_tree": "ec65af7d02ca92e8afcfc7f6ba8a94ea74f25c7d",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/manifest.json"
+      "input_commit": "1e15f45112f71c55d9dde179842e0e0091b8c69f",
+      "input_tree": "9b41fca1cb6d3cb2ce8a5c508a265839d07aea48",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-354/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

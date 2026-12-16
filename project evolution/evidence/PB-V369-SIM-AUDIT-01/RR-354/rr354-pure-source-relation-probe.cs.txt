@@ -1,0 +1,48 @@
+using System.Reflection;
+using System.Runtime.Loader;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+var dll=Path.GetFullPath(args[0]);
+var resolver=new AssemblyDependencyResolver(dll);
+AssemblyLoadContext.Default.Resolving+=(_,name)=>resolver.ResolveAssemblyToPath(name) is { } dep?AssemblyLoadContext.Default.LoadFromAssemblyPath(dep):null;
+var a=AssemblyLoadContext.Default.LoadFromAssemblyPath(dll);
+var validate=a.GetType("NSP.Portfolio.Server.WorkspaceWritePolicy")!.GetMethod("ValidateWorkspace",BindingFlags.Static|BindingFlags.NonPublic)!;
+JsonObject Selection(string entity="projects",string sort="id",JsonNode? filter=null) =>new(){["entity"]=entity,["sort"]=sort,["descending"]=false,["filter"]=filter};
+JsonObject Query(JsonObject primary,JsonArray? parts=null,string? relationship=null)
+{
+  var result=(JsonObject)primary.DeepClone();result["id"]="rr354-synthetic-validation";result["name"]="RR354 synthetic query";result["revision"]="rq1";
+  if(parts is not null)result["selections"]=parts;
+  if(relationship is not null){result["relationMode"]=relationship;result["relationLogic"]="and";}
+  return result;
+}
+JsonObject Scope(JsonObject profile,bool local=false)
+{
+  var pf=new JsonObject{["id"]="portfolio",["pages"]=new JsonArray()};
+  var ws=new JsonObject{["activeWorkspaceId"]="workspace",["activePortfolioId"]="portfolio",["pages"]=new JsonArray(),["portfolios"]=new JsonArray(pf),["projectWorkspaces"]=new JsonArray()};
+  if(local)pf["nspDataProfiles"]=new JsonArray(profile);else ws["globalQueries"]=new JsonArray(profile);
+  return ws;
+}
+var pass=0;
+void Check(string name,JsonObject query,string? expectedError=null,bool local=false)
+{
+  using var doc=JsonDocument.Parse(Scope(query,local).ToJsonString());string? observed=null;
+  try{validate.Invoke(null,[doc.RootElement]);}
+  catch(TargetInvocationException inv) when(inv.InnerException is ArgumentException e){observed=e.Message;}
+  if(observed!=expectedError)throw new InvalidOperationException(name+" expected "+expectedError+" observed "+observed);
+  Console.WriteLine(JsonSerializer.Serialize(new {name,status="PASS",valid=expectedError is null,observed}));pass++;
+}
+Check("legacy single project query",Query(Selection()));
+Check("valid single separate query",Query(Selection(),new JsonArray(Selection()),"separate"));
+var left=JsonNode.Parse("""{"field":"hotelStars","operator":"eq","value":5}""");
+var ordered=JsonNode.Parse("""{"value":5,"operator":"eq","field":"hotelStars"}""");
+Check("valid related query with Projects primary and semantically equal filter ordering",
+  Query(Selection(filter:left),new JsonArray(Selection("companies"),Selection(filter:ordered)),"related"));
+Check("draft primary sort no longer matches its selected source",
+  Query(Selection(),new JsonArray(Selection(sort:"projectCode")),"separate"),"Invalid Saved Query relationship.");
+Check("draft related query only has one selected source",
+  Query(Selection(),new JsonArray(Selection()),"related"),"Invalid Saved Query relationship.");
+Check("old draft retains relationship without selections",Query(Selection(),null,"separate"),"Missing Saved Query selections.");
+Check("draft selects the same kind twice",Query(Selection(),new JsonArray(Selection(),Selection()),"related"),"Duplicate Saved Query source.");
+Check("portfolio-local draft primary does not match its selected source",
+  Query(Selection("persons"),new JsonArray(Selection("companies")),"separate"),"Invalid Saved Query relationship.",true);
+Console.WriteLine(JsonSerializer.Serialize(new {passed=pass,network=false,persisted=false,discardedFixtureReused=false}));

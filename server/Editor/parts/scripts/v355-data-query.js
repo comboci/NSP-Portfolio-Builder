@@ -40,6 +40,11 @@
  const selectionKeys=['entity','filter','sort','descending','fields'];
  const selectedParts=x=>x.selections||[{entity:x.entity,filter:x.filter,sort:x.sort,descending:x.descending,fields:null}];
  const primaryPart=parts=>parts.find(s=>s.entity==='projects')||parts[0];
+ // The equivalent JSON filter may be serialized with different property
+ // ordering; preserve array/condition order, not object insertion order.
+ const querySourceStamp=value=>JSON.stringify(value,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?
+  Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+
  function validateSelection(x){
   if(!x||!only(x,selectionKeys)||!validEntity(x.entity)||!Object.hasOwn(names,x.sort)||typeof x.descending!=='boolean'||
      x.fields!=null&&(!Array.isArray(x.fields)||!x.fields.length||x.fields.length>100||new Set(x.fields).size!==x.fields.length||x.fields.some(k=>!Object.hasOwn(names,k))))throw Error('Invalid query selection.');
@@ -58,7 +63,7 @@
     if(!Array.isArray(parts)||!parts.length||parts.length>3||new Set(parts.map(s=>s?.entity)).size!==parts.length||!['separate','related'].includes(x.relationMode)||!['and','or'].includes(x.relationLogic))throw Error('Invalid query sources.');
     parts.forEach(validateSelection);
     const main=primaryPart(parts);
-    if(['entity','filter','sort','descending'].some(k=>JSON.stringify(main[k])!==JSON.stringify(primary[k]))||
+    if(['entity','filter','sort','descending'].some(k=>querySourceStamp(main[k])!==querySourceStamp(primary[k]))||
        x.relationMode==='related'&&(main.entity!=='projects'||parts.length<2))throw Error('Invalid query relationship.');
    }else if(x.relationMode!==undefined||x.relationLogic!==undefined)throw Error('Missing query selections.');
    ids.add(x.id);labels.add(x.name.trim().toLocaleLowerCase());

@@ -57,6 +57,54 @@ internal static class WorkspaceWritePolicy
             if(!ids.Add(Identity(item,"id")))throw new ArgumentException("Duplicate visual object identity.");
         }
     }
+    // Mirror the editor's saved-query source relationship before the CAS.
+    // Do not persist a shape that the client would refuse to reopen.
+    private static void ValidateSavedQueryRelations(JsonElement owner,string key,int limit)
+    {
+        if(!owner.TryGetProperty(key,out var value))return;
+        if(value.ValueKind!=JsonValueKind.Array||value.GetArrayLength()>limit)
+            throw new ArgumentException("Invalid Saved Queries collection.");
+        static string ReadSource(JsonElement query)
+        {
+            Object(query,"saved query source");
+            var entity=Text(query,"entity");
+            if(entity is not ("projects" or "persons" or "companies")||
+               string.IsNullOrEmpty(Text(query,"sort"))||
+               !query.TryGetProperty("descending",out var descending)||
+               descending.ValueKind is not (JsonValueKind.True or JsonValueKind.False)||
+               !query.TryGetProperty("filter",out var filter)||
+               filter.ValueKind is not (JsonValueKind.Null or JsonValueKind.Object))
+                throw new ArgumentException("Invalid Saved Query source shape.");
+            return entity;
+        }
+        foreach(var query in value.EnumerateArray())
+        {
+            ReadSource(query);
+            if(!query.TryGetProperty("selections",out var parts))
+            {
+                if(query.TryGetProperty("relationMode",out _)||query.TryGetProperty("relationLogic",out _))
+                    throw new ArgumentException("Missing Saved Query selections.");
+                continue;
+            }
+            var mode=Text(query,"relationMode");
+            if(parts.ValueKind!=JsonValueKind.Array||parts.GetArrayLength() is <1 or >3||
+                mode is not ("separate" or "related")||Text(query,"relationLogic") is not ("and" or "or"))
+                throw new ArgumentException("Invalid Saved Query sources.");
+            var sources=new HashSet<string>(StringComparer.Ordinal);
+            var primary=parts[0];
+            foreach(var part in parts.EnumerateArray())
+            {
+                var entity=ReadSource(part);
+                if(!sources.Add(entity))throw new ArgumentException("Duplicate Saved Query source.");
+                if(entity=="projects")primary=part;
+            }
+            foreach(var field in new[]{"entity","filter","sort","descending"})
+                if(!EqualField(query,primary,field))throw new ArgumentException("Invalid Saved Query relationship.");
+            if(mode=="related"&&(Text(primary,"entity")!="projects"||sources.Count<2))
+                throw new ArgumentException("Invalid Saved Query relationship.");
+        }
+    }
+
     private static void ValidateProject(JsonElement data)
     {
         Object(data,"project data");
@@ -70,6 +118,7 @@ internal static class WorkspaceWritePolicy
         foreach(var portfolio in portfolios)
         {
             Object(portfolio,"portfolio");
+            ValidateSavedQueryRelations(portfolio,"nspDataProfiles",100);
             var id=Identity(portfolio,"id");
             if(!ids.Add(id))throw new ArgumentException("Duplicate portfolio identity.");
             var pages=Array(portfolio,"pages");
@@ -93,6 +142,7 @@ internal static class WorkspaceWritePolicy
     internal static void ValidateWorkspace(JsonElement root)
     {
         ValidateProject(root);
+        ValidateSavedQueryRelations(root,"globalQueries",500);
         var registry=Array(root,"projectWorkspaces",false);
         var ids=new HashSet<string>(StringComparer.Ordinal);
         var empty=EmptyRegistry(root);
