@@ -3,7 +3,7 @@
  'use strict';
  const V=window.V13,H=esc;
  const selected=new Set();
- let chosenFolder='',projectId=state.activeWorkspaceId,viewOwner=state,uploadFolder=null,popup=null,popupOwner=null,picker=null,writing=false;
+ let chosenFolder='',searchText='',projectId=state.activeWorkspaceId,viewOwner=state,uploadFolder=null,popup=null,popupOwner=null,picker=null,writing=false;
  const local=()=>Array.isArray(state.imageLibrary)?state.imageLibrary:(state.imageLibrary=[]);
  const shared=()=>Array.isArray(state.globalImageLibrary)?state.globalImageLibrary:(state.globalImageLibrary=[]);
  const localFolders=()=>Array.isArray(state.imageAlbums)?state.imageAlbums:(state.imageAlbums=[]);
@@ -30,7 +30,7 @@
  const imageSrc=a=>{const s=a.thumbnail||a.src||'';return typeof s==='string'&&/^(data:image\/(png|jpeg|webp|gif);base64,|https:\/\/)/i.test(s)?s:'';};
  function checkProject(){
    if(viewOwner!==state||projectId!==state.activeWorkspaceId){
-     viewOwner=state;projectId=state.activeWorkspaceId;chosenFolder='';selected.clear();uploadFolder=null;removePopup();
+     viewOwner=state;projectId=state.activeWorkspaceId;chosenFolder='';searchText='';selected.clear();uploadFolder=null;removePopup();
    }
  }
  function subtree(id){
@@ -68,10 +68,20 @@
      (mode==='library'?'<button type="button" class="v222-more" data-v222-more="" aria-label="عملیات کتابخانه تصاویر">⋮</button>':'')+
      '</div>'+children('',0,mode,id)+'</div>';
  }
+ const searchMatch=name=>String(name||'').toLocaleLowerCase().includes(searchText.trim().toLocaleLowerCase());
+ function pruneHiddenSelections(images){
+   const visible=new Set(images.filter(a=>searchMatch(a.name)).map(a=>a.id));
+   for(const id of selected)if(!visible.has(id))selected.delete(id);
+   return visible.size;
+ }
+ function updateDeleteSelection(root){
+   const del=root.querySelector('[data-v222-action="delete"]');
+   if(del){del.disabled=!selected.size;del.textContent='حذف انتخاب‌شده ('+selected.size+')';}
+ }
  function card(a){
    const publicOriginal=shared().includes(a);
    const grant=(action,label)=>'<button type="button" class="btn" data-v222-grant="'+action+'" data-v222-grant-id="'+H(a.id)+'">'+label+'</button>';
-   return '<article class="v222-image-card" data-v222-image-name="'+H(a.name||'')+'">'+
+   return '<article class="v222-image-card" data-v222-image-name="'+H(a.name||'')+'" '+(searchMatch(a.name)?'':'hidden')+'>'+
      '<label><input type="checkbox" data-v222-check="'+H(a.id)+'" '+(selected.has(a.id)?'checked':'')+'> انتخاب</label>'+
      '<button class="v222-image-preview" type="button" data-v222-view-image="'+H(a.id)+'">'+
      '<img loading="lazy" src="'+H(imageSrc(a))+'" alt="'+H(a.name||'تصویر')+'"></button>'+
@@ -83,18 +93,18 @@
  function view(){
    checkProject();
    if(chosenFolder&&!folder(chosenFolder))chosenFolder='';
-   const imagesHere=visibleImages(chosenFolder);
+   const imagesHere=visibleImages(chosenFolder), matchCount=pruneHiddenSelections(imagesHere);
    return '<section class="v222-explorer" data-v222-explorer>'+
      '<div class="v222-explorer-heading"><h2>کتابخانه تصاویر</h2><p class="muted">افزودن عکس و مدیریت پوشه از منوی ⋮ کنار پوشه یا کلیک راست انجام می‌شود.</p></div>'+
      '<div class="v222-layout"><aside class="v222-tree-sidebar">'+tree()+'</aside>'+
      '<div class="v222-results"><div class="v222-results-head"><strong>'+H(folder(chosenFolder)?.name||'همهٔ تصاویر')+'</strong>'+
-     '<small>'+imagesHere.length+' تصویر</small></div>'+
-     '<div class="v222-gallery-toolbar"><label>جست‌وجو <input type="search" data-v222-search placeholder="نام تصویر"></label>'+
+     '<small data-v222-results-count aria-live="polite">'+matchCount+' تصویر</small></div>'+
+     '<div class="v222-gallery-toolbar"><label>جست‌وجو <input type="search" data-v222-search placeholder="نام تصویر" value="'+H(searchText)+'"></label>'+
      '<button class="btn" data-v222-action="all">انتخاب همه</button>'+
      '<button class="btn" data-v222-action="none">لغو انتخاب</button>'+
      '<button class="btn danger" data-v222-action="delete" '+(!selected.size?'disabled':'')+'>حذف انتخاب‌شده ('+selected.size+')</button>'+
      '<button class="btn danger" type="button" data-v222-action="reset" title="ریست کتابخانه عمومی و تصاویر خصوصی پروژه فعلی">ریست کتابخانه تصاویر</button></div>'+
-     (imagesHere.length?'<div class="v222-image-grid">'+imagesHere.map(card).join('')+'</div>':
+     (imagesHere.length?'<div class="v222-image-grid">'+imagesHere.map(card).join('')+'</div><p class="v222-empty" data-v222-no-matches '+(matchCount?'hidden':'')+'>تصویری مطابق جست‌وجو نیست.</p>':
        '<p class="v222-empty">این پوشه تصویری ندارد. از ⋮ پوشه گزینهٔ «افزودن تصویر» را انتخاب کنید.</p>')+
      '</div></div>'+
      '<input type="file" hidden data-v222-import accept="image/png,image/jpeg,image/webp,image/gif" multiple onchange="V13.media.importUnified(this)">'+
@@ -341,11 +351,11 @@
    if(popup&&!e.target.closest('.v222-context'))removePopup();
    const root=e.target.closest?.('[data-v222-explorer]');if(!root)return;
    const folder=e.target.closest('[data-v222-folder]');
-   if(folder){chosenFolder=folder.dataset.v222Folder;selected.clear();render();return;}
+   if(folder){chosenFolder=folder.dataset.v222Folder;searchText='';selected.clear();render();return;}
    const action=e.target.closest('[data-v222-action]');
    if(action){
      const kind=action.dataset.v222Action;e.preventDefault();
-     if(kind==='all'){visibleImages(chosenFolder).forEach(x=>selected.add(x.id));render();}
+     if(kind==='all'){visibleImages(chosenFolder).filter(x=>searchMatch(x.name)).forEach(x=>selected.add(x.id));render();}
      if(kind==='none'){selected.clear();render();}
      if(kind==='delete')removeSelected();
      if(kind==='reset')v278ResetImages();
@@ -379,14 +389,23 @@
    const box=e.target.closest?.('[data-v222-check]'),root=box?.closest('[data-v222-explorer]');
    if(!root)return;
    if(box.checked)selected.add(box.dataset.v222Check);else selected.delete(box.dataset.v222Check);
-   const del=root.querySelector('[data-v222-action="delete"]');
-   if(del){del.disabled=!selected.size;del.textContent='حذف انتخاب‌شده ('+selected.size+')';}
+   updateDeleteSelection(root);
  });
  document.addEventListener('input',e=>{
    const input=e.target.closest?.('[data-v222-search]'),root=input?.closest('[data-v222-explorer]');
    if(!root)return;
-   const term=input.value.toLocaleLowerCase();
-   root.querySelectorAll('[data-v222-image-name]').forEach(item=>{item.hidden=!item.dataset.v222ImageName.toLocaleLowerCase().includes(term);});
+   searchText=input.value;
+   const count=pruneHiddenSelections(visibleImages(chosenFolder));
+   root.querySelectorAll('[data-v222-image-name]').forEach(item=>{
+     item.hidden=!searchMatch(item.dataset.v222ImageName);
+     const box=item.querySelector('[data-v222-check]');
+     if(box)box.checked=selected.has(box.dataset.v222Check);
+   });
+   const counter=root.querySelector('[data-v222-results-count]');
+   if(counter)counter.textContent=count+' تصویر';
+   const empty=root.querySelector('[data-v222-no-matches]');
+   if(empty)empty.hidden=count!==0;
+   updateDeleteSelection(root);
  });
  const oldClose=V.media.closePicker.bind(V.media);
  V.media.closePicker=function(){

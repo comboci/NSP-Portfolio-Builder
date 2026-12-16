@@ -6148,14 +6148,14 @@
         "Create nested albums, search/filter, select multiple, rename/move and reload.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Starting actual nested album creation, search/filter and multi-selection, rename/move and persisted parent-mapping checks on disposable verified V390.",
+      "observed": "V391 actual private gallery nested two levels via actual commands, rename retained exact child ID/parent, real two-item/zero exact search and selection scope, one-revision true move of only two matching same-name synthetic PNGs; unrelated JPEG/WebP remained at original parent and recurring hierarchical result included all four. Fresh browser reload and direct SQLite retained exact parent relations, target members, unchanged original image metadata and unrelated shared catalog; integrity/FK passed.",
       "expected": "Correct filtered assets, selection and album parent identities, no stale count.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -6188,21 +6188,23 @@
         "Share or publish image using supported UI; delete source logical reference and open other project.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Starting actual disposable synthetic private share/publication and source logical deletion tests; cross-project independent visibility and byte retention to be verified, no production access.",
       "expected": "Authorized independent reference remains; bytes not deleted while referenced.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-174/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -6211,7 +6213,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-175",
@@ -12969,8 +12971,8 @@
       "expected": "Atomic move offers only same-scope compatible albums, preserves private/public and catalog boundaries, keeps the source album, and only moves selected direct membership; existing Add remains a separate operation.",
       "severity": "high",
       "source_commit": "4404ee50f89847cbc9b21ecd0273a89519152338",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "10b5084ad044758338877a84b0b0998fbf8aa14f",
+      "fix_version": "V390",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -12980,6 +12982,48 @@
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-337/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/v222-unified-media.js"
+      ]
+    },
+    {
+      "id": "RR-338",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 248,
+      "phase": "19-FOLLOW-UP",
+      "title": "Keep gallery count and Select All inside the active search",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Unified Image Library search input, image count and bulk selection",
+      "reproduction_steps": [
+        "Open a real album with four private fixture photos, then filter down to two equal-name PNGs.",
+        "On V390 note that thumbnails are down to two while count still says four, and Select All clears the entered query and selects all four. Stop before a move or delete.",
+        "Retest two/zero counts, query retention, hidden selection removal, and one atomic move of only intended source references."
+      ],
+      "observed": "V390 genuine Chromium showed two matching thumbnails, stale count four, Select All then emptied query and selected all four. V391 genuine filtered count is two and Select All matches only two without resetting query or writing, narrowing to no matches clears selection and disables delete, no revision. An actual move thereafter affected only two exact hash-linked IDs and retained unrelated originals.",
+      "expected": "Visible count matches the filtered set, Select All affects just matching thumbnails and preserves the query, narrowing to zero clears hidden selection; no hidden membership moves.",
+      "severity": "high",
+      "source_commit": "10b5084ad044758338877a84b0b0998fbf8aa14f",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-173"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-338/manifest.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -13946,10 +13990,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-173",
+    "current_task": "RR-174",
     "execution_summary": {
-      "NOT_RUN": 120,
-      "PASS": 106,
+      "NOT_RUN": 119,
+      "PASS": 108,
       "FAIL": 14,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -13977,12 +14021,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-173",
-      "recorded_at": "2026-12-16T00:12:53.623009+00:00",
+      "task": "RR-174",
+      "recorded_at": "2026-12-16T00:16:08.005226+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "4404ee50f89847cbc9b21ecd0273a89519152338",
-      "input_tree": "be359585a4ba21775d5bbefd8c2eeb0fd4adc07d",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-173/manifest.json"
+      "input_commit": "10b5084ad044758338877a84b0b0998fbf8aa14f",
+      "input_tree": "c63f55b369b5bc9cb31b262c01da9c5ea60763fb",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-174/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
