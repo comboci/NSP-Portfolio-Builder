@@ -11763,8 +11763,8 @@
       "expected": "An enabled visible input never loses the first edit while the modal is opening, or clearly cannot be edited until ready.",
       "severity": "high",
       "source_commit": "0a9136deb419c403d586dd21b109f4f80554eb4f",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "a37ab43c9cfac567c4f716d382d84b503866431d",
+      "fix_version": "402.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -11845,14 +11845,14 @@
         "Cancel; wait for modal teardown; inspect actual shadow-root focused control.",
         "On fix confirm focus returns to initiating control unless it was legitimately removed."
       ],
-      "observed": "Actual Chrome Add Project prompt cancellation did not restore focus to initiating Add Project button after modal teardown plus bounded readiness. No workspace mutation; distinct accessibility issue open.",
+      "observed": "V402 Chromium embedded: real pointer Cancel, Escape, keyboard Cancel all dropped focus after dialog teardown; workspace rev2 and payload unchanged. Evaluating scoped guarded async prompt focus restoration.",
       "expected": "Closing prompt restores keyboard focus to its initiating visible control without stealing focus from a newer user action.",
       "severity": "high",
       "source_commit": "80675c903863a4be8860032e13af4c1d297137ea",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-118"
@@ -11869,7 +11869,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/Frontend/src/portfolio.css",
         "server/Frontend/src/runtime.ts"
@@ -16794,13 +16794,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-303",
+    "current_task": "RR-305",
     "execution_summary": {
       "NOT_RUN": 33,
       "PASS": 206,
-      "FAIL": 58,
+      "FAIL": 57,
       "BLOCKED": 8,
-      "IN_PROGRESS": 2
+      "IN_PROGRESS": 3
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -16825,12 +16825,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-303",
-      "recorded_at": "2026-12-16T05:27:47.715246+00:00",
-      "execution_status": "PASS",
-      "input_commit": "f8dee81e4c3244f5aa6914ec41df0d47e223fc97",
-      "input_tree": "9d06699925b51a966081c3e00cd06237cb9919d8",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-303/manifest.json"
+      "task": "RR-305",
+      "recorded_at": "2026-12-16T05:29:56.931175+00:00",
+      "execution_status": "IN_PROGRESS",
+      "input_commit": "9affac9a58bce3e19d0ba81cb66822ac75c37ddf",
+      "input_tree": "65ef136f6f5bcdc7a215a7e8160092ed0850dc2d",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-305/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -16942,9 +16942,9 @@
       "RR-397"
     ],
     "follow_up_count": 107,
-    "candidate_commit": "1f59036245c3b110b1d9c2d9c22bd8136822bc01",
-    "candidate_tree": "34377764e228bbbcee3edc0b04f12572bb49ddeb",
-    "candidate_version": "401.0.0",
+    "candidate_commit": "a37ab43c9cfac567c4f716d382d84b503866431d",
+    "candidate_tree": "01bbeca8f1dd9d14893291bc785ec1ea90d39c3c",
+    "candidate_version": "402.0.0",
     "latest_interim_build_source_commit": "ad4466621d216740d9ba153144aa251744d736bc",
     "latest_interim_build_dll_sha256": "3c48e6960cef26ab88b0d63a9244951131f5da6d9b28c612eed96f4acfbc6fca"
   }
