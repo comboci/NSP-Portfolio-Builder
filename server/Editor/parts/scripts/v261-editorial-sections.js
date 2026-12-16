@@ -24,7 +24,18 @@
   if(!input||!Array.isArray(input.sections)||input.sections.length!==fallback.length)throw Error("تعداد سکشن‌های فایل با استاندارد فعلی تطابق ندارد.");
   const ids=input.sections.map(s=>s&&s.section_id);
   if(new Set(ids).size!==ids.length||ids.some(id=>!canonicalIds.has(id)))throw Error("شناسه‌های سکشن تکراری یا ناشناخته‌اند.");
+  for(const section of input.sections){
+   if(Object.prototype.hasOwnProperty.call(section,"page_ids")&&
+      (!Array.isArray(section.page_ids)||section.page_ids.some(id=>typeof id!=="string"||!id.trim())))
+    throw Error("شناسه‌های صفحه در سکشن "+section.section_id+" باید فهرست متن‌های غیرخالی باشند.");
+  }
   return input;
+ }
+ function installDocument(next,notice){
+  const before=doc, beforeMessage=message;
+  doc=next;message=notice;
+  try{if(tab==="editorial-sections")render();}
+  catch(error){doc=before;message=beforeMessage;throw error;}
  }
  function rows(){
   const defs=doc&&Array.isArray(doc.sections)?doc.sections:fallback;
@@ -128,9 +139,12 @@
   if(!file)return;
   try{
    const input=validate(JSON.parse(await file.text()));
-   doc=input;message="SECTIONS_STRUCTURE.json از فایل انتخابی بارگذاری شد؛ شناسه‌ها و داده‌ها حفظ شدند.";
+   installDocument(input,"SECTIONS_STRUCTURE.json از فایل انتخابی بارگذاری شد؛ شناسه‌ها و داده‌ها حفظ شدند.");
+  }catch(e){
+   message="خطا: فایل قابل بارگذاری نیست: "+String(e.message||e);
    if(tab==="editorial-sections")render();
-  }catch(e){alert("فایل قابل بارگذاری نیست: "+String(e.message||e));}
+   else alert(message);
+  }
  }
  async function exportFile(){
   if(!doc){alert("ابتدا فایل کامل SECTIONS_STRUCTURE.json را بارگذاری کنید تا همهٔ اطلاعات بدون حذف شدن حفظ شوند.");return;}
