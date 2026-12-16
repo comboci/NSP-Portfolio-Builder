@@ -275,7 +275,7 @@
     if(!root?.isConnected)return [];
     const seen=new Map(),items=[];
     for(const element of root.querySelectorAll('.v13-object[data-v13-object-id]')){
-      const inner=element.querySelector(':scope > .v13-object-text');
+      const inner=element.querySelector(':scope > .v13-object-text, :scope > [data-nsp-page-number-text]');
       if(!inner?.textContent.trim())continue; // Outlined Illustrator glyphs do not require a font.
       const glyphs=[...inner.querySelectorAll('svg text')],perElement=new Set();
       const samples=glyphs.length?glyphs:[inner,...inner.querySelectorAll('.ge07-rich-run')];
@@ -352,7 +352,8 @@
         }else if(type==='pageNumber'&&['circle','rounded','corner'].includes(o.pageNumberShape)){
           const shape=o.pageNumberShape,base=safeColor(o.pageNumberShapeColor,'#202020');
           const silhouette=shape==='circle'?'border-radius:50%;':shape==='rounded'?'border-radius:8px;':o.pageNumberPosition?.endsWith('left')?'clip-path:polygon(0 0,75% 0,100% 100%,0 100%);':'clip-path:polygon(25% 0,100% 0,100% 100%,0 100%);';
-          content='<span aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:'+base+';'+silhouette+'"></span><div style="position:relative;z-index:1;text-align:center;direction:ltr">'+html(value)+'</div>';
+          // The diagnostic hook does not inherit the text box wrap or clipping CSS.
+          content='<span aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:'+base+';'+silhouette+'"></span><div data-nsp-page-number-text style="position:relative;z-index:1;text-align:center;direction:ltr">'+html(value)+'</div>';
         }
       }
       if(type==='ourWebsite'){styles+='background:transparent;border:0;';content=window.NspWebsite.render(o,opts);}

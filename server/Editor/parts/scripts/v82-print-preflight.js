@@ -261,6 +261,10 @@
   if(zone){
    zone.querySelectorAll('.v13-document[data-v13-page-id]').forEach(article=>{
     const pageId=article.dataset.v13PageId,index=Math.max(0,(pages||[]).findIndex(p=>String(p.id)===pageId))+indexOffset;
+    if(zone.dataset.printMeasure==='true'&&(!article.clientWidth||!article.clientHeight)){
+     push('error','diagnosticIncomplete',pageId,index,'','ابعاد محلی صفحهٔ چاپ قابل سنجش نیست؛ دوباره پیش‌بررسی کنید.');
+     return;
+    }
     article.querySelectorAll('.v13-object[data-v13-object-id]').forEach(el=>{
      const website=el.querySelector(':scope > [data-nsp-website]');
      if(website){
@@ -272,7 +276,7 @@
         'وب‌سایت «'+el.dataset.v13ObjectId+'»: '+names+' از کادر چاپ بیرون است؛ کادر را بزرگ‌تر کنید.',token,path);
       }
      }
-     const inner=el.querySelector(':scope > .v13-object-text');
+     const inner=el.querySelector(':scope > .v13-object-text, :scope > [data-nsp-page-number-text]');
      if(!inner)return;
      const {top,path}=diagnosticElement(el),token=top.dataset.v13ObjectToken||'';
      const issue=(axis)=>push('error','textOverflow'+axis,pageId,index,top.dataset.v13ObjectId,
@@ -395,7 +399,7 @@
    alert('پیش‌نمایش قدیمی یا ذخیره در حال انجام است؛ پیش‌نمایش را دوباره باز کنید.');return null;
   }
   const root=document.createElement('div');
-  root.id='v37-print-snapshot';root.className='print-zone';
+  root.id='v37-print-snapshot';root.className='print-zone pb-imperative';
   root.setAttribute('aria-hidden','true');root.inert=true;
   root.innerHTML=markup??pages.map((page,index)=>renderScopedPrintPage(page,index+1,ctx)).join('');
   try{assertPrintPages(root,pages);}catch(error){alert(String(error.message||error));return null;}
@@ -471,12 +475,17 @@
    if(url&&!local(url)){node.remove();excluded++;}
   }
   const root=document.createElement('div');
-  root.className='ge09-measure no-print';root.setAttribute('aria-hidden','true');root.inert=true;
+  root.className='ge09-measure no-print pb-imperative';root.dataset.ge09Measure='';root.setAttribute('aria-hidden','true');root.inert=true;
   root.append(template.content);document.body.append(root);
   let ready=true;
   try{
    try{await waitForPrintAssets(root,1800);}catch{ready=false;}
    if(!stillCurrent())return {issues:[],incomplete:true};
+   const documentBox=root.querySelector('article.v13-document[data-v13-page-id]');
+   if(!documentBox?.clientWidth||!documentBox.clientHeight)return {incomplete:true,issues:[{
+    severity:'warning',type:'diagnosticIncomplete',index,pageId:String(page.id),
+    message:'ابعاد محلی صفحه برای بررسی متن و سرریز در دسترس نبود؛ نتیجهٔ سالم تأیید نشد.'
+   }]};
    const issues=collectIssues(root,[page],{indexOffset:index,context:{scope}}),fonts=[];
    await appendFontIssues(fonts,root,[page]);
    if(!stillCurrent())return {issues:[],incomplete:true};

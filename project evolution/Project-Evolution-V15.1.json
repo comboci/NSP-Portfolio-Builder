@@ -15093,8 +15093,8 @@
       "expected": "A supported Country choice should count valid Iranian entities once, or the UI must not offer unsupported grouping and existing data must receive an explicit safe compatibility policy. Keep international, province and city cases.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "69de518b6b9ffaba3b95fd3f73c7e6bded11ee50",
+      "fix_version": "429.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -15129,20 +15129,22 @@
       "reproduction_steps": [
         "In actual isolated browser compare small/high-digit shaped number plus default, making sure real missing font and certified fitting controls remain distinct. Confirm searchable PDF text and include visible screenshots."
       ],
-      "observed": "Exact V400 renderer emits numeric text for all 8 variants, but circle/rounded/corner lack the direct text class used by both print overflow and font issue checks. No browser clipping or substitution claimed.",
+      "observed": "V430 real Chromium 13 Graphics Review active page-138 runs cover all 8 shapes; 3 actual standalone Print Preview checks distinguish missing Font and X/Y overflow; genuine one-page native browser PDF retained and Poppler searched exact 1. Repaired zero layout measurements and detectable circle/rounded/corner hooks without appearance changes. 17 source controls, 16 artifacts and 67 genuine images linked; SQLite isolated source unchanged. New RR-406 requalification is NOT_RUN. No physical printer or owner acceptance claim.",
       "expected": "All page-number variants should enter the same diagnostics without changing intended geometry, searchable text, numbering or print appearance.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
       "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "fix_version": "430.0.0",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-273"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-382/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -15154,7 +15156,11 @@
       "updated_at": "2026-12-16",
       "source_paths": [
         "server/Editor/parts/scripts/page-renderer.js",
-        "server/Editor/parts/scripts/v82-print-preflight.js"
+        "server/Editor/parts/scripts/v82-print-preflight.js",
+        "server/Frontend/src/portfolio.css"
+      ],
+      "follow_up_ids": [
+        "RR-406"
       ]
     },
     {
@@ -16136,6 +16142,46 @@
         "graphics-core/resume-map.js",
         "server/Editor/parts/scripts/nsp-resume-map.js",
         "scripts/prepare-iran-map.cjs"
+      ]
+    },
+    {
+      "id": "RR-406",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 316,
+      "phase": "19-FOLLOW-UP",
+      "title": "Requalify historical Graphics Review text-overflow results after exposing the hidden measurement roots",
+      "type": "coverage_gap",
+      "screen_or_flow": "Graphics Review Center and frozen Print Preview diagnostics, prior original Resume3 variants",
+      "reproduction_steps": [
+        "Pin the release that repairs RR-382 and rerun full typed Graphics Review Center and printable preview on RR-364 standard-43 plus distinct 15-page five- and three-star originals where available. Preserve authenticity and distinguish current repeat from historical outputs.",
+        "Compare typed textOverflowX/Y, fonts, contours, layoutUnavailable/incomplete, report truncation and exact last-page behavior. Verify controls with known-fit and known-overflow fixtures and never interpret hidden zero rectangles as clean. Classify changed warnings and failures separately."
+      ],
+      "observed": "Exact V430 preliminary browser observed the CSS-hidden ge09-measure page had zero rects/scroll/client values for ordinary 138, 44px font and a saved 14×14 frame, even while font fallback probes succeeded. This invalidates interpreting absent historical scroll diagnostics as guaranteed fit; historical counts and artifacts remain historical.",
+      "expected": "Run complete visible typed diagnostics with layout-backed nonzero frames, clearly separate new real overflows and measurable font paths from previous results; do not alter past receipts.",
+      "severity": "medium",
+      "source_commit": "69de518b6b9ffaba3b95fd3f73c7e6bded11ee50",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-382"
+      ],
+      "evidence_required": "Pinned source; actual simulator/browser Graphics Review export JSON, exact output hash and genuine screenshots; no inferred old outcomes.",
+      "evidence": [],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review the linked isolated regression evidence."
+        ],
+        "notes": "No real Office or owner acceptance inferred."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Frontend/src/portfolio.css",
+        "server/Editor/parts/scripts/v82-print-preflight.js"
       ]
     }
   ],
@@ -17187,7 +17233,8 @@
       "RR-402",
       "RR-403",
       "RR-404",
-      "RR-405"
+      "RR-405",
+      "RR-406"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -17195,10 +17242,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-381",
+    "current_task": "RR-382",
     "execution_summary": {
       "NOT_RUN": 23,
-      "PASS": 245,
+      "PASS": 246,
       "FAIL": 37,
       "BLOCKED": 9,
       "IN_PROGRESS": 1
@@ -17226,12 +17273,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-381",
-      "recorded_at": "2026-12-16T09:42:44.189716+00:00",
+      "task": "RR-382",
+      "recorded_at": "2026-12-16T09:58:08.930585+00:00",
       "execution_status": "PASS",
-      "input_commit": "a84d07fd7b26c390a33c27a84b3d14b4ee3f1e0e",
-      "input_tree": "673629963b82d2cbced5ed5d5e8255d79b348ef3",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-381/manifest.json"
+      "input_commit": "69de518b6b9ffaba3b95fd3f73c7e6bded11ee50",
+      "input_tree": "424a6df3b664f86655b46e7a1aea2c34fa81669e",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-382/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -17348,9 +17395,10 @@
       "RR-402",
       "RR-403",
       "RR-404",
-      "RR-405"
+      "RR-405",
+      "RR-406"
     ],
-    "follow_up_count": 115,
+    "follow_up_count": 116,
     "candidate_commit": "7a0b458b047c5c70b32fd88a85447ed264200cbd",
     "candidate_tree": "8f9657e940c23d85169b1019a5a9ad11297ed56b",
     "candidate_version": "426.0.0",
