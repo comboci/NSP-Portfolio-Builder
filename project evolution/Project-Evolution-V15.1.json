@@ -10044,14 +10044,14 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: receipt reconciliation, backup/export, account retry, busy/recovery flags, stale owner and abort. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Next exact registered source audit begun.",
+      "observed": "1,504 pinned V400 line review. Strict finding: startup recovery durable replacement omits normal Restore's detached query migration and archived-style preflight. Source only; RR-375 captures targeted actual regression, preserve RAW and CAS. Existing real CAS/backup witnesses stay valid.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. receipt reconciliation, backup/export, account retry, busy/recovery flags, stale owner and abort.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
@@ -10090,20 +10090,22 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: normalization and model invariants, project/portfolio CRUD, imports, menu mapping, ownership, global catalogs. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Next exact registered source audit begun.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. normalization and model invariants, project/portfolio CRUD, imports, menu mapping, ownership, global catalogs.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-269/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -10112,7 +10114,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/Editor/parts/fragments/workspace-model.js",
         "server/Editor/parts/scripts/app-bootstrap.js"
@@ -14748,6 +14750,46 @@
       "source_paths": [
         "server/Frontend/src/inline-actions.ts"
       ]
+    },
+    {
+      "id": "RR-375",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 285,
+      "phase": "19-FOLLOW-UP",
+      "title": "Unify detached preflight between ordinary Restore and startup recovery replacement",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Isolated startup recovery vs normal Restore with historical named backup and safe archived-style/query fixtures",
+      "reproduction_steps": [
+        "Compare ordinary Restore to recovery replacement using legitimate historical named backups with incomplete archived dependencies, retaining SQLite before and after.",
+        "Verify correct migrated backup recovery with explicit confirmation, CAS and RAW checkpoint; keep read-only exports available and avoid altering production."
+      ],
+      "observed": "Source-only difference: normal Restore validates archived styles and prepares detached query migration before replacement; startup recovery confirms a merely normalized candidate and saves before migration. No actual data loss established.",
+      "expected": "Apply identical detached dependency checks/preparation to both forms before durable replacement while preserving explicit CAS and independent read-only RAW functionality.",
+      "severity": "medium",
+      "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-243",
+        "RR-268"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/v74-storage.js"
+      ]
     }
   ],
   "defects": [],
@@ -15761,11 +15803,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-268",
+    "current_task": "RR-269",
     "execution_summary": {
       "NOT_RUN": 33,
       "PASS": 200,
-      "FAIL": 42,
+      "FAIL": 43,
       "BLOCKED": 7,
       "IN_PROGRESS": 2
     },
@@ -15792,12 +15834,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-268",
-      "recorded_at": "2026-12-16T04:09:56.444711+00:00",
+      "task": "RR-269",
+      "recorded_at": "2026-12-16T04:11:06.647617+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "2167a19393440fe1bbf45db2cbd33b3a0d7c1100",
-      "input_tree": "5cd03b3d969f1287ba9a1fd5c898a24b596cc296",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-268/manifest.json"
+      "input_commit": "4ef4f9f2471671721406f47c2a99c3ac01bb922f",
+      "input_tree": "d58c536cda3d2f7380d59ac3dc4fa6450d09171b",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-269/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
