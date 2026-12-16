@@ -4,12 +4,28 @@
   "input_commit": "0e1bc6ec83381c8c7c5edb590e3be868f9d41e5a",
   "input_tree": "9e41fa2f128a884389b14e20651bce653f82a83f",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T07:25:15.825180+03:30",
+  "recorded_at_tehran": "2026-12-16T07:26:48.354875+03:30",
   "started_at": "2026-12-16T03:55:15.820864+00:00",
-  "recorded_at": "2026-12-16T03:55:15.820864+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Defensive source audit of all four authorized access and route files, with exact source identities and complete contiguous line coverage; do not reproduce exploit paths.",
+  "recorded_at": "2026-12-16T03:56:48.344150+00:00",
+  "status": "FAIL",
+  "observed": "Defensive read and complete exact coverage 871/871 lines across Program, role/access, local account and security policy files. 203 relevant C# suite assertions recorded under RR-250. Strict no unsafe production-local defaults not fully met: explicit local first-install test credential uses optional rotation (LAN default remains closed); RR-368. No exploit reproduction or production probing.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-251/reviewed-line-ranges.tsv",
+      "size": 5847,
+      "sha256": "484e6f0545fc1c6076b9c2b99ce3a3f136d9888f98bd698189b817cebab2fccd"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-251/pinned-source-and-exact-coverage.json",
+      "size": 2885,
+      "sha256": "36dc8e6a432e197de1fbbf8959eb52315b98dd4cf59605205ed75321f40faa15"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-251/assessment.md",
+      "size": 1298,
+      "sha256": "07e5de0c82574c8ce6332895e50c879a00a0e8638ebc3b60a92b4b8b04a3d05e"
+    }
+  ]
 }

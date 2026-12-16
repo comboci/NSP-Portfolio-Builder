@@ -1,0 +1,24 @@
+path	first_line	last_line	reviewed_logic_and_assessment
+server/IPortfolioPersistence.cs	1	25	Provider-neutral workspace/read, scoped persistence/cancel, backup and assets contracts; callers in Program use the store rather than opening databases directly.
+server/PortfolioDatabase.cs	1	35	Explicit SQL Server/SQLite provider selection and local DataRoot; known schema ID and no provider auto-fallback.
+server/PortfolioDatabase.cs	36	69	Validated path and parent/sidecar policy; existing SQLite RW only with foreign keys, no pooling and bounded default timeout; scalar command disposal.
+server/PortfolioDatabase.cs	70	95	Open provider and exact SQLite app/schema/WAL/FK fingerprint before use, synchronous FULL and close on failure; normal startup is not provisioning.
+server/PortfolioDatabase.cs	96	111	Explicit GWD initialization marker validation without automatic migration or source overwrite.
+server/PortfolioDatabase.cs	112	150	Require unused data directory and atomic claim/create-new; exact embedded schema and write transaction, preserve incomplete state conservatively, provision assets at end.
+server/PortfolioDatabase.cs	151	184	Provider-specific transaction modes, serializability/CAS implications and typed parameterization.
+server/Sql/001_baseline.sql	1	25	Dedicated SQL Server only, transaction, initial version and singleton JSON/CAS workspace definitions; no SQLite fallback.
+server/Sql/001_baseline.sql	26	61	Ordinal-compatible project/portfolio/page compound keys and ordered indexes, intentional owner cascade.
+server/Sql/001_baseline.sql	62	96	Asset hash table and scoped links then backup payload and deterministic revision marker.
+server/Sql/002_workspace_receipts.sql	1	13	Separate additive SQL migration with prior tables prerequisite and transactional atomic receipt and raw flag.
+server/Sql/003_page_assets.sql	1	13	Separate additive SQL migration with prior version, nullable JSON page overlay/revision and explicit schema marker.
+server/Sqlite/schema3.sql	1	16	Native SQLite schema 3 JSON checks, binary composite owners, FK cascade, asset refs, backup and exact identity markers.
+server/SqliteRecovery.cs	1	33	Offline only command selector, fixed recovery contract with explicit stopped writer confirmation before backup. Expected refusal exits uncontrolled currently; RR-362.
+server/SqliteRecovery.cs	34	82	Absolute independent paths, allowed fixed drive, no symlink/overlap and regular required-file conditions before staged operations.
+server/SqliteRecovery.cs	83	127	Create-new stage, no overwrite on rename, copy with flush and exact per-asset type/length/digest validation.
+server/SqliteRecovery.cs	128	167	Mode-specific connection disposal, strict known marker and actual asset references in real stored payload.
+server/SqliteRecovery.cs	168	213	Exact schema/application identity, integrity/FK gates and bound metadata/revision; app singleton record uses compact reference validation.
+server/SqliteRecovery.cs	214	249	Page overlay alignment and backup rev bounds, reference validation and optional account count. Existing runtime fixture RR-243 has no account or named backup; supplemental RR-369.
+server/SqliteRecovery.cs	250	295	Canonical inventory from files actually found, journal controls, byte inventory exactly matched against available stored assets/revision/backups/accounts.
+server/SqliteRecovery.cs	296	314	Bounded strict manifest serialization/read and concise source-safe diagnostics content.
+server/SqliteRecovery.cs	315	351	Official SQLite online backup API used with operator quiescent requirement, verify copy then durable staging/promotion without overwriting live bytes.
+server/SqliteRecovery.cs	352	382	Restore checks verified package inventory twice, snapshot and media validation, WAL restored, destination create-only, partial retained on failure.

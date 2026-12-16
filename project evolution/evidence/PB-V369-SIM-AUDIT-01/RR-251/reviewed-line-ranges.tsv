@@ -1,0 +1,32 @@
+path	first_line	last_line	reviewed_logic_and_assessment
+server/LocalPortfolioAccounts.cs	1	31	Account configuration, process-local registries, strong password hashing and dummy hash for normal nonmatching account behavior; imports plus bounded input record definitions.
+server/LocalPortfolioAccounts.cs	32	69	Transactional fresh empty database guard and additive account schema; parameterized first-manager initialization. Source-confirmed known reusable first-install test credential with no forced rotation, restricted to local sessions by later checks; adoption decision RR-368.
+server/LocalPortfolioAccounts.cs	70	94	Readiness and enabled-account queries, binding and correct dummy work; database cancellation passed along; no evidence of a production credential stored in audit.
+server/LocalPortfolioAccounts.cs	95	114	Process-local issued session/identity and cleanup of prior or failed ticket; default local/remote bit is passed explicitly.
+server/LocalPortfolioAccounts.cs	115	143	Same-origin write policy delegated to PortfolioSecurityPolicy; normal bounded JSON and request cancellation; asynchronous lookup revalidates account stamp and active session.
+server/LocalPortfolioAccounts.cs	144	159	Password update is a parameterized stamp-checked write rather than replacing another session's account; result returned by common reply helper.
+server/LocalPortfolioAccounts.cs	160	193	Local/LAN transport owner gate, normal login throttles, input bounds, cookie issue and explicit local default restriction; logout revokes local ticket and signs out.
+server/LocalPortfolioAccounts.cs	194	224	Unauthenticated paths return login or denial as appropriate; password change uses first tracked account and compare-and-swap, revokes all its sessions, handles issuance failure; current account determines reader/manager.
+server/LocalPortfolioAccounts.cs	225	250	Account template shell, HTML encoded display name, fixed href, scoped CSP and static presentation; no product asset data in this generated account markup.
+server/PortfolioAccess.cs	1	21	Role enum and configured manager policy, normal canonical case-insensitive configuration list and readiness test.
+server/PortfolioAccess.cs	22	41	Authenticated named identity and explicit user/group membership; group errors fail closed; isolated Development capability only from caller in Program.
+server/PortfolioAccess.cs	42	50	Shared manager workspace owns mutations; Reader route allowlist is read/head summary only and no raw snapshot or assets.
+server/PortfolioAccess.cs	51	65	Reader markup consumes only project list and renders values via textContent, with stable helpful error.
+server/PortfolioSecurityPolicy.cs	1	37	Normalize direct peer, never grant local via proxy metadata, exact loopback address/host and dedicated development aliases; no production external auth change.
+server/PortfolioSecurityPolicy.cs	38	61	Exact configured scheme/host and browser metadata checks, ordinary native client supported inside auth gate, required write marker and data-root-specific cookie namespace.
+server/PortfolioSecurityPolicy.cs	62	103	Bounded lock-protected process-local registry, expiry, random session value, exact identity/stamp and remote policy plus account revocation.
+server/PortfolioSecurityPolicy.cs	104	130	Separate local and remote request budgets, bounded peer state and clock reset; documented not a production stress measurement.
+server/Program.cs	1	32	Offline recovery and artifact verification precede host setup; current immutable byte verifier; startup request size cap.
+server/Program.cs	33	63	Absolute dedicated SQLite path and provider conflicts, source template not actual production DB path.
+server/Program.cs	64	94	Explicit development guard and normal provider/authorized root checks, owner policy separation between Office and Portfolio, first-install or explicit CLI only.
+server/Program.cs	95	126	Cookie names/data protection scoped to external data root, bounded session policy; provider-level Office connection reused with redirect/proxy protections, startup failure recorded.
+server/Program.cs	127	160	Common cache and presentation protections, dedicated HTTP owner policy, only health confirmation/software-shell asset exceptions, write authorization before account routes.
+server/Program.cs	161	192	Account integration or Windows principal, fail-closed authentication/authorization, reader endpoint allowlist before routing.
+server/Program.cs	193	213	Cookie-specific HTML not compressed, manager static allowlist, neutral session response and asset alias mapping; data APIs remain role protected.
+server/Program.cs	214	245	Office errors map to stable status; config/test requires configuration permission separately; lookups, preview and snapshot forward cancellation and identity controls.
+server/Program.cs	246	274	Scoped image/profile operations and expected identifiers, no application DB write there; asset path remains projection alias.
+server/Program.cs	275	294	Bounded linked health deadline checks store/auth/readiness; readiness does not show private data; confirms protocol/release intended for tool compatibility.
+server/Program.cs	295	342	Workspace/read and ordinary scope write/delete uses author identity, cancellation, CAS and structured validation/status. Full data save is central persistence and intentionally manager-only.
+server/Program.cs	343	377	Backup list/read/create/restore bounded by manager authorization, expected revisions and store validation; ordinary operation errors mapped distinctly.
+server/Program.cs	378	404	Asset upload/read scoped to manager and dedicated store; multipart validation before storage, missing project/file handling and cancellation.
+server/Program.cs	405	426	Manager ZIP import/export of real service hands off to bounded parser without direct workspace mutation; errors mapped; app startup terminates file.
