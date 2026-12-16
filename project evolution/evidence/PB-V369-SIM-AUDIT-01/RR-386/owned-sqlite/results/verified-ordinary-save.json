@@ -1,0 +1,52 @@
+{
+  "status": "OBSERVED",
+  "lane": "ordinary-save",
+  "artifactSHA256": "4762849a135d0044227b7a136606a03544b2c2c889ed8c0018cb01b998d7a243",
+  "origin": "http://127.0.0.1:36191",
+  "httpReceipt": {
+    "lane": "ordinary-save",
+    "provider": "SQLite",
+    "responses": [
+      {
+        "method": "GET",
+        "path": "/api/health",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/workspace",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/workspace",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/workspace",
+        "status": 200
+      }
+    ],
+    "totalMutationRequests": 1
+  },
+  "applicationProcess": {
+    "pid": 115,
+    "start": "144598",
+    "liveListenerAndPrivateSQLiteVerified": true
+  },
+  "before": {
+    "revision": 0,
+    "payloadSHA256": null,
+    "activeId": null,
+    "integrity": "ok",
+    "foreignKeyViolations": []
+  },
+  "after": {
+    "revision": 1,
+    "payloadSHA256": "b3c17aa7ea12b2f5bee8fe833e022f5d92eba4b04bd80ff1e23d9f449e0c18dd",
+    "activeId": "mission-project",
+    "integrity": "ok",
+    "foreignKeyViolations": []
+  }
+}

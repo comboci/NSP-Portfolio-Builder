@@ -15458,7 +15458,11 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/assessment.md"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-386/owned-sqlite/actual-assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-386/owned-sqlite/results/preflight.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-386/owned-sqlite/results/verified-read-only.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-386/owned-sqlite/results/verified-ordinary-save.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -15474,7 +15478,8 @@
         "server/tests/mig003-sql.cjs",
         ".github/workflows/portfolio-browser-mig004.yml",
         ".github/workflows/portfolio-server.yml"
-      ]
+      ],
+      "notes": " Partial remediation: new explicit local SQLite-owned opt-in runner passes two genuine V435 lanes and 11 synthetic guards. Existing generic suites and hosted workflows remain unchanged and unqualified. Strict RR386 NOT_RUN and prerequisite RR277 FAIL retained."
     },
     {
       "id": "RR-387",
