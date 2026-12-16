@@ -1,0 +1,18 @@
+path	first_line	last_line	reviewed_logic_and_assessment	provenance
+server/PortfolioAssets.cs	1	45	Fixed digest/type path keys, dedicated storage and ancestor/link checks; manager auth is in endpoint middleware, not per-asset digest request.	carried-byte-identical
+server/PortfolioAssets.cs	46	59	File header/type classification and upload envelope checks. Header validation is not a comprehensive codec decoding promise.	carried-byte-identical
+server/PortfolioAssets.cs	60	100	Actual upload validates project and bytes before DB asset write, bounded read, persisted immutable bytes and exact scoped owning edge, transactional metadata.	carried-byte-identical
+server/PortfolioAssets.cs	101	110	Common trusted asset read keeps old digest-only behavior; exact project-scoped entry validates project ID, routes to private shared verifier and propagates cancellation. This is scoped relationship, not auth policy by itself.	fresh-review
+server/PortfolioAssets.cs	111	114	Existing configured/digest and metadata guards mapped byte-identically.	carried-byte-identical
+server/PortfolioAssets.cs	115	119	Separate provider SQL exact ownership membership; both require same digest and existing edge, SQL Server binary collation with length check and SQLite binary comparison. No inferred ownership from digest alone.	fresh-review
+server/PortfolioAssets.cs	120	120	Existing async configured connection and cancellation.	carried-byte-identical
+server/PortfolioAssets.cs	121	121	Binds selected internal query to connection, without accepting arbitrary query source.	fresh-review
+server/PortfolioAssets.cs	122	123	Existing mandatory digest binding.	carried-byte-identical
+server/PortfolioAssets.cs	124	124	Optional exact project identifier parameterized independently; excludes ambient workspace assumptions.	fresh-review
+server/PortfolioAssets.cs	125	133	Existing cancellation-aware row/read/stream ownership verification; exact owned file stream verified once and sent, no path reopening.	carried-byte-identical
+server/WorkspaceImages.cs	1	43	Prepared compact workspace marker only internal; candidate recognition, no writes, bounded parsing, cancellation and decoded original values.	carried-byte-identical
+server/WorkspaceImages.cs	44	83	Reject unsupported compact input when required, deduplicate exact bytes and preserve formats, no resource sharing inferred from payload alone.	carried-byte-identical
+server/WorkspaceImages.cs	84	112	Physical file and DB transaction are distinct; maintain safe immutable staging and subsequent content proof. Explicitly documented possible physical orphan if DB commit fails after successful file promotion.	carried-byte-identical
+server/WorkspaceImages.cs	113	157	Hash and length checked against opened stream; reliable disposal; native DB registration guard across both providers and parameterized exact metadata.	carried-byte-identical
+server/WorkspaceImages.cs	158	213	Restore or proof of all nested stored references, per-request cache and type/path/digest checks. RR-306 legitimate copy ownership link gap is independent of physical asset bytes.	carried-byte-identical
+server/WorkspaceIndexDiff.cs	1	17	Pure exact ordinal diff and full expected/actual relation readback; overlays cleared on full workspace publication by call site already read in RR-254.	carried-byte-identical

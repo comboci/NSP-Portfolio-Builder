@@ -9815,21 +9815,33 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: asset path/digest, reference counts, atomic writes, orphan cleanup and projection parity. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "348/348 exact asset/projection source lines read; independent physical bytes/index parity positive. Legitimate copied/reimported asset registration gap remains RR-306 (not an access-broadening claim). Potential physical orphan after post-file/pre-commit failure is source-only and independently tracked RR-371; no cleanup or exploit test.",
+      "observed": "Exact V438 source audit: 363 lines across all three assets/projection paths, 346 exact historical lines carried forward and 17 current lines newly read. Real isolated Chromium shows two created projects, a portfolio and page; exact SQLite matching projection/reopen rev6. Ordinary authorized uploads of identical bytes twice for Alpha and once for Beta gave one immutable file, one metadata row, two project associations, independent browser raster and digest verified. Planned owned synthetic attachment refusal 503 preserved SQLite workspace/registry and prior files/edges while leaving one complete unregistered immutable file. Ordinary retry 200 adopted that same exact file and only the intended edge; direct final integrity and FK checks clear. Classified recoverable boundary, not automatic cleanup or file/SQL atomicity; RR398 post-delete reimport and SQL Server remain independent. No product change, production or deployment.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. asset path/digest, reference counts, atomic writes, orphan cleanup and projection parity.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "source_verified",
+      "execution_status": "PASS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-257/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-257/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-257/V438-exact-asset-projection/01-two-native-projects.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-257/V438-exact-asset-projection/02-native-portfolio-index.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-257/V438-exact-asset-projection/03-native-page-index.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-257/V438-exact-asset-projection/04-native-alpha-scoped-original.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-257/V438-exact-asset-projection/05-native-beta-shares-one-physical-original.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-257/V438-exact-asset-projection/06-native-recovered-alpha-image.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-257/V438-exact-asset-projection/07-native-reload-project-index.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-257/V438-exact-asset-projection/RR257-assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-257/V438-exact-asset-projection/final-independent-index.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-257/V438-exact-asset-projection/line-ranges.tsv",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-257/V438-exact-asset-projection/receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-257/V438-exact-asset-projection/source-matrix.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -9839,7 +9851,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-16",
+      "updated_at": "2026-12-17",
       "source_paths": [
         "server/PortfolioAssets.cs",
         "server/WorkspaceImages.cs",
@@ -18202,11 +18214,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-251",
+    "current_task": "RR-257",
     "execution_summary": {
-      "PASS": 285,
+      "PASS": 286,
       "BLOCKED": 11,
-      "FAIL": 18,
+      "FAIL": 17,
       "IN_PROGRESS": 1,
       "NOT_RUN": 12
     },
