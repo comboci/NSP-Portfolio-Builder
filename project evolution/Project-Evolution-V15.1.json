@@ -23,7 +23,7 @@
     "history_imported": false,
     "former_active_records_imported": false,
     "note": "V15.1 identifies this fresh Project Evolution operational record. It does not claim that an external PES-15.1 schema has been formally published.",
-    "last_metadata_update_at": "2026-11-26"
+    "last_metadata_update_at": "2026-12-16T17:45:21.200Z"
   },
   "source_baseline": {
     "repository": "comboci/NSP-Portfolio-Builder",
@@ -16381,6 +16381,53 @@
       "notes": "Independent of verified healthy V435 path. No production or physical print.",
       "created_at": "2026-12-16",
       "updated_at": "2026-12-16"
+    },
+    {
+      "id": "RR-411",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 321,
+      "phase": "19-FOLLOW-UP",
+      "title": "Independent read-only V435 Work stylesheet and RTL smoke",
+      "type": "runtime_follow_up",
+      "screen_or_flow": "Native mounted Work panel, both source inclusion routes, ordinary responsive and text-direction controls",
+      "reproduction_steps": [
+        "Verify all 49 authored stylesheet lines and exact React/legacy inclusion entrypoints at the pinned release without claiming full legacy browser parity.",
+        "Use the verified V435 product in an isolated browser and untouched cloned SQLite workspace; display normal Work UI at a desktop and compact viewport; verify visible Work controls and Persian/English direction, no writes, and unchanged SQLite revision.",
+        "Archive exact source/release identity, actual results and real screenshots. Keep RR-280 FAIL and RR-394 unchanged until their full registered scope and prerequisites are resolved."
+      ],
+      "observed": "Read-only source inventory verified exact CSS and two inclusion paths. Native browser/synthetic SQLite smoke is pending; no full RR-394 parity or completion claimed.",
+      "expected": "Actual Work panel screenshots at two viewport widths with Persian RTL and English LTR browser witnesses, normal read-only traffic and unchanged stored fixture; keep global acceptance independent.",
+      "severity": "medium",
+      "source_commit": "4f7a7b306db35063f848b058916fb7d57e7fd38b",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "IN_PROGRESS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-094",
+        "RR-409"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/reachability-and-publish-controls.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/styles/work-feature.css",
+        "server/Frontend/src/index.tsx",
+        "server/Editor/portfolio-editor.html.in"
+      ],
+      "notes": "Scoped runtime smoke is independent technical evidence, not a bypass, replacement, or closure of RR-280 or RR-394. No live Office, IIS, production or owner acceptance."
     }
   ],
   "defects": [],
@@ -17436,7 +17483,8 @@
       "RR-407",
       "RR-408",
       "RR-409",
-      "RR-410"
+      "RR-410",
+      "RR-411"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -17444,12 +17492,12 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-290",
+    "current_task": "RR-411",
     "execution_summary": {
       "PASS": 257,
       "BLOCKED": 10,
       "FAIL": 37,
-      "IN_PROGRESS": 2,
+      "IN_PROGRESS": 3,
       "NOT_RUN": 14
     },
     "source_scope_count": 307,
@@ -17603,9 +17651,10 @@
       "RR-407",
       "RR-408",
       "RR-409",
-      "RR-410"
+      "RR-410",
+      "RR-411"
     ],
-    "follow_up_count": 120,
+    "follow_up_count": 121,
     "candidate_commit": "4f7a7b306db35063f848b058916fb7d57e7fd38b",
     "candidate_tree": "1351c13d13abc63f8328e7129b4b8500194113b5",
     "candidate_version": "V435",
