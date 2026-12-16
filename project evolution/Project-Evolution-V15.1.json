@@ -6188,14 +6188,14 @@
         "Share or publish image using supported UI; delete source logical reference and open other project.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Starting actual disposable synthetic private share/publication and source logical deletion tests; cross-project independent visibility and byte retention to be verified, no production access.",
+      "observed": "Actual V391 explicit controlled private share of a synthetic WebP and publication of a different synthetic JPEG. Two separately confirmed source-only logical deletions. Intended recipient actual Chromium opened retained private grant and public original, fresh reload verified; exact source hashes/physical bytes retained, private grant never public, no unrelated scope changed, proper SQLite references and integrity/FK clean. Stale source album member IDs RR-339 and ambiguous duplicate recipient names RR-340 tracked separately; no misdelivery or operational access.",
       "expected": "Authorized independent reference remains; bytes not deleted while referenced.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -6228,21 +6228,23 @@
         "Bind image to object/logo, attempt delete then remove binding and delete; test cancel.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Starting actual bind image/logo, blocked delete, constructive unbind/cancel and safe-deletion permission tests, separate from RR-174 retention and active follow-ups.",
       "expected": "Referenced bytes protected; safe cleanup only after policy permits; no broken object.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-175/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -6251,7 +6253,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-176",
@@ -13013,8 +13015,8 @@
       "expected": "Visible count matches the filtered set, Select All affects just matching thumbnails and preserves the query, narrowing to zero clears hidden selection; no hidden membership moves.",
       "severity": "high",
       "source_commit": "10b5084ad044758338877a84b0b0998fbf8aa14f",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "564b3ac3c9218950b7846b705cf08aa892099adb",
+      "fix_version": "V391",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -13036,6 +13038,92 @@
       "updated_at": "2026-12-16",
       "source_paths": [
         "server/Editor/parts/scripts/v222-unified-media.js"
+      ]
+    },
+    {
+      "id": "RR-339",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 249,
+      "phase": "19-FOLLOW-UP",
+      "title": "Remove stale private album memberships when originals are deleted",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Private scoped bulk delete and album metadata",
+      "reproduction_steps": [
+        "Delete two unreferenced synthetic source images after separate private share/public publication.",
+        "Inspect the surviving source album badge and workspace metadata; V391 keeps two dangling private ids despite actual assets no longer in source.",
+        "Make cleanup scoped and atomic, preserving other albums, assets and independently retained recipient/public copies; verify Undo captures the exact intended memberships."
+      ],
+      "observed": "Actual V391 after two confirmed source-private catalog deletions retained two orphan IDs in the source album; independent target/shared original bytes unaffected. Cleanup and Undo/redo regression pending.",
+      "expected": "Remove or otherwise explicitly account for every source membership removed with the logical reference, make visual count exact, preserve Undo/redo and no other scope changes.",
+      "severity": "high",
+      "source_commit": "564b3ac3c9218950b7846b705cf08aa892099adb",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-174"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-339/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/v72-media-upgrade.js",
+        "server/Editor/parts/scripts/v222-unified-media.js"
+      ]
+    },
+    {
+      "id": "RR-340",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 250,
+      "phase": "19-FOLLOW-UP",
+      "title": "Disambiguate same-name image sharing recipients before confirmation",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Share private image with project > recipient prompt",
+      "reproduction_steps": [
+        "Prepare two disposable target projects with the same display name.",
+        "Open real Share dialog and observe only identical labels with ordinal numbers.",
+        "Provide a stable user-visible destination distinction and verify the selected authorized project receives the grant, with the other unchanged."
+      ],
+      "observed": "Actual V391 Share recipient prompt shows duplicate display labels with only ordinal numbers. Harness intentionally selected exact synthetic project from verified state order; recipient scope audited with no misdelivery. Owner-facing disambiguation pending.",
+      "expected": "The owner can visibly identify exactly which project will receive a permanent share when display names are equal; only the confirmed scope is affected.",
+      "severity": "high",
+      "source_commit": "564b3ac3c9218950b7846b705cf08aa892099adb",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-174"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-340/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/v72-media-upgrade.js",
+        "server/Editor/parts/scripts/app-bootstrap.js"
       ]
     }
   ],
@@ -13990,11 +14078,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-174",
+    "current_task": "RR-175",
     "execution_summary": {
-      "NOT_RUN": 119,
-      "PASS": 108,
-      "FAIL": 14,
+      "NOT_RUN": 118,
+      "PASS": 109,
+      "FAIL": 16,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
     },
@@ -14021,12 +14109,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-174",
-      "recorded_at": "2026-12-16T00:16:08.005226+00:00",
+      "task": "RR-175",
+      "recorded_at": "2026-12-16T00:19:29.010258+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "10b5084ad044758338877a84b0b0998fbf8aa14f",
-      "input_tree": "c63f55b369b5bc9cb31b262c01da9c5ea60763fb",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-174/manifest.json"
+      "input_commit": "564b3ac3c9218950b7846b705cf08aa892099adb",
+      "input_tree": "2efc89d7700f751a2b7ee10a9f006eb38ec5f5e9",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-175/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
