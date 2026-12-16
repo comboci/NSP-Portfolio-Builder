@@ -22,7 +22,34 @@ internal static class SqliteRecovery
     private sealed record Snapshot(long Revision,int Backups,int? Accounts,Dictionary<string,Asset> Assets);
 
     internal static bool IsCommand(string[] args)=>args.Any(a=>a is "--sqlite-backup" or "--sqlite-restore-test");
-    internal static void Run(string[] args)
+    private sealed class DestinationExistsException : IOException
+    {
+        internal DestinationExistsException():base("Destination already exists; overwrite is forbidden.") {}
+    }
+
+    internal static int RunCommand(string[] args)
+    {
+        // Provide predictable offline diagnostics without printing exception details,
+        // absolute paths or database data. Unexpected programmer errors are not hidden.
+        try { Run(args); return 0; }
+        catch(DestinationExistsException)
+        {
+            Console.Error.WriteLine("SQLite recovery refused: destination already exists; overwrite is forbidden.");
+            return 3;
+        }
+        catch(ArgumentException)
+        {
+            Console.Error.WriteLine("SQLite recovery usage: --sqlite-backup <DataRoot> <new package> --confirm-quiescent OR --sqlite-restore-test <package> <new DataRoot>. Use absolute local paths.");
+            return 2;
+        }
+        catch(Exception error) when(error is IOException or UnauthorizedAccessException or InvalidDataException or JsonException or SqliteException)
+        {
+            Console.Error.WriteLine("SQLite recovery failed: check the local paths, permissions, package, and database integrity.");
+            return 4;
+        }
+    }
+
+    private static void Run(string[] args)
     {
         if(args.Length==4&&args[0]=="--sqlite-backup"&&args[3]=="--confirm-quiescent")
             Backup(args[1],args[2]);
@@ -57,8 +84,8 @@ internal static class SqliteRecovery
             throw new IOException("Recovery requires a fixed local drive.");
         NoLinks(full);
         DeploymentReadiness.ValidateRoot(full,AppContext.BaseDirectory);
-        if(exists?!Directory.Exists(full):Attributes(full).HasValue)
-            throw new IOException(exists?"Source directory missing.":"Destination already exists; overwrite is forbidden.");
+        if(exists&&!Directory.Exists(full))throw new IOException("Source directory missing.");
+        if(!exists&&Attributes(full).HasValue)throw new DestinationExistsException();
         return full;
     }
     private static bool Contains(string parent,string child)
@@ -93,7 +120,7 @@ internal static class SqliteRecovery
     private static void Finish(string stage,string destination)
     {
         NoLinks(destination);
-        if(Attributes(destination).HasValue)throw new IOException("Recovery destination appeared; no overwrite.");
+        if(Attributes(destination).HasValue)throw new DestinationExistsException();
         Directory.Move(stage,destination);
     }
     private static void Copy(string source,string target)

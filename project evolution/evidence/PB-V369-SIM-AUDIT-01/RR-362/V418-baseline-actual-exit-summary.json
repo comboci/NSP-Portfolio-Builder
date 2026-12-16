@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "backup": {
+    "exitCode": 0,
+    "privatePathRedacted": false,
+    "stderr": "",
+    "stdout": "{\n  \"status\": \"BACKUP_VERIFIED\",\n  \"revision\": 88,\n  \"assets\": 317,\n  \"backups\": 0,\n  \"accounts\": null\n}"
+  },
+  "restore": {
+    "exitCode": 0,
+    "privatePathRedacted": false,
+    "stderr": "",
+    "stdout": "{\n  \"status\": \"RESTORE_DRILL_VERIFIED\",\n  \"revision\": 88,\n  \"assets\": 317,\n  \"backups\": 0,\n  \"accounts\": null\n}"
+  },
+  "repeatRestoreToExistingTarget": {
+    "exitCode": -6,
+    "privatePathRedacted": true,
+    "stderr": "Unhandled exception. System.IO.IOException: Destination already exists; overwrite is forbidden.\n   at NSP.Portfolio.Server.SqliteRecovery.Root(String path, Boolean exists) in <isolated source>:line 61\n   at NSP.Portfolio.Server.SqliteRecovery.Restore(String sourcePath, String targetPath) in <isolated source>:line 354\n   at NSP.Portfolio.Server.SqliteRecovery.Run(String[] args) in <isolated source>:line 30\n   at Program.<Main>$(String[] args) in <isolated source>:line 11\n   at Program.<Main>(String[] args)",
+    "stdout": ""
+  },
+  "sameNameBackupRefusesExistingPackage": {
+    "exitCode": -6,
+    "privatePathRedacted": true,
+    "stderr": "Unhandled exception. System.IO.IOException: Destination already exists; overwrite is forbidden.\n   at NSP.Portfolio.Server.SqliteRecovery.Root(String path, Boolean exists) in <isolated source>:line 61\n   at NSP.Portfolio.Server.SqliteRecovery.Backup(String sourcePath, String targetPath) in <isolated source>:line 317\n   at NSP.Portfolio.Server.SqliteRecovery.Run(String[] args) in <isolated source>:line 28\n   at Program.<Main>$(String[] args) in <isolated source>:line 11\n   at Program.<Main>(String[] args)",
+    "stdout": ""
+  },
+  "missingOrdinaryArgument": {
+    "exitCode": -6,
+    "privatePathRedacted": true,
+    "stderr": "Unhandled exception. System.ArgumentException: Usage: --sqlite-backup <DataRoot> <new package> --confirm-quiescent OR --sqlite-restore-test <package> <new DataRoot>.\n   at NSP.Portfolio.Server.SqliteRecovery.Run(String[] args) in <isolated source>:line 31\n   at Program.<Main>$(String[] args) in <isolated source>:line 11\n   at Program.<Main>(String[] args)",
+    "stdout": ""
+  },
+  "exactMediaFiles": 317,
+  "originalUntouched": true,
+  "backupPackageUntouched": true,
+  "utc": "2026-12-16T07:37:37.736201+00:00",
+  "sameLogicalTableHashesAnd317AssetHashesAsV419": true
+}

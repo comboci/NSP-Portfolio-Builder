@@ -8,7 +8,7 @@ using NSP.Portfolio.Server;
 
 if(SqliteRecovery.IsCommand(args))
 {
-    SqliteRecovery.Run(args);
+    Environment.ExitCode=SqliteRecovery.RunCommand(args);
     return;
 }
 
