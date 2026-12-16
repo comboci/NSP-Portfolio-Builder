@@ -8312,8 +8312,8 @@
       "expected": "No partial success misreported, canceled stale results discarded, no orphan assets.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "62c9adf8f862c120f872447958293c0961fc9121",
+      "fix_version": "398.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -8388,21 +8388,23 @@
         "Vary capacity 1/2/4/6 using real visual options; add/remove marked records and refresh.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual Hotel Grid capacities 1/2/4/6 measured over eight records, exact ordered partitions and page IDs, filter removal/restore and repeat identities. Independent real isolated Office marker refresh at capacity 6 changed one page (6 marked) to 2 pages (6+2) then back to 1; unmarked 1203 excluded. Fixed pages and real SQLite order/integrity preserved.",
       "expected": "Correct ceil(record count/capacity) pages and expected record placement without duplicates.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-229/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -8411,7 +8413,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-230",
@@ -8426,21 +8428,23 @@
         "Bind Hotel View/Grid/map/logo then attempt remove/rename/switch data source; undo and reload.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual Hotel Context, Grid/View/map and Logo binding guards; validate action menus, rename/switch, neighboring Undo, persistence and independent safe deletion.",
       "expected": "Dependencies protected, explicit actions atomic, old snapshots not applied to new controls.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -8449,7 +8453,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-231",
@@ -13670,8 +13674,8 @@
       "expected": "Only bundles with a committed Hotel Context reference enter the private library; canceled/failed partial hotel bundles leave no extra library entries. Repeating reuses previously committed images.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "62c9adf8f862c120f872447958293c0961fc9121",
+      "fix_version": "398.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -14700,13 +14704,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-228",
+    "current_task": "RR-230",
     "execution_summary": {
-      "NOT_RUN": 65,
-      "PASS": 169,
+      "NOT_RUN": 63,
+      "PASS": 170,
       "FAIL": 20,
       "BLOCKED": 6,
-      "IN_PROGRESS": 1
+      "IN_PROGRESS": 2
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -14731,12 +14735,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-228",
-      "recorded_at": "2026-12-16T02:01:42.300324+00:00",
+      "task": "RR-230",
+      "recorded_at": "2026-12-16T02:13:27.912504+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "5668303cab7dbc8289ae118e520955bcac5c8df0",
-      "input_tree": "7581265b84064bef3c72dfee29824cc78384143a",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-228/manifest.json"
+      "input_commit": "62c9adf8f862c120f872447958293c0961fc9121",
+      "input_tree": "d8efea316da8719e030bb8dfb1877da05754572a",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -14802,8 +14806,8 @@
       "RR-351"
     ],
     "follow_up_count": 61,
-    "candidate_commit": "c043cfc1dc5788e93a5dd3874b37d5b12da34b64",
-    "candidate_tree": "cc5b29032ff7bc828b328800ff092ba847faff86",
-    "candidate_version": "397.0.0"
+    "candidate_commit": "62c9adf8f862c120f872447958293c0961fc9121",
+    "candidate_tree": "d8efea316da8719e030bb8dfb1877da05754572a",
+    "candidate_version": "398.0.0"
   }
 }
