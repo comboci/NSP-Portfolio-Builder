@@ -1,0 +1,68 @@
+{
+  "parent": "b62abe2fa3a1ac70a41ff6a204763738e1c22b30",
+  "tree": "f3f7fd0c2db4c36e044d8db87c1aaf5035c314da",
+  "tested_software": "V435 exact source; read-only verifier and SDK metadata only",
+  "sdk": "10.0.100",
+  "node": "v24.24.0",
+  "items": {
+    "Compile": 24,
+    "Content": 15,
+    "EmbeddedResource": 4
+  },
+  "existing_v435_publish_rehashed": [
+    {
+      "source": "Frontend/dist/portfolio-app.js",
+      "target": "EditorSource/frontend/portfolio-app.js",
+      "bytes": 6831907,
+      "sha256": "713c070f66e22b40918608fdef01a34317eda8fd977d70ea6ec001a8bb6ad1ac"
+    },
+    {
+      "source": "Frontend/dist/portfolio-module.js",
+      "target": "EditorSource/frontend/portfolio-module.js",
+      "bytes": 5170008,
+      "sha256": "12e2572dfe6cabec1f742fac1b970f46707f51341ca643520c8b0f4a8fd4b06c"
+    },
+    {
+      "source": "Frontend/dist/portfolio-account.js",
+      "target": "EditorSource/frontend/portfolio-account.js",
+      "bytes": 866767,
+      "sha256": "bf033e7c57af11de2275a697cbd4df7ba8387aca489d16a9d85f153c6f8bf1e1"
+    },
+    {
+      "source": "Frontend/dist/frontend-proof.json",
+      "target": "EditorSource/frontend/frontend-proof.json",
+      "bytes": 412,
+      "sha256": "7030d55d956a6a8c098eabedbcbdd00d8533b65f59d2f3b11611496e5c63d0a3"
+    }
+  ],
+  "code_identity_delta": [
+    "project evolution/Project-Evolution-V15.1.json",
+    "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-290/V435-exact-queue-and-open-acceptance-checkpoint.json",
+    "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V435-lean-delete-environment-blocker.json",
+    "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-409/V435-native-font-qualification.json",
+    "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-410/V435-preview-failure-triage-checkpoint.json",
+    "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-410/V435-visible-preview-healthy-and-unavailable-fonts.json",
+    "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-411/V435-readonly-work-rtl-observed.json",
+    "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-411/rr411-positive-browser-witness.cjs",
+    "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-412/V435-native-policy-gate-verified.json",
+    "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-412/rr412-disposable-regression.py",
+    "scripts/verify-native-build-policy.cjs"
+  ],
+  "existing_release_assembly_sha256": "843b2e8a7d7d3159e15b4ff380066c4e5367e989c6e31c0c3dfa614c105f6d51",
+  "candidate_sha256": "c3dc9580cb4e5e6ef002c707858ada916700f2d795c2d22490e90525e1534550",
+  "baseline_sha256": "de0f7ae997c25e76c24261669dd6e85983519a441c7c1bb95328a4a7f54f9e53",
+  "regression_evidence_sha256": "ac9726c1c619f34b140197fc1a4fb919828da1d50ba8ba83bcf83189c68ac314",
+  "full_positive_verifier": [
+    "PASS static SDK, native compiler, embedded and linked content contracts",
+    "PASS native SDK item evaluation; compile/publish and runtime NOT_RUN"
+  ],
+  "counts": {
+    "candidate_expected_confirmed": 14,
+    "baseline_contrasts": 6,
+    "baseline_shortfall_examples": 5
+  },
+  "limitations": [
+    "No rerender, no fresh binaries or application version change; four SHA values are rehashes of existing exact code-equivalent V435 publish.",
+    "RR-279 and RR-393 remain open and unchanged; no remote publication."
+  ]
+}

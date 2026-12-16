@@ -16474,6 +16474,52 @@
         "server/Frontend.targets"
       ],
       "notes": "Independent proof and stale verification-tool defect only. Preserve existing RR-279/RR-393 and final owner gates; no deployment. No browser image applicable to this machine-readable verifier."
+    },
+    {
+      "id": "RR-413",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 323,
+      "phase": "19-FOLLOW-UP",
+      "title": "Require exact packaged frontend outputs and reject raw frontend SDK items",
+      "type": "source_tool_follow_up",
+      "screen_or_flow": "Native build verification tool, isolated read-only SDK item evaluation",
+      "reproduction_steps": [
+        "Evaluate the unchanged project and five benign incorrect variants with the previous exact verifier.",
+        "Require exact four explicit packaged output identities and mapping/copy metadata; reject raw frontend files and unexpected frontend items in native Compile, Content, and EmbeddedResource.",
+        "Re-evaluate the exact good project and benign missing, altered, duplicate, raw and surplus declarations in an isolated disposable lab."
+      ],
+      "observed": "The previous verifier accepted five independently invalid declaration sets. The narrow replacement matched all 20 real CLI/SDK outcomes: 6 baseline contrasts and 14 proof cases including one good project and 13 precise rejects. No product build, browser, hosted CI or deployment.",
+      "expected": "Require the four named build artifacts to map uniquely and exactly; detect unexpected or raw Frontend SDK source references without changing app packaging or runtime.",
+      "severity": "high",
+      "source_commit": "b62abe2fa3a1ac70a41ff6a204763738e1c22b30",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "source_fixed_pending_owner_runtime",
+      "execution_status": "PASS",
+      "execution_mode": "source_audit",
+      "prerequisites": [
+        "RR-412"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-413/V435-SDK-frontend-mappings-candidate.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-413/regression-results.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-413/regression.py"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "scripts/verify-native-build-policy.cjs",
+        "server/NSP.Portfolio.Server.csproj"
+      ],
+      "notes": "Independent build-tool oracle evidence. RR-279 and RR-393 stay unchanged under strict gates. No applicable visual output or product release acceptance."
     }
   ],
   "defects": [],
@@ -17531,7 +17577,8 @@
       "RR-409",
       "RR-410",
       "RR-411",
-      "RR-412"
+      "RR-412",
+      "RR-413"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -17539,9 +17586,9 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-412",
+    "current_task": "RR-413",
     "execution_summary": {
-      "PASS": 259,
+      "PASS": 260,
       "BLOCKED": 10,
       "FAIL": 37,
       "IN_PROGRESS": 2,
@@ -17700,9 +17747,10 @@
       "RR-409",
       "RR-410",
       "RR-411",
-      "RR-412"
+      "RR-412",
+      "RR-413"
     ],
-    "follow_up_count": 122,
+    "follow_up_count": 123,
     "candidate_commit": "4f7a7b306db35063f848b058916fb7d57e7fd38b",
     "candidate_tree": "1351c13d13abc63f8328e7129b4b8500194113b5",
     "candidate_version": "V435",

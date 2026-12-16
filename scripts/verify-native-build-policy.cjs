@@ -79,5 +79,27 @@ if(args.length){
   }
   assert.ok(actual.Items.Content.some(i=>i.TargetPath?.replace(/\\/g,'/')==='EditorSource/index.html'&&rel(i)===actual.Properties.PortfolioEditorGenerated.replace(/\\/g,'/').toLowerCase()),'assembled editor linked content retained');
   assert.ok(actual.Items.Content.every(i=>!rel(i).startsWith('editor/parts/')),'editor modules must not leak into publish');
+  const frontendFiles=['portfolio-app.js','portfolio-module.js','portfolio-account.js','frontend-proof.json'];
+  const frontendOutputs=new Map(frontendFiles.map(name=>['frontend/dist/'+name,'EditorSource/frontend/'+name]));
+  const normalized=value=>value?.replace(/\\/g,'/');
+  const fromFrontend=i=>rel(i).startsWith('frontend/');
+  for(const kind of ['Compile','EmbeddedResource']){
+    assert.ok(actual.Items[kind].every(i=>!fromFrontend(i)),kind+' must not include Frontend inputs');
+  }
+  const frontendContent=actual.Items.Content.filter(i=>fromFrontend(i)||normalized(i.TargetPath)?.toLowerCase().startsWith('editorsource/frontend/')||normalized(i.Link)?.toLowerCase().startsWith('editorsource/frontend/'));
+  const unique=new Set();
+  for(const i of frontendContent){
+    const source=rel(i), target=frontendOutputs.get(source);
+    assert.ok(target,'unexpected Frontend content item: '+source);
+    assert.ok(!unique.has(source),'duplicate Frontend content item: '+source);
+    unique.add(source);
+    assert.equal(normalized(i.TargetPath),target,'Frontend TargetPath mismatch: '+source);
+    assert.equal(normalized(i.Link),target,'Frontend Link mismatch: '+source);
+    assert.equal(i.CopyToOutputDirectory,'PreserveNewest','Frontend output copy mismatch: '+source);
+    assert.equal(i.CopyToPublishDirectory,'PreserveNewest','Frontend publish copy mismatch: '+source);
+  }
+  for(const source of frontendOutputs.keys()){
+    assert.ok(unique.has(source),'missing explicit Frontend content item: '+source);
+  }
   console.log('PASS native SDK item evaluation; compile/publish and runtime NOT_RUN');
 }else console.log('Native SDK evaluation, compile/publish and runtime NOT_RUN');
