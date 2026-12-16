@@ -26,14 +26,28 @@ if(!fs.existsSync(installed)||fs.readFileSync(installed,'utf8')!==lockHash){
 }
 command(process.execPath,['node_modules/typescript/bin/tsc','--project','tsconfig.json','--noEmit']);
 const {build}=await import('vite');const {enginePlugin}=await import('./engine-plugin.mjs');
+// Rollup intentionally ignores React Server Component directives in these
+// browser-only Ant Design bundles. Keep every other diagnostic visible.
+function isAntdClientDirective(warning){
+ if(warning.code!=='MODULE_LEVEL_DIRECTIVE'||typeof warning.message!=='string')return false;
+ const message=warning.message.replaceAll('\\','/');
+ return /^Module level directives cause errors when bundled, "use client" in "(?:[^"]*\/)?node_modules\/(?:antd|@ant-design\/icons)\/es\/[^"]+" was ignored\.$/.test(message);
+}
 for(const [entry,name,external] of [
  ['standalone.tsx','portfolio-app',[]],
  ['account.tsx','portfolio-account',[]],
  ['index.tsx','portfolio-module',['react','react-dom','react-dom/client','react/jsx-runtime','antd','@ant-design/icons','@ant-design/cssinjs']]
-])await build({configFile:false,root:frontend,base:'./',plugins:[enginePlugin(root)],esbuild:{jsx:'automatic'},
+]){
+ let clientDirectiveCount=0;
+ await build({configFile:false,root:frontend,base:'./',plugins:[enginePlugin(root)],esbuild:{jsx:'automatic'},
  // Browser library outputs must not depend on a Node process global.
  define:{'process.env.NODE_ENV':JSON.stringify('production')},
  build:{outDir:dist,emptyOutDir:false,target:'es2022',minify:true,lib:{entry:path.join(frontend,'src',entry),formats:['es'],fileName:()=>name+'.js'},
-  rollupOptions:{external,output:{inlineDynamicImports:true}},sourcemap:false}});
+  rollupOptions:{external,onwarn(warning,warn){
+   if(isAntdClientDirective(warning)){clientDirectiveCount++;return;}
+   warn(warning);
+  },output:{inlineDynamicImports:true}},sourcemap:false}});
+ if(clientDirectiveCount)console.log('[PFB UI] '+name+': '+clientDirectiveCount+' browser-only Ant Design "use client" directives ignored as expected.');
+}
 const receipt={schemaVersion:1,inputIdentity,files:Object.fromEntries(outputNames.map(name=>[name,hash(fs.readFileSync(path.join(dist,name)))]))};
 fs.writeFileSync(proof,JSON.stringify(receipt,null,2)+'\n');
