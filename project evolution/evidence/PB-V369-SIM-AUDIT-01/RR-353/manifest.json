@@ -4,28 +4,93 @@
   "input_commit": "9379860152d8a999fbe9ac089e1d119b25a0b543",
   "input_tree": "ec65af7d02ca92e8afcfc7f6ba8a94ea74f25c7d",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T05:55:53.905213+03:30",
+  "recorded_at_tehran": "2026-12-16T10:33:39.410156+03:30",
   "started_at": "2026-12-16T02:25:53.899810+00:00",
-  "recorded_at": "2026-12-16T02:25:53.899810+00:00",
-  "status": "FAIL",
-  "observed": "V399 Chromium and real SQLite: enabled Undo toolbar and focused Control+Z independently left new shape visible; no workspace PUT, last revision remained 73. Defect narrowed to actual scenario; exact cause unresolved.",
+  "recorded_at": "2026-12-16T07:03:39.396267+00:00",
+  "status": "PASS",
+  "observed": "V413 pure toolbar, focused Ctrl+Z and clean page reproduced suppression without PUT. Diagnostic proves completely offscreen editing paper prevented ordinary Undo; manual reveal only gave real SQLite rev74. V414 genuinely reveals the same active paper and preserves its viewport across the history remount. Verified real toolbar and Ctrl+Z each PUT 200 rev74, exact page-only shape removal and unchanged controls/other pages, stable reload; independent ordinary Undo/Redo SQLite rev23/24. 64 actual linked screenshots. Optional unrelated offscreen Delete interrupted with exit 137 and remains separately queued RR-399; not counted as passing.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
   "artifacts": [
     {
-      "lab_relative_path": "output/RR-230/rename-switch-undo/toolbar-no-write/results.json",
-      "size": 2070,
-      "sha256": "d11f46336979ed8be894dba32423239e30ec984c306fcaac046694f41df229b3"
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/V413-toolbar-genuine-still-shape.json",
+      "size": 2046,
+      "sha256": "649837c28669207fa31028e46d3b691cc58c9275ee10acb88f830e8275e0f1c1"
     },
     {
-      "lab_relative_path": "output/RR-230/rename-switch-undo/results.json",
-      "size": 2356,
-      "sha256": "3d66a2a674af8937e2d4418bd290fdd6844a1d6bd06ff72bd5466a3e50212065"
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/V413-keyboard-genuine-still-shape.json",
+      "size": 2047,
+      "sha256": "e5c880beafe2ce5231c4015fecbe24b6b9fd7af088b2e3e102ca0e0f21918d3e"
     },
     {
-      "lab_relative_path": "output/RR-230/rename-switch-undo/hotel-grid-failure.png",
-      "size": 91047,
-      "sha256": "2fb7ffdeabd1325082940456ca2d7c762e5d430024b007ad1ebc4d2f087ad196"
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/V413-clean-control-still-shape.json",
+      "size": 889,
+      "sha256": "d3512a98c34c4935ccacf93db5cbb028ec36cfb201f10111dab8026b9df31234"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/V413-actual-received-events.json",
+      "size": 7329,
+      "sha256": "c0770977a574f466a5ef1ac814aa5a23b6c041ee854ad450f24cb80d73cad4f9"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/V413-manual-reveal-proven-control.json",
+      "size": 14108,
+      "sha256": "718df9caf6c4e375d5a8b68fd731497612b26645d92d68cf42c8a5500a515946"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/V414-toolbar-exact-durable-undo.json",
+      "size": 13961,
+      "sha256": "2808bfc108d726ca5f683aa39469fb797439ea2cdd6f27e1119b60e1fc782d29"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/V414-keyboard-exact-durable-undo.json",
+      "size": 9361,
+      "sha256": "0b15392471363dec99a5bf4dd9668b239dd742f718f8c2ef0ce263ff860b3345"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/V414-independent-undo-redo.json",
+      "size": 1164,
+      "sha256": "c63aff07d97906568f52fedf810095d2ff7c4dd12e6be452269b5721b3b76656"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/V414-offline-verifier.json",
+      "size": 263,
+      "sha256": "44778cc58d3338d302b7c0bad543b86e2b8a7abbf6d85e056637965635888404"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/V414-source-tests.log",
+      "size": 842,
+      "sha256": "062c45abc227b2f7712116d0fd8635d6baa5759d0c2237d8fe67df844f3d72c0"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/rr353-actual-durable-shape-undo.cjs",
+      "size": 23804,
+      "sha256": "da406b040911756059c310896cb6b46d3bc3e51ec3cac21a7e2dd8a9e64ef336"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/rr353-plain-undo-redo-actual.cjs",
+      "size": 14248,
+      "sha256": "a1f21ee81363bcc859edef85f381e895ada35f4b52538d47e3fd49ff4f951db7"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/rr353-offscreen-delete-ordinary-control.cjs",
+      "size": 10532,
+      "sha256": "3f2a9e414b63116542f6d3041a2e8cd893d54a53f4427dff195b2a55779b04b4"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/optional-offscreen-delete-interruption.json",
+      "size": 464,
+      "sha256": "9a15d2aecdb1d212b3a11c82cb003d8c1ee38c2ccd1b2199bfda8434491fdaa7"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/current-assessment.md",
+      "size": 1794,
+      "sha256": "225d9c631f3e0353312a6b2a29689fcaf539196b276843ee2dcd3387a8b658d7"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/current-linked-screenshots.tsv",
+      "size": 14073,
+      "sha256": "210c9bb5f8f72105e7158bb24f084823fcd5941f63be3ff81678249f779aad8a"
     }
   ]
 }

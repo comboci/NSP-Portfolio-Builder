@@ -2,7 +2,7 @@
 (function(){
  'use strict';
  const V=window.V13;
- let mounted=null,frame=0,serial=0,opening=false,transition=null;
+ let mounted=null,frame=0,serial=0,opening=false,transition=null,historyReveal=null;
  function eligible(){
   const c=V.mediaContext?.current?.();
   return tab==='visual'&&V.pageEditScope==='project'&&c?.type==='page'&&c.portfolioId!=='@template'&&
@@ -142,6 +142,20 @@
   const view=viewport(m),b=paper.getBoundingClientRect();
   return b.bottom<=view.top||b.top>=view.bottom;
  }
+ function settleHistoryReveal(token,remaining=3){
+  requestAnimationFrame(()=>{
+   if(token!==historyReveal)return;
+   const next=mounted;
+   if(next&&(next.owner!==token.owner||next.scope!==token.scope||next.active!==token.id)){
+    historyReveal=null;return;
+   }
+   if(valid(next)&&activeOffscreen(next)){
+    scrollTo(next,token.id,true);syncVisible(next,true);
+   }
+   if(remaining>1)settleHistoryReveal(token,remaining-1);
+   else historyReveal=null;
+  });
+ }
  function revealEditHint(m){
   syncVisible(m,true);
   if(m.editButton&&!m.editButton.hidden)m.editButton.focus({preventScroll:true});
@@ -152,10 +166,13 @@
   const m=mounted;if(!activeOffscreen(m))return;
   const target=event.target,editor=m.scroll.closest('[data-v13-editor]');
   if(!editor||document.querySelector('dialog[open]'))return;
+  let revealHistory=false;
   if(event.type==='keydown'||event.type==='paste'){
    if(target?.closest?.('input,textarea,select,[contenteditable="true"]')||target?.isContentEditable)return;
    if(event.type==='keydown'){
     const k=String(event.key||'').toLowerCase(),ctrl=event.ctrlKey||event.metaKey;
+    revealHistory=ctrl&&!event.altKey&&['z','y'].includes(k)&&editor.contains(target)&&
+      !!target?.closest?.('.v13-canvas-scroll,.v284-history');
     if(!(ctrl&&!event.altKey&&['c','x','v','d','g','z','y'].includes(k))&&
        !(!ctrl&&!event.altKey&&['delete','backspace'].includes(k)))return;
    }
@@ -164,6 +181,18 @@
    const control=target.closest?.('[data-v13-action],[data-v227-text-format],[data-v96-align-run],[data-v83-add],[data-v83-toggle],[data-v83-remove-guide],[data-v91-history-step],[data-v13-property],[data-v103-effect-number],[data-v13-page-style]');
    if(!control)return;
    if(control.matches('[data-v13-action="project-pages-back"],[data-v13-action="save"],[data-v13-action="page-content"],[data-v13-action="template-pages-back"]'))return;
+   revealHistory=event.type==='click'&&!control.disabled&&control.matches('[data-v13-action="undo"],[data-v13-action="redo"]');
+  }
+  // A deliberate history action belongs to the editing page, not to the
+  // passive page in view. Reveal that same page before passing the action
+  // through, while keeping the existing offscreen guard for every other edit.
+  if(revealHistory&&scrollTo(m,m.active,true)&&valid(m)&&!activeOffscreen(m)){
+   syncVisible(m,true);
+   // React can reattach the new paper after the history command renders.
+   // Reapply only this reveal, and only while that same page/owner is active.
+   historyReveal={owner:m.owner,scope:m.scope,id:m.active};
+   settleHistoryReveal(historyReveal);
+   return;
   }
   if(event.cancelable)event.preventDefault();
   event.stopImmediatePropagation();
@@ -259,6 +288,9 @@
   m.slots.filter(slot=>slot.dataset.v287Active==='false'&&distanceTo(slot,view)===0).slice(0,2).forEach(slot=>paint(m,slot));
   // Scroll ONLY updates view state and lazy previews, never the editing context.
   scroll.addEventListener('scroll',()=>scheduleFrame(m),{passive:true});
+  scroll.addEventListener('wheel',()=>{historyReveal=null;},{passive:true});
+  scroll.addEventListener('touchstart',()=>{historyReveal=null;},{passive:true});
+  scroll.addEventListener('pointerdown',()=>{historyReveal=null;},{passive:true});
   stack.addEventListener('click',event=>{
    const slot=event.target.closest?.('.v287-page-slot[data-v287-active="false"]');if(!slot)return;
    event.preventDefault();event.stopPropagation();activate(m,slot.dataset.v287Page);

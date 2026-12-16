@@ -13645,7 +13645,7 @@
       "expected": "Convert eligible managed original to portable project member or explicitly warn/deny nonportable URLs; retain exact source owner constraint.",
       "severity": "high",
       "source_commit": "f215c643e27495b9edd9110118de80fd29a6feeb",
-      "fix_commit": null,
+      "fix_commit": "988c0b90cd50dc56198e5f2d385f5d404e1b6da6",
       "fix_version": "V413",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -13892,14 +13892,14 @@
         "Use isolated RR-230 synthetic fixture and recorded actual harness. Rename bound Hotel Context, switch legacy to an unselected Saved Query, add one blank page and add a Shape through the real editor.",
         "Use the active enabled Undo toolbar button, then independently use Control+Z with focus in the shape. Capture actual revision, toast/DOM, and reload before fixing. Compare against a standard clean page."
       ],
-      "observed": "V399 Chromium and real SQLite: enabled Undo toolbar and focused Control+Z independently left new shape visible; no workspace PUT, last revision remained 73. Defect narrowed to actual scenario; exact cause unresolved.",
+      "observed": "V413 pure toolbar, focused Ctrl+Z and clean page reproduced suppression without PUT. Diagnostic proves completely offscreen editing paper prevented ordinary Undo; manual reveal only gave real SQLite rev74. V414 genuinely reveals the same active paper and preserves its viewport across the history remount. Verified real toolbar and Ctrl+Z each PUT 200 rev74, exact page-only shape removal and unchanged controls/other pages, stable reload; independent ordinary Undo/Redo SQLite rev23/24. 64 actual linked screenshots. Optional unrelated offscreen Delete interrupted with exit 137 and remains separately queued RR-399; not counted as passing.",
       "expected": "Real canvas Undo restores only the prior objects for the same page with an atomic write; it leaves controls and all other pages unchanged. If recovered via explicit conflict report, capture reason and preserve prior state.",
       "severity": "high",
       "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
       "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "fix_version": "V414",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-230"
@@ -13921,7 +13921,8 @@
         "V399 main 405c5b4cf704be7b091b048e2866136f387b1a8b",
         "server/Editor/parts/scripts/editor-engine.js",
         "server/Editor/parts/scripts/nsp-tray.js",
-        "server/Frontend/src/legacy-surface.tsx"
+        "server/Frontend/src/legacy-surface.tsx",
+        "server/Editor/parts/scripts/v288-continuous-canvas.js"
       ]
     },
     {
@@ -15800,6 +15801,48 @@
         "server/PortfolioSqlStore.cs",
         "server/Editor/parts/scripts/v265-repository-projects.js"
       ]
+    },
+    {
+      "id": "RR-399",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 309,
+      "phase": "19-FOLLOW-UP",
+      "title": "Recheck the interrupted offscreen ordinary Delete control in an independently stable browser",
+      "type": "runtime",
+      "screen_or_flow": "Continuous canvas > normal Delete while the editing paper is outside the viewport",
+      "reproduction_steps": [
+        "Use the same benign isolated ordinary page without Hotel Context, with independent full process and viewport logs. Do not reinstall or modify production.",
+        "Record the actual focused canvas, true editing/visible identities and before-state, the normal Delete keyboard result, absence of a persisted mutation where guarded, and SQLite/reload.",
+        "Only classify a product defect if the controlled run with independent process healthy witness proves it; partial process exit 137 is not a product PASS or FAIL."
+      ],
+      "observed": "Two optional RR-353 adjacent normal Delete probes ended at exit 137 after before-shape capture and before a completed witness. No evidence yet distinguishes a host interruption from a product problem.",
+      "expected": "Other offscreen editing guards remain unchanged: no workspace mutation of a hidden active page, and no process failure. Record explicit blocker if stable replay cannot run.",
+      "severity": "medium",
+      "source_commit": "988c0b90cd50dc56198e5f2d385f5d404e1b6da6",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-353"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/optional-offscreen-delete-interruption.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/v288-continuous-canvas.js"
+      ]
     }
   ],
   "defects": [],
@@ -16843,7 +16886,8 @@
       "RR-395",
       "RR-396",
       "RR-397",
-      "RR-398"
+      "RR-398",
+      "RR-399"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -16851,11 +16895,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-347",
+    "current_task": "RR-353",
     "execution_summary": {
-      "NOT_RUN": 31,
-      "PASS": 222,
-      "FAIL": 44,
+      "NOT_RUN": 32,
+      "PASS": 223,
+      "FAIL": 43,
       "BLOCKED": 9,
       "IN_PROGRESS": 2
     },
@@ -16882,12 +16926,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-347",
-      "recorded_at": "2026-12-16T06:45:26.394103+00:00",
+      "task": "RR-353",
+      "recorded_at": "2026-12-16T07:03:39.396267+00:00",
       "execution_status": "PASS",
-      "input_commit": "f215c643e27495b9edd9110118de80fd29a6feeb",
-      "input_tree": "07fdc7af02aa8abc95d6afba44e3958375b1068e",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-347/manifest.json"
+      "input_commit": "9379860152d8a999fbe9ac089e1d119b25a0b543",
+      "input_tree": "ec65af7d02ca92e8afcfc7f6ba8a94ea74f25c7d",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -16997,12 +17041,13 @@
       "RR-395",
       "RR-396",
       "RR-397",
-      "RR-398"
+      "RR-398",
+      "RR-399"
     ],
-    "follow_up_count": 108,
-    "candidate_commit": "1ed28022bd07149b8989c27fb01f710cb44f508b",
-    "candidate_tree": "e3396788d776842d8c744a692c4c621a3392a0dd",
-    "candidate_version": "412.0.0",
+    "follow_up_count": 109,
+    "candidate_commit": "988c0b90cd50dc56198e5f2d385f5d404e1b6da6",
+    "candidate_tree": "760ea70a21af875f4013935cc6c764c19699a2f3",
+    "candidate_version": "413.0.0",
     "latest_interim_build_source_commit": "ad4466621d216740d9ba153144aa251744d736bc",
     "latest_interim_build_dll_sha256": "3c48e6960cef26ab88b0d63a9244951131f5da6d9b28c612eed96f4acfbc6fca"
   }
