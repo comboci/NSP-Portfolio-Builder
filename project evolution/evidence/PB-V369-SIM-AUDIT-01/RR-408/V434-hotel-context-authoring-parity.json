@@ -1,0 +1,72 @@
+{
+  "recordedAt": "2026-12-16T16:59:49.140Z",
+  "task": "RR-408",
+  "canonicalSourceFix": "818a78bf48afda0446f1a5e56271448868c52869",
+  "sourceTree": "5762f49b1610cd0d66ad52b4b8932231e60f4f65",
+  "generator": {
+    "oldCanonical": {
+      "sha256": "b5309854838ebf621f38212a9b38d16c4c746f9e2f76cd3ae3c18c69e981ad92",
+      "gitBlob": "14c4e997d4b109e607c129bc0705580aa3731fee",
+      "bytes": 18516
+    },
+    "candidateCanonical": {
+      "sha256": "b6b673a3a83667ee656ee91f9f13aaac7db52ae6f73ee4a74da5f4993af18b83",
+      "gitBlob": "9d3e0a9571885b0b1ebeffca28e9aca91dd6e14f",
+      "bytes": 20936
+    },
+    "unchangedShipped": {
+      "sha256": "44609cecccf0d28b00d15a3e6c93f8e1742354250fb6ddbeab6d1b5258ae3054",
+      "gitBlob": "975f4c4d7601fdd26c8bda52d7126bd540424164",
+      "bytes": 20937
+    },
+    "isolatedGenerator": true
+  },
+  "checkedInputs": [
+    [
+      "server/Editor/hotel-context.js",
+      "14c4e997d4b109e607c129bc0705580aa3731fee"
+    ],
+    [
+      "server/Editor/parts/scripts/nsp-hotel-context-ui.js",
+      "975f4c4d7601fdd26c8bda52d7126bd540424164"
+    ],
+    [
+      "server/Editor/v355-query.test.cjs",
+      "32d632ac96900f9c5492e146a7ee19130678a278"
+    ],
+    [
+      "scripts/prepare-iran-map.cjs",
+      "9bd33d713c986b43d215084062d306d3c919ecde"
+    ]
+  ],
+  "nativeShippedSourceChanged": false,
+  "gitCommitScope": "server/Editor/hotel-context.js",
+  "sourceModuleVersionChanged": false,
+  "before": {
+    "count": 24,
+    "passed": 23,
+    "failed": 1,
+    "knownFailure": "authoring alias match",
+    "sha256": "7a4bd64fe7baad8d8974a8339cb2f909ec4176ceda3089226e3e5c56a37a4be5"
+  },
+  "after": {
+    "inherited": {
+      "count": 30,
+      "passed": 30,
+      "failed": 0,
+      "sha256": "9798e86467310a053214f1326247b6b4726d0652741a6c1a7e0bfb8eeb884c58"
+    },
+    "scoped": {
+      "count": 8,
+      "passed": 8,
+      "failed": 0,
+      "sha256": "b317086312e3b1d3222424adf15aea450ed767c4b1d5f892b8daa2e38b23081a",
+      "fixtureSourceSha256": "e56c92fa3c2c512715cfef962ca31cb70647c9745729f1a2108db7eefd289427",
+      "assertions": [
+        "first connection adoption; cancellation and stale snapshot suppression; source, revision and project-scoped image cache; owner change rejects late commit; active-only repaint while loading; same-project asset body read failure leaves prior snapshot and both cached records unchanged without network writes"
+      ]
+    }
+  },
+  "limitations": "Node source-bound tests in loopback-only process; fixture boundaries for Office resources and persistence. No extra production, live Office or real browser runtime, no screenshots for this scoped static/test task.",
+  "actualGeneratorByteMatch": true
+}

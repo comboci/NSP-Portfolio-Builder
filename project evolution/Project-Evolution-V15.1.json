@@ -16251,12 +16251,14 @@
       "phase": "19-FOLLOW-UP",
       "severity": "low",
       "source_commit": "69de518b6b9ffaba3b95fd3f73c7e6bded11ee50",
-      "fix_commit": null,
+      "fix_commit": "818a78bf48afda0446f1a5e56271448868c52869",
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "verified",
+      "execution_status": "PASS",
       "execution_mode": "source_audit",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-408/V434-hotel-context-authoring-parity.json"
+      ],
       "prerequisites": [
         "RR-383"
       ],
@@ -16279,7 +16281,7 @@
         "Compare canonical server/Editor/hotel-context.js and deployed server/Editor/parts/scripts/nsp-hotel-context.js one-leading-LF convention. Verify the known differences are authoring-only before changing the canonical path.",
         "Pin shipped module bytes and use exact scoped refresh, cached/stale, failed asset retention and owner/view generation tests without using production data."
       ],
-      "observed": "Inherited query suite authoring parity assertion identified the exact mismatch on older verified V429 and V431; deployed has newer active-only refresh and grouped image loading safeguards. Shipped runtime was not changed by RR-383.",
+      "observed": "Maintained Hotel Context now round-trips through the actual isolated authoring generator to the exact unchanged shipped blob, preserving active-only scope and snapshot diagnostics. Before: 23/24 inherited Saved Query checks (alias mismatch). After: 30/30 exact inherited Saved Query and Office integration checks, plus source-bound controls for active-only repaint and failed same-project asset body retaining both cached records with no writes (eight total targeted cases, including six inherited). No deployed module/version changed and no new actual browser/Office acceptance was claimed.",
       "expected": "Keep maintained copy and actual compiled source matched without reverting the tested newer runtime, or document authoritative generator ownership and update checks.",
       "source_paths": [
         "server/Editor/hotel-context.js",
@@ -17393,13 +17395,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-408",
+    "current_task": "RR-409",
     "execution_summary": {
-      "PASS": 254,
+      "PASS": 255,
       "BLOCKED": 10,
       "FAIL": 37,
       "IN_PROGRESS": 2,
-      "NOT_RUN": 16
+      "NOT_RUN": 15
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -17424,13 +17426,13 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-407",
-      "recorded_at": "2026-12-16T16:57:30.004Z",
+      "task": "RR-408",
+      "recorded_at": "2026-12-16T16:59:49.140Z",
       "execution_status": "PASS",
-      "input_commit": "1cbdf931344911c1b2b1c1005b03b55e1383e0c7",
-      "input_tree": "f27f5f154502895983084052db2477326026f9f1",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-407/exact-detached-restore-fixture.json",
-      "scope": "Exact inherited detached planner verification across V429 and V434; separate known RR-408 failure remains."
+      "input_commit": "320f31690df96ee340bee1b91287e2b11703a8fb",
+      "input_tree": "f2ac593500218b1f58149e8163e568cfa46bf9c4",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-408/V434-hotel-context-authoring-parity.json",
+      "scope": "Authoring-only exact Hotel Context parity with inherited and source-bound scoped controls; no deployed code change."
     },
     "follow_up_ids": [
       "RR-291",
