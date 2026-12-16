@@ -9474,15 +9474,24 @@
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "source_verified",
+      "execution_status": "PASS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-255/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-255/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-255/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-255/historical-check.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-255/one-path-matrix.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-255/ownership-build.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-255/ownership-probe.cs",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-255/ownership.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-255/query.cs.txt",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-255/query.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-255/reconcile.py"
       ],
       "owner_verification": {
         "status": "pending",
@@ -9496,7 +9505,8 @@
       "source_paths": [
         "server/WorkspaceWritePolicy.cs"
       ],
-      "source_audit_focus": "validation, permissions, bounds, duplicate IDs, definitive versus uncertain writes, rollback"
+      "source_audit_focus": "validation, permissions, bounds, duplicate IDs, definitive versus uncertain writes, rollback",
+      "notes": "Exact-source audit PASS only: entire WorkspaceWritePolicy.cs 316 current lines, 10 ordinary offline controls on exact V435 DLL. Rehashed 52 historical PNGs and historical RR354 HTTP 200 / SQLite revision 20 to 21 / successful reload; no fresh HTTP, SQLite, browser or owner acceptance."
     },
     {
       "id": "RR-256",
@@ -17800,11 +17810,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-272",
+    "current_task": "RR-255",
     "execution_summary": {
-      "PASS": 272,
+      "PASS": 273,
       "BLOCKED": 11,
-      "FAIL": 30,
+      "FAIL": 29,
       "IN_PROGRESS": 2,
       "NOT_RUN": 11
     },
