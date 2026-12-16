@@ -14025,7 +14025,7 @@
       "expected": "A third normal text system fits via row/column wrap without splitting recognized English words or substituting logos; retain the exact three names and existing images.",
       "severity": "medium",
       "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
-      "fix_commit": null,
+      "fix_commit": "42305dd4a611322a23d686d96e6e6d06003edda3",
       "fix_version": "V416",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -14063,20 +14063,22 @@
         "Use the captured RR-238 genuine isolated heritage/current files and the exact archive; no production changes.",
         "Validate print-native/page-local rendering at matched raster origin and profile, clarify whether any residual represents actual content or clipping."
       ],
-      "observed": "NOT_RUN as follow-up. Measured real V361 vs V399 browser RGB discrepancies remain after an independent DPR2 control; complete authored data and photo bytes are identical. Product cause is not yet classified.",
+      "observed": "Actual V361 native print versus hash-verified genuine V399 print at same 144/288 dpi: pages 2–3 exactly pixel-equal. Page 1 actual raster delta is the V399 renderer honoring all three original ZIP authored vector masks (all tested interior/exterior alpha matches; V361 rectangle exterior 0%). Same three XObject sizes/transforms. This classifies the discrepancy, not release acceptance. RR-400 tracks current-build verification.",
       "expected": "Compare in equivalent pixel-aligned print or render origins, identify residuals and classify as antialiasing, font/renderer drift or other measured effect before certifying exact visual fidelity.",
       "severity": "medium",
       "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-238"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-357/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -15845,6 +15847,49 @@
       "source_paths": [
         "server/Editor/parts/scripts/v288-continuous-canvas.js"
       ]
+    },
+    {
+      "id": "RR-400",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 310,
+      "phase": "19-FOLLOW-UP",
+      "title": "Verify authored Resume 3 cover vector masks in the current native PDF export variants",
+      "type": "acceptance_follow_up",
+      "screen_or_flow": "Data Context, live/static snapshots, hotel images and pagination",
+      "reproduction_steps": [
+        "Use the actual isolated current main PDFs from RR-364 and the exact original ZIP hash already verified; do not alter the covers or sources.",
+        "Run the positive authored-mask alpha/placement oracle on all three actual export variants, capture the actual cover raster previews, and report app PDF result separately from physical printer."
+      ],
+      "observed": "Historical classification only: V399 native PDF matches all three authored cover masks; heritage V361 emitted rectangles instead. Current accepted RR-364 build has not been evaluated by this specific oracle.",
+      "expected": "A4 landscape and same printed placement; all three declared cover masks preserve both visible interior and transparent exterior in each 43/15/15 actual PDF.",
+      "severity": "medium",
+      "source_commit": "42305dd4a611322a23d686d96e6e6d06003edda3",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-357",
+        "RR-364"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-357/authored-mask-oracle.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/page-renderer.js",
+        "server/Editor/parts/scripts/v82-print-preflight.js"
+      ]
     }
   ],
   "defects": [],
@@ -16889,7 +16934,8 @@
       "RR-396",
       "RR-397",
       "RR-398",
-      "RR-399"
+      "RR-399",
+      "RR-400"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -16897,10 +16943,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-356",
+    "current_task": "RR-357",
     "execution_summary": {
-      "NOT_RUN": 32,
-      "PASS": 225,
+      "NOT_RUN": 31,
+      "PASS": 226,
       "FAIL": 41,
       "BLOCKED": 9,
       "IN_PROGRESS": 2
@@ -16928,12 +16974,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-356",
-      "recorded_at": "2026-12-16T07:17:36.073809+00:00",
+      "task": "RR-357",
+      "recorded_at": "2026-12-16T07:23:52.239279+00:00",
       "execution_status": "PASS",
-      "input_commit": "9fe5b85e6e36bd2d44d6aa6ddb331987c0baa914",
-      "input_tree": "e5c78276c49608dc5d009fee64c9d83ac8c8d541",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-356/manifest.json"
+      "input_commit": "42305dd4a611322a23d686d96e6e6d06003edda3",
+      "input_tree": "280c98c84214333832b47149db4d41a44db1dcf8",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-357/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -17044,9 +17090,10 @@
       "RR-396",
       "RR-397",
       "RR-398",
-      "RR-399"
+      "RR-399",
+      "RR-400"
     ],
-    "follow_up_count": 109,
+    "follow_up_count": 110,
     "candidate_commit": "988c0b90cd50dc56198e5f2d385f5d404e1b6da6",
     "candidate_tree": "760ea70a21af875f4013935cc6c764c19699a2f3",
     "candidate_version": "413.0.0",
