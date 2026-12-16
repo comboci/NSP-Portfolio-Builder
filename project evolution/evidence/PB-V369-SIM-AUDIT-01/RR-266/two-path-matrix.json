@@ -1,0 +1,294 @@
+{
+  "pinned": {
+    "task": "RR-266",
+    "productCommit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+    "reviewedLines": 322,
+    "entries": [
+      {
+        "path": "server/Frontend/src/inline-actions.ts",
+        "git_blob": "a71c396bccd4efa37157ac4d9ac68c7c06085214",
+        "sha256": "6b2420316adc28f38ee59096179bf03bea27adb7f9e4e48ba0689b9b1680d097",
+        "lines": 81,
+        "contiguous_reviewed_ranges": [
+          [
+            1,
+            42
+          ],
+          [
+            43,
+            65
+          ],
+          [
+            66,
+            81
+          ]
+        ]
+      },
+      {
+        "path": "server/Frontend/src/legacy-surface.tsx",
+        "git_blob": "b86c3e3fd5f10850189e7c49a565fc3daeeccda6",
+        "sha256": "931e057e130f4db48259325ae1111da48ac8ab1e756785a0e95a7840b47add18",
+        "lines": 241,
+        "contiguous_reviewed_ranges": [
+          [
+            1,
+            64
+          ],
+          [
+            65,
+            113
+          ],
+          [
+            114,
+            155
+          ],
+          [
+            156,
+            217
+          ],
+          [
+            218,
+            241
+          ]
+        ]
+      }
+    ]
+  },
+  "current": "d3d8a00a158be06e885a26968fa1fd6657e357fd",
+  "rows": [
+    {
+      "path": "server/Frontend/src/inline-actions.ts",
+      "pinned": {
+        "path": "server/Frontend/src/inline-actions.ts",
+        "git_blob": "a71c396bccd4efa37157ac4d9ac68c7c06085214",
+        "sha256": "6b2420316adc28f38ee59096179bf03bea27adb7f9e4e48ba0689b9b1680d097",
+        "lines": 81,
+        "contiguous_reviewed_ranges": [
+          [
+            1,
+            42
+          ],
+          [
+            43,
+            65
+          ],
+          [
+            66,
+            81
+          ]
+        ]
+      },
+      "sha256Current": "62d512c5c8f28cc9fdb3152f7d53aebd93a14818fecf3351820dc00fb552c8e8",
+      "gitBlobCurrent": "15334ae5d80b0bfc5488a7450bfb6f89a8970ca4",
+      "currentLines": 90,
+      "opcodes": [
+        [
+          "equal",
+          0,
+          58,
+          0,
+          58
+        ],
+        [
+          "replace",
+          58,
+          59,
+          58,
+          68
+        ],
+        [
+          "equal",
+          59,
+          81,
+          68,
+          90
+        ]
+      ],
+      "deltaRereview": [
+        {
+          "currentRange": [
+            59,
+            68
+          ],
+          "review": "AST chooses explicit =, +=, -=, *=; reject ordinary unsupported op before either operand; RHS and then prior value, existing assign ownership, exact arithmetic tested."
+        }
+      ],
+      "carriedExactLineSpans": [
+        {
+          "prior": [
+            1,
+            58
+          ],
+          "current": [
+            1,
+            58
+          ]
+        },
+        {
+          "prior": [
+            60,
+            81
+          ],
+          "current": [
+            69,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "path": "server/Frontend/src/legacy-surface.tsx",
+      "pinned": {
+        "path": "server/Frontend/src/legacy-surface.tsx",
+        "git_blob": "b86c3e3fd5f10850189e7c49a565fc3daeeccda6",
+        "sha256": "931e057e130f4db48259325ae1111da48ac8ab1e756785a0e95a7840b47add18",
+        "lines": 241,
+        "contiguous_reviewed_ranges": [
+          [
+            1,
+            64
+          ],
+          [
+            65,
+            113
+          ],
+          [
+            114,
+            155
+          ],
+          [
+            156,
+            217
+          ],
+          [
+            218,
+            241
+          ]
+        ]
+      },
+      "sha256Current": "c6f8c829ea7935542710c6939f004796e53dfff69cf0a89e31450c457c314a8e",
+      "gitBlobCurrent": "f0c859a18ad9c3fcf63b30c3dd8d13bbbfb42a9d",
+      "currentLines": 321,
+      "opcodes": [
+        [
+          "equal",
+          0,
+          165,
+          0,
+          165
+        ],
+        [
+          "replace",
+          165,
+          166,
+          165,
+          170
+        ],
+        [
+          "equal",
+          166,
+          221,
+          170,
+          225
+        ],
+        [
+          "insert",
+          221,
+          221,
+          225,
+          287
+        ],
+        [
+          "equal",
+          221,
+          231,
+          287,
+          297
+        ],
+        [
+          "replace",
+          231,
+          232,
+          297,
+          312
+        ],
+        [
+          "equal",
+          232,
+          241,
+          312,
+          321
+        ]
+      ],
+      "deltaRereview": [
+        {
+          "currentRange": [
+            166,
+            170
+          ],
+          "review": "Preserves the native page-stack composition with ImperativeSurface to keep virtualized clip, geometry and dock. Normal desktop/narrow/browser V405 and embedded canvas/drag proof separately registered in RR-312."
+        },
+        {
+          "currentRange": [
+            226,
+            287
+          ],
+          "review": "Only marked template chooser boundary. Scroll-safe actual search focus, available guards, shadow-root active element and local Tab wrapping; remember current focus during nested prompt; unsubscribe/remove listeners and restore only the live same workspace/portfolio/page if no other modal retains focus. RR-384 actual keyboard and SQLite no-op checks retain lineage."
+        },
+        {
+          "currentRange": [
+            298,
+            312
+          ],
+          "review": "Restricts delayed Ant entry focus override and trigger restoration to template chooser, and suppresses late entry focus for Page Number form without changing native save dispatch. Links V402 RR-303 and V432 RR-384."
+        }
+      ],
+      "carriedExactLineSpans": [
+        {
+          "prior": [
+            1,
+            165
+          ],
+          "current": [
+            1,
+            165
+          ]
+        },
+        {
+          "prior": [
+            167,
+            221
+          ],
+          "current": [
+            171,
+            225
+          ]
+        },
+        {
+          "prior": [
+            222,
+            231
+          ],
+          "current": [
+            288,
+            297
+          ]
+        },
+        {
+          "prior": [
+            233,
+            241
+          ],
+          "current": [
+            313,
+            321
+          ]
+        }
+      ]
+    }
+  ],
+  "currentTree": "2108f6f0b70c8318e1a0b1c50e144d676eed615e",
+  "changedLinesRereviewed": 92,
+  "exactCarriedLines": 319,
+  "currentLines": 411
+}

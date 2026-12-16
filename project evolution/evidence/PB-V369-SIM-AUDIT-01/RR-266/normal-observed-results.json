@@ -1,0 +1,95 @@
+{
+  "scope": "Known harmless in-process authored commands and native EventTarget event; TSX transpiled for syntax only, no browser/GUI claims.",
+  "node": "v24.24.0",
+  "versions": {
+    "esbuild": "0.28.2",
+    "@babel/parser": "7.29.8"
+  },
+  "compilerOutputs": {
+    "pinned": "5b4ad52c41fbfb3214ea27f84888511b0882e64f5e0975e602015a8c7866f813",
+    "current": "2e7f68254c32505d44f4649ca27388d690fd6820c2afd77c7637476a35d34d66",
+    "legacyAdapter": "6ef4bd1881587aca09072108b8c0170494eec4ac484966b0c6c287a9d5f88f95"
+  },
+  "control": [
+    {
+      "name": "=",
+      "observed": {
+        "pinnedReturn": 2,
+        "currentReturn": 2,
+        "currentState": 2
+      }
+    },
+    {
+      "name": "+=",
+      "observed": {
+        "pinnedReturn": 8,
+        "currentReturn": 8,
+        "currentState": 8
+      }
+    },
+    {
+      "name": "-=",
+      "observed": {
+        "pinnedReturn": 4,
+        "currentReturn": 4,
+        "currentState": 4
+      }
+    },
+    {
+      "name": "*=",
+      "observed": {
+        "pinnedReturn": 2,
+        "currentReturn": 12,
+        "currentState": 12
+      }
+    },
+    {
+      "name": "nested quantity",
+      "observed": {
+        "quantity": 12
+      }
+    },
+    {
+      "name": "ordinary text addition",
+      "observed": {
+        "caption": "AB"
+      }
+    },
+    {
+      "name": "one ordinary RHS invocation",
+      "observed": 1
+    },
+    {
+      "name": "normal native click event and cancellation",
+      "observed": {
+        "eventCount": 1,
+        "seen": "click",
+        "defaultPrevented": true
+      }
+    },
+    {
+      "name": "method receiver retained",
+      "observed": 2
+    },
+    {
+      "name": "element-like this identity",
+      "observed": "Ordinary field"
+    },
+    {
+      "name": "ordinary callback lexical binding",
+      "observed": 12
+    },
+    {
+      "name": "local declaration, branch and return",
+      "observed": 5
+    },
+    {
+      "name": "missing ordinary command reports error",
+      "observed": true
+    },
+    {
+      "name": "unsupported plain numeric operator leaves state intact",
+      "observed": 6
+    }
+  ]
+}
