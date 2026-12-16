@@ -1,0 +1,183 @@
+{
+  "detached": [
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "old": "PASS",
+      "candidate": "PASS"
+    },
+    {
+      "width": 390,
+      "scrollWidth": 391,
+      "old": "PASS",
+      "candidate": "PASS"
+    },
+    {
+      "width": 390,
+      "scrollWidth": 392,
+      "old": "PASS",
+      "candidate": "EXPECTED_FAIL"
+    },
+    {
+      "width": 390,
+      "scrollWidth": 820,
+      "old": "PASS",
+      "candidate": "EXPECTED_FAIL"
+    },
+    {
+      "width": 1600,
+      "scrollWidth": 1600,
+      "old": "PASS",
+      "candidate": "PASS"
+    },
+    {
+      "width": 1600,
+      "scrollWidth": 1601,
+      "old": "PASS",
+      "candidate": "PASS"
+    },
+    {
+      "width": 1600,
+      "scrollWidth": 1602,
+      "old": "PASS",
+      "candidate": "EXPECTED_FAIL"
+    },
+    {
+      "width": 1600,
+      "scrollWidth": 2030,
+      "old": "PASS",
+      "candidate": "EXPECTED_FAIL"
+    }
+  ],
+  "chromium": [
+    {
+      "case": "nested-fit",
+      "measured": {
+        "viewport": 390,
+        "root": 390,
+        "nested": 820,
+        "nestedClient": 346,
+        "dir": "rtl"
+      },
+      "candidate": "PASS",
+      "capture": {
+        "file": "results/nested-fit-mobile.png",
+        "sha256": "c0ea6d04f9d15709bc041b42577a83edd2a184aa4df36cbedd0e672ef58f5d40"
+      }
+    },
+    {
+      "case": "one-pixel",
+      "measured": {
+        "viewport": 390,
+        "root": 391,
+        "nested": 820,
+        "nestedClient": 346,
+        "dir": "rtl"
+      },
+      "candidate": "PASS",
+      "capture": {
+        "file": "results/one-pixel-mobile.png",
+        "sha256": "3134da3a8dc37a80bdd6a1b16c2f4fa9c6e59aa7e02c5ecc6a0cabe9a23a83cc"
+      }
+    },
+    {
+      "case": "two-pixels",
+      "measured": {
+        "viewport": 390,
+        "root": 392,
+        "nested": 346,
+        "nestedClient": 346,
+        "dir": "rtl"
+      },
+      "candidate": "EXPECTED_FAIL",
+      "capture": {
+        "file": "results/two-pixels-mobile.png",
+        "sha256": "056147b2ee0e92bb00943bdc7dc7d27a2dc8e7c3a9953e43c41956c4286bcf1f"
+      }
+    },
+    {
+      "case": "root-overflow",
+      "measured": {
+        "viewport": 390,
+        "root": 820,
+        "nested": 820,
+        "nestedClient": 346,
+        "dir": "rtl"
+      },
+      "candidate": "EXPECTED_FAIL",
+      "capture": {
+        "file": "results/root-overflow-mobile.png",
+        "sha256": "df9aacc766b6da4b7a6690338b74f3ccc73d277eb80c90a043d551a77c965ca6"
+      }
+    }
+  ],
+  "desktop": {
+    "viewport": 1600,
+    "root": 1600,
+    "nested": 1556,
+    "nestedClient": 1556,
+    "dir": "rtl",
+    "capture": {
+      "file": "results/desktop-unchanged-fixture.png",
+      "sha256": "266dbe50dd435cf123df9579396ae48847cfde3745e0e631942102cd835539ff"
+    }
+  },
+  "fixtures": {
+    "nested-fit": {
+      "root": 0,
+      "nested": 820
+    },
+    "one-pixel": {
+      "root": 1,
+      "nested": 820
+    },
+    "two-pixels": {
+      "root": 2,
+      "nested": 0
+    },
+    "root-overflow": {
+      "root": 430,
+      "nested": 820
+    }
+  },
+  "network": [
+    {
+      "path": "/nested-fit",
+      "method": "GET"
+    },
+    {
+      "path": "/nested-fit",
+      "method": "GET"
+    },
+    {
+      "path": "/nested-fit",
+      "method": "GET"
+    },
+    {
+      "path": "/one-pixel",
+      "method": "GET"
+    },
+    {
+      "path": "/one-pixel",
+      "method": "GET"
+    },
+    {
+      "path": "/two-pixels",
+      "method": "GET"
+    },
+    {
+      "path": "/two-pixels",
+      "method": "GET"
+    },
+    {
+      "path": "/root-overflow",
+      "method": "GET"
+    },
+    {
+      "path": "/root-overflow",
+      "method": "GET"
+    }
+  ],
+  "nonMobileSourceByteIdentical": true,
+  "version": "151.0.7922.34"
+}
