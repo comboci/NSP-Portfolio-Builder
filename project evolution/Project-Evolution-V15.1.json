@@ -6028,14 +6028,14 @@
         "Add Page Number and Data Grid/control using current registry, choose positions and fields, try duplicate number, add/reorder pages.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Starting actual Page Number singleton/position/format/reorder/new-page checks and current Data Grid/control registry in disposable V388 Chromium and SQLite; no subcase counted until performed.",
+      "observed": "Actual V388 Page Number dialog selected Persian digits and top-left margin, confirmed all five independent page renders, reopen/cancel did not create duplicate or write, new/reordered pages renumber and exactly one portfolio-owned number remains. Actual current Control toolbox added Hotel Context, selected one seeded named projects query and loaded 40 records via isolated genuine HTTP calls to the Office simulator. User-facing React QueryBuilder preview returned exactly registered IDs 1001–1040 in current field grid with distinct IDs; no duplicate bindings. Independently reopened SQLite matched portfolio control, snapshot, Page Number and scoped order; integrity OK zero FK. RR-335 exact accessibility name defect separately remains open. No real Office/owner acceptance.",
       "expected": "Single permitted number per portfolio; values/format updated; data grid reflects selected source, no duplicate bindings.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -6053,7 +6053,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-171",
@@ -6068,21 +6068,23 @@
         "Use actual React file chooser with multiple PNG/JPEG/WebP fixtures, including same filename different bytes.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Starting actual private owner-scope library import with multiple PNG/JPEG/WebP, same filename different bytes, actual file chooser, digest/ID and fresh reload against disposable real SQLite.",
       "expected": "Files uploaded once, SHA/IDs correct, private owner scope and reload verified.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-171/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -6091,7 +6093,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-172",
@@ -12835,8 +12837,8 @@
       "expected": "Explicit no capture/refresh/no automatically open state in actual UI, still no fixture browser download or embedded site content, supported label and safe HTTP(S) print URI unchanged.",
       "severity": "high",
       "source_commit": "3aa526e48b3da40638aaa00d142c996fe45bd386",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "dfdf5c8d21e5ce6106a6819fed60ac0de359d1ad",
+      "fix_version": "V388",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -12858,6 +12860,49 @@
       "updated_at": "2026-12-15",
       "source_paths": [
         "server/Editor/parts/scripts/nsp-website.js"
+      ]
+    },
+    {
+      "id": "RR-335",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 245,
+      "phase": "19-FOLLOW-UP",
+      "title": "Give Page Number dialog selects concise accessible names",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Portfolio Page Number dialog / actual React Ant combobox accessibility",
+      "reproduction_steps": [
+        "Open portfolio Page Number dialog, read the visible Ant combobox ARIA labels for Number Format, Position, Shape and alignments.",
+        "Compare with the adjacent user-visible field label; enable accessible query by exact label in desktop browser.",
+        "Verify instrumented keyboard change to Persian and position, DOM/SQLite persisted state and independent page rendering remain correct."
+      ],
+      "observed": "Actual reachable V388 Page Number React modal combobox ARIA labels append every option label; exact visible field label not discoverable in Chromium. Visual selection/persistence tested independently and passed. Narrow accessible name correction remains open.",
+      "expected": "Accessible names are the adjacent field labels only, options are independently discoverable, and real persistence/number rendering still pass.",
+      "severity": "high",
+      "source_commit": "dfdf5c8d21e5ce6106a6819fed60ac0de359d1ad",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-170"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-335/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/editor-engine.js",
+        "server/Frontend/src/legacy-surface.tsx"
       ]
     }
   ],
@@ -13812,11 +13857,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-170",
+    "current_task": "RR-171",
     "execution_summary": {
-      "NOT_RUN": 123,
-      "PASS": 101,
-      "FAIL": 13,
+      "NOT_RUN": 122,
+      "PASS": 102,
+      "FAIL": 14,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
     },
@@ -13843,12 +13888,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-170",
-      "recorded_at": "2026-12-15T23:58:21.839635+00:00",
+      "task": "RR-171",
+      "recorded_at": "2026-12-16T00:04:07.843308+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "3aa526e48b3da40638aaa00d142c996fe45bd386",
-      "input_tree": "151e251f3f51968f809a7197dbac5012b1deec86",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-170/manifest.json"
+      "input_commit": "dfdf5c8d21e5ce6106a6819fed60ac0de359d1ad",
+      "input_tree": "9ed0dcce3d1a13573e1cb43c0d4d767cf8787ff2",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-171/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
