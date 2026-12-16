@@ -1,0 +1,712 @@
+{
+  "scope": "Disposable actual Portfolio-generated database cloned via sqlite backup; independent official schema-3 and actual native migrations 001\u2013013; ordinary invalid fixture controls; CLI only; every audited file opened read-only and remained exact.",
+  "main": "1db5ebc2d0de32bbdfa65a4dec7679d61b3334ab",
+  "tree": "dc7acf7349cd912f9c060593d423fee40dd7b3d7",
+  "sqlite": "3.55.0",
+  "python": "3.12.16",
+  "schemaSha256": "cbcfbd4d054003deab61bdbf6c920b5d1a7d591ba91c80c9bbd9d10f62d03e08",
+  "migrations": [
+    {
+      "file": "001.sql",
+      "sha256": "c23088aeb0055cfb222f068e93ebb2f797ff5a6d5b4da209fd6e7421f8fb513e"
+    },
+    {
+      "file": "002.sql",
+      "sha256": "354e6a1f9129eaec202a5b4cdfed5dae85c02f30191f385196f744b42969d212"
+    },
+    {
+      "file": "003.sql",
+      "sha256": "e7e969178e7f4f05fa9c4cd48c7464b939fe0bda98f7efef21f10322e880a80f"
+    },
+    {
+      "file": "004.sql",
+      "sha256": "2f16336faf09fd64c5c106cee11de264ce5c780aa8e654601b8020f0212fd3f6"
+    },
+    {
+      "file": "005.sql",
+      "sha256": "7bafcef337608f3e70264a5d61ee8fc705566b14467b87f77b6e7e4fb34e0c14"
+    },
+    {
+      "file": "006.sql",
+      "sha256": "bb68264427c3e294f4b32d3d6a2cfd489e088ca471b98a17f9c498eb7201fa3c"
+    },
+    {
+      "file": "007.sql",
+      "sha256": "ab7f8d614b8550a35a1db35ef85d380ac8074ba9a634855315af136b26601539"
+    },
+    {
+      "file": "008.sql",
+      "sha256": "b1de2e2e8612ff7bc10c420795c60d91a416f23f304c38ebd38d50d2f97b3f7e"
+    },
+    {
+      "file": "009.sql",
+      "sha256": "5bf80fba2062bdf629a69979c686bd112d8cd90898ddded38398ab44941ebf67"
+    },
+    {
+      "file": "010.sql",
+      "sha256": "27a964e90b640a48e8212b54606776d5b8484a9419c0c0a6f10253d17413aec8"
+    },
+    {
+      "file": "011.sql",
+      "sha256": "ad427f495f2af4ffb5cd51af3860f8d78cc8d8402fb25a57edd7a1bb50df50a7"
+    },
+    {
+      "file": "012.sql",
+      "sha256": "91b4712c432dfa0e3960f9144a5bcffb846fc263018f34c12beb09b2ec9737e9"
+    },
+    {
+      "file": "013.sql",
+      "sha256": "02282b7d4a2e1e0f16e7c05a3a48d382753cff227b412dc04c44ff5a3f9dc15b"
+    }
+  ],
+  "oldToolSha256": "f2747e8ddafee2142ec861fb0c210c9ce838637e7f4ad56335584b8a8ba810e0",
+  "candidateToolSha256": "ee52d183e50ed1620a4d0d5eeb740fd7755d2d8f885e82c61a1d595c73046449",
+  "verifiedLegacyReportUnchanged": true,
+  "priorFixtureNote": "First PK-negative declaration removed a referenced parent key and SQLite correctly returned foreign key mismatch exit 2; chose a leaf key so structured missing-PK result could be independently witnessed.",
+  "actualServerIndependentFacts": {
+    "application_id": [
+      [
+        1314082896
+      ]
+    ],
+    "user_version": [
+      [
+        3
+      ]
+    ],
+    "integrity_check": [
+      [
+        "ok"
+      ]
+    ],
+    "foreign_key_check": []
+  },
+  "auditedInputMode": "0444 file, sqlite mode=ro and candidate PRAGMA query_only=ON; no DB writes/migrations by auditor",
+  "results": [
+    {
+      "case": "server-actual-app-snapshot.db",
+      "tool": "as-committed",
+      "exit": 1,
+      "dbSha256Unchanged": "31a028243f1a939aa0d7152684c25610ae85b2e936aa43eb774a1dabb6537480",
+      "dbMtimeUnchanged": true,
+      "noSidecarsCreated": true,
+      "report": {
+        "sqlite_schema_version": 3,
+        "integrity_check": "ok",
+        "foreign_key_violations": [],
+        "missing_tables": [
+          "asset_files",
+          "automatic_backup_asset_refs",
+          "backups",
+          "design_scene_elements",
+          "design_scene_groups",
+          "design_scene_layers",
+          "design_scene_projection_issues",
+          "design_scene_template_links",
+          "design_scenes",
+          "global_template_dependencies",
+          "image_backup_refs",
+          "image_files",
+          "image_page_private_refs",
+          "image_page_public_refs",
+          "image_project_owners",
+          "image_public_catalog",
+          "image_refs",
+          "image_template_public_refs",
+          "image_usage_edges",
+          "images",
+          "named_backup_asset_refs",
+          "named_backups",
+          "pages",
+          "projects",
+          "reference_migration_issues",
+          "scene_entities",
+          "scene_links",
+          "schema_migrations",
+          "shared_styles",
+          "shared_template_context",
+          "shared_templates",
+          "storage_format_meta",
+          "style_page_element_refs",
+          "style_reference_issues",
+          "style_template_element_refs",
+          "templates",
+          "workspace_pages",
+          "workspace_portfolios",
+          "workspace_projects",
+          "workspace_write_revision"
+        ],
+        "ok": false
+      },
+      "stderr": ""
+    },
+    {
+      "case": "legacy-migrated.db",
+      "tool": "as-committed",
+      "exit": 0,
+      "dbSha256Unchanged": "a213524561c4fd1de39aff7858f0676552f2754a28d45f05f35e2d9b62d9818d",
+      "dbMtimeUnchanged": true,
+      "noSidecarsCreated": true,
+      "report": {
+        "sqlite_schema_version": 13,
+        "integrity_check": "ok",
+        "foreign_key_violations": [],
+        "missing_tables": [],
+        "counts": {
+          "asset_files": 0,
+          "automatic_backup_asset_refs": 0,
+          "backups": 0,
+          "design_scene_elements": 0,
+          "design_scene_groups": 0,
+          "design_scene_layers": 0,
+          "design_scene_projection_issues": 0,
+          "design_scene_template_links": 0,
+          "design_scenes": 0,
+          "global_template_dependencies": 0,
+          "image_backup_refs": 0,
+          "image_files": 0,
+          "image_page_private_refs": 0,
+          "image_page_public_refs": 0,
+          "image_project_owners": 0,
+          "image_public_catalog": 0,
+          "image_refs": 0,
+          "image_template_public_refs": 0,
+          "image_usage_edges": 0,
+          "images": 0,
+          "named_backup_asset_refs": 0,
+          "named_backups": 0,
+          "pages": 0,
+          "projects": 0,
+          "reference_migration_issues": 0,
+          "scene_entities": 0,
+          "scene_links": 0,
+          "schema_migrations": 13,
+          "shared_styles": 0,
+          "shared_template_context": 0,
+          "shared_templates": 0,
+          "storage_format_meta": 1,
+          "style_page_element_refs": 0,
+          "style_reference_issues": 0,
+          "style_template_element_refs": 0,
+          "templates": 0,
+          "workspace_pages": 0,
+          "workspace_portfolios": 0,
+          "workspace_projects": 0,
+          "workspace_write_revision": 1
+        },
+        "orphan_backup_image_refs": 0,
+        "pages_without_scene_projection": 0,
+        "templates_without_scene_projection": 0,
+        "historical_scene_projection_issues": 0,
+        "workspace_revision": 0,
+        "pages_with_invalid_revision": 0,
+        "style_reference_migration_issues": 0,
+        "orphan_usage_assets": 0,
+        "historical_migration_issues": 0,
+        "unmapped_legacy_backup_refs": 0,
+        "unmapped_legacy_image_usage": 0,
+        "ok": true
+      },
+      "stderr": ""
+    },
+    {
+      "case": "legacy-migrated.db",
+      "tool": "candidate",
+      "exit": 0,
+      "dbSha256Unchanged": "a213524561c4fd1de39aff7858f0676552f2754a28d45f05f35e2d9b62d9818d",
+      "dbMtimeUnchanged": true,
+      "noSidecarsCreated": true,
+      "report": {
+        "sqlite_schema_version": 13,
+        "integrity_check": "ok",
+        "foreign_key_violations": [],
+        "missing_tables": [],
+        "counts": {
+          "asset_files": 0,
+          "automatic_backup_asset_refs": 0,
+          "backups": 0,
+          "design_scene_elements": 0,
+          "design_scene_groups": 0,
+          "design_scene_layers": 0,
+          "design_scene_projection_issues": 0,
+          "design_scene_template_links": 0,
+          "design_scenes": 0,
+          "global_template_dependencies": 0,
+          "image_backup_refs": 0,
+          "image_files": 0,
+          "image_page_private_refs": 0,
+          "image_page_public_refs": 0,
+          "image_project_owners": 0,
+          "image_public_catalog": 0,
+          "image_refs": 0,
+          "image_template_public_refs": 0,
+          "image_usage_edges": 0,
+          "images": 0,
+          "named_backup_asset_refs": 0,
+          "named_backups": 0,
+          "pages": 0,
+          "projects": 0,
+          "reference_migration_issues": 0,
+          "scene_entities": 0,
+          "scene_links": 0,
+          "schema_migrations": 13,
+          "shared_styles": 0,
+          "shared_template_context": 0,
+          "shared_templates": 0,
+          "storage_format_meta": 1,
+          "style_page_element_refs": 0,
+          "style_reference_issues": 0,
+          "style_template_element_refs": 0,
+          "templates": 0,
+          "workspace_pages": 0,
+          "workspace_portfolios": 0,
+          "workspace_projects": 0,
+          "workspace_write_revision": 1
+        },
+        "orphan_backup_image_refs": 0,
+        "pages_without_scene_projection": 0,
+        "templates_without_scene_projection": 0,
+        "historical_scene_projection_issues": 0,
+        "workspace_revision": 0,
+        "pages_with_invalid_revision": 0,
+        "style_reference_migration_issues": 0,
+        "orphan_usage_assets": 0,
+        "historical_migration_issues": 0,
+        "unmapped_legacy_backup_refs": 0,
+        "unmapped_legacy_image_usage": 0,
+        "ok": true
+      },
+      "stderr": ""
+    },
+    {
+      "case": "server-actual-app-snapshot.db",
+      "tool": "candidate",
+      "exit": 0,
+      "dbSha256Unchanged": "31a028243f1a939aa0d7152684c25610ae85b2e936aa43eb774a1dabb6537480",
+      "dbMtimeUnchanged": true,
+      "noSidecarsCreated": true,
+      "report": {
+        "database_kind": "portfolio_server_sqlite",
+        "application_id": 1314082896,
+        "sqlite_schema_version": 3,
+        "integrity_check": "ok",
+        "foreign_key_violations": [],
+        "missing_tables": [],
+        "missing_columns": {},
+        "tables_missing_required_primary_keys": [],
+        "tables_missing_required_foreign_keys": [],
+        "schema_errors": [],
+        "schema_migrations": [
+          1,
+          2,
+          3
+        ],
+        "counts": {
+          "PB_Asset": 24,
+          "PB_Backup": 0,
+          "PB_Page": 5,
+          "PB_Portfolio": 2,
+          "PB_Project": 3,
+          "PB_ProjectAsset": 0,
+          "PB_Schema": 3,
+          "PB_Workspace": 1
+        },
+        "ok": true
+      },
+      "stderr": ""
+    },
+    {
+      "case": "canonical-schema3.db",
+      "tool": "candidate",
+      "exit": 0,
+      "dbSha256Unchanged": "7e9daa72c5407eb981c9d72d43609b2554b5b2a5d952516d2ab7ba7c4be8d5ca",
+      "dbMtimeUnchanged": true,
+      "noSidecarsCreated": true,
+      "report": {
+        "database_kind": "portfolio_server_sqlite",
+        "application_id": 1314082896,
+        "sqlite_schema_version": 3,
+        "integrity_check": "ok",
+        "foreign_key_violations": [],
+        "missing_tables": [],
+        "missing_columns": {},
+        "tables_missing_required_primary_keys": [],
+        "tables_missing_required_foreign_keys": [],
+        "schema_errors": [],
+        "schema_migrations": [
+          1,
+          2,
+          3
+        ],
+        "counts": {
+          "PB_Asset": 0,
+          "PB_Backup": 0,
+          "PB_Page": 0,
+          "PB_Portfolio": 0,
+          "PB_Project": 0,
+          "PB_ProjectAsset": 0,
+          "PB_Schema": 3,
+          "PB_Workspace": 0
+        },
+        "ok": true
+      },
+      "stderr": ""
+    },
+    {
+      "case": "wrong-application-id.db",
+      "tool": "candidate",
+      "exit": 1,
+      "dbSha256Unchanged": "b241b1c95acb682a3df061d820e64bf835725041534cce66e79a77aa8a1ed3e8",
+      "dbMtimeUnchanged": true,
+      "noSidecarsCreated": true,
+      "report": {
+        "database_kind": "portfolio_server_sqlite",
+        "application_id": 0,
+        "sqlite_schema_version": 3,
+        "integrity_check": "ok",
+        "foreign_key_violations": [],
+        "missing_tables": [],
+        "missing_columns": {},
+        "tables_missing_required_primary_keys": [],
+        "tables_missing_required_foreign_keys": [],
+        "schema_errors": [
+          "Unexpected server application_id"
+        ],
+        "schema_migrations": [
+          1,
+          2,
+          3
+        ],
+        "counts": {
+          "PB_Asset": 0,
+          "PB_Backup": 0,
+          "PB_Page": 0,
+          "PB_Portfolio": 0,
+          "PB_Project": 0,
+          "PB_ProjectAsset": 0,
+          "PB_Schema": 3,
+          "PB_Workspace": 0
+        },
+        "ok": false
+      },
+      "stderr": ""
+    },
+    {
+      "case": "wrong-user-version.db",
+      "tool": "candidate",
+      "exit": 1,
+      "dbSha256Unchanged": "896fa0d56d5d82d76cf44a35caf50802c99bc902799b26686a29e648d827a11d",
+      "dbMtimeUnchanged": true,
+      "noSidecarsCreated": true,
+      "report": {
+        "database_kind": "portfolio_server_sqlite",
+        "application_id": 1314082896,
+        "sqlite_schema_version": 2,
+        "integrity_check": "ok",
+        "foreign_key_violations": [],
+        "missing_tables": [],
+        "missing_columns": {},
+        "tables_missing_required_primary_keys": [],
+        "tables_missing_required_foreign_keys": [],
+        "schema_errors": [
+          "Unsupported server user_version"
+        ],
+        "schema_migrations": [
+          1,
+          2,
+          3
+        ],
+        "counts": {
+          "PB_Asset": 0,
+          "PB_Backup": 0,
+          "PB_Page": 0,
+          "PB_Portfolio": 0,
+          "PB_Project": 0,
+          "PB_ProjectAsset": 0,
+          "PB_Schema": 3,
+          "PB_Workspace": 0
+        },
+        "ok": false
+      },
+      "stderr": ""
+    },
+    {
+      "case": "missing-workspace.db",
+      "tool": "candidate",
+      "exit": 1,
+      "dbSha256Unchanged": "3340bd651ba2a90152fec3eb104e32d1c52c8c847cb9b02606e4c5511fb5f62f",
+      "dbMtimeUnchanged": true,
+      "noSidecarsCreated": true,
+      "report": {
+        "database_kind": "portfolio_server_sqlite",
+        "application_id": 1314082896,
+        "sqlite_schema_version": 3,
+        "integrity_check": "ok",
+        "foreign_key_violations": [],
+        "missing_tables": [
+          "PB_Workspace"
+        ],
+        "missing_columns": {},
+        "tables_missing_required_primary_keys": [],
+        "tables_missing_required_foreign_keys": [],
+        "schema_errors": [],
+        "ok": false
+      },
+      "stderr": ""
+    },
+    {
+      "case": "missing-project-column.db",
+      "tool": "candidate",
+      "exit": 1,
+      "dbSha256Unchanged": "678c8bda78af6b3c86d03f753f486443777b596ccdcceea490fc319d9bb4c185",
+      "dbMtimeUnchanged": true,
+      "noSidecarsCreated": true,
+      "report": {
+        "database_kind": "portfolio_server_sqlite",
+        "application_id": 1314082896,
+        "sqlite_schema_version": 3,
+        "integrity_check": "ok",
+        "foreign_key_violations": [],
+        "missing_tables": [],
+        "missing_columns": {
+          "PB_Project": [
+            "Name"
+          ]
+        },
+        "tables_missing_required_primary_keys": [],
+        "tables_missing_required_foreign_keys": [],
+        "schema_errors": [],
+        "ok": false
+      },
+      "stderr": ""
+    },
+    {
+      "case": "missing-primary-key.db",
+      "tool": "candidate",
+      "exit": 1,
+      "dbSha256Unchanged": "abec91fc0fe4bfc3b0a45ae3b00c04b4daebf420f7dc00e35de93a9ab7871664",
+      "dbMtimeUnchanged": true,
+      "noSidecarsCreated": true,
+      "report": {
+        "database_kind": "portfolio_server_sqlite",
+        "application_id": 1314082896,
+        "sqlite_schema_version": 3,
+        "integrity_check": "ok",
+        "foreign_key_violations": [],
+        "missing_tables": [],
+        "missing_columns": {},
+        "tables_missing_required_primary_keys": [
+          "PB_ProjectAsset"
+        ],
+        "tables_missing_required_foreign_keys": [],
+        "schema_errors": [],
+        "schema_migrations": [
+          1,
+          2,
+          3
+        ],
+        "counts": {
+          "PB_Asset": 0,
+          "PB_Backup": 0,
+          "PB_Page": 0,
+          "PB_Portfolio": 0,
+          "PB_Project": 0,
+          "PB_ProjectAsset": 0,
+          "PB_Schema": 3,
+          "PB_Workspace": 0
+        },
+        "ok": false
+      },
+      "stderr": ""
+    },
+    {
+      "case": "missing-declared-foreign-key.db",
+      "tool": "candidate",
+      "exit": 1,
+      "dbSha256Unchanged": "2fb2f334db3c3d4fd72f98a4da4d4bad4ffc19b7b38ad3bfade2a5771017ad4f",
+      "dbMtimeUnchanged": true,
+      "noSidecarsCreated": true,
+      "report": {
+        "database_kind": "portfolio_server_sqlite",
+        "application_id": 1314082896,
+        "sqlite_schema_version": 3,
+        "integrity_check": "ok",
+        "foreign_key_violations": [],
+        "missing_tables": [],
+        "missing_columns": {},
+        "tables_missing_required_primary_keys": [],
+        "tables_missing_required_foreign_keys": [
+          "PB_Portfolio"
+        ],
+        "schema_errors": [],
+        "schema_migrations": [
+          1,
+          2,
+          3
+        ],
+        "counts": {
+          "PB_Asset": 0,
+          "PB_Backup": 0,
+          "PB_Page": 0,
+          "PB_Portfolio": 0,
+          "PB_Project": 0,
+          "PB_ProjectAsset": 0,
+          "PB_Schema": 3,
+          "PB_Workspace": 0
+        },
+        "ok": false
+      },
+      "stderr": ""
+    },
+    {
+      "case": "incomplete-schema-ledger.db",
+      "tool": "candidate",
+      "exit": 1,
+      "dbSha256Unchanged": "caddf3773a82510329a70d184ca410b27b8516676af8453e78707070cac63b52",
+      "dbMtimeUnchanged": true,
+      "noSidecarsCreated": true,
+      "report": {
+        "database_kind": "portfolio_server_sqlite",
+        "application_id": 1314082896,
+        "sqlite_schema_version": 3,
+        "integrity_check": "ok",
+        "foreign_key_violations": [],
+        "missing_tables": [],
+        "missing_columns": {},
+        "tables_missing_required_primary_keys": [],
+        "tables_missing_required_foreign_keys": [],
+        "schema_errors": [
+          "Unexpected server schema migration ledger"
+        ],
+        "schema_migrations": [
+          1,
+          3
+        ],
+        "counts": {
+          "PB_Asset": 0,
+          "PB_Backup": 0,
+          "PB_Page": 0,
+          "PB_Portfolio": 0,
+          "PB_Project": 0,
+          "PB_ProjectAsset": 0,
+          "PB_Schema": 2,
+          "PB_Workspace": 0
+        },
+        "ok": false
+      },
+      "stderr": ""
+    },
+    {
+      "case": "foreign-key-integrity-failure.db",
+      "tool": "candidate",
+      "exit": 1,
+      "dbSha256Unchanged": "fc02f3ea0dbdea0f18843ed1c3b85d1e67e690e0c1787b1db0cb4f2f3dbd7174",
+      "dbMtimeUnchanged": true,
+      "noSidecarsCreated": true,
+      "report": {
+        "database_kind": "portfolio_server_sqlite",
+        "application_id": 1314082896,
+        "sqlite_schema_version": 3,
+        "integrity_check": "ok",
+        "foreign_key_violations": [
+          [
+            "PB_Portfolio",
+            1,
+            "PB_Project",
+            0
+          ]
+        ],
+        "missing_tables": [],
+        "missing_columns": {},
+        "tables_missing_required_primary_keys": [],
+        "tables_missing_required_foreign_keys": [],
+        "schema_errors": [],
+        "schema_migrations": [
+          1,
+          2,
+          3
+        ],
+        "counts": {
+          "PB_Asset": 0,
+          "PB_Backup": 0,
+          "PB_Page": 0,
+          "PB_Portfolio": 1,
+          "PB_Project": 0,
+          "PB_ProjectAsset": 0,
+          "PB_Schema": 3,
+          "PB_Workspace": 0
+        },
+        "ok": false
+      },
+      "stderr": ""
+    },
+    {
+      "case": "unrecognized-ordinary-sqlite.db",
+      "tool": "candidate",
+      "exit": 1,
+      "dbSha256Unchanged": "c72d06ab9df8d72bc3db982cf08876e35ef954d93cea3ab832a87591068b63cf",
+      "dbMtimeUnchanged": true,
+      "noSidecarsCreated": true,
+      "report": {
+        "sqlite_schema_version": 0,
+        "integrity_check": "ok",
+        "foreign_key_violations": [],
+        "missing_tables": [
+          "asset_files",
+          "automatic_backup_asset_refs",
+          "backups",
+          "design_scene_elements",
+          "design_scene_groups",
+          "design_scene_layers",
+          "design_scene_projection_issues",
+          "design_scene_template_links",
+          "design_scenes",
+          "global_template_dependencies",
+          "image_backup_refs",
+          "image_files",
+          "image_page_private_refs",
+          "image_page_public_refs",
+          "image_project_owners",
+          "image_public_catalog",
+          "image_refs",
+          "image_template_public_refs",
+          "image_usage_edges",
+          "images",
+          "named_backup_asset_refs",
+          "named_backups",
+          "pages",
+          "projects",
+          "reference_migration_issues",
+          "scene_entities",
+          "scene_links",
+          "schema_migrations",
+          "shared_styles",
+          "shared_template_context",
+          "shared_templates",
+          "storage_format_meta",
+          "style_page_element_refs",
+          "style_reference_issues",
+          "style_template_element_refs",
+          "templates",
+          "workspace_pages",
+          "workspace_portfolios",
+          "workspace_projects",
+          "workspace_write_revision"
+        ],
+        "database_kind": "unrecognized_sqlite",
+        "ok": false
+      },
+      "stderr": ""
+    },
+    {
+      "case": "invalid-ordinary-file.db",
+      "tool": "candidate",
+      "exit": 2,
+      "dbSha256Unchanged": "337cdc32fea0e0547f6771dd82eaa4e12e0ca3a128f0911809f3ec220197a03b",
+      "dbMtimeUnchanged": true,
+      "noSidecarsCreated": true,
+      "report": null,
+      "stderr": "SQLite audit failed: file is not a database\n"
+    }
+  ]
+}

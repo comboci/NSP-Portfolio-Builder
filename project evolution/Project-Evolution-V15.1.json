@@ -16520,6 +16520,51 @@
         "server/NSP.Portfolio.Server.csproj"
       ],
       "notes": "Independent build-tool oracle evidence. RR-279 and RR-393 stay unchanged under strict gates. No applicable visual output or product release acceptance."
+    },
+    {
+      "id": "RR-414",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 324,
+      "phase": "19-FOLLOW-UP",
+      "title": "Recognize real server schema-3 SQLite without changing legacy audits",
+      "type": "source_tool_follow_up",
+      "screen_or_flow": "Read-only SQLite audit CLI",
+      "reproduction_steps": [
+        "Run the previous auditor on a real disposable product SQLite snapshot.",
+        "Audit an actual server database, pristine official schema 3, historical harness database with migrations 001 through 013, and controlled invalid fixtures without writes."
+      ],
+      "observed": "The former exact auditor rejected healthy server storage for 40 non-applicable historical tables. Candidate read eight real schema-3 tables and validated ledger, integrity and foreign keys. All 15 CLI executions matched expectations, preserving actual legacy report content, hashes and modification times and creating no sidecars.",
+      "expected": "Read-only classification and integrity audit for real current and legacy databases, rejecting unrecognized, malformed and corrupted normal fixtures.",
+      "severity": "high",
+      "source_commit": "1db5ebc2d0de32bbdfa65a4dec7679d61b3334ab",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "source_fixed_pending_owner_runtime",
+      "execution_status": "PASS",
+      "execution_mode": "source_audit",
+      "prerequisites": [
+        "RR-094",
+        "RR-413"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-414/V435-readonly-sqlite-audit-candidate.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-414/rr414-sqlite-regression.py"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "scripts/sqlite-audit.py",
+        "server/Sqlite/schema3.sql"
+      ],
+      "notes": "Independent SQLite diagnostic-tool correction. RR-279 and RR-392 remain unchanged under strict gates; no modification to product database or configuration, no hosted CI, no deployment."
     }
   ],
   "defects": [],
@@ -17578,7 +17623,8 @@
       "RR-410",
       "RR-411",
       "RR-412",
-      "RR-413"
+      "RR-413",
+      "RR-414"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -17586,9 +17632,9 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-413",
+    "current_task": "RR-414",
     "execution_summary": {
-      "PASS": 260,
+      "PASS": 261,
       "BLOCKED": 10,
       "FAIL": 37,
       "IN_PROGRESS": 2,
@@ -17748,9 +17794,10 @@
       "RR-410",
       "RR-411",
       "RR-412",
-      "RR-413"
+      "RR-413",
+      "RR-414"
     ],
-    "follow_up_count": 123,
+    "follow_up_count": 124,
     "candidate_commit": "4f7a7b306db35063f848b058916fb7d57e7fd38b",
     "candidate_tree": "1351c13d13abc63f8328e7129b4b8500194113b5",
     "candidate_version": "V435",
