@@ -60,6 +60,7 @@
   if(source==='query'&&(!definition||definition.entity!=='projects'))return false;
   if(jobFor(p,id)?.state==='Loading')return false;
   const job=newJob(p,id,sig,'snapshot');N.patch();
+  if(p===N.pfc())V.editor.nspRefresh?.(p.pages.map(pg=>pg.id),{activeOnly:true});
   try{
    const expected=await N.checkOfficeConnection();assertJob(job);job.expectedSource=expected;
    const selected=N.collections(p).find(x=>x.id===id);
@@ -192,6 +193,45 @@
    finally{if(profiles.pending===job){profiles.pending=null;N.patch();}}
   })();
  }
+ function mountRecordGaps(host,saved){
+  if(!saved?.records.length)return;
+  // Snapshot diagnostics only. Null is unknown, while a stored zero or defined empty
+  // list remains meaningful. Availability refers to the saved snapshot, not Office.
+  const {make,btn}=N,assets=new Set(N.assetList().map(x=>x.id));
+  const present=(...values)=>values.some(x=>typeof x==='string'&&x.trim().length>0);
+  const incomplete=saved.records.map(record=>{
+   const fields=[];
+   if(!present(record.hotelNameFa,record.hotelName,record.hotelNameEn,record.projectName))fields.push('Hotel name');
+   if(record.stars==null)fields.push('Stars');
+   if(record.projectYear==null)fields.push('Year');
+   if(!present(record.cityFa,record.cityEn))fields.push('City');
+   if(!present(record.provinceFa,record.provinceEn))fields.push('Province');
+   if(!present(record.countryFa,record.countryEn,record.country,record.countryCode))fields.push('Country');
+   if(record.latitude==null||record.longitude==null)fields.push('Coordinates');
+   if(!present(record.description,record.resumeText))fields.push('Description');
+   if(record.implementedSystems==null)fields.push('Implemented systems');
+   if(!Object.values(record.hotelImages||{}).some(image=>assets.has(image.assetId)))fields.push('Photo not available in snapshot');
+   return {record,fields};
+  }).filter(x=>x.fields.length);
+  if(!incomplete.length)return;
+  const details=make('details',{'data-nsp-record-gaps':'',class:'muted'});
+  details.append(make('summary',{text:'Records with missing fields: '+incomplete.length+' / '+saved.records.length}));
+  const list=make('ul',{'aria-label':'Snapshot record field gaps'});
+  details.append(list);
+  const size=20;let shown=0;
+  const more=btn('Show more records',appendBatch);
+  function appendBatch(){
+   for(const {record,fields} of incomplete.slice(shown,shown+size)){
+    const id=record.recordId,project=record.projectId&&record.projectId!==id?' (project '+record.projectId+')':'';
+    list.append(make('li',{'data-record-id':id,text:'Record '+id+project+' — '+fields.join(', ')}));
+   }
+   shown=Math.min(incomplete.length,shown+size);
+   if(shown===incomplete.length)more.remove();
+  }
+  details.append(more);
+  details.addEventListener('toggle',()=>{if(details.open&&!shown)appendBatch();});
+  host.append(details);
+ }
  function mount(host,p,c){
   const {make,btn,field,selector}=N,last=jobFor(p,c.id),job=last?.signature===signature(p,c)?last:null,saved=c.snapshot,source=sourceKind(c);
   const busy=job?.state==='Loading';
@@ -221,6 +261,7 @@
   const imageStatus={ImagesCancelled:'Image load cancelled · saved changes retained',ImagesPartial:'Images partially updated · saved changes retained',ImagesFailed:'Image load failed · no project image entries updated'}[job?.state];
   const status=busy?'Loading':imageStatus|| (job?.state==='Failed'?(saved?'Cached — refresh failed':'Failed'):saved?(currentSnapshot(p,c)?'Loaded':'Cached — source changed'):'Not Connected');
   for(const [label,value] of [['Status',status],['Last Successful Sync',saved?.loadedAt||'—'],['Record Count',String(saved?.records.length||0)]])host.append(make('p',{class:'muted',text:label+': '+value}));
+  mountRecordGaps(host,saved);
   if(job?.error||source==='legacy'&&profiles.error)host.append(make('p',{class:'muted',text:job?.error||profiles.error}));
   if(job?.progress)host.append(make('p',{class:'muted',text:'Images: '+job.progress}));
  }
