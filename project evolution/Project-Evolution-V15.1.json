@@ -10440,15 +10440,23 @@
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "source_verified",
+      "execution_status": "PASS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-274/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-274/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-274/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-274/historical-check.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-274/inherited.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-274/one-path-matrix.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-274/order.cjs",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-274/order.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-274/ownership.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-274/reconcile.py"
       ],
       "owner_verification": {
         "status": "pending",
@@ -10462,7 +10470,8 @@
       "source_paths": [
         "server/Editor/parts/scripts/v355-data-query.js"
       ],
-      "source_audit_focus": "saved query validation, migration collision, source identity, preview, fixed projection, revision and persistence"
+      "source_audit_focus": "saved query validation, migration collision, source identity, preview, fixed projection, revision and persistence",
+      "notes": "Exact-source audit PASS only: covered 892 current source lines, nine exact ownership/cancellation controls, 30 inherited disconnected tests, three order tests, 15 historical screenshots and historical V430/V431 browser/isolated simulator/SQLite evidence. No fresh restore, browser, HTTP, SQLite or owner acceptance."
     },
     {
       "id": "RR-275",
@@ -17828,11 +17837,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-273",
+    "current_task": "RR-274",
     "execution_summary": {
-      "PASS": 275,
+      "PASS": 276,
       "BLOCKED": 11,
-      "FAIL": 27,
+      "FAIL": 26,
       "IN_PROGRESS": 2,
       "NOT_RUN": 11
     },
