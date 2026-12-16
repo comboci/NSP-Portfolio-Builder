@@ -11123,14 +11123,14 @@
         "Inspect source diff and HEAD; preserve concurrent changes; increment actual app version only for code fixes; commit verified narrow fixes and evidence to main fast-forward with [skip ci] as applicable.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Release number, exact main tree, ancestry, test evidence/current product distinction; no deploy.",
+      "observed": "All four release declarations verified V400, exact main and unchanged product source since e696bb4. Repaired stale candidate pointer and canonical follow-up index (200+107), exact interim hash separate. This is commit/release consistency, not final runtime acceptance.",
       "expected": "No force push, no untested source falsely accepted, four version declarations consistent, exact remote HEAD/tree verified.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
       "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "execution_status": "PASS",
       "execution_mode": "qualification",
       "prerequisites": [
         "RR-091",
@@ -11163,21 +11163,23 @@
         "Produce machine-readable task result matrix, defect ledger, source coverage, test logs, DB integrity, screenshots/PDF and artifact hashes; classify PASS/FAIL/BLOCKED/NOT_RUN separately.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Manifest inventory complete for 200 original plus 107 follow-up tasks, no missing referenced evidence in snapshot. Explicit interim status and owner Windows/IIS/production/real Office nonacceptance; not product closure.",
       "expected": "Every RR-091..RR-290 represented once, counts reconcile, owner acceptance pending, all open blockers explicit; preserve test-only status.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "PASS",
       "execution_mode": "qualification",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-289/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -11186,7 +11188,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-290",
@@ -11201,21 +11203,23 @@
         "Check all 200 records plus dynamically discovered follow-ups; resume oldest runnable unfinished task until all are terminal or genuinely blocked; write final owner manual acceptance checklist.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Continue gate proved runnable ordered follow-ups; first RR-298. Original tasks have results, but all-runnable exhausted condition is not met. No final mission acceptance.",
       "expected": "No arbitrary timed waits; no fake closure or endless retry; stop only when runnable queue exhausted, list remaining blockers and next action.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "qualification",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-290/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -11224,7 +11228,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-291",
@@ -11537,21 +11541,21 @@
         "Repeat documented isolated 429 threshold; preserve exact same browser page and observe DOM submit/post after real expiry.",
         "Contrast independent fresh-page control. If confirmed product defect, fix narrowly with actual browser regression."
       ],
-      "observed": "One real browser attempt on still-open form yielded no captured HTTP response after waiting; fresh-page control on the same live server passed. Product cause not confirmed; isolated harness behavior might explain prior observation.",
+      "observed": "Same-form actual Chrome retry with actual rate-budget expiration begins; use fresh randomly provisioned synthetic test account and do not reset limits.",
       "expected": "Actual Chrome can resubmit same displayed form after expiry or displays a clear reload instruction; compare captured DOM events and HTTP. Never bypass/reset the server limiter to manufacture pass.",
       "severity": "medium",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-102"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-102/same-form-no-post-observation.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-298/manifest.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -11561,7 +11565,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/Frontend/src/account.tsx",
         "server/LocalPortfolioAccounts.cs"
@@ -16745,7 +16749,44 @@
       "RR-357",
       "RR-358",
       "RR-359",
-      "RR-360"
+      "RR-360",
+      "RR-361",
+      "RR-362",
+      "RR-363",
+      "RR-364",
+      "RR-365",
+      "RR-366",
+      "RR-367",
+      "RR-368",
+      "RR-369",
+      "RR-370",
+      "RR-371",
+      "RR-372",
+      "RR-373",
+      "RR-374",
+      "RR-375",
+      "RR-376",
+      "RR-377",
+      "RR-378",
+      "RR-379",
+      "RR-380",
+      "RR-381",
+      "RR-382",
+      "RR-383",
+      "RR-384",
+      "RR-385",
+      "RR-386",
+      "RR-387",
+      "RR-388",
+      "RR-389",
+      "RR-390",
+      "RR-391",
+      "RR-392",
+      "RR-393",
+      "RR-394",
+      "RR-395",
+      "RR-396",
+      "RR-397"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -16753,13 +16794,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-288",
+    "current_task": "RR-298",
     "execution_summary": {
-      "NOT_RUN": 36,
-      "PASS": 201,
+      "NOT_RUN": 33,
+      "PASS": 203,
       "FAIL": 60,
       "BLOCKED": 8,
-      "IN_PROGRESS": 2
+      "IN_PROGRESS": 3
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -16784,12 +16825,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-288",
-      "recorded_at": "2026-12-16T05:07:45.348244+00:00",
+      "task": "RR-298",
+      "recorded_at": "2026-12-16T05:09:30.558953+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "9ad3afe2f80b72e923698b117e78bae02b1199a4",
-      "input_tree": "e86bce75a612dd7d8ffe78a0d634a4cdfdfb4456",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-288/manifest.json"
+      "input_commit": "9ebf5e55bdd49ed74c6f38733f7b52a5952c9947",
+      "input_tree": "43963852f9e98cf8d0f842f94025f918132c84a9",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-298/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -16861,11 +16902,50 @@
       "RR-357",
       "RR-358",
       "RR-359",
-      "RR-360"
+      "RR-360",
+      "RR-361",
+      "RR-362",
+      "RR-363",
+      "RR-364",
+      "RR-365",
+      "RR-366",
+      "RR-367",
+      "RR-368",
+      "RR-369",
+      "RR-370",
+      "RR-371",
+      "RR-372",
+      "RR-373",
+      "RR-374",
+      "RR-375",
+      "RR-376",
+      "RR-377",
+      "RR-378",
+      "RR-379",
+      "RR-380",
+      "RR-381",
+      "RR-382",
+      "RR-383",
+      "RR-384",
+      "RR-385",
+      "RR-386",
+      "RR-387",
+      "RR-388",
+      "RR-389",
+      "RR-390",
+      "RR-391",
+      "RR-392",
+      "RR-393",
+      "RR-394",
+      "RR-395",
+      "RR-396",
+      "RR-397"
     ],
-    "follow_up_count": 62,
-    "candidate_commit": "62c9adf8f862c120f872447958293c0961fc9121",
-    "candidate_tree": "d8efea316da8719e030bb8dfb1877da05754572a",
-    "candidate_version": "398.0.0"
+    "follow_up_count": 107,
+    "candidate_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+    "candidate_tree": "c1e9d66789ef5b005b3db4bb4d5784f9a38b14c5",
+    "candidate_version": "400.0.0",
+    "latest_interim_build_source_commit": "ad4466621d216740d9ba153144aa251744d736bc",
+    "latest_interim_build_dll_sha256": "3c48e6960cef26ab88b0d63a9244951131f5da6d9b28c612eed96f4acfbc6fca"
   }
 }
