@@ -337,7 +337,26 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
             throw new InvalidDataException("Invalid Office query response.");
         var items=r.GetProperty("items");bool more=r.GetProperty("hasMore").GetBoolean();
         if(more&&items.GetArrayLength()!=size)throw new InvalidDataException("Incomplete Office query page.");
-        var ids=new HashSet<long>();foreach(var item in items.EnumerateArray())if(!ids.Add(RowId(item)))throw new InvalidDataException("Duplicate Office row ID.");
+        var ids=new HashSet<long>();
+        foreach(var item in items.EnumerateArray())
+        {
+            if(!ids.Add(RowId(item)))throw new InvalidDataException("Duplicate Office row ID.");
+            // Advertised non-null names/codes and the project eligibility flag
+            // must be present even when the caller chooses a smaller projection.
+            static void RequireText(JsonElement row,string name)
+            {
+                if(!row.TryGetProperty(name,out var value)||value.ValueKind!=JsonValueKind.String)
+                    throw new InvalidDataException("Missing or invalid required Office row field: "+name+".");
+                _=OfficeDataContract.Text(row,name);
+            }
+            if(entity=="projects")
+            {
+                RequireText(item,"projectCode");RequireText(item,"projectName");
+                if(!item.TryGetProperty("useInPortfolio",out var flag)||flag.ValueKind is not (JsonValueKind.True or JsonValueKind.False))
+                    throw new InvalidDataException("Missing or invalid required Office row field: useInPortfolio.");
+            }
+            else RequireText(item,"displayName");
+        }
         return(items,more);
     }
     // Apply the same rule to old saved profiles, previews and Hotel Context refreshes.

@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "controls": [
+    {
+      "case": "wrong-page",
+      "http": 502,
+      "expected": 502,
+      "responseAccepted": false,
+      "error": "Invalid Office query response.",
+      "firstReturnedFields": null,
+      "workspaceRevisionUnchanged": true
+    },
+    {
+      "case": "wrong-entity",
+      "http": 502,
+      "expected": 502,
+      "responseAccepted": false,
+      "error": "Invalid Office query response.",
+      "firstReturnedFields": null,
+      "workspaceRevisionUnchanged": true
+    },
+    {
+      "case": "duplicate",
+      "http": 502,
+      "expected": 502,
+      "responseAccepted": false,
+      "error": "Duplicate Office row ID.",
+      "firstReturnedFields": null,
+      "workspaceRevisionUnchanged": true
+    },
+    {
+      "case": "missing-required-projection",
+      "http": 502,
+      "expected": 502,
+      "responseAccepted": false,
+      "error": "Missing or invalid required Office row field: projectName.",
+      "firstReturnedFields": null,
+      "workspaceRevisionUnchanged": true
+    },
+    {
+      "case": "optional-description-missing",
+      "http": 200,
+      "expected": 200,
+      "responseAccepted": true,
+      "error": null,
+      "firstReturnedFields": {
+        "id": "1001",
+        "projectCode": "LAB-001",
+        "projectName": "QA Hotel 01",
+        "portfolioExportName": "QA HOTEL 01",
+        "description": "",
+        "useInPortfolio": true
+      },
+      "workspaceRevisionUnchanged": true
+    },
+    {
+      "case": "invalid-boolean",
+      "http": 502,
+      "expected": 502,
+      "responseAccepted": false,
+      "error": "Missing or invalid required Office row field: useInPortfolio.",
+      "firstReturnedFields": null,
+      "workspaceRevisionUnchanged": true
+    },
+    {
+      "case": "invalid-system-arrays",
+      "http": 502,
+      "expected": 502,
+      "responseAccepted": false,
+      "error": "Inconsistent Office system lists.",
+      "firstReturnedFields": null,
+      "workspaceRevisionUnchanged": true
+    },
+    {
+      "case": "one-bounded-oversize",
+      "http": 502,
+      "expected": 502,
+      "responseAccepted": false,
+      "error": "Office response exceeds the allowed size.",
+      "firstReturnedFields": null,
+      "workspaceRevisionUnchanged": true
+    }
+  ],
+  "restoredExactRows": true,
+  "workspaceRevision": 20,
+  "localOnly": true
+}
