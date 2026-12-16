@@ -844,7 +844,11 @@
     return api('office-query/preview','POST',{...request,page,connectionId:expected},signal);
    }));
    requireToken(owner);
-   if(signal.aborted||await checkOfficeConnection()!==expected)throw Error('اتصال یا درخواست تغییر کرده است؛ پاسخ قبلی اعمال نشد.');
+   if(signal.aborted)throw Error('اتصال یا درخواست تغییر کرده است؛ پاسخ قبلی اعمال نشد.');
+   const confirmedConnection=await checkOfficeConnection();
+   // The final connection check can outlive both the query owner and its caller.
+   requireToken(owner);
+   if(signal.aborted||confirmedConnection!==expected)throw Error('اتصال یا درخواست تغییر کرده است؛ پاسخ قبلی اعمال نشد.');
    results.forEach((r,i)=>{
     if(r?.entity!==parts[i].entity||r.connectionId!==expected||r.page!==page||!Array.isArray(r.items)||r.items.length>50||typeof r.hasMore!=='boolean')throw Error('پاسخ پیش‌نمایش با درخواست یکسان نیست.');
     if(r.hasMore&&r.items.length!==50)throw Error('صفحهٔ پیش‌نمایش ناقص است.');

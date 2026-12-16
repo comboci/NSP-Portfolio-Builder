@@ -15133,7 +15133,7 @@
       "expected": "All page-number variants should enter the same diagnostics without changing intended geometry, searchable text, numbering or print appearance.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
-      "fix_commit": null,
+      "fix_commit": "ebc97abfedc3b79a0c71dd23c31b1d32bfbbd5f6",
       "fix_version": "430.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -15175,20 +15175,22 @@
         "Pin current source, drive ordinary pending final Office-status response in disposable Node/HTTP. Assert domain rejects both cancellation and workspace change, preserves viable stable preview.",
         "Run real isolated React preview/cancel/scope regression with before/after UI evidence and no writes."
       ],
-      "observed": "Exact Node isolated synthetic async witness after final status request began: stable 1 returned, changed workspace token 1 returned and cancelled controller 1 returned. Current React presentation already checks token/epoch/abort before painting; no visible leak or release network outcome claimed.",
+      "observed": "V431 rejects stale Saved Query owner/abort after final status await; 9 exact-module controls, before and after real V430/V431 React with held/unmodified loopback Office 200, cancel/no stale paint plus navigation scope, stable 40 exact rows before/reopen, no writes and same SQLite rev1190/hash. 16 artifact checks and 15 actual PNGs linked. Inherited suite unchanged 22/24 on parent/candidate, RR-407 and RR-408 NOT_RUN registered; no production/owner acceptance claim.",
       "expected": "Domain bridge discards late responses if owner/token or abort changes while final status recheck is pending; existing presentation guard remains, stable preview unchanged.",
       "severity": "low",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
       "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "fix_version": "431.0.0",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-274"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-383/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -15201,6 +15203,10 @@
       "source_paths": [
         "server/Editor/parts/scripts/v355-data-query.js",
         "server/Frontend/src/QueryBuilder.tsx"
+      ],
+      "follow_up_ids": [
+        "RR-407",
+        "RR-408"
       ]
     },
     {
@@ -16182,6 +16188,87 @@
       "source_paths": [
         "server/Frontend/src/portfolio.css",
         "server/Editor/parts/scripts/v82-print-preflight.js"
+      ]
+    },
+    {
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "phase": "19-FOLLOW-UP",
+      "severity": "low",
+      "source_commit": "69de518b6b9ffaba3b95fd3f73c7e6bded11ee50",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "source_audit",
+      "evidence": [],
+      "prerequisites": [
+        "RR-383"
+      ],
+      "evidence_required": "Pinned base and candidate exact inherited tests and actual authored source. Any fresh browser confirmation must be separately linked and no local harness failure may be reported as production runtime.",
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review isolated evidence."
+        ],
+        "notes": "No production, SQL/IIS operation, external Office or release acceptance."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "id": "RR-407",
+      "sequence": 317,
+      "type": "verification_correction",
+      "title": "Update the inherited detached Restore test fixture to the current replacement planner",
+      "screen_or_flow": "Saved Query restore source-only test harness",
+      "reproduction_steps": [
+        "Run PB-AUD-08 from exact current and former application base. Supply the true detached workspace replacement planner in the fixture rather than a weaker stub and verify migration-before-write, failure rollback and unchanged ownership.",
+        "Keep RR-375 real Restore Runtime evidence separate; do not mistake a missing mock dependency for a failed application Restore."
+      ],
+      "observed": "Existing PB-AUD-08 test failed on both verified V429 parent and V431 prepared source from ReferenceError prepareWorkspaceReplacement is not defined. Test does not reach the normal application Restore command.",
+      "expected": "The exact inherited assertion runs against the current detached planner and verifies unchanged security, ordinary validation and rollback contract.",
+      "source_paths": [
+        "server/Editor/v355-query.test.cjs",
+        "server/Editor/parts/scripts/v74-storage.js"
+      ]
+    },
+    {
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "phase": "19-FOLLOW-UP",
+      "severity": "low",
+      "source_commit": "69de518b6b9ffaba3b95fd3f73c7e6bded11ee50",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "source_audit",
+      "evidence": [],
+      "prerequisites": [
+        "RR-383"
+      ],
+      "evidence_required": "Pinned base and candidate exact inherited tests and actual authored source. Any fresh browser confirmation must be separately linked and no local harness failure may be reported as production runtime.",
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review isolated evidence."
+        ],
+        "notes": "No production, SQL/IIS operation, external Office or release acceptance."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "id": "RR-408",
+      "sequence": 318,
+      "type": "confirmed_defect",
+      "title": "Reconcile the maintained Hotel Context source with the verified deployed refresh implementation",
+      "screen_or_flow": "Hotel Context standalone authoring alias and exact compiled script",
+      "reproduction_steps": [
+        "Compare canonical server/Editor/hotel-context.js and deployed server/Editor/parts/scripts/nsp-hotel-context.js one-leading-LF convention. Verify the known differences are authoring-only before changing the canonical path.",
+        "Pin shipped module bytes and use exact scoped refresh, cached/stale, failed asset retention and owner/view generation tests without using production data."
+      ],
+      "observed": "Inherited query suite authoring parity assertion identified the exact mismatch on older verified V429 and V431; deployed has newer active-only refresh and grouped image loading safeguards. Shipped runtime was not changed by RR-383.",
+      "expected": "Keep maintained copy and actual compiled source matched without reverting the tested newer runtime, or document authoritative generator ownership and update checks.",
+      "source_paths": [
+        "server/Editor/hotel-context.js",
+        "server/Editor/parts/scripts/nsp-hotel-context.js",
+        "server/Editor/v355-query.test.cjs"
       ]
     }
   ],
@@ -17234,7 +17321,9 @@
       "RR-403",
       "RR-404",
       "RR-405",
-      "RR-406"
+      "RR-406",
+      "RR-407",
+      "RR-408"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -17242,10 +17331,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-382",
+    "current_task": "RR-383",
     "execution_summary": {
-      "NOT_RUN": 23,
-      "PASS": 246,
+      "NOT_RUN": 24,
+      "PASS": 247,
       "FAIL": 37,
       "BLOCKED": 9,
       "IN_PROGRESS": 1
@@ -17273,12 +17362,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-382",
-      "recorded_at": "2026-12-16T09:58:08.930585+00:00",
+      "task": "RR-383",
+      "recorded_at": "2026-12-16T10:06:10.322954+00:00",
       "execution_status": "PASS",
-      "input_commit": "69de518b6b9ffaba3b95fd3f73c7e6bded11ee50",
-      "input_tree": "424a6df3b664f86655b46e7a1aea2c34fa81669e",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-382/manifest.json"
+      "input_commit": "ebc97abfedc3b79a0c71dd23c31b1d32bfbbd5f6",
+      "input_tree": "8a6ccac2a33e8d8d88aa3a497ae5dea6b1f11a71",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-383/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -17396,9 +17485,11 @@
       "RR-403",
       "RR-404",
       "RR-405",
-      "RR-406"
+      "RR-406",
+      "RR-407",
+      "RR-408"
     ],
-    "follow_up_count": 116,
+    "follow_up_count": 118,
     "candidate_commit": "7a0b458b047c5c70b32fd88a85447ed264200cbd",
     "candidate_tree": "8f9657e940c23d85169b1019a5a9ad11297ed56b",
     "candidate_version": "426.0.0",
