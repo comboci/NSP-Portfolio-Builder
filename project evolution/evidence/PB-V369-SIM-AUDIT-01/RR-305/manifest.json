@@ -4,11 +4,11 @@
   "input_commit": "9affac9a58bce3e19d0ba81cb66822ac75c37ddf",
   "input_tree": "65ef136f6f5bcdc7a215a7e8160092ed0850dc2d",
   "attempt": 2,
-  "recorded_at_tehran": "2026-12-16T08:59:56.974658+03:30",
+  "recorded_at_tehran": "2026-12-16T09:01:51.538156+03:30",
   "started_at": "2026-12-16T05:29:56.931175+00:00",
-  "recorded_at": "2026-12-16T05:29:56.931175+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "V402 Chromium embedded: real pointer Cancel, Escape, keyboard Cancel all dropped focus after dialog teardown; workspace rev2 and payload unchanged. Evaluating scoped guarded async prompt focus restoration.",
+  "recorded_at": "2026-12-16T05:31:51.516707+00:00",
+  "status": "PASS",
+  "observed": "V402 lost focus 3/3. V403 actual Chromium embedded and official standalone each restored initiating Add Project button for pointer Cancel, keyboard Escape and keyboard Cancel (6/6). Newer real host focus retained, SQLite/API revision and payload unchanged; 19 actual images linked.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
   "artifacts": [
@@ -23,9 +23,39 @@
       "sha256": "d1b22bd63e040c77e04bdb5c5274a1868bdcc094686a8c7e6af1451f50cd7790"
     },
     {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-305/V403-embedded-verification.json",
+      "size": 1400,
+      "sha256": "3fefe39e7bc7f28960a27965e6a4c1cc3f5ec9bdbe77078907412e3ae0601883"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-305/V403-standalone-verification.json",
+      "size": 1367,
+      "sha256": "c33b32f4f4085db3d566def4664c745ca96056eb8d6544118fc63cc1e58a95be"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-305/V403-offline-build.json",
+      "size": 263,
+      "sha256": "9560d630646174e7cff8bb41d07e4a58c731804e9d116dedefbe8a5392d8f2e3"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-305/actual-cancel-focus-harness.cjs",
+      "size": 7797,
+      "sha256": "1afa6da104053504b7fad521c75ccca0ccb75084aa3885a191dcecf380bda577"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-305/standalone-cancel-focus-harness.cjs",
+      "size": 7573,
+      "sha256": "3c4b263ceabfcacbed8464e1e25debedfd7f53b4c5b3ce6725a4f1021ab7fdab"
+    },
+    {
       "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-305/linked-screenshots.tsv",
-      "size": 1190,
-      "sha256": "c338dd94209760485367f0d31f07a08570defaa24d84c2ac76742166fc222621"
+      "size": 3709,
+      "sha256": "96547ece6ad96958777d146918c0b334f2380270d8e8735b35d21fdabea190b9"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-305/assessment.md",
+      "size": 1562,
+      "sha256": "39ac06c12e61fb4cc0f3dcd2fe2c334a5a4e595e52247594bcfbf20304fc2758"
     },
     {
       "lab_relative_path": "output/RR-305/V402-baseline/keyboard-cancel-after-close.png",
@@ -56,6 +86,71 @@
       "lab_relative_path": "output/RR-305/V402-baseline/pointer-cancel-before-close.png",
       "size": 62603,
       "sha256": "f28a0aafcde85126df59ae917f9391949225e06c756144898c81a96f16904648"
+    },
+    {
+      "lab_relative_path": "output/RR-305/V403-candidate/external-host-focus-preserved.png",
+      "size": 61821,
+      "sha256": "1427f72d929fe1908855aa49cde915e6ddc1256cab1044b255ef467f21df47e4"
+    },
+    {
+      "lab_relative_path": "output/RR-305/V403-candidate/keyboard-cancel-after-close.png",
+      "size": 61135,
+      "sha256": "041f802c86d85ab5109d19b88e449dc0e474662ee4b27b6656185037bc16139d"
+    },
+    {
+      "lab_relative_path": "output/RR-305/V403-candidate/keyboard-cancel-before-close.png",
+      "size": 62713,
+      "sha256": "5d4d3366dab5bfef9d0f84391ecc4ec3b5b7539ae8c7b686abb9cb437f39cde8"
+    },
+    {
+      "lab_relative_path": "output/RR-305/V403-candidate/keyboard-escape-after-close.png",
+      "size": 61135,
+      "sha256": "041f802c86d85ab5109d19b88e449dc0e474662ee4b27b6656185037bc16139d"
+    },
+    {
+      "lab_relative_path": "output/RR-305/V403-candidate/keyboard-escape-before-close.png",
+      "size": 67173,
+      "sha256": "df8dcbf7b2a38a827256be9d6f0f7e0def5fe128cf77e88d64f016f1eca67bf3"
+    },
+    {
+      "lab_relative_path": "output/RR-305/V403-candidate/pointer-cancel-after-close.png",
+      "size": 60598,
+      "sha256": "bb24018cfd63acc6fa21caf8c7ea6922975f98ab661b13e3e430b2d8a44f3c03"
+    },
+    {
+      "lab_relative_path": "output/RR-305/V403-candidate/pointer-cancel-before-close.png",
+      "size": 62628,
+      "sha256": "eef73221e7d3d9e2f3246ccd7b532c50eeade40173f4855fbb066ede8612eb2e"
+    },
+    {
+      "lab_relative_path": "output/RR-305/V403-standalone/keyboard-cancel-after-close.png",
+      "size": 52187,
+      "sha256": "bc66db09699e96bb58f207e430e9fc523da33e631410b4ef286a6d5bbc4b6d2c"
+    },
+    {
+      "lab_relative_path": "output/RR-305/V403-standalone/keyboard-cancel-before-close.png",
+      "size": 59062,
+      "sha256": "b06927c6d612d2dec6018a92e82b0d8becf5c6c2a32e84ce50aef7a948b13a0e"
+    },
+    {
+      "lab_relative_path": "output/RR-305/V403-standalone/keyboard-escape-after-close.png",
+      "size": 52187,
+      "sha256": "bc66db09699e96bb58f207e430e9fc523da33e631410b4ef286a6d5bbc4b6d2c"
+    },
+    {
+      "lab_relative_path": "output/RR-305/V403-standalone/keyboard-escape-before-close.png",
+      "size": 60138,
+      "sha256": "6089d09ea973f68125bbd107aa83ecf556fad162beb61ca4e6a1bcb4265199f8"
+    },
+    {
+      "lab_relative_path": "output/RR-305/V403-standalone/pointer-cancel-after-close.png",
+      "size": 51651,
+      "sha256": "adb966a57f80fcdc1dcd5c02b195884890af7202bc67b94416e2e2247698a6d0"
+    },
+    {
+      "lab_relative_path": "output/RR-305/V403-standalone/pointer-cancel-before-close.png",
+      "size": 56784,
+      "sha256": "deb719503614750229e781d99d36b12345df62363254ca637e657c598aee96cc"
     }
   ]
 }

@@ -1,0 +1,7 @@
+# RR-305: restore focus after canceling the asynchronous Add Project prompt
+ 
+V402, actual packaged module in isolated Chromium and real loopback Kestrel/SQLite: pointer Cancel, keyboard Escape and keyboard Cancel all left focus outside the shadow tree after modal teardown and the bounded observation. Calling the prompt, typing a synthetic draft, and canceling made no change to SQLite workspace revision 2 or payload.
+ 
+V403: capture the genuine visible initiating React button, its native mirror identity if still mapped, route and interaction serial before an asynchronous prompt opens. On unaccepted/canceled prompt only, after teardown, restore that exact live focusable button if no newer interaction, route, dialog or focused element takes precedence. No DOM element is resolved by label; a removed/hidden/disabled target is ignored. Ordinary confirmation, prompt accept, and persistence semantics are unchanged.
+ 
+On the directly served official standalone / entrypoint and external packaged embedding host, all three methods now restored actual shadow focus to the same verified Add Project button. A synthetic external host real focus-handling control during the actual trusted Escape confirmed the host keeps focus and accepts typing. All browser errors absent, both SQLite revisions/payloads unchanged, integrity ok, FK zero. 19 screenshots across baseline/fix/control, actual application states with hashes. Windows/IIS and production were not accessed. Offline verifier confirms version 403 and 16 official files, separate from runtime controls.

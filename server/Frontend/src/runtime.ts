@@ -14,6 +14,7 @@ export class PortfolioRuntime {
  navigationBlocked=false;
  interaction:null|{kind:'prompt'|'confirm';title:string;initial:string;finish:(value:string|boolean|null)=>void}=null;
  lastActionRect:DOMRect|null=null;
+ private interactionSerial=0;
  lastPointer={x:8,y:8};
  private listeners=new Set<()=>void>();private epoch=0;private scheduled=false;private disposed=false;
  private cleanups:(()=>void)[]=[];private bindings:Record<string,any>={};
@@ -120,12 +121,25 @@ export class PortfolioRuntime {
     n.matches('.v13-dialog-backdrop,[role=dialog]')&&!(printWarning&&n.id==='v222-print-root')&&
     !(replaceTemplate&&n.matches('.v235-template-overlay[data-v235-template-overlay]')))){this.notify('ابتدا پنجرهٔ باز را تعیین تکلیف کنید.');return Promise.resolve(kind==='prompt'?null:false);}
   const owner=this.engine.workspace,revision=this.engine.storage.workspaceRevision,stamp=JSON.stringify(owner);
+  const serial=++this.interactionSerial,route=this.engine.route;
+  const active=this.shadow.activeElement;
+  const trigger=kind==='prompt'&&active instanceof HTMLButtonElement&&this.reactHost.contains(active)?active:null;
+  const original=this.originalFor(trigger);
   this.engine.storage.uiBusy=true;
   return new Promise(resolve=>{this.interaction={kind,title:String(title),initial:String(initial),finish:value=>{
    this.interaction=null;this.engine.storage.uiBusy=false;
    const valid=this.engine.workspace===owner&&this.engine.storage.workspaceRevision===revision&&!this.engine.storage.persistencePending&&JSON.stringify(owner)===stamp;
    if(!valid){this.notify('داده یا مالکیت هنگام باز بودن پنجره تغییر کرد؛ عملیات اجرا نشد.');value=kind==='prompt'?null:false;}
    this.changed();resolve(value);
+   if(value===null&&trigger)requestAnimationFrame(()=>{
+    if(this.disposed||serial!==this.interactionSerial||this.interaction||route!==this.engine.route)return;
+    // Modal focus is retargeted to the outer shadow host. Restore only after
+    // teardown and only if no intervening user or host action owns focus.
+    if(this.shadow.activeElement||document.activeElement!==document.body&&document.activeElement!==this.shadow.host)return;
+    const target=original?this.focusTargets.get(original)||trigger:trigger;
+    if(this.reactHost.contains(target)&&target.getClientRects().length&&!target.matches(':disabled,[aria-disabled=true]')&&!target.closest('[inert],[hidden]'))
+      target.focus({preventScroll:true});
+   });
   }};this.changed();});
  }
  layout(){for(const events of this.eventWrappers.get(window)?.values()||[])for(const [key,listener] of events)if(key.startsWith('resize:'))listener(new Event('resize'));}
