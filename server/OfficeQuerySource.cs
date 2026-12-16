@@ -354,6 +354,10 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
                 RequireText(item,"projectCode");RequireText(item,"projectName");
                 if(!item.TryGetProperty("useInPortfolio",out var flag)||flag.ValueKind is not (JsonValueKind.True or JsonValueKind.False))
                     throw new InvalidDataException("Missing or invalid required Office row field: useInPortfolio.");
+                // The outgoing filter is not proof that Office applied it. Do not pass a
+                // contradictory page to preview projection, pagination or snapshot merge.
+                if(flag.ValueKind!=JsonValueKind.True)
+                    throw new InvalidDataException("Office returned an ineligible portfolio project.");
             }
             else RequireText(item,"displayName");
         }

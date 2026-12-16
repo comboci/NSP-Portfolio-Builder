@@ -14711,21 +14711,23 @@
         "Verify the existing mandatory outgoing query condition and preserve valid 40-record known fixture behavior.",
         "Use defensive source reasoning and ordinary synthetic DTO unit contracts to establish how to handle an upstream data mismatch without importing data outside the portfolio rule."
       ],
-      "observed": "Static source-only finding: returned eligibility is checked for Boolean type, but not whether the required condition holds. No data exposure or exploitation test was carried out.",
+      "observed": "V421 explicit defensive eligibility gate before result projections/merge; 15/15 pure compiled DTO and normal outgoing contract cases, builds and 16 artifact checks valid. Genuine unmodified simulator Preview/Refresh both HTTP 200, exact 40 IDs and four photo roles, SQLite rev1190 and browser reopen verified. No upstream data mismatch injection or exploit reproduction.",
       "expected": "Explicit defensive result validation of the required eligibility invariant without weakening pagination, identity, projections or the existing append behavior.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
       "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "fix_version": "V421",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-207",
         "RR-260"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-372/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -17130,10 +17132,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-371",
+    "current_task": "RR-372",
     "execution_summary": {
-      "NOT_RUN": 32,
-      "PASS": 235,
+      "NOT_RUN": 31,
+      "PASS": 236,
       "FAIL": 37,
       "BLOCKED": 9,
       "IN_PROGRESS": 1
@@ -17161,12 +17163,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-371",
-      "recorded_at": "2026-12-16T08:35:47.881776+00:00",
+      "task": "RR-372",
+      "recorded_at": "2026-12-16T08:40:01.000008+00:00",
       "execution_status": "PASS",
-      "input_commit": "cf5fad94a50a781d7fa2c68477dc2ef939779917",
-      "input_tree": "5fd3f5196d1392941189c453eb6686266c21b869",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-371/manifest.json"
+      "input_commit": "2fe8b53c276c6bd2c1c735c7c368ee8b7b9089a9",
+      "input_tree": "463ebdfc38ecc2ef67f6153275fd7b751b46660e",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-372/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
