@@ -1,0 +1,466 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "06-pending-not-applied",
+      "actual": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024,
+        1025,
+        1026,
+        1027,
+        1028,
+        1029,
+        1030,
+        1031,
+        1032,
+        1033,
+        1034,
+        1035,
+        1036,
+        1037,
+        1038,
+        1039,
+        1040
+      ],
+      "filter": {
+        "field": "useInPortfolio",
+        "operator": "eq",
+        "value": true
+      }
+    },
+    {
+      "case": "08-empty-pending-group-is-not-sent",
+      "actual": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024,
+        1025,
+        1026,
+        1027,
+        1028,
+        1029,
+        1030,
+        1031,
+        1032,
+        1033,
+        1034,
+        1035,
+        1036,
+        1037,
+        1038,
+        1039,
+        1040,
+        1201,
+        1202
+      ],
+      "filter": {
+        "field": "useInPortfolio",
+        "operator": "eq",
+        "value": true
+      }
+    },
+    {
+      "case": "10-canceled-edit-keeps-five",
+      "actual": [
+        1001,
+        1004,
+        1008,
+        1011,
+        1014,
+        1018,
+        1021,
+        1024,
+        1028,
+        1031,
+        1034,
+        1038
+      ],
+      "filter": {
+        "logic": "and",
+        "children": [
+          {
+            "field": "useInPortfolio",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "logic": "and",
+            "children": [
+              {
+                "field": "city",
+                "operator": "contains",
+                "value": "مشهد"
+              },
+              {
+                "field": "hotelStars",
+                "operator": "eq",
+                "value": 5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "11-edited-nested-star-is-three",
+      "actual": [
+        1201
+      ],
+      "filter": {
+        "logic": "and",
+        "children": [
+          {
+            "field": "useInPortfolio",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "logic": "and",
+            "children": [
+              {
+                "field": "city",
+                "operator": "contains",
+                "value": "مشهد"
+              },
+              {
+                "field": "hotelStars",
+                "operator": "eq",
+                "value": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "12-reopened-group-still-exact",
+      "actual": [
+        1201
+      ],
+      "filter": {
+        "logic": "and",
+        "children": [
+          {
+            "field": "useInPortfolio",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "field": "city",
+            "operator": "contains",
+            "value": "مشهد"
+          },
+          {
+            "field": "hotelStars",
+            "operator": "eq",
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "case": "13-nested-remove-retains-city",
+      "actual": [
+        1001,
+        1004,
+        1008,
+        1011,
+        1014,
+        1018,
+        1021,
+        1024,
+        1028,
+        1031,
+        1034,
+        1038,
+        1201
+      ],
+      "filter": {
+        "logic": "and",
+        "children": [
+          {
+            "field": "useInPortfolio",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "field": "city",
+            "operator": "contains",
+            "value": "مشهد"
+          }
+        ]
+      }
+    },
+    {
+      "case": "14-empty-group-pruned",
+      "actual": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024,
+        1025,
+        1026,
+        1027,
+        1028,
+        1029,
+        1030,
+        1031,
+        1032,
+        1033,
+        1034,
+        1035,
+        1036,
+        1037,
+        1038,
+        1039,
+        1040,
+        1201,
+        1202
+      ],
+      "filter": {
+        "field": "useInPortfolio",
+        "operator": "eq",
+        "value": true
+      }
+    }
+  ],
+  "persistence": {
+    "initial": {
+      "profile": {
+        "id": "query-32923d3d-728f-4a1e-8b22-dde820b15e53",
+        "revision": "8a19fb38-a8b4-4e14-bfdf-8bc6d93230e6",
+        "name": "RR209 pending/group audit",
+        "entity": "projects",
+        "filter": {
+          "field": "useInPortfolio",
+          "operator": "eq",
+          "value": true
+        },
+        "sort": "id",
+        "descending": false,
+        "selections": [
+          {
+            "entity": "projects",
+            "filter": {
+              "field": "useInPortfolio",
+              "operator": "eq",
+              "value": true
+            },
+            "sort": "id",
+            "descending": false,
+            "fields": [
+              "id",
+              "projectCode",
+              "projectName",
+              "propertyName",
+              "portfolioExportName",
+              "description",
+              "country",
+              "province",
+              "city",
+              "hotelStars",
+              "portfolioYear",
+              "systemId"
+            ]
+          }
+        ],
+        "relationMode": "separate",
+        "relationLogic": "and"
+      },
+      "revision": 24
+    },
+    "nested": {
+      "profile": {
+        "id": "query-32923d3d-728f-4a1e-8b22-dde820b15e53",
+        "revision": "8ca4867e-09b9-4a31-94f8-a0a3b7c70b95",
+        "name": "RR209 pending/group audit",
+        "entity": "projects",
+        "filter": {
+          "logic": "and",
+          "children": [
+            {
+              "field": "useInPortfolio",
+              "operator": "eq",
+              "value": true
+            },
+            {
+              "logic": "and",
+              "children": [
+                {
+                  "field": "city",
+                  "operator": "contains",
+                  "value": "مشهد"
+                },
+                {
+                  "field": "hotelStars",
+                  "operator": "eq",
+                  "value": 3
+                }
+              ]
+            }
+          ]
+        },
+        "sort": "id",
+        "descending": false,
+        "selections": [
+          {
+            "entity": "projects",
+            "filter": {
+              "logic": "and",
+              "children": [
+                {
+                  "field": "useInPortfolio",
+                  "operator": "eq",
+                  "value": true
+                },
+                {
+                  "logic": "and",
+                  "children": [
+                    {
+                      "field": "city",
+                      "operator": "contains",
+                      "value": "مشهد"
+                    },
+                    {
+                      "field": "hotelStars",
+                      "operator": "eq",
+                      "value": 3
+                    }
+                  ]
+                }
+              ]
+            },
+            "sort": "id",
+            "descending": false,
+            "fields": [
+              "id",
+              "projectCode",
+              "projectName",
+              "propertyName",
+              "portfolioExportName",
+              "description",
+              "country",
+              "province",
+              "city",
+              "hotelStars",
+              "portfolioYear",
+              "systemId"
+            ]
+          }
+        ],
+        "relationMode": "separate",
+        "relationLogic": "and"
+      },
+      "revision": 25
+    },
+    "pruned": {
+      "profile": {
+        "id": "query-32923d3d-728f-4a1e-8b22-dde820b15e53",
+        "revision": "f5116d3d-86e7-4140-b345-e7bc32895024",
+        "name": "RR209 pending/group audit",
+        "entity": "projects",
+        "filter": {
+          "field": "useInPortfolio",
+          "operator": "eq",
+          "value": true
+        },
+        "sort": "id",
+        "descending": false,
+        "selections": [
+          {
+            "entity": "projects",
+            "filter": {
+              "field": "useInPortfolio",
+              "operator": "eq",
+              "value": true
+            },
+            "sort": "id",
+            "descending": false,
+            "fields": [
+              "id",
+              "projectCode",
+              "projectName",
+              "propertyName",
+              "portfolioExportName",
+              "description",
+              "country",
+              "province",
+              "city",
+              "hotelStars",
+              "portfolioYear",
+              "systemId"
+            ]
+          }
+        ],
+        "relationMode": "separate",
+        "relationLogic": "and"
+      },
+      "revision": 26
+    }
+  },
+  "utc": "2026-12-16T01:24:46.952Z"
+}
