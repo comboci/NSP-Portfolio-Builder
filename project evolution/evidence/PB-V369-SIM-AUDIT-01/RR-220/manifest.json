@@ -4,12 +4,63 @@
   "input_commit": "d4ac01ec899bc8761cabcd30ee68c9e1154089d0",
   "input_tree": "5db0f2648409fc8a5ce7f0803c47df6fd0cb5b12",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T05:16:48.346798+03:30",
+  "recorded_at_tehran": "2026-12-16T05:17:59.041032+03:30",
   "started_at": "2026-12-16T01:46:48.342923+00:00",
-  "recorded_at": "2026-12-16T01:46:48.342923+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Validate exact safe complexity limits and ordinary malformed query data in actual application, save and preview exact accepted definition.",
+  "recorded_at": "2026-12-16T01:47:59.035220+00:00",
+  "status": "PASS",
+  "observed": "Actual product accepted 40 nodes, depth 4 and exactly 20 values with expected 20 project IDs; HTTP 400 for 41 nodes, depth 5, 21 values, unexpected filter member and incomplete JSON, with no write during rejects. Accepted boundary definition saved through real UI, full filter intact; actual preview precisely IDs 1001–1020 and SQLite revision 32.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/server/tests/PB-V369-SIM-AUDIT-01/office_query_input_limits_actual.cjs",
+      "size": 14374,
+      "sha256": "9b2b6b9c8b21439fb4fbb9756ea4376f0498e1d80ccb2f555b3f2ef8b2d9e144"
+    },
+    {
+      "lab_relative_path": "output/RR-220/results.json",
+      "size": 2031,
+      "sha256": "27670f27a7dc16576179371fe0c63b1654bf70a13f436bde1767d26e162b6d28"
+    },
+    {
+      "lab_relative_path": "output/RR-220/isolated-simulator.log",
+      "size": 3530,
+      "sha256": "eb5c1c770b2f800a414e976dff5fc2a18bb616ecda8c9344ced7883d1bda92fa"
+    },
+    {
+      "lab_relative_path": "output/RR-220/populated-kestrel.log",
+      "size": 18664,
+      "sha256": "3c442cd290589aead08665724d683eba15d00fdf61e7cb0acc5f345ea8eac666"
+    },
+    {
+      "lab_relative_path": "output/RR-220/01-real-settings-ready-masked.png",
+      "size": 112243,
+      "sha256": "632028cf6163a9600b691fdf4f05024df317409b606c6c2d02e4d1fed69e0287"
+    },
+    {
+      "lab_relative_path": "output/RR-220/02-real-test-only-password-retained-masked.png",
+      "size": 118821,
+      "sha256": "3a793738bc5750206ac061c45323b70fa245af5fcac9e2c0d6eb4bc93eccfec5"
+    },
+    {
+      "lab_relative_path": "output/RR-220/03-real-save-password-cleared.png",
+      "size": 118333,
+      "sha256": "0a64e862b94d624741d3de5dfe0fb19787c0c278726557c1084d7b08813dfe3f"
+    },
+    {
+      "lab_relative_path": "output/RR-220/04-real-reload-saved-identity-and-empty-password.png",
+      "size": 93125,
+      "sha256": "ef9ecc5d66be7a495486d85acf948eb66ccf79a6a278176d6b7a4f87aa23bd99"
+    },
+    {
+      "lab_relative_path": "output/RR-220/05-browser-boundary-definition-edited.png",
+      "size": 94189,
+      "sha256": "64e2ee59c0fbab923141b7260a66b23fe738e19a8b5c1683233feb6e9de6c6cf"
+    },
+    {
+      "lab_relative_path": "output/RR-220/06-browser-exact-boundary-preview-20-records.png",
+      "size": 74744,
+      "sha256": "b492812bc5d6d66457d1746844663a9984982334c20ba8945e7df7b2d7f7ca05"
+    }
+  ]
 }

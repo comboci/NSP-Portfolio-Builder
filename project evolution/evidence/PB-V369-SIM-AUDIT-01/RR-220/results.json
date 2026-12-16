@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "uiSaved": true,
+      "boundaryNodes": 40,
+      "maxDepthAssessed": 4,
+      "noOverLimitQueryPersisted": true,
+      "exact20Ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004",
+        "1005",
+        "1006",
+        "1007",
+        "1008",
+        "1009",
+        "1010",
+        "1011",
+        "1012",
+        "1013",
+        "1014",
+        "1015",
+        "1016",
+        "1017",
+        "1018",
+        "1019",
+        "1020"
+      ],
+      "sqliteRevision": 32
+    }
+  ],
+  "httpControls": [
+    {
+      "label": "40 nodes and 20 values",
+      "http": 200,
+      "ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004",
+        "1005",
+        "1006",
+        "1007",
+        "1008",
+        "1009",
+        "1010",
+        "1011",
+        "1012",
+        "1013",
+        "1014",
+        "1015",
+        "1016",
+        "1017",
+        "1018",
+        "1019",
+        "1020"
+      ],
+      "message": null
+    },
+    {
+      "label": "4 levels",
+      "http": 200,
+      "ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004",
+        "1005",
+        "1006",
+        "1007",
+        "1008",
+        "1009",
+        "1010",
+        "1011",
+        "1012",
+        "1013",
+        "1014",
+        "1015",
+        "1016",
+        "1017",
+        "1018",
+        "1019",
+        "1020"
+      ],
+      "message": null
+    },
+    {
+      "label": "41 nodes",
+      "http": 400,
+      "message": "Query filter exceeds its limits."
+    },
+    {
+      "label": "5 levels",
+      "http": 400,
+      "message": "Query filter exceeds its limits."
+    },
+    {
+      "label": "21 values",
+      "http": 400,
+      "message": "Invalid query filter values."
+    },
+    {
+      "label": "unexpected filter member",
+      "http": 400,
+      "message": "Unknown or duplicate related selection member."
+    },
+    {
+      "label": "malformed JSON",
+      "http": 400,
+      "message": null
+    }
+  ],
+  "utc": "2026-12-16T01:47:42.863Z"
+}

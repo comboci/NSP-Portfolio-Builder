@@ -7992,8 +7992,8 @@
       "expected": "Stable complete pages, no duplicate/missing IDs; final hasMore correct.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "c043cfc1dc5788e93a5dd3874b37d5b12da34b64",
+      "fix_version": "397.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -8028,14 +8028,14 @@
         "Test 40 nodes/4 levels/20 values, just over limits, unexpected members and invalid JSON; save then preview.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Validate exact safe complexity limits and ordinary malformed query data in actual application, save and preview exact accepted definition.",
+      "observed": "Actual product accepted 40 nodes, depth 4 and exactly 20 values with expected 20 project IDs; HTTP 400 for 41 nodes, depth 5, 21 values, unexpected filter member and incomplete JSON, with no write during rejects. Accepted boundary definition saved through real UI, full filter intact; actual preview precisely IDs 1001–1020 and SQLite revision 32.",
       "expected": "Limits enforced consistently, no malformed persisted definition, no broadening by dropping condition.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -8068,21 +8068,23 @@
         "Create Data Context/Hotel Context in bottom tray, rename, bind saved five-star query and select live mode.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual current-portfolio Hotel Context tray control created, renamed, bound exact saved 5-star query and switched to Live. Real Office loopback produced all 12 registered expected IDs, SQLite revision 35 exact control, unrelated projects/portfolios/queries unchanged. Actual inspector screenshots include selected name, mode, source and loaded count.",
       "expected": "Correct portfolio-local control ID and binding; no wrong-project changes.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-221/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -8091,7 +8093,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-222",
@@ -8106,21 +8108,23 @@
         "Refresh against five-star profile; compare snapshot records, source identity/revision and expected IDs.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual manual Refresh on the exact RR-221 persisted Live control returned 200, persisted new loadedAt and exact 12 registered five-star project IDs. Snapshot equals actual HTTP response with source connection, query ID/revision and data mode unchanged. Genuine SQLite revision 37 exact snapshot; unrelated projects and query definitions untouched.",
       "expected": "Exact query result saved; loadedAt and source metadata correct; no stale rows.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-222/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -8129,7 +8133,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-223",
@@ -8144,21 +8148,23 @@
         "Switch to three-star profile or edit its revision while a previous refresh is pending.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Delay old five-star live refresh, cancel it and immediately switch active control to the existing three-star query while old isolated upstream reply is pending; verify no mixed or stale rows.",
       "expected": "Only current definition's result applied; old response discarded, no mixed data.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-223/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -8167,7 +8173,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-224",
@@ -13613,8 +13619,8 @@
       "expected": "A user can cancel the in-flight read-only preview and return to the saved-query list; opening again shows page one without stale results. Writes remain guarded.",
       "severity": "medium",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "c043cfc1dc5788e93a5dd3874b37d5b12da34b64",
+      "fix_version": "397.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -14640,10 +14646,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-220",
+    "current_task": "RR-223",
     "execution_summary": {
-      "NOT_RUN": 73,
-      "PASS": 160,
+      "NOT_RUN": 70,
+      "PASS": 163,
       "FAIL": 20,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -14671,12 +14677,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-220",
-      "recorded_at": "2026-12-16T01:46:48.342923+00:00",
+      "task": "RR-223",
+      "recorded_at": "2026-12-16T01:50:35.020438+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "d4ac01ec899bc8761cabcd30ee68c9e1154089d0",
-      "input_tree": "5db0f2648409fc8a5ce7f0803c47df6fd0cb5b12",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-220/manifest.json"
+      "input_commit": "c043cfc1dc5788e93a5dd3874b37d5b12da34b64",
+      "input_tree": "cc5b29032ff7bc828b328800ff092ba847faff86",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-223/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -14741,8 +14747,8 @@
       "RR-350"
     ],
     "follow_up_count": 60,
-    "candidate_commit": "aab63e27e96ab3c847599b122eb8694981c4d35f",
-    "candidate_tree": "f640cecc996c7a8065a5d341b281e207e28f9272",
-    "candidate_version": "371.0.0"
+    "candidate_commit": "c043cfc1dc5788e93a5dd3874b37d5b12da34b64",
+    "candidate_tree": "cc5b29032ff7bc828b328800ff092ba847faff86",
+    "candidate_version": "397.0.0"
   }
 }
