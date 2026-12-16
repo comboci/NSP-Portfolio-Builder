@@ -1,0 +1,7 @@
+# RR-318: render one visible toolbox control per command
+
+V405 actual Chromium at 1440 and 900 showed 18 duplicate source/Ant rows. The hidden original button already had inline display:none, but the toolbox-specific important flex CSS won. Example Text native and Ant boxes both had nonzero size, while a neighboring non-toolbox button was already correctly hidden. A genuine Text click was still only one write, so this was duplicated presentation, not duplicated mutations.
+
+V406 scopes the important hiding rule to explicitly mirrored toolbox buttons within the module. It retains the source nodes and all original actions and makes the one visible Ant row fill the toolbox width. At desktop and 900, exactly 18 unique enabled actions and zero visible originals/pairs both before and after Reload; typing/Text insert check yielded exactly one object with actual PUT 200 and exact direct SQLite page revision 22, integrity ok, FK zero.
+
+The separate complete functional run actually exercised all 18: 14 durable objects, 3 distinct portfolio Data Context writes, one Component Editor navigation. Component Editor displayed the normal save-before-navigation guard; using the genuine Save and Return control gave a page PUT 200 at revision 38→39 and then the actual Component Editor heading with unchanged object data. Earlier unanswered modal was a harness omission, not a route failure. No Office connectivity or unrelated mobile acceptance claimed.

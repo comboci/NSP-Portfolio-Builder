@@ -34,3 +34,9 @@
 .pb-print-paper-track{width:100%;min-width:100%;max-width:none;direction:ltr}
 .pb-print-paper-track .pb-imperative{direction:ltr;display:block;min-width:0;max-width:none;margin-block:6px 14px}
 .pb-print-paper-track .v13-document{margin-inline:auto;max-width:none}
+
+/* Toolbox's legacy flex rules are important. Keep their event targets in DOM,
+   but yield the visual row exclusively to its existing accessible Ant control. */
+[data-pb-runtime-host] .pb-imperative .v220-toolbox-slot button[data-pb-original]{display:none!important}
+[data-pb-runtime-host] .pb-imperative .v220-toolbox-slot .pb-ant-island:has(>button[data-pb-visible-control]){display:flex;width:100%}
+[data-pb-runtime-host] .pb-imperative .v220-toolbox-slot .pb-ant-island>button[data-pb-visible-control]{width:100%;min-height:38px;justify-content:flex-start;text-align:start}

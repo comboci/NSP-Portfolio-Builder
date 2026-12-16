@@ -12407,14 +12407,14 @@
         "Compare native and mirrored controls in a real screenshot and their computed boxes.",
         "Ensure only one real visible control per operation remains and successful object insertion does not regress."
       ],
-      "observed": "V380 actual toolbox visibly duplicates native and mirrored rows. Browser recorded 18 enabled paired controls with both native and mirrored boxes visible, despite successful durable operations. Presentation remediation pending.",
+      "observed": "V405 18 paired duplicate controls at 1440/900; V406 18 unique enabled commands, zero duplicates at both widths and after Reload, one actual Text insert/PUT 200. Full 18 controls verified: 14 durable objects, three Data Context writes and real Component Editor route after normal save guard. 31 screenshots.",
       "expected": "Exactly one visible offered control per object/tool action; current adaptation still forwards the real action once.",
       "severity": "high",
       "source_commit": "7a636c353912633b42d3db02e9f15d0863982d3a",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-141"
@@ -12431,7 +12431,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/Frontend/src/legacy-surface.tsx",
         "server/Editor/parts/scripts/nsp-tray.js"
@@ -16850,11 +16850,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-315",
+    "current_task": "RR-318",
     "execution_summary": {
       "NOT_RUN": 32,
-      "PASS": 212,
-      "FAIL": 53,
+      "PASS": 213,
+      "FAIL": 52,
       "BLOCKED": 9,
       "IN_PROGRESS": 2
     },
@@ -16881,12 +16881,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-315",
-      "recorded_at": "2026-12-16T05:54:52.324215+00:00",
+      "task": "RR-318",
+      "recorded_at": "2026-12-16T06:01:54.818109+00:00",
       "execution_status": "PASS",
-      "input_commit": "7ef0df598a5383fb0426ce212d256cefe0fb2817",
-      "input_tree": "38f913a78e68eb1f8324572492f8945cd1c96fb2",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-315/manifest.json"
+      "input_commit": "abe479bf2d0690c908be796aea75ca94adf1f2a7",
+      "input_tree": "75664be1d1ea043b424eef9122dafbc0044ba083",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-318/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
