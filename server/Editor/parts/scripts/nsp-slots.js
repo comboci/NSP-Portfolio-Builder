@@ -58,6 +58,11 @@ function applySlots(o,primitives,_p,tools){
    if(s.visible===false)continue;
    const x=box.x+s.x*sx,y=box.y+s.y*sy,w=s.w*sx,h=s.h*sy;
    if(!s.nspField){
+    // Legacy Resume3 stores these captions as authored static companions to the Year
+    // slot. Hide only the known companions when that record's year projection is absent.
+    const companion=(o.nspBase==='hotelView'&&s.id==='year-prefix'||o.nspBase==='hotelGrid'&&s.id==='grid-year-prefix')&&
+     s.type==='text'&&/^(?:year|سال)\s*[:：]\s*$/iu.test(String(s.text||'').trim());
+    if(companion&&!dyn.year?.length)continue;
     const {id,type,locked,nspField,...styles}=s;
     base.push(tools.primitive(o.id+'-'+key+'-static-'+id,type,x,y,w,h,{...styles,x,y,w,h,locked:false}));continue;
    }
