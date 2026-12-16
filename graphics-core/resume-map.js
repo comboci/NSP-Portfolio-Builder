@@ -285,13 +285,19 @@
   ['Markers',[['showMarkers','Show Markers'],['markerStyle','Marker Style'],['markerColor','Marker Color'],['markerBorderColor','Marker Border Color'],['markerSize','Marker Size'],['markerOpacity','Marker Opacity'],['showHotelCount','Show Hotel Count'],['countPosition','Count Position'],['countFontSize','Count Font Size'],['countTextColor','Count Text Color']]],
   ['Data',[['hotelContext','Hotel Context'],['groupBy','Group By'],['countMode','Count Mode'],['showEmptyRegions','Show Empty Regions']]]
  ];
+ function canRefresh(s,scope,bound){
+  if(bound.status==='Loading')return false;
+  const control=contexts(scope).find(c=>c.id===s.hotelContext);
+  if(!control?.sourceProfileId)return false;
+  const nsp=root.V13?.nsp;
+  return nsp?.sourceKind?.(control)!=='query'||nsp.dataProfile?.(scope,control.sourceProfileId)?.entity==='projects';
+ }
  function panel(o,off,scope){
-  const s=clean(o.mapOptions);let out='';
+  const s=clean(o.mapOptions),bound=connection(s,scope);let out='';
   for(const [title,fields] of groups){
    const sectionKey=o.id+':'+title;
    out+='<details class="nsp-map-section" data-nsp-map-section="'+esc(sectionKey)+'" '+(sections.get(sectionKey)!==false?'open':'')+'><summary>'+title+'</summary><fieldset class="nsp-property">';
-   const bound=connection(s,scope);
-   if(title==='Data')out+='<p class="muted">'+bound.status+'</p>';
+   if(title==='Data')out+='<p class="muted" data-nsp-map-status aria-live="polite">'+bound.status+'</p>';
    for(const [k,label] of fields){
     const def=schema[k],v=s[k];
     const attr=' data-v13-property="map.'+k+'" '+(off?'disabled':'');
@@ -302,11 +308,30 @@
     else out+='<input type="'+(Array.isArray(def)?'number':def.startsWith('#')?'color':'text')+'"'+attr+' value="'+esc(v)+'"'+(Array.isArray(def)?' min="'+def[1]+'" max="'+def[2]+'" step="any"':'')+'>';
    }
    if(title==='Markers')out+='<label>Cluster Markers</label><input type="checkbox" data-v13-property="map.clusterMarkers" '+(s.clusterMarkers?'checked ':'')+(off?'disabled':'')+'><label>Cluster Radius</label><input type="number" min="4" max="100" data-v13-property="map.clusterRadius" value="'+s.clusterRadius+'" '+(off?'disabled':'')+'>';
-   if(title==='Data')out+='<button type="button" class="btn" data-nsp-map-refresh="'+esc(s.hotelContext)+'" '+(off||!contexts(scope).some(c=>c.id===s.hotelContext)?'disabled':'')+'>Refresh</button><p class="muted">Last Loaded: '+esc(bound.loadedAt||'—')+'</p><p class="muted">City markers indicate city totals, not hotel coordinates.</p>'+(bound.records.length&&!bound.records.some(r=>r.hotelId)?'<p class="muted">این منبع شناسهٔ هتل ندارد؛ برای شمارش از Count Mode: Projects استفاده کنید.</p>':'');
+   if(title==='Data')out+='<button type="button" class="btn" data-nsp-map-refresh="'+esc(s.hotelContext)+'" '+(off||!canRefresh(s,scope,bound)?'disabled':'')+'>Refresh</button><p class="muted" data-nsp-map-last-loaded>Last Loaded: '+esc(bound.loadedAt||'—')+'</p><p class="muted">City markers indicate city totals, not hotel coordinates.</p>'+'<p class="muted" data-nsp-map-project-count '+(bound.records.length&&!bound.records.some(r=>r.hotelId)?'':'hidden')+'>این منبع شناسهٔ هتل ندارد؛ برای شمارش از Count Mode: Projects استفاده کنید.</p>';
    out+='</fieldset></details>';
   }
   return out;
  }
- root.NspResumeMap={clean,render,panel,snapshot,connection,contexts,groupedRecords,hydrate,
+
+ // Canvas-only edits and asynchronous fetches keep the current inspector mounted.
+ // Update the existing controls so focus, section disclosure, and React mirrors survive.
+ function syncPanel(o,off,scope){
+  const el=document.querySelector('[data-nsp-map-section="'+CSS.escape(o.id+':Data')+'"]');
+  if(!el)return;
+  const s=clean(o.mapOptions),bound=connection(s,scope);
+  const put=(selector,value)=>{const node=el.querySelector(selector);if(node&&node.textContent!==value)node.textContent=value;};
+  put('[data-nsp-map-status]',bound.status);
+  put('[data-nsp-map-last-loaded]','Last Loaded: '+(bound.loadedAt||'—'));
+  const button=el.querySelector('[data-nsp-map-refresh]');
+  if(button){
+   if(button.dataset.nspMapRefresh!==s.hotelContext)button.dataset.nspMapRefresh=s.hotelContext;
+   const disabled=!!off||!canRefresh(s,scope,bound);if(button.disabled!==disabled)button.disabled=disabled;
+  }
+  const notice=el.querySelector('[data-nsp-map-project-count]');
+  const hidden=!bound.records.length||bound.records.some(r=>r.hotelId);
+  if(notice&&notice.hidden!==hidden)notice.hidden=hidden;
+ }
+ root.NspResumeMap={clean,render,panel,syncPanel,snapshot,connection,contexts,groupedRecords,hydrate,
   stats:()=>Object.fromEntries(Object.entries(slots).map(([kind,slot])=>[kind,{loaded:!!slot.value,loading:!!slot.flight}]))};
 })(window);
