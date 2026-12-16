@@ -8537,14 +8537,14 @@
         "Bind Hotel View/Grid/map/logo then attempt remove/rename/switch data source; undo and reload.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "V399 isolated real: dependency rejection exact, free deletion + reload durable, rename preserves control ID+snapshot, and switch from Legacy to unselected Saved Query marks old snapshot Cached — source changed and disables Refresh. Full PASS withheld because real editor Undo failed after adding a Shape to a blank page; RR-353 tracks it.",
+      "observed": "Fresh exact native V438 isolated SQLite and actual Chromium; ordinary Builder requests fetched the deterministic source through the private loopback HTTP Office simulator. Four independently bound controls Grid/View/Iran map/Logo each refused real delete with zero HTTP writes and unchanged SQLite. Cancel left the unused control exact; confirm removed only the selected ID/rev3→4 and reload matched. Rename retained ID and snapshot. Source change retained the old snapshot only as Cached/source changed, no new query selected or fetched and no spill into independent empty control. True offscreen toolbar Undo removed only the newly added shape via one Pages PUT and identical prior page objects/other controls after hard reload; direct SQLite integrity ok, no FK failures. 13 fresh real pictures, no new product change.",
       "expected": "Dependencies protected, explicit actions atomic, old snapshots not applied to new controls.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -8552,7 +8552,25 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/V438-real-controls/RR230-assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/V438-real-controls/verified-screenshots.tsv",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/V438-real-controls/v438-provenance.txt",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/V438-real-controls/exact-refs.txt",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/V438-real-controls/controls-06/receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/V438-real-controls/controls-06/01-dependency-protected-grid.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/V438-real-controls/controls-06/01-dependency-protected-view.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/V438-real-controls/controls-06/01-dependency-protected-map.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/V438-real-controls/controls-06/01-dependency-protected-logo.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/V438-real-controls/controls-06/02-free-delete-cancel-unchanged.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/V438-real-controls/controls-06/03-unbound-deleted-others-preserved.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/V438-real-controls/controls-06/04-deletion-survives-reload.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/V438-real-controls/controls-06/05-renamed-same-id-and-snapshot.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/V438-real-controls/controls-06/06-mismatched-snapshot-cached-not-current.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/V438-real-controls/controls-06/06a-active-new-page-revealed.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/V438-real-controls/controls-06/07-active-page-shape-added.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/V438-real-controls/controls-06/08-undo-only-shape-owned-page.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-230/V438-real-controls/controls-06/09-final-reload.png"
       ],
       "owner_verification": {
         "status": "pending",
@@ -8562,7 +8580,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-17"
     },
     {
       "id": "RR-231",
@@ -18006,11 +18024,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-118",
+    "current_task": "RR-230",
     "execution_summary": {
-      "PASS": 281,
+      "PASS": 282,
       "BLOCKED": 11,
-      "FAIL": 22,
+      "FAIL": 21,
       "IN_PROGRESS": 1,
       "NOT_RUN": 11
     },
