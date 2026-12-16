@@ -6268,14 +6268,14 @@
         "Apply rectangular/circular masks and crop, zoom/position, replace image, compare preview and PDF.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Starting actual rectangle/circle masks, crop, zoom/position, replace, undo/reload and browser PDF raster parity against deterministic source bytes on isolated V391.",
+      "observed": "Actual V391 real image editor crop X/Y/W/H 10/20/70/60; zoom 1.4, origin 30%/65%, rectangular and circular masks persisted and used real SVG source offsets/dimensions. Genuine preview/print DOM parity across three PDFs; independent rendered PDFs measured 33352 red rectangle pixels, 17595 red circle, 17605 blue replacement circle with matching exact circle bounds and zero wrong-color pixels. Same-name original replacement retained frame/treatment and hashed bytes. Hit-tested Undo/Redo with actual active page in view restored correct sources, then fresh reload and scoped SQLite exact integrity/FK. Offscreen-protected Redo was harness positioning, not product failure.",
       "expected": "Correct crop geometry, source bytes preserved, undo/reload and print match.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -6308,21 +6308,23 @@
         "Import valid supported SVG and deliberately malformed/disallowed fixtures in lab; inspect converted editable primitives.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Starting actual editable SVG import and malformed/inert unsupported vector controls on disposable V391; no external requests or exploit payload activities.",
       "expected": "Valid shapes retained per contract; unsafe/invalid content refused, no script execution.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-177/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -6331,7 +6333,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-178",
@@ -14080,10 +14082,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-176",
+    "current_task": "RR-177",
     "execution_summary": {
-      "NOT_RUN": 117,
-      "PASS": 110,
+      "NOT_RUN": 116,
+      "PASS": 111,
       "FAIL": 16,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -14111,12 +14113,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-176",
-      "recorded_at": "2026-12-16T00:21:47.285682+00:00",
+      "task": "RR-177",
+      "recorded_at": "2026-12-16T00:26:33.535129+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "1ece34a6c1565141a8554c1d9bb149b82aef5a1e",
-      "input_tree": "0f61a014af2537fa61ac039c582bb55fb53e1492",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-176/manifest.json"
+      "input_commit": "f2664680b25974171cdbd48edeb28c189aafecd1",
+      "input_tree": "4602e24768014eea78e31f08dcd46372852e99fb",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-177/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
