@@ -1,0 +1,230 @@
+{
+  "status": "PASS",
+  "actualCurrentOfficeRequests": [
+    {
+      "method": "GET",
+      "route": "/api/v1/auth/me",
+      "status": 401,
+      "bytes": 13
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/auth/login",
+      "status": 200,
+      "bytes": 132
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/auth/me",
+      "status": 200,
+      "bytes": 132
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/auth/login",
+      "status": 401,
+      "bytes": 13
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/auth/login",
+      "status": 200,
+      "bytes": 132
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/auth/me",
+      "status": 200,
+      "bytes": 132
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/portfolio/query/projects/schema",
+      "status": 200,
+      "bytes": 2691
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/portfolio/query/projects",
+      "status": 200,
+      "bytes": 697
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/portfolio/query/persons/schema",
+      "status": 200,
+      "bytes": 1839
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/portfolio/query/persons",
+      "status": 200,
+      "bytes": 137
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/portfolio/query/companies/schema",
+      "status": 200,
+      "bytes": 1841
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/portfolio/query/companies",
+      "status": 200,
+      "bytes": 140
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/auth/login",
+      "status": 200,
+      "bytes": 132
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/auth/me",
+      "status": 200,
+      "bytes": 132
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/portfolio/query/projects/schema",
+      "status": 200,
+      "bytes": 2811
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/portfolio/query/projects/schema",
+      "status": 200,
+      "bytes": 2691
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/portfolio/query/projects",
+      "status": 200,
+      "bytes": 23849
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/projects/1001/images",
+      "status": 200,
+      "bytes": 637
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/projects/1001/images",
+      "status": 200,
+      "bytes": 637
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/projects/1001/images/files/10011",
+      "status": 200,
+      "bytes": 1717
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/projects/1001/images",
+      "status": 200,
+      "bytes": 637
+    }
+  ],
+  "currentRejectedMutationLookalikes": [
+    {
+      "method": "POST",
+      "path": "/api/v1/office-query/projects/transfer"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/office-query/project-image"
+    }
+  ],
+  "noUpstreamCallsForBoth": true,
+  "crossWorkflowAccounting": [
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "count": 48
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/base/systems",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/query/companies/schema",
+      "count": 17
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/query/persons/schema",
+      "count": 19
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portfolio/query/projects/schema",
+      "count": 72
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/1001/images",
+      "count": 19
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/1001/images/files/10011",
+      "count": 4
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/1001/images/files/10012",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/1001/images/files/10013",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/1001/images/files/10014",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/1002/images",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "count": 46
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/portfolio/query/companies",
+      "count": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/portfolio/query/persons",
+      "count": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/portfolio/query/projects",
+      "count": 46
+    }
+  ],
+  "fixtureOnlyNegatives": [
+    {
+      "source": "RR-199",
+      "method": "PUT",
+      "path": "/api/v1/projects/1001/images/large",
+      "status": 403,
+      "origin": "explicit direct negative fixture probe; not Builder-generated"
+    }
+  ],
+  "workspaceRevision": 20,
+  "localOnly": true
+}
