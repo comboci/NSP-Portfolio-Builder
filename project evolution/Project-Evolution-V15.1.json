@@ -12155,8 +12155,8 @@
       "expected": "Preview is contained in sidebar thumbnail and does not displace canvas or page tools.",
       "severity": "high",
       "source_commit": "b3beca2bf2170bbfe4b50f38f8f15ebbeb5f1786",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "c16e9833c682836f79b07724ec0a0412d7660294",
+      "fix_version": "405.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -12279,14 +12279,14 @@
         "Repeat the reported UI action and capture exact rendered state against the known fixture and persisted identities.",
         "Repair only the proven adapter/preview issue and rerun success plus ordinary controls."
       ],
-      "observed": "V378 narrow forwarding made root via All Templates work and captured one genuine native and one mirrored context event for the group title, but no group menu DOM was created. Three-dot group route works. Group/template right-click full closure pending; no claim of a fix commit.",
+      "observed": "V405 actual right-click displayed scoped root/group/template menus at pointer in desktop and 900px Chromium, ordinary three-dot and left clicks also worked. Same-session right-click added root and its fresh child (200/200, SQLite rev28→30 exact parent). Actual template preview was non-mutating. Seventeen images; no new product change.",
       "expected": "Right-clicking supported tree targets opens their scoped native menu at pointer; three-dot menu and ordinary click remain available.",
       "severity": "high",
       "source_commit": "7ef0df598a5383fb0426ce212d256cefe0fb2817",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-137"
@@ -12303,7 +12303,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/Frontend/src/legacy-surface.tsx"
       ]
@@ -16850,11 +16850,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-312",
+    "current_task": "RR-315",
     "execution_summary": {
       "NOT_RUN": 32,
-      "PASS": 211,
-      "FAIL": 54,
+      "PASS": 212,
+      "FAIL": 53,
       "BLOCKED": 9,
       "IN_PROGRESS": 2
     },
@@ -16881,12 +16881,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-312",
-      "recorded_at": "2026-12-16T05:51:09.996206+00:00",
+      "task": "RR-315",
+      "recorded_at": "2026-12-16T05:54:52.324215+00:00",
       "execution_status": "PASS",
-      "input_commit": "9eff8d76f1e19ea70ea363122761a65993cd0140",
-      "input_tree": "afb609d707570bf14b183dfe43b80179d99e422a",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-312/manifest.json"
+      "input_commit": "7ef0df598a5383fb0426ce212d256cefe0fb2817",
+      "input_tree": "38f913a78e68eb1f8324572492f8945cd1c96fb2",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-315/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -16999,9 +16999,9 @@
       "RR-398"
     ],
     "follow_up_count": 108,
-    "candidate_commit": "d7c9375576647ab845496a580099e6c62fdf05ec",
-    "candidate_tree": "2a6bb93763d720f91cb04c1e169d9f263d0aee31",
-    "candidate_version": "404.0.0",
+    "candidate_commit": "c16e9833c682836f79b07724ec0a0412d7660294",
+    "candidate_tree": "4bb76ad5decf4c875e2b690d64544f0dfdcbbd4f",
+    "candidate_version": "405.0.0",
     "latest_interim_build_source_commit": "ad4466621d216740d9ba153144aa251744d736bc",
     "latest_interim_build_dll_sha256": "3c48e6960cef26ab88b0d63a9244951131f5da6d9b28c612eed96f4acfbc6fca"
   }
