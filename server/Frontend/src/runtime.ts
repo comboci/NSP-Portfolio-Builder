@@ -1,5 +1,6 @@
 import {boot,legacyCss,markup,version} from 'virtual:portfolio-engine';
 import {authoredHandler} from './inline-actions';
+import {acquirePortfolioBundledFonts} from './portfolio-bundled-fonts';
 import type {Engine,PortfolioServices,QueryService} from './contracts';
 
 export class PortfolioRuntime {
@@ -277,6 +278,7 @@ export class PortfolioRuntime {
   // Register cleanup before legacy initialization, which can fail after
   // installing timers, observers or fonts.
   this.cleanups.push(()=>{observer.disconnect();timers.forEach(clearTimeout);intervals.forEach(clearInterval);frames.forEach(cancelAnimationFrame);observers.forEach(o=>o.disconnect());fontFaces.forEach(f=>document.fonts.delete(f));});
+  this.cleanups.push(acquirePortfolioBundledFonts(document.fonts,this.prefix,typeof FontFace==='function'?FontFace:undefined));
   this.engine=boot(environment);
   observer.observe(this.body,{subtree:true,childList:true,attributes:true,characterData:true});
   const unroute=runtime.services.routing?.subscribe?.(()=>{routeState=runtime.services.routing?.read();runtime.shadow.dispatchEvent(new PopStateEvent('popstate',{state:routeState}));});if(unroute)this.cleanups.push(unroute);
