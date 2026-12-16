@@ -8992,14 +8992,14 @@
         "Create records with missing name fallback, stars/year/location/description/images/system metadata; run refresh and document field/record gaps.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual isolated V399 refresh preserves exact 40 marked IDs and known 1001 name fallback; raw SQLite retained null/blank stars/year/location/description/systems, no invented values, and original fixed pages remained equal. Explicit source-ID fields report absent; current inspector only Loaded; actual card has an empty Year label. Follow-up RR-360.",
+      "observed": "Fresh exact native V438 with original registered Resume3 import clone, current typed 40-record isolated RR100 Office HTTP simulator and real Chromium/SQLite. Explicit Load Data and second Refresh snapshot POSTs 200; exactly 40 ordered source IDs 1001–1040 and per-record typed missing fields match expanded visible report and 40 persisted card/page bindings (43 total). Source 1001 uses legitimate project-name fallback and nine missing fields, no empty Year label or invented image; source 1002 literal year zero preserved/displayed and not flagged. Independent image metadata established the difference between 1001 no upstream roles and 1002 upstream roles while missing in local snapshot. Current report labels snapshot availability precisely. First three fixed pages persisted unchanged, all five expected asset hashes unchanged, current report/content survives reload and explicit second Refresh (rev 6→7); SQLite integrity clean. No new product change.",
       "expected": "Each missing item reported with source ID; no fabricated value, wrong hotel, or silent omission; fixed template still usable.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -9007,7 +9007,21 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-240/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-240/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-240/V438-exact-missing-data/missing-03-all-gap-rows/receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-240/V438-exact-missing-data/RR240-assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-240/V438-exact-missing-data/RR240-direct-sqlite-matrix.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-240/V438-exact-missing-data/RR240-pictures.tsv",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-240/V438-exact-missing-data/verified-refs.txt",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-240/V438-exact-missing-data/missing-03-all-gap-rows/01-native-selected-source-before-load.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-240/V438-exact-missing-data/missing-03-all-gap-rows/02-real-visible-gap-list-record-1001.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-240/V438-exact-missing-data/missing-03-all-gap-rows/03-source-1001-fallback-no-empty-year.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-240/V438-exact-missing-data/missing-03-all-gap-rows/04-source-1002-literal-year-zero.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-240/V438-exact-missing-data/missing-03-all-gap-rows/05-original-fixed-cover-still-usable.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-240/V438-exact-missing-data/missing-03-all-gap-rows/06-missing-report-survives-reload.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-240/V438-exact-missing-data/missing-03-all-gap-rows/07-explicit-refresh-visible.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-240/V438-exact-missing-data/missing-03-all-gap-rows/08-same-gap-after-explicit-refresh.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-240/V438-exact-missing-data/missing-03-all-gap-rows/09-expanded-report-last-record-1040.png"
       ],
       "owner_verification": {
         "status": "pending",
@@ -9017,7 +9031,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-17"
     },
     {
       "id": "RR-241",
@@ -18050,11 +18064,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-238",
+    "current_task": "RR-240",
     "execution_summary": {
-      "PASS": 283,
+      "PASS": 284,
       "BLOCKED": 11,
-      "FAIL": 20,
+      "FAIL": 19,
       "IN_PROGRESS": 1,
       "NOT_RUN": 11
     },
