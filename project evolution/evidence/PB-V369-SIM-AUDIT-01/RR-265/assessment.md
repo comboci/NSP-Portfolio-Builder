@@ -1,0 +1,4 @@
+# RR-265 — React Query Builder
+The full 243-line executable file was read and matched against pinned V400. Pending conditions affect dirty/discard protection but not the committed filter. The outgoing portfolio constraint is an outer/sibling conjunct and does not alter legacy nested OR. Data loads are tied to serial, AbortController and workspace token, with schema reconfirmation; save uses original revision and separate API permission boundary. Projects preserve exact visible projection; details include server-supplied related parties with explicit unsupported-state warning, not a synthetic empty success.
+
+Existing actual evidence RR-200, 205–214 and 217–219 covers this source's UI, permissions, grouped predicates, server persistence, projection and page order. No stronger claim about returned upstream eligibility: RR-260 and RR-372 separately cover that source gate. No new browser interaction generated during this source-only task.
