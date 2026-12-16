@@ -1,0 +1,59 @@
+{
+  "status": "OBSERVED",
+  "steps": [
+    "Same name control rejected without write",
+    "Cancel preserved original state",
+    "Distinct incoming alias uses original source ID",
+    "Original owner content exact SQLite",
+    "Reload stable",
+    "Existing exact source ID still requires explicit replacement consent"
+  ],
+  "originalArchiveDigests": [
+    "5750d343b3d7a1c95fc5a516fb146480a74f45d3324af5d019a0e145d8112f2a",
+    "c79a5e281e9499e65a5221a9a3ba4dec686e9bf153eb070b5962a97ea958576a"
+  ],
+  "responses": [
+    [
+      "PUT",
+      "/api/v1/workspace",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/transport/zip/import",
+      200
+    ],
+    [
+      "PUT",
+      "/api/v1/workspace",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/transport/zip/import",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/transport/zip/import",
+      200
+    ],
+    [
+      "PUT",
+      "/api/v1/workspace",
+      200
+    ],
+    [
+      "POST",
+      "/api/v1/transport/zip/import",
+      200
+    ]
+  ],
+  "appVersion": "418.0.0",
+  "exactOriginalCanonicalProjectAndMetadata": true,
+  "beforeAfter": [
+    2,
+    3
+  ],
+  "utc": "2026-12-16T07:36:03.330Z"
+}

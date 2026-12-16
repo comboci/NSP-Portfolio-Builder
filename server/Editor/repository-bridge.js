@@ -55,12 +55,25 @@ async function serverReadZip(file,progress=null){
   return new Blob([bytes]);
  }};
 }
-async function serverImportZip(file,owner,progress,confirmReplacement){
+async function serverImportZip(file,owner,progress,confirmReplacement,chooseDistinctName){
  await vPb03AssertClear();
  const zip=await serverReadZip(file,progress);
  await progress?.(3);
  const hydrated=await hydrate(zip.raw,zip.readImage,decodeImage,progress);
  await progress?.(4);
+ if(!canApplyBackupImport(owner))return false;
+ const clash=v418DistinctZipNameConflict(hydrated.payload,v76ListProjects());
+ if(clash&&chooseDistinctName){
+  const V=window.V13,revision=V.workspaceRevision,base=JSON.stringify(owner);
+  const selected=await chooseDistinctName(clash,value=>v418CheckDistinctZipName(value,v76ListProjects()));
+  if(!selected)return false;
+  if(!canApplyBackupImport(owner)||V.workspaceRevision!==revision||JSON.stringify(owner)!==base)fail('Workspace تغییر کرده است.');
+  const explicit=v418CheckDistinctZipName(selected,v76ListProjects());
+  if(!explicit.name)fail(explicit.error);
+  // Change metadata for this hydrated incoming project only. Preserve origin ID,
+  // original archive bytes, all project content, and the existing entry.
+  hydrated.payload.project.name=explicit.name;
+ }
  const plan=v277PrepareOpen(hydrated.payload,owner);
  if(!plan)return false;
  await progress?.(5);
@@ -90,7 +103,7 @@ function chooseRepositoryZip(){
   try{
    if(busy||!canApplyBackupImport(owner))return;
    busy=true;acquired=true;progress=v280ProgressDialog(file.name);
-   if(await serverImportZip(file,owner,progress.update,progress.confirmReplacement))await progress.success();
+   if(await serverImportZip(file,owner,progress.update,progress.confirmReplacement,progress.chooseDistinctName))await progress.success();
   }catch(e){error=e;}
   finally{progress?.close();if(acquired)busy=false;}
   if(error)showServerZipError('ورود ZIP تأیید نشد',error);

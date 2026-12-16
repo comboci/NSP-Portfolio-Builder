@@ -14196,7 +14196,7 @@
       "expected": "Clearly distinguish missing fields from zero, show original record ID and exact information gaps without losing the other 39 valid records, and avoid orphaned empty field labels.",
       "severity": "medium",
       "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
-      "fix_commit": null,
+      "fix_commit": "4b1fa94db04d3916bb6e0ad4a2a31dbba30f5ed4",
       "fix_version": "V417",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -14235,14 +14235,14 @@
         "In the disposable lab, export two real projects which already share a display name but have distinct workspace IDs.",
         "Import both archives into a fresh isolated SQLite; the second currently stops at name collision while preserving the existing project."
       ],
-      "observed": "Existing same-name projects retain distinct exported workspace IDs, but the actual import refuses the second. The destination project remains unchanged; follow-up must preserve the guard and provide an explicit alternate-name path.",
+      "observed": "On V418 the exact real archived distinct-ID ZIP pair preserves existing owner; explicit normalized-name refusal and Cancel make no write, different incoming name writes 200 rev2→3 with original incoming ID. Full original owner canonical SQLite payload and metadata exactly unchanged in same execution, reload retains both. Same origin ID replacement remains explicit and cancel safe.",
       "expected": "Preserve the existing project verbatim; allow restoring the distinct archive with an explicit different display name, preserving the source identity where otherwise collision-free and never overwriting implicitly.",
       "severity": "medium",
       "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
       "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "fix_version": "V418",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-241"
@@ -16944,11 +16944,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-360",
+    "current_task": "RR-361",
     "execution_summary": {
       "NOT_RUN": 32,
-      "PASS": 227,
-      "FAIL": 40,
+      "PASS": 228,
+      "FAIL": 39,
       "BLOCKED": 9,
       "IN_PROGRESS": 2
     },
@@ -16975,12 +16975,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-360",
-      "recorded_at": "2026-12-16T07:29:38.828113+00:00",
+      "task": "RR-361",
+      "recorded_at": "2026-12-16T07:36:33.200756+00:00",
       "execution_status": "PASS",
-      "input_commit": "0ceaa1b38ee3c3df554058d87f8cbc1493f0ddb1",
-      "input_tree": "c9fe39fb486ca100ad45cd5a633c19aa7536bf64",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-360/manifest.json"
+      "input_commit": "9c649696bd6d1cb5a28f5762a0499299b480d249",
+      "input_tree": "04565a97a19e025440f929eebb8479033f2c914d",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-361/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -17095,9 +17095,9 @@
       "RR-400"
     ],
     "follow_up_count": 110,
-    "candidate_commit": "988c0b90cd50dc56198e5f2d385f5d404e1b6da6",
-    "candidate_tree": "760ea70a21af875f4013935cc6c764c19699a2f3",
-    "candidate_version": "413.0.0",
+    "candidate_commit": "4b1fa94db04d3916bb6e0ad4a2a31dbba30f5ed4",
+    "candidate_tree": "547eefacffb9db67ac6a121097d41b94f66a4cca",
+    "candidate_version": "417.0.0",
     "latest_interim_build_source_commit": "ad4466621d216740d9ba153144aa251744d736bc",
     "latest_interim_build_dll_sha256": "3c48e6960cef26ab88b0d63a9244951131f5da6d9b28c612eed96f4acfbc6fca"
   }

@@ -246,6 +246,20 @@ function v277ResolveImportProject(payload,projects){
  if(projects.some(overlaps))fail('شناسه پورتفولیو مشترک است اما نام پروژه قدیمی تطابق ندارد؛ جایگزینی انجام نشد.');
  return null;
 }
+// Same display name does not establish ownership of the existing workspace.
+function v418DistinctZipNameConflict(payload,projects){
+ const id=v291ProjectFileId(payload.project);
+ if(!id||projects.some(p=>p.id===id))return null;
+ const name=String(payload.project.name||payload.project.data.title||'پروژه محلی');
+ const matches=projects.filter(p=>normalizeName(p.name)===normalizeName(name));
+ return matches.length===1?name:null;
+}
+function v418CheckDistinctZipName(value,projects){
+ const next=String(value||'').trim(),normalized=normalizeName(next);
+ if(!normalized||next.length>160||/[\p{Cc}\p{Zl}\p{Zp}]/u.test(next))return {error:'نام معتبر و غیرخالی وارد کنید (حداکثر ۱۶۰ نویسه).'};
+ if(projects.some(p=>normalizeName(p.name)===normalized))return {error:'این نام قبلاً استفاده شده است؛ نام دیگری برای فایل ورودی بنویسید.'};
+ return {name:next};
+}
 function v277PrepareOpen(payload,owner){
  if(!canApplyBackupImport(owner))return null;
  const core=v13Copy(payload.project.data);
@@ -502,11 +516,45 @@ function v280ProgressDialog(fileName){
   if(accepted&&!closed)dialog.showModal();
   return accepted;
  }
+ async function chooseDistinctName(existing,validate){
+  if(closed||!dialog.open)return null;
+  const form=document.createElement('form'),legend=document.createElement('label'),input=document.createElement('input');
+  const msg=document.createElement('p'),error=document.createElement('p'),submit=document.createElement('button'),cancel=document.createElement('button');
+  const previous=document.activeElement;
+  form.dataset.v418ZipRename='';form.noValidate=true;
+  msg.textContent='پروژه‌ای با نام «'+existing+'» و شناسه‌ای متفاوت وجود دارد. پروژهٔ موجود بدون تغییر می‌ماند؛ نام تازه فقط برای فایل ورودی است.';
+  legend.textContent='نام جدید پروژهٔ ورودی';input.type='text';input.maxLength=160;input.autocomplete='off';input.title='نام جدید پروژهٔ ورودی';
+  error.id='v418-zip-rename-error';error.setAttribute('aria-live','polite');input.setAttribute('aria-describedby',error.id);
+  submit.className='btn primary';submit.type='button';submit.textContent='ورود با نام جدید';
+  cancel.className='btn';cancel.type='button';cancel.textContent='انصراف ورود ZIP';
+  legend.append(input);form.append(msg,legend,error,submit,cancel);dialog.append(form);
+  return new Promise(resolve=>{
+   function finish(value){
+    dialog.removeEventListener('cancel',escape);
+    dialog.removeEventListener('close',cancelled);
+    form.remove();if(previous?.isConnected)previous.focus({preventScroll:true});resolve(value);
+   }
+   function cancelled(){finish(null);}
+   function escape(event){event.preventDefault();cancelled();}
+   dialog.addEventListener('cancel',escape);dialog.addEventListener('close',cancelled);
+   cancel.addEventListener('click',cancelled);
+   input.addEventListener('input',()=>{error.textContent='';input.removeAttribute('aria-invalid');});
+   function applyName(event){
+    event.preventDefault();const result=validate(input.value);
+    if(!result.name){error.textContent=result.error;input.setAttribute('aria-invalid','true');input.focus();return;}
+    finish(result.name);
+   }
+   submit.addEventListener('click',applyName);
+   form.addEventListener('submit',applyName);
+   input.addEventListener('keydown',event=>{if(event.key==='Enter')applyName(event);});
+   input.focus();
+  });
+ }
  function close(){
   if(closed)return;closed=true;
   if(dialog.open)dialog.close();dialog.remove();
  }
- return {update,success,close,confirmReplacement};
+ return {update,success,close,confirmReplacement,chooseDistinctName};
 }
 // NSP:compose repository-bridge.js
 function addZipImportButton(){
