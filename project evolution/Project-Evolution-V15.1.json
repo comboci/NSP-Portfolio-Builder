@@ -8588,7 +8588,7 @@
         "Refresh Hotel Context with standard 40-marked-record simulator and render entire document.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual V399 Chromium and SQLite against isolated standard Office HTTP simulator: untouched 3 fixed plus 40 uniquely bound genuine Resume 3 Hotel View pages, IDs 1001..1040 in oracle order; registered Hotel View capacity one (product pagination chunks one row), manual second refresh 200 kept all page IDs and DB order. All 43 real page canvases were individually rendered and captured at 1191x842; not production/PDF acceptance. The 43 editor screenshot clips captured the real pages, but side panels occluded some sheet edges in the 1440px viewport. RR-355 verifies complete unoccluded screenshots; no all-pixel evidence claimed here.",
+      "observed": "Actual V399 Chromium and SQLite against isolated standard Office HTTP simulator: untouched 3 fixed plus 40 uniquely bound genuine Resume 3 Hotel View pages, IDs 1001..1040 in oracle order; registered Hotel View capacity one (product pagination chunks one row), manual second refresh 200 kept all page IDs and DB order. All 43 real page canvases were individually rendered and captured at 1191x842; not production/PDF acceptance. The 43 editor screenshot clips captured the real pages, but side panels occluded some sheet edges in the 1440px viewport. RR-355 verifies complete unoccluded screenshots; no all-pixel evidence claimed here. Independent RR-355 subsequently verified all 43 unoccluded full-frame screenshots; use that supplemental bundle for whole-page imagery.",
       "expected": "Expected 3 fixed + 40 dynamic pages = 43 if original template capacity remains one; confirm from template not hardcoded count alone.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
@@ -8788,21 +8788,23 @@
         "Use real browser print/preflight for the complete 43-page fixture and variants; extract page count, text/geometry/fonts and sample visual pages.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Generate new PDFs through real native print/preflight and Chromium for genuine 43-page standard, 15-page five-star, and 15-page three-star fixture copies. Independently verify Poppler page order, physical PDF dimensions/fonts and visible ink; no physical printer claim.",
       "expected": "Correct order, physical size, no blank pages or clipped critical text; PDF is genuine generated output, not prior file.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-239/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -8811,7 +8813,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-240",
@@ -13857,14 +13859,14 @@
         "Rerun the authorized genuine import checkpoint against the standard isolated Office fixture in the current actual release.",
         "Use an adequately wide Chromium viewport and verify each whole paper lies inside its viewport with unoccluded corners and center before every screenshot."
       ],
-      "observed": "Supplement genuine 43-page rendering capture: each source sheet is verified to be fully inside wide Chromium viewport and all five test points hit the correct paper, before physical screenshot; no layout data changes.",
+      "observed": "Independent V399 authentic Resume3 rerun: 43 rendered full-frame sheets in Chromium wide 2660x1450 viewport; all 215 corner/center tests hit the same paper and each frame wholly inside visible viewport, visually reviewed representative complete frames. 3 fixed + exact 40 marked IDs and stable SQLite order on repeat refresh. This supersedes narrower RR-234 visual crops only, not physical PDF or pixel parity.",
       "expected": "All 43 sheets individually captured; actual browser hit test at four corners and center verifies no clipping/overlay, with each screenshot and its hashes retained. No claim of PDF/physical print acceptance.",
       "severity": "medium",
       "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-234"
@@ -14977,10 +14979,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-355",
+    "current_task": "RR-239",
     "execution_summary": {
-      "NOT_RUN": 56,
-      "PASS": 179,
+      "NOT_RUN": 55,
+      "PASS": 180,
       "FAIL": 25,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -15008,12 +15010,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-355",
-      "recorded_at": "2026-12-16T02:59:03.780367+00:00",
+      "task": "RR-239",
+      "recorded_at": "2026-12-16T03:03:05.781209+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "9fe5b85e6e36bd2d44d6aa6ddb331987c0baa914",
-      "input_tree": "e5c78276c49608dc5d009fee64c9d83ac8c8d541",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-355/manifest.json"
+      "input_commit": "58bfc74d0bc188aad7663ec432fd355039c9a0ff",
+      "input_tree": "f50e4715367a55abb1bacf95f0fd6eba682c3ee2",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-239/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
