@@ -10666,14 +10666,14 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: read-only audit, artifact identity, backup/rollback, HTTP/no IIS during lab, CI triggers; do not dispatch workflows. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Next in order: exact registered source inventory and defensive review.",
+      "observed": "Read every line of 11 exact V400 deployment/workflow files, 1201 lines. Read-only YAML/check ordering proved unset terminal journal validation RR-388 and retry dead end after partial provisioning/stage RR-389. Windows/IIS/CI not run.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. read-only audit, artifact identity, backup/rollback, HTTP/no IIS during lab, CI triggers; do not dispatch workflows.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
@@ -10719,20 +10719,22 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: reproducible tooling, limits, data schema, safe test fixtures, no accidental changes to unrelated files. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Next ordered source inventory, registration and coverage work begun.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. reproducible tooling, limits, data schema, safe test fixtures, no accidental changes to unrelated files.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -10741,7 +10743,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "Portfolio Instruction/SECTIONS_STRUCTURE.json",
         "Portfolio Instruction/feature.js",
@@ -15291,6 +15293,92 @@
       "source_paths": [
         "server/tests/mig004-browser.cjs"
       ]
+    },
+    {
+      "id": "RR-388",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 298,
+      "phase": "19-FOLLOW-UP",
+      "title": "Reject incomplete activation receipts and write final results atomically",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Activation journal recovery",
+      "reproduction_steps": [
+        "Repeat the exact linked control on a disposable workspace before and after the narrow fix; preserve original behavior and publish verified results only.",
+        "Capture real browser output and persisted/unchanged revision where visually applicable."
+      ],
+      "observed": "Exact source writes result directly and accepts file presence alone; package regression explicitly accepts an empty JSON result as completed. No IIS operation performed.",
+      "expected": "Publish a complete result atomically and verify journal ownership, valid shape and terminal status before recognizing completion. Exercise synthetic interrupted/complete receipts without any operational activation.",
+      "severity": "medium",
+      "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-278"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/assessment.md"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "deployment/Activate-NSPPortfolioRelease.ps1",
+        "deployment/NSPPortfolio.Common.ps1",
+        "deployment/Test-NSPPortfolioPackage.ps1"
+      ]
+    },
+    {
+      "id": "RR-389",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 299,
+      "phase": "19-FOLLOW-UP",
+      "title": "Recover interrupted initial provisioning and release staging without taking over unrelated paths",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Dedicated IIS provisioning and immutable release copy",
+      "reproduction_steps": [
+        "Repeat the exact linked control on a disposable workspace before and after the narrow fix; preserve original behavior and publish verified results only.",
+        "Capture real browser output and persisted/unchanged revision where visually applicable."
+      ],
+      "observed": "Source commits stopped site/pool before required final ACLs and preflights reject retry when partial resources remain; failed package copy can similarly retain an unverifiable final directory. No Windows failure reproduced.",
+      "expected": "Maintain durable ownership/stage receipt, stop safely, never overwrite another target, and permit a verified retry only for matching owned resources. Use nonoperational deterministic filesystem and IIS doubles first; any Windows qualification must be separate and isolated.",
+      "severity": "medium",
+      "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-278"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/assessment.md"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "deployment/Install-NSPPortfolioIis.ps1",
+        "deployment/NSPPortfolio.Common.ps1",
+        "deployment/Test-NSPPortfolioPackage.ps1"
+      ]
     }
   ],
   "defects": [],
@@ -16304,11 +16392,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-278",
+    "current_task": "RR-279",
     "execution_summary": {
-      "NOT_RUN": 36,
+      "NOT_RUN": 37,
       "PASS": 201,
-      "FAIL": 51,
+      "FAIL": 52,
       "BLOCKED": 7,
       "IN_PROGRESS": 2
     },
@@ -16335,12 +16423,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-278",
-      "recorded_at": "2026-12-16T04:42:52.040587+00:00",
+      "task": "RR-279",
+      "recorded_at": "2026-12-16T04:44:59.992789+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "b65f48a5544b9e36ece63f5d24b4b505b99d638c",
-      "input_tree": "a8e0572cff3092c177a8897552f03fd2e8dfc7f1",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/manifest.json"
+      "input_commit": "8d636e0243d283000250e29bbc7d4078cea596b5",
+      "input_tree": "7db90427390039e2e9d8e3918b166a32f54eb580",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
