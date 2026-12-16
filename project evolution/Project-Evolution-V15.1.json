@@ -10176,7 +10176,13 @@
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/RR-270-source-reconciliation.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/three-path-matrix.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/ordinary-reset-observed.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/ordinary-guard.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/reset-contract.cjs",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/historical-check.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -10192,7 +10198,8 @@
         "server/Editor/parts/fragments/editor-pointer.js",
         "server/Editor/parts/scripts/editor-engine.js"
       ],
-      "source_audit_focus": "selection, transform, undo, drag lifecycle, input validation, layer ownership, transaction boundaries"
+      "source_audit_focus": "selection, transform, undo, drag lifecycle, input validation, layer ownership, transaction boundaries",
+      "notes": "Exact e7f2253 source review after RR-377, six ordinary detached reset contradictions remain; see RR-416. No fresh browser result or source change."
     },
     {
       "id": "RR-271",
@@ -16653,6 +16660,56 @@
         "server/Editor/portfolio-editor.html.in"
       ],
       "notes": "Independent offline authoring fix; RR-279 and RR-391 remain unchanged under strict gates; no visual app claim or output generated in shared checkout."
+    },
+    {
+      "id": "RR-416",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 326,
+      "phase": "19-FOLLOW-UP",
+      "title": "Verify inline editing reset preserves ordinary active composition and clears only an explicitly discarded draft",
+      "type": "source_tool_follow_up",
+      "screen_or_flow": "Native editor inline text, normal page-selection, history reset and lock toggle",
+      "reproduction_steps": [
+        "Use real exact native editor in isolated Chromium/SQLite with an ordinary Persian composition and record selected page/text.",
+        "Check normal selection/context/lock actions while preedit is pending, then complete and save; separately test explicitly allowed discard and record visual status and persistence."
+      ],
+      "observed": "Six detached exact-function controls observed old composing/draft flag even after the inline object was cleared. Product reachability, actual data loss, and UI result were not established; no change applied.",
+      "expected": "Protected ordinary context action retains active draft/prompt and causes no PUT; genuine explicit discard clears abandoned flag only. Subsequent true completion and save persist exact text with unaffected neighboring records. Capture actual UI and exact API/SQLite receipts.",
+      "severity": "high",
+      "source_commit": "e7f225308c85d420c2b4898d70a014b06067f113",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-377"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/RR-270-source-reconciliation.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/three-path-matrix.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/ordinary-reset-observed.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/ordinary-guard.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/reset-contract.cjs",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/historical-check.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/editor-engine.js",
+        "server/Editor/parts/scripts/app-bootstrap.js",
+        "server/Editor/parts/scripts/page-renderer.js"
+      ],
+      "notes": "Independent fresh real browser validation is required. Do not clear active preedit to mask an inconsistent display."
     }
   ],
   "defects": [],
@@ -17713,7 +17770,8 @@
       "RR-412",
       "RR-413",
       "RR-414",
-      "RR-415"
+      "RR-415",
+      "RR-416"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -17721,13 +17779,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-268",
+    "current_task": "RR-416",
     "execution_summary": {
       "PASS": 270,
       "BLOCKED": 10,
       "FAIL": 32,
       "IN_PROGRESS": 2,
-      "NOT_RUN": 11
+      "NOT_RUN": 12
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -17885,9 +17943,10 @@
       "RR-412",
       "RR-413",
       "RR-414",
-      "RR-415"
+      "RR-415",
+      "RR-416"
     ],
-    "follow_up_count": 125,
+    "follow_up_count": 126,
     "candidate_commit": "4f7a7b306db35063f848b058916fb7d57e7fd38b",
     "candidate_tree": "1351c13d13abc63f8328e7129b4b8500194113b5",
     "candidate_version": "V435",
