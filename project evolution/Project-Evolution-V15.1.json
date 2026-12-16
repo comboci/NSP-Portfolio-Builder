@@ -14281,7 +14281,7 @@
       "expected": "Preserve the refusal and failure result; return controlled nonzero process exit and a concise explanation, without abort/core dump or logging unrelated data.",
       "severity": "low",
       "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
-      "fix_commit": null,
+      "fix_commit": "3920df07af12b16a0040f3ab676c95d7ebfcad6d",
       "fix_version": "V419",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -14320,14 +14320,14 @@
         "Capture measured boundaries separately: first useful actual editor paint, page-120 navigation/last-page actionable, rename click, outbound PUT, HTTP response, visible save receipt, and authoritative SQLite readback. Use ordinary V400 PUT witness from RR-244.",
         "Compare measured DOM and retained heap/observer samples with bounded profiling, document positive control and likely hot paths without claiming causation from a single sample."
       ],
-      "observed": "Single witnessed V400 baseline, not an SLA: 74.821 s to last editor page and 37.165 s to rename receipt; 128,780 CDP DOM nodes at the editor sample. Root causes and repeatability not determined.",
+      "observed": "V419 pinned actual repeated 43/120 Chromium+SQLite measurements, separate real first useful/last-page/same-authored-page save click/PUT/200/UI/authoritative PB_Page readback; all four correct. BindActions full body walk a repeated profiled hot path, not sole causal proof; RR-401 follow-up. In-session metrics only, not memory leak or SLA.",
       "expected": "Repeatable comparable raw measurements on exact same product artifact; attribute work separately to navigation, render, browser event and authoritative save stages; preserve per-page exact data and identify likely bottleneck without an invented SLA.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-245"
@@ -15891,6 +15891,49 @@
         "server/Editor/parts/scripts/page-renderer.js",
         "server/Editor/parts/scripts/v82-print-preflight.js"
       ]
+    },
+    {
+      "id": "RR-401",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 311,
+      "phase": "19-FOLLOW-UP",
+      "title": "Reduce measured full-document legacy action rebinding at editor updates without losing commands",
+      "type": "candidate_performance_follow_up",
+      "screen_or_flow": "Dashboard to editor and last-page rename on normal 120-page SQLite workspace",
+      "reproduction_steps": [
+        "Compare original whole-body bindActions in the pinned current candidate with an isolated incremental change, on the exact RR-363 workload sizes and same authored-page save.",
+        "Preserve bind/first attach and repeat interactive native action semantics including clicks, context menu, keyboard, dynamic reinserted controls, image URLs and print snapshot. Demonstrate equivalent state and normal 200/durable SQLite under both without claiming all delay removed."
+      ],
+      "observed": "RR-363 V8 sampled named leaf bindActions (editor 222/1916 small and 292/2484 large; save 64/862 and 78/794) and src/runtime.ts walks the whole body per changed microtask. No optimization or SLA accepted yet.",
+      "expected": "Demonstrate a repeated bounded improvement in scanned root work or attributed profile samples with exact functional parity and repository checkpoints.",
+      "severity": "medium",
+      "source_commit": "3920df07af12b16a0040f3ab676c95d7ebfcad6d",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-363",
+        "RR-365"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-363/V419-paired-large-small-summary.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Frontend/src/runtime.ts",
+        "server/Frontend/src/legacy-surface.tsx"
+      ]
     }
   ],
   "defects": [],
@@ -16936,7 +16979,8 @@
       "RR-397",
       "RR-398",
       "RR-399",
-      "RR-400"
+      "RR-400",
+      "RR-401"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -16944,13 +16988,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-362",
+    "current_task": "RR-363",
     "execution_summary": {
       "NOT_RUN": 32,
-      "PASS": 229,
+      "PASS": 230,
       "FAIL": 38,
       "BLOCKED": 9,
-      "IN_PROGRESS": 2
+      "IN_PROGRESS": 1
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -16975,12 +17019,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-362",
-      "recorded_at": "2026-12-16T07:40:30.558038+00:00",
+      "task": "RR-363",
+      "recorded_at": "2026-12-16T07:46:57.636282+00:00",
       "execution_status": "PASS",
-      "input_commit": "9606882ac6a058e875254ddeeec53f43b2b8068c",
-      "input_tree": "e1ca3fbf62a767d419b998e876cd6c214634ac72",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-362/manifest.json"
+      "input_commit": "f1fb5113cbf9b44aea904d775c6399794e07ce58",
+      "input_tree": "a0833c1a0c89a6ba2c44552eaa06a966a7c3e2b0",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-363/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -17092,12 +17136,13 @@
       "RR-397",
       "RR-398",
       "RR-399",
-      "RR-400"
+      "RR-400",
+      "RR-401"
     ],
-    "follow_up_count": 110,
-    "candidate_commit": "63f761e864d4b97feb871c04a74888a1a5a100bb",
-    "candidate_tree": "b9fdfefb8e0542f60504010ef9bb8c539d3793ef",
-    "candidate_version": "418.0.0",
+    "follow_up_count": 111,
+    "candidate_commit": "3920df07af12b16a0040f3ab676c95d7ebfcad6d",
+    "candidate_tree": "f0fc5410fca99365076403d865a7920cb4b3da53",
+    "candidate_version": "419.0.0",
     "latest_interim_build_source_commit": "ad4466621d216740d9ba153144aa251744d736bc",
     "latest_interim_build_dll_sha256": "3c48e6960cef26ab88b0d63a9244951131f5da6d9b28c612eed96f4acfbc6fca"
   }
