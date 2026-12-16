@@ -171,7 +171,10 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  const children=<Nodes nodes={[...node.childNodes]} runtime={runtime}/>;
  const forward=(event:React.SyntheticEvent)=>{
   if((event.target as Element).closest?.('.pb-imperative,.pb-ant-island,[data-pb-visible-control]'))return;
-  event.stopPropagation();if(!runtime.fire(node,event.type,undefined,event.nativeEvent))event.preventDefault();
+  const authoredRow=event.type==='drop'?node.closest<HTMLElement>('[data-nsp-es-row]'):null;
+  const visibleRow=authoredRow?(event.currentTarget as HTMLElement).closest<HTMLElement>('[data-pb-editorial-row]'):null;
+  const rect=visibleRow&&visibleRow.dataset.pbEditorialRow===authoredRow?.dataset.nspEsRow?visibleRow.getBoundingClientRect():null;
+  event.stopPropagation();if(!runtime.fire(node,event.type,undefined,event.nativeEvent,authoredRow?rect&&rect.height>0?rect.top+rect.height/2:null:undefined))event.preventDefault();
  };
  const events={onClick:forward,onDoubleClick:forward,onContextMenu:forward,onDragStart:forward,onDragOver:forward,onDrop:forward,onDragEnd:forward};
  if(node.matches('button,input,select,textarea')){
@@ -216,7 +219,7 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  if(['B','STRONG','SMALL','EM','CODE','PRE','P','UL','OL','LI','SPAN'].includes(node.tagName))return React.createElement(node.tagName.toLowerCase(),{...events,draggable:node.draggable,className:retainedPresentation(node.classList.contains('muted')?'pb-muted':'',node)||undefined},children);
  const toolbar=node.classList.contains('toolbar')||/toolbar|actions|tools|buttons/.test(node.className);
  const grid=node.classList.contains('grid')||node.classList.contains('columns');
- return <section {...events} draggable={node.draggable} className={retainedPresentation(toolbar?'pb-actions':grid?'pb-grid':'pb-section',node)}>{children}</section>;
+ return <section {...events} draggable={node.draggable} data-pb-editorial-row={node.dataset.nspEsRow} className={retainedPresentation(toolbar?'pb-actions':grid?'pb-grid':'pb-section',node)}>{children}</section>;
 }
 
 export function LegacyScreen({runtime}:{runtime:PortfolioRuntime}){

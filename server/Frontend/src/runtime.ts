@@ -307,12 +307,15 @@ export class PortfolioRuntime {
  }
  bindFocus(original:HTMLElement,visible:HTMLElement|null){if(!(visible instanceof HTMLElement))return;visible.dataset.pbVisibleControl='';this.focusTargets.set(original,new WeakRef(visible));(visible as any).__portfolioOriginal=original;if(!this.originals.has(original)){const native=original.focus.bind(original);this.originals.set(original,native);original.focus=options=>{const target=this.visibleFocusTarget(original);target?target.focus(options):native(options);};}}
  originalFor(visible:HTMLElement|null):HTMLElement|null{for(let node=visible;node;node=node.parentElement)if((node as any).__portfolioOriginal)return (node as any).__portfolioOriginal;return null;}
- fire(original:HTMLElement,type:string,value?:unknown,native?:Event){
+ fire(original:HTMLElement,type:string,value?:unknown,native?:Event,editorialDropMidpoint?:number|null){
   if(type==='click')this.lastActionRect=this.visibleFocusTarget(original)?.getBoundingClientRect()||null;
   if(type==='contextmenu'&&native instanceof MouseEvent)this.lastPointer={x:native.clientX,y:native.clientY};
   if(value!==undefined){if(original instanceof HTMLInputElement&&(original.type==='checkbox'||original.type==='radio'))original.checked=!!value;else if(original instanceof HTMLSelectElement&&original.multiple){for(const option of original.options)option.selected=(value as string[]).includes(option.value);}else (original as HTMLInputElement).value=String(value??'');}
   let accepted=true;
-  if(native instanceof DragEvent)accepted=original.dispatchEvent(new DragEvent(type,{dataTransfer:native.dataTransfer,clientX:native.clientX,clientY:native.clientY,ctrlKey:native.ctrlKey,shiftKey:native.shiftKey,altKey:native.altKey,metaKey:native.metaKey,bubbles:true,cancelable:true,composed:true}));
+  if(native instanceof DragEvent){const drag=new DragEvent(type,{dataTransfer:native.dataTransfer,clientX:native.clientX,clientY:native.clientY,ctrlKey:native.ctrlKey,shiftKey:native.shiftKey,altKey:native.altKey,metaKey:native.metaKey,bubbles:true,cancelable:true,composed:true});
+   if(type==='drop'&&editorialDropMidpoint!==undefined)Object.defineProperty(drag,'pbEditorialDropMidpoint',{value:editorialDropMidpoint});
+   accepted=original.dispatchEvent(drag);
+  }
   else if(native instanceof KeyboardEvent)accepted=original.dispatchEvent(new KeyboardEvent(type,{key:native.key,code:native.code,ctrlKey:native.ctrlKey,shiftKey:native.shiftKey,altKey:native.altKey,metaKey:native.metaKey,repeat:native.repeat,bubbles:true,cancelable:true,composed:true}));
   else if(native instanceof MouseEvent)accepted=original.dispatchEvent(new MouseEvent(type,{clientX:native.clientX,clientY:native.clientY,button:native.button,buttons:native.buttons,ctrlKey:native.ctrlKey,shiftKey:native.shiftKey,altKey:native.altKey,metaKey:native.metaKey,bubbles:true,cancelable:true,composed:true}));
   else if(type==='click')original.click();else accepted=original.dispatchEvent(new Event(type,{bubbles:true,cancelable:true,composed:true}));

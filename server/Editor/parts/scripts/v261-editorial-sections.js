@@ -66,13 +66,17 @@
   list.splice(from,1);list.splice(to,0,id);commitOrder(list);
  }
  function dropOn(id,after){
-  if(!dragId||dragId===id)return;
-  const list=rows().map(x=>x.section_id);
-  list.splice(list.indexOf(dragId),1);
+  const source=dragId;
+  dragId="";
+  if(!source||source===id)return;
+  const previous=rows().map(x=>x.section_id),list=previous.slice();
+  const from=list.indexOf(source);
+  if(from<0)return;
+  list.splice(from,1);
   const target=list.indexOf(id);
   if(target<0)return;
-  list.splice(target+(after?1:0),0,dragId);
-  dragId="";commitOrder(list);
+  list.splice(target+(after?1:0),0,source);
+  if(list.some((value,index)=>value!==previous[index]))commitOrder(list);
  }
  function bullets(items,empty){
   if(!Array.isArray(items)||!items.length)return '<p class="nsp-es-muted">'+htmlEsc(empty||"هنوز ثبت نشده است.")+'</p>';
@@ -199,11 +203,13 @@
   const row=event.target.closest?.("[data-nsp-es-row]");
   if(!dragId||!row||!row.closest("#"+viewerId))return;
   event.preventDefault();
-  const rect=row.getBoundingClientRect();
-  const after=event.clientY>rect.top+rect.height/2;
-  const target=row.dataset.nspEsRow;
+  // React carries only the midpoint of the receiving mirror in its event
+  // path. Native authored events can still measure their own target row.
+  const rect=event.pbEditorialDropMidpoint===undefined?row.getBoundingClientRect():null;
+  const midpoint=rect&&rect.height>0?rect.top+rect.height/2:event.pbEditorialDropMidpoint;
   document.querySelectorAll("#"+viewerId+" .nsp-es-row").forEach(x=>x.classList.remove("nsp-es-over","nsp-es-dragging"));
-  dropOn(target,after);
+  if(!Number.isFinite(midpoint)){dragId="";return;}
+  dropOn(row.dataset.nspEsRow,event.clientY>midpoint);
  });
  document.addEventListener("dragend",function(){
   dragId="";
