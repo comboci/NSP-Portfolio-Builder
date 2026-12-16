@@ -306,15 +306,26 @@ M.publish=async function(id){
 };
 M.shareToProject=async function(id){
  if(busy||!v329CanMutate())return false;
- const owner=state,image=list().find(x=>x.id===id);if(!image)return false;
- const choices=v76ListProjects().filter(p=>p.id!==owner.activeWorkspaceId);
+ const owner=state,workspace=owner.activeWorkspaceId,image=list().find(x=>x.id===id);if(!image)return false;
+ const choices=v76ListProjects().filter(p=>p.id!==workspace);
  if(!choices.length){alert('برای اشتراک تصویر ابتدا یک پروژه دیگر بسازید.');return false;}
- const selection=prompt('شماره پروژه مقصد را انتخاب کنید:\n'+choices.map((p,i)=>(i+1)+' — '+p.name).join('\n'));
+ const nameKey=p=>String(p.name||'').trim().normalize('NFC').toLowerCase();
+ const ambiguous=p=>choices.some(q=>q!==p&&nameKey(p)===nameKey(q));
+ const code=p=>{
+  const id=String(p.id),short=id.slice(0,8);
+  return choices.some(q=>q!==p&&String(q.id).slice(0,8)===short)?id:short;
+ };
+ const label=p=>ambiguous(p)?p.name+' (شناسه پروژه: '+code(p)+')':p.name;
+ const selection=prompt('شماره پروژه مقصد را انتخاب کنید:\n'+choices.map((p,i)=>(i+1)+' — '+label(p)).join('\n'));
  if(selection==null)return false;
  const index=Number(selection)-1;
  if(!Number.isInteger(index)||index<0||index>=choices.length){alert('شماره پروژه نامعتبر است.');return false;}
  const chosen=choices[index],target=chosen.data;
- if(state!==owner||!owner.projectWorkspaces?.some(p=>p.id===chosen.id&&p.data===target)||!v329CanMutate())return false;
+ const current=()=>state===owner&&owner.activeWorkspaceId===workspace&&list().find(x=>x.id===id)===image&&
+  owner.projectWorkspaces?.some(p=>p.id===chosen.id&&p.data===target);
+ if(!current()||!v329CanMutate())return false;
+ if(ambiguous(chosen)&&!confirm('تصویر «'+image.name+'» فقط با پروژهٔ «'+label(chosen)+'» اشتراک داده شود؟'))return false;
+ if(!current()||!v329CanMutate())return false;
  const before=target.imageLibrary,items=Array.isArray(before)?before:[];
  if(items.some(x=>x.src===image.src)){alert('پروژه مقصد قبلاً مالک مستقل این تصویر است.');return false;}
  const entry=clone(image),used=new Set([...items,...publicList()].map(a=>a.id));

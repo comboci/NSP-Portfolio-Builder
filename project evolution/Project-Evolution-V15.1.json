@@ -13304,7 +13304,7 @@
       "expected": "Remove or otherwise explicitly account for every source membership removed with the logical reference, make visual count exact, preserve Undo/redo and no other scope changes.",
       "severity": "high",
       "source_commit": "564b3ac3c9218950b7846b705cf08aa892099adb",
-      "fix_commit": null,
+      "fix_commit": "60e1577a8ef65be59c58e748254d508f8fc2618b",
       "fix_version": "V410",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -13343,14 +13343,14 @@
         "Open real Share dialog and observe only identical labels with ordinal numbers.",
         "Provide a stable user-visible destination distinction and verify the selected authorized project receives the grant, with the other unchanged."
       ],
-      "observed": "Actual V391 Share recipient prompt shows duplicate display labels with only ordinal numbers. Harness intentionally selected exact synthetic project from verified state order; recipient scope audited with no misdelivery. Owner-facing disambiguation pending.",
+      "observed": "V410 Chromium showed two equal recipient names, only ordinal distinguished; Cancel no write. V411 shows two distinct stable project codes beside equal names and named/identified confirmation; canceling other and preconfirmation chosen no write. Confirmed chosen private grant HTTP 200 rev37 to 38, direct SQLite exact original hash only on chosen, unchosen/public unchanged, actual selected project image opens. 8 linked screenshots.",
       "expected": "The owner can visibly identify exactly which project will receive a permanent share when display names are equal; only the confirmed scope is affected.",
       "severity": "high",
       "source_commit": "564b3ac3c9218950b7846b705cf08aa892099adb",
       "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "fix_version": "V411",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-174"
@@ -13513,14 +13513,14 @@
         "Run the authored queue unknown-receipt Node test on V392 and V393.",
         "Isolate the missing test closure helper; do not weaken actual runtime checks. Retest source regression and actual RR-185 separately."
       ],
-      "observed": "V392 and V393 Node regression both reproduce ReferenceError due to missing writeErrorCode variable in dynamically constructed test scope. Actual runtime receipt behavior not inferred.",
+      "observed": "Pinned V392 and V393 genuinely reproduce the test-only missing writeErrorCode closure; pinned V400 c639d07 with the prior fix and current full architecture suite 7/7 succeed. Independent actual V411 RR-185 uses isolated HTTP and SQLite: lost successful receipt recovered, exact replay 200 rev21, conflicting operation reuse 409, real restart and rev22 unchanged, durable exact SQLite receipt, integrity and FK checks PASS. Neither test has visual output; no product change for RR-344.",
       "expected": "Unit harness supplies the real helper dependencies and checks unknown, rejected and committed states without changing production behavior.",
       "severity": "medium",
       "source_commit": "a60c04edbc150522f5e4d0c78a373f0687fd1ad5",
-      "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "fix_commit": "c639d072bbbf308ef097161a745d11a31aebe218",
+      "fix_version": "V400",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-180"
@@ -16850,11 +16850,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-339",
+    "current_task": "RR-344",
     "execution_summary": {
       "NOT_RUN": 31,
-      "PASS": 217,
-      "FAIL": 49,
+      "PASS": 219,
+      "FAIL": 47,
       "BLOCKED": 9,
       "IN_PROGRESS": 2
     },
@@ -16881,12 +16881,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-339",
-      "recorded_at": "2026-12-16T06:30:32.704988+00:00",
+      "task": "RR-344",
+      "recorded_at": "2026-12-16T06:34:18.817865+00:00",
       "execution_status": "PASS",
-      "input_commit": "564b3ac3c9218950b7846b705cf08aa892099adb",
-      "input_tree": "2efc89d7700f751a2b7ee10a9f006eb38ec5f5e9",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-339/manifest.json"
+      "input_commit": "a60c04edbc150522f5e4d0c78a373f0687fd1ad5",
+      "input_tree": "d5031938156eecb7682f9b669fb0811c3b32bac5",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-344/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -16999,9 +16999,9 @@
       "RR-398"
     ],
     "follow_up_count": 108,
-    "candidate_commit": "d3c723ed1b4f6254a1f3e03938b33a4b507875c8",
-    "candidate_tree": "9bc3a0e74e6802d6434868e96f2631a5ce8bc70e",
-    "candidate_version": "409.0.0",
+    "candidate_commit": "60e1577a8ef65be59c58e748254d508f8fc2618b",
+    "candidate_tree": "91a0efc956b4c2fd6ae55da0d3dec11e399c0bf1",
+    "candidate_version": "410.0.0",
     "latest_interim_build_source_commit": "ad4466621d216740d9ba153144aa251744d736bc",
     "latest_interim_build_dll_sha256": "3c48e6960cef26ab88b0d63a9244951131f5da6d9b28c612eed96f4acfbc6fca"
   }

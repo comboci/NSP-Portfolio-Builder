@@ -4,23 +4,58 @@
   "input_commit": "a60c04edbc150522f5e4d0c78a373f0687fd1ad5",
   "input_tree": "d5031938156eecb7682f9b669fb0811c3b32bac5",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T04:14:24.067178+03:30",
+  "recorded_at_tehran": "2026-12-16T10:04:18.825406+03:30",
   "started_at": "2026-12-16T00:44:24.061925+00:00",
-  "recorded_at": "2026-12-16T00:44:24.061925+00:00",
-  "status": "FAIL",
-  "observed": "V392 and V393 Node regression both reproduce ReferenceError due to missing writeErrorCode variable in dynamically constructed test scope. Actual runtime receipt behavior not inferred.",
+  "recorded_at": "2026-12-16T06:34:18.817865+00:00",
+  "status": "PASS",
+  "observed": "Pinned V392 and V393 genuinely reproduce the test-only missing writeErrorCode closure; pinned V400 c639d07 with the prior fix and current full architecture suite 7/7 succeed. Independent actual V411 RR-185 uses isolated HTTP and SQLite: lost successful receipt recovered, exact replay 200 rev21, conflicting operation reuse 409, real restart and rev22 unchanged, durable exact SQLite receipt, integrity and FK checks PASS. Neither test has visual output; no product change for RR-344.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
   "artifacts": [
     {
-      "lab_relative_path": "output/RR-180/v392-assembly-regression.log",
-      "size": 1361,
-      "sha256": "fe3e7906e5a9cfae3bf687bf02d4777e03811e14cc5ce731c65c72a5f1f037c4"
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-344/Node-a60c04e.log",
+      "size": 1081,
+      "sha256": "f68516822aafe1317f34e9755bd92eb9f81976bc4278f9fcb89121a5f70dccba"
     },
     {
-      "lab_relative_path": "output/RR-180/assembly-regression.log",
-      "size": 2330,
-      "sha256": "13313986798a2157926970212a808b587ceac0942bc6794a05c0bb01e14b993d"
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-344/Node-456fc6f.log",
+      "size": 1082,
+      "sha256": "a107febf45a5a7e32ce80f9763e26d6c21503fe024dc1f05b36c9e8d855f0c70"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-344/Node-c639d07.log",
+      "size": 213,
+      "sha256": "9e9f28bef51246c6128144065ebc9883ea914aed5e4cbe464a423b396340aefd"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-344/Node-current-full-editor-architecture.log",
+      "size": 842,
+      "sha256": "3db089ae391c55329cb8431b6ed415bce1646b403df8fcedbbd77544215e0e91"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-344/rr344-operation-receipt-actual.cjs",
+      "size": 8194,
+      "sha256": "2f3014dbef140f81faaf6ed23f7c4207e3a7fe2bbfec20d8880c9f844c79a1a0"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-344/V411-actual-receipt-SQLite.json",
+      "size": 2979,
+      "sha256": "f53961eeb74b086670fef2aabb64ec48536eaf0205db0f9d8744437ae5b71d42"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-344/V411-real-initial-kestrel.log",
+      "size": 407,
+      "sha256": "018d6f639fb59fb5b46b7360193f613454de7130edc4057af59a7f41d8b71229"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-344/V411-real-restart-kestrel.log",
+      "size": 407,
+      "sha256": "018d6f639fb59fb5b46b7360193f613454de7130edc4057af59a7f41d8b71229"
+    },
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-344/current-assessment.md",
+      "size": 1207,
+      "sha256": "3b9f6f9572f041218dfc1a946b745d373c52fb469e0a118895979d95c2d369c5"
     }
   ]
 }

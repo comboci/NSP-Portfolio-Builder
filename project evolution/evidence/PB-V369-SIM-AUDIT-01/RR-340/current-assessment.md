@@ -1,0 +1,5 @@
+# RR-340: Same-name private image recipients
+
+V410 real Chromium baseline offered identical display names associated only with ordinal rows. The two actual disposable projects had distinct stable IDs. Cancel was non-mutating.
+V411 adds a stable short ID (falling back to the full ID if truncated IDs collide) beside duplicate names and makes the dedicated final confirmation display the exact image and named/identified destination. It does not change what projects are eligible. The source context and target object are rechecked after the prompt and again after confirmation.
+The real cancel of the other candidate had no write; selecting the intended candidate did not write until confirmed. The accepted HTTP response was 200, revision 37→38, with the exact source hash recorded only in the chosen private destination in SQLite. The other project and public catalog were unchanged. The selected target opened the same legitimate image through the real view. Isolated fixtures only; no production.
