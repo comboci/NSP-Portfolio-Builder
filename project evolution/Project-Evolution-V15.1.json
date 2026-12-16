@@ -15269,14 +15269,16 @@
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-275"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/valid-baseline-checkpoint.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -15289,7 +15291,8 @@
       "source_paths": [
         "server/Editor/parts/scripts/v261-editorial-sections.js",
         "Portfolio Instruction/SECTIONS_STRUCTURE.json"
-      ]
+      ],
+      "notes": "undefined Rebuilt exact V432 and independently verified only the supported valid-catalogue path, ten sections, content and decision metadata, non-default order and SQLite integrity/reload. Defect acceptance and V433 publication are not verified."
     },
     {
       "id": "RR-386",
@@ -17333,13 +17336,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-384",
+    "current_task": "RR-385",
     "execution_summary": {
-      "NOT_RUN": 23,
       "PASS": 248,
-      "FAIL": 37,
       "BLOCKED": 9,
-      "IN_PROGRESS": 1
+      "FAIL": 37,
+      "IN_PROGRESS": 2,
+      "NOT_RUN": 22
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -17364,12 +17367,13 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-384",
-      "recorded_at": "2026-12-16T10:17:58.648909+00:00",
-      "execution_status": "PASS",
-      "input_commit": "170f73dc7fc2557fa4eb34ba850030660098f4de",
-      "input_tree": "b577c673ca58e5678802b9845410b9aa09be5688",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-384/manifest.json"
+      "task": "RR-385",
+      "recorded_at": "2026-12-16T15:54:26.823Z",
+      "execution_status": "IN_PROGRESS",
+      "input_commit": "83b4079b6d57b5f6c7ad436aeac860ba8d600fda",
+      "input_tree": "b983acaa6aea67e2c063f9a3c51573611cfaf6a9",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/valid-baseline-checkpoint.json",
+      "scope": "supported catalogue roundtrip only"
     },
     "follow_up_ids": [
       "RR-291",

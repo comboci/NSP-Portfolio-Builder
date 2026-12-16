@@ -1,0 +1,106 @@
+{
+  "task": "RR-385",
+  "current_result": "PARTIAL_NOT_PASS",
+  "scope": "Supported valid catalogue import/export, ordering, SQLite and normal reload only; no defect reproduction, candidate fix, or owner acceptance.",
+  "recorded_at": "2026-12-16T15:54:26.823Z",
+  "input_commit": "83b4079b6d57b5f6c7ad436aeac860ba8d600fda",
+  "input_tree": "b983acaa6aea67e2c063f9a3c51573611cfaf6a9",
+  "product_version": "432.0.0",
+  "local_environment": {
+    "real_browser": "Chromium",
+    "database": "disposable copy, actual SQLite",
+    "network": "separate namespace, loopback only",
+    "normal_app_publish": "PUBLISH_VERIFIED",
+    "dllSha256": "3035d8b7e2ba88239faa7c9af77b427518fb26f20a55fb71f2ff7ef04cbe3d43",
+    "offlineArtifactSha256": "ec85efe898a18696b57c863a0a3a1fe98d392fca165fca65d33d9714ad8daeaa"
+  },
+  "verified": {
+    "sqliteBeforeReload": {
+      "revision": 1191,
+      "payloadSha": "1e8f0a064cdf36cd5e9312071431d4d99982e0a32d34599e0481d646cedf22fd",
+      "order": [
+        "COVER",
+        "BINDER_COVER",
+        "IDENTITY_PAGES",
+        "COMPANY_INTRO",
+        "CHALLENGES_VALUE",
+        "HOTEL_OVERVIEW",
+        "GRMS",
+        "IPTV",
+        "PUBLIC_AREAS",
+        "CASE_STUDIES"
+      ],
+      "check": "ok",
+      "fk": []
+    },
+    "afterReload": {
+      "revision": 1191,
+      "payloadSha": "1e8f0a064cdf36cd5e9312071431d4d99982e0a32d34599e0481d646cedf22fd",
+      "order": [
+        "COVER",
+        "BINDER_COVER",
+        "IDENTITY_PAGES",
+        "COMPANY_INTRO",
+        "CHALLENGES_VALUE",
+        "HOTEL_OVERVIEW",
+        "GRMS",
+        "IPTV",
+        "PUBLIC_AREAS",
+        "CASE_STUDIES"
+      ],
+      "check": "ok",
+      "fk": []
+    },
+    "exportedSha": "390f15fdb0790f735269bb819aa2cb03a78f278b750303893c3d1a8121fda121",
+    "sections": 10,
+    "metadataReadable": true,
+    "untouchedEmptyBinderCover": true
+  },
+  "receipts": [
+    [
+      "GET",
+      "/api/v1/workspace",
+      200
+    ],
+    [
+      "GET",
+      "/Portfolio%20Instruction/SECTIONS_STRUCTURE.json",
+      200
+    ],
+    [
+      "PUT",
+      "/api/v1/workspace",
+      200
+    ],
+    [
+      "GET",
+      "/api/v1/workspace",
+      200
+    ],
+    [
+      "GET",
+      "/Portfolio%20Instruction/SECTIONS_STRUCTURE.json",
+      200
+    ]
+  ],
+  "screenshots": [
+    {
+      "name": "01-valid-catalog-loaded",
+      "sha256": "352d990fad09813365f61bec67e823b3a0e0243c1ec9245efee50f37cfd9850e",
+      "library_file_id": null
+    },
+    {
+      "name": "02-export-ready-with-persisted-order",
+      "sha256": "e33fa562dbbf5e47962234c891a66ba712950561580308aed5b10c0bb9b354fb",
+      "library_file_id": "libfile_fde3_f-0d0c099ba3508191954a15bb61f425fb_317e8287f95c8191a03fafe039353f96"
+    },
+    {
+      "name": "03-catalog-reattached-after-page-reload",
+      "sha256": "23332c1a8016fc1a3b7694f6e3d9b1b5c9b97101cc94d115d7ffe5ac88d0d519",
+      "library_file_id": "libfile_fde3_f-e72f14e36bac8191a8780fd13ad9d03f_317e8287f95c8191a03fafe039353f96"
+    }
+  ],
+  "remaining": [
+    "Defect fix acceptance not established; no production or owner test."
+  ]
+}
