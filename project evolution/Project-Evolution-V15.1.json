@@ -10376,15 +10376,24 @@
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "source_verified",
+      "execution_status": "PASS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-273/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-273/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-273/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-273/historical-screenshots.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-273/maps.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-273/number.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-273/pdf-readback.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-273/reconcile.py",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-273/slots.cjs",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-273/slots.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-273/twelve-path-matrix.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -10409,7 +10418,8 @@
         "server/Editor/parts/scripts/system-fonts.js",
         "server/Editor/parts/scripts/v82-print-preflight.js"
       ],
-      "source_audit_focus": "actual render/print equivalence, sanitization, fonts, dimensions, maps and overflow"
+      "source_audit_focus": "actual render/print equivalence, sanitization, fonts, dimensions, maps and overflow",
+      "notes": "Exact-source audit PASS only: 12 paths / 2,148 current lines, 29 ordinary map, page-number and year slot controls, and integrity check of historical Chromium screenshots and PDF. No fresh browser, SQLite, PDF print or owner acceptance."
     },
     {
       "id": "RR-274",
@@ -17818,11 +17828,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-260",
+    "current_task": "RR-273",
     "execution_summary": {
-      "PASS": 274,
+      "PASS": 275,
       "BLOCKED": 11,
-      "FAIL": 28,
+      "FAIL": 27,
       "IN_PROGRESS": 2,
       "NOT_RUN": 11
     },
