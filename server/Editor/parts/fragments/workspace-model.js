@@ -293,6 +293,22 @@ window.V13.componentDependencies=Object.freeze({
  parents:(defs,id)=>defs.filter(d=>d.objects?.some(o=>o.type==='custom'&&o.componentId===id)),
  limits:Object.freeze({depth:vGeComponentDepth,expansion:vGeComponentExpansion})
 });
+// An already checked parent chain is rooted; reuse it within this definition only.
+function vGeValidateRegionParents(objects,missingMessage,circularMessage){
+ const blocks=new Map(objects.filter(item=>item.type==='block').map(item=>[item.id,item]));
+ const rooted=new Set();
+ for(const item of objects){
+  const path=new Set([item.id]);
+  for(let parent=item.blockId;parent&&!rooted.has(parent);){
+   const block=blocks.get(parent);
+   if(!block)throw Error(missingMessage);
+   if(path.has(parent))throw Error(circularMessage);
+   path.add(parent);
+   parent=block.blockId;
+  }
+  for(const id of path)if(blocks.has(id))rooted.add(id);
+ }
+}
 let vGePinValidationDepth=0;
 function vGeCommonPin(pin,expectedOwner){
  if(vGePinValidationDepth>=vGeComponentDepth)throw Error('عمق Pin تودرتو بیش از حد مجاز است.');
@@ -315,15 +331,7 @@ function vGeCommonPin(pin,expectedOwner){
      throw Error('تعریف سنجاق‌شده ناسازگار است.');
    d.width=v13Finite(d.width,1,'عرض',true);d.height=v13Finite(d.height,1,'ارتفاع',true);
    d.objects=v13Objects(d.objects,'نسخهٔ عناصر',true);
-   const members=new Map(d.objects.map(o=>[o.id,o]));
-   for(const o of d.objects){
-    const seen=new Set([o.id]);
-    for(let id=o.blockId;id;){
-     const ancestor=members.get(id);
-     if(!ancestor||ancestor.type!=='block'||seen.has(id))throw Error('رابطهٔ Region نسخهٔ سنجاق‌شده نامعتبر است.');
-     seen.add(id);id=ancestor.blockId;
-    }
-   }
+   vGeValidateRegionParents(d.objects,"رابطهٔ Region نسخهٔ سنجاق‌شده نامعتبر است.","رابطهٔ Region نسخهٔ سنجاق‌شده نامعتبر است.");
   }
   if(new TextEncoder().encode(JSON.stringify(pin)).length>2_000_000)throw Error('حجم نسخهٔ نرمال‌شدهٔ سنجاق‌شده بیش از سقف است.');
   if(vGeComponentGraph(pin.definitions,[pin.root]).size!==pin.definitions.length)
@@ -495,8 +503,7 @@ function v13NormalizeProject(input){
    c.geCommonRevisions=vGeCommonHistory(c.geCommonRevisions,c);
   }
   if(c.objects.some(o=>o.type==='nspComponent'||o.nspBinding||c.nspBase&&o.type==='custom'))throw Error('کامپوننت تخصصی یا اتصال داده در تعریف عمومی مجاز نیست.');
-  const blocks=new Set(c.objects.filter(o=>o.type==='block').map(o=>o.id));
-  if(c.objects.some(o=>o.blockId&&!blocks.has(o.blockId)))throw Error('والد Region Block در تعریف کامپوننت پیدا نشد.');
+  vGeValidateRegionParents(c.objects,"والد Region Block در تعریف کامپوننت پیدا نشد.","چرخه در والدهای Region Block کامپوننت مجاز نیست.");
  }
  const componentGraph=vGeComponentGraph(s.customComponents);
  if(!Array.isArray(s.portfolios))throw Error('فهرست پورتفولیوها معتبر نیست.');v13Unique(s.portfolios,'پورتفولیو');

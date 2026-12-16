@@ -1,0 +1,132 @@
+{
+  "status": "NOT_FINISHED",
+  "assemblySHA256": "a01d1f919359eeee6c5a8dde1675c930fb4011aee47c9dc3f22f5f2f04ce3e48",
+  "screenshots": [
+    {
+      "label": "01-actual-valid-nested-workspace-import-confirmation",
+      "sha256": "f222af9e659bc89f4158323b810323e71942bc71c32e4659cc977f067f72b3d3"
+    },
+    {
+      "label": "02-imported-nested-component-in-real-library",
+      "sha256": "90520c64d8e7619b216a3776a436ce875fffccf08e7cf223d86c501e5449e8a7"
+    },
+    {
+      "label": "03-valid-nested-region-editor-open",
+      "sha256": "4987495f6c86d8667ba7a5de22df127304aa554e3f537a8e8c786a4c466d5c4c"
+    },
+    {
+      "label": "unexpected-state",
+      "sha256": "c306e732a85acc336debdfed0420ec538e3a014fc3f425dddf60bdc6ac713997"
+    }
+  ],
+  "network": [
+    {
+      "route": "/api/v1/workspace",
+      "method": "PUT",
+      "status": 200
+    },
+    {
+      "route": "/api/v1/backups",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "route": "/api/v1/workspace",
+      "method": "PUT",
+      "status": 200
+    }
+  ],
+  "beforeRevision": 1187,
+  "pureActualCompiledModel": [
+    {
+      "name": "valid nested ordinary tree",
+      "accepted": true,
+      "exactLinks": [
+        [
+          "rr376-outer-region",
+          "block",
+          null
+        ],
+        [
+          "rr376-inner-region",
+          "block",
+          "rr376-outer-region"
+        ],
+        [
+          "rr376-label-in-inner-region",
+          "text",
+          "rr376-inner-region"
+        ]
+      ]
+    },
+    {
+      "name": "ordinary missing parent",
+      "accepted": false,
+      "error": "والد Region Block در تعریف کامپوننت پیدا نشد."
+    },
+    {
+      "name": "ordinary wrong parent type",
+      "accepted": false,
+      "error": "والد Region Block در تعریف کامپوننت پیدا نشد."
+    },
+    {
+      "name": "ordinary circular parent",
+      "accepted": false,
+      "error": "چرخه در والدهای Region Block کامپوننت مجاز نیست."
+    },
+    {
+      "name": "ordinary self parent",
+      "accepted": false,
+      "error": "چرخه در والدهای Region Block کامپوننت مجاز نیست."
+    },
+    {
+      "name": "valid archived tree",
+      "accepted": true,
+      "exactLinks": [
+        [
+          "rr376-outer-region",
+          "block",
+          null
+        ],
+        [
+          "rr376-inner-region",
+          "block",
+          "rr376-outer-region"
+        ],
+        [
+          "rr376-label-in-inner-region",
+          "text",
+          "rr376-inner-region"
+        ]
+      ]
+    },
+    {
+      "name": "archived circular parent",
+      "accepted": false,
+      "error": "رابطهٔ Region نسخهٔ سنجاق‌شده نامعتبر است."
+    }
+  ],
+  "initialImport": {
+    "status": 200,
+    "revision": 1189,
+    "linkedTree": [
+      [
+        "rr376-outer-region",
+        "block",
+        null
+      ],
+      [
+        "rr376-inner-region",
+        "block",
+        "rr376-outer-region"
+      ],
+      [
+        "rr376-label-in-inner-region",
+        "text",
+        "rr376-inner-region"
+      ]
+    ]
+  },
+  "error": "locator.press: Timeout 16000ms exceeded.\nCall log:\n  - waiting for locator('.pb-content input[value=\"RR376 ordinary nested Region component\"]:visible').first()\n\n    at /workspace/scratch/00df90d88790/pb-v369-sim-audit-01.aBHDcgnQ/output/RR-376/rr376-real-nested-region-import-and-save.cjs:83:38",
+  "utc": "2026-12-16T09:01:42.642Z"
+}
