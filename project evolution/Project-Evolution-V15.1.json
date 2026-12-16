@@ -14626,21 +14626,23 @@
         "Measure bounded normal per-operation workspace saves and safe retry counts in a disposable SQLite fixture; correlate size, startup and query latency.",
         "Review expected idempotent retention across restarts; no deletion or policy enforcement unless proven compatible with verified older clients."
       ],
-      "observed": "Source has durable per-operation receipts without a lifecycle ceiling in this store. Actual long-period measurement not run.",
+      "observed": "Two independent actual V420 SQLite clones each completed 512 ordinary sequential workspace saves and returned eight exact original receipt revisions after two restarts. Revision advanced exactly 1187→1699; replays did not change ledger, revision or workspace. At 512 rows the table plus primary-key index occupied 108 and 112 KiB respectively; indexed lookups and HTTP/start samples were captured. No policy or deletion and no production-scale claim. Nonvisual.",
       "expected": "Distinguish measured growth from intended durable retention, and never prune valid retries without a documented proof/compatibility policy.",
       "severity": "low",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-185",
         "RR-254"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-370/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -17126,10 +17128,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-369",
+    "current_task": "RR-370",
     "execution_summary": {
-      "NOT_RUN": 34,
-      "PASS": 233,
+      "NOT_RUN": 33,
+      "PASS": 234,
       "FAIL": 37,
       "BLOCKED": 9,
       "IN_PROGRESS": 1
@@ -17157,12 +17159,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-369",
-      "recorded_at": "2026-12-16T08:27:37.089148+00:00",
+      "task": "RR-370",
+      "recorded_at": "2026-12-16T08:32:27.693422+00:00",
       "execution_status": "PASS",
-      "input_commit": "6f66be54b37d53ad9016dc4bfc6664e06419f8c1",
-      "input_tree": "16b1375601046ae78be215932f57c83693043aed",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-369/manifest.json"
+      "input_commit": "92f583e9c5178d6652ed7dfb394ecdcb47961785",
+      "input_tree": "ea987fa428e40ce00bfab13e0a27f35e0010e5fc",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-370/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
