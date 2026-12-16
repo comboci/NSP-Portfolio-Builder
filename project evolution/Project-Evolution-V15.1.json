@@ -10883,14 +10883,14 @@
         "Compare all registered actual menus, controls, object types, API endpoints and supported operations to task/evidence matrix.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Functional coverage closure begins; reconstructing capabilities vs actual evidence and explicit blocks.",
+      "observed": "Mapped 12 visited menus, 18 toolbox/control entries, 35 route declarations and 5 account actions to observed execution families. Actual remaining gaps preserved; RR-396 added for cross-browser clipboard fallback; RR-291 exact unchanged map data reused.",
       "expected": "Every reachable capability tested or explicit unsupported/blocked; new gaps get separate RR tasks and are executed.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "qualification",
       "prerequisites": [
         "RR-091",
@@ -10923,21 +10923,23 @@
         "For every confirmed finding, retain baseline failing reproduction and rerun against repaired exact SHA; verify no adjacent regression.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Independent reproduction and fix-evidence ledger review is active. No outstanding defect presumed closed.",
       "expected": "Each fix linked to defect and actual failing-before/passing-after evidence; unresolved defects remain open.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "qualification",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-283/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -10946,7 +10948,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-284",
@@ -15612,7 +15614,7 @@
         "Repeat the exact linked control on a disposable workspace before and after the narrow fix; preserve original behavior and publish verified results only.",
         "Capture real browser output and persisted/unchanged revision where visually applicable."
       ],
-      "observed": "Two exact vector data sources ship unchanged but were absent from registered source audit list.",
+      "observed": "Two exact vector data sources ship unchanged but were absent from registered source audit list. Existing RR-291 has matching exact V400 Git blobs and digests in both files; do not repeat its exhaustive geometry check merely because it was outside numbered source ledger. Remaining current integration comparison only if V400 path semantics differ.",
       "expected": "Parse full exact data and verify path/rows/labels and descriptors, compare served hashes where applicable and prove representative map behavior separately; no generator rewrite.",
       "severity": "high",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
@@ -15626,7 +15628,8 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/reachability-and-publish-controls.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/reachability-and-publish-controls.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-291/active-map-source-check.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -15640,6 +15643,49 @@
       "source_paths": [
         "docs/map-sources/iran-provinces.vector.json",
         "docs/map-sources/world-countries.vector.json"
+      ]
+    },
+    {
+      "id": "RR-396",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 306,
+      "phase": "19-FOLLOW-UP",
+      "title": "Verify portably supported copy/paste fallback without browser clipboard access",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Page Designer clipboard fallback in Firefox and non-secure Chromium",
+      "reproduction_steps": [
+        "Repeat the exact linked control on a disposable workspace before and after the narrow fix; preserve original behavior and publish verified results only.",
+        "Capture real browser output and persisted/unchanged revision where visually applicable."
+      ],
+      "observed": "RR-120 real browsers passed dashboard, ZIP chooser and editor; clipboard fallback remained unqualified after the intended blank-canvas menu did not open. Clipboard coverage in other environments cannot close this cross-browser follow-up.",
+      "expected": "On exact isolated build verify ordinary copy/paste across available Firefox and Chromium without Clipboard API when supported; inspect context from a genuine selection and keyboard fallback if present, verify SQLite and screenshot. Record unsupported behavior explicitly.",
+      "severity": "medium",
+      "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-282",
+        "RR-120"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-282/functional-coverage-matrix.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/editor-engine.js",
+        "server/Frontend/src/legacy-surface.tsx"
       ]
     }
   ],
@@ -16654,11 +16700,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-282",
+    "current_task": "RR-283",
     "execution_summary": {
       "NOT_RUN": 40,
       "PASS": 201,
-      "FAIL": 55,
+      "FAIL": 56,
       "BLOCKED": 7,
       "IN_PROGRESS": 2
     },
@@ -16685,12 +16731,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-282",
-      "recorded_at": "2026-12-16T04:52:20.709838+00:00",
+      "task": "RR-283",
+      "recorded_at": "2026-12-16T04:54:24.631046+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "938276969aa045509593f443e5b13cac64dd96c0",
-      "input_tree": "14255c7f52887a4282015b5ae7b6cc0298926af7",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-282/manifest.json"
+      "input_commit": "f4462452f52a3b24b9918a8135da8beaa664b9ae",
+      "input_tree": "063d786c8b4a66a1952f83f9d60acf038191d84e",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-283/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
