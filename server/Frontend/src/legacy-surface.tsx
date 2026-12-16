@@ -163,7 +163,11 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  // Keep checked preview articles intact: recursively mirroring them as
  // generic sections discards the page sizing variables and object geometry.
  const previewPage=node.matches('article.v13-document[data-v13-page-id]')&&node.closest('dialog,#v222-print-root,#v225-portfolio-preview');
- if(previewPage||node.matches('[data-v13-editor],.v72-crop-stage,.ge08-editor,.print-zone,.paper,#v37-print-snapshot,[contenteditable=true],canvas,svg'))return <ImperativeSurface node={node} runtime={runtime}/>;
+ // Page-stack virtualization measures the real frame and updates its own
+ // inner transform. A React field-by-field mirror loses that clipping and
+ // layout, even though the vector itself is valid. Keep its geometry, dock
+ // and associated canvas in one native workspace; controls still use Ant.
+ if(previewPage||node.matches('.v85-portfolio-layout,[data-v13-editor],.v72-crop-stage,.ge08-editor,.print-zone,.paper,#v37-print-snapshot,[contenteditable=true],canvas,svg'))return <ImperativeSurface node={node} runtime={runtime}/>;
  const children=<Nodes nodes={[...node.childNodes]} runtime={runtime}/>;
  const forward=(event:React.SyntheticEvent)=>{
   if((event.target as Element).closest?.('.pb-imperative,.pb-ant-island,[data-pb-visible-control]'))return;

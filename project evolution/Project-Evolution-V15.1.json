@@ -12151,20 +12151,22 @@
         "Open rich pages in actual V376 editor, compare slot and rendered thumbnail bounds at desktop and narrow widths.",
         "Determine whether native thumbnail markup is going through the generic bridge with geometry stripped."
       ],
-      "observed": "Visual issue seen during RR-134: a real rich page thumbnail occupied most of the visible editor width and displaced the page tools. Available actual screenshot; no measured bounds or generality claim yet. RR-141 V380 actual Vector Path insertion reproduced a viewport-sized hydrated thumbnail (oversized-vector-thumbnail.png); the real vector itself persisted correctly. A separate adapter/thumbnail sizing fix and retest remain open.",
+      "observed": "V404 actual desktop/900 vector widths 1162/638 exceeded frame and pushed editor down. V405 actual fixed clipping 145/123/139px at 1440/900/520, internal scroll only; unchanged workspace rev38. Actual Add/Up/Down/drag/reload/context Duplicate and embedded clipboard/Undo regressions verified. 20 Library screenshots.",
       "expected": "Preview is contained in sidebar thumbnail and does not displace canvas or page tools.",
       "severity": "high",
       "source_commit": "b3beca2bf2170bbfe4b50f38f8f15ebbeb5f1786",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-134"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-312/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -12173,7 +12175,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/Frontend/src/portfolio.css",
         "server/Frontend/src/runtime.ts"
@@ -16848,10 +16850,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-311",
+    "current_task": "RR-312",
     "execution_summary": {
-      "NOT_RUN": 33,
-      "PASS": 210,
+      "NOT_RUN": 32,
+      "PASS": 211,
       "FAIL": 54,
       "BLOCKED": 9,
       "IN_PROGRESS": 2
@@ -16879,12 +16881,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-311",
-      "recorded_at": "2026-12-16T05:43:48.754849+00:00",
+      "task": "RR-312",
+      "recorded_at": "2026-12-16T05:51:09.996206+00:00",
       "execution_status": "PASS",
-      "input_commit": "b3beca2bf2170bbfe4b50f38f8f15ebbeb5f1786",
-      "input_tree": "6a3ea61ed4138f4a9e6b123208e86beb351cafe0",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-311/manifest.json"
+      "input_commit": "9eff8d76f1e19ea70ea363122761a65993cd0140",
+      "input_tree": "afb609d707570bf14b183dfe43b80179d99e422a",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-312/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
