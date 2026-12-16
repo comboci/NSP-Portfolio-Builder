@@ -14715,7 +14715,7 @@
       "expected": "Explicit defensive result validation of the required eligibility invariant without weakening pagination, identity, projections or the existing append behavior.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
-      "fix_commit": null,
+      "fix_commit": "a8ef993ba2026da4740c70611bdc8b84e2152de3",
       "fix_version": "V421",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -14753,21 +14753,23 @@
         "Delay simulated workspace readiness; visually check header status versus loading panel before genuine durable receipt.",
         "Exercise ordinary render failure after an interrupted save, then verify error/recovery copy and separate SQLite readback."
       ],
-      "observed": "Exact source: header can show Saved while Workspace is loading; surface error states data is saved without consulting persistence. New visual reproduction pending; no data loss established.",
+      "observed": "V422 native Chrome/Kestrel/SQLite before/after: held startup GET shows Checking until HTTP 200 confirms the saved revision. Actual pending add-project PUT plus isolated render failure now says current changes not confirmed, and controlled interruption preserves SQLite rev1187/hash. Independent ordinary successful create 200 advances to rev1188, shows Saved. 12/12 pure classifier and 16 artifact byte checks; 16 screenshot witnesses linked.",
       "expected": "Only show Saved after a verified workspace revision and group error/recovery messaging by actual durable state.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
       "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "fix_version": "V422",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-244",
         "RR-264"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-373/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -17132,10 +17134,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-372",
+    "current_task": "RR-373",
     "execution_summary": {
-      "NOT_RUN": 31,
-      "PASS": 236,
+      "NOT_RUN": 30,
+      "PASS": 237,
       "FAIL": 37,
       "BLOCKED": 9,
       "IN_PROGRESS": 1
@@ -17163,12 +17165,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-372",
-      "recorded_at": "2026-12-16T08:40:01.000008+00:00",
+      "task": "RR-373",
+      "recorded_at": "2026-12-16T08:45:38.764256+00:00",
       "execution_status": "PASS",
-      "input_commit": "2fe8b53c276c6bd2c1c735c7c368ee8b7b9089a9",
-      "input_tree": "463ebdfc38ecc2ef67f6153275fd7b751b46660e",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-372/manifest.json"
+      "input_commit": "a8ef993ba2026da4740c70611bdc8b84e2152de3",
+      "input_tree": "7cf18ce8c60934d756f3c67753722c1fca7c7dce",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-373/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -17287,9 +17289,9 @@
       "RR-404"
     ],
     "follow_up_count": 114,
-    "candidate_commit": "fc746e95da2fd20b9def376ce754a8846b665a5e",
-    "candidate_tree": "d8c0a596a580ecae9606cad1db862924ef29f6e7",
-    "candidate_version": "420.0.0",
+    "candidate_commit": "a8ef993ba2026da4740c70611bdc8b84e2152de3",
+    "candidate_tree": "7cf18ce8c60934d756f3c67753722c1fca7c7dce",
+    "candidate_version": "421.0.0",
     "latest_interim_build_source_commit": "ad4466621d216740d9ba153144aa251744d736bc",
     "latest_interim_build_dll_sha256": "3c48e6960cef26ab88b0d63a9244951131f5da6d9b28c612eed96f4acfbc6fca"
   }

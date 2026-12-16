@@ -5,6 +5,7 @@ import {DashboardOutlined,FileTextOutlined,FolderOpenOutlined,MenuOutlined,Setti
 import type {PortfolioRuntime} from './runtime';
 import {LegacyContextMenus,LegacyDialogs,LegacyScreen,Nodes} from './legacy-surface';
 import {QueryBuilder} from './QueryBuilder';
+import {storagePresentation} from './storage-presentation';
 
 const icons:Record<string,ReactNode>={dashboard:<DashboardOutlined/>,v76projects:<FolderOpenOutlined/>,settings:<SettingOutlined/>,'graphics-diagnostics':<ToolOutlined/>};
 function InteractionDialog({runtime}:{runtime:PortfolioRuntime}){
@@ -20,9 +21,9 @@ function InteractionDialog({runtime}:{runtime:PortfolioRuntime}){
 function AccountLink({runtime}:{runtime:PortfolioRuntime}){
  return runtime.services.session?.localAccount?<Button onClick={()=>void (async()=>{if(await runtime.engine.close())location.assign(new URL('./account',runtime.services.baseUrl).href);})()}>حساب کاربری</Button>:null;
 }
-export class SurfaceBoundary extends Component<{children:ReactNode;runtime:PortfolioRuntime},{error:string}>{
+export class SurfaceBoundary extends Component<{children:ReactNode;runtime:PortfolioRuntime;storageMessage:string},{error:string}>{
  state={error:''};static getDerivedStateFromError(error:Error){return {error:error.message};}
- render(){return this.state.error?<Alert type="error" showIcon message="رابط این بخش کامل نشد؛ دادهٔ پروژه در موتور ذخیره محفوظ است." description={this.state.error} action={<Button onClick={()=>{this.setState({error:''});this.props.runtime.engine.refresh();}}>تلاش مجدد</Button>}/>:this.props.children;}
+ render(){return this.state.error?<Alert type="error" showIcon message={this.props.storageMessage} description={this.state.error} action={<Button onClick={()=>{this.setState({error:''});this.props.runtime.engine.refresh();}}>تلاش مجدد</Button>}/>:this.props.children;}
 }
 function Projects({runtime}:{runtime:PortfolioRuntime}){
  const [search,setSearch]=useState('');
@@ -56,17 +57,18 @@ export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
  const [collapsed,setCollapsed]=useState(false),[mobileOpen,setMobileOpen]=useState(false);
  const engine=runtime.engine,storage=engine.storage,route=engine.route;
  const ready=storage.startupReady===true,loading=!ready&&!storage.saveBlocked;
+ const receiptStatus=storagePresentation(storage);
  const items=[{key:'dashboard',label:'داشبورد',icon:icons.dashboard},...engine.menu.map(([group,children])=>({key:'group-'+group,label:group,children:children.map(([key,label])=>({key,label,icon:icons[key]||<FileTextOutlined/>}))}))];
  const navigate=async(destination:string)=>{if(await runtime.navigate(destination))setMobileOpen(false);};
  const navigation=<Menu mode="inline" selectedKeys={[route]} items={items} inlineCollapsed={collapsed} onClick={({key})=>void navigate(key)}/>;
  const auxiliary=runtime.auxiliary.filter(node=>!(node instanceof HTMLDialogElement)&&!node.matches('[role=dialog],.v13-modal-overlay,.v13-review-overlay,.v13-dialog-backdrop,#v37-print-snapshot,#v137-menu,.v211-context-menu'));
  return <Layout className="pb-app">
   <Layout.Sider width={230} collapsedWidth={68} collapsed={collapsed} collapsible trigger={null} className="pb-sidebar">{navigation}<Button block onClick={()=>setCollapsed(!collapsed)} aria-label="جمع کردن منو"><MenuOutlined/>{!collapsed&&'جمع کردن منو'}</Button></Layout.Sider>
-  <Layout className="pb-workspace"><Layout.Header className="pb-header"><div className="pb-actions"><Button className="pb-mobile-trigger" icon={<MenuOutlined/>} onClick={()=>setMobileOpen(true)} aria-label="نمایش منو"/><Typography.Text strong>Portfolio Builder</Typography.Text><Tag>V{storage.appVersion}</Tag></div><div className="pb-actions"><Tag color={storage.saveBlocked||storage.saveError?'error':storage.persistencePending?'processing':'success'}>{storage.saveBlocked?'نیازمند بازیابی':storage.saveError?'ذخیره ناموفق':storage.persistencePending?'در حال ذخیره':'ذخیره‌شده'}</Tag>{runtime.services.session?.user&&<Typography.Text>{runtime.services.session.user}</Typography.Text>}<AccountLink runtime={runtime}/></div></Layout.Header>
+  <Layout className="pb-workspace"><Layout.Header className="pb-header"><div className="pb-actions"><Button className="pb-mobile-trigger" icon={<MenuOutlined/>} onClick={()=>setMobileOpen(true)} aria-label="نمایش منو"/><Typography.Text strong>Portfolio Builder</Typography.Text><Tag>V{storage.appVersion}</Tag></div><div className="pb-actions"><Tag color={receiptStatus.color} data-pb-storage-state={receiptStatus.state}>{receiptStatus.label}</Tag>{runtime.services.session?.user&&<Typography.Text>{runtime.services.session.user}</Typography.Text>}<AccountLink runtime={runtime}/></div></Layout.Header>
    <Layout.Content className="pb-content">
     {(storage.saveBlocked||storage.saveError)&&<Alert type="error" showIcon message={storage.saveBlocked?'ذخیره مسدود است؛ دادهٔ فعلی را پیش از خروج حفاظت کنید.':'ذخیره تأیید نشد؛ تغییرات فعلی حفظ شده‌اند.'} description={String(storage.saveError||'')}/>}
     {storage.startupNotice&&<Alert type="warning" showIcon message={String(storage.startupNotice)}/>}
-    {loading?<div className="pb-loading" role="status"><Spin/><span>در حال بازیابی Workspace…</span></div>:!ready?<Alert type="warning" showIcon message="Workspace معتبر هنوز آماده نشده است. ابزارهای بازیابی در پایین در دسترس‌اند؛ دادهٔ آزمایشی جایگزین نشده است."/>:<SurfaceBoundary runtime={runtime} key={route}>{route==='v355-data-profiles'?<QueryBuilder runtime={runtime}/>:route==='dashboard'?<Dashboard runtime={runtime}/>:route==='v76projects'?<Projects runtime={runtime}/>:<LegacyScreen runtime={runtime}/>}</SurfaceBoundary>}
+    {loading?<div className="pb-loading" role="status"><Spin/><span>در حال بازیابی Workspace…</span></div>:!ready?<Alert type="warning" showIcon message="Workspace معتبر هنوز آماده نشده است. ابزارهای بازیابی در پایین در دسترس‌اند؛ دادهٔ آزمایشی جایگزین نشده است."/>:<SurfaceBoundary runtime={runtime} storageMessage={receiptStatus.surfaceMessage} key={route}>{route==='v355-data-profiles'?<QueryBuilder runtime={runtime}/>:route==='dashboard'?<Dashboard runtime={runtime}/>:route==='v76projects'?<Projects runtime={runtime}/>:<LegacyScreen runtime={runtime}/>}</SurfaceBoundary>}
     {auxiliary.map(node=><section className="pb-auxiliary" key={node.tagName+node.id}><Nodes nodes={[node]} runtime={runtime}/></section>)}
    </Layout.Content>
   </Layout>
