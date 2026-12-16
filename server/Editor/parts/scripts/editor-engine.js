@@ -1322,6 +1322,8 @@
       const background=document.querySelector('[data-v13-property="background"]');
       if(background&&document.activeElement!==background&&active.background&&active.background!=='transparent')background.value=active.background;
     }
+    if(active&&['iranResume','worldResume'].includes(active.type))
+      window.NspResumeMap?.syncPanel(active,locked(c)||objectLocked(c,active),V.nsp?.pfc?.());
     const pageBackground=document.querySelector('[data-v13-page-style="background"]');
     if(pageBackground&&document.activeElement!==pageBackground)pageBackground.value=documentFor(c).style.background;
     const backgroundStatus=document.querySelector('[data-v13-background-status]');
@@ -3681,7 +3683,12 @@
     before.__v96Title=request.mode==='upgrade'?'ارتقای همین کامپوننت':'Override همین کامپوننت';
     return commit(c,before,true,[c.id]);
   };
-  V.editor.nspRefresh=function(ids){const c=E.current;if(!c)return;if(ids.includes(c.id))refresh(c,ids);else V.v287CanvasRefreshed?.(c,ids);for(const id of ids)if(id!==c.id)V.thumbnails?.pageChanged?.({...c,id});};
+  V.editor.nspRefresh=function(ids,{activeOnly=false}={}){
+    const c=E.current;if(!c)return;
+    if(activeOnly){if(ids.includes(c.id))refresh(c,[c.id]);return;}
+    if(ids.includes(c.id))refresh(c,ids);else V.v287CanvasRefreshed?.(c,ids);
+    for(const id of ids)if(id!==c.id)V.thumbnails?.pageChanged?.({...c,id});
+  };
   V.editor.nspBindImage=function(b){
     const c=E.current,o=currentObject(c),p=V.nsp.pfc();
     if(!p||!o||o.type!=='image'||o.tilesJson||locked(c)||objectLocked(c,o)||!ownObject(c,o)||b&&!V.nsp.lookup(p,b))return false;

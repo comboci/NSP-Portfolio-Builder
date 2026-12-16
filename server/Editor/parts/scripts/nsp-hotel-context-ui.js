@@ -61,6 +61,7 @@
   if(source==='query'&&(!definition||definition.entity!=='projects'))return false;
   if(jobFor(p,id)?.state==='Loading')return false;
   const job=newJob(p,id,sig,'snapshot');N.patch();
+  if(p===N.pfc())V.editor.nspRefresh?.(p.pages.map(pg=>pg.id),{activeOnly:true});
   try{
    const expected=await N.checkOfficeConnection();assertJob(job);job.expectedSource=expected;
    const selected=N.collections(p).find(x=>x.id===id);
