@@ -1,0 +1,27 @@
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:51981
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /workspace/scratch/00df90d88790/pb-v369-sim-audit-01.aBHDcgnQ/repo/server
+PB_RR188 one exact WAL pwrite returned ENOSPC
+fail: Program[0]
+      Page save failed
+      Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 13: 'database or disk is full'.
+         at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)
+         at Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+         at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+         at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader()
+         at Microsoft.Data.Sqlite.SqliteCommand.ExecuteNonQuery()
+         at Microsoft.Data.Sqlite.SqliteConnectionExtensions.ExecuteNonQuery(SqliteConnection connection, String commandText, SqliteParameter[] parameters)
+         at Microsoft.Data.Sqlite.SqliteTransaction.Commit()
+         at System.Data.Common.DbTransaction.CommitAsync(CancellationToken cancellationToken)
+      --- End of stack trace from previous location ---
+         at NSP.Portfolio.Server.PortfolioRelationalStore.SavePageAsync(PageWrite input, String actor, CancellationToken ct) in /workspace/scratch/00df90d88790/pb-v369-sim-audit-01.aBHDcgnQ/repo/server/PortfolioSqlStore.cs:line 123
+         at NSP.Portfolio.Server.PortfolioRelationalStore.SavePageAsync(PageWrite input, String actor, CancellationToken ct) in /workspace/scratch/00df90d88790/pb-v369-sim-audit-01.aBHDcgnQ/repo/server/PortfolioSqlStore.cs:line 124
+         at NSP.Portfolio.Server.PortfolioRelationalStore.SavePageAsync(PageWrite input, String actor, CancellationToken ct) in /workspace/scratch/00df90d88790/pb-v369-sim-audit-01.aBHDcgnQ/repo/server/PortfolioSqlStore.cs:line 124
+         at Program.<>c.<<<Main>$>b__0_33>d.MoveNext() in /workspace/scratch/00df90d88790/pb-v369-sim-audit-01.aBHDcgnQ/repo/server/Program.cs:line 321
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...

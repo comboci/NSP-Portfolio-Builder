@@ -6708,14 +6708,14 @@
         "Drop response after commit and before commit in separate cases; reload/reconcile via supported recovery path.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Separate before- and after-commit lost browser response cases; verify browser draft and operator-confirmed reload, independent SQLite durable state.",
+      "observed": "Actual browser lost reply before dispatch and after real HTTP 200. Both show needs recovery and export exact draft candidate through both native confirmations. Confirmed reload matches independent SQLite: before preserves revision20/original, after shows exactly revision21/committed title. Actual native confirmation events logged; visible states captured.",
       "expected": "Distinguishes committed/not committed/unknown; preserves draft, no blind overwrite.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -6748,21 +6748,23 @@
         "Hold write lock in disposable DB; inject bounded IO/disk failure using isolated fault adapter; release lock/retry.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual independent SQLite BEGIN IMMEDIATE writer lock caused HTTP 503 after 5190ms. One precisely scoped WAL pwrite ENOSPC caused actual HTTP 503 after 82ms. Both preserved canonical revision 20/full snapshot, clearly showed recovery not Saved, exported actual drafts, reconciled then accepted new genuine page edit at revision 21, integrity ok/no FK violations.",
       "expected": "No corruption; explicit failure and safe recovery, no false Saved; integrity remains ok.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-188/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -6771,7 +6773,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-189",
@@ -6786,21 +6788,23 @@
         "After acknowledged writes, stop/restart only LAB server; test interrupted write and WAL recovery on clone.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual acknowledged revision21 grew WAL to 24752 bytes and persisted through clean restart. Isolated server then SIGSTOP exactly after 24-byte uncommitted frame header and SIGKILL before page bytes. Actual restart recovered exact full acknowledged SHA ff869583e460310e0026efaebd0853a16b080eca3b2c29c84b87411de67e9760 at rev21, rejected partial data, subsequent genuine 22 succeeded and integrity/FK clean. No visual output.",
       "expected": "Acknowledged state remains, partial transaction rolled back; integrity/foreign keys pass.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-189/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -6809,7 +6813,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-190",
@@ -6824,21 +6828,23 @@
         "After create/copy/delete/import loops, compare canonical JSON, relational projections, asset references and orphan queries.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Actual lab project/media create, copy, delete and archive import lifecycle with canonical/projection/asset ownership and orphan accounting.",
       "expected": "No foreign-owner data, orphan rows or duplicate IDs; actual DB hashes and SQL verification recorded.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-190/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -6847,7 +6853,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-191",
@@ -13337,8 +13343,8 @@
       "expected": "Exact original receipt retry returns same revision without mutation; a different payload at any base is rejected; known lost reply recovery can read exact revision.",
       "severity": "high",
       "source_commit": "456fc6fdaadfa4e72d1dbf14c967462406e43768",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "50710b5212be4dcb5b7a165795ece4638a4b422e",
+      "fix_version": "V394",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -14315,10 +14321,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-187",
+    "current_task": "RR-190",
     "execution_summary": {
-      "NOT_RUN": 106,
-      "PASS": 125,
+      "NOT_RUN": 103,
+      "PASS": 128,
       "FAIL": 17,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -14346,12 +14352,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-187",
-      "recorded_at": "2026-12-16T00:51:20.232535+00:00",
+      "task": "RR-190",
+      "recorded_at": "2026-12-16T00:54:50.959271+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "456fc6fdaadfa4e72d1dbf14c967462406e43768",
-      "input_tree": "680c1b78586b285f5f1b634497f0bc4c192f7f67",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-187/manifest.json"
+      "input_commit": "50710b5212be4dcb5b7a165795ece4638a4b422e",
+      "input_tree": "bc5389335608baf6cf7256a0523338b82a00bc16",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-190/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

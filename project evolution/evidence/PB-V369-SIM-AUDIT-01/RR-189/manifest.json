@@ -1,0 +1,36 @@
+{
+  "mission": "PB-V369-SIM-AUDIT-01",
+  "task": "RR-189",
+  "input_commit": "50710b5212be4dcb5b7a165795ece4638a4b422e",
+  "input_tree": "bc5389335608baf6cf7256a0523338b82a00bc16",
+  "attempt": 1,
+  "recorded_at_tehran": "2026-12-16T04:24:50.861676+03:30",
+  "started_at": "2026-12-16T00:54:24.783900+00:00",
+  "recorded_at": "2026-12-16T00:54:50.855377+00:00",
+  "status": "PASS",
+  "observed": "Actual acknowledged revision21 grew WAL to 24752 bytes and persisted through clean restart. Isolated server then SIGSTOP exactly after 24-byte uncommitted frame header and SIGKILL before page bytes. Actual restart recovered exact full acknowledged SHA ff869583e460310e0026efaebd0853a16b080eca3b2c29c84b87411de67e9760 at rev21, rejected partial data, subsequent genuine 22 succeeded and integrity/FK clean. No visual output.",
+  "fixture_identity": "Resume3 ZIP only after RR-094",
+  "db_identity": "none for setup-only stages; see linked result for later stages",
+  "artifacts": [
+    {
+      "lab_relative_path": "output/RR-189/results.json",
+      "size": 707,
+      "sha256": "b161306ab37fe3c8b54c5567b6e13c562dfe2fbb46d0013363089cf08eed3ea8"
+    },
+    {
+      "lab_relative_path": "output/RR-189/actual-after-clean-restart.log",
+      "size": 462,
+      "sha256": "0e9aebad6416e1771d34d560ad2dc0971f9a77dbce8d459890d78adf8e66bf68"
+    },
+    {
+      "lab_relative_path": "output/RR-189/actual-after-interrupted-write-restart.log",
+      "size": 458,
+      "sha256": "3033998eac508f82fa0cd465d829938344d35fb47fd67cc2a80126cbb761ad96"
+    },
+    {
+      "lab_relative_path": "output/RR-189/actual-first-with-controlled-barrier.log",
+      "size": 458,
+      "sha256": "3033998eac508f82fa0cd465d829938344d35fb47fd67cc2a80126cbb761ad96"
+    }
+  ]
+}
