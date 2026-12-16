@@ -1,0 +1,95 @@
+{
+  "task": "RR-269",
+  "main": "d674396b1d762cf5c518cfe487fc452829a971a7",
+  "tree": "f9c21fb4718dc097cda0bd17076dbade47ed0c0a",
+  "registeredBefore": "FAIL",
+  "prerequisite": {
+    "RR-091": "PASS"
+  },
+  "recommendation": "PASS for original two-file source audit only; source scope closed, no claim of product-wide CRUD, portfolio transfer, server semantic acceptance or owner verification",
+  "coverage": {
+    "prior": 2776,
+    "current": 2783,
+    "currentChangedLinesRereviewed": 21,
+    "exactCarriedCurrentLines": 2762,
+    "matrixSha256": "cdbafa4c97bae25c93234b48aaedb31f1924d65a60aef68e12d44f0dba3c9e24"
+  },
+  "scopeNotes": [
+    "All unchanged original coverage ranges verified against exact pinned and current bytes; every affected line explicitly rereviewed.",
+    "Only ordinary detached editor-model controls ran in-process; bootstrap mutation plumbing ran with explicit benign fake receipt and no network/storage effects. Actual browser/HTTP and SQL observations are historical linked evidence, not fresh execution.",
+    "No unsupported object was transmitted to server. No hostile or untrusted payload cases."
+  ],
+  "observedCurrentNormalControlCount": 11,
+  "currentNormalControlsSha256": "8b78ad547ac0df942ea49bf7f9e4b7abfcea803801911f0c0f64c365545b76d8",
+  "previousActualLineage": {
+    "RR-269 prior": [
+      {
+        "path": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-269/region-model-check.json",
+        "sha256": "74b0c9a65d2186b66e2076606f05225f5fab338dc8e91b2321aba0cbd1b32a80",
+        "recordedTaskStatus": "FAIL"
+      }
+    ],
+    "RR-306": [
+      {
+        "path": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/V404-normal-copy-results.json",
+        "sha256": "2989127ec1398336091f0edf940af343e3e525dc9fd4584430833485c501ca01",
+        "recordedTaskStatus": "PASS"
+      }
+    ],
+    "RR-354": [
+      {
+        "path": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-354/manifest.json",
+        "sha256": "c1fb5feee7d1c3dfce7ab18887aa16d72d68d4724a4a68536aebe38302fa6298",
+        "recordedTaskStatus": "PASS"
+      }
+    ],
+    "RR-376": [
+      {
+        "path": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-376/v425-real-03.json",
+        "sha256": "7841b6a3a16cc32f795f94a5ff99c006a516fd226762ef98da503e71dbad390d",
+        "recordedTaskStatus": "PASS"
+      },
+      {
+        "path": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-376/current-linked-screenshots.tsv",
+        "sha256": "2cc19b9589fa1cc87cced834da044de4fc3f92a753be27ecd61e3342ee1a7bf8",
+        "recordedTaskStatus": "PASS"
+      }
+    ]
+  },
+  "priorActualV425": {
+    "importHTTP": 200,
+    "saveHTTP": 200,
+    "sqliteBefore": 1187,
+    "sqliteImport": 1189,
+    "sqliteSaved": 1190,
+    "componentVersion": 2,
+    "exactMatchedLinks": [
+      [
+        "rr376-outer-region",
+        "block",
+        null
+      ],
+      [
+        "rr376-inner-region",
+        "block",
+        "rr376-outer-region"
+      ],
+      [
+        "rr376-label-in-inner-region",
+        "text",
+        "rr376-inner-region"
+      ]
+    ],
+    "linkedActualScreenshots": 5
+  },
+  "separateTaskStatusNotModified": {
+    "RR-124": "PASS",
+    "RR-134": "BLOCKED",
+    "RR-231": "PASS",
+    "RR-241": "FAIL",
+    "RR-306": "PASS",
+    "RR-354": "PASS",
+    "RR-376": "PASS",
+    "RR-290": "IN_PROGRESS"
+  }
+}

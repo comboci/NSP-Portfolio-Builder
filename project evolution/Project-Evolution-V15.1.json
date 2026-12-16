@@ -10108,15 +10108,19 @@
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-269/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-269/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-269/RR-269-source-reconciliation.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-269/normal-model-observed.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-269/two-path-matrix.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-269/rr269-normal-model-controls.cjs"
       ],
       "owner_verification": {
         "status": "pending",
@@ -10131,7 +10135,8 @@
         "server/Editor/parts/fragments/workspace-model.js",
         "server/Editor/parts/scripts/app-bootstrap.js"
       ],
-      "source_audit_focus": "normalization and model invariants, project/portfolio CRUD, imports, menu mapping, ownership, global catalogs"
+      "source_audit_focus": "normalization and model invariants, project/portfolio CRUD, imports, menu mapping, ownership, global catalogs",
+      "notes": "Exact d674396 source scope reconciled on two current paths (2783 lines, 21 re-reviewed). 11 benign exact model/bootstrap fixture controls. Earlier V425 actual HTTP, SQLite and visuals preserved as prior evidence, no current product runtime claimed. RR-134, RR-241, RR-290 and strict owner gates independent."
     },
     {
       "id": "RR-270",
@@ -17705,11 +17710,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-266",
+    "current_task": "RR-269",
     "execution_summary": {
-      "PASS": 267,
+      "PASS": 268,
       "BLOCKED": 10,
-      "FAIL": 35,
+      "FAIL": 34,
       "IN_PROGRESS": 2,
       "NOT_RUN": 11
     },
