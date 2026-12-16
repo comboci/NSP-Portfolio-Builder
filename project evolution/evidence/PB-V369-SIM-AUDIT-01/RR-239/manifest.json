@@ -3,13 +3,39 @@
   "task": "RR-239",
   "input_commit": "58bfc74d0bc188aad7663ec432fd355039c9a0ff",
   "input_tree": "f50e4715367a55abb1bacf95f0fd6eba682c3ee2",
-  "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T06:33:05.849704+03:30",
-  "started_at": "2026-12-16T03:03:05.781209+00:00",
-  "recorded_at": "2026-12-16T03:03:05.781209+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Generate new PDFs through real native print/preflight and Chromium for genuine 43-page standard, 15-page five-star, and 15-page three-star fixture copies. Independently verify Poppler page order, physical PDF dimensions/fonts and visible ink; no physical printer claim.",
+  "attempt": 2,
+  "recorded_at_tehran": "2026-12-16T06:40:45.418079+03:30",
+  "started_at": "2026-12-16T03:07:53.698342+00:00",
+  "recorded_at": "2026-12-16T03:10:45.411237+00:00",
+  "status": "FAIL",
+  "observed": "Technical partial success: actual native V399 Chromium created fresh 43/15/15 PDFs; Poppler verified exact ordered record IDs, 73 A4 landscape pages and nonblank raster on every page. 73-page searchable word bounds inside page (9 image/outline intro pages reported no searchable words). Native warnings 271/85/81. Strict ready-to-print acceptance withheld: actual standalone preflight contradictory error (RR-358) and initial preview cropped unlike exported cover (RR-359). No physical printer claim.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "output/RR-239/results.json",
+      "size": 7002,
+      "sha256": "e5e1e9c7be01ef9da3c080fea4cd4f2407d65de4296b43ad9bfd84aebfb9e064"
+    },
+    {
+      "lab_relative_path": "output/RR-239/poppler-physical-word-bounds.json",
+      "size": 8286,
+      "sha256": "ce733954fbbb7a59f55a3accccc9e1842a8e930c6612862d1cab7a780df34d0f"
+    },
+    {
+      "lab_relative_path": "output/RR-239/standalone-preflight-details/current-failure.png",
+      "size": 1097016,
+      "sha256": "830abe5218fc7a6e51283a2de7f7b1bc9a3d71f7a8c148c7b50219508b5464f9"
+    },
+    {
+      "lab_relative_path": "output/RR-239/standard-43/pdf-page-01.png",
+      "size": 690139,
+      "sha256": "4a7a276cfe0bf3882365a1eef3adcdc94796fc8223befee90f9f0c930bd85095"
+    },
+    {
+      "lab_relative_path": "output/RR-239/standard-43/pdf-page-43.png",
+      "size": 36018,
+      "sha256": "1db2b300995fd1b7f2ef581423a33d645c4d1b4d9a6ae347193a6dfb2bd721df"
+    }
+  ]
 }

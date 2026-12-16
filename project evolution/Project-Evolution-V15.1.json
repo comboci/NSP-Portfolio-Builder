@@ -8788,14 +8788,14 @@
         "Use real browser print/preflight for the complete 43-page fixture and variants; extract page count, text/geometry/fonts and sample visual pages.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Generate new PDFs through real native print/preflight and Chromium for genuine 43-page standard, 15-page five-star, and 15-page three-star fixture copies. Independently verify Poppler page order, physical PDF dimensions/fonts and visible ink; no physical printer claim.",
+      "observed": "Technical partial success: actual native V399 Chromium created fresh 43/15/15 PDFs; Poppler verified exact ordered record IDs, 73 A4 landscape pages and nonblank raster on every page. 73-page searchable word bounds inside page (9 image/outline intro pages reported no searchable words). Native warnings 271/85/81. Strict ready-to-print acceptance withheld: actual standalone preflight contradictory error (RR-358) and initial preview cropped unlike exported cover (RR-359). No physical printer claim.",
       "expected": "Correct order, physical size, no blank pages or clipped critical text; PDF is genuine generated output, not prior file.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "open",
+      "execution_status": "FAIL",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -8828,21 +8828,23 @@
         "Create records with missing name fallback, stars/year/location/description/images/system metadata; run refresh and document field/record gaps.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Use actual original Resume3 with one incomplete marked synthetic hotel, verify exact source identity/name fallback and actual missing data after refresh; report any silent gaps without assuming PASS.",
       "expected": "Each missing item reported with source ID; no fabricated value, wrong hotel, or silent omission; fixed template still usable.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-240/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -8851,7 +8853,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-241",
@@ -13969,6 +13971,92 @@
         "server/Editor/parts/scripts/page-renderer.js",
         "server/Editor/parts/scripts/v288-continuous-canvas.js"
       ]
+    },
+    {
+      "id": "RR-358",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 268,
+      "phase": "19-FOLLOW-UP",
+      "title": "Use the same page identity scope for preview preflight and actual printing",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Data Context, live/static snapshots, hotel images and pagination",
+      "reproduction_steps": [
+        "Use actual isolated original Resume3 43-page browser preview and compare to the genuine PDF from the same authorized fixture.",
+        "Correct narrowly and preserve preflight safety, exact page order and actual exported dimensions."
+      ],
+      "observed": "Real UI standalone Preflight displays 1 error / 0 warnings (count or page IDs do not match frozen copy), while independent native print from same exact seed displayed 271 warnings and produced correct 43 matching pages. Actual screenshot evidence; preserve strict safeguards when diagnosing mismatch.",
+      "expected": "Preflight preview and actual native print produce identical identity/order validation and diagnostic results. Do not weaken true mismatches.",
+      "severity": "high",
+      "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-239"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-358/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/v82-print-preflight.js",
+        "server/Editor/parts/scripts/v222-navigation-print.js",
+        "server/Frontend/src/legacy-surface.tsx"
+      ]
+    },
+    {
+      "id": "RR-359",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 269,
+      "phase": "19-FOLLOW-UP",
+      "title": "Default print preview crops the left content of a landscape cover despite correct physical PDF",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Data Context, live/static snapshots, hotel images and pagination",
+      "reproduction_steps": [
+        "Use actual isolated original Resume3 43-page browser preview and compare to the genuine PDF from the same authorized fixture.",
+        "Correct narrowly and preserve preflight safety, exact page order and actual exported dimensions."
+      ],
+      "observed": "Real V399 A4 43-page preview default at desktop wide viewport visually omits left of original cover, unlike correctly generated physical PDF shown by Poppler. Potential scroll/fit usability; not loss in emitted PDF.",
+      "expected": "Default view shows the full paper or provides clear accessible fit controls without changing emitted PDF dimensions or the document data.",
+      "severity": "medium",
+      "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-239"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-359/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Frontend/src/portfolio.css",
+        "server/Frontend/src/legacy-surface.tsx",
+        "server/Editor/parts/scripts/v222-navigation-print.js"
+      ]
     }
   ],
   "defects": [],
@@ -14971,7 +15059,9 @@
       "RR-354",
       "RR-355",
       "RR-356",
-      "RR-357"
+      "RR-357",
+      "RR-358",
+      "RR-359"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -14979,11 +15069,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-239",
+    "current_task": "RR-240",
     "execution_summary": {
-      "NOT_RUN": 55,
+      "NOT_RUN": 54,
       "PASS": 180,
-      "FAIL": 25,
+      "FAIL": 28,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
     },
@@ -15010,12 +15100,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-239",
-      "recorded_at": "2026-12-16T03:03:05.781209+00:00",
+      "task": "RR-240",
+      "recorded_at": "2026-12-16T03:10:45.487177+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "58bfc74d0bc188aad7663ec432fd355039c9a0ff",
-      "input_tree": "f50e4715367a55abb1bacf95f0fd6eba682c3ee2",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-239/manifest.json"
+      "input_commit": "0ceaa1b38ee3c3df554058d87f8cbc1493f0ddb1",
+      "input_tree": "c9fe39fb486ca100ad45cd5a633c19aa7536bf64",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-240/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -15084,7 +15174,9 @@
       "RR-354",
       "RR-355",
       "RR-356",
-      "RR-357"
+      "RR-357",
+      "RR-358",
+      "RR-359"
     ],
     "follow_up_count": 62,
     "candidate_commit": "62c9adf8f862c120f872447958293c0961fc9121",
