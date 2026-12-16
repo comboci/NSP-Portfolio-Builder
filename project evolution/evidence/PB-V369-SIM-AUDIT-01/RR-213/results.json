@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "queryId": "query-a57b4e62-0eef-4ffd-81b9-a453ed017628",
+      "baseQueryRevision": "d4218ff4-cd2c-42a8-b839-ed426fe7f783",
+      "winnerQueryRevision": "de1546ea-4165-4fae-8871-25452a014c36",
+      "aRec": [
+        {
+          "base": 30,
+          "http": 200,
+          "body": {
+            "revision": 31
+          }
+        }
+      ],
+      "bRec": [
+        {
+          "base": 30,
+          "http": 409,
+          "body": {
+            "error": "WRITE_CONFLICT",
+            "message": "WRITE_CONFLICT: expected 30, actual 31."
+          }
+        }
+      ],
+      "userError": [
+        "ثبت کوئری تأیید نشد؛ پیش‌نویس حفظ شد."
+      ],
+      "draftRetained": true,
+      "winnerRetained": true,
+      "sqliteRevision": 31
+    }
+  ],
+  "utc": "2026-12-16T01:31:17.139Z"
+}
