@@ -7748,14 +7748,14 @@
         "Edit same saved query in two sessions; commit first then attempt second.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Two actual separate browser editors of exact same existing Query ID/revision; first write wins and stale draft must remain.",
+      "observed": "Actual independent Chromium sessions editing same saved query from workspace revision 30: first 200 and durable revision 31; stale 409 WRITE_CONFLICT exact receipt. Visible failure retains draft while API and SQLite retain first winner. Chromium captures for both initial edits, first verified save, and retained second draft. Isolated loopback only.",
       "expected": "Second stale edit rejected, draft retained, revision monotonic.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -7788,21 +7788,23 @@
         "Bind a query to Hotel Context then attempt delete; detach explicitly and retry.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Real Hotel Context link and detach against isolated SQLite query registry; browser confirmation, guard and exact delete planned.",
       "expected": "Bound query cannot disappear; valid detach/delete behaves per policy.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-214/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -7811,7 +7813,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-215",
@@ -14535,10 +14537,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-213",
+    "current_task": "RR-214",
     "execution_summary": {
-      "NOT_RUN": 80,
-      "PASS": 152,
+      "NOT_RUN": 79,
+      "PASS": 153,
       "FAIL": 20,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -14566,12 +14568,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-213",
-      "recorded_at": "2026-12-16T01:27:54.823063+00:00",
+      "task": "RR-214",
+      "recorded_at": "2026-12-16T01:31:47.485593+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "ac3b32589c87b765ebb4e5e1d9256aabc357c556",
-      "input_tree": "7bda9a317f9ca9c8a27ecfef072c59a7c2abd549",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-213/manifest.json"
+      "input_commit": "6c8a1482d8c1114ea6f0bce1df460b79c83921d1",
+      "input_tree": "19f57cc3ab907a92ff9b2ddb9421940f3fa92fa7",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-214/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",

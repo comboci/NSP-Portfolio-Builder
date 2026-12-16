@@ -4,12 +4,73 @@
   "input_commit": "ac3b32589c87b765ebb4e5e1d9256aabc357c556",
   "input_tree": "7bda9a317f9ca9c8a27ecfef072c59a7c2abd549",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T04:57:54.827358+03:30",
+  "recorded_at_tehran": "2026-12-16T05:01:47.393788+03:30",
   "started_at": "2026-12-16T01:27:54.823063+00:00",
-  "recorded_at": "2026-12-16T01:27:54.823063+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Two actual separate browser editors of exact same existing Query ID/revision; first write wins and stale draft must remain.",
+  "recorded_at": "2026-12-16T01:31:47.386625+00:00",
+  "status": "PASS",
+  "observed": "Actual independent Chromium sessions editing same saved query from workspace revision 30: first 200 and durable revision 31; stale 409 WRITE_CONFLICT exact receipt. Visible failure retains draft while API and SQLite retain first winner. Chromium captures for both initial edits, first verified save, and retained second draft. Isolated loopback only.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/server/tests/PB-V369-SIM-AUDIT-01/office_query_stale_revision_actual.cjs",
+      "size": 13920,
+      "sha256": "c1c5e808bcb8ad30f154bba903a045b23bb843740f315245bf9e6a167287bf63"
+    },
+    {
+      "lab_relative_path": "output/RR-213/results.json",
+      "size": 859,
+      "sha256": "0e7192ec7e726fb9106d9416a6627a86739ae4bd636a3ed66a9d1ed0228515c4"
+    },
+    {
+      "lab_relative_path": "output/RR-213/isolated-simulator.log",
+      "size": 2945,
+      "sha256": "8e7cb46600a3943737c46a0c860c12e2aa6ff84abb15d860f795c4fce85a29b6"
+    },
+    {
+      "lab_relative_path": "output/RR-213/populated-kestrel.log",
+      "size": 11062,
+      "sha256": "2c0249d164474e643540e4dd09276504346022fa1654126ea10977505fdbcf19"
+    },
+    {
+      "lab_relative_path": "output/RR-213/01-real-settings-ready-masked.png",
+      "size": 111944,
+      "sha256": "18c9c70e7979195a55b564bc33e474ed6e14b84588ba8df5d781bec3337610d1"
+    },
+    {
+      "lab_relative_path": "output/RR-213/02-real-test-only-password-retained-masked.png",
+      "size": 118867,
+      "sha256": "2e53c9d905f9f30848742652bbf60aab562191fe40f795e5a2eda883f40220cd"
+    },
+    {
+      "lab_relative_path": "output/RR-213/03-real-save-password-cleared.png",
+      "size": 118399,
+      "sha256": "41ddd849bbe259537bec837e54e641b5daf01804f1502f57fef9f0fe59cce22e"
+    },
+    {
+      "lab_relative_path": "output/RR-213/04-real-reload-saved-identity-and-empty-password.png",
+      "size": 93173,
+      "sha256": "81cece24797b5d536441d12c0c3b2bde803428515183a1ac5f1618636a959c8d"
+    },
+    {
+      "lab_relative_path": "output/RR-213/05-session-a-own-edit.png",
+      "size": 63808,
+      "sha256": "58cbf2e662be26365714fe2b0f1bdbdc5e58502577196b9b88b3d8d208ae7405"
+    },
+    {
+      "lab_relative_path": "output/RR-213/06-session-b-independent-edit.png",
+      "size": 69665,
+      "sha256": "fbc1cf10447d8d88b974104bb84a7d45bcf6fcdbf6b5ed328e11265176406440"
+    },
+    {
+      "lab_relative_path": "output/RR-213/07-first-query-saved.png",
+      "size": 68334,
+      "sha256": "5100ee78cf80ea3e618930181d0b9d2ac8e32d30bffec039fb452ddf4c954ecd"
+    },
+    {
+      "lab_relative_path": "output/RR-213/08-stale-query-draft-preserved.png",
+      "size": 96223,
+      "sha256": "482290ba604bf24d348b3134a9752ecc99d144e5550174efd2cf3c5cc742c36e"
+    }
+  ]
 }
