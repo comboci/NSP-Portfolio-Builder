@@ -16086,21 +16086,22 @@
         "Using a normal isolated manager session with a saved workspace, create a named backup and wait for HTTP 200 and the stored named row.",
         "Observe the green/success semantics for acknowledgement; separately exercise a benign ordinary failure and confirm it remains error-severity without a successful backup receipt."
       ],
-      "observed": "RR-369 two independent real UI backup actions returned HTTP 200, inserted exact named rows, and displayed the success text in an ant-message-error element with red X, not ant-message-success. Storage and offline restore worked. Notification correction has not been attempted.",
+      "observed": "On exact V433, a normal request returned 200 and retained exactly one confirmed SQLite backup but displayed an Ant red error icon. Rebuilt V434 corrected only the severity after the durable receipt: native Chromium displayed green success for HTTP 200. The same normal 251-character name validation stayed red on HTTP 400, returned INVALID_BACKUP, and created no extra row. SQLite integrity_check ok, foreign_key_check empty, retained exact named row. Legacy hosts without a success notifier retain info fallback; no server or persistence behavior was changed.",
       "expected": "Use actual success severity only after the confirmed durable backup; preserve ordinary error severity and do not change backup persistence or access policy.",
       "severity": "low",
       "source_commit": "fc746e95da2fd20b9def376ce754a8846b665a5e",
-      "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "fix_commit": "4b2df7794d85777231d4febab2a55039425f9640",
+      "fix_version": "V434",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-369"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-369/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-369/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-404/V434-named-backup-success-severity.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -17387,13 +17388,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-404",
+    "current_task": "RR-405",
     "execution_summary": {
-      "PASS": 250,
+      "PASS": 251,
       "BLOCKED": 10,
       "FAIL": 37,
       "IN_PROGRESS": 2,
-      "NOT_RUN": 20
+      "NOT_RUN": 19
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -17418,13 +17419,13 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-402",
-      "recorded_at": "2026-12-16T16:35:46.309Z",
+      "task": "RR-404",
+      "recorded_at": "2026-12-16T16:41:31.532Z",
       "execution_status": "PASS",
-      "input_commit": "d28a7815c62f47af7e061d7c98373d1f5a2952a4",
-      "input_tree": "e1eb53be6bd054afef27ea242008a185669c0eef",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-402/V433-native-font-registration-diagnosis.json",
-      "scope": "Exact V433 native PDF diagnosis and diagnostic session only intervention; correction remains RR-409 NOT_RUN."
+      "input_commit": "fcb18f6514acecd4e7d98182877e2c812ee3b1d3",
+      "input_tree": "a3deadb17665a85ac756bcd6063396805903e997",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-404/V434-named-backup-success-severity.json",
+      "scope": "Exact isolated V433 red baseline; exact rebuilt V434 native Chromium with real HTTP/SQLite durable success and normal validation failure."
     },
     "follow_up_ids": [
       "RR-291",
@@ -17548,10 +17549,10 @@
       "RR-409"
     ],
     "follow_up_count": 119,
-    "candidate_commit": "8f169c4fc5573bd3e632ce20db482f1a99e9a42e",
-    "candidate_tree": "1148da64dc780e7c46883d69f10dccc83f51c7e6",
-    "candidate_version": "V433",
-    "latest_interim_build_source_commit": "8f169c4fc5573bd3e632ce20db482f1a99e9a42e",
-    "latest_interim_build_dll_sha256": "2e26e13b8a51c93211f704a7ad54d16353aa106a989fd4f84c35c5ad1a938d51"
+    "candidate_commit": "4b2df7794d85777231d4febab2a55039425f9640",
+    "candidate_tree": "1270bd3a52217eaee4aae85e5d2cec8c4767de30",
+    "candidate_version": "V434",
+    "latest_interim_build_source_commit": "4b2df7794d85777231d4febab2a55039425f9640",
+    "latest_interim_build_dll_sha256": "7b7f194800bf5e6fbbd73e6b42ce17042807384a17d061a372310e3da4d4ddfb"
   }
 }

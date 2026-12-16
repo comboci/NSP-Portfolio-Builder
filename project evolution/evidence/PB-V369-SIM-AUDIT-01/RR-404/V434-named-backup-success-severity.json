@@ -1,0 +1,184 @@
+{
+  "recordedAt": "2026-12-16T16:41:31.532Z",
+  "task": "RR-404",
+  "oldSourceCommit": "8f169c4fc5573bd3e632ce20db482f1a99e9a42e",
+  "sourceCommit": "4b2df7794d85777231d4febab2a55039425f9640",
+  "sourceTree": "1270bd3a52217eaee4aae85e5d2cec8c4767de30",
+  "verifiedInputBlobs": [
+    {
+      "path": "deployment.manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32cda8746b83362499f09e818d64fd1be101a048"
+    },
+    {
+      "path": "server/Editor/parts/scripts/v74-storage.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "750d0f8615d13e2e78c4e8721a0b48d0b7e3de49"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1a5df1d9a119c3e66bb3d8d5316a0b88fc3a259"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dcbc67b6faf70b53aee122e571d1e6b993766b5b"
+    },
+    {
+      "path": "server/Frontend/src/PortfolioApp.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "001741a1dde345d1f9a73eae977bffd0f9efefb3"
+    },
+    {
+      "path": "server/Frontend/src/contracts.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f91007566061ccc7f7437802c5f8adc354f15537"
+    },
+    {
+      "path": "server/Frontend/src/runtime.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "929b0e24912bb8d5de1fba0baafa573f8f8876a6"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34fb936e9fd59f79f74559f56f9eb666c62978d2"
+    }
+  ],
+  "candidateVersion": "434.0.0",
+  "baseline": {
+    "status": "OBSERVED",
+    "actualAssemblySHA256": "2e26e13b8a51c93211f704a7ad54d16353aa106a989fd4f84c35c5ad1a938d51",
+    "sourceFixtureSHA256": "a5ed1bdb040e478d9af96c2753e7650cde9d848d19c35f0de6e31d8da1d99a06",
+    "controls": [
+      {
+        "name": "RR404 legitimate named backup",
+        "status": 200,
+        "id": 1,
+        "dialogs": [
+          {
+            "kind": "react-prompt-and-receipt",
+            "success": "پشتیبان نام‌دار از وضعیت تأییدشدهٔ پایگاه داده ساخته شد.",
+            "hasAntErrorClass": true,
+            "hasAntSuccessClass": false
+          }
+        ]
+      }
+    ],
+    "benignLengthValidation": {
+      "http": 400,
+      "code": "INVALID_BACKUP",
+      "errorSeverity": true,
+      "successSeverity": false
+    },
+    "sql": {
+      "namedRows": [
+        {
+          "Id": 1,
+          "Name": "RR404 legitimate named backup"
+        }
+      ],
+      "applicationId": 1314082896,
+      "userVersion": 3,
+      "integrity": "ok",
+      "foreignKeyViolations": 0
+    },
+    "screenshots": [
+      {
+        "name": "named-backup-input-1",
+        "sha256": "74f031afd8a1aa2b08f5fab636de1329627ec2254874242f0e397d5da1e5af5d"
+      },
+      {
+        "name": "before-quiesce-named-1",
+        "sha256": "abcd7f7aa55848dc7fd63ec2c41df3eb6f39ad8fcf9a437f386643a3c57ee8c6"
+      },
+      {
+        "name": "ordinary-overlength-name-rejected",
+        "sha256": "b93de211142ec8f76edb4dd247a6c46071381287c32cb7ea974a91bc5b787d33"
+      }
+    ],
+    "actualUtc": "2026-12-16T16:37:41.415Z"
+  },
+  "candidate": {
+    "status": "OBSERVED",
+    "actualAssemblySHA256": "7b7f194800bf5e6fbbd73e6b42ce17042807384a17d061a372310e3da4d4ddfb",
+    "sourceFixtureSHA256": "a5ed1bdb040e478d9af96c2753e7650cde9d848d19c35f0de6e31d8da1d99a06",
+    "controls": [
+      {
+        "name": "RR404 legitimate named backup",
+        "status": 200,
+        "id": 1,
+        "dialogs": [
+          {
+            "kind": "react-prompt-and-receipt",
+            "success": "پشتیبان نام‌دار از وضعیت تأییدشدهٔ پایگاه داده ساخته شد.",
+            "hasAntErrorClass": false,
+            "hasAntSuccessClass": true
+          }
+        ]
+      }
+    ],
+    "benignLengthValidation": {
+      "http": 400,
+      "code": "INVALID_BACKUP",
+      "errorSeverity": true,
+      "successSeverity": false
+    },
+    "sql": {
+      "namedRows": [
+        {
+          "Id": 1,
+          "Name": "RR404 legitimate named backup"
+        }
+      ],
+      "applicationId": 1314082896,
+      "userVersion": 3,
+      "integrity": "ok",
+      "foreignKeyViolations": 0
+    },
+    "screenshots": [
+      {
+        "name": "named-backup-input-1",
+        "sha256": "96971ad2fe0fdc58ccf0b0e307f4d79d5289b962b0346be8659446dbf39a7aa8"
+      },
+      {
+        "name": "before-quiesce-named-1",
+        "sha256": "e463844b16703c1d91ec1dd49b2e4ba3a515a109c95a3d191218ac180d0cfb04"
+      },
+      {
+        "name": "ordinary-overlength-name-rejected",
+        "sha256": "b93de211142ec8f76edb4dd247a6c46071381287c32cb7ea974a91bc5b787d33"
+      }
+    ],
+    "actualUtc": "2026-12-16T16:40:22.813Z"
+  },
+  "publish": {
+    "dllSha256": "7b7f194800bf5e6fbbd73e6b42ce17042807384a17d061a372310e3da4d4ddfb",
+    "frontendSha256": "55b0eeb21c08e2133de153f80bda4be5e5102875a6d74028bbf519bcf5da9bdd",
+    "exitCode": 0,
+    "nativePublishVerifier": "PUBLISH_VERIFIED",
+    "environment": "isolated offline cached dependencies (dotnet 10.0.100, Node 24.24.0, single MSBuild, Node max heap 640MiB); first unconstrained build exit 137 did not yield product verdict"
+  },
+  "reproduction": {
+    "actualChromium": true,
+    "actualLoopbackKestrel": true,
+    "isolatedSqlite": true,
+    "syntheticManagerLogin": true,
+    "applicationAndOriginalFixtureUnchangedByTest": true,
+    "chromeVisibleScreenshot": {
+      "libraryId": "libfile_fde3_f-dd2305acb5c08191af0f7d6a7aa94092_317e8287f95c8191a03fafe039353f96",
+      "sha256": "5757bc5ba677743bd9b28a0cd9e2be6f0972c67fb99cea74b33ad3dced519f59"
+    }
+  },
+  "productionOrUserWindowsDeployment": "NOT_RUN",
+  "adjacentRetest": "Real HTTP 400 ordinary invalid name, same backend and persisted row count."
+}
