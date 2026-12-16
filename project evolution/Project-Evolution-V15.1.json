@@ -16302,10 +16302,54 @@
         "Compare the native baseline three-star 81-warning run to a real application build (not browser diagnostic injection). Verify proper Bold/Semibold embedding, remaining 18 DPI, 15 A4 landscape pages, exact IDs, unchanged source, then repeat adjacent five-star and full typed standard variant; separately check fonts and cleanup across mount, repeated open/close, and asset-load failure.",
         "Keep physical Windows/GWD printer and release acceptance separate."
       ],
-      "observed": "V433 exact app makes the scoped legacy CSS known only within the mounted shadow shell; its faces are not used in the editor/preflight. Controlled Chromium found the same semibold bytes unregistered in Shadow CSS, while direct document registration and FontFace work. The exact actual V433 PDF diagnostic added only the two authorized faces to the test Chromium document; 63 net font warnings disappeared, 18 DPI remained, and both fonts were embedded. No product modification yet.",
+      "observed": "Three actual SQLite/Chromium native PDFs: 43/15/15 landscape pages; Bold/Semibold/Noto embedded. Precisely 342 font warnings resolved; 95 typed DPI rows unchanged; source unchanged. Four scoped lifecycle tests pass. Ordinary missing-font case visibly reports 63 font failures with 12 incomplete pages; preview did not open in that harness, separate RR-410, and no missing-font PDF was run.",
       "expected": "Narrow lifecycle-managed registration of the authorized bundled faces behind the same-origin Portfolio base, with actual preflight and PDF using them when suitable; retain accurate fallback and image warnings and preserve authored media.",
       "severity": "medium",
       "source_commit": "8f169c4fc5573bd3e632ce20db482f1a99e9a42e",
+      "source_paths": [
+        "server/Frontend/src/runtime.ts",
+        "server/Editor/parts/styles/page-geometry.css",
+        "server/Editor/parts/scripts/page-renderer.js",
+        "server/Editor/parts/scripts/v82-print-preflight.js"
+      ],
+      "fix_commit": "4f7a7b306db35063f848b058916fb7d57e7fd38b",
+      "fix_version": "V435",
+      "status": "verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-402"
+      ],
+      "evidence_required": "Exact build, asset hashes, real Chromium diagnostic and native PDFs, independent font/page/content receipts, screenshots, and mount/cleanup/failure regression.",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-402/V433-native-font-registration-diagnosis.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-409/V435-native-font-qualification.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review isolated real product print and test the physical printer as needed."
+        ]
+      },
+      "notes": "A diagnostic browser with test-only registration is not a shipped patch or owner acceptance.",
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "id": "RR-410",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 320,
+      "phase": "19-FOLLOW-UP",
+      "title": "Determine visible frozen-preview behavior when two authorized bundled fonts are temporarily unavailable",
+      "type": "runtime_follow_up",
+      "screen_or_flow": "Resume 3 preflight and native print from the mounted React Portfolio Builder",
+      "reproduction_steps": [
+        "Use an isolated ordinary unavailable font asset and verify the actual Preview control and visible status; compare healthy route in same build. Determine whether expected refusal, a wait or test locator behavior; do not print through a guard."
+      ],
+      "observed": "Real Graphics Review identified both failed font faces, 63 fontLoadFailed and 18 DPI; the normal preview article locator timed out after 65 seconds and did not generate a native PDF. No visible guard was confirmed.",
+      "expected": "Visible explicit outcome for frozen preview with missing authored fonts; normal preview unchanged; never silently report that a failed-font PDF was run.",
+      "severity": "medium",
+      "source_commit": "4f7a7b306db35063f848b058916fb7d57e7fd38b",
       "source_paths": [
         "server/Frontend/src/runtime.ts",
         "server/Editor/parts/styles/page-geometry.css",
@@ -16318,11 +16362,11 @@
       "execution_status": "NOT_RUN",
       "execution_mode": "runtime",
       "prerequisites": [
-        "RR-402"
+        "RR-409"
       ],
-      "evidence_required": "Exact build, asset hashes, real Chromium diagnostic and native PDFs, independent font/page/content receipts, screenshots, and mount/cleanup/failure regression.",
+      "evidence_required": "Exact product source review plus real UI screenshot/receipt of ordinary unavailable-font preview outcome.",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-402/V433-native-font-registration-diagnosis.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-409/V435-native-font-qualification.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -16330,7 +16374,7 @@
           "Review isolated real product print and test the physical printer as needed."
         ]
       },
-      "notes": "A diagnostic browser with test-only registration is not a shipped patch or owner acceptance.",
+      "notes": "Independent of verified healthy V435 path. No production or physical print.",
       "created_at": "2026-12-16",
       "updated_at": "2026-12-16"
     }
@@ -17387,7 +17431,8 @@
       "RR-406",
       "RR-407",
       "RR-408",
-      "RR-409"
+      "RR-409",
+      "RR-410"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -17395,9 +17440,9 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-409",
+    "current_task": "RR-410",
     "execution_summary": {
-      "PASS": 255,
+      "PASS": 256,
       "BLOCKED": 10,
       "FAIL": 37,
       "IN_PROGRESS": 2,
@@ -17426,13 +17471,13 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-408",
-      "recorded_at": "2026-12-16T16:59:49.140Z",
+      "task": "RR-409",
+      "recorded_at": "2026-12-16T17:08:39.820Z",
       "execution_status": "PASS",
-      "input_commit": "320f31690df96ee340bee1b91287e2b11703a8fb",
-      "input_tree": "f2ac593500218b1f58149e8163e568cfa46bf9c4",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-408/V434-hotel-context-authoring-parity.json",
-      "scope": "Authoring-only exact Hotel Context parity with inherited and source-bound scoped controls; no deployed code change."
+      "input_commit": "ed79c56511ccf7ec7e963e866ffdb0a7f6920f58",
+      "input_tree": "8789f827ad311518a1a1f7f1e9a7002ec6a55468",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-409/V435-native-font-qualification.json",
+      "scope": "Actual isolated Chromium/SQLite font correction and unchanged DPI, scoped lifecycle tests. RR-410 records a separate inconclusive preview observer."
     },
     "follow_up_ids": [
       "RR-291",
@@ -17553,13 +17598,14 @@
       "RR-406",
       "RR-407",
       "RR-408",
-      "RR-409"
+      "RR-409",
+      "RR-410"
     ],
-    "follow_up_count": 119,
-    "candidate_commit": "4b2df7794d85777231d4febab2a55039425f9640",
-    "candidate_tree": "1270bd3a52217eaee4aae85e5d2cec8c4767de30",
-    "candidate_version": "V434",
-    "latest_interim_build_source_commit": "4b2df7794d85777231d4febab2a55039425f9640",
-    "latest_interim_build_dll_sha256": "7b7f194800bf5e6fbbd73e6b42ce17042807384a17d061a372310e3da4d4ddfb"
+    "follow_up_count": 120,
+    "candidate_commit": "4f7a7b306db35063f848b058916fb7d57e7fd38b",
+    "candidate_tree": "1351c13d13abc63f8328e7129b4b8500194113b5",
+    "candidate_version": "V435",
+    "latest_interim_build_source_commit": "4f7a7b306db35063f848b058916fb7d57e7fd38b",
+    "latest_interim_build_dll_sha256": "696abc8d98a59698491883e7e439a1677cb0d5a074e041170c54728d6135ab7a"
   }
 }
