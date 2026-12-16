@@ -10695,7 +10695,13 @@
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/matrix.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/mobile-callback.txt",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/mobile-witness.cjs",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/mobile-witness.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-277/workspace-mock.log"
       ],
       "owner_verification": {
         "status": "pending",
@@ -10747,7 +10753,8 @@
         "tests/DeploymentPolicy/WorkspaceSavePerformanceTests.cs",
         "tests/DeploymentPolicy/WorkspaceWritePolicyTests.cs"
       ],
-      "source_audit_focus": "assertions, actual executed target, real browser/DB versus mocks, false-pass prevention, missing V369 coverage"
+      "source_audit_focus": "assertions, actual executed target, real browser/DB versus mocks, false-pass prevention, missing V369 coverage",
+      "notes": "Checkpoint: exact 39 files / 4,170 lines and 11 mocked positive controls. Two known test-tooling issues unchanged: disposable target identity preflight and missing assertion for mobile root overflow; latter reproduced on the exact callback with a detached normal 390/820 viewport fixture, not a product bug. RR277 remains FAIL; RR386/RR387 remain NOT_RUN without dependency change or fresh integration."
     },
     {
       "id": "RR-278",
@@ -17843,7 +17850,7 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-275",
+    "current_task": "RR-277",
     "execution_summary": {
       "PASS": 277,
       "BLOCKED": 11,
