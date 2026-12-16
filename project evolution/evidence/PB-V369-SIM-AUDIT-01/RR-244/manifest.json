@@ -4,12 +4,28 @@
   "input_commit": "9606882ac6a058e875254ddeeec53f43b2b8068c",
   "input_tree": "e1ca3fbf62a767d419b998e876cd6c214634ac72",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T06:59:39.516991+03:30",
+  "recorded_at_tehran": "2026-12-16T07:01:27.078280+03:30",
   "started_at": "2026-12-16T03:29:39.513133+00:00",
-  "recorded_at": "2026-12-16T03:29:39.513133+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Actual isolated save interruption, exact unsaved draft export, authoritative reload and explicit recovery/confirmed import.",
+  "recorded_at": "2026-12-16T03:31:27.071636+00:00",
+  "status": "PASS",
+  "observed": "Actual interrupted browser Save never reached SQLite (revision 20). Recovery exported exact candidate explicitly marked UNSAVED_DRAFT_NOT_RECOVERY, savedRevision=null, then reload showed original. Explicit confirmed restore created prior backup and committed candidate at revision 22 via authentic writes. SQLite integrity and original readback verified.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-244/actual-draft-export-and-confirmed-reconcile.json",
+      "size": 1639,
+      "sha256": "ed9f9bafc110c4e34ccc4acc60d61e271ed9e2b098fe45f8cc74139e8ac002ae"
+    },
+    {
+      "lab_relative_path": "output/RR-244/before-07-actual-confirmation-before-restore.png",
+      "size": 107396,
+      "sha256": "eba54c29266650da378cc42d13d395aa3fa1707f8ab92d0f05471c09d20869cc"
+    },
+    {
+      "lab_relative_path": "output/RR-244/before-08-restored-actual-authored-edit-and-original-retained.png",
+      "size": 86699,
+      "sha256": "179a706e57c739a278d7446052259f7a1a1aa57994cc28d9bced734d008a26e2"
+    }
+  ]
 }

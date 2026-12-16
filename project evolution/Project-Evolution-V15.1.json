@@ -8813,7 +8813,15 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "v400_retest": {
+        "tasks": [
+          "RR-358",
+          "RR-359"
+        ],
+        "fix_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+        "scope": "Standalone and physical standard 43-page case PASS, 271 warnings remain; RR-239 V399 strict baseline status unchanged. V400 15-page variants and owner printing not rerun."
+      }
     },
     {
       "id": "RR-240",
@@ -8988,14 +8996,14 @@
         "Inject failed save, use actual draft export and recovery controls, import/reconcile on disposable clone.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual isolated save interruption, exact unsaved draft export, authoritative reload and explicit recovery/confirmed import.",
+      "observed": "Actual interrupted browser Save never reached SQLite (revision 20). Recovery exported exact candidate explicitly marked UNSAVED_DRAFT_NOT_RECOVERY, savedRevision=null, then reload showed original. Explicit confirmed restore created prior backup and committed candidate at revision 22 via authentic writes. SQLite integrity and original readback verified.",
       "expected": "Unsaved data protected and labeled; not mistaken for committed backup.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -9028,21 +9036,23 @@
         "Seed 100+ pages and many objects/assets with known expected counts; measure startup/render/save memory and latency.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Seed a disposable 120-page portfolio through normal workspace PUT; measure real dashboard, editor and last-page SQLite save.",
       "expected": "Measured baseline, no crash/lost records, bottlenecks evidenced; no invented speed claims.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-245/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -9051,7 +9061,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-246",
@@ -13996,8 +14006,8 @@
       "expected": "Preflight preview and actual native print produce identical identity/order validation and diagnostic results. Do not weaken true mismatches.",
       "severity": "high",
       "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_version": "V400",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -14013,7 +14023,7 @@
         "steps": [
           "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
         ],
-        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+        "notes": "Fix independently verified on main and tested in Chromium/SQLite on authentic lab fixture; owner Windows/live Office acceptance not claimed."
       },
       "created_at": "2026-12-15",
       "updated_at": "2026-12-16",
@@ -14039,8 +14049,8 @@
       "expected": "Default view shows the full paper or provides clear accessible fit controls without changing emitted PDF dimensions or the document data.",
       "severity": "medium",
       "source_commit": "405c5b4cf704be7b091b048e2866136f387b1a8b",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "fix_version": "V400",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -14056,7 +14066,7 @@
         "steps": [
           "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
         ],
-        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+        "notes": "Fix independently verified on main and tested in Chromium/SQLite on authentic lab fixture; owner Windows/live Office acceptance not claimed."
       },
       "created_at": "2026-12-15",
       "updated_at": "2026-12-16",
@@ -15204,10 +15214,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-244",
+    "current_task": "RR-245",
     "execution_summary": {
-      "NOT_RUN": 50,
-      "PASS": 183,
+      "NOT_RUN": 49,
+      "PASS": 184,
       "FAIL": 31,
       "BLOCKED": 7,
       "IN_PROGRESS": 1
@@ -15235,12 +15245,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-244",
-      "recorded_at": "2026-12-16T03:29:39.513133+00:00",
+      "task": "RR-245",
+      "recorded_at": "2026-12-16T03:31:27.203731+00:00",
       "execution_status": "IN_PROGRESS",
       "input_commit": "9606882ac6a058e875254ddeeec53f43b2b8068c",
       "input_tree": "e1ca3fbf62a767d419b998e876cd6c214634ac72",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-244/manifest.json"
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-245/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
