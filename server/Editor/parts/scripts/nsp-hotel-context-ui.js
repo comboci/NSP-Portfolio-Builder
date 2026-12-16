@@ -144,7 +144,7 @@
      const listPath=source==='query'?'./api/v1/office-query/project-images?':'./api/v1/hotel-context/images?';
      const imagePath=source==='query'?'./api/v1/office-query/project-image?':'./api/v1/hotel-context/image?';
      const items=await get(listPath+query,job.controller.signal);guard();
-     if(!Array.isArray(items)||items.length>4||new Set(items.map(item=>item?.role)).size!==items.length)throw Error('ساختار تصاویر معتبر نیست.');const images={};
+     if(!Array.isArray(items)||items.length>4||new Set(items.map(item=>item?.role)).size!==items.length)throw Error('ساختار تصاویر معتبر نیست.');const roles=[],imageCandidates=[];
      for(const item of items){
       if(!item||!['large','small','square','rectangle'].includes(item.role)||typeof item.fileId!=='string'||!/^[1-9]\d{0,18}$/.test(item.fileId)||
          !['image/png','image/jpeg','image/webp'].includes(item.contentType)||!Number.isSafeInteger(item.sizeBytes)||item.sizeBytes<1||item.sizeBytes>10*1024*1024||
@@ -154,12 +154,17 @@
       if(blob.size!==item.sizeBytes||blob.type!==item.contentType)throw Error('نوع یا حجم تصویر معتبر نیست.');
       const {src,image}=await localImage(blob,job.controller.signal);guard();
       if(image.naturalWidth!==item.width||image.naturalHeight!==item.height||image.naturalWidth*image.naturalHeight>24000000)throw Error('ابعاد تصویر با منبع تطبیق ندارد.');
-      const assetId=await V.media.registerDecoded(new File([blob],item.name||item.fileId,{type:blob.type}),src,image);guard();
-      images[item.role]={assetId,sourceFileId:item.fileId,sourceProjectId:projectId,sourceProfileId:profile};
+      imageCandidates.push(V.media.decodedCandidate(new File([blob],item.name||item.fileId,{type:blob.type}),src,image));guard();
+      roles.push(item);
      }
      if(await N.checkOfficeConnection()!==c.snapshot.source.connectionId)throw Error('Office connection changed; refresh the snapshot first.');
      guard();const now=new Date().toISOString();
-     const saved=await N.change(p,'nspDataControls',rows=>{const target=rows.find(x=>x.id===id&&x.type==='hotelContext');if(job.controller.signal.aborted||!target||signature(p,target)!==sig||JSON.stringify(target.snapshot)!==expected)return false;for(const r of target.snapshot.records)if(r.projectId===projectId){r.hotelImages=images;r.imagesLoadedAt=now;}},{skipPagination:true});
+     const saved=await N.change(p,'nspDataControls',(rows,ids)=>{
+      const target=rows.find(x=>x.id===id&&x.type==='hotelContext');
+      if(job.controller.signal.aborted||!target||signature(p,target)!==sig||JSON.stringify(target.snapshot)!==expected||ids.length!==roles.length)return false;
+      const images=Object.fromEntries(roles.map((item,i)=>[item.role,{assetId:ids[i],sourceFileId:item.fileId,sourceProjectId:projectId,sourceProfileId:profile}]));
+      for(const r of target.snapshot.records)if(r.projectId===projectId){r.hotelImages=images;r.imagesLoadedAt=now;}
+     },{skipPagination:true,imageCandidates});
      if(!saved)throw Error('ثبت Snapshot تصویر انجام نشد.');expected=JSON.stringify(N.collections(p).find(x=>x.id===id).snapshot);done++;
     }catch(error){if(!scope()||job.controller.signal.aborted)throw error;failed++;job.error=String(error.message||error);}
    }

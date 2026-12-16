@@ -39,10 +39,14 @@ function change(p,field,fn,options={}){
     alert('ویرایش کنترل ثبت نشد؛ پروژه یا وضعیت ذخیره تغییر کرده است.');return false;
   }
   const old=p[field],next=copy(old||[]);
-  if(fn(next)===false)return false;
-   p[field]=next;
-   if(!await v329PersistChange(owner,()=>{if(old===undefined)delete p[field];else p[field]=old;}))return false;
-   return v329AfterCommit(owner,()=>{N.onSharedChange?.(p,field,old,next,options);patch();});
+  const media=options.imageCandidates?.length?V.media.planDecodedBatch(owner,options.imageCandidates):null;
+  if(fn(next,media?.ids||[])===false)return false;
+  p[field]=next;if(media?.added)owner.imageLibrary=media.after;
+  if(!await v329PersistChange(owner,()=>{
+   if(old===undefined)delete p[field];else p[field]=old;
+   if(media?.added){if(media.before===undefined)delete owner.imageLibrary;else owner.imageLibrary=media.before;}
+  }))return false;
+  return v329AfterCommit(owner,()=>{V.media.noteDecodedBatch?.(owner,media);N.onSharedChange?.(p,field,old,next,options);patch();});
  };
  const request=sharedEdits.then(apply).catch(error=>{alert(String(error?.message||error));return false;});
  sharedEdits=request;

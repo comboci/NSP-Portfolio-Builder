@@ -1,0 +1,161 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "label": "missing-file-404",
+      "status": "Status: Images partially updated · saved changes retained",
+      "progress": "Images: 39 / 40 · Failed: 1",
+      "priorValidRetained": true,
+      "visibleResult": "partial failure",
+      "receipts": [
+        {
+          "route": "/api/v1/office-query/project-images",
+          "http": 200,
+          "file": null
+        },
+        {
+          "route": "/api/v1/office-query/project-image",
+          "http": 502,
+          "file": "10011"
+        }
+      ],
+      "roleFiles": {
+        "large": "10011",
+        "small": "10012",
+        "square": "10013",
+        "rectangle": "10014"
+      }
+    },
+    {
+      "label": "wrong-response-mime",
+      "status": "Status: Images partially updated · saved changes retained",
+      "progress": "Images: 37 / 40 · Failed: 3",
+      "priorValidRetained": true,
+      "visibleResult": "partial failure",
+      "receipts": [
+        {
+          "route": "/api/v1/office-query/project-images",
+          "http": 200,
+          "file": null
+        },
+        {
+          "route": "/api/v1/office-query/project-image",
+          "http": 502,
+          "file": "10011"
+        }
+      ],
+      "roleFiles": {
+        "large": "10011",
+        "small": "10012",
+        "square": "10013",
+        "rectangle": "10014"
+      }
+    },
+    {
+      "label": "wrong-reported-dimension",
+      "status": "Status: Images partially updated · saved changes retained",
+      "progress": "Images: 39 / 40 · Failed: 1",
+      "priorValidRetained": true,
+      "visibleResult": "partial failure",
+      "receipts": [
+        {
+          "route": "/api/v1/office-query/project-images",
+          "http": 200,
+          "file": null
+        },
+        {
+          "route": "/api/v1/office-query/project-image",
+          "http": 200,
+          "file": "10011"
+        }
+      ],
+      "roleFiles": {
+        "large": "10011",
+        "small": "10012",
+        "square": "10013",
+        "rectangle": "10014"
+      }
+    },
+    {
+      "label": "oversize-advertised-only",
+      "status": "Status: Images partially updated · saved changes retained",
+      "progress": "Images: 39 / 40 · Failed: 1",
+      "priorValidRetained": true,
+      "visibleResult": "partial failure",
+      "receipts": [
+        {
+          "route": "/api/v1/office-query/project-images",
+          "http": 502,
+          "file": null
+        }
+      ],
+      "roleFiles": {
+        "large": "10011",
+        "small": "10012",
+        "square": "10013",
+        "rectangle": "10014"
+      }
+    },
+    {
+      "label": "reassigned-during-read",
+      "status": "Status: Images partially updated · saved changes retained",
+      "progress": "Images: 39 / 40 · Failed: 1",
+      "priorValidRetained": true,
+      "visibleResult": "partial failure",
+      "receipts": [
+        {
+          "route": "/api/v1/office-query/project-images",
+          "http": 200,
+          "file": null
+        },
+        {
+          "route": "/api/v1/office-query/project-image",
+          "http": 502,
+          "file": "10011"
+        }
+      ],
+      "roleFiles": {
+        "large": "10011",
+        "small": "10012",
+        "square": "10013",
+        "rectangle": "10014"
+      }
+    },
+    {
+      "label": "genuinely-missing-role",
+      "status": "Status: Loaded",
+      "progress": "Images: 40 / 40",
+      "priorValidRetained": false,
+      "visibleResult": "missing role left blank",
+      "receipts": [
+        {
+          "route": "/api/v1/office-query/project-images",
+          "http": 200,
+          "file": null
+        },
+        {
+          "route": "/api/v1/office-query/project-image",
+          "http": 200,
+          "file": "10012"
+        },
+        {
+          "route": "/api/v1/office-query/project-image",
+          "http": 200,
+          "file": "10013"
+        },
+        {
+          "route": "/api/v1/office-query/project-image",
+          "http": 200,
+          "file": "10014"
+        }
+      ],
+      "roleFiles": {
+        "small": "10012",
+        "square": "10013",
+        "rectangle": "10014"
+      }
+    }
+  ],
+  "sqliteRevision": 366,
+  "utc": "2026-12-16T01:57:58.961Z"
+}

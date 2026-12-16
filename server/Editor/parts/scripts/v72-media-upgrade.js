@@ -133,13 +133,32 @@ M.explainPublicDelete=function(id){
 
 async function decode(src){return new Promise((ok,no)=>{const image=new Image();image.onload=()=>ok(image);image.onerror=()=>no(Error('تصویر قابل خواندن نیست'));image.src=src;});}
 async function prepare(file){if(!/^image\/(png|jpeg|webp|gif)$/.test(file.type))throw Error('فقط PNG، JPEG، WebP و GIF پشتیبانی می‌شود');const src=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(Error('خواندن فایل ناموفق بود'));r.readAsDataURL(file);});const image=await decode(src),canvas=document.createElement('canvas'),scale=Math.min(1,192/image.naturalWidth,192/image.naturalHeight);canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);let hash='';if(crypto.subtle){const buffer=await file.arrayBuffer();hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buffer))).map(v=>v.toString(16).padStart(2,'0')).join('');}return {id:uid(),name:file.name,src,thumbnail:canvas.toDataURL('image/png'),width:image.naturalWidth,height:image.naturalHeight,type:file.type,size:file.size,hash,createdAt:new Date().toISOString()};}
- M.registerDecoded=async function(file,src,image){
-  if(busy||!v329CanMutate())throw Error('ابتدا وضعیت ثبت تصاویر قبلی را تعیین تکلیف کنید.');
-  const found=list().find(a=>a.src===src);if(found)return found.id;
+ // Decode is already verified by each caller. Building the candidate itself
+ // does not publish private media or change undo history.
+ M.decodedCandidate=function(file,src,image){
   const canvas=document.createElement('canvas'),scale=Math.min(1,192/image.naturalWidth,192/image.naturalHeight);
   canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
   canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
-  const owner=state,before=clone(list()),a={id:uid(),name:file.name,src,thumbnail:canvas.toDataURL('image/png'),width:image.naturalWidth,height:image.naturalHeight,type:file.type,size:file.size,createdAt:new Date().toISOString()};
+  return {id:uid(),name:file.name,src,thumbnail:canvas.toDataURL('image/png'),width:image.naturalWidth,height:image.naturalHeight,type:file.type,size:file.size,createdAt:new Date().toISOString()};
+ };
+ M.planDecodedBatch=function(owner,candidates){
+  if(owner!==state||busy||!v329CanMutate()||!Array.isArray(candidates)||candidates.length>4)throw Error('ابتدا وضعیت ثبت تصاویر قبلی را تعیین تکلیف کنید.');
+  const before=owner.imageLibrary,after=Array.isArray(before)?before.slice():[],initialCount=after.length;
+  const reserved=new Set(after.concat(Array.isArray(owner.globalImageLibrary)?owner.globalImageLibrary:[]).map(a=>a.id));
+  const ids=candidates.map(candidate=>{
+   const existing=after.find(a=>a.src===candidate.src);if(existing)return existing.id;
+   const asset={...candidate};while(reserved.has(asset.id))asset.id=uid();reserved.add(asset.id);after.push(asset);return asset.id;
+  });
+  return {before,after,ids,added:after.length-initialCount};
+ };
+ M.noteDecodedBatch=function(owner,batch){
+  if(owner!==state||!batch?.added)return;
+  syncHistory();past.push(clone(batch.before||[]));if(past.length>50)past.shift();future=[];
+ };
+ M.registerDecoded=async function(file,src,image){
+  if(busy||!v329CanMutate())throw Error('ابتدا وضعیت ثبت تصاویر قبلی را تعیین تکلیف کنید.');
+  const found=list().find(a=>a.src===src);if(found)return found.id;
+  const owner=state,before=clone(list()),a=M.decodedCandidate(file,src,image);
   while(list().concat(publicList()).some(item=>item.id===a.id))a.id=uid();
   busy=true;
   try{

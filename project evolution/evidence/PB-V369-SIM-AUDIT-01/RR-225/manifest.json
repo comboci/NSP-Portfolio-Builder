@@ -4,12 +4,73 @@
   "input_commit": "c90e779e0c1e081af2d94af98130da4c406a2b31",
   "input_tree": "84c340df2d01930a30c71251f86dffb660fc36b0",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T05:22:48.093134+03:30",
+  "recorded_at_tehran": "2026-12-16T05:24:10.975996+03:30",
   "started_at": "2026-12-16T01:52:48.088386+00:00",
-  "recorded_at": "2026-12-16T01:52:48.088386+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Load all four registered photo roles for each of three image-bearing synthetic Office records; verify name/identity, dimensions, bytes and persisted mapping in actual browser and SQLite.",
+  "recorded_at": "2026-12-16T01:54:10.966853+00:00",
+  "status": "PASS",
+  "observed": "Actual UI loaded 12 distinct synthetic role photos for projects 1001/1002/1003 (large/small/square/rectangle), exact file ID + project/profile association, dimensions, PNG size and independently generated SHA256 matched Browser HTTP and saved media. Remaining 37 have explicitly no assigned photos. Visible library and SQLite revision 92 verified; no unrelated project changes.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/server/tests/PB-V369-SIM-AUDIT-01/hotel_image_roles_actual.cjs",
+      "size": 17899,
+      "sha256": "8ff8f404913fa4489813cb834f3d2820bda0ba9997019526fc157ecc7177d6b1"
+    },
+    {
+      "lab_relative_path": "repo/server/tests/PB-V369-SIM-AUDIT-01/rr225_image_oracle.py",
+      "size": 684,
+      "sha256": "6a9398dd29c16a36e7f07617318281f0a319315c455fa398b01ec366a57533d7"
+    },
+    {
+      "lab_relative_path": "output/RR-225/results.json",
+      "size": 4111,
+      "sha256": "415fe44f78122c4cd38dcb991d3d4d031ff122e2fdf3bb88e9217c7f3d7a500d"
+    },
+    {
+      "lab_relative_path": "output/RR-225/isolated-simulator.log",
+      "size": 9840,
+      "sha256": "1d85837a62168aa9b90d31e15b928faa5abedd15866f3f4047fd3a0da56db18a"
+    },
+    {
+      "lab_relative_path": "output/RR-225/populated-kestrel.log",
+      "size": 54408,
+      "sha256": "97b3197c0e53ba439c2c3318d9c99e0223c97e17f8b7b54742d3caaf114cbc0c"
+    },
+    {
+      "lab_relative_path": "output/RR-225/01-real-settings-ready-masked.png",
+      "size": 124212,
+      "sha256": "5efa176520301ca1d132b303ec2fecb949f3c2cdb3f8584c07c528f7e4cb126e"
+    },
+    {
+      "lab_relative_path": "output/RR-225/02-real-test-only-password-retained-masked.png",
+      "size": 132428,
+      "sha256": "145db8189c5c83ba85ad993fa72d5a493c044b4b85cfe57def54bb359c40b25b"
+    },
+    {
+      "lab_relative_path": "output/RR-225/03-real-save-password-cleared.png",
+      "size": 134429,
+      "sha256": "3a56642a95a7e98211b35d6b8349ced038bdf297f07942bc36fdd237c877cc15"
+    },
+    {
+      "lab_relative_path": "output/RR-225/04-real-reload-saved-identity-and-empty-password.png",
+      "size": 105045,
+      "sha256": "b9648a824c9b74f93004474cac40fe6c7275cc204137f6c73403a386c30b759a"
+    },
+    {
+      "lab_relative_path": "output/RR-225/05-current-context-before-loading-image-roles.png",
+      "size": 102469,
+      "sha256": "4a5a052379f4450a83f50aa398464931779cf87a96ba551d9e1097b4b29166cb"
+    },
+    {
+      "lab_relative_path": "output/RR-225/06-image-roles-loading-complete.png",
+      "size": 102692,
+      "sha256": "70779e291d5773afc85c5fbf85406592ce8ff13bdb3c705d8d20b26db5ceea10"
+    },
+    {
+      "lab_relative_path": "output/RR-225/07-real-image-library-visible-loaded-synthetic-role-photos.png",
+      "size": 121439,
+      "sha256": "0b9decbf3b6b154d8b9f75cf3a2cc46a15502deb264492984a349fd3d7714e79"
+    }
+  ]
 }
