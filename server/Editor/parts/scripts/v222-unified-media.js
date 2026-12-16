@@ -87,7 +87,7 @@
      '<img loading="lazy" src="'+H(imageSrc(a))+'" alt="'+H(a.name||'تصویر')+'"></button>'+
      '<strong>'+H(a.name||'بدون نام')+'</strong>'+
      '<small>'+Number(a.width||0)+' × '+Number(a.height||0)+'</small>'+
-     '<div class="toolbar">'+(publicOriginal?grant('addPublicToProject','افزودن به این پروژه')+grant('renamePublic','تغییر نام تصویر عمومی'):
+     '<div class="toolbar">'+grant('download-original','دریافت اصل تصویر')+(publicOriginal?grant('addPublicToProject','افزودن به این پروژه')+grant('renamePublic','تغییر نام تصویر عمومی'):
        grant('renamePrivate','تغییر نام تصویر خصوصی')+grant('shareToProject','اشتراک با پروژه دیگر')+grant('publish','انتشار عمومی'))+'</div></article>';
  }
  function view(){
@@ -368,6 +368,7 @@
      const action=grant.dataset.v222Grant,id=grant.dataset.v222GrantId;
      const record=visibleImages(chosenFolder).find(a=>a.id===id);
      if(!record)return;
+     if(action==='download-original'){V.media.downloadOriginal(record.id);return;}
      if(action==='addPublicToProject'&&shared().includes(record))V.media.addPublicToProject(id);
      else if(action==='renamePublic'&&shared().includes(record))V.media.renamePublic(id);
      else if(local().includes(record)){

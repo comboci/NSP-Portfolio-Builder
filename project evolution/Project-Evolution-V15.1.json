@@ -6388,14 +6388,14 @@
         "Download original image via UI and export project containing it, verify hash and file role.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Starting actual gallery original-image download and media export/transfer using synthetic fixture content, real Chromium, and cryptographic verification of resulting bytes and metadata.",
+      "observed": "V392 real original PNG from exact gallery card ID and actual project Export ZIP download. Correct same-name selected ID/SHA, 272 bytes and exact equality with Image digest-named member; CRC/portable path tree/format/count independently verified, all four project originals only and bound object references correct ID. No unrelated projects, public assets or credential keys. SQLite integrity/FK and unchanged workspace verified. V391 missing gallery command corrected RR-341.",
       "expected": "Exact original bytes, valid download UX, no credential or unrelated image in package.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -6428,21 +6428,23 @@
         "Open research library and central styles; import safe feature.json fixture, exercise search/preview/export supported metadata.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Starting real Work research catalog and central Styles route metadata import/search/preview/export using only local benign synthetic feature.json and no unrelated external navigation.",
       "expected": "Real authored catalog/style data render, no broken adapter or CSS loss; no unrelated web fetch.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-180/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -6451,7 +6453,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-181",
@@ -13133,6 +13135,49 @@
         "server/Editor/parts/scripts/v72-media-upgrade.js",
         "server/Editor/parts/scripts/app-bootstrap.js"
       ]
+    },
+    {
+      "id": "RR-341",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 251,
+      "phase": "19-FOLLOW-UP",
+      "title": "Restore direct original-photo download in unified Image Library",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Real Image Library card/lightbox > download original asset",
+      "reproduction_steps": [
+        "Open a verified local private album with two distinct same-name images; inspect actual gallery card and its lightbox.",
+        "V391 actual unified UI omitted the original-download action, while Project Export ZIP correctly contains the raw private original.",
+        "Retest a reachable original-download action using the chosen card ID; Chromium receipt, name, sha256 and all bytes must match the ZIP role for that chosen file."
+      ],
+      "observed": "Actual V391 unified gallery and lightbox lacked a direct original-image action while real project ZIP worked. V392 actual user-facing card control invoked exact scoped existing original handler: Chromium delivered 272 bytes with correct same-name filename, exact selected blue asset SHA, matching real ZIP Image member byte-for-byte and no new workspace write. Existing preview and ZIP remained functional.",
+      "expected": "A visible original-download control serves exactly the scoped card original, including correct filename and bytes, without catalog writes or changing the existing project export contract.",
+      "severity": "high",
+      "source_commit": "121661bacc606559b40d42c3461b7002d19b268a",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-179"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-341/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/v222-unified-media.js",
+        "server/Editor/parts/scripts/v72-media-upgrade.js"
+      ]
     }
   ],
   "defects": [],
@@ -14086,10 +14131,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-179",
+    "current_task": "RR-180",
     "execution_summary": {
-      "NOT_RUN": 114,
-      "PASS": 113,
+      "NOT_RUN": 113,
+      "PASS": 115,
       "FAIL": 16,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -14117,12 +14162,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-179",
-      "recorded_at": "2026-12-16T00:30:30.390969+00:00",
+      "task": "RR-180",
+      "recorded_at": "2026-12-16T00:35:24.079619+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "252ca9420b1a2a606a106cede1c6f1bd5cee438e",
-      "input_tree": "09b642ae857ff945adc9a68138275da51f19d403",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-179/manifest.json"
+      "input_commit": "121661bacc606559b40d42c3461b7002d19b268a",
+      "input_tree": "b1be04d16b79a377d2da36b73c495d504cea7b62",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-180/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
