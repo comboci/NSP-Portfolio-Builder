@@ -14414,7 +14414,7 @@
       "expected": "Identify actual retaining owner and compare lifecycle before/after. Do not infer a native memory leak from one aggregate sample or zero HTTP requests.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
-      "fix_commit": null,
+      "fix_commit": "fc746e95da2fd20b9def376ce754a8846b665a5e",
       "fix_version": "V420",
       "status": "runtime_partial_remaining_retention_open",
       "execution_status": "FAIL",
@@ -14583,21 +14583,23 @@
         "Build a fresh isolated lab database with user-approved disposable synthetic accounts, ordinary public UI-created named backup, and test media. Use no production data or credential.",
         "Use official quiescent backup and restore into separate new isolated root, compare logical entries and every asset digest, then independently confirm healthy normal read and named backup availability."
       ],
-      "observed": "Not run: RR-243 original verified 317 assets but had no named backups or accounts.",
+      "observed": "Exact V420 real manager UI created two named backups with HTTP 200; quiescent native backup and restore into new root compared all 10 table digests and every one of 24 owned image files, retaining revision 1189, two named backups, three synthetic account roles and enabled states. Restored manager read both backups HTTP 200; reader signed in and read three projects; ordinary logout 200 then session 401. No real account data or raw secrets retained in evidence; no production/Office/GWD affected. Separate visual error-severity toast defect RR-404 registered.",
       "expected": "Exact identity and owned data preserved, correct backup count and account roles/revocations, no operational deployment or exposure of credentials.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-243",
         "RR-253"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-369/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -16025,6 +16027,48 @@
         "server/Frontend/src/legacy-surface.tsx",
         "server/Editor/parts/scripts/v288-continuous-canvas.js"
       ]
+    },
+    {
+      "id": "RR-404",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 314,
+      "phase": "19-FOLLOW-UP",
+      "title": "Show a success toast rather than an error icon after a successful named backup",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Settings and Backup → named SQLite backup",
+      "reproduction_steps": [
+        "Using a normal isolated manager session with a saved workspace, create a named backup and wait for HTTP 200 and the stored named row.",
+        "Observe the green/success semantics for acknowledgement; separately exercise a benign ordinary failure and confirm it remains error-severity without a successful backup receipt."
+      ],
+      "observed": "RR-369 two independent real UI backup actions returned HTTP 200, inserted exact named rows, and displayed the success text in an ant-message-error element with red X, not ant-message-success. Storage and offline restore worked. Notification correction has not been attempted.",
+      "expected": "Use actual success severity only after the confirmed durable backup; preserve ordinary error severity and do not change backup persistence or access policy.",
+      "severity": "low",
+      "source_commit": "fc746e95da2fd20b9def376ce754a8846b665a5e",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-369"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-369/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Editor/parts/scripts/v74-storage.js",
+        "server/Frontend/src/runtime.ts"
+      ]
     }
   ],
   "defects": [],
@@ -17073,7 +17117,8 @@
       "RR-400",
       "RR-401",
       "RR-402",
-      "RR-403"
+      "RR-403",
+      "RR-404"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -17081,10 +17126,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-366",
+    "current_task": "RR-369",
     "execution_summary": {
       "NOT_RUN": 34,
-      "PASS": 232,
+      "PASS": 233,
       "FAIL": 37,
       "BLOCKED": 9,
       "IN_PROGRESS": 1
@@ -17112,12 +17157,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-366",
-      "recorded_at": "2026-12-16T08:22:27.399023+00:00",
-      "execution_status": "FAIL",
-      "input_commit": "dae2c821a2a96ba3b836615f00a89b8f8aab590e",
-      "input_tree": "91963b3ffdf5ede084ccecae71e471df57e7f89f",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-366/manifest.json"
+      "task": "RR-369",
+      "recorded_at": "2026-12-16T08:27:37.089148+00:00",
+      "execution_status": "PASS",
+      "input_commit": "6f66be54b37d53ad9016dc4bfc6664e06419f8c1",
+      "input_tree": "16b1375601046ae78be215932f57c83693043aed",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-369/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -17232,12 +17277,13 @@
       "RR-400",
       "RR-401",
       "RR-402",
-      "RR-403"
+      "RR-403",
+      "RR-404"
     ],
-    "follow_up_count": 113,
-    "candidate_commit": "3920df07af12b16a0040f3ab676c95d7ebfcad6d",
-    "candidate_tree": "f0fc5410fca99365076403d865a7920cb4b3da53",
-    "candidate_version": "419.0.0",
+    "follow_up_count": 114,
+    "candidate_commit": "fc746e95da2fd20b9def376ce754a8846b665a5e",
+    "candidate_tree": "d8c0a596a580ecae9606cad1db862924ef29f6e7",
+    "candidate_version": "420.0.0",
     "latest_interim_build_source_commit": "ad4466621d216740d9ba153144aa251744d736bc",
     "latest_interim_build_dll_sha256": "3c48e6960cef26ab88b0d63a9244951131f5da6d9b28c612eed96f4acfbc6fca"
   }
