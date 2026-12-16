@@ -1,0 +1,193 @@
+{
+  "status": "OBSERVED",
+  "version": "426.0.0",
+  "action": "ctrl",
+  "scope": "Chromium DevTools IME simulation and real editor click/keyboard, not physical keyboard or OS IME",
+  "screenshots": [
+    {
+      "name": "01-visible-native-browser-preedit-before-save",
+      "sha256": "b3fbf441353ed737d9ef5e82b877c0d69386f4433051a4c28bdedba418018d80"
+    },
+    {
+      "name": "02-during-save-action-before-finished-preedit",
+      "sha256": "305904a70db4478016e6047b9b916fda6e9b68392aece8d49461be29741ba075"
+    },
+    {
+      "name": "03-visible-explicit-composition-cancellation-and-final-text",
+      "sha256": "15d780f4d46eb3479942f1fe8ae2f93d40b7b5314564a06520ce6d87e9249253"
+    },
+    {
+      "name": "04-visible-explicit-save-after-composition-finished",
+      "sha256": "81ad161df1caeb180a6a44c2cfe64aad178f010435c438cd02b6f69d71f5bd78"
+    },
+    {
+      "name": "05-visible-exact-final-editable-text-after-reload",
+      "sha256": "91c038ad1e32bdcfd4113cdf0820fdc673bb5f677c25c615e8d81461960aead5"
+    }
+  ],
+  "writes": [
+    {
+      "method": "PUT",
+      "route": "/api/v1/pages",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "route": "/api/v1/pages",
+      "status": 200
+    }
+  ],
+  "actualAssemblySHA256": "00041a6a5919c4a0452104924b62072c15aa430f6964c100568d6d012f235638",
+  "initialSeed": 1188,
+  "beforeAction": {
+    "sqlite": {
+      "revision": 1188,
+      "pageRevision": null,
+      "text": "RR377 durable original short text",
+      "pageHash": "0495b74ad47fc7771871274f349f7d32bb080d40cd5161d713c3452dcd057951"
+    },
+    "events": [
+      {
+        "type": "compositionstart",
+        "trusted": true,
+        "data": "RR377 durable original short text",
+        "composing": null,
+        "inputType": null
+      },
+      {
+        "type": "compositionupdate",
+        "trusted": true,
+        "data": "متن ترکیب موقت",
+        "composing": null,
+        "inputType": null
+      },
+      {
+        "type": "input",
+        "trusted": true,
+        "data": "متن ترکیب موقت",
+        "composing": true,
+        "inputType": "insertCompositionText"
+      }
+    ],
+    "input": "متن ترکیب موقت",
+    "writes": 0
+  },
+  "duringAction": {
+    "events": [
+      {
+        "type": "compositionstart",
+        "trusted": true,
+        "data": "RR377 durable original short text",
+        "composing": null,
+        "inputType": null
+      },
+      {
+        "type": "compositionupdate",
+        "trusted": true,
+        "data": "متن ترکیب موقت",
+        "composing": null,
+        "inputType": null
+      },
+      {
+        "type": "input",
+        "trusted": true,
+        "data": "متن ترکیب موقت",
+        "composing": true,
+        "inputType": "insertCompositionText"
+      }
+    ],
+    "inlineVisible": true,
+    "editorVisible": true,
+    "projectsVisible": false,
+    "writes": [],
+    "sqlite": {
+      "revision": 1188,
+      "pageRevision": null,
+      "text": "RR377 durable original short text",
+      "pageHash": "0495b74ad47fc7771871274f349f7d32bb080d40cd5161d713c3452dcd057951"
+    },
+    "header": "ترکیب حروف کامل نشده",
+    "commandResult": null,
+    "forcedAppActionOnly": false,
+    "input": "متن ترکیب موقت"
+  },
+  "endAcknowledgement": {
+    "nativeEnd": false,
+    "explicitSimulatedBrowserCompositionEnd": true
+  },
+  "afterExplicitSave": {
+    "events": [
+      {
+        "type": "compositionstart",
+        "trusted": true,
+        "data": "RR377 durable original short text",
+        "composing": null,
+        "inputType": null
+      },
+      {
+        "type": "compositionupdate",
+        "trusted": true,
+        "data": "متن ترکیب موقت",
+        "composing": null,
+        "inputType": null
+      },
+      {
+        "type": "input",
+        "trusted": true,
+        "data": "متن ترکیب موقت",
+        "composing": true,
+        "inputType": "insertCompositionText"
+      },
+      {
+        "type": "compositionupdate",
+        "trusted": true,
+        "data": "",
+        "composing": null,
+        "inputType": null
+      },
+      {
+        "type": "input",
+        "trusted": true,
+        "data": null,
+        "composing": true,
+        "inputType": "insertCompositionText"
+      },
+      {
+        "type": "compositionend",
+        "trusted": false,
+        "data": "",
+        "composing": null,
+        "inputType": null
+      },
+      {
+        "type": "compositionend",
+        "trusted": false,
+        "data": "",
+        "composing": null,
+        "inputType": null
+      },
+      {
+        "type": "input",
+        "trusted": true,
+        "data": "متن قطعی فارسی آزمون",
+        "composing": false,
+        "inputType": "insertText"
+      }
+    ],
+    "sqlite": {
+      "revision": 1189,
+      "pageRevision": 1189,
+      "text": "متن قطعی فارسی آزمون",
+      "pageHash": "541bf09ba764b35ed3fcd792ef71b783e0a743026c47d4e45c6aa4809dcdcf42"
+    },
+    "writes": [
+      {
+        "method": "PUT",
+        "route": "/api/v1/pages",
+        "status": 200
+      }
+    ],
+    "http": 200
+  },
+  "utc": "2026-12-16T09:11:20.998Z"
+}

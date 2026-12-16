@@ -14883,7 +14883,7 @@
       "expected": "Accept legitimate Region trees; reject inconsistent topology clearly without rewriting prior owned projects or backup.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
-      "fix_commit": null,
+      "fix_commit": "0881ebb31bfe76ac0d475f51d1d38dd107f2d982",
       "fix_version": "V425",
       "status": "runtime_verified",
       "execution_status": "PASS",
@@ -14920,21 +14920,23 @@
         "Enter the normal text editor, begin a composition then invoke Ctrl+S and separately Save & Back; inspect actual browser cues and SQLite receipts, without claiming physical IME coverage for simulated browser events.",
         "Finish or cancel composition explicitly, verify exact durable editable text after reload and preserve conventional keyboard/pointer behavior."
       ],
-      "observed": "Source-only: individual inline text finish defers during composition, but several save/navigation callers continue without checking whether draft is still live. Browser reproduction and data effect pending.",
+      "observed": "V426 real browser comparison: both Ctrl+S and exact Save & Back during an open IME preedit now retain editor and text with zero PUT/revision change and explicit unresolved-composition status. In each isolated clone, explicit simulated Browser composition end then ordinary Save returns HTTP 200, exact final Persian SQLite rev1189 and visibly editable Reload. Baseline prematurely returned 200 for unchanged old content and Back left. Browser IME proof is simulation, not physical OS coverage. 4 pure and 16 artifact checks; 28 actual images.",
       "expected": "A pending composition cannot be discarded by a successful receipt or unguarded navigation; after completion an ordinary explicit save must attest the new text.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
       "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "fix_version": "V426",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-244",
         "RR-270"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-377/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -17140,10 +17142,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-376",
+    "current_task": "RR-377",
     "execution_summary": {
-      "NOT_RUN": 27,
-      "PASS": 240,
+      "NOT_RUN": 26,
+      "PASS": 241,
       "FAIL": 37,
       "BLOCKED": 9,
       "IN_PROGRESS": 1
@@ -17171,12 +17173,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-376",
-      "recorded_at": "2026-12-16T09:03:10.271838+00:00",
+      "task": "RR-377",
+      "recorded_at": "2026-12-16T09:12:40.785779+00:00",
       "execution_status": "PASS",
-      "input_commit": "a58264242c722ca249c82c855e238314c34ae66f",
-      "input_tree": "a70cbf7f7cf114e73d614610878b5db7431c23e6",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-376/manifest.json"
+      "input_commit": "0881ebb31bfe76ac0d475f51d1d38dd107f2d982",
+      "input_tree": "f01f44a56045bb83e341b7ec67492576dc7c44cf",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-377/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -17295,9 +17297,9 @@
       "RR-404"
     ],
     "follow_up_count": 114,
-    "candidate_commit": "a58264242c722ca249c82c855e238314c34ae66f",
-    "candidate_tree": "a70cbf7f7cf114e73d614610878b5db7431c23e6",
-    "candidate_version": "424.0.0",
+    "candidate_commit": "0881ebb31bfe76ac0d475f51d1d38dd107f2d982",
+    "candidate_tree": "f01f44a56045bb83e341b7ec67492576dc7c44cf",
+    "candidate_version": "425.0.0",
     "latest_interim_build_source_commit": "ad4466621d216740d9ba153144aa251744d736bc",
     "latest_interim_build_dll_sha256": "3c48e6960cef26ab88b0d63a9244951131f5da6d9b28c612eed96f4acfbc6fca"
   }

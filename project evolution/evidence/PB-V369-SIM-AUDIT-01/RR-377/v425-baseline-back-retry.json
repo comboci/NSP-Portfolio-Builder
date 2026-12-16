@@ -1,0 +1,104 @@
+{
+  "status": "OBSERVED",
+  "version": "425.0.0",
+  "action": "back",
+  "scope": "Chromium DevTools IME simulation and real editor click/keyboard, not physical keyboard or OS IME",
+  "screenshots": [
+    {
+      "name": "01-visible-native-browser-preedit-before-save",
+      "sha256": "f17deeeacafccca11da1ef968ebbefadcb00a6216bbaaf54ec3d40d5bff57321"
+    },
+    {
+      "name": "02-during-save-action-before-finished-preedit",
+      "sha256": "eba2bf37c2a1256f0664980111f68817b2087de3db4ce82c81d475d60443ccf3"
+    }
+  ],
+  "writes": [
+    {
+      "method": "PUT",
+      "route": "/api/v1/pages",
+      "status": 200
+    }
+  ],
+  "actualAssemblySHA256": "a01d1f919359eeee6c5a8dde1675c930fb4011aee47c9dc3f22f5f2f04ce3e48",
+  "initialSeed": 1188,
+  "beforeAction": {
+    "sqlite": {
+      "revision": 1188,
+      "pageRevision": null,
+      "text": "RR377 durable original short text",
+      "pageHash": "0495b74ad47fc7771871274f349f7d32bb080d40cd5161d713c3452dcd057951"
+    },
+    "events": [
+      {
+        "type": "compositionstart",
+        "trusted": true,
+        "data": "RR377 durable original short text",
+        "composing": null,
+        "inputType": null
+      },
+      {
+        "type": "compositionupdate",
+        "trusted": true,
+        "data": "متن ترکیب موقت",
+        "composing": null,
+        "inputType": null
+      },
+      {
+        "type": "input",
+        "trusted": true,
+        "data": "متن ترکیب موقت",
+        "composing": true,
+        "inputType": "insertCompositionText"
+      }
+    ],
+    "input": "متن ترکیب موقت",
+    "writes": 0
+  },
+  "saveBackRoute": "actual authored page action in legacy surface; not visible in current shell",
+  "duringAction": {
+    "events": [
+      {
+        "type": "compositionstart",
+        "trusted": true,
+        "data": "RR377 durable original short text",
+        "composing": null,
+        "inputType": null
+      },
+      {
+        "type": "compositionupdate",
+        "trusted": true,
+        "data": "متن ترکیب موقت",
+        "composing": null,
+        "inputType": null
+      },
+      {
+        "type": "input",
+        "trusted": true,
+        "data": "متن ترکیب موقت",
+        "composing": true,
+        "inputType": "insertCompositionText"
+      }
+    ],
+    "inlineVisible": false,
+    "editorVisible": false,
+    "projectsVisible": true,
+    "writes": [
+      {
+        "method": "PUT",
+        "route": "/api/v1/pages",
+        "status": 200
+      }
+    ],
+    "sqlite": {
+      "revision": 1189,
+      "pageRevision": 1189,
+      "text": "RR377 durable original short text",
+      "pageHash": "0495b74ad47fc7771871274f349f7d32bb080d40cd5161d713c3452dcd057951"
+    },
+    "header": "ذخیره‌شده",
+    "commandResult": null,
+    "forcedAppActionOnly": true
+  },
+  "utc": "2026-12-16T09:06:57.328Z"
+}

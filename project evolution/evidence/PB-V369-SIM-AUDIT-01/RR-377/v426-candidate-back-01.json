@@ -1,0 +1,98 @@
+{
+  "status": "NOT_FINISHED",
+  "version": "426.0.0",
+  "action": "back",
+  "scope": "Chromium DevTools IME simulation and real editor click/keyboard, not physical keyboard or OS IME",
+  "screenshots": [
+    {
+      "name": "01-visible-native-browser-preedit-before-save",
+      "sha256": "b3fbf441353ed737d9ef5e82b877c0d69386f4433051a4c28bdedba418018d80"
+    },
+    {
+      "name": "02-during-save-action-before-finished-preedit",
+      "sha256": "305904a70db4478016e6047b9b916fda6e9b68392aece8d49461be29741ba075"
+    },
+    {
+      "name": "unexpected-state",
+      "sha256": "a7b6977e55508a3a96d242aea254585ec2a18b2fa40a88bd08b7b550df0582ad"
+    }
+  ],
+  "writes": [],
+  "actualAssemblySHA256": "00041a6a5919c4a0452104924b62072c15aa430f6964c100568d6d012f235638",
+  "initialSeed": 1188,
+  "beforeAction": {
+    "sqlite": {
+      "revision": 1188,
+      "pageRevision": null,
+      "text": "RR377 durable original short text",
+      "pageHash": "0495b74ad47fc7771871274f349f7d32bb080d40cd5161d713c3452dcd057951"
+    },
+    "events": [
+      {
+        "type": "compositionstart",
+        "trusted": true,
+        "data": "RR377 durable original short text",
+        "composing": null,
+        "inputType": null
+      },
+      {
+        "type": "compositionupdate",
+        "trusted": true,
+        "data": "متن ترکیب موقت",
+        "composing": null,
+        "inputType": null
+      },
+      {
+        "type": "input",
+        "trusted": true,
+        "data": "متن ترکیب موقت",
+        "composing": true,
+        "inputType": "insertCompositionText"
+      }
+    ],
+    "input": "متن ترکیب موقت",
+    "writes": 0
+  },
+  "saveBackRoute": "actual authored page action in legacy surface; not visible in current shell",
+  "duringAction": {
+    "events": [
+      {
+        "type": "compositionstart",
+        "trusted": true,
+        "data": "RR377 durable original short text",
+        "composing": null,
+        "inputType": null
+      },
+      {
+        "type": "compositionupdate",
+        "trusted": true,
+        "data": "متن ترکیب موقت",
+        "composing": null,
+        "inputType": null
+      },
+      {
+        "type": "input",
+        "trusted": true,
+        "data": "متن ترکیب موقت",
+        "composing": true,
+        "inputType": "insertCompositionText"
+      }
+    ],
+    "inlineVisible": true,
+    "editorVisible": true,
+    "projectsVisible": false,
+    "writes": [],
+    "sqlite": {
+      "revision": 1188,
+      "pageRevision": null,
+      "text": "RR377 durable original short text",
+      "pageHash": "0495b74ad47fc7771871274f349f7d32bb080d40cd5161d713c3452dcd057951"
+    },
+    "header": "ترکیب حروف کامل نشده",
+    "commandResult": null,
+    "forcedAppActionOnly": true,
+    "input": "متن ترکیب موقت"
+  },
+  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(endEvents.some(e=>e.type==='compositionend'&&e.trusted))\n\n    at /workspace/scratch/00df90d88790/pb-v369-sim-audit-01.aBHDcgnQ/output/RR-377/rr377-real-browser-ime-and-save-receipts.cjs:95:34",
+  "utc": "2026-12-16T09:10:04.411Z"
+}
