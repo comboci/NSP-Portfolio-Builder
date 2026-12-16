@@ -1,0 +1,182 @@
+{
+  "status": "OBSERVED",
+  "audit": "4bbb89828728066e6b0babcb9bf8cb834bbe4484",
+  "product": "bc6e99f4c6d474af5e7533bfa73d852614848e1b",
+  "dll": "a7907c9483f6284807d33ad246cfbe3e775d042e17e7585500a007254b3e4816",
+  "seed": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+  "scope": "actual V439 browser/CDP composition simulation and normal browser keyboard actions; physical OS IME not exercised",
+  "photos": [
+    {
+      "name": "01-real-v439-persian-preedit",
+      "sha256": "26930d1516181dda7994b3c8ce73cdbad9512a3e83f5edcf4aceb194f4403d6d",
+      "bytes": 91445
+    },
+    {
+      "name": "02-ctrl-s-preserves-persian-preedit",
+      "sha256": "296ea9ba4df15c58c95acf781074445b693c9baaa6f8d2b69ce1c10487edb895",
+      "bytes": 95229
+    },
+    {
+      "name": "03-completed-persian-draft-before-explicit-escape",
+      "sha256": "c06dfce78e1049839824c97fe802863a7dddeafddc143723619cf28659af1882",
+      "bytes": 96260
+    },
+    {
+      "name": "04-explicit-discard-keeps-original",
+      "sha256": "80a1450918258f209b1433d574945edd360c383a1da9aacb2d7c1cbf7706ad92",
+      "bytes": 86949
+    },
+    {
+      "name": "05-completed-persian-draft-before-save",
+      "sha256": "eca5d4e7e42df44f7171bd6ae4808b2514e1370838f59993d9c752893c093c91",
+      "bytes": 96736
+    },
+    {
+      "name": "06-one-commit-persian-text",
+      "sha256": "1463c91c12dbb27396fb0f047ed895e7c4964b2f703b4be2f45819633d3b9931",
+      "bytes": 89120
+    },
+    {
+      "name": "07-persian-saved-reload",
+      "sha256": "9ec0b04d1672ae1013b0890e883b8aff1690c306794ec3d9376988d976733128",
+      "bytes": 84894
+    }
+  ],
+  "http": [
+    {
+      "method": "PUT",
+      "path": "/api/v1/pages",
+      "status": 200
+    }
+  ],
+  "checks": {
+    "ctrlSWhileComposing": {
+      "exactText": "متن موقت فارسی",
+      "sqliteUnchanged": true,
+      "writes": 0,
+      "events": [
+        {
+          "type": "compositionstart",
+          "trust": true,
+          "data": "متن شاهد ۱۱۷",
+          "isComposing": null,
+          "key": null
+        },
+        {
+          "type": "compositionupdate",
+          "trust": true,
+          "data": "متن موقت فارسی",
+          "isComposing": null,
+          "key": null
+        },
+        {
+          "type": "beforeinput",
+          "trust": true,
+          "data": "متن موقت فارسی",
+          "isComposing": true,
+          "key": null
+        },
+        {
+          "type": "input",
+          "trust": true,
+          "data": "متن موقت فارسی",
+          "isComposing": true,
+          "key": null
+        },
+        {
+          "type": "keydown",
+          "trust": true,
+          "data": null,
+          "isComposing": true,
+          "key": "Control"
+        },
+        {
+          "type": "keydown",
+          "trust": true,
+          "data": null,
+          "isComposing": true,
+          "key": "s"
+        }
+      ]
+    },
+    "explicitDiscard": {
+      "browserCompositionEndObserved": true,
+      "endingEvent": {
+        "type": "compositionend",
+        "trust": false,
+        "data": "پیش‌نویس قابل انصراف",
+        "isComposing": null,
+        "key": null
+      },
+      "keyboardEscapeAfterCompletion": true,
+      "unchangedDisk": true,
+      "writes": 0
+    },
+    "save": {
+      "directive": "native Ctrl+Enter after CDP composition event",
+      "status": 200,
+      "path": "/api/v1/pages",
+      "writes": [
+        {
+          "method": "PUT",
+          "path": "/api/v1/pages",
+          "status": 200
+        }
+      ],
+      "text": "متن قطعی فارسی برای ذخیره",
+      "before": {
+        "rev": 5,
+        "rootSHA": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+        "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+        "folio": "portfolio-original",
+        "pageIds": [
+          "rr117-page",
+          "rr117-second"
+        ],
+        "pageRev": null,
+        "text": "متن شاهد ۱۱۷",
+        "pageSHA": "d4d8d165595180ef2c3cbc3860237c6100e203a3b1b67090640d4d2c42d93b75",
+        "siblingSHA": "42f40c5643a74dc889c98ea231804fb4fba832d12708446a59a06a0207ab921b",
+        "secondPageSHA": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+        "locked": false,
+        "integrity": "ok",
+        "fk": []
+      },
+      "after": {
+        "rev": 6,
+        "rootSHA": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+        "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+        "folio": "portfolio-original",
+        "pageIds": [
+          "rr117-page",
+          "rr117-second"
+        ],
+        "pageRev": 6,
+        "text": "متن قطعی فارسی برای ذخیره",
+        "pageSHA": "81fcb29d47382bd38ffd6895692e6a82d13d40bac81f8906f481d918b6aef5a8",
+        "siblingSHA": "42f40c5643a74dc889c98ea231804fb4fba832d12708446a59a06a0207ab921b",
+        "secondPageSHA": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+        "locked": false,
+        "integrity": "ok",
+        "fk": []
+      }
+    },
+    "reload": {
+      "visibleExactText": "متن قطعی فارسی برای ذخیره",
+      "sqliteUnchangedFromSaved": true
+    }
+  },
+  "health": {
+    "status": "ready",
+    "service": "NSP.Portfolio.Server",
+    "schema": 3,
+    "databaseProvider": "SQLite",
+    "version": "439.0.0",
+    "browserVersion": 439,
+    "protocol": "http",
+    "releaseId": null,
+    "commit": null
+  },
+  "browser": "151.0.7922.34",
+  "utc": "2026-12-16T23:48:14.113Z"
+}

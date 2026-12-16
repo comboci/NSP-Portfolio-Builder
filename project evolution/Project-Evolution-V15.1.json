@@ -10471,14 +10471,14 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: selection, transform, undo, drag lifecycle, input validation, layer ownership, transaction boundaries. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "All 4,902 exact V400 engine/Inspector/pointer lines reviewed. Source-only gap: selected save/navigation entrypoints continue while inline IME finish is deferred. RR-377 registered; previous RR-353 Undo issue remains distinct and browser reproduction of new finding remains pending.",
+      "observed": "Exact V439 engine/pointer/inspector source audit for all 4,932 previously reviewed identical lines, with fresh native Chromium/real SQLite. Chromium DevTools assisted Persian composition, native Ctrl+S preserved preedit/no writes; actual Page 2 pointer kept active draft/page, later explicit Escape after completion discarded without write, same pointer opened clean page. Separate completed Persian Ctrl+Enter wrote one Pages PUT200 rev5 to 6 and exact bytes survived reload. Native Layers object-lock gesture ended browser composition (completion isTrusted=false), caused trusted blur, persisted full text with single Pages PUT and did not lock on first attempt; ordinary clean second pointer locked only that object via one Pages PUT rev6 to 7, text/sibling/page exact. This is not the historical page-level lock caller, absent from ordinary current rendering. Six detached exact-function controls still reproduce inconsistent old reset flags; no stale live state proven and no product patch. RR416 stays separate, physical OS IME NOT_RUN, inline text never cleared speculatively.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. selection, transform, undo, drag lifecycle, input validation, layer ownership, transaction boundaries.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "source_verified",
+      "execution_status": "PASS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
@@ -10491,7 +10491,28 @@
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/ordinary-reset-observed.json",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/ordinary-guard.log",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/reset-contract.cjs",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/historical-check.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/historical-check.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/V439-exact-editor-source/RR270-assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/V439-exact-editor-source/actual-context/01-real-preedit-before-page-transition.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/V439-exact-editor-source/actual-context/02-native-page-transition-result.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/V439-exact-editor-source/actual-context/03-context-draft-explicit-discard.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/V439-exact-editor-source/actual-context/04-same-pointer-opens-other-page-when-clean.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/V439-exact-editor-source/actual-context/receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/V439-exact-editor-source/actual-ime/01-real-v439-persian-preedit.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/V439-exact-editor-source/actual-ime/02-ctrl-s-preserves-persian-preedit.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/V439-exact-editor-source/actual-ime/03-completed-persian-draft-before-explicit-escape.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/V439-exact-editor-source/actual-ime/04-explicit-discard-keeps-original.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/V439-exact-editor-source/actual-ime/05-completed-persian-draft-before-save.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/V439-exact-editor-source/actual-ime/06-one-commit-persian-text.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/V439-exact-editor-source/actual-ime/07-persian-saved-reload.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/V439-exact-editor-source/actual-ime/receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/V439-exact-editor-source/actual-object-lock/01-native-preedit-before-object-lock.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/V439-exact-editor-source/actual-object-lock/02-real-object-lock-preedit-outcome.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/V439-exact-editor-source/actual-object-lock/03-clean-second-pointer-locks-target-with-text-preserved.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/V439-exact-editor-source/actual-object-lock/receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/V439-exact-editor-source/exact-V439-ordinary-detached-reset.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/V439-exact-editor-source/exact-source-matrix.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/V439-exact-editor-source/line-ranges.tsv"
       ],
       "owner_verification": {
         "status": "pending",
@@ -10501,7 +10522,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-16",
+      "updated_at": "2026-12-17",
       "source_paths": [
         "server/Editor/parts/fragments/editor-inspector.js",
         "server/Editor/parts/fragments/editor-pointer.js",
@@ -18242,11 +18263,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-263",
+    "current_task": "RR-270",
     "execution_summary": {
-      "PASS": 287,
+      "PASS": 288,
       "BLOCKED": 11,
-      "FAIL": 16,
+      "FAIL": 15,
       "IN_PROGRESS": 1,
       "NOT_RUN": 12
     },

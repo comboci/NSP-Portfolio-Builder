@@ -1,0 +1,154 @@
+{
+  "status": "OBSERVED",
+  "audit": "4bbb89828728066e6b0babcb9bf8cb834bbe4484",
+  "product": "bc6e99f4c6d474af5e7533bfa73d852614848e1b",
+  "dll": "a7907c9483f6284807d33ad246cfbe3e775d042e17e7585500a007254b3e4816",
+  "seed": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+  "scope": "actual V439 browser/CDP composition simulation and normal browser keyboard actions; physical OS IME not exercised",
+  "photos": [
+    {
+      "name": "01-native-preedit-before-object-lock",
+      "sha256": "5372a7eb3e5d839a6f7df4c2fca3024a0f93868ef7268b3457d785da825313f8",
+      "bytes": 115499
+    },
+    {
+      "name": "02-real-object-lock-preedit-outcome",
+      "sha256": "8bc212cfb7e15b09912dc00288af42d91d7232df40ead575c6067b2f66069f3c",
+      "bytes": 111970
+    },
+    {
+      "name": "03-clean-second-pointer-locks-target-with-text-preserved",
+      "sha256": "2279ab3fae20e35f4f7da3ca800a6f626fb99e31b408d137ba13b56895b995b5",
+      "bytes": 111537
+    }
+  ],
+  "http": [
+    {
+      "method": "PUT",
+      "path": "/api/v1/pages",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/pages",
+      "status": 200
+    }
+  ],
+  "checks": {
+    "objectLock": {
+      "normalVisibleObjectLockControl": true,
+      "objectTarget": "rr117-target",
+      "current": null,
+      "pressBefore": true,
+      "sourceAfter": {
+        "rev": 6,
+        "rootSHA": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+        "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+        "folio": "portfolio-original",
+        "pageIds": [
+          "rr117-page",
+          "rr117-second"
+        ],
+        "pageRev": 6,
+        "text": "متن موقت پیش از قفل عنصر",
+        "pageSHA": "96a8e3023af4cef5ebf473b3a9af32997d66e6f7e11db5f2e74974d5ebc54a0d",
+        "siblingSHA": "42f40c5643a74dc889c98ea231804fb4fba832d12708446a59a06a0207ab921b",
+        "secondPageSHA": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+        "locked": false,
+        "objectLocked": false,
+        "integrity": "ok",
+        "fk": []
+      },
+      "writes": [
+        {
+          "method": "PUT",
+          "path": "/api/v1/pages",
+          "status": 200
+        }
+      ],
+      "events": [
+        {
+          "type": "compositionstart",
+          "trust": true,
+          "data": "متن شاهد ۱۱۷",
+          "isComposing": null,
+          "key": null
+        },
+        {
+          "type": "compositionupdate",
+          "trust": true,
+          "data": "متن موقت پیش از قفل عنصر",
+          "isComposing": null,
+          "key": null
+        },
+        {
+          "type": "beforeinput",
+          "trust": true,
+          "data": "متن موقت پیش از قفل عنصر",
+          "isComposing": true,
+          "key": null
+        },
+        {
+          "type": "input",
+          "trust": true,
+          "data": "متن موقت پیش از قفل عنصر",
+          "isComposing": true,
+          "key": null
+        },
+        {
+          "type": "compositionend",
+          "trust": false,
+          "data": "متن موقت پیش از قفل عنصر",
+          "isComposing": null,
+          "key": null
+        },
+        {
+          "type": "blur",
+          "trust": true,
+          "data": null,
+          "isComposing": null,
+          "key": null
+        }
+      ],
+      "preeditNotRejectedByHarness": true,
+      "firstPointerFinishedViaBrowserBlurAndPreservedText": true,
+      "cleanAfterBlurControl": {
+        "exactTextKept": true,
+        "status": 200,
+        "targetNowLocked": true,
+        "sqlite": {
+          "rev": 7,
+          "rootSHA": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "folio": "portfolio-original",
+          "pageIds": [
+            "rr117-page",
+            "rr117-second"
+          ],
+          "pageRev": 7,
+          "text": "متن موقت پیش از قفل عنصر",
+          "pageSHA": "86b75ac2645096694b6fd4ced1f2e062a74a8f2284f18ae0ba7e07a7b77f3687",
+          "siblingSHA": "42f40c5643a74dc889c98ea231804fb4fba832d12708446a59a06a0207ab921b",
+          "secondPageSHA": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "locked": false,
+          "objectLocked": true,
+          "integrity": "ok",
+          "fk": []
+        }
+      }
+    }
+  },
+  "health": {
+    "status": "ready",
+    "service": "NSP.Portfolio.Server",
+    "schema": 3,
+    "databaseProvider": "SQLite",
+    "version": "439.0.0",
+    "browserVersion": 439,
+    "protocol": "http",
+    "releaseId": null,
+    "commit": null
+  },
+  "browser": "151.0.7922.34",
+  "utc": "2026-12-16T23:51:05.344Z"
+}

@@ -1,0 +1,128 @@
+{
+  "status": "OBSERVED",
+  "audit": "4bbb89828728066e6b0babcb9bf8cb834bbe4484",
+  "product": "bc6e99f4c6d474af5e7533bfa73d852614848e1b",
+  "dll": "a7907c9483f6284807d33ad246cfbe3e775d042e17e7585500a007254b3e4816",
+  "seed": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+  "scope": "actual V439 browser/CDP composition simulation and normal browser keyboard actions; physical OS IME not exercised",
+  "photos": [
+    {
+      "name": "01-real-preedit-before-page-transition",
+      "sha256": "38f5a36ca60dbf31d6ff96cebf93a28b2a46dcbda92d36a3505770943c30fac9",
+      "bytes": 93365
+    },
+    {
+      "name": "02-native-page-transition-result",
+      "sha256": "b262c0bbc77330c6e354908e5fa025b8b37e6c075e451146197184f6201d2cac",
+      "bytes": 93430
+    },
+    {
+      "name": "03-context-draft-explicit-discard",
+      "sha256": "3c9685540b12a86d92059e7f34b7b2f039619c1536c49fbc0ee64437579018ce",
+      "bytes": 87006
+    },
+    {
+      "name": "04-same-pointer-opens-other-page-when-clean",
+      "sha256": "985db7c55fe4ecc1485f445d13ae65c2e25ba7a9db649fcd0099c04560d284c7",
+      "bytes": 87964
+    }
+  ],
+  "http": [],
+  "checks": {
+    "context": {
+      "normalVisiblePointerOnOtherPage": true,
+      "requested": "rr117-second",
+      "requestedLabel": "ویرایش صفحه 2، صفحه مستقل",
+      "active": "rr117-page",
+      "inlineVisible": true,
+      "current": "متن موقت هنگام تغییر صفحه",
+      "sourceDraft": "متن موقت هنگام تغییر صفحه",
+      "sourceBefore": {
+        "rev": 5,
+        "rootSHA": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+        "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+        "folio": "portfolio-original",
+        "pageIds": [
+          "rr117-page",
+          "rr117-second"
+        ],
+        "pageRev": null,
+        "text": "متن شاهد ۱۱۷",
+        "pageSHA": "d4d8d165595180ef2c3cbc3860237c6100e203a3b1b67090640d4d2c42d93b75",
+        "siblingSHA": "42f40c5643a74dc889c98ea231804fb4fba832d12708446a59a06a0207ab921b",
+        "secondPageSHA": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+        "locked": false,
+        "integrity": "ok",
+        "fk": []
+      },
+      "sourceAfter": {
+        "rev": 5,
+        "rootSHA": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+        "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+        "folio": "portfolio-original",
+        "pageIds": [
+          "rr117-page",
+          "rr117-second"
+        ],
+        "pageRev": null,
+        "text": "متن شاهد ۱۱۷",
+        "pageSHA": "d4d8d165595180ef2c3cbc3860237c6100e203a3b1b67090640d4d2c42d93b75",
+        "siblingSHA": "42f40c5643a74dc889c98ea231804fb4fba832d12708446a59a06a0207ab921b",
+        "secondPageSHA": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+        "locked": false,
+        "integrity": "ok",
+        "fk": []
+      },
+      "events": [
+        {
+          "type": "compositionstart",
+          "trust": true,
+          "data": "متن شاهد ۱۱۷",
+          "isComposing": null,
+          "key": null
+        },
+        {
+          "type": "compositionupdate",
+          "trust": true,
+          "data": "متن موقت هنگام تغییر صفحه",
+          "isComposing": null,
+          "key": null
+        },
+        {
+          "type": "beforeinput",
+          "trust": true,
+          "data": "متن موقت هنگام تغییر صفحه",
+          "isComposing": true,
+          "key": null
+        },
+        {
+          "type": "input",
+          "trust": true,
+          "data": "متن موقت هنگام تغییر صفحه",
+          "isComposing": true,
+          "key": null
+        }
+      ],
+      "writes": [],
+      "exactSecondPageUnaffected": true,
+      "exactOtherObjectUnaffected": true,
+      "renderedLockControlEvidence": [],
+      "classification": "PREEDIT_PRESERVED_ON_SOURCE",
+      "explicitDiscardAfterPreservation": true,
+      "ordinarySamePointerTransitionsAfterDiscard": true
+    }
+  },
+  "health": {
+    "status": "ready",
+    "service": "NSP.Portfolio.Server",
+    "schema": 3,
+    "databaseProvider": "SQLite",
+    "version": "439.0.0",
+    "browserVersion": 439,
+    "protocol": "http",
+    "releaseId": null,
+    "commit": null
+  },
+  "browser": "151.0.7922.34",
+  "utc": "2026-12-16T23:49:31.163Z"
+}
