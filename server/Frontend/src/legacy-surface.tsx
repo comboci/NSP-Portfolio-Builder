@@ -229,7 +229,11 @@ export function LegacyDialogs({runtime}:{runtime:PortfolioRuntime}){
   else{const button=[...top.querySelectorAll<HTMLElement>('button')].find(x=>/انصراف|بستن|لغو|Cancel|Close/.test(commandLabel(x)));if(button)runtime.fire(button,'click');}
  };
  const printPreview=top.id==='v222-print-root';
- return <Modal open centered width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={top.querySelector('h2,h3')?.textContent||'جزئیات'} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':'pb-dialog'}><Nodes nodes={[...top.childNodes]} runtime={runtime}/></Modal>;
+ // rc-dialog's delayed entry focus checks the outer document, which sees the
+ // shadow host, not an actively edited Name field. Do not animate this form
+ // into an editable state followed by a second automatic focus move.
+ const pageNumber=top instanceof HTMLDialogElement&&top.getAttribute('aria-label')==='Portfolio Page Number';
+ return <Modal open centered transitionName={pageNumber?'':undefined} width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={top.querySelector('h2,h3')?.textContent||'جزئیات'} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':'pb-dialog'}><Nodes nodes={[...top.childNodes]} runtime={runtime}/></Modal>;
 }
 export function LegacyContextMenus({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);

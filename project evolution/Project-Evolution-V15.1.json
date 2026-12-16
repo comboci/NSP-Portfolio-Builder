@@ -11759,14 +11759,14 @@
         "Before opening animation completes, perform Ctrl+A then Backspace and record real selection and beforeinput/input values.",
         "Compare after-animations control; repair only verified first-frame lifecycle defect."
       ],
-      "observed": "V401 actual Chromium: 12/12 first edits during opening truncated after trusted focusout, 3/3 settled controls preserved text. Real API/SQLite unchanged. Pinned rc-dialog completion uses retargeted outer document.activeElement; testing Page Number-specific animation removal.",
+      "observed": "V401 12/12 early edits truncated; 3/3 settled controls passed. V402 scope-limited: 24/24 genuine early edits and 6/6 settled controls passed with cancellation non-mutating. Additional real save HTTP 200 and direct SQLite rev 2→3, exact title seen on form reopening. 47 actual pictures linked.",
       "expected": "An enabled visible input never loses the first edit while the modal is opening, or clearly cannot be edited until ready.",
       "severity": "high",
       "source_commit": "0a9136deb419c403d586dd21b109f4f80554eb4f",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-115"
@@ -16797,10 +16797,10 @@
     "current_task": "RR-303",
     "execution_summary": {
       "NOT_RUN": 33,
-      "PASS": 205,
+      "PASS": 206,
       "FAIL": 58,
       "BLOCKED": 8,
-      "IN_PROGRESS": 3
+      "IN_PROGRESS": 2
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -16826,8 +16826,8 @@
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
       "task": "RR-303",
-      "recorded_at": "2026-12-16T05:23:27.159561+00:00",
-      "execution_status": "IN_PROGRESS",
+      "recorded_at": "2026-12-16T05:27:47.715246+00:00",
+      "execution_status": "PASS",
       "input_commit": "f8dee81e4c3244f5aa6914ec41df0d47e223fc97",
       "input_tree": "9d06699925b51a966081c3e00cd06237cb9919d8",
       "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-303/manifest.json"
