@@ -15585,15 +15585,17 @@
       "source_commit": "35ae2d4b6266d89eed8d1b5cfafbd180fae5a4c6",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-279"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/assessment.md"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-392/RR-392-exact-readonly-rerun.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-392/rr392-exact-sqlite-regression.py"
       ],
       "owner_verification": {
         "status": "pending",
@@ -15607,7 +15609,8 @@
       "source_paths": [
         "scripts/sqlite-audit.py",
         "server/Sqlite/schema3.sql"
-      ]
+      ],
+      "notes": "Exact d40cea1 read-only diagnostic CLI after RR-279 PASS. 15 real results on disposable actual app storage, official legacy migrations, and normal invalid tests; 8 tables' columns and foreign keys independently match, hashes/mtime fixed, no sidecars. No product UI or release claim."
     },
     {
       "id": "RR-393",
@@ -17691,13 +17694,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-391",
+    "current_task": "RR-392",
     "execution_summary": {
-      "PASS": 264,
+      "PASS": 265,
       "BLOCKED": 10,
       "FAIL": 36,
       "IN_PROGRESS": 2,
-      "NOT_RUN": 13
+      "NOT_RUN": 12
     },
     "source_scope_count": 307,
     "phase_counts": {
