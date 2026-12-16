@@ -10299,15 +10299,22 @@
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "source_verified",
+      "execution_status": "PASS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-272/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-272/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-272/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-272/historical-check.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-272/nine-path-matrix.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-272/ordinary.cjs",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-272/ordinary.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-272/pagination.log",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-272/reconcile.py"
       ],
       "owner_verification": {
         "status": "pending",
@@ -10329,7 +10336,8 @@
         "server/Editor/parts/scripts/nsp-tray.js",
         "server/Editor/parts/scripts/nsp-view.js"
       ],
-      "source_audit_focus": "dependency protection, async scope, snapshot modes, system/logo binding, generated page identity"
+      "source_audit_focus": "dependency protection, async scope, snapshot modes, system/logo binding, generated page identity",
+      "notes": "Exact-source audit PASS only: nine paths and 1,971 current lines; two runtime mirrors, 21 ordinary pagination controls and nine syntax checks, saved-record/caption controls. Confirmed 24 historical PNGs and historical V427 local HTTP/SQLite receipts; no fresh browser, live Office, print or owner acceptance."
     },
     {
       "id": "RR-273",
@@ -17792,11 +17800,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-271",
+    "current_task": "RR-272",
     "execution_summary": {
-      "PASS": 271,
+      "PASS": 272,
       "BLOCKED": 11,
-      "FAIL": 31,
+      "FAIL": 30,
       "IN_PROGRESS": 2,
       "NOT_RUN": 11
     },
