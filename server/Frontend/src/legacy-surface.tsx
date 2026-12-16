@@ -44,11 +44,17 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   if(!runtime.fire(node,event.type,undefined,event.nativeEvent))event.preventDefault();
  };
  if(node instanceof HTMLButtonElement){
-  return <Button ref={ref} title={title} aria-label={title} disabled={disabled} danger={node.classList.contains('danger')} type={node.classList.contains('primary')?'primary':'default'}
+  // Preserve the visible image in the library preview button instead of
+  // presenting its textless legacy mirror as the generic "عملیات" command.
+  const thumbnail=node.matches('[data-v222-view-image]')?node.querySelector(':scope > img[src]'):null;
+  const previewImage=thumbnail instanceof HTMLImageElement?thumbnail:null;
+  const label=previewImage?.alt?'پیش‌نمایش تصویر '+previewImage.alt:title;
+  return <Button ref={ref} title={label} aria-label={label} disabled={disabled} danger={node.classList.contains('danger')} type={node.classList.contains('primary')?'primary':'default'}
+   style={previewImage?{height:'auto',minHeight:32,padding:4}:undefined}
    id={visibleId} onKeyDown={keyboard} onKeyUp={keyboard} onClick={event=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}}
    onContextMenu={node.matches('.v206-tree-title,.v206-tree-leaf,.v206-tree-all')?event=>{
     event.stopPropagation();if(!runtime.fire(node,'contextmenu',undefined,event.nativeEvent))event.preventDefault();
-   }:undefined}>{commandLabel(node)}</Button>;
+   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:commandLabel(node)}</Button>;
  }
  if(node instanceof HTMLSelectElement){
   return <Select ref={ref} id={visibleId} aria-label={title} disabled={node.disabled} showSearch optionFilterProp="label" mode={node.multiple?'multiple':undefined}

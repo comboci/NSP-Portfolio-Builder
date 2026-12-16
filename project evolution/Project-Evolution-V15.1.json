@@ -6068,14 +6068,14 @@
         "Use actual React file chooser with multiple PNG/JPEG/WebP fixtures, including same filename different bytes.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Starting actual private owner-scope library import with multiple PNG/JPEG/WebP, same filename different bytes, actual file chooser, digest/ID and fresh reload against disposable real SQLite.",
+      "observed": "V389 actual private portfolio album chooser mixed two same-name independent PNGs plus JPEG and WebP. Four distinct original hashes/bytes/IDs and precise formats/dimensions, individually viewed using real image preview buttons; same-file replay no revision or new identity; fresh reload exactly preserved all images. User-facing switch to second disposable project exposed zero private images; zero global entries and original owner retained all four. Real SQLite PB_Asset and byte-addressed blobs exact, scoped inline workspace references and integrity/FK correct. Scope is two synthetic project catalogs, not unauthorized endpoint probing.",
       "expected": "Files uploaded once, SHA/IDs correct, private owner scope and reload verified.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -6108,21 +6108,23 @@
         "Upload same test asset to public library, add album and move/rename assets.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Starting actual public media add/album/move/rename/dedup and distinction from private image catalog with synthetic test images only; no production exposure.",
       "expected": "Public visibility and intended dedup/ownership; private asset not leaked.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-172/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -6131,7 +6133,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-173",
@@ -12904,6 +12906,49 @@
         "server/Editor/parts/scripts/editor-engine.js",
         "server/Frontend/src/legacy-surface.tsx"
       ]
+    },
+    {
+      "id": "RR-336",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 246,
+      "phase": "19-FOLLOW-UP",
+      "title": "Render Image Library thumbnails in the React preview buttons",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Image Library > Private Folder > imported image tiles/preview buttons",
+      "reproduction_steps": [
+        "Import four small synthetic images in the actual picker into an isolated private album. Confirm real SQLite and independent asset identity.",
+        "On V388, check actual Gallery for all four visible names but no image thumbnail pixels/nodes; preview buttons are replaced by generic Actions text.",
+        "With the fix, verify every real thumbnail decodes and remains a click target, compare source formats and same-name hashes, and reopen gallery after reload."
+      ],
+      "observed": "Actual V388 named all four privately present assets but stripped all image children from Gallery preview buttons. V389 targeted React button retained the existing safe thumbnail and its click target/name; all four images opened and decoded at the exact distinct dimensions and survived reload. No extra catalog exposure.",
+      "expected": "Visible accessible button retains the actual safe original thumbnail, not generic text alone, without changing import scope or persisted source bytes.",
+      "severity": "high",
+      "source_commit": "43adde4c91ccdc42a1a67ce7110565cb00544fa4",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-171"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-336/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-16",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Frontend/src/legacy-surface.tsx",
+        "server/Editor/parts/scripts/v222-unified-media.js"
+      ]
     }
   ],
   "defects": [],
@@ -13857,10 +13902,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-171",
+    "current_task": "RR-172",
     "execution_summary": {
-      "NOT_RUN": 122,
-      "PASS": 102,
+      "NOT_RUN": 121,
+      "PASS": 104,
       "FAIL": 14,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -13888,12 +13933,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-171",
-      "recorded_at": "2026-12-16T00:04:07.843308+00:00",
+      "task": "RR-172",
+      "recorded_at": "2026-12-16T00:09:01.990439+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "dfdf5c8d21e5ce6106a6819fed60ac0de359d1ad",
-      "input_tree": "9ed0dcce3d1a13573e1cb43c0d4d767cf8787ff2",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-171/manifest.json"
+      "input_commit": "43adde4c91ccdc42a1a67ce7110565cb00544fa4",
+      "input_tree": "93dce1b28284a09d471ec2aa4c0b0bd552aa9ec3",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-172/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
