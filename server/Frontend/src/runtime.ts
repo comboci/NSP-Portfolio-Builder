@@ -147,7 +147,14 @@ export class PortfolioRuntime {
  }
  layout(){for(const events of this.eventWrappers.get(window)?.values()||[])for(const [key,listener] of events)if(key.startsWith('resize:'))listener(new Event('resize'));}
  get query():QueryService{return this.engine.storage.nsp.queryUi;}
- async navigate(destination:string){try{return await this.engine.navigate(destination)!==false;}catch(error){this.notify(error);return false;}}
+ async navigate(destination:string){
+  // Page Number owns an authored draft until the user saves or cancels.
+  // Both the shell menu and the embedded host go through this entry point.
+  if(this.auxiliary.some(node=>node instanceof HTMLDialogElement&&node.open&&node.getAttribute('aria-label')==='Portfolio Page Number')){
+   this.notify('ابتدا تنظیم شمارهٔ صفحه را ذخیره یا لغو کنید.');return false;
+  }
+  try{return await this.engine.navigate(destination)!==false;}catch(error){this.notify(error);return false;}
+ }
  subscribe=(listener:()=>void)=>{this.listeners.add(listener);return()=>this.listeners.delete(listener);};
  snapshot=()=>this.epoch;
  changed=()=>{
