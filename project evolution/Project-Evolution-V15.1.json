@@ -7948,14 +7948,14 @@
         "Open old standalone persons/companies query with nullable/missing fields and projection; edit then save.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Open actual legacy Persons and Companies queries with nullable/missing fields, validate projection, edit and save while ensuring new UI starts with Projects.",
+      "observed": "Actual legacy standalone persons (2001/2002) and companies (3001/3002) preview using unavailable optional website and nullable Legal Name, rendering correctly blank without dropping projection. Both real UI edits saved distinct revisions, original schema/filters retained; new query still starts Projects-first. SQLite verified.",
       "expected": "Legacy behavior preserved where supported; new portfolio UI remains projects-first.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "in_progress",
-      "execution_status": "IN_PROGRESS",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -7988,21 +7988,23 @@
         "Use >50 marked records in a deterministic extended seed; next/previous, sort ties, reload and cancel in-flight.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "V397 actual Chromium/SQLite with 115 synthetic eligible records, 50+50+15, stable tie order hotelStars then id, no missing/duplicate, final hasMore=false, previous and reload stable. Real delayed read-only preview cancel produced net::ERR_ABORTED; reopen clean and unchanged SQLite. Adjacent edit/save busy safeguards remained active.",
       "expected": "Stable complete pages, no duplicate/missing IDs; final hasMore correct.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-219/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -8011,7 +8013,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-220",
@@ -8026,21 +8028,23 @@
         "Test 40 nodes/4 levels/20 values, just over limits, unexpected members and invalid JSON; save then preview.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "NOT_RUN — planned, not a confirmed defect.",
+      "observed": "Validate exact safe complexity limits and ordinary malformed query data in actual application, save and preview exact accepted definition.",
       "expected": "Limits enforced consistently, no malformed persisted definition, no broadening by dropping condition.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "in_progress",
+      "execution_status": "IN_PROGRESS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
         "RR-100"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-220/manifest.json"
+      ],
       "owner_verification": {
         "status": "pending",
         "steps": [
@@ -8049,7 +8053,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-221",
@@ -13592,6 +13596,47 @@
       "source_paths": [
         "server/OfficeQuerySource.cs"
       ]
+    },
+    {
+      "id": "RR-350",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 260,
+      "phase": "19-FOLLOW-UP",
+      "title": "Keep Cancel active while a read-only Query Preview page is loading",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Saved Queries lifecycle, legacy migration and related reads",
+      "reproduction_steps": [
+        "In disposable Portfolio Builder only, open saved query with 115 synthetic eligible records, then delay the isolated Office next-page read.",
+        "Compare disabled V396 Cancel against repaired read-only cancellation with pending request, no stale paint and no query/workspace mutation. Keep dirty edit and writes protected."
+      ],
+      "observed": "V396 actual read-only Cancel disabled during real delayed request; V397 narrowly enables Cancel during read-only preview, Chromium receives net::ERR_ABORTED and closes promptly without stale rows or writes. Edit Cancel and Save busy guard remained active, observed in real browser. Release compiled with 0 errors/warnings.",
+      "expected": "A user can cancel the in-flight read-only preview and return to the saved-query list; opening again shows page one without stale results. Writes remain guarded.",
+      "severity": "medium",
+      "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "runtime_verified",
+      "execution_status": "PASS",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-219"
+      ],
+      "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-350/manifest.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-16",
+      "source_paths": [
+        "server/Frontend/src/QueryBuilder.tsx"
+      ]
     }
   ],
   "defects": [],
@@ -14537,7 +14582,57 @@
       "RR-297",
       "RR-298",
       "RR-299",
-      "RR-300"
+      "RR-300",
+      "RR-301",
+      "RR-302",
+      "RR-303",
+      "RR-304",
+      "RR-305",
+      "RR-306",
+      "RR-307",
+      "RR-308",
+      "RR-309",
+      "RR-310",
+      "RR-311",
+      "RR-312",
+      "RR-313",
+      "RR-314",
+      "RR-315",
+      "RR-316",
+      "RR-317",
+      "RR-318",
+      "RR-319",
+      "RR-320",
+      "RR-321",
+      "RR-322",
+      "RR-323",
+      "RR-324",
+      "RR-325",
+      "RR-326",
+      "RR-327",
+      "RR-328",
+      "RR-329",
+      "RR-330",
+      "RR-331",
+      "RR-332",
+      "RR-333",
+      "RR-334",
+      "RR-335",
+      "RR-336",
+      "RR-337",
+      "RR-338",
+      "RR-339",
+      "RR-340",
+      "RR-341",
+      "RR-342",
+      "RR-343",
+      "RR-344",
+      "RR-345",
+      "RR-346",
+      "RR-347",
+      "RR-348",
+      "RR-349",
+      "RR-350"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -14545,10 +14640,10 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-218",
+    "current_task": "RR-220",
     "execution_summary": {
-      "NOT_RUN": 75,
-      "PASS": 157,
+      "NOT_RUN": 73,
+      "PASS": 160,
       "FAIL": 20,
       "BLOCKED": 6,
       "IN_PROGRESS": 1
@@ -14576,12 +14671,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-218",
-      "recorded_at": "2026-12-16T01:40:49.286877+00:00",
+      "task": "RR-220",
+      "recorded_at": "2026-12-16T01:46:48.342923+00:00",
       "execution_status": "IN_PROGRESS",
-      "input_commit": "f3e07ee4717f474c3d691f5393838392a84f6877",
-      "input_tree": "87f4b1860472d4df4e2fa9d6aefc8a5e4508ffe4",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-218/manifest.json"
+      "input_commit": "d4ac01ec899bc8761cabcd30ee68c9e1154089d0",
+      "input_tree": "5db0f2648409fc8a5ce7f0803c47df6fd0cb5b12",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-220/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -14593,9 +14688,59 @@
       "RR-297",
       "RR-298",
       "RR-299",
-      "RR-300"
+      "RR-300",
+      "RR-301",
+      "RR-302",
+      "RR-303",
+      "RR-304",
+      "RR-305",
+      "RR-306",
+      "RR-307",
+      "RR-308",
+      "RR-309",
+      "RR-310",
+      "RR-311",
+      "RR-312",
+      "RR-313",
+      "RR-314",
+      "RR-315",
+      "RR-316",
+      "RR-317",
+      "RR-318",
+      "RR-319",
+      "RR-320",
+      "RR-321",
+      "RR-322",
+      "RR-323",
+      "RR-324",
+      "RR-325",
+      "RR-326",
+      "RR-327",
+      "RR-328",
+      "RR-329",
+      "RR-330",
+      "RR-331",
+      "RR-332",
+      "RR-333",
+      "RR-334",
+      "RR-335",
+      "RR-336",
+      "RR-337",
+      "RR-338",
+      "RR-339",
+      "RR-340",
+      "RR-341",
+      "RR-342",
+      "RR-343",
+      "RR-344",
+      "RR-345",
+      "RR-346",
+      "RR-347",
+      "RR-348",
+      "RR-349",
+      "RR-350"
     ],
-    "follow_up_count": 10,
+    "follow_up_count": 60,
     "candidate_commit": "aab63e27e96ab3c847599b122eb8694981c4d35f",
     "candidate_tree": "f640cecc996c7a8065a5d341b281e207e28f9272",
     "candidate_version": "371.0.0"

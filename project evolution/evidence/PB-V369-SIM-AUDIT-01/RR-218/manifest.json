@@ -4,12 +4,78 @@
   "input_commit": "f3e07ee4717f474c3d691f5393838392a84f6877",
   "input_tree": "87f4b1860472d4df4e2fa9d6aefc8a5e4508ffe4",
   "attempt": 1,
-  "recorded_at_tehran": "2026-12-16T05:10:49.290833+03:30",
+  "recorded_at_tehran": "2026-12-16T05:13:18.613998+03:30",
   "started_at": "2026-12-16T01:40:49.286877+00:00",
-  "recorded_at": "2026-12-16T01:40:49.286877+00:00",
-  "status": "IN_PROGRESS",
-  "observed": "Open actual legacy Persons and Companies queries with nullable/missing fields, validate projection, edit and save while ensuring new UI starts with Projects.",
+  "recorded_at": "2026-12-16T01:43:18.606284+00:00",
+  "status": "PASS",
+  "observed": "Actual legacy standalone persons (2001/2002) and companies (3001/3002) preview using unavailable optional website and nullable Legal Name, rendering correctly blank without dropping projection. Both real UI edits saved distinct revisions, original schema/filters retained; new query still starts Projects-first. SQLite verified.",
   "fixture_identity": "Resume3 ZIP only after RR-094",
   "db_identity": "none for setup-only stages; see linked result for later stages",
-  "artifacts": []
+  "artifacts": [
+    {
+      "lab_relative_path": "repo/server/tests/PB-V369-SIM-AUDIT-01/office_query_legacy_party_actual.cjs",
+      "size": 14309,
+      "sha256": "6936249594f93b994a380833970c1f7a9af1538d0a9d7efb1e84165210b66d06"
+    },
+    {
+      "lab_relative_path": "output/RR-218/results.json",
+      "size": 713,
+      "sha256": "e76002158145e8c8a96dfa35928bed3fa14b79eb626e64925c6e89f599299930"
+    },
+    {
+      "lab_relative_path": "output/RR-218/isolated-simulator.log",
+      "size": 3710,
+      "sha256": "9d6a3956868e68ea120d549893b0b45cc3935ca1488e815437c79a0e10b0ed33"
+    },
+    {
+      "lab_relative_path": "output/RR-218/populated-kestrel.log",
+      "size": 15379,
+      "sha256": "221c7e00058b7caa1e2cd048d2e65bc703ac46663a84af813deeba9442106595"
+    },
+    {
+      "lab_relative_path": "output/RR-218/01-real-settings-ready-masked.png",
+      "size": 112289,
+      "sha256": "d657a6e84f3f3a6e89e879c94bb10c8b27bb6ad65c4c76c84dda813f7ebc3107"
+    },
+    {
+      "lab_relative_path": "output/RR-218/02-real-test-only-password-retained-masked.png",
+      "size": 118867,
+      "sha256": "2e53c9d905f9f30848742652bbf60aab562191fe40f795e5a2eda883f40220cd"
+    },
+    {
+      "lab_relative_path": "output/RR-218/03-real-save-password-cleared.png",
+      "size": 118398,
+      "sha256": "7bea6ab3143d54badaf7b193ffa7c10c46d727b56e14b1106b031350bd927be1"
+    },
+    {
+      "lab_relative_path": "output/RR-218/04-real-reload-saved-identity-and-empty-password.png",
+      "size": 93173,
+      "sha256": "81cece24797b5d536441d12c0c3b2bde803428515183a1ac5f1618636a959c8d"
+    },
+    {
+      "lab_relative_path": "output/RR-218/05-legacy-persons-nullable-preview.png",
+      "size": 79381,
+      "sha256": "ccc1266f3ba7b6ce91eee3b12c64e0f3023bc4caea4bf7682c4942a7006f2020"
+    },
+    {
+      "lab_relative_path": "output/RR-218/06-legacy-persons-edited.png",
+      "size": 96281,
+      "sha256": "772dd23c076fe9e2f109adfc4fc9b1098e64f014b27b10e3b073bcfecc5cf310"
+    },
+    {
+      "lab_relative_path": "output/RR-218/07-legacy-companies-nullable-preview.png",
+      "size": 80249,
+      "sha256": "d9ea5917f714e16041264d5965ba94761c725b2ed6320f5e11176c7fe9b23a17"
+    },
+    {
+      "lab_relative_path": "output/RR-218/08-legacy-companies-edited.png",
+      "size": 96427,
+      "sha256": "67f9b5fb29db942f9315e21329a37bed08b140187363cc6f007487cd0fc1a5c2"
+    },
+    {
+      "lab_relative_path": "output/RR-218/09-new-query-still-projects-first.png",
+      "size": 81148,
+      "sha256": "afba07262910e7553d29ea97c717148f08bd061af4da15ac871aff81af734586"
+    }
+  ]
 }

@@ -193,7 +193,7 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
    {group.children.map((filter,index)=>isGroup(filter)?drawGroup(entity,filter,[...path,index]):null)}
   </section>;
  }
- const cancel=<Button disabled={busy} onClick={close}>انصراف</Button>;
+ const cancel=<Button disabled={busy&&!readOnly} onClick={close}>انصراف</Button>;
  return <Modal open centered width={maximized?'100vw':1280} getContainer={()=>runtime.portals} closable={false} keyboard={false} maskClosable={false} destroyOnClose className={'pb-query-dialog '+(maximized?'pb-maximized':'')}
   title={<div className="pb-page-title"><span>{readOnly?'پیش‌نمایش کوئری ذخیره‌شده':initial.id?'ویرایش کوئری':'کوئری جدید'}</span><Button icon={<ExpandOutlined/>} onClick={()=>setMaximized(!maximized)} aria-label="تغییر اندازهٔ ویرایشگر"/></div>}
   styles={{body:{overflow:'auto',maxHeight:maximized?'calc(100dvh - 154px)':'calc(90dvh - 154px)'}}}
