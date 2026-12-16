@@ -15869,21 +15869,22 @@
         "Record the actual focused canvas, true editing/visible identities and before-state, the normal Delete keyboard result, absence of a persisted mutation where guarded, and SQLite/reload.",
         "Only classify a product defect if the controlled run with independent process healthy witness proves it; partial process exit 137 is not a product PASS or FAIL."
       ],
-      "observed": "Two optional RR-353 adjacent normal Delete probes ended at exit 137 after before-shape capture and before a completed witness. No evidence yet distinguishes a host interruption from a product problem.",
+      "observed": "V433 exact isolated Chromium low-memory retest captured focused canvas while the active paper was outside the viewport (paper y=3785–4627; viewport y=198–859). Test process again stopped with exit 137 before the key and no-mutation/SQLite/reload witness. No product PASS or FAIL and no established cause for the process exit.",
       "expected": "Other offscreen editing guards remain unchanged: no workspace mutation of a hidden active page, and no process failure. Record explicit blocker if stable replay cannot run.",
       "severity": "medium",
       "source_commit": "988c0b90cd50dc56198e5f2d385f5d404e1b6da6",
       "fix_commit": null,
       "fix_version": null,
       "status": "open",
-      "execution_status": "NOT_RUN",
+      "execution_status": "BLOCKED",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-353"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/optional-offscreen-delete-interruption.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/optional-offscreen-delete-interruption.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/offscreen-delete-environment-blocker.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -15910,14 +15911,14 @@
         "Use the actual isolated current main PDFs from RR-364 and the exact original ZIP hash already verified; do not alter the covers or sources.",
         "Run the positive authored-mask alpha/placement oracle on all three actual export variants, capture the actual cover raster previews, and report app PDF result separately from physical printer."
       ],
-      "observed": "Historical classification only: V399 native PDF matches all three authored cover masks; heritage V361 emitted rectangles instead. Current accepted RR-364 build has not been evaluated by this specific oracle.",
+      "observed": "The three actual V419 native PDF exports retained A4 landscape and all three original authored cover masks and image transforms, each with 100% matching opaque interior and transparent exterior away from the antialias boundary. This is the exact RR-364 acceptance build, not a V433 rerun or physical printer validation.",
       "expected": "A4 landscape and same printed placement; all three declared cover masks preserve both visible interior and transparent exterior in each 43/15/15 actual PDF.",
       "severity": "medium",
       "source_commit": "42305dd4a611322a23d686d96e6e6d06003edda3",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-357",
@@ -15925,7 +15926,8 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-357/authored-mask-oracle.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-357/authored-mask-oracle.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-400/V419-cover-mask-verification.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -17337,13 +17339,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-385",
+    "current_task": "RR-402",
     "execution_summary": {
-      "PASS": 248,
-      "BLOCKED": 9,
+      "PASS": 249,
+      "BLOCKED": 10,
       "FAIL": 37,
       "IN_PROGRESS": 2,
-      "NOT_RUN": 22
+      "NOT_RUN": 20
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -17368,13 +17370,13 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-385",
-      "recorded_at": "2026-12-16T16:01:20.403Z",
-      "execution_status": "IN_PROGRESS",
-      "input_commit": "8f169c4fc5573bd3e632ce20db482f1a99e9a42e",
-      "input_tree": "1148da64dc780e7c46883d69f10dccc83f51c7e6",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-385/V433-defensive-candidate-receipt.json",
-      "scope": "defensive source contract and supported Chromium/SQLite paths only"
+      "task": "RR-400",
+      "recorded_at": "2026-12-16T16:20:40.009Z",
+      "execution_status": "PASS",
+      "input_commit": "8f97b937f49a7377aec8c113f43fc571b93835e7",
+      "input_tree": "a97b30a8f9bfe5a75fcea0027a67139b3f7bf1de",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-400/V419-cover-mask-verification.json",
+      "scope": "The three actual V419 native PDF exports retained A4 landscape and all three original authored cover masks and image transforms, each with 100% matching opaque interior and transparent exterior away from the antialias boundary. This is the exact RR-364 acceptance build, not a V433 rerun or physical printer validation."
     },
     "follow_up_ids": [
       "RR-291",
