@@ -1,0 +1,5 @@
+# RR-311: actual library and inline images in copied pages
+
+On V404, reconstructed original inline and project-private library fixtures with the same 160×96 PNG. The old image-absence observation only inspected HTML img; the native library renderer used SVG image href. Source and duplicate decoded at 160×96 and produced the exact original fixture SHA256 in both forms. Copy remapped page/object IDs, preserved the original and shared portfolio numbering. No product renderer or URL policy change was needed.
+
+Separate Chromium paths used ordinary uploads, the library picker, image object and actual page-card context Duplicate. Public case confirmed now-stored asset revision 24→25; private case used an uploaded project-only asset in a prepared project album, with revision 26→27. Both PUT returned 200. All four image nodes decoded the same exact 64×32 PNG. Direct SQLite confirmed two distinct page IDs under the expected portfolio, integrity ok and zero FK. Legacy inactive master-origin subcase is not run; RR-312 thumbnail bounds separate.

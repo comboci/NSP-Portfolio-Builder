@@ -4192,8 +4192,8 @@
       "expected": "Distinct IDs and independent private content; intentional shared references remain correct.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "d7c9375576647ab845496a580099e6c62fdf05ec",
+      "fix_version": "404.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -4589,14 +4589,14 @@
         "Copy page containing local and master-origin objects and bindings.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual V376 UI duplicated page, remapped IDs and preserved source; independent copy rename and active shared portfolio numbering (two) passed. Inline PNG control rendered exact SHA in both. For a library-bound PNG fixture editor omitted the image on original and copy despite retained asset ID, tracked RR-311; no claim legacy inactive master model was exercised. Separate observed thumbnail sizing follow-up RR-312. Six actual images.",
+      "observed": "V404 exact RR-311 replay: SVG library image and direct HTML img both render in source and copy with same PNG hash; prior selector-only failure removed. Real private/public UI insertion and duplicate and shared portfolio numbering verified. Legacy master-origin is not reachable in this active page-first path and remains NOT_RUN; no complete RR-134 PASS. Thumbnail bounds separate RR-312.",
       "expected": "New page/objects independent where required; correct shared template semantics.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
       "status": "open",
-      "execution_status": "FAIL",
+      "execution_status": "BLOCKED",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -4604,7 +4604,8 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-134/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-134/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-311/assessment.md"
       ],
       "owner_verification": {
         "status": "pending",
@@ -4614,7 +4615,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-16"
     },
     {
       "id": "RR-135",
@@ -11890,12 +11891,12 @@
         "Copy project using actual UI; inspect its image digest and related registered asset associations directly in disposable SQLite.",
         "If needed, implement a transactional explicit copy contract limited to target newly created within the same confirmed operation and only intended referenced assets; do not broaden asset access."
       ],
-      "observed": "V404 actual ordinary browser Copy PUT 200, exact new scoped association and no extra relations/files, independent copy/source edits, injected ordinary SQLite write abort PUT 503 physically and relationally non-mutating. 27 Node controls passed. RR-124 passed replay; RR-190 copy post-delete passes but reimport remains FAIL; RR-398 registered.",
+      "observed": "V404 actual ordinary browser Copy PUT 200, exact new scoped association and no extra relations/files, independent copy/source edits, injected ordinary SQLite write abort PUT 503 physically and relationally non-mutating. 27 Node controls passed. RR-124 passed replay; RR-190 copy post-delete passes but reimport remains FAIL; RR-398 registered. Reopened copy in real browser editor and deleted only copy HTTP 200; direct original associations and both PNG bytes stayed exact.",
       "expected": "Copied page remains functional and its legitimate scoped asset association is explicit, with no duplication of physical bytes or access broadening.",
       "severity": "high",
       "source_commit": "f963b8bd9c1f4292de706dfa5e319f6f8d63794c",
-      "fix_commit": null,
-      "fix_version": null,
+      "fix_commit": "d7c9375576647ab845496a580099e6c62fdf05ec",
+      "fix_version": "404.0.0",
       "status": "runtime_verified",
       "execution_status": "PASS",
       "execution_mode": "runtime",
@@ -12108,14 +12109,14 @@
         "Use RR-134 actual per-project bound PNG fixture. Compare source and duplicate native editor image node.",
         "Control exact same decoded PNG in the direct-image representation. Verify actual supported UI library insertion end to end to distinguish fixture format and native renderer bug."
       ],
-      "observed": "Real source and copy both persisted same asset linkage without visible canvas image node; inline control renders exact same bytes. No definitive supported-library root cause yet; keep separate from copy.",
+      "observed": "V404 actual fixture plus public/private UI: SVG image and inline img decoded exact PNG bytes in source and copy. Old harness only searched img. Actual upload, picker, Duplicate HTTP 200 and scoped SQLite readback all passed. No product change required; 21 Library images.",
       "expected": "Valid library-bound asset appears in original and copy without weakening URL policy or altering either stored project.",
       "severity": "high",
       "source_commit": "b3beca2bf2170bbfe4b50f38f8f15ebbeb5f1786",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-134"
@@ -12132,7 +12133,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15",
+      "updated_at": "2026-12-16",
       "source_paths": [
         "server/Frontend/src/portfolio.css",
         "server/Frontend/src/runtime.ts"
@@ -16847,12 +16848,12 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-306",
+    "current_task": "RR-311",
     "execution_summary": {
       "NOT_RUN": 33,
-      "PASS": 209,
-      "FAIL": 56,
-      "BLOCKED": 8,
+      "PASS": 210,
+      "FAIL": 54,
+      "BLOCKED": 9,
       "IN_PROGRESS": 2
     },
     "source_scope_count": 307,
@@ -16878,12 +16879,12 @@
     },
     "resume3_library_sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
     "checkpoint": {
-      "task": "RR-306",
-      "recorded_at": "2026-12-16T05:39:00.173489+00:00",
+      "task": "RR-311",
+      "recorded_at": "2026-12-16T05:43:48.754849+00:00",
       "execution_status": "PASS",
-      "input_commit": "7e5ce44331c28409ad389a0fcdda1922b37fd620",
-      "input_tree": "c8c687560c957588973d271a6cdfab758e93a335",
-      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/manifest.json"
+      "input_commit": "b3beca2bf2170bbfe4b50f38f8f15ebbeb5f1786",
+      "input_tree": "6a3ea61ed4138f4a9e6b123208e86beb351cafe0",
+      "evidence": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-311/manifest.json"
     },
     "follow_up_ids": [
       "RR-291",
@@ -16996,9 +16997,9 @@
       "RR-398"
     ],
     "follow_up_count": 108,
-    "candidate_commit": "5f2b26ff86430d9ea4a7aca869b33da572ac5a82",
-    "candidate_tree": "0af9aa684232e208f09ab368646c57b78b6a1803",
-    "candidate_version": "403.0.0",
+    "candidate_commit": "d7c9375576647ab845496a580099e6c62fdf05ec",
+    "candidate_tree": "2a6bb93763d720f91cb04c1e169d9f263d0aee31",
+    "candidate_version": "404.0.0",
     "latest_interim_build_source_commit": "ad4466621d216740d9ba153144aa251744d736bc",
     "latest_interim_build_dll_sha256": "3c48e6960cef26ab88b0d63a9244951131f5da6d9b28c612eed96f4acfbc6fca"
   }
