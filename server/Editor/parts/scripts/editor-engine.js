@@ -3466,6 +3466,8 @@
       const wrap=document.createElement('label'),name=document.createElement('span');
       name.textContent=label;wrap.style.cssText='display:flex;flex-direction:column;gap:4px';
       const input=document.createElement(type==='select'?'select':'input');input.name=key;
+      // Do not let the mirrored select's option text become part of the control name.
+      input.setAttribute('aria-label',label);
       if(type==='select'){for(const [value,text] of opts.choices){const option=document.createElement('option');option.value=value;option.textContent=text;input.append(option);}}
       else {input.type=type;if(type==='number'){input.min=String(opts.min);input.max=String(opts.max);input.step='any';input.required=true;}if(type==='text')input.maxLength=100;}
       const value=draft[key]??fallback;
