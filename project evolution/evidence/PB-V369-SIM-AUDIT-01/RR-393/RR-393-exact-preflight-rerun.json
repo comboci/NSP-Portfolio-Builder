@@ -1,0 +1,133 @@
+{
+  "task": "RR-393",
+  "recommendation": "PASS for exact registered SDK preflight only; not Windows/hosted CI, release or production acceptance.",
+  "main": "d53dba921ae2c15e2f1205eef11a216ca1d57c42",
+  "tree": "e0a3611e719390721630b613c74d32f713e5c353",
+  "prerequisitesBeforeExecution": {
+    "RR-279": "PASS"
+  },
+  "registeredPriorStatus": "NOT_RUN",
+  "toolAndWorkflow": {
+    "src": "scripts/verify-native-build-policy.cjs",
+    "sha256": "c3dc9580cb4e5e6ef002c707858ada916700f2d795c2d22490e90525e1534550",
+    "workflow": ".github/workflows/portfolio-server.yml",
+    "workflowSha256": "c496fcb4ee0c7c3e0f8e44af1e6c438f4ca62be1acb557940ca5b8ccbc17070e",
+    "workflowUsesExactToolAtLine": 27
+  },
+  "tools": [
+    "10.0.100",
+    "v24.24.0"
+  ],
+  "realSDKItemCounts": {
+    "Compile": 24,
+    "Content": 15,
+    "EmbeddedResource": 4
+  },
+  "properties": {
+    "TargetFramework": "net10.0",
+    "DefaultItemExcludes": ";**\\node_modules\\**;node_modules\\**;**\\jspm_packages\\**;jspm_packages\\**;**\\bower_components\\**;bower_components\\**;**\\packages.lock.json;tests/**;artifacts/**;outputs/**;TestResults/**;Editor/**/*.test.cjs;Editor/parts/**;Frontend/**;bin\\Release//**;obj\\Release//**;bin\\/**;obj\\/**;**/*.user;**/*.*proj;**/*.sln;**/*.slnx;**/*.vssscc;**/.DS_Store",
+    "PortfolioEditorGenerated": "obj\\portfolio-editor/Release/net10.0/portable/index.html"
+  },
+  "exactOutputMappings": [
+    {
+      "source": "Frontend/dist/portfolio-app.js",
+      "link": "EditorSource/frontend/portfolio-app.js",
+      "target": "EditorSource/frontend/portfolio-app.js",
+      "copyToBuild": "PreserveNewest",
+      "copyToPublish": "PreserveNewest",
+      "bytes": 6831907,
+      "preExistingV435PublishedSha256": "713c070f66e22b40918608fdef01a34317eda8fd977d70ea6ec001a8bb6ad1ac"
+    },
+    {
+      "source": "Frontend/dist/portfolio-module.js",
+      "link": "EditorSource/frontend/portfolio-module.js",
+      "target": "EditorSource/frontend/portfolio-module.js",
+      "copyToBuild": "PreserveNewest",
+      "copyToPublish": "PreserveNewest",
+      "bytes": 5170008,
+      "preExistingV435PublishedSha256": "12e2572dfe6cabec1f742fac1b970f46707f51341ca643520c8b0f4a8fd4b06c"
+    },
+    {
+      "source": "Frontend/dist/portfolio-account.js",
+      "link": "EditorSource/frontend/portfolio-account.js",
+      "target": "EditorSource/frontend/portfolio-account.js",
+      "copyToBuild": "PreserveNewest",
+      "copyToPublish": "PreserveNewest",
+      "bytes": 866767,
+      "preExistingV435PublishedSha256": "bf033e7c57af11de2275a697cbd4df7ba8387aca489d16a9d85f153c6f8bf1e1"
+    },
+    {
+      "source": "Frontend/dist/frontend-proof.json",
+      "link": "EditorSource/frontend/frontend-proof.json",
+      "target": "EditorSource/frontend/frontend-proof.json",
+      "copyToBuild": "PreserveNewest",
+      "copyToPublish": "PreserveNewest",
+      "bytes": 412,
+      "preExistingV435PublishedSha256": "7030d55d956a6a8c098eabedbcbdd00d8533b65f59d2f3b11611496e5c63d0a3"
+    }
+  ],
+  "preExistingPublish": {
+    "codeRelease": "4f7a7b306db35063f848b058916fb7d57e7fd38b",
+    "diffFromCurrentOnlyEvidenceOrTools": [
+      "project evolution/Project-Evolution-V15.1.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/retest-RR415/RR-279-reconciliation-assessment.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/retest-RR415/current-catalogue-controls.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/retest-RR415/current-safe-controls.log",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/retest-RR415/legacy-migrated-actual.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/retest-RR415/map-after.sha256",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/retest-RR415/server-actual-app-snapshot-actual.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/retest-RR415/source-matrix.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/retest-RR415/tool-versions.txt",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-290/V435-exact-queue-and-open-acceptance-checkpoint.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-391/RR-391-exact-rerun.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-391/rr391-exact-authoring-regression.py",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-392/RR-392-exact-readonly-rerun.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-392/rr392-exact-sqlite-regression.py",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V435-lean-delete-environment-blocker.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-409/V435-native-font-qualification.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-410/V435-preview-failure-triage-checkpoint.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-410/V435-visible-preview-healthy-and-unavailable-fonts.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-411/V435-readonly-work-rtl-observed.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-411/rr411-positive-browser-witness.cjs",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-412/V435-native-policy-gate-verified.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-412/rr412-disposable-regression.py",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-413/V435-SDK-frontend-mappings-candidate.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-413/regression-results.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-413/regression.py",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-414/V435-readonly-sqlite-audit-candidate.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-414/rr414-sqlite-regression.py",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-415/V435-map-authoring-scope-receipt.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-415/rr415-map-authoring-regression.py",
+      "scripts/prepare-iran-map.cjs",
+      "scripts/sqlite-audit.py",
+      "scripts/verify-native-build-policy.cjs"
+    ],
+    "assemblySha256": "843b2e8a7d7d3159e15b4ff380066c4e5367e989c6e31c0c3dfa614c105f6d51",
+    "point": "Previously retained genuine build bytes were rehashed only; no new native build or artifact release."
+  },
+  "rawFrontendInputsFound": 0,
+  "mappingRuns": {
+    "actual": 20,
+    "current": 14,
+    "baseline": 6,
+    "sha256": "ac9726c1c619f34b140197fc1a4fb919828da1d50ba8ba83bcf83189c68ac314"
+  },
+  "exclusionRuns": {
+    "actual": 11,
+    "sha256": "261bd651d5cf044c6141372ff31bc7a3207f547d250cf435dc5e1ee273c57d25"
+  },
+  "previousRR413EvidenceSha256": "fcdffd7e5175b5da1b30227ead705adedfa351b914017daab5a5347238947d15",
+  "realPositiveVerifierOutput": [
+    "PASS static SDK, native compiler, embedded and linked content contracts",
+    "PASS native SDK item evaluation; compile/publish and runtime NOT_RUN"
+  ],
+  "notRun": [
+    "build",
+    "publish",
+    "browser",
+    "Windows runner",
+    "GitHub-hosted CI",
+    "deployment",
+    "owner acceptance"
+  ]
+}

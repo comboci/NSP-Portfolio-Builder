@@ -15630,15 +15630,20 @@
       "source_commit": "35ae2d4b6266d89eed8d1b5cfafbd180fae5a4c6",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "runtime_verified",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-279"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/assessment.md"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-279/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-393/RR-393-exact-preflight-rerun.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-393/exact-exclusion-regressions.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-393/regression-results.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-393/rr393-exact-exclusion-regression.py",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-393/rr393-exact-mapping-regression.py"
       ],
       "owner_verification": {
         "status": "pending",
@@ -15653,7 +15658,8 @@
         "scripts/verify-native-build-policy.cjs",
         "server/NSP.Portfolio.Server.csproj",
         ".github/workflows/portfolio-server.yml"
-      ]
+      ],
+      "notes": "Exact d53dba9 registered SDK preflight after RR-279 PASS. 31 real isolated SDK controls, 24 Compile/15 Content/4 EmbeddedResource, all four explicit frontend mappings, no raw source, ordinary incorrect inputs rejected. Windows, actual GitHub CI, build and deployment not run."
     },
     {
       "id": "RR-394",
@@ -17694,13 +17700,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-392",
+    "current_task": "RR-393",
     "execution_summary": {
-      "PASS": 265,
+      "PASS": 266,
       "BLOCKED": 10,
       "FAIL": 36,
       "IN_PROGRESS": 2,
-      "NOT_RUN": 12
+      "NOT_RUN": 11
     },
     "source_scope_count": 307,
     "phase_counts": {

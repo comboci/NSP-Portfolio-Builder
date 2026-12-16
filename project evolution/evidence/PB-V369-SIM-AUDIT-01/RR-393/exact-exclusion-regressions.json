@@ -1,0 +1,73 @@
+{
+  "historicalVerifierSha256": "62f90a4e9cd00112af19b26a12c6ce20e3a2c7730fa6a111d11a3290db69a214",
+  "currentVerifierSha256": "c3dc9580cb4e5e6ef002c707858ada916700f2d795c2d22490e90525e1534550",
+  "unchangedProjectSha256": "ad9991e36f54c1c30362e28ddc76b32400088231099601bc962abb74d217b81d",
+  "controls": [
+    {
+      "case": "historical verifier on exact current XML",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(xml.includes('<DefaultItemExcludes>$(DefaultItemExcludes);tests/**;artifacts/**;outputs/**;TestResults/**;Editor/**/*.test.cjs;Editor/parts/**</DefaultItemExcludes>'))\n\n    at Object.<anonymous> (<disposable-lab>/repo/scripts/verify-native-build-policy.cjs:17:8)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+    },
+    {
+      "case": "exact current verifier on exact current XML",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "PASS static SDK, native compiler, embedded and linked content contracts\nPASS native SDK item evaluation; compile/publish and runtime NOT_RUN\n"
+    },
+    {
+      "case": "omit required $(DefaultItemExcludes)",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: DefaultItemExcludes missing required token: $(DefaultItemExcludes)\n    at Object.<anonymous> (<disposable-lab>/repo/scripts/verify-native-build-policy.cjs:22:49)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+    },
+    {
+      "case": "omit required tests/**",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: DefaultItemExcludes missing required token: tests/**\n    at Object.<anonymous> (<disposable-lab>/repo/scripts/verify-native-build-policy.cjs:22:49)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+    },
+    {
+      "case": "omit required artifacts/**",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: DefaultItemExcludes missing required token: artifacts/**\n    at Object.<anonymous> (<disposable-lab>/repo/scripts/verify-native-build-policy.cjs:22:49)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+    },
+    {
+      "case": "omit required outputs/**",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: DefaultItemExcludes missing required token: outputs/**\n    at Object.<anonymous> (<disposable-lab>/repo/scripts/verify-native-build-policy.cjs:22:49)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+    },
+    {
+      "case": "omit required TestResults/**",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: DefaultItemExcludes missing required token: TestResults/**\n    at Object.<anonymous> (<disposable-lab>/repo/scripts/verify-native-build-policy.cjs:22:49)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+    },
+    {
+      "case": "omit required Editor/**/*.test.cjs",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: DefaultItemExcludes missing required token: Editor/**/*.test.cjs\n    at Object.<anonymous> (<disposable-lab>/repo/scripts/verify-native-build-policy.cjs:22:49)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+    },
+    {
+      "case": "omit required Editor/parts/**",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: DefaultItemExcludes missing required token: Editor/parts/**\n    at Object.<anonymous> (<disposable-lab>/repo/scripts/verify-native-build-policy.cjs:22:49)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+    },
+    {
+      "case": "omit required Frontend/**",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "output": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: DefaultItemExcludes missing required token: Frontend/**\n    at Object.<anonymous> (<disposable-lab>/repo/scripts/verify-native-build-policy.cjs:22:49)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+    },
+    {
+      "case": "order and surrounding whitespace are not policy changes",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "output": "PASS static SDK, native compiler, embedded and linked content contracts\nPASS native SDK item evaluation; compile/publish and runtime NOT_RUN\n"
+    }
+  ]
+}

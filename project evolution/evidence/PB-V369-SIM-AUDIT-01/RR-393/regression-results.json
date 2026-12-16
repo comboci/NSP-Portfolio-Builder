@@ -1,0 +1,129 @@
+{
+  "scope": "real read-only .NET SDK evaluation of benign temporary MSBuild declarations; no restore, target builds, runtime, browser, CI, or deployment",
+  "baselineSha256": "de0f7ae997c25e76c24261669dd6e85983519a441c7c1bb95328a4a7f54f9e53",
+  "candidateSha256": "c3dc9580cb4e5e6ef002c707858ada916700f2d795c2d22490e90525e1534550",
+  "restoredFrontendTargetsSha256": "ef8a0c01772daf7bec1bcd25320f81126e394a5529f1dbb55a0916ef1b32c442",
+  "candidateControls": 14,
+  "results": [
+    {
+      "version": "as-committed",
+      "case": "ordinary full V435",
+      "exit": 0,
+      "output": "PASS static SDK, native compiler, embedded and linked content contracts\nPASS native SDK item evaluation; compile/publish and runtime NOT_RUN\n"
+    },
+    {
+      "version": "candidate",
+      "case": "ordinary full V435",
+      "exit": 0,
+      "output": "PASS static SDK, native compiler, embedded and linked content contracts\nPASS native SDK item evaluation; compile/publish and runtime NOT_RUN\n"
+    },
+    {
+      "version": "candidate",
+      "case": "missing explicit portfolio-app.js",
+      "exit": 1,
+      "output": "PASS static SDK, native compiler, embedded and linked content contracts\nnode:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: missing explicit Frontend content item: frontend/dist/portfolio-app.js\n    at Object.<anonymous> (<disposable-lab>/repo/scripts/verify-native-build-policy.cjs:102:12)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+    },
+    {
+      "version": "candidate",
+      "case": "missing explicit portfolio-module.js",
+      "exit": 1,
+      "output": "PASS static SDK, native compiler, embedded and linked content contracts\nnode:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: missing explicit Frontend content item: frontend/dist/portfolio-module.js\n    at Object.<anonymous> (<disposable-lab>/repo/scripts/verify-native-build-policy.cjs:102:12)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+    },
+    {
+      "version": "candidate",
+      "case": "missing explicit portfolio-account.js",
+      "exit": 1,
+      "output": "PASS static SDK, native compiler, embedded and linked content contracts\nnode:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: missing explicit Frontend content item: frontend/dist/portfolio-account.js\n    at Object.<anonymous> (<disposable-lab>/repo/scripts/verify-native-build-policy.cjs:102:12)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+    },
+    {
+      "version": "as-committed",
+      "case": "missing explicit frontend-proof.json",
+      "exit": 0,
+      "output": "PASS static SDK, native compiler, embedded and linked content contracts\nPASS native SDK item evaluation; compile/publish and runtime NOT_RUN\n"
+    },
+    {
+      "version": "candidate",
+      "case": "missing explicit frontend-proof.json",
+      "exit": 1,
+      "output": "PASS static SDK, native compiler, embedded and linked content contracts\nnode:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: missing explicit Frontend content item: frontend/dist/frontend-proof.json\n    at Object.<anonymous> (<disposable-lab>/repo/scripts/verify-native-build-policy.cjs:102:12)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+    },
+    {
+      "version": "as-committed",
+      "case": "wrong TargetPath",
+      "exit": 0,
+      "output": "PASS static SDK, native compiler, embedded and linked content contracts\nPASS native SDK item evaluation; compile/publish and runtime NOT_RUN\n"
+    },
+    {
+      "version": "candidate",
+      "case": "wrong TargetPath",
+      "exit": 1,
+      "output": "PASS static SDK, native compiler, embedded and linked content contracts\nnode:assert:152\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Frontend TargetPath mismatch: frontend/dist/portfolio-app.js\n+ actual - expected\n\n+ 'EditorSource/testing-copy/portfolio-app.js'\n- 'EditorSource/frontend/portfolio-app.js'\n\n    at Object.<anonymous> (<disposable-lab>/repo/scripts/verify-native-build-policy.cjs:96:12)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 'EditorSource/testing-copy/portfolio-app.js',\n  expected: 'EditorSource/frontend/portfolio-app.js',\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+    },
+    {
+      "version": "candidate",
+      "case": "wrong Link",
+      "exit": 1,
+      "output": "PASS static SDK, native compiler, embedded and linked content contracts\nnode:assert:152\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Frontend Link mismatch: frontend/dist/portfolio-app.js\n+ actual - expected\n\n+ 'EditorSource/testing-copy/portfolio-app.js'\n- 'EditorSource/frontend/portfolio-app.js'\n\n    at Object.<anonymous> (<disposable-lab>/repo/scripts/verify-native-build-policy.cjs:97:12)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 'EditorSource/testing-copy/portfolio-app.js',\n  expected: 'EditorSource/frontend/portfolio-app.js',\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+    },
+    {
+      "version": "candidate",
+      "case": "wrong output copy",
+      "exit": 1,
+      "output": "PASS static SDK, native compiler, embedded and linked content contracts\nnode:assert:152\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Frontend output copy mismatch: frontend/dist/portfolio-app.js\n+ actual - expected\n\n+ 'Never'\n- 'PreserveNewest'\n\n    at Object.<anonymous> (<disposable-lab>/repo/scripts/verify-native-build-policy.cjs:98:12)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 'Never',\n  expected: 'PreserveNewest',\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+    },
+    {
+      "version": "candidate",
+      "case": "wrong publish copy",
+      "exit": 1,
+      "output": "PASS static SDK, native compiler, embedded and linked content contracts\nnode:assert:152\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Frontend publish copy mismatch: frontend/dist/portfolio-app.js\n+ actual - expected\n\n+ 'Never'\n- 'PreserveNewest'\n\n    at Object.<anonymous> (<disposable-lab>/repo/scripts/verify-native-build-policy.cjs:99:12)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 'Never',\n  expected: 'PreserveNewest',\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+    },
+    {
+      "version": "candidate",
+      "case": "duplicate frontend Content",
+      "exit": 1,
+      "output": "PASS static SDK, native compiler, embedded and linked content contracts\nnode:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: duplicate Frontend content item: frontend/dist/portfolio-app.js\n    at Object.<anonymous> (<disposable-lab>/repo/scripts/verify-native-build-policy.cjs:94:12)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+    },
+    {
+      "version": "candidate",
+      "case": "unrelated alias to frontend output",
+      "exit": 1,
+      "output": "PASS static SDK, native compiler, embedded and linked content contracts\nnode:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: unexpected Frontend content item: ../global.json\n    at Object.<anonymous> (<disposable-lab>/repo/scripts/verify-native-build-policy.cjs:93:12)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+    },
+    {
+      "version": "as-committed",
+      "case": "raw Frontend in Compile",
+      "exit": 0,
+      "output": "PASS static SDK, native compiler, embedded and linked content contracts\nPASS native SDK item evaluation; compile/publish and runtime NOT_RUN\n"
+    },
+    {
+      "version": "candidate",
+      "case": "raw Frontend in Compile",
+      "exit": 1,
+      "output": "PASS static SDK, native compiler, embedded and linked content contracts\nnode:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: Compile must not include Frontend inputs\n    at Object.<anonymous> (<disposable-lab>/repo/scripts/verify-native-build-policy.cjs:87:12)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+    },
+    {
+      "version": "as-committed",
+      "case": "raw Frontend in Content",
+      "exit": 0,
+      "output": "PASS static SDK, native compiler, embedded and linked content contracts\nPASS native SDK item evaluation; compile/publish and runtime NOT_RUN\n"
+    },
+    {
+      "version": "candidate",
+      "case": "raw Frontend in Content",
+      "exit": 1,
+      "output": "PASS static SDK, native compiler, embedded and linked content contracts\nnode:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: unexpected Frontend content item: frontend/src/rr393ordinaryfixture.txt\n    at Object.<anonymous> (<disposable-lab>/repo/scripts/verify-native-build-policy.cjs:93:12)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+    },
+    {
+      "version": "as-committed",
+      "case": "raw Frontend in EmbeddedResource",
+      "exit": 0,
+      "output": "PASS static SDK, native compiler, embedded and linked content contracts\nPASS native SDK item evaluation; compile/publish and runtime NOT_RUN\n"
+    },
+    {
+      "version": "candidate",
+      "case": "raw Frontend in EmbeddedResource",
+      "exit": 1,
+      "output": "PASS static SDK, native compiler, embedded and linked content contracts\nnode:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: EmbeddedResource must not include Frontend inputs\n    at Object.<anonymous> (<disposable-lab>/repo/scripts/verify-native-build-policy.cjs:87:12)\n    at Module._compile (node:internal/modules/cjs/loader:1941:14)\n    at Object..js (node:internal/modules/cjs/loader:2072:10)\n    at Module.load (node:internal/modules/cjs/loader:1663:32)\n    at Module._load (node:internal/modules/cjs/loader:1453:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n"
+    }
+  ]
+}
