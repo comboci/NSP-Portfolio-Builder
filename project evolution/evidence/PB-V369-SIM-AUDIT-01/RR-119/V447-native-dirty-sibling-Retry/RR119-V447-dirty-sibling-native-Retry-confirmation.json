@@ -1,0 +1,167 @@
+{
+  "task": "RR119",
+  "scope": "Separate native V447 before-snapshot startup-error Retry versus genuinely dirty sibling host; no code changes or broad closure",
+  "release": "1edcc139ce36a5e2d7688a8c086b033f7e295e6a",
+  "tree": "c4e4b47cc1df4105d847a08082abfdb7ead5e1b2",
+  "native": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "447.0.0",
+    "managedInputSha256": "0c608762556bb9207cec393ef14f4d89f663154352e6ba8b2b513f4b797592c1",
+    "editorInputSha256": "182d2fa958d13e08c67adeb1647cb8f9db4275482fc97e2e20778cbe3b8b67a8",
+    "files": 16,
+    "runtime": "NOT_RUN",
+    "packageListSHA256": "3ed51ad705b88dd23df0ea064ba5d718f90283724fd5ca533424c32afc6c0f36"
+  },
+  "source": "Exact V447 server/Editor/parts/scripts/v74-storage.js b3ebb3a2e5e0c0f3658d99ff66ad6468aedbd6c9: built-in retry calls real location.reload; normal beforeunload on recovery may guard globally. Sibling's dirty state is verified; not attributed to B's specific listener.",
+  "qualification": "Real trusted visible Retry pointer in isolated Chromium with ordinary contained layout pair. Both roots independent, not a forced hidden click. Genuine native beforeunload observed and dismissed once. No confirmation accepted or loss forced; no outer navigation took place. Native browser prompt attested by event; PNGs show before/after actual product viewport, not browser chrome overlay. SQLite no writes.",
+  "observations": {
+    "status": "OBSERVED",
+    "attempt": "sibling-retry",
+    "artifactSHA256": "ef71d9f6e8c1488fff3a80a2183dc9314acc3578e7a01aafa23e518c5a2eb417",
+    "seedSha": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+    "results": {
+      "before": {
+        "documentMarker": "ddadc84f-2320-4307-b9e0-6a0b395c0ce9",
+        "view": {
+          "a": {
+            "children": 26,
+            "root": true,
+            "loading": false,
+            "recovery": true,
+            "headings": [
+              "بازیابی منبع ذخیره‌سازی"
+            ]
+          },
+          "b": {
+            "children": 52,
+            "root": true,
+            "loading": false,
+            "recovery": false,
+            "headings": [
+              "کوئری‌های رزومه"
+            ]
+          }
+        },
+        "draftVisible": true,
+        "outerCounter": 1,
+        "hit": {
+          "inA": true,
+          "outer": "a"
+        },
+        "db": {
+          "revision": 5,
+          "workspace": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "page": "9fca2ed1f5fdd9128779121e6294303e52e337f9ac40fa9adfdad04c5a4c132a",
+          "asset": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "integrity": "ok",
+          "fk": []
+        }
+      },
+      "authoritativeModule": "f25908d8aefd25466915c86cb5159cfa96964882e3b30ce22b1224d72e99b1b7",
+      "fixtureBundle": "22e29eab3f342f68cb918ea620015d89d12c47f1a06d1c1d772e04d2ac4c85e0",
+      "after": {
+        "click": {
+          "clicked": true
+        },
+        "marker": "ddadc84f-2320-4307-b9e0-6a0b395c0ce9",
+        "events": [
+          {
+            "event": "product-retry-click",
+            "trusted": true
+          },
+          {
+            "event": "product-retry-click",
+            "trusted": false
+          },
+          {
+            "event": "beforeunload",
+            "defaultPrevented": true,
+            "returnValue": ""
+          }
+        ],
+        "draftNow": "RR119 پیش‌نویس آزمایشی میزبان ب",
+        "sameDraftNode": true,
+        "sameB": true,
+        "counter": "1",
+        "outerLoads": 0,
+        "dialogEvents": [
+          {
+            "type": "beforeunload",
+            "action": "dismissed, never accepted"
+          }
+        ],
+        "view": {
+          "a": {
+            "children": 26,
+            "root": true,
+            "loading": false,
+            "recovery": true,
+            "headings": [
+              "بازیابی منبع ذخیره‌سازی"
+            ]
+          },
+          "b": {
+            "children": 52,
+            "root": true,
+            "loading": false,
+            "recovery": false,
+            "headings": [
+              "کوئری‌های رزومه"
+            ]
+          }
+        },
+        "db": {
+          "revision": 5,
+          "workspace": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "page": "9fca2ed1f5fdd9128779121e6294303e52e337f9ac40fa9adfdad04c5a4c132a",
+          "asset": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "integrity": "ok",
+          "fk": []
+        }
+      }
+    },
+    "screenshots": [
+      {
+        "name": "01-A-recovery-with-B-uncommitted-query",
+        "bytes": 156835,
+        "sha256": "693898b281164e7a8e6ffec101e989f10e09617aa9984024458870b5bf065580"
+      },
+      {
+        "name": "02-after-native-retry-dialog-decision",
+        "bytes": 147424,
+        "sha256": "e677dc19a02bba9182ac098a06fb3165ade95f24f0cf624d135f3d17ed49b50b"
+      }
+    ],
+    "network": [],
+    "pageErrors": [],
+    "health": {
+      "status": "ready",
+      "service": "NSP.Portfolio.Server",
+      "schema": 3,
+      "databaseProvider": "SQLite",
+      "version": "447.0.0",
+      "browserVersion": 447,
+      "protocol": "http",
+      "releaseId": null,
+      "commit": null
+    },
+    "browser": "151.0.7922.34",
+    "integrity": "ok",
+    "foreignKeys": [],
+    "utc": "2026-12-17T05:41:42.259Z"
+  },
+  "imgs": {
+    "rr119-v447-sibling-retry-01-A-recovery-with-B-uncommitted-query.png": {
+      "git": "2687e493f5bbe4b20981606ccac7de778f0703c1",
+      "sha256": "3762e5cb1c23cd4d5462713f0f40eb70081064d3245387bb84f15b1f47f4e577",
+      "bytes": 20056
+    },
+    "rr119-v447-sibling-retry-02-after-native-retry-dialog-decision.png": {
+      "git": "9407be67031c95178a534369c3c68f0b8d88d313",
+      "sha256": "89a159445989cf88f974a66394e6aa8bbbe0c557dcebdbd58db603d9fe10ca30",
+      "bytes": 19194
+    }
+  }
+}
