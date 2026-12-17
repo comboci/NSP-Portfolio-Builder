@@ -1,0 +1,71 @@
+{
+  "task": "I18N-FR-061",
+  "timestamp": "2026-12-17T15:54:17.839Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "137fbbc0e85429f1c8b092b5d6c7ef52f330dd2a",
+  "status": "PASS",
+  "testedProduct": "V485",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "485.0.0",
+    "managedInputSha256": "4b99b6a63266dfecb0c288eca9dc2fc78302b6d957f84f906d9ef5133ad15931",
+    "editorInputSha256": "fcd5adfcf5ca04c4e58f930562f81747d9e928b5e3f461bb1dcd62c90b4e7221",
+    "files": 16,
+    "runtime": "NOT_RUN"
+  },
+  "baseSourceCompared": [
+    {
+      "path": "server/Editor/parts/scripts/v137-page-first-model.js",
+      "base": "fae078ba2bed121040182d527055f34f0a9b6c76"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "base": "3b0123dab3fb1b1802f5c413e064435cc8fb66be"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "base": "dee03e5270b25ba5973f1442c2706fdd8e3d08ed"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "base": "2b1d0207141b7f3317703caf2a872bcdc10e28eb"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "base": "27c1f6b637d0e4991916ddd200263be71f10f015"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "base": "7af731de7b5ef608a5d5d9bf4b607c4079698563"
+    }
+  ],
+  "browser": {
+    "output": [
+      {
+        "test": "instructions-en",
+        "caption": "English introductory instructions in actual template designer",
+        "sha256": "e9508686b7e0886d729a14ca0d49df35aa6655c6efbb7c72e325649f873f97cb"
+      },
+      {
+        "test": "instructions-fa",
+        "caption": "Persian introduction after live switch",
+        "sha256": "de9dc0e12a96e76320edf578d6b15e91a95de6b9cffb4ed9d759196d74f73988"
+      }
+    ],
+    "analysedSink": "Template Designer intro paragraph",
+    "actualLocales": [
+      "en",
+      "fa",
+      "en"
+    ],
+    "sqliteIdentical": true,
+    "localeOnlyWrites": 0,
+    "actualEn": "To create a group or template, use the group’s ⋮ menu or right-click. Drag and drop to rearrange the tree.",
+    "actualFa": "برای ساخت گروه یا قالب از منوی ⋮ کنار گروه یا کلیک راست استفاده کنید. جابه‌جایی درخت با کشیدن و رهاکردن انجام می‌شود."
+  },
+  "screenshots": [
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-061-instructions-en.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-061-instructions-fa.png"
+  ],
+  "source": "Scoped only authored Template Designer instruction paragraph; actual native runtime translated text in live EN→FA→EN; no generic data classification, no source changes beyond label and canonical version."
+}

@@ -600,7 +600,7 @@
    (!query||(t.name+' '+groupPath(t.categoryId).join(' ')).toLocaleLowerCase().includes(query)));
   const cards=shown.slice(0,30).map(templateCard).join('');
   return '<section class="v206-library" aria-label="کتابخانه قالب‌های صفحه">'+
-   '<div class="v206-library-head"><div><h2>طراحی قالب‌ها</h2><p class="muted">برای ساخت گروه یا قالب از منوی ⋮ کنار گروه یا کلیک راست استفاده کنید. جابه‌جایی درخت با کشیدن و رهاکردن انجام می‌شود.</p></div></div>'+
+   '<div class="v206-library-head"><div><h2>طراحی قالب‌ها</h2><p class="muted" data-pb-template-instructions>برای ساخت گروه یا قالب از منوی ⋮ کنار گروه یا کلیک راست استفاده کنید. جابه‌جایی درخت با کشیدن و رهاکردن انجام می‌شود.</p></div></div>'+
    '<div class="v206-searchrow"><label>جستجو در گروه‌ها و قالب‌ها <input type="search" data-v137-search value="'+html(searchQuery)+'" placeholder="نام گروه یا قالب..."></label></div>'+
    '<div class="v206-library-workspace"><aside class="v206-sidebar" aria-label="درخت گروه‌بندی قالب‌ها">'+
     '<div class="v206-sidebar-heading" data-v210-drop-kind="root" data-v210-drop-id="" title="گروه را برای بازگشت به ریشه روی این سربرگ رها کنید"><strong>'+v213FolderIcon+'<span>گروه‌بندی قالب‌ها</span></strong>'+
