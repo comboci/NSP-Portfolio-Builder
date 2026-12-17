@@ -1607,13 +1607,14 @@ function translateTools(host:HTMLElement,en:boolean){
  };
  const imageCount='.v222-explorer :is([data-v222-results-count],[data-v222-selection-count],[data-v222-delete-count])';
  const imageCountFormat=new Intl.NumberFormat(en?'en':'fa');
+ const styleLibraryGuide='.v93-style-library [data-pb-style-library-guide],.v93-style-library [data-pb-style-library-uses]';
  const portfolioCommands='.v223-pf-tree .v258-pf-actions > button,.v223-pf-tree .v223-pf-menu > button';
  const portfolioCardChrome='.v223-pf-tree .v223-pf-open,.v223-pf-tree [data-pb-portfolio-more],.v223-pf-tree [data-pb-portfolio-empty]';
  const portfolioPageHeadings='.v223-pf-tree .v225-page-grid > thead th[scope=col]';
  const portfolioPageControls='.v223-pf-tree .v225-no-pages,.v223-pf-tree .v232-page-row,.v223-pf-tree .v232-open-page,.v223-pf-tree [data-pb-page-template-status]';
  const portfolioCounts='.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]';
  const dictionary=en?words:faControls;
- const selectors=en?[tools,templateSearch,imageEditor,imageCount,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools+','+imageCount+','+imageEditor;
+ const selectors=en?[tools,templateSearch,imageEditor,imageCount,styleLibraryGuide,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools+','+imageCount+','+imageEditor;
  // Treat every authored editing subtree as content, including empty and
  // plaintext-only contenteditable. Inherited editing can start at the host.
  const protectedContent='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable],.pb-source';
@@ -1638,6 +1639,11 @@ function translateTools(host:HTMLElement,en:boolean){
   return Object.hasOwn(dictionary,label)?dictionary[label]:!en&&Object.hasOwn(officePersian,label)?officePersian[label]:en&&label.startsWith(usedPrefix)?'Reassign these pages first — '+label.slice(usedPrefix.length):label;
  };
  function uiText(el:Element,label:string){
+  if(en&&el.matches(styleLibraryGuide)){
+   if(el.hasAttribute('data-pb-style-library-guide'))return 'Styles are shared across projects and templates. Linked text gets its color, font, size, and weight from this library. Object size and position stay independent.';
+   const count=el.getAttribute('data-pb-style-library-uses')??'';
+   if(/^\d+$/.test(count)&&Number.isSafeInteger(Number(count)))return 'Linked text objects: '+imageCountFormat.format(Number(count))+' · Changes apply across projects.';
+  }
   if(el.matches(imageEditor)){
    const tile=/^(برش و ماسک تصویر|فیلترهای غیرمخرب تصویر) — Tile (\d+)$/.exec(label);
    if(tile)return (en?t(tile[1]):tile[1])+' — '+(en?'Tile ':'کاشی ')+tile[2];

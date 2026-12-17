@@ -872,13 +872,13 @@ function v93StyleLibraryView(){
    field('نام استایل','name',s.name)+field('فونت','fontFamily',s.fontFamily)+
    field('اندازه (px)','fontSize',s.fontSize,'number')+field('رنگ','color',s.color,'color')+
    '<div><label>ضخامت</label><select '+attr+' data-v93-field="fontWeight"><option value="normal" '+(s.fontWeight==='normal'?'selected':'')+'>معمولی</option><option value="bold" '+(s.fontWeight==='bold'?'selected':'')+'>ضخیم</option></select></div></div>'+
-   '<div class="toolbar"><span class="muted">متن‌های متصل: '+uses+' · تغییرات در همه پروژه‌ها جاری می‌شود.</span>'+
+   '<div class="toolbar"><span class="muted" data-pb-style-library-uses="'+uses+'">متن‌های متصل: '+uses+' · تغییرات در همه پروژه‌ها جاری می‌شود.</span>'+
    '<button class="btn" type="button" data-ge13-layout-style="'+esc(s.id)+'" '+(vGeStyleBatch?'disabled':'')+'>بازآرایی Auto Layout همهٔ پورتفولیوهای پروژهٔ باز</button>'+
    (pending?'<button class="btn" type="button" data-ge27-reflow-style="'+esc(s.id)+'" '+(vGeStyleBatch?'disabled':'')+'>بازآرایی پورتفولیوی فعال ('+pending+')</button>':'')+
    '<button class="btn danger" type="button" data-v93-delete="'+esc(s.id)+'" '+(uses?'disabled title="ابتدا اتصال متن‌ها را بردارید"':'')+'>حذف</button></div></article>';
  }).join('');
  return '<section class="v93-style-library"><h2>کتابخانه استایل مرکزی</h2>'+
-  '<p class="muted">استایل‌های مشترک برای همه پروژه‌ها و قالب‌ها؛ متن‌های متصل رنگ، فونت، اندازه و ضخامت را مستقیماً از اینجا می‌خوانند. ابعاد و موقعیت عنصر مستقل باقی می‌مانند.</p>'+
+  '<p class="muted" data-pb-style-library-guide>استایل‌های مشترک برای همه پروژه‌ها و قالب‌ها؛ متن‌های متصل رنگ، فونت، اندازه و ضخامت را مستقیماً از اینجا می‌خوانند. ابعاد و موقعیت عنصر مستقل باقی می‌مانند.</p>'+
   '<div class="panel"><h3>استایل جدید</h3><div class="v93-style-grid">'+
   '<div><label>نام</label><input id="v93-new-name" maxlength="80" placeholder="عنوان اصلی"></div>'+
   '<div><label>فونت</label><input id="v93-new-font" value="Tahoma">'+window.NspFontPicker.button(false)+'</div>'+

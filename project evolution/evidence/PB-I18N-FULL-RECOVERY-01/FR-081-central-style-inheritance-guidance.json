@@ -1,0 +1,84 @@
+{
+  "task": "I18N-FR-081",
+  "timestamp": "2026-12-17T18:11:25.537Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "b167a2954006f50b87af456eaeee86ba70f28375",
+  "status": "PASS",
+  "testedProduct": "V503",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "503.0.0",
+    "managedInputSha256": "f88971bb2e147121dfd608eeb9476813b34e106d1f6d1996196ff52fe4374e99",
+    "editorInputSha256": "3349dab3b8d63eba10ff496d1036d7b3760e95e5553435be7967d9d253d163da",
+    "files": 16,
+    "runtime": "Verified separately in real Chromium",
+    "serverSha256": "12a7832c76b22ac074cb232b71d2307c5f5d05c1319493fb9feb05b5fe7dd1e9"
+  },
+  "baseSourceCompared": {
+    "head": "b167a2954006f50b87af456eaeee86ba70f28375",
+    "files": [
+      [
+        "deployment.manifest.json",
+        "b2e05d01dafb2a4e9fde92a1c0bcd7591f43b5da"
+      ],
+      [
+        "server/Frontend/package-lock.json",
+        "23c9c8ebd3d250444f12acfc116af5ecc3b97ab7"
+      ],
+      [
+        "server/Frontend/package.json",
+        "3b3e7355ae6817012d1bb497e4370fffc01658ee"
+      ],
+      [
+        "server/NSP.Portfolio.Server.csproj",
+        "a8ea7d7d2f652cbea01388855448a9b971515fa0"
+      ],
+      [
+        "server/Editor/parts/scripts/app-bootstrap.js",
+        "c50cf27fbc870869c1caa3951fea8cc890b8b6be"
+      ],
+      [
+        "server/Frontend/src/language.tsx",
+        "3f4a0749c782433c520a6d73f39b0c706e37bb36"
+      ]
+    ]
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr081-en-style-guide",
+        "caption": "English style inheritance guidance and zero-use count; user name and draft unchanged.",
+        "sha256": "6ef8ed8df62da2eb1d81cf14534d40300f78e883e519633a3c373466534b1214"
+      },
+      {
+        "test": "fr081-fa-style-guide",
+        "caption": "Persian guidance after live locale switch; stored name and typed draft retained.",
+        "sha256": "2c3622d03b356ed140c423d180f00c793a89f8df66aa8fdee7d2c985fdfaafc8"
+      }
+    ],
+    "styleCreatedViaUi": true,
+    "linkedObjectCount": 0,
+    "guidanceBothLocales": true,
+    "liveLocaleSwitchPreservedStyleNameAndDraft": true,
+    "sqliteRevisionAndPayloadHashUnchangedByLanguageSwitch": true,
+    "notClaimed": "Applying a style to documents is separately tested in FR-090."
+  },
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr081-en-style-guide.png",
+      "sha256": "6ef8ed8df62da2eb1d81cf14534d40300f78e883e519633a3c373466534b1214",
+      "caption": "English style inheritance guidance and zero-use count; user name and draft unchanged."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr081-fa-style-guide.png",
+      "sha256": "2c3622d03b356ed140c423d180f00c793a89f8df66aa8fdee7d2c985fdfaafc8",
+      "caption": "Persian guidance after live locale switch; stored name and typed draft retained."
+    }
+  ],
+  "source": [
+    "server/Editor/parts/scripts/app-bootstrap.js:863–889: typed usage marker and style guidance on the actual library view",
+    "server/Frontend/src/language.tsx:1579–1650: translate only marked style guidance and usage; no user input, setting or document mutation"
+  ],
+  "isolation": "Loopback-only network, synthetic SQLite, no production data, no Office calls."
+}
