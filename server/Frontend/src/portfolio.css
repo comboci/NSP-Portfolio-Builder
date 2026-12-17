@@ -1,7 +1,7 @@
 :host{display:block;min-width:0;color:#1f2937;font:14px Tahoma,Arial,sans-serif;direction:rtl}
 *{box-sizing:border-box}.pb-runtime-body{min-width:0;container:portfolio / inline-size}.pb-source{display:none!important}
 .pb-source.pb-engine-source{display:block!important;position:fixed;inset:0;visibility:hidden;pointer-events:none;z-index:-1;overflow:hidden}
-[data-pb-runtime-host]>:not(.pb-source):not([data-pb-react-root]):not(.pb-print-host):not(.v223-page-context):not(.nsp-tray-menu.pb-imperative):not(.v81-picker-backdrop.pb-imperative):not([data-v13-text-measure].pb-imperative[aria-hidden=true][inert]):not([data-ge09-measure].ge09-measure.no-print.pb-imperative[aria-hidden=true][inert]):not(#v37-print-snapshot.pb-imperative[aria-hidden=true][inert][data-print-measure=true]){display:none!important}
+[data-pb-runtime-host]>:not(.pb-source):not([data-pb-react-root]):not(.pb-print-host):not(.v223-page-context):not(.v222-context):not(.v222-lightbox):not(.nsp-tray-menu.pb-imperative):not(.v81-picker-backdrop.pb-imperative):not([data-v13-text-measure].pb-imperative[aria-hidden=true][inert]):not([data-ge09-measure].ge09-measure.no-print.pb-imperative[aria-hidden=true][inert]):not(#v37-print-snapshot.pb-imperative[aria-hidden=true][inert][data-print-measure=true]){display:none!important}
 /* Measurement roots are laid out for preflight but remain inaccessible and offscreen. */
 [data-pb-runtime-host]>[data-ge09-measure].ge09-measure.no-print.pb-imperative[aria-hidden=true][inert],
 [data-pb-runtime-host]>#v37-print-snapshot.pb-imperative[aria-hidden=true][inert][data-print-measure=true]{position:fixed!important;left:-100000px!important;right:auto!important;top:0!important;visibility:hidden!important;pointer-events:none!important;overflow:hidden!important}
@@ -100,4 +100,73 @@
 @media screen and (max-width:900px){
  .pb-imperative .v16-no-pinned .v16-auto-tabs{overflow-x:auto;max-width:100%;scrollbar-width:thin}
  .pb-imperative .v16-no-pinned .v16-edge-tab{flex:none;padding:5px 9px}
+}
+
+/* Catalog screens are mounted inside the same shadow root as the designer. */
+@media screen{
+ .pb-sidebar:not(.ant-layout-sider-collapsed) .ant-menu-inline .ant-menu-item{padding-inline-start:24px!important;padding-inline-end:10px!important}
+ .pb-sidebar:not(.ant-layout-sider-collapsed) .ant-menu-title-content{font-size:13px}
+ .pb-content .pb-imperative:has(>:is(.v206-library,.v222-explorer,.v93-style-library,.v353-components-library,.work-research,.v223-pf-tree,[data-nsp-component-editor])){background:transparent;overflow-wrap:normal;container:pbcollection / inline-size}
+ .pb-imperative :is(.v206-library,.v222-explorer,.v93-style-library,.work-research,.v353-components-library) h2,.pb-settings>h2{font-size:21px;line-height:1.55;margin:0 0 12px;color:#18384b}
+ .pb-imperative .v206-gallery{padding:0;min-width:0;margin:0;max-width:none}
+ .pb-imperative .v206-searchrow input{max-width:460px}
+ .pb-imperative .v222-explorer-heading{flex-wrap:wrap;gap:8px 18px}
+ .pb-imperative .v222-results,.pb-imperative .v206-library-workspace>*{min-width:0}
+ .pb-imperative .v222-image-grid{grid-template-columns:repeat(auto-fill,minmax(min(204px,100%),1fr));gap:14px}
+ .pb-imperative .v222-image-card{background:white;border:1px solid #d5e1e9;border-radius:10px;padding:10px;box-shadow:0 2px 6px #19344a08}
+ .pb-imperative .v222-image-card:has(input:checked){outline:2px solid #13837d}
+ .pb-imperative .v222-image-card .v222-image-preview{height:148px;padding:0;overflow:hidden;background:#eff4f7}
+ .pb-imperative .v222-image-preview img{height:100%;width:100%;object-fit:contain}
+ .pb-imperative .v222-image-card .toolbar{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px}
+ .pb-imperative .v222-image-card .toolbar button{font-size:11px;padding:5px 7px;white-space:normal}
+ .pb-imperative .v222-gallery-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+ .pb-imperative .v222-gallery-toolbar button{font-size:12px;padding:6px 9px}
+ .pb-imperative .v93-style-grid{grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));align-items:start}
+ .pb-imperative .v93-style-grid :is(input,select){min-height:34px}
+ .pb-imperative .v93-style-grid input[type=color]{padding:3px}
+ .pb-imperative .work-research{margin-inline:auto;max-width:100%}
+ .pb-imperative .work-tabs{padding:5px;gap:5px;border:1px solid #d6e3ea;border-radius:9px}
+ .pb-imperative .work-tabs button{width:auto;margin:0;padding:8px 12px}
+ .pb-imperative .work-research :is(.work-two-cols,.work-ideas)>*{min-width:0;overflow-wrap:anywhere}
+ .pb-imperative .v353-components-library .v227-component-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(275px,100%),1fr));gap:12px}
+ .pb-imperative .v353-components-library .v227-component-item{padding:14px;display:grid;gap:8px;align-content:start;color:#1c4257;background:#f8fbfd;border:1px solid #d2e1ea;border-radius:10px;overflow-wrap:anywhere}
+ .pb-imperative .v353-components-library .v227-component-actions{display:flex;flex-wrap:wrap;gap:5px}
+ .pb-imperative .v353-components-library .v227-component-actions button{width:auto;flex:none;border:1px solid #bfd4dc;color:#175577;background:white;font-size:12px;border-radius:6px;padding:6px 9px}
+ .pb-imperative .v353-components-library .v227-component-actions button:hover{background:#e2f4f2}
+ .pb-imperative [data-library-copy-status]{color:#076858;font-weight:600}
+ .pb-project-table .ant-table-cell{white-space:normal;overflow-wrap:anywhere}
+ .pb-project-table .pb-project-link{padding:0;max-width:100%;white-space:normal;height:auto;text-align:start}
+ .pb-project-table .pb-actions{gap:5px}
+ .pb-project-table .pb-actions .ant-btn{padding-inline:9px;height:30px;font-size:12px}
+ .pb-project-table .v223-pf-tree{margin:0;padding:6px 16px 6px 4px;direction:rtl}
+ .pb-project-table .v223-pf-item{margin-block:6px;background:#fff;border:1px solid #d8e5eb;border-inline-start:3px solid #599995;border-radius:8px;padding:6px 12px}
+ .pb-project-table .v223-pf-top,.pb-project-table .v258-pf-actions,.pb-project-table .v223-pf-open{display:flex;align-items:center;flex-wrap:wrap;gap:7px;min-width:0}
+ .pb-project-table .v258-pf-actions{margin-inline-start:auto}
+ .pb-project-table .v223-pf-open{flex:1;font-weight:600}
+ .pb-project-table .v243-pf-count{font-size:11px;padding:3px 7px;background:#e6f3ef;border-radius:10px;white-space:nowrap}
+ .pb-project-table .v223-pf-tools[open] .v223-pf-menu{position:static;display:flex;flex-direction:row;flex-wrap:wrap;gap:5px;box-shadow:none}
+ .pb-project-table .v225-page-grid-scroll{overflow:auto;max-height:none;height:auto}
+ .pb-project-table .v225-page-grid{min-width:0;width:100%;table-layout:fixed}
+ .pb-project-table .v225-page-grid td{overflow-wrap:anywhere}
+ .pb-project-table .v225-page-grid td:first-child{width:auto}
+ .pb-project-table .v225-page-grid td time{white-space:normal}
+ .pb-project-table .v232-open-page{margin-inline-start:8px}
+ .pb-settings .pb-settings-panel{padding:18px 20px;margin-block:14px;background:#fff;border:1px solid #d7e3eb;border-radius:10px}
+ .pb-settings .pb-settings-panel h3{margin:0 0 10px;font-size:17px}
+ .pb-settings .pb-settings-panel .pb-actions{gap:7px;margin-block:10px}
+ .pb-settings .pb-office-settings{direction:ltr;text-align:left}
+ .pb-settings .pb-office-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;direction:ltr}
+ .pb-settings .pb-office-fields>*{min-width:0;margin:0}
+ .pb-settings .pb-office-fields input{direction:ltr;text-align:left}
+ .pb-settings .pb-office-fields .ant-form-item-row{display:block}
+ .pb-settings .pb-office-fields .ant-form-item-label{display:block;text-align:left;padding-bottom:4px}
+ .pb-settings .pb-office-settings .pb-actions{justify-content:flex-start}
+}
+@container pbcollection (max-width:760px){
+ .pb-imperative .v206-library-workspace,.pb-imperative .v222-layout,.pb-imperative .work-research :is(.work-two-cols,.work-ideas){grid-template-columns:minmax(0,1fr)}
+ .pb-imperative :is(.v206-sidebar,.v222-tree-sidebar){max-height:34dvh;overflow:auto;position:relative;top:auto}
+}
+@container portfolio (max-width:850px){
+ .pb-settings .pb-office-fields{grid-template-columns:minmax(0,1fr)}
+ .pb-settings .pb-settings-panel{padding:12px}
 }

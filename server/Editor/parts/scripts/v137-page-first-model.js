@@ -821,12 +821,23 @@ function componentFromSelection(list,name){
  }
 function componentsPage(){
  const entries=components().filter(d=>!d.nspBase);
- return '<section class="panel v353-components-library"><h2>کامپوننت‌های من ('+entries.length+')</h2>'+
+ const definitions=V.nsp?.definitionEditor?.list?.()||[];
+ const copyButton=id=>'<button type="button" data-v137-action="copy-library-component" data-v137-id="'+html(id)+'">کپی</button>';
+ const registry='<h3>کامپوننت‌های NSP ('+definitions.length+')</h3><div class="v227-component-grid">'+definitions.map(d=>{
+  const id=html(d.id),published=d.nspStatus==='published';
+  return '<article class="v227-component-item"><strong><bdi>'+html(d.name)+'</bdi> · v'+Number(d.nspVersion||1)+'</strong>'+
+   '<small>'+(published?'منتشرشده':'پیش‌نویس')+'</small><div class="v227-component-actions">'+
+   (published?copyButton(d.id)+'<button type="button" data-v137-action="insert-nsp-library" data-v137-id="'+id+'">درج در صفحه</button>':'')+
+   '<button type="button" data-nsp-def-action="duplicate" data-nsp-def-id="'+id+'">تکثیر</button>'+
+   '<button type="button" data-nsp-def-action="edit" data-nsp-def-id="'+id+'">ویرایش</button></div></article>';
+ }).join('')+'</div>';
+ return '<section class="panel v353-components-library"><h2>کامپوننت‌های من</h2>'+registry+
+  '<p role="status" data-library-copy-status aria-live="polite"></p><h3>کامپوننت‌های شخصی ('+entries.length+')</h3>'+
   '<p class="muted">برای ساخت کامپوننت جدید، آبجکت‌های صفحه را انتخاب کنید و از منوی انتخاب «تبدیل انتخاب به کامپوننت» استفاده کنید. برای درج کامپوننت ذخیره‌شده روی نام آن کلیک کنید.</p>'+
   (entries.length?'<div class="v227-component-grid">'+entries.map(c=>
    '<div class="v227-component-item"><button type="button" class="v227-component-button" data-v137-action="insert-component" data-v137-id="'+html(c.id)+'" title="درج کامپوننت در صفحه">'+
    '<span class="v227-component-icon" aria-hidden="true">▣</span><span>'+html(c.name)+' · v'+(c.geRevision||1)+'</span></button>'+
-   '<div class="v227-component-actions"><button type="button" data-v137-action="edit-component" data-v137-id="'+html(c.id)+'">ویرایش</button>'+
+   '<div class="v227-component-actions">'+copyButton(c.id)+'<button type="button" data-v137-action="edit-component" data-v137-id="'+html(c.id)+'">ویرایش</button>'+
    '<button type="button" data-v137-action="component-dependencies" data-v137-id="'+html(c.id)+'">وابستگی</button>'+
    '<button type="button" data-v137-action="delete-component" data-v137-id="'+html(c.id)+'">حذف</button></div></div>'
   ).join('')+'</div>':'<p class="muted">کامپوننتی ساخته نشده است.</p>')+'</section>';
@@ -907,6 +918,24 @@ function componentsPage(){
    case 'rename-template':await renameTemplate(id);break;
    case 'move-template':await moveTemplate(id);break;
    case 'delete-template':await deleteTemplate(id);break;
+   case 'copy-library-component':{
+    if(tab!=='v353components')break;
+    const message=document.querySelector('[data-library-copy-status]');
+    const ok=V.editor.copyLibraryComponent(id);
+    if(message)message.textContent=ok?'کامپوننت کپی شد. در صفحهٔ همین پروژه Ctrl+V بزنید.':'ابتدا پروژه‌ای را باز کنید و وضعیت انتشار را بررسی کنید.';
+    break;
+   }
+   case 'insert-nsp-library':{
+    if(tab!=='v353components'||!allowed())break;
+    const owner=state,workspace=state.activeWorkspaceId,portfolio=state.activePortfolioId,pageId=selected;
+    const def=V.nsp.toolDefinitions().find(d=>d.id===id);
+    if(!def||!workspace||!portfolio||!pageId){alert('ابتدا صفحهٔ مقصد را باز کنید.');break;}
+    if(await go('visual')===false||state!==owner||tab!=='visual'||!allowed())break;
+    const current=V.editor.currentPage?.();
+    if(current?.projectId!==workspace||current?.portfolioId!==portfolio||current?.pageId!==pageId||
+       V.nsp.toolDefinitions().find(d=>d.id===id)!==def||!V.nsp.insert(def))alert('صفحهٔ مقصد آماده نیست. کامپوننت را کپی کرده و در صفحهٔ دلخواه بچسبانید.');
+    break;
+   }
    case 'new-component':await newComponent();break;
    case 'insert-component':await withComponentPage(id,def=>V.editor?.insertCustom?.(def));break;
    case 'edit-component':await withComponentPage(id,()=>editComponent(id));break;

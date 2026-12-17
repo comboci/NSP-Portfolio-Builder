@@ -1,13 +1,13 @@
 import {Component,useEffect,useState,useSyncExternalStore} from 'react';
 import type {ReactNode} from 'react';
 import {App,Alert,Button,Drawer,Input,Layout,Menu,Modal,Popconfirm,Space,Spin,Statistic,Table,Tag,Typography} from 'antd';
-import {DashboardOutlined,FileTextOutlined,FolderOpenOutlined,PushpinOutlined,PushpinFilled,DatabaseOutlined,AppstoreOutlined,MenuOutlined,SettingOutlined,ToolOutlined} from '@ant-design/icons';
+import {PictureOutlined,BgColorsOutlined,BlockOutlined,BookOutlined,ProfileOutlined,DashboardOutlined,FileTextOutlined,FolderOpenOutlined,PushpinOutlined,PushpinFilled,DatabaseOutlined,AppstoreOutlined,MenuOutlined,SettingOutlined,ToolOutlined} from '@ant-design/icons';
 import type {PortfolioRuntime} from './runtime';
 import {LegacyContextMenus,LegacyDialogs,LegacyScreen,Nodes} from './legacy-surface';
 import {QueryBuilder} from './QueryBuilder';
 import {storagePresentation} from './storage-presentation';
 
-const icons:Record<string,ReactNode>={dashboard:<DashboardOutlined/>,v76projects:<FolderOpenOutlined/>,settings:<SettingOutlined/>,'graphics-diagnostics':<ToolOutlined/>};
+const icons:Record<string,ReactNode>={'image-library':<PictureOutlined/>,v93styles:<BgColorsOutlined/>,v353components:<BlockOutlined/>,library:<BookOutlined/>,v137library:<ProfileOutlined/>,dashboard:<DashboardOutlined/>,v76projects:<FolderOpenOutlined/>,settings:<SettingOutlined/>,'graphics-diagnostics':<ToolOutlined/>};
 function InteractionDialog({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);const request=runtime.interaction,[value,setValue]=useState('');
  useEffect(()=>{setValue(request?.initial||'');},[request]);
@@ -30,14 +30,14 @@ function Projects({runtime}:{runtime:PortfolioRuntime}){
  const screen=runtime.screen,projects=runtime.engine.bindings.v76ListProjects();
  const entries=[...screen.querySelectorAll<HTMLElement>('.v223-project-entry')];
  const rows=entries.map((node,index)=>({key:String(projects[index]?.id??index),node,name:node.querySelector('.v223-project-name')?.textContent?.trim()||'',
-  metadata:node.querySelector('.v230-project-meta')?.textContent||'',expanded:node.querySelector('.v223-project-arrow')?.getAttribute('aria-expanded')==='true'}))
+  metadata:[...node.querySelectorAll('.v230-project-meta > *')].map(item=>item.textContent?.trim()).join(' · '),expanded:node.querySelector('.v223-project-arrow')?.getAttribute('aria-expanded')==='true'}))
   .filter(row=>row.name.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()));
  const actions=screen.querySelector('.v223-projects-bar .toolbar');
  return <><div className="pb-page-title"><Typography.Title level={2}>پروژه‌ها و پورتفولیوها</Typography.Title>{actions&&<div className="pb-actions"><Nodes nodes={[...actions.childNodes]} runtime={runtime}/></div>}</div>
   <Input.Search allowClear className="pb-search" placeholder="جست‌وجوی پروژه" aria-label="جست‌وجوی پروژه" value={search} onChange={event=>setSearch(event.target.value)}/>
-  <Table size="small" dataSource={rows} rowKey="key" scroll={{x:'max-content'}} pagination={{pageSize:15,showSizeChanger:true}} locale={{emptyText:'پروژه‌ای وجود ندارد.'}} columns={[
-   {title:'نام پروژه',dataIndex:'name'},
-   {title:'اطلاعات ثبت‌شده',dataIndex:'metadata'},
+  <Table className="pb-project-table" size="small" dataSource={rows} rowKey="key" scroll={{x:850}} pagination={{defaultPageSize:15,showSizeChanger:true}} locale={{emptyText:'پروژه‌ای وجود ندارد.'}} columns={[
+   {title:'نام پروژه',dataIndex:'name',width:'22%',render:(_value,row)=><Button type="link" className="pb-project-link" onClick={()=>{const trigger=row.node.querySelector<HTMLElement>('.v223-project-arrow');if(trigger)runtime.fire(trigger,'click');}}>{row.name}</Button>},
+   {title:'اطلاعات ثبت‌شده',dataIndex:'metadata',width:'28%'},
    {title:'عملیات',render:(_value,row)=><div className="pb-actions"><Nodes nodes={[...(row.node.querySelector('.v223-project-buttons')?.childNodes||[])]} runtime={runtime}/></div>}
   ]} expandable={{expandedRowKeys:rows.filter(r=>r.expanded).map(r=>r.key),onExpand:(_expanded,row)=>{const button=row.node.querySelector<HTMLElement>('.v223-project-arrow');if(button)runtime.fire(button,'click');},expandedRowRender:row=><Nodes nodes={[...row.node.childNodes].filter(node=>!(node instanceof Element&&node.classList.contains('v223-project-head')))} runtime={runtime}/>}}/>
  </>;
@@ -69,7 +69,7 @@ export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
  const items=[{key:'dashboard',label:'داشبورد',icon:icons.dashboard},...engine.menu.map(([group,children],i)=>({icon:[<FolderOpenOutlined/>,<DatabaseOutlined/>,<AppstoreOutlined/>][i]||<ToolOutlined/>,key:'group-'+group,label:group,children:children.map(([key,label])=>({key,label,icon:icons[key]||<FileTextOutlined/>}))}))];
  const navigate=async(destination:string)=>{if(await runtime.navigate(destination)){setMobileOpen(false);setPeek(false);}};
  const navigation=<Menu mode="inline" selectedKeys={[route]} items={items} inlineCollapsed={collapsed} onClick={({key})=>void navigate(key)}/>;
- const auxiliary=runtime.auxiliary.filter(node=>!(node instanceof HTMLDialogElement)&&!node.matches('[role=dialog],.v13-modal-overlay,.v13-review-overlay,.v13-dialog-backdrop,#v37-print-snapshot,#v137-menu,.v211-context-menu'));
+ const auxiliary=runtime.auxiliary.filter(node=>!(node instanceof HTMLDialogElement)&&!node.matches('.v222-lightbox,.v222-context,[role=dialog],.v13-modal-overlay,.v13-review-overlay,.v13-dialog-backdrop,#v37-print-snapshot,#v137-menu,.v211-context-menu'));
  return <Layout className="pb-app">
   <Layout.Sider width={230} collapsedWidth={60} collapsed={collapsed} collapsible trigger={null} className="pb-sidebar"
    onMouseEnter={()=>{if(!navPinned)setPeek(true);}}

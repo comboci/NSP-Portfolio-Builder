@@ -2414,6 +2414,10 @@
     return ids;
   }
   let v231Clipboard=null,v231PasteSerial=0;
+  function v451LibraryDefinition(id){
+    return V.nsp?.effectiveDefinitions?.().find(d=>d.id===id&&d.nspStatus==='published')||
+      (state.customComponents||[]).find(d=>d.id===id&&!d.nspBase);
+  }
   function v231CopyObjects(c,cut=false){
     if(!c||locked(c))return false;
     const keys=new Set(expandBlocks(c,expandGroups(c,selectedTokens(c))));
@@ -2446,6 +2450,14 @@
   }
   function v231PasteObjects(c){
     if(!c||locked(c)||!v231Clipboard||v231Clipboard.workspaceId!==state.activeWorkspaceId)return false;
+    if(v231Clipboard.libraryId){
+      const def=v451LibraryDefinition(v231Clipboard.libraryId);
+      if(!def||v231Clipboard.revision!==(def.nspVersion||def.geRevision||1)){
+        alert('تعریف کامپوننت تغییر کرده یا در دسترس نیست. دوباره کپی کنید.');return false;
+      }
+      if(c.type!=='page'||catalogContext(c)||!V.editor.currentPage?.()||!v329CanMutate())return false;
+      return def.nspBase?!!V.nsp.insert(def):V.editor.insertCustom(def);
+    }
     const source=copy(v231Clipboard.objects);
     if(!source.length)return false;
     if((c.portfolioId||state.activePortfolioId)!==v231Clipboard.portfolioId&&source.some(o=>o.nspBinding||o.type==='nspComponent')){
@@ -3751,6 +3763,13 @@
     beginInline(c,token);
     if(!E.inline?.input)return false;
     E.inline.input.focus({preventScroll:true});E.inline.input.select();return true;
+  };
+  V.editor.copyLibraryComponent=function(id){
+    const def=v451LibraryDefinition(id);
+    if(!def||state.projectRegistryEmpty||!state.activeWorkspaceId)return false;
+    v231Clipboard={workspaceId:state.activeWorkspaceId,portfolioId:state.activePortfolioId,
+      libraryId:id,revision:def.nspVersion||def.geRevision||1,objects:[]};
+    v231PasteSerial=0;return true;
   };
   V.editor.canPasteObjects=function(){return !!v231Clipboard&&v231Clipboard.workspaceId===state.activeWorkspaceId;};
   V.editor.insertClipboardText=function(content,position){

@@ -19,6 +19,9 @@ const workClasses=(node:HTMLElement)=>node.closest('.work-research')?
  [...node.classList].filter(c=>c==='work-research'||/^work-(?:feature-)?[a-z]+(?:-[a-z]+)*$/.test(c)||c==='active'&&node.matches('.work-feature-node')).join(' '):'';
 const retainedPresentation=(base:string,node:HTMLElement)=>[
  base,workClasses(node),
+ node.classList.contains('v355-office-fields')?'pb-office-fields':'',
+ node.matches('[data-v355-office-settings]')?'pb-office-settings':'',
+ node.classList.contains('panel')?'pb-settings-panel':'',
  node.closest('.v93-style-library')?[...node.classList].filter(c=>['v93-style-library','v93-style-grid','v93-style-card'].includes(c)).join(' '):''
 ].filter(Boolean).join(' ');
 
@@ -115,6 +118,9 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
 // Canvas, document preview, rich text and crop geometry remain native objects.
 // Every input/tool around them is a real Ant control connected to the SAME
 // original node, so existing delegated events and revision guards remain valid.
+// These layouts require one continuous DOM tree for direct-child selectors,
+ // drag targets, file inputs, menus and delegated editor actions.
+const libraryRoots='.v206-library,.v222-explorer,.v93-style-library,.v353-components-library,.work-research,.v223-pf-tree,[data-nsp-component-editor]';
 export function ImperativeSurface({node,runtime}:{node:HTMLElement;runtime:PortfolioRuntime}){
  const mount=useRef<HTMLDivElement>(null),[controls,setControls]=useState<{node:HTMLElement;mount:HTMLElement}[]>([]);
  useLayoutEffect(()=>{
@@ -133,6 +139,14 @@ export function ImperativeSurface({node,runtime}:{node:HTMLElement;runtime:Portf
      runtime.engine.route===route&&canvas.querySelector('.v287-page-slot[data-v287-active="true"]')===active&&
      canvas.scrollTop===0&&canvas.clientHeight>0&&canvas.scrollHeight-canvas.clientHeight>=scrollTop&&
      getComputedStyle(canvas).visibility==='visible')canvas.scrollTop=scrollTop;
+  if(node.matches(libraryRoots)){
+   // Keep the original controls and event targets, including hidden file pickers.
+   const changes=new MutationObserver(records=>{
+    if(records.some(r=>r.addedNodes.length))runtime.changed();
+   });
+   changes.observe(node,{childList:true,subtree:true});
+   return ()=>{changes.disconnect();if(marker.parentNode)marker.replaceWith(node);else node.remove();};
+  }
   const slots=new Map<HTMLElement,HTMLElement>();let scheduled=false;
   function enhance(){
    scheduled=false;
@@ -186,7 +200,7 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  // inner transform. A React field-by-field mirror loses that clipping and
  // layout, even though the vector itself is valid. Keep its geometry, dock
  // and associated canvas in one native workspace; controls still use Ant.
- if(previewPage||node.matches('.v85-portfolio-layout,[data-v13-editor],.v72-crop-stage,.ge08-editor,.print-zone,.paper,#v37-print-snapshot,[contenteditable=true],canvas,svg'))return <ImperativeSurface node={node} runtime={runtime}/>;
+ if((node.matches(libraryRoots)&&runtime.services.permissions?.canWrite?.()!==false)||previewPage||node.matches('.v85-portfolio-layout,[data-v13-editor],.v72-crop-stage,.ge08-editor,.print-zone,.paper,#v37-print-snapshot,[contenteditable=true],canvas,svg'))return <ImperativeSurface node={node} runtime={runtime}/>;
  const children=<Nodes nodes={[...node.childNodes]} runtime={runtime}/>;
  const forward=(event:React.SyntheticEvent)=>{
   if((event.target as Element).closest?.('.pb-imperative,.pb-ant-island,[data-pb-visible-control]'))return;
@@ -217,10 +231,11 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  if(node.tagName==='SUMMARY')return null;
  if(node.tagName==='FORM')return <Form layout="vertical" onFinish={()=>{node.dispatchEvent(new SubmitEvent('submit',{bubbles:true,cancelable:true}));runtime.changed();}}>{children}</Form>;
  if(node.tagName==='LABEL'){
-  const label=[...node.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim();
+  const officeLabel=node.closest('.v355-office-fields')?node.querySelector(':scope > span'):null;
+  const label=officeLabel?.textContent?.trim()||[...node.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim();
   const control=node instanceof HTMLLabelElement?node.control||node.querySelector('input,select,textarea'):node.querySelector('input,select,textarea');
   if(control instanceof HTMLInputElement&&control.type==='file')return <Button type={node.classList.contains('primary')?'primary':'default'} disabled={control.disabled||runtime.services.permissions?.canWrite?.()===false} onClick={event=>{event.stopPropagation();control.click();}}>{label||commandLabel(node)||'انتخاب فایل'}</Button>;
-  return <Form.Item label={label||undefined} htmlFor={control?'pb-'+runtime.id+'-'+nodeKey(control):undefined} className={retainedPresentation("pb-field",node)}><Nodes nodes={[...node.childNodes].filter(n=>n.nodeType!==Node.TEXT_NODE)} runtime={runtime}/></Form.Item>;
+  return <Form.Item label={label||undefined} htmlFor={control?'pb-'+runtime.id+'-'+nodeKey(control):undefined} className={retainedPresentation("pb-field",node)}><Nodes nodes={[...node.childNodes].filter(n=>n!==officeLabel&&n.nodeType!==Node.TEXT_NODE)} runtime={runtime}/></Form.Item>;
  }
  if(/^H[1-6]$/.test(node.tagName))return <Typography.Title level={Math.max(2,Math.min(5,Number(node.tagName[1]))) as 2|3|4|5}>{children}</Typography.Title>;
  if(node.tagName==='A'){
@@ -243,7 +258,8 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
 
 export function LegacyScreen({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
- return <Nodes nodes={[...(runtime.screen?.childNodes||[])]} runtime={runtime}/>;
+ const content=<Nodes nodes={[...(runtime.screen?.childNodes||[])]} runtime={runtime}/>;
+ return runtime.engine.route==='settings'?<div className="pb-settings">{content}</div>:content;
 }
 
 // Ant 5 sentinel handling reads the outer document. In this one shadow-hosted
