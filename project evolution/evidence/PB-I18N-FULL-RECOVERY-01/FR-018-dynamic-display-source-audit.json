@@ -1,0 +1,53 @@
+{
+  "task": "I18N-FR-018",
+  "timestamp": "2026-12-17T13:46:48.749Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "ae5ab3285ea19cc5711a618839201a7b3f2f25b1",
+  "status": "PASS",
+  "scope": "Exact V462 AST audit of candidate dynamic display strings and formatting across 85 active source files. Candidate expressions, not visible-defect counts.",
+  "counts": {
+    "sourceFiles": 85,
+    "candidates": 1000,
+    "concatenations": 939,
+    "conditionalLabelsOrCounts": 26,
+    "templateInterpolations": 32,
+    "localeFormattingCalls": 3
+  },
+  "inventory": {
+    "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-018-dynamic-expression-inventory.json.xz",
+    "sha256": "aad81c113a1d1aad8b2c96f87d07ac6f60e4003f740793179f652531f52b0518"
+  },
+  "sourceTrace": [
+    {
+      "file": "server/Editor/parts/scripts/app-bootstrap.js",
+      "lines": "2184–2187,2246",
+      "issue": "Date presentation uses hardcoded fa-IR and combined Persian creation/date/portfolio count fields; unknown names and personal names are separate data and must not be handled by translating the whole string.",
+      "followUps": [
+        "I18N-FR-041",
+        "I18N-FR-042",
+        "I18N-FR-043",
+        "I18N-FR-044"
+      ]
+    },
+    {
+      "file": "server/Frontend/src/PortfolioApp.tsx",
+      "lines": "33–45",
+      "issue": "React joins legacy .v230-project-meta text into a flat string and does not localize it. Rework structured presentation only; never replace the stored creator/name/timestamp."
+    },
+    {
+      "file": "server/Editor/parts/scripts/editor-engine.js",
+      "lines": "1705–1709",
+      "issue": "Pages count is embedded in generated Persian markup."
+    },
+    {
+      "file": "server/Frontend/src/language.tsx",
+      "lines": "1123–1129,1488–1491",
+      "issue": "Some patterns parameterize an error value or Page counts but rely on literal token matching and do not replace general locale plural rules; genuine user names/technical fields must remain untouched."
+    }
+  ],
+  "browserEvidenceReused": [
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-010-browser-baseline/designer-en-show.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-010-browser-baseline/designer-empty-fa-show.png"
+  ],
+  "limits": "No new browser equivalence or count correctness claim. Expression classification and live parameter mutation regressions are separate; no product patch."
+}
