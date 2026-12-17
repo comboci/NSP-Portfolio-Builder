@@ -2,7 +2,7 @@
 (function(){
  'use strict';
  const KEY='nsp-portfolio-builder:v283:right-docks';
- const pinIcon='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3l5 5-4 2-2 6-3 1-1 4-3-3 4-4-6-6-3 1 2-4 6-1z"/><path d="M3 21l6-6"/></svg>';
+ const pinIcon='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 3h8l-1 6 3 3v2H6v-2l3-3-1-6zm4 11v7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  const media=matchMedia('(min-width:851px)');
  let preferences={nav:true,pages:true};
  try{
@@ -11,7 +11,7 @@
  }catch(e){/* file:// or privacy mode: keep a session-only UI preference */}
  function store(){try{localStorage.setItem(KEY,JSON.stringify(preferences));}catch(e){}}
  function active(){return media.matches&&document.body.classList.contains('v285-docks');}
- function menuOpen(slot){return slot.dataset.kind==='pages'&&!!document.querySelector('.v235-page-context');}
+ function menuOpen(slot){return slot.dataset.kind==='pages'&&!!document.querySelector('.v235-page-context,.v223-page-context');}
  function setOpen(slot,value){
   const rail=slot.querySelector(':scope > .v283-edge-tab');
   const isOpen=!!value&&active()&&slot.dataset.pinned==='false';
@@ -23,7 +23,7 @@
  }
  function applyLayout(){
   const shell=document.querySelector('.shell');
-  const layout=document.querySelector('#app .v85-portfolio-layout');
+  const layout=document.querySelector('#app .v85-portfolio-layout,.pb-imperative .v85-portfolio-layout');
   const navSlot=document.querySelector('.v283-nav-slot');
   const pagesSlot=layout?.querySelector('.v283-pages-slot');
   // An unpinned but revealed dock reserves its entire width, including its rail.
@@ -51,7 +51,7 @@
    pin.setAttribute('aria-pressed',String(pinned));
    pin.setAttribute('aria-label',label);
    pin.title=label;
-   pin.innerHTML=pinIcon+'<span>'+ (pinned?'ثابت':'پین') +'</span>';
+   pin.innerHTML=pinIcon;
   }
   applyLayout();
  }
@@ -122,14 +122,14 @@
  function mount(open={}){
   document.body.classList.toggle('v285-docks',!!document.getElementById('nav'));
   mountSlot(document.getElementById('nav'),'nav','منوها',open.nav);
-  mountSlot(document.querySelector('#app .v85-sidebar'),'pages','صفحات',open.pages);
+  mountSlot(document.querySelector('#app .v85-sidebar,.pb-imperative .v85-sidebar'),'pages','صفحات',open.pages);
   mountedTab=tab;
   applyLayout();
  }
  document.addEventListener('pointerdown',e=>{
   if(!active())return;
   document.querySelectorAll('.v283-dock-slot[data-open="true"]').forEach(slot=>{
-   if(!slot.contains(e.target)&&!(menuOpen(slot)&&e.target.closest?.('.v235-page-context')))setOpen(slot,false);
+   if(!slot.contains(e.target)&&!(menuOpen(slot)&&e.target.closest?.('.v235-page-context,.v223-page-context')))setOpen(slot,false);
   });
  },true);
  // Close a temporary page panel once its external context menu has been dismissed.

@@ -45,7 +45,7 @@ export class PortfolioRuntime {
   const styles=document.createElement('style');
   // Old geometry rules are confined to imperative surfaces and stop at every
   // real Ant control. They never reach the host or ordinary React screens.
-  styles.textContent='@scope (.pb-imperative, .v223-page-context) to (.pb-ant-island) {\n'+this.rebaseCss(legacyCss).replace(/:root/g,':scope').replace(/\bbody(?=[\s.>:{,#])/g,':scope')+'\n}';
+  styles.textContent='@scope (.pb-imperative, .v223-page-context) to (.pb-ant-island) {\n'+this.rebaseCss(legacyCss).replace(/:root/g,':scope').replace(/(?<![\w.#-])body(?=[\s.>:{,#])/g,':scope')+'\n}';
   shadow.append(styles);this.cleanups.push(()=>styles.remove());
 
   // Legacy pointer selection can replace the editor node while handling the
@@ -277,7 +277,7 @@ export class PortfolioRuntime {
    for(const style of runtime.head.querySelectorAll('style')){
     const text=style.textContent||'';if(runtime.scopedStyles.get(style)===text)continue;
     runtime.rawStyles.set(style,text);
-    const scoped='@scope (.pb-imperative, .v223-page-context) to (.pb-ant-island) {'+runtime.rebaseCss(text).replace(/\b(?:html|body)(?=[\s.>:{,#])/g,':scope')+'}';
+    const scoped='@scope (.pb-imperative, .v223-page-context) to (.pb-ant-island) {'+runtime.rebaseCss(text).replace(/(?<![\w.#-])(?:html|body)(?=[\s.>:{,#])/g,':scope')+'}';
     runtime.scopedStyles.set(style,scoped);style.textContent=scoped;
    }
    runtime.bindActions(globals);runtime.changed();

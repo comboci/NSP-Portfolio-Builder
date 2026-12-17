@@ -1,7 +1,7 @@
 import {Component,useEffect,useState,useSyncExternalStore} from 'react';
 import type {ReactNode} from 'react';
 import {App,Alert,Button,Drawer,Input,Layout,Menu,Modal,Popconfirm,Space,Spin,Statistic,Table,Tag,Typography} from 'antd';
-import {DashboardOutlined,FileTextOutlined,FolderOpenOutlined,MenuOutlined,SettingOutlined,ToolOutlined} from '@ant-design/icons';
+import {DashboardOutlined,FileTextOutlined,FolderOpenOutlined,PushpinOutlined,PushpinFilled,DatabaseOutlined,AppstoreOutlined,MenuOutlined,SettingOutlined,ToolOutlined} from '@ant-design/icons';
 import type {PortfolioRuntime} from './runtime';
 import {LegacyContextMenus,LegacyDialogs,LegacyScreen,Nodes} from './legacy-surface';
 import {QueryBuilder} from './QueryBuilder';
@@ -54,16 +54,32 @@ function Dashboard({runtime}:{runtime:PortfolioRuntime}){
 export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
  const {message}=App.useApp();runtime.setNotifications(runtime.services.notifications||{error:text=>void message.error(text),info:text=>void message.info(text),success:text=>void message.success(text)});
- const [collapsed,setCollapsed]=useState(false),[mobileOpen,setMobileOpen]=useState(false);
+ const [navPinned,setNavPinned]=useState(()=>{
+  try{return localStorage.getItem('nsp-portfolio:menu-pinned')!=='false';}catch{return true;}
+ });
+ const [peek,setPeek]=useState(false),[mobileOpen,setMobileOpen]=useState(false);
+ const collapsed=!navPinned&&!peek;
+ const pinLabel=navPinned?'جمع‌شدن خودکار منو':'ثابت کردن منو';
+ const toggleMenu=()=>{setPeek(false);setNavPinned(!navPinned);
+  try{localStorage.setItem('nsp-portfolio:menu-pinned',String(!navPinned));}catch{/* Session only. */}
+ };
  const engine=runtime.engine,storage=engine.storage,route=engine.route;
  const ready=storage.startupReady===true,loading=!ready&&!storage.saveBlocked;
  const receiptStatus=storagePresentation(storage);
- const items=[{key:'dashboard',label:'داشبورد',icon:icons.dashboard},...engine.menu.map(([group,children])=>({key:'group-'+group,label:group,children:children.map(([key,label])=>({key,label,icon:icons[key]||<FileTextOutlined/>}))}))];
- const navigate=async(destination:string)=>{if(await runtime.navigate(destination))setMobileOpen(false);};
+ const items=[{key:'dashboard',label:'داشبورد',icon:icons.dashboard},...engine.menu.map(([group,children],i)=>({icon:[<FolderOpenOutlined/>,<DatabaseOutlined/>,<AppstoreOutlined/>][i]||<ToolOutlined/>,key:'group-'+group,label:group,children:children.map(([key,label])=>({key,label,icon:icons[key]||<FileTextOutlined/>}))}))];
+ const navigate=async(destination:string)=>{if(await runtime.navigate(destination)){setMobileOpen(false);setPeek(false);}};
  const navigation=<Menu mode="inline" selectedKeys={[route]} items={items} inlineCollapsed={collapsed} onClick={({key})=>void navigate(key)}/>;
  const auxiliary=runtime.auxiliary.filter(node=>!(node instanceof HTMLDialogElement)&&!node.matches('[role=dialog],.v13-modal-overlay,.v13-review-overlay,.v13-dialog-backdrop,#v37-print-snapshot,#v137-menu,.v211-context-menu'));
  return <Layout className="pb-app">
-  <Layout.Sider width={230} collapsedWidth={68} collapsed={collapsed} collapsible trigger={null} className="pb-sidebar">{navigation}<Button block onClick={()=>setCollapsed(!collapsed)} aria-label="جمع کردن منو"><MenuOutlined/>{!collapsed&&'جمع کردن منو'}</Button></Layout.Sider>
+  <Layout.Sider width={230} collapsedWidth={60} collapsed={collapsed} collapsible trigger={null} className="pb-sidebar"
+   onMouseEnter={()=>{if(!navPinned)setPeek(true);}}
+   onMouseLeave={event=>{if(!event.currentTarget.querySelector(':focus-visible'))setPeek(false);}}
+   onFocus={()=>{if(!navPinned)setPeek(true);}}
+   onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setPeek(false);}}
+   onKeyDown={event=>{if(event.key==='Escape')setPeek(false);}}>
+   <div className="pb-menu-head">{!collapsed&&<strong>منوی اصلی</strong>}<Button type="text" size="small" title={pinLabel} aria-label={pinLabel} aria-pressed={navPinned} onClick={toggleMenu} icon={navPinned?<PushpinFilled/>:<PushpinOutlined/>}/></div>
+   {navigation}
+  </Layout.Sider>
   <Layout className="pb-workspace"><Layout.Header className="pb-header"><div className="pb-actions"><Button className="pb-mobile-trigger" icon={<MenuOutlined/>} onClick={()=>setMobileOpen(true)} aria-label="نمایش منو"/><Typography.Text strong>Portfolio Builder</Typography.Text><Tag>V{storage.appVersion}</Tag></div><div className="pb-actions"><Tag color={receiptStatus.color} data-pb-storage-state={receiptStatus.state}>{receiptStatus.label}</Tag>{runtime.services.session?.user&&<Typography.Text>{runtime.services.session.user}</Typography.Text>}<AccountLink runtime={runtime}/></div></Layout.Header>
    <Layout.Content className="pb-content">
     {(storage.saveBlocked||storage.saveError)&&<Alert type="error" showIcon message={storage.saveBlocked?'ذخیره مسدود است؛ دادهٔ فعلی را پیش از خروج حفاظت کنید.':'ذخیره تأیید نشد؛ تغییرات فعلی حفظ شده‌اند.'} description={String(storage.saveError||'')}/>}

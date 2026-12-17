@@ -99,12 +99,17 @@ const heightKey='nsp-portfolio-data-tray-height';
 let trayHeight=0;
 try{trayHeight=Number(localStorage.getItem(heightKey))||0;}catch{}
 const clampHeight=value=>Math.round(Math.max(44,Math.min(Math.max(44,window.innerHeight*.45),value)));
-function applyTrayHeight(value,handle){trayHeight=clampHeight(value);document.body.style.setProperty('--nsp-tray-height',trayHeight+'px');if(handle){handle.setAttribute('aria-valuenow',String(trayHeight));handle.setAttribute('aria-valuemax',String(Math.max(44,Math.floor(window.innerHeight*.45))));}}
+function applyTrayHeight(value,handle){trayHeight=clampHeight(value);document.body.style.setProperty('--nsp-tray-height',trayHeight+'px');
+ // The React surface has a scoped body rule with its own default height.
+ document.body.style.setProperty('--pb-tray-size',trayHeight+'px');
+ if(handle){handle.setAttribute('aria-valuenow',String(trayHeight));handle.setAttribute('aria-valuemax',String(Math.max(44,Math.floor(window.innerHeight*.45))));}}
 function saveTrayHeight(){try{localStorage.setItem(heightKey,String(trayHeight));}catch{}}
 function mountResize(tray){
  const handle=make('div',{class:'nsp-tray-resize','data-nsp-tray-resize':'',role:'separator',tabindex:0,'aria-label':'Resize Data Context panel','aria-orientation':'horizontal','aria-valuemin':44});
  tray.prepend(handle);if(trayHeight)applyTrayHeight(trayHeight,handle);
  else{handle.setAttribute('aria-valuenow','44');handle.setAttribute('aria-valuemax',String(Math.max(44,Math.floor(window.innerHeight*.45))));}
+ handle.ondblclick=()=>{applyTrayHeight(tray.getBoundingClientRect().height>45?44:160,handle);saveTrayHeight();};
+ handle.title='برای تغییر ارتفاع بکشید یا دوبار کلیک کنید';
  let drag=null;
  handle.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();drag={id:e.pointerId,y:e.clientY,height:tray.getBoundingClientRect().height};handle.setPointerCapture(e.pointerId);};
  handle.onpointermove=e=>{if(drag?.id===e.pointerId)applyTrayHeight(drag.height+drag.y-e.clientY,handle);};

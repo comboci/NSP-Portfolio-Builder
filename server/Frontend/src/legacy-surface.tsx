@@ -137,6 +137,11 @@ export function ImperativeSurface({node,runtime}:{node:HTMLElement;runtime:Portf
   function enhance(){
    scheduled=false;
    for(const original of node.querySelectorAll<HTMLElement>('button,input:not([type=file]):not([type=hidden]),select,textarea')){
+    // Structural buttons carry their own SVG, drag handlers and ARIA state.
+    // Replacing them with a portal also breaks direct-child and hidden rules.
+    if(original instanceof HTMLButtonElement &&
+       original.closest('.v16-dock-root,.v283-pages-slot,.v85-sidebar,.v284-toolbar,.nsp-tray') &&
+       !(runtime.services.permissions?.canWrite?.()===false && original.matches('.danger,.primary')))continue;
     // These tiny authored palette buttons already own their visual, keyboard and pressed state.
     if(original.matches('.v18-color-presets > button.v18-color-swatch[data-v18-color]'))continue;
     if(original.closest('.pb-ant-island,[contenteditable=true],[data-v13-canvas-host],.paper,.print-zone')||isHidden(original)&&!slots.has(original))continue;
@@ -314,7 +319,7 @@ function PageNumberFocus({runtime,source,children}:{runtime:PortfolioRuntime;sou
    !el.matches(':disabled,[aria-disabled="true"]')&&!el.closest('[hidden],[inert],[aria-hidden="true"]')&&getComputedStyle(el).visibility==='visible';
   const context=()=>runtime.engine.storage.editor?.currentPage?.() as {projectId:string;portfolioId:string;pageId:string}|null|undefined;
   const openedOn=context();
-  const ownedTrigger=(el:HTMLElement)=>el.matches(trigger)&&runtime.originalFor(el)?.hasAttribute('data-nsp-page-number')===true&&available(el);
+  const ownedTrigger=(el:HTMLElement)=>el.matches(trigger)&&(runtime.originalFor(el)??el).hasAttribute('data-nsp-page-number')&&available(el);
   const activeAtOpen=runtime.shadow.activeElement;
   const opener=activeAtOpen instanceof HTMLElement&&ownedTrigger(activeAtOpen)?activeAtOpen:null;
   const key=(event:Event)=>{
