@@ -1,0 +1,69 @@
+{
+  "task": "I18N-FR-009",
+  "timestamp": "2026-12-17T13:08:46.529Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "b2b2f19f4bac73dae0e85efaf1e5a9aadcd9edd9",
+  "status": "PASS",
+  "scope": "Isolated actual build, artifact verification, synthetic SQLite and real Chromium shell. Not matrix/operational or CI.",
+  "browser": {
+    "actualChromium": "151.0.7922.34",
+    "isolatedLoopbackOnly": true,
+    "listener": "127.0.0.1:18763",
+    "fixture": "fresh native SQLite created in disposable root",
+    "integrity": "ok",
+    "foreignKeyViolations": 0,
+    "tables": [
+      "PB_Asset",
+      "PB_Backup",
+      "PB_Page",
+      "PB_Portfolio",
+      "PB_Project",
+      "PB_ProjectAsset",
+      "PB_Schema",
+      "PB_Workspace",
+      "sqlite_sequence"
+    ],
+    "http": [
+      [
+        "GET",
+        "/api/v1/session",
+        200
+      ],
+      [
+        "GET",
+        "/api/v1/workspace",
+        200
+      ],
+      [
+        "PUT",
+        "/api/v1/workspace",
+        200
+      ]
+    ],
+    "pageErrors": [],
+    "image": {
+      "filename": "FR-009-initial-dashboard.png",
+      "sha256": "969a3e027f9472e81d5caf4f98a2777a209d98e5108e8185535fee1e3587cba4"
+    },
+    "scope": "initial manager dashboard only, no route matrix, Office or production"
+  },
+  "health": {
+    "status": "ready",
+    "service": "NSP.Portfolio.Server",
+    "schema": 3,
+    "databaseProvider": "SQLite",
+    "version": "462.0.0",
+    "browserVersion": 462,
+    "protocol": "http",
+    "releaseId": null,
+    "commit": null
+  },
+  "visualEvidencePath": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-009-initial-dashboard.png",
+  "networkGuard": "A new Linux network namespace differed from parent's; only loopback, no default route, only listener on 127.0.0.1:18763.",
+  "build": "Exact source V462 Release, restore from local dependency feed and genuine frontend bundle; native compiler emitted 0 errors and 0 warnings; --verify-artifact confirmed 16 release files. No operational publish or deploy.",
+  "initialAttempts": [
+    "Direct subnet-inspection netlink unavailable; replaced with verified loopback-only ioctl inside separate namespace.",
+    "Default Chromium distro wrapper unavailable; switched to installed real Chromium executable."
+  ],
+  "officeMock": "No Office activity in this basic fixture setup."
+}
