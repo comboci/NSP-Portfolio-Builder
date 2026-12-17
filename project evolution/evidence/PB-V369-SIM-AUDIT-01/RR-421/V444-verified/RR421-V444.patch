@@ -1,0 +1,192 @@
+--- a/server/NSP.Portfolio.Server.csproj
++++ b/server/NSP.Portfolio.Server.csproj
+@@ -5,7 +5,7 @@
+     <ImplicitUsings>enable</ImplicitUsings>
+     <AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>
+     <AssemblyName>NSP.Portfolio.Server</AssemblyName>
+-    <Version>443.0.0</Version>
++    <Version>444.0.0</Version>
+     <!-- These are local diagnostic/evidence roots, not application inputs.
+          Keep the SDK's default exclusions and native incremental decisions.
+          Do not exclude the embedded scripts/schema or linked EditorSource. -->
+@@ -24,6 +24,91 @@
+     <Content Include="../Portfolio Instruction/feature.js" Link="EditorSource/Portfolio Instruction/feature.js" TargetPath="EditorSource/Portfolio Instruction/feature.js" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+     <Content Include="../Portfolio Instruction/feature.json" Link="EditorSource/Portfolio Instruction/feature.json" TargetPath="EditorSource/Portfolio Instruction/feature.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+     <Content Include="../Portfolio Instruction/SECTIONS_STRUCTURE.json" Link="EditorSource/Portfolio Instruction/SECTIONS_STRUCTURE.json" TargetPath="EditorSource/Portfolio Instruction/SECTIONS_STRUCTURE.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
++    <!-- Active shipped Work WebP allowlist; no directories or runtime filesystem lookup. -->
++    <EmbeddedResource Include="../Portfolio Instruction/assets/abb12-01-cover-photo-title.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.abb12-01-cover-photo-title.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/abb12-02-company-intro-photo.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.abb12-02-company-intro-photo.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/abb12-03-company-value-grid.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.abb12-03-company-value-grid.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/abb12-05-schematic-hotel-overview.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.abb12-05-schematic-hotel-overview.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/abb12-07-photo-narrative.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.abb12-07-photo-narrative.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/abb12-09-product-interior-collage.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.abb12-09-product-interior-collage.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/abb12-11-custom-panel-callouts.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.abb12-11-custom-panel-callouts.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/abb12-15-icons-and-benefit-columns.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.abb12-15-icons-and-benefit-columns.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/abb12-29-room-and-function-cards.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.abb12-29-room-and-function-cards.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/abb12-31-service-and-card-controls.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.abb12-31-service-and-card-controls.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/abb12-32-suite-touchscreen-context.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.abb12-32-suite-touchscreen-context.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/abb12-39-building-dashboard-row.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.abb12-39-building-dashboard-row.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/abb12-41-numbered-hotel-gallery.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.abb12-41-numbered-hotel-gallery.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/crestron46-02-room-panorama-divider.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.crestron46-02-room-panorama-divider.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/crestron46-03-mobile-context-room.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.crestron46-03-mobile-context-room.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/crestron46-04-results-and-context-headings.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.crestron46-04-results-and-context-headings.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/hager57-032-reception-texture.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.hager57-032-reception-texture.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/hager57-034-hotel-topic-header.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.hager57-034-hotel-topic-header.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/hager57-045-conference-space.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.hager57-045-conference-space.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/hager57-048-corridor-light-context.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.hager57-048-corridor-light-context.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/hager57-060-bedside-integration.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.hager57-060-bedside-integration.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/hager57-061-bikini-ambient-detail.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.hager57-061-bikini-ambient-detail.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/hager57-066-room-lighting-atmosphere.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.hager57-066-room-lighting-atmosphere.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/hager57-070-finish-samples.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.hager57-070-finish-samples.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/honeywell-closing.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.honeywell-closing.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/honeywell-cover.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.honeywell-cover.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/honeywell-energy-table.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.honeywell-energy-table.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/honeywell-software.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.honeywell-software.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/honeywell16-01-cover-guest-hotel.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.honeywell16-01-cover-guest-hotel.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/honeywell16-02-hvac-table.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.honeywell16-02-hvac-table.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/honeywell16-02-intro-lead.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.honeywell16-02-intro-lead.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/honeywell16-03-analytics-dashboard.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.honeywell16-03-analytics-dashboard.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/honeywell16-04-platform-summary.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.honeywell16-04-platform-summary.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/honeywell17-01-service-cover.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.honeywell17-01-service-cover.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/honeywell17-02-captioned-dashboard.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.honeywell17-02-captioned-dashboard.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/honeywell17-03-service-columns.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.honeywell17-03-service-columns.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/honeywell17-04-closing-dual-line.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.honeywell17-04-closing-dual-line.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/honeywell17-04-plan-and-services-matrix.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.honeywell17-04-plan-and-services-matrix.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/legrand-benefits.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.legrand-benefits.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/legrand-compatibility-matrix.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.legrand-compatibility-matrix.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/legrand-cover.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.legrand-cover.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/legrand-icon-library.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.legrand-icon-library.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/legrand-product-comparison.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.legrand-product-comparison.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/legrand-system-architecture.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.legrand-system-architecture.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/legrand-ux-one.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.legrand-ux-one.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/legrand-ux-touch.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.legrand-ux-touch.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/legrand34-003-theme-navigation.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.legrand34-003-theme-navigation.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/legrand34-006-definition-block.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.legrand34-006-definition-block.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/legrand34-007-room-topic-panel.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.legrand34-007-room-topic-panel.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/legrand34-130-software-navigation-header.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.legrand34-130-software-navigation-header.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/legrand34-133-module-icon-gallery.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.legrand34-133-module-icon-gallery.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/legrand34-177-commissioning-role-headers.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.legrand34-177-commissioning-role-headers.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/lutron53-01-case-identity-band.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.lutron53-01-case-identity-band.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/lutron53-02-icon-closeup.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.lutron53-02-icon-closeup.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/lutron53-03-results-label.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.lutron53-03-results-label.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/lutron54-01-case-identification-strip.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.lutron54-01-case-identification-strip.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/lutron54-02-result-label.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.lutron54-02-result-label.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/lutron54-02-warm-room-context.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.lutron54-02-warm-room-context.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/vingcard14-01-cover-product-hero.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.vingcard14-01-cover-product-hero.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/vingcard14-04-photo-benefit-grid.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.vingcard14-04-photo-benefit-grid.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/vingcard14-05-icon-feature-rows.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.vingcard14-05-icon-feature-rows.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/vingcard14-07-material-story-columns.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.vingcard14-07-material-story-columns.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/vingcard14-08-finish-gallery-custom-panel.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.vingcard14-08-finish-gallery-custom-panel.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/vingcard14-09-photo-slogan.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.vingcard14-09-photo-slogan.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/vingcard14-10-numbered-installation-grid.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.vingcard14-10-numbered-installation-grid.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/vingcard14-11-phone-access-photo.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.vingcard14-11-phone-access-photo.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/vingcard14-12-staggered-operation-cards.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.vingcard14-12-staggered-operation-cards.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/vingcard14-14-cloud-security-panel.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.vingcard14-14-cloud-security-panel.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/vingcard14-15-security-icon-grid.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.vingcard14-15-security-icon-grid.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/vingcard15-02-visual-mosaic.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.vingcard15-02-visual-mosaic.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/vingcard15-03-benefit-columns.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.vingcard15-03-benefit-columns.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/vingcard15-04-option-cards.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.vingcard15-04-option-cards.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/vingcard15-05-partner-overlay.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.vingcard15-05-partner-overlay.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/vingcard15-06-guest-flow.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.vingcard15-06-guest-flow.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/vingcard15-07-lifestyle-quote.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.vingcard15-07-lifestyle-quote.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/vingcard15-09-role-loop.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.vingcard15-09-role-loop.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/vingcard15-10-dark-feature-stack.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.vingcard15-10-dark-feature-stack.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/vingcard15-11-quiet-closing.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.vingcard15-11-quiet-closing.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/zenitel50-01-environmental-hero.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.zenitel50-01-environmental-hero.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/zenitel50-02-four-application-tiles.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.zenitel50-02-four-application-tiles.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/zenitel50-05-radial-artwork.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.zenitel50-05-radial-artwork.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/zenitel50-10-family-column-header-band.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.zenitel50-10-family-column-header-band.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/zenitel50-11-accessory-heading-block.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.zenitel50-11-accessory-heading-block.webp" />
++    <EmbeddedResource Include="../Portfolio Instruction/assets/zenitel50-12-title-and-soft-map.webp" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.zenitel50-12-title-and-soft-map.webp" />
+     <Content Include="../docs/map-sources/iran-provinces.vector.json" Link="EditorSource/maps/iran-provinces.vector.json" TargetPath="EditorSource/maps/iran-provinces.vector.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+     <Content Include="../docs/map-sources/world-countries.vector.json" Link="EditorSource/maps/world-countries.vector.json" TargetPath="EditorSource/maps/world-countries.vector.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+   </ItemGroup>
+--- a/server/EditorShell.cs
++++ b/server/EditorShell.cs
+@@ -44,6 +44,16 @@
+         foreach(var file in new[]{"feature.js","feature.json","SECTIONS_STRUCTURE.json"})
+             Assets.RegisterAliasFile("catalogue/"+file,Catalogue(file),
+                 file.EndsWith(".js",StringComparison.Ordinal)?"application/javascript; charset=utf-8":"application/json; charset=utf-8");
++        // Exact build-owned names; public route tokens only look up registered aliases.
++        const string imagePrefix="NSP.Portfolio.Server.WorkCatalogueImage.";
++        var assembly=typeof(EditorShell).Assembly;
++        foreach(var resource in assembly.GetManifestResourceNames().Where(name=>name.StartsWith(imagePrefix,StringComparison.Ordinal)))
++        {
++            using var stream=assembly.GetManifestResourceStream(resource)
++                ??throw new InvalidDataException("Missing Work catalogue release image.");
++            using var buffer=new MemoryStream();stream.CopyTo(buffer);
++            Assets.RegisterAlias("catalogue-image/"+resource[imagePrefix.Length..],buffer.ToArray(),"image/webp");
++        }
+         foreach(var (key,name) in new[]{("source-sans-pro-bold.woff2","SourceSansPro-Bold.woff2"),("source-sans-pro-semibold.woff2","SourceSansPro-Semibold.woff2")})
+         {
+             using var stream=typeof(EditorShell).Assembly.GetManifestResourceStream("NSP.Portfolio.Server.Fonts."+name)
+--- a/server/Program.cs
++++ b/server/Program.cs
+@@ -272,6 +272,7 @@
+     catch(Exception e) when(OfficeError(e)){return OfficeFailure(e);}
+ });
+ app.MapMethods("/Portfolio Instruction/{file}",["GET","HEAD"],(HttpContext ctx,string file)=>editor.Assets.ServeAlias(ctx,"catalogue/"+file));
++app.MapMethods("/Portfolio Instruction/assets/{file}",["GET","HEAD"],(HttpContext ctx,string file)=>editor.Assets.ServeAlias(ctx,"catalogue-image/"+file));
+ 
+ async Task<IResult> Health(IPortfolioWorkspaceStore store,ILogger<Program> logger,CancellationToken ct){
+     try
+--- a/server/Frontend/src/runtime.ts
++++ b/server/Frontend/src/runtime.ts
+@@ -203,7 +203,7 @@
+  };
+  asset(value:string){if(this.services.assets)return this.services.assets.resolve(value);return value.startsWith('/api/')?new URL('.'+value,this.prefix).href:value;}
+  start(){
+-  const runtime=this,own:Record<string,any>=Object.create(null);own.V13={ui:{reactQuery:true},hostServices:{listenDockMediaChange:(media:MediaQueryList,listener:EventListener)=>runtime.listen(media,'change',listener),hasReauthentication:!!runtime.services.session?.reauthenticate,reauthenticate:async()=>{
++  const runtime=this,own:Record<string,any>=Object.create(null);own.V13={ui:{reactQuery:true},hostServices:{workCatalogueImageHref:(value:string)=>/^\.\/Portfolio%20Instruction\/assets\/[a-z0-9-]+\.webp$/.test(value)?new URL(value,runtime.prefix).href:'',listenDockMediaChange:(media:MediaQueryList,listener:EventListener)=>runtime.listen(media,'change',listener),hasReauthentication:!!runtime.services.session?.reauthenticate,reauthenticate:async()=>{
+    if(await runtime.services.session?.reauthenticate?.()!==true)return false;
+    const response=await runtime.apiFetch('./api/v1/session');if(!response.ok)return false;
+    const session=await response.json();return session.user===runtime.services.session?.user&&session.role==='manager';
+--- a/server/Editor/parts/scripts/app-bootstrap.js
++++ b/server/Editor/parts/scripts/app-bootstrap.js
+@@ -648,7 +648,8 @@
+  if(!images.length)return '';
+  return `<section class="work-feature-images"><h4>تصویر استخراج‌شده از PDF</h4>${images.map(a=>{
+   const path=String(a.path||'');
+-  const safe=/^Portfolio Instruction\/assets\/[a-z0-9-]+\.webp$/.test(path)?'./'+encodeURI(path):'';
++  const relative=/^Portfolio Instruction\/assets\/[a-z0-9-]+\.webp$/.test(path)?'./'+encodeURI(path):'';
++  const safe=relative?(window.V13?.hostServices?.workCatalogueImageHref?.(relative)??relative):'';
+   return safe?`<figure><img src="${esc(safe)}" alt="${esc(a.caption_fa)}" loading="lazy"/><figcaption>${esc(a.caption_fa)} · صفحهٔ ${Number(a.page)}</figcaption></figure>`:'';
+  }).join('')}</section>`;
+ }
+--- a/deployment.manifest.json
++++ b/deployment.manifest.json
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 1,
+-  "version": "443.0.0",
++  "version": "444.0.0",
+   "backend": {
+     "project": "server/NSP.Portfolio.Server.csproj"
+   },
+--- a/server/Frontend/package.json
++++ b/server/Frontend/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "@nsp/portfolio-module",
+-  "version": "443.0.0",
++  "version": "444.0.0",
+   "private": true,
+   "type": "module",
+   "exports": { ".": { "types": "./src/contracts.ts", "import": "./dist/portfolio-module.js" } },
+--- a/server/Frontend/package-lock.json
++++ b/server/Frontend/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "@nsp/portfolio-module",
+-  "version": "443.0.0",
++  "version": "444.0.0",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "@nsp/portfolio-module",
+-      "version": "443.0.0",
++      "version": "444.0.0",
+       "dependencies": {
+         "@ant-design/cssinjs": "1.24.0",
+         "@ant-design/icons": "5.6.1",
