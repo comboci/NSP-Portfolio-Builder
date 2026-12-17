@@ -14,6 +14,7 @@
     <ParameterGroup>
       <ProjectDirectory ParameterType="System.String" Required="true" />
       <InputFiles ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <EmbeddedResources ParameterType="Microsoft.Build.Framework.ITaskItem[]" />
       <MarkerFile ParameterType="System.String" Required="true" />
       <Settings ParameterType="System.String" Required="true" />
       <VerifyOnly ParameterType="System.Boolean" Required="true" />
@@ -29,8 +30,7 @@
         var root=Path.GetFullPath(Path.Combine(ProjectDirectory,".."));
         var prefixPath=root.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar)+Path.DirectorySeparatorChar;
         var pathComparison=Path.DirectorySeparatorChar=='\\'?StringComparison.OrdinalIgnoreCase:StringComparison.Ordinal;
-        Func<string,string> relativePath=file=>{
-            var full=Path.GetFullPath(file);
+        Func<string,string> relativePath=full=>{
             if(!full.StartsWith(prefixPath,pathComparison))throw new InvalidDataException("Input outside repository.");
             return full.Substring(prefixPath.Length).Replace('\\','/');
         };
@@ -40,17 +40,36 @@
             using(var sha=System.Security.Cryptography.SHA256.Create())
                 return BitConverter.ToString(sha.ComputeHash(data)).Replace("-","").ToLowerInvariant();
         };
-        foreach(var item in InputFiles) {
+        const string catalogueLogicalPrefix="NSP.Portfolio.Server.WorkCatalogueImage.";
+        const string cataloguePathPrefix="Portfolio Instruction/assets/";
+        var catalogue=(EmbeddedResources ?? new Microsoft.Build.Framework.ITaskItem[0])
+            .Where(item=>item.GetMetadata("LogicalName").StartsWith(catalogueLogicalPrefix,StringComparison.Ordinal));
+        var catalogueNames=new HashSet<string>(StringComparer.Ordinal);
+        foreach(var item in InputFiles.Concat(catalogue)) {
             var file=Path.GetFullPath(item.GetMetadata("FullPath"));
             var rel=relativePath(file);
             if(rel==".."||rel.StartsWith("../",StringComparison.Ordinal)||Path.IsPathRooted(rel)||
                rel.Contains("\r")||rel.Contains("\n")||rel.Contains("\t"))
                 throw new InvalidDataException("Managed input outside reviewed repository.");
+            var logicalName=item.GetMetadata("LogicalName");
+            if(logicalName.StartsWith(catalogueLogicalPrefix,StringComparison.Ordinal)){
+                var name=Path.GetFileName(rel);
+                if(!String.Equals(rel,cataloguePathPrefix+name,StringComparison.Ordinal)||
+                   !name.EndsWith(".webp",StringComparison.Ordinal)||logicalName!=catalogueLogicalPrefix+name||
+                   !catalogueNames.Add(logicalName))
+                    throw new InvalidDataException("Invalid or duplicate embedded Work catalogue image: "+rel);
+            }
             if(entries.ContainsKey(rel))continue;
             using(var stream=File.OpenRead(file))
             using(var sha=System.Security.Cryptography.SHA256.Create())
-                entries.Add(rel,BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","").ToLowerInvariant());
+            {
+                long length=stream.Length;
+                var digest=BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","").ToLowerInvariant();
+                if(stream.Length!=length)throw new IOException("Managed input changed during verification: "+rel);
+                entries.Add(rel,digest);
+            }
         }
+        if(catalogueNames.Count==0)throw new InvalidDataException("No authored Work catalogue images in the evaluated project.");
         if(entries.Count==0)throw new InvalidDataException("No managed inputs.");
         Identity=hash(utf8.GetBytes("managed-input-v1\n"+Settings+"\n"+String.Join("\n",entries.Select(e=>e.Key+"\t"+e.Value))));
         var content="[assembly: System.Reflection.AssemblyMetadata(\"NSP.Portfolio.ManagedInputSha256\", \""+Identity+"\")]\n";
@@ -224,7 +243,7 @@
       <PortfolioManagedInput Include="**/*.cs" Exclude="$(DefaultItemExcludes);$(BaseIntermediateOutputPath)**;$(BaseOutputPath)**;$(PortfolioManagedSource)" />
       <PortfolioManagedInput Include="$(MSBuildProjectFullPath);Frontend/Frontend.targets;Editor/EditorAssembly.targets;Editor/ArtifactEvidence.targets;../global.json;$(ProjectAssetsFile);Sqlite/schema3.sql;Editor/workspace-client.js;Editor/Fonts/*.woff2" />
     </ItemGroup>
-    <PreparePortfolioManagedIdentity ProjectDirectory="$(MSBuildProjectDirectory)" InputFiles="@(PortfolioManagedInput)" MarkerFile="$(PortfolioManagedSource)" VerifyOnly="$(PortfolioVerifyOnly)"
+    <PreparePortfolioManagedIdentity ProjectDirectory="$(MSBuildProjectDirectory)" InputFiles="@(PortfolioManagedInput)" EmbeddedResources="@(EmbeddedResource)" MarkerFile="$(PortfolioManagedSource)" VerifyOnly="$(PortfolioVerifyOnly)"
       Settings="$(NETCoreSdkVersion)|$(Configuration)|$(TargetFramework)|$(RuntimeIdentifier)|$(PlatformTarget)|$(DefineConstants)|$(Optimize)|$(DebugType)|$(LangVersion)|$(Nullable)|$(ImplicitUsings)|$(Version)|$(AssemblyName)">
       <Output TaskParameter="Identity" PropertyName="PortfolioManagedInputIdentity" />
     </PreparePortfolioManagedIdentity>
