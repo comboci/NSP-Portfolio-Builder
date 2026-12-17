@@ -71,13 +71,13 @@ export function QueryBuilder({runtime}:{runtime:PortfolioRuntime}){
  const [error,setError]=useState(''),[migrationBusy,setMigrationBusy]=useState(false);
  const writable=runtime.services.permissions?.canWrite?.()!==false;
  const allQueries=service.list(),rows=allQueries.filter(q=>q.name.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()));
- async function retryMigration(){if(migrationBusy||!writable)return;setMigrationBusy(true);setError('');try{const result=await service.migrate();if(!result.ok)throw Error(result.message||'انتقال کوئری‌ها تأیید نشد.');runtime.changed();}catch(e){setError((e as Error).message);}finally{setMigrationBusy(false);}}
+ async function retryMigration(){if(migrationBusy||!writable)return;setMigrationBusy(true);setError('');try{const result=await service.migrate();if(!result.ok)throw Error(result.message||t('انتقال کوئری‌ها تأیید نشد.'));runtime.changed();}catch(e){setError((e as Error).message);}finally{setMigrationBusy(false);}}
  const open=(query:Query,readOnly=false)=>{setError('');setEditing({query:copy(query),readOnly,token:service.token()});};
  async function remove(query:Query){try{await service.remove(query,service.token());runtime.changed();}catch(e){setError((e as Error).message);}}
  return <>
   <div className="pb-page-title"><Typography.Title level={2}>{t('کوئری‌ها')}</Typography.Title><Button type="primary" icon={<PlusOutlined/>} disabled={!writable||migrationBusy} onClick={()=>open(newQuery(allQueries))}>{t('کوئری جدید')}</Button></div>
   <Input.Search aria-label={t('جست‌وجوی کوئری')} allowClear placeholder={t('جست‌وجوی نام کوئری')} value={search} onChange={event=>setSearch(event.target.value)} className="pb-search"/>
-  {error&&<Alert type="error" showIcon message={error}/>}
+  {error&&<Alert type="error" showIcon message={t(error)}/>}
   {service.legacyCount()>0&&<Alert type="warning" showIcon message={t('کوئری‌های قدیمی هنوز به فهرست مشترک منتقل نشده‌اند؛ اطلاعات اصلی حفظ شده‌اند.')} action={<Button size="small" disabled={!writable||!!editing} loading={migrationBusy} onClick={()=>void retryMigration()}>{t('تلاش مجدد')}</Button>}/>}
   <Table size="small" rowKey="id" dataSource={rows} scroll={{x:'max-content'}} pagination={{pageSize:15,showSizeChanger:true}} locale={{emptyText:<Empty description={t('کوئری ذخیره‌شده‌ای وجود ندارد.')}/>}} columns={[
    {title:t('نام کوئری'),dataIndex:'name'},
@@ -121,7 +121,7 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
   if(!valid())throw Error(t('پروژه تغییر کرده است؛ پیش‌نویس این پنجره حفظ شد.'));
   if(!query.name.trim())throw Error(t('نام کوئری را وارد کنید.'));
   if(!known||!connection)throw Error(t('schema همهٔ موجودیت‌های مورد استفاده باید تأیید شود.'));
-  if(query.relationMode==='related'&&schemas.projects?.supportsRelated!==true)throw Error('این کوئری به اتصال مرتبط نیاز دارد؛ Office آن را پشتیبانی نمی‌کند. تعریف یا شروط حذف نشده‌اند.');
+  if(query.relationMode==='related'&&schemas.projects?.supportsRelated!==true)throw Error(t('این کوئری به اتصال مرتبط نیاز دارد؛ Office آن را پشتیبانی نمی‌کند. تعریف یا شروط حذف نشده‌اند.'));
   const prepared=executableQuery(query);
   for(const part of service.parts(prepared)){
    const schema=schemas[part.entity]!;
@@ -200,8 +200,8 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
   styles={{body:{overflow:'auto',maxHeight:maximized?'calc(100dvh - 154px)':'calc(90dvh - 154px)'}}}
   footer={<Space wrap>{dirty?<Popconfirm title={t('تغییرات ذخیره‌نشده کنار گذاشته شوند؟')} okText={t('بستن')} cancelText={t('ادامه ویرایش')} onConfirm={close}><Button disabled={busy}>{t('انصراف')}</Button></Popconfirm>:cancel}<Button loading={busy} disabled={loading||!known} onClick={()=>preview(1)}>{t('پیش‌نمایش')}</Button>{!readOnly&&<Button type="primary" loading={busy} disabled={loading||!known} onClick={()=>void save()}>{t('ذخیره کوئری')}</Button>}</Space>}>
   <div className="pb-query-heading"><Form.Item label={t('نام کوئری')} validateStatus={!query.name.trim()?'warning':undefined}><Input value={query.name} maxLength={100} readOnly={readOnly} disabled={busy} onChange={e=>change({...query,name:e.target.value})}/></Form.Item><div className="pb-connection-state">{parts.map(p=><Tag key={p.entity} color={schemas[p.entity]?'success':'error'}>{t(entities[p.entity])}: {statuses[p.entity]||t('در حال اتصال')}</Tag>)}</div><Button icon={<ReloadOutlined/>} loading={loading} disabled={busy} onClick={()=>void connect()}>{t('اتصال مجدد')}</Button></div>
-  {error&&<Alert type="error" showIcon message={error}/>}
-  {query.relationMode==='related'&&schemas.projects?.supportsRelated!==true&&<Alert type="warning" showIcon message="این تعریف ذخیره‌شده به ارتباط موجودیت‌ها نیاز دارد. Office این قابلیت را ارائه نمی‌کند؛ هیچ شرط یا ارتباطی حذف نشده است."/>}
+  {error&&<Alert type="error" showIcon message={t(error)}/>}
+  {query.relationMode==='related'&&schemas.projects?.supportsRelated!==true&&<Alert type="warning" showIcon message={t('این تعریف ذخیره‌شده به ارتباط موجودیت‌ها نیاز دارد. Office این قابلیت را ارائه نمی‌کند؛ هیچ شرط یا ارتباطی حذف نشده است.')}/>}
   {parts.map(part=>{
    const schema=schemas[part.entity],composer=composers[part.entity]||blank(),field=schema?.fields.find(f=>f.name===composer.field);
    let options=schema?.options?.[composer.field]?.items;
@@ -216,8 +216,8 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
    const nullOperator=['isNull','isNotNull'].includes(composer.operator),multiple=composer.operator==='in';
    return <section className="pb-query-part" key={part.entity}>
     {parts.length>1&&<Typography.Title level={5}>{t(entities[part.entity])}</Typography.Title>}
-    {schema?.missingOptionalFields?.length?<Alert type="info" showIcon message={'فیلد نمایشی اختیاری موجود نیست: '+schema.missingOptionalFields.join(t('، '))} description="نام نمایشی از portfolioExportName سپس propertyName سپس projectName خوانده می‌شود؛ توضیح و وب‌سایت ناموجود خالی نمایش داده می‌شوند. تعریف اصلی حفظ می‌شود."/>:null}
-    {schema?.optionsWarning&&<Alert type="warning" showIcon message={schema.optionsWarning}/>}
+    {schema?.missingOptionalFields?.length?<Alert type="info" showIcon message={t('فیلد نمایشی اختیاری موجود نیست: ')+schema.missingOptionalFields.join(t('، '))} description={t('نام نمایشی از portfolioExportName سپس propertyName سپس projectName خوانده می‌شود؛ توضیح و وب‌سایت ناموجود خالی نمایش داده می‌شوند. تعریف اصلی حفظ می‌شود.')}/>:null}
+    {schema?.optionsWarning&&<Alert type="warning" showIcon message={t(schema.optionsWarning)}/>}
     {schema&&!Object.keys(schema.options||{}).length&&<Typography.Text type="secondary">{t('فهرست کامل گزینه‌ها ارائه نشده است؛ برای فیلدهای بدون فهرست، مقدار معتبر را دستی وارد کنید.')}</Typography.Text>}
     {!readOnly&&<div className="pb-condition-composer">
      <Form.Item label={t('فیلد')}><Select showSearch optionFilterProp="label" placeholder={t('انتخاب فیلد')} disabled={busy||!schema} value={composer.field||undefined} options={choices} onChange={value=>{const f=schema?.fields.find(f=>f.name===value);set({field:value,operator:f?.operators.includes('contains')?'contains':f?.operators[0]||'eq',value:''});}}/></Form.Item>
