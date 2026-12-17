@@ -17927,14 +17927,14 @@
         "Confirm any correction in both 1920×1200 and 1440×960 with real pointer, keyboard focus/Enter, native aria-pressed, and independent HTTP and SQLite persistence validated after a fresh load. Preserve peer fields and objects.",
         "Keep this bug independent from RR-403 detached-listener retention; this baseline exposes a separate verified interaction failure."
       ],
-      "observed": "Published V448 at 1920×1200: eight 14.75px grid tracks; the visible Ant button labeled orange is 125.61×36 px and green 112.42×36 px. 78 swatch pairs overlap. Orange center resolves to the actual green button, and green center to gray-blue. Underlying authored native styled/aria button is hidden. No wrong click or mutation; normal 1440×960 attempt reached inspector but palette geometry at that width remains NOT_RUN. Genuine screenshots and native hit-test recorded.",
+      "observed": "Published V448 at 1920×1200: eight 14.75px grid tracks; the visible Ant button labeled orange is 125.61×36 px and green 112.42×36 px. 78 swatch pairs overlap. Orange center resolves to the actual green button, and green center to gray-blue. Underlying authored native styled/aria button is hidden. No wrong click or mutation; normal 1440×960 attempt reached inspector but palette geometry at that width remains NOT_RUN. Genuine screenshots and native hit-test recorded. Published V449 independently rebuilt from exact five-path source delta, 16 verified files. Three cloned native Chromium/real SQLite lanes: keyboard at 1920×1200 and 1440×960, and separate trusted pointer click at 1440×960. Every lane had 24 visible native swatches and zero overlaps, correct target color #ea580c, focus returned to chooser, one Pages PUT 200, exact target background only changed rev5→6; peer object and other page unchanged. Fresh-document editor reload and real palette reopening show #ea580c aria-pressed true with revision still 6. No runtime JS error, no deploy. RR-403 memory retention and historical transport 502 are independent, not fixed by this commit.",
       "expected": "Each displayed swatch fits its cell and points to itself; ordinary pointer or keyboard selects only its named color and exact state survives reload.",
       "severity": "high",
       "source_commit": "415d16c4b6c917373fa178eb07ded700fecd1d25",
-      "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "fix_commit": "4448ea72af1212cb3466c5e4882d1e3ea2a751bc",
+      "fix_version": "V449",
+      "status": "fixed",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091"
@@ -17943,7 +17943,19 @@
       "evidence": [
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-424/V448-published-palette-hit-test/RR424-V448-published-palette.json",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-424/V448-published-palette-hit-test/v448-wide-palette-after-ordinary-scroll.png",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-424/V448-published-palette-hit-test/v448-standard-unexpected.png"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-424/V448-published-palette-hit-test/v448-standard-unexpected.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-424/V449-postpublication/V449-postpublication-picker-retest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-424/V449-postpublication/v449-pointer-actual-color-saved.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-424/V449-postpublication/v449-pointer-fresh-color-pressed.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-424/V449-postpublication/v449-pointer-palette-native-no-overlap.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-424/V449-postpublication/v449-standard-actual-color-saved.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-424/V449-postpublication/v449-standard-fresh-color-pressed.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-424/V449-postpublication/v449-standard-palette-keyboard-orange.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-424/V449-postpublication/v449-standard-palette-native-no-overlap.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-424/V449-postpublication/v449-wide-actual-color-saved.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-424/V449-postpublication/v449-wide-fresh-color-pressed.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-424/V449-postpublication/v449-wide-palette-keyboard-orange.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-424/V449-postpublication/v449-wide-palette-native-no-overlap.png"
       ],
       "owner_verification": {
         "status": "pending",
@@ -19035,11 +19047,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-424",
+    "current_task": "RR-403",
     "execution_summary": {
-      "PASS": 300,
+      "PASS": 301,
       "BLOCKED": 9,
-      "FAIL": 15,
+      "FAIL": 14,
       "IN_PROGRESS": 1,
       "NOT_RUN": 9
     },
