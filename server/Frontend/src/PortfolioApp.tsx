@@ -1,5 +1,5 @@
 import {t,isEnglish,LanguageButton,projectPortfolioCount} from './language';
-import {Component,useEffect,useState,useSyncExternalStore} from 'react';
+import {Component,useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import type {ReactNode} from 'react';
 import {App,Alert,Button,Drawer,Input,Layout,Menu,Modal,Popconfirm,Space,Spin,Statistic,Table,Tag,Typography} from 'antd';
 import {PictureOutlined,BgColorsOutlined,BlockOutlined,BookOutlined,ProfileOutlined,DashboardOutlined,FileTextOutlined,FolderOpenOutlined,PushpinOutlined,PushpinFilled,DatabaseOutlined,AppstoreOutlined,MenuOutlined,SettingOutlined,ToolOutlined} from '@ant-design/icons';
@@ -11,13 +11,15 @@ import {storagePresentation} from './storage-presentation';
 const icons:Record<string,ReactNode>={'image-library':<PictureOutlined aria-hidden="true"/>,v93styles:<BgColorsOutlined aria-hidden="true"/>,v353components:<BlockOutlined aria-hidden="true"/>,library:<BookOutlined aria-hidden="true"/>,v137library:<ProfileOutlined aria-hidden="true"/>,dashboard:<DashboardOutlined aria-hidden="true"/>,v76projects:<FolderOpenOutlined aria-hidden="true"/>,settings:<SettingOutlined aria-hidden="true"/>,'graphics-diagnostics':<ToolOutlined aria-hidden="true"/>};
 function InteractionDialog({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);const request=runtime.interaction,[value,setValue]=useState('');
+ const editedRequest=useRef<typeof request>(null);
  useEffect(()=>{setValue(request?.initial||'');},[request]);
  if(!request)return null;
+ const finishPrompt=()=>request.finish(request.trackDefault?{value,usedDefault:editedRequest.current!==request&&value===request.initial}:value);
  if(request.kind==='confirm'&&request.intent!=='normal'&&/حذف|delete/i.test(request.title)){
   const rect=runtime.lastActionRect;
   return <Popconfirm open title={t(request.title)} okText={t('حذف')} cancelText={t('انصراف')} onConfirm={()=>request.finish(true)} onCancel={()=>request.finish(false)} getPopupContainer={()=>runtime.portals}><span style={{position:'fixed',top:Math.min(innerHeight-80,rect?.bottom||innerHeight/2),left:Math.min(innerWidth-40,rect?.left||innerWidth/2),width:1,height:1}}/></Popconfirm>;
  }
- return <Modal open centered title={request.kind==='prompt'?t('ورود مقدار'):t('تأیید عملیات')} getContainer={()=>runtime.portals} maskClosable={false} onCancel={()=>request.finish(request.kind==='prompt'?null:false)} onOk={()=>request.finish(request.kind==='prompt'?value:true)} okText={t('تأیید')} cancelText={t('انصراف')}><Typography.Paragraph style={{whiteSpace:'pre-line'}}>{t(request.title)}</Typography.Paragraph>{request.kind==='prompt'&&<Input autoFocus aria-label={t(request.title)} value={value} onChange={event=>setValue(event.target.value)} onPressEnter={()=>request.finish(value)}/>}</Modal>;
+ return <Modal open centered title={request.kind==='prompt'?t('ورود مقدار'):t('تأیید عملیات')} getContainer={()=>runtime.portals} maskClosable={false} onCancel={()=>request.finish(request.kind==='prompt'?null:false)} onOk={()=>{if(request.kind==='prompt')finishPrompt();else request.finish(true);}} okText={t('تأیید')} cancelText={t('انصراف')}><Typography.Paragraph style={{whiteSpace:'pre-line'}}>{t(request.title)}</Typography.Paragraph>{request.kind==='prompt'&&<Input autoFocus aria-label={t(request.title)} value={value} onChange={event=>{editedRequest.current=request;setValue(event.target.value);}} onPressEnter={finishPrompt}/>}</Modal>;
 }
 function AccountLink({runtime}:{runtime:PortfolioRuntime}){
  return runtime.services.session?.localAccount?<Button onClick={()=>void (async()=>{if(await runtime.engine.close())location.assign(new URL('./account',runtime.services.baseUrl).href);})()}>{t('حساب کاربری')}</Button>:null;
@@ -38,7 +40,7 @@ function Projects({runtime}:{runtime:PortfolioRuntime}){
  const [search,setSearch]=useState('');
  const screen=runtime.screen,projects=runtime.engine.bindings.v76ListProjects();
  const entries=[...screen.querySelectorAll<HTMLElement>('.v223-project-entry')];
- const rows=entries.map((node,index)=>({key:String(projects[index]?.id??index),node,name:node.querySelector('.v223-project-name')?.textContent?.trim()||'',
+ const rows=entries.map((node,index)=>({key:String(projects[index]?.id??index),node,name:(isEnglish()?node.querySelector('.v223-project-name > [data-pb-default-name-en]')?.getAttribute('data-pb-default-name-en'):null)??(node.querySelector('.v223-project-name')?.textContent?.trim()||''),
   creator:node.querySelector('[data-pb-project-creator]')?.textContent??'',
   creatorKind:node.querySelector('[data-pb-project-creator]')?.getAttribute('data-pb-project-creator'),
   createdOn:node.querySelector('[data-pb-project-date]')?.getAttribute('data-pb-project-date'),

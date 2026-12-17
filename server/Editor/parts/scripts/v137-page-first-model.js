@@ -55,10 +55,12 @@
   if(owner!==state||portfolio!==owner.portfolios.find(p=>p.id===owner.activePortfolioId)||owner.pages!==before)return false;
   const initial=templateId?templates().find(t=>t.id===templateId):null;
   if(templateId&&!initial)return false;
-  const title='صفحه '+(state.pages.length+1);
+  const ordinal=state.pages.length+1;
+  const title='صفحه '+ordinal;
   const p={id:uid(),createdAt:new Date().toISOString(),createdBy:state.activeWorkspaceCreator||v225CurrentAuthor(),title,
    body:'',image:'',chartLabels:'',chartValues:'',visualObjects:[],locked:false,contentLocked:false,snapshot:null};
   p.designMode='independent';
+  p.pbDefaultName=pbMakeDefaultName('page',p.id,title,true,ordinal);
   try{if(initial)writeTemplateToPage(initial,p);}catch(error){alert(String(error.message||error));return false;}
   const next=before.concat(p);
   owner.pages=portfolio.pages=next;

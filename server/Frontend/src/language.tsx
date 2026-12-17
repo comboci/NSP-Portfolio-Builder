@@ -1500,7 +1500,8 @@ export function useLanguage(host:HTMLElement,portals:HTMLElement){
 function translateTools(host:HTMLElement,en:boolean){
  const tray='[data-tray-pin],[data-nsp-tray-resize],[data-nsp-tray]';
  const chromeControls=['.v16-dock-tabs','.v16-pin-button','.v16-dock-tabs button','[data-v92-action]','.v284-toolbar summary','.v284-toolbar button','.v284-toolbar .v284-summary-label','.v284-toolbar .v284-action-label','.v284-menu-body label','.v284-menu-body strong','.v284-menu-body button span','[data-v220-toolbox-slot] [data-v13-action]','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title button','.v85-pages-bar button'].join(',');
- const pageUI=['.v283-pinbar > span','.v284-toolbar','.v284-toolbar [role="group"]','.v85-sidebar','.v85-sidebar-head > strong','.v85-sidebar-head > small','.v85-pages-bar > span','[data-v85-move]','[data-v85-page]','[data-v244-format]','.v283-dock-pin','.v283-edge-tab','.v287-current-page > span','.v288-edit-visible'].join(',');
+ const defaultNameLabels='.v85-thumb-meta b > span[data-pb-default-name-en],.v223-pf-tree .v272-pf-name[data-pb-default-name-en],.v223-pf-tree .v225-page-link > span[data-pb-default-name-en]';
+ const pageUI=[defaultNameLabels,'.v283-pinbar > span','.v284-toolbar','.v284-toolbar [role="group"]','.v85-sidebar','.v85-sidebar-head > strong','.v85-sidebar-head > small','.v85-pages-bar > span','[data-v85-move]','[data-v85-page]','[data-v244-format]','.v283-dock-pin','.v283-edge-tab','.v287-current-page > span','.v288-edit-visible'].join(',');
  const propertyUI=[
   '[data-v18-reset-style]','.v20-orientation span','.nsp-map-section p.muted','[data-nsp-map-refresh]','label > span:first-child','h4','.nsp-map-section > summary','.nsp-property > button','button[data-v13-action]',
   'button[data-v137-action]','[data-nsp-control-properties] button','[data-nsp-control-properties] p.muted',
@@ -1545,6 +1546,7 @@ function translateTools(host:HTMLElement,en:boolean){
   return Object.hasOwn(dictionary,label)?dictionary[label]:!en&&Object.hasOwn(officePersian,label)?officePersian[label]:en&&label.startsWith(usedPrefix)?'Reassign these pages first — '+label.slice(usedPrefix.length):label;
  };
  function uiText(el:Element,label:string){
+  if(en&&el.matches(defaultNameLabels))return el.getAttribute('data-pb-default-name-en')??label;
   if(!en&&el instanceof HTMLOptionElement&&
      el.matches('[data-number-properties] select[name="pageNumberShape"] option,[data-v16-panel] select[data-v13-property="pageNumberShape"] option')&&
      Object.hasOwn(pageNumberShapeLabels,el.value))return pageNumberShapeLabels[el.value];

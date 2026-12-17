@@ -1099,6 +1099,36 @@ async function v76SwitchProject(id,navigate=true){
  if(!await v329PersistChange(target,()=>{state=original;selected=oldSelected;},{contextChange:true}))return false;
  return v329AfterCommit(target,async()=>{v13ResetEditorContext(true);if(navigate&&await go('v76projects')===false)throw Error('نمایش فهرست پروژه‌ها کامل نشد.');});
 }
+const pbDefaultNameLabels=Object.freeze({
+ project:Object.freeze({storage:'پروژه',en:'Project'}),
+ portfolio:Object.freeze({storage:'پورتفولیو',en:'Portfolio'}),
+ page:Object.freeze({storage:'صفحه',en:'Page'})
+});
+function pbEnglishDefaultName(kind,id,raw,marker){
+ if(!Object.hasOwn(pbDefaultNameLabels,kind)||typeof id!=='string'||!id||marker?.id!==id||marker.kind!==kind||marker.v!==1||
+    !Number.isSafeInteger(marker.ordinal)||marker.ordinal<1||raw!==pbDefaultNameLabels[kind].storage+' '+marker.ordinal)return null;
+ return pbDefaultNameLabels[kind].en+' '+marker.ordinal;
+}
+function pbMakeDefaultName(kind,id,raw,usedDefault,ordinal){
+ const marker={v:1,id,kind,ordinal};
+ return usedDefault===true&&pbEnglishDefaultName(kind,id,raw,marker)?marker:undefined;
+}
+async function pbPromptForDefaultName(label,kind,occupied){
+ const prefix=pbDefaultNameLabels[kind].storage;
+ const suggestion=v230NextName(prefix,occupied);
+ const ordinal=Number(suggestion.slice(prefix.length+1));
+ const hosted=window.V13?.ui?.promptDefaultName;
+ if(!hosted){
+  const value=await prompt(label,suggestion);
+  return value==null?null:{value,usedDefault:false,ordinal};
+ }
+ const answer=await hosted(label,suggestion);
+ return typeof answer?.value==='string'?{value:answer.value,usedDefault:answer.usedDefault===true,ordinal}:null;
+}
+function pbDefaultNameAttr(kind,id,raw,marker){
+ const label=pbEnglishDefaultName(kind,id,raw,marker);
+ return label?' data-pb-default-name-en="'+esc(label)+'"':'';
+}
 function v230NextName(prefix,names){
  const used=new Set(names.map(name=>String(name||'').trim().toLocaleLowerCase()));
  let i=1;while(used.has((prefix+' '+i).toLocaleLowerCase()))i++;
@@ -1106,7 +1136,8 @@ function v230NextName(prefix,names){
 }
 async function v76AddProject(){
  if(!v76ValidateCanSwitch()||!v329CanMutate())return;
- const name=prompt('نام پروژه جدید:',v230NextName('پروژه',v76ListProjects().map(p=>p.name)));if(!name?.trim())return;
+ const answer=await pbPromptForDefaultName('نام پروژه جدید:','project',v76ListProjects().map(p=>p.name));
+ const name=answer?.value.trim();if(!name)return;
  const original=state,oldSelected=selected;
  let fresh=v78ApplyGlobal(v13NormalizeProject(initialProjectData()),v78SyncGlobal());
  fresh.title=name.trim();
@@ -1116,7 +1147,9 @@ async function v76AddProject(){
  fresh.imageLibrary=[];
  fresh.globalImageLibrary=v13Copy(state.globalImageLibrary||[]);
  fresh.activeWorkspaceId=uid();
- fresh.activeWorkspaceName=name.trim();
+ fresh.activeWorkspaceName=name;
+ const hint=pbMakeDefaultName('project',fresh.activeWorkspaceId,name,answer.usedDefault,answer.ordinal);
+ if(hint)fresh.pbDefaultName=hint;
  const author=v225AuthorPreference();
  fresh.activeWorkspaceCreator=author.value;fresh.activeWorkspaceCreatorKind=author.kind;fresh.activeWorkspaceCreatedAt=new Date().toISOString();
  fresh.projectWorkspaces=[...(state.projectWorkspaces||[]),
@@ -1134,8 +1167,10 @@ async function v76RenameProject(id){
  const name=prompt('نام جدید پروژه:',active?state.activeWorkspaceName:entry.name);
  if(!name?.trim())return;
  const owner=state,old=active?owner.activeWorkspaceName:entry.name;
+ const core=active?owner:entry.data,oldHint=core.pbDefaultName;
+ if(name.trim()!==old)delete core.pbDefaultName;
  if(active)owner.activeWorkspaceName=name.trim();else entry.name=name.trim();
- if(await v329PersistChange(owner,()=>{if(active)owner.activeWorkspaceName=old;else entry.name=old;}))
+ if(await v329PersistChange(owner,()=>{if(active)owner.activeWorkspaceName=old;else entry.name=old;if(oldHint!==undefined)core.pbDefaultName=oldHint;}))
   await v329AfterCommit(owner,()=>render());
 }
 async function v76DeleteProject(id){
@@ -1165,7 +1200,7 @@ function v285PortfolioPageTable(projectId,portfolioId,pages){
   const template=templateName||(pg.pageTemplateId?'قالب ناموجود':'بدون قالب');
   return '<tr class="v232-page-row" tabindex="0" role="button" title="دوبار کلیک برای بازکردن همین صفحه" '+
    'data-v232-project="'+esc(projectId)+'" data-v232-portfolio="'+esc(portfolioId)+'" data-v232-page="'+esc(pg.id)+'"><td>'+
-   '<span class="v225-page-link">'+v225Icon('page')+'<span>'+esc(pg.title||'صفحه')+'</span></span>'+
+   '<span class="v225-page-link">'+v225Icon('page')+'<span'+pbDefaultNameAttr('page',pg.id,pg.title,pg.pbDefaultName)+'>'+esc(pg.title||'صفحه')+'</span></span>'+
    '<button type="button" class="v232-open-page btn" data-v232-single-open title="بازکردن صفحه">بازکردن</button></td>'+
    '<td>'+esc(pg.createdBy||'ثبت نشده')+'</td><td><time>'+esc(v225Date(pg.createdAt))+'</time></td><td'+(templateName?'':' data-pb-page-template-status')+'>'+esc(template)+'</td></tr>';
  }).join('');
@@ -1289,8 +1324,10 @@ async function v77Persist(undo,projectCopy=null){
 }
 async function v77AddPortfolio(id){
  const owner=state,data=v77Data(id);if(!data)return;
- const name=prompt('نام پورتفولیوی جدید:',v230NextName('پورتفولیو',(data.portfolios||[]).map(p=>p.name)));if(!name?.trim())return;
+ const answer=await pbPromptForDefaultName('نام پورتفولیوی جدید:','portfolio',(data.portfolios||[]).map(p=>p.name));
+ const name=answer?.value.trim();if(!name)return;
  const p={id:uid(),name:name.trim(),createdBy:id===state.activeWorkspaceId?(state.activeWorkspaceCreator||v225CurrentAuthor()):(state.projectWorkspaces.find(p=>p.id===id)?.createdBy||v225CurrentAuthor()),createdAt:new Date().toISOString(),pages:[]};
+ const hint=pbMakeDefaultName('portfolio',p.id,p.name,answer.usedDefault,answer.ordinal);if(hint)p.pbDefaultName=hint;
  const empty=data.portfolios.length===0,oldId=data.activePortfolioId,oldPages=data.pages;
  data.portfolios.push(p);if(empty){data.activePortfolioId=p.id;data.pages=p.pages;}
  if(!await v77Persist(()=>{data.portfolios.pop();if(empty){data.activePortfolioId=oldId;data.pages=oldPages;}}))return;
@@ -1299,7 +1336,8 @@ async function v77AddPortfolio(id){
 async function v77RenamePortfolio(id,pid){
  const owner=state,p=v77Data(id)?.portfolios.find(x=>x.id===pid);if(!p)return;
  const name=prompt('تغییر نام پورتفولیو:',p.name);if(!name?.trim())return;
- const old=p.name;p.name=name.trim();if(!await v77Persist(()=>{p.name=old;}))return false;
+ const old=p.name,oldHint=p.pbDefaultName;p.name=name.trim();if(p.name!==old)delete p.pbDefaultName;
+ if(!await v77Persist(()=>{p.name=old;if(oldHint!==undefined)p.pbDefaultName=oldHint;}))return false;
  return v329AfterCommit(owner,()=>render());
 }
 /* Clone local page identities while retaining references to shared assets. */
@@ -1312,6 +1350,7 @@ function v100CloneScene(source,preserveFlow=false,reuse=null){
  const newOwner=reuse?.pageId?v13Id(reuse.pageId,'صفحهٔ ادامه'):uid();
  const objectIds=new Map(),layerIds=new Map(),groupIds=new Map(),usedObjectIds=new Set(),usedLayerIds=new Set();
  clone.id=newOwner;
+ if(newOwner!==oldOwner)delete clone.pbDefaultName;
  clone.createdAt=reuse?.createdAt||new Date().toISOString();
  clone.createdBy=reuse?.createdBy||v225CurrentAuthor();
  if(!preserveFlow){delete clone.flowGenerated;delete clone.flowFingerprint;delete clone.nspRepeat;}
@@ -1387,6 +1426,7 @@ function v100ClonePortfolio(source){
  const clone=v13Copy(source);
  clone.id=uid();
  clone.name=String(source.name||'پورتفولیو')+' (کپی)';
+ delete clone.pbDefaultName;
  clone.createdAt=new Date().toISOString();
  const pages=Array.isArray(source.pages)?source.pages:[];
  clone.pages=pages.map(p=>v100CloneScene(p,true));
@@ -1509,7 +1549,7 @@ async function v77CopyProject(id){
  catch(error){alert('کپی پروژه انجام نشد: '+String(error?.message||error));return;}
  delete core.projectWorkspaces;delete core.activeWorkspaceId;delete core.activeWorkspaceName;delete core.globalTemplates;delete core.globalImageLibrary;delete core.globalImageAlbums;delete core.styleLibrary;delete core.globalQueries;
  const author=v225AuthorPreference();
- delete core.activeWorkspaceCreatorKind;
+ delete core.pbDefaultName;delete core.activeWorkspaceCreatorKind;
  const copy={id:uid(),name:src.name+' (کپی)',createdBy:author.value,createdByKind:author.kind,createdAt:new Date().toISOString(),data:core};
  state.projectWorkspaces.push(copy);
  if(await v77Persist(()=>state.projectWorkspaces.pop(),{sourceProjectId:id,targetProjectId:copy.id})){v77ExpandedProjects.add(copy.id);render();}
@@ -2032,6 +2072,11 @@ async function v111ImportProject(input,fromGitHub=false){
   if(!raw||typeof raw!=='object'||!Array.isArray(raw.portfolios))
    throw Error('فایل شامل یک پروژهٔ کامل با فهرست پورتفولیوها نیست.');
   const core=v13Copy(raw);
+  delete core.pbDefaultName;
+  for(const portfolio of core.portfolios){
+   delete portfolio.pbDefaultName;
+   for(const page of Array.isArray(portfolio.pages)?portfolio.pages:[])delete page.pbDefaultName;
+  }
   for(const p of core.portfolios){const definitions=window.V13.nsp?.portableProfiles?.(p,raw,{preferLocal:backup.kind==='NSP-Project-Backup'});if(definitions?.length)p.nspDataProfiles=definitions;}
   for(const k of ['projectWorkspaces','activeWorkspaceId','activeWorkspaceName','globalTemplates','globalImageLibrary','globalImageAlbums','styleLibrary','globalQueries'])delete core[k];
   const dependencies=backup.kind==='NSP-Project-Backup'?backup:backupDependencies(core.portfolios,core.customComponents||[],core.imageLibrary||[],raw);
@@ -2239,7 +2284,7 @@ function v76Projects(){
      return '<div class="v223-pf-item"><div class="v223-pf-top v272-pf-row" onclick="'+toggleRow+'" ondblclick="'+doubleRow+'">'+
       '<button type="button" id="'+esc(panelId+'-toggle')+'" class="v223-pf-open v272-pf-header" onclick="'+toggle+'" aria-expanded="'+pagesExpanded+'" aria-controls="'+esc(panelId)+'" title="یک کلیک: باز / بسته کردن فهرست صفحات؛ دوبار کلیک: ورود به طراح پورتفولیو">'+
       '<span class="v243-pf-toggle" aria-hidden="true">'+(pagesExpanded?'▾':'▸')+'</span>'+v225Icon('portfolio')+
-      '<span class="v272-pf-name">'+esc(pf.name)+'</span><span class="v243-pf-count" data-pb-portfolio-page-count="'+pages.length+'">'+pages.length+' صفحه</span></button>'+
+      '<span class="v272-pf-name"'+pbDefaultNameAttr('portfolio',pf.id,pf.name,pf.pbDefaultName)+'>'+esc(pf.name)+'</span><span class="v243-pf-count" data-pb-portfolio-page-count="'+pages.length+'">'+pages.length+' صفحه</span></button>'+
       '<div class="v258-pf-actions">'+
       '<button type="button" class="btn" onclick="'+edit+'" title="باز کردن پورتفولیو در طراح صفحات">باز کردن</button>'+
       '<button type="button" class="btn danger" onclick="'+link('v77DeletePortfolio',project.id,pf.id)+'">حذف</button>'+
@@ -2256,7 +2301,7 @@ function v76Projects(){
   return '<div class="v223-project-entry"><div class="v223-project-head">'+
    '<button class="v223-project-arrow" onclick="'+link('v77ToggleProject',project.id)+'" aria-expanded="'+expanded+'">'+(expanded?'▾':'▸')+'</button>'+
    '<button class="v223-project-name" onclick="'+link('v77ToggleProject',project.id)+'">'+v225Icon('project')+
-    '<span>'+esc(project.name)+'</span></button>'+
+    '<span'+pbDefaultNameAttr('project',project.id,project.name,project.data?.pbDefaultName)+'>'+esc(project.name)+'</span></button>'+
    '<div class="v230-project-meta"><span>ایجادکننده: <b data-pb-project-creator="'+creatorPresentation+'">'+esc(creator||'ثبت نشده')+'</b></span><span>تاریخ: <span data-pb-project-date="'+(Number.isFinite(createdMillis)?createdMillis:'')+'">'+esc(v225Date(created))+'</span></span><small data-pb-project-portfolio-count="'+portfolios.length+'">'+portfolios.length+' پورتفولیو</small></div>'+
    '<div class="v223-project-buttons"><button class="btn primary" onclick="'+link('v77AddPortfolio',project.id)+'">+ پورتفولیو</button>'+
    '<button class="btn" onclick="'+link('v76RenameProject',project.id)+'">نام</button>'+ 

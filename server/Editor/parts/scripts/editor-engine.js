@@ -635,7 +635,7 @@
     const doc=documentFor(c),parents=ge13Ancestors(o,[],ge13DocGraph(c,doc));
     return !!o.locked||!parents||parents.some(p=>p.locked);
   }
-  const v274PageMetaFields=['title','designGuides','guidesVisible','pageNumberVisibility','pageNumberControlId','pageTemplateId'];
+  const v274PageMetaFields=['title','pbDefaultName','designGuides','guidesVisible','pageNumberVisibility','pageNumberControlId','pageTemplateId'];
   function objectSnapshot(c) {
     const r=record(c)||{},pageMeta={};
     for(const field of v274PageMetaFields)if(Object.prototype.hasOwnProperty.call(r,field)&&r[field]!==undefined)pageMeta[field]=copy(r[field]);
@@ -1711,7 +1711,7 @@
        const frameHeight=landscape?110:190,formatLabel=physical.paper+' · '+(landscape?'Landscape / افقی':'Portrait / عمودی');
        // Build only the lightweight row; intersection loading supplies nearby previews.
        return '<div class="v85-page-item '+(selected===p.id?'is-active':'')+'" role="button" tabindex="0" draggable="true" data-v85-page="'+html(p.id)+'" data-v85-index="'+i+'" aria-label="ویرایش صفحه '+(i+1)+'، '+html(p.title||'صفحه')+'">'+
-        '<div class="v85-thumb-meta"><b>'+(i+1)+'. '+html(p.title||'صفحه')+'</b>'+
+        '<div class="v85-thumb-meta"><b>'+(i+1)+'. <span'+pbDefaultNameAttr('page',p.id,p.title,p.pbDefaultName)+'>'+html(p.title||'صفحه')+'</span></b>'+
           '<div class="v85-page-actions"><button class="btn" type="button" data-v85-move="-1" data-v85-id="'+html(p.id)+'" '+(!i?'disabled':'')+' aria-label="جابه‌جایی صفحه به بالا" title="جابه‌جایی صفحه به بالا">↑</button>'+
           '<button class="btn" type="button" data-v85-move="1" data-v85-id="'+html(p.id)+'" '+(i===pages.length-1?'disabled':'')+' aria-label="جابه‌جایی صفحه به پایین" title="جابه‌جایی صفحه به پایین">↓</button></div>'+
           '<small class="v244-page-format" data-v244-format>'+html(formatLabel)+'</small></div>'+
@@ -3919,7 +3919,7 @@
     const target=record(c,true);
     if(!target||locked(c))return false;
     const before=objectSnapshot(c);
-    target.title=name;E.propertyEdit=null;
+    target.title=name;delete target.pbDefaultName;E.propertyEdit=null;
     return commit(c,before,true);
   };
   V.editor.changePageFormat=async function(id,field,value){
