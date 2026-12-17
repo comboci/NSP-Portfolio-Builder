@@ -1,0 +1,67 @@
+{
+  "task": "RR-277",
+  "main": "fd5e7e0a599530b9d5264cf18f576dc1226268a9",
+  "tree": "28cea46426cba971364337c28aa5f1d175410a64",
+  "product": "8578240b7d684b59b01a8a414c1a5117b44268eb",
+  "priorTestOnlyPublished": "c1a32dee318d5e68183fe5879a5eb26dcd52cd3a",
+  "strict": "FAIL unchanged due to generic independent disposable identity guard; no mainstream CI/runtime claims.",
+  "appSource": {
+    "path": "server/Editor/parts/scripts/v134-thumbnail-virtualization.js",
+    "blob": "d1fd9a1cce2043e2bea7190481501db317a082dc",
+    "reason": "Native V441 RR417 observer fix already shipped; V445 source exact unchanged and not patched. Detached VM uses actual installed production function body and neutral dummy observer/document/portfolio objects; no genuine browser/runtime claims."
+  },
+  "testSource": {
+    "path": "server/Editor/ui-graphics-print.test.cjs",
+    "old": {
+      "git": "905cd8bdde76aa984073a5416a78a70ab122952c",
+      "sha256": "3c3920fe66aaf5c756bea520d0cc2dde3499e9c04376017e7f2db5236da1973b",
+      "lines": 126
+    },
+    "new": {
+      "name": "RR277-candidate-ui-graphics-print.test.cjs",
+      "git": "f1f081e56b45043b3672240f85e707b0ab99bb92",
+      "sha256": "d9c6da04865bf5d85b78b3eb380f7b42449c5545c66151108043de07c27c8bdb",
+      "lines": 189
+    },
+    "patch": {
+      "name": "RR277-thumbnail-behavioral-test.patch",
+      "git": "d26ad569963c7059e5da5bf9b47749a74f3e7bc3",
+      "sha256": "7b94a5b88bf95f20bf4cfe42fd330ae9b000fceadd87bae2402325717b047e9a"
+    },
+    "change": "One require node:vm plus one behavior test. Existing static print invariants untouched. Checks root and own initial paint; connected route no premature detach; actual production mutation callback on a detached stack clears two observer target sets; new legitimately owned portfolio and stack reattach and paint; late retired callback cannot clear old pixels or paint into newly owned stack."
+  },
+  "adjacent": {
+    "savePerformancePublished": "d9c27edc2b01d741e6e4506bf715efc149b3b7b0",
+    "navigationHistory": "317d1ab6bbb0d7697821abf947daaae22c75e606"
+  },
+  "tests": {
+    "originalAppExactCandidateAll3Suites": {
+      "pass": 19,
+      "fail": 0
+    },
+    "detachedOmissionControlExistingStatic": {
+      "pass": 1,
+      "fail": 0
+    },
+    "sameOmissionNewCandidate": {
+      "pass": 0,
+      "fail": 1,
+      "expectedError": "a detached editor must release its thumbnail targets on route exit"
+    },
+    "reinstatedCurrentExactAppNewTest": {
+      "pass": 1,
+      "fail": 0
+    },
+    "restoredExactGitBlobs": [
+      "905cd8bdde76aa984073a5416a78a70ab122952c",
+      "d1fd9a1cce2043e2bea7190481501db317a082dc",
+      "d9c27edc2b01d741e6e4506bf715efc149b3b7b0"
+    ]
+  },
+  "log": {
+    "name": "RR277-thumbnail-offline-suites-and-sensitivity.txt",
+    "git": "726145989d8bbd9f71dccd286b2eefa9742af95c"
+  },
+  "noRefsNoNetwork": true,
+  "nonvisual": "Pure owned test fixture. No browser/screenshot; genuine V441 native RR417 evidence not replayed."
+}
