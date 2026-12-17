@@ -224,3 +224,8 @@
 .pb-catalog-name { flex: 1 1 12em; display: grid; min-inline-size: 0; overflow-wrap: anywhere; }
 .pb-catalog-name small { direction: ltr; unicode-bidi: isolate; justify-self: start; }
 .pb-catalog-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-inline-start: auto; }
+
+/* The unchecked-print warning is printed only by the standalone app and is
+   kept separate from the checked snapshot and normal on-screen navigation. */
+[data-pb-unchecked-print-guard]{display:none}
+@media print{.pb-print-host>[data-pb-unchecked-print-guard]{display:block;font:14pt Tahoma,Arial,sans-serif;padding:12mm}}

@@ -1,10 +1,11 @@
+import {createPortal} from 'react-dom';
 import {t,isEnglish,LanguageButton,projectPortfolioCount} from './language';
 import {Component,useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import type {ReactNode} from 'react';
 import {App,Alert,Button,Drawer,Input,Layout,Menu,Modal,Popconfirm,Space,Spin,Statistic,Table,Tag,Typography} from 'antd';
 import {PictureOutlined,BgColorsOutlined,BlockOutlined,BookOutlined,ProfileOutlined,DashboardOutlined,FileTextOutlined,FolderOpenOutlined,PushpinOutlined,PushpinFilled,DatabaseOutlined,AppstoreOutlined,MenuOutlined,SettingOutlined,ToolOutlined} from '@ant-design/icons';
 import type {PortfolioRuntime} from './runtime';
-import {LegacyContextMenus,LegacyDialogs,LegacyScreen,Nodes} from './legacy-surface';
+import {LegacyContextMenus,LegacyDialogs,LegacyScreen,Nodes,PrintHelp} from './legacy-surface';
 import {QueryBuilder} from './QueryBuilder';
 import {storagePresentation} from './storage-presentation';
 
@@ -86,7 +87,7 @@ export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
  const items=[{key:'dashboard',label:t('داشبورد'),icon:icons.dashboard},...engine.menu.map(([group,children],i)=>({icon:[<FolderOpenOutlined aria-hidden="true"/>,<DatabaseOutlined aria-hidden="true"/>,<AppstoreOutlined aria-hidden="true"/>][i]||<ToolOutlined aria-hidden="true"/>,key:'group-'+group,label:t(group),children:children.map(([key,label])=>({key,label:t(label),icon:icons[key]||<FileTextOutlined aria-hidden="true"/>}))}))];
  const navigate=async(destination:string)=>{if(await runtime.navigate(destination)){setMobileOpen(false);setPeek(false);}};
  const navigation=<Menu mode="inline" selectedKeys={[route]} items={items} inlineCollapsed={collapsed} onClick={({key})=>void navigate(key)}/>;
- const auxiliary=runtime.auxiliary.filter(node=>!(node instanceof HTMLDialogElement)&&!node.matches('.v222-lightbox,.v222-context,[role=dialog],.v13-modal-overlay,.v13-review-overlay,.v13-dialog-backdrop,#v37-print-snapshot,#v137-menu,.v211-context-menu,[data-pb-template-menu-items]'));
+ const auxiliary=runtime.auxiliary.filter(node=>!(node instanceof HTMLDialogElement)&&!node.matches('.v222-lightbox,.v222-context,[role=dialog],.v13-modal-overlay,.v13-review-overlay,.v13-dialog-backdrop,#v37-print-snapshot,#nsp-unchecked-print-notice,#v137-menu,.v211-context-menu,[data-pb-template-menu-items]'));
  return <Layout className="pb-app">
   <Layout.Sider width={230} collapsedWidth={60} collapsed={collapsed} collapsible trigger={null} className="pb-sidebar"
    onMouseEnter={()=>{if(!navPinned)setPeek(true);}}
@@ -106,6 +107,8 @@ export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
    </Layout.Content>
   </Layout>
   <Drawer title={t('پورتفولیو')} placement={isEnglish()?'left':'right'} open={mobileOpen} width={280} onClose={()=>setMobileOpen(false)} getContainer={()=>runtime.portals} className="pb-navigation-drawer"><Menu mode="inline" selectedKeys={[route]} items={items} onClick={({key})=>void navigate(key)}/></Drawer>
+  {route==='preview'&&ready&&<PrintHelp/>}
+  {runtime.services.standalone&&createPortal(<PrintHelp printOnly/>,runtime.printHost)}
   <LegacyDialogs runtime={runtime}/>
   <LegacyContextMenus runtime={runtime}/>
   <InteractionDialog runtime={runtime}/>

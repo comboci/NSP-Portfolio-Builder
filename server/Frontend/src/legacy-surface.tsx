@@ -256,11 +256,6 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
   return <Alert className="pb-opening-portfolio" role="status" aria-live="polite" type="info" showIcon
    message={t('در حال باز کردن پورتفولیو…')} description={t('بارگذاری صفحات و آماده‌سازی محیط طراحی')}/>;
  }
- if(node.id==='nsp-unchecked-print-notice'){
-  const en='For printing or saving a PDF, use Print / PDF in Portfolio Builder so that preflight can finish.';
-  const fa='برای چاپ یا ذخیره PDF، ابتدا از دکمه چاپ / PDF داخل Portfolio Builder استفاده کنید تا پیش‌بررسی کامل شود.';
-  return <p data-pb-print-help="">{systemChromeText('print.unchecked-notice',{en,fa},en)}</p>;
- }
  // Keep checked preview articles intact: recursively mirroring them as
  // generic sections discards the page sizing variables and object geometry.
  const previewPage=node.matches('article.v13-document[data-v13-page-id]')&&node.closest('dialog,#v222-print-root,#v225-portfolio-preview');
@@ -452,6 +447,11 @@ function PageNumberFocus({runtime,source,children}:{runtime:PortfolioRuntime;sou
  },[runtime,source]);
  return <div ref={frame} tabIndex={-1}>{children}</div>;
 }
+export function PrintHelp({printOnly=false}:{printOnly?:boolean}){
+ const en='For printing or saving a PDF, use Print / PDF in Portfolio Builder so that preflight can finish.';
+ const fa='برای چاپ یا ذخیره PDF، ابتدا از دکمه چاپ / PDF داخل Portfolio Builder استفاده کنید تا پیش‌بررسی کامل شود.';
+ return <p data-pb-print-help={printOnly?undefined:''} data-pb-unchecked-print-guard={printOnly?'':undefined}>{systemChromeText('print.unchecked-notice',{en,fa},en)}</p>;
+}
 export function LegacyDialogs({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
  const dialogs=runtime.auxiliary.filter(node=>node instanceof HTMLDialogElement?node.open:node.matches('[role=dialog],.v13-modal-overlay,.v13-review-overlay,.v13-dialog-backdrop'));
@@ -476,7 +476,7 @@ export function LegacyDialogs({runtime}:{runtime:PortfolioRuntime}){
  // shadow host, not an actively edited Name field. Do not animate this form
  // into an editable state followed by a second automatic focus move.
  const pageNumber=top instanceof HTMLDialogElement&&top.getAttribute('aria-label')==='Portfolio Page Number';
- return <Modal open centered transitionName={pageNumber||templateChooser?'':undefined} focusTriggerAfterClose={!templateChooser&&!pageNumber} afterOpenChange={templateChooser?focusTemplateAfterAnt:undefined} modalRender={templateChooser?node=><TemplateChooserFocus runtime={runtime} source={top}>{node}</TemplateChooserFocus>:pageNumber?node=><PageNumberFocus runtime={runtime} source={top}>{node}</PageNumberFocus>:undefined} width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={t(printPreview?'پیش‌نمایش چاپ':top.querySelector('h2,h3')?.textContent||'جزئیات')} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':'pb-dialog'}><Nodes nodes={[...top.childNodes]} runtime={runtime}/></Modal>;
+ return <Modal open centered transitionName={pageNumber||templateChooser?'':undefined} focusTriggerAfterClose={!templateChooser&&!pageNumber} afterOpenChange={templateChooser?focusTemplateAfterAnt:undefined} modalRender={templateChooser?node=><TemplateChooserFocus runtime={runtime} source={top}>{node}</TemplateChooserFocus>:pageNumber?node=><PageNumberFocus runtime={runtime} source={top}>{node}</PageNumberFocus>:undefined} width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={t(printPreview?'پیش‌نمایش چاپ':top.querySelector('h2,h3')?.textContent||'جزئیات')} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':'pb-dialog'}>{printPreview&&<PrintHelp/>}<Nodes nodes={[...top.childNodes]} runtime={runtime}/></Modal>;
 }
 export function LegacyContextMenus({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);

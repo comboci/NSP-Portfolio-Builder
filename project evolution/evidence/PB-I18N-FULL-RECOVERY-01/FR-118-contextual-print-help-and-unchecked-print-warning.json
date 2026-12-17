@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-118",
+  "observedMainSha": "0766c90f87a3fc89c3ec6520958fdc05c4ed0d1d",
+  "timestamp": "2026-12-17T21:09:03.992Z",
+  "version": "V534",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "534.0.0",
+    "managedInputSha256": "68cba7ce2c0a0f46328716c073b631612a4ff360653dc35c6275e2e2a8fdb1bb",
+    "editorInputSha256": "59b356ec1f50c83241c1088edf477d39f929c2d50169254f8dd47e84ad527323",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "fb43239b98a17271b94d59528c8b471fa55ec72b6469f3e1a927d1d72912ac52"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr118-en-print-preview",
+        "caption": "Help appears only inside the relevant localized preview.",
+        "sha256": "ff564205b0a57d2a60f9d133cb9e03f77585bdb0f881daa1e6d6b53a5585401f"
+      },
+      {
+        "test": "fr118-fa-print-preview",
+        "caption": "Help appears only inside the relevant localized preview.",
+        "sha256": "a4065c6e82970af3e71bd0aed7e22dd2bd9a9b5cf451e54863edf395508be878"
+      },
+      {
+        "test": "fr118-fa-unchecked-print-guard",
+        "caption": "Print media shows localized warning rather than ordinary application contents.",
+        "sha256": "d605be8438ac339818b94eaff64cde79ce142574c89263799f20f87b58c2504b"
+      }
+    ],
+    "dashboardAndQueriesNoScreenPrintHelp": true,
+    "printPreviewHelpBothLocales": true,
+    "nativeGuardNodeUnchanged": true,
+    "actualPrintMediaGuardBothLocales": true,
+    "dimensionsSame": [
+      "595px",
+      "842px"
+    ],
+    "checkedPhysicalOutput": "NOT_EXERCISED"
+  },
+  "source": [
+    "server/Frontend/src/legacy-surface.tsx:455–479",
+    "server/Frontend/src/PortfolioApp.tsx:89–109",
+    "server/Frontend/src/portfolio.css",
+    "server/Editor/parts/scripts/v82-print-preflight.js:530–536"
+  ],
+  "files": [
+    {
+      "path": "server/Frontend/src/legacy-surface.tsx",
+      "before": "dd6bd9fa5a6f152cceb5d6559599a766ae2960a3"
+    },
+    {
+      "path": "server/Frontend/src/PortfolioApp.tsx",
+      "before": "a70453e5f484cbc8a34ae1e953be8ae109f68981"
+    },
+    {
+      "path": "server/Frontend/src/portfolio.css",
+      "before": "6f412348dbdd05e5f1ce3e90d753aa2e5ce5e817"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "b5a635c465e6204c51941a1e4b8871c9fb4bc866"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "9e29a8a09dd314bde70a6fc1e08e5428c9e8c244"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "d7969ee512d394c20b6d9153ab496c1735ae309a"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "514767f61702d9e17af2174344ea1adeab501fb1"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr118-en-print-preview.png",
+      "sha256": "ff564205b0a57d2a60f9d133cb9e03f77585bdb0f881daa1e6d6b53a5585401f",
+      "caption": "Help appears only inside the relevant localized preview."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr118-fa-print-preview.png",
+      "sha256": "a4065c6e82970af3e71bd0aed7e22dd2bd9a9b5cf451e54863edf395508be878",
+      "caption": "Help appears only inside the relevant localized preview."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr118-fa-unchecked-print-guard.png",
+      "sha256": "d605be8438ac339818b94eaff64cde79ce142574c89263799f20f87b58c2504b",
+      "caption": "Print media shows localized warning rather than ordinary application contents."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
