@@ -98,7 +98,7 @@ export function boot(env){
  const legacyGo=go;go=async function(destination){if(!env.canNavigate(destination))return false;return legacyGo(destination);};
  const engine={bindings,get workspace(){return state},get route(){return tab},get menu(){return menuGroups},
   get storage(){return V13},navigate:destination=>go(destination),refresh:()=>render(),
-  async close(){if(V13.printPending||V13.printCheckPending||V13.diskOperationActive)return false;if(V13.persistencePending)await V13.flushStorage();if(V13.saveBlocked||V13.saveError)return false;return await go('dashboard')!==false;},
+  async close(){if(V13.printPending||V13.printCheckPending||V13.diskOperationActive)return false;if(V13.persistencePending)await V13.flushStorage();if(V13.saveBlocked||V13.saveError){if(V13.canRetireFailedStartupRead?.())return env.canNavigate('dashboard');return false;}return await go('dashboard')!==false;},
   dispose(){V13.editor?.resetAll?.();V13.nsp?.disposeQueryUi?.();}
  };
  env.changed();return engine;

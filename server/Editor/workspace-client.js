@@ -88,7 +88,9 @@ function createWorkspaceClient(fetcher = globalThis.fetch.bind(globalThis), reau
    if(response.status===409)throw fail("WRITE_CONFLICT","The server revision changed. Export the draft and reload; no automatic overwrite.");
    if(write&&![400,403,404,413,415,422].includes(response.status))
     throw fail("WRITE_UNCERTAIN","The server did not confirm the outcome (HTTP "+response.status+").");
-   throw await rejection(response);
+   const error=await rejection(response);
+   if(!write&&path==="workspace")error.workspaceReadStatus=response.status;
+   throw error;
   }
   try{return await response.json();}
   catch(error){throw fail(write?"WRITE_UNCERTAIN":"INVALID_SERVER_RESPONSE","Invalid JSON response; no fallback or automatic retry.");}

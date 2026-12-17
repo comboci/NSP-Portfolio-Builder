@@ -5,7 +5,9 @@ const V=window.V13;
 const transport=window.NspServerStorage.create(KEY);
 const storageLabel=V.storageLabel;
 let ready=false,db=null,queue=Promise.resolve(),revision=0,completed=0,lastError='',lastPayload='',pending=0,browserRevision=0;
-let recoveryCode='';
+let recoveryCode='',startupReadTransportFailed=false;
+// No revision was acknowledged and the pre-load recovery UI cannot write.
+V.canRetireFailedStartupRead=()=>startupReadTransportFailed&&!ready&&V.saveBlocked&&pending===0&&!failedWrites.size&&!V.editor?.hasDrafts?.();
 // TASK-038: a later successful write must never conceal an earlier failed scope.
 const failedWrites=new Map();
 const badge=document.createElement('div');badge.className='nsp-storage-status no-print';badge.style.cssText='position:fixed;bottom:4px;left:8px;z-index:99999;background:#fff;padding:4px;border:1px solid #ccd6da;font-size:11px';document.body.appendChild(badge);
@@ -731,7 +733,9 @@ function showBrowserStorageRecovery(error,readRevision=false){
   // Only storage read/validation failures enter the data-replacement recovery path.
   try{
    await openBrowser();
-   snapshot=await readBrowserSnapshot();readRevision=true;
+   try{snapshot=await readBrowserSnapshot();}
+   catch(error){startupReadTransportFailed=error?.code==='SERVER_REJECTED'&&error.workspaceReadStatus===503;throw error;}
+   startupReadTransportFailed=false;readRevision=true;
    if(snapshot.exists){
     if(typeof snapshot.payload!=='string'||!snapshot.payload.trim())throw Error('دادهٔ ذخیره‌شده خالی یا غیرمتنی است؛ ایجاد پروژهٔ تازه مجاز نیست.');
     const raw=JSON.parse(snapshot.payload);
