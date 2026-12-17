@@ -1,0 +1,181 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-120",
+  "observedMainSha": "491115d2d4d3df2f2ae9a3eb770e8c8a0a617f8a",
+  "timestamp": "2026-12-17T21:14:56.605Z",
+  "version": "V535",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "535.0.0",
+    "managedInputSha256": "ed1ab46e4cfb0ed2d02a29339e5309951f7fd54ed230bfcfbaa5b692ab90148e",
+    "editorInputSha256": "d5df3f0dd0cf5f36f851db89db5bc38939892556e5dcbcb0b3e0d327a8768a9e",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "c29e8e915379dc66637ac1661230de01c3dae5b7de1d489cfb96865cab03b78d"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr120-en-no-conditions",
+        "caption": "Actual browser query with stable eligibility filter and expected marked hotel rows.",
+        "sha256": "3b55bdfc8291c55c6eef131dac4427cbec7fbedefb1c9e8173b9447d9ad4c73c"
+      },
+      {
+        "test": "fr120-en-three-stars",
+        "caption": "Actual browser query with stable eligibility filter and expected marked hotel rows.",
+        "sha256": "590b72b27499d7d8411fcc0c88791919041e4e1016ba5777172166d394358b7e"
+      },
+      {
+        "test": "fr120-en-4-stars",
+        "caption": "Actual browser query with stable eligibility filter and expected marked hotel rows.",
+        "sha256": "69f9435eb7fcb972380b347b77ef2326da83bad47bbbb0d4f201c10df7b4b32f"
+      },
+      {
+        "test": "fr120-en-5-stars",
+        "caption": "Actual browser query with stable eligibility filter and expected marked hotel rows.",
+        "sha256": "c7d82a3ae383beed53a289686b02890718587f8ee3dc09e0ac9c66b9cf45c489"
+      },
+      {
+        "test": "fr120-fa-five-stars",
+        "caption": "Actual browser query with stable eligibility filter and expected marked hotel rows.",
+        "sha256": "0a5b10f27d3d98894341a386f06573ef4ff1946122a5f3a341095e9e134e603a"
+      }
+    ],
+    "fourMatrixCasesPassed": true,
+    "syntheticReturnsMatched": true,
+    "unmarkedRowsExcluded": true,
+    "numericPredicateVerified": true,
+    "liveLocalePreservedFilter": true,
+    "trace": [
+      {
+        "locale": "en",
+        "stars": [
+          3,
+          4,
+          5
+        ],
+        "visibleRows": 3,
+        "predicates": [
+          {
+            "field": "useInPortfolio",
+            "operator": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "locale": "en",
+        "stars": [
+          3
+        ],
+        "visibleRows": 1,
+        "predicates": [
+          {
+            "field": "useInPortfolio",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "field": "hotelStars",
+            "operator": "eq",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "locale": "en",
+        "stars": [
+          4
+        ],
+        "visibleRows": 1,
+        "predicates": [
+          {
+            "field": "useInPortfolio",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "field": "hotelStars",
+            "operator": "eq",
+            "value": 4
+          }
+        ]
+      },
+      {
+        "locale": "en",
+        "stars": [
+          5
+        ],
+        "visibleRows": 1,
+        "predicates": [
+          {
+            "field": "useInPortfolio",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "field": "hotelStars",
+            "operator": "eq",
+            "value": 5
+          }
+        ]
+      },
+      {
+        "locale": "fa",
+        "stars": [
+          5
+        ],
+        "visibleRows": 1,
+        "predicates": [
+          {
+            "field": "useInPortfolio",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "field": "hotelStars",
+            "operator": "eq",
+            "value": 5
+          }
+        ]
+      }
+    ],
+    "production": false
+  },
+  "source": [
+    "server/OfficeQuerySource.cs:374–389",
+    "server/OfficeQuerySource.cs:420–431",
+    "server/Frontend/src/QueryBuilder.tsx"
+  ],
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr120-en-no-conditions.png",
+      "sha256": "3b55bdfc8291c55c6eef131dac4427cbec7fbedefb1c9e8173b9447d9ad4c73c",
+      "caption": "Actual browser query with stable eligibility filter and expected marked hotel rows."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr120-en-three-stars.png",
+      "sha256": "590b72b27499d7d8411fcc0c88791919041e4e1016ba5777172166d394358b7e",
+      "caption": "Actual browser query with stable eligibility filter and expected marked hotel rows."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr120-en-4-stars.png",
+      "sha256": "69f9435eb7fcb972380b347b77ef2326da83bad47bbbb0d4f201c10df7b4b32f",
+      "caption": "Actual browser query with stable eligibility filter and expected marked hotel rows."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr120-en-5-stars.png",
+      "sha256": "c7d82a3ae383beed53a289686b02890718587f8ee3dc09e0ac9c66b9cf45c489",
+      "caption": "Actual browser query with stable eligibility filter and expected marked hotel rows."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr120-fa-five-stars.png",
+      "sha256": "0a5b10f27d3d98894341a386f06573ef4ff1946122a5f3a341095e9e134e603a",
+      "caption": "Actual browser query with stable eligibility filter and expected marked hotel rows."
+    }
+  ],
+  "production": false,
+  "officeCalls": "Synthetic loopback simulator only; no real NSPOffice calls"
+}
