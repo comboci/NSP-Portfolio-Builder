@@ -1659,7 +1659,36 @@ export function useLanguage(host:HTMLElement,portals:HTMLElement){
 
 function translateTools(host:HTMLElement,en:boolean){
  const tray='[data-tray-pin],[data-nsp-tray-resize],[data-nsp-tray]';
- const chromeControls=['.v16-dock-tabs','.v16-pin-button','.v16-dock-tabs button','[data-v92-action]','.v284-toolbar summary','.v284-toolbar button','.v284-toolbar .v284-summary-label','.v284-toolbar .v284-action-label','.v284-menu-body label','.v284-menu-body strong','.v284-menu-body button span','[data-v220-toolbox-slot] [data-v13-action]','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title button','.v85-pages-bar button'].join(',');
+ const toolbarFields='.v284-toolbar .v219-guide-entry > span,.v284-toolbar input[aria-label],.v284-toolbar input[data-v96-align-gap],.v284-toolbar [data-v96-align-reference] option,.v284-toolbar .v96-align-popup p,.v284-toolbar .v83-guide-panel p,.v284-toolbar .v83-guide-row > span,.v284-toolbar .v288-edit-visible';
+ const toolbarEnglish:Readonly<Record<string,string>>={
+  'خروجی پیش‌نویس و بازخوانی':'Export draft and reload',
+  'پنهان‌کردن خط‌کش‌ها':'Hide rulers','نمایش خط‌کش‌ها':'Show rulers',
+  'عمودی (mm)':'Vertical (mm)','افقی (mm)':'Horizontal (mm)',
+  'محل راهنمای عمودی بر حسب میلی‌متر':'Vertical guide position (mm)',
+  'محل راهنمای افقی بر حسب میلی‌متر':'Horizontal guide position (mm)',
+  '+ راهنمای عمودی':'+ Vertical guide','+ راهنمای افقی':'+ Horizontal guide',
+  'نمایش/پنهان‌سازی خطوط راهنما روی بوم':'Show or hide canvas guides',
+  'تراز هوشمند و فاصله':'Smart alignment and spacing','چسبیدن به شبکه':'Snap to grid',
+  'نمایش شبکه در بوم':'Show grid on canvas','گام شبکه به میلی‌متر':'Grid spacing (mm)',
+  'انتقال ویرایشگر به صفحه‌ای که اکنون در دید است':'Move editor to the page in view',
+  'راست‌چین':'Align text right','وسط‌چین':'Center text','چپ‌چین':'Align text left','تراز دوطرفه (Justify)':'Justify text',
+  'تراز بالا':'Align top','تراز وسط عمودی':'Align vertically centered','تراز پایین':'Align bottom',
+  'راست به چپ RTL':'Right to left (RTL)','چپ به راست LTR':'Left to right (LTR)',
+  'تراز و توزیع عناصر انتخاب‌شده':'Align and distribute selected objects','تراز و فاصله‌گذاری عناصر':'Object alignment and spacing',
+  'محدودهٔ عناصر انتخاب‌شده':'Selection bounds','آخرین عنصر انتخاب‌شده':'Last selected object','تمام صفحهٔ طراحی':'Entire design page',
+  'وسط افقی':'Horizontal center','وسط عمودی':'Vertical center',
+  'فاصله مساوی افقی':'Distribute horizontally','فاصله مساوی عمودی':'Distribute vertically',
+  'موقعیت میلی‌متری':'Position (mm)','تمام‌صفحه':'Full screen',
+  'کوچک‌نمایی بوم':'Zoom canvas out','کوچک‌نمایی':'Zoom out',
+  'بزرگ‌نمایی بوم':'Zoom canvas in','بزرگ‌نمایی':'Zoom in','خودکار':'Automatic',
+  'موقعیت میلی‌متری و قابل جابه‌جایی؛ این خطوط چاپ نمی‌شوند و مستقل از قالب صفحه هستند.':'Guides use movable positions in millimeters. They do not print and are independent of the page template.',
+  'تراز: چپ، راست یا وسطِ عناصر انتخاب‌شده را یکسان می‌کند. فاصله‌گذاری: فاصلهٔ چند عنصر را برابر می‌کند.':'Align sets a common edge or center for the selected objects. Distribute gives them equal spacing.',
+  'فاصلهٔ دلخواه (mm؛ خالی = توزیع خودکار)':'Spacing (mm; leave blank for automatic distribution)',
+  'عناصر قفل‌شده یا ارثی جابه‌جا نمی‌شوند؛ عناصر قابل‌ویرایش انتخاب کنید.':'Select editable objects. Locked or inherited objects cannot move.',
+  'برای ترازبندی نسبت به صفحه یک عنصر، و برای سایر عملیات چند عنصر انتخاب کنید.':'Select one object for page alignment or multiple objects for other alignment actions.',
+  'مرجع کلیدی، عنصر آخر انتخاب‌شده را ثابت نگه می‌دارد. توزیع خودکار در محدودهٔ انتخاب، دو عنصر انتهایی را ثابت نگه می‌دارد؛ در حالت صفحه، حاشیه‌های دو طرف نیز برابر می‌شوند.':'Last selected object keeps that object fixed. Automatic distribution within the selection keeps the first and last objects fixed. Page distribution also equalizes the side margins.'
+ };
+ const chromeControls=[toolbarFields,'.v16-dock-tabs','.v16-pin-button','.v16-dock-tabs button','[data-v92-action]','.v284-toolbar summary','.v284-toolbar button','.v284-toolbar .v284-summary-label','.v284-toolbar .v284-action-label','.v284-menu-body label','.v284-menu-body strong','.v284-menu-body button span','[data-v220-toolbox-slot] [data-v13-action]','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title button','.v85-pages-bar button'].join(',');
  const defaultNameLabels='.v85-thumb-meta b > span[data-pb-default-name-en],.v223-pf-tree .v272-pf-name[data-pb-default-name-en],.v223-pf-tree .v225-page-link > span[data-pb-default-name-en],.v206-library [data-pb-template-group-name-en]';
  const pageUI=[defaultNameLabels,'.v283-pinbar > span','.v284-toolbar','.v284-toolbar [role="group"]','.v85-sidebar','.v85-sidebar-head > strong','.v85-sidebar-head > small','.v85-pages-bar > span','[data-v85-move]','[data-v85-page]','[data-v244-format]','.v283-dock-pin','.v283-edge-tab','.v287-current-page > span','.v288-edit-visible'].join(',');
  const propertyUI=[
@@ -1741,6 +1770,16 @@ function translateTools(host:HTMLElement,en:boolean){
   return Object.hasOwn(dictionary,label)?dictionary[label]:!en&&Object.hasOwn(officePersian,label)?officePersian[label]:en&&label.startsWith(usedPrefix)?'Reassign these pages first — '+label.slice(usedPrefix.length):label;
  };
  function uiText(el:Element,label:string){
+  if(en&&el.closest('.v284-toolbar')){
+   if(Object.hasOwn(toolbarEnglish,label))return toolbarEnglish[label];
+   const guide=/^(نمایش راهنماها|پنهان‌کردن راهنماها|راهنماهای این صفحه) \((\d+)\)$/.exec(label);
+   if(guide)return (guide[1]==='نمایش راهنماها'?'Show guides':guide[1]==='پنهان‌کردن راهنماها'?'Hide guides':'Guides on this page')+' ('+guide[2]+')';
+   const units=/^تعداد واحدهای انتخاب‌شده: (\d+) — گروه و Region Block هرکدام یک واحد هستند\.$/.exec(label);
+   if(units)return 'Selected units: '+units[1]+' — groups and region blocks each count as one unit.';
+   if(el.matches('input[data-v96-align-gap]')&&label.includes('فاصلهٔ دلخواه'))return 'Spacing (mm; leave blank for automatic distribution)';
+   if(el.matches('.v284-toolbar .ant-select-selection-search-input')&&label.startsWith('Align relative to'))return 'Align relative to';
+  }
+
   if(en&&el.matches(componentLifecycle)){
    if(el.matches('[data-nsp-def-action=dependencies]'))return 'Dependencies';
    if(el.matches('[data-nsp-def-action=toggle]'))return el.closest('tr')?.querySelector('[data-pb-component-status]')?.getAttribute('data-pb-component-status')==='draft'?'Publish':'Deactivate';
@@ -1852,7 +1891,7 @@ function translateTools(host:HTMLElement,en:boolean){
   if(ownsContent(el)||el.closest('[data-pb-locale-autonym]'))return;
   if(!el.matches(tray)&&el.closest(skip))return;
   if(el.matches(imageEditor)||el.matches(styleNameExample)||el.matches(fontPicker)||el.matches(styleLibraryActions)||el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches(portfolioCardChrome)||el.matches(portfolioPageControls)||el.matches(componentCardTooltip)||el.matches(pageUI)||el.matches(propertyUI)||el.matches(chromeControls)||el.matches(tray)||el.matches('[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-number-properties] input,[data-number-properties] select,.nsp-tool-item')){
-   const attrs=el.matches(styleNameExample)||el.matches('.v206-library input[data-v137-search],.v222-explorer input[data-v222-search],dialog[data-font-dialog] input[name=family]')?['aria-label','title','placeholder']:['aria-label','title'];
+   const attrs=el.matches('input[data-v96-align-gap]')||el.matches(styleNameExample)||el.matches('.v206-library input[data-v137-search],.v222-explorer input[data-v222-search],dialog[data-font-dialog] input[name=family]')?['aria-label','title','placeholder']:['aria-label','title'];
    for(const attr of attrs){
     const value=el.getAttribute(attr);
     if(!value)continue;
