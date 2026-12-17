@@ -11,10 +11,21 @@
  let filter='all',searchQuery='',treeInitialized=false;
  const expandedGroups=new Set();
  const group=id=>groups().find(g=>g.id===id);
- function groupPath(id){
+ const systemGroupNamesEn=new Map([
+  ['cover',['جلد','Cover']],['contents',['فهرست','Table of Contents']],
+  ['about',['معرفی','Introduction']],['projects',['پروژه‌ها','Projects']]
+ ]);
+ function systemGroupDisplayEn(g){
+  const pair=systemGroupNamesEn.get(g.id);
+  return g.pbSystemTemplateGroup===g.id&&pair?.[0]===g.name?pair[1]:g.name;
+ }
+ function groupNameAttribute(fa,en){
+  return fa===en?'':' data-pb-template-group-name-en="'+html(en)+'"';
+ }
+ function groupPath(id,english=false){
   const names=[],seen=new Set();let current=group(id);
   while(current&&!seen.has(current.id)){
-   names.unshift(current.name);seen.add(current.id);current=group(current.parentId);
+   names.unshift(english?systemGroupDisplayEn(current):current.name);seen.add(current.id);current=group(current.parentId);
   }
   return names;
  }
@@ -314,8 +325,9 @@
   if(next.length>80)return alert('نام گروه حداکثر ۸۰ نویسه است.');
   if(groups().some(x=>x.id!==id&&(x.parentId||null)===(g.parentId||null)&&
      x.name.trim().toLocaleLowerCase()===next.toLocaleLowerCase()))return alert('در این شاخه گروه هم‌نام وجود دارد.');
-  const previous=g.name;g.name=next;
-  await persist(()=>{g.name=previous;});
+  const previous=g.name,hadOrigin=Object.hasOwn(g,'pbSystemTemplateGroup'),origin=g.pbSystemTemplateGroup;
+  g.name=next;delete g.pbSystemTemplateGroup;
+  await persist(()=>{g.name=previous;if(hadOrigin)g.pbSystemTemplateGroup=origin;});
  }
  async function moveGroup(id){
   if(!allowed())return;const g=group(id);if(!g)return;
@@ -540,13 +552,13 @@
   const leaves=templates().filter(t=>t.categoryId===g.id);
   const expanded=expandedGroups.has(g.id)||!!searchQuery.trim();
   const active=filter===g.id;
-  const id=html(g.id),label=html(g.name);
+  const id=html(g.id),label=html(g.name),nameAttr=groupNameAttribute(g.name,systemGroupDisplayEn(g));
   const toggle=children.length||leaves.length
    ?'<button type="button" class="v206-tree-toggle" data-v137-action="toggle-group" data-v137-id="'+id+'" aria-label="'+(expanded?'بستن':'بازکردن')+' شاخهٔ '+label+'" aria-expanded="'+expanded+'">'+(expanded?'⌄':'›')+'</button>'
    :'<span class="v206-tree-toggle v206-tree-nochildren">·</span>';
   const row='<div class="v206-tree-row '+(active?'v206-current':'')+'" data-v210-drop-kind="group" data-v210-drop-id="'+id+'" style="--v206-depth:'+depth+'">'+
    toggle+'<span class="v210-drag-grip" draggable="true" data-v210-drag-kind="group" data-v210-drag-id="'+id+'" title="برای جابه‌جایی گروه و تمام زیرشاخه‌هایش بکشید" aria-hidden="true">⠿</span>'+
-   '<button type="button" class="v206-tree-title" draggable="true" data-v210-drag-kind="group" data-v210-drag-id="'+id+'" data-v137-action="select-group" data-v137-id="'+id+'">'+v213FolderIcon+'<span>'+label+'</span></button>'+
+   '<button type="button" class="v206-tree-title" draggable="true" data-v210-drag-kind="group" data-v210-drag-id="'+id+'" data-v137-action="select-group" data-v137-id="'+id+'">'+v213FolderIcon+'<span'+nameAttr+'>'+label+'</span></button>'+
    '<details class="v206-small-menu"><summary title="عملیات گروه" aria-label="عملیات '+label+'">•••</summary>'+
    '<div class="v206-pop"><button type="button" data-v137-action="add-group" data-v137-id="'+id+'">＋ زیرگروه جدید</button>'+
    '<button type="button" data-v137-action="create-template" data-v137-id="'+id+'">＋ قالب جدید</button>'+
@@ -555,7 +567,7 @@
    '<button type="button" class="v206-danger" data-v137-action="delete-group" data-v137-id="'+id+'">حذف گروه خالی</button></div></details></div>';
   if(!expanded)return '<div class="v206-branch">'+row+'</div>';
   const nested=children.map(child=>treeNode(child,depth+1)).join('')+
-   leaves.filter(t=>!searchQuery.trim()||(t.name+' '+groupPath(g.id).join(' ')).toLocaleLowerCase().includes(searchQuery.trim().toLocaleLowerCase()))
+   leaves.filter(t=>!searchQuery.trim()||[t.name,groupPath(g.id).join(' '),groupPath(g.id,true).join(' ')].join(' ').toLocaleLowerCase().includes(searchQuery.trim().toLocaleLowerCase()))
    .map(t=>{
     const tid=html(t.id),tname=html(t.name);
     return '<div class="v214-tree-template-row" data-v210-drop-kind="template" data-v210-drop-id="'+tid+'" style="--v206-depth:'+(depth+1)+'">'+
@@ -573,7 +585,7 @@
   return '<div class="v206-branch">'+row+(nested?'<div class="v206-tree-children">'+nested+'</div>':'')+'</div>';
  }
  function templateCard(t){
-  const id=html(t.id),name=html(t.name);
+  const id=html(t.id),name=html(t.name),faPath=groupPath(t.categoryId).join(' / '),enPath=groupPath(t.categoryId,true).join(' / ');
   return '<article class="v206-template-card" draggable="true" data-v210-drag-kind="template" data-v210-drag-id="'+id+'" data-v210-drop-kind="template" data-v210-drop-id="'+id+'" title="قالب را بکشید و روی گروه دلخواه یا قالب دیگر رها کنید">'+
    '<div class="v206-card-head"><span class="v206-card-symbol" title="قالب صفحه">▧</span>'+
     '<details class="v206-card-menu"><summary title="عملیات قالب" aria-label="عملیات '+name+'">•••</summary><div class="v206-card-options">'+
@@ -588,7 +600,7 @@
     '</div></details></div>'+
    '<button type="button" class="v206-thumb" data-v137-action="open-template" data-v137-id="'+id+'" title="ورود به صفحه طراحی قالب">'+
     templateThumb(t)+(t.objects?.length?'':'<span class="v206-blank-tip">قالب خالی — آمادهٔ طراحی</span>')+'</button>'+
-   '<div class="v206-card-body"><strong>'+name+'</strong><span>'+html(groupPath(t.categoryId).join(' / '))+'</span></div>'+
+   '<div class="v206-card-body"><strong>'+name+'</strong><span'+groupNameAttribute(faPath,enPath)+'>'+html(faPath)+'</span></div>'+
    '<div class="v206-card-foot"><button class="btn primary" type="button" data-v137-action="open-template" data-v137-id="'+id+'">طراحی / ویرایش</button>'+
     '<button class="btn" type="button" data-v137-action="preview-template" data-v137-id="'+id+'">پیش‌نمایش</button></div></article>';
  }
@@ -597,8 +609,9 @@
   if(filter!=='all'&&!group(filter))filter='all';
   const selected=filter==='all'?null:group(filter),query=searchQuery.trim().toLocaleLowerCase();
   const shown=templates().filter(t=>(filter==='all'||groupWithin(t.categoryId,filter))&&
-   (!query||(t.name+' '+groupPath(t.categoryId).join(' ')).toLocaleLowerCase().includes(query)));
+   (!query||[t.name,groupPath(t.categoryId).join(' '),groupPath(t.categoryId,true).join(' ')].join(' ').toLocaleLowerCase().includes(query)));
   const cards=shown.slice(0,30).map(templateCard).join('');
+  const faSelected=selected?groupPath(selected.id).join(' / '):'',enSelected=selected?groupPath(selected.id,true).join(' / '):'';
   return '<section class="v206-library" aria-label="کتابخانه قالب‌های صفحه">'+
    '<div class="v206-library-head"><div><h2>طراحی قالب‌ها</h2><p class="muted" data-pb-template-instructions>برای ساخت گروه یا قالب از منوی ⋮ کنار گروه یا کلیک راست استفاده کنید. جابه‌جایی درخت با کشیدن و رهاکردن انجام می‌شود.</p></div></div>'+
    '<div class="v206-searchrow"><label>جستجو در گروه‌ها و قالب‌ها <input type="search" data-v137-search value="'+html(searchQuery)+'" placeholder="نام گروه یا قالب..."></label></div>'+
@@ -609,7 +622,7 @@
     '<button type="button" class="v206-tree-all '+(filter==='all'?'v206-current':'')+'" data-v137-action="select-group" data-v137-id="all"><span class="v213-all-label">'+v213LibraryIcon+'<span data-pb-template-group-chrome>همهٔ قالب‌ها</span></span><small>'+templates().length+'</small></button>'+
     '<div class="v206-tree-scroll">'+groups().filter(g=>!g.parentId).map(g=>treeNode(g)).join('')+'</div></aside>'+
    '<main class="v206-gallery" aria-label="قالب‌های گروه انتخاب‌شده">'+
-    '<div class="v206-gallery-header"><div><strong'+(selected?'':' data-pb-template-group-chrome')+'>'+(selected?html(groupPath(selected.id).join(' / ')):'همهٔ قالب‌ها')+'</strong>'+
+    '<div class="v206-gallery-header"><div><strong'+(selected?groupNameAttribute(faSelected,enSelected):' data-pb-template-group-chrome')+'>'+(selected?html(faSelected):'همهٔ قالب‌ها')+'</strong>'+
     '<p class="muted" data-pb-template-visible-count="'+shown.length+'" data-pb-template-count-scope="'+(selected?'group':'library')+'">'+shown.length.toLocaleString('fa-IR')+' قالب'+(selected?' در این شاخه و زیرشاخه‌هایش':' در کتابخانه')+'</p></div></div>'+
     (cards?'<div class="v206-card-grid">'+cards+'</div>':'<div class="v206-empty"><strong>در این قسمت هنوز قالبی نیست</strong><p>از ⋮ گروه یا کلیک راست، «قالب جدید» را انتخاب کنید.</p></div>')+
     (shown.length>30?'<p class="muted">۳۰ قالب اول نمایش داده شده است؛ برای پیدا کردن موارد دیگر جستجو کنید.</p>':'')+

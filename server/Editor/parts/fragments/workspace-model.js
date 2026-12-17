@@ -474,7 +474,12 @@ function v13NormalizeProject(input){
  if(!Array.isArray(s.templates))throw Error('فهرست قالب‌های صفحه خالی یا نامعتبر است.');
  v13Unique(s.templates,'قالب صفحه');
  // V137: global template groups are organizational, never a page type or section.
- if(s.templateCategories==null)s.templateCategories=[{id:'cover',name:'جلد'},{id:'contents',name:'فهرست'},{id:'about',name:'معرفی'},{id:'projects',name:'پروژه‌ها'},{id:'gallery',name:'گالری'},{id:'final',name:'صفحه پایانی'},{id:'other',name:'سایر'}];
+ if(s.templateCategories==null)s.templateCategories=[
+  {id:'cover',name:'جلد',pbSystemTemplateGroup:'cover'},
+  {id:'contents',name:'فهرست',pbSystemTemplateGroup:'contents'},
+  {id:'about',name:'معرفی',pbSystemTemplateGroup:'about'},
+  {id:'projects',name:'پروژه‌ها',pbSystemTemplateGroup:'projects'},
+  {id:'gallery',name:'گالری'},{id:'final',name:'صفحه پایانی'},{id:'other',name:'سایر'}];
  if(!Array.isArray(s.templateCategories)||!s.templateCategories.length)throw Error('دسته‌بندی قالب‌ها نامعتبر است.');
  v13Unique(s.templateCategories,'گروه قالب');
  for(const g of s.templateCategories){

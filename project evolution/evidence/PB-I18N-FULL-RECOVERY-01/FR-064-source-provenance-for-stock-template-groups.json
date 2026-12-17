@@ -1,0 +1,96 @@
+{
+  "task": "I18N-FR-064",
+  "timestamp": "2026-12-17T16:16:21.529Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "54370b2b53829456834b0b579f7dfe252b3646e7",
+  "status": "PASS",
+  "testedProduct": "V487",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "487.0.0",
+    "managedInputSha256": "59393bf57034ba1318be6db91e746ec03e2b47ecbeb608c19a56118c38b4ec3e",
+    "editorInputSha256": "18f6969cc1c93313cca1b14b3d475a164d8b30652c23ee2b8295d8ef7fd09993",
+    "files": 16,
+    "runtime": "NOT_RUN"
+  },
+  "baseSourceCompared": [
+    [
+      "server/Editor/parts/fragments/workspace-model.js",
+      "e773c6e930f4d40fd10ca4034c1efc7b49112e0a"
+    ],
+    [
+      "server/Editor/parts/scripts/v137-page-first-model.js",
+      "69f6210da4e048fa19429ca9b1cc5592ba64f495"
+    ],
+    [
+      "server/Editor/parts/scripts/app-bootstrap.js",
+      "b8a2abbf99729cb08a6ba7524fe956cd8dde8068"
+    ],
+    [
+      "server/Frontend/src/language.tsx",
+      "630ab0bf31bfef92039ab9b84b8c8c162016b83e"
+    ],
+    [
+      "deployment.manifest.json",
+      "50052e43da616cc64dc4cafd62b006890307cd29"
+    ],
+    [
+      "server/Frontend/package.json",
+      "6338d19d8f41dfd466384691f17602a7dd3361a7"
+    ],
+    [
+      "server/Frontend/package-lock.json",
+      "8c2dcefa2c8d9a1381d60cd7c511019eaad51d39"
+    ],
+    [
+      "server/NSP.Portfolio.Server.csproj",
+      "3a8834e42c17dbbbbc7930b290d9d31cd6e87cd6"
+    ]
+  ],
+  "browser": {
+    "output": [
+      {
+        "test": "fr064-en",
+        "caption": "Four source-owned template group names in English",
+        "sha256": "6937db543edc63a3abf1823d8205cde2ec8c85310dc664fc1b13405608778006"
+      },
+      {
+        "test": "fr064-fa",
+        "caption": "Same source-owned groups and selection in Persian",
+        "sha256": "d4e020d383baf311b5cae7867a3b595c334ff1f73d3b67eacef5f9f6329ce30a"
+      },
+      {
+        "test": "fr064-renamed",
+        "caption": "Explicitly re-entered Persian name remains literal in English",
+        "sha256": "97468aee3824dde64680abac7ed9db673bdbf2d6b5af7407d926e690a62990bc"
+      }
+    ],
+    "verifiedLocalizedLabels": {
+      "cover": [
+        "Cover",
+        "جلد"
+      ],
+      "contents": [
+        "Table of Contents",
+        "فهرست"
+      ],
+      "about": [
+        "Introduction",
+        "معرفی"
+      ],
+      "projects": [
+        "Projects",
+        "پروژه‌ها"
+      ]
+    },
+    "explicitNamePreserved": true,
+    "localeOnlySqliteIdentical": true,
+    "actualBrowser": true
+  },
+  "screenshots": [
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-064/fr064-en.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-064/fr064-fa.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-064/fr064-renamed.png"
+  ],
+  "source": "Translate four known freshly seeded groups only with explicit matching seed provenance; a user rename removes provenance even if original display text is later re-entered, rolled back on failed persistence. Unmarked historical names intentionally remain literal. Display paths only; IDs and stored names do not change with locale. Imported templates remap IDs and strip this marker (source reviewed; end-to-end catalog import belongs to its separate test)."
+}
