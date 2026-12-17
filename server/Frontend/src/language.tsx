@@ -376,6 +376,9 @@ const words:Record<string,string>={
  "کاربر محلی": "Local user",
  "قالب صفحه": "Page template",
  "بدون قالب": "No template",
+ "قالب ناموجود": "Unavailable template",
+ "دوبار کلیک برای بازکردن همین صفحه": "Double-click to open this page",
+ "بازکردن صفحه": "Open page",
  "هنوز صفحه‌ای برای این پورتفولیو ساخته نشده است.": "This portfolio has no pages yet.",
  "نام تصویر": "Image name",
  "همهٔ تصاویر": "All images",
@@ -1495,9 +1498,10 @@ function translateTools(host:HTMLElement,en:boolean){
  const portfolioCommands='.v223-pf-tree .v258-pf-actions > button,.v223-pf-tree .v223-pf-menu > button';
  const portfolioCardChrome='.v223-pf-tree .v223-pf-open,.v223-pf-tree [data-pb-portfolio-more],.v223-pf-tree [data-pb-portfolio-empty]';
  const portfolioPageHeadings='.v223-pf-tree .v225-page-grid > thead th[scope=col]';
+ const portfolioPageControls='.v223-pf-tree .v225-no-pages,.v223-pf-tree .v232-page-row,.v223-pf-tree .v232-open-page,.v223-pf-tree [data-pb-page-template-status]';
  const portfolioCounts='.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]';
  const dictionary=en?words:faControls;
- const selectors=en?[tools,templateSearch,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools;
+ const selectors=en?[tools,templateSearch,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools;
  // Treat every authored editing subtree as content, including empty and
  // plaintext-only contenteditable. Inherited editing can start at the host.
  const protectedContent='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable],.pb-source';
@@ -1550,14 +1554,14 @@ function translateTools(host:HTMLElement,en:boolean){
   if(definition&&!definition.matches('[data-nsp-insert="nsp-hotel-text"],[data-nsp-insert="nsp-hotel-view"],[data-nsp-insert="nsp-hotel-grid"]'))return;
   if(ownsContent(el)||el.closest('[data-pb-locale-autonym]'))return;
   if(!el.matches(tray)&&el.closest(skip))return;
-  if(el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches(portfolioCardChrome)||el.matches(pageUI)||el.matches(propertyUI)||el.matches(chromeControls)||el.matches(tray)||el.matches('[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-number-properties] input,[data-number-properties] select,.nsp-tool-item')){
+  if(el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches(portfolioCardChrome)||el.matches(portfolioPageControls)||el.matches(pageUI)||el.matches(propertyUI)||el.matches(chromeControls)||el.matches(tray)||el.matches('[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-number-properties] input,[data-number-properties] select,.nsp-tool-item')){
    const attrs=el.matches('.v206-library input[data-v137-search]')?['aria-label','title','placeholder']:['aria-label','title'];
    for(const attr of attrs){
     const value=el.getAttribute(attr);
     if(!value)continue;
     const translated=en&&attr==='aria-label'&&el instanceof HTMLElement&&el.hasAttribute('data-pb-portfolio-more')
      ?'More portfolio actions: '+(el.dataset.pbPortfolioMore??'')
-     :el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches(portfolioCardChrome)?t(value):uiText(el,value);
+     :el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches(portfolioCardChrome)||el.matches(portfolioPageControls)?t(value):uiText(el,value);
     if(value===translated)continue;
     let saved=attributes.get(el);
     if(!saved){saved=new Map();attributes.set(el,saved);}
@@ -1569,7 +1573,7 @@ function translateTools(host:HTMLElement,en:boolean){
    if(!(node instanceof Text))continue;
    const source=node.data,label=source.trim();
    if(!label)continue;
-   const translation=el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches('[data-pb-portfolio-empty]')||el.matches(portfolioPageHeadings)?t(label):uiText(el,label);
+   const translation=el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches('[data-pb-portfolio-empty]')||el.matches(portfolioPageHeadings)||el.matches('.v225-no-pages,.v232-open-page,[data-pb-page-template-status]')?t(label):uiText(el,label);
    if(translation===label)continue;
    const result=source.replace(label,()=>translation);
    originals.set(node,[source,result]);node.data=result;

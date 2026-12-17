@@ -1161,12 +1161,13 @@ function v285PortfolioPanelId(projectId,portfolioId){
 function v285PortfolioPageTable(projectId,portfolioId,pages){
  if(!pages.length)return '<p class="v225-no-pages muted">هنوز صفحه‌ای برای این پورتفولیو ساخته نشده است.</p>';
  const records=pages.map(pg=>{
-  const template=pg.pageTemplateId?(state.templates||[]).find(t=>t.id===pg.pageTemplateId)?.name||'قالب ناموجود':'بدون قالب';
+  const templateName=pg.pageTemplateId?(state.templates||[]).find(t=>t.id===pg.pageTemplateId)?.name:'';
+  const template=templateName||(pg.pageTemplateId?'قالب ناموجود':'بدون قالب');
   return '<tr class="v232-page-row" tabindex="0" role="button" title="دوبار کلیک برای بازکردن همین صفحه" '+
    'data-v232-project="'+esc(projectId)+'" data-v232-portfolio="'+esc(portfolioId)+'" data-v232-page="'+esc(pg.id)+'"><td>'+
    '<span class="v225-page-link">'+v225Icon('page')+'<span>'+esc(pg.title||'صفحه')+'</span></span>'+
    '<button type="button" class="v232-open-page btn" data-v232-single-open title="بازکردن صفحه">بازکردن</button></td>'+
-   '<td>'+esc(pg.createdBy||'ثبت نشده')+'</td><td><time>'+esc(v225Date(pg.createdAt))+'</time></td><td>'+esc(template)+'</td></tr>';
+   '<td>'+esc(pg.createdBy||'ثبت نشده')+'</td><td><time>'+esc(v225Date(pg.createdAt))+'</time></td><td'+(templateName?'':' data-pb-page-template-status')+'>'+esc(template)+'</td></tr>';
  }).join('');
  return '<div class="v225-page-grid-scroll"><table class="v225-page-grid"><thead><tr>'+
   '<th scope="col">نام صفحه</th><th scope="col">ایجادکننده</th><th scope="col">تاریخ ایجاد</th><th scope="col">قالب صفحه</th>'+

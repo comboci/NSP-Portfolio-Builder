@@ -1,0 +1,46 @@
+{
+  "task": "I18N-FR-048",
+  "timestamp": "2026-12-17T15:00:43.340Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "1c24b29d69330ba82f140a741a96212ed676cd19",
+  "status": "PASS",
+  "scope": "Localize page No Template/Unavailable Template, No Pages and page-level Open visible label and tooltips in expanded native rows.",
+  "trace": [
+    "app-bootstrap.js adds status attribute only for missing template or unresolved name, not real named templates even if same text",
+    "language.tsx targets scoped system labels and page commands, not custom text. Existing click callbacks, stored IDs and project persistence untouched"
+  ],
+  "version": "481.0.0",
+  "nativeBuild": "Isolated Release build 0 compiler warnings/errors, proof 16 required files.",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "actualCreatedPages": 1,
+    "actualPageOpen": true,
+    "emptyBothLocales": true,
+    "shots": [
+      {
+        "lang": "en",
+        "pageIdSame": true,
+        "userTitleUnchanged": true,
+        "localizedStatusAndOpen": true,
+        "sha256": "fec57df91313d9c2d8ae4abe4fd9bb9ddb32e1b1533caf85d0d2f0608409f070"
+      },
+      {
+        "lang": "fa",
+        "pageIdSame": true,
+        "userTitleUnchanged": true,
+        "localizedStatusAndOpen": true,
+        "sha256": "c1631a714b0d42f82d236943030b9834108ab46ae45a9dd5a76c00a8d6980c20"
+      },
+      {
+        "lang": "en-return",
+        "pageIdSame": true,
+        "userTitleUnchanged": true,
+        "localizedStatusAndOpen": true,
+        "sha256": "fec57df91313d9c2d8ae4abe4fd9bb9ddb32e1b1533caf85d0d2f0608409f070"
+      }
+    ],
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "limitations": "Actual Chromium displayed empty state in both locales, created page using normal UI, verified no template and localized Open, clicked Open to actual same page ID in Designer. Unavailable Template source treatment audited, but no legacy broken on-disk fixture introduced."
+}
