@@ -42,18 +42,26 @@ function editEntry(p,c,e,patch){return change(p,'nspDataControls',a=>{const entr
  if(k==='assetId'){if(v&&!assetList().some(x=>x.id===v))return false;entry[k]=v;}
  else if(['name','nameFa','nameEn'].includes(k)&&typeof v==='string'&&v.length<=100&&(k!=='name'||named(v)))entry[k]=v;
  }});}
-function removeControl(p,id,confirmed=false){
+function controlScope(p){return {owner:state,workspace:state.activeWorkspaceId,p};}
+function sameControlScope(s){return state===s.owner&&state.activeWorkspaceId===s.workspace&&N.pfc()===s.p;}
+const confirmDataRemoval=(message)=>V.ui?.confirmAsync?V.ui.confirmAsync(message):V.ui?.reactQuery?Promise.resolve(false):Promise.resolve(confirm(message));
+async function removeControl(p,id,confirmed=false){
  if(!p)return false;const c=collections(p).find(x=>x.id===id);if(!c)return false;
  if(dep(p,c)){alert('کنترل وابستگی دارد؛ ابتدا اتصال را جدا کنید.');return false;}
- if(!confirmed&&!confirm('کنترل حذف شود؟'))return false;
+ const scope=controlScope(p);
+ if(!confirmed&&!await confirmDataRemoval('کنترل حذف شود؟'))return false;
+ if(!sameControlScope(scope)||collections(p).find(x=>x.id===id)!==c)return false;
  return change(p,'nspDataControls',a=>{const i=a.findIndex(x=>x.id===id);if(i<0)return false;
   if(dep(p,a[i])){alert('کنترل اکنون وابستگی دارد؛ حذف نشد.');return false;}
   a.splice(i,1);
  });
 }
-function removeEntry(p,c,e,confirmed=false){
+async function removeEntry(p,c,e,confirmed=false){
  if(dep(p,c,e)){alert('این مورد در صفحه‌ها یا هتل‌ها استفاده شده است. ابتدا اتصال را جدا کنید.');return false;}
- if(!confirmed&&!confirm('این ورودی حذف شود؟'))return false;
+ const scope=controlScope(p);
+ if(!confirmed&&!await confirmDataRemoval('این ورودی حذف شود؟'))return false;
+ const current=collections(p).find(x=>x.id===c.id);
+ if(!sameControlScope(scope)||current!==c||current?.entries.find(x=>x.id===e.id)!==e)return false;
  return change(p,'nspDataControls',a=>{const row=a.find(x=>x.id===c.id),i=row?.entries.findIndex(x=>x.id===e.id);if(i==null||i<0)return false;
   if(dep(p,row,row.entries[i])){alert('این ورودی اکنون استفاده می‌شود؛ حذف نشد.');return false;}
   row.entries.splice(i,1);

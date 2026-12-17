@@ -1,0 +1,188 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-149",
+  "observedMainSha": "ccc561ed8d0871aee12539665dd9faee50a24176",
+  "timestamp": "2026-12-17T23:23:43.111Z",
+  "version": "V555",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "555.0.0",
+    "managedInputSha256": "148bf6230b27b2124ec5ad6729bdaca7b4978bd398230a9d23815b7b593444b6",
+    "editorInputSha256": "2898893491b543585d73a1f7264cd87bb3d82f854cd5c1cbb07c65d9c1ca2462",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "c044c37422b2f371671b14141b3387eec5fadbe06223aba511904a387418d480"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr149-hotels-ltr",
+        "caption": "Actual data-control contextual actions in ltr",
+        "sha256": "5e7d1d9b397ad7fa61861bfc536815e185b0e51851e05b7db11bf3ceb0b185e0"
+      },
+      {
+        "test": "fr149-logo-ltr",
+        "caption": "Actual data-control contextual actions in ltr",
+        "sha256": "8531b45efa69ecf7c74cd94fb375009ec070402bb991a2644866d8222d25a106"
+      },
+      {
+        "test": "fr149-systems-ltr",
+        "caption": "Actual data-control contextual actions in ltr",
+        "sha256": "590425585c1d966ec96836adcee68b6684d997acd676e393341cf230ecf0bfe9"
+      },
+      {
+        "test": "fr149-hotels-rtl",
+        "caption": "Actual data-control contextual actions in rtl",
+        "sha256": "75db2dc1eb51f1c27410f5da3e7c006d9900606153e042eb0edc9bd7a960c9c3"
+      },
+      {
+        "test": "fr149-logo-rtl",
+        "caption": "Actual data-control contextual actions in rtl",
+        "sha256": "f4e5959c57372433e0692232c8f3d85c8254bcb98de1f71b16b391b7878fabdc"
+      },
+      {
+        "test": "fr149-systems-rtl",
+        "caption": "Actual data-control contextual actions in rtl",
+        "sha256": "3870b2a502b4f850b1906be8eef1036346e73db2f81f307f94ce58c0f1b2ac1b"
+      },
+      {
+        "test": "fr149-context-delete-confirm",
+        "caption": "Actual Hotel Context confirmation rendered without deleting the selected control",
+        "sha256": "91389454a5a047ce721ea5028fa57b8efbf3e5272a8bd547daaaaf435ddc6500"
+      }
+    ],
+    "observations": [
+      {
+        "kind": "hotels",
+        "lang": "ltr",
+        "commands": [
+          "Delete",
+          "Refresh",
+          "Set Data Source"
+        ]
+      },
+      {
+        "kind": "logo",
+        "lang": "ltr",
+        "commands": [
+          "Delete",
+          "Refresh",
+          "Set Data Source"
+        ]
+      },
+      {
+        "kind": "systems",
+        "lang": "ltr",
+        "commands": [
+          "Delete",
+          "Refresh",
+          "Set Data Source"
+        ]
+      },
+      {
+        "kind": "hotels",
+        "lang": "rtl",
+        "commands": [
+          "حذف",
+          "به‌روزرسانی",
+          "تنظیم منبع داده"
+        ]
+      },
+      {
+        "kind": "logo",
+        "lang": "rtl",
+        "commands": [
+          "حذف",
+          "به‌روزرسانی",
+          "تنظیم منبع داده"
+        ]
+      },
+      {
+        "kind": "systems",
+        "lang": "rtl",
+        "commands": [
+          "حذف",
+          "به‌روزرسانی",
+          "تنظیم منبع داده"
+        ]
+      }
+    ],
+    "threeControlKinds": true,
+    "cancelNoWrites": true,
+    "syntheticConfirmedDeletion": true,
+    "unexpectedNativeDialogs": 0,
+    "production": false
+  },
+  "source": [
+    "server/Editor/parts/scripts/nsp-controls.js",
+    "server/Editor/parts/scripts/nsp-tray.js",
+    "server/Frontend/src/language.tsx",
+    "server/Frontend/src/runtime.ts"
+  ],
+  "files": [
+    {
+      "path": "deployment.manifest.json",
+      "before": "1f82126c3d0b38909d9c28b5a3145bee0e84d9cb"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "9c253bb3ada58f6102f9f0f6728903edf815bd15"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "15e783fc83b0cc53c3d41214eecad275ac9c6c6b"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "0b9b9dc53c7d0b7fa3055e3370a75e934403fd58"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "a2653c45bd6de0fbb47fb99d6428fc2046a33006"
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-controls.js",
+      "before": "e2276abdae1b5b8ab0de7993af0a896a54178e0f"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr149-hotels-ltr.png",
+      "sha256": "5e7d1d9b397ad7fa61861bfc536815e185b0e51851e05b7db11bf3ceb0b185e0",
+      "caption": "Actual data-control contextual actions in ltr"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr149-logo-ltr.png",
+      "sha256": "8531b45efa69ecf7c74cd94fb375009ec070402bb991a2644866d8222d25a106",
+      "caption": "Actual data-control contextual actions in ltr"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr149-systems-ltr.png",
+      "sha256": "590425585c1d966ec96836adcee68b6684d997acd676e393341cf230ecf0bfe9",
+      "caption": "Actual data-control contextual actions in ltr"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr149-hotels-rtl.png",
+      "sha256": "75db2dc1eb51f1c27410f5da3e7c006d9900606153e042eb0edc9bd7a960c9c3",
+      "caption": "Actual data-control contextual actions in rtl"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr149-logo-rtl.png",
+      "sha256": "f4e5959c57372433e0692232c8f3d85c8254bcb98de1f71b16b391b7878fabdc",
+      "caption": "Actual data-control contextual actions in rtl"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr149-systems-rtl.png",
+      "sha256": "3870b2a502b4f850b1906be8eef1036346e73db2f81f307f94ce58c0f1b2ac1b",
+      "caption": "Actual data-control contextual actions in rtl"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr149-context-delete-confirm.png",
+      "sha256": "91389454a5a047ce721ea5028fa57b8efbf3e5272a8bd547daaaaf435ddc6500",
+      "caption": "Actual Hotel Context confirmation rendered without deleting the selected control"
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

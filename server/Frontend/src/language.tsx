@@ -667,6 +667,8 @@ const words:Record<string,string>={
  "+ افزودن": "+ Add",
  "حذف ورودی": "Delete entry",
  "حذف کنترل": "Delete control",
+ "کنترل حذف شود؟": "Delete this control?",
+ "این ورودی حذف شود؟": "Delete this entry?",
  "متن و فونت": "Text and font",
  "اطلاعات محلی هتل‌ها": "Local hotel data",
  "+ رکورد": "+ Record",
