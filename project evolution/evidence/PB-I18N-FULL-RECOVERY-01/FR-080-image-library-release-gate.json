@@ -1,0 +1,106 @@
+{
+  "task": "I18N-FR-080",
+  "timestamp": "2026-12-17T18:04:48.941Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "f3456c4d8b5611f276e4b5a3ac15058f4f917980",
+  "status": "PASS",
+  "testedProduct": "V502",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "502.0.0",
+    "managedInputSha256": "49ca7cc39ca5af41657c40009b9127e7c14825b1d8dd498e19f9b79d0c4f615f",
+    "editorInputSha256": "4e42eaccd2235b9164c8c202178f6f1ae3b0ed761205519c68ec31ca03407d3e",
+    "files": 16,
+    "runtime": "Verified separately in real Chromium",
+    "serverSha256": "b774ecc3456e91692215ccb6a2e7a6f9f915ae94fcb7c5cb9dc975fb40342c59"
+  },
+  "baseSourceCompared": {
+    "head": "f3456c4d8b5611f276e4b5a3ac15058f4f917980",
+    "files": []
+  },
+  "browser": {
+    "output": [
+      {
+        "test": "fr080-upload-rename",
+        "caption": "Browser upload and rename; both original files independently downloaded and matched.",
+        "sha256": "b58b2c33c7092e3689d4705e630d9ca2163086147451b9b943f537e0a34faf8b"
+      },
+      {
+        "test": "fr080-archive-reload",
+        "caption": "Archived image hidden after reload; untouched image and both asset records remain.",
+        "sha256": "03a6ef52487a12591fd554c693452f6b940e44359dbe7824cb871a70f53c0d3d"
+      },
+      {
+        "test": "fr080-designer-dependency",
+        "caption": "An actual linked page still renders byte-identical image after catalog archiving.",
+        "sha256": "9415b7defc9f88ba27caf3f57775cc66838acbbf034a318b6fe35ffe0b697eff"
+      }
+    ],
+    "actualBrowser": true,
+    "actualBrowserImport": 2,
+    "binaryDownloadsMatched": 5,
+    "downloads": [
+      {
+        "libraryName": "نام شخصی FR080.png",
+        "browserFilename": "نام شخصی FR080.png",
+        "sha256": "19d917812136ff2a32a5398537d9750e724652ab4b96a4833cea2b4404217fd1"
+      },
+      {
+        "libraryName": "FR080 untouched.png",
+        "browserFilename": "FR080 untouched.png",
+        "sha256": "359f1099d6a90237c6d1e8f9beaf9fdae2b6f8c950321669cb178defed443809"
+      },
+      {
+        "libraryName": "نام شخصی اصلاح‌شده FR080.png",
+        "browserFilename": "نام شخصی اصلاح_شده FR080.png",
+        "sha256": "19d917812136ff2a32a5398537d9750e724652ab4b96a4833cea2b4404217fd1"
+      },
+      {
+        "libraryName": "FR080 untouched.png",
+        "browserFilename": "FR080 untouched.png",
+        "sha256": "359f1099d6a90237c6d1e8f9beaf9fdae2b6f8c950321669cb178defed443809"
+      },
+      {
+        "libraryName": "FR080 untouched.png",
+        "browserFilename": "FR080 untouched.png",
+        "sha256": "359f1099d6a90237c6d1e8f9beaf9fdae2b6f8c950321669cb178defed443809"
+      }
+    ],
+    "exactAssetRecordsUnchangedAfterRenameAndArchive": true,
+    "unrelatedUserNameAndBinaryPreserved": true,
+    "nonDestructiveArchiveAfterReload": true,
+    "verifiedAssetSha256": [
+      "19d917812136ff2a32a5398537d9750e724652ab4b96a4833cea2b4404217fd1",
+      "359f1099d6a90237c6d1e8f9beaf9fdae2b6f8c950321669cb178defed443809"
+    ],
+    "foreignKeyAndSQLiteIntegrity": true,
+    "additionalCoverage": {
+      "albumMove": "FR076 native and SQL evidence",
+      "imageEditorPreview": "FR078 native and SQL evidence",
+      "publicImageIndependentProjectCopy": "FR075 native and SQL evidence",
+      "documentImageDependency": "actual designer resolves archived original to exact binary"
+    }
+  },
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr080-upload-rename.png",
+      "sha256": "b58b2c33c7092e3689d4705e630d9ca2163086147451b9b943f537e0a34faf8b",
+      "caption": "Browser upload and rename; both original files independently downloaded and matched."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr080-archive-reload.png",
+      "sha256": "03a6ef52487a12591fd554c693452f6b940e44359dbe7824cb871a70f53c0d3d",
+      "caption": "Archived image hidden after reload; untouched image and both asset records remain."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr080-designer-dependency.png",
+      "sha256": "9415b7defc9f88ba27caf3f57775cc66838acbbf034a318b6fe35ffe0b697eff",
+      "caption": "An actual linked page still renders byte-identical image after catalog archiving."
+    }
+  ],
+  "source": [
+    "server/Editor/parts/scripts/v72-media-upgrade.js:574–590: Designer image element and archived asset source resolution",
+    "Synthetic fixture; exact original image bytes verified in Chromium through the rendered canvas asset after archive"
+  ],
+  "isolation": "Loopback-only network, synthetic SQLite, no production data, no Office calls."
+}
