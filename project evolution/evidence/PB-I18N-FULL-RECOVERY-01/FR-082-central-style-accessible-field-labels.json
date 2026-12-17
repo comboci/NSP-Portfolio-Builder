@@ -1,0 +1,87 @@
+{
+  "task": "I18N-FR-082",
+  "timestamp": "2026-12-17T18:16:05.941Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "36e8606d26582a91f259a1b6e37c375309e84df9",
+  "status": "PASS",
+  "testedProduct": "V504",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "504.0.0",
+    "managedInputSha256": "6d9bfcfd116e2c8e03c12ee913de347147d87315886b3e7e75a278c5105f11b9",
+    "editorInputSha256": "27e4a398758dba02d625630d5e73f6c2961433de057ef84ae83996332f12f773",
+    "files": 16,
+    "runtime": "Verified separately in real Chromium",
+    "serverSha256": "4fd38a481da357c2b911efacd1061676e71fc8c6de1189265fcd784200545846"
+  },
+  "baseSourceCompared": {
+    "head": "36e8606d26582a91f259a1b6e37c375309e84df9",
+    "files": [
+      [
+        "deployment.manifest.json",
+        "3c5ae81d16b4fc15954e78e348fe26aeb11868c3"
+      ],
+      [
+        "server/Frontend/package-lock.json",
+        "bacc630a2c7cf6fa0506e9492f4f663757e8a889"
+      ],
+      [
+        "server/Frontend/package.json",
+        "9bd9855ba8942945bb29b947c23e8d4df4c27c38"
+      ],
+      [
+        "server/NSP.Portfolio.Server.csproj",
+        "1303f68f5897283ac35a3ed9f694dd21e40a1311"
+      ],
+      [
+        "server/Editor/parts/scripts/app-bootstrap.js",
+        "988fe40e97a162771851f1128059097c59c5885b"
+      ],
+      [
+        "server/Frontend/src/language.tsx",
+        "e18564b70364d821853a3a57d46562430a561783"
+      ]
+    ]
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr082-en-style-fields",
+        "caption": "Ten English labels are attached to the five actual controls on create and edit forms.",
+        "sha256": "c9296d1380c3778278a7f13f40349b04fb34871d5479a1248f5d32dda75c7b17"
+      },
+      {
+        "test": "fr082-fa-style-fields",
+        "caption": "Ten Persian labels retain the same control values, font identity, chosen enum and SQLite payload.",
+        "sha256": "2d66576516bf7704bd24c548574385118837226a0f56f1f18deebb75005f5710"
+      }
+    ],
+    "localizedFieldsPerLanguage": 10,
+    "inputsHaveAssociatedLabels": true,
+    "languages": [
+      "en",
+      "fa"
+    ],
+    "createdAndVerifiedThroughUi": true,
+    "localeSwitchPreservedStyleValuesAndSqliteHash": true,
+    "notClaimed": "Option display strings and style application are other tasks."
+  },
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr082-en-style-fields.png",
+      "sha256": "c9296d1380c3778278a7f13f40349b04fb34871d5479a1248f5d32dda75c7b17",
+      "caption": "Ten English labels are attached to the five actual controls on create and edit forms."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr082-fa-style-fields.png",
+      "sha256": "2d66576516bf7704bd24c548574385118837226a0f56f1f18deebb75005f5710",
+      "caption": "Ten Persian labels retain the same control values, font identity, chosen enum and SQLite payload."
+    }
+  ],
+  "source": [
+    "server/Editor/parts/scripts/app-bootstrap.js:863–889: explicit label/control association for the create and edit forms",
+    "server/Frontend/src/language.tsx:1607–1652: locale text scoped to actual style field labels; no input changes"
+  ],
+  "isolation": "Loopback-only network, synthetic SQLite, no production data, no Office calls."
+}

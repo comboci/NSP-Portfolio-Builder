@@ -864,14 +864,16 @@ function v93StyleLibraryView(){
  const cards=v93Styles().map(s=>{
   const uses=v93StyleUses(s.id),attr='data-v93-style="'+esc(s.id)+'"';
   const pf=(state.portfolios||[]).find(p=>p.id===state.activePortfolioId),pending=vGeStaleStyleFlows(pf,s.id).length;
+  const fieldId=key=>esc('v93-style-'+s.id+'-'+key);
   function field(label,key,value,type){
-   return '<div><label>'+label+'</label><input '+attr+' data-v93-field="'+key+'" value="'+esc(value)+'" type="'+(type||'text')+'"'+(type==='number'?' min="6" max="200"':'')+'>'+
+   const id=fieldId(key);
+   return '<div><label for="'+id+'" data-pb-style-library-field="'+key+'">'+label+'</label><input id="'+id+'" '+attr+' data-v93-field="'+key+'" value="'+esc(value)+'" type="'+(type||'text')+'"'+(type==='number'?' min="6" max="200"':'')+'>'+
      (key==='fontFamily'?window.NspFontPicker.button(false):'')+'</div>';
   }
   return '<article class="panel v93-style-card"><div class="v93-style-grid">'+
    field('نام استایل','name',s.name)+field('فونت','fontFamily',s.fontFamily)+
    field('اندازه (px)','fontSize',s.fontSize,'number')+field('رنگ','color',s.color,'color')+
-   '<div><label>ضخامت</label><select '+attr+' data-v93-field="fontWeight"><option value="normal" '+(s.fontWeight==='normal'?'selected':'')+'>معمولی</option><option value="bold" '+(s.fontWeight==='bold'?'selected':'')+'>ضخیم</option></select></div></div>'+
+   '<div><label for="'+fieldId('fontWeight')+'" data-pb-style-library-field="fontWeight">ضخامت</label><select id="'+fieldId('fontWeight')+'" '+attr+' data-v93-field="fontWeight"><option value="normal" '+(s.fontWeight==='normal'?'selected':'')+'>معمولی</option><option value="bold" '+(s.fontWeight==='bold'?'selected':'')+'>ضخیم</option></select></div></div>'+
    '<div class="toolbar"><span class="muted" data-pb-style-library-uses="'+uses+'">متن‌های متصل: '+uses+' · تغییرات در همه پروژه‌ها جاری می‌شود.</span>'+
    '<button class="btn" type="button" data-ge13-layout-style="'+esc(s.id)+'" '+(vGeStyleBatch?'disabled':'')+'>بازآرایی Auto Layout همهٔ پورتفولیوهای پروژهٔ باز</button>'+
    (pending?'<button class="btn" type="button" data-ge27-reflow-style="'+esc(s.id)+'" '+(vGeStyleBatch?'disabled':'')+'>بازآرایی پورتفولیوی فعال ('+pending+')</button>':'')+
@@ -880,11 +882,11 @@ function v93StyleLibraryView(){
  return '<section class="v93-style-library"><h2>کتابخانه استایل مرکزی</h2>'+
   '<p class="muted" data-pb-style-library-guide>استایل‌های مشترک برای همه پروژه‌ها و قالب‌ها؛ متن‌های متصل رنگ، فونت، اندازه و ضخامت را مستقیماً از اینجا می‌خوانند. ابعاد و موقعیت عنصر مستقل باقی می‌مانند.</p>'+
   '<div class="panel"><h3>استایل جدید</h3><div class="v93-style-grid">'+
-  '<div><label>نام</label><input id="v93-new-name" maxlength="80" placeholder="عنوان اصلی"></div>'+
-  '<div><label>فونت</label><input id="v93-new-font" value="Tahoma">'+window.NspFontPicker.button(false)+'</div>'+
-  '<div><label>اندازه</label><input id="v93-new-size" type="number" min="6" max="200" value="20"></div>'+
-  '<div><label>رنگ</label><input id="v93-new-color" type="color" value="#152638"></div>'+
-  '<div><label>ضخامت</label><select id="v93-new-weight"><option value="normal">معمولی</option><option value="bold">ضخیم</option></select></div></div>'+
+  '<div><label for="v93-new-name" data-pb-style-library-field="name">نام</label><input id="v93-new-name" maxlength="80" placeholder="عنوان اصلی"></div>'+
+  '<div><label for="v93-new-font" data-pb-style-library-field="fontFamily">فونت</label><input id="v93-new-font" value="Tahoma">'+window.NspFontPicker.button(false)+'</div>'+
+  '<div><label for="v93-new-size" data-pb-style-library-field="newSize">اندازه</label><input id="v93-new-size" type="number" min="6" max="200" value="20"></div>'+
+  '<div><label for="v93-new-color" data-pb-style-library-field="color">رنگ</label><input id="v93-new-color" type="color" value="#152638"></div>'+
+  '<div><label for="v93-new-weight" data-pb-style-library-field="fontWeight">ضخامت</label><select id="v93-new-weight"><option value="normal">معمولی</option><option value="bold">ضخیم</option></select></div></div>'+
   '<button type="button" class="btn primary" data-v93-create>+ ایجاد استایل</button></div>'+
   (cards||'<div class="panel"><p class="muted">هنوز استایلی وجود ندارد.</p></div>')+'</section>';
 }
