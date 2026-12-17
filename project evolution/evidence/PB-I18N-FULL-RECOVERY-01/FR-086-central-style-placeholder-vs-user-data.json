@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-086",
+  "observedMainSha": "0db8f2c3ea2f6bf46f0ad9b9331b984b5dcbee05",
+  "timestamp": "2026-12-17T18:36:32.605Z",
+  "version": "V508",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "508.0.0",
+    "managedInputSha256": "491577605326d822c6ef275eb2c843443ebe6b2ea6d6dbc15dc4c2ad193bb529",
+    "editorInputSha256": "231e8cc01aa4002e0530d61defdb3f87455c8621e7f05caf4a82cc55ee406e6c",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "4d9a95d79118cfbba30893a7a46ba57caddfb087a2e328a9a32311fbcd2e19cf"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr086-en-style-placeholder",
+        "caption": "English placeholder does not supply a default or form value.",
+        "sha256": "ae21d9bd3d8b73e444f1cf56af91037ba08d005ddc081c7a465d628659ba47b8"
+      },
+      {
+        "test": "fr086-fa-style-placeholder",
+        "caption": "Persian example is visible as an attribute and the same typed text still belongs to the user.",
+        "sha256": "6aeef6aaea3b3c14ec886b217f406b58b692b373e3d001c7df585a7e0f5a7d09"
+      }
+    ],
+    "placeholderBothLocales": true,
+    "blankNeverMaterializedIntoValue": true,
+    "sameAuthoredTextRemainedPersianAcrossLocales": true,
+    "userAuthoredPersianNameVerifiedInSqlite": true
+  },
+  "source": [
+    "Scoped UI placeholder only; exact empty form before typing and same authored Persian name after switching back to EN and saving through real form into isolated SQLite."
+  ],
+  "files": [
+    {
+      "path": "deployment.manifest.json",
+      "before": "ccf80c7d9546703bb16de802e31bf3cd6acf03df"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "04581f779c90cfc784af3e9114795e0ff00331a7"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "0d6ba07a7e5b7604efd852bdacd149dd95e314d5"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "52a7c92b3233ff94c8b0e035d1714ab2ccf1c5ce"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "c00c4b2b81c59e2f7b993f415755d658c5b21d8a"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr086-en-style-placeholder.png",
+      "sha256": "ae21d9bd3d8b73e444f1cf56af91037ba08d005ddc081c7a465d628659ba47b8",
+      "caption": "English placeholder does not supply a default or form value."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr086-fa-style-placeholder.png",
+      "sha256": "6aeef6aaea3b3c14ec886b217f406b58b692b373e3d001c7df585a7e0f5a7d09",
+      "caption": "Persian example is visible as an attribute and the same typed text still belongs to the user."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
