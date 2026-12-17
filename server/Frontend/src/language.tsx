@@ -1722,6 +1722,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const defaultNameLabels='.v85-thumb-meta b > span[data-pb-default-name-en],.v223-pf-tree .v272-pf-name[data-pb-default-name-en],.v223-pf-tree .v225-page-link > span[data-pb-default-name-en],.v206-library [data-pb-template-group-name-en]';
  const pageUI=[defaultNameLabels,'.v283-pinbar > span','.v284-toolbar','.v284-toolbar [role="group"]','.v85-sidebar','.v85-sidebar-head > strong','.v85-sidebar-head > small','.v85-pages-bar > span','[data-v85-move]','[data-v85-page]','[data-v244-format]','.v283-dock-pin','.v283-edge-tab','.v287-current-page > span','.v288-edit-visible'].join(',');
  const propertyUI=[
+  'select:is([data-v13-property="website.iconPosition"],[data-v13-property="website.alignment"]) + .pb-ant-island .ant-select-selection-item',
   '[data-nsp-hotel-props] select[data-nsp-hprop=imageRole] + .pb-ant-island .ant-select-selection-item',
   '[data-nsp-hotel-props] p.muted,[data-nsp-hotel-props] details > summary',
   '[data-number-properties][aria-label]',
@@ -1831,6 +1832,11 @@ function translateTools(host:HTMLElement,en:boolean){
  };
  const hotelImageRoleEnglish:Readonly<Record<string,string>>={large:'Large',small:'Small',square:'Square',rectangle:'Rectangle'};
  function uiText(el:Element,label:string){
+  if(en&&el.matches('[data-v16-panel=properties] select:is([data-v13-property="website.iconPosition"],[data-v13-property="website.alignment"]) option,[data-v16-panel=properties] select:is([data-v13-property="website.iconPosition"],[data-v13-property="website.alignment"]) + .pb-ant-island .ant-select-selection-item')){
+   const captions:Readonly<Record<string,string>>={left:'Left',center:'Center',right:'Right',top:'Top',bottom:'Bottom'};
+   if(Object.hasOwn(captions,label))return captions[label];
+  }
+
   if(en&&el.matches('[data-nsp-hotel-props] select[data-nsp-hprop=imageRole] option,[data-nsp-hotel-props] select[data-nsp-hprop=imageRole] + .pb-ant-island .ant-select-selection-item')&&
      Object.hasOwn(hotelImageRoleEnglish,label))return hotelImageRoleEnglish[label];
   if(el.closest('[data-v16-panel=properties] [data-nsp-hotel-props]')){
