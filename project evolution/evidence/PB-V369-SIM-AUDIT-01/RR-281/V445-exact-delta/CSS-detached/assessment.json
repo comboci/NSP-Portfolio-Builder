@@ -1,0 +1,164 @@
+{
+  "task": "RR-281",
+  "strictStatus": "FAIL unchanged",
+  "timeTehran": "2026-12-17T08:17:52+03:30",
+  "main": "5715cb9746693a31cd8e85d1b4336be0ae1f7177",
+  "tree": "9e6e95692ccd41de89500c957f24ea63865abf86",
+  "product": "8578240b7d684b59b01a8a414c1a5117b44268eb",
+  "productTree": "95bb57db2e66d4f5bbe2be7f9e11382660b9f934",
+  "paths": [
+    {
+      "path": "server/Editor/parts/styles/v355-query-css.css",
+      "git": "b8742c991aadbb0d5b76526c67e580008eec2f20",
+      "sha256": "36e9cf0dc5718e3965f37cf0f7638cc317ef9f24c19ed3d5f96e6fc744948397",
+      "first": 1,
+      "last": 40,
+      "bytes": 2897,
+      "checks": [
+        "1–5 LTR and adaptive settings/header grid",
+        "6–16 group/form grid, min width and vertical resize, preview constrained scroll and 800px breakpoint",
+        "17–23 wrapped checked controls/details",
+        "24–36 nested grid min width, actions nowrap, focus and invalid indicators",
+        "37–40 sticky preview header, Unicode plaintext cells and wrapping status text"
+      ]
+    },
+    {
+      "path": "server/Editor/parts/styles/v280-zip-progress-css.css",
+      "git": "ef3452a421aeb21d692fa288ad0a43c94a932f45",
+      "sha256": "d6543ef2d6e0850088ba63c8cbe4c21432bb68d35189112a93e5411209c4c883",
+      "first": 1,
+      "last": 10,
+      "bytes": 721,
+      "checks": [
+        "1–3 viewport-aware width, padding, backdrop",
+        "4–7 title, paragraph, bidirectional long filename wrap and step label",
+        "8–10 distinct total/current gauges, minimum wrapping details"
+      ]
+    },
+    {
+      "path": "server/Editor/parts/styles/v275-leave-style.css",
+      "git": "1af91bd544bf767a2cb8375ab7b5522603693d59",
+      "sha256": "4ee857400733a0911a53436fb1ffad12939b21e29f3480b48226f226f63116a2",
+      "first": 1,
+      "last": 6,
+      "bytes": 366,
+      "checks": [
+        "1–3 width and backdrop",
+        "4–6 heading/paragraph spacing and toolbar flex-start; no guard logic"
+      ]
+    }
+  ],
+  "coverage": "56 new exact physical lines. Earlier V439 source-delta 8102eb11af62d880a41865666b545b9dcd802d64 has exact unchanged digest and empty candidate records for all three; no path in RR275 verified-ranges/pinned coverage; no overlapping earlier V445 React QueryBuilder source.",
+  "linkage": {
+    "editorTemplate": "56bcfe966d7c0ed0c1e52219680641e81d4b45bd lines 124/145/192 authentic include markers",
+    "query": "v355-data-query.js 338 settings, 551 filter/preview, 817–820 legacy page root; edited React QueryBuilder route separate. Some v365 selectors were only corroborated in CSS, not live DOM; do not claim current emittance.",
+    "zip": "v265-repository-projects.js 477–499 actual progress class and markers, repository-bridge.js 20–43 and 119–159 same class applied to ZIP error/export.",
+    "leave": "editor-engine.js around 1586 and 2725 class use in RTL native modal and key guards. Not a runtime or guard-acceptance retest."
+  },
+  "realDetachedControl": {
+    "controls": [
+      "exact include identity v355-query-css",
+      "style only v355-query-css",
+      "exact include identity v280-zip-progress-css",
+      "style only v280-zip-progress-css",
+      "exact include identity v275-leave-style",
+      "style only v275-leave-style",
+      "mobile 2 columns, actual LTR rule under fixture",
+      "textbox vertical resize, nontrivial min height",
+      "checked distinct and invalid row color",
+      "nested scroll allowed, root fits",
+      "preview constrained+scroll genuine sticky",
+      "ZIP mobile cap/backdrop/RTL",
+      "ZIP separate total/current heights and filename wrap",
+      "leave mobile size/backdrop/RTL and toolbar start",
+      "desktop ordinary four columns"
+    ],
+    "selectorCounts": [
+      {
+        "name": "v355-query-css",
+        "rules": 38
+      },
+      {
+        "name": "v280-zip-progress-css",
+        "rules": 9
+      },
+      {
+        "name": "v275-leave-style",
+        "rules": 5
+      }
+    ],
+    "browser": "151.0.7922.34",
+    "observations": {
+      "mobile": {
+        "viewport": 390,
+        "root": 390,
+        "layout": "ltr",
+        "columns": 2,
+        "vertical": "vertical",
+        "area": "60px",
+        "selected": "rgb(237, 249, 247)",
+        "unselected": "rgba(0, 0, 0, 0)",
+        "broken": "rgb(255, 244, 239)",
+        "scroll": [
+          370,
+          610
+        ],
+        "head": "sticky",
+        "preview": {
+          "max": "420px",
+          "height": 420,
+          "scroll": 1029,
+          "overflow": "auto"
+        },
+        "zip": {
+          "width": 0,
+          "background": "rgba(18, 44, 60, 0.5)",
+          "direction": "rtl"
+        },
+        "leave": {
+          "width": 0,
+          "background": "rgba(18, 44, 60, 0.5)",
+          "direction": "rtl"
+        },
+        "zipFilenameWrap": "anywhere",
+        "overall": "12px",
+        "current": "9px",
+        "leaveJustify": "flex-start"
+      },
+      "zip": {
+        "width": 356,
+        "background": "rgba(18, 44, 60, 0.5)",
+        "direction": "rtl"
+      },
+      "leave": {
+        "width": 242.34375,
+        "background": "rgba(18, 44, 60, 0.5)",
+        "direction": "rtl"
+      },
+      "desktopColumns": 4
+    }
+  },
+  "artifacts": {
+    "runner": "6cf05a09ee3a9304c6dc117e0f6e53e06cec7033",
+    "runnerSHA256": "8108c3f40cb5053430376f28d1d909aa54784d088a7030a019fcb31b5ace7356",
+    "log": "4591c4f9423b953a736cf0b885139ee6fef53613",
+    "photos": {
+      "detached-leave-mobile.png": {
+        "git": "f7be29c38cc20caea60d55a6a3f2fe98035f8057",
+        "sha256": "ca4219ec5b7fe957b2a72f8910b6a52ea57525622b3d59c8599cd2f2c33f1d30",
+        "bytes": 10812
+      },
+      "detached-query-mobile.png": {
+        "git": "58bdc79e5c886746448853de8adc6497dd8d55c2",
+        "sha256": "294bd313c16a1813691508eced642895b137b7814f567630bc918859981c3004",
+        "bytes": 6484
+      },
+      "detached-zip-mobile.png": {
+        "git": "742bb228d1c85d350a65012d2aeac12e57d32cde",
+        "sha256": "7f73a6a50b330a614e97de3bb232b066aa3fb6ffebddd9555469d8d2d9d8627d",
+        "bytes": 11021
+      }
+    }
+  },
+  "limits": "Actual Chromium on exact CSS with explicitly detached DOM fixtures in private networkless namespace, no app, external Office, SQLite, deployment, writes, print, or live Query Builder claim. Three PNGs are real screen pixels quantized, not app shots. Non-defect source review; no product patch or aggregate PASS."
+}
