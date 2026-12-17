@@ -1,0 +1,63 @@
+{
+  "task": "I18N-FR-030",
+  "timestamp": "2026-12-17T14:22:48.782Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "bad6082b64f92aeb8b192bc0ab2de3f992a4a366",
+  "status": "PASS",
+  "scope": "Actual live EN→FA→EN in an unsaved Portfolio Designer Page Number draft; product implementation already in live language store and scoped React/native bridges, retained unchanged.",
+  "version": "469.0.0",
+  "trace": [
+    "ordinary signed-in isolated product creates a real page, then opens native Page Number Properties",
+    "actual Alt+Shift+L with focus in name input switches interface direction and title; the unsaved edited name, selected shape enum, active page ID and actual browser system clipboard remain unchanged",
+    "SQLite shows two ordinary setup writes only (startup/create page), no Workspace write during draft or locale changes; integrity and FK checks pass"
+  ],
+  "actual": {
+    "browser": "151.0.7922.34",
+    "snapshots": [
+      {
+        "state": "en-draft",
+        "title": "Page Number",
+        "pageIdSame": true,
+        "draftKept": true,
+        "clipboardKept": true,
+        "sha256": "aa7c3f2eed8e80e13ff15b83bbc787b5d4ef05721a783f0d5b4d80c897e23504"
+      },
+      {
+        "state": "fa-draft",
+        "title": "شماره صفحه",
+        "pageIdSame": true,
+        "draftKept": true,
+        "clipboardKept": true,
+        "sha256": "a09ce33bb4fd6fe5c257e6662e403fea2d8aae3e4b5608986adc5a6c2aad6c1a"
+      },
+      {
+        "state": "en-return",
+        "title": "Page Number",
+        "pageIdSame": true,
+        "draftKept": true,
+        "clipboardKept": true,
+        "sha256": "e9152cf5cd19d21457bd9065383589bb1ff6e8d150eb0ce4a5003f982ccb9646"
+      }
+    ],
+    "workspaceWrites": [
+      [
+        "startup",
+        "PUT",
+        "/api/v1/workspace",
+        1556
+      ],
+      [
+        "startup",
+        "PUT",
+        "/api/v1/workspace",
+        2204
+      ]
+    ],
+    "sameSelectedPage": true,
+    "osClipboardUnchanged": true,
+    "persistAfterToggle": false,
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "limitations": "Scope is actual Page Number draft and system browser clipboard. Designer object clipboard, lock scenarios, wider visual regressions and complete document export acceptance remain separate later gates. No product change, no deploy. Phase 3 exact-main hosted CI pending dispatch."
+}
