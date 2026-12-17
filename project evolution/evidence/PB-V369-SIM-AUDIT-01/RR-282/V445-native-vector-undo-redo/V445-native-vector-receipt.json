@@ -1,0 +1,655 @@
+{
+  "task": "RR-282",
+  "strictStatus": "FAIL unchanged",
+  "scopedResult": "PASS V445 native Vector Path + ordinary SVG + Undo/Redo + reload",
+  "tehran": "2026-12-17T08:21:25.487+03:30",
+  "main": "62b127edaf6ef0896e6e1578cb9fdc61ed78dadc",
+  "tree": "d4106f7cbaaf4a69e9662dcb65160824f63fe80a",
+  "product": "8578240b7d684b59b01a8a414c1a5117b44268eb",
+  "productTree": "95bb57db2e66d4f5bbe2be7f9e11382660b9f934",
+  "mainProductParity": "84 changed paths in exact compare product..main, only two server paths are tests, no runtime input delta",
+  "build": {
+    "sdk": "10.0.100",
+    "configuration": "Release",
+    "verifiedFiles": 16,
+    "managedInput": "2bd12f8350d33d21371653b7325861f26269df372cef16345ac8bffda5a87ae7",
+    "editorInput": "e563138fe589cb0b3c0eb84c2be7ebc5a56ba43705c375858687a248b5c19942",
+    "publishTreeSHA256": "18456dd5fe318907566874e41fc0dd1c4c57703d93e6c20240f66d519dde855a",
+    "independentNodeVerification": true
+  },
+  "sourcePaths": [
+    [
+      "server/Editor/parts/fragments/editor-inspector.js",
+      "d5ab4a536e0aca9ea340a85fff90de9bb54b1ed5"
+    ],
+    [
+      "server/Editor/parts/scripts/editor-engine.js",
+      "2e84c6edd2dce877461892accb1835f1f0880d43"
+    ],
+    [
+      "server/Editor/parts/scripts/nsp-illustrator-primitives.js",
+      "0838db355a7abdf18a289bed3800c4743f89bc5c"
+    ],
+    [
+      "server/Editor/parts/scripts/nsp-svg-import.js",
+      "8a9d880cb58cf4aaed3d08bdc8d1eaddbf13fbae"
+    ],
+    [
+      "server/Editor/parts/scripts/page-renderer.js",
+      "a2bca21ad72da7145171c6ed5c779a7f5d2c5b52"
+    ],
+    [
+      "server/Editor/parts/scripts/v219-designer-ui-controller.js",
+      "525c709ca7e515bc11b89eea5c4c356b46652bcf"
+    ]
+  ],
+  "historical": {
+    "functionalMatrix": "15b86e63af6b1753780d74b77cb62d2214fc166a",
+    "RR177Manifest": "e33448a09965b18bbc7ffd9d3a0c175f6fdf4502",
+    "note": "V391 positive native import/resize/print is historical; this is V445 normally added Vector Path, structured neutral 3-primitive import, native UI Undo/Redo roundtrip and persistence, not reenacting previous PDF or input rejection."
+  },
+  "isolation": "Synthetic owned two-page PB seed SQLite copied via VACUUM INTO then private WAL; only private loopback exists, no Office external or mock data required for vector; no direct data seeding or SQL write by probe. Real Chromium trusted visible toolbox, Specific inspector, file chooser, actual Undo/Redo toolbar and browser reload. No unsafe inputs or security test.",
+  "setupNotes": "First native built run stopped before navigation from independent SQL probe mishandling nullable PagePayload; exact safe fallback to workspace row fixed harness. Subsequent full normal run completed with real API/SQLite/browser. Genuine screenshots resized/quantized for evidence; exact paints are separately DOM-measured, not read from derivative display.",
+  "live": {
+    "status": "OBSERVED",
+    "attempt": "all",
+    "artifactSHA256": "f533a81b17b3cd7c259ea2d85830d01719eabd45a3b83679b157662273b06f4e",
+    "seedSha": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+    "results": {
+      "seed": {
+        "rev": 5,
+        "pageRevisions": [
+          [
+            "rr117-page",
+            null
+          ],
+          [
+            "rr117-second",
+            null
+          ]
+        ],
+        "count": 2,
+        "peerDigest": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+        "inactiveDigest": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+        "existingObjects": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+        "edges": [],
+        "assets": []
+      },
+      "controls": [
+        [
+          "جعبه‌ابزار",
+          "برای جابه‌جایی پنل بکشید — جعبه‌ابزار",
+          "برای جابه‌جایی پنل بکشید — جعبه‌ابزار",
+          null,
+          null
+        ],
+        [
+          "سنجاق‌کردن و بازماندن پنل — جعبه‌ابزار",
+          "سنجاق‌کردن و بازماندن پنل — جعبه‌ابزار",
+          "سنجاق‌کردن و بازماندن پنل — جعبه‌ابزار",
+          null,
+          null
+        ],
+        [
+          "×",
+          "بستن پنل جعبه‌ابزار",
+          "بستن پنل جعبه‌ابزار",
+          null,
+          null
+        ],
+        [
+          "Vector Path",
+          "Vector Path",
+          "Vector Path",
+          null,
+          null
+        ]
+      ],
+      "add": {
+        "ack": {
+          "revision": 6,
+          "path": "/api/v1/pages"
+        },
+        "rev": 6,
+        "pageRevisions": [
+          [
+            "rr117-page",
+            6
+          ],
+          [
+            "rr117-second",
+            null
+          ]
+        ],
+        "count": 3,
+        "peerDigest": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+        "inactiveDigest": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+        "existingObjects": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+        "edges": [],
+        "assets": [],
+        "target": {
+          "id": "72b92787-192d-4430-818a-dd95a546b252",
+          "type": "vectorPath",
+          "name": "مسیر برداری جدید",
+          "x": 60,
+          "y": 75.5,
+          "w": 220,
+          "h": 75,
+          "text": "",
+          "fontSize": 20,
+          "fontFamily": "",
+          "textAlign": "right",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "custom",
+          "background": "#f7931e",
+          "locked": false,
+          "visible": true,
+          "pathData": "M0 75 L110 0 L220 75 Z",
+          "pathWidth": 220,
+          "pathHeight": 75,
+          "pathRule": "nonzero",
+          "pathFill": true,
+          "pathStroke": false,
+          "strokeColor": "#152638",
+          "strokeWidth": 1,
+          "layerId": "default",
+          "layerOrigin": "page",
+          "layerOwnerId": "rr117-page"
+        }
+      },
+      "nativeChooser": true,
+      "import": {
+        "ack": {
+          "revision": 7,
+          "path": "/api/v1/pages"
+        },
+        "fixtureSHA256": "b6c2f5260050ddb08ff72bcc78a15323e8f051f19b4ae96b9715473d1f93f5d4",
+        "rev": 7,
+        "pageRevisions": [
+          [
+            "rr117-page",
+            7
+          ],
+          [
+            "rr117-second",
+            null
+          ]
+        ],
+        "count": 3,
+        "peerDigest": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+        "inactiveDigest": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+        "existingObjects": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+        "edges": [],
+        "assets": [],
+        "target": {
+          "id": "72b92787-192d-4430-818a-dd95a546b252",
+          "type": "vectorPath",
+          "name": "مسیر برداری جدید",
+          "x": 60,
+          "y": 75.5,
+          "w": 220,
+          "h": 75,
+          "text": "",
+          "fontSize": 20,
+          "fontFamily": "",
+          "textAlign": "right",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "custom",
+          "background": "#f7931e",
+          "locked": false,
+          "visible": true,
+          "pathData": "M0 0",
+          "pathWidth": 120,
+          "pathHeight": 66,
+          "pathRule": "nonzero",
+          "pathFill": true,
+          "pathStroke": false,
+          "strokeColor": "#152638",
+          "strokeWidth": 1,
+          "layerId": "default",
+          "layerOrigin": "page",
+          "layerOwnerId": "rr117-page",
+          "svgData": {
+            "version": 1,
+            "viewBox": [
+              0,
+              0,
+              120,
+              66
+            ],
+            "nodes": [
+              {
+                "tag": "g",
+                "attrs": {},
+                "children": [
+                  {
+                    "tag": "g",
+                    "attrs": {
+                      "transform": "translate(4 3)"
+                    },
+                    "children": [
+                      {
+                        "tag": "rect",
+                        "attrs": {
+                          "x": "1",
+                          "y": "3",
+                          "width": "55",
+                          "height": "53",
+                          "rx": "4",
+                          "fill": "#127a74"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "circle",
+                        "attrs": {
+                          "cx": "79",
+                          "cy": "24",
+                          "r": "17",
+                          "fill": "#d66a40"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "path",
+                        "attrs": {
+                          "d": "M64 49 L80 56 L105 38 Z",
+                          "fill": "#225cbb"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "rendered": {
+          "viewBox": "0 0 120 66",
+          "primitives": [
+            {
+              "tag": "rect",
+              "fill": "#127a74"
+            },
+            {
+              "tag": "circle",
+              "fill": "#d66a40"
+            },
+            {
+              "tag": "path",
+              "fill": "#225cbb"
+            }
+          ],
+          "groups": [
+            "translate(4 3)"
+          ]
+        }
+      },
+      "historyControl": {
+        "undo": 1,
+        "redo": 1
+      },
+      "undo": {
+        "ack": {
+          "revision": 8,
+          "path": "/api/v1/pages"
+        },
+        "rev": 8,
+        "pageRevisions": [
+          [
+            "rr117-page",
+            8
+          ],
+          [
+            "rr117-second",
+            null
+          ]
+        ],
+        "count": 3,
+        "peerDigest": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+        "inactiveDigest": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+        "existingObjects": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+        "edges": [],
+        "assets": [],
+        "target": {
+          "id": "72b92787-192d-4430-818a-dd95a546b252",
+          "type": "vectorPath",
+          "name": "مسیر برداری جدید",
+          "x": 60,
+          "y": 75.5,
+          "w": 220,
+          "h": 75,
+          "text": "",
+          "fontSize": 20,
+          "fontFamily": "",
+          "textAlign": "right",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "custom",
+          "background": "#f7931e",
+          "locked": false,
+          "visible": true,
+          "pathData": "M0 75 L110 0 L220 75 Z",
+          "pathWidth": 220,
+          "pathHeight": 75,
+          "pathRule": "nonzero",
+          "pathFill": true,
+          "pathStroke": false,
+          "strokeColor": "#152638",
+          "strokeWidth": 1,
+          "layerId": "default",
+          "layerOrigin": "page",
+          "layerOwnerId": "rr117-page"
+        }
+      },
+      "redo": {
+        "ack": {
+          "revision": 9,
+          "path": "/api/v1/pages"
+        },
+        "rev": 9,
+        "pageRevisions": [
+          [
+            "rr117-page",
+            9
+          ],
+          [
+            "rr117-second",
+            null
+          ]
+        ],
+        "count": 3,
+        "peerDigest": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+        "inactiveDigest": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+        "existingObjects": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+        "edges": [],
+        "assets": [],
+        "target": {
+          "id": "72b92787-192d-4430-818a-dd95a546b252",
+          "type": "vectorPath",
+          "name": "مسیر برداری جدید",
+          "x": 60,
+          "y": 75.5,
+          "w": 220,
+          "h": 75,
+          "text": "",
+          "fontSize": 20,
+          "fontFamily": "",
+          "textAlign": "right",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "custom",
+          "background": "#f7931e",
+          "locked": false,
+          "visible": true,
+          "pathData": "M0 0",
+          "pathWidth": 120,
+          "pathHeight": 66,
+          "pathRule": "nonzero",
+          "pathFill": true,
+          "pathStroke": false,
+          "strokeColor": "#152638",
+          "strokeWidth": 1,
+          "layerId": "default",
+          "layerOrigin": "page",
+          "layerOwnerId": "rr117-page",
+          "svgData": {
+            "version": 1,
+            "viewBox": [
+              0,
+              0,
+              120,
+              66
+            ],
+            "nodes": [
+              {
+                "tag": "g",
+                "attrs": {},
+                "children": [
+                  {
+                    "tag": "g",
+                    "attrs": {
+                      "transform": "translate(4 3)"
+                    },
+                    "children": [
+                      {
+                        "tag": "rect",
+                        "attrs": {
+                          "x": "1",
+                          "y": "3",
+                          "width": "55",
+                          "height": "53",
+                          "rx": "4",
+                          "fill": "#127a74"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "circle",
+                        "attrs": {
+                          "cx": "79",
+                          "cy": "24",
+                          "r": "17",
+                          "fill": "#d66a40"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "path",
+                        "attrs": {
+                          "d": "M64 49 L80 56 L105 38 Z",
+                          "fill": "#225cbb"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "reloaded": {
+        "rev": 9,
+        "pageRevisions": [
+          [
+            "rr117-page",
+            9
+          ],
+          [
+            "rr117-second",
+            null
+          ]
+        ],
+        "count": 3,
+        "peerDigest": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+        "inactiveDigest": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+        "existingObjects": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+        "edges": [],
+        "assets": [],
+        "target": {
+          "id": "72b92787-192d-4430-818a-dd95a546b252",
+          "type": "vectorPath",
+          "name": "مسیر برداری جدید",
+          "x": 60,
+          "y": 75.5,
+          "w": 220,
+          "h": 75,
+          "text": "",
+          "fontSize": 20,
+          "fontFamily": "",
+          "textAlign": "right",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "custom",
+          "background": "#f7931e",
+          "locked": false,
+          "visible": true,
+          "pathData": "M0 0",
+          "pathWidth": 120,
+          "pathHeight": 66,
+          "pathRule": "nonzero",
+          "pathFill": true,
+          "pathStroke": false,
+          "strokeColor": "#152638",
+          "strokeWidth": 1,
+          "layerId": "default",
+          "layerOrigin": "page",
+          "layerOwnerId": "rr117-page",
+          "svgData": {
+            "version": 1,
+            "viewBox": [
+              0,
+              0,
+              120,
+              66
+            ],
+            "nodes": [
+              {
+                "tag": "g",
+                "attrs": {},
+                "children": [
+                  {
+                    "tag": "g",
+                    "attrs": {
+                      "transform": "translate(4 3)"
+                    },
+                    "children": [
+                      {
+                        "tag": "rect",
+                        "attrs": {
+                          "x": "1",
+                          "y": "3",
+                          "width": "55",
+                          "height": "53",
+                          "rx": "4",
+                          "fill": "#127a74"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "circle",
+                        "attrs": {
+                          "cx": "79",
+                          "cy": "24",
+                          "r": "17",
+                          "fill": "#d66a40"
+                        },
+                        "children": []
+                      },
+                      {
+                        "tag": "path",
+                        "attrs": {
+                          "d": "M64 49 L80 56 L105 38 Z",
+                          "fill": "#225cbb"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "rendered": {
+          "viewBox": "0 0 120 66",
+          "primitives": [
+            {
+              "tag": "rect",
+              "fill": "#127a74"
+            },
+            {
+              "tag": "circle",
+              "fill": "#d66a40"
+            },
+            {
+              "tag": "path",
+              "fill": "#225cbb"
+            }
+          ],
+          "groups": [
+            "translate(4 3)"
+          ]
+        }
+      }
+    },
+    "screenshots": [
+      {
+        "name": "native-vector-default",
+        "bytes": 104528,
+        "sha256": "b66715e7bb6fc145cc2c9e1613d79e87a2ec361626968268ea1ccead757e3bde"
+      },
+      {
+        "name": "native-vector-import",
+        "bytes": 143532,
+        "sha256": "6e534f558e63e5c28c795d47e7f55a00b16c79d99fb64e854d4d9786be9cc463"
+      },
+      {
+        "name": "native-vector-after-reload",
+        "bytes": 103442,
+        "sha256": "99901387021d37d6021d62be7198c38fca6766eff9ea7320b661b6034bd74391"
+      }
+    ],
+    "network": [
+      {
+        "method": "PUT",
+        "path": "/api/v1/pages",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/pages",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/pages",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/pages",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "health": {
+      "status": "ready",
+      "service": "NSP.Portfolio.Server",
+      "schema": 3,
+      "databaseProvider": "SQLite",
+      "version": "445.0.0",
+      "browserVersion": 445,
+      "protocol": "http",
+      "releaseId": null,
+      "commit": null
+    },
+    "browser": "151.0.7922.34",
+    "integrity": "ok",
+    "foreignKeys": [],
+    "utc": "2026-12-17T04:51:25.487Z"
+  },
+  "photos": {
+    "native-vector-default.png": {
+      "git": "507a84cca17e13131c36abf8c49b4883694d5fbb",
+      "sha256": "76c1374a1d529b6a1660a21114ee78fc33768b4f64fb0da7bf472bf468e94954",
+      "bytes": 13555
+    },
+    "native-vector-import.png": {
+      "git": "b2d185d8377001cf1b32a8d463da61b1cb67825f",
+      "sha256": "467bc92a2eba4f219adef63718b65fc4065190267f815777c98fd6536f9b95c5",
+      "bytes": 18013
+    },
+    "native-vector-after-reload.png": {
+      "git": "dd3db482d7d0c4da210669eb74c568dfe8428496",
+      "sha256": "a92426b4edfb22761b052b7fc230ce90d315855d14b09e47fa73db7533da7b5c",
+      "bytes": 13233
+    }
+  },
+  "limits": "No exact native print, unsupported shape additions, malicious format, physical device, cross-browser, full coverage or code change. No production/deploy, references/tree or claims of retention."
+}
