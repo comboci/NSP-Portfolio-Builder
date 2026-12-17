@@ -64,7 +64,7 @@
    const attr=mode==='picker'?'data-v222-pick-folder':'data-v222-folder';
    return '<div class="v222-tree">'+
      '<div class="v222-tree-row" data-v222-folder-row="">'+
-     '<button type="button" class="v222-folder '+(!id?'is-current':'')+'" '+attr+'=""><span>🗂</span><span class="v222-folder-name">همهٔ تصاویر</span></button>'+
+     '<button type="button" class="v222-folder '+(!id?'is-current':'')+'" '+attr+'=""><span>🗂</span><span class="v222-folder-name" data-pb-image-library-chrome>همهٔ تصاویر</span></button>'+
      (mode==='library'?'<button type="button" class="v222-more" data-v222-more="" aria-label="عملیات کتابخانه تصاویر">⋮</button>':'')+
      '</div>'+children('',0,mode,id)+'</div>';
  }
@@ -96,9 +96,9 @@
    const imagesHere=visibleImages(chosenFolder), matchCount=pruneHiddenSelections(imagesHere);
    const history=V.media.libraryHistoryStatus?.()||{};
    return '<section class="v222-explorer" data-v222-explorer>'+
-     '<div class="v222-explorer-heading"><h2>کتابخانه تصاویر</h2><p class="muted">افزودن عکس و مدیریت پوشه از منوی ⋮ کنار پوشه یا کلیک راست انجام می‌شود.</p></div>'+
+     '<div class="v222-explorer-heading"><h2>کتابخانه تصاویر</h2><p class="muted" data-pb-image-library-chrome>افزودن عکس و مدیریت پوشه از منوی ⋮ کنار پوشه یا کلیک راست انجام می‌شود.</p></div>'+
      '<div class="v222-layout"><aside class="v222-tree-sidebar">'+tree()+'</aside>'+
-     '<div class="v222-results"><div class="v222-results-head"><strong>'+H(folder(chosenFolder)?.name||'همهٔ تصاویر')+'</strong>'+
+     '<div class="v222-results"><div class="v222-results-head"><strong'+(chosenFolder?'':' data-pb-image-library-chrome')+'>'+H(folder(chosenFolder)?.name||'همهٔ تصاویر')+'</strong>'+
      '<small data-v222-results-count aria-live="polite">'+matchCount+' تصویر</small></div>'+
      '<div class="v222-gallery-toolbar"><label>جست‌وجو <input type="search" data-v222-search placeholder="نام تصویر" value="'+H(searchText)+'"></label>'+
      '<button class="btn" data-v222-action="all">انتخاب همه</button>'+

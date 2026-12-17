@@ -1,0 +1,97 @@
+{
+  "task": "I18N-FR-071",
+  "timestamp": "2026-12-17T17:06:29.455Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "288fda750bdd1f0c355102ef15e9fec834f70dba",
+  "status": "PASS",
+  "testedProduct": "V494",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "494.0.0",
+    "managedInputSha256": "04b5f429fca4b6f7c819086fbc1d5453c84a39a5dafa0c384a5e1c3a93dd1977",
+    "editorInputSha256": "a79fff295e6c1837ce8034e9fe208befab182fd21af7c316a9b0c053989b8a1d",
+    "files": 16,
+    "runtime": "Verified separately in real Chromium",
+    "serverSha256": "0e408c5d169fe9aa82d3fc2f3908a18a9bcfcb7dd979d8c88d8bec759f8433d1"
+  },
+  "baseSourceCompared": {
+    "head": "c35464a8fcb637356654f33478315df1ab2a3844",
+    "files": [
+      [
+        "deployment.manifest.json",
+        "a7a6d62c5df4f14044afa73e8d1904c942caa53b"
+      ],
+      [
+        "server/Frontend/package-lock.json",
+        "d6e7b2b68ef5d5bca679fd14c94d009162035bda"
+      ],
+      [
+        "server/Frontend/package.json",
+        "0ff3ed595e221622fcd37440074cfe47561dc8fd"
+      ],
+      [
+        "server/NSP.Portfolio.Server.csproj",
+        "16ce19bc204c2590b216ef388bb317afd76e5e00"
+      ],
+      [
+        "server/Editor/parts/scripts/v222-unified-media.js",
+        "d1b2ac85d466be16f3e39a24ce46001198db3097"
+      ],
+      [
+        "server/Frontend/src/language.tsx",
+        "905a7cdde0ebd8f8dcfcb133f664d92902ca4e88"
+      ]
+    ]
+  },
+  "browser": {
+    "output": [
+      {
+        "test": "fr071-en-root",
+        "caption": "English application heading; similarly named custom album remains Persian",
+        "sha256": "cd769129f997ec8c81537e292970e9de02b3659f7c4a18b3e80be0748dababb9"
+      },
+      {
+        "test": "fr071-custom",
+        "caption": "Selected user album is not translated in English",
+        "sha256": "53c0dfb1a41e94da46c910a325a94b4f83889d2cc3b32924b3210e883f02dd30"
+      },
+      {
+        "test": "fr071-fa-root",
+        "caption": "Persian heading and instructions",
+        "sha256": "e6c86fb3f7cc06f322e5acc86776c701a093b227b427ea9dc631906755544a46"
+      }
+    ],
+    "actualBrowser": true,
+    "rootLocalizedBothLocales": true,
+    "customAlbumPreserved": true,
+    "sqliteIdentical": true
+  },
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr071-en-root.png",
+      "sha256": "cd769129f997ec8c81537e292970e9de02b3659f7c4a18b3e80be0748dababb9",
+      "caption": "English application heading; similarly named custom album remains Persian"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr071-custom.png",
+      "sha256": "53c0dfb1a41e94da46c910a325a94b4f83889d2cc3b32924b3210e883f02dd30",
+      "caption": "Selected user album is not translated in English"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr071-fa-root.png",
+      "sha256": "e6c86fb3f7cc06f322e5acc86776c701a093b227b427ea9dc631906755544a46",
+      "caption": "Persian heading and instructions"
+    }
+  ],
+  "source": [
+    {
+      "path": "server/Editor/parts/scripts/v222-unified-media.js",
+      "purpose": "Use explicit application-chrome markers only for intro and root nodes; custom album names not marked."
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "purpose": "Scoped EN/FA media intro and All images translation; remaining search/empty state scope not asserted."
+    }
+  ],
+  "isolation": "Loopback-only network, synthetic SQLite, no production data, no Office calls."
+}
