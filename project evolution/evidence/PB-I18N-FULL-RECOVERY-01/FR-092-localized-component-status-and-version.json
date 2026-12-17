@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-092",
+  "observedMainSha": "32e92892e5a6805355e9f6e0e3514178fc46005d",
+  "timestamp": "2026-12-17T19:16:55.353Z",
+  "version": "V513",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "513.0.0",
+    "managedInputSha256": "d656983d836f357d5722ac9a53fe52af364c6a70e460117e8ddc02a2da04642e",
+    "editorInputSha256": "39d92d1a7909273f8c66a77bb851216b3a2361d5625afec38d23732bdbec6d24",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "89789c3cbce9a73cdeabb6826bc9e4df231cc5ca9cc393b8b45f89c2485fc252"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr092-en-status-version",
+        "caption": "Published and synthetic Draft component states in English with the unchanged version.",
+        "sha256": "50d9c0334931d3e63c99efacdefc382e16f9ab0362a277c5b9e085d96504d23c"
+      },
+      {
+        "test": "fr092-fa-status-version",
+        "caption": "Persian state labels preserve the mixed-script component name and revision.",
+        "sha256": "f3c240b9a1fb51c59565f98b40919882b2936560e8a026f34c4f1026ad4fbe32"
+      }
+    ],
+    "publishedAndDraftInBothLocales": true,
+    "realSyntheticDuplicateSaved": true,
+    "versionUnchanged": true,
+    "draftCannotBeInserted": true,
+    "namesAndSqliteUnaffectedByLocaleSwitch": true,
+    "duplicateUsedAccessibleApplicationDialog": true
+  },
+  "source": [
+    "server/Editor/parts/scripts/nsp-editor.js:194-212 (editor table source; browser acceptance focused on component library)",
+    "server/Editor/parts/scripts/v137-page-first-model.js:847-860",
+    "server/Frontend/src/language.tsx"
+  ],
+  "files": [
+    {
+      "path": "server/Editor/parts/scripts/v137-page-first-model.js",
+      "before": "553950aa8baf8926769a9176d3d70c4d57cbd667"
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-editor.js",
+      "before": "bca6afbd64163e84246e5ae68bb25801f586f5d4"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "1dd435b2f5937c10fdf28500fe697b23a9ab5617"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "32e22cebab291af5de6e48fbca2bc3697653a0bb"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "d84d440b694f531cb5928c2553859e3d2dd3bd3e"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "36ee2afce129bc09275b7d11ad864e6a0e27101b"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "6a2116c48126b7bc10f17c8d999c6bb282121a66"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr092-en-status-version.png",
+      "sha256": "50d9c0334931d3e63c99efacdefc382e16f9ab0362a277c5b9e085d96504d23c",
+      "caption": "Published and synthetic Draft component states in English with the unchanged version."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr092-fa-status-version.png",
+      "sha256": "f3c240b9a1fb51c59565f98b40919882b2936560e8a026f34c4f1026ad4fbe32",
+      "caption": "Persian state labels preserve the mixed-script component name and revision."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

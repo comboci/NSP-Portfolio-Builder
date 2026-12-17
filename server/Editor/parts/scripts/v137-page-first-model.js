@@ -852,7 +852,7 @@ function componentsPage(){
  const registry='<h3 data-pb-component-count="builtin" data-pb-count="'+definitions.length+'">کامپوننت‌های NSP ('+formatComponentCount.format(definitions.length)+')</h3><div class="v227-component-grid">'+definitions.map(d=>{
   const id=html(d.id),published=d.nspStatus==='published';
   return '<article class="v227-component-item"><strong><bdi>'+html(d.name)+'</bdi> · v'+Number(d.nspVersion||1)+'</strong>'+
-   '<small>'+(published?'منتشرشده':'پیش‌نویس')+'</small><div class="v227-component-actions">'+
+   '<small data-pb-component-status="'+(published?'published':'draft')+'">'+(published?'منتشرشده':'پیش‌نویس')+'</small><div class="v227-component-actions">'+
    (published?copyButton(d.id)+'<button type="button" data-v137-action="insert-nsp-library" data-v137-id="'+id+'">درج در صفحه</button>':'')+
    '<button type="button" data-nsp-def-action="duplicate" data-nsp-def-id="'+id+'">تکثیر</button>'+
    '<button type="button" data-nsp-def-action="edit" data-nsp-def-id="'+id+'">ویرایش</button></div></article>';
