@@ -1,0 +1,199 @@
+{
+  "task": "I18N-FR-006",
+  "timestamp": "2026-12-17T13:01:21.196Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "ff2f3dbe07ce87ceaddffdc6a985d5215615c918",
+  "status": "PASS",
+  "scope": "source route and entry-point inventory; execution coverage remains FR-010 and later",
+  "sources": [
+    [
+      "server/Editor/portfolio-editor.html.in",
+      "41–42,104,143,187–193",
+      "Actual script composition order"
+    ],
+    [
+      "server/Editor/parts/scripts/v222-navigation-print.js",
+      "9–21",
+      "Resets base menu and normalizes older aliases"
+    ],
+    [
+      "server/Editor/parts/scripts/v261-editorial-sections.js",
+      "218",
+      "Catalog structure and editorial-sections"
+    ],
+    [
+      "server/Editor/parts/scripts/nsp-editor.js",
+      "3–5,341–342",
+      "Component Editor"
+    ],
+    [
+      "server/Editor/parts/scripts/nsp-graphics-diagnostics-center.js",
+      "4–11",
+      "Diagnostics"
+    ],
+    [
+      "server/Editor/parts/scripts/v355-data-query.js",
+      "5,808–827",
+      "Query, Settings and contextual navigation"
+    ],
+    [
+      "server/Editor/parts/scripts/v137-page-first-model.js",
+      "855–862,887–890,1247–1270",
+      "Legacy aliases, designer, restored routes and conditional navigation"
+    ],
+    [
+      "server/Frontend/src/PortfolioApp.tsx",
+      "11,70–72,83–95",
+      "Shared side and drawer item tree, active route and account/language in header"
+    ],
+    [
+      "server/Frontend/src/index.tsx",
+      "16–30,37–49",
+      "Embedded mount API and host route entry, guarded lifecycle"
+    ],
+    [
+      "server/Program.cs",
+      "165–206",
+      "Role authorization and manager/reader browser entry"
+    ],
+    [
+      "server/PortfolioAccess.cs",
+      "42–64",
+      "Independent Reader summary"
+    ],
+    [
+      "server/LocalPortfolioAccounts.cs",
+      "168–201",
+      "Local sign-in and account pages"
+    ],
+    [
+      "server/Editor/parts/scripts/portfolio-export.js",
+      "20–31",
+      "Contextual Preview/Print"
+    ]
+  ],
+  "menu": [
+    [
+      "root",
+      "dashboard",
+      "DashboardOutlined"
+    ],
+    [
+      "file",
+      "v137library",
+      "ProfileOutlined"
+    ],
+    [
+      "file",
+      "v76projects",
+      "FolderOpenOutlined"
+    ],
+    [
+      "actions",
+      "image-library",
+      "PictureOutlined"
+    ],
+    [
+      "actions",
+      "v93styles",
+      "BgColorsOutlined"
+    ],
+    [
+      "actions",
+      "v353components",
+      "BlockOutlined"
+    ],
+    [
+      "actions",
+      "library",
+      "BookOutlined"
+    ],
+    [
+      "actions",
+      "settings",
+      "SettingOutlined"
+    ],
+    [
+      "actions",
+      "nsp-component-editor",
+      "FileTextOutlined"
+    ],
+    [
+      "actions",
+      "graphics-diagnostics",
+      "ToolOutlined"
+    ],
+    [
+      "actions",
+      "v355-data-profiles",
+      "FileTextOutlined"
+    ],
+    [
+      "catalog-structure",
+      "editorial-sections",
+      "FileTextOutlined"
+    ]
+  ],
+  "groupIcons": [
+    "FolderOpenOutlined",
+    "DatabaseOutlined",
+    "AppstoreOutlined"
+  ],
+  "contextRoutes": [
+    [
+      "visual",
+      "Page/template Designer through validated normal project/template flows"
+    ],
+    [
+      "preview",
+      "Portfolio preview/print from internal commands"
+    ],
+    [
+      "file-actions",
+      "Legacy import surface, not a current menu item"
+    ]
+  ],
+  "aliases": {
+    "templates": "v137library",
+    "global-image-library": "image-library",
+    "v8portfolios": "v76projects",
+    "pages": "visual"
+  },
+  "independentEntries": [
+    [
+      "/",
+      "Manager ASP.NET shell; Reader alternate summary-only document with no editor or workspace snapshot."
+    ],
+    [
+      "/login",
+      "Local account sign-in surface where configured."
+    ],
+    [
+      "/account",
+      "Authenticated local account surface, not an engine route."
+    ],
+    [
+      "mountPortfolio(container, services)",
+      "Embedded module's same shell, initialized from caller services."
+    ]
+  ],
+  "findings": [
+    {
+      "id": "FR-006-L01",
+      "finding": "Independent reader shell hardcodes FA/RTL. React locale alone cannot cover all entry points.",
+      "followUp": [
+        "I18N-FR-031",
+        "I18N-FR-160"
+      ]
+    },
+    {
+      "id": "FR-006-N01",
+      "finding": "React highlights engine route; legacy template route override highlights separate hidden nav DOM when visual/template.",
+      "followUp": [
+        "I18N-FR-282",
+        "I18N-FR-293"
+      ]
+    }
+  ],
+  "runtimeExecuted": false
+}
