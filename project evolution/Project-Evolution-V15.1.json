@@ -17324,14 +17324,14 @@
         "Review exact source and its caller contract. In owned loopback V439 run a normal edit/save, an intentionally delayed own local response and an ordinary unconfirmed draft, with real Chromium.",
         "Record exact HTTP timing, proof of preceding/current SQLite revisions, visible pending/confirmed state and reload consistency using genuine screenshots. No unrelated role, production, or exploit workflows."
       ],
-      "observed": "Exact V439 module is reachable but omitted from the audit ledger. Eleven detached input controls pass; live persistence and confirmation ordering not proven.",
+      "observed": "V439 ordinary inline draft showed saved without any write. Verified native V440: true draft unconfirmed; opening/no change and Undo to original do not falsely signal dirty; Chromium CDP Persian preedit remains guarded by Ctrl+S and explicit completed draft discard works. Normal and held true PUTs record SQLite rev5→6→7, badge remains pending before write and after server HTTP200 until client ACK, verified rev7 reload. Ordinary blur commits only the original object at rev8; page transition not proven. Product changes limited to editor-engine and four version mirrors.",
       "expected": "Exact source and real isolated product evidence establish expected behavior; register and retest any defect before verified promotion.",
       "severity": "medium",
       "source_commit": "bc6e99f4c6d474af5e7533bfa73d852614848e1b",
-      "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "fix_commit": "cf069355b6a149107cb06d182e8b0a3702fcce76",
+      "fix_version": "V440",
+      "status": "complete",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091"
@@ -17340,7 +17340,24 @@
       "evidence": [
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/assessment.md",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/active-gap-provenance.json",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/new-source-spot-controls.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/new-source-spot-controls.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-419/V440-inline-draft/baseline-assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-419/V440-inline-draft/baseline/receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-419/V440-inline-draft/candidate/complete-v440-source.patch",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-419/V440-inline-draft/candidate/candidate-source.yml.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-419/V440-inline-draft/candidate/detached-controls.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-419/V440-inline-draft/baseline/01-initial-durable-saved.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-419/V440-inline-draft/baseline/02-inline-draft-not-confirmed.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-419/V440-inline-draft/baseline/03-normal-save-confirmed.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-419/V440-inline-draft/baseline/04-held-before-real-sqlite-commit.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-419/V440-inline-draft/baseline/05-real-sqlite-commit-ack-still-held.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-419/V440-inline-draft/baseline/06-delayed-save-confirmed-after-real-response.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-419/V440-inline-draft/baseline/07-reload-confirms-durable-text.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-419/V440-inline-draft/verified/region-02-inline-draft-not-confirmed.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-419/V440-inline-draft/verified/region-05-real-sqlite-commit-ack-still-held.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-419/V440-inline-draft/verified/region-07-reload-confirms-durable-text.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-419/V440-inline-draft/verified/RR419-V440-verified-browser-receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-419/V440-inline-draft/verified/RR419-V440-source-lineage.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -17354,7 +17371,8 @@
       "source_paths": [
         "server/Frontend/src/storage-presentation.ts",
         "server/Frontend/src/PortfolioApp.tsx"
-      ]
+      ],
+      "notes": "Browser engine composition tested; physical OS IME, deployment, later page navigation and exhaustive unrelated gates not claimed. Exact product SHA verified on main."
     }
   ],
   "defects": [],
@@ -18427,13 +18445,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-418",
+    "current_task": "RR-419",
     "execution_summary": {
-      "PASS": 289,
+      "PASS": 290,
       "BLOCKED": 11,
       "FAIL": 15,
       "IN_PROGRESS": 1,
-      "NOT_RUN": 13
+      "NOT_RUN": 12
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -18598,10 +18616,10 @@
       "RR-419"
     ],
     "follow_up_count": 129,
-    "candidate_commit": "bc6e99f4c6d474af5e7533bfa73d852614848e1b",
-    "candidate_tree": "9580a21bbb303099ea1f46f71979d18cc5cc9f24",
-    "candidate_version": "V439",
-    "latest_interim_build_source_commit": "bc6e99f4c6d474af5e7533bfa73d852614848e1b",
-    "latest_interim_build_dll_sha256": "a7907c9483f6284807d33ad246cfbe3e775d042e17e7585500a007254b3e4816"
+    "candidate_commit": "cf069355b6a149107cb06d182e8b0a3702fcce76",
+    "candidate_tree": "b1037fd7ec8e7d2934ecdd814271746370f6ec04",
+    "candidate_version": "V440",
+    "latest_interim_build_source_commit": "cf069355b6a149107cb06d182e8b0a3702fcce76",
+    "latest_interim_build_dll_sha256": "f047bd66b7c898d659026b1fbe366e377872bb15795d7e99559d61e73b45f510"
   }
 }

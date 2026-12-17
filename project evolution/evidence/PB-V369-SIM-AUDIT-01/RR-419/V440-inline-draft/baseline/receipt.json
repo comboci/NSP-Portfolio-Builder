@@ -1,0 +1,1454 @@
+{
+  "status": "PREMATURE_GREEN_OBSERVED",
+  "audit": "26e86d0a0e59c0b333d31cd3710ce685f8a4ed11",
+  "product": "bc6e99f4c6d474af5e7533bfa73d852614848e1b",
+  "dll": "a7907c9483f6284807d33ad246cfbe3e775d042e17e7585500a007254b3e4816",
+  "seed": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+  "scope": "RR419 normal Chromium input and actual SQLite with a scoped real-body delayed own local transport",
+  "photos": [
+    {
+      "name": "01-initial-durable-saved",
+      "sha256": "fe02d97f772c61503c76501b4ca965da9f41ae1e7be19c8844ee3af0f49de3b8",
+      "bytes": 85717
+    },
+    {
+      "name": "02-inline-draft-not-confirmed",
+      "sha256": "84c81cd538fe5137ee182ee0ef22373cdabbf5066a93b93893ccb5fcd745cc97",
+      "bytes": 96194
+    },
+    {
+      "name": "03-normal-save-confirmed",
+      "sha256": "0c9582a3902e4f8e8b63d953ad46bc4080412b5f14f17cb0f391e7756a6f6fc2",
+      "bytes": 89053
+    },
+    {
+      "name": "04-held-before-real-sqlite-commit",
+      "sha256": "d272415bda6e45e92d2115127d982d77736bb9e05384ec04ed68826acc66eb8c",
+      "bytes": 89783
+    },
+    {
+      "name": "05-real-sqlite-commit-ack-still-held",
+      "sha256": "d272415bda6e45e92d2115127d982d77736bb9e05384ec04ed68826acc66eb8c",
+      "bytes": 89783
+    },
+    {
+      "name": "06-delayed-save-confirmed-after-real-response",
+      "sha256": "89c1aebd834a10e87eed1d3dc40dfbf4a34615cc11e2b7785b5af507b29759fe",
+      "bytes": 89865
+    },
+    {
+      "name": "07-reload-confirms-durable-text",
+      "sha256": "e01f7d55e07f5024809d3cc960ca0c4b62048a8344e0a80541967636c9e3b074",
+      "bytes": 85528
+    }
+  ],
+  "http": [
+    {
+      "method": "PUT",
+      "path": "/api/v1/pages",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/pages",
+      "status": 200
+    }
+  ],
+  "checks": {
+    "draft": {
+      "visible": {
+        "state": "saved",
+        "text": "ذخیره‌شده"
+      },
+      "misleadingGreen": true,
+      "dbStayedExact": true,
+      "explicitEscape": true,
+      "writeCount": 0
+    },
+    "normal": {
+      "status": {
+        "state": "saved",
+        "text": "ذخیره‌شده"
+      },
+      "db": {
+        "rev": 6,
+        "rootSHA": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+        "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+        "folio": "portfolio-original",
+        "pageIds": [
+          "rr117-page",
+          "rr117-second"
+        ],
+        "pageRev": 6,
+        "text": "ذخیره عادی شاهد پورتفولیو",
+        "pageSHA": "f104361479da80b11eab5751123d2a68727caa9afc78711e3e80427a9335173d",
+        "siblingSHA": "42f40c5643a74dc889c98ea231804fb4fba832d12708446a59a06a0207ab921b",
+        "secondPageSHA": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+        "locked": false,
+        "integrity": "ok",
+        "fk": []
+      },
+      "receipt": {
+        "method": "PUT",
+        "path": "/api/v1/pages",
+        "status": 200
+      }
+    },
+    "delayedDraftTag": {
+      "state": "saved",
+      "text": "ذخیره‌شده"
+    },
+    "delayed": {
+      "witnessed": [
+        {
+          "stage": "before-server-commit",
+          "status": {
+            "state": "saving",
+            "text": "در حال ذخیره"
+          },
+          "repeated": {
+            "state": "saving",
+            "text": "در حال ذخیره"
+          },
+          "db": {
+            "rev": 6,
+            "rootSHA": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+            "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+            "folio": "portfolio-original",
+            "pageIds": [
+              "rr117-page",
+              "rr117-second"
+            ],
+            "pageRev": 6,
+            "text": "ذخیره عادی شاهد پورتفولیو",
+            "pageSHA": "f104361479da80b11eab5751123d2a68727caa9afc78711e3e80427a9335173d",
+            "siblingSHA": "42f40c5643a74dc889c98ea231804fb4fba832d12708446a59a06a0207ab921b",
+            "secondPageSHA": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+            "locked": false,
+            "integrity": "ok",
+            "fk": []
+          },
+          "clientWriteReceipts": 1
+        },
+        {
+          "stage": "server-committed-response-still-held",
+          "status": {
+            "state": "saving",
+            "text": "در حال ذخیره"
+          },
+          "repeated": {
+            "state": "saving",
+            "text": "در حال ذخیره"
+          },
+          "db": {
+            "rev": 7,
+            "rootSHA": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+            "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+            "folio": "portfolio-original",
+            "pageIds": [
+              "rr117-page",
+              "rr117-second"
+            ],
+            "pageRev": 7,
+            "text": "ذخیره دیرهنگام شاهد پورتفولیو",
+            "pageSHA": "ba0058ce3a2d1a8976cdb7ff5b31d40d334ef52598537c7586077f0e292a5eff",
+            "siblingSHA": "42f40c5643a74dc889c98ea231804fb4fba832d12708446a59a06a0207ab921b",
+            "secondPageSHA": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+            "locked": false,
+            "integrity": "ok",
+            "fk": []
+          },
+          "clientWriteReceipts": 1
+        }
+      ],
+      "final": {
+        "status": {
+          "state": "saved",
+          "text": "ذخیره‌شده"
+        },
+        "db": {
+          "rev": 7,
+          "rootSHA": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "folio": "portfolio-original",
+          "pageIds": [
+            "rr117-page",
+            "rr117-second"
+          ],
+          "pageRev": 7,
+          "text": "ذخیره دیرهنگام شاهد پورتفولیو",
+          "pageSHA": "ba0058ce3a2d1a8976cdb7ff5b31d40d334ef52598537c7586077f0e292a5eff",
+          "siblingSHA": "42f40c5643a74dc889c98ea231804fb4fba832d12708446a59a06a0207ab921b",
+          "secondPageSHA": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "locked": false,
+          "integrity": "ok",
+          "fk": []
+        }
+      },
+      "requests": 1,
+      "timeline": [
+        {
+          "reason": "initial",
+          "value": "saved",
+          "note": "ذخیره‌شده",
+          "ms": 1670.800000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 1986.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 1986.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 1986.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 1986.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 1986.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 1986.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 1986.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 1986.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 1986.5
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 1986.5
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 1986.5
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 1986.5
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 1986.5
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 1986.5
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 1986.5
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 1986.5
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2164.4000000003725
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2164.4000000003725
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2164.4000000003725
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2164.4000000003725
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2164.5
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2164.5
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2164.5
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2164.5
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2358.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2358.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2358.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2358.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2358.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2358.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2358.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2358.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2358.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2358.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2358.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2358.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2358.4000000003725
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2358.4000000003725
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2358.4000000003725
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2358.4000000003725
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2626.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2626.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2626.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2626.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2626.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2626.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2626.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 2626.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 3965.699999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 3965.699999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 3965.699999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 3965.699999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 3965.699999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 3965.699999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 3965.699999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 3965.699999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 3965.699999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 3965.699999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 3965.699999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 3965.699999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 3965.800000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 3965.800000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 3965.9000000003725
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 3965.9000000003725
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 4162.5
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 4162.5
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 4162.5
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 4162.5
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 4162.5999999996275
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 4162.800000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 4162.800000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 4162.800000000745
+        },
+        {
+          "reason": "old-state",
+          "value": "saved",
+          "note": "",
+          "ms": 4811.699999999255
+        },
+        {
+          "reason": "observed",
+          "value": "saving",
+          "note": "در حال ذخیره",
+          "ms": 4811.699999999255
+        },
+        {
+          "reason": "old-state",
+          "value": "saving",
+          "note": "",
+          "ms": 4964.5999999996275
+        },
+        {
+          "reason": "observed",
+          "value": "saved",
+          "note": "ذخیره‌شده",
+          "ms": 4964.5999999996275
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5508.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5508.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5508.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5508.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5508.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5508.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5508.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5508.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5508.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5508.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5508.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5508.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5508.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5508.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5508.199999999255
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5508.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5658.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5658.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5658.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5658.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5658.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5658.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5658.300000000745
+        },
+        {
+          "reason": "notification",
+          "value": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "ms": 5658.300000000745
+        },
+        {
+          "reason": "old-state",
+          "value": "saved",
+          "note": "",
+          "ms": 6144.800000000745
+        },
+        {
+          "reason": "observed",
+          "value": "saving",
+          "note": "در حال ذخیره",
+          "ms": 6144.800000000745
+        },
+        {
+          "reason": "old-state",
+          "value": "saving",
+          "note": "",
+          "ms": 7698.300000000745
+        },
+        {
+          "reason": "observed",
+          "value": "saved",
+          "note": "ذخیره‌شده",
+          "ms": 7698.300000000745
+        }
+      ],
+      "prematureGreen": false
+    },
+    "notifications": {
+      "events": [
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 1986.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 1986.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 1986.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 1986.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 1986.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 1986.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 1986.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 1986.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 1986.5
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 1986.5
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 1986.5
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 1986.5
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 1986.5
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 1986.5
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 1986.5
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 1986.5
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2164.4000000003725
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2164.4000000003725
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2164.4000000003725
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2164.4000000003725
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2164.5
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2164.5
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2164.5
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2164.5
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2358.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2358.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2358.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2358.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2358.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2358.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2358.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2358.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2358.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2358.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2358.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2358.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2358.4000000003725
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2358.4000000003725
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2358.4000000003725
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2358.4000000003725
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2626.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2626.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2626.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2626.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2626.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2626.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2626.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 2626.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 3965.699999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 3965.699999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 3965.699999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 3965.699999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 3965.699999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 3965.699999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 3965.699999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 3965.699999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 3965.699999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 3965.699999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 3965.699999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 3965.699999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 3965.800000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 3965.800000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 3965.9000000003725
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 3965.9000000003725
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 4162.5
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 4162.5
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 4162.5
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 4162.5
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 4162.5999999996275
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 4162.800000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 4162.800000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 4162.800000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5508.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5508.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5508.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5508.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5508.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5508.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5508.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5508.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5508.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5508.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5508.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5508.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5508.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5508.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5508.199999999255
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5508.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5658.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5658.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5658.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5658.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5658.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5658.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5658.300000000745
+        },
+        {
+          "state": null,
+          "note": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.",
+          "reason": "notification",
+          "ms": 5658.300000000745
+        }
+      ],
+      "strategy": "record emitted notifications, do not infer from badge text"
+    },
+    "reload": {
+      "visibleStatus": {
+        "state": "saved",
+        "text": "ذخیره‌شده"
+      },
+      "exactText": "ذخیره دیرهنگام شاهد پورتفولیو",
+      "db": {
+        "rev": 7,
+        "rootSHA": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+        "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+        "folio": "portfolio-original",
+        "pageIds": [
+          "rr117-page",
+          "rr117-second"
+        ],
+        "pageRev": 7,
+        "text": "ذخیره دیرهنگام شاهد پورتفولیو",
+        "pageSHA": "ba0058ce3a2d1a8976cdb7ff5b31d40d334ef52598537c7586077f0e292a5eff",
+        "siblingSHA": "42f40c5643a74dc889c98ea231804fb4fba832d12708446a59a06a0207ab921b",
+        "secondPageSHA": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+        "locked": false,
+        "integrity": "ok",
+        "fk": []
+      },
+      "writeCountStayed": 2
+    }
+  },
+  "health": {
+    "status": "ready",
+    "service": "NSP.Portfolio.Server",
+    "schema": 3,
+    "databaseProvider": "SQLite",
+    "version": "439.0.0",
+    "browserVersion": 439,
+    "protocol": "http",
+    "releaseId": null,
+    "commit": null
+  },
+  "browser": "151.0.7922.34",
+  "timing": {
+    "browserRequestSeen": "2026-12-17T00:22:06.108Z",
+    "requestBodySHA": "b3ae953acf527e448429ab503f519af70dafc1b23f647566b78ce665a31b3299",
+    "forwardedToRealKestrel": "2026-12-17T00:22:06.906Z",
+    "actualKestrelResponse": "2026-12-17T00:22:06.935Z",
+    "actualKestrelStatus": 200,
+    "realResponseReleasedToBrowser": "2026-12-17T00:22:07.545Z",
+    "browserReceivedRealAck": "2026-12-17T00:22:07.549Z",
+    "greenAfterAck": "2026-12-17T00:22:07.690Z"
+  },
+  "utc": "2026-12-17T00:22:09.111Z"
+}
