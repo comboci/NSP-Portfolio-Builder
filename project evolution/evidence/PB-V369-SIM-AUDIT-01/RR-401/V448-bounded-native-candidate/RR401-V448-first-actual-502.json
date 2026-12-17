@@ -1,0 +1,848 @@
+{
+  "task": "RR401",
+  "releaseCandidate": "V448, exact V447 parent 1edcc139ce36a5e2d7688a8c086b033f7e295e6a",
+  "status": "Candidate not promoted; first actual healthy 40 completed, second unexpected 502 stops matched acceptance",
+  "patch": {
+    "p": "ff54baa89c332ae3a4f45aa5a605dae936582bd9",
+    "receipt": "66ea8dc71dcd2f13cb4219d8cb50251440f415e9",
+    "lineage": [
+      {
+        "path": "server/Frontend/src/runtime.ts",
+        "beforeGit": "19cd6fb46a6382200fa088b13e33c3831c9c048d",
+        "afterGit": "b9be6b6c698404006713aaa4d46c9d7f1df671ef",
+        "beforeSHA256": "31eb5b909749cf7a666725d6f95a0bfaa0e3e3ed8583727c392ef255cbcb604b",
+        "afterSHA256": "de80b2f8143ebc30cfdec3fc9f0f8adb78f9beec190a8d1ade25039465849558",
+        "bytes": 32463
+      },
+      {
+        "path": "deployment.manifest.json",
+        "beforeGit": "7dfad86534d00fc946148fb1f6a576ac359352fd",
+        "afterGit": "e78614cb50da94086d745adf2679722107233cf1",
+        "beforeSHA256": "d7f6f8d575e2b2d58138682000d074f80503f63970e878275b647d1b5d2c5e5d",
+        "afterSHA256": "17bd40065b947636cf1bf5238901cf4ce59751729459f0bf488c2ee53d7a1d77",
+        "bytes": 360
+      },
+      {
+        "path": "server/Frontend/package.json",
+        "beforeGit": "f3a72ed4adf63a1f3d70a461cc6c4bff2d57e407",
+        "afterGit": "8b265bf20fac2806565de48696e416c044b02cb4",
+        "beforeSHA256": "074a975d7cd8cf1eb2b0fd7bc0deccacf71f30e670ca38fe74fb1c20c1e02f5a",
+        "afterSHA256": "4f467ac9b47a278b5ce7dd5ffb7754cbb54b522d0d2e31f81a951f1c810ccb88",
+        "bytes": 928
+      },
+      {
+        "path": "server/Frontend/package-lock.json",
+        "beforeGit": "54f915a605c5b001844bc6fca6025c7b0d2f5284",
+        "afterGit": "179756ec501f574b475a1321e14578f376ad9616",
+        "beforeSHA256": "9e9fd42d281c0b782ef82a5bcfc467af8836957eab5a1b947a2a1c623cc1832d",
+        "afterSHA256": "69318a6e0362a83675f729a226a5cceaed8909737f8667ce805107481b82553d",
+        "bytes": 76330
+      },
+      {
+        "path": "server/NSP.Portfolio.Server.csproj",
+        "beforeGit": "38e73693eea2e66c836dc4f357eb130e80abff9c",
+        "afterGit": "cdb73915141fd15de971c35c0efb73f32305c5fa",
+        "beforeSHA256": "8f6c0293a9fca3bb0bcc1d76e77fd65329dc67574848486b25b1ddec0912e743",
+        "afterSHA256": "cf902bb0647ee1bd8f9d842b7d27fc3925f2b6e3b7370282013d2780411a112e",
+        "bytes": 19387
+      }
+    ]
+  },
+  "controls": "89c894d693bd7b2ce6569444415e0998d03351a3",
+  "exactBaselineV447": "bd6725fdc8f4534612cb9dfab0965c6a618c656b",
+  "native": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "448.0.0",
+    "managedInputSha256": "c578bf140a6a21311d7a8528c397bd43c04862e224977885fefb5e94816b26c6",
+    "editorInputSha256": "5fc34fe90e7f15af6c6da78a9ba502531d8baf9db11b609077643fd4b1a649c8",
+    "files": 16,
+    "runtime": "NOT_RUN",
+    "dllSHA256": "34e90a3eebfe2557e54d3d42cb1c8cfdc04ffe1622470a2c5ba77bc8dc730b80",
+    "publishListSHA256": "516566d3ce736488394ebe6d6d094aa52d8df3aa7b4a25b306aa3c1b12c5d58b"
+  },
+  "first": {
+    "i": 1,
+    "before": {
+      "rev": 6,
+      "loadedAt": "2026-12-16T22:36:58.8991152+00:00",
+      "pages": 43,
+      "ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004",
+        "1005",
+        "1006",
+        "1007",
+        "1008",
+        "1009",
+        "1010",
+        "1011",
+        "1012",
+        "1013",
+        "1014",
+        "1015",
+        "1016",
+        "1017",
+        "1018",
+        "1019",
+        "1020",
+        "1021",
+        "1022",
+        "1023",
+        "1024",
+        "1025",
+        "1026",
+        "1027",
+        "1028",
+        "1029",
+        "1030",
+        "1031",
+        "1032",
+        "1033",
+        "1034",
+        "1035",
+        "1036",
+        "1037",
+        "1038",
+        "1039",
+        "1040"
+      ],
+      "roleCounts": {
+        "0": 40
+      },
+      "mediaInventory": {
+        "count": 5,
+        "linkedCount": 0,
+        "linkedDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "fixed": "999ac4be8e456764e8694a4ff08e38b426801ef40938e8c7c90c9d8a1b7c9e74",
+      "peer": "8e1a01cf3f90598757ae3529c7cb0f9ed4e1e7e2a6ae3536216d3f2e92a6bb55",
+      "query": "bcc776987ed2f37dcf2b9166c48c942f13e9d58e3281ba1b7b84f1683faa2a04"
+    },
+    "utc": "2026-12-17T06:07:57.646Z",
+    "refreshAckAtMs": 537,
+    "refreshSqlAtMs": 1816,
+    "afterRefresh": {
+      "rev": 7,
+      "loadedAt": "2026-12-17T06:07:58.1546490+00:00",
+      "pages": 43,
+      "ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004",
+        "1005",
+        "1006",
+        "1007",
+        "1008",
+        "1009",
+        "1010",
+        "1011",
+        "1012",
+        "1013",
+        "1014",
+        "1015",
+        "1016",
+        "1017",
+        "1018",
+        "1019",
+        "1020",
+        "1021",
+        "1022",
+        "1023",
+        "1024",
+        "1025",
+        "1026",
+        "1027",
+        "1028",
+        "1029",
+        "1030",
+        "1031",
+        "1032",
+        "1033",
+        "1034",
+        "1035",
+        "1036",
+        "1037",
+        "1038",
+        "1039",
+        "1040"
+      ],
+      "roleCounts": {
+        "0": 40
+      },
+      "mediaInventory": {
+        "count": 5,
+        "linkedCount": 0,
+        "linkedDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "fixed": "999ac4be8e456764e8694a4ff08e38b426801ef40938e8c7c90c9d8a1b7c9e74",
+      "peer": "8e1a01cf3f90598757ae3529c7cb0f9ed4e1e7e2a6ae3536216d3f2e92a6bb55",
+      "query": "bcc776987ed2f37dcf2b9166c48c942f13e9d58e3281ba1b7b84f1683faa2a04"
+    },
+    "refresh": {
+      "phase": "refresh",
+      "actualElapsedMs": 1817,
+      "requests": 4,
+      "responses": 4,
+      "failed": 0,
+      "pending": 0,
+      "non200": [],
+      "groups": {
+        "/api/v1/office-connection": {
+          "request": 2,
+          "replies": 2,
+          "finished": 2,
+          "failed": 0,
+          "latencyTotalMs": 49,
+          "latencyMaxMs": 27,
+          "finishLatencyTotalMs": 80,
+          "statuses": {
+            "200": 2
+          },
+          "firstRequestMs": 407,
+          "lastFinishedMs": 562
+        },
+        "/api/v1/office-query/snapshot": {
+          "request": 1,
+          "replies": 1,
+          "finished": 1,
+          "failed": 0,
+          "latencyTotalMs": 68,
+          "latencyMaxMs": 68,
+          "finishLatencyTotalMs": 73,
+          "statuses": {
+            "200": 1
+          },
+          "firstRequestMs": 462,
+          "lastFinishedMs": 535
+        },
+        "/api/v1/workspace": {
+          "request": 1,
+          "replies": 1,
+          "finished": 1,
+          "failed": 0,
+          "latencyTotalMs": 324,
+          "latencyMaxMs": 324,
+          "finishLatencyTotalMs": 324,
+          "statuses": {
+            "200": 1
+          },
+          "firstRequestMs": 1452,
+          "lastFinishedMs": 1776
+        }
+      },
+      "uniqueProjectIds": 0,
+      "uniqueAssetOrFileIdentity": 0,
+      "repeatedKeyCounts": {},
+      "writes": {
+        "/api/v1/office-query/snapshot": 1,
+        "/api/v1/workspace": 1
+      }
+    },
+    "refreshOffice": {
+      "simulatorConfirmed": {
+        "/api/v1/auth/login": {
+          "statuses": {
+            "200": 1
+          },
+          "bytes": 132,
+          "first": 1797487678128,
+          "last": 1797487678128,
+          "replyFailed": 0
+        },
+        "/api/v1/auth/me": {
+          "statuses": {
+            "200": 1
+          },
+          "bytes": 132,
+          "first": 1797487678130,
+          "last": 1797487678130,
+          "replyFailed": 0
+        },
+        "/api/v1/portfolio/query/projects/schema": {
+          "statuses": {
+            "200": 1
+          },
+          "bytes": 2691,
+          "first": 1797487678135,
+          "last": 1797487678135,
+          "replyFailed": 0
+        },
+        "/api/v1/portfolio/query/projects": {
+          "statuses": {
+            "200": 1
+          },
+          "bytes": 23850,
+          "first": 1797487678141,
+          "last": 1797487678141,
+          "replyFailed": 0
+        }
+      },
+      "countOfFinishRecords": 4
+    },
+    "mediaSamples": [
+      {
+        "at": 553,
+        "label": "No media job yet",
+        "enabled": false,
+        "pending": 1,
+        "requests": 2,
+        "sqlRev": 7
+      },
+      {
+        "at": 1489,
+        "label": "Images: 0 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 8,
+        "sqlRev": 7
+      },
+      {
+        "at": 2854,
+        "label": "Images: 1 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 15,
+        "sqlRev": 8
+      },
+      {
+        "at": 4100,
+        "label": "Images: 2 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 22,
+        "sqlRev": 9
+      },
+      {
+        "at": 5296,
+        "label": "Images: 3 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 25,
+        "sqlRev": 10
+      },
+      {
+        "at": 6303,
+        "label": "Images: 4 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 28,
+        "sqlRev": 11
+      },
+      {
+        "at": 7341,
+        "label": "Images: 5 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 31,
+        "sqlRev": 12
+      },
+      {
+        "at": 8344,
+        "label": "Images: 6 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 34,
+        "sqlRev": 13
+      },
+      {
+        "at": 9466,
+        "label": "Images: 7 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 37,
+        "sqlRev": 14
+      },
+      {
+        "at": 10777,
+        "label": "Images: 8 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 40,
+        "sqlRev": 15
+      },
+      {
+        "at": 11963,
+        "label": "Images: 9 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 43,
+        "sqlRev": 16
+      },
+      {
+        "at": 13327,
+        "label": "Images: 10 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 46,
+        "sqlRev": 17
+      },
+      {
+        "at": 14483,
+        "label": "Images: 11 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 49,
+        "sqlRev": 18
+      },
+      {
+        "at": 15581,
+        "label": "Images: 12 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 52,
+        "sqlRev": 19
+      },
+      {
+        "at": 16720,
+        "label": "Images: 13 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 55,
+        "sqlRev": 20
+      },
+      {
+        "at": 17806,
+        "label": "Images: 14 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 58,
+        "sqlRev": 21
+      },
+      {
+        "at": 18871,
+        "label": "Images: 15 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 61,
+        "sqlRev": 22
+      },
+      {
+        "at": 19991,
+        "label": "Images: 16 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 64,
+        "sqlRev": 23
+      },
+      {
+        "at": 21115,
+        "label": "Images: 17 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 67,
+        "sqlRev": 24
+      },
+      {
+        "at": 22249,
+        "label": "Images: 18 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 70,
+        "sqlRev": 25
+      },
+      {
+        "at": 23220,
+        "label": "Images: 19 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 73,
+        "sqlRev": 26
+      },
+      {
+        "at": 24205,
+        "label": "Images: 20 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 76,
+        "sqlRev": 27
+      },
+      {
+        "at": 25276,
+        "label": "Images: 21 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 79,
+        "sqlRev": 28
+      },
+      {
+        "at": 26306,
+        "label": "Images: 22 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 82,
+        "sqlRev": 29
+      },
+      {
+        "at": 27576,
+        "label": "Images: 23 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 85,
+        "sqlRev": 30
+      },
+      {
+        "at": 28717,
+        "label": "Images: 24 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 88,
+        "sqlRev": 31
+      },
+      {
+        "at": 29795,
+        "label": "Images: 25 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 91,
+        "sqlRev": 32
+      },
+      {
+        "at": 30818,
+        "label": "Images: 26 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 94,
+        "sqlRev": 33
+      },
+      {
+        "at": 31831,
+        "label": "Images: 27 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 97,
+        "sqlRev": 34
+      },
+      {
+        "at": 32907,
+        "label": "Images: 28 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 100,
+        "sqlRev": 35
+      },
+      {
+        "at": 33949,
+        "label": "Images: 29 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 103,
+        "sqlRev": 36
+      },
+      {
+        "at": 34945,
+        "label": "Images: 30 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 106,
+        "sqlRev": 37
+      },
+      {
+        "at": 35968,
+        "label": "Images: 31 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 109,
+        "sqlRev": 38
+      },
+      {
+        "at": 36990,
+        "label": "Images: 32 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 112,
+        "sqlRev": 39
+      },
+      {
+        "at": 38013,
+        "label": "Images: 33 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 115,
+        "sqlRev": 40
+      },
+      {
+        "at": 39029,
+        "label": "Images: 34 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 118,
+        "sqlRev": 41
+      },
+      {
+        "at": 40016,
+        "label": "Images: 35 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 121,
+        "sqlRev": 42
+      },
+      {
+        "at": 41093,
+        "label": "Images: 36 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 124,
+        "sqlRev": 43
+      },
+      {
+        "at": 42062,
+        "label": "Images: 37 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 127,
+        "sqlRev": 44
+      },
+      {
+        "at": 43295,
+        "label": "Images: 38 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 130,
+        "sqlRev": 45
+      },
+      {
+        "at": 44350,
+        "label": "Images: 39 / 40",
+        "enabled": false,
+        "pending": 1,
+        "requests": 133,
+        "sqlRev": 46
+      },
+      {
+        "at": 45255,
+        "label": "Images: 40 / 40",
+        "enabled": true,
+        "pending": 0,
+        "requests": 133,
+        "sqlRev": 47
+      }
+    ],
+    "media": {
+      "phase": "images",
+      "actualElapsedMs": 45286,
+      "requests": 133,
+      "responses": 133,
+      "failed": 18,
+      "pending": 0,
+      "non200": [],
+      "groups": {
+        "/api/v1/office-connection": {
+          "request": 41,
+          "replies": 41,
+          "finished": 37,
+          "failed": 4,
+          "latencyTotalMs": 283,
+          "latencyMaxMs": 39,
+          "finishLatencyTotalMs": 255,
+          "statuses": {
+            "200": 41
+          },
+          "firstRequestMs": 410,
+          "lastFinishedMs": 43667
+        },
+        "/api/v1/office-query/project-images": {
+          "request": 40,
+          "replies": 40,
+          "finished": 39,
+          "failed": 1,
+          "latencyTotalMs": 624,
+          "latencyMaxMs": 60,
+          "finishLatencyTotalMs": 617,
+          "statuses": {
+            "200": 40
+          },
+          "firstRequestMs": 522,
+          "lastFinishedMs": 43658
+        },
+        "/api/v1/office-query/project-image": {
+          "request": 12,
+          "replies": 12,
+          "finished": 0,
+          "failed": 12,
+          "latencyTotalMs": 110,
+          "latencyMaxMs": 15,
+          "finishLatencyTotalMs": 0,
+          "statuses": {
+            "200": 12
+          },
+          "firstRequestMs": 582,
+          "lastFinishedMs": null
+        },
+        "/api/v1/workspace": {
+          "request": 40,
+          "replies": 40,
+          "finished": 39,
+          "failed": 1,
+          "latencyTotalMs": 5243,
+          "latencyMaxMs": 284,
+          "finishLatencyTotalMs": 5139,
+          "statuses": {
+            "200": 40
+          },
+          "firstRequestMs": 1449,
+          "lastFinishedMs": 44436
+        }
+      },
+      "uniqueProjectIds": 40,
+      "uniqueAssetOrFileIdentity": 12,
+      "repeatedKeyCounts": {},
+      "writes": {
+        "/api/v1/workspace": 40
+      }
+    },
+    "longTasks": {
+      "n": 124,
+      "totalMs": 31066,
+      "maxMs": 412,
+      "browserReportsSupport": true
+    },
+    "mediaOffice": {
+      "simulatorConfirmed": {
+        "/api/v1/projects/:project/images": {
+          "statuses": {
+            "200": 64
+          },
+          "bytes": 17680,
+          "first": 1797487681353,
+          "last": 1797487724467,
+          "replyFailed": 0
+        },
+        "/api/v1/projects/:project/images/files/:file": {
+          "statuses": {
+            "200": 12
+          },
+          "bytes": 7824,
+          "first": 1797487681411,
+          "last": 1797487684154,
+          "replyFailed": 0
+        }
+      },
+      "countOfFinishRecords": 76
+    },
+    "mediaSettled": true,
+    "afterImages": {
+      "rev": 47,
+      "loadedAt": "2026-12-17T06:07:58.1546490+00:00",
+      "pages": 43,
+      "ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004",
+        "1005",
+        "1006",
+        "1007",
+        "1008",
+        "1009",
+        "1010",
+        "1011",
+        "1012",
+        "1013",
+        "1014",
+        "1015",
+        "1016",
+        "1017",
+        "1018",
+        "1019",
+        "1020",
+        "1021",
+        "1022",
+        "1023",
+        "1024",
+        "1025",
+        "1026",
+        "1027",
+        "1028",
+        "1029",
+        "1030",
+        "1031",
+        "1032",
+        "1033",
+        "1034",
+        "1035",
+        "1036",
+        "1037",
+        "1038",
+        "1039",
+        "1040"
+      ],
+      "roleCounts": {
+        "0": 37,
+        "4": 3
+      },
+      "mediaInventory": {
+        "count": 29,
+        "linkedCount": 0,
+        "linkedDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "fixed": "999ac4be8e456764e8694a4ff08e38b426801ef40938e8c7c90c9d8a1b7c9e74",
+      "peer": "8e1a01cf3f90598757ae3529c7cb0f9ed4e1e7e2a6ae3536216d3f2e92a6bb55",
+      "query": "bcc776987ed2f37dcf2b9166c48c942f13e9d58e3281ba1b7b84f1683faa2a04"
+    },
+    "viewport": {
+      "scroll": 3307,
+      "active": "711b8330-ab7d-4330-bcbb-ca838db8869b",
+      "height": 38064,
+      "hit": {
+        "x": 1258.5,
+        "y": 813.3199999999999
+      },
+      "coverage": 1,
+      "targetTop": 426,
+      "canvasTop": 146,
+      "wheelX": 1232.3600000000001,
+      "wheelY": 533.3
+    },
+    "dom": {
+      "editor": true,
+      "scrollers": 1,
+      "attachedSlots": 43,
+      "paintedPapers": 43
+    },
+    "timeOrigin": 1797487670166.5,
+    "imageLabel": "Images: 40 / 40"
+  },
+  "next": {
+    "observedHTTP502": true,
+    "notCompleted": true,
+    "terminalVisible": "Status: Cached — refresh failed / Office request failed",
+    "databaseBeforeSecond": 47,
+    "afterSecondDatabase": "not independently reopened after failed second response; do not claim invariant beyond first complete cycle",
+    "cause": "Unattributed; no fault injection, cannot distinguish workload timing/service path with this incomplete receipt"
+  },
+  "comparison": {
+    "baseV447Ms": [
+      54784,
+      53609
+    ],
+    "candidateFirstMs": 45286,
+    "baseLongTaskMs": [
+      40717,
+      40520
+    ],
+    "candidateFirstLongTaskMs": 31066,
+    "profileV448": "Unavailable; first prospective CDP runner did not return terminal and was stopped, no claim about CPU category savings. Current figures are plain wall/Long Tasks only."
+  },
+  "utc": "2026-12-17T06:08:47.907Z",
+  "noProdNoExternal": true,
+  "images": {
+    "rr401-v448-plain-pair-01-media-settled.png": {
+      "git": "69173f57a02f0cee5c9ac4aacb68ad6d5cc90f67",
+      "sha256": "1a3371c4f1a76da6aaeec6c10e55af33f68643b01f6e0451bb4059ebc972b0dc",
+      "bytes": 10270
+    },
+    "rr401-v448-plain-pair-01-refresh-confirmed.png": {
+      "git": "3436986e74a99d81f7afe4172af4c209f5b2b589",
+      "sha256": "ac9581596ea86085893b1c9bdc0b12e5a36a90285af7d327fe5ceea5ebe4882b",
+      "bytes": 11775
+    },
+    "rr401-v448-plain-pair-unexpected-state.png": {
+      "git": "149978e18fae2e6e66167ccb0aece5e5004ef4e8",
+      "sha256": "a09df80586d7176e09d2d7395a2c1006fc612fb89b6190e69b43b286bc209389",
+      "bytes": 22661
+    }
+  }
+}
