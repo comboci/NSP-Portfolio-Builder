@@ -1,0 +1,487 @@
+{
+  "mission": "PB-V369-SIM-AUDIT-01",
+  "task": "RR-283",
+  "strictStatus": "FAIL unchanged",
+  "scopedResult": "PASS_CURRENT_V445_NATIVE_OWNED_EXPORT_CANCEL_CONFIRMED_DELETE_FRESH_LOAD_REIMPORT_AND_RELOAD",
+  "main": "8c73c0eb029247f32ea07be55da951821759e1df",
+  "mainTree": "a5c20aa0c1566ce72e6bbfa726823c6f4e1d3d8e",
+  "product": "8578240b7d684b59b01a8a414c1a5117b44268eb",
+  "productTree": "95bb57db2e66d4f5bbe2be7f9e11382660b9f934",
+  "tehran": "2026-12-17T08:13:30.402+03:30",
+  "sourceEvidence": {
+    "productToInput": "GitHub compare: 76 changed paths, only server paths are two test-only files save-performance.test.cjs and ui-graphics-print.test.cjs; no deployed input change",
+    "relevantCurrentBlobs": [
+      {
+        "path": "server/Editor/parts/scripts/app-bootstrap.js",
+        "sha": "7f7dd0f14bcd01b23125cbed45d438f59ddb64de"
+      },
+      {
+        "path": "server/Editor/parts/scripts/v265-repository-projects.js",
+        "sha": "5c617243526bc05197ffcac2ae33d3dc9692e1ad"
+      },
+      {
+        "path": "server/Editor/repository-bridge.js",
+        "sha": "8e394a949ab036830535ad3a79f8c6730b329134"
+      },
+      {
+        "path": "server/Editor/workspace-client.js",
+        "sha": "08eb2b5c193b92d21c8e5eb101c86ef9bc44f393"
+      },
+      {
+        "path": "server/PortfolioAssets.cs",
+        "sha": "ed919d06c4abfa678b1d259f4d52812e12107f3e"
+      },
+      {
+        "path": "server/PortfolioSqlStore.cs",
+        "sha": "4596fb924301d1d59439dd415ad32dd8d6ca8590"
+      },
+      {
+        "path": "server/Program.cs",
+        "sha": "e1b854fe267aabc6b20e33bb9f50294f3846a3a5"
+      },
+      {
+        "path": "server/ProjectZip.cs",
+        "sha": "42e38fadbba4721b69b75cf7098c92397bc0a912"
+      },
+      {
+        "path": "server/WorkspaceImages.cs",
+        "sha": "63a4567b9f034235cc4055e7dac5fc7c62ddc7b6"
+      },
+      {
+        "path": "server/WorkspaceIndexDiff.cs",
+        "sha": "798173d743486542b86026ed6083542a4e2d98c5"
+      },
+      {
+        "path": "server/WorkspaceWritePolicy.cs",
+        "sha": "d55dbbbc537531428501a901f2501b0e2896bc4b"
+      }
+    ],
+    "priorV439Positive": "30b569075387e57cbbf9cd377a4de84cb16b5ece",
+    "priorV439GuardedRefusal": "a04c71c23866a3ef42037ed968f8d1c58f0f2c92",
+    "priorRR283Index": "bfef2d8a6207b3b147f17cf795d227d935f1f3f8"
+  },
+  "build": {
+    "sdk": "10.0.100",
+    "scope": "ephemeral native Release, published 16 exact declared files verified by native --verify-artifact and independent Node checker, not deployed",
+    "assembly": "04a13194bcc616dbe54981936f0004212e9e687188e55d7d975e0e57f03d3e42",
+    "entirePublishTreeSha256": "1573a082807cff5d06f9be671a6ac55186cbc5832f47ee2b03bea3064f33fcfd",
+    "editorInputSHA256": "e563138fe589cb0b3c0eb84c2be7ebc5a56ba43705c375858687a248b5c19942"
+  },
+  "isolation": "Strictly synthetic prior RR118 SQLite seed VACUUM-cloned, private disposable data root WAL with only isolated lo; actual standard same-origin write marker for preparatory asset upload and workspace save; normal real Chromium buttons/file chooser for export, cancel, delete and import; no raw setup rows, production, external Office, refs or code changes.",
+  "notes": [
+    "Historical index 235 receipts/88 records was authentic but does not prove exact current runtime. RR398 historical PASS and older guard branch are separate, not retested for every prior fixture.",
+    "An earlier prep attempt failed before UI with no ordinary required write marker; a second saw export 200 but harness expected project.id rather than documented project.workspaceId. Cancel/delete replay then worked, but trying exact visible text as accessible name did not reach the import chooser. Fresh-reload screenshot independently showed the control; exact title-derived accessible label appears in completed receipt. Final success used its unique visible text. No evidence of a product chooser defect; immediate same-document import was not qualified.",
+    "PNG derivatives are downsized/depth-quantized from real captured viewport. Cancel picture shows retained row after cancellation (not a modal screenshot); delete picture shows true terminal dialog. Those two images belong to separate exact V445 replay, not the completed sequence's capture. The third actual image belongs to final completed sequence, after reload. Archive and SQLite raw files not published; no ZIP in chat."
+  ],
+  "firstVisualReplay": {
+    "assembly": "a99583efa54f0c2c5d61921cf11fca0612a3fc76bd43c925720e7d558014704c",
+    "archive": {
+      "projectId": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+      "imageShas": [
+        "dc401b3e01a7d447fac3ee22930effb467151bcb71a821d011ec96fb1a98116e"
+      ],
+      "members": [
+        "project file/پورتفولیوی-NSP/project.json",
+        "Image/nsp-dc401b3e01a7d447fac3ee22930effb467151bcb71a821d011ec96fb1a98116e.png"
+      ],
+      "bytes": 6605,
+      "sha": "c7d165daf7a700242e3cd01f7af60a37e10503923a131e8b895696b814184510",
+      "status": 200
+    },
+    "cancelled": {
+      "rev": 6,
+      "deleteRequests": 0
+    },
+    "deleteHttp": {
+      "status": 200,
+      "body": {
+        "revision": 7
+      }
+    },
+    "deleted": {
+      "rev": 7,
+      "projects": [
+        {
+          "Id": "8b4462cc-ecac-413f-8fda-beb5425c63d5",
+          "Name": "RR118 isolated confirmed project",
+          "Position": 0
+        }
+      ],
+      "active": "8b4462cc-ecac-413f-8fda-beb5425c63d5",
+      "portfolioRows": [],
+      "pageRows": [],
+      "edges": [],
+      "assets": [
+        {
+          "Sha256": "dc401b3e01a7d447fac3ee22930effb467151bcb71a821d011ec96fb1a98116e",
+          "Bytes": 419
+        }
+      ],
+      "targetPages": [],
+      "peerContent": "033e8e7483637628fd80836a83f07cd8440f3106ef9bb9adedbce0f1e4f78a4e",
+      "imageOnDisk": {
+        "digest": "dc401b3e01a7d447fac3ee22930effb467151bcb71a821d011ec96fb1a98116e",
+        "inode": 1471
+      }
+    },
+    "captures": [
+      {
+        "name": "native-cancel-terminal",
+        "bytes": 65537,
+        "sha256": "4847d8bde5923aedfa3f237c2368779d469e16847cc6c5e1710e398687e365c0"
+      },
+      {
+        "name": "native-delete-terminal",
+        "bytes": 63325,
+        "sha256": "a80b9649ff9976ca59b5573721fd145c73e7f641f26beed3e67ee2821d6b513f"
+      }
+    ]
+  },
+  "final": {
+    "status": "OBSERVED",
+    "attempt": "all",
+    "artifactSHA256": "04a13194bcc616dbe54981936f0004212e9e687188e55d7d975e0e57f03d3e42",
+    "seedSha": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+    "results": {
+      "seed": {
+        "rev": 5,
+        "projects": [
+          {
+            "Id": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+            "Name": "پورتفولیوی NSP",
+            "Position": 0
+          },
+          {
+            "Id": "8b4462cc-ecac-413f-8fda-beb5425c63d5",
+            "Name": "RR118 isolated confirmed project",
+            "Position": 1
+          }
+        ],
+        "active": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+        "portfolioRows": [
+          {
+            "ProjectId": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+            "Id": "portfolio-original",
+            "Name": "پورتفولیوی اصلی",
+            "Position": 0
+          }
+        ],
+        "pageRows": [
+          {
+            "ProjectId": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+            "PortfolioId": "portfolio-original",
+            "Id": "rr117-page",
+            "Title": "صفحه رویدادهای مرورگر",
+            "Position": 0
+          },
+          {
+            "ProjectId": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+            "PortfolioId": "portfolio-original",
+            "Id": "rr117-second",
+            "Title": "صفحه مستقل",
+            "Position": 1
+          }
+        ],
+        "edges": [],
+        "assets": [],
+        "targetPages": [
+          {
+            "id": "rr117-page",
+            "image": "",
+            "objects": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+            "title": "صفحه رویدادهای مرورگر"
+          },
+          {
+            "id": "rr117-second",
+            "image": "",
+            "objects": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "title": "صفحه مستقل"
+          }
+        ],
+        "peerContent": "033e8e7483637628fd80836a83f07cd8440f3106ef9bb9adedbce0f1e4f78a4e",
+        "imageOnDisk": null
+      },
+      "bound": {
+        "state": {
+          "rev": 6,
+          "projects": [
+            {
+              "Id": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+              "Name": "پورتفولیوی NSP",
+              "Position": 0
+            },
+            {
+              "Id": "8b4462cc-ecac-413f-8fda-beb5425c63d5",
+              "Name": "RR118 isolated confirmed project",
+              "Position": 1
+            }
+          ],
+          "active": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "portfolioRows": [
+            {
+              "ProjectId": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+              "Id": "portfolio-original",
+              "Name": "پورتفولیوی اصلی",
+              "Position": 0
+            }
+          ],
+          "pageRows": [
+            {
+              "ProjectId": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+              "PortfolioId": "portfolio-original",
+              "Id": "rr117-page",
+              "Title": "صفحه رویدادهای مرورگر",
+              "Position": 0
+            },
+            {
+              "ProjectId": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+              "PortfolioId": "portfolio-original",
+              "Id": "rr117-second",
+              "Title": "صفحه مستقل",
+              "Position": 1
+            }
+          ],
+          "edges": [
+            {
+              "ProjectId": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+              "AssetSha256": "dc401b3e01a7d447fac3ee22930effb467151bcb71a821d011ec96fb1a98116e"
+            }
+          ],
+          "assets": [
+            {
+              "Sha256": "dc401b3e01a7d447fac3ee22930effb467151bcb71a821d011ec96fb1a98116e",
+              "Bytes": 419
+            }
+          ],
+          "targetPages": [
+            {
+              "id": "rr117-page",
+              "image": "/api/v1/assets/dc401b3e01a7d447fac3ee22930effb467151bcb71a821d011ec96fb1a98116e",
+              "objects": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+              "title": "صفحه رویدادهای مرورگر"
+            },
+            {
+              "id": "rr117-second",
+              "image": "",
+              "objects": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "title": "صفحه مستقل"
+            }
+          ],
+          "peerContent": "033e8e7483637628fd80836a83f07cd8440f3106ef9bb9adedbce0f1e4f78a4e",
+          "imageOnDisk": {
+            "digest": "dc401b3e01a7d447fac3ee22930effb467151bcb71a821d011ec96fb1a98116e",
+            "inode": 1471
+          }
+        },
+        "seedUploadStatus": 200,
+        "seedBindStatus": 200,
+        "syntheticSha": "dc401b3e01a7d447fac3ee22930effb467151bcb71a821d011ec96fb1a98116e",
+        "syntheticBytes": 419
+      },
+      "archive": {
+        "projectId": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+        "imageShas": [
+          "dc401b3e01a7d447fac3ee22930effb467151bcb71a821d011ec96fb1a98116e"
+        ],
+        "members": [
+          "project file/پورتفولیوی-NSP/project.json",
+          "Image/nsp-dc401b3e01a7d447fac3ee22930effb467151bcb71a821d011ec96fb1a98116e.png"
+        ],
+        "bytes": 6605,
+        "sha": "1d1824b7d5400f77669c5fac338f48f9f54b666b6ca34292fb742aca4cb55ee3",
+        "status": 200
+      },
+      "cancelled": {
+        "rev": 6,
+        "deleteRequests": 0
+      },
+      "deleteHttp": {
+        "status": 200,
+        "body": {
+          "revision": 7
+        }
+      },
+      "deleted": {
+        "rev": 7,
+        "projects": [
+          {
+            "Id": "8b4462cc-ecac-413f-8fda-beb5425c63d5",
+            "Name": "RR118 isolated confirmed project",
+            "Position": 0
+          }
+        ],
+        "active": "8b4462cc-ecac-413f-8fda-beb5425c63d5",
+        "portfolioRows": [],
+        "pageRows": [],
+        "edges": [],
+        "assets": [
+          {
+            "Sha256": "dc401b3e01a7d447fac3ee22930effb467151bcb71a821d011ec96fb1a98116e",
+            "Bytes": 419
+          }
+        ],
+        "targetPages": [],
+        "peerContent": "033e8e7483637628fd80836a83f07cd8440f3106ef9bb9adedbce0f1e4f78a4e",
+        "imageOnDisk": {
+          "digest": "dc401b3e01a7d447fac3ee22930effb467151bcb71a821d011ec96fb1a98116e",
+          "inode": 1471
+        }
+      },
+      "freshBootAfterDelete": {
+        "rev": 7,
+        "rowAbsent": true
+      },
+      "actualImportControl": {
+        "text": "ورود پروژه ZIP",
+        "ariaLabel": "ورود project.json و تصاویر نسبی از فایل ZIP بدون ساخت دستی لایه‌ها",
+        "title": "ورود project.json و تصاویر نسبی از فایل ZIP بدون ساخت دستی لایه‌ها"
+      },
+      "actualChooser": true,
+      "restoreHttp": {
+        "parse": 200,
+        "write": 200,
+        "body": {
+          "revision": 8
+        }
+      },
+      "restored": {
+        "state": {
+          "rev": 8,
+          "projects": [
+            {
+              "Id": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+              "Name": "پورتفولیوی NSP",
+              "Position": 0
+            },
+            {
+              "Id": "8b4462cc-ecac-413f-8fda-beb5425c63d5",
+              "Name": "RR118 isolated confirmed project",
+              "Position": 1
+            }
+          ],
+          "active": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "portfolioRows": [
+            {
+              "ProjectId": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+              "Id": "portfolio-original",
+              "Name": "پورتفولیوی اصلی",
+              "Position": 0
+            }
+          ],
+          "pageRows": [
+            {
+              "ProjectId": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+              "PortfolioId": "portfolio-original",
+              "Id": "rr117-page",
+              "Title": "صفحه رویدادهای مرورگر",
+              "Position": 0
+            },
+            {
+              "ProjectId": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+              "PortfolioId": "portfolio-original",
+              "Id": "rr117-second",
+              "Title": "صفحه مستقل",
+              "Position": 1
+            }
+          ],
+          "edges": [
+            {
+              "ProjectId": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+              "AssetSha256": "dc401b3e01a7d447fac3ee22930effb467151bcb71a821d011ec96fb1a98116e"
+            }
+          ],
+          "assets": [
+            {
+              "Sha256": "dc401b3e01a7d447fac3ee22930effb467151bcb71a821d011ec96fb1a98116e",
+              "Bytes": 419
+            }
+          ],
+          "targetPages": [
+            {
+              "id": "rr117-page",
+              "image": "/api/v1/assets/dc401b3e01a7d447fac3ee22930effb467151bcb71a821d011ec96fb1a98116e",
+              "objects": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+              "title": "صفحه رویدادهای مرورگر"
+            },
+            {
+              "id": "rr117-second",
+              "image": "",
+              "objects": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "title": "صفحه مستقل"
+            }
+          ],
+          "peerContent": "033e8e7483637628fd80836a83f07cd8440f3106ef9bb9adedbce0f1e4f78a4e",
+          "imageOnDisk": {
+            "digest": "dc401b3e01a7d447fac3ee22930effb467151bcb71a821d011ec96fb1a98116e",
+            "inode": 1471
+          }
+        },
+        "scopedAssetRead": 200,
+        "actualDigest": "dc401b3e01a7d447fac3ee22930effb467151bcb71a821d011ec96fb1a98116e",
+        "reloadVerified": true
+      }
+    },
+    "screenshots": [
+      {
+        "name": "native-reimport-after-fresh-load",
+        "bytes": 62520,
+        "sha256": "f8645c38abd03381de46098b802ea1e5e95ce879eee2047b8e46b54596c05179"
+      }
+    ],
+    "network": [
+      {
+        "method": "POST",
+        "path": "/api/v1/transport/zip/export",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/projects/delete",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/transport/zip/import",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/workspace",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "health": {
+      "status": "ready",
+      "service": "NSP.Portfolio.Server",
+      "schema": 3,
+      "databaseProvider": "SQLite",
+      "version": "445.0.0",
+      "browserVersion": 445,
+      "protocol": "http",
+      "releaseId": null,
+      "commit": null
+    },
+    "browser": "151.0.7922.34",
+    "integrity": "ok",
+    "foreignKeys": [],
+    "utc": "2026-12-17T04:43:30.402Z"
+  },
+  "images": {
+    "V445-project-retained-after-cancel.png": {
+      "gitBlob": "02937fc16389527799cfdbd48d6829ee50679733",
+      "sha256": "5483f88609892960e022d3f6349df5185217b352bda39e649cc485d89fd84cbd",
+      "bytes": 17465
+    },
+    "V445-confirmed-delete-and-peer-visible.png": {
+      "gitBlob": "a0f77f3524024f7a56a194c1b6488e17d4853c34",
+      "sha256": "72f52c8dfdf31fd76ade76081472a8a37652924dc99ced5fe807822d330fb38d",
+      "bytes": 15071
+    },
+    "V445-reimport-restored-after-reload.png": {
+      "gitBlob": "f801838d2bbcad50919ae10ecb04810fff642319",
+      "sha256": "f75cab7060672e458c8fc26ed0ee47b5a9b9b260da3a75f08e57cf85512db071",
+      "bytes": 17289
+    }
+  }
+}
