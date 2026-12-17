@@ -6,7 +6,9 @@ const read=p=>p.startsWith('parts/scripts/')?readEditorPart(root,p):fs.readFileS
 const query=read('parts/scripts/v355-data-query.js'),hotel=read('hotel-context.js'),tray=read('parts/scripts/nsp-tray.js');
 test('V355 query and hotel modules parse and the authoring copy matches',()=>{
  for(const source of [query,hotel,tray])assert.doesNotThrow(()=>new Function(source));
- assert.equal(read('parts/scripts/nsp-hotel-context-ui.js'),'\n'+hotel);
+ // The assembly reader normalizes CRLF; apply the same normalization to
+ // the authoring mirror before comparing its exact remaining bytes.
+ assert.equal(read('parts/scripts/nsp-hotel-context-ui.js'),'\n'+hotel.replace(/\r\n/g,'\n'));
 });
 test('query round trip uses the central workspace transaction and portable references',()=>{
  assert.match(query,/owner\.globalQueries=next/);
