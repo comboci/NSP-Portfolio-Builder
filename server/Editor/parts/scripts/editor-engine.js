@@ -2767,6 +2767,14 @@
       edit.lastValue=next;
     }
   }
+  function ge07RefreshInlineDraft(edit){
+    if(E.inline!==edit||edit.composing)return;
+    const next=edit.input.value!==edit.initialInput||edit.styled?'draft':undefined;
+    if((V.inlineTextState||undefined)===next)return;
+    if(next)V.inlineTextState=next;else delete V.inlineTextState;
+    V.editor?.refreshStorageStatus?.();
+    V.refreshStatus?.();
+  }
   function ge07Format(edit,kind){
     if(!ge07Live(edit)||!edit.rich||edit.composing)return false;
     ge07Synchronize(edit);
@@ -2779,7 +2787,7 @@
        kind==='emphasis'?{bold:true,italic:true}:kind==='normal'?{bold:false,italic:false}:null;
       if(!patch)return false;
       edit.runs=ge07Rich.applyFormat(input.value,edit.runs,a,b,patch);
-      edit.styled=true;
+      edit.styled=true;ge07RefreshInlineDraft(edit);
       const direction=input.selectionDirection;input.focus({preventScroll:true});input.setSelectionRange(a,b,direction);
       if(edit.status)edit.status.textContent='استایل ثبت موقت شد؛ Ctrl+Enter برای اعمال.';
       v233CheckInlineOverflow(edit);return true;
@@ -2908,14 +2916,14 @@
     input.addEventListener('compositionend',()=>{
       edit.composing=false;
       if(E.inline!==edit)return;
-      V.inlineTextState=edit.input.value===edit.initialInput&&!edit.styled?null:'draft';
-      V.editor?.refreshStorageStatus?.();
+      ge07RefreshInlineDraft(edit);
       try{ge07Synchronize(edit);}catch(error){if(edit.status)edit.status.textContent=String(error.message||error);}
       if(edit.deferredFinish&&document.activeElement!==input)finishInline(true,false);
       else v233CheckInlineOverflow(edit);
     });
     input.addEventListener('input',event=>{
       if(E.inline!==edit||event.isComposing||edit.composing)return;
+      ge07RefreshInlineDraft(edit);
       try{ge07Synchronize(edit);}catch(error){if(edit.status)edit.status.textContent=String(error.message||error);return;}
       text.innerHTML=vGe07RenderedText(o,input.value||' ',edit.runs);
       input.style.paddingTop=Math.max(0,Number(text.offsetTop)||0)+'px';
@@ -2952,7 +2960,7 @@
          ...shift(ge07Rich.normalizeRuns(plain,item.runs),a),
          ...shift(ge07Rich.sliceRuns(edit.runs,b,old.length,old),a+plain.length)]);
         event.preventDefault();input.setRangeText(plain,a,b,'end');edit.lastValue=next;
-        edit.runs=normalized;edit.styled=true;
+        edit.runs=normalized;edit.styled=true;ge07RefreshInlineDraft(edit);
         text.innerHTML=vGe07RenderedText(o,next||' ',normalized);
         v233CheckInlineOverflow(edit,0);return;
        }catch{/* No HTML parsing: fall back to the browser's plain textarea paste. */}
