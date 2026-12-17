@@ -3468,6 +3468,13 @@
     const c=E.current;
     return c?.type==='page'&&!catalogContext(c)?{value:record(c)?.pageNumberVisibility||'inherit',disabled:locked(c)||!!E.drag||!!V.saveBlocked||!!V.saveError||!!V.persistencePending}:null;
   };
+  document.addEventListener('change',event=>{
+    const pick=event.target;
+    if(!pick.matches?.('select[data-nsp-page-number-visibility]'))return;
+    const c=E.current;
+    if(!c||c.type!=='page'||String(record(c)?.id)!==pick.dataset.pageOwner)return;
+    if(!V.editor.setPageNumberVisibility(pick.value))pick.value=V.editor.pageNumberVisibility()?.value||'inherit';
+  });
   V.editor.setPageNumberVisibility=function(value){
     const c=E.current,r=record(c),info=V.editor.pageNumberVisibility();
     if(!info||info.disabled||!r||!['inherit','hidden','shown'].includes(value))return false;
@@ -3508,7 +3515,7 @@
     dialog.className='no-print';dialog.dataset.numberProperties='';dialog.tabIndex=-1;dialog.setAttribute('aria-label','ویژگی‌های شماره صفحه');
     dialog.style.cssText='width:100%;min-width:0';
     const title=document.createElement('h3');title.textContent='شماره صفحه';
-    const hint=document.createElement('p');hint.textContent='ذخیره برای کل پورتفولیو است. نمایش شماره در این صفحه را از نوار پایین تنظیم کنید.';
+    const hint=document.createElement('p');hint.textContent='ذخیره برای کل پورتفولیو است. نمایش شماره در هر صفحه را از ویژگی‌های همان صفحه تنظیم کنید.';
     grid.style.cssText='display:grid;grid-template-columns:minmax(0,1fr);gap:10px';
     const addField=(key,label,type,fallback,opts={})=>{
       const wrap=document.createElement('label'),name=document.createElement('span');

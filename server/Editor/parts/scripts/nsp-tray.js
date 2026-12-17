@@ -188,15 +188,6 @@ function patch(){
  }
  tray.append(pin);syncPin();
  row.append(trayButton('شماره صفحه','pageNumber',()=>{void V.editor.openPageNumber?.();},{'data-nsp-page-number':'','aria-label':'ویژگی‌های شماره صفحه'}));
- const visibility=V.editor.pageNumberVisibility?.();
- if(visibility){
-  const pick=make('select',{'aria-label':'نمایش شماره در این صفحه','data-nsp-page-number-visibility':'',title:'نمایش شماره فقط در این صفحه'});
-  for(const [value,label] of [['inherit','پیش‌فرض'],['hidden','مخفی در این صفحه'],['shown','نمایش در این صفحه']])
-   pick.append(make('option',{value,text:label}));
-  pick.value=visibility.value;pick.disabled=visibility.disabled;
-  pick.onchange=()=>{if(!V.editor.setPageNumberVisibility(pick.value))pick.value=visibility.value;};
-  row.append(pick);
- }
  for(const c of collections(p)){
   // Left click selects the control; Properties is revealed only by an explicit dock/action request.
   const controlButton=trayButton(c.name,c.type,()=>{

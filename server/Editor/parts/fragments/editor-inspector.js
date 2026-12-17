@@ -511,6 +511,13 @@
     const attr=k=>' id="v18-style-'+k+'" data-v18-style-property="'+k+'" '+disabled;
     let out=ge12RecoveryPanel(c);
     out+='<p class="muted v18-inheritance-note">'+(c.type==='page'&&r.locked?'این صفحه قفل است و مقادیر ذخیره‌شدهٔ آن ثابت می‌مانند.':'مقادیر «از '+parentName+'» با منبع به‌روز می‌شوند. تغییر هر گزینه فقط همان ویژگی را اختصاصی می‌کند.')+'</p>';
+    if(c.type==='page'&&!catalogContext(c)&&geOwner(c)){
+      const mode=r.pageNumberVisibility||'inherit';
+      out+='<div class="v18-root-field"><label for="page-number-visibility">نمایش شماره در این صفحه</label>'+
+        '<select id="page-number-visibility" data-nsp-page-number-visibility data-page-owner="'+html(String(r.id))+'" '+disabled+'>'+
+        [['inherit','طبق تنظیمات شماره صفحه'],['shown','نمایش'],['hidden','مخفی']].map(([value,label])=>
+          '<option value="'+value+'"'+(mode===value?' selected':'')+'>'+label+'</option>').join('')+'</select></div>';
+    }
     const rootFonts=[...new Set([doc.style.font,...window.NspSystemFonts.families(),...fonts])];
     out+=row('font','فونت صفحه','<select'+attr('font')+'>'+rootFonts.map(f=>'<option value="'+html(f)+'" '+(doc.style.font===f?'selected':'')+'>'+html(f)+'</option>').join('')+'</select>'+window.NspFontPicker.button(off));
     const colors=[['background','پس‌زمینه'],['textColor','رنگ متن']];
