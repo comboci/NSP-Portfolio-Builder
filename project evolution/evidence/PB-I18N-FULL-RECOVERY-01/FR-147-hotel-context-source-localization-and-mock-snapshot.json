@@ -1,0 +1,194 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-147",
+  "observedMainSha": "ea7bb36a961af76226dcb1dc90a6e867869f8cde",
+  "timestamp": "2026-12-17T23:15:20.990Z",
+  "version": "V554",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "554.0.0",
+    "managedInputSha256": "5db3970bb209cbf7c944a9ac5fb36189585f50e8e85c6f6aee140e704baba404",
+    "editorInputSha256": "0906a952ab38076c987f9e10bcbfaf5c81be7e4306a8ff13018203a41900b0a6",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "b812807b2c54c8df944eaa3807a1f8076f7cc7e1b466c02eb910fc45545046d4"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr147-loading-ltr",
+        "caption": "Actual Hotel Context loading from the isolated local Office simulator",
+        "sha256": "b3e7dcd4973757aec3b47ef8f6889f5d6a31b818ad78cb9ac2fc9e4b273b5aa6"
+      },
+      {
+        "test": "fr147-loaded-ltr",
+        "caption": "Actual Hotel Context with three synthetic saved records in ltr",
+        "sha256": "1246f0ad7b83cde5155c5f40c03007c356ad6e76f5a700b5493c0d1bcb2760a6"
+      },
+      {
+        "test": "fr147-loaded-rtl",
+        "caption": "Actual Hotel Context with three synthetic saved records in rtl",
+        "sha256": "f1ae0426df5a94016848baa7e69e7b2d9e88a21e0797e66c0a87ecd9077dab9d"
+      },
+      {
+        "test": "fr147-live-ltr",
+        "caption": "Actual live mode setting against a private simulator",
+        "sha256": "4d039139456e1f192662d9b1e1f04f4681bb7de042f1d1b6d4e19e2192bcfa19"
+      }
+    ],
+    "snapshots": [
+      {
+        "lang": "ltr",
+        "labels": "Hotel Context\nName\nSource\nSaved Query\nSaved Query\nFR147 synthetic query\nMode\nStatic — saved snapshot\nData Query BuilderRefreshLoad Images\n\nStatus: Loaded\n\nLast Successful Sync: 2026-12-17T23:15:09.0050337+00:00\n\nRecord Count: 3\n\nRecords with missing fields: 3 / 3",
+        "values": [
+          [
+            "query",
+            [
+              [
+                "query",
+                "Saved Query"
+              ],
+              [
+                "legacy",
+                "Legacy Resume Profile"
+              ]
+            ]
+          ],
+          [
+            "query-0f89bddd-56d1-4485-b8c4-20c5817f1eed",
+            [
+              [
+                "",
+                "— Select Source —"
+              ],
+              [
+                "query-0f89bddd-56d1-4485-b8c4-20c5817f1eed",
+                "FR147 synthetic query"
+              ]
+            ]
+          ],
+          [
+            "static",
+            [
+              [
+                "static",
+                "Static — saved snapshot"
+              ],
+              [
+                "live",
+                "Live — refresh on open/source change"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "lang": "rtl",
+        "labels": "Hotel Context\nنام\nمنبع\nکوئری ذخیره‌شده\nکوئری ذخیره‌شده\nFR147 synthetic query\nحالت\nثابت — نسخه ذخیره‌شده\nکوئری‌هابه‌روزرسانیبارگذاری تصاویر\n\nوضعیت: بارگذاری شد\n\nآخرین همگام‌سازی موفق: 2026-12-17T23:15:09.0050337+00:00\n\nتعداد رکوردها: 3\n\nرکوردهای دارای فیلد ناقص: 3 / 3",
+        "values": [
+          [
+            "query",
+            [
+              [
+                "query",
+                "کوئری ذخیره‌شده"
+              ],
+              [
+                "legacy",
+                "پروفایل رزومه قدیمی"
+              ]
+            ]
+          ],
+          [
+            "query-0f89bddd-56d1-4485-b8c4-20c5817f1eed",
+            [
+              [
+                "",
+                "— منبع را انتخاب کنید —"
+              ],
+              [
+                "query-0f89bddd-56d1-4485-b8c4-20c5817f1eed",
+                "FR147 synthetic query"
+              ]
+            ]
+          ],
+          [
+            "static",
+            [
+              [
+                "static",
+                "ثابت — نسخه ذخیره‌شده"
+              ],
+              [
+                "live",
+                "زنده — به‌روزرسانی هنگام باز کردن یا تغییر منبع"
+              ]
+            ]
+          ]
+        ]
+      }
+    ],
+    "mockOffice": true,
+    "scope": "guarded loopback only",
+    "persistedRecordCount": 3,
+    "switchedModeToLive": true,
+    "sqliteUnchangedThroughLanguage": true,
+    "production": false
+  },
+  "source": [
+    "server/Frontend/src/language.tsx",
+    "server/Editor/parts/scripts/nsp-hotel-context-ui.js",
+    "server/OfficeQuerySource.cs"
+  ],
+  "files": [
+    {
+      "path": "deployment.manifest.json",
+      "before": "79e773553f1794cfb5327d442c58293e208b4305"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "54fc6fa297bc970adcd18943b26453960a4e9e90"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "c9baf59958a59e11ff15f272451af99fa8371661"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "3a1fc6c487c244e989e39e9361b9e8b8d44b8dac"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "9426a5b02d96e96c2b339fe0a4153f1f654ff4ce"
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-hotel-context-ui.js",
+      "before": "ef7541625ed5c32e7a7e5e3823119140d8dfdc3c"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr147-loading-ltr.png",
+      "sha256": "b3e7dcd4973757aec3b47ef8f6889f5d6a31b818ad78cb9ac2fc9e4b273b5aa6",
+      "caption": "Actual Hotel Context loading from the isolated local Office simulator"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr147-loaded-ltr.png",
+      "sha256": "1246f0ad7b83cde5155c5f40c03007c356ad6e76f5a700b5493c0d1bcb2760a6",
+      "caption": "Actual Hotel Context with three synthetic saved records in ltr"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr147-loaded-rtl.png",
+      "sha256": "f1ae0426df5a94016848baa7e69e7b2d9e88a21e0797e66c0a87ecd9077dab9d",
+      "caption": "Actual Hotel Context with three synthetic saved records in rtl"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr147-live-ltr.png",
+      "sha256": "4d039139456e1f192662d9b1e1f04f4681bb7de042f1d1b6d4e19e2192bcfa19",
+      "caption": "Actual live mode setting against a private simulator"
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
