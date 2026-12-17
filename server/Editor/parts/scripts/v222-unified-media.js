@@ -78,7 +78,7 @@
    const summary=root.querySelector('[data-v222-selection-count]');
    if(summary){summary.dataset.v222SelectionCount=String(selected.size);summary.textContent=selected.size+' انتخاب‌شده';}
    const del=root.querySelector('[data-v222-action="delete"]');
-   if(del){del.disabled=!selected.size;del.textContent='حذف انتخاب‌شده ('+selected.size+')';}
+   if(del){del.disabled=!selected.size;del.dataset.v222DeleteCount=String(selected.size);del.textContent='حذف انتخاب‌شده ('+selected.size+')';}
  }
  function card(a){
    const publicOriginal=shared().includes(a);
@@ -106,10 +106,10 @@
      '<button class="btn" data-v222-action="all" data-pb-image-library-chrome>انتخاب همه</button>'+
      '<button class="btn" data-v222-action="none" data-pb-image-library-chrome>لغو انتخاب</button>'+
      '<small data-v222-selection-count="'+selected.size+'" aria-live="polite">'+selected.size+' انتخاب‌شده</small>'+
-     '<button class="btn danger" data-v222-action="delete" '+(!selected.size?'disabled':'')+'>حذف انتخاب‌شده ('+selected.size+')</button>'+
-     '<button class="btn" data-v222-action="undo-private" '+(!history.undo?'disabled':'')+'>واگرد کتابخانه خصوصی</button>'+
-     '<button class="btn" data-v222-action="redo-private" '+(!history.redo?'disabled':'')+'>انجام دوباره کتابخانه خصوصی</button>'+
-     '<button class="btn danger" type="button" data-v222-action="reset" title="ریست کتابخانه عمومی و تصاویر خصوصی پروژه فعلی">ریست کتابخانه تصاویر</button></div>'+
+     '<button class="btn danger" data-v222-action="delete" data-v222-delete-count="'+selected.size+'" '+(!selected.size?'disabled':'')+'>حذف انتخاب‌شده ('+selected.size+')</button>'+
+     '<button class="btn" data-v222-action="undo-private" data-pb-image-library-chrome '+(!history.undo?'disabled':'')+'>واگرد کتابخانه خصوصی</button>'+
+     '<button class="btn" data-v222-action="redo-private" data-pb-image-library-chrome '+(!history.redo?'disabled':'')+'>انجام دوباره کتابخانه خصوصی</button>'+
+     '<button class="btn danger" type="button" data-v222-action="reset" data-pb-image-library-chrome title="ریست کتابخانه عمومی و تصاویر خصوصی پروژه فعلی">ریست کتابخانه تصاویر</button></div>'+
      (imagesHere.length?'<div class="v222-image-grid">'+imagesHere.map(card).join('')+'</div><p class="v222-empty" data-v222-no-matches '+(matchCount?'hidden':'')+'>تصویری مطابق جست‌وجو نیست.</p>':
        '<p class="v222-empty">این پوشه تصویری ندارد. از ⋮ پوشه گزینهٔ «افزودن تصویر» را انتخاب کنید.</p>')+
      '</div></div>'+

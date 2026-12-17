@@ -1,0 +1,90 @@
+{
+  "task": "I18N-FR-074",
+  "timestamp": "2026-12-17T17:17:34.755Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "97d07567c0a28ce8990fc9d0505041bff2d69cd5",
+  "status": "PASS",
+  "testedProduct": "V497",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "497.0.0",
+    "managedInputSha256": "518da4578274cbca39084cee7c9bd20b087e7e584b9dd7ae58622f6a259eee7c",
+    "editorInputSha256": "fbd97adc7918058aa108dc31b2b95df483c252447e23fabede41c2a345d7dcfd",
+    "files": 16,
+    "runtime": "Verified separately in real Chromium",
+    "serverSha256": "d985cd69075e29d8c6dca26a3af76beba3631f3b56301c9022719f77dc6712c9"
+  },
+  "baseSourceCompared": {
+    "head": "97d07567c0a28ce8990fc9d0505041bff2d69cd5",
+    "files": [
+      [
+        "deployment.manifest.json",
+        "058debe30bf1fbc6016e59de3e0b728c53282838"
+      ],
+      [
+        "server/Frontend/package-lock.json",
+        "da3ba7753a2d17a86284e9d9f0c95bd2920daea1"
+      ],
+      [
+        "server/Frontend/package.json",
+        "ba077d6bc58a5e93b482020aacb524d81092af85"
+      ],
+      [
+        "server/NSP.Portfolio.Server.csproj",
+        "626e975d4a69a99d6b642824d67c1a2233529d36"
+      ],
+      [
+        "server/Editor/parts/scripts/v222-unified-media.js",
+        "6bd1647c0b858687de970785ed9ac426129ef8b5"
+      ],
+      [
+        "server/Frontend/src/language.tsx",
+        "6298ac3d07ff638bb0859fb4cc32d8be8fb89ed4"
+      ]
+    ]
+  },
+  "browser": {
+    "output": [
+      {
+        "test": "fr074-en-actions",
+        "caption": "English delete count, Undo/Redo labels and Reset action.",
+        "sha256": "f4c7e799c2779533ebaf074d8a4c5ddef6ac4d794f9be6a5613c8964d1eb29d3"
+      },
+      {
+        "test": "fr074-fa-actions",
+        "caption": "Equivalent Persian labels with the same selected image and disabled history actions.",
+        "sha256": "b9e0c55c3f9ec4ec10927677ba51f3ba5a3502cbcca38fccfbf71d2b52b0989d"
+      }
+    ],
+    "actualBrowser": true,
+    "actionNamesAndDeleteCountsBothLocales": true,
+    "undoRedoDisabledWithoutHistory": true,
+    "canceledDeleteAndResetWithoutWrites": true,
+    "historyMutations": "NOT_RUN; broader isolated image operations covered later",
+    "dialogLocalization": "NOT_ASSERTED; separate confirmation/migration tasks",
+    "sqliteIdentical": true
+  },
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr074-en-actions.png",
+      "sha256": "f4c7e799c2779533ebaf074d8a4c5ddef6ac4d794f9be6a5613c8964d1eb29d3",
+      "caption": "English delete count, Undo/Redo labels and Reset action."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr074-fa-actions.png",
+      "sha256": "b9e0c55c3f9ec4ec10927677ba51f3ba5a3502cbcca38fccfbf71d2b52b0989d",
+      "caption": "Equivalent Persian labels with the same selected image and disabled history actions."
+    }
+  ],
+  "source": [
+    {
+      "path": "server/Editor/parts/scripts/v222-unified-media.js",
+      "purpose": "Expose visible count and mark action labels and Reset tooltip without touching write/confirmation policy."
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "purpose": "Format Delete selected count in both languages and localize Reset, Undo, and Redo controls."
+    }
+  ],
+  "isolation": "Loopback-only network, synthetic SQLite, no production data, no Office calls."
+}
