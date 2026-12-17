@@ -17254,14 +17254,14 @@
         "Review exact module lines and runtime callers; use separate reversible proof in disposable owned app and normal Chromium to observe two supported mounts, repeated acquisition and each teardown.",
         "Prove host-declared fonts persist, runtime-owned fonts detach at correct scope, and actual representative PDF fonts are independently verified; record genuine screenshots and document.fonts receipts."
       ],
-      "observed": "Exact V439 module is reachable but omitted from the audit ledger. Four detached controls use synthetic FontFace and FontFaceSet; no real product font lifecycle claim.",
+      "observed": "Exact V439 native app and genuine Chromium: two supported same-document mounts share the same two loaded FontFace identities; teardown of the last mount releases the owned faces while preserving the original host-declared Semibold identity. Native authored 2-page PDF embeds Bold and Semibold as Unicode subsets, with expected text independently extracted. Separate original Resume3 four-page output uses LiberationSans as expected. Actual screenshots, direct SQLite unchanged, no product patch, physical printing not run.",
       "expected": "Exact source and real isolated product evidence establish expected behavior; register and retest any defect before verified promotion.",
       "severity": "medium",
       "source_commit": "bc6e99f4c6d474af5e7533bfa73d852614848e1b",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "complete",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091"
@@ -17270,7 +17270,33 @@
       "evidence": [
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/assessment.md",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/active-gap-provenance.json",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/new-source-spot-controls.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/new-source-spot-controls.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/authored-print/07-real-standalone-resume-editor.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/authored-print/08-real-standalone-print-preflight.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/authored-print/09-real-frozen-print-snapshot.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/authored-print/actual-v439-resume.pdf",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/authored-print/pdf-fonts.txt",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/authored-print/pdf-info.txt",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/authored-print/pdf-text-samples.txt",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/authored-print/receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/build-host.cjs",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/mounts-and-resume/01-two-mounted-owned-hosts.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/mounts-and-resume/02-remaining-mount-keeps-faces.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/mounts-and-resume/03-last-unmount-returns-host-font-scope.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/mounts-and-resume/04-two-mounted-owned-hosts-predeclared.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/mounts-and-resume/05-remaining-mount-keeps-faces-predeclared.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/mounts-and-resume/06-last-unmount-returns-host-font-scope-predeclared.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/mounts-and-resume/07-real-standalone-resume-editor.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/mounts-and-resume/08-real-standalone-print-preflight.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/mounts-and-resume/09-real-frozen-print-snapshot.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/mounts-and-resume/pdf-fonts.txt",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/mounts-and-resume/pdf-info.txt",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/mounts-and-resume/receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/run-authored-print.cjs",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/run-resume-and-mounts.cjs",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/sha256.manifest",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-418/V439-browser-pdf/source-and-build.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -18401,13 +18427,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-282",
+    "current_task": "RR-418",
     "execution_summary": {
-      "PASS": 288,
+      "PASS": 289,
       "BLOCKED": 11,
       "FAIL": 15,
       "IN_PROGRESS": 1,
-      "NOT_RUN": 14
+      "NOT_RUN": 13
     },
     "source_scope_count": 307,
     "phase_counts": {
