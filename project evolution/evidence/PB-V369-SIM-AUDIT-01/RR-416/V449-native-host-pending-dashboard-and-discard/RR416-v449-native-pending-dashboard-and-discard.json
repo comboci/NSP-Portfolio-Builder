@@ -1,0 +1,579 @@
+{
+  "task": "RR-416",
+  "timeTehran": "2026-12-17T11:29:12.523+03:30",
+  "product": "4448ea72af1212cb3466c5e4882d1e3ea2a751bc",
+  "tree": "e22031443c36982af9169364f1a18b84fd92f6d2",
+  "previous": "0c24ef67d9ad4ae0fc22755e75fb32ca2d7330bb",
+  "qualification": "Real exact V449 Chromium on loopback-only, genuine SQLite. CDP simulates browser IME, not physical OS/Windows Persian IME. Actual ordinary pointer/keyboard. No hidden state mutation or external call.",
+  "native": {
+    "dll": "95c2d266f79953bc246f9339651d3abf29cce9fc978d521eb396d1786fd71b73",
+    "manifestSha256": "6980681586e0f1d9df03e57788b38b55f6616450a4bc6ebca4a9147378b0afe2",
+    "managedInputSha256": "903fca23d7527471e0d9c1ee1233013f65de1d11c6ebf3f25038db5f4a5a06ae",
+    "editorInputSha256": "706f4db1bd84bdf7f7a8f5eaa999f630618dbb19d5573ef90c324906a14872ff",
+    "files": 16
+  },
+  "harness": {
+    "git": "fcd76a83b59e67b5a3007d921b8bafbaaf7ab6dc",
+    "exact": true
+  },
+  "images": [
+    {
+      "name": "01-active-preedit-before-dashboard.png",
+      "sha256": "2a7fa7c15b3d7fd6a5e4936a75a77d604eadf6227ffc6a4e810bc91b41724aa4",
+      "git": "8d5135c6d15e5a4dbcb8187b5b36cd8268890e69",
+      "bytes": 23673,
+      "exact": true,
+      "sourceScreenshot": {
+        "name": "01-active-preedit-before-dashboard",
+        "sha256": "be43af66f3dd3ef761d92edc6059f043963f0910cc6a53c907c8c7f92691843d",
+        "bytes": 92740
+      }
+    },
+    {
+      "name": "02-actual-dashboard-request-state.png",
+      "sha256": "9ef4bc75df4215d5a4180be72a191d373395ddcd6757c4cb31ad95c11db25175",
+      "git": "3a0a34d866f6af77f2bb4ac94d1cb1ff8b5c0666",
+      "bytes": 24214,
+      "exact": true,
+      "sourceScreenshot": {
+        "name": "02-actual-dashboard-request-state",
+        "sha256": "f371cbdd3cfd50c4dea0b275554d9277934213d3037353e10c5a3c263ef1e8e6",
+        "bytes": 96979
+      }
+    },
+    {
+      "name": "03-completed-draft-dashboard-result.png",
+      "sha256": "4965dc73925e86071931ad69da39f132cf41ab6a60191c72aa9e09c464a04b89",
+      "git": "410bf5e949046a8be5c5285623a3ca7e82329a07",
+      "bytes": 26840,
+      "exact": true,
+      "sourceScreenshot": {
+        "name": "03-completed-draft-dashboard-result",
+        "sha256": "300a72e0707ac924b8b551e2faa37004b386df22a749db51380def3a3667e14a",
+        "bytes": 105080
+      }
+    },
+    {
+      "name": "04-explicit-host-discard-dashboard.png",
+      "sha256": "8ff5e5da27a2c8f56697ccf117aaabb16145c5c14741e29493187575520c19d0",
+      "git": "add62b90f7c6bb1fc14a3379e267f51721810a66",
+      "bytes": 15167,
+      "exact": true,
+      "sourceScreenshot": {
+        "name": "04-explicit-host-discard-dashboard",
+        "sha256": "7199ecb5850ff179b5bca4735bde787921aec79c80033912eca361d0141acc3e",
+        "bytes": 52042
+      }
+    },
+    {
+      "name": "05-exact-persian-after-reload.png",
+      "sha256": "a6d6a548464677133c295db2cc2eac1d17f3cfa6a92e86c5e2dba543f51dfbde",
+      "git": "ce4e607fac43b3f3ffd9f7a628fcb666fab3207b",
+      "bytes": 21445,
+      "exact": true,
+      "sourceScreenshot": {
+        "name": "05-exact-persian-after-reload",
+        "sha256": "45c2b3b3b111df3ad990dc41c40649b488dc2ae091c3a56701497048a5aca0e3",
+        "bytes": 85433
+      }
+    }
+  ],
+  "pathReason": {
+    "editor": {
+      "git": "2e84c6edd2dce877461892accb1835f1f0880d43",
+      "proof": [
+        [
+          1552,
+          1556
+        ],
+        [
+          1633,
+          1662
+        ],
+        [
+          1666,
+          1679
+        ],
+        [
+          1965,
+          1966
+        ],
+        [
+          2815,
+          2835
+        ],
+        [
+          3989,
+          4006
+        ]
+      ]
+    },
+    "bootstrap": {
+      "git": "7f7dd0f14bcd01b23125cbed45d438f59ddb64de",
+      "proof": [
+        7,
+        8,
+        828,
+        838,
+        1099
+      ]
+    },
+    "renderer": {
+      "git": "a2bca21ad72da7145171c6ed5c779a7f5d2c5b52",
+      "proof": [
+        474,
+        484
+      ]
+    },
+    "scope": "Observed no source producer for data-page-lock in authored inspected editor/frontend paths, no native matching element in the owned fixture. No ordinary direct reset under active preedit reached."
+  },
+  "strict": "BLOCKED: guard and explicit restoration are actual; physical IME and direct legacy stale-reset state not established.",
+  "actualRun": {
+    "status": "OBSERVED",
+    "audit": "4448ea72af1212cb3466c5e4882d1e3ea2a751bc",
+    "product": "4448ea72af1212cb3466c5e4882d1e3ea2a751bc",
+    "dll": "95c2d266f79953bc246f9339651d3abf29cce9fc978d521eb396d1786fd71b73",
+    "seed": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+    "scope": "actual V449 browser/CDP composition simulation and normal browser keyboard actions; physical OS IME not exercised",
+    "photos": [
+      {
+        "name": "01-active-preedit-before-dashboard",
+        "sha256": "be43af66f3dd3ef761d92edc6059f043963f0910cc6a53c907c8c7f92691843d",
+        "bytes": 92740
+      },
+      {
+        "name": "02-actual-dashboard-request-state",
+        "sha256": "f371cbdd3cfd50c4dea0b275554d9277934213d3037353e10c5a3c263ef1e8e6",
+        "bytes": 96979
+      },
+      {
+        "name": "03-completed-draft-dashboard-result",
+        "sha256": "300a72e0707ac924b8b551e2faa37004b386df22a749db51380def3a3667e14a",
+        "bytes": 105080
+      },
+      {
+        "name": "04-explicit-host-discard-dashboard",
+        "sha256": "7199ecb5850ff179b5bca4735bde787921aec79c80033912eca361d0141acc3e",
+        "bytes": 52042
+      },
+      {
+        "name": "05-exact-persian-after-reload",
+        "sha256": "45c2b3b3b111df3ad990dc41c40649b488dc2ae091c3a56701497048a5aca0e3",
+        "bytes": 85433
+      }
+    ],
+    "http": [
+      {
+        "method": "PUT",
+        "path": "/api/v1/pages",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/pages",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/pages",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/pages",
+        "status": 200
+      }
+    ],
+    "checks": {
+      "pageLevelLock": [],
+      "hostTransition": {
+        "requested": "Dashboard trusted pointer",
+        "afterFirstClick": {
+          "state": {
+            "editor": true,
+            "dashboard": false,
+            "input": true,
+            "discard": false,
+            "continueEditing": false,
+            "dialog": false
+          },
+          "rev": 5,
+          "text": "متن شاهد ۱۱۷",
+          "pending": "متن آزمایشی پیش‌ویرایش در تغییر بخش",
+          "events": [
+            {
+              "type": "compositionstart",
+              "trust": true,
+              "data": "متن شاهد ۱۱۷",
+              "isComposing": null,
+              "key": null
+            },
+            {
+              "type": "compositionupdate",
+              "trust": true,
+              "data": "متن آزمایشی پیش‌ویرایش در تغییر بخش",
+              "isComposing": null,
+              "key": null
+            },
+            {
+              "type": "beforeinput",
+              "trust": true,
+              "data": "متن آزمایشی پیش‌ویرایش در تغییر بخش",
+              "isComposing": true,
+              "key": null
+            },
+            {
+              "type": "input",
+              "trust": true,
+              "data": "متن آزمایشی پیش‌ویرایش در تغییر بخش",
+              "isComposing": true,
+              "key": null
+            }
+          ],
+          "writes": []
+        },
+        "activeBeforeResetPreserved": true,
+        "afterCompletedDraftClick": {
+          "state": {
+            "editor": true,
+            "dashboard": false,
+            "input": false,
+            "discard": true,
+            "continueEditing": true,
+            "dialog": true
+          },
+          "rev": 7,
+          "text": "پیش‌نویس فارسی برای خروج با انصراف",
+          "pending": null,
+          "events": [
+            {
+              "type": "compositionstart",
+              "trust": true,
+              "data": "متن شاهد ۱۱۷",
+              "isComposing": null,
+              "key": null
+            },
+            {
+              "type": "compositionupdate",
+              "trust": true,
+              "data": "متن آزمایشی پیش‌ویرایش در تغییر بخش",
+              "isComposing": null,
+              "key": null
+            },
+            {
+              "type": "beforeinput",
+              "trust": true,
+              "data": "متن آزمایشی پیش‌ویرایش در تغییر بخش",
+              "isComposing": true,
+              "key": null
+            },
+            {
+              "type": "input",
+              "trust": true,
+              "data": "متن آزمایشی پیش‌ویرایش در تغییر بخش",
+              "isComposing": true,
+              "key": null
+            },
+            {
+              "type": "compositionupdate",
+              "trust": true,
+              "data": "پیش‌نویس فارسی برای خروج با انصراف",
+              "isComposing": null,
+              "key": null
+            },
+            {
+              "type": "beforeinput",
+              "trust": true,
+              "data": "پیش‌نویس فارسی برای خروج با انصراف",
+              "isComposing": true,
+              "key": null
+            },
+            {
+              "type": "input",
+              "trust": true,
+              "data": "پیش‌نویس فارسی برای خروج با انصراف",
+              "isComposing": true,
+              "key": null
+            },
+            {
+              "type": "compositionend",
+              "trust": false,
+              "data": "پیش‌نویس فارسی برای خروج با انصراف",
+              "isComposing": null,
+              "key": null
+            },
+            {
+              "type": "blur",
+              "trust": true,
+              "data": null,
+              "isComposing": null,
+              "key": null
+            }
+          ],
+          "writes": [
+            {
+              "method": "PUT",
+              "path": "/api/v1/pages",
+              "status": 200
+            },
+            {
+              "method": "PUT",
+              "path": "/api/v1/pages",
+              "status": 200
+            }
+          ]
+        },
+        "explicitHostDiscard": {
+          "after": {
+            "state": {
+              "editor": false,
+              "dashboard": true,
+              "input": false,
+              "discard": false,
+              "continueEditing": false,
+              "dialog": false
+            },
+            "rev": 8,
+            "text": "متن شاهد ۱۱۷",
+            "pending": null,
+            "events": [
+              {
+                "type": "compositionstart",
+                "trust": true,
+                "data": "متن شاهد ۱۱۷",
+                "isComposing": null,
+                "key": null
+              },
+              {
+                "type": "compositionupdate",
+                "trust": true,
+                "data": "متن آزمایشی پیش‌ویرایش در تغییر بخش",
+                "isComposing": null,
+                "key": null
+              },
+              {
+                "type": "beforeinput",
+                "trust": true,
+                "data": "متن آزمایشی پیش‌ویرایش در تغییر بخش",
+                "isComposing": true,
+                "key": null
+              },
+              {
+                "type": "input",
+                "trust": true,
+                "data": "متن آزمایشی پیش‌ویرایش در تغییر بخش",
+                "isComposing": true,
+                "key": null
+              },
+              {
+                "type": "compositionupdate",
+                "trust": true,
+                "data": "پیش‌نویس فارسی برای خروج با انصراف",
+                "isComposing": null,
+                "key": null
+              },
+              {
+                "type": "beforeinput",
+                "trust": true,
+                "data": "پیش‌نویس فارسی برای خروج با انصراف",
+                "isComposing": true,
+                "key": null
+              },
+              {
+                "type": "input",
+                "trust": true,
+                "data": "پیش‌نویس فارسی برای خروج با انصراف",
+                "isComposing": true,
+                "key": null
+              },
+              {
+                "type": "compositionend",
+                "trust": false,
+                "data": "پیش‌نویس فارسی برای خروج با انصراف",
+                "isComposing": null,
+                "key": null
+              },
+              {
+                "type": "blur",
+                "trust": true,
+                "data": null,
+                "isComposing": null,
+                "key": null
+              }
+            ],
+            "writes": [
+              {
+                "method": "PUT",
+                "path": "/api/v1/pages",
+                "status": 200
+              },
+              {
+                "method": "PUT",
+                "path": "/api/v1/pages",
+                "status": 200
+              },
+              {
+                "method": "PUT",
+                "path": "/api/v1/pages",
+                "status": 200
+              }
+            ]
+          },
+          "noWrite": false
+        },
+        "afterExit": {
+          "state": {
+            "editor": false,
+            "dashboard": true,
+            "input": false,
+            "discard": false,
+            "continueEditing": false,
+            "dialog": false
+          },
+          "rev": 8,
+          "text": "متن شاهد ۱۱۷",
+          "pending": null,
+          "events": [
+            {
+              "type": "compositionstart",
+              "trust": true,
+              "data": "متن شاهد ۱۱۷",
+              "isComposing": null,
+              "key": null
+            },
+            {
+              "type": "compositionupdate",
+              "trust": true,
+              "data": "متن آزمایشی پیش‌ویرایش در تغییر بخش",
+              "isComposing": null,
+              "key": null
+            },
+            {
+              "type": "beforeinput",
+              "trust": true,
+              "data": "متن آزمایشی پیش‌ویرایش در تغییر بخش",
+              "isComposing": true,
+              "key": null
+            },
+            {
+              "type": "input",
+              "trust": true,
+              "data": "متن آزمایشی پیش‌ویرایش در تغییر بخش",
+              "isComposing": true,
+              "key": null
+            },
+            {
+              "type": "compositionupdate",
+              "trust": true,
+              "data": "پیش‌نویس فارسی برای خروج با انصراف",
+              "isComposing": null,
+              "key": null
+            },
+            {
+              "type": "beforeinput",
+              "trust": true,
+              "data": "پیش‌نویس فارسی برای خروج با انصراف",
+              "isComposing": true,
+              "key": null
+            },
+            {
+              "type": "input",
+              "trust": true,
+              "data": "پیش‌نویس فارسی برای خروج با انصراف",
+              "isComposing": true,
+              "key": null
+            },
+            {
+              "type": "compositionend",
+              "trust": false,
+              "data": "پیش‌نویس فارسی برای خروج با انصراف",
+              "isComposing": null,
+              "key": null
+            },
+            {
+              "type": "blur",
+              "trust": true,
+              "data": null,
+              "isComposing": null,
+              "key": null
+            }
+          ],
+          "writes": [
+            {
+              "method": "PUT",
+              "path": "/api/v1/pages",
+              "status": 200
+            },
+            {
+              "method": "PUT",
+              "path": "/api/v1/pages",
+              "status": 200
+            },
+            {
+              "method": "PUT",
+              "path": "/api/v1/pages",
+              "status": 200
+            }
+          ]
+        }
+      },
+      "finalSave": {
+        "http": {
+          "status": 200,
+          "path": "/api/v1/pages"
+        },
+        "before": {
+          "rev": 8,
+          "rootSHA": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "folio": "portfolio-original",
+          "pageIds": [
+            "rr117-page",
+            "rr117-second"
+          ],
+          "pageRev": 8,
+          "text": "متن شاهد ۱۱۷",
+          "pageSHA": "d4d8d165595180ef2c3cbc3860237c6100e203a3b1b67090640d4d2c42d93b75",
+          "siblingSHA": "42f40c5643a74dc889c98ea231804fb4fba832d12708446a59a06a0207ab921b",
+          "secondPageSHA": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "locked": false,
+          "integrity": "ok",
+          "fk": []
+        },
+        "after": {
+          "rev": 9,
+          "rootSHA": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "folio": "portfolio-original",
+          "pageIds": [
+            "rr117-page",
+            "rr117-second"
+          ],
+          "pageRev": 9,
+          "text": "متن فارسی نهایی با نیم‌فاصله",
+          "pageSHA": "57b96007e6cf9eb146d8d40815d63f3e6b7bfb504a3972cdfcc4c1d4accc80b3",
+          "siblingSHA": "42f40c5643a74dc889c98ea231804fb4fba832d12708446a59a06a0207ab921b",
+          "secondPageSHA": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "locked": false,
+          "integrity": "ok",
+          "fk": []
+        },
+        "visibleAfterTrueReload": true,
+        "followupWrites": 0
+      }
+    },
+    "health": {
+      "status": "ready",
+      "service": "NSP.Portfolio.Server",
+      "schema": 3,
+      "databaseProvider": "SQLite",
+      "version": "449.0.0",
+      "browserVersion": 449,
+      "protocol": "http",
+      "releaseId": null,
+      "commit": null
+    },
+    "browser": "151.0.7922.34",
+    "utc": "2026-12-17T07:59:12.523Z"
+  }
+}
