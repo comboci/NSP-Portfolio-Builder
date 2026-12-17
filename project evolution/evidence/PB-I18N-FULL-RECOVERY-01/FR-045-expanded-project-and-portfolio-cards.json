@@ -1,0 +1,42 @@
+{
+  "task": "I18N-FR-045",
+  "timestamp": "2026-12-17T14:56:31.719Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "a108957be48511c5475abf38f11b520b4002e257",
+  "status": "PASS",
+  "scope": "Localized expanded Project/Portfolio card help, menu accessible label and empty-state; retain user-authored title and expansion state.",
+  "trace": [
+    "app-bootstrap.js adds explicit synthetic-known card name slot (escaped user data) and empty-system-message selector, unchanged existing native actions",
+    "language.tsx scoped UI selectors only, translates help and prefix independently of actual name"
+  ],
+  "version": "479.0.0",
+  "nativeBuild": "Isolated Release build 0 compiler warnings/errors, proof 16 required files.",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "observations": [
+      {
+        "test": "expanded-en",
+        "sha256": "b06d62779085f42c8f95f988ecb2b90590ea57bace276914cc47ec54bf671461"
+      },
+      {
+        "test": "expanded-fa",
+        "sha256": "13b4708e534acb0afc78f4d94db3333614e379cdd36e266801522d5ae1de1817"
+      },
+      {
+        "test": "empty-en",
+        "sha256": "de5387447df4b63b7906f05153d3b5647b0bd0f7f574a093085345eff2c0f662"
+      },
+      {
+        "test": "empty-fa",
+        "sha256": "1d324ad10cf0ee221a7c910025548680feede9e045e6e5b3285facb2a691ba7f"
+      }
+    ],
+    "localizedHelpAndMenuName": true,
+    "exactCustomNamePreserved": true,
+    "expansionPreserved": true,
+    "sameSqlRevisionAndPayloadUnderSwitch": true,
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "limitations": "Actual Chromium tests normal expansion and both locale labels/empty states, fixtures seeded via authorized isolated Workspace HTTP API. Project name and stored payload byte-stable after toggling. Every action behavior tested separately later."
+}

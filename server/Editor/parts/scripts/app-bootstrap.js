@@ -2240,7 +2240,7 @@ function v76Projects(){
       '<div class="v258-pf-actions">'+
       '<button type="button" class="btn" onclick="'+edit+'" title="باز کردن پورتفولیو در طراح صفحات">باز کردن</button>'+
       '<button type="button" class="btn danger" onclick="'+link('v77DeletePortfolio',project.id,pf.id)+'">حذف</button>'+
-      '<details class="v223-pf-tools"><summary aria-label="سایر عملیات پورتفولیو '+esc(pf.name)+'">•••</summary><div class="v223-pf-menu">'+
+      '<details class="v223-pf-tools"><summary data-pb-portfolio-more="'+esc(pf.name)+'" aria-label="سایر عملیات پورتفولیو '+esc(pf.name)+'">•••</summary><div class="v223-pf-menu">'+
       '<button type="button" onclick="'+link('v77RenamePortfolio',project.id,pf.id)+'">تغییر نام</button>'+
       '<button type="button" onclick="'+link('v77CopyPortfolio',project.id,pf.id)+'">کپی</button>'+
       '<button type="button" onclick="'+link('v111ExportPortfolio',project.id,pf.id)+'">خروجی پورتفولیو</button>'+
@@ -2249,7 +2249,7 @@ function v76Projects(){
       '<div id="'+esc(panelId)+'" class="v243-pf-pages"'+(pagesExpanded?'':' hidden')+'>'+
       (pagesExpanded?v285PortfolioPageTable(project.id,pf.id,pages):'')+
       '</div></div>';
-    }).join(''):'<p class="muted">این پروژه هنوز پورتفولیو ندارد.</p>')+'</div>':'';
+    }).join(''):'<p class="muted" data-pb-portfolio-empty>این پروژه هنوز پورتفولیو ندارد.</p>')+'</div>':'';
   return '<div class="v223-project-entry"><div class="v223-project-head">'+
    '<button class="v223-project-arrow" onclick="'+link('v77ToggleProject',project.id)+'" aria-expanded="'+expanded+'">'+(expanded?'▾':'▸')+'</button>'+
    '<button class="v223-project-name" onclick="'+link('v77ToggleProject',project.id)+'">'+v225Icon('project')+
