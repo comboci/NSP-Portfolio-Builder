@@ -1,0 +1,144 @@
+--- a/server/Editor/parts/scripts/v288-continuous-canvas.js
++++ b/server/Editor/parts/scripts/v288-continuous-canvas.js
+@@ -2,7 +2,7 @@
+ (function(){
+  'use strict';
+  const V=window.V13;
+- let mounted=null,frame=0,serial=0,opening=false,transition=null,historyReveal=null;
++ let mounted=null,frame=0,serial=0,opening=false,transition=null,historyReveal=null,hotelRefreshView=null;
+  function eligible(){
+   const c=V.mediaContext?.current?.();
+   return tab==='visual'&&V.pageEditScope==='project'&&c?.type==='page'&&c.portfolioId!=='@template'&&
+@@ -155,6 +155,55 @@
+    if(remaining>1)settleHistoryReveal(token,remaining-1);
+    else historyReveal=null;
+   });
++ }
++ function cancelHotelRefreshView(event){if(event.isTrusted)hotelRefreshView=null;}
++ // Only an explicit Hotel Context refresh may arm this one-shot correction.
++ // Unrelated renders and moved, inactive, or offscreen editing pages are not eligible.
++ for(const type of ['pointerdown','wheel','touchstart','keydown','resize'])window.addEventListener(type,cancelHotelRefreshView,true);
++ V.v397BeginHotelRefreshView=function(contextId){
++  const m=mounted;
++  hotelRefreshView=null;
++  if(!valid(m)||activeOffscreen(m)||!m.scroll.scrollTop||
++     m.pages.find(p=>p.id===m.active)?.nspRepeat?.contextId!==contextId)return null;
++  return hotelRefreshView={owner:m.owner,scope:m.scope,id:m.active,contextId,zoom:m.stack.style.zoom,ready:false};
++ };
++ V.v397CompleteHotelRefreshView=function(token,success){
++  if(!token||token!==hotelRefreshView)return;
++  const m=mounted;
++  if(!success||!valid(m)||m.owner!==token.owner||m.scope!==token.scope||m.active!==token.id||
++     m.stack.style.zoom!==token.zoom){hotelRefreshView=null;return;}
++  token.ready=true;
++  token.until=performance.now()+1600;
++ };
++ function settleHotelRefreshView(m,old,same){
++  const token=hotelRefreshView;
++  if(!token||!token.ready)return;
++  const top=old?.top;
++  if(!same||m.owner!==token.owner||m.scope!==token.scope||m.active!==token.id||
++     m.stack.style.zoom!==token.zoom||old?.active!==token.id||
++     m.pages.find(p=>p.id===m.active)?.nspRepeat?.contextId!==token.contextId||
++     !top||m.scroll.scrollTop!==top){hotelRefreshView=null;return;}
++  if(token.surface){hotelRefreshView=null;return;}
++  token.surface=m;
++  const left=old.left;
++  function stop(){if(hotelRefreshView===token)hotelRefreshView=null;}
++  function check(frames){
++   requestAnimationFrame(()=>{
++    if(token!==hotelRefreshView)return;
++    if(!valid(m)||performance.now()>token.until||m.stack.style.zoom!==token.zoom||
++       m.active!==token.id||m.scroll.scrollTop!==0&&m.scroll.scrollTop!==top){stop();return;}
++    // The scoped native surface received its old position synchronously in mount.
++    // The host can clear that position when it attaches the surface to the visible tree.
++    // Repair only that precise zero reset; never overwrite another scroll position.
++    if(m.scroll.scrollTop===0&&m.scroll.clientHeight&&m.scroll.scrollHeight>m.scroll.clientHeight&&activeOffscreen(m)){
++     stop();m.scroll.scrollTop=top;
++     if(m.scroll.scrollLeft===0)m.scroll.scrollLeft=left;
++     syncVisible(m,true);scheduleFrame(m);return;
++    }
++    if(frames>1)check(frames-1);else stop();
++   });
++  }
++  check(8);
+  }
+  function revealEditHint(m){
+   syncVisible(m,true);
+@@ -264,6 +313,7 @@
+   if(preserve){scroll.scrollLeft=transition.left;scroll.scrollTop=transition.top;}
+   else if(same&&old.active===active){scroll.scrollLeft=old.left;scroll.scrollTop=old.top;}
+   else scrollTo(m,active,true);
++  settleHotelRefreshView(m,old,same);
+   if(sidebar){
+    if(same)sidebar.scrollTop=old.sidebarTop;
+    for(const row of m.rowById.values()){
+--- a/server/Editor/parts/scripts/nsp-hotel-context-ui.js
++++ b/server/Editor/parts/scripts/nsp-hotel-context-ui.js
+@@ -60,6 +60,7 @@
+   const definition=profileOf(p,c);
+   if(source==='query'&&(!definition||definition.entity!=='projects'))return false;
+   if(jobFor(p,id)?.state==='Loading')return false;
++  const viewport=automatic?null:V.v397BeginHotelRefreshView?.(id);
+   const job=newJob(p,id,sig,'snapshot');N.patch();
+   if(p===N.pfc())V.editor.nspRefresh?.(p.pages.map(pg=>pg.id),{activeOnly:true});
+   try{
+@@ -98,7 +99,9 @@
+   }catch(error){job.state='Failed';job.error=String(error.message||error);return false;}
+   finally{
+    if(job.state==='Loading'){job.state='Failed';job.error='The selected profile or portfolio changed; previous data retained.';}
+-   if(jobs.get(k)===job&&state===owner&&state.activeWorkspaceId===workspace&&N.storeBy(p.id)===p){N.patch();V.editor.nspRefresh?.(p.pages.map(pg=>pg.id));}
++   const current=jobs.get(k)===job&&state===owner&&state.activeWorkspaceId===workspace&&N.storeBy(p.id)===p;
++   V.v397CompleteHotelRefreshView?.(viewport,current&&job.state==='Loaded');
++   if(current){N.patch();V.editor.nspRefresh?.(p.pages.map(pg=>pg.id));}
+   }
+  }
+  // Live is refreshed when entering a portfolio, changing its source/mode or
+--- a/deployment.manifest.json
++++ b/deployment.manifest.json
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 1,
+-  "version": "444.0.0",
++  "version": "445.0.0",
+   "backend": {
+     "project": "server/NSP.Portfolio.Server.csproj"
+   },
+--- a/server/NSP.Portfolio.Server.csproj
++++ b/server/NSP.Portfolio.Server.csproj
+@@ -5,7 +5,7 @@
+     <ImplicitUsings>enable</ImplicitUsings>
+     <AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>
+     <AssemblyName>NSP.Portfolio.Server</AssemblyName>
+-    <Version>444.0.0</Version>
++    <Version>445.0.0</Version>
+     <!-- These are local diagnostic/evidence roots, not application inputs.
+          Keep the SDK's default exclusions and native incremental decisions.
+          Do not exclude the embedded scripts/schema or linked EditorSource. -->
+--- a/server/Frontend/package.json
++++ b/server/Frontend/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "@nsp/portfolio-module",
+-  "version": "444.0.0",
++  "version": "445.0.0",
+   "private": true,
+   "type": "module",
+   "exports": { ".": { "types": "./src/contracts.ts", "import": "./dist/portfolio-module.js" } },
+--- a/server/Frontend/package-lock.json
++++ b/server/Frontend/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "@nsp/portfolio-module",
+-  "version": "444.0.0",
++  "version": "445.0.0",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "@nsp/portfolio-module",
+-      "version": "444.0.0",
++      "version": "445.0.0",
+       "dependencies": {
+         "@ant-design/cssinjs": "1.24.0",
+         "@ant-design/icons": "5.6.1",

@@ -16351,14 +16351,14 @@
         "Repeat the exact linked control on a disposable workspace before and after the narrow fix; preserve original behavior and publish verified results only.",
         "Capture real browser output and persisted/unchanged revision where visually applicable."
       ],
-      "observed": "Real V400 tests 43/120 switch to expected last active DOM ID, but viewport after switch still renders front cover (identical PNG SHA); 120 first visibility locator returned active page at y=3735900.75 CSS px. Final SQLite last-page rename did persist. Timing/viewport issue, cause not proven. Confirmed scoped exact V444 actual native ordinary pointer selection of owned derived project 1002, distinct from fixed-cover active case. Pre-click selected active identity, actual name and clipped paper hit (1,002,822 px²). Trusted Refresh +49ms, HTTP200 +954ms, direct exact 40 IDs and rev6→7 +2261ms. Fresh matching sync +3240ms, same surviving exact active paper ID and name attached; scrollTop 3363→0, paper top 259→3663 with scroller y76–1367, clipped area 0/no hit through +8955ms while RAF continued. Negative baseline only; no new screenshot captured and no patch. Independent narrow active-page correction still pending, strict parent performance FAIL.",
+      "observed": "Real V400 tests 43/120 switch to expected last active DOM ID, but viewport after switch still renders front cover (identical PNG SHA); 120 first visibility locator returned active page at y=3735900.75 CSS px. Final SQLite last-page rename did persist. Timing/viewport issue, cause not proven. Confirmed scoped exact V444 actual native ordinary pointer selection of owned derived project 1002, distinct from fixed-cover active case. Pre-click selected active identity, actual name and clipped paper hit (1,002,822 px²). Trusted Refresh +49ms, HTTP200 +954ms, direct exact 40 IDs and rev6→7 +2261ms. Fresh matching sync +3240ms, same surviving exact active paper ID and name attached; scrollTop 3363→0, paper top 259→3663 with scroller y76–1367, clipped area 0/no hit through +8955ms while RAF continued. Negative baseline only; no new screenshot captured and no patch. Independent narrow active-page correction still pending, strict parent performance FAIL. Exact V445 fixes uninterrupted successful explicit Refresh for the same surviving selected derived page: real pointer +58ms, HTTP200 and 40 IDs +911ms, SQLite rev7 +2390ms; active still owned 1002, fresh status +3339ms, full clipped 1002822 px² and original scrollTop3363 preserved through bounded endpoint. Independent fixed active cover normal scroll to 0 unchanged. When trusted wheel moves the viewport during a held request, guard cancels/no restoration of stale original 3363; later default zero-reset on that separate intervened route remains open as RR-422. Each real branch had one snapshot POST + one workspace PUT and unchanged 3 fixed pages,5 assets, peers; no product-wide performance or universal manual-scroll guarantee.",
       "expected": "Can actually see and interact with selected target page in viewport; assert document ID from hit tests/geometry, then measure first useful paint and last-page actionability separately from DOM and save/UI timing. Verify 43/120 exact fresh Chrome, screenshot genuine viewport state and unchanged other pages. Preserve deliberate scrollable regions.",
       "severity": "high",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
-      "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "fix_commit": "8578240b7d684b59b01a8a414c1a5117b44268eb",
+      "fix_version": "V445",
+      "status": "complete",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-287"
@@ -16366,7 +16366,16 @@
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-287/assessment.md",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-397/V444-selected-page/RR397-V444-selected-derived-refresh-viewport.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-397/V444-selected-page/RR397-V444-selected-derived-refresh-viewport.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-397/V445-verified/RR397-V445.patch",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-397/V445-verified/RR397-V445-selected-readback.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-397/V445-verified/RR397-V444-instrumented-owner-trace.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-397/V445-verified/RR397-V445-fixed-cover-and-manual-control.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-397/V445-verified/RR397-V444-actual-offscreen-instrumented.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-397/V445-verified/RR397-V445-derived-after-refresh.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-397/V445-verified/RR397-V445-fixed-cover-control.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-397/V445-verified/RR397-V445-manual-wheel-control.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-397/V445-verified/RR397-V445-product-readback.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -16381,7 +16390,8 @@
         "server/Editor/parts/scripts/editor-engine.js",
         "server/Editor/parts/scripts/v134-thumbnail-virtualization.js",
         "server/Frontend/src/legacy-surface.tsx"
-      ]
+      ],
+      "notes": "PASS only for successful uninterrupted explicit selected-derived Refresh; RR-287 strict performance remains FAIL and separate manual intervening path requires RR-422."
     },
     {
       "id": "RR-398",
@@ -17571,6 +17581,49 @@
         "server/Editor/parts/scripts/app-bootstrap.js",
         "Portfolio Instruction/assets/honeywell-cover.webp"
       ]
+    },
+    {
+      "id": "RR-422",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 332,
+      "phase": "19-FOLLOW-UP",
+      "title": "Determine viewport behavior after intentional navigation during a pending Hotel Refresh",
+      "type": "runtime_follow_up",
+      "screen_or_flow": "Native Hotel Context Refresh while user moves viewport",
+      "reproduction_steps": [
+        "Use only the disposable owned native product, SQLite and isolated Office simulator. Compare same selected object without user movement, and genuine deliberate wheel or page navigation while a valid response is held.",
+        "Verify separately browser selected ID, viewport top and visible paper clip, native loaded/SQL/HTTP, and whether late work overrides the settled user view. Trace the precise owner before any change; do not broaden RR-397 next-frame restoration."
+      ],
+      "observed": "V445 delayed normal Refresh control observed genuine wheel moving scrollTop 3363 to 3093; candidate correctly did not restore stale original 3363, but independent default viewport later moved to 0 after successful commit. Fixed-cover control unchanged. Intent and causal owner of subsequent default reset remain open.",
+      "expected": "Evidence-backed characterization of user-selected viewport behavior under a pending refresh; do not revive stale pre-action scroll or overwrite explicit navigation. Repair only a confirmed scoped requirement regression with a matched positive and negative retest.",
+      "severity": "medium",
+      "source_commit": "8578240b7d684b59b01a8a414c1a5117b44268eb",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-397"
+      ],
+      "evidence_required": "Exact same fixture, trusted UI/events and real SQLite/API/viewport evidence; no aggregate performance implication.",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-397/V445-verified/RR397-V445-fixed-cover-and-manual-control.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-397/V445-verified/RR397-V445-manual-wheel-control.png"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-17",
+      "updated_at": "2026-12-17",
+      "source_paths": [
+        "server/Editor/parts/scripts/v288-continuous-canvas.js",
+        "server/Editor/parts/scripts/nsp-hotel-context-ui.js"
+      ]
     }
   ],
   "defects": [],
@@ -18637,7 +18690,8 @@
       "RR-418",
       "RR-419",
       "RR-420",
-      "RR-421"
+      "RR-421",
+      "RR-422"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -18645,13 +18699,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-397",
+    "current_task": "RR-422",
     "execution_summary": {
-      "PASS": 297,
+      "PASS": 298,
       "BLOCKED": 9,
-      "FAIL": 15,
+      "FAIL": 14,
       "IN_PROGRESS": 1,
-      "NOT_RUN": 9
+      "NOT_RUN": 10
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -18815,13 +18869,14 @@
       "RR-418",
       "RR-419",
       "RR-420",
-      "RR-421"
+      "RR-421",
+      "RR-422"
     ],
-    "follow_up_count": 131,
-    "candidate_commit": "e43db024e67a6ee58ef1b4db965a8070e8b4b1fb",
-    "candidate_tree": "46a7b4f36d0719e82365e1e046b49d6e1e3d951a",
-    "candidate_version": "V444",
-    "latest_interim_build_source_commit": "e43db024e67a6ee58ef1b4db965a8070e8b4b1fb",
-    "latest_interim_build_dll_sha256": "63ba63cfda9f039811d26b27fd7c2190da4818ea1ec586e13a8ba5fb34014e43"
+    "follow_up_count": 132,
+    "candidate_commit": "8578240b7d684b59b01a8a414c1a5117b44268eb",
+    "candidate_tree": "95bb57db2e66d4f5bbe2be7f9e11382660b9f934",
+    "candidate_version": "V445",
+    "latest_interim_build_source_commit": "8578240b7d684b59b01a8a414c1a5117b44268eb",
+    "latest_interim_build_dll_sha256": "2114f89d18790cc558d0183c8fffa4ef3f1dd2fa3b961560b808f21b3766b8b5"
   }
 }
