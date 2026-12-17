@@ -1,0 +1,78 @@
+{
+  "task": "I18N-FR-042",
+  "timestamp": "2026-12-17T14:51:19.221Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "fb65c05080c967305f00deebde2ebb347dbd6d7c",
+  "status": "PASS",
+  "scope": "Localize known missing and explicitly generated Project Details author metadata without translating custom or historically ambiguous text.",
+  "trace": [
+    "Factory records local-default only when there is no browser-configured author; explicitly entered matching name records custom. Role/authorization not derived from marker.",
+    "Marker travels across project creation, switch, copy, deletion promotion and existing duplicate handling; explicit creator edit handles rollback. Scoped server promotion preserves marker alongside previously compared author metadata.",
+    "React translates only verified missing author or exact stored known default + origin sentinel; custom, historical unmarked and contradictory raw values remain unchanged."
+  ],
+  "version": "476.0.0",
+  "nativeBuild": "Isolated Release build 0 compiler warnings/errors, proof 16 required files.",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "observations": [
+      {
+        "case": "missing",
+        "en": "Not recorded",
+        "fa": "ثبت نشده",
+        "sqlRevision": 2,
+        "unchangedBytes": true,
+        "enPngSHA256": "6c55a8ac6b1735dca257ec3e6e21b3e60df35910ef7692c66546047660934aa0",
+        "faPngSHA256": "647b80beeba554f9d3c9d255892d35251929a21e4c50370cd702fbc8a0afb402"
+      },
+      {
+        "case": "generated",
+        "en": "Local user",
+        "fa": "کاربر محلی",
+        "sqlRevision": 3,
+        "unchangedBytes": true,
+        "enPngSHA256": "89f4e7ec7352fbde815e33fd33380551f9f5182169c7b2792d10e00b226c6044",
+        "faPngSHA256": "ddde8043eb9d074bb2d243ca4e43bc54c695d4ae68aea94719b07ca66f201dca"
+      },
+      {
+        "case": "custom-same",
+        "en": "کاربر محلی",
+        "fa": "کاربر محلی",
+        "sqlRevision": 4,
+        "unchangedBytes": true,
+        "enPngSHA256": "749b52639cec133623adabcc5d3d9051e7937288644e9687ac3db579d3df6325",
+        "faPngSHA256": "ddde8043eb9d074bb2d243ca4e43bc54c695d4ae68aea94719b07ca66f201dca"
+      },
+      {
+        "case": "legacy-unmarked",
+        "en": "کاربر محلی",
+        "fa": "کاربر محلی",
+        "sqlRevision": 5,
+        "unchangedBytes": true,
+        "enPngSHA256": "749b52639cec133623adabcc5d3d9051e7937288644e9687ac3db579d3df6325",
+        "faPngSHA256": "ddde8043eb9d074bb2d243ca4e43bc54c695d4ae68aea94719b07ca66f201dca"
+      },
+      {
+        "case": "custom-missing-word",
+        "en": "ثبت نشده",
+        "fa": "ثبت نشده",
+        "sqlRevision": 6,
+        "unchangedBytes": true,
+        "enPngSHA256": "3d447f28a03812b6bcfd81369481c59fbfba6f32522dac247173bb1b53610c36",
+        "faPngSHA256": "aba7f8f0fe7da542ac652d530461c3119cb37713e4a430544bac5943b356390a"
+      },
+      {
+        "case": "contradictory-marker",
+        "en": "نام کاربر ۴۲",
+        "fa": "نام کاربر ۴۲",
+        "sqlRevision": 7,
+        "unchangedBytes": true,
+        "enPngSHA256": "1d978a367a2aab453af77bea5bcd804ed81e0f88d9ad0fd9736128eb0993de05",
+        "faPngSHA256": "11a077acd4a3a431ee3b902d90b9262048eb7f01188661582d62057e55e34dda"
+      }
+    ],
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "unit": "206 actual source-linked policy checks. New two cases: preserves marker as part of promotion; rejects changing it during scoped deletion. Actual factory source tested for absent, explicit same string, blank and denied browser storage.",
+  "limitations": "Browser fixtures were authored using normal isolated Workspace HTTP CAS and validated display and SQLite unchanged during locale change. Full create/copy/restore UI remains later. Existing historically unmarked titles/creators are not rewritten. Project Dates formatting FR043."
+}

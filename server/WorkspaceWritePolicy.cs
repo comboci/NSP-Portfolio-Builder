@@ -11,7 +11,7 @@ internal static class WorkspaceWritePolicy
         ["templates","styleLibrary","globalImageAlbums","templateCategories","globalQueries","globalImageLibrary"];
     private static readonly HashSet<string> NonProjectFields = new(
         [..SharedFields,"globalTemplates","projectWorkspaces","activeWorkspaceId","activeWorkspaceName",
-         "activeWorkspaceCreator","activeWorkspaceCreatedAt","projectRegistryEmpty","savedAt","schemaVersion","pages"],
+         "activeWorkspaceCreator","activeWorkspaceCreatorKind","activeWorkspaceCreatedAt","projectRegistryEmpty","savedAt","schemaVersion","pages"],
         StringComparer.Ordinal);
 
     private static void Object(JsonElement value,string label)
@@ -296,7 +296,7 @@ internal static class WorkspaceWritePolicy
         if(target!=priorActive)
         {
             Unchanged(nextActive==priorActive&&EqualProjectData(prior,next));
-            foreach(var field in new[]{"activeWorkspaceName","activeWorkspaceCreator","activeWorkspaceCreatedAt"})
+            foreach(var field in new[]{"activeWorkspaceName","activeWorkspaceCreator","activeWorkspaceCreatorKind","activeWorkspaceCreatedAt"})
                 Unchanged(EqualField(prior,next,field));
         }
         else if(nextActive is not null)
@@ -309,6 +309,8 @@ internal static class WorkspaceWritePolicy
             Unchanged(Text(promoted,"name")==Text(next,"activeWorkspaceName"));
             Unchanged((Text(promoted,"createdBy")??Text(data,"activeWorkspaceCreator")??"")==
                       (Text(next,"activeWorkspaceCreator")??""));
+            Unchanged((Text(promoted,"createdByKind")??Text(data,"activeWorkspaceCreatorKind")??"")==
+                      (Text(next,"activeWorkspaceCreatorKind")??""));
             Unchanged((Text(promoted,"createdAt")??Text(data,"activeWorkspaceCreatedAt")??"")==
                       (Text(next,"activeWorkspaceCreatedAt")??""));
         }

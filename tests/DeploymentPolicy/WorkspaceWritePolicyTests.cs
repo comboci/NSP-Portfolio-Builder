@@ -41,6 +41,16 @@ internal static class WorkspaceWritePolicyTests
         promoted["projectWorkspaces"]=new JsonArray();promoted["globalImageLibrary"]=source["globalImageLibrary"]!.DeepClone();
         WorkspaceWritePolicy.ValidateDeletion(prior,promoted.ToJsonString(),"a");
         check(true,"active deletion promotes an unchanged project");
+        var authoredSource=Copy(prior);
+        authoredSource["projectWorkspaces"]![0]!["createdBy"]="کاربر محلی";
+        authoredSource["projectWorkspaces"]![0]!["createdByKind"]="local-default";
+        var authoredPromotion=Copy(promoted.ToJsonString());
+        authoredPromotion["activeWorkspaceCreator"]="کاربر محلی";
+        authoredPromotion["activeWorkspaceCreatorKind"]="local-default";
+        WorkspaceWritePolicy.ValidateDeletion(authoredSource.ToJsonString(),authoredPromotion.ToJsonString(),"a");
+        check(true,"active promotion preserves creator provenance");
+        authoredPromotion["activeWorkspaceCreatorKind"]="custom";
+        Reject(()=>WorkspaceWritePolicy.ValidateDeletion(authoredSource.ToJsonString(),authoredPromotion.ToJsonString(),"a"),"active promotion cannot rewrite creator provenance");
         promoted["title"]="changed";
         Reject(()=>WorkspaceWritePolicy.ValidateDeletion(prior,promoted.ToJsonString(),"a"),"active deletion cannot change promoted project");
         promoted["title"]="B";promoted["globalImageLibrary"]=new JsonArray();

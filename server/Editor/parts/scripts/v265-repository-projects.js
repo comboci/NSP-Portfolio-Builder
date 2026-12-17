@@ -279,14 +279,17 @@ function v277PrepareOpen(payload,owner){
  for(const album of core.imageAlbums||[])album.imageIds=(album.imageIds||[]).map(id=>privateRemap.get(id)||id);
  core.globalImageAlbums=v13Copy(state.globalImageAlbums||[]);
  if(duplicate){
-  core.activeWorkspaceCreator??=duplicate.createdBy??duplicate.data.activeWorkspaceCreator;
+  if(core.activeWorkspaceCreator==null){
+   core.activeWorkspaceCreator=duplicate.createdBy??duplicate.data.activeWorkspaceCreator;
+   core.activeWorkspaceCreatorKind=duplicate.createdBy!=null?duplicate.createdByKind:duplicate.data.activeWorkspaceCreatorKind;
+  }
   core.activeWorkspaceCreatedAt??=duplicate.createdAt??duplicate.data.activeWorkspaceCreatedAt;
  }
  if(!shared.templateCategories.length)delete shared.templateCategories;
  const target=v13NormalizeProject(Object.assign(core,shared));
  const original=state,oldSelected=selected;
  const registry=state.projectWorkspaces.filter(p=>p.id!==duplicate?.id);
- if(state.projectRegistryEmpty!==true&&state.activeWorkspaceId!==duplicate?.id)registry.push({id:state.activeWorkspaceId,name:state.activeWorkspaceName,createdBy:state.activeWorkspaceCreator,createdAt:state.activeWorkspaceCreatedAt,data:v76CoreSnapshot()});
+ if(state.projectRegistryEmpty!==true&&state.activeWorkspaceId!==duplicate?.id)registry.push({id:state.activeWorkspaceId,name:state.activeWorkspaceName,createdBy:state.activeWorkspaceCreator,createdByKind:state.activeWorkspaceCreatorKind,createdAt:state.activeWorkspaceCreatedAt,data:v76CoreSnapshot()});
  target.projectRegistryEmpty=false;target.activeWorkspaceId=duplicate?.id||v291ProjectFileId(payload.project)||uid();target.activeWorkspaceName=name;target.projectWorkspaces=registry;
 
   return {original,oldSelected,target,duplicate,owner,revision:window.V13.workspaceRevision,ownerPayload:JSON.stringify(owner),committed:false};

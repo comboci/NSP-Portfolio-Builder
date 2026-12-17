@@ -372,6 +372,8 @@ const words:Record<string,string>={
  "نام صفحه": "Page name",
  "تاریخ ایجاد": "Created on",
  "ایجادکننده": "Created by",
+ "ثبت نشده": "Not recorded",
+ "کاربر محلی": "Local user",
  "قالب صفحه": "Page template",
  "بدون قالب": "No template",
  "هنوز صفحه‌ای برای این پورتفولیو ساخته نشده است.": "This portfolio has no pages yet.",
