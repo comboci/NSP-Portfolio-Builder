@@ -1,6 +1,7 @@
 'use strict';
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
+const vm=require('node:vm');
 const fs=require('node:fs'),path=require('node:path');
 const {readEditorPart}=require('./assemble-editor.cjs');
 const root=path.resolve(__dirname,'../..');
@@ -123,4 +124,66 @@ test('thumbnail scope and checked native print rules remain explicit',()=>{
  assert.match(preview,/inertBackground\.set\(el,el\.inert\)/);
  assert.match(css,/body\.v37-print-active>:not\(#v37-print-snapshot\)/);
  assert.match(css,/body:not\(\.v37-print-active\)>#nsp-unchecked-print-notice/);
+});
+
+test('thumbnail observers retire detached editor targets and reentry paints only the new owned stack',()=>{
+ const observers={mutations:[],intersections:[]};
+ function observer(list){
+  return class {
+   constructor(callback,options){this.callback=callback;this.root=options?.root;this.targets=new Set();list.push(this);}
+   observe(target){this.targets.add(target);}
+   disconnect(){this.targets.clear();}
+  };
+ }
+ function stackFor(pageId){
+  const frame={clientWidth:125,clientHeight:150,style:{},dataset:{}};
+  const inner={innerHTML:'',style:{},dataset:{},replaceChildren(){this.innerHTML='';},
+   removeAttribute(name){assert.equal(name,'data-v134-ready');delete this.dataset.v134Ready;}};
+  const row={dataset:{v85Index:'0',v85Page:pageId},querySelector(selector){
+   if(selector==='[data-v134-thumb-inner]')return inner;
+   if(selector==='[data-v134-thumb-frame]')return frame;
+   return null;
+  }};
+  const stack={isConnected:true,contains:node=>node===row,querySelectorAll:selector=>selector==='[data-v85-page]'?[row]:[]};
+  return {stack,row,frame,inner};
+ }
+ const first=stackFor('first-page'),second=stackFor('second-page');
+ const rendered=[],body={},model={activeWorkspaceId:'fixture-project',activePortfolioId:'first-portfolio',
+  pages:[{id:'first-page',title:'First thumbnail'}]};
+ let current=first.stack;
+ const V={resolvePage:()=>({width:595,height:842}),renderDocument:page=>{rendered.push(page.id);return page.title;}};
+ const context=vm.createContext({window:{V13:V},document:{body,activeElement:null,
+  querySelector:selector=>selector==='.v85-page-stack'?current:null},state:model,tab:'visual',render(){},
+  MutationObserver:observer(observers.mutations),IntersectionObserver:observer(observers.intersections)});
+ vm.runInContext(read('v134-thumbnail-virtualization.js'),context,{timeout:1000});
+ const watcher=observers.mutations[0],prior=observers.intersections[0];
+ assert.equal(prior.root,first.stack);
+ assert.equal(watcher.targets.has(body),true);
+ assert.equal(prior.targets.has(first.row),true);
+ prior.callback([{target:first.row,isIntersecting:true}]);
+ assert.equal(first.inner.innerHTML,'First thumbnail');
+ watcher.callback();
+ assert.equal(prior.targets.has(first.row),true,'a connected editor keeps its observer');
+ first.stack.isConnected=false;
+ current=null;
+ context.tab='dashboard';
+ watcher.callback();
+ assert.equal(prior.targets.size,0,'a detached editor must release its thumbnail targets on route exit');
+ assert.equal(watcher.targets.size,0,'the retired stack must also release its detach watcher');
+ current=second.stack;
+ context.tab='visual';
+ model.activePortfolioId='second-portfolio';
+ model.pages=[{id:'second-page',title:'Second thumbnail'}];
+ context.render();
+ assert.equal(observers.intersections.length,2);
+ const active=observers.intersections[1];
+ assert.equal(active.root,second.stack);
+ assert.equal(active.targets.has(second.row),true);
+ assert.equal(watcher.targets.has(body),true);
+ assert.equal(prior.targets.size,0);
+ active.callback([{target:second.row,isIntersecting:true}]);
+ prior.callback([{target:first.row,isIntersecting:false},{target:second.row,isIntersecting:true}]);
+ assert.deepEqual(rendered,['first-page','second-page']);
+ assert.equal(first.inner.innerHTML,'First thumbnail','late retired callback must be ignored');
+ assert.equal(second.inner.innerHTML,'Second thumbnail');
 });
