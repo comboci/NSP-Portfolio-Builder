@@ -1,0 +1,59 @@
+{
+  "task": "I18N-FR-028",
+  "timestamp": "2026-12-17T14:19:55.450Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "94c842cca0bb0c609c4d2ad79695c4efbfc381aa",
+  "status": "PASS",
+  "scope": "Harden real locale observer and React bridge against text changes inside document/editable scopes, including inherited contenteditable, empty value and plaintext-only. Compare same exact matching system string in real application with one ordinary heading positive control, three controlled editable modes and document .paper boundary. No persisted user content is read or written.",
+  "trace": [
+    "language.tsx scoped ownsContent blocks both observer writes and cleanup restoration in protected elements",
+    "legacy-surface.tsx uses native subtree boundary consistently for all authored contenteditable nodes",
+    "actual Template Designer still translates search label and placeholder; only in-page test fixtures inserted, not added to permanent documents"
+  ],
+  "version": "468.0.0",
+  "nativeBuild": "Isolated Release build 0 compiler warnings/errors, proof 16 required files.",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "snapshots": [
+      {
+        "state": "en-start",
+        "name": "Group or template name…",
+        "caption": "Search groups and templates",
+        "typedValue": "",
+        "sha256": "930bcf51e182460f1271fc840361934f7b67de4c862f44493c8c4dcc96faccc5"
+      },
+      {
+        "state": "fa-live",
+        "name": "نام گروه یا قالب...",
+        "caption": "جستجو در گروه‌ها و قالب‌ها",
+        "typedValue": "آزمون FR021",
+        "sha256": "a41fcd3e622256b6903cb4857787826131a794a72fa15e65007b36b237239432"
+      },
+      {
+        "state": "en-return",
+        "name": "Group or template name…",
+        "caption": "Search groups and templates",
+        "typedValue": "آزمون FR021",
+        "sha256": "7364a6f0e8b1bd901774b96ea49157517a52eb1e91e8f11f36b9f437084764f2"
+      }
+    ],
+    "workspaceWrites": [
+      [
+        "startup",
+        "PUT",
+        "/api/v1/workspace",
+        1556
+      ]
+    ],
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0,
+    "samePage": true,
+    "editableModesProtected": [
+      "true",
+      "empty",
+      "plaintext-only"
+    ],
+    "ordinaryHeadingStillLocalized": true
+  },
+  "limitations": "Actual Chromium with injected synthetic text fixtures for editable modes; no full portfolio export or historical user data tolerance claimed in this scope. One startup workspace PUT only, no fixture or locale writes."
+}

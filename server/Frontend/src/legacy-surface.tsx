@@ -160,7 +160,7 @@ export function ImperativeSurface({node,runtime}:{node:HTMLElement;runtime:Portf
        !(runtime.services.permissions?.canWrite?.()===false && original.matches('.danger,.primary')))continue;
     // These tiny authored palette buttons already own their visual, keyboard and pressed state.
     if(original.matches('.v18-color-presets > button.v18-color-swatch[data-v18-color]'))continue;
-    if(original.closest('.pb-ant-island,[contenteditable=true],[data-v13-canvas-host],.paper,.print-zone')||isHidden(original)&&!slots.has(original))continue;
+    if(original.closest('.pb-ant-island,[contenteditable],[data-v13-canvas-host],.paper,.print-zone')||isHidden(original)&&!slots.has(original))continue;
     if(!slots.has(original)){
      const slot=document.createElement('span');slot.className='pb-ant-island';original.after(slot);slots.set(original,slot);
      original.setAttribute('data-pb-original','');original.style.display='none';
@@ -207,7 +207,7 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  // inner transform. A React field-by-field mirror loses that clipping and
  // layout, even though the vector itself is valid. Keep its geometry, dock
  // and associated canvas in one native workspace; controls still use Ant.
- if((node.matches(libraryRoots)&&runtime.services.permissions?.canWrite?.()!==false)||previewPage||node.matches('.v85-portfolio-layout,[data-v13-editor],.v72-crop-stage,.ge08-editor,.print-zone,.paper,#v37-print-snapshot,[contenteditable=true],canvas,svg'))return <ImperativeSurface node={node} runtime={runtime}/>;
+ if((node.matches(libraryRoots)&&runtime.services.permissions?.canWrite?.()!==false)||previewPage||node.matches('.v85-portfolio-layout,[data-v13-editor],.v72-crop-stage,.ge08-editor,.print-zone,.paper,#v37-print-snapshot,[contenteditable],canvas,svg'))return <ImperativeSurface node={node} runtime={runtime}/>;
  if(node.matches('#v222-print-root .v222-print-header strong[data-pb-preview-count]')){
   const name=node.querySelector('[data-pb-preview-name]');
   const label=name?.hasAttribute('data-pb-preview-system-name')?t('صفحه طراحی'):name?.textContent;

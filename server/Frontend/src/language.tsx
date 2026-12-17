@@ -1475,7 +1475,11 @@ function translateTools(host:HTMLElement,en:boolean){
  const portfolioCounts='.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]';
  const dictionary=en?words:faControls;
  const selectors=en?[tools,templateSearch,portfolioCommands,portfolioCounts,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools;
- const skip='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable=true],[data-nsp-tray],.pb-source';
+ // Treat every authored editing subtree as content, including empty and
+ // plaintext-only contenteditable. Inherited editing can start at the host.
+ const protectedContent='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable],.pb-source';
+ const ownsContent=(el:Element|null)=>!!el&&(!!el.closest(protectedContent)||el instanceof HTMLElement&&el.isContentEditable);
+ const skip=protectedContent+',[data-nsp-tray]';
  const attributes=new Map<Element,Map<string,[string,string]>>();
  const usedPrefix='ابتدا شمارهٔ این صفحه‌ها را تغییر دهید — ';
  // Translate page-number shape labels by persisted enum, never by rewriting the option value.
@@ -1521,7 +1525,7 @@ function translateTools(host:HTMLElement,en:boolean){
      !(el.parentElement?.querySelector('option[value="static"]')&&el.parentElement.querySelector('option[value="live"]')))return;
   const definition=el.closest('[data-nsp-insert]');
   if(definition&&!definition.matches('[data-nsp-insert="nsp-hotel-text"],[data-nsp-insert="nsp-hotel-view"],[data-nsp-insert="nsp-hotel-grid"]'))return;
-  if(el.closest('.pb-source,.paper,.print-zone,[contenteditable=true],.v13-page-surface,.v13-document'))return;
+  if(ownsContent(el))return;
   if(!el.matches(tray)&&el.closest(skip))return;
   if(el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches(pageUI)||el.matches(propertyUI)||el.matches(chromeControls)||el.matches(tray)||el.matches('[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-number-properties] input,[data-number-properties] select,.nsp-tool-item')){
    const attrs=el.matches('.v206-library input[data-v137-search]')?['aria-label','title','placeholder']:['aria-label','title'];
@@ -1559,14 +1563,14 @@ function translateTools(host:HTMLElement,en:boolean){
    if(rec.type==='characterData'&&rec.target.parentElement?.matches(selectors))translate(rec.target.parentElement);
   }
   for(const [node,[before,after]] of originals)if(!host.contains(node)){
-   if(node.data===after)node.data=before;
+   if(!ownsContent(node.parentElement)&&node.data===after)node.data=before;
    originals.delete(node);
   }
   for(const [el,saved] of attributes)if(!host.contains(el)){
-   for(const [attr,[before,after]] of saved)if(el.getAttribute(attr)===after)el.setAttribute(attr,before);
+   for(const [attr,[before,after]] of saved)if(!ownsContent(el)&&el.getAttribute(attr)===after)el.setAttribute(attr,before);
    attributes.delete(el);
   }
  });
  observer.observe(host,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder']});
- return ()=>{observer.disconnect();for(const [el,saved] of attributes)for(const [attr,[before,after]] of saved)if(el.getAttribute(attr)===after)el.setAttribute(attr,before);for(const [node,[before,after]] of originals)if(node.data===after)node.data=before;};
+ return ()=>{observer.disconnect();for(const [el,saved] of attributes)for(const [attr,[before,after]] of saved)if(!ownsContent(el)&&el.getAttribute(attr)===after)el.setAttribute(attr,before);for(const [node,[before,after]] of originals)if(!ownsContent(node.parentElement)&&node.data===after)node.data=before;};
 }
