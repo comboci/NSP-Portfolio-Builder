@@ -31,14 +31,19 @@ function Projects({runtime}:{runtime:PortfolioRuntime}){
  const screen=runtime.screen,projects=runtime.engine.bindings.v76ListProjects();
  const entries=[...screen.querySelectorAll<HTMLElement>('.v223-project-entry')];
  const rows=entries.map((node,index)=>({key:String(projects[index]?.id??index),node,name:node.querySelector('.v223-project-name')?.textContent?.trim()||'',
-  metadata:[...node.querySelectorAll('.v230-project-meta > *')].map(item=>item.textContent?.trim()).join(' · '),expanded:node.querySelector('.v223-project-arrow')?.getAttribute('aria-expanded')==='true'}))
+  creator:node.querySelector('[data-pb-project-creator]')?.textContent??'',
+  createdOn:node.querySelector('[data-pb-project-date]')?.textContent??'',
+  portfolioCount:node.querySelector('[data-pb-project-portfolio-count]')?.textContent??'',expanded:node.querySelector('.v223-project-arrow')?.getAttribute('aria-expanded')==='true'}))
   .filter(row=>row.name.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()));
  const actions=screen.querySelector('.v223-projects-bar .toolbar');
  return <><div className="pb-page-title"><Typography.Title level={2}>{t('پروژه‌ها و پورتفولیوها')}</Typography.Title>{actions&&<div className="pb-actions"><Nodes nodes={[...actions.childNodes]} runtime={runtime}/></div>}</div>
   <Input.Search allowClear className="pb-search" placeholder={t('جست‌وجوی پروژه')} aria-label={t('جست‌وجوی پروژه')} value={search} onChange={event=>setSearch(event.target.value)}/>
   <Table className="pb-project-table" size="small" dataSource={rows} rowKey="key" scroll={{x:850}} pagination={{defaultPageSize:15,showSizeChanger:true}} locale={{emptyText:t('پروژه‌ای وجود ندارد.')}} columns={[
    {title:t('نام پروژه'),dataIndex:'name',width:'22%',render:(_value,row)=><Button type="link" className="pb-project-link" onClick={()=>{const trigger=row.node.querySelector<HTMLElement>('.v223-project-arrow');if(trigger)runtime.fire(trigger,'click');}}>{row.name}</Button>},
-   {title:t('اطلاعات ثبت‌شده'),dataIndex:'metadata',width:'28%'},
+   {title:t('اطلاعات ثبت‌شده'),width:'28%',render:(_value,row)=><span>
+    <span data-pb-project-created-by>{t('ایجادکننده')}: <bdi>{row.creator}</bdi></span>{' · '}
+    <span data-pb-project-created-on>{t('تاریخ ایجاد')}: <bdi>{row.createdOn}</bdi></span>{' · '}{row.portfolioCount}
+   </span>},
    {title:t('عملیات'),render:(_value,row)=><div className="pb-actions"><Nodes nodes={[...(row.node.querySelector('.v223-project-buttons')?.childNodes||[])]} runtime={runtime}/></div>}
   ]} expandable={{expandedRowKeys:rows.filter(r=>r.expanded).map(r=>r.key),onExpand:(_expanded,row)=>{const button=row.node.querySelector<HTMLElement>('.v223-project-arrow');if(button)runtime.fire(button,'click');},expandedRowRender:row=><Nodes nodes={[...row.node.childNodes].filter(node=>!(node instanceof Element&&node.classList.contains('v223-project-head')))} runtime={runtime}/>}}/>
  </>;

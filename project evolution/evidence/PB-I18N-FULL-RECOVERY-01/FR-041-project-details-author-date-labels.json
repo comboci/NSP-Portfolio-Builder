@@ -1,0 +1,43 @@
+{
+  "task": "I18N-FR-041",
+  "timestamp": "2026-12-17T14:46:04.513Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "555d658b323eb68b2b034e957f9cbc8ef4fcb393",
+  "status": "PASS",
+  "scope": "Localized Projects Details label and separate Created by and Created on prefixes. Author data and date value untouched.",
+  "trace": [
+    "app-bootstrap.js adds explicit escaped author, pre-formatted date, and count display slots; retains native action controls",
+    "PortfolioApp.tsx stops flattening mixed payloads and localizes the two prefixes only, isolating data direction with bdi. FR042/043/044 cover system names, date calendars and count pluralization"
+  ],
+  "version": "475.0.0",
+  "nativeBuild": "Isolated Release build 0 compiler warnings/errors, proof 16 required files.",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "observations": [
+      {
+        "lang": "en",
+        "authorUnchanged": true,
+        "dateValueUnchanged": true,
+        "sha256": "afd1347d704db1f1b7a8fa275818d35785a44a9ffddeb5a42c8b2a815cc0aa93"
+      },
+      {
+        "lang": "fa",
+        "authorUnchanged": true,
+        "dateValueUnchanged": true,
+        "sha256": "6ac87a78d350d3dad7ea82441da7bb73160d188c73212e437fb174ce27240f38"
+      },
+      {
+        "lang": "en-return",
+        "authorUnchanged": true,
+        "dateValueUnchanged": true,
+        "sha256": "647399595a96d89bd04512189c4761eff4f0cac793d5fcc375b5dab1629fef5e"
+      }
+    ],
+    "explicitSyntheticCreatorUpdate": 200,
+    "workspaceRevisionUnchangedByLocaleSwitch": 2,
+    "sameWorkspaceHash": true,
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "limitations": "Synthetic fixture seeded through actual authenticated Workspace CAS, HTTP 200; creator exactly matches dictionary source but remains unchanged. SQLite payload hash/revision unchanged through switches. Independent Creator-button probe showed no visible modal/write; follow up in FR049/255; not claimed PASS. Third round-trip PNG retained locally."
+}
