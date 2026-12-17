@@ -4111,7 +4111,9 @@
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/manifest.json",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/V441-hard-unmount/RR119-V441-native-hard-unmount-differential.json",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/V441-hard-unmount/RR119-real-host-after-clean.png",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/V441-hard-unmount/RR119-real-mounted-heading.png"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/V441-hard-unmount/RR119-real-mounted-heading.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-420/V442-verified/RR420-V442-native-twenty-cycle-and-guard-bound.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-420/V442-verified/RR420-V442-native-host-after-twenty.png"
       ],
       "owner_verification": {
         "status": "pending",
@@ -4122,7 +4124,7 @@
       },
       "created_at": "2026-12-15",
       "updated_at": "2026-12-17",
-      "notes": "Measured strict resource closeout FAIL, not 20 successful full acceptance tests. RR420 tracks hard-unmount reproduction versus framework/automation controls independently of same-mounted route RR247/RR403."
+      "notes": "Measured strict resource closeout FAIL, not 20 successful full acceptance tests. RR420 tracks hard-unmount reproduction versus framework/automation controls independently of same-mounted route RR247/RR403. RR420 V442 independently verified stable repeated callback/aggregate lifecycle, but newest weak-live and guard/pending/startup strict categories still open."
     },
     {
       "id": "RR-120",
@@ -17421,14 +17423,14 @@
         "Use exact owned native fixture and page-local mount loop, without retaining public handles or per-cycle Playwright/CDP handles; compare plain React and product endpoints with and without instrumentation.",
         "Record warm endpoint counts and surviving generations. If attributable to product, isolate and retest a minimal causal fix with genuine hydration, SQL and host isolation. Do not equate this with same-mounted route navigation."
       ],
-      "observed": "Exact native V441 page-local 1 warm +4+4 distinct hard teardown; no per-cycle Playwright/CDP handles or retained public handle. React-only matching shadow remains exactly 30 nodes/20 listeners; stripped and weak-instrumented V441 each +2,024 nodes/+2,434 listeners across 8 measured cycles, endpoint 2308/2759 and after independent cooldown+GC 2308/2756. No attached children and SQLite rev5 identical, 9 legitimate GET200 each, zero writes. 27 product-associated observer instances still visible by weak differential above pre-mount, but last-target probe sees no retained detached observed targets, not a causal explanation. Root retention owner unresolved; no product patch. Independent weak trace survives 5/5 disposed runtime, legacy and host roots, but 0/5 actual rendered React content; minimum framework control stays flat. Sanitized bounded native heap extraction proves a strong path from persistent pending activity through MediaQueryList, native event-to-JS callback, then scoped closure apiFetch to one tagged retired runtime. Exact v283-right-dock-runtime creates the min-width 851px listener; generic runtime does not manage returned MediaQueryList listeners. Causal effect and exact callback binding still require A/B.",
+      "observed": "Exact native V441 page-local 1 warm +4+4 distinct hard teardown; no per-cycle Playwright/CDP handles or retained public handle. React-only matching shadow remains exactly 30 nodes/20 listeners; stripped and weak-instrumented V441 each +2,024 nodes/+2,434 listeners across 8 measured cycles, endpoint 2308/2759 and after independent cooldown+GC 2308/2756. No attached children and SQLite rev5 identical, 9 legitimate GET200 each, zero writes. 27 product-associated observer instances still visible by weak differential above pre-mount, but last-target probe sees no retained detached observed targets, not a causal explanation. Root retention owner unresolved; no product patch. Independent weak trace survives 5/5 disposed runtime, legacy and host roots, but 0/5 actual rendered React content; minimum framework control stays flat. Sanitized bounded native heap extraction proves a strong path from persistent pending activity through MediaQueryList, native event-to-JS callback, then scoped closure apiFetch to one tagged retired runtime. Exact v283-right-dock-runtime creates the min-width 851px listener; generic runtime does not manage returned MediaQueryList listeners. Causal effect and exact callback binding still require A/B. Causal V441 fixture A/B removing only exact callbacks reduces four-cycle slope from +1,012 nodes/+1,218 listeners to +0/+2 transient. Exact native V442 includes only private runtime-owned registration and one v283 client plus four version mirrors. Actual 20 hard retires after warm: all 21 named media registrations removed by product; nodes 284→284, listeners 324→323 after idle, first 20 retired tags collected; most recent still weak-live in this measurement. Actual sibling responds at both breakpoints; retired sibling does not. SQLite rev5 unchanged, integrity/FKs clean, zero writes and page errors.",
       "expected": "Stable measured owned endpoint resources on repeated public hard teardown; no attribution without independent control.",
       "severity": "medium",
       "source_commit": "d7c9806312a4796892407015c0c423b461f97199",
-      "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "fix_commit": "062bcdc92660a70ed3ddce6d5d5b5e9903e31ef9",
+      "fix_version": "V442",
+      "status": "complete",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -17442,7 +17444,12 @@
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-420/V441-framework-differential/RR420-V441-hard-unmount-framework-differential.json",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-420/V441-framework-differential/RR420-actual-host-after-native-loops.png",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-420/V441-owner-trace/RR420-V441-weak-generations-and-media-listener-root.json",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-420/V441-owner-trace/RR420-generation-trace-host-clean.png"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-420/V441-owner-trace/RR420-generation-trace-host-clean.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-420/V442-verified/RR420-V441-dock-media-causal-ab.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-420/V442-verified/RR420-V442-native-twenty-cycle-and-guard-bound.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-420/V442-verified/RR420-V442-exact-six-paths.patch",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-420/V442-verified/RR420-V442-source-lineage.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-420/V442-verified/RR420-V442-native-host-after-twenty.png"
       ],
       "owner_verification": {
         "status": "pending",
@@ -17457,7 +17464,7 @@
         "server/Frontend/src/runtime.ts",
         "server/Frontend/src/index.tsx"
       ],
-      "notes": "Positive strong path in bounded owned Chromium fixture; not a claim that no other root exists. Raw heaps not published. No code change from this diagnostic. Next exact narrow callback cleanup A/B."
+      "notes": "PASS only for measured repeated hard-unmount aggregate growth and static/actual listener scope. Guard-only actual Query case not executed after the visible New Query locator timed out; unchanged code does not imply runtime guard PASS. RR119 strict total acceptance remains FAIL and RR247/RR403 are independent. No oldest-to-newest absolute zero-retention or final release claim."
     }
   ],
   "defects": [],
@@ -18533,9 +18540,9 @@
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
     "current_task": "RR-420",
     "execution_summary": {
-      "PASS": 292,
+      "PASS": 293,
       "BLOCKED": 10,
-      "FAIL": 16,
+      "FAIL": 15,
       "IN_PROGRESS": 1,
       "NOT_RUN": 11
     },
@@ -18703,10 +18710,10 @@
       "RR-420"
     ],
     "follow_up_count": 130,
-    "candidate_commit": "d7c9806312a4796892407015c0c423b461f97199",
-    "candidate_tree": "e7059d620ba5af94eb4d26d72c9147c9ea2f3c51",
-    "candidate_version": "V441",
-    "latest_interim_build_source_commit": "d7c9806312a4796892407015c0c423b461f97199",
-    "latest_interim_build_dll_sha256": "147c8b830b713ef69e1a951c1cea627f5a806e448dd140141a2c1cc03cd6510f"
+    "candidate_commit": "062bcdc92660a70ed3ddce6d5d5b5e9903e31ef9",
+    "candidate_tree": "5aa664ac0ba14b42693a27493991b06a573a9bac",
+    "candidate_version": "V442",
+    "latest_interim_build_source_commit": "062bcdc92660a70ed3ddce6d5d5b5e9903e31ef9",
+    "latest_interim_build_dll_sha256": "3b5c676585861fed525e3c3f87fb18d237003e54e67c7039da9b82411f13e6e1"
   }
 }

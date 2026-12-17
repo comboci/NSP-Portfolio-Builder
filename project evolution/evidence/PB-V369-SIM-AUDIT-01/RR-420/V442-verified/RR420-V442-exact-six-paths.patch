@@ -1,0 +1,72 @@
+--- a/server/Frontend/src/runtime.ts
++++ b/server/Frontend/src/runtime.ts
+@@ -203,7 +203,7 @@
+  };
+  asset(value:string){if(this.services.assets)return this.services.assets.resolve(value);return value.startsWith('/api/')?new URL('.'+value,this.prefix).href:value;}
+  start(){
+-  const runtime=this,own:Record<string,any>=Object.create(null);own.V13={ui:{reactQuery:true},hostServices:{hasReauthentication:!!runtime.services.session?.reauthenticate,reauthenticate:async()=>{
++  const runtime=this,own:Record<string,any>=Object.create(null);own.V13={ui:{reactQuery:true},hostServices:{listenDockMediaChange:(media:MediaQueryList,listener:EventListener)=>runtime.listen(media,'change',listener),hasReauthentication:!!runtime.services.session?.reauthenticate,reauthenticate:async()=>{
+    if(await runtime.services.session?.reauthenticate?.()!==true)return false;
+    const response=await runtime.apiFetch('./api/v1/session');if(!response.ok)return false;
+    const session=await response.json();return session.user===runtime.services.session?.user&&session.role==='manager';
+--- a/server/Editor/parts/scripts/v283-right-dock-runtime.js
++++ b/server/Editor/parts/scripts/v283-right-dock-runtime.js
+@@ -141,7 +141,9 @@
+    document.querySelectorAll('.v283-dock-slot[data-open="true"]').forEach(slot=>{if(!menuOpen(slot))setOpen(slot,false);});
+   },0);
+  });
+- media.addEventListener('change',()=>mount());
++ const onMediaChange=()=>mount(),listenDockMediaChange=window.V13?.hostServices?.listenDockMediaChange;
++ if(typeof listenDockMediaChange==='function')listenDockMediaChange(media,onMediaChange);
++ else media.addEventListener('change',onMediaChange);
+  window.addEventListener('resize',applyLayout,{passive:true});
+  const previousRender=render;
+  render=function(){const open=rememberFlyouts();const result=previousRender.apply(this,arguments);mount(open);return result;};
+--- a/deployment.manifest.json
++++ b/deployment.manifest.json
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 1,
+-  "version": "441.0.0",
++  "version": "442.0.0",
+   "backend": {
+     "project": "server/NSP.Portfolio.Server.csproj"
+   },
+--- a/server/Frontend/package.json
++++ b/server/Frontend/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "@nsp/portfolio-module",
+-  "version": "441.0.0",
++  "version": "442.0.0",
+   "private": true,
+   "type": "module",
+   "exports": { ".": { "types": "./src/contracts.ts", "import": "./dist/portfolio-module.js" } },
+--- a/server/Frontend/package-lock.json
++++ b/server/Frontend/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "@nsp/portfolio-module",
+-  "version": "441.0.0",
++  "version": "442.0.0",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "@nsp/portfolio-module",
+-      "version": "441.0.0",
++      "version": "442.0.0",
+       "dependencies": {
+         "@ant-design/cssinjs": "1.24.0",
+         "@ant-design/icons": "5.6.1",
+--- a/server/NSP.Portfolio.Server.csproj
++++ b/server/NSP.Portfolio.Server.csproj
+@@ -5,7 +5,7 @@
+     <ImplicitUsings>enable</ImplicitUsings>
+     <AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>
+     <AssemblyName>NSP.Portfolio.Server</AssemblyName>
+-    <Version>441.0.0</Version>
++    <Version>442.0.0</Version>
+     <!-- These are local diagnostic/evidence roots, not application inputs.
+          Keep the SDK's default exclusions and native incremental decisions.
+          Do not exclude the embedded scripts/schema or linked EditorSource. -->

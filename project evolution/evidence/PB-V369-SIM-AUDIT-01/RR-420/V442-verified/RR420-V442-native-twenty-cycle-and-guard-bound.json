@@ -1,0 +1,1772 @@
+{
+  "task": "RR-420",
+  "productCandidate": "V442 local only",
+  "inputMain": "0c54e3f5c52d493fc82f0881a593e7b0779d4b0d",
+  "inputTree": "01ca6edfa768d5ef8d97651da6838f9b4e759f25",
+  "baseline": "d7c9806312a4796892407015c0c423b461f97199",
+  "versionsAndSource": [
+    {
+      "filename": "RR420-V442-runtime.ts",
+      "bytes": 31953,
+      "sha256": "61a236ac646dadab39f696b01a5e8795260adf9d9f46e50868dd4bfea80bb4d1",
+      "git": "849917bef4584eb36f6dbe53cda14df17b1521db"
+    },
+    {
+      "filename": "RR420-V442-v283-right-dock-runtime.js",
+      "bytes": 7705,
+      "sha256": "4ccba94e435796846edbd5d5b4bd8b8ec4e0f4ab87fca7cb1d0bbf5892bcd541",
+      "git": "e0911c50938308a4592fb9a4651c4ab173d7c59c"
+    },
+    {
+      "filename": "RR420-V442-exact-six-paths.patch",
+      "bytes": 3446,
+      "sha256": "0d536ce82f612d2e7657c1689b61f1c7f30e8bfffe770b48b16d56edb1d38771",
+      "git": "05d321a4c26fd0338444eb646d7c588db8a3433e"
+    },
+    {
+      "filename": "RR420-V442-source-lineage.json",
+      "bytes": 3058,
+      "sha256": "7a3a4ef0f82265a1f9bd5c23f117a304f748bd798ed3cc0407e5509abd9a064b",
+      "git": "1c2a418c0e80b782ab10e96382d849d7b916e391"
+    }
+  ],
+  "nativeProof": {
+    "scope": "Offline .NET 10 clean exact native source Release, both native 16 entries and Node verifier passed for each attempted isolated build. Product module verified independently from generated frontend proof before embedding; private 2-page synthetic V442 actual Chromium/Kestrel/SQLite, nothing outside loopback.",
+    "nativeVerifiedEntryCount": 16,
+    "editorInputSHA256": "4eca76a4f6e1e2857415a1aab3fb05447cd2df0f2e90efa2eb81eeaf792e52dc",
+    "twentyCycleArtifactManifestSHA256": "a6dd6ae5bd0dcb07bf43ab87a46757b7ff9db72a82d5c110a374d33e23b8a79d",
+    "twentyCycleHostBundleSHA256": "3e64c757fc27a381313f416a416564f96fbb38a02c9fc544d83870cb3fd6daa0",
+    "guardSeparateNativeManifestSHA256": "17b9f664b2cfb7b837890aeb0607b33ffdaaa1ede2623fed5b52390cee274470",
+    "firstBrowserAttempt": {
+      "issue": "page.waitForFunction: Timeout 30000ms exceeded.\n    at /dev/shm/pb-rr285.qFdYIqXP/lab/run.cjs:81:71",
+      "dllSHA256": "2714fcd0f346778211241d09bd4b97a1f72df0aa1fb8800b94491c8551f53ece",
+      "qualification": "Harness-only script injection anchor prevented test hook at initial page; no runtime product test counted. Subsequent bundle uses checked anchor; exact product bytes were not modified across rebuilds. Separate ephemeral DLL identities not claimed equal."
+    }
+  },
+  "twentyCycleActual": {
+    "health": {
+      "status": "ready",
+      "service": "NSP.Portfolio.Server",
+      "schema": 3,
+      "databaseProvider": "SQLite",
+      "version": "442.0.0",
+      "browserVersion": 442,
+      "protocol": "http",
+      "releaseId": null,
+      "commit": null
+    },
+    "dllSHA256": "3b5c676585861fed525e3c3f87fb18d237003e54e67c7039da9b82411f13e6e1",
+    "moduleSHA256": "d3f4faad343f3ca5c91cad445a8c768a4626b0a67d046aa9e53506d17605686d",
+    "browser": "151.0.7922.34",
+    "utc": "2026-12-17T01:21:33.401Z",
+    "cycles": {
+      "warm": {
+        "times": [
+          320
+        ],
+        "cycles": 1,
+        "leases": 0
+      },
+      "first": {
+        "times": [
+          110,
+          115,
+          100,
+          100
+        ],
+        "cycles": 4,
+        "leases": 0
+      },
+      "second": {
+        "times": [
+          106,
+          117,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          183,
+          100,
+          67,
+          100,
+          100,
+          100,
+          100
+        ],
+        "cycles": 16,
+        "leases": 0
+      }
+    },
+    "endpoints": {
+      "cold": {
+        "documents": 1,
+        "nodes": 29,
+        "jsEventListeners": 19
+      },
+      "warm": {
+        "documents": 2,
+        "nodes": 284,
+        "jsEventListeners": 324
+      },
+      "mid": {
+        "documents": 2,
+        "nodes": 284,
+        "jsEventListeners": 326
+      },
+      "end": {
+        "documents": 2,
+        "nodes": 284,
+        "jsEventListeners": 333
+      },
+      "afterIdle": {
+        "documents": 2,
+        "nodes": 284,
+        "jsEventListeners": 323
+      }
+    },
+    "delta": {
+      "first": {
+        "documents": 0,
+        "nodes": 0,
+        "jsEventListeners": 2
+      },
+      "second": {
+        "documents": 0,
+        "nodes": 0,
+        "jsEventListeners": 7
+      },
+      "idle": {
+        "documents": 0,
+        "nodes": 0,
+        "jsEventListeners": -10
+      }
+    },
+    "independentRegisteredRemoval": [
+      {
+        "owner": "a:1",
+        "query": "(min-width:851px)",
+        "realCallbackRemovedByProduct": true,
+        "callbackStillAlive": false,
+        "mediaObjectStillAlive": false
+      },
+      {
+        "owner": "a:2",
+        "query": "(min-width:851px)",
+        "realCallbackRemovedByProduct": true,
+        "callbackStillAlive": false,
+        "mediaObjectStillAlive": false
+      },
+      {
+        "owner": "a:3",
+        "query": "(min-width:851px)",
+        "realCallbackRemovedByProduct": true,
+        "callbackStillAlive": false,
+        "mediaObjectStillAlive": false
+      },
+      {
+        "owner": "a:4",
+        "query": "(min-width:851px)",
+        "realCallbackRemovedByProduct": true,
+        "callbackStillAlive": false,
+        "mediaObjectStillAlive": false
+      },
+      {
+        "owner": "a:5",
+        "query": "(min-width:851px)",
+        "realCallbackRemovedByProduct": true,
+        "callbackStillAlive": false,
+        "mediaObjectStillAlive": false
+      },
+      {
+        "owner": "a:6",
+        "query": "(min-width:851px)",
+        "realCallbackRemovedByProduct": true,
+        "callbackStillAlive": false,
+        "mediaObjectStillAlive": false
+      },
+      {
+        "owner": "a:7",
+        "query": "(min-width:851px)",
+        "realCallbackRemovedByProduct": true,
+        "callbackStillAlive": false,
+        "mediaObjectStillAlive": false
+      },
+      {
+        "owner": "a:8",
+        "query": "(min-width:851px)",
+        "realCallbackRemovedByProduct": true,
+        "callbackStillAlive": false,
+        "mediaObjectStillAlive": false
+      },
+      {
+        "owner": "a:9",
+        "query": "(min-width:851px)",
+        "realCallbackRemovedByProduct": true,
+        "callbackStillAlive": false,
+        "mediaObjectStillAlive": false
+      },
+      {
+        "owner": "a:10",
+        "query": "(min-width:851px)",
+        "realCallbackRemovedByProduct": true,
+        "callbackStillAlive": false,
+        "mediaObjectStillAlive": false
+      },
+      {
+        "owner": "a:11",
+        "query": "(min-width:851px)",
+        "realCallbackRemovedByProduct": true,
+        "callbackStillAlive": false,
+        "mediaObjectStillAlive": false
+      },
+      {
+        "owner": "a:12",
+        "query": "(min-width:851px)",
+        "realCallbackRemovedByProduct": true,
+        "callbackStillAlive": false,
+        "mediaObjectStillAlive": false
+      },
+      {
+        "owner": "a:13",
+        "query": "(min-width:851px)",
+        "realCallbackRemovedByProduct": true,
+        "callbackStillAlive": false,
+        "mediaObjectStillAlive": false
+      },
+      {
+        "owner": "a:14",
+        "query": "(min-width:851px)",
+        "realCallbackRemovedByProduct": true,
+        "callbackStillAlive": false,
+        "mediaObjectStillAlive": false
+      },
+      {
+        "owner": "a:15",
+        "query": "(min-width:851px)",
+        "realCallbackRemovedByProduct": true,
+        "callbackStillAlive": false,
+        "mediaObjectStillAlive": false
+      },
+      {
+        "owner": "a:16",
+        "query": "(min-width:851px)",
+        "realCallbackRemovedByProduct": true,
+        "callbackStillAlive": false,
+        "mediaObjectStillAlive": false
+      },
+      {
+        "owner": "a:17",
+        "query": "(min-width:851px)",
+        "realCallbackRemovedByProduct": true,
+        "callbackStillAlive": false,
+        "mediaObjectStillAlive": false
+      },
+      {
+        "owner": "a:18",
+        "query": "(min-width:851px)",
+        "realCallbackRemovedByProduct": true,
+        "callbackStillAlive": false,
+        "mediaObjectStillAlive": false
+      },
+      {
+        "owner": "a:19",
+        "query": "(min-width:851px)",
+        "realCallbackRemovedByProduct": true,
+        "callbackStillAlive": false,
+        "mediaObjectStillAlive": false
+      },
+      {
+        "owner": "a:20",
+        "query": "(min-width:851px)",
+        "realCallbackRemovedByProduct": true,
+        "callbackStillAlive": false,
+        "mediaObjectStillAlive": false
+      },
+      {
+        "owner": "a:21",
+        "query": "(min-width:851px)",
+        "realCallbackRemovedByProduct": true,
+        "callbackStillAlive": false,
+        "mediaObjectStillAlive": true
+      }
+    ],
+    "generationAfterIdle": [
+      {
+        "kind": "product",
+        "gen": 1,
+        "items": {
+          "host": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "shadow": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "body": {
+            "alive": false
+          },
+          "source": {
+            "alive": false
+          },
+          "reactHost": {
+            "alive": false
+          },
+          "portal": {
+            "alive": false
+          },
+          "rendered": {
+            "alive": false
+          },
+          "legacyChild": {
+            "alive": false
+          },
+          "runtime": {
+            "alive": false
+          }
+        }
+      },
+      {
+        "kind": "product",
+        "gen": 2,
+        "items": {
+          "host": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "shadow": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "body": {
+            "alive": false
+          },
+          "source": {
+            "alive": false
+          },
+          "reactHost": {
+            "alive": false
+          },
+          "portal": {
+            "alive": false
+          },
+          "rendered": {
+            "alive": false
+          },
+          "legacyChild": {
+            "alive": false
+          },
+          "runtime": {
+            "alive": false
+          }
+        }
+      },
+      {
+        "kind": "product",
+        "gen": 3,
+        "items": {
+          "host": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "shadow": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "body": {
+            "alive": false
+          },
+          "source": {
+            "alive": false
+          },
+          "reactHost": {
+            "alive": false
+          },
+          "portal": {
+            "alive": false
+          },
+          "rendered": {
+            "alive": false
+          },
+          "legacyChild": {
+            "alive": false
+          },
+          "runtime": {
+            "alive": false
+          }
+        }
+      },
+      {
+        "kind": "product",
+        "gen": 4,
+        "items": {
+          "host": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "shadow": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "body": {
+            "alive": false
+          },
+          "source": {
+            "alive": false
+          },
+          "reactHost": {
+            "alive": false
+          },
+          "portal": {
+            "alive": false
+          },
+          "rendered": {
+            "alive": false
+          },
+          "legacyChild": {
+            "alive": false
+          },
+          "runtime": {
+            "alive": false
+          }
+        }
+      },
+      {
+        "kind": "product",
+        "gen": 5,
+        "items": {
+          "host": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "shadow": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "body": {
+            "alive": false
+          },
+          "source": {
+            "alive": false
+          },
+          "reactHost": {
+            "alive": false
+          },
+          "portal": {
+            "alive": false
+          },
+          "rendered": {
+            "alive": false
+          },
+          "legacyChild": {
+            "alive": false
+          },
+          "runtime": {
+            "alive": false
+          }
+        }
+      },
+      {
+        "kind": "product",
+        "gen": 6,
+        "items": {
+          "host": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "shadow": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "body": {
+            "alive": false
+          },
+          "source": {
+            "alive": false
+          },
+          "reactHost": {
+            "alive": false
+          },
+          "portal": {
+            "alive": false
+          },
+          "rendered": {
+            "alive": false
+          },
+          "legacyChild": {
+            "alive": false
+          },
+          "runtime": {
+            "alive": false
+          }
+        }
+      },
+      {
+        "kind": "product",
+        "gen": 7,
+        "items": {
+          "host": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "shadow": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "body": {
+            "alive": false
+          },
+          "source": {
+            "alive": false
+          },
+          "reactHost": {
+            "alive": false
+          },
+          "portal": {
+            "alive": false
+          },
+          "rendered": {
+            "alive": false
+          },
+          "legacyChild": {
+            "alive": false
+          },
+          "runtime": {
+            "alive": false
+          }
+        }
+      },
+      {
+        "kind": "product",
+        "gen": 8,
+        "items": {
+          "host": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "shadow": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "body": {
+            "alive": false
+          },
+          "source": {
+            "alive": false
+          },
+          "reactHost": {
+            "alive": false
+          },
+          "portal": {
+            "alive": false
+          },
+          "rendered": {
+            "alive": false
+          },
+          "legacyChild": {
+            "alive": false
+          },
+          "runtime": {
+            "alive": false
+          }
+        }
+      },
+      {
+        "kind": "product",
+        "gen": 9,
+        "items": {
+          "host": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "shadow": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "body": {
+            "alive": false
+          },
+          "source": {
+            "alive": false
+          },
+          "reactHost": {
+            "alive": false
+          },
+          "portal": {
+            "alive": false
+          },
+          "rendered": {
+            "alive": false
+          },
+          "legacyChild": {
+            "alive": false
+          },
+          "runtime": {
+            "alive": false
+          }
+        }
+      },
+      {
+        "kind": "product",
+        "gen": 10,
+        "items": {
+          "host": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "shadow": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "body": {
+            "alive": false
+          },
+          "source": {
+            "alive": false
+          },
+          "reactHost": {
+            "alive": false
+          },
+          "portal": {
+            "alive": false
+          },
+          "rendered": {
+            "alive": false
+          },
+          "legacyChild": {
+            "alive": false
+          },
+          "runtime": {
+            "alive": false
+          }
+        }
+      },
+      {
+        "kind": "product",
+        "gen": 11,
+        "items": {
+          "host": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "shadow": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "body": {
+            "alive": false
+          },
+          "source": {
+            "alive": false
+          },
+          "reactHost": {
+            "alive": false
+          },
+          "portal": {
+            "alive": false
+          },
+          "rendered": {
+            "alive": false
+          },
+          "legacyChild": {
+            "alive": false
+          },
+          "runtime": {
+            "alive": false
+          }
+        }
+      },
+      {
+        "kind": "product",
+        "gen": 12,
+        "items": {
+          "host": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "shadow": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "body": {
+            "alive": false
+          },
+          "source": {
+            "alive": false
+          },
+          "reactHost": {
+            "alive": false
+          },
+          "portal": {
+            "alive": false
+          },
+          "rendered": {
+            "alive": false
+          },
+          "legacyChild": {
+            "alive": false
+          },
+          "runtime": {
+            "alive": false
+          }
+        }
+      },
+      {
+        "kind": "product",
+        "gen": 13,
+        "items": {
+          "host": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "shadow": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "body": {
+            "alive": false
+          },
+          "source": {
+            "alive": false
+          },
+          "reactHost": {
+            "alive": false
+          },
+          "portal": {
+            "alive": false
+          },
+          "rendered": {
+            "alive": false
+          },
+          "legacyChild": {
+            "alive": false
+          },
+          "runtime": {
+            "alive": false
+          }
+        }
+      },
+      {
+        "kind": "product",
+        "gen": 14,
+        "items": {
+          "host": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "shadow": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "body": {
+            "alive": false
+          },
+          "source": {
+            "alive": false
+          },
+          "reactHost": {
+            "alive": false
+          },
+          "portal": {
+            "alive": false
+          },
+          "rendered": {
+            "alive": false
+          },
+          "legacyChild": {
+            "alive": false
+          },
+          "runtime": {
+            "alive": false
+          }
+        }
+      },
+      {
+        "kind": "product",
+        "gen": 15,
+        "items": {
+          "host": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "shadow": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "body": {
+            "alive": false
+          },
+          "source": {
+            "alive": false
+          },
+          "reactHost": {
+            "alive": false
+          },
+          "portal": {
+            "alive": false
+          },
+          "rendered": {
+            "alive": false
+          },
+          "legacyChild": {
+            "alive": false
+          },
+          "runtime": {
+            "alive": false
+          }
+        }
+      },
+      {
+        "kind": "product",
+        "gen": 16,
+        "items": {
+          "host": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "shadow": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "body": {
+            "alive": false
+          },
+          "source": {
+            "alive": false
+          },
+          "reactHost": {
+            "alive": false
+          },
+          "portal": {
+            "alive": false
+          },
+          "rendered": {
+            "alive": false
+          },
+          "legacyChild": {
+            "alive": false
+          },
+          "runtime": {
+            "alive": false
+          }
+        }
+      },
+      {
+        "kind": "product",
+        "gen": 17,
+        "items": {
+          "host": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "shadow": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "body": {
+            "alive": false
+          },
+          "source": {
+            "alive": false
+          },
+          "reactHost": {
+            "alive": false
+          },
+          "portal": {
+            "alive": false
+          },
+          "rendered": {
+            "alive": false
+          },
+          "legacyChild": {
+            "alive": false
+          },
+          "runtime": {
+            "alive": false
+          }
+        }
+      },
+      {
+        "kind": "product",
+        "gen": 18,
+        "items": {
+          "host": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "shadow": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "body": {
+            "alive": false
+          },
+          "source": {
+            "alive": false
+          },
+          "reactHost": {
+            "alive": false
+          },
+          "portal": {
+            "alive": false
+          },
+          "rendered": {
+            "alive": false
+          },
+          "legacyChild": {
+            "alive": false
+          },
+          "runtime": {
+            "alive": false
+          }
+        }
+      },
+      {
+        "kind": "product",
+        "gen": 19,
+        "items": {
+          "host": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "shadow": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "body": {
+            "alive": false
+          },
+          "source": {
+            "alive": false
+          },
+          "reactHost": {
+            "alive": false
+          },
+          "portal": {
+            "alive": false
+          },
+          "rendered": {
+            "alive": false
+          },
+          "legacyChild": {
+            "alive": false
+          },
+          "runtime": {
+            "alive": false
+          }
+        }
+      },
+      {
+        "kind": "product",
+        "gen": 20,
+        "items": {
+          "host": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "shadow": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "body": {
+            "alive": false
+          },
+          "source": {
+            "alive": false
+          },
+          "reactHost": {
+            "alive": false
+          },
+          "portal": {
+            "alive": false
+          },
+          "rendered": {
+            "alive": false
+          },
+          "legacyChild": {
+            "alive": false
+          },
+          "runtime": {
+            "alive": false
+          }
+        }
+      },
+      {
+        "kind": "product",
+        "gen": 21,
+        "items": {
+          "host": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "shadow": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "body": {
+            "alive": true,
+            "connected": false,
+            "disposed": null
+          },
+          "source": {
+            "alive": true,
+            "connected": false,
+            "disposed": null
+          },
+          "reactHost": {
+            "alive": true,
+            "connected": false,
+            "disposed": null
+          },
+          "portal": {
+            "alive": true,
+            "connected": false,
+            "disposed": null
+          },
+          "rendered": {
+            "alive": false
+          },
+          "legacyChild": {
+            "alive": true,
+            "connected": false,
+            "disposed": null
+          },
+          "runtime": {
+            "alive": true,
+            "connected": null,
+            "disposed": true
+          }
+        }
+      }
+    ],
+    "shadowAfterIdle": [
+      0,
+      0
+    ],
+    "sibling": {
+      "before": {
+        "active": {
+          "a": "a:22",
+          "b": "b:1"
+        },
+        "rows": [
+          {
+            "seq": 22,
+            "owner": "a:22",
+            "query": "(min-width:851px)",
+            "limitedEvent": "change",
+            "stackProduct": true,
+            "fired": [],
+            "removed": false,
+            "listAlive": true,
+            "originalAlive": true,
+            "wrappedAlive": true
+          },
+          {
+            "seq": 23,
+            "owner": "b:1",
+            "query": "(min-width:851px)",
+            "limitedEvent": "change",
+            "stackProduct": true,
+            "fired": [],
+            "removed": false,
+            "listAlive": true,
+            "originalAlive": true,
+            "wrappedAlive": true
+          }
+        ]
+      },
+      "viewport780": {
+        "active": {
+          "a": "a:22",
+          "b": "b:1"
+        },
+        "rows": [
+          {
+            "seq": 22,
+            "owner": "a:22",
+            "query": "(min-width:851px)",
+            "limitedEvent": "change",
+            "stackProduct": true,
+            "fired": [
+              {
+                "matches": false,
+                "width": 780
+              }
+            ],
+            "removed": false,
+            "listAlive": true,
+            "originalAlive": true,
+            "wrappedAlive": true
+          },
+          {
+            "seq": 23,
+            "owner": "b:1",
+            "query": "(min-width:851px)",
+            "limitedEvent": "change",
+            "stackProduct": true,
+            "fired": [
+              {
+                "matches": false,
+                "width": 780
+              }
+            ],
+            "removed": false,
+            "listAlive": true,
+            "originalAlive": true,
+            "wrappedAlive": true
+          }
+        ]
+      },
+      "afterHardRetireA": {
+        "active": {
+          "b": "b:1"
+        },
+        "rows": [
+          {
+            "seq": 22,
+            "owner": "a:22",
+            "query": "(min-width:851px)",
+            "limitedEvent": "change",
+            "stackProduct": true,
+            "fired": [
+              {
+                "matches": false,
+                "width": 780
+              }
+            ],
+            "removed": true,
+            "removedByProduct": true,
+            "listAlive": true,
+            "originalAlive": true,
+            "wrappedAlive": true
+          },
+          {
+            "seq": 23,
+            "owner": "b:1",
+            "query": "(min-width:851px)",
+            "limitedEvent": "change",
+            "stackProduct": true,
+            "fired": [
+              {
+                "matches": false,
+                "width": 780
+              }
+            ],
+            "removed": false,
+            "listAlive": true,
+            "originalAlive": true,
+            "wrappedAlive": true
+          }
+        ]
+      },
+      "viewport1160AfterRetireA": {
+        "active": {
+          "b": "b:1"
+        },
+        "rows": [
+          {
+            "seq": 22,
+            "owner": "a:22",
+            "query": "(min-width:851px)",
+            "limitedEvent": "change",
+            "stackProduct": true,
+            "fired": [
+              {
+                "matches": false,
+                "width": 780
+              }
+            ],
+            "removed": true,
+            "removedByProduct": true,
+            "listAlive": true,
+            "originalAlive": true,
+            "wrappedAlive": true
+          },
+          {
+            "seq": 23,
+            "owner": "b:1",
+            "query": "(min-width:851px)",
+            "limitedEvent": "change",
+            "stackProduct": true,
+            "fired": [
+              {
+                "matches": false,
+                "width": 780
+              },
+              {
+                "matches": true,
+                "width": 1160
+              }
+            ],
+            "removed": false,
+            "listAlive": true,
+            "originalAlive": true,
+            "wrappedAlive": true
+          }
+        ]
+      }
+    },
+    "guard": null,
+    "guardUnrunBound": "locator.click: Timeout 9000ms exceeded.",
+    "requests": [
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ]
+    ],
+    "beforeSQLite": {
+      "rev": 5,
+      "sha": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+      "active": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+      "pid": "portfolio-original",
+      "pages": [
+        "rr117-page",
+        "rr117-second"
+      ],
+      "integrity": "ok",
+      "fk": []
+    },
+    "afterSQLite": {
+      "rev": 5,
+      "sha": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+      "active": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+      "pid": "portfolio-original",
+      "pages": [
+        "rr117-page",
+        "rr117-second"
+      ],
+      "integrity": "ok",
+      "fk": []
+    },
+    "errors": []
+  },
+  "guardOnlyActual": {
+    "health": {
+      "status": "ready",
+      "service": "NSP.Portfolio.Server",
+      "schema": 3,
+      "databaseProvider": "SQLite",
+      "version": "442.0.0",
+      "browserVersion": 442,
+      "protocol": "http",
+      "releaseId": null,
+      "commit": null
+    },
+    "dllSHA256": "53d1d182f9fcea32d86dd6728c4836a5d5362a601f6d26ecfae65cd71e4d7dda",
+    "moduleSHA256": "d3f4faad343f3ca5c91cad445a8c768a4626b0a67d046aa9e53506d17605686d",
+    "browser": "151.0.7922.34",
+    "utc": "2026-12-17T01:22:51.126Z",
+    "cycles": {
+      "warm": {
+        "times": [
+          361
+        ],
+        "cycles": 1,
+        "leases": 0
+      },
+      "first": {
+        "cycles": 0
+      },
+      "second": {
+        "cycles": 0,
+        "leases": 0
+      }
+    },
+    "endpoints": {
+      "cold": {
+        "documents": 1,
+        "nodes": 29,
+        "jsEventListeners": 19
+      },
+      "warm": {
+        "documents": 2,
+        "nodes": 284,
+        "jsEventListeners": 324
+      },
+      "mid": {
+        "documents": 2,
+        "nodes": 284,
+        "jsEventListeners": 324
+      },
+      "end": {
+        "documents": 2,
+        "nodes": 284,
+        "jsEventListeners": 324
+      },
+      "afterIdle": {
+        "documents": 2,
+        "nodes": 284,
+        "jsEventListeners": 323
+      }
+    },
+    "delta": {
+      "first": {
+        "documents": 0,
+        "nodes": 0,
+        "jsEventListeners": 0
+      },
+      "second": {
+        "documents": 0,
+        "nodes": 0,
+        "jsEventListeners": 0
+      },
+      "idle": {
+        "documents": 0,
+        "nodes": 0,
+        "jsEventListeners": -1
+      }
+    },
+    "independentRegisteredRemoval": [
+      {
+        "owner": "a:1",
+        "query": "(min-width:851px)",
+        "realCallbackRemovedByProduct": true,
+        "callbackStillAlive": false,
+        "mediaObjectStillAlive": true
+      }
+    ],
+    "generationAfterIdle": [
+      {
+        "kind": "product",
+        "gen": 1,
+        "items": {
+          "host": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "shadow": {
+            "alive": true,
+            "connected": true,
+            "disposed": null
+          },
+          "body": {
+            "alive": true,
+            "connected": false,
+            "disposed": null
+          },
+          "source": {
+            "alive": true,
+            "connected": false,
+            "disposed": null
+          },
+          "reactHost": {
+            "alive": true,
+            "connected": false,
+            "disposed": null
+          },
+          "portal": {
+            "alive": true,
+            "connected": false,
+            "disposed": null
+          },
+          "rendered": {
+            "alive": false
+          },
+          "legacyChild": {
+            "alive": true,
+            "connected": false,
+            "disposed": null
+          },
+          "runtime": {
+            "alive": true,
+            "connected": null,
+            "disposed": true
+          }
+        }
+      }
+    ],
+    "shadowAfterIdle": [
+      0,
+      0
+    ],
+    "sibling": {
+      "before": {
+        "active": {
+          "a": "a:2",
+          "b": "b:1"
+        },
+        "rows": [
+          {
+            "seq": 2,
+            "owner": "a:2",
+            "query": "(min-width:851px)",
+            "limitedEvent": "change",
+            "stackProduct": true,
+            "fired": [],
+            "removed": false,
+            "listAlive": true,
+            "originalAlive": true,
+            "wrappedAlive": true
+          },
+          {
+            "seq": 3,
+            "owner": "b:1",
+            "query": "(min-width:851px)",
+            "limitedEvent": "change",
+            "stackProduct": true,
+            "fired": [],
+            "removed": false,
+            "listAlive": true,
+            "originalAlive": true,
+            "wrappedAlive": true
+          }
+        ]
+      },
+      "viewport780": {
+        "active": {
+          "a": "a:2",
+          "b": "b:1"
+        },
+        "rows": [
+          {
+            "seq": 2,
+            "owner": "a:2",
+            "query": "(min-width:851px)",
+            "limitedEvent": "change",
+            "stackProduct": true,
+            "fired": [
+              {
+                "matches": false,
+                "width": 780
+              }
+            ],
+            "removed": false,
+            "listAlive": true,
+            "originalAlive": true,
+            "wrappedAlive": true
+          },
+          {
+            "seq": 3,
+            "owner": "b:1",
+            "query": "(min-width:851px)",
+            "limitedEvent": "change",
+            "stackProduct": true,
+            "fired": [
+              {
+                "matches": false,
+                "width": 780
+              }
+            ],
+            "removed": false,
+            "listAlive": true,
+            "originalAlive": true,
+            "wrappedAlive": true
+          }
+        ]
+      },
+      "afterHardRetireA": {
+        "active": {
+          "b": "b:1"
+        },
+        "rows": [
+          {
+            "seq": 2,
+            "owner": "a:2",
+            "query": "(min-width:851px)",
+            "limitedEvent": "change",
+            "stackProduct": true,
+            "fired": [
+              {
+                "matches": false,
+                "width": 780
+              }
+            ],
+            "removed": true,
+            "removedByProduct": true,
+            "listAlive": true,
+            "originalAlive": true,
+            "wrappedAlive": true
+          },
+          {
+            "seq": 3,
+            "owner": "b:1",
+            "query": "(min-width:851px)",
+            "limitedEvent": "change",
+            "stackProduct": true,
+            "fired": [
+              {
+                "matches": false,
+                "width": 780
+              }
+            ],
+            "removed": false,
+            "listAlive": true,
+            "originalAlive": true,
+            "wrappedAlive": true
+          }
+        ]
+      },
+      "viewport1160AfterRetireA": {
+        "active": {
+          "b": "b:1"
+        },
+        "rows": [
+          {
+            "seq": 2,
+            "owner": "a:2",
+            "query": "(min-width:851px)",
+            "limitedEvent": "change",
+            "stackProduct": true,
+            "fired": [
+              {
+                "matches": false,
+                "width": 780
+              }
+            ],
+            "removed": true,
+            "removedByProduct": true,
+            "listAlive": true,
+            "originalAlive": true,
+            "wrappedAlive": true
+          },
+          {
+            "seq": 3,
+            "owner": "b:1",
+            "query": "(min-width:851px)",
+            "limitedEvent": "change",
+            "stackProduct": true,
+            "fired": [
+              {
+                "matches": false,
+                "width": 780
+              },
+              {
+                "matches": true,
+                "width": 1160
+              }
+            ],
+            "removed": false,
+            "listAlive": true,
+            "originalAlive": true,
+            "wrappedAlive": true
+          }
+        ]
+      }
+    },
+    "guard": null,
+    "guardUnrunBound": "locator.waitFor: Timeout 9000ms exceeded.",
+    "requests": [
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ],
+      [
+        "GET",
+        "/backend/api/v1/workspace",
+        200
+      ]
+    ],
+    "beforeSQLite": {
+      "rev": 5,
+      "sha": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+      "active": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+      "pid": "portfolio-original",
+      "pages": [
+        "rr117-page",
+        "rr117-second"
+      ],
+      "integrity": "ok",
+      "fk": []
+    },
+    "afterSQLite": {
+      "rev": 5,
+      "sha": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+      "active": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+      "pid": "portfolio-original",
+      "pages": [
+        "rr117-page",
+        "rr117-second"
+      ],
+      "integrity": "ok",
+      "fk": []
+    },
+    "errors": []
+  },
+  "validated": {
+    "media": "21/21 exact runtime-owned dock callbacks removed by actual product, no fixture removal. Instrumented browser tap only mirrors subscribed native callback identity to preserve look-up for actual product add/remove, same event dispatch. Existing own MediaQueryList receives genuine viewport events; active B false@780 then true@1160, retired A never second; native A actual cleanup performed.",
+    "aggregates": "20/20 actual sequential hard retires after warm. DOM nodes 284 to 284, warm 324 JS listeners, after final 333 before idle, idle 323. The last retired generation remains weakly observable; earlier 20 disappeared. No claim of zero memory, zero retained latest generation, or RR119/RR247/RR403 closure.",
+    "sqlite": "Rev5 exact unchanged canonical SHA, real integrity/foreign keys clean, owned GETs only for closed loops; no product fixture write.",
+    "unmountGuard": "Not freshly qualified: public navigate to normal Query shell reached the actual headings; pointer click bound in main run, separate keyboard attempt emitted visible button locator wait timeout before key dispatch. No draft test or refused call claimed. Static source: public unmount guard `index.tsx` blob 38db2e0f9a682a159ecce2a9fc15b8d6b9e434b1 and Query guard QueryBuilder.tsx blob 95ff4e7334d507be83a5a9920096be7832028da3 both unchanged. V442 invokes existing runtime.listen cleanup on actual dispose only; no disposal/caller/role change."
+  },
+  "photos": [
+    {
+      "filename": "RR420-V442-after-twenty-host.png",
+      "bytes": 3463,
+      "sha256": "fc527786bbcefae00ae0efe4807897b24755bdf5bd665d5b36a0ac2af12204d0",
+      "git": "8d9e31ca65d44575a1f8a3bff37b7cfa8daf2fbb",
+      "scope": "twenty-cycle main"
+    },
+    {
+      "filename": "RR420-V442-guard-host-ready.png",
+      "bytes": 3463,
+      "sha256": "fc527786bbcefae00ae0efe4807897b24755bdf5bd665d5b36a0ac2af12204d0",
+      "git": "8d9e31ca65d44575a1f8a3bff37b7cfa8daf2fbb",
+      "scope": "separate guard attempt"
+    }
+  ],
+  "notRun": "Final release, RR119 strict user draft/phase and other requirements, same-mounted RR247/RR403, other environments, production or deployment. Nothing published; root review only."
+}
