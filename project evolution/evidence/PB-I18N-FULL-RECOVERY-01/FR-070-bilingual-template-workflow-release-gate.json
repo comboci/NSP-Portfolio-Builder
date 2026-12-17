@@ -1,0 +1,101 @@
+{
+  "task": "I18N-FR-070",
+  "timestamp": "2026-12-17T16:53:33.672Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "fb26fdae5d2ceeaebf49480ea786ff4e9c51d471",
+  "status": "PASS",
+  "testedProduct": "V493",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "493.0.0",
+    "managedInputSha256": "f312e8db6fe3214e52bf2776af2332276833f55bf32fd3727b2bb07c9c33a1e6",
+    "editorInputSha256": "55552a19f237fba476b91ffaacd1f07efa74c3ddc599c9adf4b667642d6b1295",
+    "files": 16,
+    "runtime": "NOT_RUN"
+  },
+  "baseSourceCompared": [
+    [
+      "server/Editor/parts/scripts/v137-page-first-model.js",
+      "8cace03be0bbe239af323c93dd63592cdb3d275d"
+    ],
+    [
+      "server/Frontend/src/language.tsx",
+      "bb8ce13da20513811e068eb4989deae87204bcb0"
+    ],
+    [
+      "server/Frontend/src/legacy-surface.tsx",
+      "cdf08fe169b5adc145c2b25b3de5d19dbb429757"
+    ],
+    [
+      "deployment.manifest.json",
+      "8aeec8793f739ae130c5d5248224342ecf4f5f2d"
+    ],
+    [
+      "server/Frontend/package.json",
+      "a171dc00ded7fe231fbb9af7b83e564c3aad8556"
+    ],
+    [
+      "server/Frontend/package-lock.json",
+      "7e609623a84c259de41a78a9959937ed61000af9"
+    ],
+    [
+      "server/NSP.Portfolio.Server.csproj",
+      "2dc11affb22e561e68e7134477feaea4d4e899fd"
+    ]
+  ],
+  "browser": {
+    "output": [
+      {
+        "test": "fr070-en-move",
+        "caption": "Localized move dialog and translated system path",
+        "sha256": "16b0fb26359145f36842606386a899a944f674a292f2cdf4cbba01a00fe0b038"
+      },
+      {
+        "test": "fr070-en-delete",
+        "caption": "Localized delete confirmation for a synthetic template",
+        "sha256": "add396f07f500ea46c992ed8bbcce05d633c0c7dd9df05465047e494b5bdc95c"
+      },
+      {
+        "test": "fr070-fa-move",
+        "caption": "Localized move dialog and translated system path",
+        "sha256": "74b97d8edf0954f6f8ac7f42f88a7e9a05e37996986d7b40f61c1b15954c0bf5"
+      },
+      {
+        "test": "fr070-fa-delete",
+        "caption": "Localized delete confirmation for a synthetic template",
+        "sha256": "a305aaff58269f467e4503fa990603addb0e815e0028bdaf45aece4d920736bc"
+      }
+    ],
+    "scenarios": [
+      {
+        "locale": "en",
+        "created": true,
+        "copiedDistinctId": true,
+        "searchFilteredAndRestored": true,
+        "opened": true,
+        "movedToGallery": true,
+        "cancelNoWrite": true,
+        "deletedOnlyTarget": true
+      },
+      {
+        "locale": "fa",
+        "created": true,
+        "copiedDistinctId": true,
+        "searchFilteredAndRestored": true,
+        "opened": true,
+        "movedToGallery": true,
+        "cancelNoWrite": true,
+        "deletedOnlyTarget": true
+      }
+    ],
+    "actualBrowser": true,
+    "sqliteVerified": true
+  },
+  "screenshots": [
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-070/fr070-en-move.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-070/fr070-en-delete.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-070/fr070-fa-move.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-070/fr070-fa-delete.png"
+  ],
+  "source": "Translate authored move and delete and clamp only the template menu to real popup height. Exact English and Persian browser workflows created, moved, copied, searched, opened, canceled deletion without a write, and deleted only their own original template; the sibling copy was proven to persist by SQLite. Phase-07 hosted CI is a separate pending gate."
+}

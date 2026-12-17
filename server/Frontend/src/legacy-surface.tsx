@@ -422,10 +422,20 @@ export function LegacyDialogs({runtime}:{runtime:PortfolioRuntime}){
 export function LegacyContextMenus({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
  const menu=runtime.auxiliary.find(node=>node.matches('#v137-menu,.v211-context-menu,[data-pb-template-menu-items]'));
+ const panel=useRef<HTMLDivElement>(null);
+ const overflow=menu?.hasAttribute('data-pb-template-menu-items');
+ const templateMenu=menu?.matches('.v211-context-menu,[data-pb-template-menu-items]');
+ const x=(overflow&&menu?Number.parseFloat(menu.style.left):Number(menu?.dataset.v236X))||runtime.lastPointer.x;
+ const y=(overflow&&menu?Number.parseFloat(menu.style.top):Number(menu?.dataset.v236Y))||runtime.lastPointer.y;
+ useLayoutEffect(()=>{
+  const el=panel.current;if(!el||!templateMenu)return;
+  const place=()=>{el.style.top=Math.max(8,Math.min(innerHeight-el.getBoundingClientRect().height-8,y))+'px';};
+  place();
+  const observer=new ResizeObserver(place);observer.observe(el);
+  window.addEventListener('resize',place);
+  return ()=>{observer.disconnect();window.removeEventListener('resize',place);};
+ },[menu,templateMenu,y]);
  if(!menu)return null;
  const buttons=[...menu.querySelectorAll<HTMLButtonElement>('button')].filter(button=>!button.hidden);
- const overflow=menu.hasAttribute('data-pb-template-menu-items');
- const x=(overflow?Number.parseFloat(menu.style.left):Number(menu.dataset.v236X))||runtime.lastPointer.x;
- const y=(overflow?Number.parseFloat(menu.style.top):Number(menu.dataset.v236Y))||runtime.lastPointer.y;
- return <div data-pb-visible-control="" className="pb-context-menu" data-pb-template-overflow={overflow||undefined} style={{left:Math.max(8,Math.min(innerWidth-272,x)),top:Math.max(8,Math.min(innerHeight-80,y))}}><Menu selectable={false} items={buttons.map((button,index)=>({key:String(index),label:t(commandLabel(button)),disabled:button.disabled,danger:/danger/.test(button.className)}))} onClick={({key})=>runtime.fire(buttons[Number(key)],'click')}/></div>;
+ return <div ref={panel} data-pb-visible-control="" className="pb-context-menu" data-pb-template-overflow={overflow||undefined} style={{left:Math.max(8,Math.min(innerWidth-272,x)),top:Math.max(8,Math.min(innerHeight-80,y))}}><Menu selectable={false} items={buttons.map((button,index)=>({key:String(index),label:t(commandLabel(button)),disabled:button.disabled,danger:/danger/.test(button.className)}))} onClick={({key})=>runtime.fire(buttons[Number(key)],'click')}/></div>;
 }

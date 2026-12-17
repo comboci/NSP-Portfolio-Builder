@@ -386,7 +386,8 @@
  async function moveTemplate(id){
   if(!allowed())return;const t=templates().find(x=>x.id===id);if(!t)return;
   const options=groups();
-  const pick=prompt('قالب به کدام گروه منتقل شود؟\n'+options.map((g,i)=>(i+1)+' — '+groupPath(g.id).join(' / ')).join('\n'),
+  const englishPrompt=V.ui?.templateWorkflowText?.('move-group',{groups:options.map(g=>groupPath(g.id,true).join(' / '))});
+  const pick=prompt(englishPrompt??('قالب به کدام گروه منتقل شود؟\n'+options.map((g,i)=>(i+1)+' — '+groupPath(g.id).join(' / ')).join('\n')),
    String(Math.max(1,options.findIndex(g=>g.id===t.categoryId)+1)));
   if(pick===null)return;
   const g=options[Number(pick)-1];if(!g)return alert('گروه معتبر نیست.');
@@ -523,7 +524,8 @@
  document.addEventListener('dragend',v210ResetDrag,true);
  async function deleteTemplate(id){
   if(!allowed())return;const t=templates().find(x=>x.id===id);if(!t)return;
-  if(!confirm('قالب «'+t.name+'» حذف شود؟'))return;
+  const englishPrompt=V.ui?.templateWorkflowText?.('delete',{name:t.name});
+  if(!confirm(englishPrompt??('قالب «'+t.name+'» حذف شود؟')))return;
   const before=templates().slice();state.templates=templates().filter(x=>x.id!==id);await persist(()=>{state.templates=before;});
  }
  function templateThumb(t){
