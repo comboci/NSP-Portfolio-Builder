@@ -20,9 +20,51 @@ function valid(){try{const p=JSON.parse(fs.readFileSync(proof,'utf8'));return p.
 if(valid()){console.log('[PFB UI] Exact source and assets unchanged.');process.exit(0);}
 if(process.argv.includes('--verify'))throw Error('Portfolio frontend source/assets differ. A normal source build is required; no restore or build was attempted.');
 function command(program,args){const result=spawnSync(program,args,{cwd:frontend,stdio:'inherit',shell:process.platform==='win32'&&program==='npm'});if(result.status!==0)throw Error('Frontend tool failed: '+program);}
-const lockHash=hash(fs.readFileSync(path.join(frontend,'package-lock.json'))),installed=path.join(frontend,'node_modules/.portfolio-lock');
-if(!fs.existsSync(installed)||fs.readFileSync(installed,'utf8')!==lockHash){
- command('npm',['ci','--ignore-scripts','--no-audit','--no-fund']);fs.writeFileSync(installed,lockHash);
+const lockFile=path.join(frontend,'package-lock.json'),lockBytes=fs.readFileSync(lockFile);
+const lockHash=hash(lockBytes),installed=path.join(frontend,'node_modules/.portfolio-lock');
+const manifestFile=path.join(frontend,'package.json'),manifestBytes=fs.readFileSync(manifestFile);
+const lock=JSON.parse(lockBytes.toString('utf8')),manifest=JSON.parse(manifestBytes.toString('utf8'));
+const lockRoot=lock.packages?.[''];
+// A lock receipt cannot authorize a package.json change that was not locked.
+function ordered(value){
+ if(Array.isArray(value))return value.map(ordered);
+ if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().map(key=>[key,ordered(value[key])]));
+ return value;
+}
+const dependencyFields=['dependencies','devDependencies','optionalDependencies','peerDependencies','peerDependenciesMeta','engines'];
+if(lock.lockfileVersion!==3||!lockRoot||lockRoot.name!==manifest.name||lockRoot.version!==manifest.version||
+   dependencyFields.some(field=>JSON.stringify(ordered(lockRoot[field]??{}))!==JSON.stringify(ordered(manifest[field]??{})))){
+ throw Error('Frontend package.json and package-lock.json differ; regenerate and verify the lockfile before building.');
+}
+// npm shrinkwrap takes precedence over package-lock.json. Do not claim that a
+// package-lock receipt proves a shrinkwrap installation.
+if(fs.existsSync(path.join(frontend,'npm-shrinkwrap.json')))throw Error('Portfolio frontend requires package-lock.json without npm-shrinkwrap.json.');
+// A root override is not recorded as such in the lock root. Let npm ci
+// validate that case without using or writing this package-lock-only receipt.
+const canUseReceipt=!Object.hasOwn(manifest,'overrides')&&!Object.hasOwn(manifest,'workspaces');
+const buildPackages=['typescript','vite','esbuild'];
+function hasLockedBuildTools(){
+ try{
+  if(!fs.statSync(path.join(frontend,'node_modules/typescript/bin/tsc')).isFile())return false;
+  return buildPackages.every(name=>{
+   const locked=lock.packages?.['node_modules/'+name]?.version;
+   const actual=JSON.parse(fs.readFileSync(path.join(frontend,'node_modules',name,'package.json'),'utf8'));
+   return typeof locked==='string'&&actual.name===name&&actual.version===locked;
+  });
+ }catch{return false;}
+}
+function hasInstallReceipt(){
+ try{return fs.readFileSync(installed,'utf8')===lockHash;}catch{return false;}
+}
+if(canUseReceipt&&hasInstallReceipt()&&hasLockedBuildTools()){
+ console.log('[PFB UI] Lock receipt and local build tools validated; skipping npm ci.');
+}else{
+ console.log('[PFB UI] Frontend dependency receipt missing, stale or incomplete; running npm ci.');
+ command('npm',['ci','--ignore-scripts','--no-audit','--no-fund']);
+ if(hash(fs.readFileSync(lockFile))!==lockHash||hash(fs.readFileSync(manifestFile))!==hash(manifestBytes)||!hasLockedBuildTools()){
+  throw Error('Frontend dependency validation failed after npm ci; lock receipt was not written.');
+ }
+ if(canUseReceipt)fs.writeFileSync(installed,lockHash);
 }
 command(process.execPath,['node_modules/typescript/bin/tsc','--project','tsconfig.json','--noEmit']);
 const {build}=await import('vite');const {enginePlugin}=await import('./engine-plugin.mjs');
