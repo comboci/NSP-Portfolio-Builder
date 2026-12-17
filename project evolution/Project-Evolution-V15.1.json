@@ -11324,7 +11324,7 @@
         "Reconcile source line ledger with pinned actual runtime include/import graph and all source files; split any uncovered files into new RR child tasks.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Current V439 exact closure: 329 task IDs are contiguous; all 288 PASS have resolvable evidence references; zero dependency cycles. All 307 scoped blobs equal V439. Of these, 253 equal the earlier checkpoint and 54 changed with a current exact committed digest witness; digest linkage is not runtime or full reviewed-range acceptance. Five active paths remain open under RR394/395/418/419; narrow historical RR311/312 passes do not close blocked RR134. Strict FAIL retained.",
+      "observed": "Current V439 exact closure: 329 task IDs are contiguous; all 288 PASS have resolvable evidence references; zero dependency cycles. All 307 scoped blobs equal V439. Of these, 253 equal the earlier checkpoint and 54 changed with a current exact committed digest witness; digest linkage is not runtime or full reviewed-range acceptance. Five active paths remain open under RR394/395/418/419; narrow historical RR311/312 passes do not close blocked RR134. Strict FAIL retained. Exact V439→V445 delta: 13 already registered changed product paths, 294 of 307 unchanged, 190 current changed lines and 17 removed/prior replaced lines independent exact hash and review. All 13 current source blobs reconstructed and matched, product to audit main 18 evidence-only additions/modifications. Five previously missing source-graph items now have scoped evidence RR394/395/418/419. Verified current 332 unique task ledger, 299 PASS, 14 FAIL, 9 BLOCKED, 9 NOT_RUN, 1 IN_PROGRESS; 182/200 originals, zero missing prerequisite IDs or cycles, reference field on PASS does not prove all files exist. Actual read-only five changed lines in v228 flow engine reviewed with caller/assembler scope. Many V439 digest-only carried rows still need exact line review; strict RR281 remains FAIL. RR277/RR278 independent deficits not waived; no runtime claim.",
       "expected": "No uncovered active executable source/config; exact explicit exclusions for binary/generated/historical files; no blanket claim.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
@@ -11344,7 +11344,8 @@
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-281/V439-exact-closure/ledger-and-gates.json",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-281/V439-exact-closure/reconcile.py",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-281/V439-exact-closure/sha256.manifest",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-281/V439-exact-closure/source-delta.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-281/V439-exact-closure/source-delta.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-281/V445-exact-delta/RR281-V445-exact-source-delta.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -18707,7 +18708,7 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-395",
+    "current_task": "RR-281",
     "execution_summary": {
       "PASS": 299,
       "BLOCKED": 9,
