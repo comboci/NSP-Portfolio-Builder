@@ -16,7 +16,7 @@
  fallback[2].content_examples_fa=["صفحهٔ کاملاً خالی","تصویر ساده","پرچم ایران","بسم‌الله","شعار کوتاه","جملهٔ الهام‌بخش"];
  const htmlEsc=x=>String(x==null?"":x).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
  const asText=x=>typeof x==="string"?x:(x&&typeof x==="object"?(x.text||x.description_fa||x.title_fa||x.key||""):"");
- let doc=null, expanded="BINDER_COVER", dragId="", loadAttempted=false, loadBusy=false, message="";
+ let doc=null, docSourceHash="", expanded="BINDER_COVER", dragId="", loadAttempted=false, loadBusy=false, message="";
  const viewerId="nsp-editorial-sections";
  const canonicalIds=new Set(fallback.map(s=>s.section_id));
  const legacySectionIds={"BISMILLAH":"IDENTITY_PAGES"};
@@ -32,10 +32,10 @@
   return input;
  }
  function installDocument(next,notice){
-  const before=doc, beforeMessage=message;
-  doc=next;message=notice;
+  const before=doc, beforeMessage=message,beforeHash=docSourceHash;
+  doc=next;docSourceHash="";message=notice;
   try{if(tab==="editorial-sections")render();}
-  catch(error){doc=before;message=beforeMessage;throw error;}
+  catch(error){doc=before;message=beforeMessage;docSourceHash=beforeHash;throw error;}
  }
  function rows(){
   const defs=doc&&Array.isArray(doc.sections)?doc.sections:fallback;
@@ -78,9 +78,15 @@
   list.splice(target+(after?1:0),0,source);
   if(list.some((value,index)=>value!==previous[index]))commitOrder(list);
  }
- function bullets(items,empty){
+ function bundleText(item,field,value,index){
+  const body=htmlEsc(value);
+  if(!docSourceHash||!item)return body;
+  const idx=Number.isSafeInteger(index)?' data-pb-catalog-bundle-index="'+index+'"':"";
+  return '<span data-pb-catalog-bundle-section="'+htmlEsc(item.section_id)+'" data-pb-catalog-bundle-field="'+htmlEsc(field)+'"'+idx+'>'+body+'</span>';
+ }
+ function bullets(items,empty,section,field){
   if(!Array.isArray(items)||!items.length)return '<p class="nsp-es-muted">'+htmlEsc(empty||"هنوز ثبت نشده است.")+'</p>';
-  return '<ul class="nsp-es-bullets">'+items.map(item=>'<li>'+htmlEsc(asText(item))+
+  return '<ul class="nsp-es-bullets">'+items.map((item,i)=>'<li>'+bundleText(section,field,asText(item),i)+
    (item&&item.status?'<small data-pb-catalog-item-status> · '+htmlEsc(item.status)+'</small>':"")+'</li>').join("")+'</ul>';
  }
  function detail(item){
@@ -88,13 +94,13 @@
   if(!doc)return '<div class="nsp-es-detail">' + (item.purpose_fa?'<p><b data-pb-catalog-detail-caption="objective">هدف:</b> '+htmlEsc(item.purpose_fa)+'</p>':"")+(Array.isArray(item.content_examples_fa)?'<section><h4>نمونه‌های محتوا</h4>'+bullets(item.content_examples_fa)+'</section>':"")+'<p>برای نمایش تصمیم‌ها و داده‌های کامل فایل اصلی <code>SECTIONS_STRUCTURE.json</code> را بارگذاری کنید. فهرست و جابه‌جایی ترتیب هم‌اکنون فعال است.</p></div>';
   return '<div class="nsp-es-detail">'+
    '<p><b data-pb-catalog-detail-caption="role">نقش:</b> <span data-pb-catalog-kind="'+htmlEsc(item.kind)+'">'+htmlEsc(label)+'</span>'+(item.content_level?' · '+htmlEsc(item.content_level):"")+'</p>'+
-   '<p><b data-pb-catalog-detail-caption="objective">هدف:</b> '+htmlEsc(item.purpose_fa||"—")+'</p>'+
+   '<p><b data-pb-catalog-detail-caption="objective">هدف:</b> '+bundleText(item,'purpose_fa',item.purpose_fa||"—")+'</p>'+
    '<div class="nsp-es-detail-grid">'+
-    '<section><h4>داده‌های مورد نیاز</h4>'+bullets(item.required_data,"داده‌ای تعریف نشده است.")+'</section>'+
-    '<section><h4>تصمیم‌های شما</h4>'+bullets(item.user_decisions_fa)+'</section>'+
-    '<section><h4>پیشنهادهای تحلیلی</h4>'+bullets(item.analyst_proposals_fa)+'</section>'+
-    '<section><h4>موارد باز</h4>'+bullets(item.unresolved_fa)+'</section>'+
-    (Array.isArray(item.content_examples_fa)?'<section><h4>نمونه‌های احتمالی محتوا</h4>'+bullets(item.content_examples_fa)+'</section>':"")+
+    '<section><h4>داده‌های مورد نیاز</h4>'+bullets(item.required_data,"داده‌ای تعریف نشده است.",item,"required_data")+'</section>'+
+    '<section><h4>تصمیم‌های شما</h4>'+bullets(item.user_decisions_fa,null,item,"user_decisions_fa")+'</section>'+
+    '<section><h4>پیشنهادهای تحلیلی</h4>'+bullets(item.analyst_proposals_fa,null,item,"analyst_proposals_fa")+'</section>'+
+    '<section><h4>موارد باز</h4>'+bullets(item.unresolved_fa,null,item,"unresolved_fa")+'</section>'+
+    (Array.isArray(item.content_examples_fa)?'<section><h4>نمونه‌های احتمالی محتوا</h4>'+bullets(item.content_examples_fa,null,item,'content_examples_fa')+'</section>':"")+
    '</div>'+
    '<p class="nsp-es-muted">شناسهٔ ثابت: <code>'+htmlEsc(item.section_id)+'</code> · صفحات فعلی: '+
    htmlEsc((item.page_ids||[]).length?item.page_ids.join("، "):"مستقل از صفحات")+'</p></div>';
@@ -105,7 +111,7 @@
    setTimeout(tryFetch,0);
   }
   const all=rows();
-  return '<div id="'+viewerId+'" class="nsp-es-panel">'+
+  return '<div id="'+viewerId+'" class="nsp-es-panel" data-pb-catalog-source-sha256="'+htmlEsc(docSourceHash)+'">'+
    '<div class="nsp-es-top"><div><h2 data-pb-catalog-intro="title">سکشن‌های کاتالوگ NSP</h2><p data-pb-catalog-intro="guide">ردیف، ترتیب مفهومی سکشن است؛ شمارهٔ صفحه نیست. جلد زونکن از صفحه اول کاتالوگ مستقل است.</p></div>'+
    '<div class="nsp-es-actions"><button class="btn" data-nsp-es-action="import">بارگذاری SECTIONS_STRUCTURE.json</button>'+
    '<button class="btn primary" data-nsp-es-action="export" '+(!doc?'disabled title="پس از بارگذاری فایل اصلی فعال می‌شود"':"")+'>خروجی SECTIONS_STRUCTURE.json</button></div></div>'+
@@ -116,7 +122,7 @@
      const id=htmlEsc(item.section_id), open=expanded===item.section_id;
      return '<div class="nsp-es-row" role="listitem" draggable="true" data-nsp-es-row="'+id+'">'+
        '<div class="nsp-es-row-head"><span class="nsp-es-handle" aria-label="دستگیره جابه‌جایی" title="برای تغییر ترتیب بکشید">⠿</span>'+
-       '<span class="nsp-es-number" title="ردیف">'+(i+1)+'</span><span class="nsp-es-name"><b>'+htmlEsc(item.title_fa)+'</b>'+
+       '<span class="nsp-es-number" title="ردیف">'+(i+1)+'</span><span class="nsp-es-name"><b>'+bundleText(item,'title_fa',item.title_fa)+'</b>'+
        '<small>'+id+(item.content_level?' · '+htmlEsc(item.content_level):"")+'</small></span>'+
        '<div class="nsp-es-controls"><button class="btn" data-nsp-es-action="up" data-nsp-es-id="'+id+'" '+(i===0?"disabled":"")+' aria-label="انتقال به بالا">↑</button>'+
        '<button class="btn" data-nsp-es-action="down" data-nsp-es-id="'+id+'" '+(i===all.length-1?"disabled":"")+' aria-label="انتقال به پایین">↓</button>'+
@@ -133,7 +139,12 @@
   try{
    const res=await fetch("./Portfolio%20Instruction/SECTIONS_STRUCTURE.json",{cache:"no-store"});
    if(!res.ok)throw Error("HTTP "+res.status);
-   doc=validate(await res.json());
+   const bytes=new Uint8Array(await res.arrayBuffer());
+   const next=validate(JSON.parse(new TextDecoder().decode(bytes)));
+   let hash="";
+   try{if(window.NspSha256?.hex)hash=await window.NspSha256.hex(bytes);}
+   catch{ /* Missing fingerprint disables only optional presentation. */ }
+   doc=next;docSourceHash=/^[a-f0-9]{64}$/.test(hash)?hash:"";
    message="SECTIONS_STRUCTURE.json از پوشهٔ پروژه بارگذاری شد؛ نمایش جزئیات و خروجی فعال است.";
   }catch(e){message="بارگذاری خودکار انجام نشد؛ از «بارگذاری SECTIONS_STRUCTURE.json» استفاده کنید.";}
   loadBusy=false;

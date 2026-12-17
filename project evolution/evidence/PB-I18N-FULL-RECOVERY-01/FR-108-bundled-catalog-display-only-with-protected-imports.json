@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-108",
+  "observedMainSha": "2437de0ef18a9c7060e63e4bddd8c09185c330f2",
+  "timestamp": "2026-12-17T20:28:53.066Z",
+  "version": "V526",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "526.0.0",
+    "managedInputSha256": "b312a9b608186633f53785c4b210cf3a3dc5faf732bf2af889602336b763a2cf",
+    "editorInputSha256": "afd112b43a6b2e708ddddb11dabb758a9ca6a814ca6fa5d88ca2c6403f013238",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "3c56a96567b4420e1a2378370a4cfdeeec2b4fcad16e288b1c55858d78831126"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr108-en-bundled-display",
+        "caption": "English bundled title, objective and requirements projected from the verified asset.",
+        "sha256": "685cc5dd7c03afe97452e119a57d05f9f2f4e45d1f776eec704e25d40488749b"
+      },
+      {
+        "test": "fr108-fa-unchanged-source-display",
+        "caption": "Persian presentation still renders the unchanged original asset.",
+        "sha256": "d377ea5270977ace1c0a0b1884c6a1dc8e5c7d3540a90ca4faa4a7c17dc47c4c"
+      },
+      {
+        "test": "fr108-en-imported-user-text",
+        "caption": "An import with the exact same IDs retains the custom Persian title, note and decision in the English interface.",
+        "sha256": "feb7e5648a25abcd5590fd52e3aaafa4b05a14e89900448aa8fcaa4c61c1dd91"
+      }
+    ],
+    "verifiedEnglishOverlayForBundledBytesOnly": true,
+    "persianOriginalDisplayed": true,
+    "importedTitleNoteAndDecisionPreservedInBothLocales": true,
+    "canonicalIdsStableEvenForManualImport": true
+  },
+  "source": [
+    "server/Editor/parts/scripts/v261-editorial-sections.js",
+    "server/Frontend/src/legacy-surface.tsx"
+  ],
+  "files": [
+    {
+      "path": "server/Editor/parts/scripts/v261-editorial-sections.js",
+      "before": "59b6cbe299dfdfc4db6bafa782a1bdfb15be647f"
+    },
+    {
+      "path": "server/Frontend/src/legacy-surface.tsx",
+      "before": "0392b8e223c93b9331d28130027bfe99c4865fdf"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "3f9f3f1d4facabbd40bbc275b26d62c75426ef6e"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "4f3f7954d76439d4403f02ff533cffc4069427ee"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "c88feb7f85c1d9d2f283abf57208cdd4b8a01085"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "251f884f0f78dcdf1be118f670ddabddb80ca335"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr108-en-bundled-display.png",
+      "sha256": "685cc5dd7c03afe97452e119a57d05f9f2f4e45d1f776eec704e25d40488749b",
+      "caption": "English bundled title, objective and requirements projected from the verified asset."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr108-fa-unchanged-source-display.png",
+      "sha256": "d377ea5270977ace1c0a0b1884c6a1dc8e5c7d3540a90ca4faa4a7c17dc47c4c",
+      "caption": "Persian presentation still renders the unchanged original asset."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr108-en-imported-user-text.png",
+      "sha256": "feb7e5648a25abcd5590fd52e3aaafa4b05a14e89900448aa8fcaa4c61c1dd91",
+      "caption": "An import with the exact same IDs retains the custom Persian title, note and decision in the English interface."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

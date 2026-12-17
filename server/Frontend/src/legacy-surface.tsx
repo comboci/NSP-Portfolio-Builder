@@ -1,4 +1,4 @@
-import {t,isEnglish,officeText,LanguageSettings,portfolioPageCount,systemChromeText} from './language';
+import {t,isEnglish,officeText,LanguageSettings,portfolioPageCount,systemChromeText,bundledCatalogEnglish} from './language';
 import React,{useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {createPortal} from 'react-dom';
 import {Alert,AutoComplete,Button,Checkbox,Collapse,Form,Input,InputNumber,Menu,Modal,Radio,Select,Slider,Table,Tag,Typography} from 'antd';
@@ -198,6 +198,17 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  if(node.nodeType===Node.TEXT_NODE){
   const value=node.textContent||'';
   const parent=node.parentElement;
+  if(isEnglish()&&parent instanceof HTMLElement&&parent.hasAttribute('data-pb-catalog-bundle-field')&&
+     parent.closest<HTMLElement>('.nsp-es-panel')?.dataset.pbCatalogSourceSha256===bundledCatalogEnglish.sourceSha256){
+   const section=parent.dataset.pbCatalogBundleSection??'';
+   const key=parent.dataset.pbCatalogBundleField??'';
+   const sections:Readonly<Record<string,Readonly<Record<string,string|readonly string[]>>>>=bundledCatalogEnglish.sections;
+   if(Object.hasOwn(sections,section)&&Object.hasOwn(sections[section],key)){
+    const localized=sections[section][key], index=parent.dataset.pbCatalogBundleIndex;
+    if(typeof localized==='string'&&index===undefined)return localized;
+    if(Array.isArray(localized)&&typeof index==='string'&&/^\d+$/.test(index)&&Number(index)<localized.length)return localized[Number(index)];
+   }
+  }
   if(parent instanceof HTMLElement&&parent.closest('.nsp-es-panel')){
    const detail=parent.dataset.pbCatalogDetailCaption;
    if(isEnglish()&&detail==='role')return 'Role:';
