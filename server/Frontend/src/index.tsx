@@ -23,7 +23,8 @@ export function mountPortfolio(container:HTMLElement,services:PortfolioServices)
  let root:ReturnType<typeof createRoot>|undefined;
  try{
   runtime.start();root=createRoot(runtime.reactHost);
-  function LocalizedApp(){const en=useLanguage(runtime.body,runtime.portals);return (<StyleProvider container={shadow} cache={createCache()} autoClear><ConfigProvider direction={en?'ltr':'rtl'} locale={en?enUS:faIR} componentSize="middle" getPopupContainer={()=>runtime.portals} theme={{token:{fontFamily:'Tahoma, Arial, sans-serif',colorPrimary:'#315fce',colorBgLayout:'#f3f6fa',controlHeight:36,borderRadius:8},components:{Table:{headerBg:'#edf3fb'},Menu:{itemBorderRadius:10}}}}><App message={{getContainer:()=>runtime.portals}} notification={{getContainer:()=>runtime.portals}}><PortfolioApp runtime={runtime}/></App></ConfigProvider></StyleProvider>);}
+  const styleCache=createCache();
+function LocalizedApp(){const en=useLanguage(runtime.body,runtime.portals);return (<StyleProvider container={shadow} cache={styleCache} autoClear><ConfigProvider direction={en?'ltr':'rtl'} locale={en?enUS:faIR} componentSize="middle" getPopupContainer={()=>runtime.portals} theme={{token:{fontFamily:'Tahoma, Arial, sans-serif',colorPrimary:'#315fce',colorBgLayout:'#f3f6fa',controlHeight:36,borderRadius:8},components:{Table:{headerBg:'#edf3fb'},Menu:{itemBorderRadius:10}}}}><App message={{getContainer:()=>runtime.portals}} notification={{getContainer:()=>runtime.portals}}><PortfolioApp runtime={runtime}/></App></ConfigProvider></StyleProvider>);}
   root.render(<LocalizedApp/>);
  }catch(error){try{root?.unmount();}finally{try{runtime.dispose();}finally{shadow.replaceChildren();}}throw error;}
  const handle=portfolioHandle(container,shadow,runtime,root!);

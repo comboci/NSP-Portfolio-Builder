@@ -1,7 +1,6 @@
 import {useLayoutEffect,useSyncExternalStore} from 'react';
 import {Button,Dropdown} from 'antd';
 const words:Record<string,string>={
-
  "مدیریت حذف فایل پروژه آماده نیست.": "Project file removal is not ready.",
  "ابتدا وضعیت ذخیره و ویرایشگر را مشخص کنید.": "Resolve save and editor state first.",
  "پروژه جایگزین پیدا نشد.": "Replacement project not found.",
@@ -32,7 +31,6 @@ const words:Record<string,string>={
  "پورتفولیوی انتخاب‌شده معتبر نیست.": "Invalid portfolio selection.",
  "خروجی متوقف شد؛ ": "Export stopped: ",
  "پروژهٔ موردنظر پیدا نشد.": "Project not found.",
-
  "افزودن صفحه ذخیره نشد؛ وضعیت قبلی بازگردانده شد.": "The page was not saved. Previous state restored.",
  "تغییر محتوای صفحه ذخیره نشد؛ مقدار قبلی بازگردانده شد.": "The page content was not saved. Previous value restored.",
  "نام آلبوم باید بین ۱ تا ۸۰ نویسه باشد.": "Album names must contain 1–80 characters.",
@@ -444,22 +442,46 @@ const words:Record<string,string>={
  "افزودن پورتفولیو": "Add portfolio",
  "+ پورتفولیو": "+ Portfolio",
  "+ افزودن پروژه": "+ Add project",
- "فهرست کامل گزینه‌ها ارائه نشده است؛ برای فیلدهای بدون فهرست، مقدار معتبر را دستی وارد کنید.": "Some lists are incomplete. Enter a valid value manually where necessary."
+ "فهرست کامل گزینه‌ها ارائه نشده است؛ برای فیلدهای بدون فهرست، مقدار معتبر را دستی وارد کنید.": "Some lists are incomplete. Enter a valid value manually where necessary.",
+ "تغییرات ذخیره‌نشده کنار گذاشته شود؟": "Discard unsaved changes?",
+ "شمارهٔ پیش‌فرض پورتفولیو": "Portfolio default page number",
+ "با ذخیره، شماره به پروژه اضافه و به این صفحه متصل می‌شود.": "Saving adds this number to the project and assigns it to this page.",
+ "تغییرات روی همهٔ صفحه‌های متصل به این شماره اعمال می‌شود.": "Changes apply to every page using this number.",
+ "صفحه قفل است.": "This page is locked.",
+ "نام یکتا برای Page Number وارد کنید.": "Enter a unique page number name.",
+ "نمایش شماره در ویژگی‌های این صفحه مخفی است.": "The number is hidden in this page’s properties.",
+ "Visible in portfolio را فعال کنید.": "Enable Visible in portfolio.",
+ "Show on First Page را فعال کنید.": "Enable Show on First Page.",
+ "ویژگی‌های شماره صفحه": "Page number properties"
 };
 const key='nsp-portfolio:ui-language';
 let english=true;
 try{english=localStorage.getItem(key)!=='fa';}catch{}
 const listeners=new Set<()=>void>();
-function subscribe(fn:()=>void){listeners.add(fn);return ()=>{listeners.delete(fn);};}
+function syncLanguage(event:StorageEvent){
+ if(event.key!==key&&event.key!==null)return;
+ try{if(event.storageArea===localStorage)setLanguage(localStorage.getItem(key)!=='fa',false);}catch{}
+}
+function subscribe(fn:()=>void){
+ if(!listeners.size)window.addEventListener('storage',syncLanguage);
+ listeners.add(fn);
+ return ()=>{listeners.delete(fn);if(!listeners.size)window.removeEventListener('storage',syncLanguage);};
+}
 function toggle(){setLanguage(!english);}
-function setLanguage(next:boolean){
+function setLanguage(next:boolean,persist=true){
  if(next===english)return;
  english=next;
- try{localStorage.setItem(key,english?'en':'fa');}catch{}
+ try{if(persist)localStorage.setItem(key,english?'en':'fa');}catch{}
  listeners.forEach(fn=>fn());
 }
 export function isEnglish(){return english;}
-export function t(value:string){if(!english)return value;
+export function t(value:string){
+ if(typeof value!=='string')return value;
+ if(!english){
+  if(value==='Remove default Page Number from this portfolio?')return 'شماره صفحه پیش‌فرض این پورتفولیو حذف شود؟';
+  if(value.startsWith('Delete ')&&value.endsWith('?'))return '«'+value.slice(7,-1)+'» حذف شود؟';
+  return value;
+ }
  if(Object.hasOwn(words,value))return words[value];
  const warnings=/^(\d+) هشدار پیش‌بررسی چاپ شناسایی شد\. با این وضعیت چاپ ادامه پیدا کند؟$/.exec(value);
  if(warnings)return warnings[1]+' print preflight warning(s). Continue printing?';
@@ -514,7 +536,53 @@ const faControls:Record<string,string>={
  "Height (px)": "ارتفاع (پیکسل)",
  "Font size (px)": "اندازه قلم (پیکسل)",
  "Number Color": "رنگ شماره",
- "Page Number": "شماره صفحه"
+ "Page Number": "شماره صفحه",
+ "Number color": "رنگ شماره",
+ "Font family (empty = page font)": "قلم (خالی برای استفاده از قلم صفحه)",
+ "Text color source": "منبع رنگ متن",
+ "Page text color": "رنگ متن صفحه",
+ "Custom": "سفارشی",
+ "Horizontal alignment": "تراز افقی",
+ "Vertical alignment": "تراز عمودی",
+ "Rotation (deg)": "چرخش (درجه)",
+ "Flip horizontally": "قرینه افقی",
+ "Flip vertically": "قرینه عمودی",
+ "Visible in portfolio": "نمایش در پورتفولیو",
+ "Show on First Page": "نمایش در صفحه اول",
+ "Lock shared number": "قفل شماره مشترک",
+ "X (px)": "مختصات X (پیکسل)",
+ "Y (px)": "مختصات Y (پیکسل)",
+ "English — 123": "انگلیسی — 123",
+ "Persian — ۱۲۳": "فارسی — ۱۲۳",
+ "Free": "آزاد",
+ "Plain": "ساده",
+ "Circle": "دایره",
+ "Square": "مربع",
+ "Rectangle": "مستطیل",
+ "Rounded": "گرد",
+ "top-left": "بالا چپ",
+ "top-center": "بالا وسط",
+ "top-right": "بالا راست",
+ "bottom-left": "پایین چپ",
+ "bottom-center": "پایین وسط",
+ "bottom-right": "پایین راست",
+ "left": "چپ",
+ "right": "راست",
+ "center": "وسط",
+ "justify": "دوطرفه",
+ "middle": "وسط",
+ "top": "بالا",
+ "bottom": "پایین",
+ "Save": "ذخیره",
+ "Delete": "حذف",
+ "Cancel": "انصراف",
+ "Workspace changed or storage is busy. Close and reopen.": "فضای کاری تغییر کرده یا ذخیره‌سازی در جریان است. پنل را ببندید و دوباره باز کنید.",
+ "Saving portfolio number…": "در حال ذخیره شماره صفحه…",
+ "Save not confirmed. Close and check storage status.": "ذخیره تأیید نشد. پنل را ببندید و وضعیت ذخیره را بررسی کنید.",
+ "No saved number or number locked.": "شماره‌ای ذخیره نشده یا شماره قفل است.",
+ "Visible in portfolio را فعال کنید.": "«نمایش در پورتفولیو» را فعال کنید.",
+ "Show on First Page را فعال کنید.": "«نمایش در صفحه اول» را فعال کنید.",
+ "نام یکتا برای Page Number وارد کنید.": "برای شماره صفحه نامی غیرتکراری وارد کنید."
 };
 export function LanguageButton(){
  const en=useSyncExternalStore(subscribe,()=>english);
@@ -546,7 +614,7 @@ export function useLanguage(host:HTMLElement,portals:HTMLElement){
   for(const node of [host,portals]){node.dir=en?'ltr':'rtl';node.lang=en?'en':'fa';}
   const shortcut=(e:KeyboardEvent)=>{
    if(host.classList.contains('pb-runtime-body')&&!e.composedPath().includes(host)&&!e.composedPath().includes(portals)&&e.target!==document.body)return;
-   if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&e.altKey&&e.shiftKey&&e.code==='KeyL'){
+   if(!e.defaultPrevented&&!e.isComposing&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&e.altKey&&e.shiftKey&&e.code==='KeyL'){
     e.preventDefault();e.stopPropagation();toggle();
    }
   };
@@ -559,18 +627,32 @@ export function useLanguage(host:HTMLElement,portals:HTMLElement){
 }
 
 function translateTools(host:HTMLElement,en:boolean){
- const tools='[data-v220-toolbox-slot] button,[data-v220-toolbox-slot] button span,[data-v220-toolbox-slot] summary,.nsp-tool-item,.nsp-tool-item span,.nsp-tool-item bdi,.v18-field-caption span,.v18-field-caption label';
+ const tools='[data-number-properties] input,[data-number-properties] select,[data-number-properties] label > span,[data-number-properties] select option[value],[data-number-properties] button,[data-number-properties] p,[data-number-properties] h3,[data-v220-toolbox-slot] button,[data-v220-toolbox-slot] button span,[data-v220-toolbox-slot] summary,.nsp-tool-item,.nsp-tool-item span,.nsp-tool-item bdi,.v18-field-caption span,.v18-field-caption label';
  const dictionary=en?words:faControls;
  const selectors=en?[tools,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools;
  const skip='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable=true],[data-nsp-tray],.pb-source';
+ const attributes=new Map<Element,Map<string,[string,string]>>();
+ const usedPrefix='ابتدا شمارهٔ این صفحه‌ها را تغییر دهید — ';
+ const lookup=(label:string)=>Object.hasOwn(dictionary,label)?dictionary[label]:en&&label.startsWith(usedPrefix)?'Reassign these pages first — '+label.slice(usedPrefix.length):label;
  const originals=new Map<Text,[string,string]>();
  function translate(el:Element){
   if(el.closest(skip))return;
+  if(el.matches('[data-number-properties] input,[data-number-properties] select,.nsp-tool-item')){
+   for(const attr of ['aria-label','title']){
+    const value=el.getAttribute(attr);
+    if(!value)continue;
+    const translated=lookup(value);
+    if(value===translated)continue;
+    let saved=attributes.get(el);
+    if(!saved){saved=new Map();attributes.set(el,saved);}
+    saved.set(attr,[value,translated]);el.setAttribute(attr,translated);
+   }
+  }
   for(const node of el.childNodes){
    if(!(node instanceof Text))continue;
    const source=node.data,label=source.trim();
-   if(!label||!Object.hasOwn(dictionary,label)||dictionary[label]===label)continue;
-   const result=source.replace(label,()=>dictionary[label]);
+   if(!label||lookup(label)===label)continue;
+   const result=source.replace(label,()=>lookup(label));
    originals.set(node,[source,result]);node.data=result;
   }
  }
@@ -586,8 +668,15 @@ function translateTools(host:HTMLElement,en:boolean){
    for(const node of rec.addedNodes)if(node instanceof Element)update(node);
    if(rec.type==='characterData'&&rec.target.parentElement?.matches(selectors))translate(rec.target.parentElement);
   }
-  for(const node of originals.keys())if(!host.contains(node))originals.delete(node);
+  for(const [node,[before,after]] of originals)if(!host.contains(node)){
+   if(node.data===after)node.data=before;
+   originals.delete(node);
+  }
+  for(const [el,saved] of attributes)if(!host.contains(el)){
+   for(const [attr,[before,after]] of saved)if(el.getAttribute(attr)===after)el.setAttribute(attr,before);
+   attributes.delete(el);
+  }
  });
  observer.observe(host,{childList:true,subtree:true,characterData:true});
- return ()=>{observer.disconnect();for(const [node,[before,after]] of originals)if(node.data===after)node.data=before;};
+ return ()=>{observer.disconnect();for(const [el,saved] of attributes)for(const [attr,[before,after]] of saved)if(el.getAttribute(attr)===after)el.setAttribute(attr,before);for(const [node,[before,after]] of originals)if(node.data===after)node.data=before;};
 }

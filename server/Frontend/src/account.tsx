@@ -32,5 +32,6 @@ function Account(){
   {!login&&<Space style={{marginTop:16}}><Button href={base.href} disabled={busy}>{t('بازگشت')}</Button><Popconfirm title={t('از حساب کاربری خارج شوید؟')} okText={t('خروج')} cancelText={t('انصراف')} onConfirm={logout}><Button danger disabled={busy}>{t('خروج')}</Button></Popconfirm></Space>}
  </main>;
 }
-function AccountRoot(){const en=useLanguage(mount,portals);return (<StyleProvider container={shadow} cache={createCache()} autoClear><ConfigProvider direction={en?'ltr':'rtl'} locale={en?enUS:faIR} getPopupContainer={()=>portals} theme={{token:{fontFamily:'Tahoma, Arial, sans-serif',colorPrimary:'#315fce',controlHeight:40}}}><Account/></ConfigProvider></StyleProvider>);}
+const styleCache=createCache();
+function AccountRoot(){const en=useLanguage(mount,portals);return (<StyleProvider container={shadow} cache={styleCache} autoClear><ConfigProvider direction={en?'ltr':'rtl'} locale={en?enUS:faIR} getPopupContainer={()=>portals} theme={{token:{fontFamily:'Tahoma, Arial, sans-serif',colorPrimary:'#315fce',controlHeight:40}}}><Account/></ConfigProvider></StyleProvider>);}
 createRoot(mount).render(<AccountRoot/>);
