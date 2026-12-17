@@ -3,6 +3,16 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
+import {performance} from 'node:perf_hooks';
+function perf(phase,start,outcome='ok'){
+ console.log('[PFB PERF] phase='+phase+' ms='+Math.round(performance.now()-start)+' outcome='+outcome);
+}
+function timed(phase,run){
+ const start=performance.now();
+ let outcome='error';
+ try{const value=run();outcome='ok';return value;}
+ finally{perf(phase,start,outcome);}
+}
 const frontend=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),root=path.resolve(frontend,'../..');
 const dist=path.join(frontend,'dist'),proof=path.join(dist,'frontend-proof.json');
 const hash=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
@@ -21,6 +31,7 @@ const selectedInputs=new Map();
 // Retain up to 256 KiB for each of three small JSON inputs; vector and
 // ordinary editor/source bytes are never retained past their hash pass.
 const snapshotLimit=256*1024;
+const fingerprintStarted=performance.now();
 const files=[...walk(frontend),...walk(path.join(root,'server/Editor/parts')),
  ...['portfolio-editor.html.in','workspace-client.js','storage-bridge.js','repository-bridge.js','sha256-http.js'].map(x=>path.join(root,'server/Editor',x)),
  ...['feature.js','feature.json','SECTIONS_STRUCTURE.json'].map(x=>path.join(root,'Portfolio Instruction',x)),
@@ -35,6 +46,7 @@ for(const [index,file] of files.entries()){
  fingerprint.update(path.relative(root,file).replaceAll('\\','/')+'\t'+sha256);
 }
 const inputIdentity=fingerprint.digest('hex');
+perf('frontend-fingerprint',fingerprintStarted);
 function fingerprintedBytes(file){
  const selected=selectedInputs.get(file);
  if(!selected)throw Error('Frontend fingerprint input missing: '+path.relative(root,file));
@@ -47,7 +59,9 @@ function fingerprintedBytes(file){
 }
 const outputNames=['portfolio-app.js','portfolio-module.js','portfolio-account.js'];
 function valid(){try{const p=JSON.parse(fs.readFileSync(proof,'utf8'));return p.schemaVersion===1&&p.inputIdentity===inputIdentity&&outputNames.every(name=>hash(fs.readFileSync(path.join(dist,name)))===p.files[name]);}catch{return false;}}
-if(valid()){console.log('[PFB UI] Exact source and assets unchanged.');process.exit(0);}
+const verifyStarted=performance.now(), exact=valid();
+perf('frontend-output-verify',verifyStarted,exact?'cache-hit':process.argv.includes('--verify')?'rejected':'rebuild');
+if(exact){console.log('[PFB UI] Exact source and assets unchanged.');process.exit(0);}
 if(process.argv.includes('--verify'))throw Error('Portfolio frontend source/assets differ. A normal source build is required; no restore or build was attempted.');
 function command(program,args){const result=spawnSync(program,args,{cwd:frontend,stdio:'inherit',shell:process.platform==='win32'&&program==='npm'});if(result.status!==0)throw Error('Frontend tool failed: '+program);}
 const lockBytes=fingerprintedBytes(lockFile),manifestBytes=fingerprintedBytes(manifestFile);
@@ -89,7 +103,7 @@ if(canUseReceipt&&hasInstallReceipt()&&hasLockedBuildTools()){
  console.log('[PFB UI] Lock receipt and local build tools validated; skipping npm ci.');
 }else{
  console.log('[PFB UI] Frontend dependency receipt missing, stale or incomplete; running npm ci.');
- command('npm',['ci','--ignore-scripts','--no-audit','--no-fund']);
+ timed('npm-ci',()=>command('npm',['ci','--ignore-scripts','--no-audit','--no-fund']));
  if(hash(fs.readFileSync(lockFile))!==lockHash||hash(fs.readFileSync(manifestFile))!==selectedInputs.get(manifestFile).sha256||!hasLockedBuildTools()){
   throw Error('Frontend dependency validation failed after npm ci; lock receipt was not written.');
  }
@@ -98,8 +112,8 @@ if(canUseReceipt&&hasInstallReceipt()&&hasLockedBuildTools()){
 // Keep TypeScript's disposable build info out of the source and published
 // files. tsc owns source/config/compiler invalidation and still returns its
 // normal diagnostics and exit code before Vite. npm ci replaces this cache.
-command(process.execPath,['node_modules/typescript/bin/tsc','--project','tsconfig.json','--noEmit',
- '--incremental','--tsBuildInfoFile','node_modules/.portfolio-typecheck.tsbuildinfo']);
+timed('typescript',()=>command(process.execPath,['node_modules/typescript/bin/tsc','--project','tsconfig.json','--noEmit',
+ '--incremental','--tsBuildInfoFile','node_modules/.portfolio-typecheck.tsbuildinfo']));
 const {build}=await import('vite');const {createEnginePluginFactory}=await import('./engine-plugin.mjs');
 const makeEnginePlugin=createEnginePluginFactory(root,{
  readDeploymentManifest:()=>fingerprintedBytes(deploymentFile).toString('utf8'),
@@ -121,6 +135,9 @@ for(const [entry,name,external] of [
  ['index.tsx','portfolio-module',['react','react-dom','react-dom/client','react/jsx-runtime','antd','@ant-design/icons','@ant-design/cssinjs']]
 ]){
  let clientDirectiveCount=0;
+ const started=performance.now();
+ let outcome='error';
+ try{
  await build({configFile:false,root:frontend,base:'./',plugins:[makeEnginePlugin()],esbuild:{jsx:'automatic'},
  // Browser library outputs must not depend on a Node process global.
  define:{'process.env.NODE_ENV':JSON.stringify('production')},
@@ -129,7 +146,11 @@ for(const [entry,name,external] of [
    if(isAntdClientDirective(warning)){clientDirectiveCount++;return;}
    warn(warning);
   },output:{inlineDynamicImports:true}},sourcemap:false}});
+ outcome='ok';
+ }finally{perf('vite-'+name,started,outcome);}
  if(clientDirectiveCount)console.log('[PFB UI] '+name+': '+clientDirectiveCount+' browser-only Ant Design "use client" directives ignored as expected.');
 }
+timed('frontend-proof',()=>{
 const receipt={schemaVersion:1,inputIdentity,files:Object.fromEntries(outputNames.map(name=>[name,hash(fs.readFileSync(path.join(dist,name)))]))};
 fs.writeFileSync(proof,JSON.stringify(receipt,null,2)+'\n');
+});

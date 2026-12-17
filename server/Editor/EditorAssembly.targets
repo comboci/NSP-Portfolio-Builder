@@ -27,6 +27,7 @@
       <Using Namespace="System.Text.RegularExpressions" />
       <Using Namespace="System.Collections.Generic" />
       <Code Type="Fragment" Language="cs"><![CDATA[
+        var perfWatch=System.Diagnostics.Stopwatch.StartNew();
         var editor = Path.Combine(ProjectDirectory, "Editor");
         var maps = Path.GetFullPath(Path.Combine(ProjectDirectory, "..", "docs", "map-sources"));
         var utf8 = new UTF8Encoding(false, true);
@@ -76,12 +77,16 @@
                     var digest = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
                     if (stream.Length == length && proof[1] == digest) {
                         Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,"[PFB EDITOR] CACHE_HIT: exact inputs and assembled bytes verified; assembly skipped.");
+                        Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,"[PFB PERF] phase="+"editor-assembly"+" ms="+perfWatch.ElapsedMilliseconds.ToString(System.Globalization.CultureInfo.InvariantCulture)+" outcome="+"cache-hit");
                         return true;
                     }
                 }
             }
         }
-        if (VerifyOnly) throw new InvalidDataException("No-build publish requires the exact prior editor assembly. Run a normal build/publish.");
+        if (VerifyOnly) {
+            Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,"[PFB PERF] phase="+"editor-assembly"+" ms="+perfWatch.ElapsedMilliseconds.ToString(System.Globalization.CultureInfo.InvariantCulture)+" outcome="+"rejected");
+            throw new InvalidDataException("No-build publish requires the exact prior editor assembly. Run a normal build/publish.");
+        }
         Func<string,string> read = file => {
             var relative=relativePath(file);
             var bytes=File.ReadAllBytes(file);
@@ -151,6 +156,7 @@
         writeChanged(output,assembledBytes);
         writeChanged(stamp,utf8.GetBytes(InputIdentity+"\n"+hashBytes(assembledBytes)+"\n"));
         Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,"[PFB EDITOR] ASSEMBLED: changed or missing input/output proof.");
+        Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,"[PFB PERF] phase="+"editor-assembly"+" ms="+perfWatch.ElapsedMilliseconds.ToString(System.Globalization.CultureInfo.InvariantCulture)+" outcome="+"assembled");
       ]]></Code>
     </Task>
   </UsingTask>

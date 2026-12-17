@@ -26,6 +26,7 @@
       <Using Namespace="System.Text" />
       <Using Namespace="System.Collections.Generic" />
       <Code Type="Fragment" Language="cs"><![CDATA[
+        var perfWatch=System.Diagnostics.Stopwatch.StartNew();
         var utf8=new UTF8Encoding(false,true);
         var root=Path.GetFullPath(Path.Combine(ProjectDirectory,".."));
         var prefixPath=root.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar)+Path.DirectorySeparatorChar;
@@ -75,6 +76,7 @@
         var content="[assembly: System.Reflection.AssemblyMetadata(\"NSP.Portfolio.ManagedInputSha256\", \""+Identity+"\")]\n";
         if(File.Exists(marker)&&File.ReadAllText(marker,utf8)==content) {
             Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,"[PFB MANAGED] INPUTS_UNCHANGED");
+            Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,"[PFB PERF] phase="+"managed-identity"+" ms="+perfWatch.ElapsedMilliseconds.ToString(System.Globalization.CultureInfo.InvariantCulture)+" outcome="+"unchanged");
             return true;
         }
         if(VerifyOnly)throw new InvalidDataException("No-build publish has changed/missing managed inputs; run a normal build/publish.");
@@ -85,6 +87,7 @@
             if(File.Exists(marker))File.Replace(temp,marker,null);else File.Move(temp,marker);
         } finally {if(File.Exists(temp))File.Delete(temp);}
         Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,"[PFB MANAGED] INPUTS_CHANGED: native compiler input marker updated.");
+        Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,"[PFB PERF] phase="+"managed-identity"+" ms="+perfWatch.ElapsedMilliseconds.ToString(System.Globalization.CultureInfo.InvariantCulture)+" outcome="+"updated");
       ]]></Code>
     </Task>
   </UsingTask>
@@ -113,6 +116,7 @@
       <Code Type="Fragment" Language="cs"><![CDATA[
         const string app="NSP.Portfolio.Server";
         const string proofName="nsp-build-evidence.tsv";
+        var perfWatch=System.Diagnostics.Stopwatch.StartNew();
         var utf8=new UTF8Encoding(false,true);
         var folder=Path.GetFullPath(Path.Combine(ProjectDirectory,OutputRoot));
         var build=Path.GetFullPath(Path.Combine(ProjectDirectory,BuildRoot));
@@ -211,6 +215,7 @@
             if(File.ReadAllText(fileName,utf8)!=evidence)
                 throw new InvalidDataException("Prior build evidence differs from current source/output. Run normal build/publish.");
             Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,"[PFB ARTIFACT] PRIOR_BUILD_VERIFIED");
+            Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,"[PFB PERF] phase="+"verify-build"+" ms="+perfWatch.ElapsedMilliseconds.ToString(System.Globalization.CultureInfo.InvariantCulture)+" outcome="+"verified");
             return true;
         }
         if(Phase=="publish"){
@@ -233,6 +238,7 @@
             } finally {if(File.Exists(temporary))File.Delete(temporary);}
         }
         Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,"[PFB ARTIFACT] "+(Phase=="publish"?"PUBLISH_VERIFIED":"BUILD_VERIFIED"));
+        Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,"[PFB PERF] phase="+(Phase=="publish"?"seal-publish":"seal-build")+" ms="+perfWatch.ElapsedMilliseconds.ToString(System.Globalization.CultureInfo.InvariantCulture)+" outcome="+"verified");
       ]]></Code>
     </Task>
   </UsingTask>
