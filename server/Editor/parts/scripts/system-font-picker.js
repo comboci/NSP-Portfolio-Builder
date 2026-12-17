@@ -117,7 +117,6 @@
     const preview = beginPreview(control);
     const dialog = document.createElement('dialog');
     dialog.className = 'v13-dialog no-print';
-    dialog.dir = 'rtl';
     dialog.dataset.fontDialog = '';
     dialog.dataset.fontOwner = control.closest('[data-v16-panel]')?.id || '';
     dialog.setAttribute('aria-labelledby', 'nsp-font-title');

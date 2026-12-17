@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-085",
+  "observedMainSha": "4ef54090311b7fb52b5b7b6903fc733bfb8b6f38",
+  "timestamp": "2026-12-17T18:34:11.384Z",
+  "version": "V507",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "507.0.0",
+    "managedInputSha256": "b614222e5c58ad5c3e72314f6464aa0cef225b2de36aaed05881ee5acb70cab6",
+    "editorInputSha256": "477d9da783a12929bfcc361893a11f559a0205dcaf8eb8fba48ff25c36909fa9",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "b1a3922af194a6cc98147c057964690845b70ac5e04ff9b084304fbc796ed398"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr085-en-system-fonts",
+        "caption": "English font picker, including accessible name and typed font family.",
+        "sha256": "77e0357a52a6b011ce58ef916af9388293adf1f98c90c0d8b63c4a460e4ebe62"
+      },
+      {
+        "test": "fr085-fa-system-fonts",
+        "caption": "Persian picker after live locale change; typed font family unchanged.",
+        "sha256": "0489fb8bbffb73fa4a511b852902feeefa94b25c5e6fffedda512811c13265c5"
+      }
+    ],
+    "bothDirections": true,
+    "typedFontUnchangedAcrossLiveLocaleSwitch": true,
+    "appliedFontFamilyValueUnchanged": true,
+    "sqliteNotWrittenByUnsavedForm": true,
+    "windowsPastePath": "NOT_RUN; browser picker and manually entered family exercised"
+  },
+  "source": [
+    "Actual system font picker verified English LTR and Persian RTL, preserved manually entered Verdana while switching live and applied it to the unsaved style form.",
+    "Windows clipboard/paste import path not exercised; guidance now localized. Existing font-selection and font-name persistence were not changed."
+  ],
+  "files": [
+    {
+      "path": "deployment.manifest.json",
+      "before": "809b215a4740dfa065b127d748e45397bc22c210"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "a26dbb4a1f9ac5caed6b893838befbe662d1684f"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "91a3fbc68a52e7a124a3648be59b4810187fe985"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "95259e9d4cfdff25ea74c7a551e610ef3105e6d5"
+    },
+    {
+      "path": "server/Editor/parts/scripts/system-font-picker.js",
+      "before": "8230a25bdc831260faec1cfd38c00ecf5f8f38ad"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "7260e2a4094cbec6ef896f4fd2d68ad053e999ba"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr085-en-system-fonts.png",
+      "sha256": "77e0357a52a6b011ce58ef916af9388293adf1f98c90c0d8b63c4a460e4ebe62",
+      "caption": "English font picker, including accessible name and typed font family."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr085-fa-system-fonts.png",
+      "sha256": "0489fb8bbffb73fa4a511b852902feeefa94b25c5e6fffedda512811c13265c5",
+      "caption": "Persian picker after live locale change; typed font family unchanged."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
