@@ -16334,7 +16334,7 @@
         "Repeat the exact linked control on a disposable workspace before and after the narrow fix; preserve original behavior and publish verified results only.",
         "Capture real browser output and persisted/unchanged revision where visually applicable."
       ],
-      "observed": "RR-120 real browsers passed dashboard, ZIP chooser and editor; clipboard fallback remained unqualified after the intended blank-canvas menu did not open. Clipboard coverage in other environments cannot close this cross-browser follow-up.",
+      "observed": "RR-120 real browsers passed dashboard, ZIP chooser and editor; clipboard fallback remained unqualified after the intended blank-canvas menu did not open. Clipboard coverage in other environments cannot close this cross-browser follow-up. Exact V445 real Chromium insecure owned alias, native Clipboard absent. Visible object menu Copy left SQLite rev5 with no writes, then genuine enabled Paste gave one PUT200 revision 6. One new text object +18/+18 with matching text/size, exact original and sibling/peer page preserved, empty asset/link tables unchanged, real reload matched plus integrity/FKs clean. Independent immediate bare Ctrl+V after menu close remained unproven with focused editor (replay observed BODY), so not a demonstrated defect or focused V445 pass. No Firefox/WebKit/native system clipboard or stricter acceptance; no patch. Evidence commit 007eec5bb8ab52d034de4c882d57a755ea51b26c.",
       "expected": "On exact isolated build verify ordinary copy/paste across available Firefox and Chromium without Clipboard API when supported; inspect context from a genuine selection and keyboard fallback if present, verify SQLite and screenshot. Record unsupported behavior explicitly.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
@@ -16349,7 +16349,11 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-282/functional-coverage-matrix.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-282/functional-coverage-matrix.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-396/V445-native-private-clipboard/RR396-V445-native-private-clipboard.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-396/V445-native-private-clipboard/RR396-V445-visible-copy-menu.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-396/V445-native-private-clipboard/RR396-V445-visible-paste-menu.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-396/V445-native-private-clipboard/RR396-V445-visible-pasted-object.png"
       ],
       "owner_verification": {
         "status": "pending",
@@ -18778,7 +18782,7 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-396",
+    "current_task": "RR-390",
     "execution_summary": {
       "PASS": 299,
       "BLOCKED": 9,
