@@ -1,0 +1,197 @@
+{
+  "task": "RR-281",
+  "main": "1b3eac40c4cf64a547a4a3417bb291545f199c49",
+  "tree": "c152abbef201e89c052e63252442fd695e1474a4",
+  "product": "8578240b7d684b59b01a8a414c1a5117b44268eb",
+  "path": "server/PortfolioSqlStore.cs",
+  "prior": {
+    "task": "RR-254",
+    "reviewedBlob": "1b84ecfdac1f0137e892e39d65e645cf001b3e19",
+    "committedExactRangeReceipt": "ba1f1e92f920a8df9f0e394da856a523d83cb0a6",
+    "committedPinnedAt": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+    "exactOldReadBack": "c639d072bbbf308ef097161a745d11a31aebe218",
+    "reviewedPhysicalLines": 519
+  },
+  "current": {
+    "blob": "4596fb924301d1d59439dd415ad32dd8d6ca8590",
+    "physicalLines": 588,
+    "unchangedCoveredLineCarry": 518,
+    "newOrReplacedPhysicalLines": 70,
+    "oldReplaced": 13,
+    "ranges": [
+      [
+        13,
+        15
+      ],
+      [
+        155,
+        168
+      ],
+      [
+        249,
+        265
+      ],
+      [
+        288,
+        291
+      ],
+      [
+        308,
+        339
+      ]
+    ],
+    "contextRangesUsedNotRecounted": [
+      [
+        8,
+        20
+      ],
+      [
+        144,
+        191
+      ],
+      [
+        219,
+        307
+      ]
+    ],
+    "changedLineNumbers": [
+      13,
+      14,
+      15,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      288,
+      289,
+      290,
+      291,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      337,
+      338,
+      339
+    ]
+  },
+  "review": [
+    "DTO distinct typed copy/import descriptor fields. SaveAsync validates nominal IDs and incompatible modes before DB transaction; unchanged payload compaction remains read-only preparation.",
+    "Revision and authoritative workspace view identity checked under existing transaction lock, copy references intersect source and target, ZIP reference set intersects inline prepared digests, no inferred destination external ownership; same CAS controls remain.",
+    "Workspace revision write and relational synchronization precede asset edge creation; pre-existing source association required. Files/catalog identities held via existing CommitInline, associated by prepared set; databases use parameterized ordinal source ID conditions, log error paths preserved. One relational transaction for edges/index/revision, not claim rollback of every possible physical file side effect.",
+    "Pocket SQLite test exercised own ephemeral exact emitted SQL statements and unrelated stored links; not CLR Store execution, SQL Server runtime or repeated browser evidence."
+  ],
+  "callers": [
+    {
+      "path": "server/WorkspaceWritePolicy.cs",
+      "sha": "d55dbbbc537531428501a901f2501b0e2896bc4b",
+      "lines": [
+        [
+          186,
+          "    internal static HashSet<string> ProjectCopyReferences(string previous,string candidate,ProjectCopyAssetScope copy,"
+        ],
+        [
+          208,
+          "    internal static HashSet<string> ProjectImportInlineReferences(string? previous,string candidate,string target,CancellationToken ct)"
+        ]
+      ]
+    },
+    {
+      "path": "server/PortfolioAssets.cs",
+      "sha": "ed919d06c4abfa678b1d259f4d52812e12107f3e",
+      "lines": []
+    },
+    {
+      "path": "server/Program.cs",
+      "sha": "e1b854fe267aabc6b20e33bb9f50294f3846a3a5",
+      "lines": [
+        [
+          307,
+          "        if(!ctx.Request.HasJsonContentType())return Results.Json(new{error=\"INVALID_WORKSPACE\",message=\"Workspace request requires application/json.\"},statusCode:415);"
+        ],
+        [
+          308,
+          "        var update=await ctx.Request.ReadFromJsonAsync<WorkspaceWrite>(ct)"
+        ],
+        [
+          309,
+          "            ??throw new ArgumentException(\"Workspace write request is required.\");"
+        ],
+        [
+          310,
+          "        var revision=await store.SaveAsync(update,ctx.User.Identity?.Name??\"loopback-dev\",ct);"
+        ]
+      ]
+    }
+  ],
+  "historicalControls": {
+    "RR306": "Native Copy V404 exact scoped link and no extra image, delete copy leaves original bytes/links; injected ordinary rollback historical.",
+    "RR241": "Actual V438 export/import 4 pairs and two true intended edges on seven image files.",
+    "RR398": "Actual V439 product-created richer copy, Delete and ZIP reimport recovered exact single original owned edge and 375-byte PNG; older handcrafted fixture unrelated changes rejected."
+  },
+  "freshControl": {
+    "scope": "actual SQLite in-memory exact emitted mutation statements, deliberately benign own fixture; not compiled server or API",
+    "checks": [
+      "selected source occurrence copied only once",
+      "unused owned edge unchanged",
+      "peer existing edge not inferred for source",
+      "imported single matching edge",
+      "rollback preserves original edges and revision",
+      "verified commit both edges and revision",
+      "no FK violations"
+    ]
+  },
+  "verdict": "PortfolioSqlStore exact current line-level source coverage reconciled from baseline and delta; RR281 broader boundary still FAIL, no new product defect, source change, build/production or Git ref write."
+}
