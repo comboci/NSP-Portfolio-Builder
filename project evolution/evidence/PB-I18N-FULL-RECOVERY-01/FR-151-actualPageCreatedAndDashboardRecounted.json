@@ -1,0 +1,130 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-151",
+  "observedMainSha": "a9e3f15f5420e47d229b9cdc3a8fd3f60ae86647",
+  "timestamp": "2026-12-17T23:32:21.150Z",
+  "version": "V555",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "555.0.0",
+    "managedInputSha256": "148bf6230b27b2124ec5ad6729bdaca7b4978bd398230a9d23815b7b593444b6",
+    "editorInputSha256": "2898893491b543585d73a1f7264cd87bb3d82f854cd5c1cbb07c65d9c1ca2462",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "c044c37422b2f371671b14141b3387eec5fadbe06223aba511904a387418d480"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr151-dashboard-ltr",
+        "caption": "Actual initial Dashboard cards, counts and status in ltr",
+        "sha256": "fa01d761794623b5f3ef807f83a89d583fa1d8ae1a1b08f7081f32ccbadd4590"
+      },
+      {
+        "test": "fr151-dashboard-rtl",
+        "caption": "Actual initial Dashboard cards, counts and status in rtl",
+        "sha256": "778009f241a45e3fc04a22095387a997d2e551bba97e0f90fb68d0b8a2257a47"
+      },
+      {
+        "test": "fr151-dashboard-one-page-ltr",
+        "caption": "Actual dashboard after creating a synthetic page; count agrees with independent SQLite",
+        "sha256": "1d1569575d1b58a6a163b9b4423e485f8a0e773c62ea6c08ec81fbc4cd5e7e5c"
+      },
+      {
+        "test": "fr151-dashboard-one-page-rtl",
+        "caption": "Actual dashboard after creating a synthetic page; count agrees with independent SQLite",
+        "sha256": "4bd0995b8b7ab4c4bc2d613e0ebd5a8ba884957cd5bd60b94a85f695e10b8898"
+      }
+    ],
+    "observations": [
+      {
+        "lang": "ltr",
+        "stats": [
+          [
+            "Projects",
+            "1"
+          ],
+          [
+            "Portfolios",
+            "1"
+          ],
+          [
+            "Pages",
+            "0"
+          ],
+          [
+            "Templates",
+            "0"
+          ]
+        ],
+        "body": "Portfolio dashboard\nProjects\n1\nPortfolios\n1\nPages\n0\nTemplates\n0\nContinue working\nProjects and portfolios\nTemplate library\nQueries\nThe current workspace supplies the document and data. Resizing the window keeps the layout, print dimensions and data connections intact.\n\nSQLite: Saved",
+        "banner": "Portfolio Builder\nV555\nSaved\nadmin\nLanguage · EN ▾\nAccount"
+      },
+      {
+        "lang": "rtl",
+        "stats": [
+          [
+            "پروژه‌ها",
+            "1"
+          ],
+          [
+            "پورتفولیوها",
+            "1"
+          ],
+          [
+            "صفحه‌ها",
+            "0"
+          ],
+          [
+            "قالب‌ها",
+            "0"
+          ]
+        ],
+        "body": "داشبورد پورتفولیو\nپروژه‌ها\n1\nپورتفولیوها\n1\nصفحه‌ها\n0\nقالب‌ها\n0\nادامهٔ کار\nپروژه‌ها و پورتفولیوها\nکتابخانه قالب‌ها\nکوئری‌ها\nداده‌ها و طرح سند از Workspace جاری خوانده می‌شوند. مختصات سند، ابعاد چاپ و اتصال‌های داده با تغییر اندازهٔ نمایشگر تغییر نمی‌کنند.\n\nSQLite: ذخیره‌شده",
+        "banner": "Portfolio Builder\nV555\nذخیره‌شده\nadmin\nزبان · فارسی ▾\nحساب کاربری"
+      }
+    ],
+    "sqliteTableCounts": {
+      "PB_Project": 1,
+      "PB_Portfolio": 1,
+      "PB_Page": 1
+    },
+    "sqliteBefore": {
+      "PB_Project": 1,
+      "PB_Portfolio": 1,
+      "PB_Page": 0
+    },
+    "actualPageCreatedAndDashboardRecounted": true,
+    "localeSwitchKeepsCounts": true,
+    "production": false
+  },
+  "source": [
+    "server/Frontend/src/PortfolioApp.tsx"
+  ],
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr151-dashboard-ltr.png",
+      "sha256": "fa01d761794623b5f3ef807f83a89d583fa1d8ae1a1b08f7081f32ccbadd4590",
+      "caption": "Actual initial Dashboard cards, counts and status in ltr"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr151-dashboard-rtl.png",
+      "sha256": "778009f241a45e3fc04a22095387a997d2e551bba97e0f90fb68d0b8a2257a47",
+      "caption": "Actual initial Dashboard cards, counts and status in rtl"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr151-dashboard-one-page-ltr.png",
+      "sha256": "1d1569575d1b58a6a163b9b4423e485f8a0e773c62ea6c08ec81fbc4cd5e7e5c",
+      "caption": "Actual dashboard after creating a synthetic page; count agrees with independent SQLite"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr151-dashboard-one-page-rtl.png",
+      "sha256": "4bd0995b8b7ab4c4bc2d613e0ebd5a8ba884957cd5bd60b94a85f695e10b8898",
+      "caption": "Actual dashboard after creating a synthetic page; count agrees with independent SQLite"
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
