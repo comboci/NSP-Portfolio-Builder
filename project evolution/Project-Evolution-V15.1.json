@@ -11269,14 +11269,14 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: review all remaining included source/config; compare actual assembler/import graph and add child tasks for any missed runtime files; classify native/historical separately. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Exact V439 recheck: 49 configuration lines unchanged; native Git-only assembly matched all 1,712,516 published bytes from 146 distinct directives, the same count as V400; 92 package file hashes and all three frontend digests matched. RR-394/395 remain NOT_RUN. Two additional active modules missing in the audit source ledger: bundled font lifecycle (55 lines) and storage status presentation (20 lines); 15 detached controls passed but live behavior remains untested. No product patch, IIS, hosted CI, or new visual claim.",
+      "observed": "Exact V439 recheck: 49 configuration lines unchanged; native Git-only assembly matched all 1,712,516 published bytes from 146 distinct directives, the same count as V400; 92 package file hashes and all three frontend digests matched. RR-394/395 remain NOT_RUN. Two additional active modules missing in the audit source ledger: bundled font lifecycle (55 lines) and storage status presentation (20 lines); 15 detached controls passed but live behavior remains untested. No product patch, IIS, hosted CI, or new visual claim. Exact V443 source inventory reconciled all five former omissions with exact authored/published mapping and independent byte-identical build: 1,713,774 HTML bytes (146 directives and 4 fragments), three frontend bundles, 12 static reachable modules, 16 native records, 49 config lines. Full line-range review for the 55-line font helper, 20-line storage helper and 49-line Work CSS; both map sources match prior complete geometry provenance and live descriptors byte-for-byte. Existing RR418/RR419 plus exact RR416 scope cited; no fresh visual execution in this invocation. RR394 Work and RR395 map are separate current runtime leaves, both stay NOT_RUN; no product patch, print hardware or IIS.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. review all remaining included source/config; compare actual assembler/import graph and add child tasks for any missed runtime files; classify native/historical separately.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "complete",
+      "execution_status": "PASS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-091"
@@ -11292,7 +11292,8 @@
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/native-verify.json",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/new-source-spot-controls.json",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/reviewed-line-ranges.tsv",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/sha256.manifest"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/sha256.manifest",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V443-reconciliation/RR280-V443-source-caller-regression-reconciliation.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -11308,7 +11309,7 @@
         "server/web.config"
       ],
       "source_audit_focus": "review all remaining included source/config; compare actual assembler/import graph and add child tasks for any missed runtime files; classify native/historical separately",
-      "notes": "Strict coverage FAIL; RR-418 and RR-419 are independent authorized isolated live follow-ups. Historical equivalents are not a fresh live test."
+      "notes": "PASS SOURCE INTEGRATION/INVENTORY ONLY. Existing runtime proof is linked by module and version; RR-394/RR-395 runtime acceptance remains independent and NOT_RUN."
     },
     {
       "id": "RR-281",
@@ -18574,11 +18575,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-403",
+    "current_task": "RR-280",
     "execution_summary": {
-      "PASS": 294,
+      "PASS": 295,
       "BLOCKED": 9,
-      "FAIL": 15,
+      "FAIL": 14,
       "IN_PROGRESS": 1,
       "NOT_RUN": 11
     },
