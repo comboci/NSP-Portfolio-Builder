@@ -1,0 +1,82 @@
+{
+  "task": "I18N-FR-038",
+  "timestamp": "2026-12-17T14:37:20.747Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "7c31369914273d7909b40ca3f0c38b219ddff60a",
+  "status": "PASS",
+  "scope": "Logical horizontal layout for project tree names, indentation, row accent and dropdown anchoring; no change to physical document CSS.",
+  "trace": [
+    "v223-tree-dock-css.css converts fixed right/left indent, align and anchoring to inherited logical properties without changing FA appearance",
+    "portfolio.css actual React project subtree had higher-specificity fixed physical padding; first Chromium run caught `padding-inline-start=4px` in EN. Switched rendered override itself to 16px inline start, 4px inline end and retested both widths and directions.",
+    "No document geometry or stored values modified."
+  ],
+  "version": "473.0.0",
+  "nativeBuild": "Isolated Release build 0 compiler warnings/errors, proof 16 required files.",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "shots": [
+      {
+        "scope": "wide-en",
+        "computed": {
+          "left": "16px",
+          "right": "4px",
+          "start": "16px",
+          "end": "4px",
+          "borderLeft": "3px",
+          "borderRight": "1px"
+        },
+        "sameName": true,
+        "sha256": "3f4508ec8931464b80070d45f79ffd5548982e8708a8b3b9a8c65cc2e3fe6b04"
+      },
+      {
+        "scope": "compact-en",
+        "computed": {
+          "left": "16px",
+          "right": "4px",
+          "start": "16px",
+          "end": "4px",
+          "borderLeft": "3px",
+          "borderRight": "1px"
+        },
+        "sameName": true,
+        "sha256": "18874408648dd0182f7deb20576d2597947d3aee34f3f967b5bd64a22f148f63"
+      },
+      {
+        "scope": "compact-fa",
+        "computed": {
+          "left": "4px",
+          "right": "16px",
+          "start": "16px",
+          "end": "4px",
+          "borderLeft": "1px",
+          "borderRight": "3px"
+        },
+        "sameName": true,
+        "sha256": "ae0087e574e671a6a01cafb693726d5160623d6685bc13274042b00f8c454a5d"
+      },
+      {
+        "scope": "wide-fa",
+        "computed": {
+          "left": "4px",
+          "right": "16px",
+          "start": "16px",
+          "end": "4px",
+          "borderLeft": "1px",
+          "borderRight": "3px"
+        },
+        "sameName": true,
+        "sha256": "6b4fe19c0eaa74aa0e3adfba42de63ae5489cb53b6b6f3ff45f550744bd4ff5c"
+      }
+    ],
+    "samePaperDimensions": true,
+    "paperSize": {
+      "offsetWidth": 595,
+      "offsetHeight": 842,
+      "w": "595px",
+      "h": "842px"
+    },
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "limitations": "Actual width variants 1366 and 860, one created synthetic page 595×842 CSS px in both languages; no full print/PDF or arbitrary geometry claims."
+}
