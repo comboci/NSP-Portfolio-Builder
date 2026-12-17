@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-087",
+  "observedMainSha": "9d41e0cd2babfc80ad24d26abb71b50957d7cb5e",
+  "timestamp": "2026-12-17T18:38:59.086Z",
+  "version": "V509",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "509.0.0",
+    "managedInputSha256": "32fb447eedb08bc7fe985763839bdafe17d73840c3780084f2c3264f86ceaf85",
+    "editorInputSha256": "5e3db3535f0644561d8194c1d77a202dc432ba897096d1738c243f515beb8b6f",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "76dad65b32bf0d03df2b19f5a7c9ff4c04fa31d8338535f1bc58f1deb2ff7eb2"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr087-en-name-required",
+        "caption": "English missing-name validation and empty style library; SQLite untouched.",
+        "sha256": "4d4b25d1033967d8649b82414ae6fa375652fef6b1fe7f370df445393a3f6ac0"
+      },
+      {
+        "test": "fr087-fa-size-invalid",
+        "caption": "Persian size validation and no style created after invalid values.",
+        "sha256": "e6824beebac2bfe607fa94d2996805439b36496ea934882d43714be2cf8dc962"
+      }
+    ],
+    "emptyStateBothLocales": true,
+    "invalidNameFontSizeRejectedInBothLocales": true,
+    "sqliteUnchangedOnSixInvalidSubmissions": true,
+    "validColorAndStyleSaved": true,
+    "invalidColorUi": "NATIVE_INPUT_PREVENTS_MALFORMED_VALUE; independent original validator checked separately"
+  },
+  "source": [
+    "Actual Chromium rejected six malformed name/font/size submissions without writing SQLite, across EN and FA. A valid style and color were persisted.",
+    "Independent Node execution of the unchanged exact v93ValidateStyle source accepted #112233 and rejected malformed color; Chromium native color input does not accept a malformed string."
+  ],
+  "files": [
+    {
+      "path": "deployment.manifest.json",
+      "before": "3d16329356889c7105b99e9b4e1134baa8fca839"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "5a0f24041483717d24123ec9fd64adfab83bf8bf"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "732b0c667ab3b20fc73938dae00d0bfc4b089ec3"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "4fa1f63b9345f5efaab40186a8d6ddbd2d67c93e"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "f8ed4016c945e481e36dffddf44992d42be609b2"
+    },
+    {
+      "path": "server/Editor/parts/scripts/app-bootstrap.js",
+      "before": "e5785916555d915e01087f323a84ecd2d5d5784e"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr087-en-name-required.png",
+      "sha256": "4d4b25d1033967d8649b82414ae6fa375652fef6b1fe7f370df445393a3f6ac0",
+      "caption": "English missing-name validation and empty style library; SQLite untouched."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr087-fa-size-invalid.png",
+      "sha256": "e6824beebac2bfe607fa94d2996805439b36496ea934882d43714be2cf8dc962",
+      "caption": "Persian size validation and no style created after invalid values."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

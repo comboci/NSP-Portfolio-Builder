@@ -889,7 +889,7 @@ function v93StyleLibraryView(){
   '<div><label for="v93-new-color" data-pb-style-library-field="color">رنگ</label><input id="v93-new-color" type="color" value="#152638"></div>'+
   '<div><label for="v93-new-weight" data-pb-style-library-field="fontWeight">ضخامت</label><select id="v93-new-weight"><option value="normal">معمولی</option><option value="bold">ضخیم</option></select></div></div>'+
   '<button type="button" class="btn primary" data-v93-create>+ ایجاد استایل</button></div>'+
-  (cards||'<div class="panel"><p class="muted">هنوز استایلی وجود ندارد.</p></div>')+'</section>';
+  (cards||'<div class="panel"><p class="muted" data-pb-empty-style-library>هنوز استایلی وجود ندارد.</p></div>')+'</section>';
 }
 function v93ValidateStyle(st,except){
  st.name=String(st.name||'').trim();st.fontFamily=String(st.fontFamily||'').trim();st.fontSize=Number(st.fontSize);
