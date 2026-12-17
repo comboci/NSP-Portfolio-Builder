@@ -1102,6 +1102,13 @@ function setLanguage(next:boolean,persist=true){
  listeners.forEach(fn=>fn());
 }
 export function isEnglish(){return english;}
+// The count is authored from the portfolio model, not parsed from visible text.
+export function portfolioPageCount(raw:string|undefined){
+ if(raw===undefined||!/^(0|[1-9]\d*)$/.test(raw))return undefined;
+ const count=Number(raw);
+ if(!Number.isSafeInteger(count))return undefined;
+ return english?`${count} ${count===1?'page':'pages'}`:`${count} صفحه`;
+}
 export function t(value:string){
  if(typeof value!=='string')return value;
  if(!english){
@@ -1465,8 +1472,9 @@ function translateTools(host:HTMLElement,en:boolean){
  const tools=pageUI+','+propertyUI+','+chromeControls+','+tray+',[data-v16-panel] label,[data-v16-panel] legend,[data-v16-panel] summary,[data-v16-panel] select:is([data-v13-property="pageNumberDigits"],[data-v13-property="pageNumberShape"],[data-v13-property="pageNumberPosition"],[data-v13-property="textAlign"],[data-v13-property="verticalAlign"],[data-v13-property="direction"]) option[value],[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-nsp-tray-menu] bdi,[data-number-properties] input,[data-number-properties] select,[data-number-properties] label > span,[data-number-properties] select option[value],[data-number-properties] button,[data-number-properties] p,[data-number-properties] h3,[data-v220-toolbox-slot] button,[data-v220-toolbox-slot] button span,[data-v220-toolbox-slot] summary,.nsp-tool-item,.nsp-tool-item span,.nsp-tool-item bdi,.v18-field-caption span,.v18-field-caption label';
  const templateSearch='.v206-library .v206-searchrow label,.v206-library input[data-v137-search]';
  const portfolioCommands='.v223-pf-tree .v258-pf-actions > button,.v223-pf-tree .v223-pf-menu > button';
+ const portfolioCounts='.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]';
  const dictionary=en?words:faControls;
- const selectors=en?[tools,templateSearch,portfolioCommands,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools;
+ const selectors=en?[tools,templateSearch,portfolioCommands,portfolioCounts,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools;
  const skip='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable=true],[data-nsp-tray],.pb-source';
  const attributes=new Map<Element,Map<string,[string,string]>>();
  const usedPrefix='ابتدا شمارهٔ این صفحه‌ها را تغییر دهید — ';
@@ -1482,6 +1490,7 @@ function translateTools(host:HTMLElement,en:boolean){
   return Object.hasOwn(dictionary,label)?dictionary[label]:!en&&Object.hasOwn(officePersian,label)?officePersian[label]:en&&label.startsWith(usedPrefix)?'Reassign these pages first — '+label.slice(usedPrefix.length):label;
  };
  function uiText(el:Element,label:string){
+  if(el.matches(portfolioCounts)&&el instanceof HTMLElement)return portfolioPageCount(el.dataset.pbPortfolioPageCount)??label;
   if(en&&el.matches('[data-v18-reset-style]')){
    const reset=/^بازگشت (.+) به پیش‌فرض$/.exec(label);
    if(reset)return 'Reset '+t(reset[1])+' to default';

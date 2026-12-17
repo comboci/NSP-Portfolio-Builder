@@ -1,0 +1,54 @@
+{
+  "task": "I18N-FR-025",
+  "timestamp": "2026-12-17T14:10:47.069Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "538c11211cb38b71accae0c91e8441ae3d2ed9e9",
+  "status": "PASS",
+  "scope": "Parameterized actual portfolio-row page count, FR-025 first proven composite; earlier FR018 classification determines subsequent composite sites. Legacy model authors numeric page count, independent of raw names, text or IDs.",
+  "trace": [
+    "app-bootstrap.js:2228 stable numeric attribute from pages.length, existing fallback preserved",
+    "language.tsx existing locale store; validates count typed as safe nonnegative number, EN singular/plural and FA label",
+    "legacy-surface.tsx only author-proven count span, no regex substitution of user string and no data mutation"
+  ],
+  "version": "465.0.0",
+  "nativeBuild": "Isolated Release build 0 compiler warnings/errors, proof 16 required files.",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "bothLocales": [
+      0,
+      1,
+      2
+    ],
+    "unchangedPortfolioName": true,
+    "createdActualPages": 2,
+    "shots": [
+      {
+        "file": "fa-0.png",
+        "sha256": "57f8a587080d810220a2c4c29ece2c155a3ca22cd152be0300ccbb3357466a4c"
+      },
+      {
+        "file": "en-0.png",
+        "sha256": "f7b652d6ee90d347bb99c5c295c33b37f38f1861f27c695685237c0cc17498dc"
+      },
+      {
+        "file": "fa-1.png",
+        "sha256": "50ca14ca14d2288a090976067ca8f623bb20322c42c999febca6231656c048dc"
+      },
+      {
+        "file": "en-1.png",
+        "sha256": "229d79f14403e246ffee627f9d817980450a43c9c416eeb231db3b0f3caa37a3"
+      },
+      {
+        "file": "fa-2.png",
+        "sha256": "8d3378f30e9b1feca5f82211fb7a4c35d5f664b03310d03e4c1cfca8d57d451b"
+      },
+      {
+        "file": "en-2.png",
+        "sha256": "f73955cc6225baedbbe9b43ffae713fead7c355b4c453d5e6baaf1509a9a23c1"
+      }
+    ],
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "limitations": "Browser created both pages using ordinary controls; storage integrity checked. Project author/date/count families remain FR041–044 and other composite presentation tasks. No deployment."
+}

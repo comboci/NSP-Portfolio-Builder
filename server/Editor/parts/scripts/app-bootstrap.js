@@ -2225,7 +2225,7 @@ function v76Projects(){
      return '<div class="v223-pf-item"><div class="v223-pf-top v272-pf-row" onclick="'+toggleRow+'" ondblclick="'+doubleRow+'">'+
       '<button type="button" id="'+esc(panelId+'-toggle')+'" class="v223-pf-open v272-pf-header" onclick="'+toggle+'" aria-expanded="'+pagesExpanded+'" aria-controls="'+esc(panelId)+'" title="یک کلیک: باز / بسته کردن فهرست صفحات؛ دوبار کلیک: ورود به طراح پورتفولیو">'+
       '<span class="v243-pf-toggle" aria-hidden="true">'+(pagesExpanded?'▾':'▸')+'</span>'+v225Icon('portfolio')+
-      '<span class="v272-pf-name">'+esc(pf.name)+'</span><span class="v243-pf-count">'+pages.length+' صفحه</span></button>'+
+      '<span class="v272-pf-name">'+esc(pf.name)+'</span><span class="v243-pf-count" data-pb-portfolio-page-count="'+pages.length+'">'+pages.length+' صفحه</span></button>'+
       '<div class="v258-pf-actions">'+
       '<button type="button" class="btn" onclick="'+edit+'" title="باز کردن پورتفولیو در طراح صفحات">باز کردن</button>'+
       '<button type="button" class="btn danger" onclick="'+link('v77DeletePortfolio',project.id,pf.id)+'">حذف</button>'+
