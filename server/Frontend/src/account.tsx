@@ -1,6 +1,6 @@
 import enUS from 'antd/locale/en_US';
 import {t,LanguageButton,useLanguage} from './language';
-import {useState} from 'react';
+import {useLayoutEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Alert,Button,ConfigProvider,Form,Input,Popconfirm,Space,Typography} from 'antd';
 import faIR from 'antd/locale/fa_IR';
@@ -9,7 +9,7 @@ import {StyleProvider,createCache} from '@ant-design/cssinjs';
 const root=document.getElementById('portfolio-account-root');
 if(!(root instanceof HTMLElement))throw Error('Missing account root.');
 const login=root.dataset.screen==='login',base=new URL('./',location.href),shadow=root.attachShadow({mode:'open'});
-const style=document.createElement('style');style.textContent=':host{display:block;font:14px Tahoma,Arial,sans-serif;direction:rtl}*{box-sizing:border-box}.account{width:min(440px,100%);margin:8dvh auto;padding:24px;background:white;border:1px solid #e1e7ef;border-radius:12px}.ant-alert{margin-bottom:16px}@media(max-width:500px){.account{margin:0;min-height:100dvh;border:0;border-radius:0}}';
+const style=document.createElement('style');style.textContent=':host{display:block;font:14px Tahoma,Arial,sans-serif}*{box-sizing:border-box}.account{width:min(440px,100%);margin:8dvh auto;padding:24px;background:white;border:1px solid #e1e7ef;border-radius:12px}.ant-alert{margin-bottom:16px}@media(max-width:500px){.account{margin:0;min-height:100dvh;border:0;border-radius:0}}';
 const mount=document.createElement('div'),portals=document.createElement('div');shadow.append(style,mount,portals);root.replaceChildren();
 function Account(){
  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[form]=Form.useForm();
@@ -33,5 +33,12 @@ function Account(){
  </main>;
 }
 const styleCache=createCache();
-function AccountRoot(){const en=useLanguage(mount,portals);return (<StyleProvider container={shadow} cache={styleCache} autoClear><ConfigProvider direction={en?'ltr':'rtl'} locale={en?enUS:faIR} getPopupContainer={()=>portals} theme={{token:{fontFamily:'Tahoma, Arial, sans-serif',colorPrimary:'#315fce',controlHeight:40}}}><Account/></ConfigProvider></StyleProvider>);}
+function AccountRoot(){const en=useLanguage(mount,portals);
+ useLayoutEffect(()=>{
+  // This entry owns the standalone account document, not an embedded editor.
+  document.documentElement.lang=en?'en':'fa';
+  document.documentElement.dir=en?'ltr':'rtl';
+  document.title='NSP Portfolio — '+t(login?'ورود':'حساب کاربری');
+ },[en]);
+ return (<StyleProvider container={shadow} cache={styleCache} autoClear><ConfigProvider direction={en?'ltr':'rtl'} locale={en?enUS:faIR} getPopupContainer={()=>portals} theme={{token:{fontFamily:'Tahoma, Arial, sans-serif',colorPrimary:'#315fce',controlHeight:40}}}><Account/></ConfigProvider></StyleProvider>);}
 createRoot(mount).render(<AccountRoot/>);

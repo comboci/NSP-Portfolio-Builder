@@ -1,0 +1,69 @@
+{
+  "task": "I18N-FR-032",
+  "timestamp": "2026-12-17T14:27:06.669Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "15a2524e82e4f803b2691874bab2b541d426572d",
+  "status": "PASS",
+  "scope": "Localized mounted standalone Login/Account outer document language, direction, tab title and existing auth messages; removed conflicting hardcoded RTL on shadow root host.",
+  "trace": [
+    "account.tsx account-only root owns entire document; useLayoutEffect updates lang, dir, title with existing locale store; no auth APIs, session permissions, validation or CSP changed"
+  ],
+  "version": "471.0.0",
+  "nativeBuild": "Isolated Release build 0 compiler warnings/errors, proof 16 required files.",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "screenshots": [
+      {
+        "scope": "login-error-en",
+        "lang": "en",
+        "title": "Sign in",
+        "sha256": "e69c2698c44f7a084a1b2d3945904d9ab4e8dea51e61d1ff1eb9c1e973faad9a"
+      },
+      {
+        "scope": "login-error-fa",
+        "lang": "fa",
+        "title": "ورود",
+        "sha256": "b13d9fb00f8830cced1012b882cc53c4b2540ea730d79dd5d94d2cfaccf86e65"
+      },
+      {
+        "scope": "account-fa",
+        "lang": "fa",
+        "title": "حساب کاربری",
+        "sha256": "436107d322b74f9c89b695254449fe1aee8f2974e3a82b69f8e22ce232ea7ac2"
+      },
+      {
+        "scope": "account-en",
+        "lang": "en",
+        "title": "Account",
+        "sha256": "dc2ce647926309942aa4dc7aac2f56977c8d2df42c5a1a136eb20f63830d1b6e"
+      }
+    ],
+    "authHttpCodes": [
+      [
+        "login",
+        401
+      ],
+      [
+        "login",
+        200
+      ],
+      [
+        "password",
+        200
+      ],
+      [
+        "logout",
+        200
+      ],
+      [
+        "login",
+        200
+      ]
+    ],
+    "passwordHashChanged": true,
+    "newPasswordLoginVerified": true,
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "limitations": "Actual safe use of isolated synthetic account only: rejected one intentionally incorrect login and localized 401 notice, accepted normal login and password change, verified local SQL hash changed, confirmed logout and relogged in with new password. No credentials in artifacts. Reader dashboard unrelated to this account entry scope; no operational changes."
+}
