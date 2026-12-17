@@ -804,8 +804,8 @@
   if(connectNow)void loadSchema(true);
  }
  const settingsBefore=settingsView;
- settingsView=function(){return settingsBefore.apply(this,arguments)+'<section class="panel v355-office" data-v355-office-settings></section><section class="panel"><h3>Data Query Builder</h3><p class="muted">تعریف کوئری‌های مشترک رزومه</p><button type="button" class="btn" data-v355-open-query>Open Data Query Builder</button></section>';};
- const group=menuGroups.find(g=>g[0]==='عملیات');if(group&&!group[1].some(x=>x[0]===route))group[1].push([route,'Data Query Builder']);
+ settingsView=function(){return settingsBefore.apply(this,arguments)+'<section class="panel v355-office" data-v355-office-settings></section><section class="panel"><h3>کوئری‌ها</h3><p class="muted">تعریف کوئری‌های مشترک</p><button type="button" class="btn" data-v355-open-query>باز کردن کوئری‌ها</button></section>';};
+ const group=menuGroups.find(g=>g[0]==='عملیات');if(group&&!group[1].some(x=>x[0]===route))group[1].push([route,'کوئری‌ها']);
  let officeQueryVisible=false;
  function mount(){
   const enteredQuery=tab===route&&!officeQueryVisible;officeQueryVisible=tab===route;
@@ -816,7 +816,7 @@
    if(V.ui?.reactQuery)return; // The module owns presentation; domain APIs below remain shared.
    if(enteredQuery&&!queryBusy&&draft){draft=null;selectedProfile='';schemas=new Map();}
    const app=document.getElementById('app');if(!app)return;
-   app.replaceChildren(make('h2',{text:'ساخت کوئری رزومه'}));
+   app.replaceChildren(make('h2',{text:'کوئری‌ها'}));
    const host=make('section',{class:'panel v355-query','data-v355-query':''});app.append(host);queryBuilder(host);
    if(enteredQuery)void readOfficeStatus().catch(()=>{});
   }

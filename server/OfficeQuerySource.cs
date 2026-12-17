@@ -329,6 +329,13 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
         return id;
     }
     internal static (JsonElement Items,bool More) Verify(JsonElement r,string entity,int page,int size)
+        => VerifyPage(r,entity,page,size,true);
+
+    // Existence checks never expose unmarked rows to the caller.
+    internal static bool HasAnyProject(JsonElement response)
+        => VerifyPage(response,"projects",1,1,false).Items.GetArrayLength()!=0;
+
+    private static (JsonElement Items,bool More) VerifyPage(JsonElement r,string entity,int page,int size,bool requireMarked)
     {
         OfficeDataContract.Object(r);
         if(r.ValueKind!=JsonValueKind.Object||r.GetProperty("version").GetInt32()!=1||r.GetProperty("entity").GetString()!=entity||
@@ -356,7 +363,7 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
                     throw new InvalidDataException("Missing or invalid required Office row field: useInPortfolio.");
                 // The outgoing filter is not proof that Office applied it. Do not pass a
                 // contradictory page to preview projection, pagination or snapshot merge.
-                if(flag.ValueKind!=JsonValueKind.True)
+                if(requireMarked&&flag.ValueKind!=JsonValueKind.True)
                     throw new InvalidDataException("Office returned an ineligible portfolio project.");
             }
             else RequireText(item,"displayName");
@@ -396,6 +403,18 @@ internal sealed class OfficeQuerySource(OfficeConnection connection)
             return (object)new{id,name=labels[i]};
         }).ToArray();
     }
+    internal Task<object> ProjectDiagnostics(CancellationToken caller)
+        => connection.Run<object>(async (s,ct)=>{
+            const string path="api/v1/portfolio/query/projects";
+            using var marked=await s.Json(path,HttpMethod.Post,new{sort="id",page=1,pageSize=1,
+                filter=new{field="useInPortfolio",@operator="eq",value=true}},ct);
+            var eligible=Verify(marked.RootElement,"projects",1,1).Items.GetArrayLength()>0;
+            if(eligible)return new{status="MARKED_PROJECTS_AVAILABLE",hasProjects=true,hasMarkedProjects=true};
+            using var all=await s.Json(path,HttpMethod.Post,new{sort="id",page=1,pageSize=1},ct);
+            bool any=HasAnyProject(all.RootElement);
+            return new{status=any?"NO_MARKED_PROJECTS":"NO_VISIBLE_PROJECTS",hasProjects=any,hasMarkedProjects=false};
+        },caller);
+
     internal Task<object> Preview(Request request,CancellationToken caller)
     {
         var entity=Entity(request.Entity);

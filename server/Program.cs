@@ -237,6 +237,10 @@ app.MapPut("/api/v1/office-connection",async(OfficeConnection.Input input,Office
 app.MapGet("/api/v1/office-query/{entity}/schema",async(string entity,string? connectionId,OfficeQuerySource source,CancellationToken ct)=>{
     try{return Results.Ok(await source.Schema(entity,ct,connectionId));}catch(Exception e) when(OfficeError(e)){return OfficeFailure(e);}
 });
+app.MapGet("/api/v1/office-query/projects/diagnostics",async(HttpContext ctx,OfficeQuerySource source,CancellationToken ct)=>{
+    ctx.Response.Headers["Cache-Control"]="no-store";
+    try{return Results.Ok(await source.ProjectDiagnostics(ct));}catch(Exception e) when(OfficeError(e)){return OfficeFailure(e);}
+});
 app.MapPost("/api/v1/office-query/preview",async(OfficeQuerySource.Request input,OfficeQuerySource source,CancellationToken ct)=>{
     try{return Results.Ok(await source.Preview(input,ct));}catch(Exception e) when(OfficeError(e)){return OfficeFailure(e);}
 });

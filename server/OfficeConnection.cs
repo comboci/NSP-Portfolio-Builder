@@ -410,7 +410,8 @@ internal sealed class OfficeConnection(IHttpClientFactory clients,IConfiguration
                 // A one-row read checks the real endpoint/DB; never return that row in connection diagnostics.
                 using var read=await Json(endpoint,HttpMethod.Post,new{sort="id",page=1,pageSize=1},ct);
                 var r=read.RootElement;
-                _=OfficeQuerySource.Verify(r,entity,1,1);
+                if(entity=="projects")_=OfficeQuerySource.HasAnyProject(r);
+                else _=OfficeQuerySource.Verify(r,entity,1,1);
                 var missing=OfficeQuerySource.MissingOptionalFields(s,entity);
                 return new(entity,true,"Schema and read query verified"+(missing.Length>0?"; optional display fields unavailable: "+string.Join(", ",missing):""),related);
             }

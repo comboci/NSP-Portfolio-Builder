@@ -47,7 +47,7 @@ function Dashboard({runtime}:{runtime:PortfolioRuntime}){
  const portfolios=projects.flatMap((p:any)=>p.data?.portfolios||[]),pages=portfolios.flatMap((p:any)=>p.pages||[]);
  return <><Typography.Title level={2}>داشبورد پورتفولیو</Typography.Title><div className="pb-statistics">
   {[['پروژه‌ها',projects.length],['پورتفولیوها',portfolios.length],['صفحه‌ها',pages.length],['قالب‌ها',(workspace.templates||[]).length]].map(([label,value])=><Statistic key={String(label)} title={label} value={value}/>)}</div>
-  <Typography.Title level={4}>ادامهٔ کار</Typography.Title><Space wrap><Button type="primary" icon={<FolderOpenOutlined/>} onClick={()=>void runtime.navigate('v76projects')}>پروژه‌ها و پورتفولیوها</Button><Button onClick={()=>void runtime.navigate('v137library')}>کتابخانه قالب‌ها</Button><Button onClick={()=>void runtime.navigate('v355-data-profiles')}>کوئری‌های رزومه</Button></Space>
+  <Typography.Title level={4}>ادامهٔ کار</Typography.Title><Space wrap><Button type="primary" icon={<FolderOpenOutlined/>} onClick={()=>void runtime.navigate('v76projects')}>پروژه‌ها و پورتفولیوها</Button><Button onClick={()=>void runtime.navigate('v137library')}>کتابخانه قالب‌ها</Button><Button onClick={()=>void runtime.navigate('v355-data-profiles')}>کوئری‌ها</Button></Space>
   <Typography.Paragraph className="pb-intro">داده‌ها و طرح سند از Workspace جاری خوانده می‌شوند. مختصات سند، ابعاد چاپ و اتصال‌های داده با تغییر اندازهٔ نمایشگر تغییر نمی‌کنند.</Typography.Paragraph>
  </>;
 }
