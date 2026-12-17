@@ -5,6 +5,11 @@
  'use strict';
  const V=window.V13, FRAME_W=145, FRAME_H=190, OVERSCAN=160;
  let stack=null, observer=null, fallback=null, owner=null, projectId='', portfolioId='', editTimer=null;
+ // A host can detach the authored stack after the last legacy render.
+ // Watch only during this stack's lifetime; one watcher is reused on reentry.
+ const detachedStack=typeof MutationObserver==='function'?new MutationObserver(()=>{
+  if(stack&&!stack.isConnected&&tab!=='visual')retireStack();
+ }):null;
  function current(){
   return !!stack&&stack.isConnected&&owner===state&&
    projectId===state.activeWorkspaceId&&portfolioId===state.activePortfolioId;
@@ -49,6 +54,7 @@
   }
  }
  function dispose(){
+  detachedStack?.disconnect();
   if(editTimer!==null){clearTimeout(editTimer);editTimer=null;}
   if(observer){observer.disconnect();observer=null;}
   if(fallback&&stack){
@@ -57,12 +63,16 @@
   }
   fallback=null;
  }
+ function retireStack(){
+  dispose();stack=null;owner=null;projectId='';portfolioId='';
+ }
  function mount(){
   const next=document.querySelector('.v85-page-stack');
   if(next===stack&&current())return;
-  dispose();stack=next;
-  if(!stack){owner=null;return;}
+  retireStack();stack=next;
+  if(!stack)return;
   owner=state;projectId=state.activeWorkspaceId;portfolioId=state.activePortfolioId;
+  detachedStack?.observe(document.body,{childList:true,subtree:true});
   if(typeof IntersectionObserver==='function'){
    const observedStack=stack;
    const watching=new IntersectionObserver(entries=>{
