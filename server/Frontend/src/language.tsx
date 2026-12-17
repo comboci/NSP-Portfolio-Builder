@@ -1718,6 +1718,8 @@ function translateTools(host:HTMLElement,en:boolean){
  const defaultNameLabels='.v85-thumb-meta b > span[data-pb-default-name-en],.v223-pf-tree .v272-pf-name[data-pb-default-name-en],.v223-pf-tree .v225-page-link > span[data-pb-default-name-en],.v206-library [data-pb-template-group-name-en]';
  const pageUI=[defaultNameLabels,'.v283-pinbar > span','.v284-toolbar','.v284-toolbar [role="group"]','.v85-sidebar','.v85-sidebar-head > strong','.v85-sidebar-head > small','.v85-pages-bar > span','[data-v85-move]','[data-v85-page]','[data-v244-format]','.v283-dock-pin','.v283-edge-tab','.v287-current-page > span','.v288-edit-visible'].join(',');
  const propertyUI=[
+  '[data-ge-paint] label','[data-ge-paint] select option[value]',
+  '[data-ge-paint] select + .pb-ant-island .ant-select-selection-item',
   '.object-inspector select[data-nsp-image-source] option[value]',
   '.object-inspector select[data-nsp-image-source] + .pb-ant-island .ant-select-selection-item',
   '.ge07-paragraph label','.ge07-paragraph select option','.v20-segment > span','.v20-segmented[aria-label]',
@@ -1812,6 +1814,12 @@ function translateTools(host:HTMLElement,en:boolean){
    }
    if(label==='تعویض از کتابخانه فقط مرجع فایل تصویر را تغییر می‌دهد؛ کادر، Crop، ماسک، سایه، حاشیه و افکت‌ها حفظ می‌شوند. نسبت متفاوت به‌صورت پیش‌فرض کادر را با Fill پر می‌کند.')
     return 'تعویض از کتابخانه فقط مرجع فایل تصویر را عوض می‌کند. کادر، برش، ماسک، سایه، حاشیه و جلوه‌ها حفظ می‌شوند. تصویر با نسبت متفاوت، به‌طور پیش‌فرض کادر را پر می‌کند.';
+  }
+  if(el.closest('[data-v16-panel=properties] [data-ge-paint]')){
+   const gradientOptions:Readonly<Record<string,readonly [string,string]>>={linear:['Linear','خطی'],radial:['Radial','شعاعی'],fill:['Fill','پرشدگی'],stroke:['Stroke','خط دور']};
+   if(el.matches('select[data-ge-paint-field] option[value],select[data-ge-paint-field] + .pb-ant-island .ant-select-selection-item')&&Object.hasOwn(gradientOptions,label))
+    return gradientOptions[label][en?0:1];
+   if(!en&&label==='Gradient عنصر')return 'طیف رنگ عنصر';
   }
   if(!en&&el.closest('[data-v16-panel=properties] .ge07-paragraph')){
    if(label==='استایل پاراگراف · Typography')return 'سبک پاراگراف';

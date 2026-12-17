@@ -311,8 +311,8 @@
     const g=o.gePaint||{kind:'linear',a:'#087b80',b:'#f7931e',angle:90,channel:o.type==='line'?'stroke':'fill'};
     const d=off?'disabled':'',selected=(a,b)=>a===b?'selected':'';
     return '<details class="no-print" data-ge-paint="'+html(o.id)+'"><summary>Gradient عنصر</summary>'+
-      '<label>نوع <select data-ge-paint-field="kind" '+d+'><option '+selected(g.kind,'linear')+'>linear</option><option '+selected(g.kind,'radial')+'>radial</option></select></label>'+
-      (o.type==='vectorPath'?'<label>مسیر <select data-ge-paint-field="channel" '+d+'><option '+selected(g.channel,'fill')+'>fill</option><option '+selected(g.channel,'stroke')+'>stroke</option></select></label>':'')+
+      '<label>نوع <select data-ge-paint-field="kind" '+d+'><option value="linear" '+selected(g.kind,'linear')+'>linear</option><option value="radial" '+selected(g.kind,'radial')+'>radial</option></select></label>'+
+      (o.type==='vectorPath'?'<label>مسیر <select data-ge-paint-field="channel" '+d+'><option value="fill" '+selected(g.channel,'fill')+'>fill</option><option value="stroke" '+selected(g.channel,'stroke')+'>stroke</option></select></label>':'')+
       '<label>رنگ اول <input type="color" data-ge-paint-field="a" value="'+html(g.a)+'" '+d+'></label>'+
       '<label>رنگ دوم <input type="color" data-ge-paint-field="b" value="'+html(g.b)+'" '+d+'></label>'+
       '<label>زاویه <input type="number" min="-360" max="360" data-ge-paint-field="angle" value="'+g.angle+'" '+d+'></label>'+
