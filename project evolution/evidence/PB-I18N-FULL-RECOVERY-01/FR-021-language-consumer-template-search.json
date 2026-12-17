@@ -1,0 +1,55 @@
+{
+  "task": "I18N-FR-021",
+  "timestamp": "2026-12-17T13:57:55.151Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "3c22c09ac0f9238acc2bfa8fd946ae0fddeedc36",
+  "status": "PASS",
+  "scope": "Translation architecture audit plus a focused runtime-proven fix for the Template Designer search label and placeholder. No broader language fixes marked complete.",
+  "trace": [
+    "language.tsx:1083–1136 locale preference and EN/FA t() precedence; retains existing parameters and unknown value fallback",
+    "language.tsx:1431–1548 mounted hosts and scoped observer: native library is not React-translated by Nodes",
+    "legacy-surface.tsx:124–151 original library mounts and keeps delegated controls",
+    "PortfolioApp.tsx:29–43 raw project metadata remains a separate typed-parameter task, FR041–044",
+    "v137-page-first-model.js:602 source caption and placeholder already had exact catalog mappings; input value/search handler unchanged"
+  ],
+  "version": "463.0.0",
+  "nativeBuild": "0 errors, 0 compiler warnings; artifact SHA verification checked 16 required files (Vite had ordinary Ant Design directives ignored messages). Isolated V462-derived runtime candidate with change and four canonical version files.",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "snapshots": [
+      {
+        "state": "en-start",
+        "name": "Group or template name…",
+        "caption": "Search groups and templates",
+        "typedValue": "",
+        "sha256": "ba830e26e768d90ead11a715f4061130d50b6eab7d9c70a1ccf227ac3f8c0b2a"
+      },
+      {
+        "state": "fa-live",
+        "name": "نام گروه یا قالب...",
+        "caption": "جستجو در گروه‌ها و قالب‌ها",
+        "typedValue": "آزمون FR021",
+        "sha256": "06385ff7f0ec0f0fa4f4f854913a5d43ce52926147580f85a3b68fd4899fd403"
+      },
+      {
+        "state": "en-return",
+        "name": "Group or template name…",
+        "caption": "Search groups and templates",
+        "typedValue": "آزمون FR021",
+        "sha256": "32e612c54f86c666c3082b5fd228f3667a20339a6638716818d376d707dc2102"
+      }
+    ],
+    "workspaceWrites": [
+      [
+        "startup",
+        "PUT",
+        "/api/v1/workspace",
+        1556
+      ]
+    ],
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0,
+    "samePage": true
+  },
+  "limitations": "A normal startup PUT preceded entering Template Designer. Typing and toggling sent no workspace mutations; row counts same. Broader runtime gates NOT_RUN. No deployment."
+}
