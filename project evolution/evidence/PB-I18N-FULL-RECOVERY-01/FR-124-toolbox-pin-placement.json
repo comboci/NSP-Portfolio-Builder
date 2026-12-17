@@ -1,0 +1,158 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-124",
+  "observedMainSha": "c9454c1d6d210e766eb933e9d2e5216356051e9f",
+  "timestamp": "2026-12-17T21:31:37.069Z",
+  "version": "V538",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "538.0.0",
+    "managedInputSha256": "6e25343c7055607ba09450c73debf25ab9de6a84b4b50f3d5aff75131e1b6cf5",
+    "editorInputSha256": "c6ae9224357f407b17b6a210d6d53ab111d426eace03976bee5f755c30920f3d",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "8735f6396df89c275de4c573415ce7fc618fb8f95adb3e68813324401ba108df"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr124-ltr-floating",
+        "caption": "Toolbox pin in ltr floating header",
+        "sha256": "bd076757783f15254c29649a94b9649c843ab33250dc1a5abf83fa7adbd883b1"
+      },
+      {
+        "test": "fr124-ltr-pinned",
+        "caption": "Toolbox pin in ltr pinned tab",
+        "sha256": "70de77248698c0c10460690c502c5ff25a134f04971365417b8a1ab63ad9908b"
+      },
+      {
+        "test": "fr124-rtl-floating",
+        "caption": "Toolbox pin in rtl floating header",
+        "sha256": "3b64d4fa3190c429140d9c2697e572cb7b835e5606213f72ec53a5240cd196a2"
+      },
+      {
+        "test": "fr124-rtl-pinned",
+        "caption": "Toolbox pin in rtl pinned tab",
+        "sha256": "ace9ecfc3ebf31f72f3185c08a2558f2ca8898b1bd23972ffd00eda981f8bada"
+      }
+    ],
+    "pinPositions": [
+      {
+        "direction": "ltr",
+        "pinned": false,
+        "pinX": 488.56903076171875,
+        "titleX": 284.2173156738281,
+        "pinOnExpectedSide": true
+      },
+      {
+        "direction": "ltr",
+        "pinned": true,
+        "pinX": 529,
+        "titleX": 285,
+        "pinOnExpectedSide": true
+      },
+      {
+        "direction": "rtl",
+        "pinned": false,
+        "pinX": 57,
+        "titleX": 117,
+        "pinOnExpectedSide": true
+      },
+      {
+        "direction": "rtl",
+        "pinned": true,
+        "pinX": 55,
+        "titleX": 97,
+        "pinOnExpectedSide": true
+      }
+    ],
+    "production": false
+  },
+  "source": {
+    "paths": [
+      "server/Editor/parts/styles/v224-tabbed-dock.css",
+      "server/Editor/parts/scripts/v16-docking-controller.js"
+    ],
+    "baselineRealChromium": {
+      "version": "V537",
+      "pinPosition": [
+        {
+          "direction": "ltr",
+          "pinned": false,
+          "pinX": 313.2301940917969,
+          "titleX": 344.2301940917969,
+          "pinOnExpectedSide": false
+        },
+        {
+          "direction": "ltr",
+          "pinned": true,
+          "pinX": 285,
+          "titleX": 327,
+          "pinOnExpectedSide": false
+        },
+        {
+          "direction": "rtl",
+          "pinned": false,
+          "pinX": 57,
+          "titleX": 117,
+          "pinOnExpectedSide": true
+        },
+        {
+          "direction": "rtl",
+          "pinned": true,
+          "pinX": 55,
+          "titleX": 97,
+          "pinOnExpectedSide": true
+        }
+      ]
+    },
+    "scope": "Floating and pinned Toolbox headers only"
+  },
+  "files": [
+    {
+      "path": "deployment.manifest.json",
+      "before": "242394478fa4795ea2b34da84af0d01c1ad450fc"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "0ff887841641130e5e1ed80edc682b043f9d3cc4"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "e2297c857fc751c0c3e6821ebc2e9040f051c5f4"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "83ad46ae638a47efa3f99e88fbe4ba93cfae0434"
+    },
+    {
+      "path": "server/Editor/parts/styles/v224-tabbed-dock.css",
+      "before": "fe9ba7f4ae55a8ef301282383f68875625e0d0b5"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr124-ltr-floating.png",
+      "sha256": "bd076757783f15254c29649a94b9649c843ab33250dc1a5abf83fa7adbd883b1",
+      "caption": "Toolbox pin in ltr floating header"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr124-ltr-pinned.png",
+      "sha256": "70de77248698c0c10460690c502c5ff25a134f04971365417b8a1ab63ad9908b",
+      "caption": "Toolbox pin in ltr pinned tab"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr124-rtl-floating.png",
+      "sha256": "3b64d4fa3190c429140d9c2697e572cb7b835e5606213f72ec53a5240cd196a2",
+      "caption": "Toolbox pin in rtl floating header"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr124-rtl-pinned.png",
+      "sha256": "ace9ecfc3ebf31f72f3185c08a2558f2ca8898b1bd23972ffd00eda981f8bada",
+      "caption": "Toolbox pin in rtl pinned tab"
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
