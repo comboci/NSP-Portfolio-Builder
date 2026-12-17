@@ -1,0 +1,97 @@
+{
+  "task": "I18N-FR-073",
+  "timestamp": "2026-12-17T17:13:54.421Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "f2622bea35701fe63b52bcd2ef51737cd601e1d6",
+  "status": "PASS",
+  "testedProduct": "V496",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "496.0.0",
+    "managedInputSha256": "32d0cfaac8dbc0ef53dcc2fd3a58a6ad7bb24bf52f48b8ca49b28b0c068a0df2",
+    "editorInputSha256": "3c1980aac253a9b06743911a205dadb6dd1e4e54d0b0f0e90c115d42880c33ec",
+    "files": 16,
+    "runtime": "Verified separately in real Chromium",
+    "serverSha256": "03cc65dff8e1eebd66c6b752981b7519c33273550cbe72ae45159ebd7c1a0c7c"
+  },
+  "baseSourceCompared": {
+    "head": "f2622bea35701fe63b52bcd2ef51737cd601e1d6",
+    "files": [
+      [
+        "deployment.manifest.json",
+        "7e61587fbcf8d1a8ba0916f6caf4b4f774938bdf"
+      ],
+      [
+        "server/Frontend/package-lock.json",
+        "81a927dc24b27e3bf74f2c9e43acf62f8d60cdee"
+      ],
+      [
+        "server/Frontend/package.json",
+        "879d2a4f357bc481dfe80643b7c9cf680bd1ff9c"
+      ],
+      [
+        "server/NSP.Portfolio.Server.csproj",
+        "c27a912ca5084bc143a5bb15f8b5b752055b57bc"
+      ],
+      [
+        "server/Editor/parts/scripts/v222-unified-media.js",
+        "c91986eb4028862bf6a68c2fd13c228a2139ab86"
+      ],
+      [
+        "server/Frontend/src/language.tsx",
+        "d08ef589cb37effdd032d924944ec5d0ad3bc39e"
+      ]
+    ]
+  },
+  "browser": {
+    "output": [
+      {
+        "test": "fr073-en-selected",
+        "caption": "Both visible images selected in English.",
+        "sha256": "378870a47fd1c5ed516f6f95287df1215d235f32fd60860e741eeba1271554f2"
+      },
+      {
+        "test": "fr073-fa-filter-selection",
+        "caption": "Persian single selection preserved when language switched with a filtered list.",
+        "sha256": "d794def164aeafba2e004323527837cc9206c89c15a981ba4315386cdeb676e6"
+      }
+    ],
+    "actualBrowser": true,
+    "selectionCountsEN": [
+      0,
+      1,
+      2
+    ],
+    "selectionCountsFA": [
+      0,
+      1
+    ],
+    "selectionSurvivesLocaleChange": true,
+    "selectAllRestrictedToVisible": true,
+    "clearDisablesDelete": true,
+    "sqliteIdentical": true
+  },
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr073-en-selected.png",
+      "sha256": "378870a47fd1c5ed516f6f95287df1215d235f32fd60860e741eeba1271554f2",
+      "caption": "Both visible images selected in English."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr073-fa-filter-selection.png",
+      "sha256": "d794def164aeafba2e004323527837cc9206c89c15a981ba4315386cdeb676e6",
+      "caption": "Persian single selection preserved when language switched with a filtered list."
+    }
+  ],
+  "source": [
+    {
+      "path": "server/Editor/parts/scripts/v222-unified-media.js",
+      "purpose": "Label only selection controls, expose live cardinality without touching relationship or deletion logic."
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "purpose": "Format stable numeric selection count in English and Persian."
+    }
+  ],
+  "isolation": "Loopback-only network, synthetic SQLite, no production data, no Office calls."
+}

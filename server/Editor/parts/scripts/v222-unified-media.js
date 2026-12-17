@@ -75,6 +75,8 @@
    return visible.size;
  }
  function updateDeleteSelection(root){
+   const summary=root.querySelector('[data-v222-selection-count]');
+   if(summary){summary.dataset.v222SelectionCount=String(selected.size);summary.textContent=selected.size+' انتخاب‌شده';}
    const del=root.querySelector('[data-v222-action="delete"]');
    if(del){del.disabled=!selected.size;del.textContent='حذف انتخاب‌شده ('+selected.size+')';}
  }
@@ -82,7 +84,7 @@
    const publicOriginal=shared().includes(a);
    const grant=(action,label)=>'<button type="button" class="btn" data-v222-grant="'+action+'" data-v222-grant-id="'+H(a.id)+'">'+label+'</button>';
    return '<article class="v222-image-card" data-v222-image-name="'+H(a.name||'')+'" '+(searchMatch(a.name)?'':'hidden')+'>'+
-     '<label><input type="checkbox" data-v222-check="'+H(a.id)+'" '+(selected.has(a.id)?'checked':'')+'> انتخاب</label>'+
+     '<label><input type="checkbox" data-v222-check="'+H(a.id)+'" '+(selected.has(a.id)?'checked':'')+'> <span data-pb-image-library-chrome>انتخاب</span></label>'+
      '<button class="v222-image-preview" type="button" data-v222-view-image="'+H(a.id)+'">'+
      '<img loading="lazy" src="'+H(imageSrc(a))+'" alt="'+H(a.name||'تصویر')+'"></button>'+
      '<strong>'+H(a.name||'بدون نام')+'</strong>'+
@@ -101,8 +103,9 @@
      '<div class="v222-results"><div class="v222-results-head"><strong'+(chosenFolder?'':' data-pb-image-library-chrome')+'>'+H(folder(chosenFolder)?.name||'همهٔ تصاویر')+'</strong>'+
      '<small data-v222-results-count="'+matchCount+'" aria-live="polite">'+matchCount+' تصویر</small></div>'+
      '<div class="v222-gallery-toolbar"><label><span data-pb-image-library-chrome>جست‌وجو</span> <input type="search" data-v222-search data-pb-image-library-chrome placeholder="نام تصویر" value="'+H(searchText)+'"></label>'+
-     '<button class="btn" data-v222-action="all">انتخاب همه</button>'+
-     '<button class="btn" data-v222-action="none">لغو انتخاب</button>'+
+     '<button class="btn" data-v222-action="all" data-pb-image-library-chrome>انتخاب همه</button>'+
+     '<button class="btn" data-v222-action="none" data-pb-image-library-chrome>لغو انتخاب</button>'+
+     '<small data-v222-selection-count="'+selected.size+'" aria-live="polite">'+selected.size+' انتخاب‌شده</small>'+
      '<button class="btn danger" data-v222-action="delete" '+(!selected.size?'disabled':'')+'>حذف انتخاب‌شده ('+selected.size+')</button>'+
      '<button class="btn" data-v222-action="undo-private" '+(!history.undo?'disabled':'')+'>واگرد کتابخانه خصوصی</button>'+
      '<button class="btn" data-v222-action="redo-private" '+(!history.redo?'disabled':'')+'>انجام دوباره کتابخانه خصوصی</button>'+
