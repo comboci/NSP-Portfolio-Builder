@@ -1,0 +1,78 @@
+{
+  "task": "RR-281",
+  "main": "2bb908a210fffca5331789a4324114e117f41ed2",
+  "tree": "5de98e2b7688556243374e9216883d5e5aa3ee05",
+  "product": "8578240b7d684b59b01a8a414c1a5117b44268eb",
+  "tranche": "Hosted local application public mount-handle retirement; gap between RR263 original line-range matrix (records pre-fix V438 baseline) and tested V439 source. This is supplemental exact delta review; V439 actual runtime already exists and is not repeated or called fresh.",
+  "priorCoverage": {
+    "RR263": "68de29006ec2544cb90095f68d041966b7ca61d1",
+    "lineRanges": "7592d07e104f7adb78a3ab5531801e83fab24683",
+    "preFix": "0c0e667d91be47bb0792f4faa8874392562f0383",
+    "fixed": "bc6e99f4c6d474af5e7533bfa73d852614848e1b"
+  },
+  "files": [
+    {
+      "path": "server/Frontend/src/index.tsx",
+      "baseline": "0edfeb2b14baac4d9bf8b7feb1d99f986eb9d507",
+      "fixed": "38db2e0f9a682a159ecce2a9fc15b8d6b9e434b1",
+      "latest": "38db2e0f9a682a159ecce2a9fc15b8d6b9e434b1",
+      "physicalLines": 48,
+      "freshCurrentAdded": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        36,
+        37,
+        38,
+        39,
+        43,
+        44,
+        45
+      ],
+      "originalRemoved": [
+        26,
+        28,
+        29,
+        33,
+        36
+      ],
+      "scope": "Fresh formal interval 26–48 (16 exact added/replaced + surrounding 7 handover lines; earlier 32 unchanged transfers within full range). Successful React unmount→runtime disposal→shadow clear→registry deletion invalidates lease; refused close preserves live owner and overlapping calls guarded. Same file bytes after V439."
+    },
+    {
+      "path": "server/Frontend/src/runtime.ts",
+      "baseline": "cb20ba308de280a893d991b2e6aba47f962d692b",
+      "fixed": "be6bce3d516d4aad9a693fe8ca829bafb09e980e",
+      "latest": "19cd6fb46a6382200fa088b13e33c3831c9c048d",
+      "physicalLines": 335,
+      "freshCurrentAdded": [
+        334
+      ],
+      "originalRemoved": [
+        334
+      ],
+      "scope": "Only line 334 V439 teardown delta: rawStyles.clear after owned cleanup and before body detach, idempotent and no live scope mutation. Same line at V445; preexisting V442/V444 current line changes already recorded and not tallied here."
+    }
+  ],
+  "controls": {
+    "scope": "exact TypeScript sliced handle factory, real TS compiler, offline DOM/runtime doubles",
+    "controls": [
+      "dirty host preflight refuses with current lease/DOM untouched",
+      "guard decline preserves live lease",
+      "ordinary close failure signals and releases pending flag",
+      "pending ownership blocks duplicate unmount until successful cleanup",
+      "stale public handle cannot remove or navigate same-container replacement"
+    ]
+  },
+  "legacyEvidence": "RR263 true owned browser, real SQLite/native V439 old handle/new owner, canceled request and guard preservation, true print. RR420 unrelated retained breakpoint cleanup and hard retire, RR403 residual same-mounted routes excluded.",
+  "reconciliationNote": {
+    "receiptBlob": "29eb21170e891f15b88da709f03c112abc252fe5",
+    "summary": "Found historic V400 RR262 line-level file inventory, confirms Frontend.targets 13 and engine-plugin.mjs 108 current exact files were already fully covered V400; prior RR281 frontend tranche legitimately verified but deduplicate these 121 lines from any claimed unique newly covered counter. Build.mjs old 39→current 53 scoped change separately recorded; package and lock differ from fully reviewed originals by three version lines only, which prior RR281 190-delta already reviewed; tsconfig identical. No additional rereview counted."
+  },
+  "verdict": "Independent exact lifecycle fix source ranges reconciled. No genuine new native defect, build, remote write, or expansion of gate status. RR281 strict remains open."
+}
