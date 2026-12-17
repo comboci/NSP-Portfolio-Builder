@@ -857,6 +857,9 @@ const words:Record<string,string>={
  "نمایش تصویر در کادر": "Image fit in frame",
  "تعویض از کتابخانه فقط مرجع فایل تصویر را تغییر می‌دهد؛ کادر، Crop، ماسک، سایه، حاشیه و افکت‌ها حفظ می‌شوند. نسبت متفاوت به‌صورت پیش‌فرض کادر را با Fill پر می‌کند.": "Replacing from the library changes only the image file reference. The frame, crop, mask, shadow, border and effects are preserved. An image with a different aspect ratio fills the frame by default.",
  "تعویض تصویر": "Replace image",
+ "انتخاب رنگ خط": "Choose line color",
+ "ضخامت (px)": "Stroke width (px)",
+ "نوع خط": "Line style",
  "استایل پاراگراف · Typography": "Paragraph style · Typography",
  "الگو": "Preset",
  "بدون تغییر الگو": "Keep current preset",
@@ -1829,7 +1832,7 @@ function translateTools(host:HTMLElement,en:boolean){
     if(pageFont)return 'From page ('+pageFont[1]+')';
    }
    if(el.matches('.object-inspector .v18-color-toggle')){
-    const color=/^(انتخاب رنگ(?: متن| پس‌زمینهٔ عنصر| حاشیه)?)[؛;] (#[a-fA-F0-9]{3,8}|شفاف)$/.exec(label);
+    const color=/^(انتخاب رنگ(?: متن| پس‌زمینهٔ عنصر| حاشیه| خط)?)[؛;] (#[a-fA-F0-9]{3,8}|شفاف)$/.exec(label);
     if(color)return lookup(color[1])+'; '+(color[2]==='شفاف'?'Transparent':color[2]);
    }
   }
