@@ -2,6 +2,10 @@ import {editorEnglish,editorPersian} from './editor-messages';
 import {useLayoutEffect,useSyncExternalStore} from 'react';
 import {Button,Dropdown} from 'antd';
 const words:Record<string,string>={
+ "نمایش تمام صفحه در فضای موجود":"Fit page to available space",
+ "جا دادن عرض صفحه در فضای موجود":"Fit width to available space",
+ "بازگرداندن مقیاس به ۱۰۰٪":"Reset zoom to 100%",
+ "پنل‌های سنجاق‌شده":"Pinned panels",
  "جمع کردن نوار پایین": "Collapse bottom panel",
  "باز کردن و ثابت نگه داشتن نوار پایین": "Open and pin bottom panel",
  "شدت": "Severity",
@@ -216,7 +220,7 @@ const words:Record<string,string>={
  "Backup قابل‌انتقال JSON + تصاویر": "Portable backup (JSON + images)",
  "خروجی پیش‌نویس JSON (غیر Recovery)": "Export JSON draft (not for recovery)",
  "تعریف کوئری‌های مشترک رزومه": "Define shared portfolio queries",
- "چسباندن متن از کلیپ‌بورد": "Paste text from clipboard",
+ "چسباندن متن از کلیپ‌بورد": "Paste clipboard text",
  "تبدیل انتخاب به کامپوننت": "Convert selection to component",
  "کپی آبجکت · Ctrl+C": "Copy object · Ctrl+C",
  "برش آبجکت · Ctrl+X": "Cut object · Ctrl+X",
@@ -751,7 +755,67 @@ const words:Record<string,string>={
  "راست به چپ": "Right to left",
  "اندازه فونت (px)": "Font size (px)",
  "رنگ شماره صفحه": "Page number color",
- "شمارهٔ صفحه از ترتیب واقعی صفحات همین پورتفولیو محاسبه می‌شود و در پیش‌نمایش و PDF یکسان است.": "The page number follows portfolio page order and matches preview and PDF."
+ "شمارهٔ صفحه از ترتیب واقعی صفحات همین پورتفولیو محاسبه می‌شود و در پیش‌نمایش و PDF یکسان است.": "The page number follows portfolio page order and matches preview and PDF.",
+ "بازکردن قفل": "Unlock",
+ "پنهان": "Hidden",
+ "پنهان‌کردن عنصر در این طرح": "Hide element in this design",
+ "خط‌کش": "Ruler",
+ "منوها": "Menus",
+ "پیش‌نمایش PDF همهٔ صفحات": "Preview all pages as PDF",
+ "پیش‌نمایش PDF / چاپ": "PDF preview / Print",
+ "نمایش نام آبجکت‌ها": "Show object names",
+ "تنظیمات بزرگ‌نمایی": "Zoom settings",
+ "کپی (Ctrl+C)": "Copy (Ctrl+C)",
+ "برش (Ctrl+X)": "Cut (Ctrl+X)",
+ "چسباندن (Ctrl+V)": "Paste (Ctrl+V)",
+ "حذف (Delete)": "Delete (Delete)",
+ "تکثیر (Duplicate)": "Duplicate",
+ "چرخش ۹۰ درجه به چپ": "Rotate 90° left",
+ "چرخش ۹۰ درجه به راست": "Rotate 90° right",
+ "قرینه افقی (Mirror H)": "Mirror horizontally",
+ "قرینه عمودی (Mirror V)": "Mirror vertically",
+ "انتقال به بالاترین سطح": "Bring to front",
+ "انتقال به پایین‌ترین سطح": "Send to back",
+ "گروه کردن (Ctrl+G)": "Group (Ctrl+G)",
+ "بازکردن گروه (Ctrl+Shift+G)": "Ungroup (Ctrl+Shift+G)",
+ "قفل کردن": "Lock",
+ "فایل تصویر": "Image file",
+ "تصویر انتخاب شده است.": "Image selected.",
+ "هنوز تصویری انتخاب نشده است.": "No image selected yet.",
+ "انتخاب تصویر": "Choose image",
+ "+ متن": "+ Text",
+ "+ تصویر": "+ Image",
+ "+ مستطیل": "+ Rectangle",
+ "+ Region فرزند": "+ Child Region",
+ "قفل عنصر": "Lock element",
+ "عنوان": "Title",
+ "متن صفحه": "Page text",
+ "تصویر": "Image",
+ "برچسب نمودار": "Chart label",
+ "داده نمودار": "Chart data",
+ "عنوان پروژه": "Project title",
+ "قفل انتخاب": "Lock selection",
+ "گروه‌بندی": "Group",
+ "جمع‌کردن بلوک": "Collapse block",
+ "جمع‌کردن گروه": "Collapse group",
+ "قرینهٔ افقی (Mirror H)": "Mirror horizontally",
+ "قرینهٔ عمودی (Mirror V)": "Mirror vertically",
+ "این پورتفولیو هنوز صفحه‌ای ندارد.": "This portfolio has no pages yet.",
+ "برای تغییر ارتفاع بکشید یا دوبار کلیک کنید": "Drag or double-click to resize",
+ "+ صفحه": "+ Page",
+ "برداشتن سنجاق و جمع‌شدن خودکار": "Unpin and auto-hide",
+ "سنجاق‌کردن و بازماندن پنل": "Pin panel",
+ "برای جابه‌جایی پنل بکشید — ": "Drag to move panel — ",
+ "برای جابه‌جایی پنل بکشید": "Drag to move panel",
+ "افزودن Region Block": "Add Region Block",
+ "افزودن متن": "Add text",
+ "تکثیر نمونه": "Duplicate instance",
+ "حذف نمونه": "Delete instance",
+ "حذف Region و محتوا": "Delete Region and contents",
+ "نام جدید پروژهٔ ورودی": "New name for imported project",
+ "انتقال ویرایشگر به صفحه‌ای که اکنون در دید است": "Move editor to the page in view",
+ "پنل‌ها": "Panels",
+ "کتابخانه پژوهش": "Research library"
 };
 const officePersian:Record<string,string>={
  "Resize Data Context panel": "تغییر اندازه پنل داده‌ها",
@@ -866,6 +930,8 @@ export function isEnglish(){return english;}
 export function t(value:string){
  if(typeof value!=='string')return value;
  if(!english){
+  if(value==='کتابخانه تحقیق Work')return 'کتابخانه پژوهش';
+  if(value==='حذف Region و محتوا')return 'حذف ناحیه و محتوا';
   if(Object.hasOwn(editorPersian,value))return editorPersian[value];
   if(Object.hasOwn(officePersian,value))return officePersian[value];
   if(value==='Remove default Page Number from this portfolio?')return 'شماره صفحه پیش‌فرض این پورتفولیو حذف شود؟';
@@ -902,9 +968,16 @@ const prompts=[
  ['آلبوم «','» حذف شود؟ تصاویر داخل آلبوم باقی می‌مانند.','Delete album “','”? Images will be preserved.']
 ];
 const faControls:Record<string,string>={
- "Show on First Page — نمایش در صفحه اول":"نمایش در صفحه اول",
- "Shape Color":"رنگ شکل","Edge Margin (px)":"فاصله از لبه (پیکسل)","Free / existing":"آزاد / فعلی",
- "Top Left":"بالا چپ","Top Center":"بالا وسط","Top Right":"بالا راست","Bottom Left":"پایین چپ","Bottom Center":"پایین وسط","Bottom Right":"پایین راست",
+ "Show on First Page — نمایش در صفحه اول": "نمایش در صفحه اول",
+ "Shape Color": "رنگ شکل",
+ "Edge Margin (px)": "فاصله از لبه (پیکسل)",
+ "Free / existing": "آزاد / فعلی",
+ "Top Left": "بالا چپ",
+ "Top Center": "بالا وسط",
+ "Top Right": "بالا راست",
+ "Bottom Left": "پایین چپ",
+ "Bottom Center": "پایین وسط",
+ "Bottom Right": "پایین راست",
  "General": "عمومی",
  "Data Context": "زمینه داده",
  "Text": "متن",
@@ -980,7 +1053,21 @@ const faControls:Record<string,string>={
  "No saved number or number locked.": "شماره‌ای ذخیره نشده یا شماره قفل است.",
  "Visible in portfolio را فعال کنید.": "«نمایش در پورتفولیو» را فعال کنید.",
  "Show on First Page را فعال کنید.": "«نمایش در صفحه اول» را فعال کنید.",
- "نام یکتا برای Page Number وارد کنید.": "برای شماره صفحه نامی غیرتکراری وارد کنید."
+ "نام یکتا برای Page Number وارد کنید.": "برای شماره صفحه نامی غیرتکراری وارد کنید.",
+ "کتابخانه تحقیق Work": "کتابخانه پژوهش",
+ "Fit Page": "نمایش کل صفحه",
+ "Fit Width": "تنظیم به عرض صفحه",
+ "Reset 100%": "بازنشانی به ۱۰۰٪",
+ "تکثیر (Duplicate)": "تکثیر",
+ "قرینه افقی (Mirror H)": "قرینه افقی",
+ "قرینه عمودی (Mirror V)": "قرینه عمودی",
+ "قرینهٔ افقی (Mirror H)": "قرینه افقی",
+ "قرینهٔ عمودی (Mirror V)": "قرینه عمودی",
+ "افزودن Region Block": "افزودن بلوک ناحیه",
+ "حذف Region و محتوا": "حذف ناحیه و محتوا",
+ "Object": "آبجکت",
+ "Undo": "واگرد",
+ "Redo": "انجام دوباره"
 };
 export function LanguageButton(){
  const en=useSyncExternalStore(subscribe,()=>english);
@@ -1026,18 +1113,31 @@ export function useLanguage(host:HTMLElement,portals:HTMLElement){
 
 function translateTools(host:HTMLElement,en:boolean){
  const tray='[data-tray-pin],[data-nsp-tray-resize],[data-nsp-tray]';
- const tools=tray+',[data-v16-panel] label,[data-v16-panel] legend,[data-v16-panel] summary,[data-v16-panel] select:is([data-v13-property="pageNumberDigits"],[data-v13-property="pageNumberShape"],[data-v13-property="pageNumberPosition"],[data-v13-property="textAlign"],[data-v13-property="verticalAlign"],[data-v13-property="direction"]) option[value],[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-nsp-tray-menu] bdi,[data-number-properties] input,[data-number-properties] select,[data-number-properties] label > span,[data-number-properties] select option[value],[data-number-properties] button,[data-number-properties] p,[data-number-properties] h3,[data-v220-toolbox-slot] button,[data-v220-toolbox-slot] button span,[data-v220-toolbox-slot] summary,.nsp-tool-item,.nsp-tool-item span,.nsp-tool-item bdi,.v18-field-caption span,.v18-field-caption label';
+ const chromeControls=['.v16-dock-tabs','.v16-pin-button','.v16-dock-tabs button','[data-v92-action]','.v284-toolbar summary','.v284-toolbar button','.v284-toolbar .v284-summary-label','.v284-toolbar .v284-action-label','.v284-menu-body label','.v284-menu-body strong','.v284-menu-body button span','[data-v220-toolbox-slot] [data-v13-action]','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title button','.v85-pages-bar button'].join(',');
+ const tools=chromeControls+','+tray+',[data-v16-panel] label,[data-v16-panel] legend,[data-v16-panel] summary,[data-v16-panel] select:is([data-v13-property="pageNumberDigits"],[data-v13-property="pageNumberShape"],[data-v13-property="pageNumberPosition"],[data-v13-property="textAlign"],[data-v13-property="verticalAlign"],[data-v13-property="direction"]) option[value],[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-nsp-tray-menu] bdi,[data-number-properties] input,[data-number-properties] select,[data-number-properties] label > span,[data-number-properties] select option[value],[data-number-properties] button,[data-number-properties] p,[data-number-properties] h3,[data-v220-toolbox-slot] button,[data-v220-toolbox-slot] button span,[data-v220-toolbox-slot] summary,.nsp-tool-item,.nsp-tool-item span,.nsp-tool-item bdi,.v18-field-caption span,.v18-field-caption label';
  const dictionary=en?words:faControls;
  const selectors=en?[tools,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools;
  const skip='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable=true],[data-nsp-tray],.pb-source';
  const attributes=new Map<Element,Map<string,[string,string]>>();
  const usedPrefix='ابتدا شمارهٔ این صفحه‌ها را تغییر دهید — ';
- const lookup=(label:string)=>Object.hasOwn(dictionary,label)?dictionary[label]:!en&&Object.hasOwn(officePersian,label)?officePersian[label]:en&&label.startsWith(usedPrefix)?'Reassign these pages first — '+label.slice(usedPrefix.length):label;
+ const lookup=(label:string):string=>{
+  if(en){
+   const pin=/^(برداشتن سنجاق و جمع‌شدن خودکار|سنجاق‌کردن و بازماندن پنل) — (.+)$/.exec(label);
+   if(pin)return t(pin[1])+' — '+t(pin[2]);
+   const move=/^انتقال (.+) به سمت (راست|چپ)$/.exec(label);
+   if(move)return 'Move '+t(move[1])+(move[2]==='راست'?' to the right':' to the left');
+  }
+  const prefix='برای جابه‌جایی پنل بکشید — ';
+  if(en&&label.startsWith(prefix))return 'Drag to move panel — '+t(label.slice(prefix.length));
+  return Object.hasOwn(dictionary,label)?dictionary[label]:!en&&Object.hasOwn(officePersian,label)?officePersian[label]:en&&label.startsWith(usedPrefix)?'Reassign these pages first — '+label.slice(usedPrefix.length):label;
+ };
  const originals=new Map<Text,[string,string]>();
  function translate(el:Element){
+  const definition=el.closest('[data-nsp-insert]');
+  if(definition&&!definition.matches('[data-nsp-insert="nsp-hotel-text"],[data-nsp-insert="nsp-hotel-view"],[data-nsp-insert="nsp-hotel-grid"]'))return;
   if(el.closest('.pb-source,.paper,.print-zone,[contenteditable=true],.v13-page-surface,.v13-document'))return;
   if(!el.matches(tray)&&el.closest(skip))return;
-  if(el.matches(tray)||el.matches('[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-number-properties] input,[data-number-properties] select,.nsp-tool-item')){
+  if(el.matches(chromeControls)||el.matches(tray)||el.matches('[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-number-properties] input,[data-number-properties] select,.nsp-tool-item')){
    for(const attr of ['aria-label','title']){
     const value=el.getAttribute(attr);
     if(!value)continue;
