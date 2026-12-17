@@ -1,0 +1,47 @@
+{
+  "task": "I18N-FR-059",
+  "timestamp": "2026-12-17T15:47:49.609Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "e6483f8b22c7a75c9201e741d29abe31aa8ba4fd",
+  "status": "PASS",
+  "testedProduct": "V484",
+  "testedSha": "5bc1bced9eef33c8d789cbbd6a4865f0848e1e55",
+  "browser": {
+    "output": [
+      {
+        "test": "design-before-en",
+        "caption": "Mixed-language authored object before locale toggles",
+        "sha256": "a12d2d0e98b0baea290bfce1aa418f48d431ac55103ebf8123ec4c297a623f09"
+      },
+      {
+        "test": "design-after-fa",
+        "caption": "Document contents and SQL relationship rows confirmed unchanged",
+        "sha256": "df6b0218f5f9c450dad01b658dbe7b2655bdfba0f75bca5f1f4f8bab2d376291"
+      },
+      {
+        "test": "design-after-en",
+        "caption": "Document contents and SQL relationship rows confirmed unchanged",
+        "sha256": "7e128873ce64dcf9f0390cd741672a75d8e0c338c395c91d0c6ad4d0f87421f5"
+      }
+    ],
+    "recordTotals": {
+      "PB_Workspace": 1,
+      "PB_Project": 2,
+      "PB_Portfolio": 2,
+      "PB_Page": 1,
+      "PB_ProjectAsset": 1,
+      "PB_Asset": 1
+    },
+    "workspaceRowsAndRelationsSha256": "3437a9b8d5e16438380ee2db8c5783942b4aa7424e9eac78106307ab40c501be",
+    "foreignKeyViolations": 0,
+    "localeWrites": 0,
+    "actualPersistedMixedLanguageObject": true,
+    "projectAssetRoundTripSha256": "c95f4f1dc934358db2138b02632713b23c5a8f1105f6735b2779787245ac8bb5"
+  },
+  "screenshots": [
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-059-design-before-en.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-059-design-after-fa.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-059-design-after-en.png"
+  ],
+  "fixture": "Actual V483 work product shape previously created in isolated app, populated with synthetic bilingual object and persisted through standard authenticated workspace path, real synthetic binary through asset API. Full SQL rows compared across 6 tables; no user or production data."
+}
