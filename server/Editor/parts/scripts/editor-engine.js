@@ -3483,10 +3483,16 @@
   // A portfolio number is configured directly, with no page switch and no
   // page-local Undo entry. Cancel is non-mutating; Save/Remove use the full
   // workspace receipt because a page delta cannot store portfolio metadata.
-  let v363NumberDialog=null;
   V.editor.openPageNumber=async function(){
     const c=E.current,p=geOwner(c),owner=state;
-    if(!c||!p||catalogContext(c)||E.drag||v363NumberDialog)return false;
+    if(!c||!p||catalogContext(c)||E.drag)return false;
+    V.dock?.show?.('properties');
+    const host=V.dock?.propertiesBody?.();
+    if(!host)return false;
+    const existingProperties=host.querySelector('[data-number-properties]');
+    if(existingProperties){
+      host.scrollTop=0;existingProperties.focus();return true;
+    }
     finishInline(true,false);
     if(E.inline||E.current!==c||geOwner(c)!==p||!v329CanMutate())return false;
     const had=Object.hasOwn(p,'pageNumberDefinition'),old=p.pageNumberDefinition;
@@ -3498,12 +3504,12 @@
       text:'',fontSize:18,fontFamily:'',color:doc.style.textColor||'#152638',colorSource:'template',textAlign:'center',verticalAlign:'middle',direction:'rtl',
       background:'transparent',visible:true,locked:false,showOnFirstPage:false,pageNumberPosition:'bottom-right',pageNumberDigits:'en',pageNumberShape:'plain',pageNumberMargin:12,pageNumberShapeColor:'#202020'};
     const fingerprint=()=>JSON.stringify([Object.hasOwn(p,'pageNumberDefinition'),p.pageNumberDefinition,p.pages.map(pg=>[pg.id,pg.visualObjects?.filter(o=>o.type==='pageNumber'),pg.layers,pg.locked,pg.snapshot?.layers])]);
-    const baseline=fingerprint(),dialog=document.createElement('dialog'),form=document.createElement('form'),grid=document.createElement('div'),actions=document.createElement('div'),fields=new Map(),initial=new Map();
-    dialog.className='no-print';dialog.setAttribute('aria-label','Portfolio Page Number');
-    dialog.style.cssText='max-width:min(620px,95vw);max-height:90vh;overflow:auto';
-    const title=document.createElement('h3');title.textContent='Portfolio Page Number';
-    const hint=document.createElement('p');hint.textContent='Shared by this portfolio. Page-specific visibility remains in the bottom tray. Save applies to all pages.';
-    grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px';
+    const baseline=fingerprint(),dialog=document.createElement('section'),form=document.createElement('form'),grid=document.createElement('div'),actions=document.createElement('div'),fields=new Map(),initial=new Map();
+    dialog.className='no-print';dialog.dataset.numberProperties='';dialog.tabIndex=-1;dialog.setAttribute('aria-label','ویژگی‌های شماره صفحه');
+    dialog.style.cssText='width:100%;min-width:0';
+    const title=document.createElement('h3');title.textContent='شماره صفحه';
+    const hint=document.createElement('p');hint.textContent='ذخیره برای کل پورتفولیو است. نمایش شماره در این صفحه را از نوار پایین تنظیم کنید.';
+    grid.style.cssText='display:grid;grid-template-columns:minmax(0,1fr);gap:10px';
     const addField=(key,label,type,fallback,opts={})=>{
       const wrap=document.createElement('label'),name=document.createElement('span');
       name.textContent=label;wrap.style.cssText='display:flex;flex-direction:column;gap:4px';
@@ -3537,7 +3543,7 @@
     addField('showOnFirstPage','Show on First Page','checkbox',false);
     addField('locked','Lock shared number','checkbox',false);
     const button=(label,type='button')=>{const b=document.createElement('button');b.type=type;b.className='btn';b.textContent=label;return b;};
-    const saveButton=button('Save','submit'),removeButton=button('Remove Number'),cancelButton=button('Cancel');
+    const saveButton=button('ذخیره','submit'),removeButton=button('حذف شماره'),cancelButton=button('انصراف');
     saveButton.className='btn primary';removeButton.className='btn danger';
     actions.className='toolbar';actions.append(saveButton,removeButton,cancelButton);
     const status=document.createElement('p');status.setAttribute('role','status');
@@ -3578,16 +3584,15 @@
         if(!await v329PersistChange(owner,()=>{if(had)p.pageNumberDefinition=old;else delete p.pageNumberDefinition;})){
           status.textContent='Save not confirmed. Close and check storage status.';return;
         }
-        dialog.close();await v329AfterCommit(owner,()=>render());
+        closeProperties();await v329AfterCommit(owner,()=>render());
       }finally{busy=false;sync();}
     }
     form.addEventListener('submit',event=>{event.preventDefault();if(form.reportValidity())void apply(false);});
-    removeButton.onclick=()=>void apply(true);cancelButton.onclick=()=>dialog.close();
-    dialog.addEventListener('cancel',event=>{if(busy)event.preventDefault();});
-    dialog.addEventListener('close',()=>{dialog.remove();if(v363NumberDialog===dialog)v363NumberDialog=null;});
-    form.append(title,hint,grid,actions,status);dialog.append(form);document.body.append(dialog);
-    v363NumberDialog=dialog;sync();
-    try{dialog.showModal();return true;}catch(error){v363NumberDialog=null;dialog.remove();alert(String(error.message||error));return false;}
+    removeButton.onclick=()=>void apply(true);cancelButton.onclick=()=>{if(!busy)closeProperties();};
+    function closeProperties(){dialog.remove();}
+    form.append(title,hint,grid,actions,status);dialog.append(form);
+    sync();host.prepend(dialog);host.scrollTop=0;
+    dialog.focus({preventScroll:true});return true;
   };
   document.addEventListener('click',event=>{
     const button=event.target.closest?.('[data-nsp-import-svg]'),c=E.current,o=currentObject(c);

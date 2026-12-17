@@ -96,7 +96,9 @@ function openTrayMenu(editor,p,anchor,control){
  menu.querySelector('button')?.focus();
 }
 const heightKey='nsp-portfolio-data-tray-height';
-let trayHeight=0;
+let trayHeight=0,trayPinned=true;
+const pinKey='nsp-bottom-tray-pinned';
+try{trayPinned=localStorage.getItem(pinKey)!=='0';}catch{}
 try{trayHeight=Number(localStorage.getItem(heightKey))||0;}catch{}
 const clampHeight=value=>Math.round(Math.max(44,Math.min(Math.max(44,window.innerHeight*.45),value)));
 function applyTrayHeight(value,handle){trayHeight=clampHeight(value);document.body.style.setProperty('--nsp-tray-height',trayHeight+'px');
@@ -172,11 +174,24 @@ function patch(){
  u.control=target?.control;u.section=target?.section;
  const row=make('div',{class:'nsp-tray-row'}),tray=make('aside',{class:'nsp-tray no-print','data-nsp-tray':'','aria-label':'Data Contexts'},[row]);
  mountResize(tray);
- row.append(trayButton('Page Number','pageNumber',()=>{void V.editor.openPageNumber?.();},{'data-nsp-page-number':'','aria-label':'Configure Page Number'}));
+ const pin=btn('',()=>{
+  trayPinned=!trayPinned;closeTrayMenu();syncPin();
+  try{localStorage.setItem(pinKey,trayPinned?'1':'0');}catch{}
+ },{'data-tray-pin':''});
+ pin.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h14M8 3v7l-4 5h16l-4-5V3M12 15v7"/></svg>';
+ function syncPin(){
+  tray.classList.toggle('tray-collapsed',!trayPinned);
+  pin.title=trayPinned?'جمع کردن نوار پایین':'باز کردن و ثابت نگه داشتن نوار پایین';
+  pin.setAttribute('aria-label',pin.title);
+  pin.setAttribute('aria-expanded',String(trayPinned));
+  pin.setAttribute('aria-pressed',String(trayPinned));
+ }
+ tray.append(pin);syncPin();
+ row.append(trayButton('شماره صفحه','pageNumber',()=>{void V.editor.openPageNumber?.();},{'data-nsp-page-number':'','aria-label':'ویژگی‌های شماره صفحه'}));
  const visibility=V.editor.pageNumberVisibility?.();
  if(visibility){
-  const pick=make('select',{'aria-label':'Page number visibility on this page','data-nsp-page-number-visibility':'',title:'Visibility of the number on this page only'});
-  for(const [value,label] of [['inherit','Number: Default'],['hidden','Number: Hide on this page'],['shown','Number: Show on this page']])
+  const pick=make('select',{'aria-label':'نمایش شماره در این صفحه','data-nsp-page-number-visibility':'',title:'نمایش شماره فقط در این صفحه'});
+  for(const [value,label] of [['inherit','پیش‌فرض'],['hidden','مخفی در این صفحه'],['shown','نمایش در این صفحه']])
    pick.append(make('option',{value,text:label}));
   pick.value=visibility.value;pick.disabled=visibility.disabled;
   pick.onchange=()=>{if(!V.editor.setPageNumberVisibility(pick.value))pick.value=visibility.value;};

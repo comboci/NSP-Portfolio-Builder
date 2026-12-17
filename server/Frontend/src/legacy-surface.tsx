@@ -151,6 +151,7 @@ export function ImperativeSurface({node,runtime}:{node:HTMLElement;runtime:Portf
   function enhance(){
    scheduled=false;
    for(const original of node.querySelectorAll<HTMLElement>('button,input:not([type=file]):not([type=hidden]),select,textarea')){
+    if(original.closest('[data-number-properties],[data-nsp-page-number-visibility]'))continue;
     // Structural buttons carry their own SVG, drag handlers and ARIA state.
     // Replacing them with a portal also breaks direct-child and hidden rules.
     if(original instanceof HTMLButtonElement &&

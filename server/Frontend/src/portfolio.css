@@ -170,3 +170,20 @@
  .pb-settings .pb-office-fields{grid-template-columns:minmax(0,1fr)}
  .pb-settings .pb-settings-panel{padding:12px}
 }
+
+@media screen {
+ .pb-imperative .nsp-tray[data-nsp-tray]{padding-right:46px;grid-template-rows:minmax(0,1fr)}
+ .pb-imperative .nsp-tray .nsp-tray-row{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;box-sizing:border-box}
+ .pb-imperative .nsp-tray-row select[data-nsp-page-number-visibility]{flex:0 0 152px;width:152px;min-width:0;height:26px;min-height:0;padding:0 6px;font-size:12px;direction:rtl}
+ .pb-imperative .nsp-tray button[data-tray-pin]{position:absolute;right:9px;top:11px;width:28px;height:26px;min-height:0;padding:0;display:grid;place-items:center;color:#086970;background:#e1f2f1;z-index:2}
+ .pb-imperative:has(.nsp-tray.tray-collapsed){--nsp-tray-height:30px!important}
+ .pb-imperative .nsp-tray.tray-collapsed{height:30px!important;padding:0}
+ .pb-imperative .tray-collapsed :is(.nsp-tray-row,.nsp-tray-resize){display:none!important}
+ .pb-imperative .tray-collapsed button[data-tray-pin]{top:1px;background:white}
+ .tray-collapsed [data-tray-pin] svg{transform:rotate(90deg)}
+ .v16-panel-body:has(>[data-number-properties])>:not([data-number-properties]){display:none!important}
+ .v16-panel-body>[data-number-properties]{display:block;direction:rtl;text-align:start;grid-column:1/-1}
+ [data-number-properties] :is(form,label,input,select){min-width:0;max-width:100%;box-sizing:border-box}
+ [data-number-properties] :is(input:not([type=checkbox]),select){width:100%;height:32px;direction:ltr}
+ [data-number-properties] .toolbar{display:flex;flex-wrap:wrap;gap:4px;margin-block:10px}
+}

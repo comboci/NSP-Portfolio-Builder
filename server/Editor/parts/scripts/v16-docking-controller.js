@@ -390,6 +390,7 @@
  const previousRender=render;
  render=function(){const result=previousRender.apply(this,arguments);mountDock();return result;};
  V.dock={
+  propertiesBody:()=>dock?.frames?.properties?.querySelector('.v16-panel-body'),
   open:function(id){openPanel(id==='settings'?'properties':id,true);},
   move:function(id,side){movePanel(id==='settings'?'properties':id,side);},
   show:function(id){openPanel(id==='settings'?'properties':id,true);},
