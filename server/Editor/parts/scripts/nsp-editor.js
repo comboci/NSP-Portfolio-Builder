@@ -197,17 +197,17 @@
   }catch(e){alert(String(e.message||e));}
  }
  function view(){
-  return '<section class="panel" data-nsp-component-editor><h2>ویرایشگر کامپوننت · Component Editor</h2><p>ظاهر را با طراح صفحه ویرایش کنید؛ دادهٔ هتل و منطق اتصال تغییر نمی‌کنند. در نسخهٔ مستقل احراز هویت مدیریتی سمت سرور وجود ندارد.</p>'+
+  return '<section class="panel" data-nsp-component-editor><h2 data-pb-nsp-editor-label="title">ویرایشگر کامپوننت</h2><p data-pb-nsp-editor-label="intro">ظاهر را با طراح صفحه ویرایش کنید؛ دادهٔ هتل و منطق اتصال تغییر نمی‌کنند. در نسخهٔ مستقل احراز هویت مدیریتی سمت سرور وجود ندارد.</p>'+
   (state.projectRegistryEmpty?'<p class="note">ابتدا یک پروژه باز یا ایجاد کنید.</p>':'')+
-  '<div class="toolbar"><label>نوع پایه <select data-nsp-def-base>'+Object.entries(baseNames).map(([id,name])=>option(id,name,id==='hotelView')).join('')+'</select></label>'+button('new','＋ جدید','',!allowed())+'</div>'+
-  '<div style="overflow-x:auto"><table class="nsp-def-grid"><thead><tr><th>نام</th><th>نوع پایه</th><th scope="col" data-pb-component-status="version-label">نسخه</th><th scope="col" data-pb-component-status="status-label">وضعیت</th><th>عملیات</th></tr></thead><tbody>'+
-  list().map(d=>'<tr data-nsp-def-row="'+esc(d.id)+'"><td><bdi'+(defaults().includes(d)?' data-pb-builtin-component="'+esc(d.nspBase)+'"':'')+'>'+esc(d.name)+'</bdi>'+(d.nspVariantLabel?' <small>Variant: '+esc(d.nspVariantLabel)+'</small>':'')+'</td><td>'+esc(baseNames[d.nspBase]||'')+'</td><td>'+Number(d.nspVersion||1)+'</td><td data-pb-component-status="'+(isBuiltin(d.id)?(defaults().includes(d)?'default':'modified-default'):d.nspStatus==='published'?'published':'draft')+'">'+(isBuiltin(d.id)?(defaults().includes(d)?'پیش‌فرض':'پیش‌فرض ویرایش‌شده'):d.nspStatus==='published'?'منتشرشده':'پیش‌نویس')+'</td><td>'+
+  '<div class="toolbar"><label><span data-pb-nsp-editor-label="base">نوع پایه</span> <select data-nsp-def-base>'+Object.entries(baseNames).map(([id,name])=>option(id,name,id==='hotelView')).join('')+'</select></label>'+button('new','＋ جدید','',!allowed())+'</div>'+
+  '<div style="overflow-x:auto"><table class="nsp-def-grid"><thead><tr><th scope="col" data-pb-nsp-editor-label="name">نام</th><th scope="col" data-pb-nsp-editor-label="base">نوع پایه</th><th scope="col" data-pb-component-status="version-label">نسخه</th><th scope="col" data-pb-component-status="status-label">وضعیت</th><th scope="col" data-pb-nsp-editor-label="actions">عملیات</th></tr></thead><tbody>'+
+  list().map(d=>'<tr data-nsp-def-row="'+esc(d.id)+'"><td><bdi'+(defaults().includes(d)?' data-pb-builtin-component="'+esc(d.nspBase)+'"':'')+'>'+esc(d.name)+'</bdi>'+(d.nspVariantLabel?' <small><span data-pb-nsp-editor-label="variant">گونه:</span> <bdi>'+esc(d.nspVariantLabel)+'</bdi></small>':'')+'</td><td data-pb-nsp-base-type="'+esc(d.nspBase)+'">'+esc(baseNames[d.nspBase]||'')+'</td><td>'+Number(d.nspVersion||1)+'</td><td data-pb-component-status="'+(isBuiltin(d.id)?(defaults().includes(d)?'default':'modified-default'):d.nspStatus==='published'?'published':'draft')+'">'+(isBuiltin(d.id)?(defaults().includes(d)?'پیش‌فرض':'پیش‌فرض ویرایش‌شده'):d.nspStatus==='published'?'منتشرشده':'پیش‌نویس')+'</td><td>'+
   button('edit','ویرایش',d.id,!allowed())+button('duplicate','تکثیر',d.id,!allowed())+button('saveas','ذخیره با نام جدید',d.id,!allowed())+
   button('variant','ساخت Variant',d.id,!allowed())+button('dependencies','وابستگی‌ها',d.id)+
   (d.nspRevisions?.length?'<select data-nsp-compare-version aria-label="نسخهٔ قدیمی برای مقایسه">'+
     d.nspRevisions.map(r=>option(r.nspVersion,'v'+r.nspVersion,false)).join('')+'</select>'+button('compare','مقایسهٔ نسخه',d.id):'')+
   button('toggle',d.nspStatus==='published'?'غیرفعال‌کردن':'انتشار',d.id,!allowed()||isBuiltin(d.id))+button('delete','حذف',d.id,!allowed()||isBuiltin(d.id))+'</td></tr>').join('')+'</tbody></table></div>'+
-  '<p class="muted">روی ردیف دو بار کلیک کنید. تغییر ظاهر تعریف، نمونه‌های قدیمی را به‌طور خودکار تغییر نمی‌دهد. تعریفِ در حال استفاده را می‌توان غیرفعال کرد، نه حذف.</p></section>';
+  '<p class="muted" data-pb-nsp-editor-label="tip">روی ردیف دو بار کلیک کنید. تغییر ظاهر تعریف، نمونه‌های قدیمی را به‌طور خودکار تغییر نمی‌دهد. تعریفِ در حال استفاده را می‌توان غیرفعال کرد، نه حذف.</p></section>';
  }
  function cleanSlots(input,base){
   if(!Array.isArray(input)||input.some(x=>!x||typeof x!=='object'||Array.isArray(x)))throw Error('فهرست عناصر معتبر نیست.');

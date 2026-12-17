@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-097",
+  "observedMainSha": "111df4f48ede5a600b41f9e3a4beddc795cbebbb",
+  "timestamp": "2026-12-17T19:27:06.757Z",
+  "version": "V517",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "517.0.0",
+    "managedInputSha256": "42bae10778e796b34fb594b7d3842e46cc7af09d3c3cdcf2182cb0fa70e55c7b",
+    "editorInputSha256": "fb72cc38d0bca50ee936097ce8885106ae32b5c5b7d69812c9cb0b28cf08cf75",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "0d87b6bd9a6a49989f54e76ea10beb352efd39b6c160b73cea52c5d189ff3768"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr097-en-component-editor",
+        "caption": "English Component Editor headings, base types and separated user variant label.",
+        "sha256": "986c95dd7e0bce03817dd2a644644536e85d594801014e19655b2be61fe3a8cd"
+      },
+      {
+        "test": "fr097-fa-component-editor",
+        "caption": "Persian Component Editor headings and type labels with unchanged stored values.",
+        "sha256": "bbebe3e1e3711ca1205392f5aa93c6468af8ce579f51757dd6dd742d65a8c963"
+      }
+    ],
+    "componentEditorHeadingsAndBaseTypesLocalized": true,
+    "sameBaseTypeValues": [
+      "hotelText",
+      "hotelView",
+      "hotelGrid"
+    ],
+    "variantLabelsPreserved": true,
+    "unchangedSqliteAcrossLocaleSwitch": true,
+    "revisionMetadataScope": "table column and unchanged version; lifecycle and compare workflow are separate"
+  },
+  "source": [
+    "server/Editor/parts/scripts/nsp-editor.js:198-212 (UI labels and names in separate spans)",
+    "server/Frontend/src/language.tsx (scope-limited EN/FA text and persisted option enum preserved)",
+    "browser route: actual Designer Toolbox > Component Editor"
+  ],
+  "files": [
+    {
+      "path": "server/Editor/parts/scripts/nsp-editor.js",
+      "before": "a8039126b6473b71659ec443e0e2b4a02fd39efd"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "624819171f1adb771bc31176b78e631e1720a2ef"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "67595526cc1460501162ff0f7c83dd817825cc7b"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "6f0e08b5af4168d22edc999263b54e6e22addc70"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "7f3da11ecce61f074a255c6cc4d88ffb306bf79f"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "2ef7cf710d0657458bae0f9bc29a09bd3a44397a"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr097-en-component-editor.png",
+      "sha256": "986c95dd7e0bce03817dd2a644644536e85d594801014e19655b2be61fe3a8cd",
+      "caption": "English Component Editor headings, base types and separated user variant label."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr097-fa-component-editor.png",
+      "sha256": "bbebe3e1e3711ca1205392f5aa93c6468af8ce579f51757dd6dd742d65a8c963",
+      "caption": "Persian Component Editor headings and type labels with unchanged stored values."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
