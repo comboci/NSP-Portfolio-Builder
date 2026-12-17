@@ -1,0 +1,191 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-099",
+  "observedMainSha": "8f0a34aaf1a53110ca7def633bb9d1e52d24bf17",
+  "timestamp": "2026-12-17T19:47:17.726Z",
+  "version": "V519",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "519.0.0",
+    "managedInputSha256": "e3cd70dea0ca4673f1470edf31885d6635124fa09162dcc928f831bf34bf0a70",
+    "editorInputSha256": "b311a4d663359b8f4e125fb3159b722f3cee59845ea18779dd421c0d070e1a63",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "22597ddb9f38e6e60d05a76f0092fd7717a0269981910c5b7e4da9266b80341d"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr099-en-cards-390",
+        "caption": "Actual component card layout at 390 px in en.",
+        "sha256": "424c3fcc0987658dc8ef2448282a50d3834afc4af75a91b4f6b8295461df535a"
+      },
+      {
+        "test": "fr099-fa-cards-390",
+        "caption": "Actual component card layout at 390 px in fa.",
+        "sha256": "f35125ef6872f759cafa5e8daa37520b7272cc2fc19fc6944ccbe34759143b20"
+      },
+      {
+        "test": "fr099-en-cards-1366",
+        "caption": "Actual component card layout at 1366 px in en.",
+        "sha256": "cc600ebc39fd1863b17968bade331bb9e51158ecb44b5684773c090243a5557f"
+      },
+      {
+        "test": "fr099-fa-cards-1366",
+        "caption": "Actual component card layout at 1366 px in fa.",
+        "sha256": "ce663024e897ef1a53f36b289ab21fff983c8590ee4c343daf1575022dddbcbd"
+      },
+      {
+        "test": "fr099-en-form-390",
+        "caption": "Logical table alignment and reachable form at 390 px.",
+        "sha256": "57aa9ccc67f9aec80548887afdbf6a74d2555d04157e2f8d9752a38e018118b2"
+      },
+      {
+        "test": "fr099-fa-form-390",
+        "caption": "Logical table alignment and reachable form at 390 px.",
+        "sha256": "5bb9ec52accd32714d6bce9949fb2afff86aede063e80cca7baee479958b9ac2"
+      },
+      {
+        "test": "fr099-en-form-1366",
+        "caption": "Logical table alignment and reachable form at 1366 px.",
+        "sha256": "49db998d0dbb1d218c6f6ec366e3b1f11d7ae437d1f479e6a34ef042af05104c"
+      },
+      {
+        "test": "fr099-fa-form-1366",
+        "caption": "Logical table alignment and reachable form at 1366 px.",
+        "sha256": "2f3154cd861b019de7ef1d89568dc232e0947f5f8acf8d1d08db659c020a6039"
+      },
+      {
+        "test": "fr099-en-context-menu",
+        "caption": "Component context menu is inside the English viewport.",
+        "sha256": "8ef2b18dc1aa8e9a97b6d2ac13a7901eec3a3e3f2363872accffb4a4270c9373"
+      },
+      {
+        "test": "fr099-fa-context-menu",
+        "caption": "Actual Persian component context remains inside the viewport.",
+        "sha256": "e935b6be795bce65da8ba84f1afed79c0f3d9af0e30567a791a65206ef3c6f6c"
+      },
+      {
+        "test": "fr099-en-component-tooltip-target",
+        "caption": "The real card has its localized English native-tooltip target.",
+        "sha256": "774ecf022d4a76abfaadab150e3a4caf0f37008b0f56f4e5414377c829dd7b09"
+      },
+      {
+        "test": "fr099-fa-component-tooltip-target",
+        "caption": "The same card keeps its authored name and has its Persian tooltip target.",
+        "sha256": "0dc5686d117831462ef613fd6bbc5b021a6008df1ef4321a0354d9804fa53eff"
+      }
+    ],
+    "viewportWidths": [
+      390,
+      1366
+    ],
+    "cardAndFormBothLocales": true,
+    "noPageOverflow": true,
+    "logicalAlignment": true,
+    "contextMenuWithinViewportInBothLocales": true,
+    "nativeTooltipTitleLocalizedBothLocales": true,
+    "nativeBrowserTooltipOverChromeNotClaimed": true,
+    "customNameIntact": true
+  },
+  "source": [
+    "server/Editor/parts/styles/v227-review-css.css (logical alignment)",
+    "server/Editor/parts/scripts/nsp-editor.js (bounded table and responsive form toolbar)",
+    "server/Frontend/src/language.tsx (scoped personal component tooltip title)"
+  ],
+  "files": [
+    {
+      "path": "server/Editor/parts/scripts/nsp-editor.js",
+      "before": "fbe3edbcd9aec4b4843a6810cfe2822b43df7181"
+    },
+    {
+      "path": "server/Editor/parts/styles/v227-review-css.css",
+      "before": "e311dd56b94f42ba87dd8f1e8d8a7ea1769d9b76"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "d684a3e290fdd9d327df90000959eb735db543d8"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "5f7043f8e371d12f09b8d95ed8626d9322b514ab"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "1b5209769a6e84fd171889f039b2ae1eb32b8be8"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "12613cd6c2cec5bebbcb4a722e699eee76897513"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "6950e673fed994a11f926ab308a5d21ee39f03b7"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr099-en-cards-390.png",
+      "sha256": "424c3fcc0987658dc8ef2448282a50d3834afc4af75a91b4f6b8295461df535a",
+      "caption": "Actual component card layout at 390 px in en."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr099-fa-cards-390.png",
+      "sha256": "f35125ef6872f759cafa5e8daa37520b7272cc2fc19fc6944ccbe34759143b20",
+      "caption": "Actual component card layout at 390 px in fa."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr099-en-cards-1366.png",
+      "sha256": "cc600ebc39fd1863b17968bade331bb9e51158ecb44b5684773c090243a5557f",
+      "caption": "Actual component card layout at 1366 px in en."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr099-fa-cards-1366.png",
+      "sha256": "ce663024e897ef1a53f36b289ab21fff983c8590ee4c343daf1575022dddbcbd",
+      "caption": "Actual component card layout at 1366 px in fa."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr099-en-form-390.png",
+      "sha256": "57aa9ccc67f9aec80548887afdbf6a74d2555d04157e2f8d9752a38e018118b2",
+      "caption": "Logical table alignment and reachable form at 390 px."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr099-fa-form-390.png",
+      "sha256": "5bb9ec52accd32714d6bce9949fb2afff86aede063e80cca7baee479958b9ac2",
+      "caption": "Logical table alignment and reachable form at 390 px."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr099-en-form-1366.png",
+      "sha256": "49db998d0dbb1d218c6f6ec366e3b1f11d7ae437d1f479e6a34ef042af05104c",
+      "caption": "Logical table alignment and reachable form at 1366 px."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr099-fa-form-1366.png",
+      "sha256": "2f3154cd861b019de7ef1d89568dc232e0947f5f8acf8d1d08db659c020a6039",
+      "caption": "Logical table alignment and reachable form at 1366 px."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr099-en-context-menu.png",
+      "sha256": "8ef2b18dc1aa8e9a97b6d2ac13a7901eec3a3e3f2363872accffb4a4270c9373",
+      "caption": "Component context menu is inside the English viewport."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr099-fa-context-menu.png",
+      "sha256": "e935b6be795bce65da8ba84f1afed79c0f3d9af0e30567a791a65206ef3c6f6c",
+      "caption": "Actual Persian component context remains inside the viewport."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr099-en-component-tooltip-target.png",
+      "sha256": "774ecf022d4a76abfaadab150e3a4caf0f37008b0f56f4e5414377c829dd7b09",
+      "caption": "The real card has its localized English native-tooltip target."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr099-fa-component-tooltip-target.png",
+      "sha256": "0dc5686d117831462ef613fd6bbc5b021a6008df1ef4321a0354d9804fa53eff",
+      "caption": "The same card keeps its authored name and has its Persian tooltip target."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
