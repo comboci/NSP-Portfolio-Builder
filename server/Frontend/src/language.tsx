@@ -1722,6 +1722,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const defaultNameLabels='.v85-thumb-meta b > span[data-pb-default-name-en],.v223-pf-tree .v272-pf-name[data-pb-default-name-en],.v223-pf-tree .v225-page-link > span[data-pb-default-name-en],.v206-library [data-pb-template-group-name-en]';
  const pageUI=[defaultNameLabels,'.v283-pinbar > span','.v284-toolbar','.v284-toolbar [role="group"]','.v85-sidebar','.v85-sidebar-head > strong','.v85-sidebar-head > small','.v85-pages-bar > span','[data-v85-move]','[data-v85-page]','[data-v244-format]','.v283-dock-pin','.v283-edge-tab','.v287-current-page > span','.v288-edit-visible'].join(',');
  const propertyUI=[
+  '.nsp-map-section select:is([data-v13-property="map.legendStyle"],[data-v13-property="map.legendPosition"],[data-v13-property="map.markerStyle"],[data-v13-property="map.countPosition"],[data-v13-property="map.groupBy"],[data-v13-property="map.countMode"]) + .pb-ant-island .ant-select-selection-item',
   'select:is([data-v13-property="website.iconPosition"],[data-v13-property="website.alignment"]) + .pb-ant-island .ant-select-selection-item',
   '[data-nsp-hotel-props] select[data-nsp-hprop=imageRole] + .pb-ant-island .ant-select-selection-item',
   '[data-nsp-hotel-props] p.muted,[data-nsp-hotel-props] details > summary',
@@ -1831,7 +1832,14 @@ function translateTools(host:HTMLElement,en:boolean){
   'Variant / نسخه و Override نمونه':'Variant, revision and instance overrides',
  };
  const hotelImageRoleEnglish:Readonly<Record<string,string>>={large:'Large',small:'Small',square:'Square',rectangle:'Rectangle'};
+ const mapChoiceEnglish:Readonly<Record<string,string>>={
+  compact:'Compact',boxed:'Boxed','bottom-left':'Bottom left','bottom-right':'Bottom right',
+  pin:'Pin',dot:'Dot',circle:'Circle',inside:'Inside',beside:'Beside',city:'City',province:'Province',country:'Country',hotels:'Hotels',projects:'Projects',
+ };
  function uiText(el:Element,label:string){
+  if(en&&el.matches('.nsp-map-section select:is([data-v13-property="map.legendStyle"],[data-v13-property="map.legendPosition"],[data-v13-property="map.markerStyle"],[data-v13-property="map.countPosition"],[data-v13-property="map.groupBy"],[data-v13-property="map.countMode"]) option,.nsp-map-section select:is([data-v13-property="map.legendStyle"],[data-v13-property="map.legendPosition"],[data-v13-property="map.markerStyle"],[data-v13-property="map.countPosition"],[data-v13-property="map.groupBy"],[data-v13-property="map.countMode"]) + .pb-ant-island .ant-select-selection-item')&&
+     Object.hasOwn(mapChoiceEnglish,label))return mapChoiceEnglish[label];
+
   if(en&&el.matches('[data-v16-panel=properties] select:is([data-v13-property="website.iconPosition"],[data-v13-property="website.alignment"]) option,[data-v16-panel=properties] select:is([data-v13-property="website.iconPosition"],[data-v13-property="website.alignment"]) + .pb-ant-island .ant-select-selection-item')){
    const captions:Readonly<Record<string,string>>={left:'Left',center:'Center',right:'Right',top:'Top',bottom:'Bottom'};
    if(Object.hasOwn(captions,label))return captions[label];
