@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-116",
+  "observedMainSha": "da20e73622ed22c378e510e55c5965fc62913f81",
+  "timestamp": "2026-12-17T21:03:35.691Z",
+  "version": "V532",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "532.0.0",
+    "managedInputSha256": "e92c570b09af4c83ebe287ac0558d89e08917ff29f1b63451d52dfa40b819f9f",
+    "editorInputSha256": "5258c92a2cff71efb22e008184a9c70ea1246710d4a587fe4557691ed803ba39",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "a625df8b3a87caf72af4406fb04d7329afb5008122e0902710c0211e17663798"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr116-en-query-payload",
+        "caption": "English field and operator controls send integer value 4 for the stable hotelStars filter.",
+        "sha256": "e9280ffe38e98556d1611f5a34eda928f66ad7686fefccf3ddeab3691ddf0fec"
+      },
+      {
+        "test": "fr116-fa-query-payload",
+        "caption": "Persian field and OR group presentation preserves the full predicate sent from English.",
+        "sha256": "3699e017918c59b9852d6dab2e11c119f7ec14e0736f607ba564fb90bc88ef4a"
+      }
+    ],
+    "payloadEqualExceptPerPreviewGeneratedDraftId": true,
+    "capturedType": "integer",
+    "field": "hotelStars",
+    "operator": "eq",
+    "value": 4,
+    "nativeDialogs": false
+  },
+  "source": [
+    "server/Frontend/src/QueryBuilder.tsx:12–13",
+    "server/Frontend/src/QueryBuilder.tsx:179–193",
+    "server/Frontend/src/QueryBuilder.tsx:222–229"
+  ],
+  "files": [
+    {
+      "path": "server/Frontend/src/QueryBuilder.tsx",
+      "before": "67190bbe3b34cdfcb641196a574535222fd8338e"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "de94a070ea0b9944c627e189c4b6ed672cd3e7d1"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "53f27e58d791e384fe6624992f40a772d26d1633"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "95cf1c6558b401febbf7dcceb7d6e5ece8cc444c"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "68c9b78027d50ebcc4ee16b3b481b15daa42fc6c"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr116-en-query-payload.png",
+      "sha256": "e9280ffe38e98556d1611f5a34eda928f66ad7686fefccf3ddeab3691ddf0fec",
+      "caption": "English field and operator controls send integer value 4 for the stable hotelStars filter."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr116-fa-query-payload.png",
+      "sha256": "3699e017918c59b9852d6dab2e11c119f7ec14e0736f607ba564fb90bc88ef4a",
+      "caption": "Persian field and OR group presentation preserves the full predicate sent from English."
+    }
+  ],
+  "production": false,
+  "officeCalls": "Synthetic loopback simulator only; no real NSPOffice calls"
+}
