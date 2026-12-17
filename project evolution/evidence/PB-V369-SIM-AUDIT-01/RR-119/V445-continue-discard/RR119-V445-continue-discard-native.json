@@ -1,0 +1,130 @@
+{
+  "task": "RR-119",
+  "claim": "Current V445 embedded ordinary draft refuses hard unmount after Continue Editing; explicitly discarding permits hard unmount/remount on same container while discarded draft and stale public handle cannot affect fresh mount. Strict RR119 FAIL unchanged.",
+  "main": "594f86fdf88bff0088b61fc8d208f5255ec4ea4a",
+  "tree": "068aa28c7715208b058b0215fc2db6710118c85c",
+  "product": "8578240b7d684b59b01a8a414c1a5117b44268eb",
+  "sources": {
+    "mountPublic": "38db2e0f9a682a159ecce2a9fc15b8d6b9e434b1",
+    "guardRuntime": "19cd6fb46a6382200fa088b13e33c3831c9c048d",
+    "visibleQuery": "95ff4e7334d507be83a5a9920096be7832028da3"
+  },
+  "native": {
+    "artifactFiles": 16,
+    "artifactManifestSHA256": "c5f20fc769cefd41964cd924ee2e213233647945083adba4d62fde20b1099bf3",
+    "nativeModuleSHA256": "b36158a78c3875a7b29db7f5e2d23094734bf84807fe9106859b972a71e51fd9",
+    "wrapperBundleSHA256": "fd3f32a9f41948cca8e034ac3672626445318d52f1780578bdc17bac927a7265",
+    "authority": "Same exact checked V445 artifact + local Vite wrapper from the published test approach, native module verified against frontend proof before bundling. All real SQLite/Chromium loopback with isolated public host handle. UI button actions are ordinary Playwright clicks/fill; public handle unmount/remount invoked as an embedding host, no forced internal flags."
+  },
+  "actual": {
+    "status": "OBSERVED",
+    "native": "7603ed7e47c7feca9f07f387f716963129c53772c5d1b10ef8dd3efe5cc13163",
+    "seed": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+    "httpMutations": [],
+    "backendRequests": [
+      {
+        "path": "/backend/api/v1/workspace",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/backend/api/v1/office-connection",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/backend/api/v1/workspace",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/backend/api/v1/office-connection",
+        "method": "GET",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "check": {
+      "pre": {
+        "rev": 5,
+        "hash": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+        "active": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+        "queries": [],
+        "assets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "integrity": "ok",
+        "foreignKeys": []
+      },
+      "continued": {
+        "declinedDiscard": true,
+        "afterPublicUnmount": false,
+        "exactTitlePreserved": true,
+        "stillOwned": true,
+        "noWrites": true,
+        "sqlite": {
+          "rev": 5,
+          "hash": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "active": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "queries": [],
+          "assets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "integrity": "ok",
+          "foreignKeys": []
+        }
+      },
+      "accepted": {
+        "explicitDiscard": true,
+        "publicUnmount": true,
+        "emptyShadow": true,
+        "externalHostInteractive": true,
+        "remountStable": true,
+        "stalePublicUnmountRefused": true,
+        "discardedTitleNotRestored": true,
+        "final": {
+          "rev": 5,
+          "hash": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "active": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "queries": [],
+          "assets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "integrity": "ok",
+          "foreignKeys": []
+        }
+      }
+    },
+    "lastReadiness": {
+      "note": "ECONNREFUSED"
+    },
+    "health": {
+      "status": "ready",
+      "service": "NSP.Portfolio.Server",
+      "schema": 3,
+      "databaseProvider": "SQLite",
+      "version": "445.0.0",
+      "browserVersion": 445,
+      "protocol": "http",
+      "releaseId": null,
+      "commit": null
+    },
+    "browser": "151.0.7922.34",
+    "utc": "2026-12-17T04:25:45.439Z"
+  },
+  "photos": [
+    {
+      "name": "RR119-cancel-offer-real.png",
+      "sha256": "481b40dcc3b06758b4cbb61e197b1d6fd9d16f424a4f87f17e55021bb34d2c56",
+      "git": "0e21a00db7689f5e3697d86f64e9a4b60a927b2d",
+      "bytes": 3838
+    },
+    {
+      "name": "RR119-true-unmount-outer-host.png",
+      "sha256": "ae8dc0ec1559badf7ebbe36a269f1e4ce29e9317ba1089157f7bee235322d6c9",
+      "git": "63e429cb210503ace6d5c8aaf08234dc90c17e5e",
+      "bytes": 2662
+    }
+  ],
+  "qualification": "Actual two good primary captures show the confirmation and deliberately outside host after true teardown. A separate genuine visual replay was required to frame changed input; omitted two poorly framed primary crops. First build never reached native ready within its bound; no lifecycle operation then. Primary healthy run used known disposable SQLite WAL setup, with temporary early loopback ready poll ECONNREFUSED passing on retry and no post-ready transport failure. No Office contact and query save branch not exercised.",
+  "historical": {
+    "RR263NativeV439": "5cbabda3f713e8f7170ab6149cc0892dcefab0c9",
+    "RR420NativeV442": "3a425735eeafd3d7cf44a5b7ae417a89120c4f1d",
+    "delta": "V439 baseline proved dirty guard before discard and pending GET cancellation; did not explicitly decline discard with Continue Editing and then retest public unmount. V442 separately proved narrow repeated retirement media callback and own resources. RR403 same-mounted routes/growth is independent. This V445 has one true cycle only without memory/20 cycles, startup failure, parallel mounting or pending request coverage."
+  },
+  "noPatchNoRefs": true
+}

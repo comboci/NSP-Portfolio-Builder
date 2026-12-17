@@ -1,0 +1,120 @@
+{
+  "task": "RR-119",
+  "scope": "Separate genuine independent visual replay, same narrow dirty/no-write guard and true remount. Not reused primary picture bytes or artifact binary, no memory/loop claims.",
+  "primary": "fb775ff32dc32f82ffe0bc10f080facea5e24d69",
+  "product": "8578240b7d684b59b01a8a414c1a5117b44268eb",
+  "releaseManifestSHA256": "c213744e2ea760a514f96097684cce3d6cbb2ba2537a6550407538925b82a833",
+  "moduleSHA256": "b36158a78c3875a7b29db7f5e2d23094734bf84807fe9106859b972a71e51fd9",
+  "sameNativeHostBundleSHA256": "fd3f32a9f41948cca8e034ac3672626445318d52f1780578bdc17bac927a7265",
+  "actual": {
+    "status": "OBSERVED",
+    "native": "4aac17fefdb022484b0263121a16714c89a62d40d3dc7adbec10b80a1a3d0372",
+    "seed": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+    "httpMutations": [],
+    "backendRequests": [
+      {
+        "path": "/backend/api/v1/workspace",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/backend/api/v1/office-connection",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/backend/api/v1/workspace",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/backend/api/v1/office-connection",
+        "method": "GET",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "check": {
+      "pre": {
+        "rev": 5,
+        "hash": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+        "active": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+        "queries": [],
+        "assets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "integrity": "ok",
+        "foreignKeys": []
+      },
+      "continued": {
+        "declinedDiscard": true,
+        "afterPublicUnmount": false,
+        "exactTitlePreserved": true,
+        "stillOwned": true,
+        "noWrites": true,
+        "sqlite": {
+          "rev": 5,
+          "hash": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "active": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "queries": [],
+          "assets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "integrity": "ok",
+          "foreignKeys": []
+        }
+      },
+      "accepted": {
+        "explicitDiscard": true,
+        "publicUnmount": true,
+        "emptyShadow": true,
+        "externalHostInteractive": true,
+        "remountStable": true,
+        "stalePublicUnmountRefused": true,
+        "discardedTitleNotRestored": true,
+        "final": {
+          "rev": 5,
+          "hash": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "active": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "queries": [],
+          "assets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "integrity": "ok",
+          "foreignKeys": []
+        }
+      }
+    },
+    "lastReadiness": {
+      "note": "ECONNREFUSED"
+    },
+    "health": {
+      "status": "ready",
+      "service": "NSP.Portfolio.Server",
+      "schema": 3,
+      "databaseProvider": "SQLite",
+      "version": "445.0.0",
+      "browserVersion": 445,
+      "protocol": "http",
+      "releaseId": null,
+      "commit": null
+    },
+    "browser": "151.0.7922.34",
+    "utc": "2026-12-17T04:26:55.583Z"
+  },
+  "visuals": [
+    {
+      "name": "RR119-cancel-offer-real.png",
+      "sha256": "80dc36ac28decca90a097476cb31f2fb32edd56b502383e65a1bfd61ab0043c1",
+      "git": "ce489c80da7360986ad245af8cf2dc1c2c08a751",
+      "bytes": 1752
+    },
+    {
+      "name": "RR119-kept-draft-after-refusal.png",
+      "sha256": "0ae9f0c1a47e8a2147df9241c2744512cbfd62014127f6f57f312bd88938d837",
+      "git": "7028995dce45145141a3bf1eb6c47f67142529f1",
+      "bytes": 1131
+    },
+    {
+      "name": "RR119-new-draft-after-remount.png",
+      "sha256": "73431b7faafac26ca444d4bd99736f8210b6c97a4ea64db78987014d24a76114",
+      "git": "da47963b0e5724419c5742be05efff3d3d2223fe",
+      "bytes": 503
+    }
+  ],
+  "inspected": "Full real Ant discard prompt with Continue Editing; actual input shows exact synthetic draft after public hard-unmount refusal; new draft after real unmount/discard/remount shows Profile 1 (not previous draft). No operating system/production/Office."
+}
