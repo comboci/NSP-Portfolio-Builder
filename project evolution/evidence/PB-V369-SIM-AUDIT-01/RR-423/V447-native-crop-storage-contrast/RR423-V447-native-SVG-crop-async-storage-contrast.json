@@ -1,0 +1,552 @@
+{
+  "task": "RR423",
+  "scope": "Exact live V447 asynchronous crop persistence qualified; strict synchronous writeCell false remains NOT_RUN.",
+  "release": "1edcc139ce36a5e2d7688a8c086b033f7e295e6a",
+  "tree": "c4e4b47cc1df4105d847a08082abfdb7ead5e1b2",
+  "source": "server/Editor/parts/scripts/v72-media-upgrade.js f2d3ae3e846bbe0016193836fd4faebe40645c01, L378 local dispatch and L770 visible crop construction",
+  "native": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "447.0.0",
+    "managedInputSha256": "0664e8acdccbb9c15e276a803f64e0e27b4c790cb0fb5ac6df811b6fbf14bbf9",
+    "editorInputSha256": "182d2fa958d13e08c67adeb1647cb8f9db4275482fc97e2e20778cbe3b8b67a8",
+    "files": 16,
+    "runtime": "NOT_RUN",
+    "packageListSHA256": "bb77d7c752e2e28ab54d31b7f4abfef77744693ff61d079eb20b8c3b8aa82424"
+  },
+  "positive": {
+    "status": "OBSERVED",
+    "attempt": "success",
+    "artifactSHA256": "c3d6a6f73170180f59a8ae28c9e6357126658f756263dcb2abbb84ab329274b1",
+    "seedSha": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+    "results": {
+      "fixture": {
+        "via": "Legitimate owned asset POST, private catalog workspace PUT and page API PUT only during synthetic fixture preparation; no fixture SQL writes",
+        "before": {
+          "rev": 5,
+          "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "portfolio": "portfolio-original",
+          "pageRevisions": [
+            [
+              "rr117-page",
+              null
+            ],
+            [
+              "rr117-second",
+              null
+            ]
+          ],
+          "crop": null,
+          "peers": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+          "second": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "inactive": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+          "edges": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "assets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "integrity": "ok",
+          "fk": []
+        },
+        "prepared": {
+          "rev": 7,
+          "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "portfolio": "portfolio-original",
+          "pageRevisions": [
+            [
+              "rr117-page",
+              7
+            ],
+            [
+              "rr117-second",
+              null
+            ]
+          ],
+          "crop": [
+            15,
+            10,
+            68,
+            70
+          ],
+          "peers": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+          "second": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "inactive": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+          "edges": "4f1b27cf5e6d8acc369d08d93e944dabc6eb0612f093ec994d9550e6cbba588f",
+          "assets": "7665733cfb1602dc62336fcdb8c32e8b2151edb46363563ea9b363e334acb8c2",
+          "integrity": "ok",
+          "fk": [],
+          "photo": {
+            "id": "rr423-owned-photo",
+            "assetId": "rr423-synthetic-photo-asset"
+          }
+        },
+        "assetSHA256": "be58e2114dfa6da0e850a7a500c6515af2452af9448dee2bdec97eb54aff5105"
+      },
+      "visibleAsset": {
+        "loaded": true,
+        "width": 320,
+        "height": 210,
+        "tag": "image",
+        "style": null,
+        "imageGeometry": {
+          "x": "-48",
+          "y": "-21",
+          "width": "320",
+          "height": "210",
+          "transform": null
+        }
+      },
+      "requestedCrop": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "afterApply": {
+        "response": 200,
+        "modalClosed": true,
+        "storageState": "saved",
+        "timeline": [
+          {
+            "state": "saved",
+            "label": "ذخیره‌شده",
+            "t": 3915
+          },
+          {
+            "state": "saving",
+            "label": "در حال ذخیره",
+            "t": 4177
+          },
+          {
+            "state": "saved",
+            "label": "ذخیره‌شده",
+            "t": 4802
+          }
+        ],
+        "disk": {
+          "rev": 8,
+          "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "portfolio": "portfolio-original",
+          "pageRevisions": [
+            [
+              "rr117-page",
+              8
+            ],
+            [
+              "rr117-second",
+              null
+            ]
+          ],
+          "crop": [
+            0,
+            0,
+            100,
+            100
+          ],
+          "peers": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+          "second": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "inactive": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+          "edges": "4f1b27cf5e6d8acc369d08d93e944dabc6eb0612f093ec994d9550e6cbba588f",
+          "assets": "7665733cfb1602dc62336fcdb8c32e8b2151edb46363563ea9b363e334acb8c2",
+          "integrity": "ok",
+          "fk": [],
+          "photo": {
+            "id": "rr423-owned-photo",
+            "assetId": "rr423-synthetic-photo-asset"
+          }
+        },
+        "onCanvas": {
+          "loaded": true,
+          "width": 320,
+          "height": 210,
+          "tag": "image",
+          "style": null,
+          "imageGeometry": {
+            "x": "0",
+            "y": "0",
+            "width": "320",
+            "height": "210",
+            "transform": null
+          }
+        },
+        "transport": []
+      },
+      "reload": {
+        "disk": {
+          "rev": 8,
+          "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "portfolio": "portfolio-original",
+          "pageRevisions": [
+            [
+              "rr117-page",
+              8
+            ],
+            [
+              "rr117-second",
+              null
+            ]
+          ],
+          "crop": [
+            0,
+            0,
+            100,
+            100
+          ],
+          "peers": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+          "second": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "inactive": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+          "edges": "4f1b27cf5e6d8acc369d08d93e944dabc6eb0612f093ec994d9550e6cbba588f",
+          "assets": "7665733cfb1602dc62336fcdb8c32e8b2151edb46363563ea9b363e334acb8c2",
+          "integrity": "ok",
+          "fk": [],
+          "photo": {
+            "id": "rr423-owned-photo",
+            "assetId": "rr423-synthetic-photo-asset"
+          }
+        },
+        "onCanvas": {
+          "loaded": true,
+          "width": 320,
+          "height": 210,
+          "tag": "image",
+          "style": null,
+          "imageGeometry": {
+            "x": "0",
+            "y": "0",
+            "width": "320",
+            "height": "210",
+            "transform": null
+          }
+        },
+        "expectedDurableOnly": true
+      }
+    },
+    "screenshots": [
+      {
+        "name": "01-visible-crop-reset-before-apply",
+        "sha256": "edb8b861f891a0543f7ca5b539abf21f2d30d75c98743f907af3445d5a287b8e",
+        "bytes": 14273
+      },
+      {
+        "name": "02-visible-confirmed-save",
+        "sha256": "76b4e8f34aff5421db8767fc7f01ae24aa07c62bbd50f3fda72ff16f04d909cd",
+        "bytes": 11197
+      },
+      {
+        "name": "03-fresh-reload-actual-photo",
+        "sha256": "6ad69bb1f3073255da7ea1069daa69ebe7d18d9aa6e946baaf73d39f9c585d6f",
+        "bytes": 10834
+      }
+    ],
+    "network": [
+      {
+        "method": "PUT",
+        "path": "/api/v1/pages",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "health": {
+      "status": "ready",
+      "service": "NSP.Portfolio.Server",
+      "schema": 3,
+      "databaseProvider": "SQLite",
+      "version": "447.0.0",
+      "browserVersion": 447,
+      "protocol": "http",
+      "releaseId": null,
+      "commit": null
+    },
+    "browser": "151.0.7922.34",
+    "integrity": "ok",
+    "foreignKeys": [],
+    "utc": "2026-12-17T05:39:55.723Z"
+  },
+  "failure": {
+    "status": "OBSERVED",
+    "attempt": "uncertain",
+    "artifactSHA256": "c3d6a6f73170180f59a8ae28c9e6357126658f756263dcb2abbb84ab329274b1",
+    "seedSha": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+    "results": {
+      "fixture": {
+        "via": "Legitimate owned asset POST, private catalog workspace PUT and page API PUT only during synthetic fixture preparation; no fixture SQL writes",
+        "before": {
+          "rev": 5,
+          "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "portfolio": "portfolio-original",
+          "pageRevisions": [
+            [
+              "rr117-page",
+              null
+            ],
+            [
+              "rr117-second",
+              null
+            ]
+          ],
+          "crop": null,
+          "peers": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+          "second": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "inactive": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+          "edges": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "assets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "integrity": "ok",
+          "fk": []
+        },
+        "prepared": {
+          "rev": 7,
+          "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "portfolio": "portfolio-original",
+          "pageRevisions": [
+            [
+              "rr117-page",
+              7
+            ],
+            [
+              "rr117-second",
+              null
+            ]
+          ],
+          "crop": [
+            15,
+            10,
+            68,
+            70
+          ],
+          "peers": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+          "second": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "inactive": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+          "edges": "4f1b27cf5e6d8acc369d08d93e944dabc6eb0612f093ec994d9550e6cbba588f",
+          "assets": "df54e8b2c1ecb73044a3c5c28e156cec0ec62cb5dbd0849870743d75207bc37e",
+          "integrity": "ok",
+          "fk": [],
+          "photo": {
+            "id": "rr423-owned-photo",
+            "assetId": "rr423-synthetic-photo-asset"
+          }
+        },
+        "assetSHA256": "be58e2114dfa6da0e850a7a500c6515af2452af9448dee2bdec97eb54aff5105"
+      },
+      "visibleAsset": {
+        "loaded": true,
+        "width": 320,
+        "height": 210,
+        "tag": "image",
+        "style": null,
+        "imageGeometry": {
+          "x": "-48",
+          "y": "-21",
+          "width": "320",
+          "height": "210",
+          "transform": null
+        }
+      },
+      "requestedCrop": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "afterApply": {
+        "response": 503,
+        "modalClosed": true,
+        "storageState": "recovery",
+        "timeline": [
+          {
+            "state": "saved",
+            "label": "ذخیره‌شده",
+            "t": 4048
+          },
+          {
+            "state": "saving",
+            "label": "در حال ذخیره",
+            "t": 4359
+          },
+          {
+            "state": "recovery",
+            "label": "نیازمند بازیابی",
+            "t": 4998
+          }
+        ],
+        "disk": {
+          "rev": 7,
+          "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "portfolio": "portfolio-original",
+          "pageRevisions": [
+            [
+              "rr117-page",
+              7
+            ],
+            [
+              "rr117-second",
+              null
+            ]
+          ],
+          "crop": [
+            15,
+            10,
+            68,
+            70
+          ],
+          "peers": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+          "second": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "inactive": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+          "edges": "4f1b27cf5e6d8acc369d08d93e944dabc6eb0612f093ec994d9550e6cbba588f",
+          "assets": "df54e8b2c1ecb73044a3c5c28e156cec0ec62cb5dbd0849870743d75207bc37e",
+          "integrity": "ok",
+          "fk": [],
+          "photo": {
+            "id": "rr423-owned-photo",
+            "assetId": "rr423-synthetic-photo-asset"
+          }
+        },
+        "onCanvas": {
+          "loaded": true,
+          "width": 320,
+          "height": 210,
+          "tag": "image",
+          "style": null,
+          "imageGeometry": {
+            "x": "0",
+            "y": "0",
+            "width": "320",
+            "height": "210",
+            "transform": null
+          }
+        },
+        "transport": [
+          {
+            "status": 503,
+            "rev": 7,
+            "photo": "rr423-owned-photo",
+            "rect": [
+              0,
+              0,
+              100,
+              100
+            ],
+            "forwarded": false
+          }
+        ]
+      },
+      "reload": {
+        "disk": {
+          "rev": 7,
+          "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "portfolio": "portfolio-original",
+          "pageRevisions": [
+            [
+              "rr117-page",
+              7
+            ],
+            [
+              "rr117-second",
+              null
+            ]
+          ],
+          "crop": [
+            15,
+            10,
+            68,
+            70
+          ],
+          "peers": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+          "second": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "inactive": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+          "edges": "4f1b27cf5e6d8acc369d08d93e944dabc6eb0612f093ec994d9550e6cbba588f",
+          "assets": "df54e8b2c1ecb73044a3c5c28e156cec0ec62cb5dbd0849870743d75207bc37e",
+          "integrity": "ok",
+          "fk": [],
+          "photo": {
+            "id": "rr423-owned-photo",
+            "assetId": "rr423-synthetic-photo-asset"
+          }
+        },
+        "onCanvas": {
+          "loaded": true,
+          "width": 320,
+          "height": 210,
+          "tag": "image",
+          "style": null,
+          "imageGeometry": {
+            "x": "-48",
+            "y": "-21",
+            "width": "320",
+            "height": "210",
+            "transform": null
+          }
+        },
+        "expectedDurableOnly": true
+      }
+    },
+    "screenshots": [
+      {
+        "name": "01-visible-crop-reset-before-apply",
+        "sha256": "fdd0af2a91b811889ea184a0d4ee0bba656b78c80b58c19c0a5af576773774ca",
+        "bytes": 14273
+      },
+      {
+        "name": "02-visible-uncertain-not-saved",
+        "sha256": "95dbe59140d135b0150b15a5f33fcc2be8013e00911650b5d5ded9f7a7c4096a",
+        "bytes": 22172
+      },
+      {
+        "name": "03-fresh-reload-actual-photo",
+        "sha256": "d5763dc56426ab77002d3b777b40e5c04c9f3e7e4f24fc5ae2ef07f4aa3280b7",
+        "bytes": 13556
+      }
+    ],
+    "network": [
+      {
+        "method": "PUT",
+        "path": "/api/v1/pages",
+        "status": 503
+      }
+    ],
+    "pageErrors": [],
+    "health": {
+      "status": "ready",
+      "service": "NSP.Portfolio.Server",
+      "schema": 3,
+      "databaseProvider": "SQLite",
+      "version": "447.0.0",
+      "browserVersion": 447,
+      "protocol": "http",
+      "releaseId": null,
+      "commit": null
+    },
+    "browser": "151.0.7922.34",
+    "integrity": "ok",
+    "foreignKeys": [],
+    "utc": "2026-12-17T05:40:05.909Z"
+  },
+  "qualification": "Actual trusted product Crop and whole-image reset and Apply, normal versioned read and SQLite, fault one synthetic 503 at owned pre-forward transport for legitimate PUT with validated exact project/portfolio/page/visual object and requested crop. No production/external effect. Visible Storage saved -> saving -> recovery, exact prior durable crop remains and new tentative draft stays in current canvas; NO export tested. Fresh reload returns prior durable crop, expected with unacknowledged write. Scene keeps same asset ID/bytes/siblings/other page. No product defect and no product patch. Direct supported APIs seed synthetic fixture before test, not substitutes for tested visible actions.",
+  "imgs": {
+    "rr423-v447-svg-success-01-visible-crop-reset-before-apply.png": {
+      "git": "94b5a0dcc8c52bc4e6ec9812f251ceaaf4de334c",
+      "sha256": "a9b5c9cb7274facc2d98152781fb6863cd1f687c1e68305d6f5bbbb19a7df0b0",
+      "bytes": 6341
+    },
+    "rr423-v447-svg-success-02-visible-confirmed-save.png": {
+      "git": "4425e2a8458f36a63c7e4d347028cfeb7ba6d737",
+      "sha256": "1081f4cebaa7629da2fdc3037f295e639e1de467b3e2befe5028053423322f51",
+      "bytes": 4384
+    },
+    "rr423-v447-svg-success-03-fresh-reload-actual-photo.png": {
+      "git": "ccc2766d155a32c402efef1d1a7f5fcee59ab9c3",
+      "sha256": "9bc6d0c6565b5cc2128585a6a958d6c5aa68c5ac61d44efd0286a8c5b2b9fb1f",
+      "bytes": 4281
+    },
+    "rr423-v447-svg-uncertain-01-visible-crop-reset-before-apply.png": {
+      "git": "1bc353faa3e369bdba454fa57cf5c5f128f23136",
+      "sha256": "fc950b32a3cc9849b5e74c3f5fb7797ef15975dd27ad912d002a27f29237e27f",
+      "bytes": 6323
+    },
+    "rr423-v447-svg-uncertain-02-visible-uncertain-not-saved.png": {
+      "git": "5bd522ab843f49f5f81504c4c2dada39f3881c72",
+      "sha256": "75566d728c3b8d93d619112cb5e1cb5ff355f354a22212feced1d87cf2d08a17",
+      "bytes": 7241
+    },
+    "rr423-v447-svg-uncertain-03-fresh-reload-actual-photo.png": {
+      "git": "d9fb8558a164f3bff96dea22af6a72163c9f363d",
+      "sha256": "0b336414f51096722be330001e164f4f564452b589634a02a4ddf7dfc7fd8e6d",
+      "bytes": 4929
+    }
+  }
+}
