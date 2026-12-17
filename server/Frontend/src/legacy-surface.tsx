@@ -137,6 +137,8 @@ export function ImperativeSurface({node,runtime}:{node:HTMLElement;runtime:Portf
   function enhance(){
    scheduled=false;
    for(const original of node.querySelectorAll<HTMLElement>('button,input:not([type=file]):not([type=hidden]),select,textarea')){
+    // These tiny authored palette buttons already own their visual, keyboard and pressed state.
+    if(original.matches('.v18-color-presets > button.v18-color-swatch[data-v18-color]'))continue;
     if(original.closest('.pb-ant-island,[contenteditable=true],[data-v13-canvas-host],.paper,.print-zone')||isHidden(original)&&!slots.has(original))continue;
     if(!slots.has(original)){
      const slot=document.createElement('span');slot.className='pb-ant-island';original.after(slot);slots.set(original,slot);
