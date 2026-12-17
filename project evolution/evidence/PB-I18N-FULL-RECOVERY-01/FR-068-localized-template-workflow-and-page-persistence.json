@@ -1,0 +1,95 @@
+{
+  "task": "I18N-FR-068",
+  "timestamp": "2026-12-17T16:44:57.358Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "af2f6340aa29ba1d178fadd2d653f35cca64cb29",
+  "status": "PASS",
+  "testedProduct": "V491",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "491.0.0",
+    "managedInputSha256": "b9fd46d8981cb00a61c0bfefade95f8f4a5b94b5169bd51cdb0cfdaefe2a21c3",
+    "editorInputSha256": "01e1b08213c94566af979db84afc8baf337a6ec0f64f12e356733f386244580f",
+    "files": 16,
+    "runtime": "NOT_RUN"
+  },
+  "baseSourceCompared": [
+    [
+      "server/Editor/parts/scripts/v137-page-first-model.js",
+      "e788d3649cd4a1650e9f6b93ebee3e53bc417a2a"
+    ],
+    [
+      "server/Frontend/src/language.tsx",
+      "d0f2f5c0762c26f944ba17257601e356d330fb25"
+    ],
+    [
+      "server/Frontend/src/runtime.ts",
+      "3ff36065284b872f0de585f22242858cc4ce0d83"
+    ],
+    [
+      "deployment.manifest.json",
+      "70725f354d5eda663b65893a09bdeb7c94c024a7"
+    ],
+    [
+      "server/Frontend/package.json",
+      "340fc720208b2aeb22727f8567549ede7b50eaa2"
+    ],
+    [
+      "server/Frontend/package-lock.json",
+      "c7df8941a5235830058eeab382e154b262df6650"
+    ],
+    [
+      "server/NSP.Portfolio.Server.csproj",
+      "8a4900f8da02e6fedfad97ded0144de21260d530"
+    ],
+    [
+      "server/Frontend/src/legacy-surface.tsx",
+      "80ee615b63eee55f95dd24ebf8a015c854da6ec7"
+    ]
+  ],
+  "browser": {
+    "output": [
+      {
+        "test": "fr068-new-en",
+        "caption": "New template name:",
+        "sha256": "e24d3d8922b1fe06025d1e73775aa3ed260225ddbf54adc1c724a3ee6f1bbc7d"
+      },
+      {
+        "test": "fr068-copy-en",
+        "caption": "Template copy name:",
+        "sha256": "3e2ecd1cbebab320882c4c4f0ef1f2515ff8b3082c2709b10c58c9007b26ad9b"
+      },
+      {
+        "test": "fr068-new-fa",
+        "caption": "نام قالب جدید:",
+        "sha256": "d3fd53d133b92d17ba64293b557bd56e467096f5a9aab33b6f3fe798506739e3"
+      },
+      {
+        "test": "fr068-apply-en",
+        "caption": "Apply confirmation preserves template and portfolio user names",
+        "sha256": "8031994ea021a3758790e6643883a5206b30a78f4ab1b628d3a45f533e9ab19e"
+      },
+      {
+        "test": "fr068-applied-en",
+        "caption": "Applied template with new object; page-scoped SQLite record verified",
+        "sha256": "8d71470495cb8cbeb427c5bb87813e61184225b61af04b9c5fab0491a71dda9d"
+      }
+    ],
+    "createdAndEdited": true,
+    "copiedWithDistinctId": true,
+    "localizedPrompts": true,
+    "applyLocalizedAndCancelPreservedState": true,
+    "actualBrowser": true,
+    "applyMutation": true,
+    "sqlitePageRevision": 8,
+    "persistedTemplateObjectCount": 1
+  },
+  "screenshots": [
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-068/fr068-new-en.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-068/fr068-copy-en.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-068/fr068-new-fa.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-068/fr068-apply-en.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-068/fr068-applied-en.png"
+  ],
+  "source": "Translate authored template naming and apply messages using literal parameters for user names, and expose localized Designer draft controls. Chromium exercised actual create/edit/copy and apply cancel/confirm; one text object tied to the correct template was independently read from SQLite PB_Page at page revision 8. English and Persian new-template prompts were captured; complete bilingual repeated mutating suite is separately scoped to FR-070."
+}

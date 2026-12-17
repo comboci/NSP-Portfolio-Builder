@@ -674,6 +674,10 @@ const words:Record<string,string>={
  "نام Variant جدید:": "New variant name:",
  "نام کامپوننت تازه:": "New component name:",
  "نام قالب جدید:": "New template name:",
+ "نام قالب را وارد کنید.": "Enter a template name.",
+ "عناصر قالب قبلی جایگزین شوند؟ آبجکت‌های مستقلی که اضافه کرده‌اید حفظ می‌شوند.": "Replace the previous template objects? Your independent objects will be kept.",
+ "گروه معتبر نیست.": "Select a valid group.",
+ "صفحه یا قالب انتخاب نشده است.": "Select both a page and a template.",
  "نام گروه:": "Group name:",
  "هیچ قالبی با جست‌وجو مطابقت ندارد.": "No templates match your search.",
  "در این گروه هنوز قالبی نیست.": "No templates in this group.",
@@ -682,6 +686,7 @@ const words:Record<string,string>={
  "از ⋮ گروه یا کلیک راست، «قالب جدید» را انتخاب کنید.": "Choose New template from the group’s ⋮ menu or context menu.",
  "نام کپی قالب:": "Template copy name:",
  "نام قالب:": "Template name:",
+ "نام قالب": "Template name",
  "برای Paste در Firefox متن را با Ctrl+V در این کادر بچسبانید و تأیید کنید:": "In Firefox paste text here with Ctrl+V and confirm:",
  "نام جدید پوشه:": "New folder name:",
  "تغییر نام پوشه:": "Rename folder:",
@@ -1137,6 +1142,16 @@ export function projectFormText(kind:'portfolio-export'|'portfolio-import',data:
   'Create the JSON file with this scope?'
  ].join('\n');
 }
+// Keep authored copy and template targets separate from user-provided text.
+export function templateWorkflowText(kind:'new-name'|'copy-name'|'apply'|'choose-group',data:{ordinal?:number;name?:string;page?:string;portfolio?:string;groups?:readonly string[]}):string|undefined{
+ if(!english)return undefined;
+ switch(kind){
+  case 'new-name':return 'New template '+data.ordinal;
+  case 'copy-name':return (data.name??'')+' (copy)';
+  case 'apply':return 'Apply template “'+(data.name??'')+'” to page “'+(data.page||'Untitled')+'” in portfolio “'+(data.portfolio||'Unknown')+'”?\nIndependent objects on the page will be kept.';
+  case 'choose-group':return 'Which group should contain the template?\n'+(data.groups??[]).map((name,i)=>(i+1)+' — '+name).join('\n');
+ }
+}
 const systemMessageNotices=new Set<string>();
 // For fixed application messages only. The ID is authored, never user text.
 export function systemChromeText(id:string,translation:{en?:string;fa?:string},englishFallback:string){
@@ -1523,7 +1538,7 @@ function translateTools(host:HTMLElement,en:boolean){
   'select[data-nsp-hprop] option[value=""]','select[data-nsp-data-source] option[value]','[data-nsp-control-properties] select option:is([value="static"],[value="live"])'
  ].map(selector=>'[data-v16-panel="properties"] '+selector).join(',');
  const tools=pageUI+','+propertyUI+','+chromeControls+','+tray+',[data-v16-panel] label,[data-v16-panel] legend,[data-v16-panel] summary,[data-v16-panel] select:is([data-v13-property="pageNumberDigits"],[data-v13-property="pageNumberShape"],[data-v13-property="pageNumberPosition"],[data-v13-property="textAlign"],[data-v13-property="verticalAlign"],[data-v13-property="direction"]) option[value],[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-nsp-tray-menu] bdi,[data-number-properties] input,[data-number-properties] select,[data-number-properties] label > span,[data-number-properties] select option[value],[data-number-properties] button,[data-number-properties] p,[data-number-properties] h3,[data-v220-toolbox-slot] button,[data-v220-toolbox-slot] button span,[data-v220-toolbox-slot] summary,.nsp-tool-item,.nsp-tool-item span,.nsp-tool-item bdi,.v18-field-caption span,.v18-field-caption label';
- const templateSearch='.v206-library .v206-searchrow label,.v206-library input[data-v137-search],.v206-library [data-pb-template-instructions],.v206-library [data-pb-template-group-chrome],.v206-library [data-pb-template-visible-count],.v206-library [data-pb-template-empty-state],[data-pb-template-menu-items] > button,.v206-library [data-pb-template-menu-trigger]';
+ const templateSearch='.v206-library .v206-searchrow label,.v206-library input[data-v137-search],.v206-library [data-pb-template-instructions],.v206-library [data-pb-template-group-chrome],.v206-library [data-pb-template-visible-count],.v206-library [data-pb-template-empty-state],[data-pb-template-menu-items] > button,.v206-library [data-pb-template-menu-trigger],.v13-page-editbar label:has(input[data-catalog-title]),.v13-page-editbar:has(input[data-catalog-title]) > button';
  const portfolioCommands='.v223-pf-tree .v258-pf-actions > button,.v223-pf-tree .v223-pf-menu > button';
  const portfolioCardChrome='.v223-pf-tree .v223-pf-open,.v223-pf-tree [data-pb-portfolio-more],.v223-pf-tree [data-pb-portfolio-empty]';
  const portfolioPageHeadings='.v223-pf-tree .v225-page-grid > thead th[scope=col]';

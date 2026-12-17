@@ -116,14 +116,16 @@
  async function createTemplate(contents={objects:[],layers:[],style:{}},targetGroupId=null){
   if(!allowed())return;
   const usedNames=new Set(templates().map(t=>String(t.name||'').trim()));
+  const suggestion=ordinal=>V.ui?.templateWorkflowText?.('new-name',{ordinal})??'قالب جدید '+ordinal.toLocaleString('fa-IR');
   let defaultNumber=1;
-  while(usedNames.has('قالب جدید '+defaultNumber.toLocaleString('fa-IR')))defaultNumber++;
-  const name=prompt('نام قالب جدید:','قالب جدید '+defaultNumber.toLocaleString('fa-IR'));
+  while(usedNames.has(suggestion(defaultNumber)))defaultNumber++;
+  const name=prompt('نام قالب جدید:',suggestion(defaultNumber));
   if(!name?.trim())return;
   let chosen=group(targetGroupId||filter);
   if(!chosen){
    const options=groups();
-   const pick=prompt('قالب در کدام گروه ساخته شود؟\n'+options.map((g,i)=>(i+1)+' — '+groupPath(g.id).join(' / ')).join('\n'),'1');
+   const englishPrompt=V.ui?.templateWorkflowText?.('choose-group',{groups:options.map(g=>groupPath(g.id,true).join(' / '))});
+   const pick=prompt(englishPrompt??('قالب در کدام گروه ساخته شود؟\n'+options.map((g,i)=>(i+1)+' — '+groupPath(g.id).join(' / ')).join('\n')),'1');
    if(pick===null)return;
    chosen=options[Number(pick)-1];
    if(!chosen)return alert('گروه معتبر نیست.');
@@ -219,7 +221,8 @@
     !confirm('عناصر قالب قبلی جایگزین شوند؟ آبجکت‌های مستقلی که اضافه کرده‌اید حفظ می‌شوند.'))return;
   if(tab==='v137library'){
    const portfolio=(state.portfolios||[]).find(x=>x.id===state.activePortfolioId);
-   if(!confirm('قالب «'+t.name+'» روی صفحه «'+(p.title||'بدون عنوان')+'» در پورتفولیوی «'+(portfolio?.name||'نامشخص')+'» اعمال شود؟\nعناصر مستقل صفحه حفظ خواهند شد.'))return;
+   const englishPrompt=V.ui?.templateWorkflowText?.('apply',{name:t.name,page:pbEnglishDefaultName('page',p.id,p.title,p.pbDefaultName)??p.title,portfolio:portfolio?.name});
+   if(!confirm(englishPrompt??('قالب «'+t.name+'» روی صفحه «'+(p.title||'بدون عنوان')+'» در پورتفولیوی «'+(portfolio?.name||'نامشخص')+'» اعمال شود؟\nعناصر مستقل صفحه حفظ خواهند شد.')))return;
   }
   if(!templateKeepsFlow(p))return alert('ابتدا صفحات ادامه را از جریان مبدأ مستقل کنید.');
    const owner=state,portfolioId=owner.activePortfolioId;
@@ -359,7 +362,8 @@
  async function copyTemplate(id){
   if(!allowed())return;
   const source=templates().find(t=>t.id===id);if(!source)return;
-  const name=prompt('نام کپی قالب:',source.name+' (کپی)');if(!name?.trim())return;
+  const proposal=V.ui?.templateWorkflowText?.('copy-name',{name:source.name})??source.name+' (کپی)';
+  const name=prompt('نام کپی قالب:',proposal);if(!name?.trim())return;
   const created={...copy(source),id:uid(),name:name.trim(),createdAt:new Date().toISOString()};
   templates().push(created);
   await persist(()=>{state.templates=templates().filter(t=>t!==created);});
