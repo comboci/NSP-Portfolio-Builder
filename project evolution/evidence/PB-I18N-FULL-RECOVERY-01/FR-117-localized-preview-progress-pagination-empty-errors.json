@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-117",
+  "observedMainSha": "80dc1790bb717ac4459a3aee0c76ed6ec639d99c",
+  "timestamp": "2026-12-17T21:06:31.256Z",
+  "version": "V533",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "533.0.0",
+    "managedInputSha256": "9f0d735830b4fd784f133800aec36c4493b3fbca07d04d568ce16c7ae4d5e694",
+    "editorInputSha256": "02d080a99ae13fa4f2761ec7b74573ee35f369cd0b897cc885edae3829264dee",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "4a8062056b82fb8f3d51b05c7a1ea5ff53f963e4dc6ea4b4f9078ba4724da460"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr117-en-preview-loading",
+        "caption": "Delayed real request to local simulator gives a visible English in-progress message.",
+        "sha256": "cb5e774ea92142bf2f5c719cd7e8a53853c00f976eb9fa8d741e4a228f639ec5"
+      },
+      {
+        "test": "fr117-en-empty-page",
+        "caption": "Real second-page request returns empty with correct page number and last-page controls.",
+        "sha256": "7a58c6413cbeafd4238c3ff28631f072148528042a93b972109cdbf8bfdcdd8e"
+      },
+      {
+        "test": "fr117-fa-preview-error",
+        "caption": "Actual Office mock 503 shows a localized error while retaining HTTP 503.",
+        "sha256": "c0781775249be9e4f93cda89d69c90d9781e2c4545ecd78a94d67adb0210dfac"
+      },
+      {
+        "test": "fr117-fa-empty-results",
+        "caption": "Persian empty first page replaces prior error and does not invent a result.",
+        "sha256": "d55bda7a11cf5275d1c454b8a6d53fb7bcfd2ce1aab41d4abad46ccdb2adbb07"
+      }
+    ],
+    "loadingLabelsBothLocales": true,
+    "pagingToRealEmptySecondPage": true,
+    "persianPageNumber": true,
+    "office503LocalizedAndRecovered": true,
+    "officeMockOnly": true
+  },
+  "source": [
+    "server/Frontend/src/QueryBuilder.tsx:94–146",
+    "server/Frontend/src/QueryBuilder.tsx:234–248",
+    "server/Frontend/src/language.tsx:498–501"
+  ],
+  "files": [
+    {
+      "path": "server/Frontend/src/QueryBuilder.tsx",
+      "before": "44bd8dfbc01ffcadf8b89d8104e774359bc821b8"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "dc47d5001cfa0eacab9f824f219f37100cab9030"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "27d4a02eb32ddd170d5d33e0eef3e370a520a2f0"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "c94c7add5c886ad392950a697be9ca82ec3b2fa2"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "23d91cd9c1ce71624abc62a645b338b51c69a9b5"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "a5b3aa554c86a72b1a9f54446ab56c0c88090d38"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr117-en-preview-loading.png",
+      "sha256": "cb5e774ea92142bf2f5c719cd7e8a53853c00f976eb9fa8d741e4a228f639ec5",
+      "caption": "Delayed real request to local simulator gives a visible English in-progress message."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr117-en-empty-page.png",
+      "sha256": "7a58c6413cbeafd4238c3ff28631f072148528042a93b972109cdbf8bfdcdd8e",
+      "caption": "Real second-page request returns empty with correct page number and last-page controls."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr117-fa-preview-error.png",
+      "sha256": "c0781775249be9e4f93cda89d69c90d9781e2c4545ecd78a94d67adb0210dfac",
+      "caption": "Actual Office mock 503 shows a localized error while retaining HTTP 503."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr117-fa-empty-results.png",
+      "sha256": "d55bda7a11cf5275d1c454b8a6d53fb7bcfd2ce1aab41d4abad46ccdb2adbb07",
+      "caption": "Persian empty first page replaces prior error and does not invent a result."
+    }
+  ],
+  "production": false,
+  "officeCalls": "Synthetic loopback simulator only; no real NSPOffice calls"
+}

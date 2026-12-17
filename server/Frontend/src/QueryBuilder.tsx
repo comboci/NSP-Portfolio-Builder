@@ -92,6 +92,7 @@ export function QueryBuilder({runtime}:{runtime:PortfolioRuntime}){
 function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRuntime;initial:Query;readOnly:boolean;token:ScopeToken;close:()=>void}){
  const service=runtime.query,[query,setQuery]=useState(()=>editableQuery(initial)),[schemas,setSchemas]=useState<Partial<Record<Entity,Schema>>>({});
  const [connection,setConnection]=useState<string|null>(null),[statuses,setStatuses]=useState<Partial<Record<Entity,string>>>({});
+ const [previewPending,setPreviewPending]=useState(false);
  const [error,setError]=useState(''),[busy,setBusy]=useState(false),[loading,setLoading]=useState(false),[maximized,setMaximized]=useState(false);
  const [composers,setComposers]=useState<Partial<Record<Entity,Composer>>>({}),[composerErrors,setComposerErrors]=useState<Partial<Record<Entity,string>>>({});
  const [results,setResults]=useState<Awaited<ReturnType<typeof service.preview>>|null>(null),[page,setPage]=useState(1);
@@ -139,11 +140,11 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
   return prepared;
  }
  async function preview(nextPage=1){
-  if(busyRef.current)return;busyRef.current=true;setBusy(true);setError('');setResults(null);
+  if(busyRef.current)return;busyRef.current=true;setBusy(true);setPreviewPending(true);setError('');setResults(null);
   const epoch=++serial.current;controller.current?.abort();const abort=new AbortController();controller.current=abort;
   try{const prepared=validate();const response=await service.preview(prepared,nextPage,connection!,abort.signal,token);if(epoch===serial.current&&valid()&&!abort.signal.aborted){setPage(nextPage);setResults(response);}}
   catch(e){if(epoch===serial.current&&!abort.signal.aborted)setError((e as Error).message);}
-  finally{busyRef.current=false;if(epoch===serial.current)setBusy(false);}
+  finally{busyRef.current=false;setPreviewPending(false);if(epoch===serial.current)setBusy(false);}
  }
  const autoPreview=useRef(false);
  useEffect(()=>{if(readOnly&&known&&connection&&!autoPreview.current&&!loading){autoPreview.current=true;void preview(1);}},[known,connection,loading]);
@@ -231,6 +232,7 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
    </section>;
   })}
   {!readOnly&&<Typography.Paragraph type="secondary">{t('فقط شرط‌های ثبت‌شده در جدول اعمال می‌شوند.')}</Typography.Paragraph>}
+  {previewPending&&<Alert type="info" showIcon role="status" message={t('در حال دریافت پیش‌نمایش…')}/>}
   {results&&<section aria-label={t('نتیجه پیش‌نمایش')}>{results.map(result=>{
    const fields=result.entity==='projects'?projectFields:(service.parts(query).find(p=>p.entity===result.entity)?.fields||Object.keys(result.items[0]||{}));
    const project=result.entity==='projects';
@@ -240,6 +242,6 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
      {(['relatedPersons','relatedCompanies'] as const).map(key=>Array.isArray(row[key])?<div key={key}><Typography.Text strong>{key==='relatedPersons'?t('اشخاص مرتبط'):t('شرکت‌های مرتبط')}</Typography.Text>{(row[key] as {party:Record<string,unknown>;roles:string[]}[]).map((link,i)=><div key={String(link.party.id??i)}>{Object.entries(link.party).map(([field,v])=><span key={field}>{t(service.labels[field]||field)}: {String(v??'—')} · </span>)}{link.roles.join(t('، '))}</div>)}</div>:null)}</>}
    </Space>;
    return <section key={result.entity}><Typography.Title level={5}>{t(entities[result.entity])}</Typography.Title><Table size="small" rowKey={(row,index)=>String(row.id??index)} dataSource={result.items} scroll={{x:'max-content',y:360}} sticky pagination={false} locale={{emptyText:project&&page===1?<Space direction="vertical"><span>{service.parts(query).some(p=>p.entity!=='projects'||count(visibleFilter(p.filter))>0)?t('پروژه‌ای مطابق شرط‌های کوئری پیدا نشد.'):t('Office هیچ پروژه‌ای با تیک نمایش در رزومه برنگرداند.')}</span><a href="api/v1/office-query/projects/diagnostics" target="_blank" rel="noopener noreferrer">{t('بررسی پروژه‌های Office')}</a></Space>:t('هیچ رکوردی در این صفحه یافت نشد.')}} columns={fields.filter(f=>!['description','executedSystems','relatedPersons','relatedCompanies'].includes(f)).map(key=>({key,title:t(service.labels[key]||key),dataIndex:key,render:(value:unknown)=>typeof value==='object'?Array.isArray(value)?value.map(String).join(t('، ')):'':String(value??'')}))} expandable={{rowExpandable:row=>project||!!row.description,expandedRowRender:renderDetails}}/></section>;
-  })}<Space className="pb-pagination"><Button disabled={page<=1||busy} onClick={()=>void preview(page-1)}>{t('قبلی')}</Button><span>{t('صفحه')} {page.toLocaleString(isEnglish()?'en-US':'fa-IR')}</span><Button disabled={busy||!results.some(r=>r.hasMore)} onClick={()=>void preview(page+1)}>{t('بعدی')}</Button></Space></section>}
+  })}<Space className="pb-pagination"><Button aria-label={t('صفحهٔ قبل')} disabled={page<=1||busy} onClick={()=>void preview(page-1)}>{t('قبلی')}</Button><span aria-live="polite">{t('صفحه')} {page.toLocaleString(isEnglish()?'en-US':'fa-IR')}</span><Button aria-label={t('صفحهٔ بعد')} disabled={busy||!results.some(r=>r.hasMore)} onClick={()=>void preview(page+1)}>{t('بعدی')}</Button></Space></section>}
  </Modal>;
 }
