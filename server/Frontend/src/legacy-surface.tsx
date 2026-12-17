@@ -87,7 +87,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    }} onKeyUp={keyboard} onClick={event=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}}
    onContextMenu={contextCommand?event=>{
     event.stopPropagation();if(!runtime.fire(node,'contextmenu',undefined,event.nativeEvent))event.preventDefault();
-   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:node.closest('[data-v355-office-settings],.toolbar,.v223-project-buttons,.v223-projects-bar,.v223-pf-actions,.actions,.buttons,[role=menu],.panel button.primary,.panel button.danger')?t(commandLabel(node)):commandLabel(node)}</Button>;
+   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:node.closest('[data-v355-office-settings],.toolbar,.v223-project-buttons,.v223-projects-bar,.v258-pf-actions > button,.v223-pf-menu > button,.actions,.buttons,[role=menu],.panel button.primary,.panel button.danger')?t(commandLabel(node)):commandLabel(node)}</Button>;
  }
  if(node instanceof HTMLSelectElement){
   return <Select ref={ref} id={visibleId} aria-label={title} disabled={node.disabled} showSearch optionFilterProp="label" mode={node.multiple?'multiple':undefined}

@@ -1,0 +1,39 @@
+{
+  "task": "I18N-FR-023",
+  "timestamp": "2026-12-17T14:08:23.066Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "75c7d8f656bfcd2d88ade15c7d1ce5d27e4c795e",
+  "status": "PASS",
+  "scope": "Fix actual project portfolio-row command controls of the React/legacy presentation bridge, preserving handler and authentic native subtree. Inspect legacy-surface.tsx use of Field, Nodes, ImperativeSurface, dialog/table rendering; broader screens remain later tasks.",
+  "trace": [
+    "app-bootstrap.js:2225–2239 produces v258-pf-actions, whereas legacy-surface.tsx:90 targeted a nonexistent v223-pf-actions hint",
+    "legacy-surface.tsx:124–151 preserves the native v223-pf-tree subtree; language observer now targets only its fixed command buttons and known tooltip",
+    "No project name, row state, selectors that bind actions, DOM event wiring or DB data was rewritten"
+  ],
+  "version": "464.0.0",
+  "nativeBuild": "Isolated Release build 0 compiler warnings/errors, proof 16 required files.",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "shots": [
+      {
+        "state": "en-actions",
+        "nameUnchanged": true,
+        "open": "Open",
+        "delete": "Delete",
+        "sha256": "b7f9219cde2c89a484040cec783368db4e761408649be3f56412f55bf1dae2c4"
+      },
+      {
+        "state": "fa-actions",
+        "nameUnchanged": true,
+        "open": "باز کردن",
+        "delete": "حذف",
+        "sha256": "520016864653f3f59a72097a4b23cf9312e90d51e0e92066ca1b6edaf3a249f9"
+      }
+    ],
+    "menuRenameBoth": true,
+    "actualOpenToDesigner": true,
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "limitations": "Open click navigated to actual designer; Delete/Rename were tested as localized command labels only, not mutations. Independent PDF, dock and dialog gates NOT_RUN. No deployment."
+}
