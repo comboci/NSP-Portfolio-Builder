@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-115",
+  "observedMainSha": "47d018ecc118217fb5dd0bffa584378b096188de",
+  "timestamp": "2026-12-17T20:56:31.922Z",
+  "version": "V531",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "531.0.0",
+    "managedInputSha256": "7508592505775da0884c0596ac901dd5121f1c855325bf38b2b572e63817b496",
+    "editorInputSha256": "bff495e139da8154ec38838bf84b415a241849b84cbd41eef594c524cdf2ab05",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "5dfb924a070a3d3ca836443fb73e7cc73a858b5e4c1b46ffb35fc600694e70a3"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr115-en-saved-query",
+        "caption": "New synthetic query is saved and listed in English.",
+        "sha256": "039dd749f2c45dc0509962a93bc71e38667738b023448ea924173060fe8be03e"
+      },
+      {
+        "test": "fr115-en-query-preview",
+        "caption": "Actual saved-query preview shows the marked synthetic hotel from the local Office mock.",
+        "sha256": "3ef2a4e5b49fa6a43366c984765c945577c202eb6cbe8c5be468f732cb5d98d0"
+      },
+      {
+        "test": "fr115-fa-query-edited",
+        "caption": "Existing synthetic query edited with the Persian UI without creating a duplicate.",
+        "sha256": "a2fed9b51e2a035aeff4bbd6d0b4e0f1216b9e36059c8595c182c0a07c364a38"
+      }
+    ],
+    "savedEditedDeleted": true,
+    "actualMockPreview": true,
+    "nativeDialogs": false,
+    "userRecords": false
+  },
+  "source": [
+    "server/Frontend/src/QueryBuilder.tsx:77–87",
+    "server/Frontend/src/QueryBuilder.tsx:194–203"
+  ],
+  "files": [
+    {
+      "path": "server/Frontend/src/QueryBuilder.tsx",
+      "before": "c83bec0bc9c493188d4aa472ef0b6555dbaf0e01"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "e2505888851a3c6e44fbf0eb051d59d0b0aacc77"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "c5e8162c196603188a5075b9decf5916618697ce"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "88c384e031b4f064f6177c70833d55d7f700215d"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "19cb78a265bb79a39270889ca818ec9fbffa585a"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr115-en-saved-query.png",
+      "sha256": "039dd749f2c45dc0509962a93bc71e38667738b023448ea924173060fe8be03e",
+      "caption": "New synthetic query is saved and listed in English."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr115-en-query-preview.png",
+      "sha256": "3ef2a4e5b49fa6a43366c984765c945577c202eb6cbe8c5be468f732cb5d98d0",
+      "caption": "Actual saved-query preview shows the marked synthetic hotel from the local Office mock."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr115-fa-query-edited.png",
+      "sha256": "a2fed9b51e2a035aeff4bbd6d0b4e0f1216b9e36059c8595c182c0a07c364a38",
+      "caption": "Existing synthetic query edited with the Persian UI without creating a duplicate."
+    }
+  ],
+  "production": false,
+  "officeCalls": "Synthetic loopback simulator only; no real NSPOffice calls"
+}
