@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-128",
+  "observedMainSha": "d1a23fde83add9095ab9b505e92314aa026252b2",
+  "timestamp": "2026-12-17T21:41:58.118Z",
+  "version": "V540",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "540.0.0",
+    "managedInputSha256": "8ae3ad152c116a53efa1b8ebe4ef0eefef380887148a27c5ad1199beb19dcb9b",
+    "editorInputSha256": "18a73cff88905b26bb5afaaee1923d2e92ed72e7fd5954e90f92f3b9bc2e1efb",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "c92b6edf5e679c9fef91e839e9f68ea7674c196d629e74c713b12f523a88128c"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr128-ltr-tray",
+        "caption": "Bottom data tray and actual data context popup ltr",
+        "sha256": "290def30505cb95e93a0be9b2e8aeef223a9b76ecad298c81c00219cf48969a8"
+      },
+      {
+        "test": "fr128-rtl-tray",
+        "caption": "Bottom data tray and actual data context popup rtl",
+        "sha256": "333c68f17abf009bcaac852aac45456bed0894ddf5820fb2449e8dc8127d34d5"
+      }
+    ],
+    "observations": [
+      {
+        "lang": "ltr",
+        "trayAria": "Data Contexts",
+        "pinCollapse": "Collapse bottom panel",
+        "pinExpand": "Open and pin bottom panel",
+        "menuAria": "Data Context actions",
+        "commands": [
+          {
+            "label": "Delete",
+            "title": "Delete"
+          },
+          {
+            "label": "Refresh",
+            "title": "Refresh"
+          },
+          {
+            "label": "Set Data Source",
+            "title": "Set Data Source"
+          }
+        ],
+        "sourcePreserved": true
+      },
+      {
+        "lang": "rtl",
+        "trayAria": "منابع داده",
+        "pinCollapse": "جمع کردن نوار پایین",
+        "pinExpand": "باز کردن و ثابت نگه داشتن نوار پایین",
+        "menuAria": "عملیات منبع داده",
+        "commands": [
+          {
+            "label": "حذف",
+            "title": "حذف"
+          },
+          {
+            "label": "به‌روزرسانی",
+            "title": "به‌روزرسانی"
+          },
+          {
+            "label": "تنظیم منبع داده",
+            "title": "تنظیم منبع داده"
+          }
+        ],
+        "sourcePreserved": true
+      }
+    ],
+    "userDataNameUnchanged": true,
+    "production": false
+  },
+  "source": [
+    "server/Editor/parts/scripts/nsp-tray.js",
+    "server/Frontend/src/language.tsx"
+  ],
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr128-ltr-tray.png",
+      "sha256": "290def30505cb95e93a0be9b2e8aeef223a9b76ecad298c81c00219cf48969a8",
+      "caption": "Bottom data tray and actual data context popup ltr"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr128-rtl-tray.png",
+      "sha256": "333c68f17abf009bcaac852aac45456bed0894ddf5820fb2449e8dc8127d34d5",
+      "caption": "Bottom data tray and actual data context popup rtl"
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
