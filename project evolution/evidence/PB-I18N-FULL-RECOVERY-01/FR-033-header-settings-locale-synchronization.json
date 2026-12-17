@@ -1,0 +1,67 @@
+{
+  "task": "I18N-FR-033",
+  "timestamp": "2026-12-17T14:30:48.849Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "c16343b8feb60d36822e9d6de1031d1529f34b89",
+  "status": "PASS",
+  "scope": "Synchronize actual Header and Settings locale controls and preserve stable English/فارسی autonym names.",
+  "trace": [
+    "language.tsx existing common external store, stable EN/FA values kept",
+    "actual prior English menu showed ARIA menuitem Persian while Settings showed فارسی; locale chrome observer translated an explicitly authored autonym",
+    "guarded known header autonym span only, does not suppress localization for other mapped menu labels"
+  ],
+  "version": "472.0.0",
+  "nativeBuild": "Isolated Release build 0 compiler warnings/errors, proof 16 required files.",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "snapshots": [
+      {
+        "state": "initial-en",
+        "setting": "en",
+        "header": "Language · EN",
+        "samePage": true,
+        "sha256": "63cc3599333abf710ae91f8118295fcb2cf5613e2e001898df4a851c56d30a75"
+      },
+      {
+        "state": "settings-to-fa",
+        "setting": "fa",
+        "header": "زبان · فارسی",
+        "samePage": true,
+        "sha256": "77244f5cf4aca1f2b723dee1d429e29501101b3f03d679c73f9a40cf6ee4b7ea"
+      },
+      {
+        "state": "header-to-en",
+        "setting": "en",
+        "header": "Language · EN",
+        "samePage": true,
+        "sha256": "100835a866e3bc53f10bbfb868d718cfa0dfc7ed863eab05e745ca1f3b8cb525"
+      },
+      {
+        "state": "header-to-fa",
+        "setting": "fa",
+        "header": "زبان · فارسی",
+        "samePage": true,
+        "sha256": "c1895d0fbede665ba7e91f57880eeff5c7de609260e3d1c82578edc084d7b28b"
+      },
+      {
+        "state": "settings-to-en",
+        "setting": "en",
+        "header": "Language · EN",
+        "samePage": true,
+        "sha256": "71f17a76d383416e72c3fd3b258af07720ad5ead6f87f5351f500144f75471d2"
+      }
+    ],
+    "workspaceWrites": [
+      [
+        "startup",
+        "PUT",
+        "/api/v1/workspace",
+        1556
+      ]
+    ],
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0,
+    "samePage": true
+  },
+  "limitations": "Actual Header and Settings each exercised in both directions. No post-startup workspace write; no reload, same document, correct direction. Cross-tab persistence remains a later task."
+}

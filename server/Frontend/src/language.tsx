@@ -1430,7 +1430,7 @@ export function LanguageButton(){
  const current=en?'en':'fa';
  return <Dropdown trigger={['click']} menu={{
   selectable:true,selectedKeys:[current],
-  items:[{key:'en',label:<span lang="en">English</span>},{key:'fa',label:<span lang="fa">فارسی</span>}],
+  items:[{key:'en',label:<span lang="en" data-pb-locale-autonym>English</span>},{key:'fa',label:<span lang="fa" data-pb-locale-autonym>فارسی</span>}],
   onClick:({key})=>setLanguage(key==='en')
  }}>
   <Button htmlType="button" size="small" title="Alt + Shift + L" aria-haspopup="menu" aria-keyshortcuts="Alt+Shift+L">
@@ -1538,7 +1538,7 @@ function translateTools(host:HTMLElement,en:boolean){
      !(el.parentElement?.querySelector('option[value="static"]')&&el.parentElement.querySelector('option[value="live"]')))return;
   const definition=el.closest('[data-nsp-insert]');
   if(definition&&!definition.matches('[data-nsp-insert="nsp-hotel-text"],[data-nsp-insert="nsp-hotel-view"],[data-nsp-insert="nsp-hotel-grid"]'))return;
-  if(ownsContent(el))return;
+  if(ownsContent(el)||el.closest('[data-pb-locale-autonym]'))return;
   if(!el.matches(tray)&&el.closest(skip))return;
   if(el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches(pageUI)||el.matches(propertyUI)||el.matches(chromeControls)||el.matches(tray)||el.matches('[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-number-properties] input,[data-number-properties] select,.nsp-tool-item')){
    const attrs=el.matches('.v206-library input[data-v137-search]')?['aria-label','title','placeholder']:['aria-label','title'];
