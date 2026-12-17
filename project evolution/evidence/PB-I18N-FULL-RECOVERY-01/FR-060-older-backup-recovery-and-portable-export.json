@@ -1,0 +1,40 @@
+{
+  "task": "I18N-FR-060",
+  "timestamp": "2026-12-17T15:49:43.393Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "8b73dcee604558925b598a810d898c69880a4ea7",
+  "status": "PASS",
+  "testedProduct": "V484",
+  "testedSha": "5bc1bced9eef33c8d789cbbd6a4865f0848e1e55",
+  "browser": {
+    "portableJsonSha256": "d64e7b9c377f3307d6974e12d2140a2d3d49aed42788d62b0cad0bb0a43ff1c8",
+    "portableReadOnly": true,
+    "output": [
+      {
+        "test": "backup-and-restore-settings",
+        "caption": "Actual V484 Backup/Restore UI and verified underlying named snapshot",
+        "sha256": "ea3aca6d22d96b8a4c158d2800fe1f995bb43f41259f2ec1333a38b7cae8749e"
+      }
+    ],
+    "backupVersion": "V484",
+    "legacyFixtureVersion": "V483",
+    "backupHttp": 200,
+    "restoreHttp": 200,
+    "staleHttp": 409,
+    "unconfirmedHttp": 400,
+    "revisions": [
+      2,
+      3,
+      4
+    ],
+    "verifiedRecoveryCheckpoint": true,
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0,
+    "restoredPayloadExact": true
+  },
+  "screenshots": [
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-060-backup-and-restore-settings.png"
+  ],
+  "source": "Actual older V483 synthetic workspace accepted by V484; reconciled named backup snapshot, exact restoration, stale/unconfirmed no changes, and recovery snapshot of replaced revision. Real browser portable JSON export was decoded and did not mutate SQLite.",
+  "complementaryScope": "FR-049 actual browser JSON portfolio import/export on V482; FR-057 workspace compatibility and documented ambiguous names on V484. No new import migration in this evidence update."
+}
