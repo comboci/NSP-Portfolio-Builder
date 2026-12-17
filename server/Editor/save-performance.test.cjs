@@ -89,7 +89,37 @@ test('generic retry refuses a rejected delete rather than replaying it as a full
  assert.match(source,/failures\.some\(item=>item\.kind==='delete'\)/);
  assert.doesNotMatch(source,/serverDeleteProjectId/);
 });
-test('generic retry cannot replay a scoped project copy as an ordinary workspace save',()=>{
- assert.match(source,/failures\.some\(item=>item\.kind==='copy'\)/);
- assert.match(source,/projectCopy\?'copy':page\?'page':'project'/);
+test('generic retry refuses failed project copy and ZIP import but replays an ordinary workspace save',async()=>{
+ const body=section('function writeRejected(','function status()')+'\n'+
+  section('let v290WriteGeneration=','save=function(')+'\n'+
+  section('let storageRetryActive=','function hasUnsavedTemplateDraft(');
+ function fixture(failedWritesBeforeSuccess=1){
+  const V={},calls=[],alerts=[];
+  const run=new Function('V','calls','alerts','failedWritesBeforeSuccess',
+   "let revision=0,completed=0,pending=0,lastError='',recoveryCode='',lastPayload='saved',ready=true,queue=Promise.resolve(),state={activeWorkspaceId:'project'};"+
+   "const window={setTimeout(){}};const failedWrites=new Map();const alert=text=>alerts.push(text);const failureMessage=()=>[...failedWrites.values()].map(x=>x.message).join(';');"+
+   "const scopeFor=(page,id)=>'project:'+id,recoveryError=()=>false,uncertainWrite=()=>false,v136RecordIncident=()=>{};"+
+   "const status=()=>{V.persistencePending=pending>0;};"+
+   "const writeAcknowledged=(scope)=>{failedWrites.delete(scope);lastError=failureMessage();};"+
+   "const write=async(...args)=>{calls.push(args);if(calls.length<=failedWritesBeforeSuccess)throw Error('ordinary temporary fixture write failure');};"+
+   "const save=()=>{enqueue('retry-ordinary-snapshot');return true;};V.flushStorage=()=>queue;"+
+   body+
+   "\nreturn async scope=>{const ticket={};await enqueue('first-snapshot',null,null,ticket,null,scope);"+
+   "const before=[...failedWrites.values()].map(x=>x.kind);const retry=await V.retryStorage();return {before,retry,after:[...failedWrites.values()].map(x=>x.kind),ticketState:ticket.state,pending,completed};};"
+   )(V,calls,alerts,failedWritesBeforeSuccess);
+  return {run,calls,alerts};
+ }
+ for(const [kind,scope] of [['copy',{sourceProjectId:'project',targetProjectId:'copied-project'}],['import',{targetProjectId:'imported-project'}]]){
+  const f=fixture(),r=await f.run(scope);
+  assert.deepEqual(r,{before:[kind],retry:false,after:[kind],ticketState:'REJECTED',pending:0,completed:0});
+  assert.equal(f.calls.length,1,'general Retry must not dispatch another '+kind+' write');
+  assert.deepEqual(f.calls[0][5],scope);
+  assert.match(f.alerts.at(-1),/Retry/);
+ }
+ const f=fixture(),r=await f.run(null);
+ assert.deepEqual(r,{before:['project'],retry:true,after:[],ticketState:'REJECTED',pending:0,completed:2});
+ assert.deepEqual(f.calls.map(args=>args[0]),['first-snapshot','retry-ordinary-snapshot']);
+ const failed=fixture(2),unsaved=await failed.run(null);
+ assert.deepEqual(unsaved,{before:['project'],retry:false,after:['project'],ticketState:'REJECTED',pending:0,completed:0});
+ assert.deepEqual(failed.calls.map(args=>args[0]),['first-snapshot','retry-ordinary-snapshot']);
 });
