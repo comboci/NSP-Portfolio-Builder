@@ -479,7 +479,9 @@ function v13NormalizeProject(input){
   {id:'contents',name:'فهرست',pbSystemTemplateGroup:'contents'},
   {id:'about',name:'معرفی',pbSystemTemplateGroup:'about'},
   {id:'projects',name:'پروژه‌ها',pbSystemTemplateGroup:'projects'},
-  {id:'gallery',name:'گالری'},{id:'final',name:'صفحه پایانی'},{id:'other',name:'سایر'}];
+  {id:'gallery',name:'گالری',pbSystemTemplateGroup:'gallery'},
+  {id:'final',name:'صفحه پایانی',pbSystemTemplateGroup:'final'},
+  {id:'other',name:'سایر',pbSystemTemplateGroup:'other'}];
  if(!Array.isArray(s.templateCategories)||!s.templateCategories.length)throw Error('دسته‌بندی قالب‌ها نامعتبر است.');
  v13Unique(s.templateCategories,'گروه قالب');
  for(const g of s.templateCategories){

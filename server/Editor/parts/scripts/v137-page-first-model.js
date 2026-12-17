@@ -13,7 +13,8 @@
  const group=id=>groups().find(g=>g.id===id);
  const systemGroupNamesEn=new Map([
   ['cover',['جلد','Cover']],['contents',['فهرست','Table of Contents']],
-  ['about',['معرفی','Introduction']],['projects',['پروژه‌ها','Projects']]
+  ['about',['معرفی','Introduction']],['projects',['پروژه‌ها','Projects']],
+  ['gallery',['گالری','Gallery']],['final',['صفحه پایانی','Closing Page']],['other',['سایر','Other']]
  ]);
  function systemGroupDisplayEn(g){
   const pair=systemGroupNamesEn.get(g.id);

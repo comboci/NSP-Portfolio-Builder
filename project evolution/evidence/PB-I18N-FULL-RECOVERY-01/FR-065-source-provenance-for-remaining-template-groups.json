@@ -1,0 +1,88 @@
+{
+  "task": "I18N-FR-065",
+  "timestamp": "2026-12-17T16:20:36.853Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "276755eb3d8c0a2563ac7faa03d7d14acf840380",
+  "status": "PASS",
+  "testedProduct": "V488",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "488.0.0",
+    "managedInputSha256": "a6ec237e95886375dd4ee9db93c0b06dfdd149e2870a7a1e7b9b7fc5225aa75c",
+    "editorInputSha256": "82ddf68a33c769abddf80324e57b67b9e9b666b5895c1f31a25cdb9f97477e63",
+    "files": 16,
+    "runtime": "NOT_RUN"
+  },
+  "baseSourceCompared": [
+    [
+      "server/Editor/parts/fragments/workspace-model.js",
+      "69350a454bc0b0f3401d84d69b437b39977a16d7"
+    ],
+    [
+      "server/Editor/parts/scripts/v137-page-first-model.js",
+      "78cb78937d174cd4ecb09754b003f926ae7e187e"
+    ],
+    [
+      "deployment.manifest.json",
+      "e86ace68b0574c7cdde107f628c9172b1269f876"
+    ],
+    [
+      "server/Frontend/package.json",
+      "21e7055a22b41101447dc1f134694e0c2b4effce"
+    ],
+    [
+      "server/Frontend/package-lock.json",
+      "04ba00e6c0b42d06bf9dcbf9f5a04bdcdae09a6c"
+    ],
+    [
+      "server/NSP.Portfolio.Server.csproj",
+      "5e0f3471964956b32196338d3b5d50cbd6d32e1d"
+    ]
+  ],
+  "browser": {
+    "output": [
+      {
+        "test": "fr065-en",
+        "caption": "Four source-owned template group names in English",
+        "sha256": "0ddf5824c081b0abc6ce126e93671c36b4b30f9c424db06474f99136587dc75e"
+      },
+      {
+        "test": "fr065-fa",
+        "caption": "Same source-owned groups and selection in Persian",
+        "sha256": "d0f55cc45e08a2906db3df3f72db317332326b1977f744caec51c78b61999dc2"
+      },
+      {
+        "test": "fr065-renamed",
+        "caption": "Explicitly re-entered Persian name remains literal in English",
+        "sha256": "700642b46da2ca1f931d7522455199ac6e6155d1901965a6e02c4972dd592c0b"
+      }
+    ],
+    "verifiedLocalizedLabels": {
+      "gallery": [
+        "Gallery",
+        "گالری"
+      ],
+      "final": [
+        "Closing Page",
+        "صفحه پایانی"
+      ],
+      "other": [
+        "Other",
+        "سایر"
+      ],
+      "cover": [
+        "Cover",
+        "جلد"
+      ]
+    },
+    "explicitNamePreserved": true,
+    "localeOnlySqliteIdentical": true,
+    "actualBrowser": true
+  },
+  "screenshots": [
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-065/fr065-en.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-065/fr065-fa.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-065/fr065-renamed.png"
+  ],
+  "source": "Gallery, Closing Page and Other now share FR-064's proven seed-only display label flow. Explicitly renamed and historical unmarked records remain literal. Real EN/FA and rename back to the original Persian name verified on isolated SQLite."
+}
