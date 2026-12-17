@@ -15902,7 +15902,7 @@
         "Repeat the exact linked control on a disposable workspace before and after the narrow fix; preserve original behavior and publish verified results only.",
         "Capture real browser output and persisted/unchanged revision where visually applicable."
       ],
-      "observed": "Exact mobile callback passes synthetic width 390 and scrollWidth 820 because it records but never tests width. This is a coverage defect, not demonstrated product overflow.",
+      "observed": "Exact mobile callback passes synthetic width 390 and scrollWidth 820 because it records but never tests width. This is a coverage defect, not demonstrated product overflow. Existing correction already on main (b051e0c; exact V445 mig004-browser.cjs f3c6247850bef3444ba233d005190d4f2ee13cd6 lines 316–323). Fresh real owned Chromium V445 dashboard mobile RTL root 390/390 and desktop 1600/1600, legitimate nested scroll, clean GET200, SQLite rev3 and exact hashes stable, no writes/errors. Separate ordinary synthetic RTL/LTR controls accept 390/390 and 390/391 with nested scroll, reject 390/392 and 390/820 using the committed expression. No code change. Full current MIG004 editor+project flow was not rerun and prerequisite RR277 is FAIL; strict RR387 stays NOT_RUN. Evidence commit 864eb77f4a4a0507d381404b0a10c81dc69c43d5.",
       "expected": "Assert intended shell layout stays within viewport while intentional nested scrollers remain usable. Demonstrate a benign fake overflow fails and capture matching real Chromium result and screenshot with a legitimate fixture.",
       "severity": "medium",
       "source_commit": "b65f48a5544b9e36ece63f5d24b4b505b99d638c",
@@ -15926,7 +15926,12 @@
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-387/V435-geometry/native-05/mobile-active-editor.png",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-387/V435-geometry/native-05/mobile-dashboard.png",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-387/V435-geometry/native-05/mobile-drawer.png",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-387/V435-geometry/native-05/mobile-projects.png"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-387/V435-geometry/native-05/mobile-projects.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-387/V445-viewport-witness/RR387-V445-focused-viewport-receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-387/V445-viewport-witness/RR387-V445-real-desktop.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-387/V445-viewport-witness/RR387-V445-real-mobile.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-387/V445-viewport-witness/RR387-fixture-820px.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-387/V445-viewport-witness/RR387-fixture-nested.png"
       ],
       "owner_verification": {
         "status": "pending",
@@ -18770,7 +18775,7 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-387",
+    "current_task": "RR-401",
     "execution_summary": {
       "PASS": 299,
       "BLOCKED": 9,
