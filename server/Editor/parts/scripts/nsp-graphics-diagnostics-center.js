@@ -12,8 +12,8 @@
  function view(){
   const pf=currentPortfolio(),pages=pf?.pages||[],disabled=pages.length?'':'disabled';
   return '<section class="panel ge09-center no-print" data-ge09-center><h2>مرکز عیب‌یابی گرافیک</h2>'+
-   '<p>دامنه: '+esc(state.activeWorkspaceName||state.title||'پروژه')+' / '+esc(pf?.name||'بدون پورتفولیو')+
-   ' · این بررسی طرح و فایل پروژه را تغییر نمی‌دهد.</p>'+
+   '<p><span data-ge09-caption="scope">دامنه: </span>'+esc(state.activeWorkspaceName||state.title||'پروژه')+' / '+esc(pf?.name||'بدون پورتفولیو')+
+   ' <span data-ge09-caption="readonly">· این بررسی طرح و فایل پروژه را تغییر نمی‌دهد.</span></p>'+
    '<div class="toolbar"><label>صفحه <select data-ge09-scan-page '+disabled+'><option value="">همه (تا ۵۰۰ صفحه)</option>'+
    pages.slice(0,500).map((p,i)=>'<option value="'+esc(p.id)+'">'+(i+1)+' · '+esc(p.title||'صفحه')+'</option>').join('')+'</select></label>'+
    '<button type="button" class="btn primary" data-ge09-action="scan" '+disabled+'>بررسی</button>'+
@@ -30,7 +30,7 @@
    job.owner===state&&job.projectId===state.activeWorkspaceId&&job.portfolio===currentPortfolio()&&
    job.pages===job.portfolio.pages&&job.revision===V.workspaceRevision;
  }
- const summary=(host,text)=>{const status=host.querySelector('[data-ge09-status]');if(status)status.textContent=text;};
+ const summary=(host,text,phase,counts=[])=>{const status=host.querySelector('[data-ge09-status]');if(status){status.dataset.ge09Summary=phase;status.dataset.ge09Counts=counts.join(',');status.textContent=text;}};
  const setRunning=(host,on)=>{
   host.querySelector('[data-ge09-action="scan"]').disabled=on||!currentPortfolio()?.pages?.length;
   host.querySelector('[data-ge09-action="cancel"]').disabled=!on;
@@ -64,7 +64,7 @@
   if(!isCurrent(job)||!job.report)return;
   const query=Object.fromEntries(Array.from(job.host.querySelectorAll('[data-ge09-filter]'),el=>[el.dataset.ge09Filter,el.value]));
   const list=core.filter(job.report.issues,query),out=job.host.querySelector('[data-ge09-results]');out.replaceChildren();
-  const title=document.createElement('p');title.textContent=list.length+' نتیجهٔ مطابق · '+job.report.issues.length+' کل نتیجه';out.append(title);
+  const title=document.createElement('p');title.textContent=list.length+' نتیجهٔ مطابق · '+job.report.issues.length+' کل نتیجه';title.dataset.ge09ResultCounts=[list.length,job.report.issues.length].join(',');out.append(title);
   if(!list.length)return;
   const maxPage=Math.max(0,Math.ceil(list.length/50)-1);job.listPage=Math.max(0,Math.min(maxPage,job.listPage));
   const nav=document.createElement('div');nav.className='toolbar';
@@ -77,11 +77,13 @@
   const body=document.createElement('tbody');table.append(body);
   for(const issue of list.slice(job.listPage*50,job.listPage*50+50)){
    const tr=document.createElement('tr');tr.dataset.ge09Severity=issue.severity;
-   for(const value of [labels[issue.severity],labels[issue.category],issue.pageNumber?'صفحه '+issue.pageNumber:'—']){
-    const td=document.createElement('td');td.textContent=value;tr.append(td);
+   for(const [code,value] of [[issue.severity,labels[issue.severity]],[issue.category,labels[issue.category]],['page',issue.pageNumber?'صفحه '+issue.pageNumber:'—']]){
+    const td=document.createElement('td');td.dataset.ge09Label=code;
+    if(code==='page'&&issue.pageNumber)td.dataset.ge09Page=String(issue.pageNumber);
+    td.textContent=value;tr.append(td);
    }
    const detail=document.createElement('td'),msg=document.createElement('div'),tip=document.createElement('small');
-   msg.textContent=issue.message;tip.textContent=fixes[issue.category];detail.append(msg,tip);tr.append(detail);
+   msg.dataset.ge09Issue=issue.type;tip.dataset.ge09Tip=issue.category;msg.textContent=issue.message;tip.textContent=fixes[issue.category];detail.append(msg,tip);tr.append(detail);
    const action=document.createElement('td');
    if(issue.pageId){
     const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=issue.objectId||issue.objectToken?'رفتن به عنصر':'بازکردن صفحه';
@@ -179,7 +181,7 @@
   try{
    for(const {page,index} of work){
     if(!isCurrent(job))return;
-    summary(host,'در حال بررسی صفحه '+(index+1)+'؛ '+scanned+' از '+work.length);
+    summary(host,'در حال بررسی صفحه '+(index+1)+'؛ '+scanned+' از '+work.length,'scanning',[index+1,scanned,work.length]);
     const snap=v13Copy(page);
     try{
      const checks=await V.graphicsDiagnostics.scanPage(snap,index,()=>isCurrent(job),job.portfolio);
@@ -206,7 +208,7 @@
     pages:work.map(({page,index})=>({pageId:String(page.id),pageNumber:index+1,title:page.title||''}))};
    summary(host,'بررسی '+scanned+' صفحه: '+total.error+' خطا، '+total.warning+' هشدار، '+total.info+' اطلاع.'+
     (incomplete||skip||omitted||job.report.invalid?' بررسی کامل نیست: '+incomplete+' صفحه با محدودیت، '+skip+' صفحه بررسی‌نشده، '+(omitted+job.report.invalid)+' نتیجه خارج از گزارش.':
-     ' این گزارش جایگزین بررسی PDF خروجی نیست.'));
+     ' این گزارش جایگزین بررسی PDF خروجی نیست.'),'complete',[scanned,total.error,total.warning,total.info,incomplete,skip,omitted+job.report.invalid]);
    rows(job);
   }finally{
    if(active===job&&host.isConnected)setRunning(host,false);
@@ -222,7 +224,7 @@
    else alert('گزارش معتبر نیست؛ ابتدا دوباره بررسی کنید.');
   }
   else if(b.dataset.ge09Action==='cancel'){
-   generation++;active=null;setRunning(host,false);summary(host,'بررسی لغو شد؛ هیچ تغییر یا نتیجهٔ ناقصی اعمال نشده است.');
+   generation++;active=null;setRunning(host,false);summary(host,'بررسی لغو شد؛ هیچ تغییر یا نتیجهٔ ناقصی اعمال نشده است.','cancelled');
   }
  },true);
  document.addEventListener('input',event=>{

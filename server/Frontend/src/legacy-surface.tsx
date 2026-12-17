@@ -17,6 +17,7 @@ const isHidden=(node:HTMLElement)=>node.hidden||node.style.display==='none'&&!no
 
 // Work's authored catalog selectors carry layout and bidi meaning. Retain
 // only these application-owned class tokens inside the Work root.
+const diagnosticsLabels:Readonly<Record<string,string>>={error:'Error',warning:'Warning',info:'Info',geometry:'Geometry',text:'Text and font',images:'Image',components:'Component',structure:'Page structure'};
 const workClasses=(node:HTMLElement)=>node.closest('.work-research')?
  [...node.classList].filter(c=>c==='work-research'||/^work-(?:feature-)?[a-z]+(?:-[a-z]+)*$/.test(c)||c==='active'&&node.matches('.work-feature-node')).join(' '):'';
 const catalogClasses=(node:HTMLElement)=>node.closest('.nsp-es-panel')?
@@ -85,8 +86,9 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   const catalogLabel=catalogAction==='up'?(isEnglish()?'Move up':'انتقال به بالا'):catalogAction==='down'?(isEnglish()?'Move down':'انتقال به پایین'):catalogCommand;
   const trayControl=node.hasAttribute('data-nsp-control');
   const trayAction=node.closest('[data-nsp-tray-menu]')&&node.getAttribute('role')==='menuitem';
+  const diagnosticJump=isEnglish()&&node.closest('[data-ge09-center]')&&commandLabel(node)==='رفتن به عنصر'?'Go to object':null;
   const contextCommand=trayControl||node.matches('.v206-tree-title,.v206-tree-leaf,.v206-tree-all');
-  return <Button ref={ref} className={workClasses(node)||undefined} title={settingsQuery??catalogLabel??label} aria-label={settingsQuery??catalogLabel??label} aria-expanded={catalogAction==='expand'?node.getAttribute('aria-expanded')==='true':undefined} disabled={disabled} danger={node.classList.contains('danger')} type={node.classList.contains('primary')?'primary':'default'}
+  return <Button ref={ref} className={workClasses(node)||undefined} title={diagnosticJump??settingsQuery??catalogLabel??label} aria-label={diagnosticJump??settingsQuery??catalogLabel??label} aria-expanded={catalogAction==='expand'?node.getAttribute('aria-expanded')==='true':undefined} disabled={disabled} danger={node.classList.contains('danger')} type={node.classList.contains('primary')?'primary':'default'}
    style={previewImage?{height:'auto',minHeight:32,padding:4}:undefined}
    id={visibleId} role={trayAction?'menuitem':undefined} aria-haspopup={trayControl?'menu':undefined}
    onKeyDown={event=>{
@@ -98,12 +100,12 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    }} onKeyUp={keyboard} onClick={event=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}}
    onContextMenu={contextCommand?event=>{
     event.stopPropagation();if(!runtime.fire(node,'contextmenu',undefined,event.nativeEvent))event.preventDefault();
-   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:portfolioLabel??settingsQuery??catalogCommand??(node.closest('[data-v355-office-settings],.toolbar,.v13-page-editbar:has(input[data-catalog-title]),.v223-project-buttons,.v223-projects-bar,.v258-pf-actions > button,.v223-pf-menu > button,.v222-print-actions,.actions,.buttons,[role=menu],.panel button.primary,.panel button.danger')?t(commandLabel(node)):commandLabel(node))}</Button>;
+   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:diagnosticJump??portfolioLabel??settingsQuery??catalogCommand??(node.closest('[data-v355-office-settings],.toolbar,.v13-page-editbar:has(input[data-catalog-title]),.v223-project-buttons,.v223-projects-bar,.v258-pf-actions > button,.v223-pf-menu > button,.v222-print-actions,.actions,.buttons,[role=menu],.panel button.primary,.panel button.danger')?t(commandLabel(node)):commandLabel(node))}</Button>;
  }
  if(node instanceof HTMLSelectElement){
   return <Select ref={ref} id={visibleId} aria-label={title} disabled={node.disabled} showSearch optionFilterProp="label" mode={node.multiple?'multiple':undefined}
    value={node.multiple?[...node.selectedOptions].map(x=>x.value):node.value} style={{minWidth:100,width:'100%'}}
-   options={[...node.options].map(o=>({value:o.value,label:node.matches('[onchange*="v82SetPrintOption"],[onchange*="V13.media.adjust"],[onchange*="V13.media.fit"],[data-ge09-filter],[data-ge08-field="preset"],[data-nsp-page-number-visibility]')?t(o.text):o.text,disabled:o.disabled||o.hidden}))} onChange={commit}/>;
+   options={[...node.options].map(o=>({value:o.value,label:isEnglish()&&node.hasAttribute('data-ge09-filter')&&Object.hasOwn(diagnosticsLabels,o.value)?diagnosticsLabels[o.value]:node.hasAttribute('data-ge09-scan-page')&&!o.value?t(o.text):node.matches('[onchange*="v82SetPrintOption"],[onchange*="V13.media.adjust"],[onchange*="V13.media.fit"],[data-ge09-filter],[data-ge08-field="preset"],[data-nsp-page-number-visibility]')?t(o.text):o.text,disabled:o.disabled||o.hidden}))} onChange={commit}/>;
  }
  if(node instanceof HTMLTextAreaElement)return <Input.TextArea ref={ref} defaultValue={originalText()} disabled={node.disabled} readOnly={node.readOnly} rows={node.rows||3} maxLength={node.maxLength>0?node.maxLength:undefined} placeholder={t(node.placeholder)} aria-label={title} onChange={e=>textInput(e.target.value)} onBlur={()=>runtime.fire(node,'change')} onKeyDown={keyboard} onKeyUp={keyboard}/>;
  if(!(node instanceof HTMLInputElement))return null;
@@ -248,6 +250,33 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
   }
   if(isEnglish()&&parent instanceof HTMLElement&&parent.matches('.v223-pf-tree :is(.v272-pf-name,.v225-page-link > span)[data-pb-default-name-en]'))return parent.dataset.pbDefaultNameEn??value;
   if(parent instanceof HTMLElement&&parent.matches('.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]'))return portfolioPageCount(parent.dataset.pbPortfolioPageCount)??value;
+  if(isEnglish()&&parent instanceof HTMLElement&&parent.closest('[data-ge09-center]')){
+   const tips:Readonly<Record<string,string>>={geometry:'Check coordinates, scaling, regions, or the print boundary.',text:'Check the frame, style, and font of this text.',images:'Check the asset, mask, crop, and image quality.',components:'Check the definition, dependencies, or connected data for this instance.',structure:'Check page structure, links, or the version.'};
+   const label=parent.dataset.ge09Label??'',tip=parent.dataset.ge09Tip??'';
+   if(Object.hasOwn(diagnosticsLabels,label))return diagnosticsLabels[label];
+   if(Object.hasOwn(tips,tip))return tips[tip];
+   if(label==='page'&&/^\d+$/.test(parent.dataset.ge09Page??''))return 'Page '+parent.dataset.ge09Page;
+   if(parent.dataset.ge09Issue==='missingImage'){
+    const missing=/^تصویر «(.*)» در کتابخانهٔ همین پروژه یا کتابخانهٔ عمومی پیدا نشد\.$/.exec(value);
+    if(missing)return 'Image “'+missing[1]+'” was not found in the project or public library.';
+   }
+   if(parent.dataset.ge09Caption==='scope')return 'Scope: ';
+   if(parent.dataset.ge09Caption==='readonly')return '· This check does not modify the design or project file.';
+   const numeric=(raw:string|undefined)=>raw&&/^\d+(,\d+)*$/.test(raw)?raw.split(',').map(Number):[];
+   if(parent.hasAttribute('data-ge09-status')){
+    const [page,error,warning,info,incomplete,skipped,omitted]=numeric(parent.dataset.ge09Counts);
+    if(parent.dataset.ge09Summary==='scanning'&&warning!==undefined)return 'Checking page '+page+'; '+error+' of '+warning+' scanned.';
+    if(parent.dataset.ge09Summary==='complete'&&omitted!==undefined){
+     const tail=incomplete||skipped||omitted?' Incomplete: '+incomplete+' limited, '+skipped+' unscanned, '+omitted+' omitted.':' This report does not replace checking the exported PDF.';
+     return 'Scanned '+page+(page===1?' page: ':' pages: ')+error+(error===1?' error, ':' errors, ')+warning+(warning===1?' warning, ':' warnings, ')+info+(info===1?' notice.':' notices.')+tail;
+    }
+    if(parent.dataset.ge09Summary==='cancelled')return 'Check cancelled. No changes or partial results were applied.';
+    if(value==='بررسی هنوز آغاز نشده است.')return 'The check has not started.';
+    if(value==='ابتدا پورتفولیویی با صفحه باز کنید.')return 'Open a portfolio with one or more pages first.';
+   }
+   const [matches,total]=numeric(parent.dataset.ge09ResultCounts);
+   if(total!==undefined)return matches+' matching · '+total+' total';
+  }
   if(parent?.matches('dialog.work-download-modal :is([data-work-download-status],a)'))return t(value.trim());
   return node.parentElement?.matches('h1,h2,h3,h4,legend,label,summary,.hint,[data-v355-office-settings] p.muted,.toolbar button,.v223-project-buttons button')?t(value.trim()):value;
  }
@@ -330,6 +359,12 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
    const message=pages?'Page IDs in section '+pages[1]+' must be a list of nonempty strings.':t(detail);
    return <Alert type="error" role="status" showIcon message={'Could not load the file: '+message}/>;
   }
+ }
+ if(node.hasAttribute('data-ge09-status')){
+  const [,errors,warnings,,incomplete,skipped,omitted]=(node.dataset.ge09Counts??'').split(',').map(Number);
+  const complete=node.dataset.ge09Summary==='complete';
+  const tone=complete&&errors>0?'error':complete&&(warnings>0||incomplete>0||skipped>0||omitted>0)?'warning':'info';
+  return <Alert type={tone} role="status" showIcon message={children}/>;
  }
  if(node.getAttribute('role')==='status'&&node.textContent?.trim())return <Alert type={/خطا|نامعتبر|Failed|Error|نشد/i.test(node.textContent)?'error':'info'} showIcon message={node.childElementCount?children:node.closest('[data-v355-office-settings]')?officeText(node.textContent.trim()):t(node.textContent.trim())}/>;
  if(node.tagName==='FIELDSET')return <section className="pb-section">{children}</section>;
