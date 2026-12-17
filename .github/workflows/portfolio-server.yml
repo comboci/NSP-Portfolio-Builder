@@ -65,14 +65,17 @@ jobs:
           $env:Portfolio__AllowAnonymousLoopback = 'true'
           $version = (Get-Content deployment.manifest.json -Raw | ConvertFrom-Json).version
           $browserVersion = ([version]$version).Major
-          $process = Start-Process -FilePath 'dotnet' -ArgumentList ('"' + $dll + '"') -PassThru -WindowStyle Hidden
+          $expectedVersionMeta = '<meta name="application-version" content="' + $browserVersion + '">'
+          $expectedStorageMeta = '<meta name="nsp-persistence-mode" content="sqlserver-mig003">'
+          $expectedEntry = '<script type="module" src="./portfolio-ui/portfolio-app.js"></script>'
+          $process = Start-Process -FilePath 'dotnet' -ArgumentList ('"' + $dll + '"') -WorkingDirectory $dest -PassThru -WindowStyle Hidden
           try {
             $ready = $false
             for ($n=0; $n -lt 30; $n++) {
               Start-Sleep -Milliseconds 500
               try {
                 $response = Invoke-WebRequest -Uri 'http://127.0.0.1:5098/' -TimeoutSec 2 -ErrorAction Stop
-                if ($response.StatusCode -eq 200 -and $response.Content -match 'sqlserver-mig003' -and $response.Content -match ('Version '+$browserVersion)) { $ready = $true; break }
+                if ($response.StatusCode -eq 200 -and $response.Content.Contains($expectedStorageMeta) -and $response.Content.Contains($expectedVersionMeta) -and $response.Content.Contains($expectedEntry)) { $ready = $true; break }
               } catch { }
               if ($process.HasExited) { throw 'Server process terminated during startup' }
             }
@@ -89,6 +92,7 @@ jobs:
             }
             $blocked = Invoke-WebRequest -Method Put -Uri 'http://127.0.0.1:5098/api/v1/workspace' -ContentType 'application/json' -Body '{}' -SkipHttpErrorCheck
             if ($blocked.StatusCode -ne 400) { throw 'Write without anti-CSRF header must fail' }
+            $env:NSP_PORTFOLIO_SMOKE_PUBLISH_DIR = $dest
             node server/tests/v354-ui-shell.cjs
             if ($LASTEXITCODE -ne 0) { throw 'Served UI navigation regression failed' }
             node server/tests/mig009-zip.cjs
