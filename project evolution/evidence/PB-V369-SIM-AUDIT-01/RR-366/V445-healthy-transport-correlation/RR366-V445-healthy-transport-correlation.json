@@ -1,0 +1,1620 @@
+{
+  "task": "RR-366",
+  "verdict": "Strict FAIL remains; original unexplained 502 not reproduced or localized.",
+  "main": "68e5e70425de7f5c0b19b5d4b2c29a0ac5f8e088",
+  "tree": "9e0dcd9d60275b9aaeeeaf56e66bd0a2e2281d6b",
+  "product": "8578240b7d684b59b01a8a414c1a5117b44268eb",
+  "baseline": {
+    "record": "26fbfa307b53871e877e2bf206601ba51340dd54",
+    "logSummary": "8d3f55a059b558b21efa978b882d8ca06845c1f7",
+    "strictOrigin": "V400 normal round 27 was Browser-context Preview before Refresh, Kestrel schema 200 then one outbound Projects POST ResponseEnded without response headers, no matched simulator completed POST, cause and whether fixture received it unknown. Historical explicit simulator stop and connection-refused 502 are distinct. Do not reclassify historical cause from healthy replay."
+  },
+  "native": {
+    "files": 16,
+    "manifestSHA256": "a0469b2df632c3bd416ed0b17be09c0b88d6a1eaf3996f7efe5f0bf37253114e",
+    "environment": "Genuine observed V445 local Release Kestrel, Chromium, authorized cloned schema-3 SQLite and exact registered fixture healthy default behavior. Only local fixture observational timing and completion-status patch in disposable copy; no route/header injection, request payload modification, fault configuration, intentional outage, high load or external traffic."
+  },
+  "summary": [
+    {
+      "name": "refresh-1",
+      "status": 200,
+      "ids": 40,
+      "revision": 7,
+      "appRequestToHeadersMs": 61,
+      "cycleStartToBodyMs": 1029,
+      "cycleStartToSqlMs": 2359,
+      "cycleStartToVisibleMs": 4801,
+      "officePostCompletions": [
+        {
+          "code": 200,
+          "writeSucceeded": true,
+          "bytes": 23850
+        }
+      ],
+      "simAndBackendMatched": true
+    },
+    {
+      "name": "refresh-2",
+      "status": 200,
+      "ids": 40,
+      "revision": 8,
+      "appRequestToHeadersMs": 11,
+      "cycleStartToBodyMs": 1245,
+      "cycleStartToSqlMs": 2570,
+      "cycleStartToVisibleMs": 4661,
+      "officePostCompletions": [
+        {
+          "code": 200,
+          "writeSucceeded": true,
+          "bytes": 23850
+        }
+      ],
+      "simAndBackendMatched": true
+    },
+    {
+      "name": "preview-2",
+      "status": 200,
+      "ids": 40,
+      "revision": 8,
+      "appRequestToHeadersMs": 25,
+      "cycleStartToBodyMs": 216,
+      "cycleStartToSqlMs": null,
+      "cycleStartToVisibleMs": 288,
+      "officePostCompletions": [
+        {
+          "code": 200,
+          "writeSucceeded": true,
+          "bytes": 23849
+        }
+      ],
+      "simAndBackendMatched": true
+    }
+  ],
+  "observed": {
+    "status": "OBSERVED",
+    "attempt": "all",
+    "artifactSHA256": "120a668e2a6234db3befbf36192d490d11ebf2eeb41e70cd94defa7113cfbf26",
+    "seedSha": "eb2e16af0d54255e9e7b8a24d94a327926f9a867a93937fe04f78ad9641abb63",
+    "results": {
+      "seed": {
+        "rev": 6,
+        "hash": "aa9ebc0b146f5509d2c6200446968f266efb7ff85efc00158dba26a94807e42c",
+        "loadedAt": "2026-12-16T22:36:58.8991152+00:00",
+        "ids": [
+          "1001",
+          "1002",
+          "1003",
+          "1004",
+          "1005",
+          "1006",
+          "1007",
+          "1008",
+          "1009",
+          "1010",
+          "1011",
+          "1012",
+          "1013",
+          "1014",
+          "1015",
+          "1016",
+          "1017",
+          "1018",
+          "1019",
+          "1020",
+          "1021",
+          "1022",
+          "1023",
+          "1024",
+          "1025",
+          "1026",
+          "1027",
+          "1028",
+          "1029",
+          "1030",
+          "1031",
+          "1032",
+          "1033",
+          "1034",
+          "1035",
+          "1036",
+          "1037",
+          "1038",
+          "1039",
+          "1040"
+        ],
+        "snapshot": "baf62a9ac013ebe0ee4ab9e672c61860cf029864c1ea0b388ce3ddf427ad46b3",
+        "pages": 43,
+        "fixed": "999ac4be8e456764e8694a4ff08e38b426801ef40938e8c7c90c9d8a1b7c9e74",
+        "asset": "110696a28963f7d1b5a4e03b2dcec7ce69b3283c57669e55e9914c85968742b5",
+        "peer": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "cycles": [
+        {
+          "name": "refresh-1",
+          "startEpochMs": 1797480971207,
+          "events": [
+            {
+              "phase": "request",
+              "path": "/api/v1/office-query/snapshot",
+              "atEpochMs": 1797480972170
+            },
+            {
+              "phase": "headers",
+              "path": "/api/v1/office-query/snapshot",
+              "status": 200,
+              "atEpochMs": 1797480972231
+            },
+            {
+              "phase": "request",
+              "path": "/api/v1/workspace",
+              "atEpochMs": 1797480973188
+            },
+            {
+              "phase": "headers",
+              "path": "/api/v1/workspace",
+              "status": 200,
+              "atEpochMs": 1797480973453
+            }
+          ],
+          "before": {
+            "rev": 6,
+            "hash": "aa9ebc0b146f5509d2c6200446968f266efb7ff85efc00158dba26a94807e42c",
+            "loadedAt": "2026-12-16T22:36:58.8991152+00:00",
+            "ids": [
+              "1001",
+              "1002",
+              "1003",
+              "1004",
+              "1005",
+              "1006",
+              "1007",
+              "1008",
+              "1009",
+              "1010",
+              "1011",
+              "1012",
+              "1013",
+              "1014",
+              "1015",
+              "1016",
+              "1017",
+              "1018",
+              "1019",
+              "1020",
+              "1021",
+              "1022",
+              "1023",
+              "1024",
+              "1025",
+              "1026",
+              "1027",
+              "1028",
+              "1029",
+              "1030",
+              "1031",
+              "1032",
+              "1033",
+              "1034",
+              "1035",
+              "1036",
+              "1037",
+              "1038",
+              "1039",
+              "1040"
+            ],
+            "snapshot": "baf62a9ac013ebe0ee4ab9e672c61860cf029864c1ea0b388ce3ddf427ad46b3",
+            "pages": 43,
+            "fixed": "999ac4be8e456764e8694a4ff08e38b426801ef40938e8c7c90c9d8a1b7c9e74",
+            "asset": "110696a28963f7d1b5a4e03b2dcec7ce69b3283c57669e55e9914c85968742b5",
+            "peer": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "code": 200,
+          "bodyAtEpochMs": 1797480972236,
+          "ids": [
+            "1001",
+            "1002",
+            "1003",
+            "1004",
+            "1005",
+            "1006",
+            "1007",
+            "1008",
+            "1009",
+            "1010",
+            "1011",
+            "1012",
+            "1013",
+            "1014",
+            "1015",
+            "1016",
+            "1017",
+            "1018",
+            "1019",
+            "1020",
+            "1021",
+            "1022",
+            "1023",
+            "1024",
+            "1025",
+            "1026",
+            "1027",
+            "1028",
+            "1029",
+            "1030",
+            "1031",
+            "1032",
+            "1033",
+            "1034",
+            "1035",
+            "1036",
+            "1037",
+            "1038",
+            "1039",
+            "1040"
+          ],
+          "sqlAtEpochMs": 1797480973566,
+          "after": {
+            "rev": 7,
+            "hash": "1eaa278b61533cd37a20a55f44709ecb621ee9e7fffe8656a29efb77dcd91d89",
+            "loadedAt": "2026-12-17T04:16:12.2125731+00:00",
+            "ids": [
+              "1001",
+              "1002",
+              "1003",
+              "1004",
+              "1005",
+              "1006",
+              "1007",
+              "1008",
+              "1009",
+              "1010",
+              "1011",
+              "1012",
+              "1013",
+              "1014",
+              "1015",
+              "1016",
+              "1017",
+              "1018",
+              "1019",
+              "1020",
+              "1021",
+              "1022",
+              "1023",
+              "1024",
+              "1025",
+              "1026",
+              "1027",
+              "1028",
+              "1029",
+              "1030",
+              "1031",
+              "1032",
+              "1033",
+              "1034",
+              "1035",
+              "1036",
+              "1037",
+              "1038",
+              "1039",
+              "1040"
+            ],
+            "snapshot": "aae1061aacdd3d9edc69b7a6014f312b5484698230413246c07f963ed2c82826",
+            "pages": 43,
+            "fixed": "999ac4be8e456764e8694a4ff08e38b426801ef40938e8c7c90c9d8a1b7c9e74",
+            "asset": "110696a28963f7d1b5a4e03b2dcec7ce69b3283c57669e55e9914c85968742b5",
+            "peer": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "visibleHasRefresh": true,
+          "visibleAtEpochMs": 1797480976008,
+          "done": true
+        },
+        {
+          "name": "refresh-2",
+          "startEpochMs": 1797480990180,
+          "events": [
+            {
+              "phase": "request",
+              "path": "/api/v1/office-query/snapshot",
+              "atEpochMs": 1797480991402
+            },
+            {
+              "phase": "headers",
+              "path": "/api/v1/office-query/snapshot",
+              "status": 200,
+              "atEpochMs": 1797480991413
+            },
+            {
+              "phase": "request",
+              "path": "/api/v1/workspace",
+              "atEpochMs": 1797480992435
+            },
+            {
+              "phase": "headers",
+              "path": "/api/v1/workspace",
+              "status": 200,
+              "atEpochMs": 1797480992669
+            }
+          ],
+          "before": {
+            "rev": 7,
+            "hash": "1eaa278b61533cd37a20a55f44709ecb621ee9e7fffe8656a29efb77dcd91d89",
+            "loadedAt": "2026-12-17T04:16:12.2125731+00:00",
+            "ids": [
+              "1001",
+              "1002",
+              "1003",
+              "1004",
+              "1005",
+              "1006",
+              "1007",
+              "1008",
+              "1009",
+              "1010",
+              "1011",
+              "1012",
+              "1013",
+              "1014",
+              "1015",
+              "1016",
+              "1017",
+              "1018",
+              "1019",
+              "1020",
+              "1021",
+              "1022",
+              "1023",
+              "1024",
+              "1025",
+              "1026",
+              "1027",
+              "1028",
+              "1029",
+              "1030",
+              "1031",
+              "1032",
+              "1033",
+              "1034",
+              "1035",
+              "1036",
+              "1037",
+              "1038",
+              "1039",
+              "1040"
+            ],
+            "snapshot": "aae1061aacdd3d9edc69b7a6014f312b5484698230413246c07f963ed2c82826",
+            "pages": 43,
+            "fixed": "999ac4be8e456764e8694a4ff08e38b426801ef40938e8c7c90c9d8a1b7c9e74",
+            "asset": "110696a28963f7d1b5a4e03b2dcec7ce69b3283c57669e55e9914c85968742b5",
+            "peer": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "code": 200,
+          "bodyAtEpochMs": 1797480991425,
+          "ids": [
+            "1001",
+            "1002",
+            "1003",
+            "1004",
+            "1005",
+            "1006",
+            "1007",
+            "1008",
+            "1009",
+            "1010",
+            "1011",
+            "1012",
+            "1013",
+            "1014",
+            "1015",
+            "1016",
+            "1017",
+            "1018",
+            "1019",
+            "1020",
+            "1021",
+            "1022",
+            "1023",
+            "1024",
+            "1025",
+            "1026",
+            "1027",
+            "1028",
+            "1029",
+            "1030",
+            "1031",
+            "1032",
+            "1033",
+            "1034",
+            "1035",
+            "1036",
+            "1037",
+            "1038",
+            "1039",
+            "1040"
+          ],
+          "sqlAtEpochMs": 1797480992750,
+          "after": {
+            "rev": 8,
+            "hash": "feb5064fdfae58e01c655be7136085ffc95ed3ee7f16a9b0f0a70501efe2ef73",
+            "loadedAt": "2026-12-17T04:16:31.4105918+00:00",
+            "ids": [
+              "1001",
+              "1002",
+              "1003",
+              "1004",
+              "1005",
+              "1006",
+              "1007",
+              "1008",
+              "1009",
+              "1010",
+              "1011",
+              "1012",
+              "1013",
+              "1014",
+              "1015",
+              "1016",
+              "1017",
+              "1018",
+              "1019",
+              "1020",
+              "1021",
+              "1022",
+              "1023",
+              "1024",
+              "1025",
+              "1026",
+              "1027",
+              "1028",
+              "1029",
+              "1030",
+              "1031",
+              "1032",
+              "1033",
+              "1034",
+              "1035",
+              "1036",
+              "1037",
+              "1038",
+              "1039",
+              "1040"
+            ],
+            "snapshot": "0406142c46c04a86bcb56c158cfb06bbc0d07c3d9591d8976a742a9fea102b14",
+            "pages": 43,
+            "fixed": "999ac4be8e456764e8694a4ff08e38b426801ef40938e8c7c90c9d8a1b7c9e74",
+            "asset": "110696a28963f7d1b5a4e03b2dcec7ce69b3283c57669e55e9914c85968742b5",
+            "peer": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "visibleHasRefresh": true,
+          "visibleAtEpochMs": 1797480994841,
+          "done": true
+        },
+        {
+          "name": "preview-2",
+          "startEpochMs": 1797480997795,
+          "events": [
+            {
+              "phase": "request",
+              "path": "/api/v1/office-query/preview",
+              "atEpochMs": 1797480997982
+            },
+            {
+              "phase": "headers",
+              "path": "/api/v1/office-query/preview",
+              "status": 200,
+              "atEpochMs": 1797480998007
+            }
+          ],
+          "before": {
+            "rev": 8,
+            "hash": "feb5064fdfae58e01c655be7136085ffc95ed3ee7f16a9b0f0a70501efe2ef73",
+            "loadedAt": "2026-12-17T04:16:31.4105918+00:00",
+            "ids": [
+              "1001",
+              "1002",
+              "1003",
+              "1004",
+              "1005",
+              "1006",
+              "1007",
+              "1008",
+              "1009",
+              "1010",
+              "1011",
+              "1012",
+              "1013",
+              "1014",
+              "1015",
+              "1016",
+              "1017",
+              "1018",
+              "1019",
+              "1020",
+              "1021",
+              "1022",
+              "1023",
+              "1024",
+              "1025",
+              "1026",
+              "1027",
+              "1028",
+              "1029",
+              "1030",
+              "1031",
+              "1032",
+              "1033",
+              "1034",
+              "1035",
+              "1036",
+              "1037",
+              "1038",
+              "1039",
+              "1040"
+            ],
+            "snapshot": "0406142c46c04a86bcb56c158cfb06bbc0d07c3d9591d8976a742a9fea102b14",
+            "pages": 43,
+            "fixed": "999ac4be8e456764e8694a4ff08e38b426801ef40938e8c7c90c9d8a1b7c9e74",
+            "asset": "110696a28963f7d1b5a4e03b2dcec7ce69b3283c57669e55e9914c85968742b5",
+            "peer": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "code": 200,
+          "bodyAtEpochMs": 1797480998011,
+          "ids": [
+            "1001",
+            "1002",
+            "1003",
+            "1004",
+            "1005",
+            "1006",
+            "1007",
+            "1008",
+            "1009",
+            "1010",
+            "1011",
+            "1012",
+            "1013",
+            "1014",
+            "1015",
+            "1016",
+            "1017",
+            "1018",
+            "1019",
+            "1020",
+            "1021",
+            "1022",
+            "1023",
+            "1024",
+            "1025",
+            "1026",
+            "1027",
+            "1028",
+            "1029",
+            "1030",
+            "1031",
+            "1032",
+            "1033",
+            "1034",
+            "1035",
+            "1036",
+            "1037",
+            "1038",
+            "1039",
+            "1040"
+          ],
+          "visibleAtEpochMs": 1797480998083,
+          "after": {
+            "rev": 8,
+            "hash": "feb5064fdfae58e01c655be7136085ffc95ed3ee7f16a9b0f0a70501efe2ef73",
+            "loadedAt": "2026-12-17T04:16:31.4105918+00:00",
+            "ids": [
+              "1001",
+              "1002",
+              "1003",
+              "1004",
+              "1005",
+              "1006",
+              "1007",
+              "1008",
+              "1009",
+              "1010",
+              "1011",
+              "1012",
+              "1013",
+              "1014",
+              "1015",
+              "1016",
+              "1017",
+              "1018",
+              "1019",
+              "1020",
+              "1021",
+              "1022",
+              "1023",
+              "1024",
+              "1025",
+              "1026",
+              "1027",
+              "1028",
+              "1029",
+              "1030",
+              "1031",
+              "1032",
+              "1033",
+              "1034",
+              "1035",
+              "1036",
+              "1037",
+              "1038",
+              "1039",
+              "1040"
+            ],
+            "snapshot": "0406142c46c04a86bcb56c158cfb06bbc0d07c3d9591d8976a742a9fea102b14",
+            "pages": 43,
+            "fixed": "999ac4be8e456764e8694a4ff08e38b426801ef40938e8c7c90c9d8a1b7c9e74",
+            "asset": "110696a28963f7d1b5a4e03b2dcec7ce69b3283c57669e55e9914c85968742b5",
+            "peer": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "done": true
+        }
+      ],
+      "failures": [
+        {
+          "name": "preview-1",
+          "message": "locator.waitFor: Timeout 7500ms exceeded."
+        }
+      ],
+      "previewVisibleControlLabels": [
+        "پیش‌نمایش",
+        "ویرایش",
+        "حذف"
+      ],
+      "final": {
+        "rev": 8,
+        "hash": "feb5064fdfae58e01c655be7136085ffc95ed3ee7f16a9b0f0a70501efe2ef73",
+        "loadedAt": "2026-12-17T04:16:31.4105918+00:00",
+        "ids": [
+          "1001",
+          "1002",
+          "1003",
+          "1004",
+          "1005",
+          "1006",
+          "1007",
+          "1008",
+          "1009",
+          "1010",
+          "1011",
+          "1012",
+          "1013",
+          "1014",
+          "1015",
+          "1016",
+          "1017",
+          "1018",
+          "1019",
+          "1020",
+          "1021",
+          "1022",
+          "1023",
+          "1024",
+          "1025",
+          "1026",
+          "1027",
+          "1028",
+          "1029",
+          "1030",
+          "1031",
+          "1032",
+          "1033",
+          "1034",
+          "1035",
+          "1036",
+          "1037",
+          "1038",
+          "1039",
+          "1040"
+        ],
+        "snapshot": "0406142c46c04a86bcb56c158cfb06bbc0d07c3d9591d8976a742a9fea102b14",
+        "pages": 43,
+        "fixed": "999ac4be8e456764e8694a4ff08e38b426801ef40938e8c7c90c9d8a1b7c9e74",
+        "asset": "110696a28963f7d1b5a4e03b2dcec7ce69b3283c57669e55e9914c85968742b5",
+        "peer": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "completed": [
+        "refresh-1",
+        "refresh-2",
+        "preview-2"
+      ]
+    },
+    "screenshots": [],
+    "network": [
+      {
+        "method": "POST",
+        "path": "/api/v1/office-query/snapshot",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/workspace",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/office-query/snapshot",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/workspace",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/office-query/preview",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "health": {
+      "status": "ready",
+      "service": "NSP.Portfolio.Server",
+      "schema": 3,
+      "databaseProvider": "SQLite",
+      "version": "445.0.0",
+      "browserVersion": 445,
+      "protocol": "http",
+      "releaseId": null,
+      "commit": null
+    },
+    "officeConnection": {
+      "status": 200,
+      "saved": true,
+      "isolatedFixture": true
+    },
+    "seed": {
+      "baseRevision": 6,
+      "contextId": "46de9611-91ed-50bc-9faa-8d4777dbee67",
+      "originalPortfolio": "00d2d507-b184-526d-8a43-5cfede83264e"
+    },
+    "browser": "151.0.7922.34",
+    "integrity": "ok",
+    "foreignKeys": [],
+    "utc": "2026-12-17T04:16:38.418Z",
+    "transport": {
+      "officeLog": {
+        "sha256": "ade1e69f254867710547958a5048c8090a91082d22c62aa785e6ddc19cabbda3",
+        "observations": [
+          {
+            "method": "GET",
+            "route": "/api/v1/portfolio/query/projects/schema",
+            "phase": "begin",
+            "atEpochMs": 1797480964981,
+            "cycleRequest": "1797480964981105973"
+          },
+          {
+            "method": "GET",
+            "route": "/api/v1/portfolio/query/projects/schema",
+            "status": 200,
+            "bytes": 2691,
+            "wrote": true,
+            "phase": "finish",
+            "atEpochMs": 1797480964981,
+            "cycleRequest": "1797480964981105973"
+          },
+          {
+            "method": "POST",
+            "route": "/api/v1/portfolio/query/projects",
+            "phase": "begin",
+            "atEpochMs": 1797480964988,
+            "cycleRequest": "1797480964988626125"
+          },
+          {
+            "method": "POST",
+            "route": "/api/v1/portfolio/query/projects",
+            "status": 200,
+            "bytes": 697,
+            "wrote": true,
+            "phase": "finish",
+            "atEpochMs": 1797480964988,
+            "cycleRequest": "1797480964988626125"
+          },
+          {
+            "method": "GET",
+            "route": "/api/v1/portfolio/query/persons/schema",
+            "phase": "begin",
+            "atEpochMs": 1797480964993,
+            "cycleRequest": "1797480964993760232"
+          },
+          {
+            "method": "GET",
+            "route": "/api/v1/portfolio/query/persons/schema",
+            "status": 200,
+            "bytes": 1839,
+            "wrote": true,
+            "phase": "finish",
+            "atEpochMs": 1797480964993,
+            "cycleRequest": "1797480964993760232"
+          },
+          {
+            "method": "POST",
+            "route": "/api/v1/portfolio/query/persons",
+            "phase": "begin",
+            "atEpochMs": 1797480964994,
+            "cycleRequest": "1797480964994644222"
+          },
+          {
+            "method": "POST",
+            "route": "/api/v1/portfolio/query/persons",
+            "status": 200,
+            "bytes": 137,
+            "wrote": true,
+            "phase": "finish",
+            "atEpochMs": 1797480964994,
+            "cycleRequest": "1797480964994644222"
+          },
+          {
+            "method": "GET",
+            "route": "/api/v1/portfolio/query/companies/schema",
+            "phase": "begin",
+            "atEpochMs": 1797480964995,
+            "cycleRequest": "1797480964995516814"
+          },
+          {
+            "method": "GET",
+            "route": "/api/v1/portfolio/query/companies/schema",
+            "status": 200,
+            "bytes": 1841,
+            "wrote": true,
+            "phase": "finish",
+            "atEpochMs": 1797480964995,
+            "cycleRequest": "1797480964995516814"
+          },
+          {
+            "method": "POST",
+            "route": "/api/v1/portfolio/query/companies",
+            "phase": "begin",
+            "atEpochMs": 1797480964996,
+            "cycleRequest": "1797480964996388300"
+          },
+          {
+            "method": "POST",
+            "route": "/api/v1/portfolio/query/companies",
+            "status": 200,
+            "bytes": 140,
+            "wrote": true,
+            "phase": "finish",
+            "atEpochMs": 1797480964996,
+            "cycleRequest": "1797480964996388300"
+          },
+          {
+            "method": "GET",
+            "route": "/api/v1/portfolio/query/projects/schema",
+            "phase": "begin",
+            "atEpochMs": 1797480972192,
+            "cycleRequest": "1797480972192648684"
+          },
+          {
+            "method": "GET",
+            "route": "/api/v1/portfolio/query/projects/schema",
+            "status": 200,
+            "bytes": 2691,
+            "wrote": true,
+            "phase": "finish",
+            "atEpochMs": 1797480972192,
+            "cycleRequest": "1797480972192648684"
+          },
+          {
+            "method": "POST",
+            "route": "/api/v1/portfolio/query/projects",
+            "phase": "begin",
+            "atEpochMs": 1797480972201,
+            "cycleRequest": "1797480972201397616"
+          },
+          {
+            "method": "POST",
+            "route": "/api/v1/portfolio/query/projects",
+            "status": 200,
+            "bytes": 23850,
+            "wrote": true,
+            "phase": "finish",
+            "atEpochMs": 1797480972202,
+            "cycleRequest": "1797480972201397616"
+          },
+          {
+            "method": "GET",
+            "route": "/api/v1/portfolio/query/projects/schema",
+            "phase": "begin",
+            "atEpochMs": 1797480991407,
+            "cycleRequest": "1797480991407607719"
+          },
+          {
+            "method": "GET",
+            "route": "/api/v1/portfolio/query/projects/schema",
+            "status": 200,
+            "bytes": 2691,
+            "wrote": true,
+            "phase": "finish",
+            "atEpochMs": 1797480991407,
+            "cycleRequest": "1797480991407607719"
+          },
+          {
+            "method": "POST",
+            "route": "/api/v1/portfolio/query/projects",
+            "phase": "begin",
+            "atEpochMs": 1797480991409,
+            "cycleRequest": "1797480991409272806"
+          },
+          {
+            "method": "POST",
+            "route": "/api/v1/portfolio/query/projects",
+            "status": 200,
+            "bytes": 23850,
+            "wrote": true,
+            "phase": "finish",
+            "atEpochMs": 1797480991409,
+            "cycleRequest": "1797480991409272806"
+          },
+          {
+            "method": "GET",
+            "route": "/api/v1/portfolio/query/projects/schema",
+            "phase": "begin",
+            "atEpochMs": 1797480997929,
+            "cycleRequest": "1797480997929960827"
+          },
+          {
+            "method": "GET",
+            "route": "/api/v1/portfolio/query/projects/schema",
+            "status": 200,
+            "bytes": 2811,
+            "wrote": true,
+            "phase": "finish",
+            "atEpochMs": 1797480997930,
+            "cycleRequest": "1797480997929960827"
+          },
+          {
+            "method": "GET",
+            "route": "/api/v1/portfolio/query/projects/schema",
+            "phase": "begin",
+            "atEpochMs": 1797480997988,
+            "cycleRequest": "1797480997988249935"
+          },
+          {
+            "method": "GET",
+            "route": "/api/v1/portfolio/query/projects/schema",
+            "status": 200,
+            "bytes": 2691,
+            "wrote": true,
+            "phase": "finish",
+            "atEpochMs": 1797480997988,
+            "cycleRequest": "1797480997988249935"
+          },
+          {
+            "method": "POST",
+            "route": "/api/v1/portfolio/query/projects",
+            "phase": "begin",
+            "atEpochMs": 1797480997990,
+            "cycleRequest": "1797480997990775087"
+          },
+          {
+            "method": "POST",
+            "route": "/api/v1/portfolio/query/projects",
+            "status": 200,
+            "bytes": 23849,
+            "wrote": true,
+            "phase": "finish",
+            "atEpochMs": 1797480997991,
+            "cycleRequest": "1797480997990775087"
+          }
+        ]
+      },
+      "backendLog": {
+        "sha256": "ee2aba05b6316ae16fed67c46646d01f1a6b14cd44d82fd44610cb5588356079",
+        "bytes": 27804,
+        "observations": [
+          {
+            "time": "2026-12-17T04:16:04.962Z",
+            "phase": "Received HTTP response headers after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "21.7768",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:04.963Z",
+            "phase": "End processing HTTP request after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "31.5377",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:04.979Z",
+            "phase": "Received HTTP response headers after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "3.9017",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:04.979Z",
+            "phase": "End processing HTTP request after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "3.9934",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:04.980Z",
+            "phase": "Start processing HTTP request",
+            "route": "/api/v1/portfolio/query/projects/schema",
+            "numericStatus": []
+          },
+          {
+            "time": "2026-12-17T04:16:04.980Z",
+            "phase": "Sending HTTP request",
+            "route": "/api/v1/portfolio/query/projects/schema",
+            "numericStatus": []
+          },
+          {
+            "time": "2026-12-17T04:16:04.981Z",
+            "phase": "Received HTTP response headers after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "1.0626",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:04.981Z",
+            "phase": "End processing HTTP request after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "1.1365",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:04.985Z",
+            "phase": "Start processing HTTP request",
+            "route": "/api/v1/portfolio/query/projects",
+            "numericStatus": []
+          },
+          {
+            "time": "2026-12-17T04:16:04.985Z",
+            "phase": "Sending HTTP request",
+            "route": "/api/v1/portfolio/query/projects",
+            "numericStatus": []
+          },
+          {
+            "time": "2026-12-17T04:16:04.989Z",
+            "phase": "Received HTTP response headers after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "3.5043",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:04.989Z",
+            "phase": "End processing HTTP request after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "3.6031",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:04.994Z",
+            "phase": "Received HTTP response headers after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "0.808",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:04.994Z",
+            "phase": "End processing HTTP request after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "0.8818",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:04.995Z",
+            "phase": "Received HTTP response headers after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "0.7985",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:04.995Z",
+            "phase": "End processing HTTP request after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "0.8477",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:04.995Z",
+            "phase": "Received HTTP response headers after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "0.6321",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:04.995Z",
+            "phase": "End processing HTTP request after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "0.6841",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:04.996Z",
+            "phase": "Received HTTP response headers after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "0.6085",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:04.996Z",
+            "phase": "End processing HTTP request after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "0.6583",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:12.174Z",
+            "phase": "Request starting",
+            "route": "/api/v1/office-query/snapshot",
+            "numericStatus": []
+          },
+          {
+            "time": "2026-12-17T04:16:12.187Z",
+            "phase": "Received HTTP response headers after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "1.8175",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:12.187Z",
+            "phase": "End processing HTTP request after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "1.9983",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:12.188Z",
+            "phase": "Received HTTP response headers after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "0.841",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:12.188Z",
+            "phase": "End processing HTTP request after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "0.9193",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:12.192Z",
+            "phase": "Start processing HTTP request",
+            "route": "/api/v1/portfolio/query/projects/schema",
+            "numericStatus": []
+          },
+          {
+            "time": "2026-12-17T04:16:12.192Z",
+            "phase": "Sending HTTP request",
+            "route": "/api/v1/portfolio/query/projects/schema",
+            "numericStatus": []
+          },
+          {
+            "time": "2026-12-17T04:16:12.192Z",
+            "phase": "Received HTTP response headers after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "0.8249",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:12.192Z",
+            "phase": "End processing HTTP request after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "0.9092",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:12.198Z",
+            "phase": "Start processing HTTP request",
+            "route": "/api/v1/portfolio/query/projects",
+            "numericStatus": []
+          },
+          {
+            "time": "2026-12-17T04:16:12.198Z",
+            "phase": "Sending HTTP request",
+            "route": "/api/v1/portfolio/query/projects",
+            "numericStatus": []
+          },
+          {
+            "time": "2026-12-17T04:16:12.202Z",
+            "phase": "Received HTTP response headers after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "4.2827",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:12.202Z",
+            "phase": "End processing HTTP request after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "4.4056",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:12.228Z",
+            "phase": "Request finished",
+            "route": "/api/v1/office-query/snapshot",
+            "numericStatus": [
+              "200"
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:31.404Z",
+            "phase": "Request starting",
+            "route": "/api/v1/office-query/snapshot",
+            "numericStatus": []
+          },
+          {
+            "time": "2026-12-17T04:16:31.406Z",
+            "phase": "Start processing HTTP request",
+            "route": "/api/v1/portfolio/query/projects/schema",
+            "numericStatus": []
+          },
+          {
+            "time": "2026-12-17T04:16:31.406Z",
+            "phase": "Sending HTTP request",
+            "route": "/api/v1/portfolio/query/projects/schema",
+            "numericStatus": []
+          },
+          {
+            "time": "2026-12-17T04:16:31.408Z",
+            "phase": "Received HTTP response headers after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "1.4393",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:31.408Z",
+            "phase": "End processing HTTP request after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "1.5233",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:31.408Z",
+            "phase": "Start processing HTTP request",
+            "route": "/api/v1/portfolio/query/projects",
+            "numericStatus": []
+          },
+          {
+            "time": "2026-12-17T04:16:31.408Z",
+            "phase": "Sending HTTP request",
+            "route": "/api/v1/portfolio/query/projects",
+            "numericStatus": []
+          },
+          {
+            "time": "2026-12-17T04:16:31.409Z",
+            "phase": "Received HTTP response headers after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "1.2578",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:31.409Z",
+            "phase": "End processing HTTP request after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "1.3099",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:31.411Z",
+            "phase": "Request finished",
+            "route": "/api/v1/office-query/snapshot",
+            "numericStatus": [
+              "200"
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:37.928Z",
+            "phase": "Start processing HTTP request",
+            "route": "/api/v1/portfolio/query/projects/schema",
+            "numericStatus": []
+          },
+          {
+            "time": "2026-12-17T04:16:37.929Z",
+            "phase": "Sending HTTP request",
+            "route": "/api/v1/portfolio/query/projects/schema",
+            "numericStatus": []
+          },
+          {
+            "time": "2026-12-17T04:16:37.930Z",
+            "phase": "Received HTTP response headers after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "1.4907",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:37.930Z",
+            "phase": "End processing HTTP request after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "1.6017",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:37.983Z",
+            "phase": "Request starting",
+            "route": "/api/v1/office-query/preview",
+            "numericStatus": []
+          },
+          {
+            "time": "2026-12-17T04:16:37.987Z",
+            "phase": "Start processing HTTP request",
+            "route": "/api/v1/portfolio/query/projects/schema",
+            "numericStatus": []
+          },
+          {
+            "time": "2026-12-17T04:16:37.987Z",
+            "phase": "Sending HTTP request",
+            "route": "/api/v1/portfolio/query/projects/schema",
+            "numericStatus": []
+          },
+          {
+            "time": "2026-12-17T04:16:37.988Z",
+            "phase": "Received HTTP response headers after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "1.6023",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:37.988Z",
+            "phase": "End processing HTTP request after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "1.734",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:37.989Z",
+            "phase": "Start processing HTTP request",
+            "route": "/api/v1/portfolio/query/projects",
+            "numericStatus": []
+          },
+          {
+            "time": "2026-12-17T04:16:37.989Z",
+            "phase": "Sending HTTP request",
+            "route": "/api/v1/portfolio/query/projects",
+            "numericStatus": []
+          },
+          {
+            "time": "2026-12-17T04:16:37.991Z",
+            "phase": "Received HTTP response headers after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "1.3877",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:37.991Z",
+            "phase": "End processing HTTP request after",
+            "officeHttpClientStage": true,
+            "responseNumerics": [
+              [
+                "1.4726",
+                "200"
+              ]
+            ]
+          },
+          {
+            "time": "2026-12-17T04:16:38.002Z",
+            "phase": "Request finished",
+            "route": "/api/v1/office-query/preview",
+            "numericStatus": [
+              "200"
+            ]
+          }
+        ],
+        "indicators": {
+          "ResponseEnded": 0,
+          "Connection refused": 0,
+          "HttpIOException": 0,
+          "fail:": 0,
+          "warn:": 0
+        }
+      },
+      "faultsConfigured": false
+    }
+  },
+  "initialSetupBoundary": {
+    "reason": "Before any Preview dispatch first route arrived but automation exact accessible-name button locator did not click. Any simulator schema/query traffic in this incomplete attempt was ordinary connection setup before the beginning of the route probe; no Browser Preview status or SQL mutation.",
+    "apiNetwork": [],
+    "runtimeBeforeAfterSame": true
+  },
+  "sourcePins": {
+    "server/OfficeConnection.cs": {
+      "sha": "895f39e3f2a9023344ed15f7dafd5b9fce03334c",
+      "lines": [
+        20
+      ]
+    },
+    "server/OfficeQuerySource.cs": {
+      "sha": "a3bc6b64930fb37e3c9e58edbad26a890e205beb",
+      "lines": [
+        286,
+        288,
+        366,
+        407,
+        503
+      ]
+    },
+    "server/Frontend/src/QueryBuilder.tsx": {
+      "sha": "95ff4e7334d507be83a5a9920096be7832028da3",
+      "lines": [
+        142
+      ]
+    },
+    "server/Editor/parts/scripts/nsp-hotel-context-ui.js": {
+      "sha": "ef7541625ed5c32e7a7e5e3823119140d8dfdc3c",
+      "lines": [
+        28,
+        54,
+        63,
+        65,
+        71,
+        84,
+        103,
+        104,
+        107,
+        109,
+        112,
+        117,
+        124,
+        128,
+        132
+      ]
+    }
+  },
+  "images": [
+    {
+      "name": "RR366-preview-2.png",
+      "git": "523d5aa4b980b437c9cf13b44e7fdadf10bd1b41",
+      "sha256": "393d21bcb02bad35719fb7157a5b2c007d644385834f583fceededcf495ed6d7",
+      "bytes": 5393
+    },
+    {
+      "name": "RR366-refresh-1.png",
+      "git": "d61e8b29cb06831528fc3f8ec6b9b5feb05bc91c",
+      "sha256": "41a99693fe630e3c0bc7a053bbbe9ade24d672e2f705e3fcdf2cc4069add700a",
+      "bytes": 5945
+    },
+    {
+      "name": "RR366-refresh-2.png",
+      "git": "d61e8b29cb06831528fc3f8ec6b9b5feb05bc91c",
+      "sha256": "41a99693fe630e3c0bc7a053bbbe9ade24d672e2f705e3fcdf2cc4069add700a",
+      "bytes": 5945
+    }
+  ],
+  "limits": "Three completed user-level cycles only; single Preview, two Refresh. The amended first Preview candidate hit a dashboard route readiness/driver wait before the Preview request; not counted and not Office transport failure. Time/phase correlation uses one at-a-time workflow and same machine clocks, not injected request IDs. Backend logical/client messages are not separate calls. Genuine cropped refresh screenshot is the active Hotel Context inspector after saved snapshot; it is visual context, not proof of HTTP. Preview crop displays real rendered rows. Both refresh crops independently captured but byte-identical; SQL separately distinguishes the revisions. No patch, no claims about broad performance, no ref changes."
+}
