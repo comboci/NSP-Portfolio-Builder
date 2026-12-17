@@ -1,3 +1,4 @@
+import {t} from './language';
 import {boot,legacyCss,markup,version} from 'virtual:portfolio-engine';
 import {authoredHandler} from './inline-actions';
 import {acquirePortfolioBundledFonts} from './portfolio-bundled-fonts';
@@ -64,7 +65,7 @@ export class PortfolioRuntime {
    const route=this.engine.route;
    function focus(canvas:HTMLElement){
     if(!canvas.hasAttribute('tabindex'))canvas.tabIndex=-1;
-    if(!canvas.hasAttribute('aria-label'))canvas.setAttribute('aria-label','بوم طراحی صفحه');
+    if(!canvas.hasAttribute('aria-label'))canvas.setAttribute('aria-label',t('بوم طراحی صفحه'));
     if(!canvas.hasAttribute('role'))canvas.setAttribute('role','region');
     canvas.focus({preventScroll:true});
    }
@@ -113,7 +114,7 @@ export class PortfolioRuntime {
   window.addEventListener('afterprint',cleanup,{once:true});this.cleanups.push(cleanup);
   try{window.print();}catch(error){cleanup();throw error;}
  }
- notify(error:unknown){this.notifications.error(error instanceof Error?error.message:String(error));}
+ notify(error:unknown){this.notifications.error(t(error instanceof Error?error.message:String(error)));}
  requestInteraction(kind:'prompt'|'confirm',title:string,initial=''):Promise<any>{
   // A checked print can prompt once from its own frozen preview. No other
   // operation or pre-existing dialog gets the nested-confirmation exception.
@@ -259,8 +260,8 @@ export class PortfolioRuntime {
    if(key==='setTimeout')return schedule;
    const v=Reflect.get(target,key,target);return typeof v==='function'&&!/^[A-Z]/.test(String(key))?v.bind(target):v;
   },set(_target,key,value){if(typeof key==='string'&&Object.getOwnPropertyDescriptor(runtime.bindings,key)?.set)runtime.bindings[key]=value;else own[key as string]=value;return true;},has(target,key){return Object.hasOwn(own,key)||Object.hasOwn(runtime.bindings,key)||key in target;}});
-  const notifySuccess=(text:string)=>{const notifications=runtime.notifications; if(notifications.success)notifications.success(text);else notifications.info(text);};
-  const globals={window:win,document:doc,V13:own.V13,Math,Number,String,JSON,Array,Object,Boolean,Date,parseInt,parseFloat,isFinite,location,history:scopedHistory,alert:(text:unknown)=>runtime.notify(String(text)),confirm:(text:string)=>window.confirm(text),prompt:(text:string,initial?:string)=>window.prompt(text,initial)};
+  const notifySuccess=(text:string)=>{const notifications=runtime.notifications; if(notifications.success)notifications.success(t(text));else notifications.info(t(text));};
+  const globals={window:win,document:doc,V13:own.V13,Math,Number,String,JSON,Array,Object,Boolean,Date,parseInt,parseFloat,isFinite,location,history:scopedHistory,alert:(text:unknown)=>runtime.notify(String(text)),confirm:(text:string)=>window.confirm(t(text)),prompt:(text:string,initial?:string)=>window.prompt(t(text),initial)};
   const environment={...globals,fetch:runtime.apiFetch,localStorage:storage(localStorage),sessionStorage:storage(sessionStorage),
    setTimeout:schedule,clearTimeout:(id:ReturnType<typeof setTimeout>)=>{timers.delete(id);clearTimeout(id);},
    setInterval:(callback:()=>void,delay:number)=>{const id=setInterval(()=>{if(!runtime.disposed)callback();},delay);intervals.add(id);return id;},clearInterval:(id:ReturnType<typeof setInterval>)=>{intervals.delete(id);clearInterval(id);},
