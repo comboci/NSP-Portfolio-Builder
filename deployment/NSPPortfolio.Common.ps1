@@ -73,10 +73,19 @@ function Assert-NspNativeBuildEvidence([string]$Root,[string]$Version,$Inventory
         return # historical rollback package
     }
     $lines=@([IO.File]::ReadAllLines($proof))
-    $expected=@('deployment.manifest.json','EditorSource/index.html','EditorSource/Portfolio Instruction/feature.js',
+    $legacy=@('deployment.manifest.json','EditorSource/index.html','EditorSource/Portfolio Instruction/feature.js',
         'EditorSource/Portfolio Instruction/feature.json','EditorSource/Portfolio Instruction/SECTIONS_STRUCTURE.json',
         'EditorSource/maps/iran-provinces.vector.json','EditorSource/maps/world-countries.vector.json',
         'Editor/Fonts/SourceSansPro-LICENSE.txt','NSP.Portfolio.Server.dll','NSP.Portfolio.Server.deps.json','NSP.Portfolio.Server.runtimeconfig.json')
+    $frontend=@('EditorSource/portfolio-shell.html','EditorSource/frontend/portfolio-app.js',
+        'EditorSource/frontend/portfolio-module.js','EditorSource/frontend/portfolio-account.js',
+        'EditorSource/frontend/frontend-proof.json')
+    # New manifests must verify the 16-file React proof. Keep reading the exact
+    # historical 11-file proof only for an older release without a React shell.
+    $expected=$legacy+$frontend
+    if (-not $Required -and @($Inventory | Where-Object {$frontend -ccontains $_.path}).Count -eq 0) {
+        $expected=$legacy
+    }
     if ($lines.Count -ne ($expected.Count+4) -or $lines[0] -cne 'NSP-PFB-BUILD-1' -or
         $lines[1] -cne ("version"+[char]9+$Version) -or
         $lines[2] -cnotmatch '^managed\t[a-f0-9]{64}$' -or $lines[3] -cnotmatch '^editor\t[a-f0-9]{64}$') {
