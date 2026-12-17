@@ -635,7 +635,7 @@
     const doc=documentFor(c),parents=ge13Ancestors(o,[],ge13DocGraph(c,doc));
     return !!o.locked||!parents||parents.some(p=>p.locked);
   }
-  const v274PageMetaFields=['title','designGuides','guidesVisible','pageNumberVisibility','pageTemplateId'];
+  const v274PageMetaFields=['title','designGuides','guidesVisible','pageNumberVisibility','pageNumberControlId','pageTemplateId'];
   function objectSnapshot(c) {
     const r=record(c)||{},pageMeta={};
     for(const field of v274PageMetaFields)if(Object.prototype.hasOwnProperty.call(r,field)&&r[field]!==undefined)pageMeta[field]=copy(r[field]);
@@ -3470,6 +3470,19 @@
   };
   document.addEventListener('change',event=>{
     const pick=event.target;
+    if(pick.matches?.('select[data-number-source]')){
+      const c=E.current,r=c&&record(c),value=pick.value;
+      if(!r||c.type!=='page'||String(r.id)!==pick.dataset.pageOwner)return;
+      const restore=()=>{pick.value=r.pageNumberControlId===undefined?'':r.pageNumberControlId===null?'-':'id:'+r.pageNumberControlId;};
+      if(V.editor.pageNumberVisibility()?.disabled!==false||!v329CanMutate())return restore();
+      if(value&&value!=='-'&&!(state.pageNumberControls||[]).some(n=>'id:'+n.id===value))return restore();
+      finishInline(true,false);
+      if(E.inline||E.current!==c||record(c)!==r)return restore();
+      const before=objectSnapshot(c);before.__v96Title='Page Number';before.__ge06Explicit=true;
+      if(!value)delete r.pageNumberControlId;else r.pageNumberControlId=value==='-'?null:value.slice(3);
+      if(!commit(c,before,true))restore();
+      return;
+    }
     if(!pick.matches?.('select[data-nsp-page-number-visibility]'))return;
     const c=E.current;
     if(!c||c.type!=='page'||String(record(c)?.id)!==pick.dataset.pageOwner)return;
@@ -3490,14 +3503,17 @@
   // A portfolio number is configured directly, with no page switch and no
   // page-local Undo entry. Cancel is non-mutating; Save/Remove use the full
   // workspace receipt because a page delta cannot store portfolio metadata.
-  V.editor.openPageNumber=async function({drop,remove=false}={}){
+  V.editor.openPageNumber=async function({drop,remove=false,numberId,legacy=false}={}){
     const c=E.current,p=geOwner(c),owner=state;
     if(!c||!p||catalogContext(c)||E.drag)return false;
     V.dock?.show?.('properties');
     const host=V.dock?.propertiesBody?.();
     if(!host)return false;
     const existingProperties=host.querySelector('[data-number-properties]');
-    if(existingProperties){
+    const sourceKey=legacy?'legacy':numberId?'id:'+numberId:'new';
+    if(existingProperties&&existingProperties.dataset.sourceKey!==sourceKey){
+      if(!existingProperties.leaveNumber())return false;
+    }else if(existingProperties){
       if(remove)return existingProperties.removeNumber();
       if(drop)return existingProperties.placeNumber(drop);
       host.scrollTop=0;existingProperties.focus();return true;
@@ -3506,18 +3522,22 @@
     if(E.inline||E.current!==c||geOwner(c)!==p||!v329CanMutate())return false;
     const had=Object.hasOwn(p,'pageNumberDefinition'),old=p.pageNumberDefinition;
     let original;
-    try{original=had?old:V.graphicsCore.scene.capturePortfolioNumber(p,pg=>V.resolvePage(pg,{nspScope:null}));}
+    const catalog=owner.pageNumberControls||[],creating=!legacy&&!numberId;
+    try{original=legacy?(had?old:V.graphicsCore.scene.capturePortfolioNumber(p,pg=>V.resolvePage(pg,{nspScope:null}))):catalog.find(n=>n.id===numberId);}
     catch(error){alert(String(error.message||error));return false;}
     const doc=documentFor(c);
-    const draft=original?copy(original):{id:uid(),type:'pageNumber',name:'Page Number',x:Math.max(0,doc.width-74),y:Math.max(0,doc.height-44),w:62,h:32,
+    if(numberId&&!original)return false;
+    let suffix=1;
+    while(catalog.some(n=>n.name==='Page Number '+suffix))suffix++;
+    const draft=original?copy(original):{id:uid(),type:'pageNumber',name:'Page Number '+suffix,x:Math.max(0,doc.width-74),y:Math.max(0,doc.height-44),w:62,h:32,
       text:'',fontSize:18,fontFamily:'',color:doc.style.textColor||'#152638',colorSource:'template',textAlign:'center',verticalAlign:'middle',direction:'rtl',
       background:'transparent',visible:true,locked:false,showOnFirstPage:true,pageNumberPosition:'bottom-right',pageNumberDigits:'en',pageNumberShape:'plain',pageNumberMargin:12,pageNumberShapeColor:'#202020'};
-    const fingerprint=()=>JSON.stringify([Object.hasOwn(p,'pageNumberDefinition'),p.pageNumberDefinition,p.pages.map(pg=>[pg.id,pg.visualObjects?.filter(o=>o.type==='pageNumber'),pg.layers,pg.locked,pg.snapshot?.layers])]);
+    const fingerprint=()=>JSON.stringify([owner.pageNumberControls,record(c)?.pageNumberControlId,Object.hasOwn(p,'pageNumberDefinition'),p.pageNumberDefinition,p.pages.map(pg=>[pg.id,pg.visualObjects?.filter(o=>o.type==='pageNumber'),pg.layers,pg.locked,pg.snapshot?.layers])]);
     const baseline=fingerprint(),dialog=document.createElement('section'),form=document.createElement('form'),grid=document.createElement('div'),actions=document.createElement('div'),fields=new Map(),initial=new Map();
-    dialog.className='no-print';dialog.dataset.numberProperties='';dialog.tabIndex=-1;dialog.setAttribute('aria-label','ویژگی‌های شماره صفحه');
+    dialog.className='no-print';dialog.dataset.numberProperties='';dialog.dataset.sourceKey=sourceKey;dialog.tabIndex=-1;dialog.setAttribute('aria-label','ویژگی‌های شماره صفحه');
     dialog.style.cssText='width:100%;min-width:0';
     const title=document.createElement('h3');title.textContent='Page Number';
-    const hint=document.createElement('p');hint.textContent='ذخیره برای کل پورتفولیو است. نمایش شماره در هر صفحه را از ویژگی‌های همان صفحه تنظیم کنید.';
+    const hint=document.createElement('p');hint.textContent=legacy?'شمارهٔ پیش‌فرض پورتفولیو':creating?'با ذخیره، شماره به پروژه اضافه و به این صفحه متصل می‌شود.':'تغییرات روی همهٔ صفحه‌های متصل به این شماره اعمال می‌شود.';
     grid.style.cssText='display:grid;grid-template-columns:minmax(0,1fr);gap:10px';
     const addField=(key,label,type,fallback,opts={})=>{
       const wrap=document.createElement('label'),name=document.createElement('span');
@@ -3574,7 +3594,12 @@
     };
     async function apply(remove){
       if(busy||state!==owner||E.current!==c||geOwner(c)!==p||fingerprint()!==baseline||!v329CanMutate()){status.textContent='Workspace changed or storage is busy. Close and reopen.';return;}
-      if(remove&&!confirm('Remove Page Number from this entire portfolio?'))return;
+      if(remove&&!legacy){
+        const used=owner.portfolios.flatMap(pf=>pf.pages.filter(pg=>pg.pageNumberControlId===numberId).map(pg=>pf.name+' / '+pg.title));
+        if(used.length){status.textContent='ابتدا شمارهٔ این صفحه‌ها را تغییر دهید — '+used.slice(0,5).join('، ');return;}
+      }
+      if(remove&&!confirm(legacy?'Remove default Page Number from this portfolio?':'Delete '+original.name+'?'))return;
+      if(creating&&locked(c)){status.textContent='صفحه قفل است.';return;}
       let next=null;
       try{
         if(!remove){
@@ -3584,13 +3609,28 @@
             if(value===initial.get(key))continue;
             next[key]=input.type==='number'?input.valueAsNumber:value;
           }
+          if(!legacy){
+            next.name=String(next.name||'').trim();
+            if(!next.name||catalog.some(n=>n.id!==numberId&&n.name.trim().toLowerCase()===next.name.toLowerCase()))throw Error('نام یکتا برای Page Number وارد کنید.');
+          }
           next=v363ValidatePageNumberDefinition(next);
         }
       }catch(error){status.textContent=String(error.message||error);return;}
       busy=true;sync();status.textContent='Saving portfolio number…';
-      p.pageNumberDefinition=next;
+      const prior=owner.pageNumberControls,previousId=page.pageNumberControlId;
+      if(legacy)p.pageNumberDefinition=next;
+      else{
+        owner.pageNumberControls=creating?[...catalog,next]:remove?catalog.filter(n=>n.id!==numberId):catalog.map(n=>n.id===numberId?next:n);
+        if(creating)page.pageNumberControlId=next.id;
+      }
       try{
-        if(!await v329PersistChange(owner,()=>{if(had)p.pageNumberDefinition=old;else delete p.pageNumberDefinition;})){
+        if(!await v329PersistChange(owner,()=>{
+          if(legacy){if(had)p.pageNumberDefinition=old;else delete p.pageNumberDefinition;}
+          else{
+            if(prior)owner.pageNumberControls=prior;else delete owner.pageNumberControls;
+            if(creating){if(previousId===undefined)delete page.pageNumberControlId;else page.pageNumberControlId=previousId;}
+          }
+        })){
           status.textContent='Save not confirmed. Close and check storage status.';return;
         }
         closeProperties();await v329AfterCommit(owner,()=>render());
@@ -3602,6 +3642,7 @@
     let layer=null;
     function previewNumber(){
       if(busy||!dialog.isConnected||state!==owner||E.current!==c||record(c)!==page||!form.checkValidity())return;
+      if(!creating&&(legacy?page.pageNumberControlId!==undefined:page.pageNumberControlId!==numberId))return;
       const surface=Array.from(document.querySelectorAll('[data-v13-editor] [data-v13-surface]')).find(el=>el.closest('[data-v13-page-id]')?.dataset.v13PageId===String(page.id));
       if(!surface)return;
       const value=copy(draft);
@@ -3624,6 +3665,11 @@
       sync();previewNumber();return true;
     };
     form.addEventListener('input',previewNumber);form.addEventListener('change',previewNumber);
+    dialog.leaveNumber=()=>{
+      if(busy)return false;
+      if([...fields].some(([key,input])=>(input.type==='checkbox'?input.checked:input.value)!==initial.get(key))&&!confirm('تغییرات ذخیره‌نشده کنار گذاشته شود؟'))return false;
+      closeProperties();return true;
+    };
     function closeProperties(){layer?.remove();dialog.remove();}
     form.append(title,hint,status,actions,grid);dialog.append(form);
     sync();host.prepend(dialog);host.scrollTop=0;

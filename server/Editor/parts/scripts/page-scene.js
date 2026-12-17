@@ -40,6 +40,11 @@
   V.resolvePage=function(page,options){
     const scope=options&&Object.hasOwn(options,'nspScope')?options.nspScope:V.pageOwner(page);
     const scene=scopedScene(page,options);
+    if(scope&&page&&Object.hasOwn(page,'pageNumberControlId')){
+      const project=state.projectWorkspaces?.find(w=>w.data?.portfolios?.includes(scope))?.data||state;
+      const number=project?.pageNumberControls?.find(item=>item.id===page.pageNumberControlId);
+      return V.graphicsCore.scene.sharedPageNumber(page,scene,{id:scope.id,pageNumberDefinition:number||null});
+    }
     return V.graphicsCore.scene.sharedPageNumber(page,scene,scope,p=>scopedScene(p,options));
   };
   V.pageScene={layerKey,ownLayers,styleKeys:Object.freeze(styleKeys),getStyles,hasStyle,setStyle,resetStyle};

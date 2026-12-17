@@ -68,7 +68,7 @@ function closeTrayMenu(){
  trayMenuScope=null;
  if(trayMenuCleanup){const cleanup=trayMenuCleanup;trayMenuCleanup=null;cleanup();}
 }
-function openTrayMenu(editor,p,anchor,control){
+function openTrayMenu(editor,p,anchor,control,numberId){
  closeTrayMenu();
  const scope={owner:state,workspace:state.activeWorkspaceId,portfolio:p,id:control?.id};trayMenuScope=scope;
  const current=()=>tab==='visual'&&state===scope.owner&&state.activeWorkspaceId===scope.workspace&&state.activePortfolioId===p.id&&storeBy(p.id)===p&&(!control||collections(p).some(x=>x.id===scope.id));
@@ -79,7 +79,7 @@ function openTrayMenu(editor,p,anchor,control){
  }
  if(!control){
   menu.setAttribute('aria-label','Page Number');
-  action('Delete','delete',()=>{void V.editor.openPageNumber({remove:true});});
+  action('Delete','delete',()=>{void V.editor.openPageNumber({remove:true,numberId,legacy:!numberId});});
  }else{
   action('Delete','delete',()=>{void N.removeControl(p,control.id);});
   action('Refresh','refresh',()=>{if(control.type==='hotelContext')void N.refreshHotelContext?.(p,control.id);else{N.patch();V.editor.nspRefresh?.(p.pages.map(pg=>pg.id));}});
@@ -197,8 +197,12 @@ function patch(){
   pin.setAttribute('aria-pressed',String(trayPinned));
  }
  tray.append(pin);syncPin();
+ for(const item of state.pageNumberControls||[]){
+  const el=trayButton(item.name,'pageNumber',()=>void V.editor.openPageNumber({numberId:item.id}),{'data-nsp-page-number':item.id,'aria-label':'Page Number · '+item.name,'aria-pressed':p.pages.find(pg=>pg.id===V.editor.currentPage()?.pageId)?.pageNumberControlId===item.id});
+  el.oncontextmenu=e=>{e.preventDefault();e.stopPropagation();openTrayMenu(editor,p,el,null,item.id);};row.append(el);
+ }
  if(p.pageNumberDefinition||(!Object.hasOwn(p,'pageNumberDefinition')&&V.graphicsCore.scene.legacyNumberMaster(p))){
-  const number=trayButton('Page Number','pageNumber',()=>{void V.editor.openPageNumber();},{'data-nsp-page-number':'','aria-label':'Page Number'});
+  const number=trayButton((p.pageNumberDefinition?.name||'Page Number')+' (Default)','pageNumber',()=>{void V.editor.openPageNumber({legacy:true});},{'data-nsp-page-number':'','aria-label':'Page Number'});
   number.oncontextmenu=e=>{e.preventDefault();e.stopPropagation();openTrayMenu(editor,p,number,null);};
   row.append(number);
  }

@@ -1909,6 +1909,9 @@ function v290ImportScopedComponentRefs(portfolio,definitions){
 function v129PortfolioEnvelope(project,source){
  if(!source||!Array.isArray(source.pages))throw Error('پورتفولیوی انتخاب‌شده معتبر نیست.');
  const portfolio={id:source.id,name:source.name,pages:v13Copy(source.pages)};
+ const numberRefs=new Set(source.pages.map(pg=>pg.pageNumberControlId).filter(Boolean));
+ const pageNumberControls=v13Copy((project.data.pageNumberControls||[]).filter(n=>numberRefs.has(n.id)));
+ if(numberRefs.size!==pageNumberControls.length)throw Error('Missing Page Number reference.');
  if(Object.hasOwn(source,'pageNumberDefinition'))portfolio.pageNumberDefinition=v13Copy(source.pageNumberDefinition);
  if(typeof source.createdAt==='string')portfolio.createdAt=source.createdAt;
  // The selected portfolio owns its manual records and controls even when
@@ -1948,11 +1951,11 @@ function v129PortfolioEnvelope(project,source){
   privateImageCount:images.length,
   publicImageCount:shared.publicImages.length,
   componentCount:customComponents.length,
-  includedFields:['portfolio','imageLibrary','publicImages','customComponents','templates','templateCategories','styleLibrary'],
+  includedFields:['portfolio','pageNumberControls','imageLibrary','publicImages','customComponents','templates','templateCategories','styleLibrary'],
   excludedFields:['projectWorkspaces','otherPortfolios','otherProjectImages','globalTemplates','globalImageLibrary','backups']
  };
  return {app:'NSP Portfolio Builder',kind:'NSP-Portfolio-Backup',
-  schemaVersion:2,appVersion:window.V13.appVersion,portfolio,imageLibrary:images,customComponents,...shared,manifest};
+  schemaVersion:2,appVersion:window.V13.appVersion,portfolio,pageNumberControls,imageLibrary:images,customComponents,...shared,manifest};
 }
 async function v111ExportPortfolio(projectId,portfolioId){
  const project=v76ListProjects().find(p=>p.id===projectId);
@@ -2104,6 +2107,21 @@ async function v111ImportPortfolio(projectId){
    const shared=importBackupDependencies(dependencies,[clone],componentAdditions,assets,remap);
    shared.globalQueries=window.V13.nsp.prepareImportedQueries([clone],state);
    const next=v13Copy(target);
+   const importedNumbers=backup.kind==='NSP-Portfolio-Backup'?backup.pageNumberControls:backup.state?.pageNumberControls;
+   const refs=new Set(clone.pages.map(pg=>pg.pageNumberControlId).filter(Boolean));
+   if(refs.size){
+    if(!Array.isArray(importedNumbers))throw Error('Missing Page Number catalog.');
+    v13Unique(importedNumbers,'Page Number');
+    next.pageNumberControls??=[];
+    for(const id of refs){
+     const n=v363ValidatePageNumberDefinition(v13Copy(importedNumbers.find(x=>x.id===id)??null));
+     if(!n)throw Error('Missing Page Number.');
+     const base=n.name||'Page Number';let name=base,index=2;
+     while(next.pageNumberControls.some(x=>x.name.toLowerCase()===name.toLowerCase()))name=base.slice(0,90)+' '+index++;
+     n.id=uid();n.name=name;next.pageNumberControls.push(n);
+     for(const pg of clone.pages)if(pg.pageNumberControlId===id)pg.pageNumberControlId=n.id;
+    }
+   }
    next.portfolios.push(clone);
    next.imageLibrary=[...local,...additions];
    next.customComponents=[...(target.customComponents||[]),...componentAdditions];
@@ -2117,6 +2135,7 @@ async function v111ImportPortfolio(projectId){
    Object.assign(state,shared);
    // Keep the active portfolio's page-array alias intact. Only the newly imported
    // portfolio and the validated dependency catalogs are published.
+   if(refs.size){before.pageNumberControls=target.pageNumberControls;target.pageNumberControls=normalized.pageNumberControls;}
    target.portfolios=[...before.portfolios,normalized.portfolios.find(p=>p.id===clone.id)];
    const addedAssets=new Set(additions.map(a=>a.id)),addedDefs=new Set(componentAdditions.map(d=>d.id));
    target.imageLibrary=[...local,...normalized.imageLibrary.filter(a=>addedAssets.has(a.id))];

@@ -512,6 +512,13 @@
     let out=ge12RecoveryPanel(c);
     out+='<p class="muted v18-inheritance-note">'+(c.type==='page'&&r.locked?'این صفحه قفل است و مقادیر ذخیره‌شدهٔ آن ثابت می‌مانند.':'مقادیر «از '+parentName+'» با منبع به‌روز می‌شوند. تغییر هر گزینه فقط همان ویژگی را اختصاصی می‌کند.')+'</p>';
     if(c.type==='page'&&!catalogContext(c)&&geOwner(c)){
+      const controls=state.pageNumberControls||[],chosen=r.pageNumberControlId;
+      const options=[['','پیش‌فرض پورتفولیو'],['-','بدون شماره'],...controls.map(n=>['id:'+n.id,n.name])];
+      if(chosen&&!controls.some(n=>n.id===chosen))options.push(['id:'+chosen,'شماره در دسترس نیست']);
+      const current=chosen===undefined?'':chosen===null?'-':'id:'+chosen;
+      out+='<div class="v18-root-field"><label for="number-source">Page Number</label>'+
+        '<select id="number-source" style="width:100%" data-number-source data-page-owner="'+html(String(r.id))+'" '+disabled+'>'+
+        options.map(([value,label])=>'<option value="'+html(value)+'"'+(value===current?' selected':'')+'>'+html(label)+'</option>').join('')+'</select></div>';
       const mode=r.pageNumberVisibility||'inherit';
       out+='<div class="v18-root-field"><label for="page-number-visibility">نمایش شماره در این صفحه</label>'+
         '<select id="page-number-visibility" data-nsp-page-number-visibility data-page-owner="'+html(String(r.id))+'" '+disabled+'>'+

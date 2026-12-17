@@ -401,6 +401,11 @@ function v363ValidatePageNumberDefinition(value){
 }
 function v13NormalizeProject(input){
  const s=v13Copy(v13Record(input,'پروژه'));
+ if(s.pageNumberControls!==undefined){
+  if(!Array.isArray(s.pageNumberControls))throw Error('Invalid Page Number catalog');
+  v13Unique(s.pageNumberControls,'Page Number');
+  s.pageNumberControls=s.pageNumberControls.map(x=>v363ValidatePageNumberDefinition(x));
+ }
  if(s.imageLibrary!=null){if(!Array.isArray(s.imageLibrary))throw Error('Image Library must be an array');v13Unique(s.imageLibrary,'Image Library');for(const a of s.imageLibrary){a.name=v13Text(a.name,'Image','Image name');for(const n of ['width','height'])if(a[n]!=null)a[n]=v13Finite(a[n],1,'Image '+n,true);if(a.size!=null)a.size=v13Finite(a.size,0,'Image size');if(a.thumbnail!=null&&(typeof a.thumbnail!=='string'||!/^data:image\/(png|jpeg|webp);base64,/i.test(a.thumbnail)))throw Error('Invalid thumbnail');if(typeof a.src!=='string'||!/^data:image\/(png|jpeg|webp|gif);base64,/i.test(a.src))throw Error('Invalid library image');}}
 
  // V93 TASK-014: one shared style library, without project-level style definitions.
@@ -511,6 +516,7 @@ function v13NormalizeProject(input){
   throw Error('صفحه‌های ذخیره‌شده بدون پورتفولیوی مالک هستند؛ پیش از بازیابی، نسخهٔ خام را حفظ کنید.');
  for(const pfo of s.portfolios){pfo.name=v13Text(pfo.name,'پورتفولیو','نام پورتفولیو');if(!Array.isArray(pfo.pages))throw Error('صفحات پورتفولیو نامعتبر است.');v13Unique(pfo.pages,'صفحه');if(Object.hasOwn(pfo,'pageNumberDefinition'))pfo.pageNumberDefinition=v363ValidatePageNumberDefinition(pfo.pageNumberDefinition);for(const p of pfo.pages){
   p.title=v13Text(p.title,'صفحه','عنوان');p.body=v13Text(p.body,'','متن صفحه');p.image=v13Text(p.image,'','تصویر');p.chartLabels=v13Text(p.chartLabels,'','برچسب نمودار');p.chartValues=v13Text(p.chartValues,'','داده نمودار');
+  if(p.pageNumberControlId!=null)v13Id(p.pageNumberControlId,'Page Number');
   if(p.pageNumberVisibility!==undefined&&!['inherit','hidden','shown'].includes(p.pageNumberVisibility))throw Error('Invalid page number visibility.');
   if(p.designMode!=='independent')throw Error('این صفحه متعلق به معماری پیشین است.');
   if(p.pageTemplateId!=null)v13Id(p.pageTemplateId,'شناسه قالب اولیه صفحه');
