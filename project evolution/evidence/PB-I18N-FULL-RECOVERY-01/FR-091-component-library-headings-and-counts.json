@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-091",
+  "observedMainSha": "35c9a45b165d636a6af36b958156d58c3450f644",
+  "timestamp": "2026-12-17T19:14:08.714Z",
+  "version": "V512",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "512.0.0",
+    "managedInputSha256": "2ec5e2fc402ecab990e8f67b0de4f39c23bfd3da12994f530799a5ca561cf325",
+    "editorInputSha256": "40b824804d20fa25624c9b72714317450b4537fb73041d64b82567b064785d4d",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "22885ab35ad01288ac51239f02409835cb036a40efa13ba8f63e12e19fd1b97b"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr091-en-component-headings",
+        "caption": "English component groups show real registry count and the empty personal count.",
+        "sha256": "d0f46bc86cf84fafdcda90271b85739d04baf5cb47508a27393d998856443530"
+      },
+      {
+        "test": "fr091-fa-component-headings",
+        "caption": "Persian headings and localized counts retain system component names and the same inventory.",
+        "sha256": "519496aa5dee4e623e6e0ea84bd51da3b0fc1d2c146e354557564fd6e4ff1544"
+      }
+    ],
+    "builtinCountMatchesRenderedCards": 3,
+    "personalFixtureCount": 0,
+    "bilingualGroupTitlesAndCounts": true,
+    "namesAndSqliteUnaffectedByLocaleSwitch": true
+  },
+  "source": [
+    "server/Editor/parts/scripts/v137-page-first-model.js",
+    "server/Frontend/src/language.tsx"
+  ],
+  "files": [
+    {
+      "path": "server/Editor/parts/scripts/v137-page-first-model.js",
+      "before": "3d346811e01f84a4e571ffdb3ec2f51f46c80079"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "cadd65cd3206831eeca7b0a13198ac9a3f91e14f"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "98498abed9326fca7dc4b08592fd26c50ec9d9c8"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "4ebd9ca9085f121b1c867f7c80e2636758f6d4e3"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "24a1d4213e34927206e46a65241c3ad1c4adf3af"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "cb5e55a70b26da05edc5df2aca4c2f305e4b2067"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr091-en-component-headings.png",
+      "sha256": "d0f46bc86cf84fafdcda90271b85739d04baf5cb47508a27393d998856443530",
+      "caption": "English component groups show real registry count and the empty personal count."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr091-fa-component-headings.png",
+      "sha256": "519496aa5dee4e623e6e0ea84bd51da3b0fc1d2c146e354557564fd6e4ff1544",
+      "caption": "Persian headings and localized counts retain system component names and the same inventory."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

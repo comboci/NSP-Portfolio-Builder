@@ -848,7 +848,8 @@ function componentsPage(){
  const entries=components().filter(d=>!d.nspBase);
  const definitions=V.nsp?.definitionEditor?.list?.()||[];
  const copyButton=id=>'<button type="button" data-v137-action="copy-library-component" data-v137-id="'+html(id)+'">کپی</button>';
- const registry='<h3>کامپوننت‌های NSP ('+definitions.length+')</h3><div class="v227-component-grid">'+definitions.map(d=>{
+ const formatComponentCount=new Intl.NumberFormat('fa');
+ const registry='<h3 data-pb-component-count="builtin" data-pb-count="'+definitions.length+'">کامپوننت‌های NSP ('+formatComponentCount.format(definitions.length)+')</h3><div class="v227-component-grid">'+definitions.map(d=>{
   const id=html(d.id),published=d.nspStatus==='published';
   return '<article class="v227-component-item"><strong><bdi>'+html(d.name)+'</bdi> · v'+Number(d.nspVersion||1)+'</strong>'+
    '<small>'+(published?'منتشرشده':'پیش‌نویس')+'</small><div class="v227-component-actions">'+
@@ -857,7 +858,7 @@ function componentsPage(){
    '<button type="button" data-nsp-def-action="edit" data-nsp-def-id="'+id+'">ویرایش</button></div></article>';
  }).join('')+'</div>';
  return '<section class="panel v353-components-library"><h2>کامپوننت‌های من</h2>'+registry+
-  '<p role="status" data-library-copy-status aria-live="polite"></p><h3>کامپوننت‌های شخصی ('+entries.length+')</h3>'+
+  '<p role="status" data-library-copy-status aria-live="polite"></p><h3 data-pb-component-count="personal" data-pb-count="'+entries.length+'">کامپوننت‌های شخصی ('+formatComponentCount.format(entries.length)+')</h3>'+
   '<p class="muted">برای ساخت کامپوننت جدید، آبجکت‌های صفحه را انتخاب کنید و از منوی انتخاب «تبدیل انتخاب به کامپوننت» استفاده کنید. برای درج کامپوننت ذخیره‌شده روی نام آن کلیک کنید.</p>'+
   (entries.length?'<div class="v227-component-grid">'+entries.map(c=>
    '<div class="v227-component-item"><button type="button" class="v227-component-button" data-v137-action="insert-component" data-v137-id="'+html(c.id)+'" title="درج کامپوننت در صفحه">'+

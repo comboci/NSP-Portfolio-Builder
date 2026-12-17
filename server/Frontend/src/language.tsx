@@ -1652,13 +1652,14 @@ function translateTools(host:HTMLElement,en:boolean){
  const styleWeightOptions='.v93-style-library :is(select#v93-new-weight,select[data-v93-field=fontWeight]) option:is([value=normal],[value=bold])';
  const styleLibraryActions='.v93-style-library :is([data-v93-create],[data-v93-duplicate],[data-v93-delete],[data-ge13-layout-style],[data-ge27-reflow-style])';
  const fontPicker='[data-nsp-font-picker],dialog[data-font-dialog] :is(h3,label,input,textarea,select,p,summary,button)';
+ const componentsCount='.v353-components-library h3[data-pb-component-count][data-pb-count]';
  const portfolioCommands='.v223-pf-tree .v258-pf-actions > button,.v223-pf-tree .v223-pf-menu > button';
  const portfolioCardChrome='.v223-pf-tree .v223-pf-open,.v223-pf-tree [data-pb-portfolio-more],.v223-pf-tree [data-pb-portfolio-empty]';
  const portfolioPageHeadings='.v223-pf-tree .v225-page-grid > thead th[scope=col]';
  const portfolioPageControls='.v223-pf-tree .v225-no-pages,.v223-pf-tree .v232-page-row,.v223-pf-tree .v232-open-page,.v223-pf-tree [data-pb-page-template-status]';
  const portfolioCounts='.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]';
  const dictionary=en?words:faControls;
- const selectors=en?[tools,templateSearch,imageEditor,imageCount,styleLibraryGuide,styleLibraryField,styleWeightOptions,styleLibraryActions,styleEmpty,styleNameExample,fontPicker,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools+','+imageCount+','+imageEditor;
+ const selectors=en?[tools,templateSearch,imageEditor,imageCount,styleLibraryGuide,styleLibraryField,styleWeightOptions,styleLibraryActions,styleEmpty,styleNameExample,fontPicker,componentsCount,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools+','+imageCount+','+imageEditor;
  // Treat every authored editing subtree as content, including empty and
  // plaintext-only contenteditable. Inherited editing can start at the host.
  const protectedContent='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable],.pb-source';
@@ -1683,6 +1684,11 @@ function translateTools(host:HTMLElement,en:boolean){
   return Object.hasOwn(dictionary,label)?dictionary[label]:!en&&Object.hasOwn(officePersian,label)?officePersian[label]:en&&label.startsWith(usedPrefix)?'Reassign these pages first — '+label.slice(usedPrefix.length):label;
  };
  function uiText(el:Element,label:string){
+  if(en&&el.matches(componentsCount)){
+   const type=el.getAttribute('data-pb-component-count'),raw=el.getAttribute('data-pb-count')??'';
+   if((type==='builtin'||type==='personal')&&/^\d+$/.test(raw)&&Number.isSafeInteger(Number(raw)))
+    return (type==='builtin'?'NSP Components':'Personal Components')+' ('+imageCountFormat.format(Number(raw))+')';
+  }
   if(en&&el.matches(styleEmpty)&&label==='هنوز استایلی وجود ندارد.')return 'No styles yet.';
   if(en&&el.matches('.v93-style-library [data-ge27-reflow-style]')){
    const current=/^بازآرایی پورتفولیوی فعال \((\d+)\)$/.exec(label);
