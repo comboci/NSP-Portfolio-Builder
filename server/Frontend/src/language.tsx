@@ -239,6 +239,9 @@ const words:Record<string,string>={
  "رنگ نامعتبر است.": "Invalid color.",
  "ضخامت نامعتبر است.": "Invalid weight.",
  "ابتدا وضعیت ذخیره را تعیین تکلیف کنید.": "Resolve the pending save first.",
+ "بازآرایی Auto Layout همهٔ پورتفولیوهای پروژهٔ باز": "Reflow Auto Layout across the open project",
+ "کادر Auto Layout واکنشی متصل به این استایل یافت نشد.": "No reactive Auto Layout block is linked to this style.",
+ "بازآرایی Auto Layout در این محیط در دسترس نیست.": "Auto Layout reflow is unavailable in this workspace.",
  "جریان متن نیازمند بازآرایی برای این استایل در پورتفولیوی فعال وجود ندارد.": "No text flows require reflow for this style in the active portfolio.",
  "نمایش فهرست پروژه‌ها کامل نشد.": "Could not display the full project list.",
  "نام پروژه جدید:": "New project name:",
@@ -1245,6 +1248,18 @@ export function t(value:string){
  if(deleteImages)return 'Delete '+deleteImages[1]+(deleteImages[1]==='1'?' selected image?':' selected images?')+' Images in use will be kept.';
  const resetImageCounts=/^کتابخانه تصاویر عمومی و خصوصی پروژه فعلی و همه آلبوم‌های آنها ریست شوند\؟\n(\d+) تصویر خصوصی بدون وابستگی حذف و (\d+) تصویر \(تمام تصاویر عمومی و تصاویر خصوصی وابسته\) به‌صورت مخفی نگهداری می‌شوند\. فایل‌های اصلی روی دیسک و تصاویر خصوصی سایر پروژه‌ها حذف نمی‌شوند\.$/.exec(value);
  if(resetImageCounts)return 'Reset the public library, the current project’s private images, and their albums?\n'+resetImageCounts[1]+' unreferenced private image(s) will be removed. '+resetImageCounts[2]+' public or referenced private image(s) will be kept but hidden. Original files and other projects’ private images won’t be deleted.';
+ const styleRef=/^این استایل هنوز به (\d+) متن متصل است\.$/.exec(value);
+ if(styleRef)return 'This style is still linked to '+styleRef[1]+(styleRef[1]==='1'?' text object.':' text objects.');
+ const styleReflow=/^بازآرایی (\d+) جریان متن فقط در پورتفولیوی «([\s\S]*)» انجام شود؟ در اولین تعارض یا قفل، عملیات متوقف می‌شود\. هر جریان تاریخچهٔ مستقل خود را دارد\.$/.exec(value);
+ if(styleReflow)return 'Reflow '+styleReflow[1]+' text '+(styleReflow[1]==='1'?'flow':'flows')+' only in portfolio “'+styleReflow[2]+'”? The first conflict or lock stops the operation. Each flow has its own history.';
+ const stylePages=/^بازآرایی (\d+) صفحه در همهٔ پورتفولیوهای پروژهٔ باز؟ صفحات قفل‌شده، نامطمئن یا دارای سرریز ثبت نمی‌شوند\.$/.exec(value);
+ if(stylePages)return 'Reflow '+stylePages[1]+(stylePages[1]==='1'?' page':' pages')+' across the open project? Locked pages, pages with uncertain results, and pages with overflow will not be saved.';
+ const styleMetric=/^این استایل در (\d+) صفحهٔ دارای جریان در پروژهٔ باز استفاده می‌شود\. صفحات ادامه خودکار تغییر نمی‌کنند؛ پس از ذخیره فقط موارد قابل‌ویرایش را از طراح بازآرایی کنید\. تغییر استایل ثبت شود؟$/.exec(value);
+ if(styleMetric)return 'This style is used on '+styleMetric[1]+(styleMetric[1]==='1'?' page':' pages')+' with flowing text in the open project. Continuation pages will not update automatically. After saving, reflow only the editable pages in Designer. Save this change?';
+ const styleSaved=/^تأیید ذخیره: (\d+)؛ بدون تغییر: (\d+)؛ مسدود: (\d+)؛ ذخیره نامطمئن: (\d+)؛ بررسی‌نشده: (\d+)$/.exec(value);
+ if(styleSaved)return 'Saved: '+styleSaved[1]+' · Unchanged: '+styleSaved[2]+' · Blocked: '+styleSaved[3]+' · Save unconfirmed: '+styleSaved[4]+' · Not checked: '+styleSaved[5];
+ const styleFlowReport=/^بازآرایی تأییدشده: (\d+)؛ تغییرکرده یا رفع‌شده از قبل: (\d+)(?:؛ موارد هنوز نیازمند بررسی: (\d+))?؛ (عملیات متوقف شد|پایان عملیات)\.$/.exec(value);
+ if(styleFlowReport)return 'Reflow confirmed: '+styleFlowReport[1]+' · Changed or already resolved: '+styleFlowReport[2]+(styleFlowReport[3]===undefined?'':' · Needs review: '+styleFlowReport[3])+'. '+(styleFlowReport[4]==='عملیات متوقف شد'?'Operation stopped.':'Operation complete.');
  const shareDestination='شماره پروژه مقصد را انتخاب کنید:\n';
  if(value.startsWith(shareDestination))return 'Choose the destination project number:\n'+value.slice(shareDestination.length);
  const field=/^(پروژه‌ها|اشخاص|شرکت‌ها)(: فیلد (?:مرتب‌سازی|شرط) موجود نیست: )(.+)$/.exec(value);
@@ -1635,7 +1650,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const styleLibraryField='.v93-style-library label[data-pb-style-library-field]';
  const styleLibraryFieldLabels:Readonly<Record<string,string>>={name:'Name',fontFamily:'Font',newSize:'Size',fontSize:'Size (px)',color:'Color',fontWeight:'Weight'};
  const styleWeightOptions='.v93-style-library :is(select#v93-new-weight,select[data-v93-field=fontWeight]) option:is([value=normal],[value=bold])';
- const styleLibraryActions='.v93-style-library :is([data-v93-create],[data-v93-duplicate],[data-v93-delete])';
+ const styleLibraryActions='.v93-style-library :is([data-v93-create],[data-v93-duplicate],[data-v93-delete],[data-ge13-layout-style],[data-ge27-reflow-style])';
  const fontPicker='[data-nsp-font-picker],dialog[data-font-dialog] :is(h3,label,input,textarea,select,p,summary,button)';
  const portfolioCommands='.v223-pf-tree .v258-pf-actions > button,.v223-pf-tree .v223-pf-menu > button';
  const portfolioCardChrome='.v223-pf-tree .v223-pf-open,.v223-pf-tree [data-pb-portfolio-more],.v223-pf-tree [data-pb-portfolio-empty]';
@@ -1669,6 +1684,10 @@ function translateTools(host:HTMLElement,en:boolean){
  };
  function uiText(el:Element,label:string){
   if(en&&el.matches(styleEmpty)&&label==='هنوز استایلی وجود ندارد.')return 'No styles yet.';
+  if(en&&el.matches('.v93-style-library [data-ge27-reflow-style]')){
+   const current=/^بازآرایی پورتفولیوی فعال \((\d+)\)$/.exec(label);
+   if(current)return 'Reflow active portfolio ('+current[1]+')';
+  }
   if(en&&el.matches(styleNameExample)&&label==='عنوان اصلی')return 'Main Title';
   if(en&&el.matches(fontPicker)){
    if(Object.hasOwn(pickerEnglish,label))return pickerEnglish[label];

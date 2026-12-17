@@ -862,6 +862,7 @@ function v93StyleUses(id){
 }
 function v93StyleLibraryView(){
  const cards=v93Styles().map(s=>{
+  const reactiveTargets=ge13StyleTargets(state,s.id).length;
   const uses=v93StyleUses(s.id),attr='data-v93-style="'+esc(s.id)+'"';
   const pf=(state.portfolios||[]).find(p=>p.id===state.activePortfolioId),pending=vGeStaleStyleFlows(pf,s.id).length;
   const fieldId=key=>esc('v93-style-'+s.id+'-'+key);
@@ -875,7 +876,7 @@ function v93StyleLibraryView(){
    field('اندازه (px)','fontSize',s.fontSize,'number')+field('رنگ','color',s.color,'color')+
    '<div><label for="'+fieldId('fontWeight')+'" data-pb-style-library-field="fontWeight">ضخامت</label><select id="'+fieldId('fontWeight')+'" '+attr+' data-v93-field="fontWeight"><option value="normal" '+(s.fontWeight==='normal'?'selected':'')+'>معمولی</option><option value="bold" '+(s.fontWeight==='bold'?'selected':'')+'>ضخیم</option></select></div></div>'+
    '<div class="toolbar"><span class="muted" data-pb-style-library-uses="'+uses+'">متن‌های متصل: '+uses+' · تغییرات در همه پروژه‌ها جاری می‌شود.</span>'+
-   '<button class="btn" type="button" data-ge13-layout-style="'+esc(s.id)+'" '+(vGeStyleBatch?'disabled':'')+'>بازآرایی Auto Layout همهٔ پورتفولیوهای پروژهٔ باز</button>'+
+   '<button class="btn" type="button" data-ge13-layout-style="'+esc(s.id)+'" '+(!reactiveTargets?'disabled title="کادر Auto Layout واکنشی متصل به این استایل یافت نشد."':vGeStyleBatch?'disabled':'')+'>بازآرایی Auto Layout همهٔ پورتفولیوهای پروژهٔ باز</button>'+
    (pending?'<button class="btn" type="button" data-ge27-reflow-style="'+esc(s.id)+'" '+(vGeStyleBatch?'disabled':'')+'>بازآرایی پورتفولیوی فعال ('+pending+')</button>':'')+
    '<button class="btn" type="button" data-v93-duplicate="'+esc(s.id)+'">تکثیر استایل</button>'+
    '<button class="btn danger" type="button" data-v93-delete="'+esc(s.id)+'" '+(uses?'disabled title="ابتدا اتصال متن‌ها را بردارید"':'')+'>حذف</button></div></article>';
@@ -963,14 +964,18 @@ async function vGeReflowStyleInPortfolio(id){
    (remaining===null?'': '؛ موارد هنوز نیازمند بررسی: '+remaining)+(stopped?'؛ عملیات متوقف شد.':'؛ پایان عملیات.'));
  }
 }
-async function ge13ReflowLayoutStyle(id){
- const V=window.V13,owner=state,workspace=owner.activeWorkspaceId,metrics=vGeStyleMetrics(id);
- if(vGeStyleBatch||tab!=='v93styles'||!metrics||!v93CanChangeStyles()||!V.geLayout?.applyStylePage)return;
- const tasks=(owner.portfolios||[]).flatMap(p=>(p.pages||[]).filter(page=>{
+function ge13StyleTargets(owner,id){
+ return (owner.portfolios||[]).flatMap(p=>(p.pages||[]).filter(page=>{
    const list=page.visualObjects||[],roots=new Set(list.filter(o=>o.type==='block'&&o.geAutoLayout?.reactive&&o.geAutoLayout.fitTextHeight).map(o=>o.id));
    return list.some(o=>o.type==='text'&&o.styleId===id&&roots.has(o.blockId));
  }).map(page=>({portfolio:p,id:page.id})));
+}
+async function ge13ReflowLayoutStyle(id){
+ const V=window.V13,owner=state,workspace=owner.activeWorkspaceId,metrics=vGeStyleMetrics(id);
+ if(vGeStyleBatch||tab!=='v93styles'||!metrics||!v93CanChangeStyles())return;
+ const tasks=ge13StyleTargets(owner,id);
  if(!tasks.length)return alert('کادر Auto Layout واکنشی متصل به این استایل یافت نشد.');
+ if(!V.geLayout?.applyStylePage)return alert('بازآرایی Auto Layout در این محیط در دسترس نیست.');
  if(!confirm('بازآرایی '+tasks.length+' صفحه در همهٔ پورتفولیوهای پروژهٔ باز؟ صفحات قفل‌شده، نامطمئن یا دارای سرریز ثبت نمی‌شوند.'))return;
  const run={owner,workspace};vGeStyleBatch=run;
  let done=0,unchanged=0,blocked=0,unconfirmed=0;

@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-089",
+  "observedMainSha": "a857ef97caca4a8b0a6e094d4558a65e22a26791",
+  "timestamp": "2026-12-17T18:53:43.642Z",
+  "version": "V511",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "511.0.0",
+    "managedInputSha256": "3856dafd7a02b876ff3c28964970cf837553f1cb899421794a1b1382e1a1fb63",
+    "editorInputSha256": "b06eca9a9d02a8ef487002bfb1fc5b37e03503779f54d8a2c33703b318c25ff2",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "782ccd8ca0bb9b1794b278f8591b72a90ed9404b15f90793f88c036c394f740c"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr089-en-no-dependencies",
+        "caption": "English bulk-reflow explains why it is disabled with no linked layout; no SQLite write.",
+        "sha256": "8a54ef55f248c7f6946b014ba0c22c6b29dacb61d31391286280f1d15f855146"
+      },
+      {
+        "test": "fr089-en-style-links",
+        "caption": "English linked-object status, protected deletion, and localized reflow controls.",
+        "sha256": "ed0f304426d65dd7f20de24de85edd7eac888973d81d1acb112414be2fd2a366"
+      },
+      {
+        "test": "fr089-fa-style-links",
+        "caption": "Persian dependency indicators preserve the same link, document and style values.",
+        "sha256": "34ee69c868c2c012770afa5b03e7a68716d54653ca6d7df49e2be2f67af80acd"
+      }
+    ],
+    "noDependencyBulkActionDisabledWithLocalizedReason": true,
+    "linkedStyleDeleteDisabledBothLocales": true,
+    "activePortfolioReflowPromptPreservedAuthoredNameAndCancelled": true,
+    "sqliteUnchangedByCancelledReflowAndLocaleSwitch": true,
+    "completedBulkWrite": "NOT_RUN; this task validates messages, not mutating documents."
+  },
+  "source": [
+    "Actual EN/FA Chrome showed protected deletion for a linked style and disabled bulk reflow with a reason when no reactive targets exist. The defect was a visibly enabled no-op; the same computed target set now gates the control and action.",
+    "Actual active-portfolio reflow confirmation preserved the authored mixed-script portfolio name; cancelling it and switching locale did not write SQLite. A completed bulk reflow write was not exercised."
+  ],
+  "files": [
+    {
+      "path": "deployment.manifest.json",
+      "before": "abee9b23b263d6e5401077ce332e8c960c2db011"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "8e537f9622a3952de7f7d57f2e38a51aac226b91"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "ce0948b4bd9544640851a5366b1fe60a309e2a08"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "cc6930c4e2f404d02068f5578e356a3784e53b23"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "3de77f56a950184cf55bdd9a8040da97014ee256"
+    },
+    {
+      "path": "server/Editor/parts/scripts/app-bootstrap.js",
+      "before": "99ff601281c8342e92bf3bf02fcd123638420f87"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr089-en-no-dependencies.png",
+      "sha256": "8a54ef55f248c7f6946b014ba0c22c6b29dacb61d31391286280f1d15f855146",
+      "caption": "English bulk-reflow explains why it is disabled with no linked layout; no SQLite write."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr089-en-style-links.png",
+      "sha256": "ed0f304426d65dd7f20de24de85edd7eac888973d81d1acb112414be2fd2a366",
+      "caption": "English linked-object status, protected deletion, and localized reflow controls."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr089-fa-style-links.png",
+      "sha256": "34ee69c868c2c012770afa5b03e7a68716d54653ca6d7df49e2be2f67af80acd",
+      "caption": "Persian dependency indicators preserve the same link, document and style values."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
