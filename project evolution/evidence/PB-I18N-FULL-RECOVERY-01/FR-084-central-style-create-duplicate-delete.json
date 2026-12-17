@@ -1,0 +1,103 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-084",
+  "observedMainSha": "e894108d36878cb3d0f8704c4800826c4a170ed4",
+  "timestamp": "2026-12-17T18:26:00.295Z",
+  "version": "V506",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "506.0.0",
+    "managedInputSha256": "492071aff55c7cd13547ad7280977c18bfab9fc0ce392bb4cb4cffb0e5be2f1d",
+    "editorInputSha256": "4cc367f7d6d49de271505e879ad8f81246028216a53737c51918994d263fa81d",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "7d04b8947cf8e8f58c02f46f8ae95fdfddfc1a4fcffd2e8cb4017371fbf00c2c"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr084-en-duplicate-command",
+        "caption": "Duplicate style prompt in en; synthetic names preserved.",
+        "sha256": "78f137f8d8466e68a14e5c04cd72ea3ecf664e8034a170740003a36f3aab4a45"
+      },
+      {
+        "test": "fr084-fa-duplicate-command",
+        "caption": "Duplicate style prompt in fa; synthetic names preserved.",
+        "sha256": "2108d3916b2914d1a5efd80fb6cac009159f0d2b58484ad2813fe663ba4683c2"
+      },
+      {
+        "test": "fr084-fa-delete-confirm",
+        "caption": "Persian delete confirmation preserves the actual user-defined name.",
+        "sha256": "eb325c9aeca23454b1c9ca5f822fb8b77443f53f6ea751f1697602373b62bb11"
+      },
+      {
+        "test": "fr084-en-delete-confirm",
+        "caption": "English destructive confirmation names only the synthetic duplicate; source remains.",
+        "sha256": "c6ee87bcaa677dd71b5df220fd6339186e2418fdc65e9b7ec8a44720c603780f"
+      }
+    ],
+    "createdAndEditedViaUi": true,
+    "cancelledDuplicateNoWrite": true,
+    "uniqueCopyId": true,
+    "copiedVisualFieldsButNoBindings": true,
+    "styleDeleteConfirmationLocalizedAndCancelledInFa": true,
+    "onlySyntheticCopyDeletedInEn": true,
+    "nativeDialogOpened": false
+  },
+  "source": [
+    "Real browser confirmed create/edit, cancelled duplicate, created independent duplicate, cancelled Persian deletion and deleted only the duplicate in English.",
+    "Legacy style library now uses shared React prompt and confirmation with owner revalidation; fallback remains only for standalone legacy host.",
+    "Linked references and source style not changed by copying; document application tested separately in FR-090."
+  ],
+  "files": [
+    {
+      "path": "deployment.manifest.json",
+      "before": "9eb9e8e764051834fad56b17fb6c57399632dd5e"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "85b116e0ce57ba7c826d8711f0067b9253c06ce2"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "e53e0e6da8c52f6c8923615f764ceca43c51f1a6"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "b4b8bef0ba8c0ed471c07a2979ad3afc3c99d2ba"
+    },
+    {
+      "path": "server/Editor/parts/scripts/app-bootstrap.js",
+      "before": "6dded228f58a3fbfcee3141ba62014284d65c94b"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "b0c0fd431282cd620b7e1ddca266987b66906ec2"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr084-en-duplicate-command.png",
+      "sha256": "78f137f8d8466e68a14e5c04cd72ea3ecf664e8034a170740003a36f3aab4a45",
+      "caption": "Duplicate style prompt in en; synthetic names preserved."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr084-fa-duplicate-command.png",
+      "sha256": "2108d3916b2914d1a5efd80fb6cac009159f0d2b58484ad2813fe663ba4683c2",
+      "caption": "Duplicate style prompt in fa; synthetic names preserved."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr084-fa-delete-confirm.png",
+      "sha256": "eb325c9aeca23454b1c9ca5f822fb8b77443f53f6ea751f1697602373b62bb11",
+      "caption": "Persian delete confirmation preserves the actual user-defined name."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr084-en-delete-confirm.png",
+      "sha256": "c6ee87bcaa677dd71b5df220fd6339186e2418fdc65e9b7ec8a44720c603780f",
+      "caption": "English destructive confirmation names only the synthetic duplicate; source remains."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

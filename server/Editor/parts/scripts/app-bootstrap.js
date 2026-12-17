@@ -877,6 +877,7 @@ function v93StyleLibraryView(){
    '<div class="toolbar"><span class="muted" data-pb-style-library-uses="'+uses+'">متن‌های متصل: '+uses+' · تغییرات در همه پروژه‌ها جاری می‌شود.</span>'+
    '<button class="btn" type="button" data-ge13-layout-style="'+esc(s.id)+'" '+(vGeStyleBatch?'disabled':'')+'>بازآرایی Auto Layout همهٔ پورتفولیوهای پروژهٔ باز</button>'+
    (pending?'<button class="btn" type="button" data-ge27-reflow-style="'+esc(s.id)+'" '+(vGeStyleBatch?'disabled':'')+'>بازآرایی پورتفولیوی فعال ('+pending+')</button>':'')+
+   '<button class="btn" type="button" data-v93-duplicate="'+esc(s.id)+'">تکثیر استایل</button>'+
    '<button class="btn danger" type="button" data-v93-delete="'+esc(s.id)+'" '+(uses?'disabled title="ابتدا اتصال متن‌ها را بردارید"':'')+'>حذف</button></div></article>';
  }).join('');
  return '<section class="v93-style-library"><h2>کتابخانه استایل مرکزی</h2>'+
@@ -1009,12 +1010,29 @@ async function v93EditStyle(id,field,value){
  }
  catch(e){alert(e.message);render();}
 }
+async function v93DuplicateStyle(id){
+ if(tab!=='v93styles'||!v93CanChangeStyles()||!v329CanMutate())return;
+ const owner=state,workspaceId=owner.activeWorkspaceId,source=v93FindStyle(id);
+ if(!source)return;
+ const ask=window.V13?.ui?.promptAsync;
+ const name=ask?await ask('نام استایل جدید برای تکثیر:',''):await prompt('نام استایل جدید برای تکثیر:','');
+ if(name==null||tab!=='v93styles'||state!==owner||owner.activeWorkspaceId!==workspaceId||
+    v93FindStyle(id)!==source||!v93CanChangeStyles()||!v329CanMutate())return;
+ const draft={id:'style-'+uid(),name,fontFamily:source.fontFamily,fontSize:source.fontSize,color:source.color,fontWeight:source.fontWeight};
+ try{v93ValidateStyle(draft);const before=v13Copy(v93Styles());v93Styles().push(draft);await v93SaveStyles(before);}
+ catch(error){alert(error.message);}
+}
 async function v93DeleteStyle(id){
- if(!v93CanChangeStyles())return;
- const st=v93FindStyle(id);if(!st)return;const uses=v93StyleUses(id);
+ if(tab!=='v93styles'||!v93CanChangeStyles()||!v329CanMutate())return;
+ const owner=state,workspaceId=owner.activeWorkspaceId,st=v93FindStyle(id);
+ if(!st)return;
+ const uses=v93StyleUses(id);
  if(uses){alert('این استایل هنوز به '+uses+' متن متصل است.');return;}
- if(!confirm('استایل «'+st.name+'» حذف شود؟'))return;
- const before=v13Copy(v93Styles());state.styleLibrary=v93Styles().filter(x=>x.id!==id);v93SaveStyles(before);
+ const message='استایل «'+st.name+'» حذف شود؟', ask=window.V13?.ui?.confirmAsync;
+ if(!(ask?await ask(message):confirm(message)))return;
+ if(tab!=='v93styles'||state!==owner||owner.activeWorkspaceId!==workspaceId||v93FindStyle(id)!==st||
+    !v93CanChangeStyles()||!v329CanMutate()||v93StyleUses(id))return;
+ const before=v13Copy(v93Styles());state.styleLibrary=v93Styles().filter(x=>x.id!==id);await v93SaveStyles(before);
 }
 menuGroups[0][1].push(['v93styles','کتابخانه استایل مرکزی']);
 document.addEventListener('click',e=>{
@@ -1023,6 +1041,8 @@ document.addEventListener('click',e=>{
  const reflow=e.target.closest('[data-ge27-reflow-style]');
  if(reflow&&!reflow.disabled){e.preventDefault();void vGeReflowStyleInPortfolio(reflow.dataset.ge27ReflowStyle);return;}
  if(e.target.closest('[data-v93-create]'))v93AddStyle();
+ const duplicate=e.target.closest('[data-v93-duplicate]');
+ if(duplicate&&!duplicate.disabled){void v93DuplicateStyle(duplicate.dataset.v93Duplicate);return;}
  const button=e.target.closest('[data-v93-delete]');
  if(button&&!button.disabled)v93DeleteStyle(button.dataset.v93Delete);
 });
