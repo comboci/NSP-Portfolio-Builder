@@ -1,0 +1,463 @@
+{
+  "task": "RR-416",
+  "scope": "Fresh exact V443 normal context interaction and explicit browser-coordinated draft discard; strict BLOCKED remains",
+  "input": {
+    "main": "0c3bea0f4a6993bd1c2299aec8a7f8a1f48c64f5",
+    "tree": "de2ae4fa2155fa3f67a771fc3bff38b0b9a61678",
+    "product": "443a50039d8d7bcab625c2d00467b4ad9436e49b",
+    "mainDiffOnlyAuditPaths": 14
+  },
+  "artifact": {
+    "dll": "4cb556f95996f07884951a5412791abe1f5ff91e88e1873f03808f118c313c2e",
+    "manifestSHA256": "b374721e81a6bac5b14aa3516cb7c128abbf50c9f234d8f3dee0224ad795658c",
+    "nativeEditorSHA256": "6cafa9856031c449fbd12ba46b761d42a3cb05e18c7862842b33ff9fed83b44e",
+    "nativeArtifactCount": 16,
+    "independentNodeVerifierPassed": true
+  },
+  "environment": "Real local exact-source V443 native .NET 10 build, genuine Chromium 151 and isolated SQLite schema 3 on loopback only. Ordinary right mouse key, Escape, Ctrl+Enter; browser DevTools Input.imeSetComposition and Input.insertText simulate IME, no physical keyboard OS IME or external calls. No hidden methods invoked or bypassing the ordinary UI.",
+  "run": {
+    "status": "OBSERVED",
+    "audit": "0c3bea0f4a6993bd1c2299aec8a7f8a1f48c64f5",
+    "product": "443a50039d8d7bcab625c2d00467b4ad9436e49b",
+    "dll": "4cb556f95996f07884951a5412791abe1f5ff91e88e1873f03808f118c313c2e",
+    "seed": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+    "scope": "actual V443 browser/CDP composition simulation and normal browser keyboard actions; physical OS IME not exercised",
+    "photos": [
+      {
+        "name": "RR416-V443-preedit-before-context",
+        "sha256": "96cffc0b8ba948414dcfc8e9aa61d9682b3d1323fab89daf2cde08b1d4d31e63",
+        "bytes": 4153
+      },
+      {
+        "name": "RR416-V443-context-preserved-active-preedit",
+        "sha256": "96cffc0b8ba948414dcfc8e9aa61d9682b3d1323fab89daf2cde08b1d4d31e63",
+        "bytes": 4153
+      },
+      {
+        "name": "RR416-V443-before-explicit-discard",
+        "sha256": "f3c57d6d9e512907813b457d5a65ce6b7f5f808066faa3d27437c7930c05cda4",
+        "bytes": 3925
+      },
+      {
+        "name": "RR416-V443-discard-saved-status-without-write",
+        "sha256": "518678981a8ba588a7d2efc7a69b742f05edf065250c7fc95d4d68cf2a8d9371",
+        "bytes": 1089
+      },
+      {
+        "name": "RR416-V443-final-exact-Persian-after-reload",
+        "sha256": "cb8b1807f2ec6a5f8c1a1428e93aa035bb6998160843abf8687a74cdaa1070ae",
+        "bytes": 3520
+      }
+    ],
+    "http": [
+      {
+        "method": "PUT",
+        "path": "/api/v1/pages",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/pages",
+        "status": 200
+      }
+    ],
+    "checks": {
+      "pendingSamePageContext": {
+        "rightClickReachedOwnedSibling": true,
+        "pointerActualHitBeforeDispatch": {
+          "x": 527.25,
+          "y": 485.8,
+          "hit": "rr117-sibling"
+        },
+        "screenHitSamples": {
+          "pts": [
+            {
+              "x": 527.25,
+              "y": 485.8,
+              "hit": "rr117-sibling"
+            },
+            {
+              "x": 527.25,
+              "y": 495,
+              "hit": "rr117-sibling"
+            },
+            {
+              "x": 527.25,
+              "y": 504.2,
+              "hit": "rr117-sibling"
+            },
+            {
+              "x": 563.5,
+              "y": 485.8,
+              "hit": "rr117-sibling"
+            },
+            {
+              "x": 563.5,
+              "y": 495,
+              "hit": "rr117-sibling"
+            },
+            {
+              "x": 563.5,
+              "y": 504.2,
+              "hit": "rr117-sibling"
+            },
+            {
+              "x": 599.75,
+              "y": 485.8,
+              "hit": "rr117-sibling"
+            },
+            {
+              "x": 599.75,
+              "y": 495,
+              "hit": "rr117-sibling"
+            },
+            {
+              "x": 599.75,
+              "y": 504.2,
+              "hit": "rr117-sibling"
+            }
+          ]
+        },
+        "trail": [
+          {
+            "type": "pointerdown",
+            "trust": true,
+            "button": 0,
+            "objectId": "rr117-target",
+            "targetTag": "DIV",
+            "dataV18": false
+          },
+          {
+            "type": "pointerup",
+            "trust": true,
+            "button": 0,
+            "objectId": null,
+            "targetTag": "DIV",
+            "dataV18": false
+          },
+          {
+            "type": "blur",
+            "trust": true,
+            "button": null,
+            "objectId": null,
+            "targetTag": "DIV",
+            "dataV18": false
+          },
+          {
+            "type": "focusout",
+            "trust": true,
+            "button": null,
+            "objectId": null,
+            "targetTag": "DIV",
+            "dataV18": false
+          },
+          {
+            "type": "pointerdown",
+            "trust": true,
+            "button": 0,
+            "objectId": "rr117-target",
+            "targetTag": "DIV",
+            "dataV18": false
+          },
+          {
+            "type": "blur",
+            "trust": true,
+            "button": null,
+            "objectId": null,
+            "targetTag": "DIV",
+            "dataV18": false
+          },
+          {
+            "type": "focusout",
+            "trust": true,
+            "button": null,
+            "objectId": null,
+            "targetTag": "DIV",
+            "dataV18": false
+          },
+          {
+            "type": "pointerup",
+            "trust": true,
+            "button": 0,
+            "objectId": null,
+            "targetTag": "DIV",
+            "dataV18": false
+          },
+          {
+            "type": "pointerdown",
+            "trust": true,
+            "button": 2,
+            "objectId": "rr117-sibling",
+            "targetTag": "DIV",
+            "dataV18": false
+          },
+          {
+            "type": "contextmenu",
+            "trust": true,
+            "button": 2,
+            "objectId": "rr117-sibling",
+            "targetTag": "DIV",
+            "dataV18": false
+          },
+          {
+            "type": "pointerup",
+            "trust": true,
+            "button": 2,
+            "objectId": "rr117-sibling",
+            "targetTag": "DIV",
+            "dataV18": false
+          }
+        ],
+        "tracked": [
+          {
+            "type": "compositionstart",
+            "trust": true,
+            "data": "متن شاهد ۱۱۷",
+            "isComposing": null,
+            "key": null
+          },
+          {
+            "type": "compositionupdate",
+            "trust": true,
+            "data": "در حال ترکیب هنگام منوی همسایه",
+            "isComposing": null,
+            "key": null
+          },
+          {
+            "type": "beforeinput",
+            "trust": true,
+            "data": "در حال ترکیب هنگام منوی همسایه",
+            "isComposing": true,
+            "key": null
+          },
+          {
+            "type": "input",
+            "trust": true,
+            "data": "در حال ترکیب هنگام منوی همسایه",
+            "isComposing": true,
+            "key": null
+          }
+        ],
+        "visible": true,
+        "shown": "در حال ترکیب هنگام منوی همسایه",
+        "after": {
+          "rev": 5,
+          "rootSHA": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "folio": "portfolio-original",
+          "pageIds": [
+            "rr117-page",
+            "rr117-second"
+          ],
+          "pageRev": null,
+          "text": "متن شاهد ۱۱۷",
+          "pageSHA": "d4d8d165595180ef2c3cbc3860237c6100e203a3b1b67090640d4d2c42d93b75",
+          "siblingSHA": "42f40c5643a74dc889c98ea231804fb4fba832d12708446a59a06a0207ab921b",
+          "secondPageSHA": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "locked": false,
+          "objectLocked": false,
+          "integrity": "ok",
+          "fk": []
+        },
+        "before": {
+          "rev": 5,
+          "rootSHA": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "folio": "portfolio-original",
+          "pageIds": [
+            "rr117-page",
+            "rr117-second"
+          ],
+          "pageRev": null,
+          "text": "متن شاهد ۱۱۷",
+          "pageSHA": "d4d8d165595180ef2c3cbc3860237c6100e203a3b1b67090640d4d2c42d93b75",
+          "siblingSHA": "42f40c5643a74dc889c98ea231804fb4fba832d12708446a59a06a0207ab921b",
+          "secondPageSHA": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "locked": false,
+          "objectLocked": false,
+          "integrity": "ok",
+          "fk": []
+        },
+        "notices": {
+          "state": "composition",
+          "label": "ترکیب حروف کامل نشده"
+        },
+        "menu": [],
+        "api": [],
+        "officialCompositionSimulation": true,
+        "classification": "Pending composition preserved during trusted right-click on actual sibling; no write"
+      },
+      "explicitDiscard": {
+        "pendingBefore": {
+          "state": "composition",
+          "label": "ترکیب حروف کامل نشده"
+        },
+        "restored": {
+          "state": "saved",
+          "label": "ذخیره‌شده"
+        },
+        "exactBaselineReadback": true,
+        "writes": 0,
+        "events": [
+          {
+            "type": "compositionstart",
+            "trust": true,
+            "data": "عبارت فارسی تأییدشده پس از زمینه",
+            "isComposing": null,
+            "key": null
+          },
+          {
+            "type": "compositionupdate",
+            "trust": true,
+            "data": "این پیش‌نویس باید صریحاً کنار گذاشته شود",
+            "isComposing": null,
+            "key": null
+          },
+          {
+            "type": "beforeinput",
+            "trust": true,
+            "data": "این پیش‌نویس باید صریحاً کنار گذاشته شود",
+            "isComposing": true,
+            "key": null
+          },
+          {
+            "type": "input",
+            "trust": true,
+            "data": "این پیش‌نویس باید صریحاً کنار گذاشته شود",
+            "isComposing": true,
+            "key": null
+          },
+          {
+            "type": "compositionupdate",
+            "trust": true,
+            "data": "پیش‌نویس کامل برای حذف صریح",
+            "isComposing": null,
+            "key": null
+          },
+          {
+            "type": "beforeinput",
+            "trust": true,
+            "data": "پیش‌نویس کامل برای حذف صریح",
+            "isComposing": true,
+            "key": null
+          },
+          {
+            "type": "input",
+            "trust": true,
+            "data": "پیش‌نویس کامل برای حذف صریح",
+            "isComposing": true,
+            "key": null
+          },
+          {
+            "type": "compositionend",
+            "trust": false,
+            "data": "پیش‌نویس کامل برای حذف صریح",
+            "isComposing": null,
+            "key": null
+          },
+          {
+            "type": "blur",
+            "trust": true,
+            "data": null,
+            "isComposing": null,
+            "key": null
+          },
+          {
+            "type": "keydown",
+            "trust": true,
+            "data": null,
+            "isComposing": false,
+            "key": "Escape"
+          }
+        ]
+      },
+      "final": {
+        "exact": {
+          "rev": 7,
+          "rootSHA": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "project": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "folio": "portfolio-original",
+          "pageIds": [
+            "rr117-page",
+            "rr117-second"
+          ],
+          "pageRev": 7,
+          "text": "متن نهایی فارسی پس از کنارگذاری صریح",
+          "pageSHA": "7eee0ace13159df20b56ba5e37714768cd1cc15aaf2dd400fde058fc18199640",
+          "siblingSHA": "42f40c5643a74dc889c98ea231804fb4fba832d12708446a59a06a0207ab921b",
+          "secondPageSHA": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "locked": false,
+          "objectLocked": false,
+          "integrity": "ok",
+          "fk": []
+        },
+        "api": [
+          {
+            "method": "PUT",
+            "path": "/api/v1/pages",
+            "status": 200
+          }
+        ],
+        "pageLockControlsInActualEditor": {
+          "pageLockCandidates": [],
+          "visibleLayerLocks": 0
+        },
+        "physicalOSIME": false
+      }
+    },
+    "health": {
+      "status": "ready",
+      "service": "NSP.Portfolio.Server",
+      "schema": 3,
+      "databaseProvider": "SQLite",
+      "version": "443.0.0",
+      "browserVersion": 443,
+      "protocol": "http",
+      "releaseId": null,
+      "commit": null
+    },
+    "browser": "151.0.7922.34",
+    "utc": "2026-12-17T01:45:08.864Z"
+  },
+  "photos": [
+    {
+      "filename": "RR416-V443-final-exact-Persian-after-reload.png",
+      "bytes": 3520,
+      "sha256": "cb8b1807f2ec6a5f8c1a1428e93aa035bb6998160843abf8687a74cdaa1070ae",
+      "git": "86c6d3841f81c0f81218260b84d6249531d43f9e"
+    },
+    {
+      "filename": "RR416-V443-discard-saved-status-without-write.png",
+      "bytes": 1089,
+      "sha256": "518678981a8ba588a7d2efc7a69b742f05edf065250c7fc95d4d68cf2a8d9371",
+      "git": "6c5bac128fdb521fe692da5ae6834849d1482cd8"
+    },
+    {
+      "filename": "RR416-V443-before-explicit-discard.png",
+      "bytes": 3925,
+      "sha256": "f3c57d6d9e512907813b457d5a65ce6b7f5f808066faa3d27437c7930c05cda4",
+      "git": "f11046881932c21ad25a7d890605966a78546e95"
+    },
+    {
+      "filename": "RR416-V443-context-preserved-active-preedit.png",
+      "bytes": 4153,
+      "sha256": "96cffc0b8ba948414dcfc8e9aa61d9682b3d1323fab89daf2cde08b1d4d31e63",
+      "git": "94dac4b1115f678a9bbc37f90651106358138171"
+    },
+    {
+      "filename": "RR416-V443-preedit-before-context.png",
+      "bytes": 4153,
+      "sha256": "96cffc0b8ba948414dcfc8e9aa61d9682b3d1323fab89daf2cde08b1d4d31e63",
+      "git": "94dac4b1115f678a9bbc37f90651106358138171"
+    }
+  ],
+  "comparisons": [
+    "First attempted aim used pre-activation geometry and trusted right-click hit canvas, not owned sibling, so it was not a sibling proof. Composition and DB remained unchanged; corrected browser-only read hit-test after activation using actual shadow root at the chosen point. Final run validates sibling identity synchronously in native event.",
+    "Exact current editor still has no visible page-level `[data-page-lock]` route under this tested normal rendering. No menu opened on genuine guarded context gesture during pending composition. Historical separate Layers object-lock case is not page-level reset or fresh V443 proof.",
+    "Explicit browser IME completion then ordinary Escape clears pending/dirty state and makes DB-matching saved indicator, no network mutation. Two deliberately accepted Ctrl+Enter ordinary writes, final rev7 contains exact expected text and neighbor/page SHA unaffected. No stale reset, genuine loss or product patch proved."
+  ],
+  "unrun": [
+    "Ordinary active resetAll, resetSelection or legacy page-level lock while preedit still pending were not reached; retained old isolated detached stale flag evidence only.",
+    "Physical OS IME and unrelated project/template/canvas tool workflows not exercised."
+  ]
+}

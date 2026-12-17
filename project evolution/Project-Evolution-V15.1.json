@@ -17207,7 +17207,7 @@
         "Use real exact native editor in isolated Chromium/SQLite with an ordinary Persian composition and record selected page/text.",
         "Check normal selection/context/lock actions while preedit is pending, then complete and save; separately test explicitly allowed discard and record visual status and persistence."
       ],
-      "observed": "Six detached exact-function controls observed old composing/draft flag even after the inline object was cleared. Product reachability, actual data loss, and UI result were not established; no change applied.",
+      "observed": "Six detached exact-function controls observed old composing/draft flag even after the inline object was cleared. Product reachability, actual data loss, and UI result were not established; no change applied. Exact V443 native Chromium with real isolated SQLite: trusted right-click hit the intended sibling during Persian CDP preedit, with active text and composition indicator retained, no context menu and no write at rev5. Controlled completion then explicit Escape restored the saved indicator with no write and exact DB baseline. Two deliberate ordinary saves returned Pages PUT200, final rev7 and exact Persian text after reload; sibling and peer page digests were unchanged, integrity/FKs clean. Legacy active reset and page-level lock not reached; physical OS IME not tested, no product patch, strict BLOCKED.",
       "expected": "Protected ordinary context action retains active draft/prompt and causes no PUT; genuine explicit discard clears abandoned flag only. Subsequent true completion and save persist exact text with unaffected neighboring records. Capture actual UI and exact API/SQLite receipts.",
       "severity": "high",
       "source_commit": "e7f225308c85d420c2b4898d70a014b06067f113",
@@ -17230,7 +17230,13 @@
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-270/retest-RR377/historical-check.json",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-416/V435-observed-actions-and-blocker.json",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-416/verified-attempts-manifest.json",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-416/SHA256SUMS"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-416/SHA256SUMS",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-416/V443-native-context/RR416-V443-native-context-and-explicit-discard.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-416/V443-native-context/RR416-V443-final-exact-Persian-after-reload.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-416/V443-native-context/RR416-V443-discard-saved-status-without-write.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-416/V443-native-context/RR416-V443-before-explicit-discard.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-416/V443-native-context/RR416-V443-context-preserved-active-preedit.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-416/V443-native-context/RR416-V443-preedit-before-context.png"
       ],
       "owner_verification": {
         "status": "pending",
@@ -17240,7 +17246,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-16",
-      "updated_at": "2026-12-16",
+      "updated_at": "2026-12-17",
       "source_paths": [
         "server/Editor/parts/scripts/editor-engine.js",
         "server/Editor/parts/scripts/app-bootstrap.js",
@@ -18562,7 +18568,7 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-399",
+    "current_task": "RR-416",
     "execution_summary": {
       "PASS": 294,
       "BLOCKED": 9,
