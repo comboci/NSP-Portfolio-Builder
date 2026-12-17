@@ -1,0 +1,299 @@
+{
+  "task": "RR-422",
+  "strict": "CHECKPOINT, repro and attribution bounded",
+  "auditMain": "2aad7de220da297aac497a09710b2c21b55c6fa6",
+  "product": "8578240b7d684b59b01a8a414c1a5117b44268eb",
+  "nativeManifestSha256": "3df4f1c291f3e6aaa6bdfc6556ce7cd15f23efe2c2a29c9fe35ba5a0830070ac",
+  "lineage": [
+    {
+      "path": "server/Editor/parts/scripts/v288-continuous-canvas.js",
+      "expected": "fe935e7e1244a27c9cb0cfdb85a7d50c84b77004",
+      "exact": "fe935e7e1244a27c9cb0cfdb85a7d50c84b77004"
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-hotel-context-ui.js",
+      "expected": "ef7541625ed5c32e7a7e5e3823119140d8dfdc3c",
+      "exact": "ef7541625ed5c32e7a7e5e3823119140d8dfdc3c"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "expected": "910b7dded527c078c7a8edc1df861fa262158231",
+      "exact": "910b7dded527c078c7a8edc1df861fa262158231"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "expected": "1a9046c26a9d869a8f74231db87e58fcc57f4ca8",
+      "exact": "1a9046c26a9d869a8f74231db87e58fcc57f4ca8"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "expected": "d021d728103a232a56c20b79bd44acc85e08eecb",
+      "exact": "d021d728103a232a56c20b79bd44acc85e08eecb"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "expected": "f8df90232912d30926acab858b41d9f42ad72a8f",
+      "exact": "f8df90232912d30926acab858b41d9f42ad72a8f"
+    }
+  ],
+  "summary": "Actual trusted wheel changed prior canvas #1 3363→3093. Real repaired-size replacement canvas #2 had 3093 both from existing v288 mount and on first paint; same #2 later read 0 without a captured vertical setter, scrollTo/scrollBy/scrollIntoView or canvas-descendant focus call. This excludes an explicit JS zero setter through monitored APIs and a second replaced scroller; it does not uniquely distinguish temporary DOM reattachment, focus outside canvas, CSS/layout/native browser clamping or anchoring. No product change. No separate page-switch comparison run.",
+  "source": {
+    "continuous": "v288:155–204 scopes existing RR397 token and cancels on trusted wheel, 266–269 read current native scroll, 313–315 restores same-active scroll after page-stack population",
+    "host": "ImperativeSurface:120–145 uses marker/move and cleanup; not proven owner",
+    "layout": "runtime.ts:148 sends synthetic resize wrapper callbacks; v92-design-view-controls:62,77,90,102,114,149 handles view restore/zoom/modes/pointer; no direct late zero was detected in the observed scroller",
+    "refresh": "nsp-hotel-context-ui.js:86–109 owns snapshot, persistence and nspRefresh"
+  },
+  "runtime": {
+    "utc": "2026-12-17T03:02:09.538Z",
+    "health": {
+      "status": "ready",
+      "service": "NSP.Portfolio.Server",
+      "schema": 3,
+      "databaseProvider": "SQLite",
+      "version": "445.0.0",
+      "browserVersion": 445,
+      "protocol": "http",
+      "releaseId": null,
+      "commit": null
+    },
+    "artifactSHA256": "74b2dc22a6a93044d445043e435e69684d20486473c155e84c88f8d7b8aa947a",
+    "browser": "151.0.7922.34",
+    "marks": [
+      {
+        "stage": "firstWarmDashboardOrEditor",
+        "ms": 901
+      },
+      {
+        "stage": "openedEditorWarm",
+        "ms": 3023
+      },
+      {
+        "stage": "fixedCoverReadOnlyWarmReady",
+        "ms": 3554
+      },
+      {
+        "stage": "pointerTargetHitTestAndStablePre",
+        "ms": 8669
+      },
+      {
+        "stage": "monotonicPointerStart",
+        "ms": 0
+      },
+      {
+        "stage": "trusted_pointerdown",
+        "ms": 47,
+        "browserMs": 8721.300000000745,
+        "button": 0
+      },
+      {
+        "stage": "trusted_pointerup",
+        "ms": 48,
+        "browserMs": 8722.5,
+        "button": 0
+      },
+      {
+        "stage": "trusted_click",
+        "ms": 48,
+        "browserMs": 8722.699999999255,
+        "button": 0
+      },
+      {
+        "stage": "snapshotRequest",
+        "ms": 718
+      },
+      {
+        "stage": "pointerPromiseReturned",
+        "ms": 720
+      },
+      {
+        "stage": "trusted_wheel",
+        "ms": 806,
+        "browserMs": 9481.599999997765,
+        "button": 0
+      },
+      {
+        "stage": "ordinaryManualWheelSent",
+        "ms": 807
+      },
+      {
+        "stage": "snapshotHTTPResponse",
+        "ms": 2492,
+        "status": 200
+      },
+      {
+        "stage": "snapshotResponseBodyRead",
+        "ms": 2501,
+        "recordCount": 40
+      },
+      {
+        "stage": "independentSqliteSnapshotCommitted",
+        "ms": 3915,
+        "revision": 7,
+        "records": 40
+      }
+    ],
+    "ownerTrace": [
+      {
+        "at": 8684,
+        "type": "raf",
+        "id": 1,
+        "top": 3363,
+        "connected": true,
+        "height": 38064,
+        "info": "1/3363/38064/1289/43"
+      },
+      {
+        "at": 9498,
+        "type": "raf",
+        "id": 1,
+        "top": 3093,
+        "connected": true,
+        "height": 38064,
+        "info": "1/3093/38064/1289/43"
+      },
+      {
+        "at": 13358,
+        "type": "setter",
+        "id": 2,
+        "top": 0,
+        "connected": true,
+        "height": 922,
+        "info": {
+          "prev": 0,
+          "wanted": 3093,
+          "stack": [
+            "    at ve (product-bundle/portfolio-app.js:68120:219)",
+            "    at ta (product-bundle/portfolio-app.js:68227:14)",
+            "    at ta (product-bundle/portfolio-app.js:68318:25)",
+            "    at ta (product-bundle/portfolio-app.js:69108:21)",
+            "    at ta (product-bundle/portfolio-app.js:69600:21)"
+          ]
+        }
+      },
+      {
+        "at": 13387,
+        "type": "setter",
+        "id": 2,
+        "top": 3093,
+        "connected": true,
+        "height": 38064,
+        "info": {
+          "prev": 0,
+          "wanted": 3093,
+          "stack": [
+            "    at Qe (product-bundle/portfolio-app.js:72689:139)",
+            "    at ta (product-bundle/portfolio-app.js:72743:14)",
+            "    at ta (product-bundle/portfolio-app.js:73002:21)",
+            "    at ta (product-bundle/portfolio-app.js:73386:21)",
+            "    at ta (product-bundle/portfolio-app.js:74375:21)"
+          ]
+        }
+      },
+      {
+        "at": 13440,
+        "type": "mutation",
+        "id": 2,
+        "top": 3093,
+        "connected": true,
+        "height": 38064,
+        "info": "2/3093/38064/1289/43"
+      },
+      {
+        "at": 13667,
+        "type": "mutation",
+        "id": 2,
+        "top": 0,
+        "connected": true,
+        "height": 38064,
+        "info": "2/0/38064/1289/43"
+      }
+    ],
+    "bound": 10000,
+    "sqlite": {
+      "ms": 3914,
+      "revision": 7,
+      "ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004",
+        "1005",
+        "1006",
+        "1007",
+        "1008",
+        "1009",
+        "1010",
+        "1011",
+        "1012",
+        "1013",
+        "1014",
+        "1015",
+        "1016",
+        "1017",
+        "1018",
+        "1019",
+        "1020",
+        "1021",
+        "1022",
+        "1023",
+        "1024",
+        "1025",
+        "1026",
+        "1027",
+        "1028",
+        "1029",
+        "1030",
+        "1031",
+        "1032",
+        "1033",
+        "1034",
+        "1035",
+        "1036",
+        "1037",
+        "1038",
+        "1039",
+        "1040"
+      ],
+      "loadedAt": "2026-12-17T03:02:01.4146716+00:00",
+      "fixed": true,
+      "assets": true,
+      "other": true,
+      "pageCount": 43
+    },
+    "final": {
+      "rev": 7,
+      "records": 40,
+      "stillSameFixed": true,
+      "pages": 43
+    },
+    "comparison": {
+      "exactPreActive": "711b8330-ab7d-4330-bcbb-ca838db8869b",
+      "sameSelectedActive": true,
+      "viewStillHit": false,
+      "preTop": 3363,
+      "afterTop": 0,
+      "postClipped": 0
+    },
+    "appMutations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/office-query/snapshot",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/workspace",
+        "status": 200
+      }
+    ],
+    "integrity": "ok",
+    "foreignKeys": [],
+    "pageErrors": []
+  },
+  "screenshot": {
+    "name": "RR397-V445-control-manual",
+    "bytes": 8892,
+    "sha256": "88526845f1c4dbc557dd4635f6ea24d59461d010c7ae77748be1e3d198178cd2",
+    "git": "2536ef98d6126dd2bf84f9f0bd316e0b655208d0"
+  }
+}
