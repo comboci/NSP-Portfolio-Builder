@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-104",
+  "observedMainSha": "fb97217e0c16654225098954d9c12353c7e45402",
+  "timestamp": "2026-12-17T20:18:15.359Z",
+  "version": "V523",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "523.0.0",
+    "managedInputSha256": "d867c50e66d9a5c0a9b2fb0bcc1db0a782d2c01596007e1874c98e89cf3db303",
+    "editorInputSha256": "25c87d835282e7c8c4bd19165e6f04d7ca8b3aa15d4ac66d1ceda5472393a1f1",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "7f638cf1fbbcb5e6633d1bfbc84a7ab6233c736574f0f9e9ce3271acfe5db5dc"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr104-en-catalog-detail-headings",
+        "caption": "English headings on the real Catalog Sections detail panels.",
+        "sha256": "c86d4e18afa321f66277c391b1a6df92a34d88ba35df9ed92c4d2c29d9a3cb35"
+      },
+      {
+        "test": "fr104-fa-catalog-detail-headings",
+        "caption": "Persian headings remain intact without remapping authored section identifiers.",
+        "sha256": "d03a29665540768fae5a5d60bc97829056f767b00345662890a3e40080fb6ecb"
+      }
+    ],
+    "translatedVisibleHeadings": 3,
+    "catalogIdsStable": [
+      "BINDER_COVER",
+      "COVER",
+      "IDENTITY_PAGES",
+      "COMPANY_INTRO",
+      "CHALLENGES_VALUE",
+      "HOTEL_OVERVIEW",
+      "GRMS",
+      "IPTV",
+      "PUBLIC_AREAS",
+      "CASE_STUDIES"
+    ],
+    "sqlitePayloadAndRevisionPreserved": true
+  },
+  "source": [
+    "server/Editor/parts/scripts/v261-editorial-sections.js (existing system headings)",
+    "server/Frontend/src/language.tsx (localized titles)",
+    "server/Frontend/src/legacy-surface.tsx (actual React heading renderer)"
+  ],
+  "files": [
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "37c556f3fdbb5d4d357b89eba1c5295761d85373"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "ae713e6c0f2c8a4e364cab73af0202124ac57e47"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "f6c431561065f9489f9a4ad0246c613061efb698"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "04564752afecfc4063d0067a15a651db7d3dd0bc"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "241776df26904ed886d6f0c34695460385d56b74"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr104-en-catalog-detail-headings.png",
+      "sha256": "c86d4e18afa321f66277c391b1a6df92a34d88ba35df9ed92c4d2c29d9a3cb35",
+      "caption": "English headings on the real Catalog Sections detail panels."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr104-fa-catalog-detail-headings.png",
+      "sha256": "d03a29665540768fae5a5d60bc97829056f767b00345662890a3e40080fb6ecb",
+      "caption": "Persian headings remain intact without remapping authored section identifiers."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
