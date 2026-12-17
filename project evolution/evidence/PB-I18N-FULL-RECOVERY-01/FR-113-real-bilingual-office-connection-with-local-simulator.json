@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-113",
+  "observedMainSha": "b187bae181a0dcbfd6dec2aba89e0ae0c450c7b0",
+  "timestamp": "2026-12-17T20:48:31.408Z",
+  "version": "V529",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "529.0.0",
+    "managedInputSha256": "7bf29b1a58e767062e2f77c94789f87594baeef5a5eb1ff34dd5347a83b794e0",
+    "editorInputSha256": "02e48c0f42b89f419bc8a6b3ccd2316ab4976683c3785ddaaebb71776fd99370",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "7060d87c88f063759f9f17fcd9ca5d24a867267c7d1d3a76751d53a84bf57e1f"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr113-en-office-test",
+        "caption": "The app tested the isolated mock and did not save the connection.",
+        "sha256": "e706e603fd371b55372354be6fbad37b63c79f82386e9d1d3322724a493c55aa"
+      },
+      {
+        "test": "fr113-fa-office-saved",
+        "caption": "Persian display shows only the saved mock connection status; no password is visible.",
+        "sha256": "5e88848e5b25a1cb5504934d82c02e03e3760bb403dd40886dc59fcfc4b00243"
+      }
+    ],
+    "mockOnly": true,
+    "usedRealOfficeConnectionController": true,
+    "realMockSchemaAndReadProbes": 3,
+    "testDidNotSave": true,
+    "saveThenPasswordCleared": true,
+    "localizedReloadAndSavedPasswordHint": true,
+    "realUserCredentialsUsed": false
+  },
+  "source": [
+    "server/Editor/parts/scripts/v355-data-query.js:335–413",
+    "server/Frontend/src/language.tsx:1089–1117",
+    "server/OfficeConnection.cs:206–235"
+  ],
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr113-en-office-test.png",
+      "sha256": "e706e603fd371b55372354be6fbad37b63c79f82386e9d1d3322724a493c55aa",
+      "caption": "The app tested the isolated mock and did not save the connection."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr113-fa-office-saved.png",
+      "sha256": "5e88848e5b25a1cb5504934d82c02e03e3760bb403dd40886dc59fcfc4b00243",
+      "caption": "Persian display shows only the saved mock connection status; no password is visible."
+    }
+  ],
+  "production": false,
+  "officeCalls": "Synthetic loopback simulator only; no real NSPOffice calls"
+}
