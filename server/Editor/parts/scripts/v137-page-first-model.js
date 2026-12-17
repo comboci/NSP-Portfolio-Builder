@@ -560,8 +560,8 @@
   const row='<div class="v206-tree-row '+(active?'v206-current':'')+'" data-v210-drop-kind="group" data-v210-drop-id="'+id+'" style="--v206-depth:'+depth+'">'+
    toggle+'<span class="v210-drag-grip" draggable="true" data-v210-drag-kind="group" data-v210-drag-id="'+id+'" title="برای جابه‌جایی گروه و تمام زیرشاخه‌هایش بکشید" aria-hidden="true">⠿</span>'+
    '<button type="button" class="v206-tree-title" draggable="true" data-v210-drag-kind="group" data-v210-drag-id="'+id+'" data-v137-action="select-group" data-v137-id="'+id+'">'+v213FolderIcon+'<span'+nameAttr+'>'+label+'</span></button>'+
-   '<details class="v206-small-menu"><summary title="عملیات گروه" aria-label="عملیات '+label+'">•••</summary>'+
-   '<div class="v206-pop"><button type="button" data-v137-action="add-group" data-v137-id="'+id+'">＋ زیرگروه جدید</button>'+
+   '<details class="v206-small-menu"><summary data-pb-template-menu-trigger data-pb-menu-aria-en="Group actions: '+html(systemGroupDisplayEn(g))+'" title="عملیات گروه" aria-label="عملیات '+label+'">•••</summary>'+
+   '<div class="v206-pop" data-pb-template-menu-items><button type="button" data-v137-action="add-group" data-v137-id="'+id+'">＋ زیرگروه جدید</button>'+
    '<button type="button" data-v137-action="create-template" data-v137-id="'+id+'">＋ قالب جدید</button>'+
    '<button type="button" data-v137-action="rename-group" data-v137-id="'+id+'">تغییر نام</button>'+
    '<button type="button" data-v137-action="move-group" data-v137-id="'+id+'">انتقال گروه</button>'+
@@ -573,8 +573,8 @@
     const tid=html(t.id),tname=html(t.name);
     return '<div class="v214-tree-template-row" data-v210-drop-kind="template" data-v210-drop-id="'+tid+'" style="--v206-depth:'+(depth+1)+'">'+
      '<button type="button" class="v206-tree-leaf" draggable="true" data-v210-drag-kind="template" data-v210-drag-id="'+tid+'" data-v210-drop-kind="template" data-v210-drop-id="'+tid+'" data-v137-action="open-template" data-v137-id="'+tid+'" title="ویرایش قالب؛ برای انتقال بکشید">'+v213TemplateIcon+'<span>'+tname+'</span></button>'+
-     '<details class="v206-small-menu v214-template-menu"><summary title="عملیات '+tname+'" aria-label="عملیات '+tname+'">•••</summary>'+
-     '<div class="v206-pop">'+
+     '<details class="v206-small-menu v214-template-menu"><summary data-pb-template-menu-trigger data-pb-menu-aria-en="Template actions: '+tname+'" title="عملیات قالب" aria-label="عملیات '+tname+'">•••</summary>'+
+     '<div class="v206-pop" data-pb-template-menu-items>'+
      '<button type="button" data-v137-action="open-template" data-v137-id="'+tid+'">ویرایش در طراح</button>'+
      '<button type="button" data-v137-action="preview-template" data-v137-id="'+tid+'">پیش‌نمایش</button>'+
      '<button type="button" data-v137-action="rename-template" data-v137-id="'+tid+'">تغییر نام</button>'+
@@ -589,7 +589,7 @@
   const id=html(t.id),name=html(t.name),faPath=groupPath(t.categoryId).join(' / '),enPath=groupPath(t.categoryId,true).join(' / ');
   return '<article class="v206-template-card" draggable="true" data-v210-drag-kind="template" data-v210-drag-id="'+id+'" data-v210-drop-kind="template" data-v210-drop-id="'+id+'" title="قالب را بکشید و روی گروه دلخواه یا قالب دیگر رها کنید">'+
    '<div class="v206-card-head"><span class="v206-card-symbol" title="قالب صفحه">▧</span>'+
-    '<details class="v206-card-menu"><summary title="عملیات قالب" aria-label="عملیات '+name+'">•••</summary><div class="v206-card-options">'+
+    '<details class="v206-card-menu"><summary data-pb-template-menu-trigger data-pb-menu-aria-en="Template actions: '+name+'" title="عملیات قالب" aria-label="عملیات '+name+'">•••</summary><div class="v206-card-options" data-pb-template-menu-items>'+
     '<button type="button" data-v137-action="open-template" data-v137-id="'+id+'">ویرایش در طراح</button>'+
     '<button type="button" data-v137-action="preview-template" data-v137-id="'+id+'">پیش‌نمایش</button>'+
     '<button type="button" data-v137-action="copy-template" data-v137-id="'+id+'">کپی قالب</button>'+
@@ -618,8 +618,8 @@
    '<div class="v206-searchrow"><label>جستجو در گروه‌ها و قالب‌ها <input type="search" data-v137-search value="'+html(searchQuery)+'" placeholder="نام گروه یا قالب..."></label></div>'+
    '<div class="v206-library-workspace"><aside class="v206-sidebar" aria-label="درخت گروه‌بندی قالب‌ها">'+
     '<div class="v206-sidebar-heading" data-v210-drop-kind="root" data-v210-drop-id="" title="گروه را برای بازگشت به ریشه روی این سربرگ رها کنید"><strong>'+v213FolderIcon+'<span data-pb-template-group-chrome>گروه‌بندی قالب‌ها</span></strong>'+
-    '<details class="v206-small-menu v211-root-menu"><summary title="عملیات گروه‌بندی" aria-label="عملیات گروه‌بندی">•••</summary>'+
-    '<div class="v206-pop"><button type="button" data-v137-action="add-group" data-v137-id="">＋ گروه اصلی جدید</button></div></details></div>'+
+    '<details class="v206-small-menu v211-root-menu"><summary data-pb-template-menu-trigger title="عملیات گروه‌بندی" aria-label="عملیات گروه‌بندی">•••</summary>'+
+    '<div class="v206-pop" data-pb-template-menu-items><button type="button" data-v137-action="add-group" data-v137-id="">＋ گروه اصلی جدید</button></div></details></div>'+
     '<button type="button" class="v206-tree-all '+(filter==='all'?'v206-current':'')+'" data-v137-action="select-group" data-v137-id="all"><span class="v213-all-label">'+v213LibraryIcon+'<span data-pb-template-group-chrome>همهٔ قالب‌ها</span></span><small>'+templates().length+'</small></button>'+
     '<div class="v206-tree-scroll">'+groups().filter(g=>!g.parentId).map(g=>treeNode(g)).join('')+'</div></aside>'+
    '<main class="v206-gallery" aria-label="قالب‌های گروه انتخاب‌شده">'+

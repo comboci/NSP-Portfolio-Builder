@@ -842,6 +842,9 @@ const words:Record<string,string>={
  "اعمال فونت": "Apply font",
  "بازخوانی فهرست": "Reload list",
  "انصراف ×": "Cancel ×",
+ "عملیات گروه": "Group actions",
+ "عملیات گروه‌بندی": "Template group actions",
+ "عملیات قالب": "Template actions",
  "＋ زیرگروه جدید": "＋ New subgroup",
  "＋ قالب جدید": "＋ New template",
  "انتقال گروه": "Move group",
@@ -1520,7 +1523,7 @@ function translateTools(host:HTMLElement,en:boolean){
   'select[data-nsp-hprop] option[value=""]','select[data-nsp-data-source] option[value]','[data-nsp-control-properties] select option:is([value="static"],[value="live"])'
  ].map(selector=>'[data-v16-panel="properties"] '+selector).join(',');
  const tools=pageUI+','+propertyUI+','+chromeControls+','+tray+',[data-v16-panel] label,[data-v16-panel] legend,[data-v16-panel] summary,[data-v16-panel] select:is([data-v13-property="pageNumberDigits"],[data-v13-property="pageNumberShape"],[data-v13-property="pageNumberPosition"],[data-v13-property="textAlign"],[data-v13-property="verticalAlign"],[data-v13-property="direction"]) option[value],[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-nsp-tray-menu] bdi,[data-number-properties] input,[data-number-properties] select,[data-number-properties] label > span,[data-number-properties] select option[value],[data-number-properties] button,[data-number-properties] p,[data-number-properties] h3,[data-v220-toolbox-slot] button,[data-v220-toolbox-slot] button span,[data-v220-toolbox-slot] summary,.nsp-tool-item,.nsp-tool-item span,.nsp-tool-item bdi,.v18-field-caption span,.v18-field-caption label';
- const templateSearch='.v206-library .v206-searchrow label,.v206-library input[data-v137-search],.v206-library [data-pb-template-instructions],.v206-library [data-pb-template-group-chrome],.v206-library [data-pb-template-visible-count],.v206-library [data-pb-template-empty-state]';
+ const templateSearch='.v206-library .v206-searchrow label,.v206-library input[data-v137-search],.v206-library [data-pb-template-instructions],.v206-library [data-pb-template-group-chrome],.v206-library [data-pb-template-visible-count],.v206-library [data-pb-template-empty-state],[data-pb-template-menu-items] > button,.v206-library [data-pb-template-menu-trigger]';
  const portfolioCommands='.v223-pf-tree .v258-pf-actions > button,.v223-pf-tree .v223-pf-menu > button';
  const portfolioCardChrome='.v223-pf-tree .v223-pf-open,.v223-pf-tree [data-pb-portfolio-more],.v223-pf-tree [data-pb-portfolio-empty]';
  const portfolioPageHeadings='.v223-pf-tree .v225-page-grid > thead th[scope=col]';
@@ -1594,7 +1597,9 @@ function translateTools(host:HTMLElement,en:boolean){
     if(!value)continue;
     const translated=en&&attr==='aria-label'&&el instanceof HTMLElement&&el.hasAttribute('data-pb-portfolio-more')
      ?'More portfolio actions: '+(el.dataset.pbPortfolioMore??'')
-     :el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches(portfolioCardChrome)||el.matches(portfolioPageControls)?t(value):uiText(el,value);
+     :en&&attr==='aria-label'&&el.matches('.v206-library [data-pb-template-menu-trigger][data-pb-menu-aria-en]')
+      ?el.getAttribute('data-pb-menu-aria-en')??value
+      :el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches(portfolioCardChrome)||el.matches(portfolioPageControls)?t(value):uiText(el,value);
     if(value===translated)continue;
     let saved=attributes.get(el);
     if(!saved){saved=new Map();attributes.set(el,saved);}

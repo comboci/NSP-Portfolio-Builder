@@ -1,0 +1,92 @@
+{
+  "task": "I18N-FR-067",
+  "timestamp": "2026-12-17T16:30:03.151Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "08d4cada67c2c2392f91f3231a2283214e33d58f",
+  "status": "PASS",
+  "testedProduct": "V490",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "490.0.0",
+    "managedInputSha256": "1a7c15dc89d7d8b4057ff6acd1b38cf0273fa494eb5726bbbc674e8240699f6d",
+    "editorInputSha256": "916de9e9d81a91474abb37a290525be2483cd08290c8d0885ab1ab892fa4017b",
+    "files": 16,
+    "runtime": "NOT_RUN"
+  },
+  "baseSourceCompared": [
+    [
+      "server/Editor/parts/scripts/v137-page-first-model.js",
+      "575f92a4b0a090f204f019095d3920d1e7fd9796"
+    ],
+    [
+      "server/Frontend/src/language.tsx",
+      "b3bd17c045c27cf495fcf9e5110346cd528d0300"
+    ],
+    [
+      "deployment.manifest.json",
+      "727d27b729161d9503a41c100f7522b29c960711"
+    ],
+    [
+      "server/Frontend/package.json",
+      "bb1b147373af9991d8658958e24b7c6fc20ad4ee"
+    ],
+    [
+      "server/Frontend/package-lock.json",
+      "774895a0b4a84de8270b5b1be6e7fc9a17dd04b7"
+    ],
+    [
+      "server/NSP.Portfolio.Server.csproj",
+      "8da51c66efa1561ee41b7bfc63ba473884534479"
+    ],
+    [
+      "server/Frontend/src/PortfolioApp.tsx",
+      "672994688c530bea8d8d82f84455f9297cbd8040"
+    ],
+    [
+      "server/Frontend/src/legacy-surface.tsx",
+      "58187d62f40a74ea48f01ef7692210104b7d04e5"
+    ]
+  ],
+  "browser": {
+    "output": [
+      {
+        "test": "fr067-en-group",
+        "caption": "Localized contextual commands in real browser",
+        "sha256": "2454e5dd89263ec43f33f17886d9e6dfe6ec5a6de4d9d9cf8ea1a69c5ab759ce"
+      },
+      {
+        "test": "fr067-en-root",
+        "caption": "Localized contextual commands in real browser",
+        "sha256": "5274a87764d93927b1a4047f4b93b7775c8f5cc3edc7959a38e8914badb46e8f"
+      },
+      {
+        "test": "fr067-fa-group",
+        "caption": "Localized contextual commands in real browser",
+        "sha256": "1b7f7aa414bb14d7ab14961a9eaa302d193de18869712c1e3374a0880bf3b5e1"
+      },
+      {
+        "test": "fr067-en-overflow",
+        "caption": "English three-dot menu including destructive command",
+        "sha256": "d9f787ae1e89396d1bd765343adf613373b1171a8576bbe40ff099603a96c5a8"
+      },
+      {
+        "test": "fr067-fa-overflow",
+        "caption": "Persian three-dot menu with the same commands",
+        "sha256": "ec456722e401efdb5ebe14b6a652544c0edb896453a4e87d521ca0551307d4c0"
+      }
+    ],
+    "contextMenusBothLocales": true,
+    "overflowBothLocales": true,
+    "customTemplateNamePreserved": true,
+    "sqliteIdentical": true,
+    "actualBrowser": true
+  },
+  "screenshots": [
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-067/fr067-en-group.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-067/fr067-en-root.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-067/fr067-fa-group.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-067/fr067-en-overflow.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-067/fr067-fa-overflow.png"
+  ],
+  "source": "Translate template-only command labels and accessible trigger labels, preserve user names. Route the in-scope three-dot template popover through the existing Ant context-menu bridge: before repair the native popup nodes were not rendered as an anchored menu by the generic auxiliary renderer. EN/FA root/group commands and three-dot group popup verified in Chromium. Does not perform destructive actions; explicit mutating workflows remain separately scoped."
+}
