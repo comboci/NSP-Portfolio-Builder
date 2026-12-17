@@ -1652,6 +1652,8 @@ function translateTools(host:HTMLElement,en:boolean){
  const styleWeightOptions='.v93-style-library :is(select#v93-new-weight,select[data-v93-field=fontWeight]) option:is([value=normal],[value=bold])';
  const styleLibraryActions='.v93-style-library :is([data-v93-create],[data-v93-duplicate],[data-v93-delete],[data-ge13-layout-style],[data-ge27-reflow-style])';
  const fontPicker='[data-nsp-font-picker],dialog[data-font-dialog] :is(h3,label,input,textarea,select,p,summary,button)';
+ const componentActions='.v353-components-library button:is([data-v137-action="copy-library-component"],[data-v137-action="insert-nsp-library"],[data-v137-action="edit-component"],[data-nsp-def-action="edit"],[data-nsp-def-action="duplicate"])';
+ const componentActionEnglish:Readonly<Record<string,string>>={'copy-library-component':'Copy','insert-nsp-library':'Insert on Page','edit-component':'Edit',edit:'Edit',duplicate:'Duplicate'};
  const componentStatuses='.v353-components-library [data-pb-component-status],[data-nsp-component-editor] [data-pb-component-status]';
  const componentStatusEnglish:Readonly<Record<string,string>>={published:'Published',draft:'Draft',default:'Default','modified-default':'Modified default','version-label':'Version','status-label':'Status'};
  const componentsCount='.v353-components-library h3[data-pb-component-count][data-pb-count]';
@@ -1661,7 +1663,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const portfolioPageControls='.v223-pf-tree .v225-no-pages,.v223-pf-tree .v232-page-row,.v223-pf-tree .v232-open-page,.v223-pf-tree [data-pb-page-template-status]';
  const portfolioCounts='.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]';
  const dictionary=en?words:faControls;
- const selectors=en?[tools,templateSearch,imageEditor,imageCount,styleLibraryGuide,styleLibraryField,styleWeightOptions,styleLibraryActions,styleEmpty,styleNameExample,fontPicker,componentStatuses,componentsCount,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools+','+imageCount+','+imageEditor;
+ const selectors=en?[tools,templateSearch,imageEditor,imageCount,styleLibraryGuide,styleLibraryField,styleWeightOptions,styleLibraryActions,styleEmpty,styleNameExample,fontPicker,componentActions,componentStatuses,componentsCount,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools+','+imageCount+','+imageEditor;
  // Treat every authored editing subtree as content, including empty and
  // plaintext-only contenteditable. Inherited editing can start at the host.
  const protectedContent='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable],.pb-source';
@@ -1686,6 +1688,10 @@ function translateTools(host:HTMLElement,en:boolean){
   return Object.hasOwn(dictionary,label)?dictionary[label]:!en&&Object.hasOwn(officePersian,label)?officePersian[label]:en&&label.startsWith(usedPrefix)?'Reassign these pages first — '+label.slice(usedPrefix.length):label;
  };
  function uiText(el:Element,label:string){
+  if(en&&el.matches(componentActions)){
+   const action=el.getAttribute('data-v137-action')??el.getAttribute('data-nsp-def-action')??'';
+   if(Object.hasOwn(componentActionEnglish,action))return componentActionEnglish[action];
+  }
   if(en&&el.matches(componentStatuses)){
    const status=el.getAttribute('data-pb-component-status')??'';
    if(Object.hasOwn(componentStatusEnglish,status))return componentStatusEnglish[status];

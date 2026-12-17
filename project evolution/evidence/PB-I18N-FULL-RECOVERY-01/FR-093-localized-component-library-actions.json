@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-093",
+  "observedMainSha": "224ac8cf6ba74a1aa9acf8f58def36593f749660",
+  "timestamp": "2026-12-17T19:19:37.565Z",
+  "version": "V514",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "514.0.0",
+    "managedInputSha256": "123b23d2d2caf5d6c9d6e221425e6dda673f045f4878b6e3a75290be5d5be10f",
+    "editorInputSha256": "4de96c2f548d77c76811b4ae7cd2fe22b93d2008ac20c026c726292c21be501d",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "76db6f56f737eab79846e741cbe051306fa5523aefd044e890c81c964a79b059"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr093-en-component-actions",
+        "caption": "All four commands expose their correct accessible English names.",
+        "sha256": "a6e3c787b89d431275223565f954cb1e7a400ddfaf437e1199a1752fe34e09b6"
+      },
+      {
+        "test": "fr093-fa-component-actions",
+        "caption": "The same available actions and definition IDs have Persian names.",
+        "sha256": "3793f36f22478a4591e87c4cbee26056ebf5e89a0c8019833fd0ec77011044be"
+      }
+    ],
+    "verifiedAccessibleActions": 4,
+    "sameCommandTargetsAndEnabledStatesInBothLocales": true,
+    "noWorkSpaceWrite": true,
+    "individualActionSideEffectsAreSeparateWorkflowTests": true
+  },
+  "source": [
+    "server/Frontend/src/language.tsx (stable action IDs; presentation only)",
+    "server/Editor/parts/scripts/v137-page-first-model.js:847-870 (existing action dispatch and definition IDs)"
+  ],
+  "files": [
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "001ebcdbdd1b7fee153bdc5e39a1b53d9881e14b"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "0e805800915dbd3cab698e8a89031729132269e6"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "f9047666d0241364991bbd204bed36cdb3e51ba7"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "eb5b5cabd0eeb6b0f8af8fc58602d419cf39e1df"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "3d757b2cb5db1bce7608755a11d392bdafcd9a38"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr093-en-component-actions.png",
+      "sha256": "a6e3c787b89d431275223565f954cb1e7a400ddfaf437e1199a1752fe34e09b6",
+      "caption": "All four commands expose their correct accessible English names."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr093-fa-component-actions.png",
+      "sha256": "3793f36f22478a4591e87c4cbee26056ebf5e89a0c8019833fd0ec77011044be",
+      "caption": "The same available actions and definition IDs have Persian names."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
