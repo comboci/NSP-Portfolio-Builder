@@ -66,7 +66,11 @@ if(canUseReceipt&&hasInstallReceipt()&&hasLockedBuildTools()){
  }
  if(canUseReceipt)fs.writeFileSync(installed,lockHash);
 }
-command(process.execPath,['node_modules/typescript/bin/tsc','--project','tsconfig.json','--noEmit']);
+// Keep TypeScript's disposable build info out of the source and published
+// files. tsc owns source/config/compiler invalidation and still returns its
+// normal diagnostics and exit code before Vite. npm ci replaces this cache.
+command(process.execPath,['node_modules/typescript/bin/tsc','--project','tsconfig.json','--noEmit',
+ '--incremental','--tsBuildInfoFile','node_modules/.portfolio-typecheck.tsbuildinfo']);
 const {build}=await import('vite');const {enginePlugin}=await import('./engine-plugin.mjs');
 // Rollup intentionally ignores React Server Component directives in these
 // browser-only Ant Design bundles. Keep every other diagnostic visible.
