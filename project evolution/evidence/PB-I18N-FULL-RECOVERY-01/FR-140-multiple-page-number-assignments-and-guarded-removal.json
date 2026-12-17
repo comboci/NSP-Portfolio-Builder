@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-140",
+  "observedMainSha": "a124336685d7dea2f987d824d3dfcfbf069bb77b",
+  "timestamp": "2026-12-17T22:38:22.876Z",
+  "version": "V549",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "549.0.0",
+    "managedInputSha256": "1ca2339f07cb33a0fca2fe029d452707e28a0e169a2cb2220c48015f01115f3d",
+    "editorInputSha256": "418bab19575b4d71df5b54debb761c85cb686b11b684247abcfe003e37da62a0",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "ecd1260448f45ed4f3e44b580fd9ad52f47bbef4f8b991bc090a1606e091c132"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr140-alpha",
+        "caption": "Named English digits assigned to page 1",
+        "sha256": "583a5be925a37885f263dfa51c5e92ef0de4f7cb7109179ada4e69306877bb4c"
+      },
+      {
+        "test": "fr140-beta",
+        "caption": "Two independent named controls, with Beta assigned on page 2",
+        "sha256": "d8b2740751fb167bfc1204f7142a44e138b605be82ed161f96b6ec7905fa3b20"
+      },
+      {
+        "test": "fr140-used-removal-blocked",
+        "caption": "Removing an assigned named control is refused before any change",
+        "sha256": "d020cff36c56fef62dc96cb95f57fc3d9e8851f923cad53b7a8657ae9d643a13"
+      },
+      {
+        "test": "fr140-beta-retained",
+        "caption": "Beta and page index 2 remain after Alpha is unassigned and deleted",
+        "sha256": "ebfdcecbdda7e083e7277536bdf36d9c2097c6dedbdcccc857c58dfc651f7023"
+      }
+    ],
+    "multipleIndependentDefinitions": true,
+    "removalInUseRejected": true,
+    "unassignThenDelete": true,
+    "remainingAssignment": "bf27b813-8ed1-4aa6-ae96-4b10eebbc7db",
+    "renderedPersianNumber": "۲",
+    "sqliteVerified": true,
+    "production": false
+  },
+  "source": [
+    "server/Editor/parts/scripts/editor-engine.js",
+    "server/Editor/parts/fragments/editor-inspector.js",
+    "server/Editor/parts/scripts/page-scene.js"
+  ],
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr140-alpha.png",
+      "sha256": "583a5be925a37885f263dfa51c5e92ef0de4f7cb7109179ada4e69306877bb4c",
+      "caption": "Named English digits assigned to page 1"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr140-beta.png",
+      "sha256": "d8b2740751fb167bfc1204f7142a44e138b605be82ed161f96b6ec7905fa3b20",
+      "caption": "Two independent named controls, with Beta assigned on page 2"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr140-used-removal-blocked.png",
+      "sha256": "d020cff36c56fef62dc96cb95f57fc3d9e8851f923cad53b7a8657ae9d643a13",
+      "caption": "Removing an assigned named control is refused before any change"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr140-beta-retained.png",
+      "sha256": "ebfdcecbdda7e083e7277536bdf36d9c2097c6dedbdcccc857c58dfc651f7023",
+      "caption": "Beta and page index 2 remain after Alpha is unassigned and deleted"
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
