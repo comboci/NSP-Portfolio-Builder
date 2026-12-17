@@ -71,7 +71,8 @@ if(canUseReceipt&&hasInstallReceipt()&&hasLockedBuildTools()){
 // normal diagnostics and exit code before Vite. npm ci replaces this cache.
 command(process.execPath,['node_modules/typescript/bin/tsc','--project','tsconfig.json','--noEmit',
  '--incremental','--tsBuildInfoFile','node_modules/.portfolio-typecheck.tsbuildinfo']);
-const {build}=await import('vite');const {enginePlugin}=await import('./engine-plugin.mjs');
+const {build}=await import('vite');const {createEnginePluginFactory}=await import('./engine-plugin.mjs');
+const makeEnginePlugin=createEnginePluginFactory(root);
 // Rollup intentionally ignores React Server Component directives in these
 // browser-only Ant Design bundles. Keep every other diagnostic visible.
 function isAntdClientDirective(warning){
@@ -85,7 +86,7 @@ for(const [entry,name,external] of [
  ['index.tsx','portfolio-module',['react','react-dom','react-dom/client','react/jsx-runtime','antd','@ant-design/icons','@ant-design/cssinjs']]
 ]){
  let clientDirectiveCount=0;
- await build({configFile:false,root:frontend,base:'./',plugins:[enginePlugin(root)],esbuild:{jsx:'automatic'},
+ await build({configFile:false,root:frontend,base:'./',plugins:[makeEnginePlugin()],esbuild:{jsx:'automatic'},
  // Browser library outputs must not depend on a Node process global.
  define:{'process.env.NODE_ENV':JSON.stringify('production')},
  build:{outDir:dist,emptyOutDir:false,target:'es2022',minify:true,lib:{entry:path.join(frontend,'src',entry),formats:['es'],fileName:()=>name+'.js'},

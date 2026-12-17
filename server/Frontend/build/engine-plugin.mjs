@@ -5,7 +5,7 @@ import { parse } from '@babel/parser';
 
 // Compose the ACTUAL editor include order. This is a build-time adapter, never
 // eval, a second application boot, an iframe, or a separately maintained engine.
-export function enginePlugin(root) {
+export function createEnginePluginFactory(root) {
  const editor=path.join(root,'server/Editor');
  const read=name=>fs.readFileSync(path.resolve(editor,name),'utf8').replace(/\r\n/g,'\n');
  const scoped={
@@ -14,7 +14,6 @@ export function enginePlugin(root) {
   'parts/scripts/v265-repository-projects.js':['repository-bridge.js']
  };
  const aliases={'@sha256-http':'sha256-http.js','@storage-bridge':'storage-bridge.js'};
- const version=Number(JSON.parse(fs.readFileSync(path.join(root,'deployment.manifest.json'),'utf8')).version.split('.')[0]);
  function include(name) {
   if(name==='@world-map'||name==='@iran-map'){
    const kind=name==='@world-map'?'world':'iran';
@@ -26,9 +25,11 @@ export function enginePlugin(root) {
   if(JSON.stringify(matches)!==JSON.stringify(scoped[name]||[]))throw Error('Unexpected editor composition: '+name);
   return text.replace(/^\/\/ NSP:compose (.+)$/gm,(_,fragment)=>read(fragment));
  }
- return {name:'nsp-portfolio-engine',resolveId:id=>id==='virtual:portfolio-engine'?'\0portfolio-engine':null,
-  load(id){
-   if(id!=='\0portfolio-engine')return null;
+ // Cache only the immutable virtual module source for this build invocation.
+ // Every output still receives fresh plugin hooks and its own Rollup graph.
+ let preparedSource;
+ function prepare(){
+   const version=Number(JSON.parse(fs.readFileSync(path.join(root,'deployment.manifest.json'),'utf8')).version.split('.')[0]);
    const html=read('portfolio-editor.html.in').replaceAll('@@NSP_BROWSER_VERSION@@',String(version))
     .replace(/<!-- NSP:include ([^\r\n]+?) -->/g,(_,name)=>include(name));
    const scripts=[],data=[];
@@ -103,6 +104,9 @@ export function boot(env){
  };
  env.changed();return engine;
 }`;
-  }
- };
+ }
+ return ()=>({name:'nsp-portfolio-engine',resolveId:id=>id==='virtual:portfolio-engine'?'\0portfolio-engine':null,
+  load(id){return id==='\0portfolio-engine'?(preparedSource??=prepare()):null;}
+ });
 }
+export function enginePlugin(root){return createEnginePluginFactory(root)();}
