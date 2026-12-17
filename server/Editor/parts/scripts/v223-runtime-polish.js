@@ -19,6 +19,10 @@
   const clip=v235PageClipboard;
   return clip?.owner===state&&(portfolioId===undefined||clip.portfolioId===portfolioId)?clip.page:null;
  };
+ const pageMenuText={
+  fa:{rename:'تغییر نام صفحه…',template:'انتخاب قالب از کتابخانه…',clipboardCopy:'کپی برای چسباندن در محل دیگر',orientation:'حالت کاغذ',portrait:'عمودی',landscape:'افقی',paper:'اندازه کاغذ',actions:'عملیات صفحه',copyLabel:'کپی صفحه در زیر صفحهٔ اصلی',copy:'کپی',cutLabel:'برش صفحه',cut:'برش',pasteLabel:'چسباندن صفحه بعد از این صفحه',paste:'چسباندن',deleteLabel:'حذف صفحه',delete:'حذف'},
+  en:{rename:'Rename page…',template:'Choose template from library…',clipboardCopy:'Copy to paste elsewhere',orientation:'Paper orientation',portrait:'Portrait',landscape:'Landscape',paper:'Paper size',actions:'Page actions',copyLabel:'Copy page below original',copy:'Copy',cutLabel:'Cut page',cut:'Cut',pasteLabel:'Paste page after this page',paste:'Paste',deleteLabel:'Delete page',delete:'Delete'}
+ };
  document.addEventListener('contextmenu',e=>{
   const card=e.target.closest?.('.v85-page-item[data-v85-page]');
   if(!card||V.pageEditScope!=='project'||!state.pages?.some(p=>p.id===card.dataset.v85Page))return;
@@ -30,25 +34,29 @@
   const disabled=current.locked||current.contentLocked?'disabled':'';
   menu=document.createElement('div');menu.className='v223-page-context v235-page-context no-print';
   menu.setAttribute('role','menu');
+  const lang=(document.body.getAttribute('lang')||'').toLowerCase().startsWith('en')?'en':'fa';
+  const labels=pageMenuText[lang];
+  menu.lang=lang;menu.dir=lang==='en'?'ltr':'rtl';
+  menu.setAttribute('aria-label',labels.actions);
   const canPaste=v235PageClipboard?.owner===state&&v235PageClipboard.workspace===state.activeWorkspaceId;
   const pageAction=(action,label,extra='',inner=label)=>'<button type="button" role="menuitem" data-v235-page-action="'+action+'" data-v235-page-id="'+html(pageId)+'" aria-label="'+html(label)+'" title="'+html(label)+'" '+extra+'>'+inner+'</button>';
   const option=(action,value,label,active)=>'<button type="button" class="v244-page-option" role="menuitemradio" aria-checked="'+active+'" data-v235-page-action="'+action+'" data-v244-value="'+value+'" data-v235-page-id="'+html(pageId)+'" '+disabled+'>'+(active?'<span aria-hidden="true" class="v283-option-check">✓</span>':'')+label+'</button>';
   const icon=(path)=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
   const shortcut=(action,label,short,path,extra='')=>pageAction(action,label,extra,icon(path)+'<span>'+short+'</span>');
   menu.innerHTML='<div class="v223-page-context-title">'+html(current?.title||'صفحه')+'</div>'+
-   pageAction('rename','تغییر نام صفحه…',disabled)+
-   pageAction('template','انتخاب قالب از کتابخانه…')+
-   pageAction('clipboard-copy','کپی برای چسباندن در محل دیگر')+
-   '<div class="v244-page-menu-heading">جهت صفحه</div><div class="v283-option-row v283-orientation" role="group" aria-label="جهت صفحه">'+
-   [['portrait','عمودی'],['landscape','افقی']].map(([v,label])=>option('orientation',v,label,orientation===v)).join('')+
-   '</div><div class="v244-page-menu-heading">اندازه کاغذ</div><div class="v283-option-row v283-paper" role="group" aria-label="اندازه کاغذ">'+
+   pageAction('rename',labels.rename,disabled)+
+   pageAction('template',labels.template)+
+   pageAction('clipboard-copy',labels.clipboardCopy)+
+   '<div class="v244-page-menu-heading">'+html(labels.orientation)+'</div><div class="v283-option-row v283-orientation" role="group" aria-label="'+html(labels.orientation)+'">'+
+   [['portrait',labels.portrait],['landscape',labels.landscape]].map(([v,label])=>option('orientation',v,label,orientation===v)).join('')+
+   '</div><div class="v244-page-menu-heading">'+html(labels.paper)+'</div><div class="v283-option-row v283-paper" role="group" aria-label="'+html(labels.paper)+'">'+
    ['A4','A5','A3'].map(v=>option('paper',v,v,paper===v)).join('')+'</div>'+
    '<div class="v244-page-menu-rule" role="separator"></div>'+
-   '<div class="v283-page-shortcuts" role="group" aria-label="عملیات صفحه">'+
-   shortcut('copy','کپی صفحه در زیر صفحهٔ اصلی','کپی','<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>')+
-   shortcut('cut','برش صفحه','برش','<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l12 12M8 16L20 4M14 14l-3-3"/>',disabled)+
-   shortcut('paste','چسباندن صفحه بعد از این صفحه','چسباندن','<rect x="7" y="3" width="10" height="4" rx="1"/><path d="M7 5H5a2 2 0 0 0-2 2v13h18V7a2 2 0 0 0-2-2h-2M12 10v7M9 14l3 3 3-3"/>',canPaste?'':'disabled')+
-   shortcut('delete','حذف صفحه','حذف','<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>','class="danger"')+'</div>';
+   '<div class="v283-page-shortcuts" role="group" aria-label="'+html(labels.actions)+'">'+
+   shortcut('copy',labels.copyLabel,labels.copy,'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>')+
+   shortcut('cut',labels.cutLabel,labels.cut,'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l12 12M8 16L20 4M14 14l-3-3"/>',disabled)+
+   shortcut('paste',labels.pasteLabel,labels.paste,'<rect x="7" y="3" width="10" height="4" rx="1"/><path d="M7 5H5a2 2 0 0 0-2 2v13h18V7a2 2 0 0 0-2-2h-2M12 10v7M9 14l3 3 3-3"/>',canPaste?'':'disabled')+
+   shortcut('delete',labels.deleteLabel,labels.delete,'<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>','class="danger"')+'</div>';
   document.body.appendChild(menu);
   const rect=menu.getBoundingClientRect();
   menu.style.left=Math.max(8,Math.min(innerWidth-rect.width-8,e.clientX))+'px';
