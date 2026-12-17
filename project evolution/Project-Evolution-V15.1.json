@@ -16210,21 +16210,25 @@
         "Repeat the exact linked control on a disposable workspace before and after the narrow fix; preserve original behavior and publish verified results only.",
         "Capture real browser output and persisted/unchanged revision where visually applicable."
       ],
-      "observed": "Stylesheet omitted despite React and legacy authored imports. No behavior conclusion yet.",
+      "observed": "Stylesheet omitted despite React and legacy authored imports. No behavior conclusion yet. Exact V443 native Chromium standalone and public embedded Work after 49-line source/inclusion reconciliation: both 1366/860 widths with two to one outer/detail tracks, 14px/1px panels, RTL and explicit EN/FA directions, no root horizontal overflow. No-match search cleared to seven records, selection changed detail, review select and note visible without submission. No write request; SQLite rev5, both page hashes, integrity/FKs unchanged. Genuine screenshot pairs deduplicate exactly. Classic authored stylesheet inclusion verified statically; not an executable product entrypoint. Separate actual Honeywell WebP HTTP404 and naturalWidth=0 in both wrappers, recorded as RR-421, not CSS acceptance.",
       "expected": "Review every CSS line and exact two inclusion paths; validate representative browser output and record screenshot if visible.",
       "severity": "high",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "NOT_RUN",
+      "status": "complete",
+      "execution_status": "PASS",
       "execution_mode": "source_audit",
       "prerequisites": [
         "RR-280"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/reachability-and-publish-controls.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/reachability-and-publish-controls.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-394/V443-native-dual-wrapper/RR394-V443-native-work-dual-wrapper.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-394/V443-native-dual-wrapper/embedded-wide.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-394/V443-native-dual-wrapper/embedded-image.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-394/V443-native-dual-wrapper/embedded-narrow.png"
       ],
       "owner_verification": {
         "status": "pending",
@@ -16234,10 +16238,11 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-16",
+      "updated_at": "2026-12-17",
       "source_paths": [
         "server/Editor/parts/styles/work-feature.css"
-      ]
+      ],
+      "notes": "PASS only for scope of stylesheet and representative browser flow. WebP delivery separately FAIL; no live owner acceptance or approval submission."
     },
     {
       "id": "RR-395",
@@ -17502,6 +17507,55 @@
         "server/Frontend/src/index.tsx"
       ],
       "notes": "PASS only for measured repeated hard-unmount aggregate growth and static/actual listener scope. Guard-only actual Query case not executed after the visible New Query locator timed out; unchanged code does not imply runtime guard PASS. RR119 strict total acceptance remains FAIL and RR247/RR403 are independent. No oldest-to-newest absolute zero-retention or final release claim."
+    },
+    {
+      "id": "RR-421",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 331,
+      "phase": "19-FOLLOW-UP",
+      "title": "Restore packaged catalogue image in standalone and embedded Work",
+      "type": "confirmed_defect",
+      "screen_or_flow": "Work > catalogue feature detail > displayed static cover in both supported native hosts",
+      "reproduction_steps": [
+        "Use the ordinary Work catalogue and owned synthetic session in exact V443 native standalone and public embedded wrappers. Preserve real native metadata HTTP200, SQLite, and UI scope. Record visible cover request and browser decode.",
+        "Reconcile reviewed authored catalogue reference, exact native published asset and owner-specific backend base. If a repair is warranted, use only explicitly allowlisted approved image media and existing base path ownership, retaining every access and feature gate.",
+        "Rebuild and retest actual UI positive cover/response/MIME/blob byte digest in both wrappers; verify metadata/control routes, unrelated project assets, SQLite and no writes. No broad file serving or publishing private assets."
+      ],
+      "observed": "Actual exact V443 Work feature JSON returned 200 but displayed Honeywell cover GET404 in both wrappers, complete=true and naturalWidth=0, independently shown in Chromium. RR411 V435 receipt had a 200 for the same logical asset; V443 tracked Honeywell WebP exists but catalogue publish and routing only show root metadata scope; embedded relative URL resolved at host root rather than its backend prefix. Exact final causal attribution and repair pending.",
+      "expected": "Both supported Work hosts fetch and decode only legitimate approved catalogue media over the intended host backend path, with metadata, boundaries, and workspace unchanged.",
+      "severity": "medium",
+      "source_commit": "443a50039d8d7bcab625c2d00467b4ad9436e49b",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "FAIL",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-394"
+      ],
+      "evidence_required": "Exact coverage in native package, true browser screenshot both hosts, HTTP responses and SQLite equality.",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-394/V443-native-dual-wrapper/RR394-V443-native-work-dual-wrapper.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-394/V443-native-dual-wrapper/embedded-wide.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-394/V443-native-dual-wrapper/embedded-image.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-394/V443-native-dual-wrapper/embedded-narrow.png"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-17",
+      "updated_at": "2026-12-17",
+      "source_paths": [
+        "server/Program.cs",
+        "server/NSP.Portfolio.Server.csproj",
+        "server/EditorShell.cs",
+        "server/Editor/parts/scripts/app-bootstrap.js",
+        "Portfolio Instruction/assets/honeywell-cover.webp"
+      ]
     }
   ],
   "defects": [],
@@ -18567,7 +18621,8 @@
       "RR-417",
       "RR-418",
       "RR-419",
-      "RR-420"
+      "RR-420",
+      "RR-421"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -18575,13 +18630,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-280",
+    "current_task": "RR-421",
     "execution_summary": {
-      "PASS": 295,
+      "PASS": 296,
       "BLOCKED": 9,
-      "FAIL": 14,
+      "FAIL": 15,
       "IN_PROGRESS": 1,
-      "NOT_RUN": 11
+      "NOT_RUN": 10
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -18744,9 +18799,10 @@
       "RR-417",
       "RR-418",
       "RR-419",
-      "RR-420"
+      "RR-420",
+      "RR-421"
     ],
-    "follow_up_count": 130,
+    "follow_up_count": 131,
     "candidate_commit": "443a50039d8d7bcab625c2d00467b4ad9436e49b",
     "candidate_tree": "dd210147fb78f8200b362f49a4e2a67382d19323",
     "candidate_version": "V443",
