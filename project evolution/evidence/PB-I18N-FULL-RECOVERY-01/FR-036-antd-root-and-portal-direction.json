@@ -1,0 +1,65 @@
+{
+  "task": "I18N-FR-036",
+  "timestamp": "2026-12-17T14:34:07.273Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "cf124b986d5d86bf5ce8ca28438e7f4f5427b180",
+  "status": "PASS",
+  "scope": "Verify the direction and locale provider wiring for both React roots and their Ant Design portals, no source changes needed.",
+  "trace": [
+    "index.tsx and account.tsx both ConfigProvider enUS/faIR and LTR/RTL from same store; appropriate local getPopupContainer. LegacySurface createPortal is inside React tree and keeps provider context, while Modal/Drawer/QueryBuilder provide explicit local containers.",
+    "actual Chromium computed direction and local Shadow DOM owner for workspace dropdown and account confirmations in both languages; real preview portal already independently verified FR027"
+  ],
+  "version": "472.0.0",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "observations": [
+      {
+        "scope": "workspace-menu-en",
+        "lang": "en",
+        "metadata": {
+          "dir": "ltr",
+          "documentOwner": "portfolio-root",
+          "portfolioPortal": true,
+          "language": "en"
+        },
+        "sha256": "6f5cc06ed5d20d0fdafe446b3483e2170dd48741d4ab9cb8a43004bab4d335d2"
+      },
+      {
+        "scope": "workspace-menu-fa",
+        "lang": "fa",
+        "metadata": {
+          "dir": "rtl",
+          "documentOwner": "portfolio-root",
+          "portfolioPortal": true,
+          "language": "fa"
+        },
+        "sha256": "9e7f9f8b0c73f53258817025a2f7fa9a266b4cd5369ea98124c3fc2dd67d1ede"
+      },
+      {
+        "scope": "account-confirm-en",
+        "lang": "en",
+        "metadata": {
+          "dir": "ltr",
+          "documentOwner": "portfolio-account-root",
+          "portfolioPortal": false,
+          "language": "en"
+        },
+        "sha256": "d09198e727bf3bece1f1f20c2e040875ddfbdb04938faa091276446fde3ec00b"
+      },
+      {
+        "scope": "account-confirm-fa",
+        "lang": "fa",
+        "metadata": {
+          "dir": "rtl",
+          "documentOwner": "portfolio-account-root",
+          "portfolioPortal": false,
+          "language": "fa"
+        },
+        "sha256": "8c8b89aab7229b04de4e24977c775f6b966a70f588e89bfdaf56ab63a0dec2e6"
+      }
+    ],
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "limitations": "Representative runtime in both exact Ant roots and source trace of all mounted roots. Deeper overlay family interactions and full visual traversal remain later gates; no claim all individual popups exercised."
+}
