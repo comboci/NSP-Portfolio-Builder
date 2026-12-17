@@ -1,4 +1,4 @@
-import {t,isEnglish} from './language';
+import {t,officeText,isEnglish} from './language';
 import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import type {ReactNode} from 'react';
 import {Alert,AutoComplete,Button,Empty,Form,Input,Modal,Popconfirm,Select,Segmented,Space,Table,Tag,Typography} from 'antd';
@@ -77,7 +77,7 @@ export function QueryBuilder({runtime}:{runtime:PortfolioRuntime}){
  return <>
   <div className="pb-page-title"><Typography.Title level={2}>{t('کوئری‌ها')}</Typography.Title><Button type="primary" icon={<PlusOutlined/>} disabled={!writable||migrationBusy} onClick={()=>open(newQuery(allQueries))}>{t('کوئری جدید')}</Button></div>
   <Input.Search aria-label={t('جست‌وجوی کوئری')} allowClear placeholder={t('جست‌وجوی نام کوئری')} value={search} onChange={event=>setSearch(event.target.value)} className="pb-search"/>
-  {error&&<Alert type="error" showIcon message={t(error)}/>}
+  {error&&<Alert type="error" showIcon message={officeText(error)}/>}
   {service.legacyCount()>0&&<Alert type="warning" showIcon message={t('کوئری‌های قدیمی هنوز به فهرست مشترک منتقل نشده‌اند؛ اطلاعات اصلی حفظ شده‌اند.')} action={<Button size="small" disabled={!writable||!!editing} loading={migrationBusy} onClick={()=>void retryMigration()}>{t('تلاش مجدد')}</Button>}/>}
   <Table size="small" rowKey="id" dataSource={rows} scroll={{x:'max-content'}} pagination={{pageSize:15,showSizeChanger:true}} locale={{emptyText:<Empty description={t('کوئری ذخیره‌شده‌ای وجود ندارد.')}/>}} columns={[
    {title:t('نام کوئری'),dataIndex:'name'},
@@ -200,7 +200,7 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
   styles={{body:{overflow:'auto',maxHeight:maximized?'calc(100dvh - 154px)':'calc(90dvh - 154px)'}}}
   footer={<Space wrap>{dirty?<Popconfirm title={t('تغییرات ذخیره‌نشده کنار گذاشته شوند؟')} okText={t('بستن')} cancelText={t('ادامه ویرایش')} onConfirm={close}><Button disabled={busy}>{t('انصراف')}</Button></Popconfirm>:cancel}<Button loading={busy} disabled={loading||!known} onClick={()=>preview(1)}>{t('پیش‌نمایش')}</Button>{!readOnly&&<Button type="primary" loading={busy} disabled={loading||!known} onClick={()=>void save()}>{t('ذخیره کوئری')}</Button>}</Space>}>
   <div className="pb-query-heading"><Form.Item label={t('نام کوئری')} validateStatus={!query.name.trim()?'warning':undefined}><Input value={query.name} maxLength={100} readOnly={readOnly} disabled={busy} onChange={e=>change({...query,name:e.target.value})}/></Form.Item><div className="pb-connection-state">{parts.map(p=><Tag key={p.entity} color={schemas[p.entity]?'success':'error'}>{t(entities[p.entity])}: {t(statuses[p.entity]||'در حال اتصال')}</Tag>)}</div><Button icon={<ReloadOutlined/>} loading={loading} disabled={busy} onClick={()=>void connect()}>{t('اتصال مجدد')}</Button></div>
-  {error&&<Alert type="error" showIcon message={t(error)}/>}
+  {error&&<Alert type="error" showIcon message={officeText(error)}/>}
   {query.relationMode==='related'&&schemas.projects?.supportsRelated!==true&&<Alert type="warning" showIcon message={t('این تعریف ذخیره‌شده به ارتباط موجودیت‌ها نیاز دارد. Office این قابلیت را ارائه نمی‌کند؛ هیچ شرط یا ارتباطی حذف نشده است.')}/>}
   {parts.map(part=>{
    const schema=schemas[part.entity],composer=composers[part.entity]||blank(),field=schema?.fields.find(f=>f.name===composer.field);
@@ -222,7 +222,7 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
     {!readOnly&&<div className="pb-condition-composer">
      <Form.Item label={t('فیلد')}><Select showSearch optionFilterProp="label" placeholder={t('انتخاب فیلد')} disabled={busy||!schema} value={composer.field||undefined} options={choices} onChange={value=>{const f=schema?.fields.find(f=>f.name===value);set({field:value,operator:f?.operators.includes('contains')?'contains':f?.operators[0]||'eq',value:''});}}/></Form.Item>
      <Form.Item label={t('عملگر')}><Select disabled={busy||!field} value={composer.operator} options={field?.operators.map(op=>({value:op,label:t(service.operators[op]||op)}))} onChange={operator=>set({operator,value:''})}/></Form.Item>
-     <Form.Item label={t('مقدار')} validateStatus={composerErrors[part.entity]?'error':undefined} help={t(composerErrors[part.entity]||'')}>
+     <Form.Item label={t('مقدار')} validateStatus={composerErrors[part.entity]?'error':undefined} help={officeText(composerErrors[part.entity]||'')}>
       {nullOperator?<Typography.Text type="secondary">{t('بدون مقدار')}</Typography.Text>:field?.type==='boolean'?<Select disabled={busy||loading} value={composer.value||undefined} options={[{value:'true',label:t('بله')},{value:'false',label:t('خیر')}]} onChange={value=>set({value})}/>:!multiple&&((geography&&(!options?.length||partial||['contains','startsWith'].includes(composer.operator)))||(partial&&options?.length))?<AutoComplete disabled={busy||loading} value={composer.value} options={selectOptions} filterOption={(term,option)=>String(option?.label??option?.value??'').toLocaleLowerCase().includes(term.toLocaleLowerCase())} onChange={value=>set({value})} placeholder={t('تایپ یا انتخاب مقدار')}/>:options?.length&&['eq','ne','in'].includes(composer.operator)?<Select showSearch optionFilterProp="label" mode={multiple?(partial?'tags':'multiple'):undefined} disabled={busy||loading} value={multiple?composer.value.split('\n').filter(Boolean):composer.value||undefined} options={selectOptions} onChange={value=>set({value:Array.isArray(value)?value.join('\n'):value})}/>:multiple?<Input.TextArea disabled={busy||loading||!field} value={composer.value} rows={2} placeholder={t('هر مقدار در یک خط؛ حداکثر ۲۰ مقدار')} onChange={e=>set({value:e.target.value})}/>:<Input disabled={busy||loading||!field} value={composer.value} inputMode={field?.type==='integer'||field?.type==='system'?'numeric':'text'} placeholder={field?.type==='system'?t('شناسه سیستم'):t('مقدار شرط')} maxLength={300} onChange={e=>set({value:e.target.value})}/>} 
      </Form.Item><Space><Button type="primary" disabled={busy||loading||!field} icon={<PlusOutlined/>} onClick={()=>commit(part.entity)}>{composer.newGroup?t('افزودن گروه با شرط'):composer.edit===null?t('افزودن شرط'):t('ثبت ویرایش شرط')}</Button>{(composer.edit!==null||composer.newGroup||composer.path.length>0)&&<Button disabled={busy||loading} onClick={()=>{setComposer(part.entity,blank());setComposerErrors(before=>({...before,[part.entity]:''}));}}>{t('انصراف')}</Button>}</Space>
     </div>}

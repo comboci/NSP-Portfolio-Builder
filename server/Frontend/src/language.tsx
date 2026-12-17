@@ -1160,7 +1160,35 @@ const officePersian:Record<string,string>={
  "Missing Portfolio mount container.": "محل نمایش پورتفولیو یافت نشد.",
  "Missing Portfolio persistence boundary.": "محدوده ذخیره‌سازی پورتفولیو مشخص نیست."
 };
+const officeDiagnosticLabels:Readonly<Record<string,string>>={
+ 'Office connection changed; reload the schema or refresh the data snapshot.':'اتصال آفیس تغییر کرده است؛ ساختار را دوباره بارگیری کنید یا نمای داده را تازه کنید.',
+ 'Office operation exceeded its deadline.':'مهلت عملیات آفیس تمام شد.',
+ 'Office request cancelled or timed out.':'درخواست آفیس لغو شد یا مهلت آن تمام شد.',
+ 'Office request queue is full; retry manually.':'صف درخواست‌های آفیس پر است؛ دوباره تلاش کنید.',
+ 'Office server unreachable; check host, port and IIS':'دسترسی به سرور آفیس ممکن نیست؛ میزبان، پورت و IIS را بررسی کنید',
+ 'HTTP 401: credentials or session rejected':'HTTP 401: اطلاعات ورود یا نشست پذیرفته نشد',
+ 'HTTP 403: permission or account access denied':'HTTP 403: دسترسی این حساب مجاز نیست',
+ 'HTTP 404: check the application URL and Office API version':'HTTP 404: نشانی برنامه و نسخهٔ API آفیس را بررسی کنید',
+ 'HTTP 429: login rate limit':'HTTP 429: محدودیت تعداد تلاش‌های ورود',
+ 'Office login timed out; check the server and port.':'مهلت ورود به آفیس تمام شد؛ سرور و پورت را بررسی کنید.',
+ 'Office connection or response is unavailable.':'اتصال به آفیس یا پاسخ آن در دسترس نیست.',
+ 'Office connection is not configured.':'اتصال به آفیس تنظیم نشده است.',
+ 'Unsupported NSPOffice query schema.':'ساختار کوئری NSPOffice پشتیبانی نمی‌شود.',
+ 'Invalid Office filter options.':'گزینه‌های فیلتر آفیس معتبر نیستند.',
+ 'Invalid Office capabilities.':'اطلاعات ویژگی‌های آفیس معتبر نیست.',
+ 'schema: invalid or incompatible Office response':'ساختار: پاسخ آفیس نامعتبر یا ناسازگار است',
+ 'read query: invalid or incompatible Office response':'کوئری خواندن: پاسخ آفیس نامعتبر یا ناسازگار است',
+ 'schema: timed out':'ساختار: مهلت دریافت پاسخ تمام شد',
+ 'read query: timed out':'کوئری خواندن: مهلت دریافت پاسخ تمام شد',
+};
 function officePart(part:string):string{
+ if(Object.hasOwn(officeDiagnosticLabels,part))return officeDiagnosticLabels[part];
+ const login='Office login: ';
+ if(part.startsWith(login))return 'ورود به آفیس: '+officePart(part.slice(login.length));
+ const unavailable='Office login and session verified. Query API unavailable: ';
+ if(part.startsWith(unavailable))return 'ورود و نشست آفیس تأیید شد، اما API کوئری در دسترس نیست: '+part.slice(unavailable.length).split('; ').map(officePart).join('؛ ');
+ const transport=/^Office request failed(?: \(HTTP (\d{3})\))?\.?$/.exec(part);
+ if(transport)return 'درخواست آفیس ناموفق بود'+(transport[1]?' (HTTP '+transport[1]+')':'.');
  const match=/^(projects|persons|companies|Projects|Persons\/Companies): (.*)$/.exec(part);
  if(match){
   const entity:Record<string,string>={projects:'پروژه‌ها',persons:'اشخاص',companies:'شرکت‌ها',Projects:'پروژه‌ها','Persons/Companies':'اشخاص و شرکت‌ها'};

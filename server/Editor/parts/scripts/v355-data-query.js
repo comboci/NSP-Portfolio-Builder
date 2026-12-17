@@ -392,7 +392,8 @@
      (error.status===502&&/^Office request failed \(HTTP (401|403)\)$/.test(error.message));
     const reloadNeeded=error.code==='OFFICE_SOURCE_CHANGED'||(commit&&!invalidInput);
     if(reloadNeeded){ready=false;resetOfficeStatus(null);}
-    statusText(message,String(error.message||error)+(reloadNeeded?' · Reload Settings before another save.':''));
+    const code=typeof error.code==='string'&&/^OFFICE_[A-Z_]{1,48}$/.test(error.code)?' · '+error.code:'';
+    statusText(message,String(error.message||error)+code+(reloadNeeded?' · Reload Settings before another save.':''));
    }
    finally{if(testedIdentity===null)clearPassword();if(commit)officeConfigurationPending=false;payload.password='';busy=false;buttons();}
   }
