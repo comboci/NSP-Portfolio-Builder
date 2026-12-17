@@ -297,7 +297,11 @@ export class PortfolioRuntime {
  private commandGlobals:Record<string,any>={};
  private bindActions(globals=this.commandGlobals){
   this.commandGlobals=globals;
+  const authoredAttribute=/^on[a-z]+$/;
   for(const node of this.body.querySelectorAll<HTMLElement>('*')){
+   const needsPrintClass=node.id==='v37-print-snapshot'&&!node.classList.contains('pb-imperative');
+   const needsImageBase=node instanceof HTMLImageElement&&node.getAttribute('src')?.startsWith('/api/');
+   if(!needsPrintClass&&!needsImageBase&&!node.getAttributeNames().some(name=>authoredAttribute.test(name)))continue;
    if(node.closest('.pb-ant-island')||node.closest('[data-pb-react-root]')&&!node.closest('.pb-imperative'))continue;
    if(node.id==='v37-print-snapshot'&&!node.classList.contains('pb-imperative'))node.classList.add('pb-imperative');
    for(const attribute of [...node.attributes]){
