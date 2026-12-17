@@ -1,0 +1,137 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-137",
+  "observedMainSha": "092ff61ddd70893fa4b0175b9fc55fc732901611",
+  "timestamp": "2026-12-17T22:24:11.365Z",
+  "version": "V547",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "547.0.0",
+    "managedInputSha256": "34b04f6c276b204049cb5fd1b6c6d8cc744f2f1fcdd2bc85934c645261d6ec24",
+    "editorInputSha256": "d6afbdce44360eddb3570439f99043371e2b2a0f7eddfb9d8070f1b6dac88a6b",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "3bb67c39fd116004f7712caec2477caf6c81f081ed7cb0263adad7d90b8fd88f"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr137-region-ltr",
+        "caption": "Real Region Block controls and child actions in ltr",
+        "sha256": "716cb44cd2c5b0d70616ad5cea9d535b52da6a020056ab6e49d2d0a4ac8ed367"
+      },
+      {
+        "test": "fr137-region-rtl",
+        "caption": "Real Region Block controls and child actions in rtl",
+        "sha256": "6823eb4dc2d790f34b6f52bd7f82e0cb4eb8d6d3f689f81350d322e5f096608c"
+      },
+      {
+        "test": "fr137-child-ltr",
+        "caption": "Existing child with actual Region parent and hierarchy/size constraints in ltr",
+        "sha256": "f4bb7daa6535e76c3870e9702b4e1ef5b8b271b41d1578c245af882011f4df7c"
+      },
+      {
+        "test": "fr137-child-rtl",
+        "caption": "Existing child with actual Region parent and hierarchy/size constraints in rtl",
+        "sha256": "061b3150c3d097ff01584e94531b4e8934cb898c657e04dca9bc2c0e93b9929c"
+      }
+    ],
+    "region": [
+      {
+        "lang": "ltr",
+        "resizeChoices": [
+          [
+            "frame",
+            "Frame only"
+          ],
+          [
+            "proportional",
+            "Scale frame and members"
+          ]
+        ],
+        "visible": "Resize block\nFrame only\n+ Text\n+ Image\n+ Rectangle\n+ Child Region"
+      },
+      {
+        "lang": "rtl",
+        "resizeChoices": [
+          [
+            "frame",
+            "فقط کادر"
+          ],
+          [
+            "proportional",
+            "کادر و اعضا به‌تناسب"
+          ]
+        ],
+        "visible": "تغییر اندازهٔ بلوک\nفقط کادر\n+ متن\n+ تصویر\n+ مستطیل\n+ ناحیهٔ فرزند"
+      }
+    ],
+    "children": [
+      {
+        "lang": "ltr",
+        "parentId": "fe65d610-1a93-48e8-bbbb-d806dd320da2",
+        "constraints": "Member Auto Layout constraints\nMinimum width\nMaximum width\nMinimum height\nMaximum height\n\nLeave blank to use the default limit. Saving this setting does not change the geometry.\n\nApply constraints",
+        "root": "0804b68c-3814-4bab-a424-612c7851f450"
+      },
+      {
+        "lang": "rtl",
+        "parentId": "fe65d610-1a93-48e8-bbbb-d806dd320da2",
+        "constraints": "قیود چیدمان خودکار عضو\nحداقل عرض\nحداکثر عرض\nحداقل ارتفاع\nحداکثر ارتفاع\n\nمقدار خالی یعنی حد پیش‌فرض. هنگام ثبت این گزینه، هندسه تغییر نمی‌کند.\n\nثبت قیود",
+        "root": "0804b68c-3814-4bab-a424-612c7851f450"
+      }
+    ],
+    "sqliteParentRelation": true,
+    "production": false
+  },
+  "source": [
+    "server/Frontend/src/language.tsx",
+    "server/Editor/parts/fragments/editor-inspector.js"
+  ],
+  "files": [
+    {
+      "path": "deployment.manifest.json",
+      "before": "c073b98d00a4431da7de308739f4e3f00090da38"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "6ad3280110ba4b147e01a041d1382f1415416a25"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "cc9a65312b5a4e98d2cc18abdbfb64b2641f351f"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "9c39634be341d00766329cb482c13dca531a4f72"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "9f6e705546e4f415d3d701a063b8d5fc13dd11ab"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr137-region-ltr.png",
+      "sha256": "716cb44cd2c5b0d70616ad5cea9d535b52da6a020056ab6e49d2d0a4ac8ed367",
+      "caption": "Real Region Block controls and child actions in ltr"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr137-region-rtl.png",
+      "sha256": "6823eb4dc2d790f34b6f52bd7f82e0cb4eb8d6d3f689f81350d322e5f096608c",
+      "caption": "Real Region Block controls and child actions in rtl"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr137-child-ltr.png",
+      "sha256": "f4bb7daa6535e76c3870e9702b4e1ef5b8b271b41d1578c245af882011f4df7c",
+      "caption": "Existing child with actual Region parent and hierarchy/size constraints in ltr"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr137-child-rtl.png",
+      "sha256": "061b3150c3d097ff01584e94531b4e8934cb898c657e04dca9bc2c0e93b9929c",
+      "caption": "Existing child with actual Region parent and hierarchy/size constraints in rtl"
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

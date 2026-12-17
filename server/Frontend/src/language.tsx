@@ -729,6 +729,7 @@ const words:Record<string,string>={
  "مبدأ چرخش و قرینه‌سازی": "Rotation and flip origin",
  "بلوک والد": "Parent block",
  "بدون بلوک": "No block",
+ "مقدار خالی یعنی حد پیش‌فرض. هنگام ثبت این گزینه، هندسه تغییر نمی‌کند.": "Leave blank to use the default limit. Saving this setting does not change the geometry.",
  "خروج از Region Block": "Leave Region Block",
  "تقسیم / بازآرایی متن بین صفحات": "Split / reflow text across pages",
  "حفظ صفحات ادامه به‌صورت مستقل": "Keep continuation pages independent",
@@ -1721,6 +1722,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const defaultNameLabels='.v85-thumb-meta b > span[data-pb-default-name-en],.v223-pf-tree .v272-pf-name[data-pb-default-name-en],.v223-pf-tree .v225-page-link > span[data-pb-default-name-en],.v206-library [data-pb-template-group-name-en]';
  const pageUI=[defaultNameLabels,'.v283-pinbar > span','.v284-toolbar','.v284-toolbar [role="group"]','.v85-sidebar','.v85-sidebar-head > strong','.v85-sidebar-head > small','.v85-pages-bar > span','[data-v85-move]','[data-v85-page]','[data-v244-format]','.v283-dock-pin','.v283-edge-tab','.v287-current-page > span','.v288-edit-visible'].join(',');
  const propertyUI=[
+  'select[data-v89-parent] option[value=""]','select[data-v89-parent] + .pb-ant-island .ant-select-selection-item',
   '[data-pb-svg-import-status] > span','[data-nsp-import-svg]','label:has([data-v13-property=pathFill]),label:has([data-v13-property=pathStroke])',
   '[data-ge-paint] label','[data-ge-paint] select option[value]',
   '[data-ge-paint] select + .pb-ant-island .ant-select-selection-item',
@@ -1811,6 +1813,12 @@ function translateTools(host:HTMLElement,en:boolean){
   return Object.hasOwn(dictionary,label)?dictionary[label]:!en&&Object.hasOwn(officePersian,label)?officePersian[label]:en&&label.startsWith(usedPrefix)?'Reassign these pages first — '+label.slice(usedPrefix.length):label;
  };
  function uiText(el:Element,label:string){
+  if(!en&&el.matches('[data-v16-panel=properties] [data-v13-action=block-add-child][data-v13-type=block]')&&label==='+ Region فرزند')return '+ ناحیهٔ فرزند';
+  if(en&&el.matches('[data-v16-panel=properties] select[data-v89-parent] + .pb-ant-island .ant-select-selection-item')){
+   const original=el.closest('.pb-ant-island')?.previousElementSibling;
+   if(original instanceof HTMLSelectElement&&original.value)return label;
+  }
+
   if(!en&&el.closest('[data-v16-panel=properties] .object-inspector')){
    if(el.matches('select[data-nsp-image-source] option,select[data-nsp-image-source] + .pb-ant-island .ant-select-selection-item')){
     if(label==='Image Library')return 'کتابخانهٔ تصاویر';
