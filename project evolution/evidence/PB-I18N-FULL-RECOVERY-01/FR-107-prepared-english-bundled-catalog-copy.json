@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-107",
+  "observedMainSha": "89fda505289bfa7620eadf3fdcf57bc076ce76e0",
+  "timestamp": "2026-12-17T20:24:05.478Z",
+  "version": "V525",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "525.0.0",
+    "managedInputSha256": "07993d2599e8b33d41e8734861b62095bc8cfc96697bc55f4584b9f9ccdfaedc",
+    "editorInputSha256": "05ebf2e1b7b32f49dd0d66b048c883ffe0b8eac84d5c87a0028a20d586f65a48",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "856cd180d60654c05e30930933358d196c4ffa16c250a0288a47b29a23fb29a7"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr107-bundled-source-retained",
+        "caption": "The shipped Persian catalog and IDs remain intact; English display copy is staged and not activated by this task.",
+        "sha256": "8903b8ac2ac637775f436894ae220135b7407db459c197166c8ce25a79a422a0"
+      }
+    ],
+    "preparedEnglishStrings": 130,
+    "allTenSectionsCovered": true,
+    "bundledPersianSourceBytesPreserved": true,
+    "runtimeWiringOfEnglishCopy": "DEFERRED_TO_FR_108",
+    "renderedCatalogSourceIsStillTheVerifiedBundledFile": true
+  },
+  "source": [
+    "server/Frontend/src/language.tsx (130 aligned display strings across 10 verified system sections)",
+    "Portfolio Instruction/SECTIONS_STRUCTURE.json (original Persian file untouched, exact source SHA pinned)",
+    "Visible application integration intentionally belongs to FR-108"
+  ],
+  "files": [
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "11762a6d936605c023a21c0c3f96d690a3df1027"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "feb0d434763b856bd86c233fcf6bbd5a6eea8211"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "cd809defd69f876859ce924d6ffa848370e18c44"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "52d359186c09a16822bf8c91934033c3fdc79238"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "c3a978b8dd18c58cf67810040245b9f75bc84718"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr107-bundled-source-retained.png",
+      "sha256": "8903b8ac2ac637775f436894ae220135b7407db459c197166c8ce25a79a422a0",
+      "caption": "The shipped Persian catalog and IDs remain intact; English display copy is staged and not activated by this task."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

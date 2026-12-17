@@ -1874,3 +1874,242 @@ function translateTools(host:HTMLElement,en:boolean){
  observer.observe(host,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder','data-v222-results-count','data-v222-selection-count','data-v222-delete-count']});
  return ()=>{observer.disconnect();for(const [el,saved] of attributes)for(const [attr,[before,after]] of saved)if(!ownsContent(el)&&el.getAttribute(attr)===after)el.setAttribute(attr,before);for(const [node,[before,after]] of originals)if(!ownsContent(node.parentElement)&&node.data===after)node.data=before;};
 }
+
+// English display copy for the shipped catalog only. Consumers must validate the bundled source, never translate imported content by section ID alone.
+export const bundledCatalogEnglish = {
+ "sourceSha256": "fed053f87d3c67d29ec1d18b4e1e174da6ff338dd79c935f4944b490144b9caa",
+ "sections": {
+  "BINDER_COVER": {
+   "title_fa": "Outer Binder Cover",
+   "purpose_fa": "Design a physical cover separate from the catalog pages, including the front cover, spine, and back cover.",
+   "required_data": [
+    "Official NSP logo in vector or image format to replace the temporary wordmark.",
+    "Physical binder model, front and back dimensions, and actual spine width.",
+    "Safe area, bleed, and printing, punch, and binding constraints.",
+    "Front-cover title and main message, language, and text hierarchy.",
+    "Short spine text that remains legible on a shelf.",
+    "Minimum back-cover content and whether to include contact or website information.",
+    "Primary colors and approved visual identity rules."
+   ],
+   "user_decisions_fa": [
+    "The physical binder is for a detailed collection of about 60 pages. The outer cover must be a separate section.",
+    "Do not finalize the cover yet. Record ideas and inputs, and decide on the print version later.",
+    "Keep the outer binder cover separate from the inner catalog cover."
+   ],
+   "analyst_proposals_fa": [
+    "Keep the cover clean and professional. In the concept version, emphasize NSP’s identity and its three areas: GRMS, IPTV, and public-area control.",
+    "Review the print narrative, divider tabs, and section navigation against the binder’s practical needs."
+   ],
+   "unresolved_fa": [
+    "Exact dimensions, binder type, final color, and print approval have not been established.",
+    "The existing SVG concept is a proposed mockup and does not have validated print dimensions."
+   ]
+  },
+  "COVER": {
+   "title_fa": "First Catalog Page",
+   "purpose_fa": "Provide the first page inside the binder, establish the catalog’s visual identity, and introduce it at a high level.",
+   "required_data": [
+    "Official NSP logo.",
+    "Final Persian and English catalog titles.",
+    "Original or licensed hero image relevant to hotels.",
+    "Opening tagline, if one is selected.",
+    "Visual style selected using documented references."
+   ],
+   "user_decisions_fa": [
+    "The first catalog page follows the outer binder cover and is separate from it.",
+    "Use several real competitor catalogs to inform the cover exploration. No final design has been chosen."
+   ],
+   "analyst_proposals_fa": [
+    "Rather than introducing technical details on the cover, consider highlighting guest comfort and the integrated hotel solution."
+   ],
+   "unresolved_fa": [
+    "The tagline, imagery, title arrangement, color, and typography remain open."
+   ]
+  },
+  "IDENTITY_PAGES": {
+   "title_fa": "Visual Pause Pages",
+   "purpose_fa": "Create breathing room between catalog sections. These may be one or more blank or low-density pages, optionally containing an image, symbol, invocation, Iranian flag, tagline, or inspirational line. Content is not required, and page count and placement have not been finalized.",
+   "required_data": [
+    "Choose whether each page is fully blank or contains optional content such as an image, symbol, phrase, or tagline.",
+    "If content is used, provide final approved text or properly licensed imagery.",
+    "Decide visual rhythm, whitespace, and composition. Typography is needed only if text is present.",
+    "Decide the number and placement of visual pause pages, including repeats between chapters.",
+    "Background color or image style, if needed."
+   ],
+   "user_decisions_fa": [
+    "The third section is called Visual Pause Pages. Its purpose is to create breathing room between pieces of content, not to restrict the pages to identity themes or slogans.",
+    "A visual pause page may be completely blank. An invocation, Iranian flag, tagline, image, or inspirational line is an option rather than a requirement.",
+    "The section currently occupies the third position. It can span more than one page and recur elsewhere. Renaming the section does not automatically move actual pages."
+   ],
+   "analyst_proposals_fa": [
+    "Use few elements and generous whitespace to balance the rhythm of the chapters. A single image or short phrase may be used if helpful. This is not the final design decision."
+   ],
+   "unresolved_fa": [
+    "The number, placement, and blank or content-bearing state of each page remain undecided.",
+    "If text or an image is used, the final choice and approval are still outstanding."
+   ],
+   "content_examples_fa": [
+    "A completely blank page with no text or image.",
+    "A single image or a simple graphic element.",
+    "An invocation or a cultural or spiritual message.",
+    "The Iranian flag or a national identity symbol.",
+    "A short brand tagline or inspirational line."
+   ]
+  },
+  "COMPANY_INTRO": {
+   "title_fa": "About NSP",
+   "purpose_fa": "Explain what NSP is, including its identity, design and manufacturing capabilities, and documented experience and credibility.",
+   "required_data": [
+    "Approved legal name and brand name.",
+    "Brief introduction to what the company does and its position.",
+    "Real evidence of design, engineering, manufacturing, and quality control.",
+    "Publishable certificates, track record, photographs, services, or statistics.",
+    "Authorized images of the company, production lines, team, or brand identity."
+   ],
+   "user_decisions_fa": [
+    "Introducing the company is distinct from introducing the solution or products.",
+    "This section is about the company, not the features of a specific system."
+   ],
+   "analyst_proposals_fa": [
+    "Keep the introduction brief, relevant to hotel readers, and grounded in documented credentials. A long company history is not necessary."
+   ],
+   "unresolved_fa": [
+    "Claims about domestic manufacturing, track record, capacity, standards, or warranty cannot be published without evidence."
+   ]
+  },
+  "CHALLENGES_VALUE": {
+   "title_fa": "Needs, Challenges, and Value Proposition",
+   "purpose_fa": "Describe the problems and benefits of NSP’s integrated solution for guests, managers, and staff.",
+   "required_data": [
+    "Key audiences: guests, management, and operators or staff.",
+    "Real needs and problems for each audience.",
+    "High-level benefits that NSP solutions can support.",
+    "Actual NSP documentation for specific or quantitative claims.",
+    "An original image or emotional narrative, if selected."
+   ],
+   "user_decisions_fa": [
+    "This section addresses the overall solution, not specific products or equipment models.",
+    "Guest comfort and a positive experience should be central to the value proposition."
+   ],
+   "analyst_proposals_fa": [
+    "Lead with the experience and outcome, then move quickly to the map of the three systems.",
+    "An image of a guest touching an NSP panel, with the working headline “Guest experiences beyond expectations,” is only a proposal."
+   ],
+   "unresolved_fa": [
+    "Advertising copy and specific claims have not yet been approved."
+   ]
+  },
+  "HOTEL_OVERVIEW": {
+   "title_fa": "Integrated Hotel Solutions Map",
+   "purpose_fa": "Show the hotel as a whole and where the three systems are used, without turning the overview into a product-model list.",
+   "required_data": [
+    "List of actual or representative hotel spaces and application points.",
+    "Mapping from each space to its system based on confirmed NSP capabilities.",
+    "An original hotel diagram or image, not copied from another catalog.",
+    "Legend for numbering, symbols, and colors.",
+    "Confirmation of the capabilities available in each area."
+   ],
+   "user_decisions_fa": [
+    "Place the hotel map before the individual system chapters.",
+    "Show all three areas on the map: GRMS, IPTV, and public-area control."
+   ],
+   "analyst_proposals_fa": [
+    "A three-dimensional view with markers and a location legend is suitable for an original NSP illustration."
+   ],
+   "unresolved_fa": [
+    "The graphic layout and space descriptions have not yet been designed."
+   ]
+  },
+  "GRMS": {
+   "title_fa": "Guest Room Management System (GRMS)",
+   "purpose_fa": "Introduce GRMS, its benefits, scenarios, software, and confirmed products.",
+   "required_data": [
+    "Definition of GRMS and what NSP actually provides.",
+    "Benefits for guests, managers, staff, and operations.",
+    "Actual NSP product families and approved models.",
+    "Original product photographs and their publication status.",
+    "Arrival, occupancy and absence, sleep, housekeeping, DND/MUR, and departure scenarios with actual triggers and behaviors.",
+    "Screenshots and confirmed features of the GRMS monitoring software.",
+    "Verified communications topology and online connectivity.",
+    "Summary icons for each product family.",
+    "Documentation of compatibility, models, and precise behavior."
+   ],
+   "user_decisions_fa": [
+    "GRMS requires a substantial standalone chapter.",
+    "Its management software, online communications, scenarios, and equipment belong in the same chapter. Do not create a separate software or scenarios chapter ahead of it.",
+    "Product families under discussion include hotel doorbells, power switches, thermostats, hotel panels, lighting controls, and actuators."
+   ],
+   "analyst_proposals_fa": [
+    "Use a photograph and feature icons for each family. Decide the final style after choosing visual references.",
+    "Present the welcome scenario after verifying its triggers and device behaviors."
+   ],
+   "unresolved_fa": [
+    "Curtain and temperature control, occupancy triggers, specific connections, and the model list still need confirmation.",
+    "Chapter length remains open."
+   ]
+  },
+  "IPTV": {
+   "title_fa": "Hotel Television and Interactive Services (IPTV)",
+   "purpose_fa": "Introduce the IPTV system and the hotel guest’s digital services experience.",
+   "required_data": [
+    "Definition of the IPTV solution provided by NSP.",
+    "Interactive service scenarios and user experience.",
+    "Operational value for the hotel.",
+    "Actual user interface and software operation images.",
+    "Actual components, equipment, models, and installation architecture.",
+    "List of proven capabilities."
+   ],
+   "user_decisions_fa": [
+    "IPTV is a standalone chapter and must not be folded into GRMS."
+   ],
+   "analyst_proposals_fa": [
+    "The icon style can share a visual family with GRMS."
+   ],
+   "unresolved_fa": [
+    "Software details, equipment, capabilities, and chapter length remain open."
+   ]
+  },
+  "PUBLIC_AREAS": {
+   "title_fa": "Hotel Public-Area Control",
+   "purpose_fa": "Introduce control solutions for shared and public spaces in hotels.",
+   "required_data": [
+    "Lobbies, corridors, halls, and other spaces that NSP actually covers.",
+    "Suitable scenarios and control limits for each space.",
+    "Actual NSP controllers and components.",
+    "Value for managers, maintenance staff, and users.",
+    "Evidence of capabilities and relevant photos or diagrams."
+   ],
+   "user_decisions_fa": [
+    "Public-area control is the third independent main area of the hotel catalog."
+   ],
+   "analyst_proposals_fa": [
+    "Use a structure that explains the solution, its benefits, applications by space, and the actual equipment."
+   ],
+   "unresolved_fa": [
+    "The range of spaces and this section’s position relative to the case studies are not final."
+   ]
+  },
+  "CASE_STUDIES": {
+   "title_fa": "Selected Projects and Case Studies",
+   "purpose_fa": "Build confidence by presenting real NSP projects cleared for publication.",
+   "required_data": [
+    "Project names authorized for publication.",
+    "Solution type and implementation scope.",
+    "Room counts, equipment counts, or results if documented.",
+    "Real photographs cleared for publication.",
+    "Consent or permission to use project names and images.",
+    "Documented outcomes and limits on generalization."
+   ],
+   "user_decisions_fa": [
+    "A chapter on NSP’s track record and completed projects is confirmed.",
+    "Its exact position relative to the public-area chapter remains open."
+   ],
+   "analyst_proposals_fa": [
+    "Use concise case studies with the challenge, solution, evidence, and outcome for each project."
+   ],
+   "unresolved_fa": [
+    "Final order, project list, statistics, and publishing permissions are not complete."
+   ]
+  }
+ }
+} as const;
