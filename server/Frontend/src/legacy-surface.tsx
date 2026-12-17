@@ -87,7 +87,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    }} onKeyUp={keyboard} onClick={event=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}}
    onContextMenu={contextCommand?event=>{
     event.stopPropagation();if(!runtime.fire(node,'contextmenu',undefined,event.nativeEvent))event.preventDefault();
-   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:node.closest('[data-v355-office-settings],.toolbar,.v223-project-buttons,.v223-projects-bar,.v258-pf-actions > button,.v223-pf-menu > button,.actions,.buttons,[role=menu],.panel button.primary,.panel button.danger')?t(commandLabel(node)):commandLabel(node)}</Button>;
+   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:node.closest('[data-v355-office-settings],.toolbar,.v223-project-buttons,.v223-projects-bar,.v258-pf-actions > button,.v223-pf-menu > button,.v222-print-actions,.actions,.buttons,[role=menu],.panel button.primary,.panel button.danger')?t(commandLabel(node)):commandLabel(node)}</Button>;
  }
  if(node instanceof HTMLSelectElement){
   return <Select ref={ref} id={visibleId} aria-label={title} disabled={node.disabled} showSearch optionFilterProp="label" mode={node.multiple?'multiple':undefined}
@@ -208,6 +208,12 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  // layout, even though the vector itself is valid. Keep its geometry, dock
  // and associated canvas in one native workspace; controls still use Ant.
  if((node.matches(libraryRoots)&&runtime.services.permissions?.canWrite?.()!==false)||previewPage||node.matches('.v85-portfolio-layout,[data-v13-editor],.v72-crop-stage,.ge08-editor,.print-zone,.paper,#v37-print-snapshot,[contenteditable=true],canvas,svg'))return <ImperativeSurface node={node} runtime={runtime}/>;
+ if(node.matches('#v222-print-root .v222-print-header strong[data-pb-preview-count]')){
+  const name=node.querySelector('[data-pb-preview-name]');
+  const label=name?.hasAttribute('data-pb-preview-system-name')?t('صفحه طراحی'):name?.textContent;
+  const count=portfolioPageCount(node.dataset.pbPreviewCount);
+  return <strong>{t('پیش‌نمایش چاپ')}{label?' · '+label:''}{count?' ('+count+')':''}</strong>;
+ }
  const children=<Nodes nodes={[...node.childNodes]} runtime={runtime}/>;
  const forward=(event:React.SyntheticEvent)=>{
   if((event.target as Element).closest?.('.pb-imperative,.pb-ant-island,[data-pb-visible-control]'))return;
@@ -398,7 +404,7 @@ export function LegacyDialogs({runtime}:{runtime:PortfolioRuntime}){
  // shadow host, not an actively edited Name field. Do not animate this form
  // into an editable state followed by a second automatic focus move.
  const pageNumber=top instanceof HTMLDialogElement&&top.getAttribute('aria-label')==='Portfolio Page Number';
- return <Modal open centered transitionName={pageNumber||templateChooser?'':undefined} focusTriggerAfterClose={!templateChooser&&!pageNumber} afterOpenChange={templateChooser?focusTemplateAfterAnt:undefined} modalRender={templateChooser?node=><TemplateChooserFocus runtime={runtime} source={top}>{node}</TemplateChooserFocus>:pageNumber?node=><PageNumberFocus runtime={runtime} source={top}>{node}</PageNumberFocus>:undefined} width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={t(top.querySelector('h2,h3')?.textContent||'جزئیات')} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':'pb-dialog'}><Nodes nodes={[...top.childNodes]} runtime={runtime}/></Modal>;
+ return <Modal open centered transitionName={pageNumber||templateChooser?'':undefined} focusTriggerAfterClose={!templateChooser&&!pageNumber} afterOpenChange={templateChooser?focusTemplateAfterAnt:undefined} modalRender={templateChooser?node=><TemplateChooserFocus runtime={runtime} source={top}>{node}</TemplateChooserFocus>:pageNumber?node=><PageNumberFocus runtime={runtime} source={top}>{node}</PageNumberFocus>:undefined} width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={t(printPreview?'پیش‌نمایش چاپ':top.querySelector('h2,h3')?.textContent||'جزئیات')} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':'pb-dialog'}><Nodes nodes={[...top.childNodes]} runtime={runtime}/></Modal>;
 }
 export function LegacyContextMenus({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);

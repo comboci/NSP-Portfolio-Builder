@@ -1,0 +1,49 @@
+{
+  "task": "I18N-FR-027",
+  "timestamp": "2026-12-17T14:14:56.967Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "27fe1b0f9e2f00f36e672bf5e5bc1e8bd22c0b54",
+  "status": "PASS",
+  "scope": "Localized actual Ant print-preview dialog portal and three fixed preview-action labels. Validated localized modal title, count, preserved actual portfolio name, close functionality and shared portal ownership. Broader dialog migration and all other portals remain separately tracked.",
+  "trace": [
+    "v222-navigation-print.js:81–89 retains native fallback rendering and unchanged snapshot, adds explicit count and display-name bindings",
+    "legacy-surface.tsx:90,209,401 only transforms preview display and exact buttons, not document canvas or event paths"
+  ],
+  "version": "467.0.0",
+  "nativeBuild": "Isolated Release build 0 compiler warnings/errors, proof 16 required files.",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "shots": [
+      {
+        "lang": "en",
+        "nameUnchanged": true,
+        "accessibleTitle": "Print preview",
+        "commands": [
+          "Print / PDF",
+          "Preflight",
+          "Close ×"
+        ],
+        "count": "1 page",
+        "sha256": "b85dc0508f1f86fccc1cbd9b5ae07c39fe260784f114baa708b8ea6e02fe069e"
+      },
+      {
+        "lang": "fa",
+        "nameUnchanged": true,
+        "accessibleTitle": "پیش‌نمایش چاپ",
+        "commands": [
+          "چاپ / PDF",
+          "پیش‌بررسی",
+          "بستن ×"
+        ],
+        "count": "1 صفحه",
+        "sha256": "cf00078b8c13acfeed1cfb0843ed121818747df78ad8e418c635df3236b34272"
+      }
+    ],
+    "portalOwned": true,
+    "closeBothLocales": true,
+    "printInvoked": false,
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "limitations": "Only opened preview/closed it and verified button labels, did not invoke browser print/PDF or preflight. Existing separate report footer issue FR118. No deployment."
+}

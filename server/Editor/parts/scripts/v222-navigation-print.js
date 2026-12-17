@@ -81,7 +81,7 @@
    root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','پیش‌نمایش چاپ');
    root.tabIndex=-1;
    root.innerHTML='<div class="v222-print-header no-print">'+
-     '<strong>پیش‌نمایش PDF — '+esc(portfolio?.name||model.title||model.name||'صفحه طراحی')+' ('+pages.length+' صفحه)</strong>'+
+     '<strong data-pb-preview-count="'+pages.length+'">پیش‌نمایش PDF — <span data-pb-preview-name'+(portfolio?.name||model.title||model.name?'':' data-pb-preview-system-name')+'>'+esc(portfolio?.name||model.title||model.name||'صفحه طراحی')+'</span> ('+pages.length+' صفحه)</strong>'+
      '<div class="v222-print-actions"><button class="btn primary" type="button" data-v222-print-from-preview>چاپ / PDF</button>'+
      '<button class="btn" type="button" data-ge10-preview-check>پیش‌بررسی</button>'+
      '<button class="btn" type="button" data-v222-close-preview>بستن ×</button></div></div>'+
