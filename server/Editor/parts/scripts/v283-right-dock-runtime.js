@@ -141,7 +141,9 @@
    document.querySelectorAll('.v283-dock-slot[data-open="true"]').forEach(slot=>{if(!menuOpen(slot))setOpen(slot,false);});
   },0);
  });
- media.addEventListener('change',()=>mount());
+ const onMediaChange=()=>mount(),listenDockMediaChange=window.V13?.hostServices?.listenDockMediaChange;
+ if(typeof listenDockMediaChange==='function')listenDockMediaChange(media,onMediaChange);
+ else media.addEventListener('change',onMediaChange);
  window.addEventListener('resize',applyLayout,{passive:true});
  const previousRender=render;
  render=function(){const open=rememberFlyouts();const result=previousRender.apply(this,arguments);mount(open);return result;};
