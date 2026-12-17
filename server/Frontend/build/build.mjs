@@ -10,19 +10,48 @@ function walk(folder){return fs.readdirSync(folder,{withFileTypes:true}).flatMap
  if(['node_modules','dist'].includes(item.name))return [];
  const file=path.join(folder,item.name);return item.isDirectory()?walk(file):[file];
 });}
+const lockFile=path.join(frontend,'package-lock.json'),manifestFile=path.join(frontend,'package.json');
+const deploymentFile=path.join(root,'deployment.manifest.json');
+const mapFiles={
+ iran:path.join(root,'docs/map-sources','iran-provinces.vector.json'),
+ world:path.join(root,'docs/map-sources','world-countries.vector.json')
+};
+const keepBytes=new Set([lockFile,manifestFile,deploymentFile]),keepMeta=new Set(Object.values(mapFiles));
+const selectedInputs=new Map();
+// Retain up to 256 KiB for each of three small JSON inputs; vector and
+// ordinary editor/source bytes are never retained past their hash pass.
+const snapshotLimit=256*1024;
 const files=[...walk(frontend),...walk(path.join(root,'server/Editor/parts')),
  ...['portfolio-editor.html.in','workspace-client.js','storage-bridge.js','repository-bridge.js','sha256-http.js'].map(x=>path.join(root,'server/Editor',x)),
  ...['feature.js','feature.json','SECTIONS_STRUCTURE.json'].map(x=>path.join(root,'Portfolio Instruction',x)),
- ...['iran-provinces.vector.json','world-countries.vector.json'].map(x=>path.join(root,'docs/map-sources',x)),path.join(root,'deployment.manifest.json')].sort();
-const inputIdentity=hash(files.map(file=>path.relative(root,file).replaceAll('\\','/')+'\t'+hash(fs.readFileSync(file))).join('\n'));
+ ...Object.values(mapFiles),deploymentFile].sort();
+const fingerprint=crypto.createHash('sha256');
+for(const [index,file] of files.entries()){
+ const data=fs.readFileSync(file),sha256=hash(data);
+ if(keepBytes.has(file)||keepMeta.has(file)){
+  selectedInputs.set(file,{sha256,bytes:data.length,data:keepBytes.has(file)&&data.length<=snapshotLimit?data:undefined});
+ }
+ if(index)fingerprint.update('\n');
+ fingerprint.update(path.relative(root,file).replaceAll('\\','/')+'\t'+sha256);
+}
+const inputIdentity=fingerprint.digest('hex');
+function fingerprintedBytes(file){
+ const selected=selectedInputs.get(file);
+ if(!selected)throw Error('Frontend fingerprint input missing: '+path.relative(root,file));
+ // Unusually large JSON inputs are read on demand, not retained in memory.
+ // Never consume a second read that no longer matches the fingerprint.
+ if(selected.data)return selected.data;
+ const data=fs.readFileSync(file);
+ if(data.length!==selected.bytes||hash(data)!==selected.sha256)throw Error('Frontend fingerprint input changed during build: '+path.relative(root,file));
+ return data;
+}
 const outputNames=['portfolio-app.js','portfolio-module.js','portfolio-account.js'];
 function valid(){try{const p=JSON.parse(fs.readFileSync(proof,'utf8'));return p.schemaVersion===1&&p.inputIdentity===inputIdentity&&outputNames.every(name=>hash(fs.readFileSync(path.join(dist,name)))===p.files[name]);}catch{return false;}}
 if(valid()){console.log('[PFB UI] Exact source and assets unchanged.');process.exit(0);}
 if(process.argv.includes('--verify'))throw Error('Portfolio frontend source/assets differ. A normal source build is required; no restore or build was attempted.');
 function command(program,args){const result=spawnSync(program,args,{cwd:frontend,stdio:'inherit',shell:process.platform==='win32'&&program==='npm'});if(result.status!==0)throw Error('Frontend tool failed: '+program);}
-const lockFile=path.join(frontend,'package-lock.json'),lockBytes=fs.readFileSync(lockFile);
-const lockHash=hash(lockBytes),installed=path.join(frontend,'node_modules/.portfolio-lock');
-const manifestFile=path.join(frontend,'package.json'),manifestBytes=fs.readFileSync(manifestFile);
+const lockBytes=fingerprintedBytes(lockFile),manifestBytes=fingerprintedBytes(manifestFile);
+const lockHash=selectedInputs.get(lockFile).sha256,installed=path.join(frontend,'node_modules/.portfolio-lock');
 const lock=JSON.parse(lockBytes.toString('utf8')),manifest=JSON.parse(manifestBytes.toString('utf8'));
 const lockRoot=lock.packages?.[''];
 // A lock receipt cannot authorize a package.json change that was not locked.
@@ -61,7 +90,7 @@ if(canUseReceipt&&hasInstallReceipt()&&hasLockedBuildTools()){
 }else{
  console.log('[PFB UI] Frontend dependency receipt missing, stale or incomplete; running npm ci.');
  command('npm',['ci','--ignore-scripts','--no-audit','--no-fund']);
- if(hash(fs.readFileSync(lockFile))!==lockHash||hash(fs.readFileSync(manifestFile))!==hash(manifestBytes)||!hasLockedBuildTools()){
+ if(hash(fs.readFileSync(lockFile))!==lockHash||hash(fs.readFileSync(manifestFile))!==selectedInputs.get(manifestFile).sha256||!hasLockedBuildTools()){
   throw Error('Frontend dependency validation failed after npm ci; lock receipt was not written.');
  }
  if(canUseReceipt)fs.writeFileSync(installed,lockHash);
@@ -72,7 +101,13 @@ if(canUseReceipt&&hasInstallReceipt()&&hasLockedBuildTools()){
 command(process.execPath,['node_modules/typescript/bin/tsc','--project','tsconfig.json','--noEmit',
  '--incremental','--tsBuildInfoFile','node_modules/.portfolio-typecheck.tsbuildinfo']);
 const {build}=await import('vite');const {createEnginePluginFactory}=await import('./engine-plugin.mjs');
-const makeEnginePlugin=createEnginePluginFactory(root);
+const makeEnginePlugin=createEnginePluginFactory(root,{
+ readDeploymentManifest:()=>fingerprintedBytes(deploymentFile).toString('utf8'),
+ mapInfo(kind){
+  const {sha256,bytes}=selectedInputs.get(mapFiles[kind]);
+  return {sha256,bytes};
+ }
+});
 // Rollup intentionally ignores React Server Component directives in these
 // browser-only Ant Design bundles. Keep every other diagnostic visible.
 function isAntdClientDirective(warning){

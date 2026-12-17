@@ -5,7 +5,7 @@ import { parse } from '@babel/parser';
 
 // Compose the ACTUAL editor include order. This is a build-time adapter, never
 // eval, a second application boot, an iframe, or a separately maintained engine.
-export function createEnginePluginFactory(root) {
+export function createEnginePluginFactory(root,inputs) {
  const editor=path.join(root,'server/Editor');
  const read=name=>fs.readFileSync(path.resolve(editor,name),'utf8').replace(/\r\n/g,'\n');
  const scoped={
@@ -17,6 +17,10 @@ export function createEnginePluginFactory(root) {
  function include(name) {
   if(name==='@world-map'||name==='@iran-map'){
    const kind=name==='@world-map'?'world':'iran';
+   if(inputs){
+    const {sha256,bytes}=inputs.mapInfo(kind);
+    return JSON.stringify({external:true,kind,sha256,bytes});
+   }
    const bytes=fs.readFileSync(path.join(root,'docs/map-sources',kind==='world'?'world-countries.vector.json':'iran-provinces.vector.json'));
    return JSON.stringify({external:true,kind,sha256:crypto.createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length});
   }
@@ -29,7 +33,8 @@ export function createEnginePluginFactory(root) {
  // Every output still receives fresh plugin hooks and its own Rollup graph.
  let preparedSource;
  function prepare(){
-   const version=Number(JSON.parse(fs.readFileSync(path.join(root,'deployment.manifest.json'),'utf8')).version.split('.')[0]);
+   const manifest=inputs?inputs.readDeploymentManifest():fs.readFileSync(path.join(root,'deployment.manifest.json'),'utf8');
+   const version=Number(JSON.parse(manifest).version.split('.')[0]);
    const html=read('portfolio-editor.html.in').replaceAll('@@NSP_BROWSER_VERSION@@',String(version))
     .replace(/<!-- NSP:include ([^\r\n]+?) -->/g,(_,name)=>include(name));
    const scripts=[],data=[];
