@@ -248,7 +248,7 @@
   sourcePick.disabled=busy;field(host,'Source',sourcePick);
   const choices=[['','— Select Source —'],...(source==='query'?(N.dataProfiles?.(p)||[]).filter(x=>x.entity==='projects'):(profiles.source===N.officeConnectionId?.()?profiles.items||[]:[])).map(x=>[x.id,x.name])];
   if(c.sourceProfileId&&!choices.some(x=>x[0]===c.sourceProfileId))choices.push([c.sourceProfileId,c.sourceProfileName||c.sourceProfileId]);
-  const pick=selector(choices,c.sourceProfileId||'',value=>update({sourceProfileId:value,sourceProfileName:choices.find(x=>x[0]===value)?.[1]||''}));
+  const pick=selector(choices,c.sourceProfileId||'',value=>update({sourceProfileId:value,sourceProfileName:choices.find(x=>x[0]===value)?.[1]||''}),{'data-nsp-context-profile':''});
   pick.disabled=busy;field(host,source==='query'?'Saved Query':'Resume Profile',pick);
   const modes=selector([['static','Static — saved snapshot'],['live','Live — refresh on open/source change']],mode(c),value=>update({dataMode:value}));
   modes.disabled=busy;field(host,'Mode',modes);
