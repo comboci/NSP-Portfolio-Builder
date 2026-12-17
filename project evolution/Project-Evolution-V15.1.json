@@ -16434,14 +16434,14 @@
         "Record the actual focused canvas, true editing/visible identities and before-state, the normal Delete keyboard result, absence of a persisted mutation where guarded, and SQLite/reload.",
         "Only classify a product defect if the controlled run with independent process healthy witness proves it; partial process exit 137 is not a product PASS or FAIL."
       ],
-      "observed": "V435 materially lean isolated retest reached the actual focused canvas, shape selected, with editing paper completely outside the viewport (paper y=-795–47, viewport y=276–837) and a different page visible. Node again exited 137 before any independently witnessed Delete result, post-key API/SQLite persistence or reload. Host termination cause remains unknown. Product PASS/FAIL not established.",
+      "observed": "Exact native V442 repeat reached trusted Delete. At same dispatch before product listeners, actual edit viewport 196..965 and target active editing paper -805..37 had zero overlap, exact shape selected and canvas focused while peer page overlaps 725 pixels. Despite registered negative expectation, real Pages PUT200 removed only that selected object, SQLite rev6→7 and actual reload confirmed deletion; peer page/asset digests unchanged and integrity/FKs clean. No OOM. Exact source assembly registers engine early on same scoped capture target as v288; engine local Delete/Backspace can commit before guard. Only Delete physically exercised. Narrow repair/retest pending.",
       "expected": "Other offscreen editing guards remain unchanged: no workspace mutation of a hidden active page, and no process failure. Record explicit blocker if stable replay cannot run.",
       "severity": "medium",
       "source_commit": "988c0b90cd50dc56198e5f2d385f5d404e1b6da6",
       "fix_commit": null,
       "fix_version": null,
       "status": "open",
-      "execution_status": "BLOCKED",
+      "execution_status": "FAIL",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-353"
@@ -16450,7 +16450,12 @@
       "evidence": [
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-353/optional-offscreen-delete-interruption.json",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/offscreen-delete-environment-blocker.json",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V435-lean-delete-environment-blocker.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V435-lean-delete-environment-blocker.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V442-actual-baseline/RR399-V442-trusted-offscreen-delete-defect.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V442-actual-baseline/actual-selected-shape.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V442-actual-baseline/actual-offscreen-before.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V442-actual-baseline/actual-post-key.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V442-actual-baseline/actual-post-reload.png"
       ],
       "owner_verification": {
         "status": "pending",
@@ -16460,10 +16465,11 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-16",
-      "updated_at": "2026-12-16",
+      "updated_at": "2026-12-17",
       "source_paths": [
         "server/Editor/parts/scripts/v288-continuous-canvas.js"
-      ]
+      ],
+      "notes": "Measured failure supersedes historical blocked fixture. No source fix or real Backspace result from this baseline."
     },
     {
       "id": "RR-400",
@@ -18543,11 +18549,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-120",
+    "current_task": "RR-399",
     "execution_summary": {
       "PASS": 293,
-      "BLOCKED": 10,
-      "FAIL": 15,
+      "BLOCKED": 9,
+      "FAIL": 16,
       "IN_PROGRESS": 1,
       "NOT_RUN": 11
     },
