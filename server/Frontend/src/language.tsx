@@ -837,6 +837,14 @@ const words:Record<string,string>={
  "بازگشت بدون ذخیره": "Return without saving",
  "آماده‌سازی، ذخیره و نمایش صفحهٔ جدید": "Prepare, save and display new page",
  "بازگشت به پروژه‌ها": "Back to projects",
+ "انتخاب رنگ پس‌زمینهٔ عنصر": "Choose object background color",
+ "انتخاب رنگ متن": "Choose text color",
+ "برای ویرایش متن، روی نوشتهٔ بوم دوبار کلیک کنید.": "Double-click the text on the canvas to edit it.",
+ "پس از ثبت ویرایش، متن بلند به صفحات ادامه تقسیم می‌شود. متن کامل در مبدأ محفوظ است.": "After editing, long text flows onto continuation pages. The full text is kept in the original object.",
+ "Tracking فقط روی دنباله‌های لاتین است و اتصال حروف فارسی تغییر نمی‌کند.": "Tracking only affects Latin text. Persian letter joining is unchanged.",
+ "گام Baseline در همین کادر (۰ خاموش)": "Baseline step in this text box (0 = off)",
+ "فاصلهٔ حروف لاتین (px)": "Latin letter spacing (px)",
+ "فاصلهٔ واژه (px)": "Word spacing (px)",
  "استایل پاراگراف · Typography": "Paragraph style · Typography",
  "الگو": "Preset",
  "بدون تغییر الگو": "Keep current preset",
@@ -1695,6 +1703,12 @@ function translateTools(host:HTMLElement,en:boolean){
  const defaultNameLabels='.v85-thumb-meta b > span[data-pb-default-name-en],.v223-pf-tree .v272-pf-name[data-pb-default-name-en],.v223-pf-tree .v225-page-link > span[data-pb-default-name-en],.v206-library [data-pb-template-group-name-en]';
  const pageUI=[defaultNameLabels,'.v283-pinbar > span','.v284-toolbar','.v284-toolbar [role="group"]','.v85-sidebar','.v85-sidebar-head > strong','.v85-sidebar-head > small','.v85-pages-bar > span','[data-v85-move]','[data-v85-page]','[data-v244-format]','.v283-dock-pin','.v283-edge-tab','.v287-current-page > span','.v288-edit-visible'].join(',');
  const propertyUI=[
+  '.ge07-paragraph label','.ge07-paragraph select option','.v20-segment > span','.v20-segmented[aria-label]',
+  '.object-inspector :is(select[data-v13-property=fontFamily],select[data-v13-property=styleId],select[data-v93-link]) option[value=""]',
+  '.object-inspector .v18-color-toggle','.object-inspector .v18-color-caption','.object-inspector .v18-color-current',
+  '.ge07-paragraph select + .pb-ant-island .ant-select-selection-item',
+  '.object-inspector select[data-v13-property=fontFamily] + .pb-ant-island .ant-select-selection-item',
+  '.object-inspector :is(select[data-v13-property=styleId],select[data-v93-link]) + .pb-ant-island .ant-select-selection-item',
   '.object-property-pair','.object-property-pair > span',
   '[data-v18-reset-style]','.v20-orientation span','.nsp-map-section p.muted','[data-nsp-map-refresh]','label > span:first-child','h4','.nsp-map-section > summary','.nsp-property > button','button[data-v13-action]',
   'button[data-v137-action]','[data-nsp-control-properties] button','[data-nsp-control-properties] p.muted',
@@ -1774,6 +1788,30 @@ function translateTools(host:HTMLElement,en:boolean){
   return Object.hasOwn(dictionary,label)?dictionary[label]:!en&&Object.hasOwn(officePersian,label)?officePersian[label]:en&&label.startsWith(usedPrefix)?'Reassign these pages first — '+label.slice(usedPrefix.length):label;
  };
  function uiText(el:Element,label:string){
+  if(!en&&el.closest('[data-v16-panel=properties] .ge07-paragraph')){
+   if(label==='استایل پاراگراف · Typography')return 'سبک پاراگراف';
+   if(label==='گام Baseline در همین کادر (۰ خاموش)')return 'گام خط پایه در همین کادر (۰ یعنی خاموش)';
+   if(label==='Tracking فقط روی دنباله‌های لاتین است و اتصال حروف فارسی تغییر نمی‌کند.')return 'فاصله‌گذاری فقط برای دنباله‌های لاتین است و اتصال حروف فارسی تغییر نمی‌کند.';
+  }
+  if(en&&el.closest('[data-v16-panel=properties]')){
+   if(el.matches('.object-inspector .v18-color-current')&&label==='شفاف')return 'Transparent';
+   if(el.matches('.ant-select-selection-item')){
+    const original=el.closest('.pb-ant-island')?.previousElementSibling;
+    if(original instanceof HTMLSelectElement){
+     if(original.matches('[data-v13-property=fontFamily],[data-v13-property=styleId],[data-v93-link]')&&original.value!=='')return label;
+     if(original.matches('[data-ge07-paragraph=preset]'))return lookup(label);
+    }
+   }
+   if(el.matches('.object-inspector select[data-v13-property=fontFamily] option[value=""],.object-inspector select[data-v13-property=fontFamily] + .pb-ant-island .ant-select-selection-item')){
+    const pageFont=/^از صفحه \((.+)\)$/.exec(label);
+    if(pageFont)return 'From page ('+pageFont[1]+')';
+   }
+   if(el.matches('.object-inspector .v18-color-toggle')){
+    const color=/^(انتخاب رنگ(?: متن| پس‌زمینهٔ عنصر)?)[؛;] (#[a-fA-F0-9]{3,8}|شفاف)$/.exec(label);
+    if(color)return lookup(color[1])+'; '+(color[2]==='شفاف'?'Transparent':color[2]);
+   }
+  }
+
   if(en&&el.closest('.v284-toolbar')){
    if(Object.hasOwn(toolbarEnglish,label))return toolbarEnglish[label];
    const guide=/^(نمایش راهنماها|پنهان‌کردن راهنماها|راهنماهای این صفحه) \((\d+)\)$/.exec(label);
