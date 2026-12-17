@@ -1,0 +1,48 @@
+{
+  "task": "I18N-FR-019",
+  "timestamp": "2026-12-17T13:52:17.232Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "39e48c8d64445e9afa31b33f1408b2f71ad4bdb0",
+  "status": "PASS",
+  "scope": "Immutable V462 source inventory; no user or production data read",
+  "rows": [
+    {
+      "source": "Portfolio Instruction/SECTIONS_STRUCTURE.json",
+      "observed": "10 canonical sections, four levels, two pending proposals; names, purpose, decision fields and IDs mixed.",
+      "binding": "server/Editor/parts/scripts/v261-editorial-sections.js:21-45,83-99,130-149",
+      "rule": "Translate only presentation from proved bundled provenance. An imported file may have the same valid section IDs and must not be overwritten. Preserve IDs, page_ids, raw content and export."
+    },
+    {
+      "source": "Portfolio Instruction/feature.json",
+      "observed": "28 categories and 21 catalogs; editorial text, technical IDs, brand/source metadata, multilingual quoted content.",
+      "binding": "server/Editor/parts/scripts/app-bootstrap.js:575-606,644,726-733",
+      "rule": "Import explicitly replaces data via epoch, not via a localized clone; preserve source and attribution."
+    },
+    {
+      "source": "server/Editor/parts/data/seed.json",
+      "observed": "5 chapters, 18 sections, 12 approvals, embedded by authoring template; active downstream usage not assumed from include alone.",
+      "binding": "server/Editor/portfolio-editor.html.in:8",
+      "rule": "Use existing title_fa/title_en only for proven system display; keep approval IDs and values."
+    },
+    {
+      "source": "docs/map-sources/{iran-provinces,world-countries}.vector.json",
+      "observed": "31 provinces and 69,673 Iranian city entries; 177 world features; bilingual names and neutral geometry.",
+      "binding": "server/Editor/EditorAssembly.targets:131; server/Editor/parts/scripts/nsp-resume-map.js:82",
+      "rule": "No ID, path or geometry change; map document labels do not follow UI locale implicitly."
+    },
+    {
+      "source": "templates/*.json",
+      "observed": "Six bundled sample/design JSON files (including ABB sample). Reference sample, not proof matching persisted names are system defaults.",
+      "binding": "server/Editor/parts/scripts/v137-page-first-model.js:655",
+      "rule": "Preserve sample/design content; no bulk translation or inferred ownership."
+    },
+    {
+      "source": "Built-in JS component definitions and project defaults",
+      "observed": "nsp-hotel-text, nsp-hotel-view, nsp-hotel-grid are fixed upstream definitions. Persisted Project/Portfolio/Page names require independent provenance evidence.",
+      "binding": "server/Editor/parts/scripts/nsp-hotels.js:292; server/Editor/parts/scripts/nsp-view.js:109-119",
+      "rule": "Never match only display text; IDs, custom instances and document content preserved."
+    }
+  ],
+  "excluded": "Historical backups, delivery records, raw research, lock/build/test metadata and non-runtime files are not direct presentation inputs. SQLite protected-data inventory and import equivalence remain later tasks.",
+  "tests": "Parsed exact Git JSON and traced inclusion and fetch/import bindings. Runtime import/export and data equivalence NOT_RUN in this source task."
+}
