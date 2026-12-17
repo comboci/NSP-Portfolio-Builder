@@ -18,13 +18,13 @@ function Account(){
   if(busy)return;setBusy(true);setError('');
   try{
    const response=await post(login?'login':'password',login?{userName:values.userName,password:values.password}:{currentPassword:values.currentPassword,newPassword:values.newPassword});
-   if(!response.ok){setError(response.status===429?t('تعداد تلاش‌ها زیاد است. کمی بعد دوباره تلاش کنید.'):login?t('ورود تأیید نشد.'):t('تغییر رمز تأیید نشد؛ رمز فعلی و شرایط رمز جدید را بررسی کنید.'));return;}
+   if(!response.ok){setError(response.status===429?'تعداد تلاش‌ها زیاد است. کمی بعد دوباره تلاش کنید.':login?'ورود تأیید نشد.':'تغییر رمز تأیید نشد؛ رمز فعلی و شرایط رمز جدید را بررسی کنید.');return;}
    location.replace(base.href);
-  }catch{setError(t('ارتباط با سرور برقرار نشد؛ نتیجهٔ عملیات تأیید نشده است.'));}
+  }catch{setError('ارتباط با سرور برقرار نشد؛ نتیجهٔ عملیات تأیید نشده است.');}
   finally{form.resetFields(login?['password']:['currentPassword','newPassword']);setBusy(false);}
  }
- async function logout(){if(busy)return;setBusy(true);setError('');try{const response=await post('logout',{});if(!response.ok)throw Error();location.replace(new URL('./login',base).href);}catch{setError(t('خروج تأیید نشد؛ دوباره تلاش کنید.'));}finally{setBusy(false);}}
- return <main className="account"><LanguageButton/><Typography.Title level={2}>{login?<bdi dir="ltr">NSP Portfolio Builder V{document.getElementById('portfolio-account-root')?.dataset.version}</bdi>:t('حساب کاربری')}</Typography.Title>{error&&<Alert type="error" showIcon message={error}/>}
+ async function logout(){if(busy)return;setBusy(true);setError('');try{const response=await post('logout',{});if(!response.ok)throw Error();location.replace(new URL('./login',base).href);}catch{setError('خروج تأیید نشد؛ دوباره تلاش کنید.');}finally{setBusy(false);}}
+ return <main className="account"><LanguageButton/><Typography.Title level={2}>{login?<bdi dir="ltr">NSP Portfolio Builder V{document.getElementById('portfolio-account-root')?.dataset.version}</bdi>:t('حساب کاربری')}</Typography.Title>{error&&<Alert type="error" showIcon message={t(error)}/>}
   <Form form={form} layout="vertical" onFinish={submit} disabled={busy}>
    {login?<><Form.Item name="userName" label={t('نام کاربری')} rules={[{required:true,message:t('نام کاربری را وارد کنید.')},{max:128}]}><Input autoComplete="username" maxLength={128} autoFocus/></Form.Item><Form.Item name="password" label={t('رمز عبور')} rules={[{required:true,message:t('رمز عبور را وارد کنید.')},{max:256}]}><Input.Password autoComplete="current-password" maxLength={256}/></Form.Item></>:<><Typography.Paragraph>{t('تغییر رمز اختیاری است. رمز جدید باید حداقل ۱۲ نویسه داشته باشد و با رمز فعلی متفاوت باشد.')}</Typography.Paragraph><Form.Item name="currentPassword" label={t('رمز فعلی')} rules={[{required:true,message:t('رمز فعلی را وارد کنید.')}]}><Input.Password autoComplete="current-password" maxLength={256}/></Form.Item><Form.Item name="newPassword" label={t('رمز جدید')} dependencies={['currentPassword']} rules={[{required:true,message:t('رمز جدید را وارد کنید.')},{min:12,max:256,message:t('رمز باید بین ۱۲ تا ۲۵۶ نویسه باشد.')},({getFieldValue})=>({validator:(_rule,value)=>!value||value!==getFieldValue('currentPassword')?Promise.resolve():Promise.reject(Error(t('رمز جدید باید متفاوت باشد.')))})]}><Input.Password autoComplete="new-password" maxLength={256}/></Form.Item></>}
    <Button type="primary" htmlType="submit" loading={busy} block>{login?t('ورود'):t('تغییر رمز')}</Button>

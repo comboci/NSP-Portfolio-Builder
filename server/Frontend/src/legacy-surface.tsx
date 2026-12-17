@@ -239,8 +239,8 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
   const officeLabel=node.closest('.v355-office-fields')?node.querySelector(':scope > span'):null;
   const label=officeLabel?.textContent?.trim()||[...node.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim();
   const control=node instanceof HTMLLabelElement?node.control||node.querySelector('input,select,textarea'):node.querySelector('input,select,textarea');
-  if(control instanceof HTMLInputElement&&control.type==='file')return <Button type={node.classList.contains('primary')?'primary':'default'} disabled={control.disabled||runtime.services.permissions?.canWrite?.()===false} onClick={event=>{event.stopPropagation();control.click();}}>{label||commandLabel(node)||t('انتخاب فایل')}</Button>;
-  return <Form.Item label={label||undefined} htmlFor={control?'pb-'+runtime.id+'-'+nodeKey(control):undefined} className={retainedPresentation("pb-field",node)}><Nodes nodes={[...node.childNodes].filter(n=>n!==officeLabel&&n.nodeType!==Node.TEXT_NODE)} runtime={runtime}/></Form.Item>;
+  if(control instanceof HTMLInputElement&&control.type==='file')return <Button type={node.classList.contains('primary')?'primary':'default'} disabled={control.disabled||runtime.services.permissions?.canWrite?.()===false} onClick={event=>{event.stopPropagation();control.click();}}>{t(label||commandLabel(node)||'انتخاب فایل')}</Button>;
+  return <Form.Item label={t(label)||undefined} htmlFor={control?'pb-'+runtime.id+'-'+nodeKey(control):undefined} className={retainedPresentation("pb-field",node)}><Nodes nodes={[...node.childNodes].filter(n=>n!==officeLabel&&n.nodeType!==Node.TEXT_NODE)} runtime={runtime}/></Form.Item>;
  }
  if(/^H[1-6]$/.test(node.tagName))return <Typography.Title level={Math.max(2,Math.min(5,Number(node.tagName[1]))) as 2|3|4|5}>{children}</Typography.Title>;
  if(node.tagName==='A'){
@@ -250,7 +250,7 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  }
  if(node instanceof HTMLImageElement)return <img {...events} draggable={node.draggable} src={runtime.asset(node.getAttribute('src')||'')} alt={node.alt||''} className={retainedPresentation("pb-media",node)} loading="lazy"/>;
  if(node.classList.contains('tag')||node.classList.contains('pb-tag'))return <Tag>{children}</Tag>;
- if(node.getAttribute('role')==='status'&&node.textContent?.trim())return <Alert type={/خطا|نامعتبر|Failed|Error|نشد/i.test(node.textContent)?'error':'info'} showIcon message={children}/>;
+ if(node.getAttribute('role')==='status'&&node.textContent?.trim())return <Alert type={/خطا|نامعتبر|Failed|Error|نشد/i.test(node.textContent)?'error':'info'} showIcon message={node.childElementCount?children:t(node.textContent.trim())}/>;
  if(node.tagName==='FIELDSET')return <section className="pb-section">{children}</section>;
  if(node.tagName==='LEGEND')return <Typography.Title level={5}>{children}</Typography.Title>;
  if(node.tagName==='HR')return <hr className="pb-divider"/>;

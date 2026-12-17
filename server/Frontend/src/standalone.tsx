@@ -1,3 +1,4 @@
+import {t,isEnglish} from './language';
 import {mountPortfolio} from './index';
 
 const container=document.getElementById('portfolio-root');
@@ -12,4 +13,4 @@ try{
  if(typeof session.user!=='string'||!['manager','reader'].includes(session.role))throw Error('پاسخ نشست معتبر نیست.');
  session.localAccount=!!document.querySelector('meta[name=nsp-local-account]');
  mountPortfolio(container,{baseUrl,databaseProvider:mode,session,permissions:{canWrite:()=>session.role==='manager'},standalone:true});
-}catch(error){const message=document.createElement('p');message.setAttribute('role','alert');message.textContent=error instanceof Error?error.message:'بارگذاری رابط انجام نشد.';(container.shadowRoot??container).replaceChildren(message);}
+}catch(error){const message=document.createElement('p');message.setAttribute('role','alert');message.dir=isEnglish()?'ltr':'rtl';message.lang=isEnglish()?'en':'fa';message.textContent=t(error instanceof Error?error.message:'بارگذاری رابط انجام نشد.');(container.shadowRoot??container).replaceChildren(message);}

@@ -1,6 +1,154 @@
 import {useLayoutEffect,useSyncExternalStore} from 'react';
 import {Button,Dropdown} from 'antd';
 const words:Record<string,string>={
+
+ "مدیریت حذف فایل پروژه آماده نیست.": "Project file removal is not ready.",
+ "ابتدا وضعیت ذخیره و ویرایشگر را مشخص کنید.": "Resolve save and editor state first.",
+ "پروژه جایگزین پیدا نشد.": "Replacement project not found.",
+ "آماده‌سازی حذف پروژه انجام نشد: ": "Cannot prepare project deletion: ",
+ "حجم JSON بیش از سقف خواندن برنامه (۸۰ MiB) است. ابتدا از مسیر پروژه خروجی ZIP بگیرید؛ برای پیش‌نویس حجم تصاویر را کاهش دهید.": "JSON exceeds the 80 MiB limit. Export ZIP from Projects first. Reduce image sizes for a draft.",
+ "حجم فایل پشتیبان بیش از ۸۰ مگابایت است.": "Backup exceeds 80 MB.",
+ "ساختار فایل پشتیبان معتبر نیست.": "Invalid backup structure.",
+ "فایل به نرم‌افزار دیگری تعلق دارد.": "This file belongs to another application.",
+ "نسخهٔ ساختار فایل پشتیبانی نمی‌شود.": "Unsupported file format version.",
+ "ساختار Tile تصاویر پورتفولیو باید متن باشد.": "Portfolio image tile data must be text.",
+ "ساختار Tile تصاویر پورتفولیو معتبر نیست.": "Invalid portfolio image tile data.",
+ "فهرست منابع مبدأ معتبر نیست: ": "Invalid source asset list: ",
+ "شناسهٔ تصویر خصوصی و عمومی در بستهٔ مبدأ تکراری است.": "Duplicate private and public image ID in source package.",
+ "تصویر وابسته در بستهٔ مبدأ موجود نیست: ": "Linked image missing from source package: ",
+ "تصویر عمومی قالب در بستهٔ مبدأ موجود نیست: ": "Public template image missing from source package: ",
+ "استایل وابسته در بستهٔ مبدأ موجود نیست: ": "Linked style missing from source package: ",
+ "تصویر عمومی وابسته در کتابخانه موجود نیست.": "Linked public image missing from library.",
+ "فهرست منابع مشترک در فایل معتبر نیست.": "Invalid shared asset list.",
+ "اصل تصویر عمومی موردنیاز در فایل وجود ندارد.": "Required original public image missing from file.",
+ "ساختار والد/فرزند گروه‌های قالب در فایل ورودی ناقص یا چرخه‌ای است.": "Template group hierarchy is incomplete or circular.",
+ "گروه قالب در بستهٔ مبدأ موجود نیست؛ اتصال حدسی به گروه مقصد مجاز نیست.": "Template group missing from source. Automatic matching is unsafe.",
+ "شناسهٔ قالب تاریخی در مبدأ موجود نیست ولی با قالب مقصد مشترک است؛ اتصال حدسی انجام نشد.": "Historical template ID missing from source and already used in destination. No automatic link created.",
+ "خروجی کامل ZIP پروژه هنوز آماده نیست.": "Full project ZIP export is not ready.",
+ "نوع تعریف داخلی کامپوننت هتل سازگار نیست.": "Incompatible hotel component definition type.",
+ "تعریف یکتای کامپوننت پورتفولیو پیدا نشد.": "Unique portfolio component definition not found.",
+ "نوع تعریف کامپوننت در فایل پورتفولیو سازگار نیست.": "Incompatible component definition type in portfolio file.",
+ "هویت نسخهٔ سنجاق‌شده در انتقال پورتفولیو معتبر نیست.": "Invalid pinned version identity in portfolio transfer.",
+ "پورتفولیوی انتخاب‌شده معتبر نیست.": "Invalid portfolio selection.",
+ "خروجی متوقف شد؛ ": "Export stopped: ",
+ "پروژهٔ موردنظر پیدا نشد.": "Project not found.",
+
+ "افزودن صفحه ذخیره نشد؛ وضعیت قبلی بازگردانده شد.": "The page was not saved. Previous state restored.",
+ "تغییر محتوای صفحه ذخیره نشد؛ مقدار قبلی بازگردانده شد.": "The page content was not saved. Previous value restored.",
+ "نام آلبوم باید بین ۱ تا ۸۰ نویسه باشد.": "Album names must contain 1–80 characters.",
+ "آلبومی با همین نام موجود است.": "An album with that name already exists.",
+ "نام آلبوم جدید ": "New album name ",
+ "برای تغییر نام ابتدا آلبوم را انتخاب کنید.": "Select an album before renaming it.",
+ "نام جدید آلبوم:": "New album name:",
+ "ابتدا آلبوم موردنظر را انتخاب کنید.": "Select an album first.",
+ "ابتدا زیرپوشه‌ها را انتقال یا حذف کنید.": "Move or delete subfolders first.",
+ "آلبوم مقصد را انتخاب کنید.": "Select the destination album.",
+ "ابتدا چند تصویر را انتخاب کنید.": "Select some images first.",
+ "موتور بررسی چاپ هنوز آماده نیست.": "Print preflight is not ready yet.",
+ "تغییر عنوان سند ذخیره نشد؛ عنوان قبلی بازگردانده شد.": "Document title was not saved. Previous title restored.",
+ "ذخیره JSON انجام نشد: ": "JSON save failed: ",
+ "تمام داده‌های فعلی برنامه بازنشانی شوند؟": "Reset all current application data?",
+ "نام استایل باید بین ۱ تا ۸۰ نویسه باشد.": "Style names must contain 1–80 characters.",
+ "نام استایل تکراری است.": "This style name is already in use.",
+ "فونت نامعتبر است.": "Invalid font.",
+ "اندازه باید بین ۶ تا ۲۰۰ پیکسل باشد.": "Size must be between 6 and 200 pixels.",
+ "رنگ نامعتبر است.": "Invalid color.",
+ "ضخامت نامعتبر است.": "Invalid weight.",
+ "ابتدا وضعیت ذخیره را تعیین تکلیف کنید.": "Resolve the pending save first.",
+ "جریان متن نیازمند بازآرایی برای این استایل در پورتفولیوی فعال وجود ندارد.": "No text flows require reflow for this style in the active portfolio.",
+ "نمایش فهرست پروژه‌ها کامل نشد.": "Could not display the full project list.",
+ "نام پروژه جدید:": "New project name:",
+ "نام جدید پروژه:": "Rename project:",
+ "پروژه فعال را نمی‌توان حذف کرد؛ ابتدا پروژه دیگری را باز کنید.": "Open another project before deleting the active project.",
+ "ابتدا وضعیت ذخیرهٔ پیشین را تعیین تکلیف کنید.": "Resolve the previous save first.",
+ "این عملیات در پایگاه ثبت شد؛ ادامهٔ رابط متوقف شد.": "Saved to the database. The interface stopped processing.",
+ "مالکیت یا وضعیت ذخیره تغییر کرده است.": "Ownership or save status changed.",
+ "ادامه رابط یا مالکیت تأیید نشد.": "Interface state or ownership could not be confirmed.",
+ "ابتدا نتیجه ذخیره پیشین مشخص شود؛ تغییر جدید اعمال نشد.": "Resolve the previous save first. No changes were applied.",
+ "ثبت این عملیات انجام شد؛ وضعیت فعلی رابط یا مالک نیازمند بررسی است.": "Saved. Check interface state or ownership.",
+ "نام پورتفولیوی جدید:": "New portfolio name:",
+ "تغییر نام پورتفولیو:": "Rename portfolio:",
+ "صفحهٔ منبع معتبر نیست.": "Invalid source page.",
+ "شناسهٔ منبع کپی معتبر نیست.": "Invalid copy source ID.",
+ "فهرست عناصر منبع کپی شناسهٔ معتبر و یکتا ندارد.": "Source elements must have valid unique IDs.",
+ "شناسهٔ عنصر ادامه تکراری است.": "Duplicate continuation element ID.",
+ "لایه‌های منبع کپی شناسهٔ معتبر و یکتا ندارند.": "Source layers must have valid unique IDs.",
+ "شناسهٔ لایهٔ ادامه تکراری است.": "Duplicate continuation layer ID.",
+ "شناسهٔ صفحهٔ منبع تکراری است.": "Duplicate source page ID.",
+ "کپی پورتفولیو انجام نشد: ": "Could not copy portfolio: ",
+ "باز کردن پورتفولیو انجام نشد: ": "Could not open portfolio: ",
+ "پروژه، پورتفولیو یا صفحهٔ انتخاب‌شده پیدا نشد.": "Selected project, portfolio or page was not found.",
+ "شناسه‌های پورتفولیو یکتا و معتبر نیستند.": "Portfolio IDs must be valid and unique.",
+ "ذخیره توسط مرورگر انجام نشد.": "Browser save failed.",
+ "دریافت فایل انجام نشد: ": "File download failed: ",
+ "خواندن تصویر ناموفق بود.": "Could not read the image.",
+ "فایل تصویر قابل رندر نیست.": "Cannot render this image.",
+ "ورود ثبت شد؛ رابط باید بازخوانی شود.": "Import saved. Reload the interface.",
+ "ورود ثبت شد، نمایش کامل نشد: ": "Import saved but display failed: ",
+ "ورود پروژه انجام نشد: ": "Project import failed: ",
+ "ذخیره پروژه انجام نشد: ": "Project save failed: ",
+ "اتصال و فیلتر مرتبط در Office پشتیبانی نمی‌شود؛ تعریف ذخیره‌شده حفظ شده است.": "Office does not support related filters. Saved definition preserved.",
+ "ساختار سیستم‌های اجراشده معتبر نیست.": "Invalid installed systems structure.",
+ "نام سیستم نامعتبر است.": "Invalid system name.",
+ "پروژهٔ جاری تغییر کرده است؛ تغییرات قبلی حفظ شدند.": "Active project changed. Previous changes retained.",
+ "اتصال Office تغییر کرده است.": "Office connection changed.",
+ "درخواست لغو شد.": "Request canceled.",
+ "اتصال یا درخواست تغییر کرده است؛ پاسخ قبلی اعمال نشد.": "Connection or request changed. Earlier response ignored.",
+ "پاسخ پیش‌نمایش با درخواست یکسان نیست.": "Preview response does not match the request.",
+ "صفحهٔ پیش‌نمایش ناقص است.": "Incomplete preview page.",
+ "فیلدهای پاسخ پیش‌نمایش با درخواست یکسان نیستند.": "Preview fields do not match the request.",
+ "شناسهٔ پاسخ پیش‌نمایش معتبر یا یکتا نیست.": "Invalid or duplicate preview ID.",
+ "پاسخ سیستم‌های اجراشده معتبر نیست.": "Invalid installed systems response.",
+ "پاسخ موجودیت‌های مرتبط معتبر نیست.": "Invalid related entities response.",
+ "کوئری در این فاصله تغییر کرده است؛ پیش‌نویس شما حفظ شد.": "Query changed. Draft retained.",
+ "کوئری متصل به Hotel Context باید Projects را حفظ کند.": "Queries linked to Hotel Context must retain Projects.",
+ "اتصال Office تغییر کرده است؛ ذخیره انجام نشد.": "Office connection changed. Save canceled.",
+ "وضعیت ذخیره یا کوئری‌ها تغییر کرده است؛ پیش‌نویس حفظ شد.": "Save state or queries changed. Draft retained.",
+ "ثبت کوئری تأیید نشد؛ پیش‌نویس حفظ شد.": "Query save unconfirmed. Draft retained.",
+ "این کوئری به Hotel Context متصل است؛ ابتدا اتصال آن را صریحاً جدا کنید.": "Unlink this query from Hotel Context first.",
+ "کوئری تغییر کرده است؛ حذف انجام نشد.": "Query changed. Deletion canceled.",
+ "حذف کوئری تأیید نشد.": "Query deletion unconfirmed.",
+ "تاریخچهٔ کتابخانه تغییر کرده است.": "Library history changed.",
+ "شناسه کشور": "Country ID",
+ "شناسه شهر": "City ID",
+ "شناسه استان": "Province ID",
+ "کد کشور": "Country code",
+ "شرط قدیمی رزومه": "Legacy portfolio condition",
+ "مخالف است با": "Does not equal",
+ "یکی از": "One of",
+ "شامل (Like)": "Contains (Like)",
+ "شروع می‌شود با": "Starts with",
+ "بزرگ‌تر از": "Greater than",
+ "بزرگ‌تر یا مساوی": "Greater than or equal to",
+ "کوچک‌تر از": "Less than",
+ "کوچک‌تر یا مساوی": "Less than or equal to",
+ "خالی است": "Is empty",
+ "خالی نیست": "Is not empty",
+ "در حال اتصال به Office…": "Connecting to Office…",
+ "متصل به Office": "Connected to Office",
+ "اتصال برقرار نشد": "Connection failed",
+ "نشست کاربری تأیید نشد؛ صفحه را پس از ورود دوباره بارگذاری کنید.": "Session not verified. Sign in and reload the page.",
+ "پاسخ نشست معتبر نیست.": "Invalid session response.",
+ "بارگذاری رابط انجام نشد.": "Interface failed to load.",
+ "نیازمند بازیابی": "Recovery required",
+ "ذخیره ناموفق": "Save failed",
+ "در حال بررسی ذخیره": "Checking save status",
+ "ترکیب حروف کامل نشده": "Text composition pending",
+ "ذخیره تأیید نشده": "Save unconfirmed",
+ "رابط این بخش کامل نشد. ذخیرهٔ تغییرات فعلی تأیید نشده است؛ پیش از خروج وضعیت ذخیره را بررسی کنید.": "This view failed to load. Current changes may be unsaved. Check save status before leaving.",
+ "رابط این بخش کامل نشد. آخرین نسخهٔ ذخیره‌شده تأیید شده است.": "This view failed to load. The latest save was confirmed.",
+ "این دسترسی در آداپتور مجاز نیست.": "Access denied by the adapter.",
+ "فرمان قابل اجرا نیست.": "Cannot execute command.",
+ "فرمان شناخته نشد: ": "Unknown command: ",
+ "انتخاب": "Select",
+ "تایپ یا انتخاب کنید": "Type or select",
+ "هر مقدار در یک خط": "One value per line",
+ "ثبت ویرایش": "Apply changes",
+ "گروه شرط‌ها": "Condition group",
+ "حذف کوئری": "Delete query",
+ "انتخاب مقدار": "Select a value",
+ "کوئری‌های ذخیره‌شده": "Saved queries",
+ "تنظیمات اتصال": "Connection settings",
  "Workspace معتبر هنوز آماده نشده است. ابزارهای بازیابی در پایین در دسترس‌اند؛ دادهٔ آزمایشی جایگزین نشده است.": "The workspace is not ready. Recovery tools are available below. No sample data has been substituted.",
  "این کوئری به اتصال مرتبط نیاز دارد؛ Office آن را پشتیبانی نمی‌کند. تعریف یا شروط حذف نشده‌اند.": "Office does not support the related records this query needs. The query definition and conditions were preserved.",
  "این تعریف ذخیره‌شده به ارتباط موجودیت‌ها نیاز دارد. Office این قابلیت را ارائه نمی‌کند؛ هیچ شرط یا ارتباطی حذف نشده است.": "This saved query requires relationships between entities that Office does not support. All conditions and relationships were preserved.",
@@ -315,7 +463,59 @@ export function t(value:string){if(!english)return value;
  if(Object.hasOwn(words,value))return words[value];
  const warnings=/^(\d+) هشدار پیش‌بررسی چاپ شناسایی شد\. با این وضعیت چاپ ادامه پیدا کند؟$/.exec(value);
  if(warnings)return warnings[1]+' print preflight warning(s). Continue printing?';
+ const integer=/^عدد صحیح وارد کنید برای (.+)\.$/.exec(value);
+ if(integer)return 'Enter an integer for '+(Object.hasOwn(words,integer[1])?words[integer[1]]:integer[1])+'.';
+ const length=/^بین ۱ تا ۳۰۰ نویسه وارد کنید\. (.+)\.$/.exec(value);
+ if(length)return 'Enter 1–300 characters for '+length[1]+'.';
+ const missing=/^فیلد شرط در Office موجود نیست: (.+)؛ شرط ذخیره‌شده حذف نشده است\.$/.exec(value);
+ if(missing)return 'Office field unavailable: '+missing[1]+'. Saved condition retained.';
+ const unsupported=/^عملگر (.+) برای فیلد (.+) پشتیبانی نمی‌شود\.$/.exec(value);
+ if(unsupported)return 'Operator '+unsupported[1]+' is unsupported for '+unsupported[2]+'.';
+ for(const prefix of messagePrefixes)if(value.startsWith(prefix))return words[prefix]+value.slice(prefix.length);
+ for(const [start,end,before,after] of prompts){
+  if(value.startsWith(start)&&value.endsWith(end))return before+value.slice(start.length,-end.length)+after;
+ }
  return value;}
+const messagePrefixes=Object.keys(words).filter(k=>k.endsWith(': '));
+const prompts=[
+ ['پروژه «','» و تمام پورتفولیوها، تصاویر و صفحات آن حذف شوند؟ این عمل قابل بازگشت نیست. ابتدا خروجی JSON بگیرید.','Delete project “','” and all its portfolios, images and pages? This cannot be undone. Export JSON first.'],
+ ['پروژه «','» در برنامه وجود دارد. نسخه فایل جایگزین شود؟ تغییرات و منابع خصوصی پروژه فعلی جایگزین خواهند شد.','Project “','” already exists. Replace it with the file version? This will overwrite current changes and private resources.'],
+ ['پورتفولیو «','» و صفحات آن حذف شوند؟','Delete portfolio “','” and its pages?'],
+ ['آلبوم «','» حذف شود؟ هیچ تصویر یا مالکیتی حذف نمی‌شود.','Delete album “','”? Images and ownership will be preserved.'],
+ ['آلبوم «','» حذف شود؟ تصاویر داخل آلبوم باقی می‌مانند.','Delete album “','”? Images will be preserved.']
+];
+const faControls:Record<string,string>={
+ "General": "عمومی",
+ "Data Context": "زمینه داده",
+ "Text": "متن",
+ "Image": "تصویر",
+ "Line": "خط",
+ "Vector Path": "مسیر برداری",
+ "Text (Once)": "متن (یک‌بار)",
+ "Image (Once)": "تصویر (یک‌بار)",
+ "Region Block": "بلوک ناحیه",
+ "Shape": "شکل",
+ "Hotel Names": "نام هتل‌ها",
+ "Hotel View": "نمای هتل",
+ "Hotel Grid": "جدول هتل‌ها",
+ "Our Website": "وب‌سایت ما",
+ "Iran Resume": "رزومه ایران",
+ "World Resume": "رزومه جهانی",
+ "Component Editor": "ویرایشگر کامپوننت",
+ "Hotel Context": "زمینه هتل",
+ "Hotel Logos": "نشان هتل‌ها",
+ "System Logos": "نشان سیستم‌ها",
+ "Number Format": "قالب شماره",
+ "Position": "موقعیت",
+ "Edge margin (px)": "فاصله از لبه (پیکسل)",
+ "Shape color": "رنگ شکل",
+ "Name": "نام",
+ "Width (px)": "عرض (پیکسل)",
+ "Height (px)": "ارتفاع (پیکسل)",
+ "Font size (px)": "اندازه قلم (پیکسل)",
+ "Number Color": "رنگ شماره",
+ "Page Number": "شماره صفحه"
+};
 export function LanguageButton(){
  const en=useSyncExternalStore(subscribe,()=>english);
  const current=en?'en':'fa';
@@ -352,14 +552,16 @@ export function useLanguage(host:HTMLElement,portals:HTMLElement){
   };
   const root:EventTarget=host.ownerDocument.defaultView||host.getRootNode();
   root.addEventListener('keydown',shortcut as EventListener,true);
-  const dispose=en?translateTools(host):undefined;
+  const dispose=translateTools(host,en);
   return ()=>{dispose?.();root.removeEventListener('keydown',shortcut as EventListener,true);};
  },[host,portals,en]);
  return en;
 }
 
-function translateTools(host:HTMLElement){
- const selectors=['.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(',');
+function translateTools(host:HTMLElement,en:boolean){
+ const tools='[data-v220-toolbox-slot] button,[data-v220-toolbox-slot] button span,[data-v220-toolbox-slot] summary,.nsp-tool-item,.nsp-tool-item span,.nsp-tool-item bdi,.v18-field-caption span,.v18-field-caption label';
+ const dictionary=en?words:faControls;
+ const selectors=en?[tools,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools;
  const skip='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable=true],[data-nsp-tray],.pb-source';
  const originals=new Map<Text,[string,string]>();
  function translate(el:Element){
@@ -367,8 +569,8 @@ function translateTools(host:HTMLElement){
   for(const node of el.childNodes){
    if(!(node instanceof Text))continue;
    const source=node.data,label=source.trim();
-   if(!label||!Object.hasOwn(words,label)||words[label]===label)continue;
-   const result=source.replace(label,words[label]);
+   if(!label||!Object.hasOwn(dictionary,label)||dictionary[label]===label)continue;
+   const result=source.replace(label,()=>dictionary[label]);
    originals.set(node,[source,result]);node.data=result;
   }
  }
