@@ -1,0 +1,37 @@
+{
+  "task": "I18N-FR-015",
+  "timestamp": "2026-12-17T13:37:59.137Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "8bd1966a4d1821fe342ad5196f3f137a63e2bd09",
+  "status": "PASS",
+  "scope": "Attribute and accessibility metadata inventory, no product changes. 85 active TS/JS AST files plus markup cases; 296 source occurrences. 236 actual visible attributes read on 24 manager route-language combinations in isolated real Chromium. Includes title, placeholder, alt, aria-label, descriptive/reference attributes and tooltip candidates.",
+  "inventory": {
+    "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-015-attribute-inventory.json.xz",
+    "sha256": "a8949b566899df1a3c6adceb41825ce5fb7f8ac2c7397e92e4b6ddbdda93c512"
+  },
+  "image": {
+    "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-015-template-input-en.png",
+    "sha256": "1dce359a4dd3cde97a0ba2acaf9e9d1cc2e04bbd2da9580bf210fdef9c8cc03b"
+  },
+  "confirmed": [
+    {
+      "route": "v137library",
+      "locale": "en",
+      "source": "server/Editor/parts/scripts/v137-page-first-model.js:600–602",
+      "actual": "Persian aria-label for template library and Persian Search placeholder remain in English; no translation is inferred from nearby React heading."
+    },
+    {
+      "route": "image-library",
+      "locale": "en",
+      "source": "server/Editor/parts/scripts/v222-unified-media.js:68",
+      "actual": "Persian aria-label on image library commands."
+    },
+    {
+      "route": "v93styles",
+      "locale": "en",
+      "source": "server/Editor/parts/scripts/app-bootstrap.js:883",
+      "actual": "System placeholder Main Title shown as Persian."
+    }
+  ],
+  "exceptions": "Do not translate aria-labelledby/describedby IDs, user image alt, URLs, filenames, product names or technical IDs. Third-party icon labels are candidates pending focus/accessible name analysis. Tooltip visibility, responsive/focus coverage and dynamic template expansion remain later tasks."
+}
