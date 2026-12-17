@@ -15,16 +15,16 @@ function InteractionDialog({runtime}:{runtime:PortfolioRuntime}){
  if(!request)return null;
  if(request.kind==='confirm'&&/حذف|delete/i.test(request.title)){
   const rect=runtime.lastActionRect;
-  return <Popconfirm open title={request.title} okText={t('حذف')} cancelText={t('انصراف')} onConfirm={()=>request.finish(true)} onCancel={()=>request.finish(false)} getPopupContainer={()=>runtime.portals}><span style={{position:'fixed',top:Math.min(innerHeight-80,rect?.bottom||innerHeight/2),left:Math.min(innerWidth-40,rect?.left||innerWidth/2),width:1,height:1}}/></Popconfirm>;
+  return <Popconfirm open title={t(request.title)} okText={t('حذف')} cancelText={t('انصراف')} onConfirm={()=>request.finish(true)} onCancel={()=>request.finish(false)} getPopupContainer={()=>runtime.portals}><span style={{position:'fixed',top:Math.min(innerHeight-80,rect?.bottom||innerHeight/2),left:Math.min(innerWidth-40,rect?.left||innerWidth/2),width:1,height:1}}/></Popconfirm>;
  }
- return <Modal open centered title={request.kind==='prompt'?t('ورود مقدار'):t('تأیید عملیات')} getContainer={()=>runtime.portals} maskClosable={false} onCancel={()=>request.finish(request.kind==='prompt'?null:false)} onOk={()=>request.finish(request.kind==='prompt'?value:true)} okText={t('تأیید')} cancelText={t('انصراف')}><Typography.Paragraph style={{whiteSpace:'pre-line'}}>{request.title}</Typography.Paragraph>{request.kind==='prompt'&&<Input autoFocus value={value} onChange={event=>setValue(event.target.value)} onPressEnter={()=>request.finish(value)}/>}</Modal>;
+ return <Modal open centered title={request.kind==='prompt'?t('ورود مقدار'):t('تأیید عملیات')} getContainer={()=>runtime.portals} maskClosable={false} onCancel={()=>request.finish(request.kind==='prompt'?null:false)} onOk={()=>request.finish(request.kind==='prompt'?value:true)} okText={t('تأیید')} cancelText={t('انصراف')}><Typography.Paragraph style={{whiteSpace:'pre-line'}}>{t(request.title)}</Typography.Paragraph>{request.kind==='prompt'&&<Input autoFocus value={value} onChange={event=>setValue(event.target.value)} onPressEnter={()=>request.finish(value)}/>}</Modal>;
 }
 function AccountLink({runtime}:{runtime:PortfolioRuntime}){
  return runtime.services.session?.localAccount?<Button onClick={()=>void (async()=>{if(await runtime.engine.close())location.assign(new URL('./account',runtime.services.baseUrl).href);})()}>{t('حساب کاربری')}</Button>:null;
 }
 export class SurfaceBoundary extends Component<{children:ReactNode;runtime:PortfolioRuntime;storageMessage:string},{error:string}>{
  state={error:''};static getDerivedStateFromError(error:Error){return {error:error.message};}
- render(){return this.state.error?<Alert type="error" showIcon message={this.props.storageMessage} description={this.state.error} action={<Button onClick={()=>{this.setState({error:''});this.props.runtime.engine.refresh();}}>{t('تلاش مجدد')}</Button>}/>:this.props.children;}
+ render(){return this.state.error?<Alert type="error" showIcon message={t(this.props.storageMessage)} description={t(this.state.error)} action={<Button onClick={()=>{this.setState({error:''});this.props.runtime.engine.refresh();}}>{t('تلاش مجدد')}</Button>}/>:this.props.children;}
 }
 function Projects({runtime}:{runtime:PortfolioRuntime}){
  const [search,setSearch]=useState('');
@@ -84,8 +84,8 @@ export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
   <Layout className="pb-workspace"><Layout.Header className="pb-header"><div className="pb-actions"><Button className="pb-mobile-trigger" icon={<MenuOutlined/>} onClick={()=>setMobileOpen(true)} aria-label={t('نمایش منو')}/><Typography.Text strong>Portfolio Builder</Typography.Text><Tag>V{storage.appVersion}</Tag></div><div className="pb-actions"><Tag color={receiptStatus.color} data-pb-storage-state={receiptStatus.state}>{t(receiptStatus.label)}</Tag>{runtime.services.session?.user&&<Typography.Text>{runtime.services.session.user}</Typography.Text>}<LanguageButton/><AccountLink runtime={runtime}/></div></Layout.Header>
    <Layout.Content className="pb-content">
     {(storage.saveBlocked||storage.saveError)&&<Alert type="error" showIcon message={storage.saveBlocked?t('ذخیره مسدود است؛ دادهٔ فعلی را پیش از خروج حفاظت کنید.'):t('ذخیره تأیید نشد؛ تغییرات فعلی حفظ شده‌اند.')} description={String(storage.saveError||'')}/>}
-    {storage.startupNotice&&<Alert type="warning" showIcon message={String(storage.startupNotice)}/>}
-    {loading?<div className="pb-loading" role="status"><Spin/><span>{t('در حال بازیابی Workspace…')}</span></div>:!ready?<Alert type="warning" showIcon message="Workspace معتبر هنوز آماده نشده است. ابزارهای بازیابی در پایین در دسترس‌اند؛ دادهٔ آزمایشی جایگزین نشده است."/>:<SurfaceBoundary runtime={runtime} storageMessage={receiptStatus.surfaceMessage} key={route}>{route==='v355-data-profiles'?<QueryBuilder runtime={runtime}/>:route==='dashboard'?<Dashboard runtime={runtime}/>:route==='v76projects'?<Projects runtime={runtime}/>:<LegacyScreen runtime={runtime}/>}</SurfaceBoundary>}
+    {storage.startupNotice&&<Alert type="warning" showIcon message={t(String(storage.startupNotice))}/>}
+    {loading?<div className="pb-loading" role="status"><Spin/><span>{t('در حال بازیابی Workspace…')}</span></div>:!ready?<Alert type="warning" showIcon message={t('Workspace معتبر هنوز آماده نشده است. ابزارهای بازیابی در پایین در دسترس‌اند؛ دادهٔ آزمایشی جایگزین نشده است.')}/>:<SurfaceBoundary runtime={runtime} storageMessage={receiptStatus.surfaceMessage} key={route}>{route==='v355-data-profiles'?<QueryBuilder runtime={runtime}/>:route==='dashboard'?<Dashboard runtime={runtime}/>:route==='v76projects'?<Projects runtime={runtime}/>:<LegacyScreen runtime={runtime}/>}</SurfaceBoundary>}
     {auxiliary.map(node=><section className="pb-auxiliary" key={node.tagName+node.id}><Nodes nodes={[node]} runtime={runtime}/></section>)}
    </Layout.Content>
   </Layout>
