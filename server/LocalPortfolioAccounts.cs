@@ -242,8 +242,8 @@ internal sealed class LocalPortfolioAccounts
     }
 
     private static string AccountShell(bool login)=>"""
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NSP Portfolio — حساب کاربری</title><style>body{margin:0;background:#f3f6fa;font-family:Tahoma,Arial,sans-serif}</style></head>
-<body><div id="portfolio-account-root" data-screen="SCREEN" data-version="APPVERSION"><p role="status">در حال بارگذاری…</p></div><script type="module" src="./portfolio-ui/portfolio-account.js"></script><noscript>جاوااسکریپت باید فعال باشد.</noscript></body></html>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NSP Portfolio — Account</title><style>body{margin:0;background:#f3f6fa;font-family:Tahoma,Arial,sans-serif}</style></head>
+<body><div id="portfolio-account-root" data-screen="SCREEN" data-version="APPVERSION"><p role="status">Loading Portfolio Builder…</p></div><script type="module" src="./portfolio-ui/portfolio-account.js"></script><noscript>Enable JavaScript to use Portfolio Builder.</noscript></body></html>
 """.Replace("APPVERSION",typeof(LocalPortfolioAccounts).Assembly.GetName().Version!.Major.ToString(),StringComparison.Ordinal).Replace("SCREEN",login?"login":"account",StringComparison.Ordinal);
     private static readonly string LoginHtml=AccountShell(true);
     private static readonly string AccountHtml=AccountShell(false);

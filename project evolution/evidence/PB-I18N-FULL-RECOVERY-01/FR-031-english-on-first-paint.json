@@ -1,0 +1,49 @@
+{
+  "task": "I18N-FR-031",
+  "timestamp": "2026-12-17T14:25:26.903Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "f7edb0f3c1ca7b6a994a906159edd20857f9102c",
+  "status": "PASS",
+  "scope": "Default English and LTR in the real ASP.NET manager, login and account loading HTML before React. Before fix, their HTML was fa/rtl and loading caption was Persian despite fresh English React default.",
+  "trace": [
+    "server/Editor/portfolio-shell.html.in default root attributes and loading/noscript copy",
+    "LocalPortfolioAccounts.cs AccountShell default HTML only; no login/session guard or CSP changes"
+  ],
+  "version": "470.0.0",
+  "nativeBuild": "Isolated Release build 0 compiler warnings/errors, proof 16 required files.",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "freshBrowserPreferredLocale": "fa-IR",
+    "shells": [
+      {
+        "scope": "login-pre-react",
+        "reactBundleHeld": true,
+        "lang": "en",
+        "dir": "ltr",
+        "text": "Loading Portfolio Builder…",
+        "sha256": "97b3e2a3fc87d0e3d5493604785bdf19a61e23ba10491512849ec617b00fab64"
+      },
+      {
+        "scope": "workspace-pre-react",
+        "reactBundleHeld": true,
+        "lang": "en",
+        "dir": "ltr",
+        "text": "Loading Portfolio Builder…",
+        "sha256": "f35e60fb9d6bdde25d4eb54bb48f2a185a6e0bd6f7aee577a326b180fe9248dc"
+      },
+      {
+        "scope": "account-pre-react",
+        "reactBundleHeld": true,
+        "lang": "en",
+        "dir": "ltr",
+        "text": "Loading Portfolio Builder…",
+        "sha256": "97b3e2a3fc87d0e3d5493604785bdf19a61e23ba10491512849ec617b00fab64"
+      }
+    ],
+    "reactFreshEnglish": true,
+    "existingExplicitFaPersists": true,
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "limitations": "React bundle intentionally held for screenshots of pre-mount response; normal boot, live switch and explicitly saved Persian after reload separately verified. Summary-only reader and broader account flows remain later. No deployment."
+}
