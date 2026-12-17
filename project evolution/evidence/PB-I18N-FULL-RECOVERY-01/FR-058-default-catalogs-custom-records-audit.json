@@ -1,0 +1,91 @@
+{
+  "task": "I18N-FR-058",
+  "timestamp": "2026-12-17T15:42:30.993Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "6208acc2c7eb51c260b263d11e16c71b1affe93e",
+  "status": "PASS",
+  "testedProduct": "V484",
+  "testedSha": "5bc1bced9eef33c8d789cbbd6a4865f0848e1e55",
+  "browser": {
+    "output": [
+      {
+        "test": "template-en",
+        "caption": "Observed actual catalog surface; source and persisted data audited separately",
+        "sha256": "e9f109f49119ee3ddc6a0f73c78e8e1a965def23304e4e2c40290c42fc9abe7d"
+      },
+      {
+        "test": "image-en",
+        "caption": "Observed actual catalog surface; source and persisted data audited separately",
+        "sha256": "d3738765e2c65fa6ac7677ebd19cf824ef96bc5404281ac2ffb4e1bfccd5ce97"
+      },
+      {
+        "test": "style-en",
+        "caption": "Observed actual catalog surface; source and persisted data audited separately",
+        "sha256": "8e13f779b28be49ed464cba678647b90445f88201985f22bd36b3403f26ee438"
+      },
+      {
+        "test": "component-en",
+        "caption": "Observed actual catalog surface; source and persisted data audited separately",
+        "sha256": "f81b2c0762afbf2e4ea28a586ec55727342b147934f0d94b80ed287c91bc2571"
+      },
+      {
+        "test": "template-fa",
+        "caption": "Observed actual catalog surface; source and persisted data audited separately",
+        "sha256": "776cd574f63f3273adb07deb08807a2625e3f3ddc3d316ef1e6aeaf645d1c6fe"
+      },
+      {
+        "test": "image-fa",
+        "caption": "Observed actual catalog surface; source and persisted data audited separately",
+        "sha256": "42b16dbc6203f58630dd1b5507e7b74abfc6724128d1624170fd740520bf1899"
+      },
+      {
+        "test": "style-fa",
+        "caption": "Observed actual catalog surface; source and persisted data audited separately",
+        "sha256": "6d553f25a6781518ba45b429e611c3532e48d5a230d28b8437a40350ed5c7965"
+      },
+      {
+        "test": "component-fa",
+        "caption": "Observed actual catalog surface; source and persisted data audited separately",
+        "sha256": "2379de0ebbac73765c25354cfff775347984fc35a22669028d8911dc5b1f6df2"
+      }
+    ],
+    "verifiedRoutes": 8,
+    "catalogs": [
+      "template groups",
+      "styles",
+      "albums",
+      "NSP components"
+    ],
+    "defaultTemplateIds": [
+      "cover",
+      "contents",
+      "about",
+      "projects",
+      "gallery",
+      "final",
+      "other"
+    ],
+    "defaultStyleAndAlbumCollectionsEmpty": true,
+    "customRecordsExact": 3,
+    "sqliteHashAndRevisionUnchangedByAudit": true,
+    "nativeDialogs": 0
+  },
+  "screenshots": [
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-058-template-en.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-058-image-en.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-058-style-en.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-058-component-en.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-058-template-fa.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-058-image-fa.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-058-style-fa.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-058-component-fa.png"
+  ],
+  "source": [
+    "workspace-model.js:412–425 style library starts empty; authored style strings are records",
+    "workspace-model.js:447–470 albums are separately owned global/local records",
+    "workspace-model.js:477–479 seven stable system IDs for seeded organizational groups, custom fixture same spelling with unrelated ID",
+    "v137-page-first-model.js:824–845 NSP definition registry is distinct from personal components",
+    "app-bootstrap.js:1031–1037 restricted catalog keys mirrored separately across projects"
+  ],
+  "limits": "This is provenance/data preservation audit, not a declaration of visual translation completeness. Localization-specific tasks remain open. No user/production data touched."
+}
