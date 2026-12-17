@@ -1,0 +1,109 @@
+param([string]$Mode)
+Set-StrictMode -Version Latest
+$ErrorActionPreference='Stop'
+$root=$env:RR389_LAB
+[IO.File]::WriteAllText((Join-Path $root '.rr389-disposable'),'RR389 file-only synthetic fixture')
+. (Join-Path $root 'RR389-disposable-staging-helper.ps1')
+$source=Join-Path $root 'source'
+$release='445.0.0-0123456789ab'
+$manifest='fixture-manifest.json'
+$base=Join-Path $root 'staged-host/releases'
+$inventoryPaths=@('a.bin','folder/b.txt','folder/c.txt')
+function FileHash([string]$p){return (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant()}
+function FixtureVerify([string]$p){
+ if(![IO.Directory]::Exists($p)){throw 'Missing fixture package'}
+ $record=Get-Content -LiteralPath (Join-Path $p $manifest) -Raw -ErrorAction Stop|ConvertFrom-Json
+ if($record.id -cne $release){throw 'Wrong fixture release ID'}
+ if((FileHash (Join-Path $p $manifest)) -cne (FileHash (Join-Path $source $manifest))){throw 'Wrong fixture manifest bytes'}
+ if(@(Get-ChildItem -LiteralPath $p -File -Recurse).Count -ne ($inventoryPaths.Count+1)){throw 'Incomplete fixture package'}
+ foreach($n in $inventoryPaths){if((FileHash (Join-Path $p $n)) -cne [string]$record.files.$n){throw ('Wrong fixture hash: '+$n)}}
+ return [pscustomobject]@{releaseId=$release;commit=('0123456789ab'+'0'*28);files=$record.files}
+}
+function FixtureCopy([string]$Source,[string]$Target){
+ foreach($n in ($inventoryPaths+@($manifest))){$dest=Join-Path $Target $n;[void][IO.Directory]::CreateDirectory((Split-Path -Parent $dest));[IO.File]::Copy((Join-Path $Source $n),$dest,$false)}
+}
+function PackageSnapshot([string]$p){
+ $records=@(Get-ChildItem -LiteralPath $p -Recurse -File|ForEach-Object {($_.FullName.Substring($p.Length+1))+':'+(FileHash $_.FullName)}|Sort-Object)
+ return $records -join '|'
+}
+if($Mode -ceq 'init'){
+ foreach($p in @('source/folder','staged-host/releases/.rr389-stages','staged-host/unrelated','legacy-host')){[void][IO.Directory]::CreateDirectory((Join-Path $root $p))}
+ [IO.File]::WriteAllText((Join-Path $source 'a.bin'),'Alpha - owned neutral fixture')
+ [IO.File]::WriteAllText((Join-Path $source 'folder/b.txt'),'Bravo - owned neutral fixture')
+ [IO.File]::WriteAllText((Join-Path $source 'folder/c.txt'),'Charlie - owned neutral fixture')
+ $hash=[ordered]@{};foreach($p in $inventoryPaths){$hash[$p]=FileHash (Join-Path $source $p)}
+ [IO.File]::WriteAllText((Join-Path $source $manifest),([ordered]@{id=$release;files=$hash}|ConvertTo-Json -Compress))
+ [IO.File]::WriteAllText((Join-Path $root 'staged-host/unrelated/sentinel.txt'),'unrelated owned control retained')
+ exit 0
+}
+$manifestHash=FileHash (Join-Path $source $manifest)
+if($Mode -ceq 'interrupt'){
+ $stage=New-Rr389Stage $root $release $manifestHash
+ [IO.File]::WriteAllText((Join-Path $root 'retained-ticket'),$stage.ticket)
+ [IO.File]::Copy((Join-Path $source 'a.bin'),(Join-Path $stage.package 'a.bin'),$false)
+ # Intentional actual termination of this isolated file fixture process only.
+ exit 73
+}
+if($Mode -cne 'verify'){throw 'Unsupported lab mode'}
+function Assert-Reject([scriptblock]$Action,[string]$Required){
+ $text='ACCEPT';try{& $Action|Out-Null}catch{$text=$_.Exception.Message}
+ if($text -notlike $Required){throw ('Expected '+$Required+' but got '+$text)}
+ return $text
+}
+# Parse/load only exact Copy-NspRelease. Remaining names are harmless lab equivalents for Windows paths/package, not product trust checks.
+$tokens=$null;$errors=$null
+$ast=[Management.Automation.Language.Parser]::ParseFile((Join-Path $root 'exact-common.ps1'),[ref]$tokens,[ref]$errors)
+if($errors.Count){throw 'Current PowerShell parser failed'}
+$fn=@($ast.FindAll({param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -ceq 'Copy-NspRelease'},$false))
+if($fn.Count -ne 1){throw 'Expected exact copy function'}
+. ([scriptblock]::Create($fn[0].Extent.Text))
+$script:NspManifest=$manifest
+function Read-NspRelease([string]$Path){FixtureVerify $Path}
+function Get-SafeLocalPath([string]$Path){
+ $p=[IO.Path]::GetFullPath($Path)
+ if(!$p.StartsWith($root+[IO.Path]::DirectorySeparatorChar,[StringComparison]::Ordinal)){throw 'Outside owned test fixture'}
+ return $p
+}
+function Assert-SeparatePaths($Paths){if((Get-SafeLocalPath $Paths[0]) -ceq (Get-SafeLocalPath $Paths[1])){throw 'Overlapping test roots'}}
+function Get-SafeTreeFiles([string]$Path){
+ foreach($n in ($inventoryPaths+@($manifest))){Get-Item -LiteralPath (Join-Path (Get-SafeLocalPath $Path) $n)}
+}
+function Assert-NspInventory([string]$Path,$Expected,[string]$Ignored){[void](FixtureVerify $Path)}
+$script:copyCount=0
+function Copy-Item([string]$LiteralPath,[string]$Destination,[string]$ErrorAction){
+ $script:copyCount++
+ if($script:copyCount -eq 2){throw 'Owned fixture interrupted after first exact copy'}
+ Microsoft.PowerShell.Management\Copy-Item -LiteralPath $LiteralPath -Destination $Destination -ErrorAction Stop
+}
+$legacy=Join-Path $root 'legacy-host';$legacyFinal=Join-Path (Join-Path $legacy 'releases') $release
+$legacyError=Assert-Reject {Copy-NspRelease $source $legacy} 'Owned fixture interrupted*'
+if(![IO.Directory]::Exists($legacyFinal) -or @(Get-ChildItem -LiteralPath $legacyFinal -File -Recurse).Count -ne 1){throw 'Expected visible partial final dir'}
+$origPartial=PackageSnapshot $legacyFinal
+$oldRetry=Assert-Reject {Copy-NspRelease $source $legacy} '*fixture-manifest.json*'
+if((PackageSnapshot $legacyFinal) -cne $origPartial -or $script:copyCount -ne 2){throw 'Unexpected retry touched legacy files'}
+$originalSource=PackageSnapshot $source
+$unrelated=Join-Path $root 'staged-host/unrelated/sentinel.txt';$unrelatedDigest=FileHash $unrelated
+$ticket=[IO.File]::ReadAllText((Join-Path $root 'retained-ticket'))
+$left=Join-Path (Join-Path $base '.rr389-stages') $ticket
+$ownerHash=FileHash (Join-Path $left 'owner.json');$retained=PackageSnapshot (Join-Path $left 'package')
+$final=Join-Path $base $release
+$finalAfterInterruption=Test-Path -LiteralPath $final
+if($finalAfterInterruption){throw 'Interrupted stage unexpectedly published'}
+$noOpt=Assert-Reject {New-Rr389Stage $root $release $manifestHash} '*explicit matching retry*'
+$wrong=Assert-Reject {New-Rr389Stage $root $release ('0'*64) $ticket} '*source differs*'
+$new=New-Rr389Stage $root $release $manifestHash $ticket
+FixtureCopy $source $new.package
+$f=Join-Path $new.package 'folder/b.txt'
+[IO.File]::AppendAllText($f,'ordinary accidental test change')
+$badProof=Assert-Reject {Publish-Rr389VerifiedStage $root $new {param($p)FixtureVerify $p}} '*Wrong fixture hash*'
+if(Test-Path -LiteralPath $final){throw 'Failed SHA check published'}
+$good=New-Rr389Stage $root $release $manifestHash $new.ticket
+FixtureCopy $source $good.package
+[void](Publish-Rr389VerifiedStage $root $good {param($p)FixtureVerify $p})
+$key=(PackageSnapshot $final)
+if($key -cne $originalSource){throw 'Published package does not match source'}
+$collision=New-Rr389Stage $root $release $manifestHash $ticket
+FixtureCopy $source $collision.package
+$dupe=Assert-Reject {Publish-Rr389VerifiedStage $root $collision {param($p)FixtureVerify $p}} '*already exists*'
+if((PackageSnapshot $final) -cne $key -or (PackageSnapshot $source) -cne $originalSource -or (PackageSnapshot (Join-Path $left 'package')) -cne $retained -or (FileHash (Join-Path $left 'owner.json')) -cne $ownerHash -or (FileHash $unrelated) -cne $unrelatedDigest){throw 'Existing bytes changed'}
+[ordered]@{utc=[datetime]::UtcNow.ToString('o');linuxPowerShell=$PSVersionTable.PSVersion.ToString();currentExactCopyRange=@($fn[0].Extent.StartLineNumber,$fn[0].Extent.EndLineNumber);fixtureVerifier='schema-neutral normal hashes and manifest, not Windows package validator';baseline=@{firstCopy=$legacyError;visibleFinalPartial=[IO.Directory]::Exists($legacyFinal);partialFiles=1;retry='refused missing local manifest; original partial bytes untouched'};candidate=@{childInterruptionExit=73;visibleFinalAfterInterrupt=$finalAfterInterruption;retainedOwnedPartialFiles=1;ownerDigest=$ownerHash;requiresExplicitRetry=($noOpt -like '*explicit matching retry*');wrongSourceRejected=($wrong -like '*source differs*');tamperedRejected=($badProof -like '*Wrong fixture hash*');matchingFreshRetryPublished=[IO.Directory]::Exists($final);publishedFourFilesExact=$true;collisionRefusedNoOverwrite=$true;orphanAndSourceAndUnrelatedPreserved=$true;manifestHash=$manifestHash;publishedPathsAndSha=(($key -split '\|')|Sort-Object);unrelatedHash=$unrelatedDigest};IIS=$false;deployment=$false}|ConvertTo-Json -Depth 7 -Compress

@@ -1,0 +1,77 @@
+{
+  "task": "RR-389",
+  "scope": "Current source plus exact file-only copy loop under explicit isolated local test seam. Detached nonautomatic fixture helper, not a Windows deployment patch.",
+  "main": "535815b037af87fc9dd42959c0de8434369e577c",
+  "tree": "a5d1a635117b6bae91d339e77325411fd1d6cc50",
+  "product": "8578240b7d684b59b01a8a414c1a5117b44268eb",
+  "strict": "NOT_RUN unchanged, RR278 FAIL and genuine Windows/IIS first provisioning and compatible package policy open.",
+  "source": {
+    "common": {
+      "sha": "3e40662b0e807cff004f02736d7bc84b458f6ec3",
+      "lines": "154–175 creates final before copy and validation; inability to retry incomplete final, not overwrite"
+    },
+    "installer": {
+      "sha": "0f409daaf65c084235efdd1e981298e800b7b050",
+      "lines": "45–51 refuses existing site/pool/new roots; 63–70 creates roots and package before configuration; 100 commit precedes 102–105 final pool ACLs. Static only."
+    },
+    "packageTest": {
+      "sha": "42901775b9696bc7421e7441df0a1ff6348df457",
+      "lines": "32,42,52 normal existing verified release reuse and refusing corrupted retained package; not interrupted staging recovery"
+    },
+    "priorAssessment": "40ff4994ae383cd3e90d75ec71a5aa37f5852e6c",
+    "legacyPatch": "Ledger links existing source finding, not exact active RR389 repair. RR388 journal and RR390 proof format are separate nonoperational evidence."
+  },
+  "actual": {
+    "utc": "2026-12-17T04:19:20.8390876Z",
+    "linuxPowerShell": "7.4.20",
+    "currentExactCopyRange": [
+      154,
+      175
+    ],
+    "fixtureVerifier": "schema-neutral normal hashes and manifest, not Windows package validator",
+    "baseline": {
+      "retry": "refused missing local manifest; original partial bytes untouched",
+      "partialFiles": 1,
+      "visibleFinalPartial": true,
+      "firstCopy": "Owned fixture interrupted after first exact copy"
+    },
+    "candidate": {
+      "tamperedRejected": true,
+      "publishedPathsAndSha": [
+        "a.bin:4201b6d8224ca2905a16217a1d76f130f7923968c5b615ec08322d07a3d5b5aa",
+        "fixture-manifest.json:1066a5d697539389b6ae4d7475fbb79e590d162f3961501f1d3151c2c1428f54",
+        "folder/b.txt:b6d8382cf90768de4aac9b8ea0744e1e9775eae5fb423de80b39b1fa57cdb85d",
+        "folder/c.txt:58b0c8d40fe6d5a7e00f72cec7bb09fbcf0567fa1280182ab5e18a89ab304705"
+      ],
+      "ownerDigest": "7b94c450b73086c137ad3f36808d93c013147a856435fee147478f7a68da1c5b",
+      "manifestHash": "1066a5d697539389b6ae4d7475fbb79e590d162f3961501f1d3151c2c1428f54",
+      "publishedFourFilesExact": true,
+      "wrongSourceRejected": true,
+      "retainedOwnedPartialFiles": 1,
+      "unrelatedHash": "5614954f7396f94726884f42140f4fb575c6fd660c76d6ef57286b64d156bc4f",
+      "matchingFreshRetryPublished": true,
+      "collisionRefusedNoOverwrite": true,
+      "visibleFinalAfterInterrupt": false,
+      "childInterruptionExit": 73,
+      "orphanAndSourceAndUnrelatedPreserved": true,
+      "requiresExplicitRetry": true
+    },
+    "IIS": false,
+    "deployment": false
+  },
+  "helpers": [
+    {
+      "name": "RR389-disposable-staging-helper.ps1",
+      "git": "2ec2ae95886c2cd8ae2303303d41704406a1eaa1",
+      "sha256": "5343fed6da055b60ebe5bca4acda1503836d498aeacdccf8ab92e6dd70e2fed0"
+    },
+    {
+      "name": "RR389-file-only-lab.ps1",
+      "git": "724c84ab6a574963a3c1aece827d72d5d1d8604c",
+      "sha256": "009d66522a4e866d0da2d4ff3c0950aeea61cf977b6c7b97a7a9630e60307c61"
+    }
+  ],
+  "method": "Linux PowerShell 7.4.20 parsed exact Common and evaluated only the named Copy-NspRelease body. PATH/reader/inventory seams replaced by harmless approved nested disposable test fixture definitions because production Get-SafeLocalPath is Windows-only and strict RR390 remains. Baseline actual Copy-Item for item 1 then deterministic local error for item 2; retry unchanged and refused. Candidate child actually exited with code 73 after real first-file copy, then verified egress using separate test process. Candidate accepts only an explicitly matching retry marker/source identity in this single fixture, copies full content fresh, preserves first stage and unrelated, rejects mismatch/bad SHA/existing final, and publishes only after verified hashes through one no-overwrite filesystem move. Tested four retained PE-free files with exact move readback.",
+  "limits": "No operational provisioning, ACL/security boundary, NTFS or Windows, activation, IIS double/real service, external site, CLI/UI, process crash durability, power loss, full package validator, V445 deployment or Git branch changes. The candidate is intentionally rooted to one ephemeral lab sentinel; ownership JSON is a durable correlation record in this test, not cryptographic authorization; no adoption, garbage-collection or repeated multi-release handling is proposed. Continue no rollout until separate approved Windows scope verifies ACL/ownership recovery and current package compatibility.",
+  "visual": false
+}

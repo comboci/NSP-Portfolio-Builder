@@ -1,0 +1,36 @@
+# Offline experiment only, not deployment code. Caller provides the trusted package verifier.
+function Assert-Rr389Lab([string]$Root){
+    $full=[IO.Path]::GetFullPath($Root)
+    if($full -cne $env:RR389_LAB -or [IO.File]::ReadAllText((Join-Path $full '.rr389-disposable')) -cne 'RR389 file-only synthetic fixture'){throw 'Wrong disposable fixture'}
+}
+function New-Rr389Stage([string]$Root,[string]$ReleaseId,[string]$SourceHash,[string]$RetryOf=''){
+    Assert-Rr389Lab $Root
+    if($ReleaseId -cnotmatch '^[1-9][0-9]*\.0\.0-[0-9a-f]{12}$' -or $SourceHash -cnotmatch '^[0-9a-f]{64}$'){throw 'Bad experimental identity'}
+    $releases=Join-Path $Root 'staged-host/releases'
+    if(![IO.Directory]::Exists($releases)){throw 'Owned staging parent absent'}
+    $stageParent=Join-Path $releases '.rr389-stages'
+    if(![IO.Directory]::Exists($stageParent)){throw 'Owned marker parent absent'}
+    if($RetryOf){
+        if($RetryOf -cnotmatch '^[0-9a-f]{32}$'){throw 'Invalid prior stage ticket'}
+        $prior=Join-Path $stageParent $RetryOf
+        $m=Get-Content -LiteralPath (Join-Path $prior 'owner.json') -Raw -ErrorAction Stop|ConvertFrom-Json -ErrorAction Stop
+        if($m.contract -cne 'RR389-file-only-1' -or $m.ticket -cne $RetryOf -or $m.release -cne $ReleaseId -or $m.sourceManifestHash -cne $SourceHash){throw 'Prior stage owner or source differs'}
+        if(![IO.Directory]::Exists((Join-Path $prior 'package'))){throw 'Prior stage already promoted or unavailable'}
+    }elseif(@(Get-ChildItem -LiteralPath $stageParent -Directory -Force).Count){
+        throw 'Retained stage exists; an explicit matching retry ticket is required'
+    }
+    $ticket=[guid]::NewGuid().ToString('N')
+    $dir=Join-Path $stageParent $ticket
+    [void](New-Item -ItemType Directory -Path $dir -ErrorAction Stop)
+    $owner=[ordered]@{contract='RR389-file-only-1';ticket=$ticket;release=$ReleaseId;sourceManifestHash=$SourceHash;retryOf=$RetryOf}
+    $s=[IO.File]::Open((Join-Path $dir 'owner.json'),[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+    try{$b=[Text.UTF8Encoding]::new($false).GetBytes(($owner|ConvertTo-Json -Compress));$s.Write($b,0,$b.Length);$s.Flush($true)}finally{$s.Dispose()}
+    $pkg=Join-Path $dir 'package';[void](New-Item -ItemType Directory -Path $pkg -ErrorAction Stop)
+    return [pscustomobject]@{ticket=$ticket;package=$pkg;releasePath=(Join-Path $releases $ReleaseId)}
+}
+function Publish-Rr389VerifiedStage([string]$Root,$Stage,[scriptblock]$VerifyPackage){
+    Assert-Rr389Lab $Root
+    & $VerifyPackage $Stage.package
+    # Same owned parent filesystem. The no-overwrite move is authoritative at publication.
+    [IO.Directory]::Move($Stage.package,$Stage.releasePath)
+}
