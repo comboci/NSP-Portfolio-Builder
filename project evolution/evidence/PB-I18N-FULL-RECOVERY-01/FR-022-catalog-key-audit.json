@@ -1,0 +1,51 @@
+{
+  "task": "I18N-FR-022",
+  "timestamp": "2026-12-17T13:59:47.116Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "18e2dec6a4ab3466422f371f9df9c8d1c7f24a43",
+  "status": "PASS",
+  "scope": "Five EN/FA dictionaries in actual frontend. Parsed TypeScript AST, all static property names/values recorded in scan, checked within-map duplicates, blank records, normal precedence overlaps, and 140 directly quoted t() calls. Legacy sinks compared separately to observed Chromium cases.",
+  "totals": {
+    "words": 988,
+    "editorEnglish": 524,
+    "editorPersian": 117,
+    "officePersian": 75,
+    "faControls": 261,
+    "directLiteralT": 140,
+    "empty": 0,
+    "duplicateWithinMap": 0,
+    "conflictingOverlaps": 0,
+    "directLiteralMissing": 0
+  },
+  "provenMissing": [
+    {
+      "keys": [
+        "Corner Tab",
+        "Capsule",
+        "Outline",
+        "Underline",
+        "Resume Footer"
+      ],
+      "source": "server/Editor/parts/fragments/workspace-model.js:132-133",
+      "destination": "FA native editor option allowlist; option values untouched",
+      "browser": "FR-016 number-control-fa-show, same five visible English labels."
+    },
+    {
+      "key": "فهرست خانواده‌های فونت",
+      "source": "server/Editor/parts/scripts/system-font-picker.js:126",
+      "destination": "EN, exact source aria-label absent; opening this picker is a subsequent browser witness."
+    }
+  ],
+  "keysNotConsumed": [
+    {
+      "keys": [
+        "Component Editor",
+        "Variant"
+      ],
+      "source": "server/Frontend/src/language.tsx:1241–1243,1328–1330; server/Editor/parts/scripts/nsp-editor.js:200; server/Editor/parts/scripts/nsp-tray.js:176",
+      "reason": "Present in FA native control catalog but not proof that this DOM sees it. FR-014 historical actual English rendering in FA."
+    }
+  ],
+  "ambiguity": "Outline exists as an English value for Persian خط دور, not an inverse FA key; context-specific stroke semantics may differ. The translated component title seen by t() uses a bilingual composite key, separate from the bare label and its native path. Keep values separate.",
+  "limits": "No new browser regression on this source-only audit. Follow-up fixes in FR023, FR062, FR097, FR139 or related control scope; no blanket translation."
+}
