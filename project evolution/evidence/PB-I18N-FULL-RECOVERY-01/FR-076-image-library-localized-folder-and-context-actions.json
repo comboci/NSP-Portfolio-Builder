@@ -1,0 +1,95 @@
+{
+  "task": "I18N-FR-076",
+  "timestamp": "2026-12-17T17:32:28.434Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "8febdcfda4eb335cc35d943e56d251345d1e1fc2",
+  "status": "PASS",
+  "testedProduct": "V499",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "499.0.0",
+    "managedInputSha256": "6095558df1074da044b464c1da8e6d1457695175495ed5380cc5a89f1bb989cf",
+    "editorInputSha256": "7aaab30ed769f643c7b2b9f7e38b9da61f61d1fa6c7916ba96c8f1787d20ea57",
+    "files": 16,
+    "runtime": "Verified separately in real Chromium",
+    "serverSha256": "cba9d9b6b88481f60f281a8a6e5e0c850941526c9bfe6ce2759dea1a12d6e6f8"
+  },
+  "baseSourceCompared": {
+    "head": "8febdcfda4eb335cc35d943e56d251345d1e1fc2",
+    "files": [
+      [
+        "deployment.manifest.json",
+        "3268e472a180b9cb75fe3cc1f760170bb03703e8"
+      ],
+      [
+        "server/Frontend/package-lock.json",
+        "f2d72beda8dd423629b49c2d6c6c60bbe638a984"
+      ],
+      [
+        "server/Frontend/package.json",
+        "0bd0c38a99d6150d2468e8fa8b531cfdbf18f335"
+      ],
+      [
+        "server/NSP.Portfolio.Server.csproj",
+        "0481f25753ceeceffc4e6772253f35fdd6871b35"
+      ],
+      [
+        "server/Editor/parts/scripts/v222-unified-media.js",
+        "3462888e16e0cc4b3421d6b0ac93d548663660d2"
+      ],
+      [
+        "server/Frontend/src/language.tsx",
+        "fb42005a7ffed083a636edebdc330a68efd3e3df"
+      ]
+    ]
+  },
+  "browser": {
+    "output": [
+      {
+        "test": "fr076-en-move",
+        "caption": "English folder context menu and real Move vs Add commands.",
+        "sha256": "4c1faaac30ddddc25887ed85e41081372a1bfb0b08508dc6cdf2a25c80b42d6e"
+      },
+      {
+        "test": "fr076-fa-authored-name",
+        "caption": "Persian folder menu; user-provided folder title is unchanged.",
+        "sha256": "7b9784f4f1e84e987167bc0be106475023d9d4ab31e2750fa031a75c6e814be5"
+      }
+    ],
+    "actualBrowser": true,
+    "folderMenusBothLocales": true,
+    "userFolderNameUnchanged": true,
+    "nativeMoveThroughContextMenu": true,
+    "sourceMembershipRemoved": true,
+    "destinationMembershipAdded": true,
+    "canceledDeleteWithoutWrites": true,
+    "deleteDialogTextBothLocales": true,
+    "legacyNativePresenterObserved": true,
+    "userImageNamesUnchanged": true,
+    "shareLabelBothLocales": true,
+    "shareDelivery": "NOT_RUN; separate image workflow checks"
+  },
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr076-en-move.png",
+      "sha256": "4c1faaac30ddddc25887ed85e41081372a1bfb0b08508dc6cdf2a25c80b42d6e",
+      "caption": "English folder context menu and real Move vs Add commands."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr076-fa-authored-name.png",
+      "sha256": "7b9784f4f1e84e987167bc0be106475023d9d4ab31e2750fa031a75c6e814be5",
+      "caption": "Persian folder menu; user-provided folder title is unchanged."
+    }
+  ],
+  "source": [
+    {
+      "path": "server/Editor/parts/scripts/v222-unified-media.js",
+      "purpose": "Use explicit chrome markers for folder commands, root actions and Share without rewriting folder or album names."
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "purpose": "Translate scoped context labels and folder-delete confirmation with authored title preserved, plus Share language for user guidance."
+    }
+  ],
+  "isolation": "Loopback-only network, synthetic SQLite, no production data, no Office calls."
+}

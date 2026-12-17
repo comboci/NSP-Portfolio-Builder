@@ -56,7 +56,7 @@
        '<div class="v222-tree-row" data-v222-folder-row="'+H(a.id)+'">'+
        '<button type="button" class="v222-folder '+(id===a.id?'is-current':'')+'" '+attr+'="'+H(a.id)+'"><span>📁</span>'+
        '<span class="v222-folder-name">'+H(a.name)+'</span><small>'+((a.imageIds||[]).length)+'</small></button>'+
-       (mode==='library'?'<button type="button" class="v222-more" data-v222-more="'+H(a.id)+'" aria-label="عملیات پوشه '+H(a.name)+'" title="عملیات پوشه">⋮</button>':'')+
+       (mode==='library'?'<button type="button" class="v222-more" data-v222-more="'+H(a.id)+'" data-pb-image-library-chrome data-pb-v222-folder-label="'+H(a.name)+'" aria-label="عملیات پوشه '+H(a.name)+'" title="عملیات پوشه">⋮</button>':'')+
        '</div>'+(inner?'<div class="v222-tree-children">'+inner+'</div>':'')+'</div>';
    }).join('');
  }
@@ -65,7 +65,7 @@
    return '<div class="v222-tree">'+
      '<div class="v222-tree-row" data-v222-folder-row="">'+
      '<button type="button" class="v222-folder '+(!id?'is-current':'')+'" '+attr+'=""><span>🗂</span><span class="v222-folder-name" data-pb-image-library-chrome>همهٔ تصاویر</span></button>'+
-     (mode==='library'?'<button type="button" class="v222-more" data-v222-more="" aria-label="عملیات کتابخانه تصاویر">⋮</button>':'')+
+     (mode==='library'?'<button type="button" class="v222-more" data-v222-more="" data-pb-image-library-chrome aria-label="عملیات کتابخانه تصاویر">⋮</button>':'')+
      '</div>'+children('',0,mode,id)+'</div>';
  }
  const searchMatch=name=>String(name||'').toLocaleLowerCase().includes(searchText.trim().toLocaleLowerCase());
@@ -83,7 +83,7 @@
  function card(a){
    const publicOriginal=shared().includes(a);
    const grant=(action,label)=>{
-     const localized=['download-original','addPublicToProject','renamePublic'].includes(action);
+     const localized=['download-original','addPublicToProject','renamePublic','shareToProject'].includes(action);
      return '<button type="button" class="btn" data-v222-grant="'+action+'" data-v222-grant-id="'+H(a.id)+'"'+(localized?' data-pb-image-library-chrome':'')+'>'+label+'</button>';
    };
    return '<article class="v222-image-card" data-v222-image-name="'+H(a.name||'')+'" '+(searchMatch(a.name)?'':'hidden')+'>'+
@@ -143,8 +143,8 @@
      ...(a&&selected.size?[['put-selected','افزودن تصاویر انتخاب‌شده به این پوشه']]:[]),
      ...(moveSource(a)?[['move-selected','انتقال تصاویر انتخاب‌شده به این پوشه']]:[])
    ];
-   menu.innerHTML='<b>'+H(name)+'</b>'+list.map(([action,text])=>
-     '<button type="button" data-v222-menu-action="'+action+'" data-v222-folder-id="'+H(id)+'">'+text+'</button>').join('');
+   menu.innerHTML='<b'+(a?'':' data-pb-image-library-chrome')+'>'+H(name)+'</b>'+list.map(([action,text])=>
+     '<button type="button" data-v222-menu-action="'+action+'" data-pb-image-library-chrome data-v222-folder-id="'+H(id)+'">'+text+'</button>').join('');
    document.body.appendChild(menu);popup=menu;popupOwner=state;
    const rect=menu.getBoundingClientRect();
    menu.style.left=Math.max(6,Math.min(innerWidth-rect.width-6,x))+'px';

@@ -881,6 +881,17 @@ const words:Record<string,string>={
  "فایل و خروجی": "File and export",
  "افزودن به پروژه": "Add to project",
  "حذف پوشه": "Delete folder",
+ "عملیات پوشه": "Folder actions",
+ "عملیات کتابخانه تصاویر": "Image library actions",
+ "افزودن زیرپوشه": "Add subfolder",
+ "پوشه جدید": "New folder",
+ "افزودن تصویر": "Add image",
+ "تغییر نام پوشه": "Rename folder",
+ "برای اشتراک تصویر ابتدا یک پروژه دیگر بسازید.": "Create another project before sharing this image.",
+ "شماره پروژه نامعتبر است.": "Invalid project number.",
+ "پروژه مقصد قبلاً مالک مستقل این تصویر است.": "The destination project already has its own copy of this image.",
+ "افزودن تصاویر انتخاب‌شده به این پوشه": "Add selected images to this folder",
+ "انتقال تصاویر انتخاب‌شده به این پوشه": "Move selected images to this folder",
  "آلبوم مقصد": "Destination album",
  "انتخاب پوشه...": "Select folder…",
  "افزودن به آلبوم": "Add to album",
@@ -1193,6 +1204,8 @@ export function t(value:string){
  }
  if(Object.hasOwn(editorEnglish,value))return editorEnglish[value];
  if(Object.hasOwn(words,value))return words[value];
+ const shareDestination='شماره پروژه مقصد را انتخاب کنید:\n';
+ if(value.startsWith(shareDestination))return 'Choose the destination project number:\n'+value.slice(shareDestination.length);
  const field=/^(پروژه‌ها|اشخاص|شرکت‌ها)(: فیلد (?:مرتب‌سازی|شرط) موجود نیست: )(.+)$/.exec(value);
  if(field)return words[field[1]]+words[field[2]]+field[3];
  const op=/^عملگر (.+) برای (.+) در دسترس نیست\.$/.exec(value);
@@ -1218,7 +1231,8 @@ const prompts=[
  ['پروژه «','» در برنامه وجود دارد. نسخه فایل جایگزین شود؟ تغییرات و منابع خصوصی پروژه فعلی جایگزین خواهند شد.','Project “','” already exists. Replace it with the file version? This will overwrite current changes and private resources.'],
  ['پورتفولیو «','» و صفحات آن حذف شوند؟','Delete portfolio “','” and its pages?'],
  ['آلبوم «','» حذف شود؟ هیچ تصویر یا مالکیتی حذف نمی‌شود.','Delete album “','”? Images and ownership will be preserved.'],
- ['آلبوم «','» حذف شود؟ تصاویر داخل آلبوم باقی می‌مانند.','Delete album “','”? Images will be preserved.']
+ ['آلبوم «','» حذف شود؟ تصاویر داخل آلبوم باقی می‌مانند.','Delete album “','”? Images will be preserved.'],
+ ['پوشه «','» حذف شود؟ تصاویر داخل آن حذف نمی‌شوند.','Delete folder “','”? Its images will be preserved.']
 ];
 const faControls:Record<string,string>={
  "Map": "نقشه",
@@ -1542,7 +1556,7 @@ function translateTools(host:HTMLElement,en:boolean){
   'select[data-nsp-hprop] option[value=""]','select[data-nsp-data-source] option[value]','[data-nsp-control-properties] select option:is([value="static"],[value="live"])'
  ].map(selector=>'[data-v16-panel="properties"] '+selector).join(',');
  const tools=pageUI+','+propertyUI+','+chromeControls+','+tray+',[data-v16-panel] label,[data-v16-panel] legend,[data-v16-panel] summary,[data-v16-panel] select:is([data-v13-property="pageNumberDigits"],[data-v13-property="pageNumberShape"],[data-v13-property="pageNumberPosition"],[data-v13-property="textAlign"],[data-v13-property="verticalAlign"],[data-v13-property="direction"]) option[value],[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-nsp-tray-menu] bdi,[data-number-properties] input,[data-number-properties] select,[data-number-properties] label > span,[data-number-properties] select option[value],[data-number-properties] button,[data-number-properties] p,[data-number-properties] h3,[data-v220-toolbox-slot] button,[data-v220-toolbox-slot] button span,[data-v220-toolbox-slot] summary,.nsp-tool-item,.nsp-tool-item span,.nsp-tool-item bdi,.v18-field-caption span,.v18-field-caption label';
- const templateSearch='.v206-library .v206-searchrow label,.v206-library input[data-v137-search],.v206-library [data-pb-template-instructions],.v206-library [data-pb-template-group-chrome],.v206-library [data-pb-template-visible-count],.v206-library [data-pb-template-empty-state],[data-pb-template-menu-items] > button,.v206-library [data-pb-template-menu-trigger],.v13-page-editbar label:has(input[data-catalog-title]),.v13-page-editbar:has(input[data-catalog-title]) > button,.v222-explorer [data-pb-image-library-chrome]';
+ const templateSearch='.v206-library .v206-searchrow label,.v206-library input[data-v137-search],.v206-library [data-pb-template-instructions],.v206-library [data-pb-template-group-chrome],.v206-library [data-pb-template-visible-count],.v206-library [data-pb-template-empty-state],[data-pb-template-menu-items] > button,.v206-library [data-pb-template-menu-trigger],.v13-page-editbar label:has(input[data-catalog-title]),.v13-page-editbar:has(input[data-catalog-title]) > button,.v222-explorer [data-pb-image-library-chrome],.v222-context [data-pb-image-library-chrome]';
  const imageCount='.v222-explorer :is([data-v222-results-count],[data-v222-selection-count],[data-v222-delete-count])';
  const imageCountFormat=new Intl.NumberFormat(en?'en':'fa');
  const portfolioCommands='.v223-pf-tree .v258-pf-actions > button,.v223-pf-tree .v223-pf-menu > button';
@@ -1626,6 +1640,8 @@ function translateTools(host:HTMLElement,en:boolean){
     if(!value)continue;
     const translated=en&&attr==='aria-label'&&el instanceof HTMLElement&&el.hasAttribute('data-pb-portfolio-more')
      ?'More portfolio actions: '+(el.dataset.pbPortfolioMore??'')
+     :en&&attr==='aria-label'&&el.matches('.v222-explorer [data-pb-v222-folder-label]')
+      ?t('عملیات پوشه')+' — '+(el.getAttribute('data-pb-v222-folder-label')??'')
      :en&&attr==='aria-label'&&el.matches('.v206-library [data-pb-template-menu-trigger][data-pb-menu-aria-en]')
       ?el.getAttribute('data-pb-menu-aria-en')??value
       :el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches(portfolioCardChrome)||el.matches(portfolioPageControls)?t(value):uiText(el,value);
