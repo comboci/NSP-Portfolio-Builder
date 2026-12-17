@@ -1,0 +1,171 @@
+{
+  "task": "RR-120",
+  "disposition": "Scoped exact V442 Chromium compatibility PASS; strict registered multi-browser closeout remains BLOCKED",
+  "input": {
+    "main": "723950dc0156613728cfb09294111b2bff82038d",
+    "tree": "2d0b4cf67fc1615e58def206fa4d109a51585178",
+    "product": "062bcdc92660a70ed3ddce6d5d5b5e9903e31ef9",
+    "productToMainAuditOnlyPaths": 6
+  },
+  "build": {
+    "nativeDLL": "23d414ba10d85736b8969119eec85271fa975d0d065a2d1684080349ae3dd00d",
+    "artifactManifestSHA256": "d6fdafb3b34c7e400490090f4fbdafc1978df7603f1f3595bf1084734b07a952",
+    "editorSHA256": "4eca76a4f6e1e2857415a1aab3fb05447cd2df0f2e90efa2eb81eeaf792e52dc",
+    "nativeArtifactCount": 16,
+    "method": ".NET 10 local Release exact product sources and verified V442 six-file patch reconstruction; artifact verifier and independent Node parity; actual native Chromium only."
+  },
+  "environment": "Isolated private two-page synthetic SQLite schema 3 in network namespace only loopback, supported exact development alias in an insecure origin with per-alias local proxy exclusion, no flags overriding security context or feature APIs, no external endpoint. Browser fixture observed not secure and Clipboard/File System Access global functions absent. Trusted UI Playwright pointer and keyboard, no synthetic ClipboardEvent or operating system clipboard read. Canonical normalized PB_Page when populated, fallback to preexisting model page when not normalized, independent SQLite and GET after normal reload.",
+  "actual": {
+    "status": "OBSERVED",
+    "attempt": "all",
+    "artifactSHA256": "23d414ba10d85736b8969119eec85271fa975d0d065a2d1684080349ae3dd00d",
+    "seedSha": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+    "results": {
+      "capabilities": {
+        "secure": false,
+        "clipboard": "undefined",
+        "showOpenFilePicker": "undefined",
+        "showSaveFilePicker": "undefined",
+        "ClipboardEvent": "function"
+      },
+      "clipboard": {
+        "state": "native keys independently persisted app-private copy",
+        "beforeRevision": 5,
+        "copyRevision": 5,
+        "afterPasteRevision": 6,
+        "sourceType": "text",
+        "pageRevisionsBefore": [
+          [
+            "rr117-page",
+            null
+          ],
+          [
+            "rr117-second",
+            null
+          ]
+        ],
+        "pageRevisionsAfter": [
+          [
+            "rr117-page",
+            6
+          ],
+          [
+            "rr117-second",
+            null
+          ]
+        ],
+        "pageId": "rr117-page",
+        "oneNewId": "id-mxqvt6er-gmcsyo5c",
+        "unchangedSecondPage": true,
+        "api": [
+          {
+            "method": "PUT",
+            "path": "/api/v1/pages",
+            "status": 200
+          }
+        ],
+        "reloadAndIndependentHttpExact": true
+      },
+      "zip": {
+        "status": 200,
+        "nativeFileChooser": true,
+        "archiveSha": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
+        "revision": 7,
+        "assets": 5
+      }
+    },
+    "screenshots": [
+      {
+        "name": "RR120-V442-native-dashboard",
+        "bytes": 4162,
+        "sha256": "35757c41207a7251e1d5d217a3302bedc87d888588eeacc7f07cc8084f9f60b1"
+      },
+      {
+        "name": "RR120-V442-selected-real-object",
+        "bytes": 2256,
+        "sha256": "b19f4c2b5cd3d9128dd3a7f55f430de55d8b2ddb5e1905b8c3b6fcde745eb4e3"
+      },
+      {
+        "name": "RR120-V442-pasted-object",
+        "bytes": 2256,
+        "sha256": "b19f4c2b5cd3d9128dd3a7f55f430de55d8b2ddb5e1905b8c3b6fcde745eb4e3"
+      },
+      {
+        "name": "RR120-V442-native-chooser-import-row",
+        "bytes": 2250,
+        "sha256": "deae7efa2681b9a53dcbb488e95508cdd49679c12677f88d5d48e1a09d9846e9"
+      }
+    ],
+    "network": [
+      {
+        "method": "PUT",
+        "path": "/api/v1/pages",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/transport/zip/import",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/workspace",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "originType": "owned isolated insecure development alias, network namespace only lo",
+    "health": {
+      "status": "ready",
+      "service": "NSP.Portfolio.Server",
+      "schema": 3,
+      "databaseProvider": "SQLite",
+      "version": "442.0.0",
+      "browserVersion": 442,
+      "protocol": "http",
+      "releaseId": null,
+      "commit": null
+    },
+    "browser": "151.0.7922.34",
+    "integrity": "ok",
+    "foreignKeys": [],
+    "utc": "2026-12-17T01:29:41.252Z"
+  },
+  "photos": [
+    {
+      "filename": "RR120-V442-native-chooser-import-row.png",
+      "bytes": 2250,
+      "sha256": "deae7efa2681b9a53dcbb488e95508cdd49679c12677f88d5d48e1a09d9846e9",
+      "git": "026c4e11e2482d57e489d1a88848ab45e4bd5cbb"
+    },
+    {
+      "filename": "RR120-V442-pasted-object.png",
+      "bytes": 2256,
+      "sha256": "b19f4c2b5cd3d9128dd3a7f55f430de55d8b2ddb5e1905b8c3b6fcde745eb4e3",
+      "git": "a49131e7799b714f663408d7a9ad9cdaf4c5d7c6"
+    },
+    {
+      "filename": "RR120-V442-selected-real-object.png",
+      "bytes": 2256,
+      "sha256": "b19f4c2b5cd3d9128dd3a7f55f430de55d8b2ddb5e1905b8c3b6fcde745eb4e3",
+      "git": "a49131e7799b714f663408d7a9ad9cdaf4c5d7c6"
+    },
+    {
+      "filename": "RR120-V442-native-dashboard.png",
+      "bytes": 4162,
+      "sha256": "35757c41207a7251e1d5d217a3302bedc87d888588eeacc7f07cc8084f9f60b1",
+      "git": "b2a60f4704235b1b74e88048ee63dda77fea938e"
+    }
+  ],
+  "visualQualification": "Four native screenshots of actual controls/views; selected and pasted object crops have same bytes because content is the same and both crops are object-local. Independent new stable ID, one page API PUT, real SQLite and reload/API distinguish original from copy.",
+  "initialHarnessFailures": [
+    "Initial owned alias reached Kestrel health but Chromium navigated via environment proxy, no app test. Corrected per-origin local NO_PROXY.",
+    "Initial alias test actual native PUT200 rev5→6 was not recognized by harness reading raw workspace root projection. Exact normalized PB_Page check added; uninitialized null payloads were handled with normal same-page fallback in final harness. Neither issue treated as product defect."
+  ],
+  "unrun": [
+    "Fresh Firefox and WebKit not found in authorized selected environment; native GTK library without launchable browser not a test. No downloads.",
+    "No Firefox/Chromium cross-browser RR396 strict closure; only native Chromium no-Clipboard object fallback proven here. Historical V373 Firefox/Chromium results remain separate; no newer Firefox pass.",
+    "No Safari/Windows/desktop owner acceptance."
+  ],
+  "noSourceChange": true
+}

@@ -4139,7 +4139,7 @@
         "Repeat core dashboard/menu/editor smoke on available Chromium and Firefox; test fallback if browser lacks Clipboard/file picker/secure context.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual Chrome 151.0.7922.34 and Firefox 153.0 passed dashboard, native project ZIP chooser and editor in real V373 and SQLite. Chrome also passed these in isolated insecure alias without clipboard or File System Access; Firefox lacked showSaveFilePicker and still used the native chooser. Clipboard fallback itself unqualified because blank-canvas context menu did not appear; no full pass. 10 real screenshots.",
+      "observed": "Exact native V442 actual Chromium 151 on own isolated insecure alias: real Clipboard and File System Access Open/Save Picker globals absent. At ordinary selected object Ctrl+C sends no write; native Ctrl+V creates one same-type/text new ID, real Pages PUT200, direct normalized SQLite page rev6 and workspace rev5→6; peer page and assets unchanged; exact HTTP/readback and reload corroborated. Native HTML chooser imported exact authentic Resume3 ZIP HTTP200 to rev7 and five assets; SQLite checks clean. Firefox and WebKit not executable in authorized environment; historical Firefox scope is not a V442 rerun.",
       "expected": "Record real browser/version; supported fallbacks work or exact limitation remains BLOCKED, never claim browser not run.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
@@ -4154,7 +4154,11 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-120/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-120/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-120/V442-Chromium/RR120-V442-native-Chromium-insecure-fallback.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-120/V442-Chromium/actual-dashboard.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-120/V442-Chromium/actual-selected-pasted-object.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-120/V442-Chromium/actual-import-success.png"
       ],
       "owner_verification": {
         "status": "pending",
@@ -4164,7 +4168,8 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-17",
+      "notes": "Strict cross-browser BLOCKED; exact current Chromium ordinary fallback independently verified. RR396 not passed. No source change."
     },
     {
       "id": "RR-121",
@@ -18538,7 +18543,7 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-420",
+    "current_task": "RR-120",
     "execution_summary": {
       "PASS": 293,
       "BLOCKED": 10,
