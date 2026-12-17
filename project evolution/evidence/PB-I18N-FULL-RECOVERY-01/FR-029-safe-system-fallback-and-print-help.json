@@ -1,0 +1,56 @@
+{
+  "task": "I18N-FR-029",
+  "timestamp": "2026-12-17T14:21:46.706Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "420b675f1993d6d80a099d271f0d28b805ff2ed6",
+  "status": "PASS",
+  "scope": "Fix confirmed EN partial print-help fallback in visible shell; add safe stable-key diagnostics at this owned system notice without logging arbitrary legacy or user values. Do not remove the unrelated placement yet; FR118 remains responsible for placement and full print help.",
+  "trace": [
+    "language.tsx systemChromeText uses authored diagnostic IDs, once per locale/key; English fallback is explicit",
+    "legacy-surface.tsx recognizes exact native notice ID and uses a separate display host, keeping original unique ID/print CSS guarantee unchanged",
+    "actual EN and FA user flow shows localized text, preserving language/menu/form state and not modifying SQLite"
+  ],
+  "version": "469.0.0",
+  "nativeBuild": "Isolated Release build 0 compiler warnings/errors, proof 16 required files.",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "snapshots": [
+      {
+        "state": "en-start",
+        "name": "Group or template name…",
+        "caption": "Search groups and templates",
+        "typedValue": "",
+        "sha256": "b4827934265474e0ca6533c53ff50eba8983dfc403ce20becb1a4e08ff051aa6"
+      },
+      {
+        "state": "fa-live",
+        "name": "نام گروه یا قالب...",
+        "caption": "جستجو در گروه‌ها و قالب‌ها",
+        "typedValue": "آزمون FR021",
+        "sha256": "1b0411b17d911a7e91fd8f6711be8ade25c86acdef9af7ec52a234be6a5a5713"
+      },
+      {
+        "state": "en-return",
+        "name": "Group or template name…",
+        "caption": "Search groups and templates",
+        "typedValue": "آزمون FR021",
+        "sha256": "783acc79cf3c69d9c534d2947a01b95ae00e0e80e7757076e0aa56c208fb91b4"
+      }
+    ],
+    "workspaceWrites": [
+      [
+        "startup",
+        "PUT",
+        "/api/v1/workspace",
+        1556
+      ]
+    ],
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0,
+    "samePage": true,
+    "helpBothLocales": true,
+    "uniqueNativeNoticeId": true
+  },
+  "unit": "AST-extracted exact resolver: missing or blank English key returns fixed English fallback, logs the stable ID once without text, both registered locales return their own text.",
+  "limitations": "This is the observed system notice only, not a blanket claim that all legacy fallbacks or print context are corrected; actual print/PDF NOT_RUN."
+}

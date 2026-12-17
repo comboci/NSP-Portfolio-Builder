@@ -1,4 +1,4 @@
-import {t,officeText,LanguageSettings,portfolioPageCount} from './language';
+import {t,officeText,LanguageSettings,portfolioPageCount,systemChromeText} from './language';
 import React,{useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {createPortal} from 'react-dom';
 import {Alert,AutoComplete,Button,Checkbox,Collapse,Form,Input,InputNumber,Menu,Modal,Radio,Select,Slider,Table,Tag,Typography} from 'antd';
@@ -200,6 +200,11 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  if(node instanceof SVGElement)return <ImperativeSurface node={node as unknown as HTMLElement} runtime={runtime}/>;
  if(!(node instanceof HTMLElement))return null;
  if(isHidden(node)||['SCRIPT','STYLE','META','DATALIST','OPTION'].includes(node.tagName)||node.hasAttribute('data-pb-original'))return null;
+ if(node.id==='nsp-unchecked-print-notice'){
+  const en='For printing or saving a PDF, use Print / PDF in Portfolio Builder so that preflight can finish.';
+  const fa='برای چاپ یا ذخیره PDF، ابتدا از دکمه چاپ / PDF داخل Portfolio Builder استفاده کنید تا پیش‌بررسی کامل شود.';
+  return <p data-pb-print-help="">{systemChromeText('print.unchecked-notice',{en,fa},en)}</p>;
+ }
  // Keep checked preview articles intact: recursively mirroring them as
  // generic sections discards the page sizing variables and object geometry.
  const previewPage=node.matches('article.v13-document[data-v13-page-id]')&&node.closest('dialog,#v222-print-root,#v225-portfolio-preview');

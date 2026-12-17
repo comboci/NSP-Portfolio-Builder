@@ -1102,6 +1102,19 @@ function setLanguage(next:boolean,persist=true){
  listeners.forEach(fn=>fn());
 }
 export function isEnglish(){return english;}
+const systemMessageNotices=new Set<string>();
+// For fixed application messages only. The ID is authored, never user text.
+export function systemChromeText(id:string,translation:{en?:string;fa?:string},englishFallback:string){
+ const locale=english?'en':'fa';
+ const label=translation[locale];
+ if(label?.trim())return label;
+ const diagnostic=locale+':'+id;
+ if(!systemMessageNotices.has(diagnostic)){
+  systemMessageNotices.add(diagnostic);
+  console.warn('[Portfolio i18n] Missing system message',diagnostic);
+ }
+ return englishFallback;
+}
 // The count is authored from the portfolio model, not parsed from visible text.
 export function portfolioPageCount(raw:string|undefined){
  if(raw===undefined||!/^(0|[1-9]\d*)$/.test(raw))return undefined;
