@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-121",
+  "observedMainSha": "45c712a023f2466e3688da08de47db91c03eea0d",
+  "timestamp": "2026-12-17T21:21:46.880Z",
+  "version": "V536",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "536.0.0",
+    "managedInputSha256": "349040ce5094956010217b191cf3ac0ad9d88e0206f85bf9e5426eed8a19b76e",
+    "editorInputSha256": "2389d85cc5823361d76c6de6ed44d44e1ded5c2b51c85b5d0dc046c1a550564f",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "f777fe00eadbd16ce05f2031ea78f4279184531673c3b24e692fbaff19066a7f"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr121-en-designer-order",
+        "caption": "English Designer toolbar starts from the left with Rulers and Guides then Align.",
+        "sha256": "4fb7716e3b34530c3982c806a463bae1d1d861493e7e9f2ebb797c13fbd4bb32"
+      },
+      {
+        "test": "fr121-fa-designer-order",
+        "caption": "Persian Designer toolbar keeps its established RTL order without moving the document.",
+        "sha256": "894cc94526aedfcf6de225b2bae3df1ccf6e387605d7b7c50696f912a50d87e4"
+      }
+    ],
+    "englishRulersAndGuidesThenAlignFromLeft": true,
+    "persianRtlOrder": true,
+    "guidePopupStillOperable": true,
+    "documentGeometryUnchanged": [
+      "595px",
+      "842px"
+    ],
+    "production": false
+  },
+  "source": [
+    "server/Editor/parts/scripts/v284-single-toolbar-runtime.js",
+    "server/Editor/parts/styles/v284-single-toolbar-css.css"
+  ],
+  "files": [
+    {
+      "path": "deployment.manifest.json",
+      "before": "0e82ae082446b9f398aa731797bb6292d4b73f35"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "495996dc38d0ec78b0441ab533fc6e2e81fb3222"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "3a87c026f26799976636409a1189bf973469fc8b"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "0a350f125971f0c0bba2279adcd934fbc5d17786"
+    },
+    {
+      "path": "server/Editor/parts/styles/v284-single-toolbar-css.css",
+      "before": "d629545225c4b454ccdeac830ce82f9f2962da71"
+    },
+    {
+      "path": "server/Editor/parts/scripts/v284-single-toolbar-runtime.js",
+      "before": "f694257f7e1bebfca9cb5fc998ad84897c9d904b"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr121-en-designer-order.png",
+      "sha256": "4fb7716e3b34530c3982c806a463bae1d1d861493e7e9f2ebb797c13fbd4bb32",
+      "caption": "English Designer toolbar starts from the left with Rulers and Guides then Align."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr121-fa-designer-order.png",
+      "sha256": "894cc94526aedfcf6de225b2bae3df1ccf6e387605d7b7c50696f912a50d87e4",
+      "caption": "Persian Designer toolbar keeps its established RTL order without moving the document."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

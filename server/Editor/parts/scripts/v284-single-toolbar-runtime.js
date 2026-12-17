@@ -57,6 +57,25 @@
   document.body.classList.toggle('v284-hide-object-names',!namesVisible);
   document.querySelectorAll('[data-v284-object-names]').forEach(x=>{x.checked=namesVisible;});
  }
+ const toolbarLayouts=new WeakMap();
+ function applyDirection(bar){
+  const layout=toolbarLayouts.get(bar);if(!layout)return;
+  const english=(document.body.getAttribute('lang')||'').toLowerCase().startsWith('en');
+  const order=english?layout.en:layout.fa,mode=english?'ltr':'rtl';
+  if(bar.dataset.v284Layout===mode)return;
+  const focused=bar.getRootNode().activeElement;
+  bar.dataset.v284Layout=mode;
+  // Move only existing command nodes. The sheet, selection and authoring state
+  // remain mounted, and tab order follows the new visual order.
+  bar.append(...order);
+  if(focused&&bar.contains(focused)&&bar.getRootNode().activeElement!==focused)
+   focused.focus({preventScroll:true});
+ }
+ const directionObserver=new MutationObserver(()=>{
+  const bar=document.querySelector('[data-v13-editor] .v284-toolbar');
+  if(bar)applyDirection(bar);
+ });
+ directionObserver.observe(document.body,{attributes:true,attributeFilter:['lang']});
  function mount(){
   syncNames();
   const editor=document.querySelector('[data-v13-editor]');if(!editor)return;
@@ -133,9 +152,13 @@
   }
   bar.querySelectorAll(':scope > .v18-object-tools,:scope > .v18-history-tools').forEach(g=>{if(!g.children.length)g.remove();});
   const separator=()=>{const line=document.createElement('span');line.className='v285-toolbar-separator';line.setAttribute('aria-hidden','true');return line;};
-  // RTL: main menu | zoom dropdown + percentage | ruler/guides | other groups.
-  const ordered=[main.d,separator(),zoom,separator(),guides.d,align.d,group.d,order.d,transform.d,edit.d,history].filter(Boolean);
-  bar.append(...ordered);
+  const firstDivider=separator(),secondDivider=separator();
+  const design=[guides.d,align.d,group.d,order.d,transform.d,edit.d];
+  toolbarLayouts.set(bar,{
+   fa:[main.d,firstDivider,zoom,secondDivider,...design,history].filter(Boolean),
+   en:[...design,firstDivider,main.d,zoom,secondDivider,history].filter(Boolean),
+  });
+  applyDirection(bar);
   // Keep any retained auxiliary controls rather than deleting them.
  }
  document.addEventListener('change',e=>{
