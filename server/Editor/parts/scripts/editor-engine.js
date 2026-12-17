@@ -2002,7 +2002,7 @@
   function add(c,type,extra,drop){
     if(!c||locked(c))return false;
     if(type==='pageNumber'&&c.type==='page'&&!catalogContext(c)&&geOwner(c)){
-      void V.editor.openPageNumber();return false;
+      void V.editor.openPageNumber({drop});return false;
     }
     if(type==='pageNumber'&&c.type==='page'){
       const existing=documentFor(c).objects.find(o=>o.type==='pageNumber');
@@ -3490,7 +3490,7 @@
   // A portfolio number is configured directly, with no page switch and no
   // page-local Undo entry. Cancel is non-mutating; Save/Remove use the full
   // workspace receipt because a page delta cannot store portfolio metadata.
-  V.editor.openPageNumber=async function(){
+  V.editor.openPageNumber=async function({drop,remove=false}={}){
     const c=E.current,p=geOwner(c),owner=state;
     if(!c||!p||catalogContext(c)||E.drag)return false;
     V.dock?.show?.('properties');
@@ -3498,6 +3498,8 @@
     if(!host)return false;
     const existingProperties=host.querySelector('[data-number-properties]');
     if(existingProperties){
+      if(remove)return existingProperties.removeNumber();
+      if(drop)return existingProperties.placeNumber(drop);
       host.scrollTop=0;existingProperties.focus();return true;
     }
     finishInline(true,false);
@@ -3509,12 +3511,12 @@
     const doc=documentFor(c);
     const draft=original?copy(original):{id:uid(),type:'pageNumber',name:'Page Number',x:Math.max(0,doc.width-74),y:Math.max(0,doc.height-44),w:62,h:32,
       text:'',fontSize:18,fontFamily:'',color:doc.style.textColor||'#152638',colorSource:'template',textAlign:'center',verticalAlign:'middle',direction:'rtl',
-      background:'transparent',visible:true,locked:false,showOnFirstPage:false,pageNumberPosition:'bottom-right',pageNumberDigits:'en',pageNumberShape:'plain',pageNumberMargin:12,pageNumberShapeColor:'#202020'};
+      background:'transparent',visible:true,locked:false,showOnFirstPage:true,pageNumberPosition:'bottom-right',pageNumberDigits:'en',pageNumberShape:'plain',pageNumberMargin:12,pageNumberShapeColor:'#202020'};
     const fingerprint=()=>JSON.stringify([Object.hasOwn(p,'pageNumberDefinition'),p.pageNumberDefinition,p.pages.map(pg=>[pg.id,pg.visualObjects?.filter(o=>o.type==='pageNumber'),pg.layers,pg.locked,pg.snapshot?.layers])]);
     const baseline=fingerprint(),dialog=document.createElement('section'),form=document.createElement('form'),grid=document.createElement('div'),actions=document.createElement('div'),fields=new Map(),initial=new Map();
     dialog.className='no-print';dialog.dataset.numberProperties='';dialog.tabIndex=-1;dialog.setAttribute('aria-label','ویژگی‌های شماره صفحه');
     dialog.style.cssText='width:100%;min-width:0';
-    const title=document.createElement('h3');title.textContent='شماره صفحه';
+    const title=document.createElement('h3');title.textContent='Page Number';
     const hint=document.createElement('p');hint.textContent='ذخیره برای کل پورتفولیو است. نمایش شماره در هر صفحه را از ویژگی‌های همان صفحه تنظیم کنید.';
     grid.style.cssText='display:grid;grid-template-columns:minmax(0,1fr);gap:10px';
     const addField=(key,label,type,fallback,opts={})=>{
@@ -3550,7 +3552,7 @@
     addField('showOnFirstPage','Show on First Page','checkbox',false);
     addField('locked','Lock shared number','checkbox',false);
     const button=(label,type='button')=>{const b=document.createElement('button');b.type=type;b.className='btn';b.textContent=label;return b;};
-    const saveButton=button('ذخیره','submit'),removeButton=button('حذف شماره'),cancelButton=button('انصراف');
+    const saveButton=button('Save','submit'),removeButton=button('Delete'),cancelButton=button('Cancel');
     saveButton.className='btn primary';removeButton.className='btn danger';
     actions.className='toolbar';actions.append(saveButton,removeButton,cancelButton);
     const status=document.createElement('p');status.setAttribute('role','status');
@@ -3596,10 +3598,39 @@
     }
     form.addEventListener('submit',event=>{event.preventDefault();if(form.reportValidity())void apply(false);});
     removeButton.onclick=()=>void apply(true);cancelButton.onclick=()=>{if(!busy)closeProperties();};
-    function closeProperties(){dialog.remove();}
-    form.append(title,hint,grid,actions,status);dialog.append(form);
+    const page=record(c),pageIndex=p.pages.indexOf(page)+1;
+    let layer=null;
+    function previewNumber(){
+      if(busy||!dialog.isConnected||state!==owner||E.current!==c||record(c)!==page||!form.checkValidity())return;
+      const surface=Array.from(document.querySelectorAll('[data-v13-editor] [data-v13-surface]')).find(el=>el.closest('[data-v13-page-id]')?.dataset.v13PageId===String(page.id));
+      if(!surface)return;
+      const value=copy(draft);
+      for(const [key,input] of fields)value[key]=input.type==='checkbox'?input.checked:input.type==='number'?input.valueAsNumber:input.value;
+      const scene=V.graphicsCore.scene.sharedPageNumber(page,{width:doc.width,height:doc.height,objects:[]},{id:p.id,pageNumberDefinition:value});
+      const markup=V.renderObjects(scene.objects,{editor:true,pageIndex,fontFamily:doc.style.font,textColor:doc.style.textColor,nspScope:p});
+      if(!layer){layer=document.createElement('div');layer.className='no-print';layer.dataset.numberPreview='';layer.style.display='contents';}
+      layer.innerHTML=markup;
+      if(layer.parentNode!==surface)surface.append(layer);
+      status.textContent=markup?'':page.pageNumberVisibility==='hidden'?'نمایش شماره در ویژگی‌های این صفحه مخفی است.':!value.visible?'Visible in portfolio را فعال کنید.':'Show on First Page را فعال کنید.';
+    }
+    dialog.removeNumber=()=>{if(!removeButton.disabled)return apply(true);status.textContent='No saved number or number locked.';};
+    dialog.placeNumber=point=>{
+      if(busy||fields.get('locked').checked)return false;
+      const rect=point.surface.getBoundingClientRect();
+      if(!rect.width||!rect.height)return false;
+      fields.get('pageNumberPosition').value='free';
+      fields.get('x').value=String(Math.round(Math.max(0,Math.min(doc.width-fields.get('w').valueAsNumber,(point.x-rect.left)*doc.width/rect.width))));
+      fields.get('y').value=String(Math.round(Math.max(0,Math.min(doc.height-fields.get('h').valueAsNumber,(point.y-rect.top)*doc.height/rect.height))));
+      sync();previewNumber();return true;
+    };
+    form.addEventListener('input',previewNumber);form.addEventListener('change',previewNumber);
+    function closeProperties(){layer?.remove();dialog.remove();}
+    form.append(title,hint,status,actions,grid);dialog.append(form);
     sync();host.prepend(dialog);host.scrollTop=0;
-    dialog.focus({preventScroll:true});return true;
+    dialog.focus({preventScroll:true});
+    if(remove)return dialog.removeNumber();
+    if(drop)dialog.placeNumber(drop);
+    previewNumber();return true;
   };
   document.addEventListener('click',event=>{
     const button=event.target.closest?.('[data-nsp-import-svg]'),c=E.current,o=currentObject(c);

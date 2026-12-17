@@ -71,13 +71,16 @@ function closeTrayMenu(){
 function openTrayMenu(editor,p,anchor,control){
  closeTrayMenu();
  const scope={owner:state,workspace:state.activeWorkspaceId,portfolio:p,id:control?.id};trayMenuScope=scope;
- const current=()=>tab==='visual'&&state===scope.owner&&state.activeWorkspaceId===scope.workspace&&state.activePortfolioId===p.id&&storeBy(p.id)===p&&collections(p).some(x=>x.id===scope.id);
+ const current=()=>tab==='visual'&&state===scope.owner&&state.activeWorkspaceId===scope.workspace&&state.activePortfolioId===p.id&&storeBy(p.id)===p&&(!control||collections(p).some(x=>x.id===scope.id));
  const menu=make('div',{class:'nsp-tray-menu pb-imperative no-print','data-nsp-tray-menu':'',role:'menu','aria-label':'Data Context actions'});
  function action(title,icon,fn){
   const item=trayButton(title,icon,()=>{const allowed=current();closeTrayMenu();if(allowed)fn();},{role:'menuitem'});
   menu.append(item);return item;
  }
- if(control){
+ if(!control){
+  menu.setAttribute('aria-label','Page Number');
+  action('Delete','delete',()=>{void V.editor.openPageNumber({remove:true});});
+ }else{
   action('Delete','delete',()=>{void N.removeControl(p,control.id);});
   action('Refresh','refresh',()=>{if(control.type==='hotelContext')void N.refreshHotelContext?.(p,control.id);else{N.patch();V.editor.nspRefresh?.(p.pages.map(pg=>pg.id));}});
   action('Set Data Source','source',()=>{selectDataTarget(p,{control:control.id});V.dock?.show?.('properties');requestAnimationFrame(()=>{const node=document.querySelector('[data-nsp-control-properties] [data-nsp-data-source]');node?.scrollIntoView({block:'nearest'});node?.focus();});});
@@ -140,7 +143,14 @@ function patch(){
    }
    slot.append(general,special,data);
   }
-  if(p&&!draft)slot.querySelectorAll('[data-v13-type="pageNumber"]').forEach(b=>b.remove());
+  if(p&&!draft){
+   slot.querySelectorAll('[data-v13-type="pageNumber"]:not([data-number-tool])').forEach(b=>b.remove());
+   const general=slot.querySelector('[data-nsp-general]');
+   if(general&&!general.querySelector('[data-number-tool]')){
+    const tool=toolboxButton('Page Number','pageNumber',null,{'data-number-tool':'','data-v13-action':'add','data-v13-type':'pageNumber',draggable:true});
+    tool.disabled=!!general.querySelector('[data-v13-action="add"]:disabled');general.append(tool);
+   }
+  }
   slot.querySelector('[data-nsp-builtins]')?.remove();
   slot.querySelector('[data-nsp-data-items]')?.remove();
   const host=make('div',{'data-nsp-builtins':''}),dataHost=make('div',{'data-nsp-data-items':''});
@@ -187,7 +197,11 @@ function patch(){
   pin.setAttribute('aria-pressed',String(trayPinned));
  }
  tray.append(pin);syncPin();
- row.append(trayButton('شماره صفحه','pageNumber',()=>{void V.editor.openPageNumber?.();},{'data-nsp-page-number':'','aria-label':'ویژگی‌های شماره صفحه'}));
+ if(p.pageNumberDefinition||(!Object.hasOwn(p,'pageNumberDefinition')&&V.graphicsCore.scene.legacyNumberMaster(p))){
+  const number=trayButton('Page Number','pageNumber',()=>{void V.editor.openPageNumber();},{'data-nsp-page-number':'','aria-label':'Page Number'});
+  number.oncontextmenu=e=>{e.preventDefault();e.stopPropagation();openTrayMenu(editor,p,number,null);};
+  row.append(number);
+ }
  for(const c of collections(p)){
   // Left click selects the control; Properties is revealed only by an explicit dock/action request.
   const controlButton=trayButton(c.name,c.type,()=>{
