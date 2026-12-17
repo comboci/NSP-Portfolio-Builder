@@ -1118,12 +1118,16 @@ export function systemChromeText(id:string,translation:{en?:string;fa?:string},e
  return englishFallback;
 }
 // The count is authored from the portfolio model, not parsed from visible text.
-export function portfolioPageCount(raw:string|undefined){
- if(raw===undefined||!/^(0|[1-9]\d*)$/.test(raw))return undefined;
+function projectUnitCount(raw:string|null|undefined,unit:'page'|'portfolio'){
+ if(raw==null||!/^(0|[1-9]\d*)$/.test(raw))return undefined;
  const count=Number(raw);
  if(!Number.isSafeInteger(count))return undefined;
- return english?`${count} ${count===1?'page':'pages'}`:`${count} صفحه`;
+ if(!english)return `${count} ${unit==='page'?'صفحه':'پورتفولیو'}`;
+ const label=unit==='page'?(count===1?'page':'pages'):(count===1?'portfolio':'portfolios');
+ return `${count} ${label}`;
 }
+export function portfolioPageCount(raw:string|undefined){return projectUnitCount(raw,'page');}
+export function projectPortfolioCount(raw:string|null|undefined){return projectUnitCount(raw,'portfolio');}
 export function t(value:string){
  if(typeof value!=='string')return value;
  if(!english){

@@ -1,0 +1,50 @@
+{
+  "task": "I18N-FR-044",
+  "timestamp": "2026-12-17T14:54:48.112Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "3e27b3e7fb9555ed406b0a8fcab4ffbd05d9a94b",
+  "status": "PASS",
+  "scope": "Localized parameterized portfolio and page counts in Projects tree; English one vs zero/many and invariant Persian noun after number.",
+  "trace": [
+    "app-bootstrap.js adds numeric authoritative count slot, keeps native fallback label",
+    "PortfolioApp.tsx reads only the attributed numeric model count; language.tsx shared validated formatter for page and portfolio units",
+    "actual independent synthetic CAS fixtures display 0/1/2 portfolios in both languages and verify exact PB_Portfolio SQL rows. FR025 already demonstrated actual create-page 0/1/2 in both languages and the page branch remains semantically unchanged."
+  ],
+  "version": "478.0.0",
+  "nativeBuild": "Isolated Release build 0 compiler warnings/errors, proof 16 required files.",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "observations": [
+      {
+        "case": "zero",
+        "en": "0 portfolios",
+        "fa": "0 پورتفولیو",
+        "sqlRevision": 2,
+        "unchangedBytes": true,
+        "enPngSHA256": "7d99cff6262008078ccb6b2e866506cd31c2069f32d9d42c9c43520a01b1e6f7",
+        "faPngSHA256": "6a68ebb738d949b94c2b214e6f78d7d3bf1bd3a51c7b29e30050f9e70693dfdf"
+      },
+      {
+        "case": "one",
+        "en": "1 portfolio",
+        "fa": "1 پورتفولیو",
+        "sqlRevision": 3,
+        "unchangedBytes": true,
+        "enPngSHA256": "043bfdfcde92e2c2ac97cfffdf549965834372a9af1efe02ffc24c7323baaa62",
+        "faPngSHA256": "8853162ecb091ab8da8f04c077bbbb8b0a15501fba2c3d9ac4971ff861ff763e"
+      },
+      {
+        "case": "two",
+        "en": "2 portfolios",
+        "fa": "2 پورتفولیو",
+        "sqlRevision": 4,
+        "unchangedBytes": true,
+        "enPngSHA256": "fa2d3de84bc3d36f0a7102bdaa7b855537b46931678a2e81b96f3736f0157371",
+        "faPngSHA256": "9c223a3938e02c0dda667bb5d17418935ebf05ee13131fbbcca78d5827530741"
+      }
+    ],
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "limitations": "Scope is actual Projects details count. Locale toggles did not change model JSON bytes/revision, count check or any IDs; other routes are later tasks."
+}

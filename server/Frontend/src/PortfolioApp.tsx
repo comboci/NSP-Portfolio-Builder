@@ -1,4 +1,4 @@
-import {t,isEnglish,LanguageButton} from './language';
+import {t,isEnglish,LanguageButton,projectPortfolioCount} from './language';
 import {Component,useEffect,useState,useSyncExternalStore} from 'react';
 import type {ReactNode} from 'react';
 import {App,Alert,Button,Drawer,Input,Layout,Menu,Modal,Popconfirm,Space,Spin,Statistic,Table,Tag,Typography} from 'antd';
@@ -42,7 +42,7 @@ function Projects({runtime}:{runtime:PortfolioRuntime}){
   creator:node.querySelector('[data-pb-project-creator]')?.textContent??'',
   creatorKind:node.querySelector('[data-pb-project-creator]')?.getAttribute('data-pb-project-creator'),
   createdOn:node.querySelector('[data-pb-project-date]')?.getAttribute('data-pb-project-date'),
-  portfolioCount:node.querySelector('[data-pb-project-portfolio-count]')?.textContent??'',expanded:node.querySelector('.v223-project-arrow')?.getAttribute('aria-expanded')==='true'}))
+  portfolioCount:node.querySelector('[data-pb-project-portfolio-count]')?.getAttribute('data-pb-project-portfolio-count'),expanded:node.querySelector('.v223-project-arrow')?.getAttribute('aria-expanded')==='true'}))
   .filter(row=>row.name.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()));
  const actions=screen.querySelector('.v223-projects-bar .toolbar');
  return <><div className="pb-page-title"><Typography.Title level={2}>{t('پروژه‌ها و پورتفولیوها')}</Typography.Title>{actions&&<div className="pb-actions"><Nodes nodes={[...actions.childNodes]} runtime={runtime}/></div>}</div>
@@ -51,7 +51,7 @@ function Projects({runtime}:{runtime:PortfolioRuntime}){
    {title:t('نام پروژه'),dataIndex:'name',width:'22%',render:(_value,row)=><Button type="link" className="pb-project-link" onClick={()=>{const trigger=row.node.querySelector<HTMLElement>('.v223-project-arrow');if(trigger)runtime.fire(trigger,'click');}}>{row.name}</Button>},
    {title:t('اطلاعات ثبت‌شده'),width:'28%',render:(_value,row)=><span>
     <span data-pb-project-created-by>{t('ایجادکننده')}: <bdi>{row.creatorKind==='missing'?t('ثبت نشده'):row.creatorKind==='local-default'?t('کاربر محلی'):row.creator}</bdi></span>{' · '}
-    <span data-pb-project-created-on>{t('تاریخ ایجاد')}: <bdi>{projectDate(row.createdOn)}</bdi></span>{' · '}{row.portfolioCount}
+    <span data-pb-project-created-on>{t('تاریخ ایجاد')}: <bdi>{projectDate(row.createdOn)}</bdi></span>{' · '}<span data-pb-visible-portfolio-count>{projectPortfolioCount(row.portfolioCount)}</span>
    </span>},
    {title:t('عملیات'),render:(_value,row)=><div className="pb-actions"><Nodes nodes={[...(row.node.querySelector('.v223-project-buttons')?.childNodes||[])]} runtime={runtime}/></div>}
   ]} expandable={{expandedRowKeys:rows.filter(r=>r.expanded).map(r=>r.key),onExpand:(_expanded,row)=>{const button=row.node.querySelector<HTMLElement>('.v223-project-arrow');if(button)runtime.fire(button,'click');},expandedRowRender:row=><Nodes nodes={[...row.node.childNodes].filter(node=>!(node instanceof Element&&node.classList.contains('v223-project-head')))} runtime={runtime}/>}}/>

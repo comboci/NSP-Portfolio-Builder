@@ -2254,7 +2254,7 @@ function v76Projects(){
    '<button class="v223-project-arrow" onclick="'+link('v77ToggleProject',project.id)+'" aria-expanded="'+expanded+'">'+(expanded?'▾':'▸')+'</button>'+
    '<button class="v223-project-name" onclick="'+link('v77ToggleProject',project.id)+'">'+v225Icon('project')+
     '<span>'+esc(project.name)+'</span></button>'+
-   '<div class="v230-project-meta"><span>ایجادکننده: <b data-pb-project-creator="'+creatorPresentation+'">'+esc(creator||'ثبت نشده')+'</b></span><span>تاریخ: <span data-pb-project-date="'+(Number.isFinite(createdMillis)?createdMillis:'')+'">'+esc(v225Date(created))+'</span></span><small data-pb-project-portfolio-count>'+portfolios.length+' پورتفولیو</small></div>'+
+   '<div class="v230-project-meta"><span>ایجادکننده: <b data-pb-project-creator="'+creatorPresentation+'">'+esc(creator||'ثبت نشده')+'</b></span><span>تاریخ: <span data-pb-project-date="'+(Number.isFinite(createdMillis)?createdMillis:'')+'">'+esc(v225Date(created))+'</span></span><small data-pb-project-portfolio-count="'+portfolios.length+'">'+portfolios.length+' پورتفولیو</small></div>'+
    '<div class="v223-project-buttons"><button class="btn primary" onclick="'+link('v77AddPortfolio',project.id)+'">+ پورتفولیو</button>'+
    '<button class="btn" onclick="'+link('v76RenameProject',project.id)+'">نام</button>'+ 
    '<button class="btn" onclick="'+link('v230ChangeProjectCreator',project.id)+'">سازنده</button>'+
