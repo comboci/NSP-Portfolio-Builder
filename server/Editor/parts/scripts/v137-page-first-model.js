@@ -859,14 +859,14 @@ function componentsPage(){
  }).join('')+'</div>';
  return '<section class="panel v353-components-library"><h2>کامپوننت‌های من</h2>'+registry+
   '<p role="status" data-library-copy-status aria-live="polite"></p><h3 data-pb-component-count="personal" data-pb-count="'+entries.length+'">کامپوننت‌های شخصی ('+formatComponentCount.format(entries.length)+')</h3>'+
-  '<p class="muted">برای ساخت کامپوننت جدید، آبجکت‌های صفحه را انتخاب کنید و از منوی انتخاب «تبدیل انتخاب به کامپوننت» استفاده کنید. برای درج کامپوننت ذخیره‌شده روی نام آن کلیک کنید.</p>'+
+  '<p class="muted" data-pb-component-help="guide">برای ساخت کامپوننت جدید، آبجکت‌های صفحه را انتخاب کنید و از منوی انتخاب «تبدیل انتخاب به کامپوننت» استفاده کنید. برای درج کامپوننت ذخیره‌شده روی نام آن کلیک کنید.</p>'+
   (entries.length?'<div class="v227-component-grid">'+entries.map(c=>
    '<div class="v227-component-item"><button type="button" class="v227-component-button" data-v137-action="insert-component" data-v137-id="'+html(c.id)+'" title="درج کامپوننت در صفحه">'+
    '<span class="v227-component-icon" aria-hidden="true">▣</span><span>'+html(c.name)+' · v'+(c.geRevision||1)+'</span></button>'+
    '<div class="v227-component-actions">'+copyButton(c.id)+'<button type="button" data-v137-action="edit-component" data-v137-id="'+html(c.id)+'">ویرایش</button>'+
    '<button type="button" data-v137-action="component-dependencies" data-v137-id="'+html(c.id)+'">وابستگی</button>'+
    '<button type="button" data-v137-action="delete-component" data-v137-id="'+html(c.id)+'">حذف</button></div></div>'
-  ).join('')+'</div>':'<p class="muted">کامپوننتی ساخته نشده است.</p>')+'</section>';
+  ).join('')+'</div>':'<p class="muted" data-pb-component-help="empty">هنوز کامپوننت شخصی ندارید.</p>')+'</section>';
 }
 
  dashboard=function(){

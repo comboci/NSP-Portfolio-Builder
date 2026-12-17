@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-094",
+  "observedMainSha": "a593deeeaf2992e370c705dc82f6e5f6b305cc3d",
+  "timestamp": "2026-12-17T19:22:13.635Z",
+  "version": "V515",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "515.0.0",
+    "managedInputSha256": "521a8b704d3d580ea80a8f0654bd95f2416d33ee159a911471aea919cf435c87",
+    "editorInputSha256": "cbd4b67359c60d3f5038e38c5f4ef8d85e124af35614f95c29d10624c4602b39",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "98c066b013ff1f9d41cb0d7a1d1d6116f98bb0f560593589462b4d9fe2a2f56e"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr094-en-personal-component-guide",
+        "caption": "English component guidance and the real zero-component state.",
+        "sha256": "940d42a68ea03ee2e6403e235278c551e25aef8fc0eceaa6ad81c7211a5a8003"
+      },
+      {
+        "test": "fr094-fa-personal-component-guide",
+        "caption": "Equivalent Persian guidance and empty state.",
+        "sha256": "03d8d3968a9384c0043c8ef63c71afc2ed45b50634b3ac56df3fbbc95d927484"
+      }
+    ],
+    "bilingualEmptyStateAndInstructions": true,
+    "fixturePersonalComponentCount": 0,
+    "localeSwitchDidNotWriteSQLite": true
+  },
+  "source": [
+    "server/Editor/parts/scripts/v137-page-first-model.js:860-870",
+    "server/Frontend/src/language.tsx (component help presentation)"
+  ],
+  "files": [
+    {
+      "path": "server/Editor/parts/scripts/v137-page-first-model.js",
+      "before": "7126139d498de241c72bc4827f9fe0deef98c8e1"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "cb3c202532df8f1099cfef96a2411354e92ba3f9"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "ef8346813e45e84f6e160a8da3f9bc3f99449e81"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "273bbe2f5508fff519c52cc47823bba299060be9"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "7709a42e435a8428aa04372d262e0f772ae124db"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "72e9df1417b45f3e5dafc3680b254aa95a6a693f"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr094-en-personal-component-guide.png",
+      "sha256": "940d42a68ea03ee2e6403e235278c551e25aef8fc0eceaa6ad81c7211a5a8003",
+      "caption": "English component guidance and the real zero-component state."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr094-fa-personal-component-guide.png",
+      "sha256": "03d8d3968a9384c0043c8ef63c71afc2ed45b50634b3ac56df3fbbc95d927484",
+      "caption": "Equivalent Persian guidance and empty state."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
