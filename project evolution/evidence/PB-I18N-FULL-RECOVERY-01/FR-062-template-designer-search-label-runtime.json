@@ -1,0 +1,39 @@
+{
+  "task": "I18N-FR-062",
+  "timestamp": "2026-12-17T15:56:07.639Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "8898a8a81ad1cf9b61727010b8989006fd807c54",
+  "status": "PASS",
+  "testedProduct": "V485",
+  "testedSha": "8898a8a81ad1cf9b61727010b8989006fd807c54",
+  "browser": {
+    "output": [
+      {
+        "test": "search-en",
+        "caption": "English search label and placeholder",
+        "sha256": "e9508686b7e0886d729a14ca0d49df35aa6655c6efbb7c72e325649f873f97cb"
+      },
+      {
+        "test": "search-fa-value",
+        "caption": "Persian search chrome retains mixed-language typed query",
+        "sha256": "8468575ca2cf146fe140f6d5c3436aa76711ecd7ec1b05822e4b8b16b358cfba"
+      },
+      {
+        "test": "search-fa-placeholder",
+        "caption": "Persian search placeholder, shown with empty query",
+        "sha256": "17ea34fc1b3e8ef7d32455bdd6acab09763f23bffbe925df1e5c95f56275d79e"
+      }
+    ],
+    "placeholderBothLocales": true,
+    "searchLabelBothLocales": true,
+    "typedQueryUnchanged": true,
+    "sqliteIdentical": true,
+    "localeOnlyWrites": 0
+  },
+  "screenshots": [
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-062-search-en.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-062-search-fa-value.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-062-search-fa-placeholder.png"
+  ],
+  "source": "Runtime search label and placeholder already localized; no speculative source change. Actual typed query survived EN→FA; SQL and network check distinguish presentation from workspace writes."
+}
