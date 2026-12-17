@@ -1,0 +1,138 @@
+{
+  "task": "I18N-FR-026",
+  "timestamp": "2026-12-17T14:12:38.004Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "a63a5a1d71d0c58d5b1337eafe4057c23d32e404",
+  "status": "PASS",
+  "scope": "Separate UI labels and persisted option values for the eight native Page Number shapes; fix five confirmed FA omissions from FR-016/022. Do not blanket-translate arbitrary custom values.",
+  "trace": [
+    "workspace-model.js:131–142 canonical enum and validator unchanged",
+    "editor-engine.js:3542–3556 opt.value remains enum; editor-inspector.js:441–445 property selector unchanged",
+    "language.tsx scoped to exact known shape controls, reads value and writes only the current option text"
+  ],
+  "version": "466.0.0",
+  "nativeBuild": "Isolated Release build 0 compiler warnings/errors, proof 16 required files.",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "snapshots": [
+      {
+        "state": "en-before",
+        "labels": [
+          "Plain",
+          "Circle",
+          "Rounded",
+          "Corner Tab",
+          "Capsule",
+          "Outline",
+          "Underline",
+          "Resume Footer"
+        ],
+        "values": [
+          "plain",
+          "circle",
+          "rounded",
+          "corner",
+          "capsule",
+          "outline",
+          "underline",
+          "resume-tab"
+        ],
+        "selected": "plain",
+        "sha256": "a78463e1d11affcfea3394007479050c3b6b245317e923271e38266bbb8ec54a"
+      },
+      {
+        "state": "en-selected",
+        "labels": [
+          "Plain",
+          "Circle",
+          "Rounded",
+          "Corner Tab",
+          "Capsule",
+          "Outline",
+          "Underline",
+          "Resume Footer"
+        ],
+        "values": [
+          "plain",
+          "circle",
+          "rounded",
+          "corner",
+          "capsule",
+          "outline",
+          "underline",
+          "resume-tab"
+        ],
+        "selected": "resume-tab",
+        "sha256": "8719939db1bb8d8ca7c8fb0e31d24941736826216981d876759094145cbef9f9"
+      },
+      {
+        "state": "fa-selected",
+        "labels": [
+          "ساده",
+          "دایره",
+          "گرد",
+          "زبانهٔ گوشه",
+          "کپسولی",
+          "دورخط",
+          "خط زیرین",
+          "پابرگ رزومه"
+        ],
+        "values": [
+          "plain",
+          "circle",
+          "rounded",
+          "corner",
+          "capsule",
+          "outline",
+          "underline",
+          "resume-tab"
+        ],
+        "selected": "resume-tab",
+        "sha256": "fce53ff433a5a86be082fa944fd4024cd8ef3988e75e5b250853ccd414e89e4b"
+      },
+      {
+        "state": "en-return",
+        "labels": [
+          "Plain",
+          "Circle",
+          "Rounded",
+          "Corner Tab",
+          "Capsule",
+          "Outline",
+          "Underline",
+          "Resume Footer"
+        ],
+        "values": [
+          "plain",
+          "circle",
+          "rounded",
+          "corner",
+          "capsule",
+          "outline",
+          "underline",
+          "resume-tab"
+        ],
+        "selected": "resume-tab",
+        "sha256": "039a1feec90d94446590de55cd75b665e3f7bc7416d52b0afd34164de9b6a10a"
+      }
+    ],
+    "workspaceWrites": [
+      [
+        "startup",
+        "PUT",
+        "/api/v1/workspace",
+        1556
+      ],
+      [
+        "startup",
+        "PUT",
+        "/api/v1/workspace",
+        2204
+      ]
+    ],
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0,
+    "sameSelectedValueAcrossLocales": true
+  },
+  "limitations": "Actual browser test scoped to portfolio-number draft control, no save on switching. Startup/create-page writes are recorded separately. Object inspector has the same guarded label implementation, but not independently executed. No production deploy."
+}

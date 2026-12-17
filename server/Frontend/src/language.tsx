@@ -1478,6 +1478,11 @@ function translateTools(host:HTMLElement,en:boolean){
  const skip='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable=true],[data-nsp-tray],.pb-source';
  const attributes=new Map<Element,Map<string,[string,string]>>();
  const usedPrefix='ابتدا شمارهٔ این صفحه‌ها را تغییر دهید — ';
+ // Translate page-number shape labels by persisted enum, never by rewriting the option value.
+ const pageNumberShapeLabels:Readonly<Record<string,string>>={
+  plain:'ساده',circle:'دایره',rounded:'گرد',corner:'زبانهٔ گوشه',
+  capsule:'کپسولی',outline:'دورخط',underline:'خط زیرین','resume-tab':'پابرگ رزومه'
+ };
  const lookup=(label:string):string=>{
   if(en){
    const pin=/^(برداشتن سنجاق و جمع‌شدن خودکار|سنجاق‌کردن و بازماندن پنل) — (.+)$/.exec(label);
@@ -1490,6 +1495,9 @@ function translateTools(host:HTMLElement,en:boolean){
   return Object.hasOwn(dictionary,label)?dictionary[label]:!en&&Object.hasOwn(officePersian,label)?officePersian[label]:en&&label.startsWith(usedPrefix)?'Reassign these pages first — '+label.slice(usedPrefix.length):label;
  };
  function uiText(el:Element,label:string){
+  if(!en&&el instanceof HTMLOptionElement&&
+     el.matches('[data-number-properties] select[name="pageNumberShape"] option,[data-v16-panel] select[data-v13-property="pageNumberShape"] option')&&
+     Object.hasOwn(pageNumberShapeLabels,el.value))return pageNumberShapeLabels[el.value];
   if(el.matches(portfolioCounts)&&el instanceof HTMLElement)return portfolioPageCount(el.dataset.pbPortfolioPageCount)??label;
   if(en&&el.matches('[data-v18-reset-style]')){
    const reset=/^بازگشت (.+) به پیش‌فرض$/.exec(label);
