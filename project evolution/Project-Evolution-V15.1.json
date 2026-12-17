@@ -11660,7 +11660,7 @@
         "Produce machine-readable task result matrix, defect ledger, source coverage, test logs, DB integrity, screenshots/PDF and artifact hashes; classify PASS/FAIL/BLOCKED/NOT_RUN separately.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Manifest inventory complete for 200 original plus 107 follow-up tasks, no missing referenced evidence in snapshot. Explicit interim status and owner Windows/IIS/production/real Office nonacceptance; not product closure.",
+      "observed": "Exact current V441 ledger reconciled: 329 tasks, 943 evidence mentions, 913 unique refs, including 912 exact files and one legacy directory-only support reference (not a case witness); no missing paths at the checked input SHA. 292 PASS /14 FAIL /11 BLOCKED /11 NOT_RUN /1 IN_PROGRESS. External Windows/IIS/GWD, physical printer, owner, real Office and production acceptance remain unexecuted.",
       "expected": "Every RR-091..RR-290 represented once, counts reconcile, owner acceptance pending, all open blockers explicit; preserve test-only status.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
@@ -11675,7 +11675,8 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-289/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-289/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-289/RR289-V441-evidence-index-and-remaining-gates.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -11685,7 +11686,8 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-17",
+      "notes": "Scoped evidence inventory PASS; does not certify every referenced runtime behavior nor clear final acceptance."
     },
     {
       "id": "RR-290",
@@ -18472,7 +18474,7 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-288",
+    "current_task": "RR-289",
     "execution_summary": {
       "PASS": 292,
       "BLOCKED": 11,
