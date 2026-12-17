@@ -1,0 +1,11 @@
+--- a/deployment/NSPPortfolio.Common.ps1
++++ b/deployment/NSPPortfolio.Common.ps1
+@@ -74,6 +74,8 @@
+     }
+     $lines=@([IO.File]::ReadAllLines($proof))
+     $expected=@('deployment.manifest.json','EditorSource/index.html','EditorSource/Portfolio Instruction/feature.js',
++        'EditorSource/portfolio-shell.html','EditorSource/frontend/portfolio-app.js','EditorSource/frontend/portfolio-module.js',
++        'EditorSource/frontend/portfolio-account.js','EditorSource/frontend/frontend-proof.json',
+         'EditorSource/Portfolio Instruction/feature.json','EditorSource/Portfolio Instruction/SECTIONS_STRUCTURE.json',
+         'EditorSource/maps/iran-provinces.vector.json','EditorSource/maps/world-countries.vector.json',
+         'Editor/Fonts/SourceSansPro-LICENSE.txt','NSP.Portfolio.Server.dll','NSP.Portfolio.Server.deps.json','NSP.Portfolio.Server.runtimeconfig.json')

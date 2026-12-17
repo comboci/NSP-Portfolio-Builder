@@ -1,0 +1,59 @@
+param([string]$Publish,[string]$Work)
+Set-StrictMode -Version Latest
+$ErrorActionPreference='Stop'
+function Build-Reader([string]$Path) {
+ $tokens=$null;$errors=$null
+ $ast=[System.Management.Automation.Language.Parser]::ParseFile($Path,[ref]$tokens,[ref]$errors)
+ if ($errors.Count) { throw 'Parse failed' }
+ $fn=@($ast.FindAll({param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -ceq 'Assert-NspNativeBuildEvidence'},$false))
+ if($fn.Count -ne 1){throw 'Expected exactly one function'}
+ return [scriptblock]::Create('param($root,$version,$inventory,$required)'+[char]10+$fn[0].Extent.Text+[char]10+'Assert-NspNativeBuildEvidence $root $version $inventory $required')
+}
+$orig=Build-Reader (Join-Path $Work 'current.ps1');$candidate=Build-Reader (Join-Path $Work 'candidate.ps1')
+$meta=Get-Content -LiteralPath (Join-Path $Work 'native-inventory.json') -Raw|ConvertFrom-Json
+$proofName='nsp-build-evidence.tsv';$proof=Join-Path $Publish $proofName
+$rows=[IO.File]::ReadAllLines($proof)
+$inventory=@(foreach($f in $meta.rows){$full=Join-Path $Publish $f.path;[pscustomobject]@{path=$f.path;bytes=(Get-Item -LiteralPath $full).Length;sha256=(Get-FileHash -LiteralPath $full -Algorithm SHA256).Hash.ToLowerInvariant()}})
+$version='445.0.0';$out=@()
+function Invoke-Case($Name,$Fn,$Root,$Ver,$Inv,$Required,$Expected) {
+ $result='PASS'
+ try{& $Fn $Root $Ver $Inv $Required}catch{$result=$_.Exception.Message}
+ if($result -notlike $Expected){throw ("Unexpected ("+$Name+"): "+$result)}
+ return [ordered]@{name=$Name;result=$result}
+}
+$casesRoot=Join-Path $Work 'cases';[void][IO.Directory]::CreateDirectory($casesRoot)
+function Variant([string]$Name,$NewRows) {
+ $dir=Join-Path $casesRoot $Name;[void][IO.Directory]::CreateDirectory($dir)
+ if($null -ne $NewRows){[IO.File]::WriteAllLines((Join-Path $dir $proofName),[string[]]$NewRows)}
+ return $dir
+}
+$none=Variant 'none' $null
+$legacy=@($rows[0..3])+@($rows[4..19]|Where-Object {$meta.missingPrior -cnotcontains ($_.Split([char]9)[0])})
+if($legacy.Count -ne 15){throw 'Synthetic contrast size incorrect'}
+$legacyRoot=Variant '11-unverified' $legacy
+$header=$rows.Clone();$header[0]='NSP-PFB-BUILD-2';$h=Variant 'unknown-header' $header
+$wrong=$rows.Clone();$wrong[1]="version"+[char]9+"444.0.0";$vs=Variant 'wrong-assigned-version' $wrong
+$missing=Variant 'missing-row' $rows[0..18]
+$extra=$rows.Clone();$a=$extra[4].Split([char]9);$a[0]='EditorSource/ordinary-placeholder.txt';$extra[4]=$a -join [char]9;$u=Variant 'unknown-normal-path' $extra
+$duplicate=$rows.Clone();$duplicate[5]=$duplicate[4];$d=Variant 'duplicate' $duplicate
+$bad=$rows.Clone();$a=$bad[4].Split([char]9);$a[2]=('a'*64);$bad[4]=$a -join [char]9;$b=Variant 'digest-mismatch' $bad
+$size=$rows.Clone();$a=$size[4].Split([char]9);$a[1]=([long]$a[1])+1;$size[4]=$a -join [char]9;$sz=Variant 'byte-size-mismatch' $size
+$invalidMeta=$rows.Clone();$invalidMeta[2]="managed"+[char]9+'NOT-A-DIGEST';$md=Variant 'invalid-managed-identity' $invalidMeta
+$out+=Invoke-Case 'current rejects authentic V445' $orig $Publish $version $inventory $true 'Invalid native build evidence header or version.'
+$out+=Invoke-Case 'candidate accepts authentic V445' $candidate $Publish $version $inventory $true 'PASS'
+$out+=Invoke-Case 'candidate accepts authentic V445 optional verification' $candidate $Publish $version $inventory $false 'PASS'
+$out+=Invoke-Case 'current accepts stripped 11 synthetic rows, not an authentic historical artifact' $orig $legacyRoot $version $inventory $true 'PASS'
+$out+=Invoke-Case 'candidate refuses fabricated 11-row current proof' $candidate $legacyRoot $version $inventory $true 'Invalid native build evidence header or version.'
+$out+=Invoke-Case 'candidate requires proof from current new package' $candidate $none $version $inventory $true 'New package requires native build evidence.'
+$out+=Invoke-Case 'candidate preserves optional absent proof for explicit retained V354 identity' $candidate $none '0.4.10' $inventory $false 'PASS'
+$out+=Invoke-Case 'candidate refuses missing row' $candidate $missing $version $inventory $true 'Invalid native build evidence header or version.'
+$out+=Invoke-Case 'candidate refuses unknown version header' $candidate $h $version $inventory $true 'Invalid native build evidence header or version.'
+$out+=Invoke-Case 'candidate refuses wrong expected product version' $candidate $vs $version $inventory $true 'Invalid native build evidence header or version.'
+$out+=Invoke-Case 'candidate refuses invalid header metadata' $candidate $md $version $inventory $true 'Invalid native build evidence header or version.'
+$out+=Invoke-Case 'candidate refuses unknown normal path' $candidate $u $version $inventory $true 'Invalid or duplicate native build evidence row.'
+$out+=Invoke-Case 'candidate refuses duplicate row' $candidate $d $version $inventory $true 'Invalid or duplicate native build evidence row.'
+$out+=Invoke-Case 'candidate refuses digest mismatch' $candidate $b $version $inventory $true 'Native build evidence differs from inventory:*'
+$out+=Invoke-Case 'candidate refuses byte-length mismatch' $candidate $sz $version $inventory $true 'Native build evidence differs from inventory:*'
+$subset=@($inventory|Where-Object {$_.path -cne 'EditorSource/portfolio-shell.html'})
+$out+=Invoke-Case 'candidate refuses missing inventory row' $candidate $Publish $version $subset $true 'Native build evidence differs from inventory:*'
+[ordered]@{utc=[datetime]::UtcNow.ToString('o');engine=$PSVersionTable.PSVersion.ToString();platform=$PSVersionTable.Platform;proofRows=$inventory.Count;cases=$out;scope='Linux PowerShell AST extraction of one file-only function; no package host, IIS, services, or remote writes'}|ConvertTo-Json -Depth 5 -Compress

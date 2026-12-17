@@ -1,0 +1,179 @@
+{
+  "task": "RR-390",
+  "scope": "Pure file-only isolated compatibility candidate tested, never installed, deployed or placed on branch; strict NOT_RUN remains with RR-278 FAIL and Windows package generation/release compatibility not exercised.",
+  "main": "8b82e226577c42ff82df5e6f114a4d04e0d13d2d",
+  "tree": "7ec39b3c249a5df019a40a74681c1056136c3c2d",
+  "product": "8578240b7d684b59b01a8a414c1a5117b44268eb",
+  "current": {
+    "blob": "3e40662b0e807cff004f02736d7bc84b458f6ec3",
+    "sha256": "339d5842a8a271d79087191e8fc4a5927357caa9298e266aef7b051d2eec9fdb",
+    "lines": "69–97"
+  },
+  "candidate": {
+    "tested": {
+      "name": "RR390-tested-candidate-Common.ps1",
+      "git": "c3d6fbbeb431bcd9cec524bbb3ad8c9342403e51"
+    },
+    "sha256": "917e5384cb32e2b7600e38c988cfc31f1d889a2be47f537e86252137a65fb19e",
+    "patch": {
+      "name": "RR390-proof-contract-only.patch",
+      "git": "c3c04b87fdf335c84ddc76d38321ab1150b4103c",
+      "sha256": "bfc4b2bc290a5e5a8b19b759335e571360756abec9a483013ae880eefb5d0762"
+    },
+    "touched": "only two lines adding five previously absent exact canonical relative file names; explicit V445 current source authority. Exact case, header identity, case-sensitive hashes/paths, inventory comparison and optional-missing branch not edited. Not activated."
+  },
+  "authority": {
+    "producerCS": "e5a36b7b583338c68757328289188af9ffbfb253",
+    "parserNode": "63ec2d3b03a75259fb6476bcdfb7547c6de63679",
+    "READMEHistorical": "a9866400f326a1c89aa0f299744d7d2a6b8ee56d",
+    "priorActualV439": "384957cb8226ed4ff5109841ce85c92020438d60",
+    "approvedManifestConsumer": "347f64332ff648266e75180b7f3bcb63fcfd711e",
+    "notes": "Native Stage/Verify and exact Node descriptor + proof are current authority for 16; independent PowerShell remeasured file lengths/SHA from actual publish. Source evidence V369/400/419/445 all require 16 with same authoritative parser; historical receipt V400/V439 actual 16. README allows compatible kept HTTP release contract2, and Common further checks matching browser/version and inventory. The optional absence branch is intentionally historic; no authoritative authenticated 11-row proof or allowlist of historical proof versions located. Old helper accepted a synthetic stripped 11-row current receipt but canonical runtime would reject; removing that mismatch can technically affect any actual unidentified retained package that depended on it, so do not adopt without owner-backed inventory or documented policy. Do not claim older unknown packages are impossible."
+  },
+  "historicalSourcePins": [
+    {
+      "ref": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
+      "version": "369.0.0",
+      "producer": {
+        "sha": "e5a36b7b583338c68757328289188af9ffbfb253",
+        "n": 16
+      },
+      "consumer": {
+        "sha": "3e40662b0e807cff004f02736d7bc84b458f6ec3",
+        "n": 11
+      }
+    },
+    {
+      "ref": "e696bb4b5ef633935cb563234179f9fe904e99ae",
+      "version": "400.0.0",
+      "producer": {
+        "sha": "e5a36b7b583338c68757328289188af9ffbfb253",
+        "n": 16
+      },
+      "consumer": {
+        "sha": "3e40662b0e807cff004f02736d7bc84b458f6ec3",
+        "n": 11
+      }
+    },
+    {
+      "ref": "3920df07af12b16a0040f3ab676c95d7ebfcad6d",
+      "version": "419.0.0",
+      "producer": {
+        "sha": "e5a36b7b583338c68757328289188af9ffbfb253",
+        "n": 16
+      },
+      "consumer": {
+        "sha": "3e40662b0e807cff004f02736d7bc84b458f6ec3",
+        "n": 11
+      }
+    },
+    {
+      "ref": "8578240b7d684b59b01a8a414c1a5117b44268eb",
+      "version": "445.0.0",
+      "producer": {
+        "sha": "e5a36b7b583338c68757328289188af9ffbfb253",
+        "n": 16
+      },
+      "consumer": {
+        "sha": "3e40662b0e807cff004f02736d7bc84b458f6ec3",
+        "n": 11
+      }
+    }
+  ],
+  "native": {
+    "version": "445.0.0",
+    "proofRows": 16,
+    "missingPrior": [
+      "EditorSource/portfolio-shell.html",
+      "EditorSource/frontend/portfolio-app.js",
+      "EditorSource/frontend/portfolio-module.js",
+      "EditorSource/frontend/portfolio-account.js",
+      "EditorSource/frontend/frontend-proof.json"
+    ],
+    "proofBytes": 1948,
+    "proofSHA256": "20afe1eb91ba6e052ca52588842c428b5dc5df52a61cb5f66bce0b80caa5ca40",
+    "files": 16,
+    "releaseManifestSHA256": "a17fbb03e220cb4498ca3124f3f26a0d7db9c1d30746bdf74d306cbb379d591f",
+    "DLL_SHA256": "e3b0f7cfa69cdb43f80c784eb862f8e3bcb3701e72499afcd57641e3bbf8d500",
+    "allPublishFilesMatchedBeforeAfter": true
+  },
+  "controls": {
+    "utc": "2026-12-17T04:09:17.8682484Z",
+    "engine": "7.4.20",
+    "platform": "Unix",
+    "proofRows": 16,
+    "cases": [
+      {
+        "name": "current rejects authentic V445",
+        "result": "Invalid native build evidence header or version."
+      },
+      {
+        "name": "candidate accepts authentic V445",
+        "result": "PASS"
+      },
+      {
+        "name": "candidate accepts authentic V445 optional verification",
+        "result": "PASS"
+      },
+      {
+        "name": "current accepts stripped 11 synthetic rows, not an authentic historical artifact",
+        "result": "PASS"
+      },
+      {
+        "name": "candidate refuses fabricated 11-row current proof",
+        "result": "Invalid native build evidence header or version."
+      },
+      {
+        "name": "candidate requires proof from current new package",
+        "result": "New package requires native build evidence."
+      },
+      {
+        "name": "candidate preserves optional absent proof for explicit retained V354 identity",
+        "result": "PASS"
+      },
+      {
+        "name": "candidate refuses missing row",
+        "result": "Invalid native build evidence header or version."
+      },
+      {
+        "name": "candidate refuses unknown version header",
+        "result": "Invalid native build evidence header or version."
+      },
+      {
+        "name": "candidate refuses wrong expected product version",
+        "result": "Invalid native build evidence header or version."
+      },
+      {
+        "name": "candidate refuses invalid header metadata",
+        "result": "Invalid native build evidence header or version."
+      },
+      {
+        "name": "candidate refuses unknown normal path",
+        "result": "Invalid or duplicate native build evidence row."
+      },
+      {
+        "name": "candidate refuses duplicate row",
+        "result": "Invalid or duplicate native build evidence row."
+      },
+      {
+        "name": "candidate refuses digest mismatch",
+        "result": "Native build evidence differs from inventory: Editor/Fonts/SourceSansPro-LICENSE.txt"
+      },
+      {
+        "name": "candidate refuses byte-length mismatch",
+        "result": "Native build evidence differs from inventory: Editor/Fonts/SourceSansPro-LICENSE.txt"
+      },
+      {
+        "name": "candidate refuses missing inventory row",
+        "result": "Native build evidence differs from inventory: EditorSource/portfolio-shell.html"
+      }
+    ],
+    "scope": "Linux PowerShell AST extraction of one file-only function; no package host, IIS, services, or remote writes"
+  },
+  "runner": {
+    "name": "RR390-file-only-runner.ps1",
+    "git": "5758e8c246f776c51f5fc9d6bf45f38feff1dc0a"
+  },
+  "noScreenshot": "nonvisual file-only test; actual process output captured",
+  "noRefs": true
+}
