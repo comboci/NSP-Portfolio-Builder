@@ -277,6 +277,16 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  }
  if(node instanceof HTMLImageElement)return <img {...events} draggable={node.draggable} src={runtime.asset(node.getAttribute('src')||'')} alt={node.alt||''} className={retainedPresentation("pb-media",node)} loading="lazy"/>;
  if(node.classList.contains('tag')||node.classList.contains('pb-tag'))return <Tag>{children}</Tag>;
+ if(node.matches('.nsp-es-status')&&isEnglish()){
+  const label=node.textContent?.trim()||'';
+  const prefix='خطا: فایل قابل بارگذاری نیست: ';
+  if(label.startsWith(prefix)){
+   const detail=label.slice(prefix.length);
+   const pages=/^شناسه‌های صفحه در سکشن ([A-Z_]+) باید فهرست متن‌های غیرخالی باشند\.$/.exec(detail);
+   const message=pages?'Page IDs in section '+pages[1]+' must be a list of nonempty strings.':t(detail);
+   return <Alert type="error" role="status" showIcon message={'Could not load the file: '+message}/>;
+  }
+ }
  if(node.getAttribute('role')==='status'&&node.textContent?.trim())return <Alert type={/خطا|نامعتبر|Failed|Error|نشد/i.test(node.textContent)?'error':'info'} showIcon message={node.childElementCount?children:node.closest('[data-v355-office-settings]')?officeText(node.textContent.trim()):t(node.textContent.trim())}/>;
  if(node.tagName==='FIELDSET')return <section className="pb-section">{children}</section>;
  if(node.tagName==='LEGEND')return <Typography.Title level={5}>{children}</Typography.Title>;

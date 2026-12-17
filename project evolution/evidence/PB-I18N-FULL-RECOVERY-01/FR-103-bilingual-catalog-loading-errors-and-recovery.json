@@ -1,0 +1,124 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-103",
+  "observedMainSha": "6db9ad767aa29931a6ce1779447b138966125697",
+  "timestamp": "2026-12-17T20:14:53.610Z",
+  "version": "V522",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "522.0.0",
+    "managedInputSha256": "cb0bc684bc858fe0f68f30b27124fe231affc71cf446c77fe429cf19a5a151ed",
+    "editorInputSha256": "8763f829735e1b1547921e49d31a1210f59fe6b356ce3b165466fb5bfce4736e",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "084a3400b2aef2afa94f15c548e73757df54a299b06e90dee481927813a6ef8a"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr103-en-catalog-loading",
+        "caption": "The app displays a real pending state while the isolated catalog asset response is held.",
+        "sha256": "05cad2afa0d9a9b9848f42c8d95c4a832ed5f6f1cb969bf67771d99f16981e2d"
+      },
+      {
+        "test": "fr103-fa-catalog-loading",
+        "caption": "The same pending response has a Persian notice.",
+        "sha256": "b09711b50abe97973d2a0823ef655916c8f8e5500c26055294cee7060a7bab23"
+      },
+      {
+        "test": "fr103-en-catalog-auto-failure",
+        "caption": "Isolated transport failure shown in the actual English interface.",
+        "sha256": "c1ce2f631e677359224c997188c799de94249e25937aa91a4029221fbe3d8fdd"
+      },
+      {
+        "test": "fr103-en-catalog-malformed",
+        "caption": "Real invalid upload gets a localized English error.",
+        "sha256": "cb192274c4ecfb03903e5e861f7c4d948ede528cbcb37b5f6c7a44f186ab5faf"
+      },
+      {
+        "test": "fr103-fa-catalog-malformed",
+        "caption": "The same validation error uses a natural Persian notice.",
+        "sha256": "1920d837770ba5a209f00bbc73603444927193ec54979b6be1578869a792c77e"
+      },
+      {
+        "test": "fr103-en-catalog-recovered",
+        "caption": "Actual valid upload recovers the app and enables export.",
+        "sha256": "10bc39198107898eaecc96cc74ec50fc2837a73ce90302eea1a4f5361c52701b"
+      }
+    ],
+    "pendingBothLocales": true,
+    "isolatedAssetFailure": true,
+    "malformedJsonRejectedBothLocales": true,
+    "realValidFileRecovery": true
+  },
+  "source": [
+    "server/Editor/parts/scripts/v261-editorial-sections.js (safe malformed JSON error, actual import handler)",
+    "server/Frontend/src/legacy-surface.tsx (localized error at React status bridge)",
+    "server/Frontend/src/language.tsx (pending, success and validation messages)"
+  ],
+  "files": [
+    {
+      "path": "server/Editor/parts/scripts/v261-editorial-sections.js",
+      "before": "592f1da78183e46b7b13c8d93ffc580172133580"
+    },
+    {
+      "path": "server/Frontend/src/legacy-surface.tsx",
+      "before": "1a9edc023dafe8c1f2352371ed2aebd1eb456630"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "d9279c6982b897073b884bc750938b259a88de3c"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "3f3fc6448e9e884c9c6545cc824dadee82df4f59"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "2368b08204c9ac4588e6e288c6ca836d63748837"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "98e54217e464e759bc08bcde45cf7b7c04b601da"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "3f4203ed48a23bf163f185e82b47861894bf1f7f"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr103-en-catalog-loading.png",
+      "sha256": "05cad2afa0d9a9b9848f42c8d95c4a832ed5f6f1cb969bf67771d99f16981e2d",
+      "caption": "The app displays a real pending state while the isolated catalog asset response is held."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr103-fa-catalog-loading.png",
+      "sha256": "b09711b50abe97973d2a0823ef655916c8f8e5500c26055294cee7060a7bab23",
+      "caption": "The same pending response has a Persian notice."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr103-en-catalog-auto-failure.png",
+      "sha256": "c1ce2f631e677359224c997188c799de94249e25937aa91a4029221fbe3d8fdd",
+      "caption": "Isolated transport failure shown in the actual English interface."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr103-en-catalog-malformed.png",
+      "sha256": "cb192274c4ecfb03903e5e861f7c4d948ede528cbcb37b5f6c7a44f186ab5faf",
+      "caption": "Real invalid upload gets a localized English error."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr103-fa-catalog-malformed.png",
+      "sha256": "1920d837770ba5a209f00bbc73603444927193ec54979b6be1578869a792c77e",
+      "caption": "The same validation error uses a natural Persian notice."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr103-en-catalog-recovered.png",
+      "sha256": "10bc39198107898eaecc96cc74ec50fc2837a73ce90302eea1a4f5361c52701b",
+      "caption": "Actual valid upload recovers the app and enables export."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

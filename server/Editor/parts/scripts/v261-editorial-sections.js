@@ -145,7 +145,7 @@
    const input=validate(JSON.parse(await file.text()));
    installDocument(input,"SECTIONS_STRUCTURE.json از فایل انتخابی بارگذاری شد؛ شناسه‌ها و داده‌ها حفظ شدند.");
   }catch(e){
-   message="خطا: فایل قابل بارگذاری نیست: "+String(e.message||e);
+   message="خطا: فایل قابل بارگذاری نیست: "+(e instanceof SyntaxError?"محتوای JSON معتبر نیست.":String(e.message||e));
    if(tab==="editorial-sections")render();
    else alert(message);
   }
