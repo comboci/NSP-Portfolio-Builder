@@ -1,4 +1,4 @@
-import {t} from './language';
+import {t,LanguageSettings} from './language';
 import React,{useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {createPortal} from 'react-dom';
 import {Alert,AutoComplete,Button,Checkbox,Collapse,Form,Input,InputNumber,Menu,Modal,Radio,Select,Slider,Table,Tag,Typography} from 'antd';
@@ -264,7 +264,7 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
 export function LegacyScreen({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
  const content=<Nodes nodes={[...(runtime.screen?.childNodes||[])]} runtime={runtime}/>;
- return runtime.engine.route==='settings'?<div className="pb-settings">{content}</div>:content;
+ return runtime.engine.route==='settings'?<div className="pb-settings"><LanguageSettings/>{content}</div>:content;
 }
 
 // Ant 5 sentinel handling reads the outer document. In this one shadow-hosted
