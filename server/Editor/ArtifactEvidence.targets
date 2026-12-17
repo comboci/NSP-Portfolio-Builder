@@ -119,9 +119,7 @@
                 if((File.GetAttributes(p)&FileAttributes.ReparsePoint)!=0)
                     throw new InvalidDataException("Artifact evidence cannot traverse a reparse point: "+p);
         };
-        Func<string,string,string> row=(relative,file)=>{
-            plain(file);
-            using(var stream=File.OpenRead(file))
+        Func<string,Stream,string> streamRow=(relative,stream)=>{
             using(var sha=System.Security.Cryptography.SHA256.Create()){
                 long length=stream.Length;
                 if(length<=0)throw new InvalidDataException("Empty artifact: "+relative);
@@ -129,6 +127,11 @@
                 if(stream.Length!=length)throw new IOException("Artifact changed during verification: "+relative);
                 return relative+"\t"+length.ToString(System.Globalization.CultureInfo.InvariantCulture)+"\t"+digest;
             }
+        };
+        Func<string,string,string> row=(relative,file)=>{
+            plain(file);
+            using(var stream=File.OpenRead(file))
+                return streamRow(relative,stream);
         };
         // The root descriptor is the actual generic GWD discovery contract.
         using(var descriptor=System.Text.Json.JsonDocument.Parse(File.ReadAllText(links["deployment.manifest.json"],utf8))){
@@ -144,27 +147,32 @@
         // Read PE metadata without loading or running the application assembly.
         var dll=Path.Combine(folder,app+".dll");
         plain(dll);
-        using(var stream=File.OpenRead(dll))
-        using(var pe=new PEReader(stream)){
-            var md=pe.GetMetadataReader();
-            var assembly=md.GetAssemblyDefinition();
-            if(md.GetString(assembly.Name)!=app||assembly.Version.ToString(3)!=Version)
-                throw new InvalidDataException("Built assembly name or version differs from source.");
-            int count=0;
-            foreach(var handle in assembly.GetCustomAttributes()){
-                var attr=md.GetCustomAttribute(handle);
-                if(attr.Constructor.Kind!=HandleKind.MemberReference)continue;
-                var member=md.GetMemberReference((MemberReferenceHandle)attr.Constructor);
-                if(member.Parent.Kind!=HandleKind.TypeReference)continue;
-                var type=md.GetTypeReference((TypeReferenceHandle)member.Parent);
-                if(md.GetString(type.Namespace)!="System.Reflection"||md.GetString(type.Name)!="AssemblyMetadataAttribute")continue;
-                var blob=md.GetBlobReader(attr.Value);
-                if(blob.ReadUInt16()!=1)throw new InvalidDataException("Invalid assembly attribute.");
-                if(blob.ReadSerializedString()!="NSP.Portfolio.ManagedInputSha256")continue;
-                count++;
-                if(blob.ReadSerializedString()!=ManagedIdentity)throw new InvalidDataException("Stale compiled managed input identity.");
+        string dllRow;
+        using(var stream=File.OpenRead(dll)){
+            using(var pe=new PEReader(stream,PEStreamOptions.LeaveOpen)){
+                var md=pe.GetMetadataReader();
+                var assembly=md.GetAssemblyDefinition();
+                if(md.GetString(assembly.Name)!=app||assembly.Version.ToString(3)!=Version)
+                    throw new InvalidDataException("Built assembly name or version differs from source.");
+                int count=0;
+                foreach(var handle in assembly.GetCustomAttributes()){
+                    var attr=md.GetCustomAttribute(handle);
+                    if(attr.Constructor.Kind!=HandleKind.MemberReference)continue;
+                    var member=md.GetMemberReference((MemberReferenceHandle)attr.Constructor);
+                    if(member.Parent.Kind!=HandleKind.TypeReference)continue;
+                    var type=md.GetTypeReference((TypeReferenceHandle)member.Parent);
+                    if(md.GetString(type.Namespace)!="System.Reflection"||md.GetString(type.Name)!="AssemblyMetadataAttribute")continue;
+                    var blob=md.GetBlobReader(attr.Value);
+                    if(blob.ReadUInt16()!=1)throw new InvalidDataException("Invalid assembly attribute.");
+                    if(blob.ReadSerializedString()!="NSP.Portfolio.ManagedInputSha256")continue;
+                    count++;
+                    if(blob.ReadSerializedString()!=ManagedIdentity)throw new InvalidDataException("Stale compiled managed input identity.");
+                }
+                if(count!=1)throw new InvalidDataException("Missing or duplicate managed input identity.");
             }
-            if(count!=1)throw new InvalidDataException("Missing or duplicate managed input identity.");
+            // Seal the same opened artifact whose PE identity was just verified.
+            stream.Position=0;
+            dllRow=streamRow(app+".dll",stream);
         }
         var common=new SortedDictionary<string,string>(StringComparer.Ordinal);
         foreach(var link in links){
@@ -173,7 +181,7 @@
                 throw new InvalidDataException("Native SDK copied stale or different bytes: "+link.Key+". Use a fresh output directory.");
             common.Add(link.Key,actual);
         }
-        common.Add(app+".dll",row(app+".dll",dll));
+        common.Add(app+".dll",dllRow);
         var all=new SortedDictionary<string,string>(common,StringComparer.Ordinal);
         foreach(var name in new[]{app+".deps.json",app+".runtimeconfig.json"})
             all.Add(name,row(name,Path.Combine(folder,name)));
