@@ -1,0 +1,84 @@
+{
+  "task": "I18N-FR-083",
+  "timestamp": "2026-12-17T18:20:23.606Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "6d9d0a3ff44425624cc31321196277911a300ecd",
+  "status": "PASS",
+  "testedProduct": "V505",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "505.0.0",
+    "managedInputSha256": "53eff8ef370d95cbd3f91bb6a5633ed38fbdcf080c1e44a5543626025355033f",
+    "editorInputSha256": "23b45813b5bf64584edd4ad064721e42148e88a17ca9b47d845119df4853092e",
+    "files": 16,
+    "runtime": "Verified separately in real Chromium",
+    "serverSha256": "309dc04254b53243f76047ca3f25c4b577839646952ac23a4b9d5af3d5eab401"
+  },
+  "baseSourceCompared": {
+    "head": "6d9d0a3ff44425624cc31321196277911a300ecd",
+    "files": [
+      [
+        "deployment.manifest.json",
+        "f2f4a42b8f057a1e41464784721ce24fa3ee4bee"
+      ],
+      [
+        "server/Frontend/package-lock.json",
+        "6a5c6dec81c9854cfb4d9cb4e19d95cbb3205c06"
+      ],
+      [
+        "server/Frontend/package.json",
+        "b9cf52ec69289e48b6d9e2d86e8148208df386fd"
+      ],
+      [
+        "server/NSP.Portfolio.Server.csproj",
+        "fb8eb1205f6b6dfeac8a2c167b038e9c39e409e1"
+      ],
+      [
+        "server/Frontend/src/language.tsx",
+        "42a6160ede1ef55bac9b302f72f99eacb021b2d7"
+      ]
+    ]
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr083-en-style-weight",
+        "caption": "English Regular/Bold options in both forms; the persisted value remains bold.",
+        "sha256": "c4eac1e6d79c6cb0db9f88fe5d85698eed2a145fd8e25c9ee880938d466838cb"
+      },
+      {
+        "test": "fr083-fa-style-weight",
+        "caption": "Persian option labels keep the exact same stored enum after switching language.",
+        "sha256": "3575d4735647b2467d30e3b8ec10ef09fd4406269795f65bf701d0d08aea6a9c"
+      }
+    ],
+    "localizedWeightOptions": [
+      "normal",
+      "bold"
+    ],
+    "createdBoldStyleViaActualForm": true,
+    "forms": [
+      "create",
+      "edit"
+    ],
+    "localePreservedSelectionAndSqliteHash": true
+  },
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr083-en-style-weight.png",
+      "sha256": "c4eac1e6d79c6cb0db9f88fe5d85698eed2a145fd8e25c9ee880938d466838cb",
+      "caption": "English Regular/Bold options in both forms; the persisted value remains bold."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr083-fa-style-weight.png",
+      "sha256": "3575d4735647b2467d30e3b8ec10ef09fd4406269795f65bf701d0d08aea6a9c",
+      "caption": "Persian option labels keep the exact same stored enum after switching language."
+    }
+  ],
+  "source": [
+    "server/Frontend/src/language.tsx: styleWeightOptions restricts translation to the real style library weight dropdowns",
+    "server/Editor/parts/scripts/app-bootstrap.js: original persisted normal/bold enums unchanged"
+  ],
+  "isolation": "Loopback-only network, synthetic SQLite, no production data, no Office calls."
+}
