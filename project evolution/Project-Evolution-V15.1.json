@@ -11357,7 +11357,7 @@
         "Compare all registered actual menus, controls, object types, API endpoints and supported operations to task/evidence matrix.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Mapped 12 visited menus, 18 toolbox/control entries, 35 route declarations and 5 account actions to observed execution families. Actual remaining gaps preserved; RR-396 added for cross-browser clipboard fallback; RR-291 exact unchanged map data reused.",
+      "observed": "Exact V439 functional reconciliation: 32 linked states changed from earlier index (31 now scoped PASS; RR134 now BLOCKED). 35 historical route declarations remain plus one own-project assets GET with historical RR257 receipt only. Actual signed-in Chromium Layers screenshot confirms separate object-lock icons and layer visibility/selection/delete affordances; layer properties did not settle. Three disposable SQLite copies stayed rev5 with identical workspace/page digests and zero FK problems; no write response. Strict FAIL retained; RR151 remains BLOCKED; no product patch.",
       "expected": "Every reachable capability tested or explicit unsupported/blocked; new gaps get separate RR tasks and are executed.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
@@ -11372,7 +11372,16 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-282/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-282/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-282/V439-functional-delta/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-282/V439-functional-delta/final-visible-attempt.cjs",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-282/V439-functional-delta/functional-current-delta.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-282/V439-functional-delta/native/native-01.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-282/V439-functional-delta/native/native-02-root-owned-drawer.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-282/V439-functional-delta/native/native-03-visible-drawer.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-282/V439-functional-delta/real-layers-partial.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-282/V439-functional-delta/reconcile.py",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-282/V439-functional-delta/sha256.manifest"
       ],
       "owner_verification": {
         "status": "pending",
@@ -11382,7 +11391,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-17"
     },
     {
       "id": "RR-283",
@@ -18392,7 +18401,7 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-281",
+    "current_task": "RR-282",
     "execution_summary": {
       "PASS": 288,
       "BLOCKED": 11,

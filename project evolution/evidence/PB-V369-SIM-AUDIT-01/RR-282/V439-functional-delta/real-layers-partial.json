@@ -1,0 +1,135 @@
+{
+  "scope": "actual V439 read-only bounded Layers drawer, no confirmed layer properties, no product regression assigned",
+  "initial_seed_raw_sha256": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+  "initial_and_three_isolated_workspace_snapshots": {
+    "revision": 5,
+    "workspace_payload_sha256": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+    "pages_sha256": "80eb36700e1304d51f9369ed0b0d827aab7d9fddafbde228dc41599bb0d251a8",
+    "page_rows": 2,
+    "integrity": "ok",
+    "foreign_key_violations": 0
+  },
+  "independent_table_digest_same": true,
+  "attempts": [
+    {
+      "attempt": "native-01",
+      "details": {
+        "status": "INCOMPLETE",
+        "audit": "bedca3bc4f5e100417893c5772fde659eadfc6e4",
+        "product": "bc6e99f4c6d474af5e7533bfa73d852614848e1b",
+        "dll": "a7907c9483f6284807d33ad246cfbe3e775d042e17e7585500a007254b3e4816",
+        "seed": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+        "scope": "ordinary V439 Layers object-vs-layer action scope, one owned added layer in disposable SQLite",
+        "photos": [
+          {
+            "name": "unexpected-state",
+            "sha256": "cbcda4c9bd4a59ef277839bf1942f067718f18c6bba7e5c06cddf5e99cc01323",
+            "bytes": 93229
+          }
+        ],
+        "http": [],
+        "checks": {},
+        "health": {
+          "status": "ready",
+          "service": "NSP.Portfolio.Server",
+          "schema": 3,
+          "databaseProvider": "SQLite",
+          "version": "439.0.0",
+          "browserVersion": 439,
+          "protocol": "http",
+          "releaseId": null,
+          "commit": null
+        },
+        "browser": "151.0.7922.34",
+        "error": "locator.waitFor: Timeout 18000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.pb-content').locator('[data-v13-editor]').filter({ visible: true }).first().locator('[data-v13-action=\"new-layer\"]').filter({ visible: true }).first() to be visible\u001b[22m\n\n    at /workspace/shared/pb-rr282-functional-bedca3b/run.cjs:52:12",
+        "utc": "2026-12-17T00:10:32.964Z"
+      },
+      "real_photo": "native/native-01.png"
+    },
+    {
+      "attempt": "native-02-root-owned-drawer",
+      "details": {
+        "status": "INCOMPLETE",
+        "audit": "bedca3bc4f5e100417893c5772fde659eadfc6e4",
+        "product": "bc6e99f4c6d474af5e7533bfa73d852614848e1b",
+        "dll": "a7907c9483f6284807d33ad246cfbe3e775d042e17e7585500a007254b3e4816",
+        "seed": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+        "scope": "ordinary V439 Layers object-vs-layer action scope, read-only visible default layer in disposable SQLite",
+        "photos": [
+          {
+            "name": "unexpected-state",
+            "sha256": "0d1faa07b7d370b6ea5e7d163f4694827db90fcb465e20a4e2a6789805b9c8b0",
+            "bytes": 85445
+          }
+        ],
+        "http": [],
+        "checks": {},
+        "health": {
+          "status": "ready",
+          "service": "NSP.Portfolio.Server",
+          "schema": 3,
+          "databaseProvider": "SQLite",
+          "version": "439.0.0",
+          "browserVersion": 439,
+          "protocol": "http",
+          "releaseId": null,
+          "commit": null
+        },
+        "browser": "151.0.7922.34",
+        "error": "locator.click: Timeout 18000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-v20-layer-header]').filter({ visible: true }).first().locator('[data-v13-action=\"select-layer\"]')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" data-pb-original=\"\" class=\"v20-layer-select\" data-v13-action=\"select-layer\" data-v13-id=\"[\"page\",\"rr117-page\",\"default\"]\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    35 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /workspace/shared/pb-rr282-functional-bedca3b/run.cjs:56:91",
+        "utc": "2026-12-17T00:11:25.497Z"
+      },
+      "real_photo": "native/native-02-root-owned-drawer.png"
+    },
+    {
+      "attempt": "native-03-visible-drawer",
+      "details": {
+        "status": "INCOMPLETE",
+        "audit": "bedca3bc4f5e100417893c5772fde659eadfc6e4",
+        "product": "bc6e99f4c6d474af5e7533bfa73d852614848e1b",
+        "dll": "a7907c9483f6284807d33ad246cfbe3e775d042e17e7585500a007254b3e4816",
+        "seed": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+        "scope": "ordinary V439 Layers object-vs-layer action scope, read-only visible default layer in disposable SQLite",
+        "photos": [
+          {
+            "name": "unexpected-state",
+            "sha256": "308925436b618c5fdf104e8515fefb0611828adef56f4d3e496c43f39b4b3418",
+            "bytes": 100751
+          }
+        ],
+        "http": [],
+        "checks": {
+          "visibleLayerRoleButtons": [
+            {
+              "text": "پنهان‌کردن لایهٔ پیش‌فرض",
+              "aria": "پنهان‌کردن لایهٔ پیش‌فرض"
+            },
+            {
+              "text": "لایهٔ پیش‌فرض",
+              "aria": null
+            }
+          ]
+        },
+        "health": {
+          "status": "ready",
+          "service": "NSP.Portfolio.Server",
+          "schema": 3,
+          "databaseProvider": "SQLite",
+          "version": "439.0.0",
+          "browserVersion": 439,
+          "protocol": "http",
+          "releaseId": null,
+          "commit": null
+        },
+        "browser": "151.0.7922.34",
+        "error": "locator.waitFor: Timeout 18000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.v20-layer-properties').filter({ visible: true }).first() to be visible\u001b[22m\n\n    at /workspace/shared/pb-rr282-functional-bedca3b/run.cjs:60:95",
+        "utc": "2026-12-17T00:12:01.841Z"
+      },
+      "real_photo": "native/native-03-visible-drawer.png"
+    }
+  ],
+  "historical_own_asset_receipt": {
+    "path": "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-257/V438-exact-asset-projection/receipt.json",
+    "sha256": "3879fb868ec7e9e558dfce89648b04742333f470dca7c2538b8ecfe6ddf88428"
+  }
+}
