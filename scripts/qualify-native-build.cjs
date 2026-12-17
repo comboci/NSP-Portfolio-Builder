@@ -66,7 +66,9 @@ try{
  const css=path.join(root,'server/Editor/parts/styles/base.css');
  changePreservingTime(css,'\n/* AUD11 disposable editor change */\n');
  run('reject changed editor on no-build',['publish',project,'-c','Release','--no-build','-o',path.join(temp,'rejected-editor')],
-  {reject:true,match:/No-build publish requires the exact prior editor assembly/});
+   // The frontend verification can reject a changed editor input before
+  // the legacy assembly verifier; either must refuse a mixed release.
+  {reject:true,match:/Portfolio frontend source\/assets differ\. A normal source build is required; no restore or build was attempted\.|No-build publish requires the exact prior editor assembly/});
  const editorPublish=path.join(temp,'editor-publish');
  const editorLog=run('native editor-only publish',['publish',project,'-c','Release','--no-restore','-o',editorPublish,'-v:normal'],
   {match:/\[PFB ARTIFACT\] PUBLISH_VERIFIED/});
@@ -89,7 +91,7 @@ try{
  const catalogue=path.join(root,'Portfolio Instruction/feature.json');
  changePreservingTime(catalogue,'\n ');
  run('reject changed linked bytes on no-build',['publish',project,'-c','Release','--no-build','-o',path.join(temp,'rejected-linked')],
-  {reject:true,match:/Native SDK copied stale or different bytes|Prior build evidence differs/});
+  {reject:true,match:/Portfolio frontend source\/assets differ\. A normal source build is required; no restore or build was attempted\.|Native SDK copied stale or different bytes|Prior build evidence differs/});
  // No false acceptance of a corrupted publish, even if length/time match.
  const asset=path.join(fresh,'EditorSource/maps/world-countries.vector.json'),stat=fs.statSync(asset),bytes=fs.readFileSync(asset);
  bytes[0]^=1;fs.writeFileSync(asset,bytes);fs.utimesSync(asset,stat.atime,stat.mtime);

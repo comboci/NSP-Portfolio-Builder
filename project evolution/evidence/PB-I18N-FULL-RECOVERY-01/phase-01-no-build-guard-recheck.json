@@ -1,0 +1,32 @@
+{
+  "phase": 1,
+  "ciRun": 50063610044,
+  "sourceCICommit": "de4395104da3351667698b2c09b49575107b2b0f",
+  "nativeJob": 154340551911,
+  "artifactId": 17121847628,
+  "hostedEvidence": "Steps SDK, cold standard publish, artifact verification, restore, cold build, unchanged build and unchanged no-build publish passed. Changed editor no-build exited 1 as required, before editor assembly, with exact earlier frontend source/assets mismatch diagnostic. The qualifier expected only the later editor diagnostic.",
+  "localProof": {
+    "negatives": [
+      {
+        "label": "editor-css",
+        "consumer": "isolated dotnet publish --no-build",
+        "exit": 1,
+        "exactDiagnostic": "Portfolio frontend source/assets differ. A normal source build is required; no restore or build was attempted.",
+        "outputVerification": "rejected"
+      },
+      {
+        "label": "linked-catalogue",
+        "consumer": "isolated dotnet publish --no-build",
+        "exit": 1,
+        "exactDiagnostic": "Portfolio frontend source/assets differ. A normal source build is required; no restore or build was attempted.",
+        "outputVerification": "rejected"
+      }
+    ],
+    "afterRestore": {
+      "exit": 0,
+      "outcome": "cache-hit"
+    }
+  },
+  "change": "Maintain strict positive nonzero exit and exact expected gate messages; recognize the earlier unchanged frontend verifier for both editor and linked-source changes. The linked feature JSON is an existing frontend fingerprint input. No gate removed, no acceptance logic, build targets, frontend build code or CI workflow changed.",
+  "hostedRetest": "Not dispatched."
+}
