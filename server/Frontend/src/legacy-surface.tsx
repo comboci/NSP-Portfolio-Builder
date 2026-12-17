@@ -56,7 +56,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   runtime.bindFocus(node,control);
  };
  const disabled=(field.disabled||runtime.services.permissions?.canWrite?.()===false&&node.matches('button.danger,button.primary'));
- const title=node.getAttribute('aria-label')||node.title||node.closest('label')?.textContent?.trim()||undefined;
+ const title=t(node.getAttribute('aria-label')||node.title||node.closest('label')?.textContent?.trim()||'')||undefined;
  const visibleId='pb-'+runtime.id+'-'+nodeKey(node);
  const input=(v:unknown)=>runtime.fire(node,'input',v);
  const textInput=(value:string)=>{input(value);mirroredText.current=originalText();};
@@ -71,7 +71,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   // presenting its textless legacy mirror as the generic "عملیات" command.
   const thumbnail=node.matches('[data-v222-view-image]')?node.querySelector(':scope > img[src]'):null;
   const previewImage=thumbnail instanceof HTMLImageElement?thumbnail:null;
-  const label=previewImage?.alt?'پیش‌نمایش تصویر '+previewImage.alt:title;
+  const label=previewImage?.alt?t('پیش‌نمایش تصویر ')+previewImage.alt:title;
   const trayControl=node.hasAttribute('data-nsp-control');
   const trayAction=node.closest('[data-nsp-tray-menu]')&&node.getAttribute('role')==='menuitem';
   const contextCommand=trayControl||node.matches('.v206-tree-title,.v206-tree-leaf,.v206-tree-all');
@@ -87,19 +87,19 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    }} onKeyUp={keyboard} onClick={event=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}}
    onContextMenu={contextCommand?event=>{
     event.stopPropagation();if(!runtime.fire(node,'contextmenu',undefined,event.nativeEvent))event.preventDefault();
-   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:node.closest('.toolbar,.v223-project-buttons,.v223-projects-bar,.v223-pf-actions')?t(commandLabel(node)):commandLabel(node)}</Button>;
+   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:node.closest('.toolbar,.v223-project-buttons,.v223-projects-bar,.v223-pf-actions,.actions,.buttons,[role=menu],.panel button.primary,.panel button.danger')?t(commandLabel(node)):commandLabel(node)}</Button>;
  }
  if(node instanceof HTMLSelectElement){
   return <Select ref={ref} id={visibleId} aria-label={title} disabled={node.disabled} showSearch optionFilterProp="label" mode={node.multiple?'multiple':undefined}
    value={node.multiple?[...node.selectedOptions].map(x=>x.value):node.value} style={{minWidth:100,width:'100%'}}
    options={[...node.options].map(o=>({value:o.value,label:o.text,disabled:o.disabled||o.hidden}))} onChange={commit}/>;
  }
- if(node instanceof HTMLTextAreaElement)return <Input.TextArea ref={ref} defaultValue={originalText()} disabled={node.disabled} readOnly={node.readOnly} rows={node.rows||3} maxLength={node.maxLength>0?node.maxLength:undefined} placeholder={node.placeholder} aria-label={title} onChange={e=>textInput(e.target.value)} onBlur={()=>runtime.fire(node,'change')} onKeyDown={keyboard} onKeyUp={keyboard}/>;
+ if(node instanceof HTMLTextAreaElement)return <Input.TextArea ref={ref} defaultValue={originalText()} disabled={node.disabled} readOnly={node.readOnly} rows={node.rows||3} maxLength={node.maxLength>0?node.maxLength:undefined} placeholder={t(node.placeholder)} aria-label={title} onChange={e=>textInput(e.target.value)} onBlur={()=>runtime.fire(node,'change')} onKeyDown={keyboard} onKeyUp={keyboard}/>;
  if(!(node instanceof HTMLInputElement))return null;
  // A real, original file input must receive the trusted click; replacing it
  // with an Ant text input would lose FileList, accept and multiple semantics.
- if(node.type==='file')return <Button ref={ref} id={visibleId} disabled={disabled||runtime.services.permissions?.canWrite?.()===false} onClick={event=>{event.stopPropagation();node.click();}}>{title||'انتخاب فایل'}</Button>;
- const common={id:visibleId,disabled:node.disabled,readOnly:node.readOnly,placeholder:node.placeholder,'aria-label':title,onKeyDown:keyboard,onKeyUp:keyboard,onClick:(event:React.MouseEvent)=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}};
+ if(node.type==='file')return <Button ref={ref} id={visibleId} disabled={disabled||runtime.services.permissions?.canWrite?.()===false} onClick={event=>{event.stopPropagation();node.click();}}>{title||t('انتخاب فایل')}</Button>;
+ const common={id:visibleId,disabled:node.disabled,readOnly:node.readOnly,placeholder:t(node.placeholder),'aria-label':title,onKeyDown:keyboard,onKeyUp:keyboard,onClick:(event:React.MouseEvent)=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}};
  // The canvas inspector consumes the map checkbox's authoritative DOM change.
  // React's delegated checkbox change may be retargeted away in the embedded editor.
  if(node.type==='checkbox'&&node.dataset.v13Property?.startsWith('map.'))
@@ -186,14 +186,14 @@ function LegacyTable({node,runtime}:{node:HTMLTableElement;runtime:PortfolioRunt
  const count=Math.max(head?.cells.length||0,...data.map(r=>r.cells.length),0);
  const columns=Array.from({length:count},(_,index)=>({key:String(index),title:t(head?.cells[index]?.textContent||''),
   render:(_value:unknown,row:typeof data[number])=>({children:<Nodes nodes={[...(row.cells[index]?.childNodes||[])]} runtime={runtime}/>,props:{colSpan:row.cells[index]?.colSpan||1,rowSpan:row.cells[index]?.rowSpan||1}})}));
- return <div className="pb-table"><Table size="small" columns={columns} dataSource={data} rowKey="key" pagination={false} scroll={{x:'max-content'}} sticky locale={{emptyText:'رکوردی وجود ندارد.'}}/></div>;
+ return <div className="pb-table"><Table size="small" columns={columns} dataSource={data} rowKey="key" pagination={false} scroll={{x:'max-content'}} sticky locale={{emptyText:t('رکوردی وجود ندارد.')}}/></div>;
 }
 export function Nodes({nodes,runtime}:{nodes:Node[];runtime:PortfolioRuntime}){return <>{nodes.map(node=><NodeView node={node} runtime={runtime} key={nodeKey(node)}/>)}</>;}
 export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):React.ReactNode{
  const imperative=nativeMarkers.get(node);if(imperative)return <ImperativeSurface node={imperative} runtime={runtime}/>;
  if(node.nodeType===Node.TEXT_NODE){
   const value=node.textContent||'';
-  return node.parentElement?.matches('h1,h2,h3,legend,.toolbar button,.v223-project-buttons button')?t(value.trim()):value;
+  return node.parentElement?.matches('h1,h2,h3,legend,label,summary,.hint,.toolbar button,.v223-project-buttons button')?t(value.trim()):value;
  }
  if(node instanceof SVGElement)return <ImperativeSurface node={node as unknown as HTMLElement} runtime={runtime}/>;
  if(!(node instanceof HTMLElement))return null;
@@ -229,7 +229,7 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
    return /^\d+(?:\.\d+)?px$/.test(width)?parseFloat(width):0;
   });
   const widest=Math.max(0,...widths);
-  return <section className="pb-print-preview-pages" tabIndex={0} aria-label="صفحات پیش‌نمایش؛ در صورت نیاز افقی پیمایش کنید"><div className="pb-print-paper-track" style={{minWidth:widest?'max(100%, '+widest+'px)':undefined}}>{children}</div></section>;
+  return <section className="pb-print-preview-pages" tabIndex={0} aria-label={t('صفحات پیش‌نمایش؛ در صورت نیاز افقی پیمایش کنید')}><div className="pb-print-paper-track" style={{minWidth:widest?'max(100%, '+widest+'px)':undefined}}>{children}</div></section>;
  }
  if(node instanceof HTMLTableElement)return <LegacyTable node={node} runtime={runtime}/>;
  if(node instanceof HTMLDetailsElement){const summary=node.querySelector(':scope > summary');return <Collapse className={workClasses(node)||undefined} size="small" ghost activeKey={node.open?['open']:[]} onChange={keys=>{node.open=keys.includes('open');node.dispatchEvent(new Event('toggle'));runtime.changed();}} items={[{key:'open',label:t(summary?.textContent||'جزئیات'),children:<Nodes nodes={[...node.childNodes].filter(n=>n!==summary)} runtime={runtime}/>} ]}/>;}
@@ -239,7 +239,7 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
   const officeLabel=node.closest('.v355-office-fields')?node.querySelector(':scope > span'):null;
   const label=officeLabel?.textContent?.trim()||[...node.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim();
   const control=node instanceof HTMLLabelElement?node.control||node.querySelector('input,select,textarea'):node.querySelector('input,select,textarea');
-  if(control instanceof HTMLInputElement&&control.type==='file')return <Button type={node.classList.contains('primary')?'primary':'default'} disabled={control.disabled||runtime.services.permissions?.canWrite?.()===false} onClick={event=>{event.stopPropagation();control.click();}}>{label||commandLabel(node)||'انتخاب فایل'}</Button>;
+  if(control instanceof HTMLInputElement&&control.type==='file')return <Button type={node.classList.contains('primary')?'primary':'default'} disabled={control.disabled||runtime.services.permissions?.canWrite?.()===false} onClick={event=>{event.stopPropagation();control.click();}}>{label||commandLabel(node)||t('انتخاب فایل')}</Button>;
   return <Form.Item label={label||undefined} htmlFor={control?'pb-'+runtime.id+'-'+nodeKey(control):undefined} className={retainedPresentation("pb-field",node)}><Nodes nodes={[...node.childNodes].filter(n=>n!==officeLabel&&n.nodeType!==Node.TEXT_NODE)} runtime={runtime}/></Form.Item>;
  }
  if(/^H[1-6]$/.test(node.tagName))return <Typography.Title level={Math.max(2,Math.min(5,Number(node.tagName[1]))) as 2|3|4|5}>{children}</Typography.Title>;
@@ -396,7 +396,7 @@ export function LegacyDialogs({runtime}:{runtime:PortfolioRuntime}){
  // shadow host, not an actively edited Name field. Do not animate this form
  // into an editable state followed by a second automatic focus move.
  const pageNumber=top instanceof HTMLDialogElement&&top.getAttribute('aria-label')==='Portfolio Page Number';
- return <Modal open centered transitionName={pageNumber||templateChooser?'':undefined} focusTriggerAfterClose={!templateChooser&&!pageNumber} afterOpenChange={templateChooser?focusTemplateAfterAnt:undefined} modalRender={templateChooser?node=><TemplateChooserFocus runtime={runtime} source={top}>{node}</TemplateChooserFocus>:pageNumber?node=><PageNumberFocus runtime={runtime} source={top}>{node}</PageNumberFocus>:undefined} width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={top.querySelector('h2,h3')?.textContent||'جزئیات'} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':'pb-dialog'}><Nodes nodes={[...top.childNodes]} runtime={runtime}/></Modal>;
+ return <Modal open centered transitionName={pageNumber||templateChooser?'':undefined} focusTriggerAfterClose={!templateChooser&&!pageNumber} afterOpenChange={templateChooser?focusTemplateAfterAnt:undefined} modalRender={templateChooser?node=><TemplateChooserFocus runtime={runtime} source={top}>{node}</TemplateChooserFocus>:pageNumber?node=><PageNumberFocus runtime={runtime} source={top}>{node}</PageNumberFocus>:undefined} width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={t(top.querySelector('h2,h3')?.textContent||'جزئیات')} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':'pb-dialog'}><Nodes nodes={[...top.childNodes]} runtime={runtime}/></Modal>;
 }
 export function LegacyContextMenus({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
