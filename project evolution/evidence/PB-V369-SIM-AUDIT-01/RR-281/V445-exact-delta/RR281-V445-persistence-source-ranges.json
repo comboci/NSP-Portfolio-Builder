@@ -1,0 +1,348 @@
+{
+  "task": "RR-281",
+  "main": "38c39149dc2557e4eb6c33da1f6cd20a350ca59a",
+  "tree": "e8258af5ba9dc1d9616c45ecf8b79784da132c8a",
+  "product": "8578240b7d684b59b01a8a414c1a5117b44268eb",
+  "receiptPrior": "V439 source-delta.json 8102eb11af62d880a41865666b545b9dcd802d64 (listed all three with only RR263 exact-sha256 candidate); V445 exact-delta 843d402dde41b22de865c22bb9f6bf2f48e449fd; no overlap with v72/v222/v228",
+  "priorDiffRef": "938276969aa045509593f443e5b13cac64dd96c0",
+  "matrix": [
+    {
+      "path": "server/Editor/workspace-client.js",
+      "old": "d522ebfa592ecf2a41500abdf6407c646cb1f264",
+      "current": "08eb2b5c193b92d21c8e5eb101c86ef9bc44f393",
+      "lines": 165,
+      "changedCurrentLines": [
+        103,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111
+      ],
+      "removedPriorLines": [
+        103,
+        106
+      ]
+    },
+    {
+      "path": "server/IPortfolioPersistence.cs",
+      "old": "b39692c601239f6f8a21c6f9174d7c690231d37b",
+      "current": "7cb002cc623ef9e2cccd735996c146c71bd411bc",
+      "lines": 26,
+      "changedCurrentLines": [
+        25
+      ],
+      "removedPriorLines": []
+    },
+    {
+      "path": "server/SqliteRecovery.cs",
+      "old": "0df7d4bfd5182f0fd7c59a18edb86e424b7eceff",
+      "current": "b86788743600312c9f0043c265effc8be889e7f8",
+      "lines": 409,
+      "changedCurrentLines": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        87,
+        88,
+        123
+      ],
+      "removedPriorLines": [
+        25,
+        60,
+        61,
+        96
+      ]
+    }
+  ],
+  "lineCoverage": [
+    [
+      "server/Editor/workspace-client.js",
+      1,
+      165,
+      [
+        [
+          1,
+          35,
+          "Sanitized bounded details, no arbitrary response echo"
+        ],
+        [
+          36,
+          64,
+          "Read stream bytes bounded and known outcome only"
+        ],
+        [
+          65,
+          94,
+          "Scoped relative same-origin fetch; no blind retry or CAS overwrite; confirmation-dependent session replay read only, not exercised"
+        ],
+        [
+          95,
+          132,
+          "Validated snapshot invariants/import or copy scope and next revision acknowledgement"
+        ],
+        [
+          133,
+          165,
+          "Backup read/list/create minimal row and revision/mode receipts; exact journal attribution or preserve and refuse"
+        ]
+      ]
+    ],
+    [
+      "server/IPortfolioPersistence.cs",
+      1,
+      26,
+      [
+        [
+          1,
+          19,
+          "Provider-neutral workspace metadata/task interface; handlers delegate; restoreCheckpointName internal persistence concern"
+        ],
+        [
+          20,
+          26,
+          "Unscoped asset method remains distinct from project-scoped configured lookup; ordinary positive source effect only"
+        ]
+      ]
+    ],
+    [
+      "server/SqliteRecovery.cs",
+      1,
+      409,
+      [
+        [
+          1,
+          60,
+          "Offline CLI only, explicit quiescence backup option, separate destination/usage/known-error outcomes"
+        ],
+        [
+          61,
+          154,
+          "Restrict roots, no overwrites, private staged copy, deterministic registered digest/type paths and fsync"
+        ],
+        [
+          155,
+          276,
+          "SQLite ID/schema/integrity/FK, assets metadata/payload references, workspace revision/owned overlay checks, backup/account counts"
+        ],
+        [
+          277,
+          340,
+          "Exact ordered on-disk inventory reconciled with expected asset paths, sidecar checks, manifest schema validation"
+        ],
+        [
+          342,
+          409,
+          "Backup uses read-only source and independent journal-normalized stage, final guarded rename; restore only inventories discovered files then validates copy, database and assets before separate destination promotion. Partial stage kept on specific errors."
+        ]
+      ]
+    ]
+  ],
+  "sources": [
+    {
+      "path": "server/Program.cs",
+      "blob": "e1b854fe267aabc6b20e33bb9f50294f3846a3a5",
+      "lines": [
+        [
+          9,
+          "if(SqliteRecovery.IsCommand(args))"
+        ],
+        [
+          11,
+          "    Environment.ExitCode=SqliteRecovery.RunCommand(args);"
+        ]
+      ]
+    },
+    {
+      "path": "server/Program.cs",
+      "blob": "e1b854fe267aabc6b20e33bb9f50294f3846a3a5",
+      "lines": [
+        [
+          293,
+          "app.MapGet(\"/api/health\",Health);"
+        ],
+        [
+          294,
+          "app.MapGet(\"/api/v1/health\",Health);"
+        ],
+        [
+          296,
+          "app.MapGet(\"/api/v1/workspace\",async(IPortfolioWorkspaceStore store,ILogger<Program> logger,CancellationToken ct)=>{"
+        ],
+        [
+          301,
+          "app.MapPut(\"/api/v1/workspace\",async(HttpContext ctx,"
+        ],
+        [
+          321,
+          "app.MapPut(\"/api/v1/pages\",async(PageWrite input,HttpContext ctx,IPortfolioWorkspaceStore store,ILogger<Program> logger,CancellationToken ct)=>{"
+        ],
+        [
+          322,
+          "    try{return Results.Ok(new {revision=await store.SavePageAsync(input,ctx.User.Identity?.Name??\"loopback-dev\",ct)});}"
+        ],
+        [
+          328,
+          "app.MapPost(\"/api/v1/projects/delete\",async(ProjectDeleteWrite input,HttpContext ctx,IPortfolioWorkspaceStore store,ILogger<Program> logger,CancellationToken ct)=>{"
+        ],
+        [
+          339,
+          "app.MapGet(\"/api/v1/projects\",async(IPortfolioWorkspaceStore store,ILogger<Program> logger,CancellationToken ct)=>{"
+        ],
+        [
+          344,
+          "app.MapGet(\"/api/v1/backups\",async(IPortfolioWorkspaceStore store,ILogger<Program> logger,CancellationToken ct)=>{"
+        ],
+        [
+          349,
+          "app.MapGet(\"/api/v1/backups/{id:long}\",async(long id,IPortfolioWorkspaceStore store,ILogger<Program> logger,CancellationToken ct)=>{"
+        ],
+        [
+          352,
+          "        var row=await store.ReadBackupAsync(id,ct);"
+        ],
+        [
+          358,
+          "app.MapPost(\"/api/v1/backups\",async(BackupWrite input,HttpContext ctx,"
+        ],
+        [
+          360,
+          "    try{return Results.Ok(await store.CreateBackupAsync(input,ctx.User.Identity?.Name??\"loopback-dev\",ct));}"
+        ],
+        [
+          367,
+          "app.MapPost(\"/api/v1/backups/{id:long}/restore\",async(long id,RestoreWrite input,HttpContext ctx,"
+        ]
+      ]
+    },
+    {
+      "path": "server/Editor/storage-bridge.js",
+      "blob": "1acd5648cd6d6b9c64a62712d82f0581d6564f6d",
+      "lines": [
+        [
+          81,
+          "function create(workspaceKey,client=root.NspWorkspaceApi.createWorkspaceClient(undefined,reauthenticateForSave)){"
+        ]
+      ]
+    },
+    {
+      "path": "server/PortfolioSqlStore.cs",
+      "blob": "4596fb924301d1d59439dd415ad32dd8d6ca8590",
+      "lines": [
+        [
+          401,
+          "    public async Task<long> RestoreBackupAsync(long id,RestoreWrite input,string actor,CancellationToken ct)"
+        ],
+        [
+          404,
+          "        var backup=await ReadBackupAsync(id,ct)??throw new KeyNotFoundException(\"Backup not found.\");"
+        ],
+        [
+          407,
+          "            restoreCheckpointName:\"Before restore #\"+id+\" at \"+DateTime.UtcNow.ToString(\"O\"));"
+        ]
+      ]
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "blob": "1a9046c26a9d869a8f74231db87e58fcc57f4ca8",
+      "lines": []
+    },
+    {
+      "path": "server/Frontend/build/engine-plugin.mjs",
+      "blob": "25425a90a928c4a8ed2c850870ce790e354c82d5",
+      "lines": [
+        [
+          41,
+          "     if(src==='./workspace-client.js')scripts.push(read('workspace-client.js'));"
+        ]
+      ]
+    },
+    {
+      "path": "server/EditorShell.cs",
+      "blob": "fe4a858a36c50e0450a89fa2dd8c52882979da98",
+      "lines": [
+        [
+          16,
+          "        ClientScript = Resource(\"workspace-client.js\");"
+        ],
+        [
+          43,
+          "        Assets.RegisterAlias(\"workspace-client.js\",System.Text.Encoding.UTF8.GetBytes(ClientScript),\"application/javascript; charset=utf-8\");"
+        ]
+      ]
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "blob": "1a9046c26a9d869a8f74231db87e58fcc57f4ca8",
+      "lines": [
+        [
+          22,
+          "    <EmbeddedResource Include=\"Editor/workspace-client.js\" LogicalName=\"NSP.Portfolio.Server.workspace-client.js\" />"
+        ]
+      ]
+    },
+    {
+      "path": "server/Program.cs",
+      "blob": "e1b854fe267aabc6b20e33bb9f50294f3846a3a5",
+      "lines": [
+        [
+          410,
+          "        var asset=await store.FindForProjectAsync(projectId,digest,ct);"
+        ]
+      ]
+    },
+    {
+      "path": "server/Editor/portfolio-editor.html.in",
+      "blob": "56bcfe966d7c0ed0c1e52219680641e81d4b45bd",
+      "lines": [
+        [
+          64,
+          "<script src=\"./workspace-client.js\"></script><script id=\"nsp-server-storage\"><!-- NSP:include @storage-bridge --></script>"
+        ]
+      ]
+    }
+  ],
+  "controls": {
+    "nonNative": true,
+    "noNetwork": true,
+    "controls": [
+      "normal scoped import / exact next revision",
+      "ordinary copy descriptor distinct source and destination",
+      "same owned ID prevents request",
+      "ordinary page conflict one request no retry",
+      "wrong returned revision unconfirmed",
+      "known committed journal exact CAS",
+      "noncommitted journal preserves original base",
+      "nonattributable journal outcome non-success",
+      "named backup acknowledgement exact revision/mode"
+    ]
+  },
+  "notes": "600 reviewed physical current lines over three authored paths; separate relevant CLI staging diagnosis intentionally prints the staging directory, so generic no-absolute-path comment at 32–33 does not describe lower catch reporting. No demonstrated ordinary functional defect or new runtime claim. Recovery CLI not invoked; current scope no physical restore or asset ownership/security tests. RR281 aggregate remains FAIL, and other digest-only paths remain. Source evidence only."
+}
