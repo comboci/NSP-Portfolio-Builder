@@ -16354,14 +16354,14 @@
         "Import that benign local ZIP through the normal product UI into a new project and inspect exact retained image reference, capped physical inventory and direct SQLite scoped owning row.",
         "Establish valid per-import provenance and a scope-limited atomic write if warranted. Check ordinary failure recovery and unaffected projects; no access layer changes."
       ],
-      "observed": "V404 independent real six-stage lifecycle: after source deletion, copied project retained explicit expected relationship. Normal reimport returned 200, uses correct synthetic image, and preserves unrelated scope, but target owning asset association absent.",
+      "observed": "Two fresh product-created isolated V439 Chromium/SQLite proofs. In the richer fixture native copy created a separate scoped sharing edge; actual Delete 200 rev8→9 removed only the source link; preserved the copy, a different image owner and both physical files. Ordinary ZIP reimport real HTTP transport and atomic workspace 200 rev9→10 restored exactly one original scope edge and returned exact owned 375-byte PNG on scoped GET. Two physical assets, same source PNG inode, unchanged surviving project digests, zero FK errors. Exact 11 relevant V439/V440 source files match; V440 runtime not executed for this flow. The old handcrafted RR283 fixture independently generated six unrelated default-field additions mirrored in two locations; guard refused the literal request and protected SQLite, so it was not a replay of missing image-link restoration.",
       "expected": "The one newly reimported project gains only its validated referenced image association, in the same confirmed workspace operation; existing project associations and image bytes are not changed.",
       "severity": "high",
       "source_commit": "5f2b26ff86430d9ea4a7aca869b33da572ac5a82",
       "fix_commit": null,
       "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "status": "complete",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-306"
@@ -16371,7 +16371,11 @@
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/V404-RR190-lifecycle-results.json",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/linked-screenshots.tsv",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-283/V439-defect-delta/RR283-defect-delta-and-RR398-V439-refusal.json",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-283/V439-defect-delta/RR283-V439-RR398-ordinary-delete-refusal.png"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-283/V439-defect-delta/RR283-V439-RR398-ordinary-delete-refusal.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-398/V439-owned-lifecycle/fresh-owned-lifecycle-and-V440-source-parity.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-398/V439-owned-lifecycle/prior-fixture-guard-comparison.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-398/V439-owned-lifecycle/actual-delete-confirmed.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-398/V439-owned-lifecycle/actual-reimport-restored.png"
       ],
       "owner_verification": {
         "status": "pending",
@@ -16389,7 +16393,7 @@
         "server/PortfolioSqlStore.cs",
         "server/Editor/parts/scripts/v265-repository-projects.js"
       ],
-      "notes": " Actual scoped V439 repeat verifies ZIP HTTP200 with exact photo; ordinary deletion refused before reimport; SQL rev9, files, related and unrelated edges unchanged. New earlier blocker observed; no cause or old missing-edge reproduction claimed. Run a fresh product-created isolated fixture and trace the protected comparison without weakening it."
+      "notes": "Scoped PASS for original asset edge lifecycle. No broader deletion acceptance, no weakening, no new code; old fixture request intentionally remains refused. Exact V439 runtime, V440 verified relevant-source parity only."
     },
     {
       "id": "RR-399",
@@ -18451,11 +18455,11 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-283",
+    "current_task": "RR-398",
     "execution_summary": {
-      "PASS": 290,
+      "PASS": 291,
       "BLOCKED": 11,
-      "FAIL": 15,
+      "FAIL": 14,
       "IN_PROGRESS": 1,
       "NOT_RUN": 12
     },
