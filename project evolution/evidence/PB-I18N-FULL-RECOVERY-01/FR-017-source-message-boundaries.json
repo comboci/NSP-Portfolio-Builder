@@ -1,0 +1,61 @@
+{
+  "task": "I18N-FR-017",
+  "timestamp": "2026-12-17T13:45:15.855Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "4418efe25cddbb17c4e29d01209c31c057d9f909",
+  "status": "PASS",
+  "scope": "Exact V462 source inventory of alert/confirm/prompt, visual message, notification, DOM-dialog and error candidates across 85 active editor and React files. Kept technical errors separate from actual visible messages.",
+  "counts": {
+    "sourceFiles": 85,
+    "candidates": 1217,
+    "nativeOrLegacyBoundary": 443,
+    "applicationMessage": 23,
+    "domDialog": 16,
+    "reactVisualSink": 20,
+    "throwBeforeConsumer": 715
+  },
+  "inventory": {
+    "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-017-dialog-message-candidates.json.xz",
+    "sha256": "01a68d7d2caa39b15fe82d1d05101a8415353ac940a14f504858ce70e93eb925"
+  },
+  "importantBoundaries": [
+    [
+      "server/Frontend/build/engine-plugin.mjs",
+      "58–77",
+      "Direct confirm/prompt in asynchronous functions can be adapted to runtime requests. Synchronous and indirect alias paths are not proven migrated by this pattern."
+    ],
+    [
+      "server/Frontend/src/runtime.ts",
+      "115–145; 259–275",
+      "Application notifications and async revalidation/dialog bridging; direct synchronous native fallback still exists in exact source."
+    ],
+    [
+      "server/Frontend/src/PortfolioApp.tsx",
+      "12–24; 84–88",
+      "React confirmation/prompt, recovery and error surfaces."
+    ],
+    [
+      "server/Frontend/src/legacy-surface.tsx",
+      "375–407",
+      "Existing source-dialog and context-menu portal rendering; keep focus and native protections distinct."
+    ],
+    [
+      "server/LocalPortfolioAccounts.cs",
+      "167–209; 236–252",
+      "Native account endpoints, independent page templates and CSP; no auth weakening."
+    ],
+    [
+      "server/PortfolioAccess.cs",
+      "51–64",
+      "Independent Reader startup/error messages are not delivered by React toast layer."
+    ],
+    [
+      "server/Program.cs",
+      "165–206;226–248;300–340",
+      "App authorization, session, Office HTTP and storage backend results; diagnostic identity remains independent of UI translation and is traced by the relevant product phases."
+    ]
+  ],
+  "finding": "A legacy call site is not proof of a native browser dialog because the build adapter and runtime presentation may consume it first. Audit tracks exact source boundaries, not runtime dialog outcomes. Actual browser confirmation coverage remains FR-241–270.",
+  "runtimeExecuted": false,
+  "screenshotApplicable": false
+}
