@@ -1,0 +1,42 @@
+{
+  "task": "I18N-FR-056",
+  "timestamp": "2026-12-17T15:37:08.802Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "5bc1bced9eef33c8d789cbbd6a4865f0848e1e55",
+  "status": "PASS",
+  "testedProduct": "V484",
+  "testedSha": "5bc1bced9eef33c8d789cbbd6a4865f0848e1e55",
+  "browser": {
+    "output": [
+      {
+        "test": "reload-after-rename",
+        "caption": "Exact-on-disk custom name remains literal",
+        "sha256": "10c976603ba2a5019d1968de4682b97b8afe0852edf151de856b7b30ed9d9ee1"
+      },
+      {
+        "test": "renamed-project-and-portfolio",
+        "caption": "Renamed exact-spelling project and portfolio are literal in English",
+        "sha256": "187b962ca25c8d2875de1320d98d43a4a6408dd501a4374240b98fab10cb86a0"
+      }
+    ],
+    "verifiedEditedToSameSpellingNotAliased": true,
+    "verifiedRevisionHashAfterReload": true,
+    "renamedKinds": [
+      "project",
+      "portfolio",
+      "page"
+    ],
+    "nativeDialogs": 0
+  },
+  "priorPositiveScope": "FR-055 provides EN/FA initial generated-name controls",
+  "screenshots": [
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-056-reload-after-rename.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-056-renamed-project-and-portfolio.png"
+  ],
+  "source": [
+    "server/Editor/parts/scripts/app-bootstrap.js",
+    "server/Editor/parts/scripts/v137-page-first-model.js",
+    "server/Editor/parts/scripts/editor-engine.js"
+  ],
+  "limits": "Renamed all three in actual UI with the same spelling as original after an intermediate custom name, preserved locale and actual SQLite; layer/template historical default audit remains separately scoped; no product modifications in this evidence checkpoint."
+}
