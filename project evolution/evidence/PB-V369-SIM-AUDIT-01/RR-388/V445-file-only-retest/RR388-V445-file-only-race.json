@@ -1,0 +1,136 @@
+{
+  "task": "RR-388",
+  "main": "4ca5cca239fde77fc387edc2ec2328c4540b8883",
+  "tree": "79342cedaba73809674bde0c33b07818e84bac57",
+  "product": "8578240b7d684b59b01a8a414c1a5117b44268eb",
+  "strict": "NOT_RUN unchanged; prerequisite RR278 FAIL; current code still has false pass.",
+  "current": {
+    "common": {
+      "blob": "3e40662b0e807cff004f02736d7bc84b458f6ec3",
+      "source": "314–320 presence-only gate"
+    },
+    "activate": {
+      "blob": "d8f215d8f12883b87c186b9fb9f8ab3c373353c6",
+      "source": "40–42,50–51,68–69 direct writes"
+    },
+    "tests": {
+      "blob": "42901775b9696bc7421e7441df0a1ff6348df457",
+      "source": "43–48 expects empty result recognized"
+    }
+  },
+  "archivedPatch": {
+    "git": "7c58372ba314cb43fda295db1a79815020ab1a5a",
+    "sha256": "10dedd7379aaefbe34d8aa0923a9cbc10ed979da625358574f14ac7f99c83339",
+    "sameExistingArchivedBytes": true,
+    "applyCheckExactCurrent": true,
+    "candidateSourceInventory": [
+      {
+        "path": "deployment/Activate-NSPPortfolioRelease.ps1",
+        "sha256": "63f9390b9eb6fcb7d370d2c19ce344950fd5861c1710ecfde351bb0138397c2d",
+        "git": "b611e90bc24416a09103376c0907b981f947b130",
+        "bytes": 4880
+      },
+      {
+        "path": "deployment/NSPPortfolio.Common.ps1",
+        "sha256": "78a237ee1cd314ccdc99d4de96afe908c2c2d6779905599082e5ac6378eba2a3",
+        "git": "66a901e8af2467d8d93f50619e6202a33c05656d",
+        "bytes": 22572
+      },
+      {
+        "path": "deployment/Test-NSPPortfolioPackage.ps1",
+        "sha256": "d740541fcfe51a352cc6f88cf84dad9ac4fdbc4f789e54eae89ce065e566c1f6",
+        "git": "784ae6d2f6b9aacdf074c72bf55d3ba54736cd3a",
+        "bytes": 3932
+      }
+    ]
+  },
+  "knownPrior": {
+    "result": "0ad2998c6b5ec4a316859582467b37d2446997ce",
+    "summary": "21 actual isolated Linux PowerShell cases tested before; not activation or Windows."
+  },
+  "newFileOnlyCases": {
+    "engine": "7.4.20",
+    "platform": "Unix",
+    "utc": "2026-12-17T04:11:39.8957875Z",
+    "parsedBothVersions": [
+      "NSPPortfolio.Common.ps1",
+      "Activate-NSPPortfolioRelease.ps1",
+      "Test-NSPPortfolioPackage.ps1"
+    ],
+    "cases": [
+      {
+        "name": "missing",
+        "current": "REFUSE",
+        "candidate": "REFUSE"
+      },
+      {
+        "name": "empty bytes",
+        "current": "ACCEPT",
+        "candidate": "REFUSE"
+      },
+      {
+        "name": "empty JSON",
+        "current": "ACCEPT",
+        "candidate": "REFUSE"
+      },
+      {
+        "name": "truncated JSON",
+        "current": "ACCEPT",
+        "candidate": "REFUSE"
+      },
+      {
+        "name": "valid current HEALTHY",
+        "current": "ACCEPT",
+        "candidate": "ACCEPT"
+      },
+      {
+        "name": "historical healthy rollback no result timestamp",
+        "current": "ACCEPT",
+        "candidate": "ACCEPT"
+      },
+      {
+        "name": "terminal unknown regular state",
+        "current": "ACCEPT",
+        "candidate": "REFUSE"
+      },
+      {
+        "name": "unfinished NOT_ACCEPTED result",
+        "current": "ACCEPT",
+        "candidate": "REFUSE"
+      },
+      {
+        "name": "receipt for another ordinary attempted release",
+        "current": "ACCEPT",
+        "candidate": "REFUSE"
+      }
+    ],
+    "activationInvoked": false,
+    "filesOnly": true
+  },
+  "trueConcurrentFileOnly": {
+    "lanes": [
+      [
+        "A",
+        "EXISTS"
+      ],
+      [
+        "B",
+        "WIN"
+      ]
+    ],
+    "result": {
+      "winner": "B",
+      "sha256": "71472cf9294d3217529f42d61617d08acf294e98ff28d22a27a47958782c99ef",
+      "tempFiles": 0,
+      "reader": "healthy actual JSON"
+    },
+    "method": "Two separate Linux PowerShell writers released on the same fixture-only gate, distinct complete accepted HEALTHY records, same terminal filename. Exact winner remained complete, loser refused non-overwrite, and no orphan temporaries. Read after both joined; no actual crash, NTFS, or instantaneous partial observation claimed."
+  },
+  "runner": {
+    "name": "RR388-V445-file-only-race-runner.ps1",
+    "git": "9e2e8c84a49fbf6b1b0b17ef54f43e327d6e52e8",
+    "sha256": "c5ba63cffd91367781903575344b8a9abcd1f1c1bc0ff0ff5d1e6afccc4652bd"
+  },
+  "limits": "All three candidate scripts parsed but only five named file helpers executed in copied paths. No installation, actual activation package, service/policy, database, IIS, HTTP, Windows, rollback operation or production. No published active-source change. Retained rollback format exercised via postulated synthetic prior writer output, not a sampled operational record; actual Windows writer/terminal semantics and owner compatibility remain unverified. File-only baseline demonstrates incomplete results are treated as terminal presence; candidate verifies correlated prepared/terminal typed fields and chronology, not independent authenticity.",
+  "nonVisual": true
+}

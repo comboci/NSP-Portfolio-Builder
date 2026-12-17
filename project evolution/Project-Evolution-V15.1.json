@@ -15959,7 +15959,7 @@
         "Repeat the exact linked control on a disposable workspace before and after the narrow fix; preserve original behavior and publish verified results only.",
         "Capture real browser output and persisted/unchanged revision where visually applicable."
       ],
-      "observed": "Exact source writes result directly and accepts file presence alone; package regression explicitly accepts an empty JSON result as completed. No IIS operation performed.",
+      "observed": "Exact source writes result directly and accepts file presence alone; package regression explicitly accepts an empty JSON result as completed. No IIS operation performed. Exact V445 main retains basic file presence, direct activation-result writes and empty-object test acceptance. Previously prepared exact detached patch reapplied cleanly only in isolated files. Linux PowerShell 7.4.20 9 file-only cases confirm candidate rejects incomplete/uncorrelated/nonterminal results and still accepts healthy current and synthetic retained rollback witness. New two-process PowerShell fixture race produced exactly one winner, one already-exists refusal, complete accepted winner JSON and zero temp orphans. Windows/NTFS, true process crash, installed retained formats, IIS and activation not run; compatibility is not accepted. Patch and case runner retained as inert evidence text only. No active product/source change. RR278 remains FAIL; RR388 strict NOT_RUN.",
       "expected": "Publish a complete result atomically and verify journal ownership, valid shape and terminal status before recognizing completion. Exercise synthetic interrupted/complete receipts without any operational activation.",
       "severity": "medium",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
@@ -15976,7 +15976,10 @@
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/assessment.md",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-388/file-only-candidate/assessment.md",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-388/file-only-candidate/RR388-journal-atomic-result.patch",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-388/file-only-candidate/results/file-only-powershell.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-388/file-only-candidate/results/file-only-powershell.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-388/V445-file-only-retest/RR388-V445-file-only-race.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-388/V445-file-only-retest/RR388-unmerged-candidate.patch.txt",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-388/V445-file-only-retest/RR388-file-only-race-runner.ps1.txt"
       ],
       "owner_verification": {
         "status": "pending",
@@ -18785,7 +18788,7 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-388",
+    "current_task": "RR-366",
     "execution_summary": {
       "PASS": 299,
       "BLOCKED": 9,

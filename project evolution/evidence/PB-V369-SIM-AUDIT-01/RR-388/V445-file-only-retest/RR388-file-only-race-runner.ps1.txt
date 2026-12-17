@@ -1,0 +1,87 @@
+param([string]$Mode,[string]$Work,[string]$Lane='')
+Set-StrictMode -Version Latest
+$ErrorActionPreference='Stop'
+$names=@('Write-NspActivationJson','Read-NspActivationJson','Get-NspJournalMember','Test-NspJournalTime','Assert-NspNoInterruptedActivation')
+function Read-Ast([string]$Path) {
+ $tokens=$null;$err=$null
+ $ast=[System.Management.Automation.Language.Parser]::ParseFile($Path,[ref]$tokens,[ref]$err)
+ if($err.Count){throw 'Exact source parse failed'}
+ return $ast
+}
+$actualOld=Join-Path $Work 'original/NSPPortfolio.Common.ps1'
+$actualCandidate=Join-Path $Work 'deploy-candidate/deployment/NSPPortfolio.Common.ps1'
+function Reader([string]$File,$Allow) {
+ $ast=Read-Ast $File
+ $f=@($ast.FindAll({param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -cin $Allow},$false))
+ if($f.Count -ne $Allow.Count){throw 'Unexpected function sample'}
+ return ($f|ForEach-Object {$_.Extent.Text}) -join [char]10
+}
+$terminal=Join-Path $Work 'race/activation-race.json.result'
+$Utc1='2026-03-10T13:00:00.0000000Z';$Utc2='2026-03-10T13:01:00.0000000Z';$Utc3='2026-03-10T13:02:00.0000000Z'
+$old='C:\DetachedSynthetic\previous';$next='C:\DetachedSynthetic\next'
+$prepared=[pscustomobject]@{status='PREPARED';old=$old;next=$next;priorRunning=$true;createdUtc=$Utc1}
+$healthy=[pscustomobject]@{status='HEALTHY';old=$old;next=$next;checkedUtc=$Utc2}
+$healthy2=[pscustomobject]@{status='HEALTHY';old=$old;next=$next;checkedUtc=$Utc3}
+$rollback=[pscustomobject]@{status='ROLLED_BACK_HEALTHY';old=$old;attempted=$next;reason='fixture recovery'}
+$writer=Reader $actualCandidate @('Write-NspActivationJson')
+$reader=Reader $actualCandidate $names
+$former=Reader $actualOld @('Assert-NspNoInterruptedActivation')
+if($Mode -ceq 'worker'){
+ if($Lane -cnotin @('A','B')){throw 'Expected lane A/B'}
+ . ([scriptblock]::Create($writer))
+ $witness=Join-Path $Work ('ready-'+$Lane);[IO.File]::WriteAllText($witness,'ready')
+ $gate=Join-Path $Work 'race-go'
+ $clock=[Diagnostics.Stopwatch]::StartNew()
+ while(![IO.File]::Exists($gate)){if($clock.ElapsedMilliseconds -gt 5000){throw 'Race gate not received'};Start-Sleep -Milliseconds 1}
+ $record=if($Lane -ceq 'A'){$healthy}else{$healthy2}
+ try{Write-NspActivationJson $terminal $record; "RESULT $Lane WIN"}
+ catch{if($_.Exception.Message -notmatch 'already exists|exist'){throw};"RESULT $Lane EXISTS"}
+ exit 0
+}
+if($Mode -ceq 'race-read'){
+ . ([scriptblock]::Create($reader))
+ Assert-NspNoInterruptedActivation (Split-Path -Parent $terminal)
+ $x=Read-NspActivationJson $terminal
+ if(!(Test-NspJournalTime $x.checkedUtc)){throw 'Broken atomic winner'}
+ if(@(Get-ChildItem -LiteralPath (Split-Path -Parent $terminal) -Filter '*.tmp' -Force).Count -ne 0){throw 'Temporary file leaked'}
+ $iso=([DateTimeOffset]$x.checkedUtc).UtcDateTime.ToString('O')
+ if($iso -cnotin @($Utc2,$Utc3)){throw 'Unexpected winner payload'}
+ $y=if($iso -ceq $Utc2){'A'}else{'B'}
+ [ordered]@{winner=$y;sha256=(Get-FileHash -LiteralPath $terminal -Algorithm SHA256).Hash.ToLowerInvariant();tempFiles=0;reader='healthy actual JSON'}|ConvertTo-Json -Compress
+ exit 0
+}
+if($Mode -cne 'fixture'){throw 'Expected fixture'}
+$proof=@()
+foreach($file in @('NSPPortfolio.Common.ps1','Activate-NSPPortfolioRelease.ps1','Test-NSPPortfolioPackage.ps1')){
+ [void](Read-Ast (Join-Path $Work ('original/'+$file)))
+ [void](Read-Ast (Join-Path $Work ('deploy-candidate/deployment/'+$file)))
+ $proof+=$file
+}
+function Invoke-Guard($Def,$Root) {
+ try{& ([scriptblock]::Create('param($dir)'+[char]10+$Def+[char]10+'Assert-NspNoInterruptedActivation $dir')) $Root;return 'ACCEPT'}
+ catch{if($_.Exception.Message -notlike 'Unresolved activation journal:*'){throw};return 'REFUSE'}
+}
+$records=@(
+ @{n='missing'; r=$null; old='REFUSE';new='REFUSE'},
+ @{n='empty bytes';r=''; old='ACCEPT';new='REFUSE'},
+ @{n='empty JSON';r='{}';old='ACCEPT';new='REFUSE'},
+ @{n='truncated JSON';r='{"status":"HEALTHY"';old='ACCEPT';new='REFUSE'},
+ @{n='valid current HEALTHY';r=($healthy|ConvertTo-Json -Compress);old='ACCEPT';new='ACCEPT'},
+ @{n='historical healthy rollback no result timestamp';r=($rollback|ConvertTo-Json -Compress);old='ACCEPT';new='ACCEPT'},
+ @{n='terminal unknown regular state';r='{"status":"PENDING"}';old='ACCEPT';new='REFUSE'},
+ @{n='unfinished NOT_ACCEPTED result';r=([pscustomobject]@{status='NOT_ACCEPTED';old=$old;attempted=$next;reason='fixture no outcome'}|ConvertTo-Json -Compress);old='ACCEPT';new='REFUSE'},
+ @{n='receipt for another ordinary attempted release';r=([pscustomobject]@{status='HEALTHY';old=$old;next='C:\DetachedSynthetic\other';checkedUtc=$Utc2}|ConvertTo-Json -Compress);old='ACCEPT';new='REFUSE'}
+)
+. ([scriptblock]::Create($writer))
+$i=0;$tested=@()
+foreach($c in $records){
+ $i++;$dir=Join-Path $Work ('fixture-'+$i);[void][IO.Directory]::CreateDirectory($dir);$journal=Join-Path $dir 'activation-local.json'
+ Write-NspActivationJson $journal $prepared
+ if($null -ne $c.r){[IO.File]::WriteAllText($journal+'.result',$c.r)}
+ $x=Invoke-Guard $former $dir;$y=Invoke-Guard $reader $dir
+ if($x -cne $c.old -or $y -cne $c.new){throw ("Unexpected guard result: "+$c.n+" old="+$x+" candidate="+$y)}
+ $tested+=@{name=$c.n;current=$x;candidate=$y}
+}
+$raceDir=Split-Path -Parent $terminal;[void][IO.Directory]::CreateDirectory($raceDir)
+Write-NspActivationJson (Join-Path $raceDir 'activation-race.json') $prepared
+[ordered]@{engine=$PSVersionTable.PSVersion.ToString();platform=$PSVersionTable.Platform;utc=[datetime]::UtcNow.ToString('o');parsedBothVersions=$proof;cases=$tested;activationInvoked=$false;filesOnly=$true}|ConvertTo-Json -Depth 5 -Compress
