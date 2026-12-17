@@ -1,0 +1,49 @@
+{
+  "task": "I18N-FR-046",
+  "timestamp": "2026-12-17T14:57:30.396Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "1313785ea1f3605462579d7c63854f4a44828277",
+  "status": "PASS",
+  "scope": "Verify labels on existing portfolio card actions: Open, Delete, Rename, Copy, Export portfolio, Print/PDF, including overflow; no new product change required.",
+  "trace": [
+    "the FR023/045 bridge uses scoped fixed chrome labels without rewriting name or handler",
+    "actual Chromium expanded a real project card, opened the menu and checked all six labels and visibility in both languages; clicked actual Open to verified Designer."
+  ],
+  "version": "479.0.0",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "shots": [
+      {
+        "scope": "en",
+        "commands": [
+          "Open",
+          "Delete",
+          "Rename",
+          "Copy",
+          "Export portfolio",
+          "Print / PDF"
+        ],
+        "samePortfolioName": true,
+        "sha256": "dfd337554204af7f9268caf619f7bbd77d1f693c726c332300b002896f843a4f"
+      },
+      {
+        "scope": "fa",
+        "commands": [
+          "باز کردن",
+          "حذف",
+          "تغییر نام",
+          "کپی",
+          "خروجی پورتفولیو",
+          "چاپ / PDF"
+        ],
+        "samePortfolioName": true,
+        "sha256": "b7fb1417b63f7e487446ad6ea5146d3738525447f377134f62e062cfadc3ab5c"
+      }
+    ],
+    "sixLabelsEachLanguage": true,
+    "actualOpenToDesigner": true,
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "limitations": "Only Open executed as a business action; destructive/rename/copy/export workflows and receipts are FR049/255; no print invoked."
+}
