@@ -1652,6 +1652,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const styleWeightOptions='.v93-style-library :is(select#v93-new-weight,select[data-v93-field=fontWeight]) option:is([value=normal],[value=bold])';
  const styleLibraryActions='.v93-style-library :is([data-v93-create],[data-v93-duplicate],[data-v93-delete],[data-ge13-layout-style],[data-ge27-reflow-style])';
  const fontPicker='[data-nsp-font-picker],dialog[data-font-dialog] :is(h3,label,input,textarea,select,p,summary,button)';
+ const componentLifecycle='section[data-nsp-component-editor] button:is([data-nsp-def-action="toggle"],[data-nsp-def-action="dependencies"]),.nsp-g05-tools button[data-nsp-upgrade-action=link],#v137-menu button[data-v137-action=detach-component]';
  const nspEditorLabel='section[data-nsp-component-editor] [data-pb-nsp-editor-label]';
  const nspEditorBase='section[data-nsp-component-editor] :is([data-pb-nsp-base-type],select[data-nsp-def-base] option)';
  const nspEditorEnglish:Readonly<Record<string,string>>={title:'Component Editor',intro:'Edit the appearance in the Page Designer. Hotel data and connection logic do not change. The standalone version does not provide server-side administrator authentication.',base:'Base Type',name:'Name',actions:'Actions',variant:'Variant:',tip:'Double-click a row to edit. Appearance changes do not automatically update older instances. An in-use definition can be deactivated, not deleted.'};
@@ -1670,7 +1671,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const portfolioPageControls='.v223-pf-tree .v225-no-pages,.v223-pf-tree .v232-page-row,.v223-pf-tree .v232-open-page,.v223-pf-tree [data-pb-page-template-status]';
  const portfolioCounts='.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]';
  const dictionary=en?words:faControls;
- const selectors=en?[tools,templateSearch,imageEditor,imageCount,styleLibraryGuide,styleLibraryField,styleWeightOptions,styleLibraryActions,styleEmpty,styleNameExample,fontPicker,nspEditorLabel,componentHelp,componentActions,componentStatuses,componentsCount,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools+','+imageCount+','+imageEditor+','+builtinComponentName+','+nspEditorBase;
+ const selectors=en?[tools,templateSearch,imageEditor,imageCount,styleLibraryGuide,styleLibraryField,styleWeightOptions,styleLibraryActions,styleEmpty,styleNameExample,fontPicker,componentLifecycle,nspEditorLabel,componentHelp,componentActions,componentStatuses,componentsCount,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools+','+imageCount+','+imageEditor+','+builtinComponentName+','+nspEditorBase;
  // Treat every authored editing subtree as content, including empty and
  // plaintext-only contenteditable. Inherited editing can start at the host.
  const protectedContent='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable],.pb-source';
@@ -1695,6 +1696,12 @@ function translateTools(host:HTMLElement,en:boolean){
   return Object.hasOwn(dictionary,label)?dictionary[label]:!en&&Object.hasOwn(officePersian,label)?officePersian[label]:en&&label.startsWith(usedPrefix)?'Reassign these pages first — '+label.slice(usedPrefix.length):label;
  };
  function uiText(el:Element,label:string){
+  if(en&&el.matches(componentLifecycle)){
+   if(el.matches('[data-nsp-def-action=dependencies]'))return 'Dependencies';
+   if(el.matches('[data-nsp-def-action=toggle]'))return el.closest('tr')?.querySelector('[data-pb-component-status]')?.getAttribute('data-pb-component-status')==='draft'?'Publish':'Deactivate';
+   if(el.matches('[data-v137-action=detach-component]'))return 'Detach Component';
+   if(el instanceof HTMLButtonElement&&el.matches('[data-nsp-upgrade-action=link]'))return el.value==='pinned'?'Pin Displayed Revision':'Link This Instance Live';
+  }
   if(en&&el.matches(nspEditorLabel)){
    const item=el.getAttribute('data-pb-nsp-editor-label')??'';
    if(Object.hasOwn(nspEditorEnglish,item))return nspEditorEnglish[item];

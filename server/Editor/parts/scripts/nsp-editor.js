@@ -126,11 +126,11 @@
   for(const row of diff.changed)lines.push(describe(row.after)+': '+[...row.geometry,...row.fields,row.orderChanged?'ترتیب':''].filter(Boolean).join('، '));
   return lines.join('\n');
  }
- function showDetails(title,body){
-  const dialog=document.createElement('dialog');dialog.className='nsp-g05-dialog no-print';dialog.dir='rtl';
+ function showDetails(title,body,english=false){
+  const dialog=document.createElement('dialog');dialog.className='nsp-g05-dialog no-print';dialog.dir=english?'ltr':'rtl';
   const h=document.createElement('h3');h.textContent=title;
   const report=document.createElement('pre');report.textContent=body;
-  const close=document.createElement('button');close.className='btn';close.textContent='بستن';close.onclick=()=>dialog.close();
+  const close=document.createElement('button');close.className='btn';close.textContent=english?'Close':'بستن';close.onclick=()=>dialog.close();
   dialog.append(h,report,close);dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);
   try{dialog.showModal();}catch{dialog.remove();alert(body);}
  }
@@ -283,16 +283,17 @@
  }
  function dependencyReport(id){
   const d=lookup(id);if(!d)return;
+  const english=document.body.lang==='en',comma=english?', ':'، ';
   const lines=[];
   for(const p of state.portfolios||[]){
    const pages=(p.pages||[]).filter(pg=>[...(pg.visualObjects||[]),...(pg.snapshot?.objects||[])].some(o=>refers(o,id)));
    if(pages.length||V.editor.nspHistoryUses?.(p,o=>refers(o,id)))
-    lines.push(p.name+': '+(pages.map(pg=>pg.title||pg.id).join('، ')||'در تاریخچه/Clipboard'));
+    lines.push(p.name+': '+(pages.map(pg=>pg.title||pg.id).join(comma)||(english?'In history or clipboard':'در تاریخچه یا کلیپ‌بورد')));
   }
-  lines.push('Variants: '+(revisions.siblings(list(),d).map(x=>x.name+' v'+x.nspVersion).join('، ')||'—'));
-  lines.push('دارایی‌های تعریف (جاری+آرشیو): '+v111AssetIds({definition:d}).size);
-  lines.push('این تعریف از دادهٔ هتل همان پورتفولیو استفاده می‌کند؛ در تعریف هتل، کامپوننت مشترک تو در تو مجاز نیست.');
-  showDetails('وابستگی‌های '+d.name,lines.join('\n'));
+  lines.push((english?'Variants: ':'گونه‌ها: ')+(revisions.siblings(list(),d).map(x=>x.name+' v'+x.nspVersion).join(comma)||'—'));
+  lines.push((english?'Definition assets (current and archived): ':'دارایی‌های تعریف (جاری و آرشیوی): ')+v111AssetIds({definition:d}).size);
+  lines.push(english?'This definition uses hotel data from the same portfolio. Nested shared components are not allowed in hotel definitions.':'این تعریف از دادهٔ هتل همان پورتفولیو استفاده می‌کند؛ در تعریف هتل، کامپوننت مشترک تو در تو مجاز نیست.');
+  showDetails((english?'Dependencies: ':'وابستگی‌های ')+d.name,lines.join('\n'),english);
  }
  async function toggle(id){
   const d=custom().find(o=>o.id===id);if(isBuiltin(id)||!d||!allowed()||!await write(existing().map(o=>o===d?{...o,nspStatus:d.nspStatus==='published'?'draft':'published'}:o)))return false;

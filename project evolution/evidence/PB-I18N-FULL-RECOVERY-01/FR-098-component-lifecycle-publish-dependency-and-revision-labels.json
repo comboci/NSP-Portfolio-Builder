@@ -1,0 +1,140 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-098",
+  "observedMainSha": "14da6aa4e0eb5a7751dc9646600b538aed9d5278",
+  "timestamp": "2026-12-17T19:42:23.136Z",
+  "version": "V518",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "518.0.0",
+    "managedInputSha256": "0674ca3857727e9ffb1f7116e7682c481456502584cfdfa14df0e071e31c5af5",
+    "editorInputSha256": "1d11c495506f87293216579cb1e1004921b60d9a100b679ec5e7069aac5aba27",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "edb321941c7a0a19d2e7fc89564a1fc22ae7fdbbfbb23ad97f20be02ec41ebf1"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr098-en-dependency-report",
+        "caption": "Real dependency report uses English without translating the user-defined variant.",
+        "sha256": "32434a9f704fef2d1d49f91e7567c1e0796b9492d90c4f4fb3a21cf3270c196d"
+      },
+      {
+        "test": "fr098-fa-dependency-report",
+        "caption": "The same live dependency report in Persian with preserved user text.",
+        "sha256": "4200d96047d5258aa45bd31cfb1ec23b8ba7f546ff4d2f1dff6813d219868fd1"
+      },
+      {
+        "test": "fr098-en-pin-revision",
+        "caption": "Revision link policy command on a real Hotel Names object.",
+        "sha256": "42f0caf5c81f0e0a5eda7b2c5cf4be439af211650216db31fc18f70cbec510b7"
+      },
+      {
+        "test": "fr098-fa-pin-revision",
+        "caption": "The same policy action in Persian on the same object.",
+        "sha256": "60dde451212b104a47f84d36c56420b237f221d269dd4e326400848a31ced2b5"
+      },
+      {
+        "test": "fr098-en-detach-component",
+        "caption": "Detach command on a genuinely converted common component.",
+        "sha256": "2faa7c2fd75d3c9685b75e35cdad7a805c74a6a84752024d1c83ccf1761bd9ed"
+      },
+      {
+        "test": "fr098-fa-detach-component",
+        "caption": "The same action is visible in Persian for the same component.",
+        "sha256": "5b260b35e1f66cfa2c47aa35f0c1d07117012d6e46286b9ec958d5e6ccd35ab9"
+      },
+      {
+        "test": "fr098-en-actual-pin-label",
+        "caption": "A persisted synthetic live instance offers the real Pin Displayed Revision action.",
+        "sha256": "f94d62e738861d1882cb56c35d35af60ff64ad6642199b40972c826b6c9e31d3"
+      },
+      {
+        "test": "fr098-fa-actual-pin-label",
+        "caption": "The same pin-revision action localized in Persian on a persisted live instance.",
+        "sha256": "2e592553830f03cb30966589a1fc8fa2d88f3cf1616c7efb23bd1a85981df2ea"
+      }
+    ],
+    "actualPublishAndDeactivate": true,
+    "dependenciesBothLocales": true,
+    "revisionLinkAndPinLabelsBothLocales": true,
+    "detachLabelsBothLocales": true,
+    "pinAndDetachMutationScope": "UI label acceptance only; actual permission, linked child and mutation regressions are separate functional gates."
+  },
+  "source": [
+    "server/Editor/parts/scripts/nsp-editor.js (dependency report with locale-based formatting, user names preserved)",
+    "server/Frontend/src/language.tsx (stable action bindings; browser tests on both revision modes)"
+  ],
+  "files": [
+    {
+      "path": "server/Editor/parts/scripts/nsp-editor.js",
+      "before": "2694f0293519824f1ae1dd8c5d87677214f5aff2"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "c1effc646752592fd019cd8c92948c1bdd8e3492"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "6e5cef335c6fd63e3c6868b5ec7c57efb918d371"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "570cdc403e06d73e5057c20f296cedc3238d1b4b"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "48fa4cdfa894ae03cbe1f3bcb42fc6e0c6ed6973"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "3286bc72c0a4c179d247d7ceafab62bed0d0c8fc"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr098-en-dependency-report.png",
+      "sha256": "32434a9f704fef2d1d49f91e7567c1e0796b9492d90c4f4fb3a21cf3270c196d",
+      "caption": "Real dependency report uses English without translating the user-defined variant."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr098-fa-dependency-report.png",
+      "sha256": "4200d96047d5258aa45bd31cfb1ec23b8ba7f546ff4d2f1dff6813d219868fd1",
+      "caption": "The same live dependency report in Persian with preserved user text."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr098-en-pin-revision.png",
+      "sha256": "42f0caf5c81f0e0a5eda7b2c5cf4be439af211650216db31fc18f70cbec510b7",
+      "caption": "Revision link policy command on a real Hotel Names object."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr098-fa-pin-revision.png",
+      "sha256": "60dde451212b104a47f84d36c56420b237f221d269dd4e326400848a31ced2b5",
+      "caption": "The same policy action in Persian on the same object."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr098-en-detach-component.png",
+      "sha256": "2faa7c2fd75d3c9685b75e35cdad7a805c74a6a84752024d1c83ccf1761bd9ed",
+      "caption": "Detach command on a genuinely converted common component."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr098-fa-detach-component.png",
+      "sha256": "5b260b35e1f66cfa2c47aa35f0c1d07117012d6e46286b9ec958d5e6ccd35ab9",
+      "caption": "The same action is visible in Persian for the same component."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr098-en-actual-pin-label.png",
+      "sha256": "f94d62e738861d1882cb56c35d35af60ff64ad6642199b40972c826b6c9e31d3",
+      "caption": "A persisted synthetic live instance offers the real Pin Displayed Revision action."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr098-fa-actual-pin-label.png",
+      "sha256": "2e592553830f03cb30966589a1fc8fa2d88f3cf1616c7efb23bd1a85981df2ea",
+      "caption": "The same pin-revision action localized in Persian on a persisted live instance."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
