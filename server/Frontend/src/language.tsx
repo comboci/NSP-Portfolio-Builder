@@ -808,6 +808,9 @@ const words:Record<string,string>={
  "استایل جدید": "New style",
  "فونت": "Font",
  "اندازه": "Size",
+ "مکان": "Position",
+ "مکان (px)": "Position (px)",
+ "اندازه (px)": "Size (px)",
  "رنگ": "Color",
  "بارگذاری صفحات و آماده‌سازی محیط طراحی": "Loading pages and preparing designer",
  "در حال باز کردن پورتفولیو…": "Opening portfolio…",
@@ -1692,6 +1695,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const defaultNameLabels='.v85-thumb-meta b > span[data-pb-default-name-en],.v223-pf-tree .v272-pf-name[data-pb-default-name-en],.v223-pf-tree .v225-page-link > span[data-pb-default-name-en],.v206-library [data-pb-template-group-name-en]';
  const pageUI=[defaultNameLabels,'.v283-pinbar > span','.v284-toolbar','.v284-toolbar [role="group"]','.v85-sidebar','.v85-sidebar-head > strong','.v85-sidebar-head > small','.v85-pages-bar > span','[data-v85-move]','[data-v85-page]','[data-v244-format]','.v283-dock-pin','.v283-edge-tab','.v287-current-page > span','.v288-edit-visible'].join(',');
  const propertyUI=[
+  '.object-property-pair','.object-property-pair > span',
   '[data-v18-reset-style]','.v20-orientation span','.nsp-map-section p.muted','[data-nsp-map-refresh]','label > span:first-child','h4','.nsp-map-section > summary','.nsp-property > button','button[data-v13-action]',
   'button[data-v137-action]','[data-nsp-control-properties] button','[data-nsp-control-properties] p.muted',
   '[data-v13-property]','[data-nsp-hprop]','[data-nsp-website-capture-policy]',
