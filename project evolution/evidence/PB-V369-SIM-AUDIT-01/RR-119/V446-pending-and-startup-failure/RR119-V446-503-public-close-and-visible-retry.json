@@ -1,0 +1,324 @@
+{
+  "task": "RR119",
+  "product": "6f86da1e6e46ce83689c6dd24bbbaece85f7cf51",
+  "tree": "5663f27153b9bab5a42479f13c50c8cd99a10f3a",
+  "baseline": "930259091d1758608ed5bc5d0526383d04752da5",
+  "kind": "exact V446 native repeat: recovery action actual product button reloads host document, not scoped retry. Startup 503 was fixture transport after real backend 200. Same document close returned false with sibling alive; after full retry both recovered and unmounted normally. SQLite no writes throughout.",
+  "artifactManifestRecords": 16,
+  "editorInputSha256": "36bd2c73f634c101d0b2cc3d3af87d2bc3f7aac73815dd1e6d924cadf731a39a",
+  "nativePackageDigest": "7036cc6a2016a1ddbab981e4894f9cc19b2313b6ebd5de0f8c4a46fb18baa94e",
+  "rr": {
+    "status": "OBSERVED",
+    "attempt": "native-lifecycle",
+    "artifactSHA256": "7c5ed20ed23dcd2730727a17bef3579b941a39b45388fc5ce569d5cca18262df",
+    "seedSha": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+    "results": {
+      "before": {
+        "revision": 5,
+        "workspace": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+        "page": "9fca2ed1f5fdd9128779121e6294303e52e337f9ac40fa9adfdad04c5a4c132a",
+        "asset": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "integrity": "ok",
+        "fk": []
+      },
+      "authoritativeModule": "4fafd839d7379231fdefd457438b32dabfdd075537dbc313f4c8f25907015c24",
+      "fixtureBundle": "72165aca1b2212bbda36fcdfbdf36cfef752b8359112b2ff0e64529091851b58",
+      "failedStartup": {
+        "view": {
+          "a": {
+            "children": 26,
+            "root": true,
+            "loading": false,
+            "recovery": true,
+            "headings": [
+              "بازیابی منبع ذخیره‌سازی"
+            ]
+          },
+          "b": {
+            "children": 29,
+            "root": true,
+            "loading": false,
+            "recovery": false,
+            "headings": [
+              "داشبورد پورتفولیو"
+            ]
+          }
+        },
+        "db": {
+          "revision": 5,
+          "workspace": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "page": "9fca2ed1f5fdd9128779121e6294303e52e337f9ac40fa9adfdad04c5a4c132a",
+          "asset": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "integrity": "ok",
+          "fk": []
+        }
+      },
+      "publicCloseDenied": {
+        "view": {
+          "a": {
+            "children": 26,
+            "root": true,
+            "loading": false,
+            "recovery": true,
+            "headings": [
+              "بازیابی منبع ذخیره‌سازی"
+            ]
+          },
+          "b": {
+            "children": 29,
+            "root": true,
+            "loading": false,
+            "recovery": false,
+            "headings": [
+              "داشبورد پورتفولیو"
+            ]
+          }
+        },
+        "db": {
+          "revision": 5,
+          "workspace": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "page": "9fca2ed1f5fdd9128779121e6294303e52e337f9ac40fa9adfdad04c5a4c132a",
+          "asset": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "integrity": "ok",
+          "fk": []
+        },
+        "trace": [
+          {
+            "id": "b",
+            "generation": 1,
+            "path": "/api/v1/workspace",
+            "method": "GET",
+            "event": "start"
+          },
+          {
+            "id": "b",
+            "generation": 1,
+            "path": "/api/v1/workspace",
+            "method": "GET",
+            "event": "actual-status",
+            "status": 200
+          },
+          {
+            "id": "a",
+            "generation": 1,
+            "path": "/api/v1/workspace",
+            "method": "GET",
+            "event": "start"
+          },
+          {
+            "id": "a",
+            "generation": 1,
+            "path": "/api/v1/workspace",
+            "method": "GET",
+            "event": "actual-status",
+            "status": 200
+          },
+          {
+            "id": "a",
+            "generation": 1,
+            "path": "/api/v1/workspace",
+            "method": "GET",
+            "event": "local-transport-failure",
+            "status": 503
+          },
+          {
+            "id": "a",
+            "event": "unmount",
+            "ok": false
+          }
+        ],
+        "postCloseHostCounter": 1
+      },
+      "retryEntry": {
+        "visibleProductRecoveryRetry": true
+      },
+      "resumed": {
+        "via": "stock visible product retry",
+        "view": {
+          "a": {
+            "children": 29,
+            "root": true,
+            "loading": false,
+            "recovery": false,
+            "headings": [
+              "داشبورد پورتفولیو"
+            ]
+          },
+          "b": {
+            "children": 29,
+            "root": true,
+            "loading": false,
+            "recovery": false,
+            "headings": [
+              "داشبورد پورتفولیو"
+            ]
+          }
+        },
+        "db": {
+          "revision": 5,
+          "workspace": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "page": "9fca2ed1f5fdd9128779121e6294303e52e337f9ac40fa9adfdad04c5a4c132a",
+          "asset": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "integrity": "ok",
+          "fk": []
+        },
+        "trace": [
+          {
+            "id": "b",
+            "generation": 1,
+            "path": "/api/v1/workspace",
+            "method": "GET",
+            "event": "start"
+          },
+          {
+            "id": "a",
+            "generation": 1,
+            "path": "/api/v1/workspace",
+            "method": "GET",
+            "event": "start"
+          },
+          {
+            "id": "b",
+            "generation": 1,
+            "path": "/api/v1/workspace",
+            "method": "GET",
+            "event": "actual-status",
+            "status": 200
+          },
+          {
+            "id": "a",
+            "generation": 1,
+            "path": "/api/v1/workspace",
+            "method": "GET",
+            "event": "actual-status",
+            "status": 200
+          }
+        ]
+      },
+      "after": {
+        "view": {
+          "a": {
+            "children": 0,
+            "root": false,
+            "loading": false,
+            "recovery": false,
+            "headings": []
+          },
+          "b": {
+            "children": 0,
+            "root": false,
+            "loading": false,
+            "recovery": false,
+            "headings": []
+          }
+        },
+        "db": {
+          "revision": 5,
+          "workspace": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "page": "9fca2ed1f5fdd9128779121e6294303e52e337f9ac40fa9adfdad04c5a4c132a",
+          "asset": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "integrity": "ok",
+          "fk": []
+        },
+        "trace": [
+          {
+            "id": "b",
+            "generation": 1,
+            "path": "/api/v1/workspace",
+            "method": "GET",
+            "event": "start"
+          },
+          {
+            "id": "a",
+            "generation": 1,
+            "path": "/api/v1/workspace",
+            "method": "GET",
+            "event": "start"
+          },
+          {
+            "id": "b",
+            "generation": 1,
+            "path": "/api/v1/workspace",
+            "method": "GET",
+            "event": "actual-status",
+            "status": 200
+          },
+          {
+            "id": "a",
+            "generation": 1,
+            "path": "/api/v1/workspace",
+            "method": "GET",
+            "event": "actual-status",
+            "status": 200
+          },
+          {
+            "id": "a",
+            "event": "unmount",
+            "ok": true
+          },
+          {
+            "id": "b",
+            "event": "unmount",
+            "ok": true
+          }
+        ]
+      }
+    },
+    "screenshots": [
+      {
+        "name": "03-owned-startup-503-recovery-peer-ready",
+        "bytes": 87675,
+        "sha256": "b1acd7dbd1dc3d6c105779d4e618c14b11309eb54228fd259eab553150905d42"
+      },
+      {
+        "name": "04-explicit-failed-start-unmount-false",
+        "bytes": 87730,
+        "sha256": "66160e890f13c1fd9e29f4108ec5a227e3e80f9b86b4fa14f22dc1a860feaca2"
+      },
+      {
+        "name": "05-two-healthy-hosts-after-retry",
+        "bytes": 52862,
+        "sha256": "ed999230b87f114295f02a87fd12b40bd6aac219776d14f59a843c66a0450025"
+      }
+    ],
+    "network": [],
+    "pageErrors": [],
+    "health": {
+      "status": "ready",
+      "service": "NSP.Portfolio.Server",
+      "schema": 3,
+      "databaseProvider": "SQLite",
+      "version": "446.0.0",
+      "browserVersion": 446,
+      "protocol": "http",
+      "releaseId": null,
+      "commit": null
+    },
+    "browser": "151.0.7922.34",
+    "integrity": "ok",
+    "foreignKeys": [],
+    "utc": "2026-12-17T05:26:21.945Z"
+  },
+  "imgs": {
+    "rr119-v446-failure-confirmation-03-owned-startup-503-recovery-peer-ready.png": {
+      "git": "814b3e4ebc6c177c84caa99c38da2cf0ce6d25c5",
+      "sha256": "aa2f5edecc03825a66710910b60099674705cacbb4f2201f5df2bfcbd9c8c78e",
+      "bytes": 28144
+    },
+    "rr119-v446-failure-confirmation-04-explicit-failed-start-unmount-false.png": {
+      "git": "88fe4f3f0b35aeeb049604c89d11656fac82ad2f",
+      "sha256": "27b3bdd0d2c22611d94e8d24aea024b6720725ce3b909400d82d72bde0331aac",
+      "bytes": 28694
+    },
+    "rr119-v446-failure-confirmation-05-two-healthy-hosts-after-retry.png": {
+      "git": "dbfa8407564b24958a234ed0b2b26783f4dae9f8",
+      "sha256": "b1459f7636aa43ee7f1120c121ece0bfc16601fe08305dc6ca9a3e96a9ff02c8",
+      "bytes": 17077
+    }
+  }
+}
