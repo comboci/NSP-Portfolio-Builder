@@ -326,7 +326,8 @@ function panel(o,off){
  if(supportsHotelPagination(o.nspBase)){check('صفحه‌بندی خودکار','paginate',v.paginate);f.append(btn('تولید / بازآرایی صفحات',()=>{void N.generateHotelPages?.(p,V.editor.currentPage()?.pageId,o.id);},{'data-nsp-generate-pages':o.id}),btn('مستقل‌سازی صفحات ادامه',()=>{void N.detachHotelPages?.(p,V.editor.currentPage()?.pageId,o.id);},{'data-nsp-detach-pages':o.id}));}
  if(o.nspBase==='hotelText'&&!o.hotelContextId){
   const editor=make('textarea',{rows:'6',placeholder:'هر هتل یک سطر','data-nsp-hprop':'manualText'});
-  editor.value=v.manualText;
+  // Serialize textarea content through the DOM before returning fieldset.outerHTML.
+  editor.defaultValue=v.manualText;
   field(f,'فهرست متنی هتل‌ها (هر هتل یک سطر)',editor);
   f.append(make('p',{class:'muted',text:'اینجا هتل‌ها را تایپ یا از فهرست کپی کنید. نمونه زرد فقط راهنماست و با انتخاب کنترل پنهان می‌شود. در صورت اتصال به رکوردهای هتل، رکوردها به‌جای این متن نمایش داده می‌شوند.'}));
  }

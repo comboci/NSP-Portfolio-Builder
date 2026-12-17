@@ -1722,6 +1722,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const defaultNameLabels='.v85-thumb-meta b > span[data-pb-default-name-en],.v223-pf-tree .v272-pf-name[data-pb-default-name-en],.v223-pf-tree .v225-page-link > span[data-pb-default-name-en],.v206-library [data-pb-template-group-name-en]';
  const pageUI=[defaultNameLabels,'.v283-pinbar > span','.v284-toolbar','.v284-toolbar [role="group"]','.v85-sidebar','.v85-sidebar-head > strong','.v85-sidebar-head > small','.v85-pages-bar > span','[data-v85-move]','[data-v85-page]','[data-v244-format]','.v283-dock-pin','.v283-edge-tab','.v287-current-page > span','.v288-edit-visible'].join(',');
  const propertyUI=[
+  '[data-nsp-hotel-props] p.muted,[data-nsp-hotel-props] details > summary',
   '[data-number-properties][aria-label]',
   '[data-ge06-panel] p,[data-ge06-panel] [data-ge06-result],[data-ge06-panel] button[data-ge06-action]',
   'select[data-v89-parent] option[value=""]','select[data-v89-parent] + .pb-ant-island .ant-select-selection-item',
@@ -1819,7 +1820,21 @@ function translateTools(host:HTMLElement,en:boolean){
   'bottom-left':'Bottom left','bottom-center':'Bottom center','bottom-right':'Bottom right',
   left:'Left',center:'Center',right:'Right',justify:'Justify',top:'Top',middle:'Middle',bottom:'Bottom',
  };
+ const hotelInspectorEnglish:Readonly<Record<string,string>>={
+  'اینجا هتل‌ها را تایپ یا از فهرست کپی کنید. نمونه زرد فقط راهنماست و با انتخاب کنترل پنهان می‌شود. در صورت اتصال به رکوردهای هتل، رکوردها به‌جای این متن نمایش داده می‌شوند.':'Type or paste one hotel per line. The yellow sample is a guide and hides when you select the control. Linked hotel records replace this text in the output.',
+  'نام هتل':'Hotel name','ستاره‌ها':'Stars','سال اجرا':'Project year','توضیح':'Description','متن رزومه':'Portfolio text',
+  'سفارشی':'Custom','نام و ستاره':'Name and stars','نام و شهر':'Name and city','نام، شهر و ستاره':'Name, city and stars',
+  'نام و سال':'Name and year','نام، شهر و سال':'Name, city and year','بدون':'None',
+  'جداکننده':'Separator','نمایش ستاره':'Star display','تعداد در پرانتز':'Count in parentheses','نماد ستاره':'Star symbols','چندخطی':'Multiline',
+  'Variant / نسخه و Override نمونه':'Variant, revision and instance overrides',
+ };
  function uiText(el:Element,label:string){
+  if(el.closest('[data-v16-panel=properties] [data-nsp-hotel-props]')){
+   if(en&&el.matches('p.muted,label,label > span,details > summary,select[data-nsp-hprop]:is([data-nsp-hprop=preset],[data-nsp-hprop=bullet],[data-nsp-hprop=starsFormat]) option,select[data-nsp-hprop]:is([data-nsp-hprop=preset],[data-nsp-hprop=bullet],[data-nsp-hprop=starsFormat]) + .pb-ant-island .ant-select-selection-item')&&
+      Object.hasOwn(hotelInspectorEnglish,label))return hotelInspectorEnglish[label];
+   if(!en&&el.matches('label,label > span')&&label==='Bullet')return 'نشانهٔ فهرست';
+   if(!en&&el.matches('details > summary')&&label==='Variant / نسخه و Override نمونه')return 'گونه، نسخه و تنظیمات اختصاصی نمونه';
+  }
   if(en&&el instanceof HTMLOptionElement&&el.matches('[data-number-properties] select:is([name=pageNumberPosition],[name=textAlign],[name=verticalAlign]) option')&&
      label===el.value&&Object.hasOwn(pageNumberEnglishDisplay,el.value))return pageNumberEnglishDisplay[el.value];
   if(en&&el.matches('[data-number-properties]')&&label==='ویژگی‌های شماره صفحه')return 'Page number properties';
