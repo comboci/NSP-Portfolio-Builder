@@ -1,0 +1,893 @@
+{
+  "task": "RR-416",
+  "product": {
+    "version": "V446",
+    "git": "6f86da1e6e46ce83689c6dd24bbbaece85f7cf51",
+    "tree": "5663f27153b9bab5a42479f13c50c8cd99a10f3a",
+    "editorInputSha256": "36bd2c73f634c101d0b2cc3d3af87d2bc3f7aac73815dd1e6d924cadf731a39a",
+    "nativeManifestRecords": 16
+  },
+  "qualification": "Actual Chromium and real isolated schema-3 SQLite. CDP synthesizes Persian composition, not physical OS IME. Trusted pointer and standard keyboard UI actions. No external, Office, production, or source change.",
+  "strict": "BLOCKED: no ordinary reachable preedit reset caller or physical Windows IME proof.",
+  "captures": {
+    "V446-Persian-active-preedit.png": {
+      "git": "3f6491ee6172346f65f7a5f2f6bd2d327841756b",
+      "sha256": "adad7cca6bb4aedd64298160d4229436aa6c02e09c49d0658b2dde7877fe30a5",
+      "bytes": 2559
+    },
+    "V446-Persian-preedit-after-sibling-context.png": {
+      "git": "12b715f336b8497869849478c98ff55e41b29573",
+      "sha256": "b4ec6b5cb8291277ea0891f711c67cfd8199d0418c71b98018c99c38300314b0",
+      "bytes": 3294
+    },
+    "V446-explicit-discard-original-text.png": {
+      "git": "b4c14b140324221e727f0efc4d3c9be2d65a4adb",
+      "sha256": "f4ffa80d711a568b5a9060b1945e5b189a4a6c577bad1aa6cec1bd1e6a0bbbf4",
+      "bytes": 1889
+    },
+    "V446-saved-Persian-after-fresh-reload.png": {
+      "git": "ea6423757e04eae02e1f2d132d96f7ff4ce126d6",
+      "sha256": "287f9c64bdb31e2f3f3a24f6446ff655c50784136bda74cc21b2a53030e267b3",
+      "bytes": 2316
+    },
+    "lock": [
+      {
+        "name": "rr416-lock-V446-after-first-lock-gesture.png",
+        "git": "519f90d8f8f16fab735c27c8dfcd00a5b6b3a43e",
+        "sha256": "e48b23c7ebec72d03564ebd94c51eded7dd1ebf01fbabb58528a5a2bc96a8e6b",
+        "size": 2282
+      },
+      {
+        "name": "rr416-lock-V446-clean-lock-keeps-exact-text.png",
+        "git": "971637fd126d73ea4c66081172d87efd64ba2fdf",
+        "sha256": "96c7bd8ba1151b670f573e8782d8d7ab59748511596ad158caccfdf0bce7cc3f",
+        "size": 2229
+      },
+      {
+        "name": "rr416-lock-V446-preedit-before-ordinary-lock.png",
+        "git": "9a3e2cd94021db97c30ea05306c1e29d8cc99fa7",
+        "sha256": "a1aa36d0de4be2a9b25c754f36f098fc5b9156cd3d0bcc76669890ba560f5a18",
+        "size": 2246
+      }
+    ]
+  },
+  "lanes": [
+    {
+      "label": "True pending/context and post-composition explicit discard; later unpinned Layers harness stopped",
+      "utc": "2026-12-17T05:18:11.061Z",
+      "browser": "151.0.7922.34",
+      "health": {
+        "status": "ready",
+        "service": "NSP.Portfolio.Server",
+        "schema": 3,
+        "databaseProvider": "SQLite",
+        "version": "446.0.0",
+        "browserVersion": 446,
+        "protocol": "http",
+        "releaseId": null,
+        "commit": null
+      },
+      "seedSha": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+      "nativeArtifact": "284c06d56ed61d708701019968f3da58fb0ccec87ea9539b1662d34bb999a69d",
+      "writer": [],
+      "results": {
+        "seed": {
+          "rev": 5,
+          "pageRevisions": [
+            [
+              "rr117-page",
+              null
+            ],
+            [
+              "rr117-second",
+              null
+            ]
+          ],
+          "count": 2,
+          "peerDigest": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "inactiveDigest": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+          "existingObjects": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+          "edges": [],
+          "assets": []
+        },
+        "preedit": {
+          "eventWitness": [
+            {
+              "type": "compositionstart",
+              "trust": true,
+              "data": "متن شاهد ۱۱۷",
+              "key": null,
+              "isComposing": null,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 2558
+            },
+            {
+              "type": "compositionupdate",
+              "trust": true,
+              "data": "پیش‌نویس فارسی هنگام تغییر صفحه",
+              "key": null,
+              "isComposing": null,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 2626
+            },
+            {
+              "type": "beforeinput",
+              "trust": true,
+              "data": "پیش‌نویس فارسی هنگام تغییر صفحه",
+              "key": null,
+              "isComposing": true,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 2627
+            },
+            {
+              "type": "input",
+              "trust": true,
+              "data": "پیش‌نویس فارسی هنگام تغییر صفحه",
+              "key": null,
+              "isComposing": true,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 2629
+            }
+          ],
+          "realVisible": true,
+          "text": "پیش‌نویس فارسی هنگام تغییر صفحه",
+          "expected": "پیش‌نویس فارسی هنگام تغییر صفحه"
+        },
+        "pendingContext": {
+          "actual": {
+            "x": 1153.5,
+            "y": 434,
+            "id": "rr117-sibling"
+          },
+          "observed": [
+            {
+              "type": "compositionstart",
+              "trust": true,
+              "data": "متن شاهد ۱۱۷",
+              "key": null,
+              "isComposing": null,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 2558
+            },
+            {
+              "type": "compositionupdate",
+              "trust": true,
+              "data": "پیش‌نویس فارسی هنگام تغییر صفحه",
+              "key": null,
+              "isComposing": null,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 2626
+            },
+            {
+              "type": "beforeinput",
+              "trust": true,
+              "data": "پیش‌نویس فارسی هنگام تغییر صفحه",
+              "key": null,
+              "isComposing": true,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 2627
+            },
+            {
+              "type": "input",
+              "trust": true,
+              "data": "پیش‌نویس فارسی هنگام تغییر صفحه",
+              "key": null,
+              "isComposing": true,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 2629
+            },
+            {
+              "type": "pointerdown",
+              "trust": true,
+              "data": null,
+              "key": null,
+              "isComposing": null,
+              "obj": "rr117-sibling",
+              "button": 2,
+              "when": 2976
+            },
+            {
+              "type": "contextmenu",
+              "trust": true,
+              "data": null,
+              "key": null,
+              "isComposing": null,
+              "obj": "rr117-sibling",
+              "button": 2,
+              "when": 2976
+            }
+          ],
+          "sql": {
+            "rev": 5,
+            "pageRevisions": [
+              [
+                "rr117-page",
+                null
+              ],
+              [
+                "rr117-second",
+                null
+              ]
+            ],
+            "count": 2,
+            "peerDigest": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+            "inactiveDigest": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+            "existingObjects": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+            "edges": [],
+            "assets": [],
+            "target": {
+              "id": "rr117-target",
+              "type": "text",
+              "name": "عنصر",
+              "color": "#152638",
+              "text": "متن شاهد ۱۱۷",
+              "x": 78,
+              "y": 90,
+              "w": 145,
+              "h": 46,
+              "background": "#e1eff8",
+              "fontFamily": "Tahoma",
+              "fontSize": 18,
+              "textAlign": "right",
+              "direction": "rtl",
+              "visible": true,
+              "locked": false
+            }
+          },
+          "visibleInline": true,
+          "noWrites": true
+        },
+        "explicitDiscard": {
+          "ending": {
+            "type": "compositionend",
+            "trust": false,
+            "data": "پیش‌نویس فارسی هنگام تغییر صفحه",
+            "key": null,
+            "isComposing": null,
+            "obj": "rr117-target",
+            "button": null,
+            "when": 3432
+          },
+          "state": {
+            "rev": 5,
+            "pageRevisions": [
+              [
+                "rr117-page",
+                null
+              ],
+              [
+                "rr117-second",
+                null
+              ]
+            ],
+            "count": 2,
+            "peerDigest": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+            "inactiveDigest": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+            "existingObjects": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+            "edges": [],
+            "assets": [],
+            "target": {
+              "id": "rr117-target",
+              "type": "text",
+              "name": "عنصر",
+              "color": "#152638",
+              "text": "متن شاهد ۱۱۷",
+              "x": 78,
+              "y": 90,
+              "w": 145,
+              "h": 46,
+              "background": "#e1eff8",
+              "fontFamily": "Tahoma",
+              "fontSize": 18,
+              "textAlign": "right",
+              "direction": "rtl",
+              "visible": true,
+              "locked": false
+            }
+          },
+          "writes": 0
+        }
+      },
+      "pageErrors": []
+    },
+    {
+      "label": "Fresh final save and fresh reload",
+      "utc": "2026-12-17T05:19:15.546Z",
+      "browser": "151.0.7922.34",
+      "health": {
+        "status": "ready",
+        "service": "NSP.Portfolio.Server",
+        "schema": 3,
+        "databaseProvider": "SQLite",
+        "version": "446.0.0",
+        "browserVersion": 446,
+        "protocol": "http",
+        "releaseId": null,
+        "commit": null
+      },
+      "seedSha": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+      "nativeArtifact": "b386a235f0ef0e1fbd1044da3fcce3bae364c2d002c9f7be2b4e5866bdf779ed",
+      "writer": [
+        {
+          "method": "PUT",
+          "path": "/api/v1/pages",
+          "status": 200
+        }
+      ],
+      "results": {
+        "seed": {
+          "rev": 5,
+          "pageRevisions": [
+            [
+              "rr117-page",
+              null
+            ],
+            [
+              "rr117-second",
+              null
+            ]
+          ],
+          "count": 2,
+          "peerDigest": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "inactiveDigest": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+          "existingObjects": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+          "edges": [],
+          "assets": []
+        },
+        "finalSave": {
+          "ack": {
+            "revision": 6,
+            "path": "/api/v1/pages"
+          },
+          "events": [
+            {
+              "type": "compositionstart",
+              "trust": true,
+              "data": "متن شاهد ۱۱۷",
+              "key": null,
+              "isComposing": null,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 2605
+            },
+            {
+              "type": "compositionupdate",
+              "trust": true,
+              "data": "متن فارسی نهایی با نیم‌فاصله",
+              "key": null,
+              "isComposing": null,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 2670
+            },
+            {
+              "type": "beforeinput",
+              "trust": true,
+              "data": "متن فارسی نهایی با نیم‌فاصله",
+              "key": null,
+              "isComposing": true,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 2672
+            },
+            {
+              "type": "input",
+              "trust": true,
+              "data": "متن فارسی نهایی با نیم‌فاصله",
+              "key": null,
+              "isComposing": true,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 2673
+            },
+            {
+              "type": "compositionupdate",
+              "trust": true,
+              "data": "متن فارسی نهایی با نیم‌فاصله",
+              "key": null,
+              "isComposing": null,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 3007
+            },
+            {
+              "type": "beforeinput",
+              "trust": true,
+              "data": "متن فارسی نهایی با نیم‌فاصله",
+              "key": null,
+              "isComposing": true,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 3007
+            },
+            {
+              "type": "input",
+              "trust": true,
+              "data": "متن فارسی نهایی با نیم‌فاصله",
+              "key": null,
+              "isComposing": true,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 3008
+            },
+            {
+              "type": "compositionend",
+              "trust": false,
+              "data": "متن فارسی نهایی با نیم‌فاصله",
+              "key": null,
+              "isComposing": null,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 3008
+            },
+            {
+              "type": "keydown",
+              "trust": true,
+              "data": null,
+              "key": "Control",
+              "isComposing": false,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 3302
+            },
+            {
+              "type": "keydown",
+              "trust": true,
+              "data": null,
+              "key": "Enter",
+              "isComposing": false,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 3306
+            },
+            {
+              "type": "focusout",
+              "trust": true,
+              "data": null,
+              "key": null,
+              "isComposing": null,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 3307
+            }
+          ],
+          "state": {
+            "rev": 6,
+            "pageRevisions": [
+              [
+                "rr117-page",
+                6
+              ],
+              [
+                "rr117-second",
+                null
+              ]
+            ],
+            "count": 2,
+            "peerDigest": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+            "inactiveDigest": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+            "existingObjects": "3562fa1a73058552d50de14889c72b4f8a6c6073bf7e7b032bd47283647c9ef1",
+            "edges": [],
+            "assets": [],
+            "target": {
+              "id": "rr117-target",
+              "type": "text",
+              "name": "عنصر",
+              "color": "#152638",
+              "text": "متن فارسی نهایی با نیم‌فاصله",
+              "x": 78,
+              "y": 90,
+              "w": 145,
+              "h": 46,
+              "background": "#e1eff8",
+              "fontFamily": "Tahoma",
+              "fontSize": 18,
+              "textAlign": "right",
+              "direction": "rtl",
+              "visible": true,
+              "locked": false
+            }
+          }
+        },
+        "reload": {
+          "state": {
+            "rev": 6,
+            "pageRevisions": [
+              [
+                "rr117-page",
+                6
+              ],
+              [
+                "rr117-second",
+                null
+              ]
+            ],
+            "count": 2,
+            "peerDigest": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+            "inactiveDigest": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+            "existingObjects": "3562fa1a73058552d50de14889c72b4f8a6c6073bf7e7b032bd47283647c9ef1",
+            "edges": [],
+            "assets": [],
+            "target": {
+              "id": "rr117-target",
+              "type": "text",
+              "name": "عنصر",
+              "color": "#152638",
+              "text": "متن فارسی نهایی با نیم‌فاصله",
+              "x": 78,
+              "y": 90,
+              "w": 145,
+              "h": 46,
+              "background": "#e1eff8",
+              "fontFamily": "Tahoma",
+              "fontSize": 18,
+              "textAlign": "right",
+              "direction": "rtl",
+              "visible": true,
+              "locked": false
+            }
+          },
+          "textVisible": true
+        }
+      },
+      "integrity": "ok",
+      "foreignKeys": [],
+      "pageErrors": []
+    },
+    {
+      "label": "Fresh pinned Layers, first composing click and subsequent clean click",
+      "utc": "2026-12-17T05:20:21.979Z",
+      "browser": "151.0.7922.34",
+      "health": {
+        "status": "ready",
+        "service": "NSP.Portfolio.Server",
+        "schema": 3,
+        "databaseProvider": "SQLite",
+        "version": "446.0.0",
+        "browserVersion": 446,
+        "protocol": "http",
+        "releaseId": null,
+        "commit": null
+      },
+      "seedSha": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+      "nativeArtifact": "df57f243890d3d528ae48dd41524e707b572e474fd47ab11f03bdbcd17b636d8",
+      "writer": [
+        {
+          "method": "PUT",
+          "path": "/api/v1/pages",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/api/v1/pages",
+          "status": 200
+        }
+      ],
+      "results": {
+        "seed": {
+          "rev": 5,
+          "pageRevisions": [
+            [
+              "rr117-page",
+              null
+            ],
+            [
+              "rr117-second",
+              null
+            ]
+          ],
+          "count": 2,
+          "peerDigest": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "inactiveDigest": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+          "existingObjects": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+          "edges": [],
+          "assets": []
+        },
+        "controls": [
+          [
+            "برای جابه‌جایی پنل بکشید — ویژگی‌ها",
+            "برای جابه‌جایی پنل بکشید — ویژگی‌ها",
+            "ویژگی‌ها"
+          ],
+          [
+            "برای جابه‌جایی پنل بکشید — لایه‌ها",
+            "برای جابه‌جایی پنل بکشید — لایه‌ها",
+            "لایه‌ها"
+          ],
+          [
+            "برای جابه‌جایی پنل بکشید — ویژگی‌ها",
+            "برای جابه‌جایی پنل بکشید — ویژگی‌ها",
+            "ویژگی‌ها"
+          ],
+          [
+            "بستن پنل ویژگی‌ها",
+            "بستن پنل ویژگی‌ها",
+            "×"
+          ],
+          [
+            "برای جابه‌جایی پنل بکشید — لایه‌ها",
+            "برای جابه‌جایی پنل بکشید — لایه‌ها",
+            "لایه‌ها"
+          ],
+          [
+            "بستن پنل لایه‌ها",
+            "بستن پنل لایه‌ها",
+            "×"
+          ],
+          [
+            "",
+            null,
+            "لایهٔ جدید"
+          ],
+          [
+            "پنهان‌کردن لایهٔ پیش‌فرض",
+            "پنهان‌کردن لایهٔ پیش‌فرض",
+            "پنهان‌کردن لایهٔ پیش‌فرض"
+          ],
+          [
+            "",
+            null,
+            "لایهٔ پیش‌فرض"
+          ],
+          [
+            "قفل‌کردن عنصر",
+            "قفل‌کردن عنصر",
+            "🔓"
+          ],
+          [
+            "قفل‌کردن عنصر",
+            "قفل‌کردن عنصر",
+            "🔓"
+          ]
+        ],
+        "beforeLock": {
+          "visiblePreedit": "متن فارسی بین انتخاب و قفل",
+          "events": [
+            {
+              "type": "compositionstart",
+              "trust": true,
+              "data": "متن شاهد ۱۱۷",
+              "key": null,
+              "isComposing": null,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 4428
+            },
+            {
+              "type": "compositionupdate",
+              "trust": true,
+              "data": "متن فارسی بین انتخاب و قفل",
+              "key": null,
+              "isComposing": null,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 4498
+            },
+            {
+              "type": "beforeinput",
+              "trust": true,
+              "data": "متن فارسی بین انتخاب و قفل",
+              "key": null,
+              "isComposing": true,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 4499
+            },
+            {
+              "type": "input",
+              "trust": true,
+              "data": "متن فارسی بین انتخاب و قفل",
+              "key": null,
+              "isComposing": true,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 4501
+            }
+          ],
+          "state": {
+            "rev": 5,
+            "pageRevisions": [
+              [
+                "rr117-page",
+                null
+              ],
+              [
+                "rr117-second",
+                null
+              ]
+            ],
+            "count": 2,
+            "peerDigest": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+            "inactiveDigest": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+            "existingObjects": "e2d812897e446e2dcfd87938d323a04350e2ec323a57a35940b67d098f275654",
+            "edges": [],
+            "assets": [],
+            "target": {
+              "id": "rr117-target",
+              "type": "text",
+              "name": "عنصر",
+              "color": "#152638",
+              "text": "متن شاهد ۱۱۷",
+              "x": 78,
+              "y": 90,
+              "w": 145,
+              "h": 46,
+              "background": "#e1eff8",
+              "fontFamily": "Tahoma",
+              "fontSize": 18,
+              "textAlign": "right",
+              "direction": "rtl",
+              "visible": true,
+              "locked": false
+            }
+          }
+        },
+        "firstLock": {
+          "state": {
+            "rev": 6,
+            "pageRevisions": [
+              [
+                "rr117-page",
+                6
+              ],
+              [
+                "rr117-second",
+                null
+              ]
+            ],
+            "count": 2,
+            "peerDigest": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+            "inactiveDigest": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+            "existingObjects": "d48ba5aa6629590188781b83675c16b8c9513f7ea4924af0173152bf83c37714",
+            "edges": [],
+            "assets": [],
+            "target": {
+              "id": "rr117-target",
+              "type": "text",
+              "name": "عنصر",
+              "color": "#152638",
+              "text": "متن فارسی بین انتخاب و قفل",
+              "x": 78,
+              "y": 90,
+              "w": 145,
+              "h": 46,
+              "background": "#e1eff8",
+              "fontFamily": "Tahoma",
+              "fontSize": 18,
+              "textAlign": "right",
+              "direction": "rtl",
+              "visible": true,
+              "locked": false
+            }
+          },
+          "actualVisiblePointer": true,
+          "pending": false,
+          "shown": null,
+          "events": [
+            {
+              "type": "compositionstart",
+              "trust": true,
+              "data": "متن شاهد ۱۱۷",
+              "key": null,
+              "isComposing": null,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 4428
+            },
+            {
+              "type": "compositionupdate",
+              "trust": true,
+              "data": "متن فارسی بین انتخاب و قفل",
+              "key": null,
+              "isComposing": null,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 4498
+            },
+            {
+              "type": "beforeinput",
+              "trust": true,
+              "data": "متن فارسی بین انتخاب و قفل",
+              "key": null,
+              "isComposing": true,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 4499
+            },
+            {
+              "type": "input",
+              "trust": true,
+              "data": "متن فارسی بین انتخاب و قفل",
+              "key": null,
+              "isComposing": true,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 4501
+            },
+            {
+              "type": "pointerdown",
+              "trust": true,
+              "data": null,
+              "key": null,
+              "isComposing": null,
+              "obj": null,
+              "button": 0,
+              "when": 4849
+            },
+            {
+              "type": "compositionend",
+              "trust": false,
+              "data": "متن فارسی بین انتخاب و قفل",
+              "key": null,
+              "isComposing": null,
+              "obj": "rr117-target",
+              "button": null,
+              "when": 4851
+            }
+          ],
+          "writes": [
+            {
+              "method": "PUT",
+              "path": "/api/v1/pages",
+              "status": 200
+            }
+          ]
+        },
+        "cleanLock": {
+          "ack": {
+            "revision": 7,
+            "path": "/api/v1/pages"
+          },
+          "state": {
+            "rev": 7,
+            "pageRevisions": [
+              [
+                "rr117-page",
+                7
+              ],
+              [
+                "rr117-second",
+                null
+              ]
+            ],
+            "count": 2,
+            "peerDigest": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+            "inactiveDigest": "db8bf28052a515debc2231de44452c02a7f4296459a6b3e3686017c819d36254",
+            "existingObjects": "7d75ec63ece6e413e1e818eb30e5652ee8f691fe72cccde936d203180e3b0ca4",
+            "edges": [],
+            "assets": [],
+            "target": {
+              "id": "rr117-target",
+              "type": "text",
+              "name": "عنصر",
+              "color": "#152638",
+              "text": "متن فارسی بین انتخاب و قفل",
+              "x": 78,
+              "y": 90,
+              "w": 145,
+              "h": 46,
+              "background": "#e1eff8",
+              "fontFamily": "Tahoma",
+              "fontSize": 18,
+              "textAlign": "right",
+              "direction": "rtl",
+              "visible": true,
+              "locked": true
+            }
+          }
+        }
+      },
+      "integrity": "ok",
+      "foreignKeys": [],
+      "pageErrors": []
+    }
+  ]
+}
