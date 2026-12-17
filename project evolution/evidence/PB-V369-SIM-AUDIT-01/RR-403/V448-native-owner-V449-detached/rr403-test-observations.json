@@ -1,0 +1,397 @@
+{
+  "task": "RR403",
+  "productBase": "415d16c4b6c917373fa178eb07ded700fecd1d25",
+  "priorOwnerBaseline": "07ab5c1fae127849223e2d30f55e6af39c21b120",
+  "status": "INERT CANDIDATE, NO PROMOTION",
+  "patch": {
+    "git": "3348cdbf29f0813b2a78b97e403f77daeb0b4a5c",
+    "sha256": "2b053ba96b1a22e2f044a1c87807143cf546d3241bea989eee22ce70bb440a27"
+  },
+  "harness": {
+    "git": "18b1c29b476cc29282da0bc67a386cccbb79b4d1",
+    "sha256": "3b6547a81d284b1886ed54af358708918fb9fb1ca7bc9346f2f08bc38e64e6cd"
+  },
+  "exactPaths": [
+    {
+      "path": "server/Editor/parts/scripts/v18-colors-controller.js",
+      "beforeGit": "6fa4f09ff14fc06b779d6dcf5e0b0779e6e558af",
+      "afterGit": "31e0ec09af1bcc786204708079fe51989f305b20",
+      "beforeSHA": "bc4002c52e5d91ec611fb859b1e1ee1cda764669548c6769b03d4bd845b339b0",
+      "afterSHA": "54a20c4f6f3d561faef87eb3f3aeff32fb4a11d5a578c01a9ee724554969d701",
+      "bytes": 12036
+    },
+    {
+      "path": "deployment.manifest.json",
+      "beforeGit": "e78614cb50da94086d745adf2679722107233cf1",
+      "afterGit": "91986fa679fb81b196f629d2ddacc7ec9d4bd65d",
+      "beforeSHA": "17bd40065b947636cf1bf5238901cf4ce59751729459f0bf488c2ee53d7a1d77",
+      "afterSHA": "b68be1408e76f32d9614a383185c4193f1452935767373c12193d8373c23c88a",
+      "bytes": 360
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "beforeGit": "8b265bf20fac2806565de48696e416c044b02cb4",
+      "afterGit": "d7a77f496cf7a8a312a92a07af612912b55b3eae",
+      "beforeSHA": "4f467ac9b47a278b5ce7dd5ffb7754cbb54b522d0d2e31f81a951f1c810ccb88",
+      "afterSHA": "8b82f1ceb0bb6bcaae1320d23d42ac30d5aaedb864355eb61655bc82940dd4bb",
+      "bytes": 928
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "beforeGit": "179756ec501f574b475a1321e14578f376ad9616",
+      "afterGit": "d8807bc52c28a20090e8bb2dea330af0cf80e3d8",
+      "beforeSHA": "69318a6e0362a83675f729a226a5cceaed8909737f8667ce805107481b82553d",
+      "afterSHA": "a4143d9b63bd9535cfc14962cd3a5a787342c6e90c504b83fbd5b032313d476f",
+      "bytes": 76330
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "beforeGit": "cdb73915141fd15de971c35c0efb73f32305c5fa",
+      "afterGit": "8afef2020628e7788737a0ec740769c3246bf9e3",
+      "beforeSHA": "cf902bb0647ee1bd8f9d842b7d27fc3925f2b6e3b7370282013d2780411a112e",
+      "afterSHA": "0a69c1031cfe8cff370f4dfc5e701fd8b3365c847d5c5735f2522a5718e4a044",
+      "bytes": 19387
+    }
+  ],
+  "build": {
+    "version": "449.0.0 candidate",
+    "nativeVerifiedFiles": 16,
+    "managedInputSha256": "a79e20619a9e14b380147874cad6e2db556746f99840bea5602c615a8d50de79",
+    "editorInputSha256": "e98a976466c36bb8e51583fc1154de5dc1759f22726a4d8713b292248058cb03",
+    "assembly": "62fab7589415b164e01e8818a48539ca508bb2023589febd4edc2aebc249eecb",
+    "nativeManifest": "91fbb1e2ab348968ee64a1a59bbfb871a07e403280a58b8c63de151dc75c6c1c"
+  },
+  "runs": [
+    {
+      "attempt": "initial-legacy-class",
+      "phase": "PAIR_NOT_FINISHED",
+      "runs": [
+        {
+          "version": "448",
+          "artifact": {
+            "dll": "fa7d56fa0f5cfb3f81689466a4be89d5f69514f6e2417f9c08cda7f7bca801c9",
+            "list": "7a781ede085b69cb6054172640344fb8f9e5d001585b75df4d53dd72f1f8368a"
+          },
+          "lifecycle": [
+            {
+              "at": 1797491762545,
+              "event": "spawn-request"
+            },
+            {
+              "at": 1797491762554,
+              "event": "spawned"
+            },
+            {
+              "at": 1797491763153,
+              "event": "health"
+            },
+            {
+              "at": 1797491789053,
+              "event": "exit",
+              "code": 0,
+              "signal": null
+            }
+          ],
+          "shots": [
+            {
+              "name": "v448-color-selected-target.png",
+              "sha256": "92c734453229750291e42dd5f62641538100b2a9445ad0c8ba69842ec42fe3e2"
+            }
+          ],
+          "writes": [],
+          "responses": [],
+          "errors": [],
+          "scope": "true visible object color picker, same page cursor and SQLite",
+          "phase": "picker",
+          "fieldBefore": {
+            "type": "property:background",
+            "value": "#e1eff8",
+            "visible": true
+          },
+          "error": "locator.click: Timeout 22000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.pb-content [data-v13-editor]').filter({ visible: true }).first().locator('.v18-color-field[data-v18-for=\"property:background\"]').filter({ visible: true }).first().locator('button.v18-color-toggle').filter({ visible: true }).first()\u001b[22m\n"
+        },
+        {
+          "version": "449",
+          "artifact": {
+            "dll": "9b27a7a9ea17ae0006cfcc1e449fad4c17a3c1704ea3b69f37687054e192e849",
+            "list": "7126d7ac23dea3b21b38815ee70949fe98a54275548b6b251bd8a0607a7ea1cf"
+          },
+          "lifecycle": [
+            {
+              "at": 1797491789054,
+              "event": "spawn-request"
+            },
+            {
+              "at": 1797491789058,
+              "event": "spawned"
+            },
+            {
+              "at": 1797491790119,
+              "event": "health"
+            },
+            {
+              "at": 1797491815896,
+              "event": "exit",
+              "code": 0,
+              "signal": null
+            }
+          ],
+          "shots": [
+            {
+              "name": "v449-color-selected-target.png",
+              "sha256": "92c734453229750291e42dd5f62641538100b2a9445ad0c8ba69842ec42fe3e2"
+            }
+          ],
+          "writes": [],
+          "responses": [],
+          "errors": [],
+          "scope": "true visible object color picker, same page cursor and SQLite",
+          "phase": "picker",
+          "fieldBefore": {
+            "type": "property:background",
+            "value": "#e1eff8",
+            "visible": true
+          },
+          "error": "locator.click: Timeout 22000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.pb-content [data-v13-editor]').filter({ visible: true }).first().locator('.v18-color-field[data-v18-for=\"property:background\"]').filter({ visible: true }).first().locator('button.v18-color-toggle').filter({ visible: true }).first()\u001b[22m\n"
+        }
+      ],
+      "errors": [
+        [
+          "448",
+          "locator.click: Timeout 22000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.pb-content [data-v13-editor]').filter({ visible: true }).first().locator('.v18-color-field[data-v18-for=\"property:background\"]').filter({ visible: true }).first().locator('button.v18-color-toggle').filter({ visible: true }).first()\u001b[22m\n"
+        ],
+        [
+          "449",
+          "locator.click: Timeout 22000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.pb-content [data-v13-editor]').filter({ visible: true }).first().locator('.v18-color-field[data-v18-for=\"property:background\"]').filter({ visible: true }).first().locator('button.v18-color-toggle').filter({ visible: true }).first()\u001b[22m\n"
+        ]
+      ]
+    },
+    {
+      "attempt": "background-real-opener",
+      "phase": "PREFLIGHT",
+      "runs": [
+        {
+          "version": "448",
+          "artifact": {
+            "dll": "04d8edb2663dc6dcbab8ec1fdd2e69aa21cb5c53d8f94dcaff8f1cc3ef32acfd",
+            "list": "f4daff05bb1bdfb3dd8627f4f2cd7d687d79a08af25d7eee2d9046b24800ba7a"
+          },
+          "lifecycle": [
+            {
+              "at": 1797491927249,
+              "event": "spawn-request"
+            },
+            {
+              "at": 1797491927259,
+              "event": "spawned"
+            },
+            {
+              "at": 1797491927767,
+              "event": "health"
+            }
+          ],
+          "shots": [
+            {
+              "name": "v448-color-selected-target.png",
+              "sha256": "92c734453229750291e42dd5f62641538100b2a9445ad0c8ba69842ec42fe3e2"
+            },
+            {
+              "name": "v448-color-open-swatch.png",
+              "sha256": "d1ab568d4478b6e0942c0719ad697ff7832612f4793bb315bb6dbd4e312585c7"
+            }
+          ],
+          "writes": [],
+          "responses": [],
+          "errors": [],
+          "scope": "true visible object color picker, same page cursor and SQLite",
+          "phase": "apply",
+          "fieldBefore": {
+            "type": "property:background",
+            "value": "#e1eff8",
+            "visible": true
+          },
+          "error": "locator.click: Timeout 22000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.pb-content [data-v13-editor]').filter({ visible: true }).first().locator('.v18-color-field[data-v18-for=\"property:background\"]').filter({ visible: true }).first().getByRole('button', { name: /نارنجی.*ea580c/i }).filter({ visible: true }).first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" title=\"نارنجی #e"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "attempt": "text-color-hit-test",
+      "phase": "PAIR_NOT_FINISHED",
+      "runs": [
+        {
+          "version": "448",
+          "artifact": {
+            "dll": "5aabf1667f013f0ead9db2485369890a7ae8452f1a7cae7707df538572864a55",
+            "list": "2729512380d1f27187452524f4d5be1bcbf5d971d597881c9ec66b95c867d9ef"
+          },
+          "lifecycle": [
+            {
+              "at": 1797492064879,
+              "event": "spawn-request"
+            },
+            {
+              "at": 1797492064887,
+              "event": "spawned"
+            },
+            {
+              "at": 1797492065518,
+              "event": "health"
+            },
+            {
+              "at": 1797492129585,
+              "event": "exit",
+              "code": 0,
+              "signal": null
+            }
+          ],
+          "shots": [],
+          "writes": [],
+          "responses": [],
+          "errors": [],
+          "scope": "true visible object color picker, same page cursor and SQLite",
+          "phase": "activate-object-field",
+          "error": "locator.click: Timeout 22000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.pb-content').getByText('اختصاصی', { exact: true }).filter({ visible: true }).first()\u001b[22m\n\u001b[2m    - locator resolved to <span>اختصاصی</span>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scr"
+        },
+        {
+          "version": "449",
+          "artifact": {
+            "dll": "62fab7589415b164e01e8818a48539ca508bb2023589febd4edc2aebc249eecb",
+            "list": "91fbb1e2ab348968ee64a1a59bbfb871a07e403280a58b8c63de151dc75c6c1c"
+          },
+          "lifecycle": [
+            {
+              "at": 1797492129591,
+              "event": "spawn-request"
+            },
+            {
+              "at": 1797492129596,
+              "event": "spawned"
+            },
+            {
+              "at": 1797492130336,
+              "event": "health"
+            },
+            {
+              "at": 1797492151474,
+              "event": "exit",
+              "code": 0,
+              "signal": null
+            }
+          ],
+          "shots": [
+            {
+              "name": "v449-color-selected-target.png",
+              "sha256": "67bb8465d9ef0be24d0ca35185e92b9fbabe1a28d37c5bf723302b5027703c64"
+            },
+            {
+              "name": "v449-color-open-swatch.png",
+              "sha256": "7189deddeded36780529a7b7bb908a2e0cd08e55d45179971bc457d09a7cbf94"
+            }
+          ],
+          "writes": [],
+          "responses": [],
+          "errors": [],
+          "scope": "true visible object color picker, same page cursor and SQLite",
+          "phase": "apply",
+          "fieldBefore": {
+            "type": "property:color",
+            "value": "#152638",
+            "visible": true
+          },
+          "hit": {
+            "x": 231.3046875,
+            "y": 875.046875,
+            "reaches": false,
+            "hit": "BUTTON",
+            "label": "سبز #16a34a"
+          },
+          "error": "visible swatch center clipped or covered"
+        }
+      ],
+      "errors": [
+        [
+          "448",
+          "locator.click: Timeout 22000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.pb-content').getByText('اختصاصی', { exact: true }).filter({ visible: true }).first()\u001b[22m\n\u001b[2m    - locator resolved to <span>اختصاصی</span>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element"
+        ],
+        [
+          "449",
+          "visible swatch center clipped or covered"
+        ]
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "attempt": "initial-legacy-class",
+      "name": "v448-color-selected-target.png",
+      "git": "8d5eb63eaa17577e240f747746f4818af7850be3",
+      "sha256": "cd59c0d90ab8ba64883634674b3bb0664a281f00d3b43f67aff28ad85a849ddd",
+      "bytes": 23362
+    },
+    {
+      "attempt": "initial-legacy-class",
+      "name": "v448-color-unexpected.png",
+      "git": "97d179ae8a22fbd3eaa6b24fe0111a9885a0a49b",
+      "sha256": "305c6cd8bd365c60d89b975086ba6a3b82237d4be94a0feae661290fd6015885",
+      "bytes": 23362
+    },
+    {
+      "attempt": "initial-legacy-class",
+      "name": "v449-color-selected-target.png",
+      "git": "8d5eb63eaa17577e240f747746f4818af7850be3",
+      "sha256": "cd59c0d90ab8ba64883634674b3bb0664a281f00d3b43f67aff28ad85a849ddd",
+      "bytes": 23362
+    },
+    {
+      "attempt": "initial-legacy-class",
+      "name": "v449-color-unexpected.png",
+      "git": "97d179ae8a22fbd3eaa6b24fe0111a9885a0a49b",
+      "sha256": "305c6cd8bd365c60d89b975086ba6a3b82237d4be94a0feae661290fd6015885",
+      "bytes": 23362
+    },
+    {
+      "attempt": "background-real-opener",
+      "name": "v448-color-open-swatch.png",
+      "git": "1bd408d792d1a714d941c9a0af35b6bf2252d4b9",
+      "sha256": "55ac888f1a9c7c5632f7ddb3f25dd5c444736e1f820b2c1f3500d4a1fbd52c7d",
+      "bytes": 23742
+    },
+    {
+      "attempt": "background-real-opener",
+      "name": "v448-color-selected-target.png",
+      "git": "8d5eb63eaa17577e240f747746f4818af7850be3",
+      "sha256": "cd59c0d90ab8ba64883634674b3bb0664a281f00d3b43f67aff28ad85a849ddd",
+      "bytes": 23362
+    },
+    {
+      "attempt": "background-real-opener",
+      "name": "v448-color-unexpected.png",
+      "git": "e9ed1a50510daef7de77a97d5c16b9efe81d8207",
+      "sha256": "6e19189d4f9b9e1aff0d1f27ea756c965038f2fb54666eb795bc32bde79c44b2",
+      "bytes": 25915
+    },
+    {
+      "attempt": "text-color-hit-test",
+      "name": "v449-color-open-swatch.png",
+      "git": "f9e27d0e2e25fb49d27e7b03104910fa8ddb1f42",
+      "sha256": "d550fe0d95c1ba87e597c767bed4853a619c00ebfaa18e3acba866c0d6e459d1",
+      "bytes": 20410
+    },
+    {
+      "attempt": "text-color-hit-test",
+      "name": "v449-color-selected-target.png",
+      "git": "d86ff0367f9eda941a1350b40320a99536e14301",
+      "sha256": "b1667c26d320009ca6fde8257ad2c3f65ba9a588a0bdd9c50e0ed04ad74fa550",
+      "bytes": 18557
+    },
+    {
+      "attempt": "text-color-hit-test",
+      "name": "v449-color-unexpected.png",
+      "git": "f9e27d0e2e25fb49d27e7b03104910fa8ddb1f42",
+      "sha256": "d550fe0d95c1ba87e597c767bed4853a619c00ebfaa18e3acba866c0d6e459d1",
+      "bytes": 20410
+    }
+  ],
+  "disposition": "No attempted color write reached a safe target; all lanes zero writes. First visible locator targeted old native class; real V448 background palette later opened but displayed orange could not be clicked; final V448 Text inspector caption ordinary click never completed; final V449 Text current #152638 visible and palette opened but displayed orange strict center hit `سبز #16a34a`. Do not click another color or infer V449 regression without matched baseline Text. Ordinary focus/checked/readback/Refresh NOT_RUN. No refs/product deploy, new raw heap or production access."
+}

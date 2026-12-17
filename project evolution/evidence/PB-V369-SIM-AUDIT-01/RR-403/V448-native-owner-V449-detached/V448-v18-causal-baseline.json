@@ -1,0 +1,512 @@
+{
+  "scope": "RR403 exact V448 same-mounted retention, RR403 actual scoped color-widget Set occupancy by passive debugger at shipped pointerdown handler, no DOM handles, no heap or app mutation",
+  "phase": "OBSERVED",
+  "orig": {
+    "sqlite": "f610e7249a838db0bf3ac09afeb109d1c702947ed7def2961f1b56b55519df25",
+    "asset": {
+      "count": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "runs": [],
+  "errors": [],
+  "build": {
+    "version": "448.0.0",
+    "dll": "b68dc80715ce631169d95ee919058a946c1cd7f69b952e067c84b441b0be3265",
+    "manifest": "7c55ae32a6502ed6ad5f046383f242ffa8a94050895db11946b679874e02da35",
+    "lifecycle": [
+      {
+        "at": 1797491562180,
+        "event": "spawn-request"
+      },
+      {
+        "at": 1797491562188,
+        "event": "spawned"
+      },
+      {
+        "at": 1797491562823,
+        "event": "health"
+      },
+      {
+        "at": 1797491567897,
+        "event": "exit",
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "traffic": {
+    "reads": [
+      "/api/v1/session",
+      "/api/v1/workspace",
+      "/api/v1/office-connection"
+    ],
+    "writes": [],
+    "office": [
+      [
+        "GET",
+        "/api/v1/office-connection"
+      ]
+    ]
+  },
+  "tracker": {
+    "scripts": [
+      {
+        "url": "/portfolio-ui/portfolio-app.js",
+        "sourceSha256": "f711219bf213f3c81028703b0bba51948e3cc42bdf20c198a5338c9fd026a6e8",
+        "browserScriptHash": "f711219bf213f3c81028703b0bba51948e3cc42bdf20c198a5338c9fd026a6e8",
+        "bytes": 6840414
+      }
+    ],
+    "matches": [
+      {
+        "id": 0,
+        "alias": "this",
+        "sourceOffset": 6262286,
+        "located": {
+          "lineNumber": 85430,
+          "columnNumber": 17
+        },
+        "accepted": {
+          "scriptId": "6",
+          "lineNumber": 85430,
+          "columnNumber": 31,
+          "type": "call"
+        },
+        "siteDigest": "1e78e873b55fa28b8c67e50a4144a31e9bcb9765ff3b3b87decc02933b7e41bc",
+        "site": "ebaseCss(KN).replace(/:root/g, \":scope\").replace(/\\bbody(?=[\\s.>:{,#])/g, \":scope\") + `\n}`, t.append(d), this.cleanups.push(() => d.remove());\n    let f = 0;\n    const h = \"input,textarea,select,button,a,[contenteditable],[data-v18-inline-editor]\";\n ",
+        "markers": [
+          "cleanups",
+          "remove("
+        ]
+      },
+      {
+        "id": 1,
+        "alias": "this",
+        "sourceOffset": 6266782,
+        "located": {
+          "lineNumber": 85524,
+          "columnNumber": 114
+        },
+        "accepted": {
+          "scriptId": "6",
+          "lineNumber": 85524,
+          "columnNumber": 128,
+          "type": "call"
+        },
+        "siteDigest": "d9d9192a174e4b7f0ca1a2965c07e0f24a6fba79fa96bd3545387871ec57e3fd",
+        "site": "erve(this.body, { subtree: !0, childList: !0 }), window.addEventListener(\"afterprint\", f, { once: !0 }), this.cleanups.push(f);\n    try {\n      window.print();\n    } catch (y) {\n      throw f(), y;\n    }\n  }\n  notify(t) {\n    this.notifications.error",
+        "markers": [
+          "addEventListener",
+          "afterprint",
+          "cleanups"
+        ]
+      },
+      {
+        "id": 2,
+        "alias": "this",
+        "sourceOffset": 6270722,
+        "located": {
+          "lineNumber": 85583,
+          "columnNumber": 83
+        },
+        "accepted": {
+          "scriptId": "6",
+          "lineNumber": 85583,
+          "columnNumber": 97,
+          "type": "call"
+        },
+        "siteDigest": "a19b2810a3f19ab3cb0a72ccd244250f5a5bf971aed7e4859a0a315ff29dc820",
+        "site": "\n    }, y = f.get(c);\n    y && t.removeEventListener(r, y, n), f.set(c, h), t.addEventListener(r, h, n), this.cleanups.push(() => t.removeEventListener(r, h, n));\n  }\n  unlisten(t, r, a, n) {\n    const c = r + \":\" + (typeof n == \"boolean\" ? n : !!n?.",
+        "markers": [
+          "removeEventListener",
+          "addEventListener",
+          "cleanups"
+        ]
+      },
+      {
+        "id": 3,
+        "alias": "this",
+        "sourceOffset": 6281332,
+        "located": {
+          "lineNumber": 85782,
+          "columnNumber": 4
+        },
+        "accepted": {
+          "scriptId": "6",
+          "lineNumber": 85782,
+          "columnNumber": 18,
+          "type": "call"
+        },
+        "siteDigest": "93207713a7197a0c62a9fb3378a6352315bffcbeb977b6474e2adf1ec61de79c",
+        "site": "tyles.set(Y, V), Y.textContent = V;\n        }\n        t.bindActions(R), t.changed();\n      }\n    });\n    this.cleanups.push(() => {\n      G.disconnect(), a.forEach(clearTimeout), n.forEach(clearInterval), c.forEach(cancelAnimationFrame), d.forEach((q",
+        "markers": [
+          "cleanups",
+          "disconnect",
+          "clearTimeout"
+        ]
+      },
+      {
+        "id": 4,
+        "alias": "this",
+        "sourceOffset": 6281551,
+        "located": {
+          "lineNumber": 85784,
+          "columnNumber": 8
+        },
+        "accepted": {
+          "scriptId": "6",
+          "lineNumber": 85784,
+          "columnNumber": 22,
+          "type": "call"
+        },
+        "siteDigest": "37bbf5705cc8d192e3e5d4c3024025bcdb20988fc171461c82b339b11d65e914",
+        "site": "elAnimationFrame), d.forEach((q) => q.disconnect()), y.forEach((q) => document.fonts.delete(q));\n    }), this.cleanups.push(iK(document.fonts, this.prefix, typeof FontFace == \"function\" ? FontFace : void 0)), this.engine = QW(A), G.observe(this.body,",
+        "markers": [
+          "disconnect",
+          "delete",
+          "cleanups",
+          "FontFace"
+        ]
+      },
+      {
+        "id": 5,
+        "alias": "this",
+        "sourceOffset": 6281943,
+        "located": {
+          "lineNumber": 85788,
+          "columnNumber": 9
+        },
+        "accepted": {
+          "scriptId": "6",
+          "lineNumber": 85788,
+          "columnNumber": 23,
+          "type": "call"
+        },
+        "siteDigest": "c331c5ae0444508a08cf4d529350444db8821b9654a110bd3e4882b2ac4f9022",
+        "site": "s.routing?.read(), t.shadow.dispatchEvent(new PopStateEvent(\"popstate\", { state: N }));\n    });\n    D && this.cleanups.push(D), t.services.standalone && this.listen(window, \"popstate\", () => {\n      N = history.state?.portfolio ?? null, t.shadow.disp",
+        "markers": [
+          "cleanups"
+        ]
+      },
+      {
+        "id": 6,
+        "alias": "t",
+        "sourceOffset": 6282287,
+        "located": {
+          "lineNumber": 85793,
+          "columnNumber": 39
+        },
+        "accepted": {
+          "scriptId": "6",
+          "lineNumber": 85793,
+          "columnNumber": 50,
+          "type": "call"
+        },
+        "siteDigest": "0751a68d4aff39398695585aee77c5948c4586f6f6c8aab118cf06ad5c6e6315",
+        "site": "pagation();\n    for (const q of [\"keydown\", \"keyup\", \"keypress\"])\n      t.shadow.addEventListener(q, K), t.cleanups.push(() => t.shadow.removeEventListener(q, K));\n    this.bindActions(R), this.engine.refresh();\n  }\n  commandGlobals = {};\n  bindActio",
+        "markers": [
+          "addEventListener",
+          "cleanups",
+          "removeEventListener"
+        ]
+      }
+    ],
+    "hits": [
+      {
+        "stage": "startup",
+        "slotSite": 2,
+        "actualLocation": {
+          "scriptId": "6",
+          "lineNumber": 85583,
+          "columnNumber": 97
+        },
+        "actualFunction": "listen",
+        "sourceFrames": [
+          {
+            "name": "listen",
+            "line": 85583,
+            "column": 97
+          },
+          {
+            "name": "",
+            "line": 85707,
+            "column": 60
+          },
+          {
+            "name": "",
+            "line": 66296,
+            "column": 10
+          },
+          {
+            "name": "QW",
+            "line": 66325,
+            "column": 4
+          },
+          {
+            "name": "start",
+            "line": 85784,
+            "column": 126
+          },
+          {
+            "name": "lK",
+            "line": 85889,
+            "column": 6
+          }
+        ],
+        "metadata": {
+          "n": 92,
+          "route": null,
+          "target": "window",
+          "kind": "resize",
+          "listenerKind": "function",
+          "listenerName": "",
+          "listenerSite": "() => {\n      ne && st();\n    }",
+          "targetConnected": null,
+          "previous": "() => t.removeEventListener(r, h, n)"
+        },
+        "exception": null
+      },
+      {
+        "stage": "startup",
+        "slotSite": 2,
+        "actualLocation": {
+          "scriptId": "6",
+          "lineNumber": 85583,
+          "columnNumber": 97
+        },
+        "actualFunction": "listen",
+        "sourceFrames": [
+          {
+            "name": "listen",
+            "line": 85583,
+            "column": 97
+          },
+          {
+            "name": "",
+            "line": 85668,
+            "column": 60
+          },
+          {
+            "name": "",
+            "line": 66490,
+            "column": 6
+          },
+          {
+            "name": "QW",
+            "line": 66498,
+            "column": 4
+          },
+          {
+            "name": "start",
+            "line": 85784,
+            "column": 126
+          },
+          {
+            "name": "lK",
+            "line": 85889,
+            "column": 6
+          }
+        ],
+        "metadata": {
+          "n": 93,
+          "route": null,
+          "target": "owned-shadow",
+          "kind": "pointerdown",
+          "listenerKind": "function",
+          "listenerName": "",
+          "listenerSite": "(oe) => {\n      for (const Ie of B) !Ie.panel.hidden && Ie.drag == null && !Ie.root.contains(oe.target) && Z(Ie, !1);\n    }",
+          "targetConnected": true,
+          "previous": "() => t.removeEventListener(r, h, n)"
+        },
+        "exception": null
+      },
+      {
+        "stage": "startup",
+        "slotSite": 2,
+        "actualLocation": {
+          "scriptId": "6",
+          "lineNumber": 85583,
+          "columnNumber": 97
+        },
+        "actualFunction": "listen",
+        "sourceFrames": [
+          {
+            "name": "listen",
+            "line": 85583,
+            "column": 97
+          },
+          {
+            "name": "",
+            "line": 85668,
+            "column": 60
+          },
+          {
+            "name": "QW",
+            "line": 67104,
+            "column": 42
+          },
+          {
+            "name": "start",
+            "line": 85784,
+            "column": 126
+          },
+          {
+            "name": "lK",
+            "line": 85889,
+            "column": 6
+          },
+          {
+            "name": "",
+            "line": 85930,
+            "column": 77
+          }
+        ],
+        "metadata": {
+          "n": 94,
+          "route": null,
+          "target": "owned-shadow",
+          "kind": "click",
+          "listenerKind": "function",
+          "listenerName": "",
+          "listenerSite": "function(_) {\n    const m = _.target.closest(\"button[onclick]\");\n    if (!m) return;\n    const O = m.getAttribute(\"onclick\") || \"\";\n    (O.includes(\"go('visual')\") || O.includes('go(\"visual\")')) && !O.includes(\"v77EditPortfolio\") && (t.V13.pageEditScope = \"global\");\n  }",
+          "targetConnected": true,
+          "previous": "() => t.removeEventListener(r, h, n)"
+        },
+        "exception": null
+      }
+    ],
+    "checks": [],
+    "pauseErrors": [],
+    "stepped": 1,
+    "widgetCodeSite": {
+      "location": {
+        "scriptId": "6",
+        "lineNumber": 66491,
+        "columnNumber": 17
+      },
+      "scopeVar": "B",
+      "siteDigest": "ddd1f336cb58f41345e322af111042cdde82609ee7f6cbed501c127ea19dadfe",
+      "passiveFalse": true
+    },
+    "scalarWidgetChecks": [
+      {
+        "time": 4625.39999999851,
+        "stage": "return-dashboard",
+        "total": 2,
+        "connected": 2,
+        "detached": 0,
+        "rows": [
+          {
+            "id": "v18-color-1",
+            "connected": true,
+            "kind": "style:background",
+            "editor": true,
+            "open": false,
+            "drag": false
+          },
+          {
+            "id": "v18-color-2",
+            "connected": true,
+            "kind": "style:textColor",
+            "editor": true,
+            "open": false,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "time": 4707.60000000149,
+        "stage": "dashboard-set-probe",
+        "total": 2,
+        "connected": 0,
+        "detached": 2,
+        "rows": [
+          {
+            "id": "v18-color-1",
+            "connected": false,
+            "kind": "style:background",
+            "editor": true,
+            "open": false,
+            "drag": false
+          },
+          {
+            "id": "v18-color-2",
+            "connected": false,
+            "kind": "style:textColor",
+            "editor": true,
+            "open": false,
+            "drag": false
+          }
+        ]
+      }
+    ]
+  },
+  "baseline": {
+    "documents": 2,
+    "nodes": 378,
+    "jsEventListeners": 552
+  },
+  "shots": [
+    {
+      "name": "rr403-dashboard-baseline.png",
+      "rawSha256": "75682d8b7d2987707b6632d74b6de3ae758ace6a4c5da702bc5e923ef7d9360d"
+    },
+    {
+      "name": "rr403-actual-editor.png",
+      "rawSha256": "53c0584aaefb372e867ab70798c95fa19ead6d1681227d7f186c863221d635d6"
+    },
+    {
+      "name": "rr403-same-mounted-dashboard.png",
+      "rawSha256": "75682d8b7d2987707b6632d74b6de3ae758ace6a4c5da702bc5e923ef7d9360d"
+    }
+  ],
+  "sql": {
+    "revision": 5,
+    "rows": 2,
+    "exactPayloadSHA256": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+    "unchanged": true
+  },
+  "harness": {
+    "git": "3a7dc110d197183c9f3ded8a4e48985470437028",
+    "sha256": "9c94c84c63a8a8698fcbdf0a2cd2fd15200686d3aade5251fcc26812d207c1bd"
+  },
+  "product": "415d16c4b6c917373fa178eb07ded700fecd1d25",
+  "previousSlot": "bc890e0adcc1fc93e3f7de84cb3090c8ce93a23d",
+  "shotsVerified": [
+    {
+      "name": "rr403-actual-editor.png",
+      "git": "1cc8e2665458c7b4e8d1b223abfaba32208db0d1",
+      "sha256": "2a5c6e38cab5a65f73b92139794fc658db8b035546e2d34a0df9ce0246c1e7d2",
+      "bytes": 17537
+    },
+    {
+      "name": "rr403-dashboard-baseline.png",
+      "git": "b4c1f414b2465a7190c918897c53fdbf86c83e79",
+      "sha256": "d0123d4e65820462afa83db774c34d51da7abab97e14428c2cad21ff073a081c",
+      "bytes": 12430
+    },
+    {
+      "name": "rr403-same-mounted-dashboard.png",
+      "git": "b4c1f414b2465a7190c918897c53fdbf86c83e79",
+      "sha256": "d0123d4e65820462afa83db774c34d51da7abab97e14428c2cad21ff073a081c",
+      "bytes": 12430
+    }
+  ],
+  "source": {
+    "path": "server/Editor/parts/scripts/v18-colors-controller.js",
+    "blob": "6fa4f09ff14fc06b779d6dcf5e0b0779e6e558af",
+    "lines": [
+      15,
+      115,
+      183,
+      187,
+      194,
+      198,
+      199,
+      201,
+      202
+    ]
+  },
+  "boundary": "Actual exact V448 compiled pointerdown handler metadata only, breakpoint condition always false (no browser pause for this handler, no extra production event/wrapper). Same two detached DOM roots still held as values in same v18 Set. No app mutation or cleanup test, confirms one retaining owner, not all RR403 mechanisms. Earlier pausing probe interfered with route; not evidence for actual product or against after-state."
+}
