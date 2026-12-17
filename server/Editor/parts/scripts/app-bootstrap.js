@@ -648,7 +648,8 @@ function workFeatureImagesHTML(c,f){
  if(!images.length)return '';
  return `<section class="work-feature-images"><h4>تصویر استخراج‌شده از PDF</h4>${images.map(a=>{
   const path=String(a.path||'');
-  const safe=/^Portfolio Instruction\/assets\/[a-z0-9-]+\.webp$/.test(path)?'./'+encodeURI(path):'';
+  const relative=/^Portfolio Instruction\/assets\/[a-z0-9-]+\.webp$/.test(path)?'./'+encodeURI(path):'';
+  const safe=relative?(window.V13?.hostServices?.workCatalogueImageHref?.(relative)??relative):'';
   return safe?`<figure><img src="${esc(safe)}" alt="${esc(a.caption_fa)}" loading="lazy"/><figcaption>${esc(a.caption_fa)} · صفحهٔ ${Number(a.page)}</figcaption></figure>`:'';
  }).join('')}</section>`;
 }

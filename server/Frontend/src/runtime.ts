@@ -203,7 +203,7 @@ export class PortfolioRuntime {
  };
  asset(value:string){if(this.services.assets)return this.services.assets.resolve(value);return value.startsWith('/api/')?new URL('.'+value,this.prefix).href:value;}
  start(){
-  const runtime=this,own:Record<string,any>=Object.create(null);own.V13={ui:{reactQuery:true},hostServices:{listenDockMediaChange:(media:MediaQueryList,listener:EventListener)=>runtime.listen(media,'change',listener),hasReauthentication:!!runtime.services.session?.reauthenticate,reauthenticate:async()=>{
+  const runtime=this,own:Record<string,any>=Object.create(null);own.V13={ui:{reactQuery:true},hostServices:{workCatalogueImageHref:(value:string)=>/^\.\/Portfolio%20Instruction\/assets\/[a-z0-9-]+\.webp$/.test(value)?new URL(value,runtime.prefix).href:'',listenDockMediaChange:(media:MediaQueryList,listener:EventListener)=>runtime.listen(media,'change',listener),hasReauthentication:!!runtime.services.session?.reauthenticate,reauthenticate:async()=>{
    if(await runtime.services.session?.reauthenticate?.()!==true)return false;
    const response=await runtime.apiFetch('./api/v1/session');if(!response.ok)return false;
    const session=await response.json();return session.user===runtime.services.session?.user&&session.role==='manager';

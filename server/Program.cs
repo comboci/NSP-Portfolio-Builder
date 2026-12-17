@@ -272,6 +272,7 @@ app.MapGet("/api/v1/hotel-context/image",async(long profileId,long projectId,lon
     catch(Exception e) when(OfficeError(e)){return OfficeFailure(e);}
 });
 app.MapMethods("/Portfolio Instruction/{file}",["GET","HEAD"],(HttpContext ctx,string file)=>editor.Assets.ServeAlias(ctx,"catalogue/"+file));
+app.MapMethods("/Portfolio Instruction/assets/{file}",["GET","HEAD"],(HttpContext ctx,string file)=>editor.Assets.ServeAlias(ctx,"catalogue-image/"+file));
 
 async Task<IResult> Health(IPortfolioWorkspaceStore store,ILogger<Program> logger,CancellationToken ct){
     try

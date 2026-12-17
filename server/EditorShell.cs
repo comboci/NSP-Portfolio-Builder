@@ -44,6 +44,16 @@ internal sealed class EditorShell
         foreach(var file in new[]{"feature.js","feature.json","SECTIONS_STRUCTURE.json"})
             Assets.RegisterAliasFile("catalogue/"+file,Catalogue(file),
                 file.EndsWith(".js",StringComparison.Ordinal)?"application/javascript; charset=utf-8":"application/json; charset=utf-8");
+        // Exact build-owned names; public route tokens only look up registered aliases.
+        const string imagePrefix="NSP.Portfolio.Server.WorkCatalogueImage.";
+        var assembly=typeof(EditorShell).Assembly;
+        foreach(var resource in assembly.GetManifestResourceNames().Where(name=>name.StartsWith(imagePrefix,StringComparison.Ordinal)))
+        {
+            using var stream=assembly.GetManifestResourceStream(resource)
+                ??throw new InvalidDataException("Missing Work catalogue release image.");
+            using var buffer=new MemoryStream();stream.CopyTo(buffer);
+            Assets.RegisterAlias("catalogue-image/"+resource[imagePrefix.Length..],buffer.ToArray(),"image/webp");
+        }
         foreach(var (key,name) in new[]{("source-sans-pro-bold.woff2","SourceSansPro-Bold.woff2"),("source-sans-pro-semibold.woff2","SourceSansPro-Semibold.woff2")})
         {
             using var stream=typeof(EditorShell).Assembly.GetManifestResourceStream("NSP.Portfolio.Server.Fonts."+name)
