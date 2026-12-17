@@ -381,6 +381,12 @@ const words:Record<string,string>={
  "بازکردن صفحه": "Open page",
  "هنوز صفحه‌ای برای این پورتفولیو ساخته نشده است.": "This portfolio has no pages yet.",
  "نام تصویر": "Image name",
+ "تصویری مطابق جست‌وجو نیست.": "No images match your search.",
+ "این پوشه تصویری ندارد. از ⋮ پوشه گزینهٔ «افزودن تصویر» را انتخاب کنید.": "This folder is empty. Choose Add image from the folder’s ⋮ menu.",
+ "نام پوشه باید بین ۱ و ۸۰ کاراکتر باشد.": "Use 1–80 characters for the folder name.",
+ "پوشه‌ای با این نام وجود دارد.": "A folder with this name already exists.",
+ "پوشهٔ مبدأ یا مقصد دیگر در محدودهٔ جاری وجود ندارد.": "The source or destination folder is no longer available.",
+ "تصاویر افزوده شدند، اما ثبت عضویت پوشه تأیید نشد: ": "Images were added, but folder membership could not be confirmed: ",
  "همهٔ تصاویر": "All images",
  "افزودن عکس و مدیریت پوشه از منوی ⋮ کنار پوشه یا کلیک راست انجام می‌شود.": "Use the folder’s ⋮ menu or context menu to add images and manage folders.",
  "ریست کتابخانه تصاویر": "Reset image library",
@@ -1231,6 +1237,10 @@ export function t(value:string){
  }
  if(Object.hasOwn(editorEnglish,value))return editorEnglish[value];
  if(Object.hasOwn(words,value))return words[value];
+ const deleteImages=/^(\d+) تصویر انتخاب‌شده حذف شود\؟ تصاویر در حال استفاده حفظ می‌شوند\.$/.exec(value);
+ if(deleteImages)return 'Delete '+deleteImages[1]+(deleteImages[1]==='1'?' selected image?':' selected images?')+' Images in use will be kept.';
+ const resetImageCounts=/^کتابخانه تصاویر عمومی و خصوصی پروژه فعلی و همه آلبوم‌های آنها ریست شوند\؟\n(\d+) تصویر خصوصی بدون وابستگی حذف و (\d+) تصویر \(تمام تصاویر عمومی و تصاویر خصوصی وابسته\) به‌صورت مخفی نگهداری می‌شوند\. فایل‌های اصلی روی دیسک و تصاویر خصوصی سایر پروژه‌ها حذف نمی‌شوند\.$/.exec(value);
+ if(resetImageCounts)return 'Reset the public library, the current project’s private images, and their albums?\n'+resetImageCounts[1]+' unreferenced private image(s) will be removed. '+resetImageCounts[2]+' public or referenced private image(s) will be kept but hidden. Original files and other projects’ private images won’t be deleted.';
  const shareDestination='شماره پروژه مقصد را انتخاب کنید:\n';
  if(value.startsWith(shareDestination))return 'Choose the destination project number:\n'+value.slice(shareDestination.length);
  const field=/^(پروژه‌ها|اشخاص|شرکت‌ها)(: فیلد (?:مرتب‌سازی|شرط) موجود نیست: )(.+)$/.exec(value);

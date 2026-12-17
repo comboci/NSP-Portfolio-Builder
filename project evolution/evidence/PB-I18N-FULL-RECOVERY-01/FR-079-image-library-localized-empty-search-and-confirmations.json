@@ -1,0 +1,109 @@
+{
+  "task": "I18N-FR-079",
+  "timestamp": "2026-12-17T17:58:01.289Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "5b432879c7aff3909d0164e8d0a4ede83d5c2610",
+  "status": "PASS",
+  "testedProduct": "V502",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "502.0.0",
+    "managedInputSha256": "49ca7cc39ca5af41657c40009b9127e7c14825b1d8dd498e19f9b79d0c4f615f",
+    "editorInputSha256": "4e42eaccd2235b9164c8c202178f6f1ae3b0ed761205519c68ec31ca03407d3e",
+    "files": 16,
+    "runtime": "Verified separately in real Chromium",
+    "serverSha256": "b774ecc3456e91692215ccb6a2e7a6f9f915ae94fcb7c5cb9dc975fb40342c59"
+  },
+  "baseSourceCompared": {
+    "head": "5b432879c7aff3909d0164e8d0a4ede83d5c2610",
+    "files": [
+      [
+        "deployment.manifest.json",
+        "ee373c6c6c5a679af9f8be3bcfdbd94b76364df4"
+      ],
+      [
+        "server/Frontend/package-lock.json",
+        "bd2f14a4e12fd1bfd39757cf277a8b8860d7d92a"
+      ],
+      [
+        "server/Frontend/package.json",
+        "cf46eaddd73c17bbb5703e62fdb24b1bec898a21"
+      ],
+      [
+        "server/NSP.Portfolio.Server.csproj",
+        "78311649d37cb376662478cea6fb24d7d87f79fa"
+      ],
+      [
+        "server/Editor/parts/scripts/v222-unified-media.js",
+        "5dd083f7f4ab36265011e8f7fbd39c390220b643"
+      ],
+      [
+        "server/Frontend/src/language.tsx",
+        "fab489e9ada1c0db6b3a50ab8ab2d7e780318037"
+      ]
+    ]
+  },
+  "browser": {
+    "output": [
+      {
+        "test": "fr079-en-empty",
+        "caption": "English empty folder state.",
+        "sha256": "f68bc752c4640e6b08af2301c549647844a765e5cc1d66d4706050e125268a65"
+      },
+      {
+        "test": "fr079-fa-empty",
+        "caption": "Persian empty folder state.",
+        "sha256": "870b150f648db4986a545f09de768e24cf8a4910d9884ddb19754c1c9a713f52"
+      },
+      {
+        "test": "fr079-en-no-match",
+        "caption": "English search-no-match state with a populated catalog.",
+        "sha256": "a1c3d3ce82ccce3791efd2bc66d43a57bb788b3c1f8e9b495d787e16514f2a07"
+      },
+      {
+        "test": "fr079-en-cancel",
+        "caption": "All content preserved after cancelling the real delete and reset confirmations.",
+        "sha256": "d40dc633e098c1e1823ad62ac10359625a2166cb323b8ca5ac94e766b614508a"
+      }
+    ],
+    "actualBrowser": true,
+    "emptyAndNoMatchBothLocales": true,
+    "actualDeleteAndResetMessagesEnglish": true,
+    "canceledWithoutWrites": true,
+    "userImageNamePreserved": true,
+    "destructiveConfirmationMigration": "NOT_RUN; existing presenter preserved"
+  },
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr079-en-empty.png",
+      "sha256": "f68bc752c4640e6b08af2301c549647844a765e5cc1d66d4706050e125268a65",
+      "caption": "English empty folder state."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr079-fa-empty.png",
+      "sha256": "870b150f648db4986a545f09de768e24cf8a4910d9884ddb19754c1c9a713f52",
+      "caption": "Persian empty folder state."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr079-en-no-match.png",
+      "sha256": "a1c3d3ce82ccce3791efd2bc66d43a57bb788b3c1f8e9b495d787e16514f2a07",
+      "caption": "English search-no-match state with a populated catalog."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr079-en-cancel.png",
+      "sha256": "d40dc633e098c1e1823ad62ac10359625a2166cb323b8ca5ac94e766b614508a",
+      "caption": "All content preserved after cancelling the real delete and reset confirmations."
+    }
+  ],
+  "source": [
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "purpose": "Use scoped system strings and parameterized image counts for Delete and Reset confirmation copy."
+    },
+    {
+      "path": "server/Editor/parts/scripts/v222-unified-media.js",
+      "purpose": "Mark only system-owned empty-folder and no-search-match hints for translation."
+    }
+  ],
+  "isolation": "Loopback-only network, synthetic SQLite, no production data, no Office calls."
+}

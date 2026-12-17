@@ -113,8 +113,8 @@
      '<button class="btn" data-v222-action="undo-private" data-pb-image-library-chrome '+(!history.undo?'disabled':'')+'>واگرد کتابخانه خصوصی</button>'+
      '<button class="btn" data-v222-action="redo-private" data-pb-image-library-chrome '+(!history.redo?'disabled':'')+'>انجام دوباره کتابخانه خصوصی</button>'+
      '<button class="btn danger" type="button" data-v222-action="reset" data-pb-image-library-chrome title="ریست کتابخانه عمومی و تصاویر خصوصی پروژه فعلی">ریست کتابخانه تصاویر</button></div>'+
-     (imagesHere.length?'<div class="v222-image-grid">'+imagesHere.map(card).join('')+'</div><p class="v222-empty" data-v222-no-matches '+(matchCount?'hidden':'')+'>تصویری مطابق جست‌وجو نیست.</p>':
-       '<p class="v222-empty">این پوشه تصویری ندارد. از ⋮ پوشه گزینهٔ «افزودن تصویر» را انتخاب کنید.</p>')+
+     (imagesHere.length?'<div class="v222-image-grid">'+imagesHere.map(card).join('')+'</div><p class="v222-empty" data-pb-image-library-chrome data-v222-no-matches '+(matchCount?'hidden':'')+'>تصویری مطابق جست‌وجو نیست.</p>':
+       '<p class="v222-empty" data-pb-image-library-chrome>این پوشه تصویری ندارد. از ⋮ پوشه گزینهٔ «افزودن تصویر» را انتخاب کنید.</p>')+
      '</div></div>'+
      '<input type="file" hidden data-v222-import accept="image/png,image/jpeg,image/webp,image/gif" multiple onchange="V13.media.importUnified(this)">'+
      '</section>';
