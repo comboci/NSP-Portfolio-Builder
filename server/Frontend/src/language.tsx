@@ -1494,9 +1494,10 @@ function translateTools(host:HTMLElement,en:boolean){
  const templateSearch='.v206-library .v206-searchrow label,.v206-library input[data-v137-search]';
  const portfolioCommands='.v223-pf-tree .v258-pf-actions > button,.v223-pf-tree .v223-pf-menu > button';
  const portfolioCardChrome='.v223-pf-tree .v223-pf-open,.v223-pf-tree [data-pb-portfolio-more],.v223-pf-tree [data-pb-portfolio-empty]';
+ const portfolioPageHeadings='.v223-pf-tree .v225-page-grid > thead th[scope=col]';
  const portfolioCounts='.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]';
  const dictionary=en?words:faControls;
- const selectors=en?[tools,templateSearch,portfolioCommands,portfolioCounts,portfolioCardChrome,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools;
+ const selectors=en?[tools,templateSearch,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools;
  // Treat every authored editing subtree as content, including empty and
  // plaintext-only contenteditable. Inherited editing can start at the host.
  const protectedContent='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable],.pb-source';
@@ -1568,7 +1569,7 @@ function translateTools(host:HTMLElement,en:boolean){
    if(!(node instanceof Text))continue;
    const source=node.data,label=source.trim();
    if(!label)continue;
-   const translation=el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches('[data-pb-portfolio-empty]')?t(label):uiText(el,label);
+   const translation=el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches('[data-pb-portfolio-empty]')||el.matches(portfolioPageHeadings)?t(label):uiText(el,label);
    if(translation===label)continue;
    const result=source.replace(label,()=>translation);
    originals.set(node,[source,result]);node.data=result;

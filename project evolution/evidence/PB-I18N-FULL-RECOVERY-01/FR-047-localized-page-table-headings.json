@@ -1,0 +1,59 @@
+{
+  "task": "I18N-FR-047",
+  "timestamp": "2026-12-17T14:59:07.625Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "072e18b6b53fc75bcd8311732ead75bd83be7129",
+  "status": "PASS",
+  "scope": "Localized exact headings of nested native Projects page table, resulting in Page name, Created by, Created on, Page template in EN and original FA.",
+  "trace": [
+    "app-bootstrap.js v285PortfolioPageTable authored four stable th scope=col keys",
+    "language.tsx EN observer includes only scoped native headings and calls existing catalog; no translation against raw row data or IDs"
+  ],
+  "version": "480.0.0",
+  "nativeBuild": "Isolated Release build 0 compiler warnings/errors, proof 16 required files.",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "actualCreatedPages": 1,
+    "shots": [
+      {
+        "lang": "en",
+        "headings": [
+          "Page name",
+          "Created by",
+          "Created on",
+          "Page template"
+        ],
+        "rowIdentityPreserved": true,
+        "rawCellsPreserved": true,
+        "sha256": "187f58d59fddcc8b21deb55f44b6d9ad7fdbde32ab615816a32329216a9281fe"
+      },
+      {
+        "lang": "fa",
+        "headings": [
+          "نام صفحه",
+          "ایجادکننده",
+          "تاریخ ایجاد",
+          "قالب صفحه"
+        ],
+        "rowIdentityPreserved": true,
+        "rawCellsPreserved": true,
+        "sha256": "003458518029099d2d2a1d181f2670831f82a90961fbe2613d94862e3b28fdba"
+      },
+      {
+        "lang": "en-return",
+        "headings": [
+          "Page name",
+          "Created by",
+          "Created on",
+          "Page template"
+        ],
+        "rowIdentityPreserved": true,
+        "rawCellsPreserved": true,
+        "sha256": "187f58d59fddcc8b21deb55f44b6d9ad7fdbde32ab615816a32329216a9281fe"
+      }
+    ],
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "limitations": "Actual Chromium created a real synthetic page, rendered all four headings, preserved row identity and exact text cell data through EN→FA→EN. Page-level Open/empty/No Template next FR048."
+}
