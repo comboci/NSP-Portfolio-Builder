@@ -15857,7 +15857,7 @@
         "Repeat the exact linked control on a disposable workspace before and after the narrow fix; preserve original behavior and publish verified results only.",
         "Capture real browser output and persisted/unchanged revision where visually applicable."
       ],
-      "observed": "MIG004 uses an arbitrary configured target and matching health/renderer, not an independently verified dedicated test identity, before seeding via writes. MIG003 trusts supplied endpoint and storage configuration. No actual wrong-target request issued.",
+      "observed": "MIG004 uses an arbitrary configured target and matching health/renderer, not an independently verified dedicated test identity, before seeding via writes. MIG003 trusts supplied endpoint and storage configuration. No actual wrong-target request issued. Current V445 already ships the opt-in two-lane test-only owned SQLite preflight and runner, independent of generic MIG003/004. Exact offline simulated parent and storage identity checks: 33 cases (3 accept, 30 refuse), including rechecking owned file metadata after preflight before dispatch; zero transport attempts, zero network and migration writes. Existing historical native V435 lanes remain separate. Do not blanket-update generic MIG/CI targets or infer product/production safety; prerequisite RR277 is FAIL, current full migration NOT_RUN, no source changes.",
       "expected": "Require explicit opt-in and allowlisted local target plus independently verified disposable identity; prohibit any mutation when checks fail. Preserve valid hosted CI setup. Verify with benign synthetic refused configurations and ordinary isolated run, not with a real deployment.",
       "severity": "medium",
       "source_commit": "b65f48a5544b9e36ece63f5d24b4b505b99d638c",
@@ -15875,7 +15875,8 @@
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-386/owned-sqlite/actual-assessment.md",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-386/owned-sqlite/results/preflight.json",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-386/owned-sqlite/results/verified-read-only.json",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-386/owned-sqlite/results/verified-ordinary-save.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-386/owned-sqlite/results/verified-ordinary-save.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-386/V445-offline-preflight/RR386-V445-offline-guard.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -18795,7 +18796,7 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-386",
+    "current_task": "RR-119",
     "execution_summary": {
       "PASS": 299,
       "BLOCKED": 9,
