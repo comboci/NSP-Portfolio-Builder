@@ -1,0 +1,198 @@
+{
+  "task": "I18N-FR-014",
+  "timestamp": "2026-12-17T13:32:01.799Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "cc3395ce598ea5fddf4c390072a216135a0ba6ed",
+  "status": "PASS",
+  "scope": "Identification, not remediation. Real Chromium scanned visible headings, labels, buttons, table headers, and status/alerts on all 12 FA primary-menu routes, compared to exact source and current Persian consumption path.",
+  "findings": [
+    {
+      "file": "server/Editor/parts/scripts/nsp-editor.js",
+      "line": 200,
+      "visible": "ویرایشگر کامپوننت · Component Editor",
+      "why": "Exact display string mapped to English at language.tsx:807, Persian branch leaves mixed string unchanged.",
+      "followUp": "I18N-FR-097"
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-editor.js",
+      "line": 206,
+      "visible": "ساخت Variant",
+      "why": "Raw mixed string in visible button.",
+      "followUp": "I18N-FR-097"
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-editor.js",
+      "line": 6,
+      "visible": "Hotel Names / Hotel View / Hotel Grid",
+      "why": "Built-in UI labels, not custom component names; the FA rendered select carries all three.",
+      "followUp": "I18N-FR-095"
+    },
+    {
+      "file": "server/Editor/parts/scripts/v74-storage.js",
+      "line": 613,
+      "visible": "Backup قابل‌انتقال JSON + تصاویر; بازیابی کل Workspace از JSON; خروجی پیش‌نویس JSON (غیر Recovery)",
+      "why": "Backup, Workspace and Recovery are user-facing rather than format names here. JSON is retained as a technical label.",
+      "followUp": "I18N-FR-112"
+    }
+  ],
+  "justifiedExceptions": [
+    "PDF/JSON/ZIP and exact file name SECTIONS_STRUCTURE.json",
+    "English as locale autonym in language selector",
+    "NSP brand and applicable Work naming",
+    "Owned content / existing project labels, no recipe to rename by inference"
+  ],
+  "photoEvidence": [
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-014-visible-fa/fa-nsp-component-editor.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-014-visible-fa/fa-settings.png"
+  ],
+  "routes": [
+    {
+      "lang": "fa",
+      "route": "dashboard",
+      "menuSelection": "داشبورد",
+      "heading": [
+        "داشبورد پورتفولیو",
+        "ادامهٔ کار"
+      ],
+      "englishCandidates": []
+    },
+    {
+      "lang": "fa",
+      "route": "v137library",
+      "menuSelection": "طراحی قالب‌ها",
+      "heading": [
+        "طراحی قالب‌ها"
+      ],
+      "englishCandidates": []
+    },
+    {
+      "lang": "fa",
+      "route": "v76projects",
+      "menuSelection": "پروژه‌ها",
+      "heading": [
+        "پروژه‌ها و پورتفولیوها"
+      ],
+      "englishCandidates": [
+        "خروجی ZIP",
+        "ورود project.json و تصاویر نسبی از فایل ZIP بدون ساخت دستی لایه‌ها",
+        "ورود فایل JSON مستقل به سرور",
+        "ورود پروژه ZIP",
+        "پورتفولیوی NSP"
+      ]
+    },
+    {
+      "lang": "fa",
+      "route": "image-library",
+      "menuSelection": "کتابخانه تصاویر",
+      "heading": [
+        "کتابخانه تصاویر"
+      ],
+      "englishCandidates": []
+    },
+    {
+      "lang": "fa",
+      "route": "v93styles",
+      "menuSelection": "کتابخانه استایل مرکزی",
+      "heading": [
+        "کتابخانه استایل مرکزی",
+        "استایل جدید"
+      ],
+      "englishCandidates": []
+    },
+    {
+      "lang": "fa",
+      "route": "v353components",
+      "menuSelection": "کامپوننت‌های من",
+      "heading": [
+        "کامپوننت‌های من",
+        "کامپوننت‌های NSP (3)",
+        "کامپوننت‌های شخصی (0)"
+      ],
+      "englishCandidates": [
+        "کامپوننت‌های NSP (3)"
+      ]
+    },
+    {
+      "lang": "fa",
+      "route": "library",
+      "menuSelection": "کتابخانه پژوهش",
+      "heading": [
+        "کتابخانه تحقیق Work"
+      ],
+      "englishCandidates": [
+        "بررسی لینک‌ها و دانلود گروهی PDF",
+        "کتابخانه تحقیق Work"
+      ]
+    },
+    {
+      "lang": "fa",
+      "route": "settings",
+      "menuSelection": "تنظیمات و داده‌ها",
+      "heading": [
+        "تنظیمات و پشتیبان‌گیری",
+        "پشتیبان‌گیری و بازیابی",
+        "اتصال به آفیس",
+        "کوئری‌ها"
+      ],
+      "englishCandidates": [
+        "Backup قابل‌انتقال JSON + تصاویر",
+        "بازیابی کل Workspace از JSON",
+        "خروجی پیش‌نویس JSON (غیر Recovery)",
+        "دریافت فایل پروژه JSON",
+        "زبان رابط کاربری\nEnglish\nفارسی"
+      ]
+    },
+    {
+      "lang": "fa",
+      "route": "nsp-component-editor",
+      "menuSelection": "ویرایشگر کامپوننت",
+      "heading": [
+        "ویرایشگر کامپوننت · Component Editor"
+      ],
+      "englishCandidates": [
+        "ساخت Variant",
+        "نوع پایه \nHotel Names\nHotel View\nHotel Grid",
+        "ویرایشگر کامپوننت · Component Editor"
+      ]
+    },
+    {
+      "lang": "fa",
+      "route": "graphics-diagnostics",
+      "menuSelection": "عیب‌یابی گرافیک",
+      "heading": [
+        "مرکز عیب‌یابی گرافیک"
+      ],
+      "englishCandidates": [
+        "خروجی گزارش JSON"
+      ]
+    },
+    {
+      "lang": "fa",
+      "route": "v355-data-profiles",
+      "menuSelection": "کوئری‌ها",
+      "heading": [
+        "کوئری‌ها"
+      ],
+      "englishCandidates": []
+    },
+    {
+      "lang": "fa",
+      "route": "editorial-sections",
+      "menuSelection": "سکشن‌ها",
+      "heading": [
+        "سکشن‌های کاتالوگ NSP",
+        "داده‌های مورد نیاز",
+        "تصمیم‌های شما",
+        "پیشنهادهای تحلیلی",
+        "موارد باز"
+      ],
+      "englishCandidates": [
+        "SECTIONS_STRUCTURE.json از پوشهٔ پروژه بارگذاری شد؛ نمایش جزئیات و خروجی فعال است.",
+        "بارگذاری SECTIONS_STRUCTURE.json",
+        "خروجی SECTIONS_STRUCTURE.json",
+        "سکشن‌های کاتالوگ NSP"
+      ]
+    }
+  ],
+  "browserPageErrors": []
+}
