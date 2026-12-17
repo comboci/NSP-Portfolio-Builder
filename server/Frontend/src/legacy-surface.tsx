@@ -120,7 +120,19 @@ export function ImperativeSurface({node,runtime}:{node:HTMLElement;runtime:Portf
  useLayoutEffect(()=>{
   const target=mount.current;if(!target)return;
   const marker=document.createComment('portfolio imperative surface');nativeMarkers.set(marker,node);
-  const parent=node.parentNode;parent?.insertBefore(marker,node);target.append(node);
+  const parent=node.parentNode;parent?.insertBefore(marker,node);
+  // Chromium can clear the current canvas offset while the same editor is reparented.
+  const route=runtime.engine.route;
+  const editor=route==='visual'&&node.isConnected&&runtime.source.contains(node)&&runtime.reactHost.contains(target)
+   ?(node.matches('[data-v13-editor]')?node:node.querySelector<HTMLElement>('[data-v13-editor]')):null;
+  const canvas=editor?.querySelector<HTMLElement>('.v13-canvas-scroll.v287-continuous');
+  const active=canvas?.querySelector('.v287-page-slot[data-v287-active="true"]');
+  const scrollTop=canvas?.isConnected&&active&&canvas.closest('[data-v13-editor]')===editor?canvas.scrollTop:0;
+  target.append(node);
+  if(scrollTop>0&&canvas&&active&&canvas.isConnected&&target.contains(canvas)&&canvas.getRootNode()===runtime.shadow&&
+     runtime.engine.route===route&&canvas.querySelector('.v287-page-slot[data-v287-active="true"]')===active&&
+     canvas.scrollTop===0&&canvas.clientHeight>0&&canvas.scrollHeight-canvas.clientHeight>=scrollTop&&
+     getComputedStyle(canvas).visibility==='visible')canvas.scrollTop=scrollTop;
   const slots=new Map<HTMLElement,HTMLElement>();let scheduled=false;
   function enhance(){
    scheduled=false;
