@@ -1,0 +1,50 @@
+{
+  "task": "I18N-FR-043",
+  "timestamp": "2026-12-17T14:53:05.763Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "74c3990d4a513479ef363ced65e5aff54a3487d3",
+  "status": "PASS",
+  "scope": "Project Details created-on timestamp display localized by calendar and number convention, without changing stored date, revision or bytes.",
+  "trace": [
+    "app-bootstrap.js adds finite epoch milliseconds to the separate date display slot, preserving legacy string fallback for native path",
+    "PortfolioApp.tsx uses explicit en-US Gregorian / fa-IR Persian Intl formatters, same local browser timezone and missing/invalid fallback from safe catalog"
+  ],
+  "version": "477.0.0",
+  "nativeBuild": "Isolated Release build 0 compiler warnings/errors, proof 16 required files.",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "observations": [
+      {
+        "case": "date",
+        "en": "03/19/2026, 01:30 PM",
+        "fa": "۱۴۰۴/۱۲/۲۸, ۱۳:۳۰",
+        "sqlRevision": 2,
+        "unchangedBytes": true,
+        "enPngSHA256": "aae030a0959167438d46e435dfb2591041016574c7c875f8bc0a2d7311eaf625",
+        "faPngSHA256": "8ee293ebdfe3ba2f0e8f0fa44c9d32567a18bcfc5eb37693c17e8841def03451"
+      },
+      {
+        "case": "missing",
+        "en": "Not recorded",
+        "fa": "ثبت نشده",
+        "sqlRevision": 3,
+        "unchangedBytes": true,
+        "enPngSHA256": "aae5851b354db7f029e7ab00693d32a216396432dc5b2fa9254a2144e6df23e4",
+        "faPngSHA256": "749decf3b7a03686d66ff41304cef54a7472dc6760f32cd1a189f9a148cc4b67"
+      },
+      {
+        "case": "invalid",
+        "en": "Not recorded",
+        "fa": "ثبت نشده",
+        "sqlRevision": 4,
+        "unchangedBytes": true,
+        "enPngSHA256": "aae5851b354db7f029e7ab00693d32a216396432dc5b2fa9254a2144e6df23e4",
+        "faPngSHA256": "749decf3b7a03686d66ff41304cef54a7472dc6760f32cd1a189f9a148cc4b67"
+      }
+    ],
+    "browserTimezone": "Asia/Tehran",
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "limitations": "Actual Chromium with Asia/Tehran timezone and three controlled dates via authentic synthetic Workspace API CAS. Locale-only changes exact SQLite revision+byte hash stable. This task covers Project Details timestamp; expanded page dates separately tested later."
+}

@@ -26,6 +26,14 @@ export class SurfaceBoundary extends Component<{children:ReactNode;runtime:Portf
  state={error:''};static getDerivedStateFromError(error:Error){return {error:error.message};}
  render(){return this.state.error?<Alert type="error" showIcon message={t(this.props.storageMessage)} description={t(this.state.error)} action={<Button onClick={()=>{this.setState({error:''});this.props.runtime.engine.refresh();}}>{t('تلاش مجدد')}</Button>}/>:this.props.children;}
 }
+const enProjectDate=new Intl.DateTimeFormat('en-US-u-ca-gregory',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+const faProjectDate=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+function projectDate(raw:string|null|undefined){
+ if(raw==null||raw==='')return t('ثبت نشده');
+ const timestamp=Number(raw);
+ if(!Number.isSafeInteger(timestamp)||Number.isNaN(new Date(timestamp).getTime()))return t('ثبت نشده');
+ return (isEnglish()?enProjectDate:faProjectDate).format(timestamp);
+}
 function Projects({runtime}:{runtime:PortfolioRuntime}){
  const [search,setSearch]=useState('');
  const screen=runtime.screen,projects=runtime.engine.bindings.v76ListProjects();
@@ -33,7 +41,7 @@ function Projects({runtime}:{runtime:PortfolioRuntime}){
  const rows=entries.map((node,index)=>({key:String(projects[index]?.id??index),node,name:node.querySelector('.v223-project-name')?.textContent?.trim()||'',
   creator:node.querySelector('[data-pb-project-creator]')?.textContent??'',
   creatorKind:node.querySelector('[data-pb-project-creator]')?.getAttribute('data-pb-project-creator'),
-  createdOn:node.querySelector('[data-pb-project-date]')?.textContent??'',
+  createdOn:node.querySelector('[data-pb-project-date]')?.getAttribute('data-pb-project-date'),
   portfolioCount:node.querySelector('[data-pb-project-portfolio-count]')?.textContent??'',expanded:node.querySelector('.v223-project-arrow')?.getAttribute('aria-expanded')==='true'}))
   .filter(row=>row.name.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()));
  const actions=screen.querySelector('.v223-projects-bar .toolbar');
@@ -43,7 +51,7 @@ function Projects({runtime}:{runtime:PortfolioRuntime}){
    {title:t('نام پروژه'),dataIndex:'name',width:'22%',render:(_value,row)=><Button type="link" className="pb-project-link" onClick={()=>{const trigger=row.node.querySelector<HTMLElement>('.v223-project-arrow');if(trigger)runtime.fire(trigger,'click');}}>{row.name}</Button>},
    {title:t('اطلاعات ثبت‌شده'),width:'28%',render:(_value,row)=><span>
     <span data-pb-project-created-by>{t('ایجادکننده')}: <bdi>{row.creatorKind==='missing'?t('ثبت نشده'):row.creatorKind==='local-default'?t('کاربر محلی'):row.creator}</bdi></span>{' · '}
-    <span data-pb-project-created-on>{t('تاریخ ایجاد')}: <bdi>{row.createdOn}</bdi></span>{' · '}{row.portfolioCount}
+    <span data-pb-project-created-on>{t('تاریخ ایجاد')}: <bdi>{projectDate(row.createdOn)}</bdi></span>{' · '}{row.portfolioCount}
    </span>},
    {title:t('عملیات'),render:(_value,row)=><div className="pb-actions"><Nodes nodes={[...(row.node.querySelector('.v223-project-buttons')?.childNodes||[])]} runtime={runtime}/></div>}
   ]} expandable={{expandedRowKeys:rows.filter(r=>r.expanded).map(r=>r.key),onExpand:(_expanded,row)=>{const button=row.node.querySelector<HTMLElement>('.v223-project-arrow');if(button)runtime.fire(button,'click');},expandedRowRender:row=><Nodes nodes={[...row.node.childNodes].filter(node=>!(node instanceof Element&&node.classList.contains('v223-project-head')))} runtime={runtime}/>}}/>
