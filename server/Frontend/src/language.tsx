@@ -225,8 +225,8 @@ const words:Record<string,string>={
  "فهرست کامل گزینه‌ها ارائه نشده است؛ برای فیلدهای بدون فهرست، مقدار معتبر را دستی وارد کنید.": "Some lists are incomplete. Enter a valid value manually where necessary."
 };
 const key='nsp-portfolio:ui-language';
-let english=false;
-try{english=localStorage.getItem(key)==='en';}catch{}
+let english=true;
+try{english=localStorage.getItem(key)!=='fa';}catch{}
 const listeners=new Set<()=>void>();
 function subscribe(fn:()=>void){listeners.add(fn);return ()=>{listeners.delete(fn);};}
 function toggle(){
