@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-100",
+  "observedMainSha": "a3726dadee77e563a9af2ad4543f36c819535f6d",
+  "timestamp": "2026-12-17T19:55:19.595Z",
+  "version": "V519",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "519.0.0",
+    "managedInputSha256": "e3cd70dea0ca4673f1470edf31885d6635124fa09162dcc928f831bf34bf0a70",
+    "editorInputSha256": "b311a4d663359b8f4e125fb3159b722f3cee59845ea18779dd421c0d070e1a63",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "22597ddb9f38e6e60d05a76f0092fd7717a0269981910c5b7e4da9266b80341d"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr100-created-component",
+        "caption": "Actual custom component created and saved through Designer.",
+        "sha256": "e2ad754e37005029f65fcaa4632f9d34ac5a53355b75103b76fb56802f3196a0"
+      },
+      {
+        "test": "fr100-edited-component",
+        "caption": "Saved custom name and revision increment, retaining the same definition ID.",
+        "sha256": "5a170d103023421fb903e8b41db7f6de45d8f9891f9a410f8c906dba2baa8423"
+      },
+      {
+        "test": "fr100-inserted-copied-components",
+        "caption": "Direct insertion and clipboard paste produce separate actual instances beside the original.",
+        "sha256": "3cff7c326c3dd1daeee06dd0d823344653961198d8b2458c2a73e38b72f45509"
+      },
+      {
+        "test": "fr100-only-unused-draft-deleted",
+        "caption": "Unused duplicate removed without removing the live custom definition.",
+        "sha256": "045d9b07a2827d023888e1c0d0d69f22ab1c77c115b0851ed0808fb580eef3a2"
+      }
+    ],
+    "actualCreation": true,
+    "actualEditWithPreservedId": true,
+    "actualDirectInsertionAndClipboardPaste": true,
+    "unusedSeparateDraftDeleted": true,
+    "usedDefinitionPreserved": true
+  },
+  "source": [
+    "server/Editor/parts/scripts/v137-page-first-model.js (component creation, library navigation, copy and insert)",
+    "server/Editor/parts/scripts/editor-engine.js (persisted instances via direct insertion and context clipboard paste)",
+    "server/Editor/parts/scripts/nsp-editor.js (confirmed unused duplicate deletion)"
+  ],
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr100-created-component.png",
+      "sha256": "e2ad754e37005029f65fcaa4632f9d34ac5a53355b75103b76fb56802f3196a0",
+      "caption": "Actual custom component created and saved through Designer."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr100-edited-component.png",
+      "sha256": "5a170d103023421fb903e8b41db7f6de45d8f9891f9a410f8c906dba2baa8423",
+      "caption": "Saved custom name and revision increment, retaining the same definition ID."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr100-inserted-copied-components.png",
+      "sha256": "3cff7c326c3dd1daeee06dd0d823344653961198d8b2458c2a73e38b72f45509",
+      "caption": "Direct insertion and clipboard paste produce separate actual instances beside the original."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr100-only-unused-draft-deleted.png",
+      "sha256": "045d9b07a2827d023888e1c0d0d69f22ab1c77c115b0851ed0808fb580eef3a2",
+      "caption": "Unused duplicate removed without removing the live custom definition."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
