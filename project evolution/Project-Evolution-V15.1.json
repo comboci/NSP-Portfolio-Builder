@@ -16351,21 +16351,22 @@
         "Repeat the exact linked control on a disposable workspace before and after the narrow fix; preserve original behavior and publish verified results only.",
         "Capture real browser output and persisted/unchanged revision where visually applicable."
       ],
-      "observed": "Real V400 tests 43/120 switch to expected last active DOM ID, but viewport after switch still renders front cover (identical PNG SHA); 120 first visibility locator returned active page at y=3735900.75 CSS px. Final SQLite last-page rename did persist. Timing/viewport issue, cause not proven.",
+      "observed": "Real V400 tests 43/120 switch to expected last active DOM ID, but viewport after switch still renders front cover (identical PNG SHA); 120 first visibility locator returned active page at y=3735900.75 CSS px. Final SQLite last-page rename did persist. Timing/viewport issue, cause not proven. Confirmed scoped exact V444 actual native ordinary pointer selection of owned derived project 1002, distinct from fixed-cover active case. Pre-click selected active identity, actual name and clipped paper hit (1,002,822 px²). Trusted Refresh +49ms, HTTP200 +954ms, direct exact 40 IDs and rev6→7 +2261ms. Fresh matching sync +3240ms, same surviving exact active paper ID and name attached; scrollTop 3363→0, paper top 259→3663 with scroller y76–1367, clipped area 0/no hit through +8955ms while RAF continued. Negative baseline only; no new screenshot captured and no patch. Independent narrow active-page correction still pending, strict parent performance FAIL.",
       "expected": "Can actually see and interact with selected target page in viewport; assert document ID from hit tests/geometry, then measure first useful paint and last-page actionability separately from DOM and save/UI timing. Verify 43/120 exact fresh Chrome, screenshot genuine viewport state and unchanged other pages. Preserve deliberate scrollable regions.",
       "severity": "high",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
       "fix_commit": null,
       "fix_version": null,
       "status": "open",
-      "execution_status": "NOT_RUN",
+      "execution_status": "FAIL",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-287"
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-287/assessment.md"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-287/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-397/V444-selected-page/RR397-V444-selected-derived-refresh-viewport.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -16375,7 +16376,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-16",
+      "updated_at": "2026-12-17",
       "source_paths": [
         "server/Editor/parts/scripts/editor-engine.js",
         "server/Editor/parts/scripts/v134-thumbnail-virtualization.js",
@@ -18644,13 +18645,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-287",
+    "current_task": "RR-397",
     "execution_summary": {
       "PASS": 297,
       "BLOCKED": 9,
-      "FAIL": 14,
+      "FAIL": 15,
       "IN_PROGRESS": 1,
-      "NOT_RUN": 10
+      "NOT_RUN": 9
     },
     "source_scope_count": 307,
     "phase_counts": {
