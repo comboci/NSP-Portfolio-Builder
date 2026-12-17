@@ -1,0 +1,53 @@
+{
+  "task": "RR-366",
+  "type": "historical attribution boundary",
+  "historical": {
+    "product": "V400",
+    "event": "ordinary Preview round 27 before independent Refresh",
+    "flow": [
+      "schema GET 200",
+      "Projects POST sent",
+      "HttpIOException ResponseEnded before any response headers"
+    ],
+    "sameCallLogLayersMs": [
+      15.7883,
+      20.0233
+    ],
+    "simulatorLastRecord": "schema succeeded; no Projects arrival or terminal witness",
+    "disposition": "cannot distinguish initial receive, response handler or connection lifetime",
+    "independentKnownRestart": "known stop proves connection refusal gives 502; not original error"
+  },
+  "candidate": {
+    "product": "V448 candidate",
+    "receipt": "6f4fa7eae76791f75184319d0c12f921d64c555a",
+    "failureImage": "149978e18fae2e6e66167ccb0aece5e5004ef4e8",
+    "event": "second ordinary POST /api/v1/office-query/snapshot after healthy Refresh and 40/40 Load Images",
+    "previousSqliteRevision": 47,
+    "failedStatus": 502,
+    "visible": "Office request failed.",
+    "limits": "matching exact no-status HttpRequestException response branch; no exception instance, request/connection timestamp, or terminal SQLite proof from that failing attempt; cannot assign to V400 cause",
+    "healthyPairedReplay": "4951c1a6d643ce5620ecd55998b4f916112eb71f"
+  },
+  "source": {
+    "path": [
+      [
+        "server/Program.cs",
+        "e1b854fe267aabc6b20e33bb9f50294f3846a3a5",
+        "L113–115, L214–225 and L243"
+      ],
+      [
+        "server/OfficeConnection.cs",
+        "895f39e3f2a9023344ed15f7dafd5b9fce03334c",
+        "L244–285 and L347–376"
+      ],
+      [
+        "server/OfficeQuerySource.cs",
+        "a3bc6b64930fb37e3c9e58edbad26a890e205beb",
+        "snapshot domain"
+      ]
+    ],
+    "note": "20s per-upstream-operation deadline maps to typed 504; busy 429, source changed 409; upstream non-success has explicit status marker except 400 mapping. No automatic transport retry by OfficeConnection; only an explicit ordinary session renewal on 401 for eligible credentials."
+  },
+  "patch": "none",
+  "strict": "FAIL/original attribution still unproven"
+}

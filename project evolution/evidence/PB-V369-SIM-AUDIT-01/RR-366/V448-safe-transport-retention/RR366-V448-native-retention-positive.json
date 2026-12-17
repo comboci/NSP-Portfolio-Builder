@@ -1,0 +1,207 @@
+{
+  "status": "OBSERVED",
+  "nativeDllSha256": "95074eb343250571864d0af36e7288a0322aa3268bd1402f3129bb93effae25a",
+  "fixtureSha256": "eb2e16af0d54255e9e7b8a24d94a327926f9a867a93937fe04f78ad9641abb63",
+  "simulatorErrorClasses": [],
+  "transport": [
+    {
+      "atEpochMs": 1797488535312,
+      "method": "GET",
+      "route": "/api/v1/portfolio/query/projects/schema",
+      "phase": "begin",
+      "cycleRequest": 1797488535312540400
+    },
+    {
+      "atEpochMs": 1797488535312,
+      "method": "GET",
+      "route": "/api/v1/portfolio/query/projects/schema",
+      "phase": "headers",
+      "status": 200,
+      "bytes": 2691,
+      "cycleRequest": 1797488535312540400
+    },
+    {
+      "atEpochMs": 1797488535312,
+      "method": "GET",
+      "route": "/api/v1/portfolio/query/projects/schema",
+      "phase": "finish",
+      "status": 200,
+      "bytes": 2691,
+      "wrote": true,
+      "cycleRequest": 1797488535312540400
+    },
+    {
+      "atEpochMs": 1797488535323,
+      "method": "POST",
+      "route": "/api/v1/portfolio/query/projects",
+      "phase": "begin",
+      "cycleRequest": 1797488535323503600
+    },
+    {
+      "atEpochMs": 1797488535324,
+      "method": "POST",
+      "route": "/api/v1/portfolio/query/projects",
+      "phase": "headers",
+      "status": 200,
+      "bytes": 23850,
+      "cycleRequest": 1797488535323503600
+    },
+    {
+      "atEpochMs": 1797488535324,
+      "method": "POST",
+      "route": "/api/v1/portfolio/query/projects",
+      "phase": "finish",
+      "status": 200,
+      "bytes": 23850,
+      "wrote": true,
+      "cycleRequest": 1797488535323503600
+    }
+  ],
+  "managed": [
+    {
+      "atEpochMs": 1797488535293,
+      "phase": "request-start",
+      "route": "/api/v1/office-query/snapshot",
+      "elapsedMs": null,
+      "statuses": [],
+      "classes": []
+    },
+    {
+      "atEpochMs": 1797488535311,
+      "phase": "http-send",
+      "route": "/api/v1/portfolio/query/projects/schema",
+      "elapsedMs": null,
+      "statuses": [],
+      "classes": []
+    },
+    {
+      "atEpochMs": 1797488535312,
+      "phase": "http-headers",
+      "route": "/api/v1/portfolio/query/projects/schema",
+      "elapsedMs": 0.9476,
+      "statuses": [
+        200
+      ],
+      "classes": []
+    },
+    {
+      "atEpochMs": 1797488535312,
+      "phase": "http-end",
+      "route": "/api/v1/portfolio/query/projects/schema",
+      "elapsedMs": 1.0684,
+      "statuses": [
+        200
+      ],
+      "classes": []
+    },
+    {
+      "atEpochMs": 1797488535319,
+      "phase": "http-send",
+      "route": "/api/v1/portfolio/query/projects",
+      "elapsedMs": null,
+      "statuses": [],
+      "classes": []
+    },
+    {
+      "atEpochMs": 1797488535324,
+      "phase": "http-headers",
+      "route": "/api/v1/portfolio/query/projects",
+      "elapsedMs": 5.3107,
+      "statuses": [
+        200
+      ],
+      "classes": []
+    },
+    {
+      "atEpochMs": 1797488535324,
+      "phase": "http-end",
+      "route": "/api/v1/portfolio/query/projects",
+      "elapsedMs": 5.4986,
+      "statuses": [
+        200
+      ],
+      "classes": []
+    },
+    {
+      "atEpochMs": 1797488535349,
+      "phase": "request-finish",
+      "route": "/api/v1/office-query/snapshot",
+      "elapsedMs": 56.5643,
+      "statuses": [
+        200
+      ],
+      "classes": []
+    }
+  ],
+  "children": [
+    {
+      "child": "simulator",
+      "code": null,
+      "signal": "SIGTERM",
+      "at": 1797488538104
+    },
+    {
+      "child": "native-app",
+      "code": 0,
+      "signal": null,
+      "at": 1797488538168
+    }
+  ],
+  "browser": [
+    {
+      "i": 1,
+      "dispatchEpochMs": 1797488534729,
+      "ackMs": 628,
+      "sqliteMs": 1994,
+      "sqliteBefore": 6,
+      "sqliteAfter": 7,
+      "failureStatus": null,
+      "failed": 0,
+      "non200Count": 0
+    }
+  ],
+  "shots": [
+    {
+      "name": "01-refresh-confirmed.png",
+      "bytes": 15258,
+      "sha256": "c560a3b30a06dcb49320720ba6b6604fd8843ab97478f655d34e9ea5eaf0d7a7",
+      "sourceSha256": "4f75e250dc4e17f362e499fbe1ea0a7d1af16553b56a1865cc5bc997ec999de8",
+      "gitBlob": "dbd1cfd586ea99592a42f0b492bee733262874fc"
+    }
+  ],
+  "scope": "single ordinary authorized diagnostic retention test; no application instrumentation, no repeated workload or retry",
+  "callbackAttribution": "single bounded request, outbound stage correlate by allowlisted route and timestamp; .NET Logical and Client duplicate scopes are not distinct calls",
+  "harness": {
+    "gitBlob": "aad341ba9e3d66476884f3515185ca5ccab7b7cb",
+    "sha256": "b339c79e364218eb1668ace6d00a88733e7253f98a6365b5cb8fb0b776a96a2f",
+    "status": "tested corrected exact harness"
+  },
+  "previousFullReplayVisualEvidence": {
+    "status": "NOT_RETAINED",
+    "count": 4,
+    "rawDetailedLogs": "NOT_RETAINED",
+    "summaryBlob": "4db921b7cf110ba62590d59bd8865c0b319a75a2"
+  },
+  "priorHistoricalAttribution": "457bf75e438d66bd674bcf6b6756eeee0f02d9a9",
+  "diagnosticInstrumentationNegative": [
+    {
+      "variant": 0,
+      "headersEnded": true,
+      "bodyBytes": 0,
+      "errorClass": "UnboundLocalError",
+      "phases": []
+    },
+    {
+      "variant": 1,
+      "headersEnded": true,
+      "bodyBytes": 18,
+      "errorClass": null,
+      "phases": [
+        "headers",
+        "finish"
+      ]
+    }
+  ],
+  "firstDraftStartup502": "Only cold setup, never reached browser, after headers exact draft pure extracted handler fails before any body with UnboundLocalError; corrected exact candidate positive below; not historical RR366 cause.",
+  "currentScopeVerdict": "diagnostic retention qualified on positive; RR366 remains strict FAIL/unattributed"
+}
