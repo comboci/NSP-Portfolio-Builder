@@ -1,0 +1,20 @@
+PASS typed own workspace GET503 before revision: safely retire
+PASS existing host guard still refuses clean-start retirement
+PASS existing before-close print guard
+PASS existing before-close print check guard
+PASS existing before-close disk guard
+PASS pending storage removes clean retirement
+PASS existing owned draft prevents reclassifying
+PASS failed-write ledger prevents reclassifying
+PASS post-ACK explicit provenance cleared
+PASS ready surface cannot retire via unrelated error
+PASS invalid 200 snapshot does not match
+PASS 401 not reclassified
+PASS 409 not reclassified
+PASS 500 not broadened
+PASS unavailable network not broadened
+PASS 503 backup read not flagged as startup workspace
+PASS 503 uncertain write never clean start
+PASS 422 rejected owned write never clean start
+PASS ordinary healthy goes via existing navigation
+19 scoped guard executions
