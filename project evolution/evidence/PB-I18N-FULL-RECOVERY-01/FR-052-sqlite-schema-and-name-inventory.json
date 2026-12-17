@@ -1,0 +1,148 @@
+{
+  "task": "I18N-FR-052",
+  "timestamp": "2026-12-17T15:15:39.222Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "533914991091f57a70048c71d21ce11909d92222",
+  "status": "PASS",
+  "testedProduct": "V483",
+  "testedSha": "93a73edcaf8355e91005e0deb6247898d4df295e",
+  "fields": {
+    "PB_Asset": {
+      "columns": [
+        "Sha256",
+        "MediaType",
+        "Bytes",
+        "CreatedAtUtc"
+      ],
+      "count": 0
+    },
+    "PB_Backup": {
+      "columns": [
+        "Id",
+        "Name",
+        "WorkspaceRevision",
+        "Payload",
+        "CreatedBy",
+        "CreatedAtUtc",
+        "RawOnly"
+      ],
+      "count": 0
+    },
+    "PB_Page": {
+      "columns": [
+        "ProjectId",
+        "PortfolioId",
+        "Id",
+        "Title",
+        "Position",
+        "PagePayload",
+        "PageRevision"
+      ],
+      "count": 1
+    },
+    "PB_Portfolio": {
+      "columns": [
+        "ProjectId",
+        "Id",
+        "Name",
+        "Position"
+      ],
+      "count": 2
+    },
+    "PB_Project": {
+      "columns": [
+        "Id",
+        "Name",
+        "Position",
+        "UpdatedAtUtc"
+      ],
+      "count": 2
+    },
+    "PB_ProjectAsset": {
+      "columns": [
+        "ProjectId",
+        "AssetSha256"
+      ],
+      "count": 0
+    },
+    "PB_Schema": {
+      "columns": [
+        "Version",
+        "AppliedAtUtc"
+      ],
+      "count": 3
+    },
+    "PB_User": {
+      "count": 1
+    },
+    "PB_Workspace": {
+      "columns": [
+        "Id",
+        "Revision",
+        "Payload",
+        "UpdatedAtUtc",
+        "UpdatedBy",
+        "LastDiskOperation"
+      ],
+      "count": 1
+    }
+  },
+  "json_columns": {
+    "PB_Workspace": [
+      "Payload"
+    ],
+    "PB_Backup": [
+      "Payload"
+    ],
+    "PB_Page": [
+      "PagePayload"
+    ]
+  },
+  "workspace_keys": [
+    "activePortfolioId",
+    "activeWorkspaceCreatedAt",
+    "activeWorkspaceCreator",
+    "activeWorkspaceCreatorKind",
+    "activeWorkspaceId",
+    "activeWorkspaceName",
+    "customComponents",
+    "designModel",
+    "globalImageAlbums",
+    "globalImageLibrary",
+    "globalQueries",
+    "globalTemplates",
+    "imageAlbums",
+    "imageLibrary",
+    "pages",
+    "portfolios",
+    "projectRegistryEmpty",
+    "projectWorkspaces",
+    "savedAt",
+    "schemaVersion",
+    "styleLibrary",
+    "templateCategories",
+    "templates",
+    "title"
+  ],
+  "observed_names": [
+    "پروژه 1",
+    "پورتفولیو 1",
+    "صفحه 1"
+  ],
+  "page_payload_nullable_observed": true,
+  "screenshot": [
+    {
+      "test": "generated-page",
+      "caption": "Designer after creating project, portfolio and first page with untouched defaults",
+      "sha256": "ee94ddb1f57016f876e7dc7ecf1e8db7df8aea6797f2799ef708167df10089be"
+    }
+  ],
+  "screenshotPath": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-052-default-page.png",
+  "source": [
+    "server/Sqlite/schema3.sql:1–14",
+    "server/LocalPortfolioAccounts.cs:48–60",
+    "server/PortfolioSqlStore.cs:182–194 (lazy operation receipt table, not instantiated by this session)",
+    "server/Editor/parts/scripts/app-bootstrap.js:1102–1109,1292"
+  ],
+  "result": "Observed default prompts and page creation in real Chromium; names persisted to ordinary SQLite tables. Source inventory distinguishes optional operation receipts and nullable PagePayload."
+}
