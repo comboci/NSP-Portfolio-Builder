@@ -7,7 +7,7 @@ import {PictureOutlined,BgColorsOutlined,BlockOutlined,BookOutlined,ProfileOutli
 import type {PortfolioRuntime} from './runtime';
 import {LegacyContextMenus,LegacyDialogs,LegacyScreen,Nodes,PrintHelp} from './legacy-surface';
 import {QueryBuilder} from './QueryBuilder';
-import {storagePresentation} from './storage-presentation';
+import {storageDiagnosticText,storagePresentation} from './storage-presentation';
 
 const icons:Record<string,ReactNode>={'image-library':<PictureOutlined aria-hidden="true"/>,v93styles:<BgColorsOutlined aria-hidden="true"/>,v353components:<BlockOutlined aria-hidden="true"/>,library:<BookOutlined aria-hidden="true"/>,v137library:<ProfileOutlined aria-hidden="true"/>,dashboard:<DashboardOutlined aria-hidden="true"/>,v76projects:<FolderOpenOutlined aria-hidden="true"/>,settings:<SettingOutlined aria-hidden="true"/>,'graphics-diagnostics':<ToolOutlined aria-hidden="true"/>};
 function InteractionDialog({runtime}:{runtime:PortfolioRuntime}){
@@ -100,7 +100,7 @@ export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
   </Layout.Sider>
   <Layout className="pb-workspace"><Layout.Header className="pb-header"><div className="pb-actions"><Button className="pb-mobile-trigger" icon={<MenuOutlined/>} onClick={()=>setMobileOpen(true)} aria-label={t('نمایش منو')}/><Typography.Text strong>Portfolio Builder</Typography.Text><Tag>V{storage.appVersion}</Tag></div><div className="pb-actions"><Tag color={receiptStatus.color} data-pb-storage-state={receiptStatus.state}>{t(receiptStatus.label)}</Tag>{runtime.services.session?.user&&<Typography.Text>{runtime.services.session.user}</Typography.Text>}<LanguageButton/><AccountLink runtime={runtime}/></div></Layout.Header>
    <Layout.Content className="pb-content">
-    {(storage.saveBlocked||storage.saveError)&&<Alert type="error" showIcon message={storage.saveBlocked?t('ذخیره مسدود است؛ دادهٔ فعلی را پیش از خروج حفاظت کنید.'):t('ذخیره تأیید نشد؛ تغییرات فعلی حفظ شده‌اند.')} description={String(storage.saveError||'')}/>}
+    {(storage.saveBlocked||storage.saveError)&&<Alert type="error" showIcon message={storage.saveBlocked?t('ذخیره مسدود است؛ دادهٔ فعلی را پیش از خروج حفاظت کنید.'):t('ذخیره تأیید نشد؛ تغییرات فعلی حفظ شده‌اند.')} description={storageDiagnosticText(String(storage.saveError||''),isEnglish())}/>}
     {storage.startupNotice&&<Alert type="warning" showIcon message={t(String(storage.startupNotice))}/>}
     {loading?<div className="pb-loading" role="status"><Spin/><span>{t('در حال بازیابی Workspace…')}</span></div>:!ready?<Alert type="warning" showIcon message={t('Workspace معتبر هنوز آماده نشده است. ابزارهای بازیابی در پایین در دسترس‌اند؛ دادهٔ آزمایشی جایگزین نشده است.')}/>:<SurfaceBoundary runtime={runtime} storageMessage={receiptStatus.surfaceMessage} key={route}>{route==='v355-data-profiles'?<QueryBuilder runtime={runtime}/>:route==='dashboard'?<Dashboard runtime={runtime}/>:route==='v76projects'?<Projects runtime={runtime}/>:<LegacyScreen runtime={runtime}/>}</SurfaceBoundary>}
     {auxiliary.map(node=><section className="pb-auxiliary" key={node.tagName+node.id}><Nodes nodes={[node]} runtime={runtime}/></section>)}

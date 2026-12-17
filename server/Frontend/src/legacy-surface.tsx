@@ -3,6 +3,7 @@ import React,{useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore} fr
 import {createPortal} from 'react-dom';
 import {Alert,AutoComplete,Button,Checkbox,Collapse,Form,Input,InputNumber,Menu,Modal,Radio,Select,Slider,Table,Tag,Typography} from 'antd';
 import type {PortfolioRuntime} from './runtime';
+import {storagePresentation} from './storage-presentation';
 
 const ids=new WeakMap<Node,string>();let serial=0;
 const nativeMarkers=new WeakMap<Node,HTMLElement>();
@@ -252,6 +253,11 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  if(node instanceof SVGElement)return <ImperativeSurface node={node as unknown as HTMLElement} runtime={runtime}/>;
  if(!(node instanceof HTMLElement))return null;
  if(isHidden(node)||['SCRIPT','STYLE','META','DATALIST','OPTION'].includes(node.tagName)||node.hasAttribute('data-pb-original'))return null;
+ if(node.matches('.nsp-storage-status')){
+  const receipt=storagePresentation(runtime.engine.storage);
+  const prefix=node.textContent?.split(':',1)[0].trim()||'SQLite';
+  return <p role="status" data-pb-storage-receipt={receipt.state}>{prefix}: {t(receipt.label)}</p>;
+ }
  if(node.matches('.v285-open-progress[role="status"]')){
   return <Alert className="pb-opening-portfolio" role="status" aria-live="polite" type="info" showIcon
    message={t('در حال باز کردن پورتفولیو…')} description={t('بارگذاری صفحات و آماده‌سازی محیط طراحی')}/>;

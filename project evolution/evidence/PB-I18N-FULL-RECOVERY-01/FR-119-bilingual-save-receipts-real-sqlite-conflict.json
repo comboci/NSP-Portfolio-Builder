@@ -1,0 +1,106 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-119",
+  "observedMainSha": "ef3f0c506d6f8554bd9c02b189ccb755b6e97c2a",
+  "timestamp": "2026-12-17T21:13:25.054Z",
+  "version": "V535",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "535.0.0",
+    "managedInputSha256": "ed1ab46e4cfb0ed2d02a29339e5309951f7fd54ed230bfcfbaa5b692ab90148e",
+    "editorInputSha256": "d5df3f0dd0cf5f36f851db89db5bc38939892556e5dcbcb0b3e0d327a8768a9e",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "c29e8e915379dc66637ac1661230de01c3dae5b7de1d489cfb96865cab03b78d"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr119-en-saving",
+        "caption": "English save in progress while the real request is held before it reaches SQLite.",
+        "sha256": "436ebbddee08865d86229feaa317cb2c5f6f8ed8bdcfb868b8d5fc685ab44f2e"
+      },
+      {
+        "test": "fr119-fa-conflict",
+        "caption": "Real SQLite conflict preserves the other session and displays the Persian message plus the protocol code.",
+        "sha256": "fc53e1d813a47bd0622f2002c5dbab03e66b2f0ef9cfb477ed1393cee22d2bb3"
+      },
+      {
+        "test": "fr119-en-conflict",
+        "caption": "Live locale switch keeps recovery state and code without any database mutation.",
+        "sha256": "d6eb957221e848468a7f86bd2b3dfee3cc432474503108ced854a27f40633cbd"
+      },
+      {
+        "test": "fr119-en-save-rejected",
+        "caption": "Isolated validation rejection is presented as save failed without mutating SQLite.",
+        "sha256": "0d2adfca30b04e75224a706d087bba6409cc5beeccac2acf4a145171e3efd7c8"
+      }
+    ],
+    "savedAndSavingAcrossLocales": true,
+    "realWriteConflict409": true,
+    "protocolCodePreserved": true,
+    "sqliteProtectedOtherSession": true,
+    "nonConflictValidationRejectionWithoutWrite": true,
+    "production": false
+  },
+  "source": [
+    "server/Frontend/src/storage-presentation.ts",
+    "server/Frontend/src/PortfolioApp.tsx:100–105",
+    "server/Frontend/src/legacy-surface.tsx"
+  ],
+  "files": [
+    {
+      "path": "server/Frontend/src/storage-presentation.ts",
+      "before": "152811a5e86c6cf54692b5a2e99a4e981695399f"
+    },
+    {
+      "path": "server/Frontend/src/PortfolioApp.tsx",
+      "before": "e2b2c4a0d93db9286bf78f3bad161e47485b584f"
+    },
+    {
+      "path": "server/Frontend/src/legacy-surface.tsx",
+      "before": "1a2d9873b70615e26702031cb7e6ac5a57d61a3a"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "6b962cde29c4e34e1bddd390022f727367df5b68"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "f011211c1f213b0890f59ae555421df59512a0b2"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "895e408fe7a8f5fad8183577debd9de91de3a1d7"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "0c2b9e64d6a082c5d507ce88ad39fc295b7ce59b"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr119-en-saving.png",
+      "sha256": "436ebbddee08865d86229feaa317cb2c5f6f8ed8bdcfb868b8d5fc685ab44f2e",
+      "caption": "English save in progress while the real request is held before it reaches SQLite."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr119-fa-conflict.png",
+      "sha256": "fc53e1d813a47bd0622f2002c5dbab03e66b2f0ef9cfb477ed1393cee22d2bb3",
+      "caption": "Real SQLite conflict preserves the other session and displays the Persian message plus the protocol code."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr119-en-conflict.png",
+      "sha256": "d6eb957221e848468a7f86bd2b3dfee3cc432474503108ced854a27f40633cbd",
+      "caption": "Live locale switch keeps recovery state and code without any database mutation."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr119-en-save-rejected.png",
+      "sha256": "0d2adfca30b04e75224a706d087bba6409cc5beeccac2acf4a145171e3efd7c8",
+      "caption": "Isolated validation rejection is presented as save failed without mutating SQLite."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

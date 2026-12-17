@@ -18,3 +18,26 @@ export function storagePresentation(storage:StorageReceiptState){
  return {state:'saved',color:'success',label:'ذخیره‌شده',
   surfaceMessage:surface+'آخرین نسخهٔ ذخیره‌شده تأیید شده است.'} as const;
 }
+
+const storageDiagnostics:Readonly<Record<string,readonly [string,string]>>={
+ WRITE_CONFLICT:['نسخهٔ فضای کاری در پنجره‌ای دیگر تغییر کرده است. پیش از بازخوانی، از تغییرات فعلی خروجی بگیرید.','The workspace revision changed in another session. Export your current changes before reloading.'],
+ WRITE_UNCERTAIN:['تأیید ذخیره دریافت نشد. پیش از تلاش دوباره، آخرین نسخه را بررسی کنید.','The save receipt was not confirmed. Verify the latest revision before trying again.'],
+ JOURNAL_PENDING:['عملیات ذخیرهٔ قبلی هنوز در انتظار بررسی است.','A prior save operation is still pending review.'],
+ JOURNAL_REVISION_UNCERTAIN:['نسخهٔ ثبت‌شده برای عملیات ذخیره قابل تأیید نیست.','The revision recorded for the save operation could not be verified.'],
+ BROWSER_STORAGE_UNAVAILABLE:['فضای کاری سرور قابل بارگیری نیست؛ حالت بازیابی فعال است.','The server workspace could not be loaded. Recovery mode is active.'],
+ SERVER_REJECTED:['سرور درخواست ذخیره‌سازی را نپذیرفت.','The server rejected the storage request.'],
+};
+export function storageDiagnosticText(value:string,english:boolean){
+ // Localize known receipt states without modifying the receipt or the text
+ // kept in the underlying diagnostics. Preserve explicit protocol identifiers.
+ return value.split('\n').map(line=>{
+  const codes=Array.from(line.matchAll(/(?:^|:\s+| · )([A-Z_]{5,48})(?=:| · |$)/g),m=>m[1]);
+  const code=codes.find(c=>Object.hasOwn(storageDiagnostics,c));
+  if(!code)return line;
+  const status=/\bHTTP (\d{3})\b/.exec(line)?.[0];
+  const revision=/\bexpected (\d+), actual (\d+)(?:\D|$)/i.exec(line);
+  const summary=storageDiagnostics[code][english?1:0];
+  const rev=revision?(english?'Expected revision: '+revision[1]+'; current revision: '+revision[2]+'.':'نسخهٔ مورد انتظار: '+revision[1]+'؛ نسخهٔ فعلی: '+revision[2]+'.'):'';
+  return [summary,...new Set(codes),status,rev].filter(Boolean).join(' · ');
+ }).join('\n');
+}
