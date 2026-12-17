@@ -1,0 +1,79 @@
+{
+  "task": "I18N-FR-008",
+  "timestamp": "2026-12-17T13:03:19.951Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "c3399445765777d22057b3525c3e82d809846625",
+  "status": "PASS",
+  "scope": "source tracing only, no browser or translation coverage claims",
+  "sources": [
+    [
+      "server/Frontend/src/language.tsx",
+      "1–4,1070–1135",
+      "Direct t(value) precedence: EN uses editorEnglish, then words, then bounded parameter patterns, then raw source. FA uses explicit special labels, editorPersian, officePersian, selected prompt patterns, then raw source. officeText has separate FA composite handling."
+    ],
+    [
+      "server/Frontend/src/editor-messages.ts",
+      "1 onward",
+      "Independent editor EN and FA lookup tables imported by language module."
+    ],
+    [
+      "server/Frontend/src/language.tsx",
+      "1083–1103,1407–1447",
+      "Origin-local nsp-portfolio:ui-language; first and invalid/missing preference default EN; FA only explicit. External-store subscription and storage event same-origin cross-tab refresh. Header and Settings use same state. Shortcut guard ignores composing/repeat/control/meta."
+    ],
+    [
+      "server/Frontend/src/language.tsx",
+      "1449–1548",
+      "Imperative UI translation uses scoped selector/attribute sets, excludes release-only source, document, printable and contenteditable regions, and restores original only if translated value still matches."
+    ],
+    [
+      "server/Frontend/src/legacy-surface.tsx",
+      "29–116,195–267,375–408",
+      "Visible React mirror translates selected labels and metadata while forwarding control values to original; Ant dialogs and menus consume translated command labels."
+    ],
+    [
+      "server/Frontend/src/index.tsx",
+      "25–29",
+      "Standalone and embedded use direction/locale on actual Ant ConfigProvider and runtime portal target."
+    ],
+    [
+      "server/Frontend/src/account.tsx",
+      "12–37",
+      "Separate account ShadowRoot shares language module/configuration."
+    ],
+    [
+      "server/Frontend/src/runtime.ts",
+      "117,257–265",
+      "Notifications translate at runtime; async dialog bridge and synchronous legacy fallback are distinct; native fallback to inventory under FR-242."
+    ],
+    [
+      "server/Editor/portfolio-shell.html.in",
+      "1–3",
+      "Before the language bundle mounts, shell source starts in Persian with Persian startup status."
+    ],
+    [
+      "server/PortfolioAccess.cs",
+      "51–64",
+      "Reader is an independent hardcoded Persian/RTL shell, not covered by React locale store."
+    ]
+  ],
+  "findings": [
+    {
+      "id": "FR-008-L01",
+      "finding": "Raw fallback means catalogue membership is not actual visible coverage. Do not blanket-translate user data; parameter and provenance fixes belong to FR-025–029."
+    },
+    {
+      "id": "FR-008-L02",
+      "finding": "React defaults to EN, but it does not prevent initial Persian shell paint. FR-031 must verify first paint and retain existing user preference."
+    },
+    {
+      "id": "FR-008-L03",
+      "finding": "Shortcut has composition and modifier guards, but no direct editable-focus guard in this handler. Preserve editing and verify actual behavior in FR-034."
+    },
+    {
+      "id": "FR-008-L04",
+      "finding": "Reader shell never mounts React locale state; include it in the runtime baseline and phase-specific fix."
+    }
+  ],
+  "runtimeExecuted": false
+}
