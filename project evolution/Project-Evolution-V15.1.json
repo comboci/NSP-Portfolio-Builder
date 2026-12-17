@@ -4093,14 +4093,14 @@
         "Mount module, edit then close/cancel; unmount/remount 20 times, including startup failure, parallel separate containers and pending request.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Actual V373 module: all 20 sequential mounts removed shadow children, parallel containers remained independent, injected startup failure cleaned up, actual unsaved prompt blocked unmount while retaining draft, pending request aborted on clean unmount, and host sampled CSS/DOM and actual SQLite were unchanged after initial legitimate Revision 0→1. 24 genuine images in linked verified archive. Full memory/timer/observer/object-URL count was not instrumented; full pass not claimed.",
+      "observed": "Exact native V441 real 20/20 Dashboard host hard attach/teardown loops. Per-owned observers, visible nodes/styles, fonts, timers, RAF, blob URLs, decoy and global scopes return to stable warm baseline; true two-host pilot preserves sibling. A React-only root independently accounts for the lone global selectionchange listener. Aggregate Chromium counters instead grow +253 nodes/+304 listeners per cycle (540/642 after pilot to 5600/6722, then 5600/6721 after two GC checkpoints). Actual SQLite rev5 unchanged, 22 GET200, no writes. Instrumentation/protocol effect or genuine retained objects not isolated; no causal patch. New guard/pending/startup-failure not repeated (historical witnesses remain scoped).",
       "expected": "No host DOM/CSS leakage, no duplicate event/timer/observer/URL, no discarded unconfirmed work; reusable mount.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
       "fix_commit": null,
       "fix_version": null,
       "status": "open",
-      "execution_status": "BLOCKED",
+      "execution_status": "FAIL",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -4108,7 +4108,10 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/V441-hard-unmount/RR119-V441-native-hard-unmount-differential.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/V441-hard-unmount/RR119-real-host-after-clean.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/V441-hard-unmount/RR119-real-mounted-heading.png"
       ],
       "owner_verification": {
         "status": "pending",
@@ -4118,7 +4121,8 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-15"
+      "updated_at": "2026-12-17",
+      "notes": "Measured strict resource closeout FAIL, not 20 successful full acceptance tests. RR420 tracks hard-unmount reproduction versus framework/automation controls independently of same-mounted route RR247/RR403."
     },
     {
       "id": "RR-120",
@@ -17404,6 +17408,51 @@
         "server/Frontend/src/PortfolioApp.tsx"
       ],
       "notes": "Browser engine composition tested; physical OS IME, deployment, later page navigation and exhaustive unrelated gates not claimed. Exact product SHA verified on main."
+    },
+    {
+      "id": "RR-420",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 330,
+      "phase": "19-FOLLOW-UP",
+      "title": "Isolate aggregate native node and listener retention after explicit runtime unmount",
+      "type": "runtime_follow_up",
+      "screen_or_flow": "Supported public same-document attach / explicit hard unmount in native embedded host",
+      "reproduction_steps": [
+        "Use exact owned native fixture and page-local mount loop, without retaining public handles or per-cycle Playwright/CDP handles; compare plain React and product endpoints with and without instrumentation.",
+        "Record warm endpoint counts and surviving generations. If attributable to product, isolate and retest a minimal causal fix with genuine hydration, SQL and host isolation. Do not equate this with same-mounted route navigation."
+      ],
+      "observed": "Actual RR119 hard-unmount counters grow despite tracked resources returning to warm baseline; cause unresolved. Instrumentation/automation not independently excluded.",
+      "expected": "Stable measured owned endpoint resources on repeated public hard teardown; no attribution without independent control.",
+      "severity": "medium",
+      "source_commit": "d7c9806312a4796892407015c0c423b461f97199",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-091",
+        "RR-100"
+      ],
+      "evidence_required": "Exact browser and package, endpoint controls, genuine visual screenshot, own SQLite and scoped measurable resource endpoints.",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/V441-hard-unmount/RR119-V441-native-hard-unmount-differential.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/V441-hard-unmount/RR119-real-host-after-clean.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/V441-hard-unmount/RR119-real-mounted-heading.png"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-17",
+      "updated_at": "2026-12-17",
+      "source_paths": [
+        "server/Frontend/src/runtime.ts",
+        "server/Frontend/src/index.tsx"
+      ]
     }
   ],
   "defects": [],
@@ -18468,7 +18517,8 @@
       "RR-416",
       "RR-417",
       "RR-418",
-      "RR-419"
+      "RR-419",
+      "RR-420"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -18476,13 +18526,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-290",
+    "current_task": "RR-119",
     "execution_summary": {
       "PASS": 292,
-      "BLOCKED": 11,
-      "FAIL": 14,
+      "BLOCKED": 10,
+      "FAIL": 15,
       "IN_PROGRESS": 1,
-      "NOT_RUN": 11
+      "NOT_RUN": 12
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -18644,9 +18694,10 @@
       "RR-416",
       "RR-417",
       "RR-418",
-      "RR-419"
+      "RR-419",
+      "RR-420"
     ],
-    "follow_up_count": 129,
+    "follow_up_count": 130,
     "candidate_commit": "d7c9806312a4796892407015c0c423b461f97199",
     "candidate_tree": "e7059d620ba5af94eb4d26d72c9147c9ea2f3c51",
     "candidate_version": "V441",
