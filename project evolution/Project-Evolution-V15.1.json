@@ -11097,7 +11097,7 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: read-only audit, artifact identity, backup/rollback, HTTP/no IIS during lab, CI triggers; do not dispatch workflows. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Read every line of 11 exact V400 deployment/workflow files, 1201 lines. Read-only YAML/check ordering proved unset terminal journal validation RR-388 and retry dead end after partial provisioning/stage RR-389. Windows/IIS/CI not run. Actual V400 receipt (16 rows) versus PowerShell exact 11-row expectation proved incompatible (RR-390).",
+      "observed": "Exact V439 recheck: 11 paths/1,201 lines identical to prior reviewed scope. Independent byte hashes and native offline verification validated all 16 actual receipt entries. Linux PowerShell 7.4.20 executed only exact committed file-only receipt function and rejected that genuine receipt (its expected format is 11 entries); required missing-proof refusal and explicit optional rollback absence preserved. No authoritative historical 11-entry version contract or actual Windows/IIS/CI evidence. Strict FAIL retained; no product patch.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. read-only audit, artifact identity, backup/rollback, HTTP/no IIS during lab, CI triggers; do not dispatch workflows.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
@@ -11119,7 +11119,17 @@
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/recheck/release-scope-delta.txt",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/recheck/static-audit.json",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/recheck/static-audit.py",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/recheck/v435-sdk-readonly.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/recheck/v435-sdk-readonly.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/V439-exact-package/actual-proof-independent.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/V439-exact-package/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/V439-exact-package/audit.py",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/V439-exact-package/exact-powershell-file-only.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/V439-exact-package/inspect-proof.ps1",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/V439-exact-package/native-verify.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/V439-exact-package/publish-provenance.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/V439-exact-package/reviewed-line-ranges.tsv",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/V439-exact-package/sha256.manifest",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/V439-exact-package/source-matrix.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -11129,7 +11139,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-16",
+      "updated_at": "2026-12-17",
       "source_paths": [
         ".github/workflows/portfolio-browser-mig004.yml",
         ".github/workflows/portfolio-server.yml",
@@ -11144,7 +11154,7 @@
         "deployment/Test-NSPPortfolioRestore.ps1"
       ],
       "source_audit_focus": "read-only audit, artifact identity, backup/rollback, HTTP/no IIS during lab, CI triggers; do not dispatch workflows",
-      "notes": "Checkpoint: 11 exact pinned files/1201 lines unchanged; 25 offline controls passed but RR388/389/390 remain unrepaired. Complete exact clean V435 checkout recovered and SDK/MSBuild metadata verified; no publish, PowerShell IIS or runner workflow executed. Original FAIL remains."
+      "notes": "Checkpoint: 11 exact pinned files/1201 lines unchanged; 25 offline controls passed but RR388/389/390 remain unrepaired. Complete exact clean V435 checkout recovered and SDK/MSBuild metadata verified; no publish, PowerShell IIS or runner workflow executed. Original FAIL remains. Exact V439 mismatch confirmed by Linux PowerShell file-only execution. RR-388/389 status unchanged; RR-390 remediation itself not executed."
     },
     {
       "id": "RR-279",
@@ -15958,7 +15968,7 @@
         "Repeat the exact linked control on a disposable workspace before and after the narrow fix; preserve original behavior and publish verified results only.",
         "Capture real browser output and persisted/unchanged revision where visually applicable."
       ],
-      "observed": "Actual published V400 receipt has 20 total lines and 16 entries validated by Node. PowerShell exact table has only 11 entries and requires 15 total lines; shell and 4 frontend proof files missing from its contract. Source condition and actual bytes verified. PowerShell/Windows not executed.",
+      "observed": "Actual published V400 receipt has 20 total lines and 16 entries validated by Node. PowerShell exact table has only 11 entries and requires 15 total lines; shell and 4 frontend proof files missing from its contract. Source condition and actual bytes verified. PowerShell/Windows not executed. Exact V439 confirmation: Linux PowerShell file-only receipt function rejects genuine 16-record V439 receipt; independent hashing/native verifier pass. The fix and Windows acceptance remain NOT_RUN.",
       "expected": "New releases require all 16 exact hashes; preserve separately reviewed historic retained-release compatibility only. New PowerShell manifest workflow independently verifies the actual publish and rejects corrupt/missing input. No IIS changes.",
       "severity": "high",
       "source_commit": "e696bb4b5ef633935cb563234179f9fe904e99ae",
@@ -15972,7 +15982,10 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/published-v400-proof-powershell-parity.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/published-v400-proof-powershell-parity.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/V439-exact-package/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/V439-exact-package/exact-powershell-file-only.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-278/V439-exact-package/actual-proof-independent.json"
       ],
       "owner_verification": {
         "status": "pending",
@@ -15982,7 +15995,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-16",
+      "updated_at": "2026-12-17",
       "source_paths": [
         "deployment/NSPPortfolio.Common.ps1",
         "deployment/New-NSPPortfolioManifest.ps1",
@@ -18274,7 +18287,7 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-277",
+    "current_task": "RR-278",
     "execution_summary": {
       "PASS": 288,
       "BLOCKED": 11,
