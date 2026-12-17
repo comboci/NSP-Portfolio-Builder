@@ -99,8 +99,8 @@
      '<div class="v222-explorer-heading"><h2>کتابخانه تصاویر</h2><p class="muted" data-pb-image-library-chrome>افزودن عکس و مدیریت پوشه از منوی ⋮ کنار پوشه یا کلیک راست انجام می‌شود.</p></div>'+
      '<div class="v222-layout"><aside class="v222-tree-sidebar">'+tree()+'</aside>'+
      '<div class="v222-results"><div class="v222-results-head"><strong'+(chosenFolder?'':' data-pb-image-library-chrome')+'>'+H(folder(chosenFolder)?.name||'همهٔ تصاویر')+'</strong>'+
-     '<small data-v222-results-count aria-live="polite">'+matchCount+' تصویر</small></div>'+
-     '<div class="v222-gallery-toolbar"><label>جست‌وجو <input type="search" data-v222-search placeholder="نام تصویر" value="'+H(searchText)+'"></label>'+
+     '<small data-v222-results-count="'+matchCount+'" aria-live="polite">'+matchCount+' تصویر</small></div>'+
+     '<div class="v222-gallery-toolbar"><label><span data-pb-image-library-chrome>جست‌وجو</span> <input type="search" data-v222-search data-pb-image-library-chrome placeholder="نام تصویر" value="'+H(searchText)+'"></label>'+
      '<button class="btn" data-v222-action="all">انتخاب همه</button>'+
      '<button class="btn" data-v222-action="none">لغو انتخاب</button>'+
      '<button class="btn danger" data-v222-action="delete" '+(!selected.size?'disabled':'')+'>حذف انتخاب‌شده ('+selected.size+')</button>'+
@@ -409,7 +409,7 @@
      if(box)box.checked=selected.has(box.dataset.v222Check);
    });
    const counter=root.querySelector('[data-v222-results-count]');
-   if(counter)counter.textContent=count+' تصویر';
+   if(counter){counter.dataset.v222ResultsCount=String(count);counter.textContent=count+' تصویر';}
    const empty=root.querySelector('[data-v222-no-matches]');
    if(empty)empty.hidden=count!==0;
    updateDeleteSelection(root);

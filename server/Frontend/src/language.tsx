@@ -1542,13 +1542,15 @@ function translateTools(host:HTMLElement,en:boolean){
  ].map(selector=>'[data-v16-panel="properties"] '+selector).join(',');
  const tools=pageUI+','+propertyUI+','+chromeControls+','+tray+',[data-v16-panel] label,[data-v16-panel] legend,[data-v16-panel] summary,[data-v16-panel] select:is([data-v13-property="pageNumberDigits"],[data-v13-property="pageNumberShape"],[data-v13-property="pageNumberPosition"],[data-v13-property="textAlign"],[data-v13-property="verticalAlign"],[data-v13-property="direction"]) option[value],[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-nsp-tray-menu] bdi,[data-number-properties] input,[data-number-properties] select,[data-number-properties] label > span,[data-number-properties] select option[value],[data-number-properties] button,[data-number-properties] p,[data-number-properties] h3,[data-v220-toolbox-slot] button,[data-v220-toolbox-slot] button span,[data-v220-toolbox-slot] summary,.nsp-tool-item,.nsp-tool-item span,.nsp-tool-item bdi,.v18-field-caption span,.v18-field-caption label';
  const templateSearch='.v206-library .v206-searchrow label,.v206-library input[data-v137-search],.v206-library [data-pb-template-instructions],.v206-library [data-pb-template-group-chrome],.v206-library [data-pb-template-visible-count],.v206-library [data-pb-template-empty-state],[data-pb-template-menu-items] > button,.v206-library [data-pb-template-menu-trigger],.v13-page-editbar label:has(input[data-catalog-title]),.v13-page-editbar:has(input[data-catalog-title]) > button,.v222-explorer [data-pb-image-library-chrome]';
+ const imageCount='.v222-explorer [data-v222-results-count]';
+ const imageCountFormat=new Intl.NumberFormat(en?'en':'fa');
  const portfolioCommands='.v223-pf-tree .v258-pf-actions > button,.v223-pf-tree .v223-pf-menu > button';
  const portfolioCardChrome='.v223-pf-tree .v223-pf-open,.v223-pf-tree [data-pb-portfolio-more],.v223-pf-tree [data-pb-portfolio-empty]';
  const portfolioPageHeadings='.v223-pf-tree .v225-page-grid > thead th[scope=col]';
  const portfolioPageControls='.v223-pf-tree .v225-no-pages,.v223-pf-tree .v232-page-row,.v223-pf-tree .v232-open-page,.v223-pf-tree [data-pb-page-template-status]';
  const portfolioCounts='.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]';
  const dictionary=en?words:faControls;
- const selectors=en?[tools,templateSearch,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools;
+ const selectors=en?[tools,templateSearch,imageCount,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools+','+imageCount;
  // Treat every authored editing subtree as content, including empty and
  // plaintext-only contenteditable. Inherited editing can start at the host.
  const protectedContent='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable],.pb-source';
@@ -1573,6 +1575,11 @@ function translateTools(host:HTMLElement,en:boolean){
   return Object.hasOwn(dictionary,label)?dictionary[label]:!en&&Object.hasOwn(officePersian,label)?officePersian[label]:en&&label.startsWith(usedPrefix)?'Reassign these pages first — '+label.slice(usedPrefix.length):label;
  };
  function uiText(el:Element,label:string){
+  if(el.matches(imageCount)){
+   const raw=el.getAttribute('data-v222-results-count')??'';
+   const n=/^\d+$/.test(raw)?Number(raw):NaN;
+   if(Number.isSafeInteger(n))return imageCountFormat.format(n)+(en?(n===1?' image':' images'):' تصویر');
+  }
   if(en&&el.matches(defaultNameLabels))return el.getAttribute('data-pb-default-name-en')??el.getAttribute('data-pb-template-group-name-en')??label;
   if(en&&el.matches('.v206-library [data-pb-template-visible-count]')){
    const raw=el.getAttribute('data-pb-template-visible-count')??'';
@@ -1609,7 +1616,7 @@ function translateTools(host:HTMLElement,en:boolean){
   if(ownsContent(el)||el.closest('[data-pb-locale-autonym]'))return;
   if(!el.matches(tray)&&el.closest(skip))return;
   if(el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches(portfolioCardChrome)||el.matches(portfolioPageControls)||el.matches(pageUI)||el.matches(propertyUI)||el.matches(chromeControls)||el.matches(tray)||el.matches('[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-number-properties] input,[data-number-properties] select,.nsp-tool-item')){
-   const attrs=el.matches('.v206-library input[data-v137-search]')?['aria-label','title','placeholder']:['aria-label','title'];
+   const attrs=el.matches('.v206-library input[data-v137-search],.v222-explorer input[data-v222-search]')?['aria-label','title','placeholder']:['aria-label','title'];
    for(const attr of attrs){
     const value=el.getAttribute(attr);
     if(!value)continue;
@@ -1656,6 +1663,6 @@ function translateTools(host:HTMLElement,en:boolean){
    attributes.delete(el);
   }
  });
- observer.observe(host,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder']});
+ observer.observe(host,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder','data-v222-results-count']});
  return ()=>{observer.disconnect();for(const [el,saved] of attributes)for(const [attr,[before,after]] of saved)if(!ownsContent(el)&&el.getAttribute(attr)===after)el.setAttribute(attr,before);for(const [node,[before,after]] of originals)if(!ownsContent(node.parentElement)&&node.data===after)node.data=before;};
 }

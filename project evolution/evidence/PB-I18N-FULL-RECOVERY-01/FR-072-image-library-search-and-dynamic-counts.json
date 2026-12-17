@@ -1,0 +1,108 @@
+{
+  "task": "I18N-FR-072",
+  "timestamp": "2026-12-17T17:10:16.197Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "3620de6145e5ca5291c9cc0d19dfa901d31ff3b9",
+  "status": "PASS",
+  "testedProduct": "V495",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "495.0.0",
+    "managedInputSha256": "175593fc9bd08825f001ef308e1e508df3304ed85b077fb58ba06d5f18bdf149",
+    "editorInputSha256": "a7e3fcdc03be144f0adf812e506bb8d8eb3e82f0a6f6c0c929a224594c60c613",
+    "files": 16,
+    "runtime": "Verified separately in real Chromium",
+    "serverSha256": "8a26cbb001d03c7c13bf5eeba8898f114a28e2267a688ecdbc4d9b5521555962"
+  },
+  "baseSourceCompared": {
+    "head": "3620de6145e5ca5291c9cc0d19dfa901d31ff3b9",
+    "files": [
+      [
+        "deployment.manifest.json",
+        "8c349425002b66a328f8999915b10e0c49428d42"
+      ],
+      [
+        "server/Frontend/package-lock.json",
+        "8afbaef0f74bdb34006b1b0c874327a983379ec7"
+      ],
+      [
+        "server/Frontend/package.json",
+        "89120e7c7bd9a3fb21892d11b2f8695d72fdf50b"
+      ],
+      [
+        "server/NSP.Portfolio.Server.csproj",
+        "9d48f33437dce21fb40189b6d08cd9f93111053c"
+      ],
+      [
+        "server/Editor/parts/scripts/v222-unified-media.js",
+        "142672d19efb05c7354a7db2d20f341c7baa8dfd"
+      ],
+      [
+        "server/Frontend/src/language.tsx",
+        "115d558b45d6b1228abdde1680c4a2224ed0f03e"
+      ]
+    ]
+  },
+  "browser": {
+    "output": [
+      {
+        "test": "fr072-en-two",
+        "caption": "English label, placeholder and plural count; Persian user image name is unchanged.",
+        "sha256": "62eb17eabeb83979cf84323a440290f42f493a2c499964b7849d9d9c3a5537cf"
+      },
+      {
+        "test": "fr072-en-one",
+        "caption": "English singular count and live search filter.",
+        "sha256": "6ac697dfc8ec8aa1a6c0f94a7e499cb733d01ae5fa1be0bd5c0713145b4e01a0"
+      },
+      {
+        "test": "fr072-fa-one",
+        "caption": "Persian label, placeholder and one matching user-authored image name.",
+        "sha256": "6f9f00521891cbb1a7e4d8788bbf2899a2a56657134e080c7a2a68fa9f4446de"
+      }
+    ],
+    "actualBrowser": true,
+    "dynamicCounts": {
+      "en": [
+        "2 images",
+        "1 image",
+        "0 images"
+      ],
+      "fa": [
+        "۲ تصویر",
+        "۱ تصویر",
+        "۰ تصویر"
+      ]
+    },
+    "searchTextPreservedAcrossLocale": true,
+    "storedImageNameAndSqlitePreserved": true
+  },
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr072-en-two.png",
+      "sha256": "62eb17eabeb83979cf84323a440290f42f493a2c499964b7849d9d9c3a5537cf",
+      "caption": "English label, placeholder and plural count; Persian user image name is unchanged."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr072-en-one.png",
+      "sha256": "6ac697dfc8ec8aa1a6c0f94a7e499cb733d01ae5fa1be0bd5c0713145b4e01a0",
+      "caption": "English singular count and live search filter."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr072-fa-one.png",
+      "sha256": "6f9f00521891cbb1a7e4d8788bbf2899a2a56657134e080c7a2a68fa9f4446de",
+      "caption": "Persian label, placeholder and one matching user-authored image name."
+    }
+  ],
+  "source": [
+    {
+      "path": "server/Editor/parts/scripts/v222-unified-media.js",
+      "purpose": "Explicit label/placeholder scope and numeric count at initial render and live filter."
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "purpose": "Counts formatted in both locales with English singular/plural; no authored image-name translation."
+    }
+  ],
+  "isolation": "Loopback-only network, synthetic SQLite, no production data, no Office calls."
+}
