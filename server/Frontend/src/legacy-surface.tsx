@@ -18,8 +18,10 @@ const isHidden=(node:HTMLElement)=>node.hidden||node.style.display==='none'&&!no
 // only these application-owned class tokens inside the Work root.
 const workClasses=(node:HTMLElement)=>node.closest('.work-research')?
  [...node.classList].filter(c=>c==='work-research'||/^work-(?:feature-)?[a-z]+(?:-[a-z]+)*$/.test(c)||c==='active'&&node.matches('.work-feature-node')).join(' '):'';
+const catalogClasses=(node:HTMLElement)=>node.closest('.nsp-es-panel')?
+ [...node.classList].filter(c=>/^nsp-es-(panel|list|row|row-head|handle|number|name|controls|footer)$/.test(c)).map(c=>'pb-catalog-'+c.slice(7)).join(' '):'';
 const retainedPresentation=(base:string,node:HTMLElement)=>[
- base,workClasses(node),
+ base,workClasses(node),catalogClasses(node),
  node.classList.contains('v355-office-fields')?'pb-office-fields':'',
  node.matches('[data-v355-office-settings]')?'pb-office-settings':'',
  node.classList.contains('panel')?'pb-settings-panel':'',
@@ -75,11 +77,14 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   const portfolioCount=portfolioName?node.querySelector<HTMLElement>('[data-pb-portfolio-page-count]'):null;
   const portfolioLabel=portfolioName?[(isEnglish()?portfolioName.dataset.pbDefaultNameEn:undefined)??portfolioName.textContent,portfolioPageCount(portfolioCount?.dataset.pbPortfolioPageCount)].filter(Boolean).join(' '):null;
   const label=portfolioLabel||(previewImage?.alt?t('پیش‌نمایش تصویر ')+previewImage.alt:title);
-  const catalogCommand=node.matches('.nsp-es-panel button:is([data-nsp-es-action=import],[data-nsp-es-action=export])')?t(commandLabel(node)):null;
+  const catalogAction=node.closest('.nsp-es-panel')?node.dataset.nspEsAction:undefined;
+  const catalogCommand=catalogAction==='import'||catalogAction==='export'?t(commandLabel(node)):
+   catalogAction==='expand'?(node.getAttribute('aria-expanded')==='true'?(isEnglish()?'Close details':'بستن جزئیات'):(isEnglish()?'Details':'جزئیات')):null;
+  const catalogLabel=catalogAction==='up'?(isEnglish()?'Move up':'انتقال به بالا'):catalogAction==='down'?(isEnglish()?'Move down':'انتقال به پایین'):catalogCommand;
   const trayControl=node.hasAttribute('data-nsp-control');
   const trayAction=node.closest('[data-nsp-tray-menu]')&&node.getAttribute('role')==='menuitem';
   const contextCommand=trayControl||node.matches('.v206-tree-title,.v206-tree-leaf,.v206-tree-all');
-  return <Button ref={ref} className={workClasses(node)||undefined} title={label} aria-label={catalogCommand??label} disabled={disabled} danger={node.classList.contains('danger')} type={node.classList.contains('primary')?'primary':'default'}
+  return <Button ref={ref} className={workClasses(node)||undefined} title={catalogLabel??label} aria-label={catalogLabel??label} aria-expanded={catalogAction==='expand'?node.getAttribute('aria-expanded')==='true':undefined} disabled={disabled} danger={node.classList.contains('danger')} type={node.classList.contains('primary')?'primary':'default'}
    style={previewImage?{height:'auto',minHeight:32,padding:4}:undefined}
    id={visibleId} role={trayAction?'menuitem':undefined} aria-haspopup={trayControl?'menu':undefined}
    onKeyDown={event=>{
@@ -210,6 +215,7 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
    }
   }
   if(parent instanceof HTMLElement&&parent.closest('.nsp-es-panel')){
+   if(isEnglish()&&parent.matches('.nsp-es-footer'))return 'Drag sections or use the move buttons to change the catalog order. Export the file to keep or share the new order. Actual catalog pages do not move automatically.';
    const detail=parent.dataset.pbCatalogDetailCaption;
    if(isEnglish()&&detail==='role')return 'Role:';
    if(isEnglish()&&detail==='objective')return 'Objective:';
@@ -318,9 +324,10 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  if(node.tagName==='HR')return <hr className="pb-divider"/>;
  if(node.tagName==='BR')return <br/>;
  if(['B','STRONG','SMALL','EM','CODE','PRE','P','UL','OL','LI','SPAN'].includes(node.tagName))return React.createElement(node.tagName.toLowerCase(),{...events,draggable:node.draggable,className:retainedPresentation(node.classList.contains('muted')?'pb-muted':'',node)||undefined},children);
+ if(node.matches('.nsp-es-list'))return <section {...events} role="list" aria-label={isEnglish()?'Catalog sections in editable order':'فهرست سکشن‌ها با ترتیب قابل تغییر'} className="pb-catalog-list">{children}</section>;
  const toolbar=node.classList.contains('toolbar')||/toolbar|actions|tools|buttons/.test(node.className);
  const grid=node.classList.contains('grid')||node.classList.contains('columns');
- return <section {...events} draggable={node.draggable} data-pb-editorial-row={node.dataset.nspEsRow} className={retainedPresentation(toolbar?'pb-actions':grid?'pb-grid':'pb-section',node)}>{children}</section>;
+ return <section {...events} draggable={node.draggable} dir={node.matches('.nsp-es-panel')?(isEnglish()?'ltr':'rtl'):undefined} role={node.matches('.nsp-es-row')?'listitem':undefined} data-pb-editorial-row={node.dataset.nspEsRow} className={retainedPresentation(toolbar?'pb-actions':grid?'pb-grid':'pb-section',node)}>{children}</section>;
 }
 
 export function LegacyScreen({runtime}:{runtime:PortfolioRuntime}){

@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-109",
+  "observedMainSha": "4fddf4bba6074f86c2e0e43165eaf5c1b4e8da40",
+  "timestamp": "2026-12-17T20:31:02.769Z",
+  "version": "V527",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "527.0.0",
+    "managedInputSha256": "b3c1119e0174cf38f20237dd1f197dbb7ff9bcbc0ef001d9e4de8130e26cd2a1",
+    "editorInputSha256": "762fd5259762f40798d197503fb8fcd7a60efb1bfdda8b73909ae8573ad89a12",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "7ade07330e1f24044e88b207e9ffbe7b5c245e4451aeb05aebba89862e5571ad"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr109-en-ltr-moved",
+        "caption": "English list has grip on the left and commands on the right; button moves the second row.",
+        "sha256": "840bd859db34449d8ee192681a73e69ebf5cc5473dbad0aeb6d720f68f3bbb64"
+      },
+      {
+        "test": "fr109-fa-rtl-restored",
+        "caption": "Persian mirrors the list, preserves conceptual order and enables moving the row back.",
+        "sha256": "67c6a7e00dee66efdd97dfcb52050125f6cd14eaac4fe0aa8ed34d1356490696"
+      }
+    ],
+    "logicalMirror": [
+      "ltr",
+      "rtl"
+    ],
+    "ids": [
+      "BINDER_COVER",
+      "COVER",
+      "IDENTITY_PAGES",
+      "COMPANY_INTRO",
+      "CHALLENGES_VALUE",
+      "HOTEL_OVERVIEW",
+      "GRMS",
+      "IPTV",
+      "PUBLIC_AREAS",
+      "CASE_STUDIES"
+    ],
+    "orderPreservedDuringLanguageSwitch": true,
+    "functionalReorderAndExpand": true,
+    "noOverflow390CssPx": true
+  },
+  "source": [
+    "server/Frontend/src/legacy-surface.tsx",
+    "server/Frontend/src/portfolio.css"
+  ],
+  "files": [
+    {
+      "path": "server/Frontend/src/legacy-surface.tsx",
+      "before": "8c6d10693e452b8d82104faa3a23298d588ef4cf"
+    },
+    {
+      "path": "server/Frontend/src/portfolio.css",
+      "before": "cd4c787233fa1f472467b182a95f4ee7036c307a"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "23a0af8081684012106bb6d25e4f7422c79e61ed"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "231766c4e741d1b8ec30f9ab2ef9777deaa2b5fb"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "b412d25c27458b268122dcee6389ba03f08be616"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "e750fa2b87185d4aa48062827d8ca9067052664a"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr109-en-ltr-moved.png",
+      "sha256": "840bd859db34449d8ee192681a73e69ebf5cc5473dbad0aeb6d720f68f3bbb64",
+      "caption": "English list has grip on the left and commands on the right; button moves the second row."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr109-fa-rtl-restored.png",
+      "sha256": "67c6a7e00dee66efdd97dfcb52050125f6cd14eaac4fe0aa8ed34d1356490696",
+      "caption": "Persian mirrors the list, preserves conceptual order and enables moving the row back."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

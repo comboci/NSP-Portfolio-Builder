@@ -214,3 +214,13 @@
  .pb-runtime-body[dir] [data-nsp-tray-menu]{direction:inherit;text-align:start}
  .pb-runtime-body[dir] [data-nsp-tray-menu] button{direction:inherit;text-align:start}
 }
+
+/* Catalog mirroring uses logical order; technical IDs remain isolated LTR. */
+.pb-catalog-panel { min-inline-size: 0; }
+.pb-catalog-list { display: grid; gap: 8px; min-inline-size: 0; }
+.pb-catalog-row-head { display: flex; align-items: center; gap: 8px; min-inline-size: 0; flex-wrap: wrap; }
+.pb-catalog-handle { cursor: grab; user-select: none; }
+.pb-catalog-number { unicode-bidi: isolate; }
+.pb-catalog-name { flex: 1 1 12em; display: grid; min-inline-size: 0; overflow-wrap: anywhere; }
+.pb-catalog-name small { direction: ltr; unicode-bidi: isolate; justify-self: start; }
+.pb-catalog-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-inline-start: auto; }
