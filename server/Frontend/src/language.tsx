@@ -1722,6 +1722,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const defaultNameLabels='.v85-thumb-meta b > span[data-pb-default-name-en],.v223-pf-tree .v272-pf-name[data-pb-default-name-en],.v223-pf-tree .v225-page-link > span[data-pb-default-name-en],.v206-library [data-pb-template-group-name-en]';
  const pageUI=[defaultNameLabels,'.v283-pinbar > span','.v284-toolbar','.v284-toolbar [role="group"]','.v85-sidebar','.v85-sidebar-head > strong','.v85-sidebar-head > small','.v85-pages-bar > span','[data-v85-move]','[data-v85-page]','[data-v244-format]','.v283-dock-pin','.v283-edge-tab','.v287-current-page > span','.v288-edit-visible'].join(',');
  const propertyUI=[
+  '[data-ge06-panel] p,[data-ge06-panel] [data-ge06-result],[data-ge06-panel] button[data-ge06-action]',
   'select[data-v89-parent] option[value=""]','select[data-v89-parent] + .pb-ant-island .ant-select-selection-item',
   '[data-pb-svg-import-status] > span','[data-nsp-import-svg]','label:has([data-v13-property=pathFill]),label:has([data-v13-property=pathStroke])',
   '[data-ge-paint] label','[data-ge-paint] select option[value]',
@@ -1813,6 +1814,24 @@ function translateTools(host:HTMLElement,en:boolean){
   return Object.hasOwn(dictionary,label)?dictionary[label]:!en&&Object.hasOwn(officePersian,label)?officePersian[label]:en&&label.startsWith(usedPrefix)?'Reassign these pages first — '+label.slice(usedPrefix.length):label;
  };
  function uiText(el:Element,label:string){
+  if(el.closest('[data-v16-panel=properties] [data-ge06-panel]')){
+   const fixed:Record<string,readonly [string,string]>={
+    'Auto Layout · Region':['Region Auto Layout','چیدمان خودکار ناحیه'],
+    'پیش‌فرض دستی است. چیدمان واکنشی فقط پس از اعمال گزینهٔ زیر فعال می‌شود.':['Manual layout is the default. Responsive layout is enabled only after applying the option below.','چیدمان دستی پیش‌فرض است. چیدمان واکنشی فقط پس از اعمال گزینهٔ زیر فعال می‌شود.'],
+    'Region فرزند موجود، با ابعاد ثابت و تمام اعضای آن':['Include existing child regions at fixed dimensions, with all their members','ناحیه‌های فرزند موجود با ابعاد ثابت و همهٔ اعضایشان'],
+    'تنظیم ارتفاع متن عادی پس از تعیین عرض (حداکثر ۱۰۰ کادر)':['Fit plain text height after width is set (up to 100 boxes)','تنظیم ارتفاع متن عادی پس از تعیین عرض (حداکثر ۱۰۰ کادر)'],
+    'گزینه‌های تازه اختیاری‌اند. کپی سرریز Region تودرتو و تغییر نامطمئن جریان متن مجاز نیست.':['New options are optional. Copying overflow from nested regions and unsafe text-flow changes are not supported.','گزینه‌های تازه اختیاری‌اند. کپی سرریز ناحیه‌های تودرتو و تغییر نامطمئن جریان متن مجاز نیست.'],
+    'واحد px سند است. اعمالِ ناقص انجام نمی‌شود. کپی سرریز اصل را نگه می‌دارد و خروجی صفحهٔ تازه را به شما واگذار می‌کند.':['Values are in document pixels. Changes apply as a whole. Copying overflow keeps the original and creates a separate continuation page.','واحد پیکسل سند است. اعمال ناقص انجام نمی‌شود. کپی سرریز اصل را نگه می‌دارد و صفحهٔ ادامه را جداگانه می‌سازد.'],
+    'حاشیهٔ بالا':['Top padding','حاشیهٔ بالا'],'حاشیهٔ راست':['Right padding','حاشیهٔ راست'],
+    'حاشیهٔ پایین':['Bottom padding','حاشیهٔ پایین'],'حاشیهٔ چپ':['Left padding','حاشیهٔ چپ'],
+   };
+   if(Object.hasOwn(fixed,label))return fixed[label][en?0:1];
+   if(en&&el.matches('[data-ge06-result]')){
+    const counts=/^(\d+) عضو · (\d+) سرریز · (\d+) عضو قفل، چرخیده یا گروهی$/.exec(label);
+    if(counts)return `${counts[1]} ${counts[1]==='1'?'member':'members'} · ${counts[2]} overflow · ${counts[3]} locked, rotated or grouped`;
+   }
+  }
+
   if(!en&&el.matches('[data-v16-panel=properties] [data-v13-action=block-add-child][data-v13-type=block]')&&label==='+ Region فرزند')return '+ ناحیهٔ فرزند';
   if(en&&el.matches('[data-v16-panel=properties] select[data-v89-parent] + .pb-ant-island .ant-select-selection-item')){
    const original=el.closest('.pb-ant-island')?.previousElementSibling;
