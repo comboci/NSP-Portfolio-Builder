@@ -1,0 +1,831 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-142",
+  "observedMainSha": "13903cf4bae680745f04c27098abb5aaf37b50ac",
+  "timestamp": "2026-12-17T22:46:27.975Z",
+  "version": "V551",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "551.0.0",
+    "managedInputSha256": "1264aeb26f5770c2f93f1324e29bbd1fbf6cae8ae4a532b1c7afb0a07f4bfbe8",
+    "editorInputSha256": "dd73efd965c8633d46de22706aeb648d42ed33ee960895b64743f30f475947e9",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "766d725641e0767447d6fc008fce2ea0e1ac386d5d007d697d4e58db7b9b4b4e"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr142-hotel-view-ltr",
+        "caption": "Actual Hotel View settings and retained image role in ltr",
+        "sha256": "9d5daacdb897c28cfc77fee49c3d3106a40deb4658823d4db7c03df4fb4d1539"
+      },
+      {
+        "test": "fr142-hotel-view-rtl",
+        "caption": "Actual Hotel View settings and retained image role in rtl",
+        "sha256": "c6952929008ed69a49f660308d6ec913e9882f883fa1e325b6cc5ccd6eda275e"
+      }
+    ],
+    "inspector": [
+      {
+        "lang": "ltr",
+        "text": "Hotel View · v1\nHotel Context\n— Local data / disconnected —\nFilter by name, city or year\nSort\nStable order\nAutomatic pagination\nGenerate / reflow pages\nDetach continuation pages\nAdd hotel\n— Select —\nHotel name\nCity\nStars\nProject year\nSystems\nProvince\nCountry\nDescription\nPortfolio text\nOrder: name, city, stars, year, systems\nFont\nTahoma\nSystem fonts…\nSize\nWeight\nRegular\nColor\nAlignment\nRight\nText direction\nRTL\nSystem name language\nFollow text direction\nLine spacing\nShow photo\nImage role\nSmall\nSystems\nIcon + Text\nLocation label\nCity only\nStar spacing\nKeep hotel names from breaking mid-word\nAutomatic systems heading\nIcon size\nIcon layout\nRow\nGap\nBorder color\nBorder width\nZoom\nX offset\nY offset\nCrop X\nCrop Y\nCrop Width\nCrop Height\nVariant, revision and instance overrides",
+        "accessibility": "- group \"Hotel View · v1\":\n  - text: Hotel View · v1 Hotel Context\n  - combobox \"Hotel Context— Local data / disconnected —— Local data / disconnected —\"\n  - text: — Local data / disconnected — Filter by name, city or year\n  - textbox \"Filter by name, city or year\":\n    - /placeholder: \"\"\n  - text: Sort\n  - combobox \"SortStable orderNameYearStable order\"\n  - text: Stable order Automatic pagination\n  - checkbox \"Automatic pagination\"\n  - button \"Generate / reflow pages\"\n  - button \"Detach continuation pages\"\n  - text: Add hotel\n  - combobox \"Add hotel— Select —— Select —\"\n  - text: — Select — Hotel name\n  - checkbox \"Hotel name\" [checked]\n  - text: City\n  - checkbox \"City\" [checked]\n  - text: Stars\n  - checkbox \"Stars\" [checked]\n  - text: Project year\n  - checkbox \"Project year\" [checked]\n  - text: Systems\n  - checkbox \"Systems\" [checked]\n  - text: Province\n  - checkbox \"Province\" [checked]\n  - text: Country\n  - checkbox \"Country\" [checked]\n  - text: Description\n  - checkbox \"Description\" [checked]\n  - text: Portfolio text\n  - checkbox \"Portfolio text\" [checked]\n  - text: \"Order: name, city, stars, year, systems\"\n  - 'textbox \"Order: name, city, stars, year, systems\"':\n    - /placeholder: \"\"\n    - text: name,city,stars,year,systems,province,country,description,resumeText\n  - text: Font\n  - combobox \"FontCalibriTahomaVazirmatnArialNoto Sans ArabicTimes New RomanSource Sans ProSource Sans Pro SemiboldTahomaSystem fonts…\"\n  - text: Tahoma\n  - button \"System fonts…\"\n  - text: Size\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"Size\": \"20.0\"\n  - text: Weight\n  - combobox \"WeightRegularBoldRegular\"\n  - text: Regular Color\n  - textbox \"Color\":\n    - /placeholder: \"\"\n    - text: \"#152638\"\n  - text: Alignment\n  - combobox \"AlignmentRightCenterLeftJustifyRight\"\n  - text: Right Text direction\n  - combobox \"Text directionRTLLTRRTL\"\n  - text: RTL System name language\n  - combobox \"System name languageFollow text directionPersianEnglishPublic nameFollow text direction\"\n  - text: Follow text direction Line spacing\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"Line spacing\": \"1.45\"\n  - text: Show photo\n  - checkbox \"Show photo\" [checked]\n  - text: Image role\n  - combobox \"Image roleLargeSmallSquareRectangleSmall\"\n  - text: Small Systems\n  - combobox \"SystemsNoneTextIconIcon + TextIcon + Text\"\n  - text: Icon + Text Location label\n  - combobox \"Location labelCity onlyCity and countryCity only\"\n  - text: City only Star spacing\n  - checkbox \"Star spacing\"\n  - text: Keep hotel names from breaking mid-word\n  - checkbox \"Keep hotel names from breaking mid-word\"\n  - text: Automatic systems heading\n  - checkbox \"Automatic systems heading\" [checked]\n  - text: Icon size\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"Icon size\": \"24.0\"\n  - text: Icon layout\n  - combobox \"Icon layoutRowColumnRow\"\n  - text: Row Gap\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"Gap\": \"10.0\"\n  - text: Border color\n  - textbox \"Border color\":\n    - /placeholder: \"\"\n    - text: \"#dcd3c5\"\n  - text: Border width\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"Border width\": \"1.0\"\n  - text: Zoom\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"Zoom\": \"1.0\"\n  - text: X offset\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"X offset\": \"0.0\"\n  - text: Y offset\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"Y offset\": \"0.0\"\n  - text: Crop X\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"Crop X\": \"0.0\"\n  - text: Crop Y\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"Crop Y\": \"0.0\"\n  - text: Crop Width\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"Crop Width\": \"100.0\"\n  - text: Crop Height\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"Crop Height\": \"100.0\"\n  - group: Variant, revision and instance overrides",
+        "controls": [
+          {
+            "name": "hotelContextId",
+            "value": "",
+            "choices": [
+              [
+                "",
+                "— Local data / disconnected —"
+              ]
+            ]
+          },
+          {
+            "name": "contextFilter",
+            "value": "",
+            "choices": null
+          },
+          {
+            "name": "sort",
+            "value": "selected",
+            "choices": [
+              [
+                "selected",
+                "Stable order"
+              ],
+              [
+                "name",
+                "Name"
+              ],
+              [
+                "year",
+                "Year"
+              ]
+            ]
+          },
+          {
+            "name": "paginate",
+            "value": false,
+            "choices": null
+          },
+          {
+            "name": "hotelSelect",
+            "value": "",
+            "choices": [
+              [
+                "",
+                "— Select —"
+              ]
+            ]
+          },
+          {
+            "name": "name",
+            "value": true,
+            "choices": null
+          },
+          {
+            "name": "city",
+            "value": true,
+            "choices": null
+          },
+          {
+            "name": "stars",
+            "value": true,
+            "choices": null
+          },
+          {
+            "name": "year",
+            "value": true,
+            "choices": null
+          },
+          {
+            "name": "systems",
+            "value": true,
+            "choices": null
+          },
+          {
+            "name": "province",
+            "value": true,
+            "choices": null
+          },
+          {
+            "name": "country",
+            "value": true,
+            "choices": null
+          },
+          {
+            "name": "description",
+            "value": true,
+            "choices": null
+          },
+          {
+            "name": "resumeText",
+            "value": true,
+            "choices": null
+          },
+          {
+            "name": "order",
+            "value": "name,city,stars,year,systems,province,country,description,resumeText",
+            "choices": null
+          },
+          {
+            "name": "fontFamily",
+            "value": "Tahoma",
+            "choices": [
+              [
+                "Calibri",
+                "Calibri"
+              ],
+              [
+                "Tahoma",
+                "Tahoma"
+              ],
+              [
+                "Vazirmatn",
+                "Vazirmatn"
+              ],
+              [
+                "Arial",
+                "Arial"
+              ],
+              [
+                "Noto Sans Arabic",
+                "Noto Sans Arabic"
+              ],
+              [
+                "Times New Roman",
+                "Times New Roman"
+              ],
+              [
+                "Source Sans Pro",
+                "Source Sans Pro"
+              ],
+              [
+                "Source Sans Pro Semibold",
+                "Source Sans Pro Semibold"
+              ]
+            ]
+          },
+          {
+            "name": "fontSize",
+            "value": "20",
+            "choices": null
+          },
+          {
+            "name": "fontWeight",
+            "value": "normal",
+            "choices": [
+              [
+                "normal",
+                "Regular"
+              ],
+              [
+                "bold",
+                "Bold"
+              ]
+            ]
+          },
+          {
+            "name": "color",
+            "value": "#152638",
+            "choices": null
+          },
+          {
+            "name": "align",
+            "value": "right",
+            "choices": [
+              [
+                "right",
+                "Right"
+              ],
+              [
+                "center",
+                "Center"
+              ],
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "justify",
+                "Justify"
+              ]
+            ]
+          },
+          {
+            "name": "direction",
+            "value": "rtl",
+            "choices": [
+              [
+                "rtl",
+                "RTL"
+              ],
+              [
+                "ltr",
+                "LTR"
+              ]
+            ]
+          },
+          {
+            "name": "systemLabelLanguage",
+            "value": "auto",
+            "choices": [
+              [
+                "auto",
+                "Follow text direction"
+              ],
+              [
+                "fa",
+                "Persian"
+              ],
+              [
+                "en",
+                "English"
+              ],
+              [
+                "generic",
+                "Public name"
+              ]
+            ]
+          },
+          {
+            "name": "lineHeight",
+            "value": "1.45",
+            "choices": null
+          },
+          {
+            "name": "showImage",
+            "value": true,
+            "choices": null
+          },
+          {
+            "name": "imageRole",
+            "value": "small",
+            "choices": [
+              [
+                "large",
+                "Large"
+              ],
+              [
+                "small",
+                "Small"
+              ],
+              [
+                "square",
+                "Square"
+              ],
+              [
+                "rectangle",
+                "Rectangle"
+              ]
+            ]
+          },
+          {
+            "name": "systemMode",
+            "value": "both",
+            "choices": [
+              [
+                "none",
+                "None"
+              ],
+              [
+                "text",
+                "Text"
+              ],
+              [
+                "icon",
+                "Icon"
+              ],
+              [
+                "both",
+                "Icon + Text"
+              ]
+            ]
+          },
+          {
+            "name": "cardLocation",
+            "value": "city",
+            "choices": [
+              [
+                "city",
+                "City only"
+              ],
+              [
+                "city-country",
+                "City and country"
+              ]
+            ]
+          },
+          {
+            "name": "cardSpacedStars",
+            "value": false,
+            "choices": null
+          },
+          {
+            "name": "cardKeepWords",
+            "value": false,
+            "choices": null
+          },
+          {
+            "name": "cardSystemsHeading",
+            "value": true,
+            "choices": null
+          },
+          {
+            "name": "iconSize",
+            "value": "24",
+            "choices": null
+          },
+          {
+            "name": "iconLayout",
+            "value": "row",
+            "choices": [
+              [
+                "row",
+                "Row"
+              ],
+              [
+                "column",
+                "Column"
+              ]
+            ]
+          },
+          {
+            "name": "spacing",
+            "value": "10",
+            "choices": null
+          },
+          {
+            "name": "borderColor",
+            "value": "#dcd3c5",
+            "choices": null
+          },
+          {
+            "name": "borderWidth",
+            "value": "1",
+            "choices": null
+          },
+          {
+            "name": "imageEdit.zoom",
+            "value": "1",
+            "choices": null
+          },
+          {
+            "name": "imageEdit.x",
+            "value": "0",
+            "choices": null
+          },
+          {
+            "name": "imageEdit.y",
+            "value": "0",
+            "choices": null
+          },
+          {
+            "name": "imageEdit.cropX",
+            "value": "0",
+            "choices": null
+          },
+          {
+            "name": "imageEdit.cropY",
+            "value": "0",
+            "choices": null
+          },
+          {
+            "name": "imageEdit.cropW",
+            "value": "100",
+            "choices": null
+          },
+          {
+            "name": "imageEdit.cropH",
+            "value": "100",
+            "choices": null
+          }
+        ]
+      },
+      {
+        "lang": "rtl",
+        "text": "Hotel View · v1\nزمینه هتل\n— دادهٔ محلی / بدون اتصال —\nفیلتر نام، شهر یا سال\nمرتب‌سازی\nترتیب پایدار\nصفحه‌بندی خودکار\nتولید / بازآرایی صفحات\nمستقل‌سازی صفحات ادامه\nافزودن هتل\n— انتخاب —\nنام هتل\nشهر\nستاره‌ها\nسال اجرا\nسیستم‌ها\nاستان\nکشور\nتوضیح\nمتن رزومه\nترتیب name,city,stars,year,systems\nفونت\nTahoma\nفونت‌های سیستم…\nاندازه\nضخامت\nمعمولی\nرنگ\nچینش\nراست\nجهت متن\nراست به چپ\nزبان نام سامانه\nطبق جهت متن\nفاصلهٔ خطوط\nنمایش عکس\nنقش تصویر\nکوچک\nسیستم‌ها\nنماد و متن\nمتن مکان\nفقط شهر\nفاصله بین ستاره‌ها\nجلوگیری از شکستن نام هتل وسط کلمه\nعنوان خودکار سیستم‌ها\nاندازه آیکون\nچیدمان آیکون\nردیف\nفاصله\nرنگ کادر\nضخامت کادر\nبزرگنمایی\nجابجایی X\nجابجایی Y\nمختصات افقی برش\nمختصات عمودی برش\nعرض برش\nارتفاع برش\nگونه، نسخه و تنظیمات اختصاصی نمونه",
+        "accessibility": "- group \"Hotel View · v1\":\n  - text: Hotel View · v1 زمینه هتل\n  - combobox \"زمینه هتل— دادهٔ محلی / بدون اتصال —— دادهٔ محلی / بدون اتصال —\"\n  - text: — دادهٔ محلی / بدون اتصال — فیلتر نام، شهر یا سال\n  - textbox \"فیلتر نام، شهر یا سال\":\n    - /placeholder: \"\"\n  - text: مرتب‌سازی\n  - combobox \"مرتب‌سازیترتیب پایدارنامسالترتیب پایدار\"\n  - text: ترتیب پایدار صفحه‌بندی خودکار\n  - checkbox \"صفحه‌بندی خودکار\"\n  - button \"تولید / بازآرایی صفحات\"\n  - button \"مستقل‌سازی صفحات ادامه\"\n  - text: افزودن هتل\n  - combobox \"افزودن هتل— انتخاب —— انتخاب —\"\n  - text: — انتخاب — نام هتل\n  - checkbox \"نام هتل\" [checked]\n  - text: شهر\n  - checkbox \"شهر\" [checked]\n  - text: ستاره‌ها\n  - checkbox \"ستاره‌ها\" [checked]\n  - text: سال اجرا\n  - checkbox \"سال اجرا\" [checked]\n  - text: سیستم‌ها\n  - checkbox \"سیستم‌ها\" [checked]\n  - text: استان\n  - checkbox \"استان\" [checked]\n  - text: کشور\n  - checkbox \"کشور\" [checked]\n  - text: توضیح\n  - checkbox \"توضیح\" [checked]\n  - text: متن رزومه\n  - checkbox \"متن رزومه\" [checked]\n  - text: ترتیب name,city,stars,year,systems\n  - textbox \"ترتیب name,city,stars,year,systems\":\n    - /placeholder: \"\"\n    - text: name,city,stars,year,systems,province,country,description,resumeText\n  - text: فونت\n  - combobox \"فونتCalibriTahomaVazirmatnArialNoto Sans ArabicTimes New RomanSource Sans ProSource Sans Pro SemiboldTahomaفونت‌های سیستم…\"\n  - text: Tahoma\n  - button \"فونت‌های سیستم…\"\n  - text: اندازه\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"اندازه\": \"20.0\"\n  - text: ضخامت\n  - combobox \"ضخامتمعمولیضخیممعمولی\"\n  - text: معمولی رنگ\n  - textbox \"رنگ\":\n    - /placeholder: \"\"\n    - text: \"#152638\"\n  - text: چینش\n  - combobox \"چینشراستوسطچپدوطرفهراست\"\n  - text: راست جهت متن\n  - combobox \"جهت متنراست به چپچپ به راستراست به چپ\"\n  - text: راست به چپ زبان نام سامانه\n  - combobox \"زبان نام سامانهطبق جهت متنفارسیانگلیسینام عمومیطبق جهت متن\"\n  - text: طبق جهت متن فاصلهٔ خطوط\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"فاصلهٔ خطوط\": \"1.45\"\n  - text: نمایش عکس\n  - checkbox \"نمایش عکس\" [checked]\n  - text: نقش تصویر\n  - combobox \"نقش تصویربزرگکوچکمربعمستطیلکوچک\"\n  - text: کوچک سیستم‌ها\n  - combobox \"سیستم‌هاهیچ‌کداممتننمادنماد و متننماد و متن\"\n  - text: نماد و متن متن مکان\n  - combobox \"متن مکانفقط شهرشهر و کشورفقط شهر\"\n  - text: فقط شهر فاصله بین ستاره‌ها\n  - checkbox \"فاصله بین ستاره‌ها\"\n  - text: جلوگیری از شکستن نام هتل وسط کلمه\n  - checkbox \"جلوگیری از شکستن نام هتل وسط کلمه\"\n  - text: عنوان خودکار سیستم‌ها\n  - checkbox \"عنوان خودکار سیستم‌ها\" [checked]\n  - text: اندازه آیکون\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"اندازه آیکون\": \"24.0\"\n  - text: چیدمان آیکون\n  - combobox \"چیدمان آیکونردیفستونردیف\"\n  - text: ردیف فاصله\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"فاصله\": \"10.0\"\n  - text: رنگ کادر\n  - textbox \"رنگ کادر\":\n    - /placeholder: \"\"\n    - text: \"#dcd3c5\"\n  - text: ضخامت کادر\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"ضخامت کادر\": \"1.0\"\n  - text: بزرگنمایی\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"بزرگنمایی\": \"1.0\"\n  - text: جابجایی X\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"جابجایی X\": \"0.0\"\n  - text: جابجایی Y\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"جابجایی Y\": \"0.0\"\n  - text: مختصات افقی برش\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"مختصات افقی برش\": \"0.0\"\n  - text: مختصات عمودی برش\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"مختصات عمودی برش\": \"0.0\"\n  - text: عرض برش\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"عرض برش\": \"100.0\"\n  - text: ارتفاع برش\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"ارتفاع برش\": \"100.0\"\n  - group: گونه، نسخه و تنظیمات اختصاصی نمونه",
+        "controls": [
+          {
+            "name": "hotelContextId",
+            "value": "",
+            "choices": [
+              [
+                "",
+                "— دادهٔ محلی / بدون اتصال —"
+              ]
+            ]
+          },
+          {
+            "name": "contextFilter",
+            "value": "",
+            "choices": null
+          },
+          {
+            "name": "sort",
+            "value": "selected",
+            "choices": [
+              [
+                "selected",
+                "ترتیب پایدار"
+              ],
+              [
+                "name",
+                "نام"
+              ],
+              [
+                "year",
+                "سال"
+              ]
+            ]
+          },
+          {
+            "name": "paginate",
+            "value": false,
+            "choices": null
+          },
+          {
+            "name": "hotelSelect",
+            "value": "",
+            "choices": [
+              [
+                "",
+                "— انتخاب —"
+              ]
+            ]
+          },
+          {
+            "name": "name",
+            "value": true,
+            "choices": null
+          },
+          {
+            "name": "city",
+            "value": true,
+            "choices": null
+          },
+          {
+            "name": "stars",
+            "value": true,
+            "choices": null
+          },
+          {
+            "name": "year",
+            "value": true,
+            "choices": null
+          },
+          {
+            "name": "systems",
+            "value": true,
+            "choices": null
+          },
+          {
+            "name": "province",
+            "value": true,
+            "choices": null
+          },
+          {
+            "name": "country",
+            "value": true,
+            "choices": null
+          },
+          {
+            "name": "description",
+            "value": true,
+            "choices": null
+          },
+          {
+            "name": "resumeText",
+            "value": true,
+            "choices": null
+          },
+          {
+            "name": "order",
+            "value": "name,city,stars,year,systems,province,country,description,resumeText",
+            "choices": null
+          },
+          {
+            "name": "fontFamily",
+            "value": "Tahoma",
+            "choices": [
+              [
+                "Calibri",
+                "Calibri"
+              ],
+              [
+                "Tahoma",
+                "Tahoma"
+              ],
+              [
+                "Vazirmatn",
+                "Vazirmatn"
+              ],
+              [
+                "Arial",
+                "Arial"
+              ],
+              [
+                "Noto Sans Arabic",
+                "Noto Sans Arabic"
+              ],
+              [
+                "Times New Roman",
+                "Times New Roman"
+              ],
+              [
+                "Source Sans Pro",
+                "Source Sans Pro"
+              ],
+              [
+                "Source Sans Pro Semibold",
+                "Source Sans Pro Semibold"
+              ]
+            ]
+          },
+          {
+            "name": "fontSize",
+            "value": "20",
+            "choices": null
+          },
+          {
+            "name": "fontWeight",
+            "value": "normal",
+            "choices": [
+              [
+                "normal",
+                "معمولی"
+              ],
+              [
+                "bold",
+                "ضخیم"
+              ]
+            ]
+          },
+          {
+            "name": "color",
+            "value": "#152638",
+            "choices": null
+          },
+          {
+            "name": "align",
+            "value": "right",
+            "choices": [
+              [
+                "right",
+                "راست"
+              ],
+              [
+                "center",
+                "وسط"
+              ],
+              [
+                "left",
+                "چپ"
+              ],
+              [
+                "justify",
+                "دوطرفه"
+              ]
+            ]
+          },
+          {
+            "name": "direction",
+            "value": "rtl",
+            "choices": [
+              [
+                "rtl",
+                "راست به چپ"
+              ],
+              [
+                "ltr",
+                "چپ به راست"
+              ]
+            ]
+          },
+          {
+            "name": "systemLabelLanguage",
+            "value": "auto",
+            "choices": [
+              [
+                "auto",
+                "طبق جهت متن"
+              ],
+              [
+                "fa",
+                "فارسی"
+              ],
+              [
+                "en",
+                "انگلیسی"
+              ],
+              [
+                "generic",
+                "نام عمومی"
+              ]
+            ]
+          },
+          {
+            "name": "lineHeight",
+            "value": "1.45",
+            "choices": null
+          },
+          {
+            "name": "showImage",
+            "value": true,
+            "choices": null
+          },
+          {
+            "name": "imageRole",
+            "value": "small",
+            "choices": [
+              [
+                "large",
+                "بزرگ"
+              ],
+              [
+                "small",
+                "کوچک"
+              ],
+              [
+                "square",
+                "مربع"
+              ],
+              [
+                "rectangle",
+                "مستطیل"
+              ]
+            ]
+          },
+          {
+            "name": "systemMode",
+            "value": "both",
+            "choices": [
+              [
+                "none",
+                "هیچ‌کدام"
+              ],
+              [
+                "text",
+                "متن"
+              ],
+              [
+                "icon",
+                "نماد"
+              ],
+              [
+                "both",
+                "نماد و متن"
+              ]
+            ]
+          },
+          {
+            "name": "cardLocation",
+            "value": "city",
+            "choices": [
+              [
+                "city",
+                "فقط شهر"
+              ],
+              [
+                "city-country",
+                "شهر و کشور"
+              ]
+            ]
+          },
+          {
+            "name": "cardSpacedStars",
+            "value": false,
+            "choices": null
+          },
+          {
+            "name": "cardKeepWords",
+            "value": false,
+            "choices": null
+          },
+          {
+            "name": "cardSystemsHeading",
+            "value": true,
+            "choices": null
+          },
+          {
+            "name": "iconSize",
+            "value": "24",
+            "choices": null
+          },
+          {
+            "name": "iconLayout",
+            "value": "row",
+            "choices": [
+              [
+                "row",
+                "ردیف"
+              ],
+              [
+                "column",
+                "ستون"
+              ]
+            ]
+          },
+          {
+            "name": "spacing",
+            "value": "10",
+            "choices": null
+          },
+          {
+            "name": "borderColor",
+            "value": "#dcd3c5",
+            "choices": null
+          },
+          {
+            "name": "borderWidth",
+            "value": "1",
+            "choices": null
+          },
+          {
+            "name": "imageEdit.zoom",
+            "value": "1",
+            "choices": null
+          },
+          {
+            "name": "imageEdit.x",
+            "value": "0",
+            "choices": null
+          },
+          {
+            "name": "imageEdit.y",
+            "value": "0",
+            "choices": null
+          },
+          {
+            "name": "imageEdit.cropX",
+            "value": "0",
+            "choices": null
+          },
+          {
+            "name": "imageEdit.cropY",
+            "value": "0",
+            "choices": null
+          },
+          {
+            "name": "imageEdit.cropW",
+            "value": "100",
+            "choices": null
+          },
+          {
+            "name": "imageEdit.cropH",
+            "value": "100",
+            "choices": null
+          }
+        ]
+      }
+    ],
+    "unchangedSqliteThroughLocale": true,
+    "persistedImageRole": "small",
+    "production": false,
+    "officeCalls": false
+  },
+  "source": [
+    "server/Frontend/src/language.tsx",
+    "server/Editor/parts/scripts/nsp-hotels.js"
+  ],
+  "files": [
+    {
+      "path": "deployment.manifest.json",
+      "before": "c9365aa2426a29320a533f54a91a4ead09688b5a"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "0f98b5ab6b5f59deb298550ed9ecde87af25f33a"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "f6b55351f6a0771dc587ef19e2a5d2a6f2825153"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "306f3fc97d978a9c388805e8e84e53f3dbdbb928"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "7382a9480b7c489935598f96f85ae1111dd0f23d"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr142-hotel-view-ltr.png",
+      "sha256": "9d5daacdb897c28cfc77fee49c3d3106a40deb4658823d4db7c03df4fb4d1539",
+      "caption": "Actual Hotel View settings and retained image role in ltr"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr142-hotel-view-rtl.png",
+      "sha256": "c6952929008ed69a49f660308d6ec913e9882f883fa1e325b6cc5ccd6eda275e",
+      "caption": "Actual Hotel View settings and retained image role in rtl"
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

@@ -1722,6 +1722,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const defaultNameLabels='.v85-thumb-meta b > span[data-pb-default-name-en],.v223-pf-tree .v272-pf-name[data-pb-default-name-en],.v223-pf-tree .v225-page-link > span[data-pb-default-name-en],.v206-library [data-pb-template-group-name-en]';
  const pageUI=[defaultNameLabels,'.v283-pinbar > span','.v284-toolbar','.v284-toolbar [role="group"]','.v85-sidebar','.v85-sidebar-head > strong','.v85-sidebar-head > small','.v85-pages-bar > span','[data-v85-move]','[data-v85-page]','[data-v244-format]','.v283-dock-pin','.v283-edge-tab','.v287-current-page > span','.v288-edit-visible'].join(',');
  const propertyUI=[
+  '[data-nsp-hotel-props] select[data-nsp-hprop=imageRole] + .pb-ant-island .ant-select-selection-item',
   '[data-nsp-hotel-props] p.muted,[data-nsp-hotel-props] details > summary',
   '[data-number-properties][aria-label]',
   '[data-ge06-panel] p,[data-ge06-panel] [data-ge06-result],[data-ge06-panel] button[data-ge06-action]',
@@ -1828,7 +1829,10 @@ function translateTools(host:HTMLElement,en:boolean){
   'جداکننده':'Separator','نمایش ستاره':'Star display','تعداد در پرانتز':'Count in parentheses','نماد ستاره':'Star symbols','چندخطی':'Multiline',
   'Variant / نسخه و Override نمونه':'Variant, revision and instance overrides',
  };
+ const hotelImageRoleEnglish:Readonly<Record<string,string>>={large:'Large',small:'Small',square:'Square',rectangle:'Rectangle'};
  function uiText(el:Element,label:string){
+  if(en&&el.matches('[data-nsp-hotel-props] select[data-nsp-hprop=imageRole] option,[data-nsp-hotel-props] select[data-nsp-hprop=imageRole] + .pb-ant-island .ant-select-selection-item')&&
+     Object.hasOwn(hotelImageRoleEnglish,label))return hotelImageRoleEnglish[label];
   if(el.closest('[data-v16-panel=properties] [data-nsp-hotel-props]')){
    if(en&&el.matches('p.muted,label,label > span,details > summary,select[data-nsp-hprop]:is([data-nsp-hprop=preset],[data-nsp-hprop=bullet],[data-nsp-hprop=starsFormat]) option,select[data-nsp-hprop]:is([data-nsp-hprop=preset],[data-nsp-hprop=bullet],[data-nsp-hprop=starsFormat]) + .pb-ant-island .ant-select-selection-item')&&
       Object.hasOwn(hotelInspectorEnglish,label))return hotelInspectorEnglish[label];
