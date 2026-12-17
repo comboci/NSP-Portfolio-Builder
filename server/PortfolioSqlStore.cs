@@ -10,7 +10,6 @@ namespace NSP.Portfolio.Server;
 // never an independently editable second source of truth.
 public sealed record WorkspaceSnapshot(bool Exists, long Revision, string? Payload, string? LastDiskOperation);
 public sealed record ProjectSummary(string Id, string Name, int Portfolios, int Pages, int Position);
-public sealed record ProjectCopyAssetScope(string SourceProjectId,string TargetProjectId);
 public sealed record ProjectImportAssetScope(string TargetProjectId);
 public sealed record WorkspaceWrite(long ExpectedRevision, string Payload, string? DiskOperation = null, ProjectCopyAssetScope? ProjectCopy = null, ProjectImportAssetScope? ProjectImport = null);
 public sealed record BackupWrite(string Name, long ExpectedRevision, bool RawOnly = false);
