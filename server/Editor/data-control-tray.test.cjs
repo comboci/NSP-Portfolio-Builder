@@ -90,14 +90,19 @@ test('ordinary selection, insertion and pointer gestures never force the Propert
 test('Properties cannot open by hover and the portfolio Page Number action is explicit',()=>{
  const dock=fs.readFileSync(path.join(__dirname,'parts/scripts/v16-docking-controller.js'),'utf8');
  assert.match(dock,/id==='properties'\|\|prefs\.pinned\[id\]/);
- assert.match(script,/trayButton\('Page Number'/);
+ assert.match(script,/trayButton\(item\.name,'pageNumber',\(\)=>void V\.editor\.openPageNumber\(\{numberId:item\.id\}\)/);
+ assert.match(script,/V\.editor\.openPageNumber\(\{legacy:true\}\)/);
  const engine=require('./assemble-editor.cjs').readEditorPart(path.resolve(__dirname,'../..'),'parts/scripts/editor-engine.js');
  assert.match(engine,/if\(existing\)\{if\(ownObject\(c,existing\)\)/);
  assert.match(engine,/V\.editor\.openPageNumber=async function/);
  const action=engine.slice(engine.indexOf('V.editor.openPageNumber=async function'),engine.indexOf("  document.addEventListener('click',event=>{",engine.indexOf('V.editor.openPageNumber=async function')));
- assert.match(action,/Portfolio Page Number/);
- assert.match(action,/dialog\.showModal\(\)/);
- assert.doesNotMatch(action,/visualOpenPage\(|dock\?*\.\s*(?:open|show)/);
+ assert.match(action,/V\.dock\?\.show\?\.\('properties'\)/);
+ assert.match(action,/const host=V\.dock\?\.propertiesBody\?\.\(\)/);
+ assert.match(action,/dialog\.dataset\.numberProperties=''/);
+ assert.match(action,/host\.prepend\(dialog\);host\.scrollTop=0/);
+ assert.match(action,/form\.reportValidity\(\)\)void apply\(false\)/);
+ assert.match(action,/cancelButton\.onclick=\(\)=>\{if\(!busy\)closeProperties\(\);\}/);
+ assert.doesNotMatch(action,/visualOpenPage\(|\.showModal\(/);
 });
 
 

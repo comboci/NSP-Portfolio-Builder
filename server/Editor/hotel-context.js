@@ -59,6 +59,7 @@
   const definition=profileOf(p,c);
   if(source==='query'&&(!definition||definition.entity!=='projects'))return false;
   if(jobFor(p,id)?.state==='Loading')return false;
+  const viewport=automatic?null:V.v397BeginHotelRefreshView?.(id);
   const job=newJob(p,id,sig,'snapshot');N.patch();
   if(p===N.pfc())V.editor.nspRefresh?.(p.pages.map(pg=>pg.id),{activeOnly:true});
   try{
@@ -97,7 +98,9 @@
   }catch(error){job.state='Failed';job.error=String(error.message||error);return false;}
   finally{
    if(job.state==='Loading'){job.state='Failed';job.error='The selected profile or portfolio changed; previous data retained.';}
-   if(jobs.get(k)===job&&state===owner&&state.activeWorkspaceId===workspace&&N.storeBy(p.id)===p){N.patch();V.editor.nspRefresh?.(p.pages.map(pg=>pg.id));}
+   const current=jobs.get(k)===job&&state===owner&&state.activeWorkspaceId===workspace&&N.storeBy(p.id)===p;
+   V.v397CompleteHotelRefreshView?.(viewport,current&&job.state==='Loaded');
+   if(current){N.patch();V.editor.nspRefresh?.(p.pages.map(pg=>pg.id));}
   }
  }
  // Live is refreshed when entering a portfolio, changing its source/mode or

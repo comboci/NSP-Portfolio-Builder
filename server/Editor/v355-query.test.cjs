@@ -116,7 +116,10 @@ test('V357 number visibility is page-local, does not remove shared object identi
  assert.equal(scene.shouldPaint({...shared,pageNumberVisibility:'inherit'},{pageIndex:1}),false);
  assert.equal(number.pageNumberVisibility,undefined);
  assert.match(read('parts/scripts/editor-engine.js'),/v274PageMetaFields=\[[^\]]*'pageNumberVisibility'/);
- assert.match(tray,/data-nsp-page-number-visibility/);
+ const inspector=fs.readFileSync(path.join(__dirname,'parts/fragments/editor-inspector.js'),'utf8');
+ assert.match(inspector,/<select id="page-number-visibility" data-nsp-page-number-visibility data-page-owner=/);
+ assert.match(read('parts/scripts/editor-engine.js'),/if\(!V\.editor\.setPageNumberVisibility\(pick\.value\)\)pick\.value=/);
+ assert.doesNotMatch(tray,/data-nsp-page-number-visibility/);
 });
 
 test('V357 locked page snapshots exclude derived portfolio-number tokens and visibility control follows storage state',()=>{

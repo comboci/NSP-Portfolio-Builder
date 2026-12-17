@@ -90,7 +90,7 @@ function auditNumberDefinition(sceneSource,assert){
  const other={id:'other',pages:[second]};assert.equal(scene.sharedPageNumber(second,resolve(second),other,resolve).objects.at(-1).pageNumberDigits,'en');
  const frozen={...first,visualObjects:[]};assert.equal(scene.sharedPageNumber(frozen,resolve(frozen),null,resolve).objects.length,0);
 }
-function auditNumberStorage(boot,editor,assert){
+async function auditNumberStorage(boot,editor,assert){
  assert.match(boot,/Object\.hasOwn\(source,'pageNumberDefinition'\)\)portfolio\.pageNumberDefinition=v13Copy\(source\.pageNumberDefinition\)/);
  assert.match(boot,/pfo\.pageNumberDefinition=v363ValidatePageNumberDefinition\(pfo\.pageNumberDefinition\)/);
  assert.match(boot,/function removePage\(id,confirmed=false\)\{return window\.V13\.deletePortfolioPage\?\.\(id,confirmed\)/);
@@ -99,9 +99,30 @@ function auditNumberStorage(boot,editor,assert){
  assert.equal(derived(JSON.stringify(['portfolioNumber','portfolio-a','shared-page-number-number'])),true);
  assert.equal(derived(JSON.stringify(['page','a','number'])),false);
  assert.equal(derived('invalid'),false);
- assert.match(editor,/p\.pageNumberDefinition=next;[\s\S]*?v329PersistChange\(owner,\(\)=>\{if\(had\)p\.pageNumberDefinition=old;else delete p\.pageNumberDefinition;\}\)/);
+ const action=editor.slice(editor.indexOf('V.editor.openPageNumber=async function'));
+ const writeStart=action.indexOf('      if(legacy)p.pageNumberDefinition=next;');
+ const writeEnd=action.indexOf('          status.textContent=',writeStart);
+ assert.ok(writeStart>=0&&writeEnd>writeStart,'Expected live model write and rollback callback');
+ const segment=action.slice(writeStart,writeEnd);
+ const guarded=new Function('legacy','p','owner','creating','catalog','next','remove','numberId','page','had','old','prior','previousId','v329PersistChange',
+   'return (async()=>{'+segment.replace('      try{','').replace('        if(!await v329PersistChange(owner,()=>{','        await v329PersistChange(owner,()=>{').replace('        })){','        });')+'})();');
+ await returnRollbackAssertions(guarded,assert);
  assert.match(editor,/localObjectOrder\(c,doc\)\.concat\(token\)/);
  assert.match(editor,/undoNumber\(\);v13SyncPages\(\)/);
+}
+async function returnRollbackAssertions(write,assert){
+ const next={id:'new-number',name:'New Number'},old={id:'old-number',name:'Old Number'};
+ for(const spec of [{legacy:true,p:{pageNumberDefinition:old},had:true,old},{legacy:true,p:{},had:false},{legacy:false,p:{},prior:[old],page:{pageNumberControlId:'old-number'}},{legacy:false,p:{},prior:undefined,page:{}}]){
+  const page=spec.page||{},owner=spec.prior?{pageNumberControls:spec.prior}:{};
+  const before=JSON.stringify({p:spec.p,owner,page});let calls=0;
+  await write(spec.legacy,spec.p,owner,!spec.legacy,spec.prior||[],next,false,undefined,page,spec.had,spec.old,spec.prior,page.pageNumberControlId,async (actualOwner,undo)=>{
+   calls++;assert.equal(actualOwner,owner);
+   if(spec.legacy)assert.deepEqual(spec.p.pageNumberDefinition,next);
+   else{assert.equal(owner.pageNumberControls.at(-1),next);assert.equal(page.pageNumberControlId,next.id);}
+   undo();return false;
+  });
+  assert.equal(calls,1);assert.equal(JSON.stringify({p:spec.p,owner,page}),before);
+ }
 }
 test('PB-AUD-02 master deletion, rejected transaction, last page and reload preserve the portfolio number',()=>auditDeleteNumber(read('nsp-graphics-core-scene.js'),read('editor-engine.js'),assert));
 test('PB-AUD-02 independent number survives reorder, legacy duplicate, per-page visibility and explicit removal',()=>auditNumberDefinition(read('nsp-graphics-core-scene.js'),assert));
