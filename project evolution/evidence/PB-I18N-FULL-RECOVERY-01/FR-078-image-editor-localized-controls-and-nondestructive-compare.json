@@ -1,0 +1,101 @@
+{
+  "task": "I18N-FR-078",
+  "timestamp": "2026-12-17T17:54:34.817Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "bc77922c960db2426b26aea7a2a8e7fde2898bc3",
+  "status": "PASS",
+  "testedProduct": "V501",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "501.0.0",
+    "managedInputSha256": "9f112719eacb8d5d12aeed3b96f958b844f2a7747c30bb5ac5fbc10b8e4bc235",
+    "editorInputSha256": "f159c09d0d9c3c05bd55e60329d5301655b4d159b7e0dab5acf75501902827cf",
+    "files": 16,
+    "runtime": "Verified separately in real Chromium",
+    "serverSha256": "3d846eda770218f6612cb4f099adffe58ab9987d2913fc428d7fdfdb876bad94"
+  },
+  "baseSourceCompared": {
+    "head": "bc77922c960db2426b26aea7a2a8e7fde2898bc3",
+    "files": [
+      [
+        "deployment.manifest.json",
+        "39f3463e5a353de337d9f2223c16aac098ee8719"
+      ],
+      [
+        "server/Frontend/package-lock.json",
+        "f5f482c76f7d0d605723abd9e7b72c6005917c79"
+      ],
+      [
+        "server/Frontend/package.json",
+        "7a6afbd461c5b598b1f976c8cfe34587367ade24"
+      ],
+      [
+        "server/NSP.Portfolio.Server.csproj",
+        "464f03adc118dbe88e75f67873c5f44dbe6477dd"
+      ],
+      [
+        "server/Frontend/src/language.tsx",
+        "4d22ae99f2dc397d28609b141f17e0e60137e88f"
+      ]
+    ]
+  },
+  "browser": {
+    "output": [
+      {
+        "test": "fr078-en-compare",
+        "caption": "Actual non-destructive image comparison dialog.",
+        "sha256": "8d05c4a0bd169ba1547eae229840e51f49f79a864488b5496cc524751f0c3df9"
+      },
+      {
+        "test": "fr078-en-crop",
+        "caption": "Actual crop dialog and mapped controls.",
+        "sha256": "613c5fc2eb1c28fa64fedac7c3fb46c3b557d9fb2d727334da01d13cefe591fc"
+      },
+      {
+        "test": "fr078-fa-compare",
+        "caption": "Actual non-destructive image comparison dialog.",
+        "sha256": "9629fa0d72430cd540de839df59d9cf1c7dbc3cd44ea307fe8b40a03bc4f7b67"
+      },
+      {
+        "test": "fr078-fa-crop",
+        "caption": "Actual crop dialog and mapped controls.",
+        "sha256": "225d7f902250f4b543eccc452cd4351a9b08696b80f8275868da1284fa3934e2"
+      }
+    ],
+    "actualBrowser": true,
+    "cropAndCompareBothLocales": true,
+    "maskAndFilterPanelLabelsBothLocales": true,
+    "nonDestructivePreviewAndCancel": true,
+    "sqliteIdentical": true,
+    "commitOfAnEdit": "NOT_RUN in localization scope"
+  },
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr078-en-compare.png",
+      "sha256": "8d05c4a0bd169ba1547eae229840e51f49f79a864488b5496cc524751f0c3df9",
+      "caption": "Actual non-destructive image comparison dialog."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr078-en-crop.png",
+      "sha256": "613c5fc2eb1c28fa64fedac7c3fb46c3b557d9fb2d727334da01d13cefe591fc",
+      "caption": "Actual crop dialog and mapped controls."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr078-fa-compare.png",
+      "sha256": "9629fa0d72430cd540de839df59d9cf1c7dbc3cd44ea307fe8b40a03bc4f7b67",
+      "caption": "Actual non-destructive image comparison dialog."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr078-fa-crop.png",
+      "sha256": "225d7f902250f4b543eccc452cd4351a9b08696b80f8275868da1284fa3934e2",
+      "caption": "Actual crop dialog and mapped controls."
+    }
+  ],
+  "source": [
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "purpose": "Use scoped translation for the live Image Editor, masks, filters, crop and preview dialogs without translating image data or changing presets."
+    }
+  ],
+  "isolation": "Loopback-only network, synthetic SQLite, no production data, no Office calls."
+}

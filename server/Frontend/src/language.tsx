@@ -915,6 +915,33 @@ const words:Record<string,string>={
  "حذف برش Crop": "Remove crop",
  "بازنشانی همه ویرایش‌های تصویر": "Reset all image edits",
  "بازنشانی فقط فیلترها": "Reset filters only",
+ "برش و ماسک تصویر": "Image crop and mask",
+ "فیلترهای غیرمخرب تصویر": "Non-destructive image filters",
+ "بزرگ‌نمایی (۱ تا ۸)": "Zoom (1–8)",
+ "موقعیت افقی (%)": "Horizontal position (%)",
+ "موقعیت عمودی (%)": "Vertical position (%)",
+ "Crop و ماسک روی کادر اعمال می‌شوند؛ فایل اصلی کتابخانه تغییر نمی‌کند. برای ویرایش رئوس ماسک، «ترسیم ماسک دلخواه» را باز کنید.": "Crop and mask apply to the frame. The library original stays unchanged. Open Draw custom mask to edit vertices.",
+ "روشنایی (%)": "Brightness (%)",
+ "کنتراست (%)": "Contrast (%)",
+ "اشباع (%)": "Saturation (%)",
+ "سیاه و سفید (%)": "Grayscale (%)",
+ "سپیا (%)": "Sepia (%)",
+ "محو تصویر (px)": "Blur (px)",
+ "شارپ‌سازی (%)": "Sharpen (%)",
+ "فیلتر هر تصویر و Tile جداگانه ذخیره می‌شود و فایل اصلی تغییر نمی‌کند. PDF را در اجرای واقعی بررسی کنید.": "Filters are saved separately for each image and tile. They don’t alter the original file. Check the final PDF.",
+ "چرخش فام (°)": "Hue rotation (°)",
+ "Crop X %": "Crop X (%)",
+ "Crop Y %": "Crop Y (%)",
+ "عرض Crop %": "Crop width (%)",
+ "ارتفاع Crop %": "Crop height (%)",
+ "لایهٔ Gradient": "Gradient overlay",
+ "+ ایستگاه": "+ Stop",
+ "Gradient در محدودهٔ آلفای تصویر و Crop اعمال می‌شود.": "The gradient applies within the image alpha and crop.",
+ "ابعاد منبع ثبت نشده؛ Gradient برای این تصویر پیش‌نمایش نمی‌شود.": "Source dimensions are unavailable; the gradient preview is disabled.",
+ "اصل (Fit، بدون افکت)": "Original (fit, no effects)",
+ "پیشنهاد در کادر": "Proposed result in frame",
+ "روی تصویر بکشید تا ناحیهٔ برش تعیین شود؛ دستگیره‌ها اندازه را تغییر می‌دهند.": "Drag on the image to choose the crop area, or resize it with the handles.",
+ "رئوس را بکشید یا برای افزودن رأس روی تصویر کلیک کنید. برای رسم شکل جدید «پاک‌کردن نقاط» را بزنید.": "Drag vertices or click the image to add one. Choose Clear points to draw a new shape.",
  "موقعیت %": "Position %",
  "آلفا": "Alpha",
  "Image Editor · رنگ / Gradient و Crop دقیق": "Image editor · Color / gradient and precise crop",
@@ -1557,6 +1584,17 @@ function translateTools(host:HTMLElement,en:boolean){
  ].map(selector=>'[data-v16-panel="properties"] '+selector).join(',');
  const tools=pageUI+','+propertyUI+','+chromeControls+','+tray+',[data-v16-panel] label,[data-v16-panel] legend,[data-v16-panel] summary,[data-v16-panel] select:is([data-v13-property="pageNumberDigits"],[data-v13-property="pageNumberShape"],[data-v13-property="pageNumberPosition"],[data-v13-property="textAlign"],[data-v13-property="verticalAlign"],[data-v13-property="direction"]) option[value],[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-nsp-tray-menu] bdi,[data-number-properties] input,[data-number-properties] select,[data-number-properties] label > span,[data-number-properties] select option[value],[data-number-properties] button,[data-number-properties] p,[data-number-properties] h3,[data-v220-toolbox-slot] button,[data-v220-toolbox-slot] button span,[data-v220-toolbox-slot] summary,.nsp-tool-item,.nsp-tool-item span,.nsp-tool-item bdi,.v18-field-caption span,.v18-field-caption label';
  const templateSearch='.v206-library .v206-searchrow label,.v206-library input[data-v137-search],.v206-library [data-pb-template-instructions],.v206-library [data-pb-template-group-chrome],.v206-library [data-pb-template-visible-count],.v206-library [data-pb-template-empty-state],[data-pb-template-menu-items] > button,.v206-library [data-pb-template-menu-trigger],.v13-page-editbar label:has(input[data-catalog-title]),.v13-page-editbar:has(input[data-catalog-title]) > button,.v222-explorer [data-pb-image-library-chrome],.v222-context [data-pb-image-library-chrome]';
+ const imageEditor=':is(.v105-image-edit,.v113-image-filters,[data-ge08-panel]) :is(label,legend,button,summary,p,option,[data-ge08-status]),:is(.v72-crop,.ge08-dialog) :is(h3,p,button,figcaption)';
+ const imageEditorFa:Readonly<Record<string,string>>={
+  'Image Editor · رنگ / Gradient و Crop دقیق':'ویرایشگر تصویر · رنگ، گرادیان و برش دقیق',
+  'Crop X %':'موقعیت افقی برش (%)','Crop Y %':'موقعیت عمودی برش (%)','عرض Crop %':'عرض برش (%)','ارتفاع Crop %':'ارتفاع برش (%)',
+  'لایهٔ Gradient':'لایهٔ گرادیان','Crop':'برش تصویر','انتخاب ناحیه Crop':'انتخاب ناحیهٔ برش','حذف برش Crop':'حذف برش تصویر',
+  'اصل (Fit، بدون افکت)':'اصل تصویر (جای‌گیری کامل، بدون افکت)',
+  'Gradient در محدودهٔ آلفای تصویر و Crop اعمال می‌شود.':'گرادیان در محدودهٔ شفافیت و برش تصویر اعمال می‌شود.',
+  'ابعاد منبع ثبت نشده؛ Gradient برای این تصویر پیش‌نمایش نمی‌شود.':'ابعاد منبع ثبت نشده؛ پیش‌نمایش گرادیان برای این تصویر غیرفعال است.',
+  'Crop و ماسک روی کادر اعمال می‌شوند؛ فایل اصلی کتابخانه تغییر نمی‌کند. برای ویرایش رئوس ماسک، «ترسیم ماسک دلخواه» را باز کنید.':'برش و ماسک روی کادر اعمال می‌شوند؛ فایل اصلی کتابخانه تغییر نمی‌کند. برای ویرایش رئوس ماسک، «ترسیم ماسک دلخواه» را باز کنید.',
+  'فیلتر هر تصویر و Tile جداگانه ذخیره می‌شود و فایل اصلی تغییر نمی‌کند. PDF را در اجرای واقعی بررسی کنید.':'فیلتر هر تصویر و کاشی جداگانه ذخیره می‌شود و فایل اصلی تغییر نمی‌کند. خروجی PDF را بررسی کنید.'
+ };
  const imageCount='.v222-explorer :is([data-v222-results-count],[data-v222-selection-count],[data-v222-delete-count])';
  const imageCountFormat=new Intl.NumberFormat(en?'en':'fa');
  const portfolioCommands='.v223-pf-tree .v258-pf-actions > button,.v223-pf-tree .v223-pf-menu > button';
@@ -1565,7 +1603,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const portfolioPageControls='.v223-pf-tree .v225-no-pages,.v223-pf-tree .v232-page-row,.v223-pf-tree .v232-open-page,.v223-pf-tree [data-pb-page-template-status]';
  const portfolioCounts='.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]';
  const dictionary=en?words:faControls;
- const selectors=en?[tools,templateSearch,imageCount,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools+','+imageCount;
+ const selectors=en?[tools,templateSearch,imageEditor,imageCount,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools+','+imageCount+','+imageEditor;
  // Treat every authored editing subtree as content, including empty and
  // plaintext-only contenteditable. Inherited editing can start at the host.
  const protectedContent='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable],.pb-source';
@@ -1590,6 +1628,13 @@ function translateTools(host:HTMLElement,en:boolean){
   return Object.hasOwn(dictionary,label)?dictionary[label]:!en&&Object.hasOwn(officePersian,label)?officePersian[label]:en&&label.startsWith(usedPrefix)?'Reassign these pages first — '+label.slice(usedPrefix.length):label;
  };
  function uiText(el:Element,label:string){
+  if(el.matches(imageEditor)){
+   const tile=/^(برش و ماسک تصویر|فیلترهای غیرمخرب تصویر) — Tile (\d+)$/.exec(label);
+   if(tile)return (en?t(tile[1]):tile[1])+' — '+(en?'Tile ':'کاشی ')+tile[2];
+   const removeStop=/^حذف ایستگاه (\d+)$/.exec(label);
+   if(en&&removeStop)return 'Remove gradient stop '+removeStop[1];
+   return en?t(label):imageEditorFa[label]??label;
+  }
   if(el.matches(imageCount)){
    const deleting=el.hasAttribute('data-v222-delete-count');
    const selected=el.hasAttribute('data-v222-selection-count');
@@ -1633,7 +1678,7 @@ function translateTools(host:HTMLElement,en:boolean){
   if(definition&&!definition.matches('[data-nsp-insert="nsp-hotel-text"],[data-nsp-insert="nsp-hotel-view"],[data-nsp-insert="nsp-hotel-grid"]'))return;
   if(ownsContent(el)||el.closest('[data-pb-locale-autonym]'))return;
   if(!el.matches(tray)&&el.closest(skip))return;
-  if(el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches(portfolioCardChrome)||el.matches(portfolioPageControls)||el.matches(pageUI)||el.matches(propertyUI)||el.matches(chromeControls)||el.matches(tray)||el.matches('[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-number-properties] input,[data-number-properties] select,.nsp-tool-item')){
+  if(el.matches(imageEditor)||el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches(portfolioCardChrome)||el.matches(portfolioPageControls)||el.matches(pageUI)||el.matches(propertyUI)||el.matches(chromeControls)||el.matches(tray)||el.matches('[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-number-properties] input,[data-number-properties] select,.nsp-tool-item')){
    const attrs=el.matches('.v206-library input[data-v137-search],.v222-explorer input[data-v222-search]')?['aria-label','title','placeholder']:['aria-label','title'];
    for(const attr of attrs){
     const value=el.getAttribute(attr);
@@ -1656,7 +1701,7 @@ function translateTools(host:HTMLElement,en:boolean){
    if(!(node instanceof Text))continue;
    const source=node.data,label=source.trim();
    if(!label)continue;
-   const translation=el.matches('[data-pb-template-visible-count]')?uiText(el,label):el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches('[data-pb-portfolio-empty]')||el.matches(portfolioPageHeadings)||el.matches('.v225-no-pages,.v232-open-page,[data-pb-page-template-status]')?t(label):uiText(el,label);
+   const translation=el.matches(imageEditor)||el.matches('[data-pb-template-visible-count]')?uiText(el,label):el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches('[data-pb-portfolio-empty]')||el.matches(portfolioPageHeadings)||el.matches('.v225-no-pages,.v232-open-page,[data-pb-page-template-status]')?t(label):uiText(el,label);
    if(translation===label)continue;
    const result=source.replace(label,()=>translation);
    originals.set(node,[source,result]);node.data=result;
