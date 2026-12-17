@@ -1,0 +1,73 @@
+--- a/server/Editor/parts/scripts/editor-engine.js
++++ b/server/Editor/parts/scripts/editor-engine.js
+@@ -3318,6 +3318,7 @@
+       return;
+     }
+     if(!ctrl&&!event.shiftKey&&(key==='delete'||key==='backspace')&&selectedTokens(E.current).length){
++      if(V.v288GuardOffscreenObjectDelete?.(event))return;
+       event.preventDefault();event.stopPropagation();mutate(E.current,'delete-object');
+     }
+   },true);
+--- a/server/Editor/parts/scripts/v288-continuous-canvas.js
++++ b/server/Editor/parts/scripts/v288-continuous-canvas.js
+@@ -196,8 +196,10 @@
+   }
+   if(event.cancelable)event.preventDefault();
+   event.stopImmediatePropagation();
+-  revealEditHint(m);
+- }
++  revealEditHint(m);return true;
++ }
++ // The embedded owner may deliver both capture listeners on the same ShadowRoot.
++ V.v288GuardOffscreenObjectDelete=guardOffscreenEdit;
+  window.addEventListener('keydown',guardOffscreenEdit,true);
+  window.addEventListener('paste',guardOffscreenEdit,true);
+  window.addEventListener('click',guardOffscreenEdit,true);
+--- a/server/NSP.Portfolio.Server.csproj
++++ b/server/NSP.Portfolio.Server.csproj
+@@ -5,7 +5,7 @@
+     <ImplicitUsings>enable</ImplicitUsings>
+     <AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>
+     <AssemblyName>NSP.Portfolio.Server</AssemblyName>
+-    <Version>442.0.0</Version>
++    <Version>443.0.0</Version>
+     <!-- These are local diagnostic/evidence roots, not application inputs.
+          Keep the SDK's default exclusions and native incremental decisions.
+          Do not exclude the embedded scripts/schema or linked EditorSource. -->
+--- a/deployment.manifest.json
++++ b/deployment.manifest.json
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 1,
+-  "version": "442.0.0",
++  "version": "443.0.0",
+   "backend": {
+     "project": "server/NSP.Portfolio.Server.csproj"
+   },
+--- a/server/Frontend/package.json
++++ b/server/Frontend/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "@nsp/portfolio-module",
+-  "version": "442.0.0",
++  "version": "443.0.0",
+   "private": true,
+   "type": "module",
+   "exports": { ".": { "types": "./src/contracts.ts", "import": "./dist/portfolio-module.js" } },
+--- a/server/Frontend/package-lock.json
++++ b/server/Frontend/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "@nsp/portfolio-module",
+-  "version": "442.0.0",
++  "version": "443.0.0",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "@nsp/portfolio-module",
+-      "version": "442.0.0",
++      "version": "443.0.0",
+       "dependencies": {
+         "@ant-design/cssinjs": "1.24.0",
+         "@ant-design/icons": "5.6.1",

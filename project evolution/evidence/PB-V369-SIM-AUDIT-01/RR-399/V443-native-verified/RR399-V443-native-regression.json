@@ -1,0 +1,959 @@
+{
+  "task": "RR-399",
+  "recommendation": "Scoped PASS for exact local V443 candidate after authorized exact-source promotion only; V442 baseline defect remains historical. Independent other task statuses unchanged.",
+  "baseline": {
+    "product": "062bcdc92660a70ed3ddce6d5d5b5e9903e31ef9",
+    "auditMain": "fb2c53c5d6cdc1c2eecf17f394b0e9643441c241",
+    "tree": "6b33ac3b32799faf69f483d8964ee696ae979cad",
+    "baselineNativeDefectReceiptBlob": "fd2407d081ffb8898bc12e7ca6d8b750bbd34b7a"
+  },
+  "candidate": {
+    "version": "443.0.0",
+    "sourceAttachments": [
+      {
+        "filename": "RR399-V443-editor-engine.js",
+        "bytes": 276764,
+        "sha256": "9c79354bcb3368f1f38f20c2a02f0f92357bd86b98827a91edecc710dd06f15a",
+        "git": "2e84c6edd2dce877461892accb1835f1f0880d43"
+      },
+      {
+        "filename": "RR399-V443-v288-continuous-canvas.js",
+        "bytes": 17723,
+        "sha256": "7acbaf0575e38f29c92b91a085d05006bc0d454355d92d7fc5dd774ab5f2b36a",
+        "git": "8f327aa8a70c980aefacf5eef2b0dfe2a6aced9e"
+      },
+      {
+        "filename": "RR399-V443-exact-six-paths.patch",
+        "bytes": 2602,
+        "sha256": "2b788cb2ffd18ddbf9f6a15fc85724d9b3349289ee3fcf8adbb864780be85ef0",
+        "git": "fcbabec4ca02dc96c1feda7ca5038834e1ba1796"
+      },
+      {
+        "filename": "RR399-V443-source-lineage.json",
+        "bytes": 3436,
+        "sha256": "6743acdc697e8f40ef16127528e9231a7b82ec8bb946db7f4ec41ace793aa23c",
+        "git": "678a4ccc7aba906b1590d44c2bdb8ab81aea71d2"
+      }
+    ],
+    "nativeDLLSHA256": "c831147aa4ae38c2cf5e2417935d41efff0f78493ea0e4da6f8b0e54ba5d9728",
+    "manifestSHA256": "22eb17d9aabd000f1e5f5b9879a314f947b27c679540afb3def351a961af2257",
+    "editorSHA256": "6cafa9856031c449fbd12ba46b761d42a3cb05e18c7862842b33ff9fed83b44e",
+    "managedInputSHA256": "8281b288b25d6ff7a9a71ea4815b30c26b4d9c216797b2ab162adad35f233356",
+    "nativeVerifiedRecords": 16,
+    "independentNodeVerifierPassed": true
+  },
+  "scope": "Only existing local Delete/Backspace controls use the current continuous viewport guard before mutation. No global event reordering, no modifier/editor/dialog/history policy changes. Local clean V443 build only; no production/deploy, no actual Office. Genuine Chromium 151 only, owned two-page isolated SQLite, fixture shape seeded via normal revision-checked owned native page write (not raw DB mutation or proof of UI). Trusted native wheel and keys, capture reads actual event geometry/targets and delegates native event methods. Before/after process heartbeat, API responses and normalized direct SQLite. Same fixed 100% compositor zoom retained; alternate zoom not exercised.",
+  "observed": {
+    "hidden": "Both exact trusted Delete and Backspace while editing paper -805–37px versus real viewport 196–965px, intended target selected and real canvas focused; active overlap 0px and passive page 725px. Existing guard consumed both, no API write and no revision change from six, exact target persisted and viewport through reload.",
+    "visible": "Visible Delete ordinary PUT200 rev7, native Ctrl+Z PUT200 rev8 restored exact object list, native Ctrl+Y PUT200 rev9 removed exact target; final reload matched normalized SQL with peer page, assets, zoom and focus invariant, no unobserved status promoted.",
+    "limits": "Independent RR353 previously verified offscreen history reveal; this run reverified only ordinary visible Undo/Redo (the new local guard is called solely inside existing Delete/Backspace branch); no blanket compatibility or final acceptance."
+  },
+  "run": {
+    "status": "OBSERVED",
+    "attempt": "all",
+    "artifactSHA256": "c831147aa4ae38c2cf5e2417935d41efff0f78493ea0e4da6f8b0e54ba5d9728",
+    "seedSha": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+    "results": {
+      "initial": {
+        "id": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+        "portfolio": "portfolio-original",
+        "revision": 5,
+        "root": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+        "pageA": "d4d8d165595180ef2c3cbc3860237c6100e203a3b1b67090640d4d2c42d93b75",
+        "pageB": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+        "pageRev": [
+          null,
+          null
+        ],
+        "assets": [],
+        "integrity": "ok",
+        "foreignKeys": 0
+      },
+      "process": [
+        {
+          "label": "startup ordinary editor present",
+          "kestrelAlive": true,
+          "kestrelRssKiB": 122820,
+          "chromiumProcessCount": 6,
+          "chromiumRssKiB": 581232,
+          "chromiumAliveAndUsable": true,
+          "utc": "2026-12-17T01:38:42.855Z"
+        },
+        {
+          "label": "before hidden Delete",
+          "kestrelAlive": true,
+          "kestrelRssKiB": 123228,
+          "chromiumProcessCount": 6,
+          "chromiumRssKiB": 641288,
+          "chromiumAliveAndUsable": true,
+          "utc": "2026-12-17T01:38:43.910Z"
+        },
+        {
+          "label": "after guarded Delete",
+          "kestrelAlive": true,
+          "kestrelRssKiB": 124044,
+          "chromiumProcessCount": 6,
+          "chromiumRssKiB": 646280,
+          "chromiumAliveAndUsable": true,
+          "utc": "2026-12-17T01:38:44.720Z"
+        },
+        {
+          "label": "before hidden Backspace",
+          "kestrelAlive": true,
+          "kestrelRssKiB": 124472,
+          "chromiumProcessCount": 6,
+          "chromiumRssKiB": 700092,
+          "chromiumAliveAndUsable": true,
+          "utc": "2026-12-17T01:38:45.799Z"
+        },
+        {
+          "label": "after guarded Backspace",
+          "kestrelAlive": true,
+          "kestrelRssKiB": 124644,
+          "chromiumProcessCount": 6,
+          "chromiumRssKiB": 706596,
+          "chromiumAliveAndUsable": true,
+          "utc": "2026-12-17T01:38:46.597Z"
+        },
+        {
+          "label": "final reload after visible delete undo redo",
+          "kestrelAlive": true,
+          "kestrelRssKiB": 128888,
+          "chromiumProcessCount": 6,
+          "chromiumRssKiB": 773076,
+          "chromiumAliveAndUsable": true,
+          "utc": "2026-12-17T01:38:50.958Z"
+        }
+      ],
+      "setup": {
+        "target": "rr399-owned-shape",
+        "type": "shape",
+        "before": {
+          "id": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "portfolio": "portfolio-original",
+          "revision": 5,
+          "root": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "pageA": "d4d8d165595180ef2c3cbc3860237c6100e203a3b1b67090640d4d2c42d93b75",
+          "pageB": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "pageRev": [
+            null,
+            null
+          ],
+          "assets": [],
+          "integrity": "ok",
+          "foreignKeys": 0
+        },
+        "after": {
+          "id": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "portfolio": "portfolio-original",
+          "revision": 6,
+          "root": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "pageA": "55fcca866c0cad7e586e391f8dead8ce9881acfc135b4b8c7bd5e43e7670d644",
+          "pageB": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "pageRev": [
+            6,
+            null
+          ],
+          "assets": [],
+          "integrity": "ok",
+          "foreignKeys": 0
+        },
+        "ordinaryNativeFixtureAPI": {
+          "status": 200,
+          "revision": 6
+        },
+        "api": []
+      },
+      "selected": {
+        "zoom": "1",
+        "activeId": "rr117-page",
+        "selectedObjectId": "rr399-owned-shape",
+        "selection": true,
+        "focusIsCanvas": true,
+        "focusClass": "v13-canvas-scroll v287-continuous",
+        "canvas": {
+          "top": 188,
+          "bottom": 930,
+          "left": 70,
+          "right": 947
+        },
+        "paper": {
+          "top": 238,
+          "bottom": 1080
+        },
+        "offscreen": false,
+        "visible": [
+          {
+            "id": "rr117-page",
+            "overlap": 692
+          },
+          {
+            "id": "rr117-second",
+            "overlap": 0
+          }
+        ],
+        "scrollTop": 0
+      },
+      "guards": {
+        "Delete": {
+          "before": {
+            "id": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+            "portfolio": "portfolio-original",
+            "revision": 6,
+            "root": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+            "pageA": "55fcca866c0cad7e586e391f8dead8ce9881acfc135b4b8c7bd5e43e7670d644",
+            "pageB": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+            "pageRev": [
+              6,
+              null
+            ],
+            "assets": [],
+            "integrity": "ok",
+            "foreignKeys": 0
+          },
+          "after": {
+            "id": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+            "portfolio": "portfolio-original",
+            "revision": 6,
+            "root": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+            "pageA": "55fcca866c0cad7e586e391f8dead8ce9881acfc135b4b8c7bd5e43e7670d644",
+            "pageB": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+            "pageRev": [
+              6,
+              null
+            ],
+            "assets": [],
+            "integrity": "ok",
+            "foreignKeys": 0
+          },
+          "viewportBefore": {
+            "zoom": "1",
+            "activeId": "rr117-page",
+            "selectedObjectId": "rr399-owned-shape",
+            "selection": true,
+            "focusIsCanvas": true,
+            "focusClass": "v13-canvas-scroll v287-continuous",
+            "canvas": {
+              "top": 196,
+              "bottom": 930,
+              "left": 70,
+              "right": 947
+            },
+            "paper": {
+              "top": -805,
+              "bottom": 37
+            },
+            "offscreen": true,
+            "visible": [
+              {
+                "id": "rr117-page",
+                "overlap": 0
+              },
+              {
+                "id": "rr117-second",
+                "overlap": 725
+              }
+            ],
+            "scrollTop": 1051
+          },
+          "viewportAfter": {
+            "zoom": "1",
+            "activeId": "rr117-page",
+            "selectedObjectId": "rr399-owned-shape",
+            "selection": true,
+            "focusIsCanvas": false,
+            "focusClass": "ant-btn css-aixxtf ant-btn-default ant-btn-color-default ant-btn-variant-outlined ant-btn-rtl",
+            "canvas": {
+              "top": 196,
+              "bottom": 930,
+              "left": 70,
+              "right": 947
+            },
+            "paper": {
+              "top": -805,
+              "bottom": 37
+            },
+            "offscreen": true,
+            "visible": [
+              {
+                "id": "rr117-page",
+                "overlap": 0
+              },
+              {
+                "id": "rr117-second",
+                "overlap": 725
+              }
+            ],
+            "scrollTop": 1051
+          },
+          "key": {
+            "trusted": true,
+            "type": "keydown",
+            "key": "Delete",
+            "targetIsCanvas": true,
+            "at": 2853.199999999255,
+            "sameDispatch": {
+              "canvas": {
+                "top": 196,
+                "bottom": 965
+              },
+              "editingId": "rr117-page",
+              "editingPaper": {
+                "top": -805,
+                "bottom": 37
+              },
+              "offscreen": true,
+              "selectedId": "rr399-owned-shape",
+              "focused": true,
+              "visible": [
+                {
+                  "id": "rr117-page",
+                  "overlap": 0
+                },
+                {
+                  "id": "rr117-second",
+                  "overlap": 725
+                }
+              ]
+            },
+            "methods": [
+              {
+                "name": "preventDefault",
+                "phase": 1,
+                "defaultPreventedBefore": false,
+                "stack": [
+                  "    at Object.Ue [as v288GuardOffscreenObjectDelete] (<owned>/portfolio-ui/portfolio-app.js:72577:34)",
+                  "    at ShadowRoot.<anonymous> (<owned>/portfolio-ui/portfolio-app.js:65298:47)",
+                  "    at ShadowRoot.h (<owned>/portfolio-ui/portfolio-app.js:85515:271)"
+                ]
+              },
+              {
+                "name": "stopImmediatePropagation",
+                "phase": 1,
+                "defaultPreventedBefore": true,
+                "stack": [
+                  "    at Object.Ue [as v288GuardOffscreenObjectDelete] (<owned>/portfolio-ui/portfolio-app.js:72577:55)",
+                  "    at ShadowRoot.<anonymous> (<owned>/portfolio-ui/portfolio-app.js:65298:47)",
+                  "    at ShadowRoot.h (<owned>/portfolio-ui/portfolio-app.js:85515:271)"
+                ]
+              }
+            ],
+            "defaultPreventedAfterDispatch": true
+          },
+          "http": [],
+          "nativeCanvasKeyObserved": true
+        },
+        "Backspace": {
+          "before": {
+            "id": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+            "portfolio": "portfolio-original",
+            "revision": 6,
+            "root": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+            "pageA": "55fcca866c0cad7e586e391f8dead8ce9881acfc135b4b8c7bd5e43e7670d644",
+            "pageB": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+            "pageRev": [
+              6,
+              null
+            ],
+            "assets": [],
+            "integrity": "ok",
+            "foreignKeys": 0
+          },
+          "after": {
+            "id": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+            "portfolio": "portfolio-original",
+            "revision": 6,
+            "root": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+            "pageA": "55fcca866c0cad7e586e391f8dead8ce9881acfc135b4b8c7bd5e43e7670d644",
+            "pageB": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+            "pageRev": [
+              6,
+              null
+            ],
+            "assets": [],
+            "integrity": "ok",
+            "foreignKeys": 0
+          },
+          "viewportBefore": {
+            "zoom": "1",
+            "activeId": "rr117-page",
+            "selectedObjectId": "rr399-owned-shape",
+            "selection": true,
+            "focusIsCanvas": true,
+            "focusClass": "v13-canvas-scroll v287-continuous",
+            "canvas": {
+              "top": 196,
+              "bottom": 930,
+              "left": 70,
+              "right": 947
+            },
+            "paper": {
+              "top": -805,
+              "bottom": 37
+            },
+            "offscreen": true,
+            "visible": [
+              {
+                "id": "rr117-page",
+                "overlap": 0
+              },
+              {
+                "id": "rr117-second",
+                "overlap": 725
+              }
+            ],
+            "scrollTop": 1051
+          },
+          "viewportAfter": {
+            "zoom": "1",
+            "activeId": "rr117-page",
+            "selectedObjectId": "rr399-owned-shape",
+            "selection": true,
+            "focusIsCanvas": false,
+            "focusClass": "ant-btn css-aixxtf ant-btn-default ant-btn-color-default ant-btn-variant-outlined ant-btn-rtl",
+            "canvas": {
+              "top": 196,
+              "bottom": 930,
+              "left": 70,
+              "right": 947
+            },
+            "paper": {
+              "top": -805,
+              "bottom": 37
+            },
+            "offscreen": true,
+            "visible": [
+              {
+                "id": "rr117-page",
+                "overlap": 0
+              },
+              {
+                "id": "rr117-second",
+                "overlap": 725
+              }
+            ],
+            "scrollTop": 1051
+          },
+          "key": {
+            "trusted": true,
+            "type": "keydown",
+            "key": "Backspace",
+            "targetIsCanvas": true,
+            "at": 4740.89999999851,
+            "sameDispatch": {
+              "canvas": {
+                "top": 196,
+                "bottom": 965
+              },
+              "editingId": "rr117-page",
+              "editingPaper": {
+                "top": -805,
+                "bottom": 37
+              },
+              "offscreen": true,
+              "selectedId": "rr399-owned-shape",
+              "focused": true,
+              "visible": [
+                {
+                  "id": "rr117-page",
+                  "overlap": 0
+                },
+                {
+                  "id": "rr117-second",
+                  "overlap": 725
+                }
+              ]
+            },
+            "methods": [
+              {
+                "name": "preventDefault",
+                "phase": 1,
+                "defaultPreventedBefore": false,
+                "stack": [
+                  "    at Object.Ue [as v288GuardOffscreenObjectDelete] (<owned>/portfolio-ui/portfolio-app.js:72577:34)",
+                  "    at ShadowRoot.<anonymous> (<owned>/portfolio-ui/portfolio-app.js:65298:47)",
+                  "    at ShadowRoot.h (<owned>/portfolio-ui/portfolio-app.js:85515:271)"
+                ]
+              },
+              {
+                "name": "stopImmediatePropagation",
+                "phase": 1,
+                "defaultPreventedBefore": true,
+                "stack": [
+                  "    at Object.Ue [as v288GuardOffscreenObjectDelete] (<owned>/portfolio-ui/portfolio-app.js:72577:55)",
+                  "    at ShadowRoot.<anonymous> (<owned>/portfolio-ui/portfolio-app.js:65298:47)",
+                  "    at ShadowRoot.h (<owned>/portfolio-ui/portfolio-app.js:85515:271)"
+                ]
+              }
+            ],
+            "defaultPreventedAfterDispatch": true
+          },
+          "http": [],
+          "nativeCanvasKeyObserved": true
+        }
+      },
+      "hiddenReload": {
+        "exact": true,
+        "state": {
+          "id": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "portfolio": "portfolio-original",
+          "revision": 6,
+          "root": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "pageA": "55fcca866c0cad7e586e391f8dead8ce9881acfc135b4b8c7bd5e43e7670d644",
+          "pageB": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "pageRev": [
+            6,
+            null
+          ],
+          "assets": [],
+          "integrity": "ok",
+          "foreignKeys": 0
+        }
+      },
+      "visibleDelete": {
+        "before": {
+          "id": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "portfolio": "portfolio-original",
+          "revision": 6,
+          "root": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "pageA": "55fcca866c0cad7e586e391f8dead8ce9881acfc135b4b8c7bd5e43e7670d644",
+          "pageB": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "pageRev": [
+            6,
+            null
+          ],
+          "assets": [],
+          "integrity": "ok",
+          "foreignKeys": 0
+        },
+        "after": {
+          "id": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "portfolio": "portfolio-original",
+          "revision": 7,
+          "root": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "pageA": "d4d8d165595180ef2c3cbc3860237c6100e203a3b1b67090640d4d2c42d93b75",
+          "pageB": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "pageRev": [
+            7,
+            null
+          ],
+          "assets": [],
+          "integrity": "ok",
+          "foreignKeys": 0
+        },
+        "key": {
+          "trusted": true,
+          "type": "keydown",
+          "key": "Delete",
+          "targetIsCanvas": true,
+          "at": 1576.0999999996275,
+          "sameDispatch": {
+            "canvas": {
+              "top": 188,
+              "bottom": 957
+            },
+            "editingId": "rr117-page",
+            "editingPaper": {
+              "top": 238,
+              "bottom": 1080
+            },
+            "offscreen": false,
+            "selectedId": "rr399-owned-shape",
+            "focused": true,
+            "visible": [
+              {
+                "id": "rr117-page",
+                "overlap": 719
+              },
+              {
+                "id": "rr117-second",
+                "overlap": 0
+              }
+            ]
+          },
+          "methods": [
+            {
+              "name": "preventDefault",
+              "phase": 1,
+              "defaultPreventedBefore": false,
+              "stack": [
+                "    at ShadowRoot.<anonymous> (<owned>/portfolio-ui/portfolio-app.js:65299:11)",
+                "    at ShadowRoot.h (<owned>/portfolio-ui/portfolio-app.js:85515:271)"
+              ]
+            },
+            {
+              "name": "stopPropagation",
+              "phase": 1,
+              "defaultPreventedBefore": true,
+              "stack": [
+                "    at ShadowRoot.<anonymous> (<owned>/portfolio-ui/portfolio-app.js:65299:31)",
+                "    at ShadowRoot.h (<owned>/portfolio-ui/portfolio-app.js:85515:271)"
+              ]
+            }
+          ],
+          "defaultPreventedAfterDispatch": true
+        },
+        "api": [
+          {
+            "method": "PUT",
+            "path": "/api/v1/pages",
+            "status": 200
+          }
+        ],
+        "activeZoom": "1"
+      },
+      "undo": {
+        "before": {
+          "id": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "portfolio": "portfolio-original",
+          "revision": 7,
+          "root": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "pageA": "d4d8d165595180ef2c3cbc3860237c6100e203a3b1b67090640d4d2c42d93b75",
+          "pageB": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "pageRev": [
+            7,
+            null
+          ],
+          "assets": [],
+          "integrity": "ok",
+          "foreignKeys": 0
+        },
+        "after": {
+          "id": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "portfolio": "portfolio-original",
+          "revision": 8,
+          "root": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "pageA": "55fcca866c0cad7e586e391f8dead8ce9881acfc135b4b8c7bd5e43e7670d644",
+          "pageB": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "pageRev": [
+            8,
+            null
+          ],
+          "assets": [],
+          "integrity": "ok",
+          "foreignKeys": 0
+        },
+        "event": {
+          "trusted": true,
+          "type": "keydown",
+          "key": "z",
+          "targetIsCanvas": true,
+          "at": 2166.5,
+          "sameDispatch": {
+            "canvas": {
+              "top": 161,
+              "bottom": 930
+            },
+            "editingId": "rr117-page",
+            "editingPaper": {
+              "top": 211,
+              "bottom": 1053
+            },
+            "offscreen": false,
+            "selectedId": null,
+            "focused": true,
+            "visible": [
+              {
+                "id": "rr117-page",
+                "overlap": 719
+              },
+              {
+                "id": "rr117-second",
+                "overlap": 0
+              }
+            ]
+          },
+          "methods": [
+            {
+              "name": "preventDefault",
+              "phase": 3,
+              "defaultPreventedBefore": false,
+              "stack": [
+                "    at ShadowRoot.<anonymous> (<owned>/portfolio-ui/portfolio-app.js:64344:36)",
+                "    at ShadowRoot.h (<owned>/portfolio-ui/portfolio-app.js:85515:271)"
+              ]
+            },
+            {
+              "name": "stopPropagation",
+              "phase": 3,
+              "defaultPreventedBefore": true,
+              "stack": [
+                "    at ShadowRoot.K (<owned>/portfolio-ui/portfolio-app.js:85725:24)"
+              ]
+            }
+          ],
+          "defaultPreventedAfterDispatch": true
+        },
+        "api": [
+          {
+            "method": "PUT",
+            "path": "/api/v1/pages",
+            "status": 200
+          }
+        ],
+        "focusedBefore": true,
+        "zoom": "1"
+      },
+      "redo": {
+        "before": {
+          "id": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "portfolio": "portfolio-original",
+          "revision": 8,
+          "root": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "pageA": "55fcca866c0cad7e586e391f8dead8ce9881acfc135b4b8c7bd5e43e7670d644",
+          "pageB": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "pageRev": [
+            8,
+            null
+          ],
+          "assets": [],
+          "integrity": "ok",
+          "foreignKeys": 0
+        },
+        "after": {
+          "id": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "portfolio": "portfolio-original",
+          "revision": 9,
+          "root": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "pageA": "d4d8d165595180ef2c3cbc3860237c6100e203a3b1b67090640d4d2c42d93b75",
+          "pageB": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "pageRev": [
+            9,
+            null
+          ],
+          "assets": [],
+          "integrity": "ok",
+          "foreignKeys": 0
+        },
+        "event": {
+          "trusted": true,
+          "type": "keydown",
+          "key": "y",
+          "targetIsCanvas": true,
+          "at": 2928.4000000003725,
+          "sameDispatch": {
+            "canvas": {
+              "top": 161,
+              "bottom": 930
+            },
+            "editingId": "rr117-page",
+            "editingPaper": {
+              "top": 211,
+              "bottom": 1053
+            },
+            "offscreen": false,
+            "selectedId": "rr399-owned-shape",
+            "focused": true,
+            "visible": [
+              {
+                "id": "rr117-page",
+                "overlap": 719
+              },
+              {
+                "id": "rr117-second",
+                "overlap": 0
+              }
+            ]
+          },
+          "methods": [
+            {
+              "name": "preventDefault",
+              "phase": 3,
+              "defaultPreventedBefore": false,
+              "stack": [
+                "    at ShadowRoot.<anonymous> (<owned>/portfolio-ui/portfolio-app.js:64344:36)",
+                "    at ShadowRoot.h (<owned>/portfolio-ui/portfolio-app.js:85515:271)"
+              ]
+            },
+            {
+              "name": "stopPropagation",
+              "phase": 3,
+              "defaultPreventedBefore": true,
+              "stack": [
+                "    at ShadowRoot.K (<owned>/portfolio-ui/portfolio-app.js:85725:24)"
+              ]
+            }
+          ],
+          "defaultPreventedAfterDispatch": true
+        },
+        "api": [
+          {
+            "method": "PUT",
+            "path": "/api/v1/pages",
+            "status": 200
+          }
+        ],
+        "focusedBefore": true,
+        "zoom": "1"
+      },
+      "finalReload": {
+        "exact": true,
+        "state": {
+          "id": "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "portfolio": "portfolio-original",
+          "revision": 9,
+          "root": "b061b3bd8d692b6a53094ea98c53b1659badb62cc0da6240c613611fbc5a6733",
+          "pageA": "d4d8d165595180ef2c3cbc3860237c6100e203a3b1b67090640d4d2c42d93b75",
+          "pageB": "96e07a8b58eb17275c125ef893fc213cc6ab40ca63b21d88b0d28323ce5ead60",
+          "pageRev": [
+            9,
+            null
+          ],
+          "assets": [],
+          "integrity": "ok",
+          "foreignKeys": 0
+        },
+        "zoom": "1"
+      }
+    },
+    "screenshots": [
+      {
+        "name": "RR399-V443-actual-selected-shape",
+        "bytes": 615,
+        "sha256": "2283d6981459313b2cded5be5b670843b88d10816fdca36dcf24b81e8e00dd28"
+      },
+      {
+        "name": "RR399-V443-before-hidden-Delete",
+        "bytes": 1357,
+        "sha256": "e359df0546f758163adba6eb0eea598491f6b734e198b300f965c0d404c8150b"
+      },
+      {
+        "name": "RR399-V443-after-hidden-Delete",
+        "bytes": 1357,
+        "sha256": "e359df0546f758163adba6eb0eea598491f6b734e198b300f965c0d404c8150b"
+      },
+      {
+        "name": "RR399-V443-before-hidden-Backspace",
+        "bytes": 1357,
+        "sha256": "e359df0546f758163adba6eb0eea598491f6b734e198b300f965c0d404c8150b"
+      },
+      {
+        "name": "RR399-V443-after-hidden-Backspace",
+        "bytes": 1357,
+        "sha256": "e359df0546f758163adba6eb0eea598491f6b734e198b300f965c0d404c8150b"
+      },
+      {
+        "name": "RR399-V443-target-survives-both-and-reload",
+        "bytes": 234,
+        "sha256": "1347493c01eb737cc9617f1fc471aa35260ef8f53aaed3b76a03cb8f1e8640df"
+      },
+      {
+        "name": "RR399-V443-after-visible-delete",
+        "bytes": 329,
+        "sha256": "db9d6acb295cc27c3af5602bd42d00c82d60895cf3f176eeb22ae418c63b6d1e"
+      },
+      {
+        "name": "RR399-V443-ordinary-undo-restored-shape",
+        "bytes": 615,
+        "sha256": "2283d6981459313b2cded5be5b670843b88d10816fdca36dcf24b81e8e00dd28"
+      },
+      {
+        "name": "RR399-V443-ordinary-redo-removes-shape",
+        "bytes": 329,
+        "sha256": "db9d6acb295cc27c3af5602bd42d00c82d60895cf3f176eeb22ae418c63b6d1e"
+      },
+      {
+        "name": "RR399-V443-final-reload",
+        "bytes": 329,
+        "sha256": "db9d6acb295cc27c3af5602bd42d00c82d60895cf3f176eeb22ae418c63b6d1e"
+      }
+    ],
+    "network": [
+      {
+        "method": "PUT",
+        "path": "/api/v1/pages",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/pages",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/pages",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "origin": "http://127.0.0.1:45977",
+    "health": {
+      "status": "ready",
+      "service": "NSP.Portfolio.Server",
+      "schema": 3,
+      "databaseProvider": "SQLite",
+      "version": "443.0.0",
+      "browserVersion": 443,
+      "protocol": "http",
+      "releaseId": null,
+      "commit": null
+    },
+    "browser": "151.0.7922.34",
+    "integrity": "ok",
+    "foreignKeys": [],
+    "utc": "2026-12-17T01:38:51.141Z"
+  },
+  "photos": [
+    {
+      "filename": "RR399-V443-final-reload.png",
+      "bytes": 329,
+      "sha256": "db9d6acb295cc27c3af5602bd42d00c82d60895cf3f176eeb22ae418c63b6d1e",
+      "git": "76c9d3225d88f485b9902349b772634556b981eb"
+    },
+    {
+      "filename": "RR399-V443-ordinary-redo-removes-shape.png",
+      "bytes": 329,
+      "sha256": "db9d6acb295cc27c3af5602bd42d00c82d60895cf3f176eeb22ae418c63b6d1e",
+      "git": "76c9d3225d88f485b9902349b772634556b981eb"
+    },
+    {
+      "filename": "RR399-V443-ordinary-undo-restored-shape.png",
+      "bytes": 615,
+      "sha256": "2283d6981459313b2cded5be5b670843b88d10816fdca36dcf24b81e8e00dd28",
+      "git": "a6960fc9cc65ac954a94c568da10f08e1ac62433"
+    },
+    {
+      "filename": "RR399-V443-after-visible-delete.png",
+      "bytes": 329,
+      "sha256": "db9d6acb295cc27c3af5602bd42d00c82d60895cf3f176eeb22ae418c63b6d1e",
+      "git": "76c9d3225d88f485b9902349b772634556b981eb"
+    },
+    {
+      "filename": "RR399-V443-target-survives-both-and-reload.png",
+      "bytes": 234,
+      "sha256": "1347493c01eb737cc9617f1fc471aa35260ef8f53aaed3b76a03cb8f1e8640df",
+      "git": "89cff8ff993f51cfb5aeeb4169ab0faad4b31792"
+    },
+    {
+      "filename": "RR399-V443-after-hidden-Backspace.png",
+      "bytes": 1357,
+      "sha256": "e359df0546f758163adba6eb0eea598491f6b734e198b300f965c0d404c8150b",
+      "git": "79b15618b97535800b8de6015428c1fe4dac4730"
+    },
+    {
+      "filename": "RR399-V443-before-hidden-Backspace.png",
+      "bytes": 1357,
+      "sha256": "e359df0546f758163adba6eb0eea598491f6b734e198b300f965c0d404c8150b",
+      "git": "79b15618b97535800b8de6015428c1fe4dac4730"
+    },
+    {
+      "filename": "RR399-V443-after-hidden-Delete.png",
+      "bytes": 1357,
+      "sha256": "e359df0546f758163adba6eb0eea598491f6b734e198b300f965c0d404c8150b",
+      "git": "79b15618b97535800b8de6015428c1fe4dac4730"
+    },
+    {
+      "filename": "RR399-V443-before-hidden-Delete.png",
+      "bytes": 1357,
+      "sha256": "e359df0546f758163adba6eb0eea598491f6b734e198b300f965c0d404c8150b",
+      "git": "79b15618b97535800b8de6015428c1fe4dac4730"
+    },
+    {
+      "filename": "RR399-V443-actual-selected-shape.png",
+      "bytes": 615,
+      "sha256": "2283d6981459313b2cded5be5b670843b88d10816fdca36dcf24b81e8e00dd28",
+      "git": "a6960fc9cc65ac954a94c568da10f08e1ac62433"
+    }
+  ],
+  "photoQualification": "Ten genuine local viewport/locator crops, four distinct digests; identical crop bytes reflect unaffected passive view or fully identical shape/blank area. Survival and absence anchored in real normalized SQL and reload DOM as well as crops."
+}

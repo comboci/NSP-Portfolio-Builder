@@ -16434,14 +16434,14 @@
         "Record the actual focused canvas, true editing/visible identities and before-state, the normal Delete keyboard result, absence of a persisted mutation where guarded, and SQLite/reload.",
         "Only classify a product defect if the controlled run with independent process healthy witness proves it; partial process exit 137 is not a product PASS or FAIL."
       ],
-      "observed": "Exact native V442 repeat reached trusted Delete. At same dispatch before product listeners, actual edit viewport 196..965 and target active editing paper -805..37 had zero overlap, exact shape selected and canvas focused while peer page overlaps 725 pixels. Despite registered negative expectation, real Pages PUT200 removed only that selected object, SQLite rev6→7 and actual reload confirmed deletion; peer page/asset digests unchanged and integrity/FKs clean. No OOM. Exact source assembly registers engine early on same scoped capture target as v288; engine local Delete/Backspace can commit before guard. Only Delete physically exercised. Narrow repair/retest pending.",
+      "observed": "Exact native V442 repeat reached trusted Delete. At same dispatch before product listeners, actual edit viewport 196..965 and target active editing paper -805..37 had zero overlap, exact shape selected and canvas focused while peer page overlaps 725 pixels. Despite registered negative expectation, real Pages PUT200 removed only that selected object, SQLite rev6→7 and actual reload confirmed deletion; peer page/asset digests unchanged and integrity/FKs clean. No OOM. Exact source assembly registers engine early on same scoped capture target as v288; engine local Delete/Backspace can commit before guard. Only Delete physically exercised. Narrow repair/retest pending. Verified exact native V443 reuses existing scoped v288 viewport guard before local unmodified Delete/Backspace mutation. Both actual trusted offscreen keys were consumed at synchronous focus/geometry boundary: zero writes, SQLite rev6 and exact shape retained on reload. Separate visible actual Delete PUT200 rev7, ordinary Ctrl+Z PUT200 rev8 restored, Ctrl+Y PUT200 rev9 removed, and final reload confirmed. Peer page, assets, focus and 100% zoom remained correct; DB integrity and FKs clean. Alternate zoom and other engines not executed.",
       "expected": "Other offscreen editing guards remain unchanged: no workspace mutation of a hidden active page, and no process failure. Record explicit blocker if stable replay cannot run.",
       "severity": "medium",
       "source_commit": "988c0b90cd50dc56198e5f2d385f5d404e1b6da6",
-      "fix_commit": null,
-      "fix_version": null,
-      "status": "open",
-      "execution_status": "FAIL",
+      "fix_commit": "443a50039d8d7bcab625c2d00467b4ad9436e49b",
+      "fix_version": "V443",
+      "status": "complete",
+      "execution_status": "PASS",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-353"
@@ -16455,7 +16455,20 @@
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V442-actual-baseline/actual-selected-shape.png",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V442-actual-baseline/actual-offscreen-before.png",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V442-actual-baseline/actual-post-key.png",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V442-actual-baseline/actual-post-reload.png"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V442-actual-baseline/actual-post-reload.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V443-native-verified/RR399-V443-exact-six-paths.patch",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V443-native-verified/RR399-V443-lineage.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V443-native-verified/RR399-V443-native-regression.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V443-native-verified/RR399-V443-final-reload.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V443-native-verified/RR399-V443-ordinary-redo-removes-shape.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V443-native-verified/RR399-V443-ordinary-undo-restored-shape.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V443-native-verified/RR399-V443-after-visible-delete.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V443-native-verified/RR399-V443-target-survives-both-and-reload.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V443-native-verified/RR399-V443-after-hidden-Backspace.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V443-native-verified/RR399-V443-before-hidden-Backspace.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V443-native-verified/RR399-V443-after-hidden-Delete.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V443-native-verified/RR399-V443-before-hidden-Delete.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-399/V443-native-verified/RR399-V443-actual-selected-shape.png"
       ],
       "owner_verification": {
         "status": "pending",
@@ -16469,7 +16482,7 @@
       "source_paths": [
         "server/Editor/parts/scripts/v288-continuous-canvas.js"
       ],
-      "notes": "Measured failure supersedes historical blocked fixture. No source fix or real Backspace result from this baseline."
+      "notes": "Scoped PASS for original offscreen event, exact native regression and owned browser+SQLite. No production or unrelated shortcut/zoom acceptance."
     },
     {
       "id": "RR-400",
@@ -18551,9 +18564,9 @@
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
     "current_task": "RR-399",
     "execution_summary": {
-      "PASS": 293,
+      "PASS": 294,
       "BLOCKED": 9,
-      "FAIL": 16,
+      "FAIL": 15,
       "IN_PROGRESS": 1,
       "NOT_RUN": 11
     },
@@ -18721,10 +18734,10 @@
       "RR-420"
     ],
     "follow_up_count": 130,
-    "candidate_commit": "062bcdc92660a70ed3ddce6d5d5b5e9903e31ef9",
-    "candidate_tree": "5aa664ac0ba14b42693a27493991b06a573a9bac",
-    "candidate_version": "V442",
-    "latest_interim_build_source_commit": "062bcdc92660a70ed3ddce6d5d5b5e9903e31ef9",
-    "latest_interim_build_dll_sha256": "3b5c676585861fed525e3c3f87fb18d237003e54e67c7039da9b82411f13e6e1"
+    "candidate_commit": "443a50039d8d7bcab625c2d00467b4ad9436e49b",
+    "candidate_tree": "dd210147fb78f8200b362f49a4e2a67382d19323",
+    "candidate_version": "V443",
+    "latest_interim_build_source_commit": "443a50039d8d7bcab625c2d00467b4ad9436e49b",
+    "latest_interim_build_dll_sha256": "c831147aa4ae38c2cf5e2417935d41efff0f78493ea0e4da6f8b0e54ba5d9728"
   }
 }
