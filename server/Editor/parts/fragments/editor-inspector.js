@@ -464,7 +464,7 @@
       out+=window.NspResumeMap.panel(o,off,V.nsp?.pfc?.());
     }else if(o.type==='vectorPath'){
       out+='<button type="button" class="btn" data-nsp-import-svg '+disabled+'>Import SVG</button>';
-      if(o.svgData)out+='<p class="muted">SVG برداری · ViewBox: '+html(o.svgData.viewBox.join(' '))+' · رنگ و گروه‌های فایل حفظ شده‌اند.</p>';
+      if(o.svgData)out+='<p class="muted" data-pb-svg-import-status><span>SVG برداری · ViewBox:</span> '+html(o.svgData.viewBox.join(' '))+' · <span>رنگ و گروه‌های فایل حفظ شده‌اند.</span></p>';
       else {
       out+=input('رنگ سطح','background',o.background||'#f7931e','color')+input('رنگ خط','strokeColor',o.strokeColor||'#000000','color')+input('ضخامت خط','strokeWidth',o.strokeWidth||0,'number');
       out+='<label><input type="checkbox" data-v13-property="pathFill" '+(o.pathFill?'checked':'')+' '+disabled+'> سطح رنگی</label><label><input type="checkbox" data-v13-property="pathStroke" '+(o.pathStroke?'checked':'')+' '+disabled+'> خط دور</label>';

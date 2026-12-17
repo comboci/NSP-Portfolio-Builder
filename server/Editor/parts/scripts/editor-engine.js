@@ -3689,7 +3689,9 @@
         const live=currentObject(c);if(state!==owner||E.current!==c||!live||objectToken(live)!==token||JSON.stringify(objectSnapshot(c))!==stamp||locked(c)||objectLocked(c,live))return;
         const before=objectSnapshot(c);
         if(!writeObjectValues(c,live,{svgData,pathData:'M0 0',pathWidth:svgData.viewBox[2],pathHeight:svgData.viewBox[3],pathRule:'nonzero',pathFill:true,pathStroke:false,vectorClips:undefined,sourceTextLayout:undefined}))return;
-        commit(c,before,false);
+        // The vector inspector switches from editable path fields to SVG metadata.
+        // A canvas-only refresh leaves the old property controls mounted.
+        commit(c,before,true);
       }catch(error){alert('Import SVG انجام نشد: '+error.message);}
     };picker.click();
   });

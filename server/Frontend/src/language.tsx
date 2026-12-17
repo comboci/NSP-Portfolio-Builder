@@ -741,6 +741,9 @@ const words:Record<string,string>={
  "تغییر اندازهٔ بلوک": "Resize block",
  "فقط کادر": "Frame only",
  "کادر و اعضا به‌تناسب": "Scale frame and members",
+ "مسیر واردشده از Illustrator مستقل است؛ رنگ، اندازه و جایگاه را می‌توانید تغییر دهید.": "The imported path is independent of Illustrator; its color, size and position can be changed.",
+ "رنگ و گروه‌های فایل حفظ شده‌اند.": "The file colors and groups are preserved.",
+ "SVG برداری · ViewBox:": "SVG vector · ViewBox:",
  "مسیر برداری (SVG path)": "Vector path (SVG)",
  "نسخهٔ کامپوننت": "Component version",
  "سنجاق نسخهٔ انتخابی و وابستگی‌ها": "Pin selected version and dependencies",
@@ -1718,6 +1721,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const defaultNameLabels='.v85-thumb-meta b > span[data-pb-default-name-en],.v223-pf-tree .v272-pf-name[data-pb-default-name-en],.v223-pf-tree .v225-page-link > span[data-pb-default-name-en],.v206-library [data-pb-template-group-name-en]';
  const pageUI=[defaultNameLabels,'.v283-pinbar > span','.v284-toolbar','.v284-toolbar [role="group"]','.v85-sidebar','.v85-sidebar-head > strong','.v85-sidebar-head > small','.v85-pages-bar > span','[data-v85-move]','[data-v85-page]','[data-v244-format]','.v283-dock-pin','.v283-edge-tab','.v287-current-page > span','.v288-edit-visible'].join(',');
  const propertyUI=[
+  '[data-pb-svg-import-status] > span','[data-nsp-import-svg]','label:has([data-v13-property=pathFill]),label:has([data-v13-property=pathStroke])',
   '[data-ge-paint] label','[data-ge-paint] select option[value]',
   '[data-ge-paint] select + .pb-ant-island .ant-select-selection-item',
   '.object-inspector select[data-nsp-image-source] option[value]',
