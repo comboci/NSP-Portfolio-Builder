@@ -2404,9 +2404,9 @@
       ],
       "priority": "normal",
       "acceptance_criteria": "Preserve dock preferences and canvas geometry across locale changes. Verify in applicable actual isolated product flow; retain visual and SQL/API/file evidence as appropriate.",
-      "status": "IN_PROGRESS",
-      "execution_status": "IN_PROGRESS",
-      "evidence": []
+      "status": "PASS",
+      "execution_status": "PASS",
+      "evidence": [{"path":"project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-129-locale-keeps-dock-and-sqlite-geometry.json","type":"verified-scope"}]
     },
     {
       "id": "I18N-FR-130",
@@ -2427,8 +2427,8 @@
       ],
       "priority": "normal",
       "acceptance_criteria": "Capture both-language blank and populated documents, pin states and designer controls. Verify in applicable actual isolated product flow; retain visual and SQL/API/file evidence as appropriate.",
-      "status": "OPEN",
-      "execution_status": "OPEN",
+      "status": "IN_PROGRESS",
+      "execution_status": "IN_PROGRESS",
       "evidence": []
     },
     {
@@ -24746,7 +24746,7 @@
     "baseline_commit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
     "baseline_tree": "68fa70c81202bbd3c13c54e5b64c02b0dd454675",
     "localization_reference": "0201fd73263e065d0ce2626e6144aff5231c9929",
-    "current_task": "I18N-FR-129",
+    "current_task": "I18N-FR-130",
     "phases": [
       {
         "phase": 1,
@@ -25306,11 +25306,11 @@
       "isolation": "No production deployment/IIS/Office writes, real SQLite, CI policy changes or unrelated build changes. Preserve content, IDs, geometry, output, permissions, browser protections and user strings."
     },
     "execution_summary": {
-      "PASS": 128,
+      "PASS": 129,
       "FAIL": 0,
       "BLOCKED": 0,
       "IN_PROGRESS": 1,
-      "OPEN": 181,
+      "OPEN": 180,
       "NOT_APPLICABLE": 0
     }
   }
