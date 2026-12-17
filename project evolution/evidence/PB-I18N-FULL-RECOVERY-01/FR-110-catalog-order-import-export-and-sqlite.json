@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-110",
+  "observedMainSha": "3efb878ae257337ef4e2a80871f6bad7fad67ce3",
+  "timestamp": "2026-12-17T20:31:52.319Z",
+  "version": "V527",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "527.0.0",
+    "managedInputSha256": "b3c1119e0174cf38f20237dd1f197dbb7ff9bcbc0ef001d9e4de8130e26cd2a1",
+    "editorInputSha256": "762fd5259762f40798d197503fb8fcd7a60efb1bfdda8b73909ae8573ad89a12",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "7ade07330e1f24044e88b207e9ffbe7b5c245e4451aeb05aebba89862e5571ad"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr110-fa-order-export",
+        "caption": "Persian controls show the same dragged order and the canonical file was downloaded.",
+        "sha256": "236c2450deb118ff59d79a09ef861a2ecf7e3451761adcc665e40208da201d65"
+      },
+      {
+        "test": "fr110-en-reimport-export",
+        "caption": "The real exported file re-imports in English without altering original Persian content or persisted order.",
+        "sha256": "b6c2ce15beb4c721546e2c9de3f00e923a835880f3edde950f8bec6da21e14ba"
+      }
+    ],
+    "realDragBeforeTarget": true,
+    "sqliteExactOrder": [
+      "BINDER_COVER",
+      "IDENTITY_PAGES",
+      "COVER",
+      "COMPANY_INTRO",
+      "CHALLENGES_VALUE",
+      "HOTEL_OVERVIEW",
+      "GRMS",
+      "IPTV",
+      "PUBLIC_AREAS",
+      "CASE_STUDIES"
+    ],
+    "sqliteRevisionAfterDrag": 2,
+    "sqliteUnchangedByLocaleAndExportImport": true,
+    "canonicalFileName": "SECTIONS_STRUCTURE.json",
+    "realDownloadBothLocales": true,
+    "reimportedActualDownload": true,
+    "sectionFieldsUnchangedExceptOrder": true,
+    "bundledSha256Unchanged": "fed053f87d3c67d29ec1d18b4e1e174da6ff338dd79c935f4944b490144b9caa"
+  },
+  "source": [
+    "server/Editor/parts/scripts/v261-editorial-sections.js",
+    "server/Frontend/src/legacy-surface.tsx",
+    "Portfolio Instruction/SECTIONS_STRUCTURE.json"
+  ],
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr110-fa-order-export.png",
+      "sha256": "236c2450deb118ff59d79a09ef861a2ecf7e3451761adcc665e40208da201d65",
+      "caption": "Persian controls show the same dragged order and the canonical file was downloaded."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr110-en-reimport-export.png",
+      "sha256": "b6c2ce15beb4c721546e2c9de3f00e923a835880f3edde950f8bec6da21e14ba",
+      "caption": "The real exported file re-imports in English without altering original Persian content or persisted order."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
