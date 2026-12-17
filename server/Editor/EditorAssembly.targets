@@ -68,9 +68,17 @@
             String.Join("\n",identities.Select(row=>row.Key+"\t"+lengths[row.Key].ToString(System.Globalization.CultureInfo.InvariantCulture)+"\t"+row.Value))));
         if (File.Exists(output) && File.Exists(stamp)) {
             var proof = File.ReadAllLines(stamp,utf8);
-            if (proof.Length == 2 && proof[0] == InputIdentity && proof[1] == hashBytes(File.ReadAllBytes(output))) {
-                Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,"[PFB EDITOR] CACHE_HIT: exact inputs and assembled bytes verified; assembly skipped.");
-                return true;
+            if (proof.Length == 2 && proof[0] == InputIdentity) {
+                // Verify all output bytes without allocating a buffer the size of the assembled editor.
+                using (var stream = File.OpenRead(output))
+                using (var sha = System.Security.Cryptography.SHA256.Create()) {
+                    var length = stream.Length;
+                    var digest = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+                    if (stream.Length == length && proof[1] == digest) {
+                        Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,"[PFB EDITOR] CACHE_HIT: exact inputs and assembled bytes verified; assembly skipped.");
+                        return true;
+                    }
+                }
             }
         }
         if (VerifyOnly) throw new InvalidDataException("No-build publish requires the exact prior editor assembly. Run a normal build/publish.");
