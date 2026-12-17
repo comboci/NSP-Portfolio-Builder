@@ -13,11 +13,11 @@ function InteractionDialog({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);const request=runtime.interaction,[value,setValue]=useState('');
  useEffect(()=>{setValue(request?.initial||'');},[request]);
  if(!request)return null;
- if(request.kind==='confirm'&&/حذف|delete/i.test(request.title)){
+ if(request.kind==='confirm'&&request.intent!=='normal'&&/حذف|delete/i.test(request.title)){
   const rect=runtime.lastActionRect;
   return <Popconfirm open title={t(request.title)} okText={t('حذف')} cancelText={t('انصراف')} onConfirm={()=>request.finish(true)} onCancel={()=>request.finish(false)} getPopupContainer={()=>runtime.portals}><span style={{position:'fixed',top:Math.min(innerHeight-80,rect?.bottom||innerHeight/2),left:Math.min(innerWidth-40,rect?.left||innerWidth/2),width:1,height:1}}/></Popconfirm>;
  }
- return <Modal open centered title={request.kind==='prompt'?t('ورود مقدار'):t('تأیید عملیات')} getContainer={()=>runtime.portals} maskClosable={false} onCancel={()=>request.finish(request.kind==='prompt'?null:false)} onOk={()=>request.finish(request.kind==='prompt'?value:true)} okText={t('تأیید')} cancelText={t('انصراف')}><Typography.Paragraph style={{whiteSpace:'pre-line'}}>{t(request.title)}</Typography.Paragraph>{request.kind==='prompt'&&<Input autoFocus value={value} onChange={event=>setValue(event.target.value)} onPressEnter={()=>request.finish(value)}/>}</Modal>;
+ return <Modal open centered title={request.kind==='prompt'?t('ورود مقدار'):t('تأیید عملیات')} getContainer={()=>runtime.portals} maskClosable={false} onCancel={()=>request.finish(request.kind==='prompt'?null:false)} onOk={()=>request.finish(request.kind==='prompt'?value:true)} okText={t('تأیید')} cancelText={t('انصراف')}><Typography.Paragraph style={{whiteSpace:'pre-line'}}>{t(request.title)}</Typography.Paragraph>{request.kind==='prompt'&&<Input autoFocus aria-label={t(request.title)} value={value} onChange={event=>setValue(event.target.value)} onPressEnter={()=>request.finish(value)}/>}</Modal>;
 }
 function AccountLink({runtime}:{runtime:PortfolioRuntime}){
  return runtime.services.session?.localAccount?<Button onClick={()=>void (async()=>{if(await runtime.engine.close())location.assign(new URL('./account',runtime.services.baseUrl).href);})()}>{t('حساب کاربری')}</Button>:null;

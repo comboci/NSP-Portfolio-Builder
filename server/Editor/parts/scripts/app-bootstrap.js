@@ -1978,7 +1978,7 @@ async function v111ExportPortfolio(projectId,portfolioId){
    'فقط همین پورتفولیو و تصاویر ارجاع‌شده (با دادهٔ اصلی تصاویر) در فایل قرار می‌گیرند.\n'+
    'سایر پروژه‌ها، پورتفولیوها، کتابخانه‌های نامرتبط و بکاپ‌ها حذف شده‌اند.\n\n'+
    'فایل JSON با این محدوده ایجاد شود؟';
-  if(!confirm(preview))return;
+  if(!confirm(window.V13.ui?.projectFormText?.('portfolio-export',m)||preview,{intent:'normal'}))return;
   await v237SaveBackupJSON(envelope,'NSP_Portfolio_'+m.portfolioName+
    '_V'+window.V13.appVersion+'.json');
  }catch(error){alert('خروجی پورتفولیو انجام نشد: '+String(error.message||error));}
@@ -2134,7 +2134,9 @@ async function v111ImportPortfolio(projectId){
    const candidate=Object.assign(next,shared);
    const normalized=v13NormalizeProject(candidate);
    for(const key of Object.keys(shared))shared[key]=normalized[key];
-   if(!confirm('پورتفولیو «'+String(source.name||'بدون نام')+'» به پروژهٔ «'+project.name+'» افزوده شود؟'))return;
+   const sourceName=String(source.name||'بدون نام');
+   const importPrompt='پورتفولیو «'+sourceName+'» به پروژهٔ «'+project.name+'» افزوده شود؟';
+   if(!confirm(window.V13.ui?.projectFormText?.('portfolio-import',{portfolioName:String(source.name||''),projectName:project.name})||importPrompt,{intent:'normal'}))return;
    if(!canApplyBackupImport(owner)||v77Data(projectId)!==target)throw Error('پروژهٔ مقصد تغییر کرده است؛ ورود انجام نشد.');
    const before={portfolios:target.portfolios,imageLibrary:target.imageLibrary,customComponents:target.customComponents};
    const rollback=Object.fromEntries(Object.keys(shared).map(key=>[key,state[key]]));

@@ -1,0 +1,108 @@
+{
+  "task": "I18N-FR-049",
+  "timestamp": "2026-12-17T15:09:02.771Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "f527d4c88f461f866848df99f2f5fd551b49b023",
+  "status": "PASS",
+  "scope": "Localized and verified project/portfolio/page entry forms and confirmed import/export/transfer prompts without altering persisted user-supplied names.",
+  "trace": [
+    "PortfolioApp supplies accessible localized prompt name",
+    "projectFormText formats English export manifest and import prompt from typed parameters; native Persian fallback and existing outcomes stay valid",
+    "runtime threads explicit normal intent for import and export, avoiding destructive UI classification based on arbitrary custom names or the word excluded in export explanation",
+    "actual project Creator form recognized as Ant modal and saved through regular UI; earlier negative probe was a wrong native-dialog harness expectation"
+  ],
+  "version": "482.0.0",
+  "nativeBuild": "Isolated Release build 0 compiler warnings/errors, proof 16 required files.",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "observations": [
+      {
+        "test": "create-cancel-en",
+        "caption": "New project name:",
+        "sha256": "88bb1e32313e30b8b00ca24cb6e04ab9d95ad45edbee29ba4a5c964694541e66"
+      },
+      {
+        "test": "portfolio-create-fa",
+        "caption": "نام پورتفولیوی جدید:",
+        "sha256": "d50f26f33494079869dbe13dad533c2259d543ec1286b0a249dd42c7aa926151"
+      },
+      {
+        "test": "export-confirm-en",
+        "caption": "Portfolio export preview: normal confirmation despite name containing Delete",
+        "sha256": "a320f4df617ec5167706afde49f806aeb2245a9ad1d32a75e9f62ba3ab144c84"
+      },
+      {
+        "test": "import-confirm-en",
+        "caption": "Normal confirmation of exact custom portfolio and project names",
+        "sha256": "88e96693205839bf6eccbeec136b0f50547f98ef3cc500b05429131b96967822"
+      },
+      {
+        "test": "transfer-cancel-en",
+        "caption": "Page transfer confirmation preserves origin until paste",
+        "sha256": "8f5e898d9170edf46497c3befb8f9d5978b4bf11204bcfda3414e6a3d93a6066"
+      }
+    ],
+    "nativeDialogs": [],
+    "writeResponses": [
+      [
+        "PUT",
+        "/api/v1/workspace",
+        200
+      ],
+      [
+        "PUT",
+        "/api/v1/workspace",
+        200
+      ],
+      [
+        "PUT",
+        "/api/v1/workspace",
+        200
+      ],
+      [
+        "PUT",
+        "/api/v1/workspace",
+        200
+      ],
+      [
+        "PUT",
+        "/api/v1/workspace",
+        200
+      ],
+      [
+        "PUT",
+        "/api/v1/workspace",
+        200
+      ],
+      [
+        "PUT",
+        "/api/v1/workspace",
+        200
+      ],
+      [
+        "PUT",
+        "/api/v1/workspace",
+        200
+      ],
+      [
+        "PUT",
+        "/api/v1/pages",
+        200
+      ],
+      [
+        "PUT",
+        "/api/v1/workspace",
+        200
+      ]
+    ],
+    "exportSize": 1094,
+    "exportSha256": "5ef05dcda6dfb690a829781cb6676016b1ad08d427a72b93cd8eed606fdf6381",
+    "importedFormConfirmed": true,
+    "deleteCancelUnchanged": true,
+    "pageCreatedEditedAndDeleted": true,
+    "transferCancelUnchanged": true,
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "limitations": "Actual Chromium project create/name/creator, portfolio create and rename, real JSON export/reimport with literal bilingual name containing Delete, portfolio Delete cancel, page create/rename/delete, page transfer cancel. Checks confirm zero native app dialogs in these flows, SQLite integrity and actual HTTP saves. Page transfer completion, project-delete confirmation, ZIP and all legacy branches remain later gates; no ZIP attached or production data."
+}

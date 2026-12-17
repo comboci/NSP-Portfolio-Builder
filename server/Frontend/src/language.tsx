@@ -666,6 +666,9 @@ const words:Record<string,string>={
  "نام ایجادکنندهٔ پروژه:": "Project creator:",
  "نام عنصر را وارد کنید:": "Enter element name:",
  "نام جدید صفحه:": "New page name:",
+ "تغییر نام صفحه…": "Rename page…",
+ "برش صفحه": "Cut page",
+ "حذف صفحه": "Delete page",
  "نام نسخهٔ تکثیرشده:": "Duplicate name:",
  "نام Variant جدید:": "New variant name:",
  "نام کامپوننت تازه:": "New component name:",
@@ -1109,6 +1112,21 @@ function setLanguage(next:boolean,persist=true){
  listeners.forEach(fn=>fn());
 }
 export function isEnglish(){return english;}
+// These formatters accept user names as literal parameters, never dictionary keys.
+export function projectFormText(kind:'portfolio-export'|'portfolio-import',data:{projectName:string;portfolioName:string;pageCount?:number;privateImageCount?:number;publicImageCount?:number;componentCount?:number}):string|undefined{
+ if(!english)return undefined;
+ if(kind==='portfolio-import')return 'Add portfolio “'+(data.portfolioName||'Unnamed portfolio')+'” to project “'+data.projectName+'”?';
+ if(kind!=='portfolio-export')return undefined;
+ return [
+  'Portfolio export preview','',
+  'Project: '+data.projectName,'Portfolio: '+data.portfolioName,
+  'Pages: '+data.pageCount,'Required private images: '+data.privateImageCount,
+  'Required public images: '+data.publicImageCount,'Required components: '+data.componentCount,'',
+  'Only this portfolio and its referenced images, with their original data, will be included.',
+  'Other projects, portfolios, unrelated libraries and backups will not be included.','',
+  'Create the JSON file with this scope?'
+ ].join('\n');
+}
 const systemMessageNotices=new Set<string>();
 // For fixed application messages only. The ID is authored, never user text.
 export function systemChromeText(id:string,translation:{en?:string;fa?:string},englishFallback:string){
