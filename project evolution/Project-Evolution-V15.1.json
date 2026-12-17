@@ -11258,7 +11258,7 @@
         "Read EVERY line of each pinned path in source_paths, not only diff/grep. Partition long files into contiguous non-overlapping line ranges; for each function trace callers, data ownership, errors and invariants. Focus: review all remaining included source/config; compare actual assembler/import graph and add child tasks for any missed runtime files; classify native/historical separately. Run relevant static/actual isolated regressions and register any finding with file:line and reproducible case.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "All 49 config lines and actual V400 publish semantic parity verified. Reconciled current graph and found three uncovered active files tracked as RR-394 and RR-395; no IIS run.",
+      "observed": "Exact V439 recheck: 49 configuration lines unchanged; native Git-only assembly matched all 1,712,516 published bytes from 146 distinct directives, the same count as V400; 92 package file hashes and all three frontend digests matched. RR-394/395 remain NOT_RUN. Two additional active modules missing in the audit source ledger: bundled font lifecycle (55 lines) and storage status presentation (20 lines); 15 detached controls passed but live behavior remains untested. No product patch, IIS, hosted CI, or new visual claim.",
       "expected": "Complete per-file reviewed line-range ledger, exact source blob/hash and findings with regression evidence. Any unread line, skipped file or changed unreviewed blob remains OPEN. review all remaining included source/config; compare actual assembler/import graph and add child tasks for any missed runtime files; classify native/historical separately.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
@@ -11272,7 +11272,16 @@
       ],
       "evidence_required": "exact paths + blob/hash + reviewed line ranges + findings + targeted regression results",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/active-gap-provenance.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/check.py",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/current-exact-receipt.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/module-spot.mjs",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/native-verify.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/new-source-spot-controls.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/reviewed-line-ranges.tsv",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/sha256.manifest"
       ],
       "owner_verification": {
         "status": "pending",
@@ -11282,12 +11291,13 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-16",
+      "updated_at": "2026-12-17",
       "source_paths": [
         "server/appsettings.json",
         "server/web.config"
       ],
-      "source_audit_focus": "review all remaining included source/config; compare actual assembler/import graph and add child tasks for any missed runtime files; classify native/historical separately"
+      "source_audit_focus": "review all remaining included source/config; compare actual assembler/import graph and add child tasks for any missed runtime files; classify native/historical separately",
+      "notes": "Strict coverage FAIL; RR-418 and RR-419 are independent authorized isolated live follow-ups. Historical equivalents are not a fresh live test."
     },
     {
       "id": "RR-281",
@@ -17217,6 +17227,94 @@
         "server/Editor/parts/scripts/v134-thumbnail-virtualization.js"
       ],
       "notes": "Discovered by RR-247. Diagnostic already observed the defect; this NOT_RUN is solely the unexecuted product correction and regression. Do not overlap execution while RR-247 is active."
+    },
+    {
+      "id": "RR-418",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 328,
+      "phase": "19-FOLLOW-UP",
+      "title": "Audit bundled font acquisition and lifetime in the live Chromium runtime",
+      "type": "runtime_follow_up",
+      "screen_or_flow": "Native React runtime mount, embedded fonts, teardown and PDF",
+      "reproduction_steps": [
+        "Review exact module lines and runtime callers; use separate reversible proof in disposable owned app and normal Chromium to observe two supported mounts, repeated acquisition and each teardown.",
+        "Prove host-declared fonts persist, runtime-owned fonts detach at correct scope, and actual representative PDF fonts are independently verified; record genuine screenshots and document.fonts receipts."
+      ],
+      "observed": "Exact V439 module is reachable but omitted from the audit ledger. Four detached controls use synthetic FontFace and FontFaceSet; no real product font lifecycle claim.",
+      "expected": "Exact source and real isolated product evidence establish expected behavior; register and retest any defect before verified promotion.",
+      "severity": "medium",
+      "source_commit": "bc6e99f4c6d474af5e7533bfa73d852614848e1b",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence_required": "Exact source and product/package provenance; genuine Chromium screenshots and scoped applicable HTTP, SQLite, font or PDF readback.",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/active-gap-provenance.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/new-source-spot-controls.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-17",
+      "updated_at": "2026-12-17",
+      "source_paths": [
+        "server/Frontend/src/portfolio-bundled-fonts.ts",
+        "server/Frontend/src/runtime.ts"
+      ]
+    },
+    {
+      "id": "RR-419",
+      "mission": "PB-V369-SIM-AUDIT-01",
+      "sequence": 329,
+      "phase": "19-FOLLOW-UP",
+      "title": "Audit honest storage presentation through real saves and SQLite",
+      "type": "runtime_follow_up",
+      "screen_or_flow": "Save pending/confirmed presentation, previous durable revision and reload",
+      "reproduction_steps": [
+        "Review exact source and its caller contract. In owned loopback V439 run a normal edit/save, an intentionally delayed own local response and an ordinary unconfirmed draft, with real Chromium.",
+        "Record exact HTTP timing, proof of preceding/current SQLite revisions, visible pending/confirmed state and reload consistency using genuine screenshots. No unrelated role, production, or exploit workflows."
+      ],
+      "observed": "Exact V439 module is reachable but omitted from the audit ledger. Eleven detached input controls pass; live persistence and confirmation ordering not proven.",
+      "expected": "Exact source and real isolated product evidence establish expected behavior; register and retest any defect before verified promotion.",
+      "severity": "medium",
+      "source_commit": "bc6e99f4c6d474af5e7533bfa73d852614848e1b",
+      "fix_commit": null,
+      "fix_version": null,
+      "status": "open",
+      "execution_status": "NOT_RUN",
+      "execution_mode": "runtime",
+      "prerequisites": [
+        "RR-091"
+      ],
+      "evidence_required": "Exact source and product/package provenance; genuine Chromium screenshots and scoped applicable HTTP, SQLite, font or PDF readback.",
+      "evidence": [
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/assessment.md",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/active-gap-provenance.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-280/V439-residual/new-source-spot-controls.json"
+      ],
+      "owner_verification": {
+        "status": "pending",
+        "steps": [
+          "Review linked isolated evidence; perform owner Windows/GWD acceptance where relevant."
+        ],
+        "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
+      },
+      "created_at": "2026-12-17",
+      "updated_at": "2026-12-17",
+      "source_paths": [
+        "server/Frontend/src/storage-presentation.ts",
+        "server/Frontend/src/PortfolioApp.tsx"
+      ]
     }
   ],
   "defects": [],
@@ -18279,7 +18377,9 @@
       "RR-414",
       "RR-415",
       "RR-416",
-      "RR-417"
+      "RR-417",
+      "RR-418",
+      "RR-419"
     ],
     "count": 200,
     "first_task": "RR-091",
@@ -18287,13 +18387,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-278",
+    "current_task": "RR-280",
     "execution_summary": {
       "PASS": 288,
       "BLOCKED": 11,
       "FAIL": 15,
       "IN_PROGRESS": 1,
-      "NOT_RUN": 12
+      "NOT_RUN": 14
     },
     "source_scope_count": 307,
     "phase_counts": {
@@ -18453,9 +18553,11 @@
       "RR-414",
       "RR-415",
       "RR-416",
-      "RR-417"
+      "RR-417",
+      "RR-418",
+      "RR-419"
     ],
-    "follow_up_count": 127,
+    "follow_up_count": 129,
     "candidate_commit": "bc6e99f4c6d474af5e7533bfa73d852614848e1b",
     "candidate_tree": "9580a21bbb303099ea1f46f71979d18cc5cc9f24",
     "candidate_version": "V439",
