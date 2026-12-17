@@ -19,18 +19,28 @@ function stageNativeSources(source,root,coldRoot){
   const tab=row.indexOf('\t');assert.ok(tab>0,'Invalid Git tree entry');
   const [mode,type,oid]=row.slice(0,tab).split(' '),rel=row.slice(tab+1);
   return {mode,type,oid,rel};
- }).filter(entry=>linked.has(entry.rel)||entry.rel.startsWith('server/'));
- const paths=entries.map(entry=>entry.rel);
+ });
+ const declaration=entries.find(entry=>entry.rel===project);
+ assert.ok(declaration&&declaration.type==='blob'&&['100644','100755'].includes(declaration.mode),'Expected tracked server project');
+ const projectText=git(source,['cat-file','blob',declaration.oid]);
+ // The exact committed project owns the finite catalogue resource list.
+ // Include declared images only; the working tree and other catalogue files are not fixture inputs.
+ const catalogue=[...projectText.matchAll(/<EmbeddedResource\s+Include="\.\.\/(Portfolio Instruction\/assets\/[A-Za-z0-9][A-Za-z0-9._-]*\.webp)"(?=\s|\/?>)/g)].map(entry=>entry[1]);
+ assert.equal(new Set(catalogue).size,catalogue.length,'Duplicate declared catalogue asset');
+ const required=new Set([...linked,...catalogue]);
+ const chosen=entries.filter(entry=>required.has(entry.rel)||entry.rel.startsWith('server/'));
+ const paths=chosen.map(entry=>entry.rel);
  assert.ok(paths.includes(project)&&paths.length>100,'Expected tracked source tree');
- assert.ok([...linked].every(rel=>paths.includes(rel)),'Missing tracked release input');
+ const tracked=new Set(paths);
+ for(const rel of required)assert.ok(tracked.has(rel),'Missing tracked release input: '+rel);
  assert.ok(!fs.existsSync(root)&&!fs.existsSync(coldRoot),'Fresh isolated source roots required');
- for(const {mode,type,oid,rel} of entries){
+ for(const {mode,type,oid,rel} of chosen){
   assert.ok(!/^server\/(?:bin|obj)\//i.test(rel),'Tracked generated Build artifact: '+rel);
   assert.ok(type==='blob'&&['100644','100755'].includes(mode),'Non-plain source file: '+rel);
   assert.ok(/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(oid),'Invalid Git blob identity: '+rel);
   assert.ok(rel.split('/').every(part=>part&&part!=='.'&&part!=='..'&&!/[\\:\x00-\x1f]/.test(part)),'Unsafe Git source path: '+rel);
  }
- for(const {mode,oid,rel} of entries){
+ for(const {mode,oid,rel} of chosen){
   const to=path.join(root,rel),data=git(source,['cat-file','blob',oid],null);
   fs.mkdirSync(path.dirname(to),{recursive:true});fs.writeFileSync(to,data,{flag:'wx',mode:mode==='100755'?0o755:0o644});
  }

@@ -1,0 +1,30 @@
+{
+  "phase": 1,
+  "failedCi": {
+    "run": 50061882647,
+    "head": "a87f8496b3848fbd04a424cc10e2eb6beabfb0ff",
+    "conclusion": "failure",
+    "jobs": [
+      154334602027,
+      154334601788,
+      154334601292
+    ]
+  },
+  "changes": [
+    {
+      "commit": "62eabece86a4eb70b4424d95349ec0401c7198d9",
+      "rootCause": "Stale Page Number popup/tray/legacy rollback expectations; authoring mirror missed active guarded Hotel refresh state handling.",
+      "verification": "38 tests in the three affected Editor files, all pass; actual rollback callback exercised for four distinct preexisting/absent default and named-control states. Authoring mirror exactly matches active file after its leading newline."
+    },
+    {
+      "commit": "98412944368b3081dd5ddd0b61e9f68a73964cb3",
+      "rootCause": "SQLite test expected inline nonce script, but current Login serves a single external origin-local module under strict CSP.",
+      "verification": "Actual login HTML 200 & same-origin module JavaScript HTTP 200 on isolated exact V462. Tested default-src none, form-action self, frame-ancestors none, object-src none, nonce + self only and no inline executable body; CSP product untouched."
+    },
+    {
+      "rootCause": "Native qualification source staging omitted tracked catalogue resources declared by the .NET project.",
+      "verification": "10 staging unit tests pass; independent staging of 335 exact Git paths into two separate fixture trees proved all 84 declared catalogue asset bytes identical; undeclared/nontracked files excluded or rejected as applicable. No production/build policy settings changed."
+    }
+  ],
+  "scope": "Local positive validation and fixture tests; repaired GitHub CI not run yet; final release and operational acceptance are not implied."
+}

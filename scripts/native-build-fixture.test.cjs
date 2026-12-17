@@ -65,3 +65,25 @@ test('evidence directory cannot alias the source checkout through an existing di
  fs.symlinkSync(f.source,alias,process.platform==='win32'?'junction':'dir');
  assert.throws(()=>validateEvidenceDestination(f.source,path.join(alias,'missing-parent','evidence')),/outside source checkout/);
 }));
+test('native staging copies only project-declared catalogue assets as exact tracked bytes',()=>fixture(f=>{
+ const project='server/NSP.Portfolio.Server.csproj';
+ const linked='Portfolio Instruction/assets/selected-cover.webp';
+ const unlinked='Portfolio Instruction/assets/unreferenced-cover.webp';
+ f.put(project,'<Project><ItemGroup><EmbeddedResource Include="../'+linked+'" LogicalName="NSP.Portfolio.Server.WorkCatalogueImage.selected-cover.webp" /></ItemGroup></Project>');
+ const bytes=Buffer.from([0x52,0x49,0x46,0x46,0,0x80,0xff]);
+ f.put(linked,bytes);f.put(unlinked,'not referenced');
+ f.git('add','.');f.git('commit','-m','declared catalogue asset');
+ const staged=stageNativeSources(f.source,f.root,f.coldRoot);
+ assert.equal(staged.trackedSourceFiles,110);
+ for(const dir of [f.root,f.coldRoot]){
+  assert.deepEqual(fs.readFileSync(path.join(dir,linked)),bytes);
+  assert.ok(!fs.existsSync(path.join(dir,unlinked)));
+ }
+}));
+test('missing declared catalogue asset fails before writing either staged checkout',()=>fixture(f=>{
+ const project='server/NSP.Portfolio.Server.csproj';
+ f.put(project,'<Project><EmbeddedResource Include="../Portfolio Instruction/assets/missing.webp" /></Project>');
+ f.git('add','.');f.git('commit','-m','missing catalogue asset');
+ assert.throws(()=>stageNativeSources(f.source,f.root,f.coldRoot),/Missing tracked release input: Portfolio Instruction\/assets\/missing\.webp/);
+ assert.ok(!fs.existsSync(f.root));assert.ok(!fs.existsSync(f.coldRoot));
+}));
