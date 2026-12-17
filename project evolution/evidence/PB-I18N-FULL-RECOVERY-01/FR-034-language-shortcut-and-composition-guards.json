@@ -1,0 +1,74 @@
+{
+  "task": "I18N-FR-034",
+  "timestamp": "2026-12-17T14:32:07.107Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "a105eb27fbe896e4c6421b97b7ce846a0efd3fbd",
+  "status": "PASS",
+  "scope": "Verify supported real browser Alt+Shift+L and accessibility attribute; no product change required.",
+  "trace": [
+    "language.tsx existing capture handler rejects defaultPrevented, isComposing, repeat, ctrl/meta combinations before toggling",
+    "actual Chromium targeted synthetic cancelable inputs verify guards; ordinary typing and actual keyboard shortcut tested separately in a real focused search field"
+  ],
+  "version": "472.0.0",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "snapshots": [
+      {
+        "state": "en-before",
+        "name": "Group or template name…",
+        "caption": "Search groups and templates",
+        "typedValue": "FR034 L",
+        "sha256": "b68ec9841349f14cbcd2049185f8caa2d19e74f2de596e244025f0f600e4f74c"
+      },
+      {
+        "state": "fa-shortcut",
+        "name": "نام گروه یا قالب...",
+        "caption": "جستجو در گروه‌ها و قالب‌ها",
+        "typedValue": "FR034 L",
+        "sha256": "990a2824e645a379f2de1b68fedb192865337ae9937b62870a64059a3c6fe8b4"
+      },
+      {
+        "state": "en-shortcut-back",
+        "name": "Group or template name…",
+        "caption": "Search groups and templates",
+        "typedValue": "FR034 L",
+        "sha256": "1121f32ea40af99efe29261d0e01903c9c2f4f3a5ce2ebba09523d61fba2b8e2"
+      }
+    ],
+    "workspaceWrites": [
+      [
+        "startup",
+        "PUT",
+        "/api/v1/workspace",
+        1556
+      ]
+    ],
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0,
+    "samePage": true,
+    "shortcutCases": {
+      "composition": {
+        "accepted": true,
+        "lang": "en"
+      },
+      "repeat": {
+        "accepted": true,
+        "lang": "en"
+      },
+      "control": {
+        "accepted": true,
+        "lang": "en"
+      },
+      "meta": {
+        "accepted": true,
+        "lang": "en"
+      },
+      "prevented": {
+        "accepted": false,
+        "lang": "en"
+      }
+    },
+    "actualKeyboardRoundTrip": true
+  },
+  "limitations": "Composition modeled with Chromium KeyboardEvent isComposing, not physical OS IME. No Workspace writes from typing or either locale transition; only isolated startup initialization."
+}
