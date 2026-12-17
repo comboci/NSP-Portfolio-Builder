@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-095",
+  "observedMainSha": "c40d2eb5287c1814cfc1f27cdecfcb583b96095a",
+  "timestamp": "2026-12-17T19:23:59.419Z",
+  "version": "V516",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "516.0.0",
+    "managedInputSha256": "9705784885779c323638db4d08441055361d397308962d032a37a9953a1c8396",
+    "editorInputSha256": "bad696bc31ba931bb09498e55718be7e006cad6d64cfd8e6866aca0f35496faa",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "6b130a1ca609f0c2a0ad7b92d81f4006840b27aceaf1b494eaf869b0aded52f6"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr095-en-builtin-designations",
+        "caption": "Three built-in names and a synthetic custom duplicate with a colliding name.",
+        "sha256": "147741fbcc14dcae3ccfe0d41d6638668b14ed6a8d07ff93e7290ef6ff4a3bb6"
+      },
+      {
+        "test": "fr095-fa-builtin-designations",
+        "caption": "Only proven built-in display names translate; the exact same user-provided name stays unchanged.",
+        "sha256": "923a570a87fbaf484a84dabf3401c5a322d56daabdcf9b01da104dfcc51bb667"
+      }
+    ],
+    "provenBuiltinsInBothLanguages": 3,
+    "customExactNameCollisionPreserved": true,
+    "unchangedSqliteAfterLocaleSwitch": true,
+    "provenance": "exact default object identity, not name or prefix"
+  },
+  "source": [
+    "server/Editor/parts/scripts/nsp-hotels.js:291-298 (stable built-in objects, persisted overrides take precedence)",
+    "server/Editor/parts/scripts/v137-page-first-model.js:847-860",
+    "server/Editor/parts/scripts/nsp-editor.js:194-210",
+    "server/Frontend/src/language.tsx (localized display only)"
+  ],
+  "files": [
+    {
+      "path": "server/Editor/parts/scripts/v137-page-first-model.js",
+      "before": "afc25edc09c6ecf1257e38388069fb0ed45dddfe"
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-editor.js",
+      "before": "88025d86b33b8626a2d851c17e0cffafd22c26d8"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "35c684b83fd8be4ee0f2092be5be9171aa311fdc"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "cd9bf694710fac590389cf00912f957195d9a042"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "d3ce1ab6c5d2be465e300078ca77bee6ba4dfdef"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "07edbc326b09008eb4bf45d8af261a88657ab70e"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "9ce12ebe4f2fea35ba460ecc15a2b5aa1df26636"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr095-en-builtin-designations.png",
+      "sha256": "147741fbcc14dcae3ccfe0d41d6638668b14ed6a8d07ff93e7290ef6ff4a3bb6",
+      "caption": "Three built-in names and a synthetic custom duplicate with a colliding name."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr095-fa-builtin-designations.png",
+      "sha256": "923a570a87fbaf484a84dabf3401c5a322d56daabdcf9b01da104dfcc51bb667",
+      "caption": "Only proven built-in display names translate; the exact same user-provided name stays unchanged."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
