@@ -675,6 +675,11 @@ const words:Record<string,string>={
  "نام کامپوننت تازه:": "New component name:",
  "نام قالب جدید:": "New template name:",
  "نام گروه:": "Group name:",
+ "هیچ قالبی با جست‌وجو مطابقت ندارد.": "No templates match your search.",
+ "در این گروه هنوز قالبی نیست.": "No templates in this group.",
+ "هنوز قالبی در کتابخانه نیست.": "No templates in the library.",
+ "عبارت جست‌وجو را تغییر دهید یا پاک کنید.": "Change or clear your search.",
+ "از ⋮ گروه یا کلیک راست، «قالب جدید» را انتخاب کنید.": "Choose New template from the group’s ⋮ menu or context menu.",
  "نام کپی قالب:": "Template copy name:",
  "نام قالب:": "Template name:",
  "برای Paste در Firefox متن را با Ctrl+V در این کادر بچسبانید و تأیید کنید:": "In Firefox paste text here with Ctrl+V and confirm:",
@@ -1515,7 +1520,7 @@ function translateTools(host:HTMLElement,en:boolean){
   'select[data-nsp-hprop] option[value=""]','select[data-nsp-data-source] option[value]','[data-nsp-control-properties] select option:is([value="static"],[value="live"])'
  ].map(selector=>'[data-v16-panel="properties"] '+selector).join(',');
  const tools=pageUI+','+propertyUI+','+chromeControls+','+tray+',[data-v16-panel] label,[data-v16-panel] legend,[data-v16-panel] summary,[data-v16-panel] select:is([data-v13-property="pageNumberDigits"],[data-v13-property="pageNumberShape"],[data-v13-property="pageNumberPosition"],[data-v13-property="textAlign"],[data-v13-property="verticalAlign"],[data-v13-property="direction"]) option[value],[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-nsp-tray-menu] bdi,[data-number-properties] input,[data-number-properties] select,[data-number-properties] label > span,[data-number-properties] select option[value],[data-number-properties] button,[data-number-properties] p,[data-number-properties] h3,[data-v220-toolbox-slot] button,[data-v220-toolbox-slot] button span,[data-v220-toolbox-slot] summary,.nsp-tool-item,.nsp-tool-item span,.nsp-tool-item bdi,.v18-field-caption span,.v18-field-caption label';
- const templateSearch='.v206-library .v206-searchrow label,.v206-library input[data-v137-search],.v206-library [data-pb-template-instructions],.v206-library [data-pb-template-group-chrome],.v206-library [data-pb-template-visible-count]';
+ const templateSearch='.v206-library .v206-searchrow label,.v206-library input[data-v137-search],.v206-library [data-pb-template-instructions],.v206-library [data-pb-template-group-chrome],.v206-library [data-pb-template-visible-count],.v206-library [data-pb-template-empty-state]';
  const portfolioCommands='.v223-pf-tree .v258-pf-actions > button,.v223-pf-tree .v223-pf-menu > button';
  const portfolioCardChrome='.v223-pf-tree .v223-pf-open,.v223-pf-tree [data-pb-portfolio-more],.v223-pf-tree [data-pb-portfolio-empty]';
  const portfolioPageHeadings='.v223-pf-tree .v225-page-grid > thead th[scope=col]';

@@ -625,7 +625,10 @@
    '<main class="v206-gallery" aria-label="قالب‌های گروه انتخاب‌شده">'+
     '<div class="v206-gallery-header"><div><strong'+(selected?groupNameAttribute(faSelected,enSelected):' data-pb-template-group-chrome')+'>'+(selected?html(faSelected):'همهٔ قالب‌ها')+'</strong>'+
     '<p class="muted" data-pb-template-visible-count="'+shown.length+'" data-pb-template-count-scope="'+(selected?'group':'library')+'">'+shown.length.toLocaleString('fa-IR')+' قالب'+(selected?' در این شاخه و زیرشاخه‌هایش':' در کتابخانه')+'</p></div></div>'+
-    (cards?'<div class="v206-card-grid">'+cards+'</div>':'<div class="v206-empty"><strong>در این قسمت هنوز قالبی نیست</strong><p>از ⋮ گروه یا کلیک راست، «قالب جدید» را انتخاب کنید.</p></div>')+
+    (cards?'<div class="v206-card-grid">'+cards+'</div>':
+     '<div class="v206-empty"><strong data-pb-template-empty-state>'+(query?'هیچ قالبی با جست‌وجو مطابقت ندارد.':
+      selected?'در این گروه هنوز قالبی نیست.':'هنوز قالبی در کتابخانه نیست.')+'</strong>'+
+     '<p data-pb-template-empty-state>'+(query?'عبارت جست‌وجو را تغییر دهید یا پاک کنید.':'از ⋮ گروه یا کلیک راست، «قالب جدید» را انتخاب کنید.')+'</p></div>')+
     (shown.length>30?'<p class="muted">۳۰ قالب اول نمایش داده شده است؛ برای پیدا کردن موارد دیگر جستجو کنید.</p>':'')+
     '</main></div></section>';
  }

@@ -1,0 +1,77 @@
+{
+  "task": "I18N-FR-066",
+  "timestamp": "2026-12-17T16:23:25.729Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "8f9791141e64d0a830461f92af0274483dee37a7",
+  "status": "PASS",
+  "testedProduct": "V489",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "489.0.0",
+    "managedInputSha256": "d9dcaf499b18f2bb28808d4d19dc82d0118e23572274a6d80b15ee394ed96253",
+    "editorInputSha256": "5750622083026a5b3042f0abe090e6a2e953053c474bcce4f79102299ee8c74b",
+    "files": 16,
+    "runtime": "NOT_RUN"
+  },
+  "baseSourceCompared": [
+    [
+      "server/Editor/parts/scripts/v137-page-first-model.js",
+      "112a2f5f46aeade5c14135646d363c8729ccaff4"
+    ],
+    [
+      "server/Frontend/src/language.tsx",
+      "0fb4e0a041cd481937d2a90a8104804d226a31b8"
+    ],
+    [
+      "deployment.manifest.json",
+      "11a16c535946a5e3b547f291fc3d5559596cc6ab"
+    ],
+    [
+      "server/Frontend/package.json",
+      "e618565d784788df788cb6c9e193e1fb82c99b5b"
+    ],
+    [
+      "server/Frontend/package-lock.json",
+      "2c03999a0c8c6eba9d5dd7439c1b95d6e8c1ce52"
+    ],
+    [
+      "server/NSP.Portfolio.Server.csproj",
+      "43ca5f41195d394c0b164e2211bb2d4aa2ce3845"
+    ]
+  ],
+  "browser": {
+    "output": [
+      {
+        "test": "fr066-en-empty",
+        "caption": "English selected nested group and its empty state; custom text literal",
+        "sha256": "328d93be0ccf3687072fdab547833996552c4fa619e9e37b5f9cd863a7662382"
+      },
+      {
+        "test": "fr066-fa-empty",
+        "caption": "Same selected group and empty state in Persian",
+        "sha256": "ec457d1e82b8bca03778b48e78f25d15599994b659c33eab327a7d55a3262a16"
+      },
+      {
+        "test": "fr066-search-empty",
+        "caption": "Search with no match is distinct from an empty group",
+        "sha256": "98b2fb00f161e7d4283d5b2f6777f3ec8f955dc68537849b207c108ba4793f0f"
+      }
+    ],
+    "states": [
+      "empty library",
+      "empty nested group",
+      "nonempty group",
+      "no search match",
+      "nonempty after clear"
+    ],
+    "customGroupNamePreserved": true,
+    "localeOnlySqliteIdentical": true,
+    "actualBrowser": true
+  },
+  "screenshots": [
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-066/fr066-en-empty.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-066/fr066-fa-empty.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-066/fr066-search-empty.png"
+  ],
+  "source": "Translate authored empty-state text only. Distinguish an empty library, empty selected group and a search with no match. The selected nested group path translates only its source-owned segment and leaves custom group text unchanged; SQLite checked after toggling/searching."
+}
