@@ -75,10 +75,11 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   const portfolioCount=portfolioName?node.querySelector<HTMLElement>('[data-pb-portfolio-page-count]'):null;
   const portfolioLabel=portfolioName?[(isEnglish()?portfolioName.dataset.pbDefaultNameEn:undefined)??portfolioName.textContent,portfolioPageCount(portfolioCount?.dataset.pbPortfolioPageCount)].filter(Boolean).join(' '):null;
   const label=portfolioLabel||(previewImage?.alt?t('پیش‌نمایش تصویر ')+previewImage.alt:title);
+  const catalogCommand=node.matches('.nsp-es-panel button:is([data-nsp-es-action=import],[data-nsp-es-action=export])')?t(commandLabel(node)):null;
   const trayControl=node.hasAttribute('data-nsp-control');
   const trayAction=node.closest('[data-nsp-tray-menu]')&&node.getAttribute('role')==='menuitem';
   const contextCommand=trayControl||node.matches('.v206-tree-title,.v206-tree-leaf,.v206-tree-all');
-  return <Button ref={ref} className={workClasses(node)||undefined} title={label} aria-label={label} disabled={disabled} danger={node.classList.contains('danger')} type={node.classList.contains('primary')?'primary':'default'}
+  return <Button ref={ref} className={workClasses(node)||undefined} title={label} aria-label={catalogCommand??label} disabled={disabled} danger={node.classList.contains('danger')} type={node.classList.contains('primary')?'primary':'default'}
    style={previewImage?{height:'auto',minHeight:32,padding:4}:undefined}
    id={visibleId} role={trayAction?'menuitem':undefined} aria-haspopup={trayControl?'menu':undefined}
    onKeyDown={event=>{
@@ -90,7 +91,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    }} onKeyUp={keyboard} onClick={event=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}}
    onContextMenu={contextCommand?event=>{
     event.stopPropagation();if(!runtime.fire(node,'contextmenu',undefined,event.nativeEvent))event.preventDefault();
-   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:portfolioLabel??(node.closest('[data-v355-office-settings],.toolbar,.v13-page-editbar:has(input[data-catalog-title]),.v223-project-buttons,.v223-projects-bar,.v258-pf-actions > button,.v223-pf-menu > button,.v222-print-actions,.actions,.buttons,[role=menu],.panel button.primary,.panel button.danger')?t(commandLabel(node)):commandLabel(node))}</Button>;
+   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:portfolioLabel??catalogCommand??(node.closest('[data-v355-office-settings],.toolbar,.v13-page-editbar:has(input[data-catalog-title]),.v223-project-buttons,.v223-projects-bar,.v258-pf-actions > button,.v223-pf-menu > button,.v222-print-actions,.actions,.buttons,[role=menu],.panel button.primary,.panel button.danger')?t(commandLabel(node)):commandLabel(node))}</Button>;
  }
  if(node instanceof HTMLSelectElement){
   return <Select ref={ref} id={visibleId} aria-label={title} disabled={node.disabled} showSearch optionFilterProp="label" mode={node.multiple?'multiple':undefined}

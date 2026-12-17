@@ -918,6 +918,7 @@ const words:Record<string,string>={
  "سکشن‌های کاتالوگ NSP": "NSP catalog sections",
  "بارگذاری SECTIONS_STRUCTURE.json": "Load SECTIONS_STRUCTURE.json",
  "خروجی SECTIONS_STRUCTURE.json": "Export SECTIONS_STRUCTURE.json",
+ "پس از بارگذاری فایل اصلی فعال می‌شود": "Available after loading the original file",
  "در حال ورود پروژه ZIP": "Importing project ZIP",
  "ردیف‌های اضافه": "Extra rows",
  "تعداد ستون": "Column count",

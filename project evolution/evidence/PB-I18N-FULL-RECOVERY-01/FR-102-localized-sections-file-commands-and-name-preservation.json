@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-102",
+  "observedMainSha": "0788a00d6a732bf09796b1b0c0b2159b3a09a23d",
+  "timestamp": "2026-12-17T20:11:52.395Z",
+  "version": "V521",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "521.0.0",
+    "managedInputSha256": "2f84a1a18bed38bc21c8d9caa19ba6b0ebe3acb266d49996df7795020e3e122c",
+    "editorInputSha256": "b019340a2b84d1f2301d0117a2da32c64f25fd50d6e707d36028b6a01db593ae",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "382358ca01e80f405444a025f772ecba5c04869a45f5b33c5dbb90221be38361"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr102-en-catalog-file",
+        "caption": "Real file import and export use the canonical filename in this language.",
+        "sha256": "bd0580e80c17568b7b3d2836d0d548e92787fd12c7cf7ab86494f3be332b02d1"
+      },
+      {
+        "test": "fr102-fa-catalog-file",
+        "caption": "Real file import and export use the canonical filename in this language.",
+        "sha256": "fa9ae78b0f020641d417f7113d0565f750347a91e924593c797ae679174e08fb"
+      }
+    ],
+    "realFileChooserInBothLocales": true,
+    "realDownloadsInBothLocales": true,
+    "exactSuggestedFilename": "SECTIONS_STRUCTURE.json",
+    "stableSectionIds": [
+      "BINDER_COVER",
+      "COVER",
+      "IDENTITY_PAGES",
+      "COMPANY_INTRO",
+      "CHALLENGES_VALUE",
+      "HOTEL_OVERVIEW",
+      "GRMS",
+      "IPTV",
+      "PUBLIC_AREAS",
+      "CASE_STUDIES"
+    ],
+    "sectionPayloadsUnchangedExceptOrderFields": true
+  },
+  "source": [
+    "server/Frontend/src/legacy-surface.tsx (catalog-specific React command and accessible labels)",
+    "server/Frontend/src/language.tsx (localized disabled hint)",
+    "server/Editor/parts/scripts/v261-editorial-sections.js (unchanged actual import/export pipeline)"
+  ],
+  "files": [
+    {
+      "path": "server/Frontend/src/legacy-surface.tsx",
+      "before": "b0185d35f4754739981a9b179ecf240dd63a18d8"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "c6c468742422b7f00cbf3779ff99748aaca4d5b8"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "90fd50984ed794f8b77e9ee83ac17deba7f12f76"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "f08963fea98a1b36bae9f8ce57bcecf801462202"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "b95f5bd97fdf1682c43bd161fe08d7e1af5bfc6e"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "58fa23104c79411c33e462e439b458918e80fccb"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr102-en-catalog-file.png",
+      "sha256": "bd0580e80c17568b7b3d2836d0d548e92787fd12c7cf7ab86494f3be332b02d1",
+      "caption": "Real file import and export use the canonical filename in this language."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr102-fa-catalog-file.png",
+      "sha256": "fa9ae78b0f020641d417f7113d0565f750347a91e924593c797ae679174e08fb",
+      "caption": "Real file import and export use the canonical filename in this language."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
