@@ -1,6 +1,80 @@
 import {useLayoutEffect,useSyncExternalStore} from 'react';
 import {Button,Dropdown} from 'antd';
 const words:Record<string,string>={
+ "Workspace معتبر هنوز آماده نشده است. ابزارهای بازیابی در پایین در دسترس‌اند؛ دادهٔ آزمایشی جایگزین نشده است.": "The workspace is not ready. Recovery tools are available below. No sample data has been substituted.",
+ "این کوئری به اتصال مرتبط نیاز دارد؛ Office آن را پشتیبانی نمی‌کند. تعریف یا شروط حذف نشده‌اند.": "Office does not support the related records this query needs. The query definition and conditions were preserved.",
+ "این تعریف ذخیره‌شده به ارتباط موجودیت‌ها نیاز دارد. Office این قابلیت را ارائه نمی‌کند؛ هیچ شرط یا ارتباطی حذف نشده است.": "This saved query requires relationships between entities that Office does not support. All conditions and relationships were preserved.",
+ "فیلد نمایشی اختیاری موجود نیست: ": "Optional display field unavailable: ",
+ "نام نمایشی از portfolioExportName سپس propertyName سپس projectName خوانده می‌شود؛ توضیح و وب‌سایت ناموجود خالی نمایش داده می‌شوند. تعریف اصلی حفظ می‌شود.": "The display name uses portfolioExportName, then propertyName, then projectName. Missing descriptions and websites appear blank. The original definition is preserved.",
+ "بوم طراحی صفحه": "Page design canvas",
+ "Snapshot بررسی‌شدهٔ چاپ موجود نیست.": "The verified print snapshot is unavailable.",
+ "میزبان باید سرویس چاپ جداشدهٔ پورتفولیو را ارائه کند.": "The host must provide an isolated portfolio printing service.",
+ "عناصر قالب فعلی صفحه جایگزین شوند؟ آبجکت‌های مستقل حفظ می‌شوند.": "Replace the current page template elements? Independent objects will be kept.",
+ "ابتدا پنجرهٔ باز را تعیین تکلیف کنید.": "Finish or close the open dialog first.",
+ "داده یا مالکیت هنگام باز بودن پنجره تغییر کرد؛ عملیات اجرا نشد.": "Data or ownership changed while the dialog was open. The operation was canceled.",
+ "ابتدا تنظیم شمارهٔ صفحه را ذخیره یا لغو کنید.": "Save or cancel the page number settings first.",
+ "مجوز نوشتن در پورتفولیو وجود ندارد.": "You do not have permission to edit this portfolio.",
+ "ابتدا ویرایش یا پنجرهٔ باز را ذخیره یا با انصراف صریح ببندید.": "Save your changes or cancel the open editor or dialog first.",
+ "ابتدا کوئری باز را ذخیره یا با انصراف صریح ببندید.": "Save or cancel the open query first.",
+ "خروج تأیید نشد؛ پیش‌نویس و وضعیت بازیابی حفظ شدند.": "Sign-out was not confirmed. Your draft and recovery state were preserved.",
+ "انتخاب فایل": "Choose file",
+ "رکوردی وجود ندارد.": "No records found.",
+ "جزئیات": "Details",
+ "صفحات پیش‌نمایش؛ در صورت نیاز افقی پیمایش کنید": "Preview pages. Scroll horizontally if needed.",
+ "پیش‌نمایش تصویر ": "Preview image ",
+ "جستجو در قالب‌ها": "Search templates",
+ "نام قالب یا دسته‌بندی": "Template or category name",
+ "نام گروه یا قالب...": "Group or template name…",
+ "جستجو در گروه‌ها و قالب‌ها:": "Search groups and templates:",
+ "همهٔ قالب‌ها": "All templates",
+ "از پیش‌فرض": "Use default",
+ "حاشیهٔ افقی": "Horizontal margin",
+ "حاشیهٔ عمودی": "Vertical margin",
+ "اندازهٔ کاغذ": "Paper size",
+ "فونت‌های سیستم...": "System fonts…",
+ "انتخاب رنگ": "Choose color",
+ "رنگ پایهٔ متن‌های این صفحه.": "Default text color for this page.",
+ "تغییرات این صفحه خودکار ذخیره می‌شوند.": "Page changes are saved automatically.",
+ "لایه خالی است؛ عنصر را اینجا رها کنید.": "Empty layer. Drop an element here.",
+ "جابه‌جایی عناصر و لایه‌های محلی مجاز است. Ctrl / Shift: انتخاب چندتایی.": "Move local layers and elements. Hold Ctrl or Shift to select multiple items.",
+ "تلاش مجدد ثبت پایگاه داده": "Retry database save",
+ "پیش‌فرض": "Default",
+ "مخفی در این صفحه": "Hide on this page",
+ "نمایش در این صفحه": "Show on this page",
+ "نام صفحه": "Page name",
+ "تاریخ ایجاد": "Created on",
+ "ایجادکننده": "Created by",
+ "قالب صفحه": "Page template",
+ "بدون قالب": "No template",
+ "هنوز صفحه‌ای برای این پورتفولیو ساخته نشده است.": "This portfolio has no pages yet.",
+ "نام تصویر": "Image name",
+ "همهٔ تصاویر": "All images",
+ "ریست کتابخانه تصاویر": "Reset image library",
+ "جستجو:": "Search:",
+ "انتخاب:": "Select:",
+ "عنوان سند:": "Document title:",
+ "دریافت فایل پروژه JSON": "Download project JSON",
+ "بازنشانی نسخه آزمایشی": "Reset demo",
+ "دربارهٔ آیکون‌ها": "About icons",
+ "بازیابی پشتیبان": "Restore backup",
+ "پشتیبان نام‌گذاری‌شده": "Named backup",
+ "بازیابی کل Workspace از JSON": "Restore workspace from JSON",
+ "Backup قابل‌انتقال JSON + تصاویر": "Portable backup (JSON + images)",
+ "خروجی پیش‌نویس JSON (غیر Recovery)": "Export JSON draft (not for recovery)",
+ "تعریف کوئری‌های مشترک رزومه": "Define shared portfolio queries",
+ "چسباندن متن از کلیپ‌بورد": "Paste text from clipboard",
+ "تبدیل انتخاب به کامپوننت": "Convert selection to component",
+ "کپی آبجکت · Ctrl+C": "Copy object · Ctrl+C",
+ "برش آبجکت · Ctrl+X": "Cut object · Ctrl+X",
+ "چسباندن آبجکت · Ctrl+V": "Paste object · Ctrl+V",
+ "واگرد": "Undo",
+ "انجام دوباره": "Redo",
+ "جمع کردن منو": "Collapse menu",
+ "لغو": "Cancel",
+ "ذخیره شد.": "Saved.",
+ "پروژه ذخیره شد.": "Project saved.",
+ "تغییرات ذخیره شد.": "Changes saved.",
+ "حذف شود؟": "Delete this item?",
  "حذف": "Delete",
  "انصراف": "Cancel",
  "ورود مقدار": "Enter value",
@@ -237,7 +311,11 @@ function setLanguage(next:boolean){
  listeners.forEach(fn=>fn());
 }
 export function isEnglish(){return english;}
-export function t(value:string){return english&&Object.hasOwn(words,value)?words[value]:value;}
+export function t(value:string){if(!english)return value;
+ if(Object.hasOwn(words,value))return words[value];
+ const warnings=/^(\d+) هشدار پیش‌بررسی چاپ شناسایی شد\. با این وضعیت چاپ ادامه پیدا کند؟$/.exec(value);
+ if(warnings)return warnings[1]+' print preflight warning(s). Continue printing?';
+ return value;}
 export function LanguageButton(){
  const en=useSyncExternalStore(subscribe,()=>english);
  const current=en?'en':'fa';
@@ -281,7 +359,7 @@ export function useLanguage(host:HTMLElement,portals:HTMLElement){
 }
 
 function translateTools(host:HTMLElement){
- const selectors=['.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(',');
+ const selectors=['.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(',');
  const skip='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable=true],[data-nsp-tray],.pb-source';
  const originals=new Map<Text,[string,string]>();
  function translate(el:Element){
@@ -289,7 +367,7 @@ function translateTools(host:HTMLElement){
   for(const node of el.childNodes){
    if(!(node instanceof Text))continue;
    const source=node.data,label=source.trim();
-   if(!label||!Object.hasOwn(words,label))continue;
+   if(!label||!Object.hasOwn(words,label)||words[label]===label)continue;
    const result=source.replace(label,words[label]);
    originals.set(node,[source,result]);node.data=result;
   }
