@@ -17421,7 +17421,7 @@
         "Use exact owned native fixture and page-local mount loop, without retaining public handles or per-cycle Playwright/CDP handles; compare plain React and product endpoints with and without instrumentation.",
         "Record warm endpoint counts and surviving generations. If attributable to product, isolate and retest a minimal causal fix with genuine hydration, SQL and host isolation. Do not equate this with same-mounted route navigation."
       ],
-      "observed": "Exact native V441 page-local 1 warm +4+4 distinct hard teardown; no per-cycle Playwright/CDP handles or retained public handle. React-only matching shadow remains exactly 30 nodes/20 listeners; stripped and weak-instrumented V441 each +2,024 nodes/+2,434 listeners across 8 measured cycles, endpoint 2308/2759 and after independent cooldown+GC 2308/2756. No attached children and SQLite rev5 identical, 9 legitimate GET200 each, zero writes. 27 product-associated observer instances still visible by weak differential above pre-mount, but last-target probe sees no retained detached observed targets, not a causal explanation. Root retention owner unresolved; no product patch.",
+      "observed": "Exact native V441 page-local 1 warm +4+4 distinct hard teardown; no per-cycle Playwright/CDP handles or retained public handle. React-only matching shadow remains exactly 30 nodes/20 listeners; stripped and weak-instrumented V441 each +2,024 nodes/+2,434 listeners across 8 measured cycles, endpoint 2308/2759 and after independent cooldown+GC 2308/2756. No attached children and SQLite rev5 identical, 9 legitimate GET200 each, zero writes. 27 product-associated observer instances still visible by weak differential above pre-mount, but last-target probe sees no retained detached observed targets, not a causal explanation. Root retention owner unresolved; no product patch. Independent weak trace survives 5/5 disposed runtime, legacy and host roots, but 0/5 actual rendered React content; minimum framework control stays flat. Sanitized bounded native heap extraction proves a strong path from persistent pending activity through MediaQueryList, native event-to-JS callback, then scoped closure apiFetch to one tagged retired runtime. Exact v283-right-dock-runtime creates the min-width 851px listener; generic runtime does not manage returned MediaQueryList listeners. Causal effect and exact callback binding still require A/B.",
       "expected": "Stable measured owned endpoint resources on repeated public hard teardown; no attribution without independent control.",
       "severity": "medium",
       "source_commit": "d7c9806312a4796892407015c0c423b461f97199",
@@ -17440,7 +17440,9 @@
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/V441-hard-unmount/RR119-real-host-after-clean.png",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/V441-hard-unmount/RR119-real-mounted-heading.png",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-420/V441-framework-differential/RR420-V441-hard-unmount-framework-differential.json",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-420/V441-framework-differential/RR420-actual-host-after-native-loops.png"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-420/V441-framework-differential/RR420-actual-host-after-native-loops.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-420/V441-owner-trace/RR420-V441-weak-generations-and-media-listener-root.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-420/V441-owner-trace/RR420-generation-trace-host-clean.png"
       ],
       "owner_verification": {
         "status": "pending",
@@ -17455,7 +17457,7 @@
         "server/Frontend/src/runtime.ts",
         "server/Frontend/src/index.tsx"
       ],
-      "notes": "Measured isolation away from minimal React/userspace probe and per-cycle harness, not a definitive strong-reference path. Next only bounded branch-selection retainer diagnostics. Same-mounted growth RR247/RR403 independent."
+      "notes": "Positive strong path in bounded owned Chromium fixture; not a claim that no other root exists. Raw heaps not published. No code change from this diagnostic. Next exact narrow callback cleanup A/B."
     }
   ],
   "defects": [],
