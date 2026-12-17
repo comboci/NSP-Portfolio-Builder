@@ -1,0 +1,32 @@
+{
+  "task": "I18N-FR-024",
+  "timestamp": "2026-12-17T14:09:09.342Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "098a8c30f9c6515bf40bee32d4468a64f11285f9",
+  "status": "PASS",
+  "scope": "All 340 lines of runtime.ts audited for React/legacy presentation boundaries; source audit only.",
+  "surfaces": [
+    {
+      "file": "server/Frontend/src/runtime.ts:33–86,247–291",
+      "finding": "Legacy runtime owns isolated document projection, original source, React root and portal hosts; translation ownership is not equivalent to page text ownership. Native global alert via notify/t and synchronous confirm/prompt currently call browser; alternate async confirm/prompt routes go through runtime interaction."
+    },
+    {
+      "file": "server/Frontend/src/runtime.ts:117–147; server/Frontend/src/PortfolioApp.tsx:12–21,57",
+      "finding": "t applied at notification display and interaction rendering. Async interactions hold serialized workspace, revision and persistence checks and use separate null/false cancellation. Two nesting exceptions identify an exact localized string/regex, so localization must replace matching with stable operation IDs before migrating those callsites."
+    },
+    {
+      "file": "server/Frontend/src/runtime.ts:89–115,149–163",
+      "finding": "Print uses snapshot clone and separate styles; no language-driven document transformations. Routing has existing save and modal gates. Preserve these and mounting roots for live preference work."
+    },
+    {
+      "file": "server/Frontend/src/runtime.ts:299–339",
+      "finding": "Original handler and input/select values retained by binding; focus returns via source-to-mirror mapping; user data and machine payloads must not be passed through a generic translator."
+    },
+    {
+      "file": "server/Frontend/src/runtime.ts:133–147,339",
+      "finding": "Source audit: dispose does not visibly settle a pending runtime interaction promise. Verify in lifecycle regression FR-268 before proposing a narrow cancellation fix, separate from ordinary navigation. Not a confirmed runtime failure."
+    }
+  ],
+  "nativeDialogRuntime": "NOT_RUN in this audit; existing captured browser behavior belongs to distinct later gates.",
+  "productChanges": 0
+}
