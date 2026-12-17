@@ -1,0 +1,81 @@
+{
+  "task": "I18N-FR-075",
+  "timestamp": "2026-12-17T17:22:22.837Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "5fc7eb692f083591b493bdb43bd2db901262e19d",
+  "status": "PASS",
+  "testedProduct": "V498",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "498.0.0",
+    "managedInputSha256": "3ced37113c4ff75aa9d3b040855f54ec0861a8283d403eee59e4ae2982a34060",
+    "editorInputSha256": "ebb294f749c0a02c011562f3ee1f2e85d5332ef277e46486bdce8d0a5716e407",
+    "files": 16,
+    "runtime": "Verified separately in real Chromium",
+    "serverSha256": "79b8fc7052f8294462b0ad52c631ef404d56236272a7f6e20539309dcea3ce04"
+  },
+  "baseSourceCompared": {
+    "head": "5fc7eb692f083591b493bdb43bd2db901262e19d",
+    "files": [
+      [
+        "deployment.manifest.json",
+        "096f69a51148d1197adbafa7a1b2b57ddf1a503c"
+      ],
+      [
+        "server/Frontend/package-lock.json",
+        "993237342092451c01a108d6fb17196abc4d3654"
+      ],
+      [
+        "server/Frontend/package.json",
+        "5288bb718838a5e215df93044ab6661d40f24290"
+      ],
+      [
+        "server/NSP.Portfolio.Server.csproj",
+        "7d0a2a484cb50f7e6e30b42ca25147075d67ba39"
+      ],
+      [
+        "server/Editor/parts/scripts/v222-unified-media.js",
+        "2fbdbb95daaa6d0076609a01183568f9211239b2"
+      ]
+    ]
+  },
+  "browser": {
+    "output": [
+      {
+        "test": "fr075-en-actions",
+        "caption": "English Download original, Add to project and Rename public image.",
+        "sha256": "34db83b9106623675c34e621bcbc0830b43db7ff3cc8ada0416756cddaf90d6a"
+      },
+      {
+        "test": "fr075-fa-actions",
+        "caption": "Equivalent Persian labels with the same original public asset name.",
+        "sha256": "a83fb69e6e74d3d4380f22e03b5fa0dc4f0fecae2e6a67f00fe6cda5a36fe813"
+      }
+    ],
+    "actualBrowser": true,
+    "downloadIdenticalBytesBothLocales": true,
+    "sha256": "2a4bfc960c32e947b188e8f284ad28d35f96027674eed9f493488f048a3b4d55",
+    "renameCanceledWithoutWrites": true,
+    "oneIndependentProjectCopy": true,
+    "originalNameAndBytesUnchanged": true
+  },
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr075-en-actions.png",
+      "sha256": "34db83b9106623675c34e621bcbc0830b43db7ff3cc8ada0416756cddaf90d6a",
+      "caption": "English Download original, Add to project and Rename public image."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr075-fa-actions.png",
+      "sha256": "a83fb69e6e74d3d4380f22e03b5fa0dc4f0fecae2e6a67f00fe6cda5a36fe813",
+      "caption": "Equivalent Persian labels with the same original public asset name."
+    }
+  ],
+  "source": [
+    {
+      "path": "server/Editor/parts/scripts/v222-unified-media.js",
+      "purpose": "Use existing scoped translations for Download original, Add to project, and Rename public image without altering authorization, image names, or content."
+    }
+  ],
+  "isolation": "Loopback-only network, synthetic SQLite, no production data, no Office calls."
+}

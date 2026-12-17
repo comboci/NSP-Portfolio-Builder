@@ -82,7 +82,10 @@
  }
  function card(a){
    const publicOriginal=shared().includes(a);
-   const grant=(action,label)=>'<button type="button" class="btn" data-v222-grant="'+action+'" data-v222-grant-id="'+H(a.id)+'">'+label+'</button>';
+   const grant=(action,label)=>{
+     const localized=['download-original','addPublicToProject','renamePublic'].includes(action);
+     return '<button type="button" class="btn" data-v222-grant="'+action+'" data-v222-grant-id="'+H(a.id)+'"'+(localized?' data-pb-image-library-chrome':'')+'>'+label+'</button>';
+   };
    return '<article class="v222-image-card" data-v222-image-name="'+H(a.name||'')+'" '+(searchMatch(a.name)?'':'hidden')+'>'+
      '<label><input type="checkbox" data-v222-check="'+H(a.id)+'" '+(selected.has(a.id)?'checked':'')+'> <span data-pb-image-library-chrome>انتخاب</span></label>'+
      '<button class="v222-image-preview" type="button" data-v222-view-image="'+H(a.id)+'">'+
