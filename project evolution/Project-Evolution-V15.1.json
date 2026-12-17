@@ -17421,14 +17421,14 @@
         "Use exact owned native fixture and page-local mount loop, without retaining public handles or per-cycle Playwright/CDP handles; compare plain React and product endpoints with and without instrumentation.",
         "Record warm endpoint counts and surviving generations. If attributable to product, isolate and retest a minimal causal fix with genuine hydration, SQL and host isolation. Do not equate this with same-mounted route navigation."
       ],
-      "observed": "Actual RR119 hard-unmount counters grow despite tracked resources returning to warm baseline; cause unresolved. Instrumentation/automation not independently excluded.",
+      "observed": "Exact native V441 page-local 1 warm +4+4 distinct hard teardown; no per-cycle Playwright/CDP handles or retained public handle. React-only matching shadow remains exactly 30 nodes/20 listeners; stripped and weak-instrumented V441 each +2,024 nodes/+2,434 listeners across 8 measured cycles, endpoint 2308/2759 and after independent cooldown+GC 2308/2756. No attached children and SQLite rev5 identical, 9 legitimate GET200 each, zero writes. 27 product-associated observer instances still visible by weak differential above pre-mount, but last-target probe sees no retained detached observed targets, not a causal explanation. Root retention owner unresolved; no product patch.",
       "expected": "Stable measured owned endpoint resources on repeated public hard teardown; no attribution without independent control.",
       "severity": "medium",
       "source_commit": "d7c9806312a4796892407015c0c423b461f97199",
       "fix_commit": null,
       "fix_version": null,
       "status": "open",
-      "execution_status": "NOT_RUN",
+      "execution_status": "FAIL",
       "execution_mode": "runtime",
       "prerequisites": [
         "RR-091",
@@ -17438,7 +17438,9 @@
       "evidence": [
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/V441-hard-unmount/RR119-V441-native-hard-unmount-differential.json",
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/V441-hard-unmount/RR119-real-host-after-clean.png",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/V441-hard-unmount/RR119-real-mounted-heading.png"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-119/V441-hard-unmount/RR119-real-mounted-heading.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-420/V441-framework-differential/RR420-V441-hard-unmount-framework-differential.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-420/V441-framework-differential/RR420-actual-host-after-native-loops.png"
       ],
       "owner_verification": {
         "status": "pending",
@@ -17452,7 +17454,8 @@
       "source_paths": [
         "server/Frontend/src/runtime.ts",
         "server/Frontend/src/index.tsx"
-      ]
+      ],
+      "notes": "Measured isolation away from minimal React/userspace probe and per-cycle harness, not a definitive strong-reference path. Next only bounded branch-selection retainer diagnostics. Same-mounted growth RR247/RR403 independent."
     }
   ],
   "defects": [],
@@ -18526,13 +18529,13 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-119",
+    "current_task": "RR-420",
     "execution_summary": {
       "PASS": 292,
       "BLOCKED": 10,
-      "FAIL": 15,
+      "FAIL": 16,
       "IN_PROGRESS": 1,
-      "NOT_RUN": 12
+      "NOT_RUN": 11
     },
     "source_scope_count": 307,
     "phase_counts": {
