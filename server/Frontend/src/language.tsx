@@ -1,5 +1,5 @@
 import {useLayoutEffect,useSyncExternalStore} from 'react';
-import {Button} from 'antd';
+import {Button,Dropdown} from 'antd';
 const words:Record<string,string>={
  "حذف": "Delete",
  "انصراف": "Cancel",
@@ -229,8 +229,10 @@ let english=true;
 try{english=localStorage.getItem(key)!=='fa';}catch{}
 const listeners=new Set<()=>void>();
 function subscribe(fn:()=>void){listeners.add(fn);return ()=>{listeners.delete(fn);};}
-function toggle(){
- english=!english;
+function toggle(){setLanguage(!english);}
+function setLanguage(next:boolean){
+ if(next===english)return;
+ english=next;
  try{localStorage.setItem(key,english?'en':'fa');}catch{}
  listeners.forEach(fn=>fn());
 }
@@ -238,7 +240,27 @@ export function isEnglish(){return english;}
 export function t(value:string){return english&&Object.hasOwn(words,value)?words[value]:value;}
 export function LanguageButton(){
  const en=useSyncExternalStore(subscribe,()=>english);
- return <Button htmlType="button" size="small" title="Alt + Shift + L" aria-keyshortcuts="Alt+Shift+L" onClick={toggle}>{en?'فارسی':'English'}</Button>;
+ const current=en?'en':'fa';
+ return <Dropdown trigger={['click']} menu={{
+  selectable:true,selectedKeys:[current],
+  items:[{key:'en',label:<span lang="en">English</span>},{key:'fa',label:<span lang="fa">فارسی</span>}],
+  onClick:({key})=>setLanguage(key==='en')
+ }}>
+  <Button htmlType="button" size="small" title="Alt + Shift + L" aria-haspopup="menu" aria-keyshortcuts="Alt+Shift+L">
+   {en?'Language · EN':'زبان · فارسی'} ▾
+  </Button>
+ </Dropdown>;
+}
+export function LanguageSettings(){
+ const en=useSyncExternalStore(subscribe,()=>english);
+ return <label style={{display:'inline-flex',alignItems:'center',gap:12,marginBlock:12}}>
+  {en?'Interface language':'زبان رابط کاربری'}
+  <select value={en?'en':'fa'} onChange={event=>setLanguage(event.currentTarget.value==='en')}
+   style={{padding:'6px 12px',border:'1px solid #cbd5e1',borderRadius:6,font:'inherit'}}>
+   <option value="en" lang="en">English</option>
+   <option value="fa" lang="fa">فارسی</option>
+  </select>
+ </label>;
 }
 export function useLanguage(host:HTMLElement,portals:HTMLElement){
  const en=useSyncExternalStore(subscribe,()=>english);
