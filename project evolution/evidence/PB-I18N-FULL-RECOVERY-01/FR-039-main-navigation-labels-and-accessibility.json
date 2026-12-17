@@ -1,0 +1,63 @@
+{
+  "task": "I18N-FR-039",
+  "timestamp": "2026-12-17T14:39:45.084Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "f44beae9d0018b0b337ff19ba985fc4916646e76",
+  "status": "PASS",
+  "scope": "Verify main sidebar groups and nested labels in both languages; correct decorative icon names contaminating accessibility labels.",
+  "trace": [
+    "PortfolioApp.tsx retains visual icons and route IDs/actions with aria-hidden only on decorative nav icons",
+    "before fix en accessibility tree showed `dashboard Dashboard`, `folder-open File`, `database Actions`, `appstore Catalog structure`; after fix 12 exact accessible command names and three visible groups in each language",
+    "actual browser exercised pin and auto-hide in both modes and checked title and pressed state"
+  ],
+  "version": "474.0.0",
+  "nativeBuild": "Isolated Release build 0 compiler warnings/errors, proof 16 required files.",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "observations": [
+      {
+        "lang": "en",
+        "commands": [
+          "Dashboard",
+          "Template designer",
+          "Projects",
+          "Image library",
+          "Central style library",
+          "My components",
+          "Work research library",
+          "Settings and data",
+          "Component editor",
+          "Graphics diagnostics",
+          "Queries",
+          "Sections"
+        ],
+        "groups": 3,
+        "localizedPinAndAutoHide": true,
+        "photoSha256": "70d29f97b90140c03b38ed4253ccea5b3131249f00c3ba53aac10a91b4c2f50a"
+      },
+      {
+        "lang": "fa",
+        "commands": [
+          "داشبورد",
+          "طراحی قالب‌ها",
+          "پروژه‌ها",
+          "کتابخانه تصاویر",
+          "کتابخانه استایل مرکزی",
+          "کامپوننت‌های من",
+          "کتابخانه پژوهش",
+          "تنظیمات و داده‌ها",
+          "ویرایشگر کامپوننت",
+          "عیب‌یابی گرافیک",
+          "کوئری‌ها",
+          "سکشن‌ها"
+        ],
+        "groups": 3,
+        "localizedPinAndAutoHide": true,
+        "photoSha256": "191cadc4fe6eaad0f6e4abfd7bc2f4e2f461e68fe65f3e52dc7189ec6845cb66"
+      }
+    ],
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "limitations": "Scope is actual existing Sidebar labels and state; complete route behaviors, narrow/mobile overflow and future Top Menu are separate tasks."
+}

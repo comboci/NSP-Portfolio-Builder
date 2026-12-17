@@ -8,7 +8,7 @@ import {LegacyContextMenus,LegacyDialogs,LegacyScreen,Nodes} from './legacy-surf
 import {QueryBuilder} from './QueryBuilder';
 import {storagePresentation} from './storage-presentation';
 
-const icons:Record<string,ReactNode>={'image-library':<PictureOutlined/>,v93styles:<BgColorsOutlined/>,v353components:<BlockOutlined/>,library:<BookOutlined/>,v137library:<ProfileOutlined/>,dashboard:<DashboardOutlined/>,v76projects:<FolderOpenOutlined/>,settings:<SettingOutlined/>,'graphics-diagnostics':<ToolOutlined/>};
+const icons:Record<string,ReactNode>={'image-library':<PictureOutlined aria-hidden="true"/>,v93styles:<BgColorsOutlined aria-hidden="true"/>,v353components:<BlockOutlined aria-hidden="true"/>,library:<BookOutlined aria-hidden="true"/>,v137library:<ProfileOutlined aria-hidden="true"/>,dashboard:<DashboardOutlined aria-hidden="true"/>,v76projects:<FolderOpenOutlined aria-hidden="true"/>,settings:<SettingOutlined aria-hidden="true"/>,'graphics-diagnostics':<ToolOutlined aria-hidden="true"/>};
 function InteractionDialog({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);const request=runtime.interaction,[value,setValue]=useState('');
  useEffect(()=>{setValue(request?.initial||'');},[request]);
@@ -67,7 +67,7 @@ export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
  const engine=runtime.engine,storage=engine.storage,route=engine.route;
  const ready=storage.startupReady===true,loading=!ready&&!storage.saveBlocked;
  const receiptStatus=storagePresentation(storage);
- const items=[{key:'dashboard',label:t('داشبورد'),icon:icons.dashboard},...engine.menu.map(([group,children],i)=>({icon:[<FolderOpenOutlined/>,<DatabaseOutlined/>,<AppstoreOutlined/>][i]||<ToolOutlined/>,key:'group-'+group,label:t(group),children:children.map(([key,label])=>({key,label:t(label),icon:icons[key]||<FileTextOutlined/>}))}))];
+ const items=[{key:'dashboard',label:t('داشبورد'),icon:icons.dashboard},...engine.menu.map(([group,children],i)=>({icon:[<FolderOpenOutlined aria-hidden="true"/>,<DatabaseOutlined aria-hidden="true"/>,<AppstoreOutlined aria-hidden="true"/>][i]||<ToolOutlined aria-hidden="true"/>,key:'group-'+group,label:t(group),children:children.map(([key,label])=>({key,label:t(label),icon:icons[key]||<FileTextOutlined aria-hidden="true"/>}))}))];
  const navigate=async(destination:string)=>{if(await runtime.navigate(destination)){setMobileOpen(false);setPeek(false);}};
  const navigation=<Menu mode="inline" selectedKeys={[route]} items={items} inlineCollapsed={collapsed} onClick={({key})=>void navigate(key)}/>;
  const auxiliary=runtime.auxiliary.filter(node=>!(node instanceof HTMLDialogElement)&&!node.matches('.v222-lightbox,.v222-context,[role=dialog],.v13-modal-overlay,.v13-review-overlay,.v13-dialog-backdrop,#v37-print-snapshot,#v137-menu,.v211-context-menu'));
