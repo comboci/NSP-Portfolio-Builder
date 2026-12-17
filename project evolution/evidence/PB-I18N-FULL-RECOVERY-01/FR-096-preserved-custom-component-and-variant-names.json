@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-096",
+  "observedMainSha": "a977a9c52c563cec98c363dfc340c4121ff6f5b5",
+  "timestamp": "2026-12-17T19:25:18.866Z",
+  "version": "V516",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "516.0.0",
+    "managedInputSha256": "9705784885779c323638db4d08441055361d397308962d032a37a9953a1c8396",
+    "editorInputSha256": "bad696bc31ba931bb09498e55718be7e006cad6d64cfd8e6866aca0f35496faa",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "6b130a1ca609f0c2a0ad7b92d81f4006840b27aceaf1b494eaf869b0aded52f6"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr096-en-custom-variant",
+        "caption": "Custom mixed-script definition and a real user-created variant in the Component Editor.",
+        "sha256": "2414bf3f2aa25620bed27ab7e351e69d4e3bb60f74524747be65d558c8ade68b"
+      },
+      {
+        "test": "fr096-fa-custom-variant",
+        "caption": "Switching to Persian only changes proven built-in captions; custom names and variant labels remain intact.",
+        "sha256": "c67f219f702ad2ddfcf1f5cbc06b0d809f68d5aeb405ddc26fa6c36ae3c23e6c"
+      }
+    ],
+    "realCustomDefinitionCreated": true,
+    "realVariantCreated": true,
+    "mixedScriptDefinitionAndVariantPreserved": true,
+    "sqlitePayloadAndRevisionUnchangedAcrossLanguageSwitch": true,
+    "componentEditorNavigation": "real Designer Toolbox button"
+  },
+  "source": [
+    "server/Editor/parts/scripts/nsp-editor.js:261-281 (genuine UI create/variant)",
+    "server/Editor/parts/scripts/nsp-tray.js:176 (Designer Toolbox Component Editor route)",
+    "server/Frontend/src/language.tsx (provenance-scoped locale handling)"
+  ],
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr096-en-custom-variant.png",
+      "sha256": "2414bf3f2aa25620bed27ab7e351e69d4e3bb60f74524747be65d558c8ade68b",
+      "caption": "Custom mixed-script definition and a real user-created variant in the Component Editor."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr096-fa-custom-variant.png",
+      "sha256": "c67f219f702ad2ddfcf1f5cbc06b0d809f68d5aeb405ddc26fa6c36ae3c23e6c",
+      "caption": "Switching to Persian only changes proven built-in captions; custom names and variant labels remain intact."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
