@@ -200,6 +200,10 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  if(node instanceof SVGElement)return <ImperativeSurface node={node as unknown as HTMLElement} runtime={runtime}/>;
  if(!(node instanceof HTMLElement))return null;
  if(isHidden(node)||['SCRIPT','STYLE','META','DATALIST','OPTION'].includes(node.tagName)||node.hasAttribute('data-pb-original'))return null;
+ if(node.matches('.v285-open-progress[role="status"]')){
+  return <Alert className="pb-opening-portfolio" role="status" aria-live="polite" type="info" showIcon
+   message={t('در حال باز کردن پورتفولیو…')} description={t('بارگذاری صفحات و آماده‌سازی محیط طراحی')}/>;
+ }
  if(node.id==='nsp-unchecked-print-notice'){
   const en='For printing or saving a PDF, use Print / PDF in Portfolio Builder so that preflight can finish.';
   const fa='برای چاپ یا ذخیره PDF، ابتدا از دکمه چاپ / PDF داخل Portfolio Builder استفاده کنید تا پیش‌بررسی کامل شود.';

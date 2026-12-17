@@ -1,0 +1,36 @@
+{
+  "task": "I18N-FR-050",
+  "timestamp": "2026-12-17T15:11:06.437Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "92d1c595b9a588355c8009e28da832335ae1bb5e",
+  "status": "PASS",
+  "scope": "Localized real blue Opening Portfolio banner while preserving awaited selection and guaranteed cleanup",
+  "trace": [
+    "legacy-surface.tsx explicitly presents exact authored opening status and localized loading explanation with polite ARIA; existing app-bootstrap finally removes original overlay and aria busy and clears latch",
+    "actual Chromium captured English banner while genuine successful PUT was pending, then verified Designer appeared and banner cleared; Persian banner captured during actual UI path with controlled fixture HTTP422 rejection, then both original and React visible overlay and busy state cleared; SQL revision/hash retained after rejection"
+  ],
+  "version": "483.0.0",
+  "nativeBuild": "Isolated Release build 0 compiler warnings/errors, proof 16 required files.",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "observations": [
+      {
+        "lang": "en",
+        "fault": false,
+        "sha256": "edbd4c85b4128ca2f0462ff14f0ac345369d40f1f0c52864abf0b389a3570db7"
+      },
+      {
+        "lang": "fa",
+        "fault": true,
+        "sha256": "6e2a2c2fc42ce5b845eb59cb89a1cca10c629f55010cfb311bc5bc85fad1e1ee"
+      }
+    ],
+    "successStatus": 200,
+    "controlledRejectionStatus": 422,
+    "bannerAndBusyClearedBoth": true,
+    "rejectionPreservesSqlSnapshot": true,
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "limitations": "Existing opening banner has no user Cancel button; the verified unsuccessful path is controlled rejection, not a new cancel feature. Phase 5 hosted CI to run on exact checkpoint, not yet reported green."
+}

@@ -781,6 +781,7 @@ const words:Record<string,string>={
  "اندازه": "Size",
  "رنگ": "Color",
  "بارگذاری صفحات و آماده‌سازی محیط طراحی": "Loading pages and preparing designer",
+ "در حال باز کردن پورتفولیو…": "Opening portfolio…",
  "لیست پروژه‌ها": "Projects",
  "یک پله جلو": "Bring forward",
  "یک پله عقب": "Send backward",
