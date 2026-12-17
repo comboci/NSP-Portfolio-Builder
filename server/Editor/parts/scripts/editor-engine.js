@@ -3318,6 +3318,7 @@
       return;
     }
     if(!ctrl&&!event.shiftKey&&(key==='delete'||key==='backspace')&&selectedTokens(E.current).length){
+      if(V.v288GuardOffscreenObjectDelete?.(event))return;
       event.preventDefault();event.stopPropagation();mutate(E.current,'delete-object');
     }
   },true);

@@ -196,8 +196,10 @@
   }
   if(event.cancelable)event.preventDefault();
   event.stopImmediatePropagation();
-  revealEditHint(m);
+  revealEditHint(m);return true;
  }
+ // The embedded owner may deliver both capture listeners on the same ShadowRoot.
+ V.v288GuardOffscreenObjectDelete=guardOffscreenEdit;
  window.addEventListener('keydown',guardOffscreenEdit,true);
  window.addEventListener('paste',guardOffscreenEdit,true);
  window.addEventListener('click',guardOffscreenEdit,true);
