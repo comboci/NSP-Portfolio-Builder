@@ -1,0 +1,70 @@
+{
+  "task": "I18N-FR-035",
+  "timestamp": "2026-12-17T14:33:01.636Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "a7c61acd56aa4d72cb3dc945fb3f2251f007c9c4",
+  "status": "PASS",
+  "scope": "Verify existing stored locale behavior using actual independent Chromium profiles and normal authentication in isolated product; no source changes needed.",
+  "trace": [
+    "language.tsx existing localStorage preference and storage event same-origin listener",
+    "actual browser chose FA at login, preserved after sign-in, synchronized EN and FA both directions across already-open tabs without reload, preserved after refresh, sign-out and relogin; clean second browser profile defaults to English with fa-IR browser preference"
+  ],
+  "version": "472.0.0",
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "observations": [
+      {
+        "scope": "fresh-login",
+        "lang": "en"
+      },
+      {
+        "scope": "login-chosen-fa",
+        "lang": "fa",
+        "sha256": "93ee6b6ed87a2b9dba8b6f3bfd7f196be700f8b5f9d8bfae039bc00a5e9c4f1b"
+      },
+      {
+        "scope": "after-login",
+        "lang": "fa"
+      },
+      {
+        "scope": "new-tab-in-same-browser",
+        "lang": "fa"
+      },
+      {
+        "scope": "other-tab-updated-live",
+        "lang": "en",
+        "sha256": "c208a723f14faa0fdc21b27fbf276ee198557f0c90db6f19d7b540f21dc9117b"
+      },
+      {
+        "scope": "reverse-tab-update",
+        "lang": "fa"
+      },
+      {
+        "scope": "after-reload",
+        "lang": "fa"
+      },
+      {
+        "scope": "account-fa",
+        "lang": "fa"
+      },
+      {
+        "scope": "after-logout",
+        "lang": "fa",
+        "sha256": "d91acf1641186dd033d91e25fb9ed7b2c71df2c28d15c76ebb84e99e555c7e24"
+      },
+      {
+        "scope": "after-new-login",
+        "lang": "fa"
+      },
+      {
+        "scope": "independent-browser-profile-default",
+        "lang": "en"
+      }
+    ],
+    "independentOriginStorage": true,
+    "sameTabStateOnSync": true,
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "limitations": "Browser-profile/isolated origin semantics, not an account-level sync or cross-device claim; actual SQLite integrity and foreign-key verification passed."
+}
