@@ -1,0 +1,164 @@
+{
+  "task": "RR-396",
+  "strict": "NOT_RUN unchanged; RR-120 BLOCKED, RR-282 FAIL, absent Firefox",
+  "main": "aa632230b8d0af5c97d5b1443bef29cc744e57a0",
+  "tree": "c5791a947295662a5a77387938125f934741cf93",
+  "product": "8578240b7d684b59b01a8a414c1a5117b44268eb",
+  "native": {
+    "files": 16,
+    "sha256": "1e40c4645b358cf86e5d6cb33bd48443a10ed6a26e4c0f90cdda9486a51b6660",
+    "namespace": "lo only; expressly configured DevelopmentLoopbackHosts fixture alias resolves only own loopback Kestrel; no browser security flags, neither clipboard global nor events stubbed; NO_PROXY exact per-alias plus loopback; no external target."
+  },
+  "primaryActual": {
+    "status": "OBSERVED",
+    "attempt": "all",
+    "artifactSHA256": "7f8d23fc4ded7185191fe04208004528af636b5023bb32359e001dab2c13d838",
+    "seedSha": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+    "results": {
+      "capability": {
+        "secure": false,
+        "clipboard": "undefined",
+        "clipboardEvent": "function"
+      },
+      "afterMenuCopy": {
+        "focus": {
+          "tag": "BODY",
+          "cls": [],
+          "role": null
+        },
+        "menuCopyEnabledPaste": true,
+        "newWrites": 0
+      },
+      "actualPasteAck": {
+        "status": 200,
+        "revision": 6
+      },
+      "clipboard": {
+        "ui": "visible real object context Copy and Paste",
+        "pageId": "rr117-page",
+        "sourceId": "rr117-target",
+        "pastedId": "id-mxr1e8pz-m1pc2986",
+        "type": "text",
+        "sourceTextSHA256": "bdffbfcd117c442fa1f2e97a4409d7f80fc5a1fbe5ae808f94adf810892950e4",
+        "offset": {
+          "left": 18,
+          "top": 18
+        },
+        "sameTextAndSize": true,
+        "expectedFieldsOfOldObjectsUnchanged": true,
+        "oldObjectsFullCanonicalEqual": true,
+        "peerPageAndAssetsAndLinksUnchanged": true,
+        "assetCount": 0,
+        "originalRevision": 5,
+        "copyRevision": 5,
+        "pasteRevision": 6,
+        "pageRevisionsBefore": [
+          [
+            "rr117-page",
+            null
+          ],
+          [
+            "rr117-second",
+            null
+          ]
+        ],
+        "pageRevisionsAfter": [
+          [
+            "rr117-page",
+            6
+          ],
+          [
+            "rr117-second",
+            null
+          ]
+        ],
+        "apiRevision": 6,
+        "ackRevision": 6,
+        "reload": true
+      }
+    },
+    "screenshots": [],
+    "network": [
+      {
+        "method": "PUT",
+        "path": "/api/v1/pages",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "health": {
+      "status": "ready",
+      "service": "NSP.Portfolio.Server",
+      "schema": 3,
+      "databaseProvider": "SQLite",
+      "version": "445.0.0",
+      "browserVersion": 445,
+      "protocol": "http",
+      "releaseId": null,
+      "commit": null
+    },
+    "browser": "151.0.7922.34",
+    "integrity": "ok",
+    "foreignKeys": [],
+    "utc": "2026-12-17T04:06:00.095Z"
+  },
+  "photos": [
+    {
+      "name": "RR396-V445-visible-copy-menu.png",
+      "sha256": "dee65a381eb14cbe6c4f04995912aca88a21c13bb8558deb897541666d0f33db",
+      "git": "f991a422420eb7ed530d707323a8ad5170e05e4b",
+      "bytes": 4284
+    },
+    {
+      "name": "RR396-V445-visible-paste-menu.png",
+      "sha256": "797f23e6941251c6d07bfa0f0a12069af5967cad851d96ea657e3da0e3c0cb55",
+      "git": "80f2c8509a5f4eaf5443f4d8cfab2e987a5bd14e",
+      "bytes": 3984
+    },
+    {
+      "name": "RR396-V445-visible-pasted-object.png",
+      "sha256": "ac9de3889a8a047dd0ce95da83d1a851bf32b392da499db30de221fd51bb99f2",
+      "git": "18f61021fa4bad57887a43f0a8c3916892112468",
+      "bytes": 2261
+    }
+  ],
+  "bareKeyboardDiagnostic": {
+    "observations": {
+      "status": "NOT_FINISHED",
+      "attempt": "all",
+      "artifactSHA256": "6f00087d757513e1e9f72df38527cdf6cde3dd217945ef6c6ca65ea7981c0fe4",
+      "seedSha": "cf9c8ad7e53b40143498b1980b160a3d7e5f6560b14bc0a992042342b0e90c13",
+      "results": {
+        "capability": {
+          "secure": false,
+          "clipboard": "undefined",
+          "clipboardEvent": "function"
+        }
+      },
+      "screenshots": [],
+      "network": [],
+      "pageErrors": [],
+      "health": {
+        "status": "ready",
+        "service": "NSP.Portfolio.Server",
+        "schema": 3,
+        "databaseProvider": "SQLite",
+        "version": "445.0.0",
+        "browserVersion": 445,
+        "protocol": "http",
+        "releaseId": null,
+        "commit": null
+      },
+      "browser": "151.0.7922.34",
+      "utc": "2026-12-17T04:04:59.833Z"
+    },
+    "detail": "Earlier actual V445 native browser same approved nonsecure origin, same ordinary visible context Copy clicked and closed without a write, then immediate Ctrl+V produced no Pages PUT within 15 s. Earlier probe did not sample post-close focus. Separate primary exact replay measured real BODY after equivalent Copy, Paste became enabled in genuine menu, then menu Paste succeeded. Supports context/focus difference but not causal proof of bare key failure, and not a claim of focused V445 keyboard acceptance."
+  },
+  "priorReceipt": {
+    "historicalV442Blob": "509391cb3f4c02226431dc8221d909d41ef7627d",
+    "scope": "Exact native V442 two-page synthetic stable API/SQLite/reload on real focused key Ctrl+C then Ctrl+V; there was also old ZIP chooser proof, intentionally not repeated."
+  },
+  "startupAttempts": "Initial setup read-only SQLite verifier corrected column to PageRevision; local transport required sanctioned per-alias NO_PROXY, confirmed with independently isolated real Chromium. Neither setup attempt reached product UI or constituted a product defect.",
+  "source": "Current legacy-surface.tsx lines 361–367 adapts visible Ant context entries to runtime.fire real legacy control. Exact legacy editor object clipboard stores application-private typed objects scoped to workspace; no native browser Clipboard read is invoked by the tested context menu path. Do not infer generic/plain-text/system clipboard support.",
+  "limitations": "No Firefox/WebKit executable in authorized browser inventory or local cache, no system clipboard transport, no real Office, no ZIP, no production, no product defect or source patch. Asset and relationship tables in exact fixture remained unchanged but empty; no image-copy claim."
+}
