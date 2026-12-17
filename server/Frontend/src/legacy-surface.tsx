@@ -1,4 +1,4 @@
-import {t,LanguageSettings} from './language';
+import {t,officeText,LanguageSettings} from './language';
 import React,{useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {createPortal} from 'react-dom';
 import {Alert,AutoComplete,Button,Checkbox,Collapse,Form,Input,InputNumber,Menu,Modal,Radio,Select,Slider,Table,Tag,Typography} from 'antd';
@@ -87,12 +87,12 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    }} onKeyUp={keyboard} onClick={event=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}}
    onContextMenu={contextCommand?event=>{
     event.stopPropagation();if(!runtime.fire(node,'contextmenu',undefined,event.nativeEvent))event.preventDefault();
-   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:node.closest('.toolbar,.v223-project-buttons,.v223-projects-bar,.v223-pf-actions,.actions,.buttons,[role=menu],.panel button.primary,.panel button.danger')?t(commandLabel(node)):commandLabel(node)}</Button>;
+   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:node.closest('[data-v355-office-settings],.toolbar,.v223-project-buttons,.v223-projects-bar,.v223-pf-actions,.actions,.buttons,[role=menu],.panel button.primary,.panel button.danger')?t(commandLabel(node)):commandLabel(node)}</Button>;
  }
  if(node instanceof HTMLSelectElement){
   return <Select ref={ref} id={visibleId} aria-label={title} disabled={node.disabled} showSearch optionFilterProp="label" mode={node.multiple?'multiple':undefined}
    value={node.multiple?[...node.selectedOptions].map(x=>x.value):node.value} style={{minWidth:100,width:'100%'}}
-   options={[...node.options].map(o=>({value:o.value,label:o.text,disabled:o.disabled||o.hidden}))} onChange={commit}/>;
+   options={[...node.options].map(o=>({value:o.value,label:node.matches('[onchange*="v82SetPrintOption"],[onchange*="V13.media.adjust"],[onchange*="V13.media.fit"],[data-ge09-filter],[data-ge08-field="preset"],[data-nsp-page-number-visibility]')?t(o.text):o.text,disabled:o.disabled||o.hidden}))} onChange={commit}/>;
  }
  if(node instanceof HTMLTextAreaElement)return <Input.TextArea ref={ref} defaultValue={originalText()} disabled={node.disabled} readOnly={node.readOnly} rows={node.rows||3} maxLength={node.maxLength>0?node.maxLength:undefined} placeholder={t(node.placeholder)} aria-label={title} onChange={e=>textInput(e.target.value)} onBlur={()=>runtime.fire(node,'change')} onKeyDown={keyboard} onKeyUp={keyboard}/>;
  if(!(node instanceof HTMLInputElement))return null;
@@ -193,7 +193,7 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  const imperative=nativeMarkers.get(node);if(imperative)return <ImperativeSurface node={imperative} runtime={runtime}/>;
  if(node.nodeType===Node.TEXT_NODE){
   const value=node.textContent||'';
-  return node.parentElement?.matches('h1,h2,h3,legend,label,summary,.hint,.toolbar button,.v223-project-buttons button')?t(value.trim()):value;
+  return node.parentElement?.matches('h1,h2,h3,h4,legend,label,summary,.hint,[data-v355-office-settings] p.muted,.toolbar button,.v223-project-buttons button')?t(value.trim()):value;
  }
  if(node instanceof SVGElement)return <ImperativeSurface node={node as unknown as HTMLElement} runtime={runtime}/>;
  if(!(node instanceof HTMLElement))return null;
@@ -250,7 +250,7 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  }
  if(node instanceof HTMLImageElement)return <img {...events} draggable={node.draggable} src={runtime.asset(node.getAttribute('src')||'')} alt={node.alt||''} className={retainedPresentation("pb-media",node)} loading="lazy"/>;
  if(node.classList.contains('tag')||node.classList.contains('pb-tag'))return <Tag>{children}</Tag>;
- if(node.getAttribute('role')==='status'&&node.textContent?.trim())return <Alert type={/خطا|نامعتبر|Failed|Error|نشد/i.test(node.textContent)?'error':'info'} showIcon message={node.childElementCount?children:t(node.textContent.trim())}/>;
+ if(node.getAttribute('role')==='status'&&node.textContent?.trim())return <Alert type={/خطا|نامعتبر|Failed|Error|نشد/i.test(node.textContent)?'error':'info'} showIcon message={node.childElementCount?children:node.closest('[data-v355-office-settings]')?officeText(node.textContent.trim()):t(node.textContent.trim())}/>;
  if(node.tagName==='FIELDSET')return <section className="pb-section">{children}</section>;
  if(node.tagName==='LEGEND')return <Typography.Title level={5}>{children}</Typography.Title>;
  if(node.tagName==='HR')return <hr className="pb-divider"/>;

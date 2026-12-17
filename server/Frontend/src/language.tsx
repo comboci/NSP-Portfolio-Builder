@@ -1,6 +1,14 @@
+import {editorEnglish,editorPersian} from './editor-messages';
 import {useLayoutEffect,useSyncExternalStore} from 'react';
 import {Button,Dropdown} from 'antd';
 const words:Record<string,string>={
+ "جمع کردن نوار پایین": "Collapse bottom panel",
+ "باز کردن و ثابت نگه داشتن نوار پایین": "Open and pin bottom panel",
+ "شدت": "Severity",
+ "دسته": "Category",
+ "پیش‌تنظیم": "Preset",
+ "شکل ماسک": "Mask shape",
+ "شکل قاب": "Frame shape",
  "مدیریت حذف فایل پروژه آماده نیست.": "Project file removal is not ready.",
  "ابتدا وضعیت ذخیره و ویرایشگر را مشخص کنید.": "Resolve save and editor state first.",
  "پروژه جایگزین پیدا نشد.": "Replacement project not found.",
@@ -452,8 +460,388 @@ const words:Record<string,string>={
  "نمایش شماره در ویژگی‌های این صفحه مخفی است.": "The number is hidden in this page’s properties.",
  "Visible in portfolio را فعال کنید.": "Enable Visible in portfolio.",
  "Show on First Page را فعال کنید.": "Enable Show on First Page.",
- "ویژگی‌های شماره صفحه": "Page number properties"
+ "ویژگی‌های شماره صفحه": "Page number properties",
+ "متن": "Text",
+ "پورتفولیوی NSP": "NSP Portfolio",
+ "صفحه جدید": "New page",
+ "متن جدید": "New text",
+ "+ افزودن": "+ Add",
+ "حذف ورودی": "Delete entry",
+ "حذف کنترل": "Delete control",
+ "متن و فونت": "Text and font",
+ "اطلاعات محلی هتل‌ها": "Local hotel data",
+ "+ رکورد": "+ Record",
+ "قطع پیوند سامانهٔ تعریف‌نشده: ": "Unlink undefined system: ",
+ "حذف رکورد": "Delete record",
+ "تولید / بازآرایی صفحات": "Generate / reflow pages",
+ "مستقل‌سازی صفحات ادامه": "Detach continuation pages",
+ "هر هتل یک سطر": "One row per hotel",
+ "＋ کوئری جدید": "＋ New query",
+ "کوئری مستقل قدیمی": "Legacy standalone query",
+ "مقدار دستی": "Manual value",
+ "سیستم‌های اجراشده (": "Installed systems (",
+ "پیش‌نمایش نتایج · ": "Results preview · ",
+ "صفحه ": "Page ",
+ "نام سازندهٔ صفحه‌های جدید (در همین مرورگر، بدون احراز هویت):": "Default creator for new pages (this browser only, unauthenticated):",
+ "نام ایجادکنندهٔ پروژه:": "Project creator:",
+ "نام عنصر را وارد کنید:": "Enter element name:",
+ "نام جدید صفحه:": "New page name:",
+ "نام نسخهٔ تکثیرشده:": "Duplicate name:",
+ "نام Variant جدید:": "New variant name:",
+ "نام کامپوننت تازه:": "New component name:",
+ "نام قالب جدید:": "New template name:",
+ "نام گروه:": "Group name:",
+ "نام کپی قالب:": "Template copy name:",
+ "نام قالب:": "Template name:",
+ "برای Paste در Firefox متن را با Ctrl+V در این کادر بچسبانید و تأیید کنید:": "In Firefox paste text here with Ctrl+V and confirm:",
+ "نام جدید پوشه:": "New folder name:",
+ "تغییر نام پوشه:": "Rename folder:",
+ "در Firefox متن را با Ctrl+V اینجا Paste و سپس تأیید کنید:": "In Firefox use Ctrl+V here and confirm:",
+ "نام تصویر:": "Image name:",
+ "نام جدید تصویر عمومی:": "New public image name:",
+ "نام نسخهٔ پشتیبان:": "Backup name:",
+ "۱: دریافت دادهٔ خام (بدون تغییر Workspace)\n۲: بازیابی Workspace (با تأیید و کنترل ذخیره)": "1: Download raw data (leave workspace unchanged)\n2: Restore workspace (confirmation and save checks required)",
+ "قیود Auto Layout عضو": "Member Auto Layout constraints",
+ "Gradient عنصر": "Element gradient",
+ "نوع": "Type",
+ "مسیر": "Path",
+ "رنگ اول": "First color",
+ "رنگ دوم": "Second color",
+ "زاویه": "Angle",
+ "اعمال": "Apply",
+ "حذف Gradient": "Remove gradient",
+ "حفاظت صفحات ادامه": "Protect continuation pages",
+ "حفظ مستقل صفحات مرتبط / بازیابی صفحه یتیم": "Detach linked pages / recover orphan page",
+ "تبدیل (Transform)": "Transform",
+ "چرخش (درجه؛ ۳۶۰- تا ۳۶۰)": "Rotation (−360° to 360°)",
+ "مبدأ چرخش و قرینه‌سازی": "Rotation and flip origin",
+ "بلوک والد": "Parent block",
+ "بدون بلوک": "No block",
+ "خروج از Region Block": "Leave Region Block",
+ "تقسیم / بازآرایی متن بین صفحات": "Split / reflow text across pages",
+ "حفظ صفحات ادامه به‌صورت مستقل": "Keep continuation pages independent",
+ "استایل مرکزی متن": "Central text style",
+ "بدون استایل (ویژگی‌های مستقل)": "No style (independent properties)",
+ "رنگ متنِ صفحه": "Page text color",
+ "رنگ همین متن": "Local text color",
+ "چینش افقی": "Horizontal alignment",
+ "پاک‌کردن تصویر": "Clear image",
+ "تغییر اندازهٔ بلوک": "Resize block",
+ "فقط کادر": "Frame only",
+ "کادر و اعضا به‌تناسب": "Scale frame and members",
+ "مسیر برداری (SVG path)": "Vector path (SVG)",
+ "نسخهٔ کامپوننت": "Component version",
+ "سنجاق نسخهٔ انتخابی و وابستگی‌ها": "Pin selected version and dependencies",
+ "اتصال به نسخه جاری": "Link to current version",
+ "ظاهر و افکت‌ها": "Appearance and effects",
+ "تکثیر": "Duplicate",
+ "یک لایه جلو": "Bring forward",
+ "یک لایه عقب": "Send backward",
+ "داشبورد پروژه": "Project dashboard",
+ "معماری سند": "Document architecture",
+ "شروع ویرایش صفحات": "Start editing pages",
+ "مدیریت قالب‌ها": "Manage templates",
+ "ترتیب صفحات": "Page order",
+ "افزودن صفحه": "Add page",
+ "انتخاب آلبوم…": "Choose album…",
+ "نمایش آلبوم": "View album",
+ "تغییر نام آلبوم": "Rename album",
+ "حذف آلبوم (بدون حذف تصویر)": "Delete album (keep images)",
+ "عضویت تصاویر انتخاب‌شده": "Selected image membership",
+ "افزودن منتخب‌ها به آلبوم": "Add selection to album",
+ "برداشتن منتخب‌ها": "Remove selection",
+ "انتخاب همهٔ تصاویر نمایان": "Select all visible images",
+ "حذف (مسدود)": "Delete (blocked)",
+ "اشتراک با پروژه دیگر": "Share with another project",
+ "انتشار عمومی": "Publish publicly",
+ "ورود نسخهٔ مستقل": "Import independent copy",
+ "حذف تصاویر انتخاب‌شده": "Delete selected images",
+ "جست‌وجوی تصویر": "Search images",
+ "بررسی و دانلود": "Check and download",
+ "↻ تلاش مجدد": "↻ Retry",
+ "دانلود منابع تحقیق Work": "Download Work research materials",
+ "منابع": "Sources",
+ "کاتالوگ‌های منتخب": "Selected catalogs",
+ "همه منابع تحقیق Work": "All Work research materials",
+ "بررسی و دانلود گروهی": "Batch check and download",
+ "توقف": "Stop",
+ "بررسی پوشه PDFهای محلی": "Check local PDF folder",
+ "دریافت گزارش": "Download report",
+ "خروجی فهرست برای دانلودر ویندوز": "Export list for Windows downloader",
+ "شرکت / سند": "Company / document",
+ "منبع": "Source",
+ "وضعیت لینک و دانلود": "Link and download status",
+ "پیشرفت": "Progress",
+ "اقدام / Retry": "Action / Retry",
+ "نوع سیستم / Honeywell": "System type / Honeywell",
+ "ساختار": "Structure",
+ "کاهش زمان کارکرد HVAC": "Reduce HVAC runtime",
+ "یادداشت / نتیجه‌گیری": "Notes / conclusions",
+ "ثبت نظر این مورد": "Save feedback",
+ "ورود فایل feature.json": "Import feature.json",
+ "دریافت جمع‌بندی تصمیم‌ها": "Download decision summary",
+ "جست‌وجو در عنوان و محتوای دسته‌ها": "Search category titles and content",
+ "دریافت داخلی": "Internal retrieval",
+ "نام کاتالوگ": "Catalog name",
+ "سال": "Year",
+ "دانلود آنلاین": "Online download",
+ "دانلود داخلی": "Internal download",
+ "بررسی لینک‌ها و دانلود گروهی PDF": "Check links and download PDFs in bulk",
+ "جست‌وجوی شرکت یا سکشن": "Search company or section",
+ "پیش‌نمایش کل سند": "Preview entire document",
+ "چاپ A4 / ذخیره PDF": "Print A4 / Save PDF",
+ "ضخامت": "Weight",
+ "معمولی": "Regular",
+ "ضخیم": "Bold",
+ "استایل جدید": "New style",
+ "فونت": "Font",
+ "اندازه": "Size",
+ "رنگ": "Color",
+ "بارگذاری صفحات و آماده‌سازی محیط طراحی": "Loading pages and preparing designer",
+ "لیست پروژه‌ها": "Projects",
+ "یک پله جلو": "Bring forward",
+ "یک پله عقب": "Send backward",
+ "حذف انتخاب": "Delete selection",
+ "بازکردن گروه": "Ungroup",
+ "تکثیر هوشمند": "Smart duplicate",
+ "جابه‌جایی افقی (mm؛ مقدار منفی به چپ)": "Horizontal offset (mm, negative moves left)",
+ "جابه‌جایی عمودی (mm؛ مقدار منفی به بالا)": "Vertical offset (mm, negative moves up)",
+ "چینش و فاصله‌گذاری": "Alignment and spacing",
+ "مبنای چینش": "Align relative to",
+ "فاصلهٔ دلخواه (mm؛ خالی = توزیع خودکار)": "Custom spacing (mm, blank for automatic distribution)",
+ "انتقال انتخاب به لایه": "Move selection to layer",
+ "چند لایه": "Multiple layers",
+ "Smart Guides و Grid": "Smart Guides and Grid",
+ "گام شبکه (mm)": "Grid spacing (mm)",
+ "نام لایه": "Layer name",
+ "ذخیره و بازگشت": "Save and return",
+ "واگرد تغییر صفحه": "Undo page change",
+ "انجام مجدد": "Redo",
+ "ذخیره تغییرات صفحه": "Save page changes",
+ "بازگشت بدون ذخیره": "Return without saving",
+ "آماده‌سازی، ذخیره و نمایش صفحهٔ جدید": "Prepare, save and display new page",
+ "بازگشت به پروژه‌ها": "Back to projects",
+ "استایل پاراگراف · Typography": "Paragraph style · Typography",
+ "الگو": "Preset",
+ "بدون تغییر الگو": "Keep current preset",
+ "زیرنویس": "Caption",
+ "تیتر": "Heading",
+ "اعمال پاراگراف": "Apply paragraph",
+ "فایل پروژه و خروجی": "Files and export",
+ "ذخیره و بازکردن پروژه": "Save and open project",
+ "بازکردن فایل پروژه": "Open project file",
+ "چاپ و PDF": "Print and PDF",
+ "پیش‌نمایش سند": "Preview document",
+ "ویرایشگر کامپوننت · Component Editor": "Component Editor",
+ "نوع پایه": "Base type",
+ "نسخه": "Version",
+ "وضعیت": "Status",
+ "عرض": "Width",
+ "ارتفاع": "Height",
+ "همه": "All",
+ "مرکز عیب‌یابی گرافیک": "Graphics diagnostics",
+ "همه (تا ۵۰۰ صفحه)": "All (up to 500 pages)",
+ "بررسی": "Check",
+ "خروجی گزارش JSON": "Export JSON report",
+ "چاپ / ذخیره PDF": "Print / Save PDF",
+ "فونت‌های سیستم…": "System fonts…",
+ "انتخاب فونت سیستم": "Choose system font",
+ "نام خانوادهٔ فونت": "Font family",
+ "خواندن فهرست ویندوز در شبکهٔ داخلی": "Read Windows font list on local network",
+ "خواندن نام‌ها": "Read names",
+ "اعمال فونت": "Apply font",
+ "بازخوانی فهرست": "Reload list",
+ "انصراف ×": "Cancel ×",
+ "＋ زیرگروه جدید": "＋ New subgroup",
+ "＋ قالب جدید": "＋ New template",
+ "انتقال گروه": "Move group",
+ "حذف گروه خالی": "Delete empty group",
+ "ویرایش در طراح": "Edit in designer",
+ "کپی قالب": "Copy template",
+ "انتقال به گروه دیگر": "Move to another group",
+ "حذف قالب": "Delete template",
+ "صفحهٔ جدید از قالب": "New page from template",
+ "اعمال به صفحهٔ فعلی": "Apply to current page",
+ "طراحی / ویرایش": "Design / Edit",
+ "جستجو در گروه‌ها و قالب‌ها": "Search groups and templates",
+ "＋ گروه اصلی جدید": "＋ New top-level group",
+ "ساخت صفحه و ویرایش": "Create and edit page",
+ "افزودن به کتابخانه": "Add to library",
+ "دریافت JSON": "Download JSON",
+ "بارگذاری فایل JSON": "Upload JSON file",
+ "درج در صفحه": "Insert on page",
+ "وابستگی": "Dependency",
+ "ویرایش تعریف کامپوننت": "Edit component definition",
+ "قطع ارتباط کامپوننت": "Detach component",
+ "تکثیر کامپوننت": "Duplicate component",
+ "حذف کامپوننت": "Delete component",
+ "طیف رنگ": "Color gradient",
+ "کد رنگ": "Color code",
+ "فایل و خروجی ▾": "File and export ▾",
+ "فایل و خروجی": "File and export",
+ "افزودن به پروژه": "Add to project",
+ "حذف پوشه": "Delete folder",
+ "آلبوم مقصد": "Destination album",
+ "انتخاب پوشه...": "Select folder…",
+ "افزودن به آلبوم": "Add to album",
+ "برداشتن از آلبوم": "Remove from album",
+ "بستن ×": "Close ×",
+ "لوگوهای هتل‌ها": "Hotel logos",
+ "پیش‌بررسی": "Preflight",
+ "واگرد کتابخانه خصوصی": "Undo private library change",
+ "انجام دوباره کتابخانه خصوصی": "Redo private library change",
+ "انصراف و بازگشت به پروژه‌ها": "Cancel and return to projects",
+ "سکشن‌های کاتالوگ NSP": "NSP catalog sections",
+ "بارگذاری SECTIONS_STRUCTURE.json": "Load SECTIONS_STRUCTURE.json",
+ "خروجی SECTIONS_STRUCTURE.json": "Export SECTIONS_STRUCTURE.json",
+ "در حال ورود پروژه ZIP": "Importing project ZIP",
+ "ردیف‌های اضافه": "Extra rows",
+ "تعداد ستون": "Column count",
+ "فاصلهٔ عکس‌ها (px)": "Image spacing (px)",
+ "ویرایش عکس/Tile شماره": "Edit image / tile number",
+ "انتخاب ناحیه Crop": "Choose crop area",
+ "ترسیم ماسک دلخواه": "Draw custom mask",
+ "حذف برش Crop": "Remove crop",
+ "بازنشانی همه ویرایش‌های تصویر": "Reset all image edits",
+ "بازنشانی فقط فیلترها": "Reset filters only",
+ "موقعیت %": "Position %",
+ "آلفا": "Alpha",
+ "Image Editor · رنگ / Gradient و Crop دقیق": "Image editor · Color / gradient and precise crop",
+ "دستی": "Manual",
+ "خنثی": "Neutral",
+ "تک‌رنگ": "Monochrome",
+ "گرم": "Warm",
+ "واضح": "Sharp",
+ "قبل / بعد بدون ذخیره": "Before / after without saving",
+ "اعمال غیرمخرب": "Apply non-destructively",
+ "حذف فقط ماسک": "Remove mask only",
+ "مقایسهٔ تصویر، بدون ذخیره": "Compare image without saving",
+ "افزودن تصاویر": "Add images",
+ "Undo کتابخانه": "Undo library change",
+ "Redo کتابخانه": "Redo library change",
+ "درج جدید": "Insert new",
+ "اصل فایل": "Original file",
+ "Tile مقصد (از بالا چپ)": "Target tile (from top left)",
+ "Crop — انتخاب ناحیه": "Crop — select area",
+ "بازنشانی Crop و فیلترها": "Reset crop and filters",
+ "تصاویر عمومی": "Public images",
+ "افزودن به کتابخانه پروژه": "Add to project library",
+ "جست‌وجوی تصاویر": "Search images",
+ "ماسک چندضلعی دلخواه": "Custom polygon mask",
+ "حذف آخرین رأس": "Remove last vertex",
+ "پاک‌کردن نقاط": "Clear points",
+ "اعمال ماسک": "Apply mask",
+ "کل تصویر": "Entire image",
+ "پیش‌بررسی چاپ حرفه‌ای و PDF مرورگر": "Professional print and browser PDF preflight",
+ "حاشیهٔ امن چاپ (میلی‌متر)": "Safe print margin (mm)",
+ "بررسی خطاهای چاپ": "Check print errors",
+ "ورود دوباره برای ذخیره": "Sign in again to save",
+ "ورود و ادامهٔ ذخیره": "Sign in and resume saving",
+ "Show on First Page — نمایش در صفحه اول": "Show on First Page",
+ "چینش عمودی": "Vertical alignment",
+ "جهت نوشتار": "Text direction",
+ "راست": "Right",
+ "چپ": "Left",
+ "میانه": "Middle",
+ "وسط": "Center",
+ "بالا": "Top",
+ "پایین": "Bottom",
+ "تراز دوطرفه": "Justify",
+ "چپ به راست": "Left to right",
+ "راست به چپ": "Right to left",
+ "اندازه فونت (px)": "Font size (px)",
+ "رنگ شماره صفحه": "Page number color",
+ "شمارهٔ صفحه از ترتیب واقعی صفحات همین پورتفولیو محاسبه می‌شود و در پیش‌نمایش و PDF یکسان است.": "The page number follows portfolio page order and matches preview and PDF."
 };
+const officePersian:Record<string,string>={
+ "Resize Data Context panel": "تغییر اندازه پنل داده‌ها",
+ "Data Contexts": "منابع داده",
+ "NSPOffice Connection": "اتصال به آفیس",
+ "Office application URL (for example http://localhost:8085 or http://localhost:8085/NSPOffice). Use a dedicated read-only Office account.": "نشانی آفیس را وارد کنید، مانند http://localhost:8085 یا http://localhost:8085/NSPOffice. از حساب اختصاصی با دسترسی فقط خواندنی استفاده کنید.",
+ "Server URL": "نشانی سرور",
+ "User Name": "نام کاربری",
+ "Password": "رمز عبور",
+ "Test Connection": "آزمایش اتصال",
+ "Reload Settings": "بازخوانی تنظیمات",
+ "Save": "ذخیره",
+ "Enter password": "رمز عبور را وارد کنید",
+ "Saved securely — leave blank to retain": "رمز ذخیره شده است. برای حفظ آن این قسمت را خالی بگذارید",
+ "Enter the password for this server and user.": "رمز عبور این سرور و کاربر را وارد کنید.",
+ "Enter the password for the new server or user.": "رمز عبور سرور یا کاربر جدید را وارد کنید.",
+ "Loading connection settings…": "در حال بارگذاری تنظیمات اتصال…",
+ "Connection details changed. Test or save again.": "مشخصات اتصال تغییر کرده است. دوباره آزمایش یا ذخیره کنید.",
+ "Testing and saving…": "در حال آزمایش و ذخیره…",
+ "Testing…": "در حال آزمایش…",
+ "Connected": "متصل",
+ "Saved": "ذخیره شد",
+ "Test only (not saved)": "فقط آزمایش شد (ذخیره نشده)",
+ "Configured": "تنظیم شده",
+ "Not Connected": "قطع",
+ "Not tested": "آزمایش نشده",
+ "OK": "موفق",
+ "Unavailable": "در دسترس نیست",
+ "Related query API: available": "رابط کوئری مرتبط در دسترس است",
+ "Related query API: update or verify Office": "برای کوئری مرتبط، آفیس را بررسی یا به‌روز کنید",
+ "Schema and read query verified": "ساختار و خواندن داده تأیید شد",
+ "Reload Settings before another save.": "پیش از ذخیره مجدد، تنظیمات را بازخوانی کنید.",
+ "Backup / Restore": "پشتیبان‌گیری و بازیابی",
+ "Data Query Builder": "کوئری‌ها",
+ "Open Data Query Builder": "باز کردن کوئری‌ها",
+ "Refresh": "به‌روزرسانی",
+ "Set Data Source": "تنظیم منبع داده",
+ "Data Context actions": "عملیات منبع داده",
+ "Delete": "حذف",
+ "Yes": "بله",
+ "No": "خیر",
+ "Cancel": "انصراف",
+ "Export ZIP": "خروجی ZIP",
+ "Import": "ورود فایل",
+ "Preview": "پیش‌نمایش",
+ "Name": "نام",
+ "Print": "چاپ",
+ "Close": "بستن",
+ "Default": "پیش‌فرض",
+ "Select": "انتخاب",
+ "None": "هیچ‌کدام",
+ "All": "همه",
+ "clipboard": "کلیپ‌بورد",
+ "grapheme": "نویسه",
+ "drag target changed": "مقصد کشیدن تغییر کرد",
+ "LOCAL_DISK_OPERATION_DISABLED": "LOCAL_DISK_OPERATION_DISABLED عملیات دیسک محلی غیرفعال است",
+ "RAW_ONLY": "RAW_ONLY فقط داده خام",
+ "bounds": "محدوده",
+ "Missing account root.": "محل نمایش حساب پیدا نشد.",
+ "Portfolio is already mounted in this container.": "پورتفولیو قبلاً در این محل بارگذاری شده است.",
+ "Portfolio requires an empty module container.": "محل بارگذاری پورتفولیو باید خالی باشد.",
+ "Invalid assignment.": "انتساب نامعتبر است.",
+ "Unknown command variable.": "متغیر فرمان ناشناخته است.",
+ "Invalid command.": "فرمان نامعتبر است.",
+ "Invalid property.": "ویژگی نامعتبر است.",
+ "Unsupported command operator.": "عملگر فرمان پشتیبانی نمی‌شود.",
+ "Unsupported unary command.": "فرمان تک‌عملوندی پشتیبانی نمی‌شود.",
+ "Unsupported authored assignment operator.": "عملگر انتساب پشتیبانی نمی‌شود.",
+ "Unsupported callback parameter.": "پارامتر تابع بازگشتی پشتیبانی نمی‌شود.",
+ "Unsupported local binding.": "اتصال محلی پشتیبانی نمی‌شود.",
+ "Portfolio requires a same-origin backend base ending in /.": "نشانی پایه سرور باید هم‌مبدأ باشد و با / پایان یابد.",
+ "Portfolio module is unmounted.": "ماژول پورتفولیو بسته شده است.",
+ "Invalid public resource request.": "درخواست منبع عمومی نامعتبر است.",
+ "Portfolio request escaped its backend boundary.": "درخواست پورتفولیو خارج از محدوده سرور است.",
+ "String timers are unsupported.": "زمان‌سنج رشته‌ای پشتیبانی نمی‌شود.",
+ "Missing Portfolio mount container.": "محل نمایش پورتفولیو یافت نشد.",
+ "Missing Portfolio persistence boundary.": "محدوده ذخیره‌سازی پورتفولیو مشخص نیست."
+};
+function officePart(part:string):string{
+ const match=/^(projects|persons|companies|Projects|Persons\/Companies): (.*)$/.exec(part);
+ if(match){
+  const entity:Record<string,string>={projects:'پروژه‌ها',persons:'اشخاص',companies:'شرکت‌ها',Projects:'پروژه‌ها','Persons/Companies':'اشخاص و شرکت‌ها'};
+  return entity[match[1]]+': '+officePart(match[2]);
+ }
+ if(Object.hasOwn(officePersian,part))return officePersian[part];
+ return Object.hasOwn(editorPersian,part)?editorPersian[part]:part;
+}
+export function officeText(value:string){
+ return english?t(value):value.split(' · ').map(officePart).join(' · ');
+}
 const key='nsp-portfolio:ui-language';
 let english=true;
 try{english=localStorage.getItem(key)!=='fa';}catch{}
@@ -478,11 +866,18 @@ export function isEnglish(){return english;}
 export function t(value:string){
  if(typeof value!=='string')return value;
  if(!english){
+  if(Object.hasOwn(editorPersian,value))return editorPersian[value];
+  if(Object.hasOwn(officePersian,value))return officePersian[value];
   if(value==='Remove default Page Number from this portfolio?')return 'شماره صفحه پیش‌فرض این پورتفولیو حذف شود؟';
   if(value.startsWith('Delete ')&&value.endsWith('?'))return '«'+value.slice(7,-1)+'» حذف شود؟';
   return value;
  }
+ if(Object.hasOwn(editorEnglish,value))return editorEnglish[value];
  if(Object.hasOwn(words,value))return words[value];
+ const field=/^(پروژه‌ها|اشخاص|شرکت‌ها)(: فیلد (?:مرتب‌سازی|شرط) موجود نیست: )(.+)$/.exec(value);
+ if(field)return words[field[1]]+words[field[2]]+field[3];
+ const op=/^عملگر (.+) برای (.+) در دسترس نیست\.$/.exec(value);
+ if(op)return 'Operator '+op[1]+' is unavailable for '+op[2]+'.';
  const warnings=/^(\d+) هشدار پیش‌بررسی چاپ شناسایی شد\. با این وضعیت چاپ ادامه پیدا کند؟$/.exec(value);
  if(warnings)return warnings[1]+' print preflight warning(s). Continue printing?';
  const integer=/^عدد صحیح وارد کنید برای (.+)\.$/.exec(value);
@@ -507,6 +902,9 @@ const prompts=[
  ['آلبوم «','» حذف شود؟ تصاویر داخل آلبوم باقی می‌مانند.','Delete album “','”? Images will be preserved.']
 ];
 const faControls:Record<string,string>={
+ "Show on First Page — نمایش در صفحه اول":"نمایش در صفحه اول",
+ "Shape Color":"رنگ شکل","Edge Margin (px)":"فاصله از لبه (پیکسل)","Free / existing":"آزاد / فعلی",
+ "Top Left":"بالا چپ","Top Center":"بالا وسط","Top Right":"بالا راست","Bottom Left":"پایین چپ","Bottom Center":"پایین وسط","Bottom Right":"پایین راست",
  "General": "عمومی",
  "Data Context": "زمینه داده",
  "Text": "متن",
@@ -627,17 +1025,19 @@ export function useLanguage(host:HTMLElement,portals:HTMLElement){
 }
 
 function translateTools(host:HTMLElement,en:boolean){
- const tools='[data-number-properties] input,[data-number-properties] select,[data-number-properties] label > span,[data-number-properties] select option[value],[data-number-properties] button,[data-number-properties] p,[data-number-properties] h3,[data-v220-toolbox-slot] button,[data-v220-toolbox-slot] button span,[data-v220-toolbox-slot] summary,.nsp-tool-item,.nsp-tool-item span,.nsp-tool-item bdi,.v18-field-caption span,.v18-field-caption label';
+ const tray='[data-tray-pin],[data-nsp-tray-resize],[data-nsp-tray]';
+ const tools=tray+',[data-v16-panel] label,[data-v16-panel] legend,[data-v16-panel] summary,[data-v16-panel] select:is([data-v13-property="pageNumberDigits"],[data-v13-property="pageNumberShape"],[data-v13-property="pageNumberPosition"],[data-v13-property="textAlign"],[data-v13-property="verticalAlign"],[data-v13-property="direction"]) option[value],[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-nsp-tray-menu] bdi,[data-number-properties] input,[data-number-properties] select,[data-number-properties] label > span,[data-number-properties] select option[value],[data-number-properties] button,[data-number-properties] p,[data-number-properties] h3,[data-v220-toolbox-slot] button,[data-v220-toolbox-slot] button span,[data-v220-toolbox-slot] summary,.nsp-tool-item,.nsp-tool-item span,.nsp-tool-item bdi,.v18-field-caption span,.v18-field-caption label';
  const dictionary=en?words:faControls;
  const selectors=en?[tools,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools;
  const skip='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable=true],[data-nsp-tray],.pb-source';
  const attributes=new Map<Element,Map<string,[string,string]>>();
  const usedPrefix='ابتدا شمارهٔ این صفحه‌ها را تغییر دهید — ';
- const lookup=(label:string)=>Object.hasOwn(dictionary,label)?dictionary[label]:en&&label.startsWith(usedPrefix)?'Reassign these pages first — '+label.slice(usedPrefix.length):label;
+ const lookup=(label:string)=>Object.hasOwn(dictionary,label)?dictionary[label]:!en&&Object.hasOwn(officePersian,label)?officePersian[label]:en&&label.startsWith(usedPrefix)?'Reassign these pages first — '+label.slice(usedPrefix.length):label;
  const originals=new Map<Text,[string,string]>();
  function translate(el:Element){
-  if(el.closest(skip))return;
-  if(el.matches('[data-number-properties] input,[data-number-properties] select,.nsp-tool-item')){
+  if(el.closest('.pb-source,.paper,.print-zone,[contenteditable=true],.v13-page-surface,.v13-document'))return;
+  if(!el.matches(tray)&&el.closest(skip))return;
+  if(el.matches(tray)||el.matches('[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-number-properties] input,[data-number-properties] select,.nsp-tool-item')){
    for(const attr of ['aria-label','title']){
     const value=el.getAttribute(attr);
     if(!value)continue;
@@ -648,6 +1048,7 @@ function translateTools(host:HTMLElement,en:boolean){
     saved.set(attr,[value,translated]);el.setAttribute(attr,translated);
    }
   }
+  if(el.matches(tray))return;
   for(const node of el.childNodes){
    if(!(node instanceof Text))continue;
    const source=node.data,label=source.trim();
@@ -657,7 +1058,7 @@ function translateTools(host:HTMLElement,en:boolean){
   }
  }
  function update(el:Element){
-  if(el.closest(skip))return;
+  if(el.closest(skip)&&!el.closest("[data-nsp-tray]"))return;
   if(el.matches(selectors))translate(el);
   el.querySelectorAll(selectors).forEach(translate);
  }
@@ -677,6 +1078,6 @@ function translateTools(host:HTMLElement,en:boolean){
    attributes.delete(el);
   }
  });
- observer.observe(host,{childList:true,subtree:true,characterData:true});
+ observer.observe(host,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label','title']});
  return ()=>{observer.disconnect();for(const [el,saved] of attributes)for(const [attr,[before,after]] of saved)if(el.getAttribute(attr)===after)el.setAttribute(attr,before);for(const [node,[before,after]] of originals)if(node.data===after)node.data=before;};
 }

@@ -59,8 +59,8 @@ function executableQuery(input:Query):Query{
 }
 function filterDraft(node:Filter):unknown{return isGroup(node)?{...node,children:node.children.map(filterDraft)}:{...node,value:node.operator==='in'?(node.value as unknown[]).map(String).join('\n'):node.value==null?'':String(node.value)};}
 function groupAt(root:Filter|null,path:number[]):Group{
- if(!root||!isGroup(root))throw Error(t('گروه شرط معتبر نیست.'));let group=root;
- for(const index of path){const node=group.children[index];if(!node||!isGroup(node))throw Error(t('گروه شرط تغییر کرده است.'));group=node;}return group;
+ if(!root||!isGroup(root))throw Error('گروه شرط معتبر نیست.');let group=root;
+ for(const index of path){const node=group.children[index];if(!node||!isGroup(node))throw Error('گروه شرط تغییر کرده است.');group=node;}return group;
 }
 interface Composer {field:string;operator:string;value:string;path:number[];edit:number|null;newGroup?:boolean}
 const blank=():Composer=>({field:'',operator:'eq',value:'',path:[],edit:null});
@@ -71,7 +71,7 @@ export function QueryBuilder({runtime}:{runtime:PortfolioRuntime}){
  const [error,setError]=useState(''),[migrationBusy,setMigrationBusy]=useState(false);
  const writable=runtime.services.permissions?.canWrite?.()!==false;
  const allQueries=service.list(),rows=allQueries.filter(q=>q.name.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()));
- async function retryMigration(){if(migrationBusy||!writable)return;setMigrationBusy(true);setError('');try{const result=await service.migrate();if(!result.ok)throw Error(result.message||t('انتقال کوئری‌ها تأیید نشد.'));runtime.changed();}catch(e){setError((e as Error).message);}finally{setMigrationBusy(false);}}
+ async function retryMigration(){if(migrationBusy||!writable)return;setMigrationBusy(true);setError('');try{const result=await service.migrate();if(!result.ok)throw Error(result.message||'انتقال کوئری‌ها تأیید نشد.');runtime.changed();}catch(e){setError((e as Error).message);}finally{setMigrationBusy(false);}}
  const open=(query:Query,readOnly=false)=>{setError('');setEditing({query:copy(query),readOnly,token:service.token()});};
  async function remove(query:Query){try{await service.remove(query,service.token());runtime.changed();}catch(e){setError((e as Error).message);}}
  return <>
@@ -108,7 +108,7 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
   try{
    const source=await service.check();if(!valid()||epoch!==serial.current||abort.signal.aborted)return;
    const loaded=await Promise.allSettled(parts.map(p=>service.schema(p.entity,source,abort.signal)));
-   if(await service.check()!==source)throw Error(t('اتصال Office تغییر کرده است؛ دوباره متصل شوید.'));
+   if(await service.check()!==source)throw Error('اتصال Office تغییر کرده است؛ دوباره متصل شوید.');
    if(!valid()||epoch!==serial.current||abort.signal.aborted)return;
    const next:Partial<Record<Entity,Schema>>={},messages:Partial<Record<Entity,string>>={};
    loaded.forEach((result,index)=>{const entity=parts[index].entity;if(result.status==='fulfilled'){next[entity]=result.value;messages[entity]='متصل';}else messages[entity]=(result.reason as Error)?.message||'در دسترس نیست';});
@@ -118,22 +118,22 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
  }
  useEffect(()=>{void connect();},[]);
  function validate(){
-  if(!valid())throw Error(t('پروژه تغییر کرده است؛ پیش‌نویس این پنجره حفظ شد.'));
-  if(!query.name.trim())throw Error(t('نام کوئری را وارد کنید.'));
-  if(!known||!connection)throw Error(t('schema همهٔ موجودیت‌های مورد استفاده باید تأیید شود.'));
-  if(query.relationMode==='related'&&schemas.projects?.supportsRelated!==true)throw Error(t('این کوئری به اتصال مرتبط نیاز دارد؛ Office آن را پشتیبانی نمی‌کند. تعریف یا شروط حذف نشده‌اند.'));
+  if(!valid())throw Error('پروژه تغییر کرده است؛ پیش‌نویس این پنجره حفظ شد.');
+  if(!query.name.trim())throw Error('نام کوئری را وارد کنید.');
+  if(!known||!connection)throw Error('schema همهٔ موجودیت‌های مورد استفاده باید تأیید شود.');
+  if(query.relationMode==='related'&&schemas.projects?.supportsRelated!==true)throw Error('این کوئری به اتصال مرتبط نیاز دارد؛ Office آن را پشتیبانی نمی‌کند. تعریف یا شروط حذف نشده‌اند.');
   const prepared=executableQuery(query);
   for(const part of service.parts(prepared)){
    const schema=schemas[part.entity]!;
-   if(!schema.fields.some(f=>f.name===part.sort&&f.sortable))throw Error(t(entities[part.entity])+t(': فیلد مرتب‌سازی موجود نیست: ')+part.sort);
+   if(!schema.fields.some(f=>f.name===part.sort&&f.sortable))throw Error(entities[part.entity]+': فیلد مرتب‌سازی موجود نیست: '+part.sort);
    const visit=(filter:Filter|null)=>{
     if(!filter)return;if(isGroup(filter)){filter.children.forEach(visit);return;}
     const field=schema.fields.find(f=>f.name===filter.field);
-    if(!field)throw Error(t(entities[part.entity])+t(': فیلد شرط موجود نیست: ')+filter.field);
-    if(!field.operators.includes(filter.operator))throw Error(t('عملگر ')+filter.operator+t(' برای ')+filter.field+t(' در دسترس نیست.'));
+    if(!field)throw Error(entities[part.entity]+': فیلد شرط موجود نیست: '+filter.field);
+    if(!field.operators.includes(filter.operator))throw Error('عملگر '+filter.operator+' برای '+filter.field+' در دسترس نیست.');
    };visit(part.filter);
    if(part.filter)service.compile(filterDraft(part.filter),schema.fields,true);
-   if(part.fields?.some(field=>!schema.fields.some(f=>f.name===field)&&!fallbackFields.has(field)))throw Error(t('وابستگی نمایشی کوئری در Office موجود نیست.'));
+   if(part.fields?.some(field=>!schema.fields.some(f=>f.name===field)&&!fallbackFields.has(field)))throw Error('وابستگی نمایشی کوئری در Office موجود نیست.');
   }
   return prepared;
  }
@@ -162,7 +162,7 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
     if(!part.filter)part.filter={logic:'and',children:[]};else if(!isGroup(part.filter))part.filter={logic:'and',children:[part.filter]};
     const group=groupAt(part.filter,composer.path);
     if(composer.newGroup)group.children.push({logic:'and',children:[condition]});
-    else if(composer.edit!==null){if(!group.children[composer.edit]||isGroup(group.children[composer.edit]))throw Error(t('ردیف شرط تغییر کرده است.'));group.children[composer.edit]=condition;}
+    else if(composer.edit!==null){if(!group.children[composer.edit]||isGroup(group.children[composer.edit]))throw Error('ردیف شرط تغییر کرده است.');group.children[composer.edit]=condition;}
     else group.children.push(condition);
    });
    const effective=service.parts(executableQuery(next)).find(p=>p.entity===entity)?.filter;
