@@ -11406,7 +11406,7 @@
         "For every confirmed finding, retain baseline failing reproduction and rerun against repaired exact SHA; verify no adjacent regression.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "235 prior witness files independently hash/size verified. 45 recorded PASS (including evidence-only and separate tooling case), 19 FAIL and 24 NOT_RUN; unresolved remain open. No freshly replayed or fixed defect implied by this index.",
+      "observed": "Exact current defect-scope reconciliation: 95 confirmed-defect records (86 scoped PASS, 1 FAIL RR398, 8 NOT_RUN); original defect matrix 88 records (82 scoped PASS, 6 NOT_RUN). Prior 235 independently checked historical witnesses were carried, not re-executed. New actual V439 narrow regression exported one exact owned photo; ordinary project-row delete was refused with HTTP 400 INVALID_DELETE, unchanged direct SQLite rev9 and both A/B edges. Reimport not reached. Exact relevant V439/V440 source parity is not fresh V440 runtime proof. Strict closure remains FAIL.",
       "expected": "Each fix linked to defect and actual failing-before/passing-after evidence; unresolved defects remain open.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
@@ -11421,7 +11421,9 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-283/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-283/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-283/V439-defect-delta/RR283-defect-delta-and-RR398-V439-refusal.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-283/V439-defect-delta/RR283-V439-RR398-ordinary-delete-refusal.png"
       ],
       "owner_verification": {
         "status": "pending",
@@ -11431,7 +11433,7 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-17"
     },
     {
       "id": "RR-284",
@@ -11471,7 +11473,8 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-17",
+      "notes": " Verified V440 native build was interim and scoped to RR419; final candidate rebuild remains blocked on open repair, regression and acceptance gates."
     },
     {
       "id": "RR-285",
@@ -16366,7 +16369,9 @@
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
         "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/V404-RR190-lifecycle-results.json",
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/linked-screenshots.tsv"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-306/linked-screenshots.tsv",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-283/V439-defect-delta/RR283-defect-delta-and-RR398-V439-refusal.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-283/V439-defect-delta/RR283-V439-RR398-ordinary-delete-refusal.png"
       ],
       "owner_verification": {
         "status": "pending",
@@ -16376,14 +16381,15 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-16",
-      "updated_at": "2026-12-16",
+      "updated_at": "2026-12-17",
       "source_paths": [
         "server/ProjectZip.cs",
         "server/Program.cs",
         "server/WorkspaceWritePolicy.cs",
         "server/PortfolioSqlStore.cs",
         "server/Editor/parts/scripts/v265-repository-projects.js"
-      ]
+      ],
+      "notes": " Actual scoped V439 repeat verifies ZIP HTTP200 with exact photo; ordinary deletion refused before reimport; SQL rev9, files, related and unrelated edges unchanged. New earlier blocker observed; no cause or old missing-edge reproduction claimed. Run a fresh product-created isolated fixture and trace the protected comparison without weakening it."
     },
     {
       "id": "RR-399",
@@ -18445,7 +18451,7 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-419",
+    "current_task": "RR-283",
     "execution_summary": {
       "PASS": 290,
       "BLOCKED": 11,

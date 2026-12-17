@@ -1,0 +1,341 @@
+{
+  "task": "RR-283",
+  "statusRecommendation": "FAIL",
+  "main": "c79d60a1c3ad97bf4969901524ee4b7a32e3e5d0",
+  "mainTree": "de839dab9d4032b896d44938fad4afe18c77c95f",
+  "productCurrentSource": "cf069355b6a149107cb06d182e8b0a3702fcce76",
+  "currentRuntimeClaim": false,
+  "priorIndex": {
+    "historicalTotal": 88,
+    "sizeHashChecks": 235,
+    "historicalStates": {
+      "PASS": 45,
+      "FAIL": 19,
+      "NOT_RUN": 24
+    },
+    "priorUniverseCurrent": {
+      "PASS": 82,
+      "NOT_RUN": 6
+    },
+    "changedRecordedStates": 37,
+    "rereadAll235": false
+  },
+  "canonicalLedger": {
+    "blob": "54d5632c3a2f54f4f8c0086a28bfd371e61fca50",
+    "sha256": "9bfb0f793fde16f1f28178f4ea6398db6c39dc0ab9b87c7e3ed27939bc9c7259",
+    "statuses": {
+      "PASS": 290,
+      "BLOCKED": 11,
+      "FAIL": 15,
+      "IN_PROGRESS": 1,
+      "NOT_RUN": 12
+    }
+  },
+  "confirmedDefects": {
+    "total": 95,
+    "pass": 86,
+    "fail": 1,
+    "notRun": 8,
+    "passWithExplicitFixCommit": 74,
+    "passWithoutExplicitFixCommit": 12,
+    "open": [
+      {
+        "id": "RR-396",
+        "status": "NOT_RUN",
+        "prerequisites": [
+          "RR-282",
+          "RR-120"
+        ],
+        "title": "Verify portably supported copy/paste fallback without browser clipboard access"
+      },
+      {
+        "id": "RR-397",
+        "status": "NOT_RUN",
+        "prerequisites": [
+          "RR-287"
+        ],
+        "title": "Make selected page actually visible in the editor and measure viewport-ready rendering"
+      },
+      {
+        "id": "RR-403",
+        "status": "NOT_RUN",
+        "prerequisites": [
+          "RR-365"
+        ],
+        "title": "Attribute residual route-only detached DOM after the verified V420 focus-mirror reduction"
+      },
+      {
+        "id": "RR-387",
+        "status": "NOT_RUN",
+        "prerequisites": [
+          "RR-277"
+        ],
+        "title": "Prevent false success in mobile viewport browser regression"
+      },
+      {
+        "id": "RR-398",
+        "status": "FAIL",
+        "prerequisites": [
+          "RR-306"
+        ],
+        "title": "Register exact scoped image assets restored by an ordinary project ZIP reimport"
+      },
+      {
+        "id": "RR-386",
+        "status": "NOT_RUN",
+        "prerequisites": [
+          "RR-277"
+        ],
+        "title": "Require independent disposable-target verification before migration harness writes"
+      },
+      {
+        "id": "RR-390",
+        "status": "NOT_RUN",
+        "prerequisites": [
+          "RR-278"
+        ],
+        "title": "Align PowerShell package proof with 16 current immutable build records"
+      },
+      {
+        "id": "RR-388",
+        "status": "NOT_RUN",
+        "prerequisites": [
+          "RR-278"
+        ],
+        "title": "Reject incomplete activation receipts and write final results atomically"
+      },
+      {
+        "id": "RR-389",
+        "status": "NOT_RUN",
+        "prerequisites": [
+          "RR-278"
+        ],
+        "title": "Recover interrupted initial provisioning and release staging without taking over unrelated paths"
+      }
+    ]
+  },
+  "scope": {
+    "runtime": "native V439 only, Chromium on owned loopback and isolated disposable SQLite clone",
+    "comparableSource": [
+      {
+        "path": "server/ProjectZip.cs",
+        "current": "42e38fadbba4721b69b75cf7098c92397bc0a912",
+        "prior": "42e38fadbba4721b69b75cf7098c92397bc0a912",
+        "equal": true
+      },
+      {
+        "path": "server/Program.cs",
+        "current": "e53d5795988dcb4988f8f66cd7b97b3b68473dd1",
+        "prior": "e53d5795988dcb4988f8f66cd7b97b3b68473dd1",
+        "equal": true
+      },
+      {
+        "path": "server/WorkspaceWritePolicy.cs",
+        "current": "d55dbbbc537531428501a901f2501b0e2896bc4b",
+        "prior": "d55dbbbc537531428501a901f2501b0e2896bc4b",
+        "equal": true
+      },
+      {
+        "path": "server/PortfolioSqlStore.cs",
+        "current": "4596fb924301d1d59439dd415ad32dd8d6ca8590",
+        "prior": "4596fb924301d1d59439dd415ad32dd8d6ca8590",
+        "equal": true
+      },
+      {
+        "path": "server/Editor/parts/scripts/v265-repository-projects.js",
+        "current": "5c617243526bc05197ffcac2ae33d3dc9692e1ad",
+        "prior": "5c617243526bc05197ffcac2ae33d3dc9692e1ad",
+        "equal": true
+      },
+      {
+        "path": "server/Editor/repository-bridge.js",
+        "current": "8e394a949ab036830535ad3a79f8c6730b329134",
+        "prior": "8e394a949ab036830535ad3a79f8c6730b329134",
+        "equal": true
+      },
+      {
+        "path": "server/Editor/workspace-client.js",
+        "current": "08eb2b5c193b92d21c8e5eb101c86ef9bc44f393",
+        "prior": "08eb2b5c193b92d21c8e5eb101c86ef9bc44f393",
+        "equal": true
+      },
+      {
+        "path": "server/PortfolioAssets.cs",
+        "current": "ed919d06c4abfa678b1d259f4d52812e12107f3e",
+        "prior": "ed919d06c4abfa678b1d259f4d52812e12107f3e",
+        "equal": true
+      },
+      {
+        "path": "server/WorkspaceImages.cs",
+        "current": "63a4567b9f034235cc4055e7dac5fc7c62ddc7b6",
+        "prior": "63a4567b9f034235cc4055e7dac5fc7c62ddc7b6",
+        "equal": true
+      },
+      {
+        "path": "server/WorkspaceIndexDiff.cs",
+        "current": "798173d743486542b86026ed6083542a4e2d98c5",
+        "prior": "798173d743486542b86026ed6083542a4e2d98c5",
+        "equal": true
+      },
+      {
+        "path": "server/Editor/parts/scripts/app-bootstrap.js",
+        "current": "740215ba3f2020ea876e63a9c8dbf46530029ef9",
+        "prior": "740215ba3f2020ea876e63a9c8dbf46530029ef9",
+        "equal": true
+      }
+    ],
+    "applicationFilesV440Change": [
+      "deployment.manifest.json",
+      "server/Editor/parts/scripts/editor-engine.js",
+      "server/Frontend/package-lock.json",
+      "server/Frontend/package.json",
+      "server/NSP.Portfolio.Server.csproj"
+    ]
+  },
+  "historicalReferences": [
+    {
+      "path": "RR-306/V404-RR190-lifecycle-results.json",
+      "blob": "a57ce63aeddf1bbcc940d0acfe588565ad73bade"
+    },
+    {
+      "path": "RR-306/linked-screenshots.tsv",
+      "blob": "a29b176b8df5d63dc7cd2c50a20a05f0082d73d6"
+    },
+    {
+      "path": "RR-419/V440-inline-draft/verified/RR419-V440-verified-browser-receipt.json",
+      "blob": "13fed3db6fd902f57aca954d2113af3c69004d68"
+    }
+  ],
+  "existingCoverage": {
+    "RR123": "V373 ordinary project deletion PASS; did not cover this exact seed",
+    "RR304": "V373 confirm-before-progress PASS; present Ant confirmation was shown and accepted",
+    "RR190": "V412 historical create/copy/export/delete/reimport PASS; not latest independent execution",
+    "RR346": "V412 historical exact scoped ZIP association fix with one legitimate PNG; no broad claim this path is regressed",
+    "RR398": "older V404 explicit import scoped edge missing remains separate from newer precondition refusal"
+  },
+  "runtime": {
+    "status": "DELETE_REFUSED_BEFORE_REIMPORT",
+    "health": {
+      "version": "439.0.0",
+      "schema": 3,
+      "databaseProvider": "SQLite"
+    },
+    "browser": "151.0.7922.34",
+    "dllSHA256": "a7907c9483f6284807d33ad246cfbe3e775d042e17e7585500a007254b3e4816",
+    "sourceSeedSHA256": "718f9cec0e924dd7bd8822798ea362c64a0bff472f2671a366f3aaf85d486695",
+    "sourceMutation": false,
+    "stages": {
+      "seed": {
+        "rev": 9,
+        "ids": [
+          "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "b0fe9a1a-3c52-54c1-8965-d66d0fb4cd69",
+          "dce01fe9-9c96-4d5a-9561-27a426971241",
+          "dce01fe9-9c96-4d5a-9561-27a426971242"
+        ],
+        "a": [
+          "5b63f207bdf74bfc84f02ba6c9919c9df486f8006246672f1aa7336577b3d37b"
+        ],
+        "b": [
+          "f42bd81fe358776a20da97567f1f74b56e6ae15c7ead318bf381bcaa669d00b0"
+        ],
+        "physical": 7,
+        "assetMetadataSHA": "871a445b43a98c9cfbc4fd833681136af79be01291ebd948fcde42e5801b8462",
+        "unrelated": {
+          "8c36aac7-52ca-4b4d-a042-a143219225e3": "f684188ad661e6ddbf0e04cbb935c1925dcd52941773b9c386ceeeb6571004dc",
+          "b0fe9a1a-3c52-54c1-8965-d66d0fb4cd69": "f98f0d6183358a6f8ca5d285736c1f024ef37da9c43125af3cc2c4e40beb971a",
+          "dce01fe9-9c96-4d5a-9561-27a426971242": "7372000d4bf9a0f409d93318e6a237beb80fa33758ba8fb64255a139aed3cea3"
+        }
+      },
+      "export": {
+        "rev": 9,
+        "ids": [
+          "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "b0fe9a1a-3c52-54c1-8965-d66d0fb4cd69",
+          "dce01fe9-9c96-4d5a-9561-27a426971241",
+          "dce01fe9-9c96-4d5a-9561-27a426971242"
+        ],
+        "a": [
+          "5b63f207bdf74bfc84f02ba6c9919c9df486f8006246672f1aa7336577b3d37b"
+        ],
+        "b": [
+          "f42bd81fe358776a20da97567f1f74b56e6ae15c7ead318bf381bcaa669d00b0"
+        ],
+        "physical": 7,
+        "assetMetadataSHA": "871a445b43a98c9cfbc4fd833681136af79be01291ebd948fcde42e5801b8462",
+        "unrelated": {
+          "8c36aac7-52ca-4b4d-a042-a143219225e3": "f684188ad661e6ddbf0e04cbb935c1925dcd52941773b9c386ceeeb6571004dc",
+          "b0fe9a1a-3c52-54c1-8965-d66d0fb4cd69": "f98f0d6183358a6f8ca5d285736c1f024ef37da9c43125af3cc2c4e40beb971a",
+          "dce01fe9-9c96-4d5a-9561-27a426971242": "7372000d4bf9a0f409d93318e6a237beb80fa33758ba8fb64255a139aed3cea3"
+        }
+      },
+      "refused": {
+        "rev": 9,
+        "ids": [
+          "8c36aac7-52ca-4b4d-a042-a143219225e3",
+          "b0fe9a1a-3c52-54c1-8965-d66d0fb4cd69",
+          "dce01fe9-9c96-4d5a-9561-27a426971241",
+          "dce01fe9-9c96-4d5a-9561-27a426971242"
+        ],
+        "a": [
+          "5b63f207bdf74bfc84f02ba6c9919c9df486f8006246672f1aa7336577b3d37b"
+        ],
+        "b": [
+          "f42bd81fe358776a20da97567f1f74b56e6ae15c7ead318bf381bcaa669d00b0"
+        ],
+        "physical": 7,
+        "assetMetadataSHA": "871a445b43a98c9cfbc4fd833681136af79be01291ebd948fcde42e5801b8462",
+        "unrelated": {
+          "8c36aac7-52ca-4b4d-a042-a143219225e3": "f684188ad661e6ddbf0e04cbb935c1925dcd52941773b9c386ceeeb6571004dc",
+          "b0fe9a1a-3c52-54c1-8965-d66d0fb4cd69": "f98f0d6183358a6f8ca5d285736c1f024ef37da9c43125af3cc2c4e40beb971a",
+          "dce01fe9-9c96-4d5a-9561-27a426971242": "7372000d4bf9a0f409d93318e6a237beb80fa33758ba8fb64255a139aed3cea3"
+        }
+      }
+    },
+    "archive": {
+      "sha": "86db8acbe58d492da99fcd50a13b8cd2f27b60f5ade91dd3d6ba09315a2165aa",
+      "bytes": 6072,
+      "project": "dce01fe9-9c96-4d5a-9561-27a426971241",
+      "physicalDigests": [
+        "5b63f207bdf74bfc84f02ba6c9919c9df486f8006246672f1aa7336577b3d37b"
+      ]
+    },
+    "deleteRequest": {
+      "status": 400,
+      "body": {
+        "error": "INVALID_DELETE",
+        "message": "Project deletion would change unrelated workspace data. Save the current workspace and retry."
+      }
+    },
+    "unrelatedUnchanged": true,
+    "sqlAfterRefusalEqualBefore": true,
+    "integrity": "ok",
+    "foreignKeyViolations": 0,
+    "reimport": "NOT_RUN",
+    "cause": "not established; observed exact product validation response only",
+    "sourceTrace": "server/WorkspaceWritePolicy.cs:182–184 generic Unchanged assertion, not proof of a specific failed comparison",
+    "screenshot": {
+      "name": "RR283-V439-RR398-ordinary-delete-refusal.png",
+      "bytes": 18849,
+      "sha256": "615cacd9cfc6370af7d7f1c4c361866d5a2aece50297ed40f0884173d6f62dac"
+    },
+    "http": [
+      {
+        "host": "source",
+        "method": "POST",
+        "path": "/api/v1/transport/zip/export",
+        "status": 200
+      },
+      {
+        "host": "source",
+        "method": "POST",
+        "path": "/api/v1/projects/delete",
+        "status": 400
+      }
+    ]
+  },
+  "next": "Ordinary project delete refusal source/canonical delta, first rule out existing RR123/RR304/RR398 overlap with a clean fresh product-created fixture; do not bypass guard. RR284 final acceptance rebuild still blocked. RR417 observer follow-up independently eligible.",
+  "noProductChanges": true,
+  "noProtectedWorkflowBypass": true,
+  "noExternalCallsInRuntime": true
+}
