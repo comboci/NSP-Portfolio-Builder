@@ -1,0 +1,76 @@
+{
+  "task": "I18N-FR-063",
+  "timestamp": "2026-12-17T16:08:39.792Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "16802aecb72a2f03be168fea97f29eee7504edbe",
+  "status": "PASS",
+  "testedProduct": "V486",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "486.0.0",
+    "managedInputSha256": "5fbbf17530951daa206d54ac82a3c336da7b37189a45754ed44ab684d7693b19",
+    "editorInputSha256": "71a7c1979a76add86a23d45e98082e2255dc0d145509ba338a2e16d57fa1892a",
+    "files": 16,
+    "runtime": "NOT_RUN"
+  },
+  "baseSourceCompared": [
+    {
+      "path": "server/Editor/parts/scripts/v137-page-first-model.js",
+      "base": "687b03108bb77aac758131ecfe35b1505095c1be"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "base": "b47d6fd00097a40736d8c8c516c2ffd1c9e90583"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "base": "b1b2b442813c1d927085142d3f8058fb2cbc243a"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "base": "a0d9cf5ea10d6c528c98575c81e762c8ed485873"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "base": "7501d8febbe53413cbbea19f1dc8dbab5ca5baa3"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "base": "5b095f5d82f59c25c8fdcb31416eecadfc11bf9f"
+    }
+  ],
+  "browser": {
+    "output": [
+      {
+        "test": "tree-en-all",
+        "caption": "English all-templates label and singular count on a populated library",
+        "sha256": "dc26cf7405743d5fea4d69d255cf3b8ace90e434e8a5eeead33e96a79dbe1ea0"
+      },
+      {
+        "test": "tree-en-zero",
+        "caption": "English group-specific count with no templates",
+        "sha256": "b67ccd9cb4ae830c987f53bd8441196028559106bb02cb33f98928f2f27ed9e4"
+      },
+      {
+        "test": "tree-fa-zero",
+        "caption": "Persian tree with the same group selected and Persian zero",
+        "sha256": "2425bd87513d2939d5d16c26faed7f9fc2dd2585460a7fba838956971ec0886f"
+      }
+    ],
+    "verifiedCounts": [
+      "library one",
+      "group one",
+      "group zero",
+      "fa group zero"
+    ],
+    "groupStatePreserved": true,
+    "customTemplateNamePreserved": true,
+    "sqliteIdentical": true
+  },
+  "screenshots": [
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-063-tree-en-all.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-063-tree-en-zero.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-063-tree-fa-zero.png"
+  ],
+  "source": "Scoped only authored Template Designer system headings and structured numeric counts. User group/template names remain literal and SQLite untouched by locale. Actual native EN/FA with selected group and count states."
+}

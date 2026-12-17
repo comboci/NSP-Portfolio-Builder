@@ -603,14 +603,14 @@
    '<div class="v206-library-head"><div><h2>طراحی قالب‌ها</h2><p class="muted" data-pb-template-instructions>برای ساخت گروه یا قالب از منوی ⋮ کنار گروه یا کلیک راست استفاده کنید. جابه‌جایی درخت با کشیدن و رهاکردن انجام می‌شود.</p></div></div>'+
    '<div class="v206-searchrow"><label>جستجو در گروه‌ها و قالب‌ها <input type="search" data-v137-search value="'+html(searchQuery)+'" placeholder="نام گروه یا قالب..."></label></div>'+
    '<div class="v206-library-workspace"><aside class="v206-sidebar" aria-label="درخت گروه‌بندی قالب‌ها">'+
-    '<div class="v206-sidebar-heading" data-v210-drop-kind="root" data-v210-drop-id="" title="گروه را برای بازگشت به ریشه روی این سربرگ رها کنید"><strong>'+v213FolderIcon+'<span>گروه‌بندی قالب‌ها</span></strong>'+
+    '<div class="v206-sidebar-heading" data-v210-drop-kind="root" data-v210-drop-id="" title="گروه را برای بازگشت به ریشه روی این سربرگ رها کنید"><strong>'+v213FolderIcon+'<span data-pb-template-group-chrome>گروه‌بندی قالب‌ها</span></strong>'+
     '<details class="v206-small-menu v211-root-menu"><summary title="عملیات گروه‌بندی" aria-label="عملیات گروه‌بندی">•••</summary>'+
     '<div class="v206-pop"><button type="button" data-v137-action="add-group" data-v137-id="">＋ گروه اصلی جدید</button></div></details></div>'+
-    '<button type="button" class="v206-tree-all '+(filter==='all'?'v206-current':'')+'" data-v137-action="select-group" data-v137-id="all"><span class="v213-all-label">'+v213LibraryIcon+'<span>همهٔ قالب‌ها</span></span><small>'+templates().length+'</small></button>'+
+    '<button type="button" class="v206-tree-all '+(filter==='all'?'v206-current':'')+'" data-v137-action="select-group" data-v137-id="all"><span class="v213-all-label">'+v213LibraryIcon+'<span data-pb-template-group-chrome>همهٔ قالب‌ها</span></span><small>'+templates().length+'</small></button>'+
     '<div class="v206-tree-scroll">'+groups().filter(g=>!g.parentId).map(g=>treeNode(g)).join('')+'</div></aside>'+
    '<main class="v206-gallery" aria-label="قالب‌های گروه انتخاب‌شده">'+
-    '<div class="v206-gallery-header"><div><strong>'+(selected?html(groupPath(selected.id).join(' / ')):'همهٔ قالب‌ها')+'</strong>'+
-    '<p class="muted">'+shown.length.toLocaleString('fa-IR')+' قالب'+(selected?' در این شاخه و زیرشاخه‌هایش':' در کتابخانه')+'</p></div></div>'+
+    '<div class="v206-gallery-header"><div><strong'+(selected?'':' data-pb-template-group-chrome')+'>'+(selected?html(groupPath(selected.id).join(' / ')):'همهٔ قالب‌ها')+'</strong>'+
+    '<p class="muted" data-pb-template-visible-count="'+shown.length+'" data-pb-template-count-scope="'+(selected?'group':'library')+'">'+shown.length.toLocaleString('fa-IR')+' قالب'+(selected?' در این شاخه و زیرشاخه‌هایش':' در کتابخانه')+'</p></div></div>'+
     (cards?'<div class="v206-card-grid">'+cards+'</div>':'<div class="v206-empty"><strong>در این قسمت هنوز قالبی نیست</strong><p>از ⋮ گروه یا کلیک راست، «قالب جدید» را انتخاب کنید.</p></div>')+
     (shown.length>30?'<p class="muted">۳۰ قالب اول نمایش داده شده است؛ برای پیدا کردن موارد دیگر جستجو کنید.</p>':'')+
     '</main></div></section>';
