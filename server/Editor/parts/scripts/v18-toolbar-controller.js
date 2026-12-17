@@ -58,7 +58,7 @@
   if(typeof settingsView==='function'){
     const original=settingsView;
     settingsView=function(){
-      return original.apply(this,arguments)+'<details class="v18-icon-credit"><summary>دربارهٔ آیکون‌ها</summary><p>آیکون‌های <a href="https://github.com/microsoft/vscode-codicons" target="_blank" rel="noopener noreferrer">Codicons</a> از Microsoft و مشارکت‌کنندگان، با مجوز <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. مسیرها از قلم اصلی به SVG تبدیل شده‌اند.</p></details>';
+      return original.apply(this,arguments)+'<details class="v18-icon-credit"><summary>دربارهٔ آیکون‌ها</summary><p data-pb-settings-icons><span>آیکون‌های </span><a href="https://github.com/microsoft/vscode-codicons" target="_blank" rel="noopener noreferrer">Codicons</a><span> از Microsoft و مشارکت‌کنندگان، با مجوز </span><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a><span>. مسیرها از قلم اصلی به SVG تبدیل شده‌اند.</span></p></details>';
     };
   }
   V.toolbar={mount};

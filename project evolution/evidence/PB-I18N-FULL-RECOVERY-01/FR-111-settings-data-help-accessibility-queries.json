@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-111",
+  "observedMainSha": "aa581f22ee3b87a3a7757181cc986329e2ce429f",
+  "timestamp": "2026-12-17T20:36:01.966Z",
+  "version": "V528",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "528.0.0",
+    "managedInputSha256": "039ca1fc5d2c45d002138a239be230793f87e0502cfd3e98a65cfb4159fc9e09",
+    "editorInputSha256": "e238f54cc01a5fd32381a1435d15fb745aa8d31e7420a5aa29c6020d8db6220e",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "bfd5cbfbe5561561d9f7eaff633da86a1587d342824a0e88bc68f93b099c9dfd"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr111-en-settings",
+        "caption": "English settings labels, help, links and actual project export.",
+        "sha256": "099016cb07e693d2bfa88a3c5a22351bd9b95f66b40d11dfe0299ef52dff6439"
+      },
+      {
+        "test": "fr111-fa-settings",
+        "caption": "Persian settings keep content and common controls; no real Office connection.",
+        "sha256": "bb83ecf734a84fe71a8e47c28e55533a812501d19b05618535bb19a0a7a039ad"
+      }
+    ],
+    "settingsHelpAndQueriesLocalized": true,
+    "accessibleTitleBothLocales": true,
+    "displayedProjectTitleUnchanged": true,
+    "actualSyntheticJsonDownload": true,
+    "actualQueriesNavigation": true,
+    "aboutLicenseLinksPreserved": true,
+    "officeCredentialsAndRecoveryOperations": "Separate FR-112/FR-113"
+  },
+  "source": [
+    "server/Editor/parts/scripts/app-bootstrap.js",
+    "server/Editor/parts/scripts/v18-toolbar-controller.js",
+    "server/Editor/parts/scripts/v355-data-query.js",
+    "server/Frontend/src/legacy-surface.tsx"
+  ],
+  "files": [
+    {
+      "path": "server/Editor/parts/scripts/app-bootstrap.js",
+      "before": "1caf9d5c345d4ea9f19e758f2b871df4ae5608de"
+    },
+    {
+      "path": "server/Editor/parts/scripts/v18-toolbar-controller.js",
+      "before": "e735b07091099c8efd1b4f043ec2b3bbeb38f35b"
+    },
+    {
+      "path": "server/Editor/parts/scripts/v355-data-query.js",
+      "before": "8c59af26d7f410664d2edbf3905ce248bccdc98f"
+    },
+    {
+      "path": "server/Frontend/src/legacy-surface.tsx",
+      "before": "f0b337cbaf77d9feb8473433e812003e182f31f0"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "22c8cd90e56c57155bcb49c88f2009471ec5ea03"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "894dceabb98d90d92f8f27e3ff0fc3fbaaa7cb2a"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "f9419ecaf6e84492c9dc60e94fa66530870c8210"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "f9e803bad33edc42dbf27f4b6080b5ea40938d6b"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr111-en-settings.png",
+      "sha256": "099016cb07e693d2bfa88a3c5a22351bd9b95f66b40d11dfe0299ef52dff6439",
+      "caption": "English settings labels, help, links and actual project export."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr111-fa-settings.png",
+      "sha256": "bb83ecf734a84fe71a8e47c28e55533a812501d19b05618535bb19a0a7a039ad",
+      "caption": "Persian settings keep content and common controls; no real Office connection."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

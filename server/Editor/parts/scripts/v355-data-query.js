@@ -804,7 +804,7 @@
   if(connectNow)void loadSchema(true);
  }
  const settingsBefore=settingsView;
- settingsView=function(){return settingsBefore.apply(this,arguments)+'<section class="panel v355-office" data-v355-office-settings></section><section class="panel"><h3>کوئری‌ها</h3><p class="muted">تعریف کوئری‌های مشترک</p><button type="button" class="btn" data-v355-open-query>باز کردن کوئری‌ها</button></section>';};
+ settingsView=function(){return settingsBefore.apply(this,arguments)+'<section class="panel v355-office" data-v355-office-settings></section><section class="panel"><h3>کوئری‌ها</h3><p class="muted" data-pb-settings-queries>تعریف کوئری‌های مشترک</p><button type="button" class="btn" data-v355-open-query data-pb-settings-queries>باز کردن کوئری‌ها</button></section>';};
  const group=menuGroups.find(g=>g[0]==='عملیات');if(group&&!group[1].some(x=>x[0]===route))group[1].push([route,'کوئری‌ها']);
  let officeQueryVisible=false;
  function mount(){

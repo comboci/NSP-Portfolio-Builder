@@ -77,6 +77,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   const portfolioCount=portfolioName?node.querySelector<HTMLElement>('[data-pb-portfolio-page-count]'):null;
   const portfolioLabel=portfolioName?[(isEnglish()?portfolioName.dataset.pbDefaultNameEn:undefined)??portfolioName.textContent,portfolioPageCount(portfolioCount?.dataset.pbPortfolioPageCount)].filter(Boolean).join(' '):null;
   const label=portfolioLabel||(previewImage?.alt?t('پیش‌نمایش تصویر ')+previewImage.alt:title);
+  const settingsQuery=node.hasAttribute('data-pb-settings-queries')?(isEnglish()?'Open Queries':commandLabel(node)):null;
   const catalogAction=node.closest('.nsp-es-panel')?node.dataset.nspEsAction:undefined;
   const catalogCommand=catalogAction==='import'||catalogAction==='export'?t(commandLabel(node)):
    catalogAction==='expand'?(node.getAttribute('aria-expanded')==='true'?(isEnglish()?'Close details':'بستن جزئیات'):(isEnglish()?'Details':'جزئیات')):null;
@@ -84,7 +85,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   const trayControl=node.hasAttribute('data-nsp-control');
   const trayAction=node.closest('[data-nsp-tray-menu]')&&node.getAttribute('role')==='menuitem';
   const contextCommand=trayControl||node.matches('.v206-tree-title,.v206-tree-leaf,.v206-tree-all');
-  return <Button ref={ref} className={workClasses(node)||undefined} title={catalogLabel??label} aria-label={catalogLabel??label} aria-expanded={catalogAction==='expand'?node.getAttribute('aria-expanded')==='true':undefined} disabled={disabled} danger={node.classList.contains('danger')} type={node.classList.contains('primary')?'primary':'default'}
+  return <Button ref={ref} className={workClasses(node)||undefined} title={settingsQuery??catalogLabel??label} aria-label={settingsQuery??catalogLabel??label} aria-expanded={catalogAction==='expand'?node.getAttribute('aria-expanded')==='true':undefined} disabled={disabled} danger={node.classList.contains('danger')} type={node.classList.contains('primary')?'primary':'default'}
    style={previewImage?{height:'auto',minHeight:32,padding:4}:undefined}
    id={visibleId} role={trayAction?'menuitem':undefined} aria-haspopup={trayControl?'menu':undefined}
    onKeyDown={event=>{
@@ -96,7 +97,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    }} onKeyUp={keyboard} onClick={event=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}}
    onContextMenu={contextCommand?event=>{
     event.stopPropagation();if(!runtime.fire(node,'contextmenu',undefined,event.nativeEvent))event.preventDefault();
-   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:portfolioLabel??catalogCommand??(node.closest('[data-v355-office-settings],.toolbar,.v13-page-editbar:has(input[data-catalog-title]),.v223-project-buttons,.v223-projects-bar,.v258-pf-actions > button,.v223-pf-menu > button,.v222-print-actions,.actions,.buttons,[role=menu],.panel button.primary,.panel button.danger')?t(commandLabel(node)):commandLabel(node))}</Button>;
+   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:portfolioLabel??settingsQuery??catalogCommand??(node.closest('[data-v355-office-settings],.toolbar,.v13-page-editbar:has(input[data-catalog-title]),.v223-project-buttons,.v223-projects-bar,.v258-pf-actions > button,.v223-pf-menu > button,.v222-print-actions,.actions,.buttons,[role=menu],.panel button.primary,.panel button.danger')?t(commandLabel(node)):commandLabel(node))}</Button>;
  }
  if(node instanceof HTMLSelectElement){
   return <Select ref={ref} id={visibleId} aria-label={title} disabled={node.disabled} showSearch optionFilterProp="label" mode={node.multiple?'multiple':undefined}
@@ -227,6 +228,16 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
     const known:Readonly<Record<string,readonly [string,string]>>={open:['Open','باز'],approved:['Approved','تأییدشده'],proposed:['Proposed','پیشنهادی'],draft:['Draft','پیش‌نویس']};
     const code=value.trim().replace(/^·\s*/,'');
     if(Object.hasOwn(known,code))return ' · '+known[code][isEnglish()?0:1];
+   }
+  }
+  if(isEnglish()&&parent instanceof HTMLElement){
+   if(parent.hasAttribute('data-pb-settings-note'))return value.includes('پایگاه داده روی سرور')?
+    'Project changes are saved in the server database. To transfer the project, export a ZIP or JSON file.':
+    'Check the save status at the bottom. To transfer the project, export a ZIP or JSON file.';
+   if(parent.matches('p[data-pb-settings-queries]'))return 'Define shared queries.';
+   if(parent.matches('[data-pb-settings-icons] > span')){
+    const credit:Readonly<Record<string,string>>={'آیکون‌های':'Icons from ', 'از Microsoft و مشارکت‌کنندگان، با مجوز':' by Microsoft and contributors, licensed under ', '. مسیرها از قلم اصلی به SVG تبدیل شده‌اند.':'. The paths were converted from the original font to SVG.'};
+    return credit[value.trim()]??value;
    }
   }
   if(parent instanceof HTMLElement&&parent.matches('.nsp-es-panel [data-pb-catalog-intro]')){
