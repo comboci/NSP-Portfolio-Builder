@@ -1,0 +1,46 @@
+{
+  "task": "I18N-FR-054",
+  "timestamp": "2026-12-17T15:17:14.037Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "a9355334a9d43e792b2cf939d535041a9aab15ec",
+  "status": "PASS",
+  "testedProduct": "V483",
+  "testedSha": "93a73edcaf8355e91005e0deb6247898d4df295e",
+  "verification": "Static provenance audit of creation, rename, import and normalized document fields, with prior isolated product evidence identified separately.",
+  "sources": [
+    [
+      "server/Editor/parts/scripts/app-bootstrap.js:1102–1112,1129–1139",
+      "New project starts with generated suggestion passed into editable prompt; creation/rename save accepted text without a trustworthy per-name marker."
+    ],
+    [
+      "server/Editor/parts/scripts/app-bootstrap.js:1290–1303",
+      "Portfolio prompt/rename share same persisted name; creator provenance does not apply to the name."
+    ],
+    [
+      "server/Editor/parts/scripts/app-bootstrap.js:2082–2094,2131–2140",
+      "Imports clone supplied portfolio/pages; imported name must be treated as data, not inferred from spelling."
+    ],
+    [
+      "server/Editor/parts/scripts/v137-page-first-model.js:53–65; server/Editor/parts/scripts/editor-engine.js:3904–3923",
+      "New page assigns generated title, while rename writes to the same title property and does not record title provenance."
+    ],
+    [
+      "server/Editor/parts/fragments/workspace-model.js:514–529",
+      "Titles/names are distinct from body, visual objects and document attributes, but normalized alongside them; display-only localization must not change serialized fields."
+    ]
+  ],
+  "decision": "Never infer legacy provenance from words, numbers, casing, a name prefix, or mere presence of a random entity ID. Preserve ambiguous old names and imported content. Only use verified built-in identities or explicitly recorded creation provenance for aliases.",
+  "previousRuntime": [
+    {
+      "task": "I18N-FR-049",
+      "sha": "92d1c595b9a588355c8009e28da832335ae1bb5e",
+      "scope": "custom name exact repeat through rename and real export/import in synthetic browser fixture"
+    },
+    {
+      "task": "I18N-FR-052",
+      "sha": "780b0346c18014973b5e17bf63453da624a0c4a1",
+      "scope": "observed untouched defaults compared with ordinary persisted strings"
+    }
+  ],
+  "visual": "No new browser scenario in this static audit; previous evidence remains linked."
+}
