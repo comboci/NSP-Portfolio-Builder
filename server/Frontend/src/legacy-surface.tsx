@@ -197,6 +197,11 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  if(node.nodeType===Node.TEXT_NODE){
   const value=node.textContent||'';
   const parent=node.parentElement;
+  if(parent instanceof HTMLElement&&parent.matches('.nsp-es-panel [data-pb-catalog-intro]')){
+   const part=parent.dataset.pbCatalogIntro;
+   if(part==='title')return isEnglish()?'NSP Catalog Sections':value;
+   if(part==='guide')return isEnglish()?'The row number shows the conceptual section order, not a page number. The binder cover is separate from the first catalog page.':value;
+  }
   if(isEnglish()&&parent instanceof HTMLElement&&parent.matches('.v223-pf-tree :is(.v272-pf-name,.v225-page-link > span)[data-pb-default-name-en]'))return parent.dataset.pbDefaultNameEn??value;
   if(parent instanceof HTMLElement&&parent.matches('.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]'))return portfolioPageCount(parent.dataset.pbPortfolioPageCount)??value;
   return node.parentElement?.matches('h1,h2,h3,h4,legend,label,summary,.hint,[data-v355-office-settings] p.muted,.toolbar button,.v223-project-buttons button')?t(value.trim()):value;
