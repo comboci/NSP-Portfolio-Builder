@@ -1,0 +1,49 @@
+{
+  "task": "I18N-FR-005",
+  "status": "PASS",
+  "scope": "source architecture inventory only",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "registrationCommit": "5f45b0e24ef123c9a16fe18b3ce2fd26bba8db2f",
+  "timestamp": "2026-12-17T12:59:15.341Z",
+  "boundaries": [
+    {
+      "path": "server/Frontend/src/standalone.tsx",
+      "lines": "2–16",
+      "finding": "Standalone entry verifies real app session shape and supplies provider, session and manager write predicate to shared mount; independent account flow to inventory under FR-006."
+    },
+    {
+      "path": "server/Frontend/src/index.tsx",
+      "lines": "16–52",
+      "finding": "Shared React mount owns a ShadowRoot and style cache. Ant ConfigProvider injects direction and EN/FA locale and common portal target. Embedded public handle delegates route actions and guarded disposal."
+    },
+    {
+      "path": "server/Frontend/src/PortfolioApp.tsx",
+      "lines": "55–96",
+      "finding": "Header, side rail and mobile drawer are React/Ant. Dashboard, Projects, Query are explicit components. Other pages use LegacyScreen behind a route-keyed boundary. Status and error surfaces are independent from the display of legacy controls."
+    },
+    {
+      "path": "server/Frontend/src/runtime.ts",
+      "lines": "36–50, 151–158, 264–290",
+      "finding": "Engine source and React host are sibling regions in one shadow-owned body; portals separate. Runtime adapts DOM/events, guards navigation and attaches booted legacy engine; does not instantiate a second public UI."
+    },
+    {
+      "path": "server/Frontend/src/legacy-surface.tsx",
+      "lines": "29–116, 191–267, 375–407",
+      "finding": "Ordinary source controls are mediated by Ant mirrors and runtime.fire while imperative designer surfaces persist; dialogs/context translate through separate portal components. Settings currently inside route-specific mirror."
+    },
+    {
+      "path": "server/Frontend/build/engine-plugin.mjs",
+      "lines": "32–59, 92–108",
+      "finding": "Vite adapter composes the active legacy editor into its virtual module; reads actual legacy tab/menu, routes through runtime guards and preserves workspace ownership on close."
+    },
+    {
+      "path": "server/Frontend/src/contracts.ts",
+      "lines": "23–42",
+      "finding": "Explicit Engine, PortfolioServices and public handle define routing, write permission and ownership contracts."
+    }
+  ],
+  "designConstraint": "FR-303 cannot be demonstrated by leaving the designer to enter route-bound Settings. An ordinary route-free shell preference surface should share the Settings > Appearance model and preserve editor ownership. This is a source-derived design constraint, not tested or implemented.",
+  "runtimeExecuted": false,
+  "screenshotApplicable": false,
+  "next": "I18N-FR-006"
+}
