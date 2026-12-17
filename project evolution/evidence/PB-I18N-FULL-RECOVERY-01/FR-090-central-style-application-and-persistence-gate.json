@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-090",
+  "observedMainSha": "c87c88dc621ea78c3b0db910139bfefa94026ac9",
+  "timestamp": "2026-12-17T19:10:12.375Z",
+  "version": "V511",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "511.0.0",
+    "managedInputSha256": "3856dafd7a02b876ff3c28964970cf837553f1cb899421794a1b1382e1a1fb63",
+    "editorInputSha256": "b06eca9a9d02a8ef487002bfb1fc5b37e03503779f54d8a2c33703b318c25ff2",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "782ccd8ca0bb9b1794b278f8591b72a90ed9404b15f90793f88c036c394f740c"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr090-linked-style-designer",
+        "caption": "Real Designer applies the shared style to a synthetic existing text object.",
+        "sha256": "3a959f0e180c95fe50932ea05f2a3a54584e64726fe69f59243a3f953aecceef"
+      },
+      {
+        "test": "fr090-library-linked-protected",
+        "caption": "Referenced style protected; independent synthetic style was deleted.",
+        "sha256": "6f5326e754ca4966a26a1320b9d878e1c9ea7e5c0c4ae67e53b31ffd64093791"
+      },
+      {
+        "test": "fr090-style-changed-document-preserved",
+        "caption": "Reopened text recolored by the style; content and page geometry persist in SQLite.",
+        "sha256": "2d1a720bd51deea03b3815767cab8c31e2329a96ca72c574db906a5b338cce06"
+      }
+    ],
+    "styleCreatedAppliedEditedAndIndependentStyleDeletedViaUi": true,
+    "linkedStyleProtected": true,
+    "reopenedTextRenderedNewColor": true,
+    "textAndGeometryPreserved": true,
+    "sqliteForeignKeyAndIntegrityPass": true
+  },
+  "source": [
+    "V511 product bits already built on exact FR‑089; no application version or source changed for this acceptance.",
+    "Chromium created a reusable style, applied it to an existing synthetic text object via Layers and Specific properties, protected the referenced style from deletion, changed the shared color, and removed only a separate unused style.",
+    "Reopened Designer rendered the expected RGB. SQLite independently retained the linked style, text and object geometry across scoped page and workspace saves, with integrity and foreign keys clean."
+  ],
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr090-linked-style-designer.png",
+      "sha256": "3a959f0e180c95fe50932ea05f2a3a54584e64726fe69f59243a3f953aecceef",
+      "caption": "Real Designer applies the shared style to a synthetic existing text object."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr090-library-linked-protected.png",
+      "sha256": "6f5326e754ca4966a26a1320b9d878e1c9ea7e5c0c4ae67e53b31ffd64093791",
+      "caption": "Referenced style protected; independent synthetic style was deleted."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr090-style-changed-document-preserved.png",
+      "sha256": "2d1a720bd51deea03b3815767cab8c31e2329a96ca72c574db906a5b338cce06",
+      "caption": "Reopened text recolored by the style; content and page geometry persist in SQLite."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
