@@ -1,0 +1,89 @@
+--- a/server/Editor/parts/scripts/v134-thumbnail-virtualization.js
++++ b/server/Editor/parts/scripts/v134-thumbnail-virtualization.js
+@@ -5,6 +5,11 @@
+  'use strict';
+  const V=window.V13, FRAME_W=145, FRAME_H=190, OVERSCAN=160;
+  let stack=null, observer=null, fallback=null, owner=null, projectId='', portfolioId='', editTimer=null;
++ // A host can detach the authored stack after the last legacy render.
++ // Watch only during this stack's lifetime; one watcher is reused on reentry.
++ const detachedStack=typeof MutationObserver==='function'?new MutationObserver(()=>{
++  if(stack&&!stack.isConnected&&tab!=='visual')retireStack();
++ }):null;
+  function current(){
+   return !!stack&&stack.isConnected&&owner===state&&
+    projectId===state.activeWorkspaceId&&portfolioId===state.activePortfolioId;
+@@ -49,6 +54,7 @@
+   }
+  }
+  function dispose(){
++  detachedStack?.disconnect();
+   if(editTimer!==null){clearTimeout(editTimer);editTimer=null;}
+   if(observer){observer.disconnect();observer=null;}
+   if(fallback&&stack){
+@@ -57,12 +63,16 @@
+   }
+   fallback=null;
+  }
++ function retireStack(){
++  dispose();stack=null;owner=null;projectId='';portfolioId='';
++ }
+  function mount(){
+   const next=document.querySelector('.v85-page-stack');
+   if(next===stack&&current())return;
+-  dispose();stack=next;
+-  if(!stack){owner=null;return;}
++  retireStack();stack=next;
++  if(!stack)return;
+   owner=state;projectId=state.activeWorkspaceId;portfolioId=state.activePortfolioId;
++  detachedStack?.observe(document.body,{childList:true,subtree:true});
+   if(typeof IntersectionObserver==='function'){
+    const observedStack=stack;
+    const watching=new IntersectionObserver(entries=>{
+--- a/server/NSP.Portfolio.Server.csproj
++++ b/server/NSP.Portfolio.Server.csproj
+@@ -5,7 +5,7 @@
+     <ImplicitUsings>enable</ImplicitUsings>
+     <AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>
+     <AssemblyName>NSP.Portfolio.Server</AssemblyName>
+-    <Version>440.0.0</Version>
++    <Version>441.0.0</Version>
+     <!-- These are local diagnostic/evidence roots, not application inputs.
+          Keep the SDK's default exclusions and native incremental decisions.
+          Do not exclude the embedded scripts/schema or linked EditorSource. -->
+--- a/deployment.manifest.json
++++ b/deployment.manifest.json
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 1,
+-  "version": "440.0.0",
++  "version": "441.0.0",
+   "backend": {
+     "project": "server/NSP.Portfolio.Server.csproj"
+   },
+--- a/server/Frontend/package.json
++++ b/server/Frontend/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "@nsp/portfolio-module",
+-  "version": "440.0.0",
++  "version": "441.0.0",
+   "private": true,
+   "type": "module",
+   "exports": { ".": { "types": "./src/contracts.ts", "import": "./dist/portfolio-module.js" } },
+--- a/server/Frontend/package-lock.json
++++ b/server/Frontend/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "@nsp/portfolio-module",
+-  "version": "440.0.0",
++  "version": "441.0.0",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "@nsp/portfolio-module",
+-      "version": "440.0.0",
++      "version": "441.0.0",
+       "dependencies": {
+         "@ant-design/cssinjs": "1.24.0",
+         "@ant-design/icons": "5.6.1",
