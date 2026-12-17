@@ -1,3 +1,4 @@
+import {t,isEnglish,LanguageButton} from './language';
 import {Component,useEffect,useState,useSyncExternalStore} from 'react';
 import type {ReactNode} from 'react';
 import {App,Alert,Button,Drawer,Input,Layout,Menu,Modal,Popconfirm,Space,Spin,Statistic,Table,Tag,Typography} from 'antd';
@@ -14,16 +15,16 @@ function InteractionDialog({runtime}:{runtime:PortfolioRuntime}){
  if(!request)return null;
  if(request.kind==='confirm'&&/حذف|delete/i.test(request.title)){
   const rect=runtime.lastActionRect;
-  return <Popconfirm open title={request.title} okText="حذف" cancelText="انصراف" onConfirm={()=>request.finish(true)} onCancel={()=>request.finish(false)} getPopupContainer={()=>runtime.portals}><span style={{position:'fixed',top:Math.min(innerHeight-80,rect?.bottom||innerHeight/2),left:Math.min(innerWidth-40,rect?.left||innerWidth/2),width:1,height:1}}/></Popconfirm>;
+  return <Popconfirm open title={request.title} okText={t('حذف')} cancelText={t('انصراف')} onConfirm={()=>request.finish(true)} onCancel={()=>request.finish(false)} getPopupContainer={()=>runtime.portals}><span style={{position:'fixed',top:Math.min(innerHeight-80,rect?.bottom||innerHeight/2),left:Math.min(innerWidth-40,rect?.left||innerWidth/2),width:1,height:1}}/></Popconfirm>;
  }
- return <Modal open centered title={request.kind==='prompt'?'ورود مقدار':'تأیید عملیات'} getContainer={()=>runtime.portals} maskClosable={false} onCancel={()=>request.finish(request.kind==='prompt'?null:false)} onOk={()=>request.finish(request.kind==='prompt'?value:true)} okText="تأیید" cancelText="انصراف"><Typography.Paragraph style={{whiteSpace:'pre-line'}}>{request.title}</Typography.Paragraph>{request.kind==='prompt'&&<Input autoFocus value={value} onChange={event=>setValue(event.target.value)} onPressEnter={()=>request.finish(value)}/>}</Modal>;
+ return <Modal open centered title={request.kind==='prompt'?t('ورود مقدار'):t('تأیید عملیات')} getContainer={()=>runtime.portals} maskClosable={false} onCancel={()=>request.finish(request.kind==='prompt'?null:false)} onOk={()=>request.finish(request.kind==='prompt'?value:true)} okText={t('تأیید')} cancelText={t('انصراف')}><Typography.Paragraph style={{whiteSpace:'pre-line'}}>{request.title}</Typography.Paragraph>{request.kind==='prompt'&&<Input autoFocus value={value} onChange={event=>setValue(event.target.value)} onPressEnter={()=>request.finish(value)}/>}</Modal>;
 }
 function AccountLink({runtime}:{runtime:PortfolioRuntime}){
- return runtime.services.session?.localAccount?<Button onClick={()=>void (async()=>{if(await runtime.engine.close())location.assign(new URL('./account',runtime.services.baseUrl).href);})()}>حساب کاربری</Button>:null;
+ return runtime.services.session?.localAccount?<Button onClick={()=>void (async()=>{if(await runtime.engine.close())location.assign(new URL('./account',runtime.services.baseUrl).href);})()}>{t('حساب کاربری')}</Button>:null;
 }
 export class SurfaceBoundary extends Component<{children:ReactNode;runtime:PortfolioRuntime;storageMessage:string},{error:string}>{
  state={error:''};static getDerivedStateFromError(error:Error){return {error:error.message};}
- render(){return this.state.error?<Alert type="error" showIcon message={this.props.storageMessage} description={this.state.error} action={<Button onClick={()=>{this.setState({error:''});this.props.runtime.engine.refresh();}}>تلاش مجدد</Button>}/>:this.props.children;}
+ render(){return this.state.error?<Alert type="error" showIcon message={this.props.storageMessage} description={this.state.error} action={<Button onClick={()=>{this.setState({error:''});this.props.runtime.engine.refresh();}}>{t('تلاش مجدد')}</Button>}/>:this.props.children;}
 }
 function Projects({runtime}:{runtime:PortfolioRuntime}){
  const [search,setSearch]=useState('');
@@ -33,22 +34,22 @@ function Projects({runtime}:{runtime:PortfolioRuntime}){
   metadata:[...node.querySelectorAll('.v230-project-meta > *')].map(item=>item.textContent?.trim()).join(' · '),expanded:node.querySelector('.v223-project-arrow')?.getAttribute('aria-expanded')==='true'}))
   .filter(row=>row.name.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()));
  const actions=screen.querySelector('.v223-projects-bar .toolbar');
- return <><div className="pb-page-title"><Typography.Title level={2}>پروژه‌ها و پورتفولیوها</Typography.Title>{actions&&<div className="pb-actions"><Nodes nodes={[...actions.childNodes]} runtime={runtime}/></div>}</div>
-  <Input.Search allowClear className="pb-search" placeholder="جست‌وجوی پروژه" aria-label="جست‌وجوی پروژه" value={search} onChange={event=>setSearch(event.target.value)}/>
-  <Table className="pb-project-table" size="small" dataSource={rows} rowKey="key" scroll={{x:850}} pagination={{defaultPageSize:15,showSizeChanger:true}} locale={{emptyText:'پروژه‌ای وجود ندارد.'}} columns={[
-   {title:'نام پروژه',dataIndex:'name',width:'22%',render:(_value,row)=><Button type="link" className="pb-project-link" onClick={()=>{const trigger=row.node.querySelector<HTMLElement>('.v223-project-arrow');if(trigger)runtime.fire(trigger,'click');}}>{row.name}</Button>},
-   {title:'اطلاعات ثبت‌شده',dataIndex:'metadata',width:'28%'},
-   {title:'عملیات',render:(_value,row)=><div className="pb-actions"><Nodes nodes={[...(row.node.querySelector('.v223-project-buttons')?.childNodes||[])]} runtime={runtime}/></div>}
+ return <><div className="pb-page-title"><Typography.Title level={2}>{t('پروژه‌ها و پورتفولیوها')}</Typography.Title>{actions&&<div className="pb-actions"><Nodes nodes={[...actions.childNodes]} runtime={runtime}/></div>}</div>
+  <Input.Search allowClear className="pb-search" placeholder={t('جست‌وجوی پروژه')} aria-label={t('جست‌وجوی پروژه')} value={search} onChange={event=>setSearch(event.target.value)}/>
+  <Table className="pb-project-table" size="small" dataSource={rows} rowKey="key" scroll={{x:850}} pagination={{defaultPageSize:15,showSizeChanger:true}} locale={{emptyText:t('پروژه‌ای وجود ندارد.')}} columns={[
+   {title:t('نام پروژه'),dataIndex:'name',width:'22%',render:(_value,row)=><Button type="link" className="pb-project-link" onClick={()=>{const trigger=row.node.querySelector<HTMLElement>('.v223-project-arrow');if(trigger)runtime.fire(trigger,'click');}}>{row.name}</Button>},
+   {title:t('اطلاعات ثبت‌شده'),dataIndex:'metadata',width:'28%'},
+   {title:t('عملیات'),render:(_value,row)=><div className="pb-actions"><Nodes nodes={[...(row.node.querySelector('.v223-project-buttons')?.childNodes||[])]} runtime={runtime}/></div>}
   ]} expandable={{expandedRowKeys:rows.filter(r=>r.expanded).map(r=>r.key),onExpand:(_expanded,row)=>{const button=row.node.querySelector<HTMLElement>('.v223-project-arrow');if(button)runtime.fire(button,'click');},expandedRowRender:row=><Nodes nodes={[...row.node.childNodes].filter(node=>!(node instanceof Element&&node.classList.contains('v223-project-head')))} runtime={runtime}/>}}/>
  </>;
 }
 function Dashboard({runtime}:{runtime:PortfolioRuntime}){
  const workspace=runtime.engine.workspace,projects=runtime.engine.bindings.v76ListProjects();
  const portfolios=projects.flatMap((p:any)=>p.data?.portfolios||[]),pages=portfolios.flatMap((p:any)=>p.pages||[]);
- return <><Typography.Title level={2}>داشبورد پورتفولیو</Typography.Title><div className="pb-statistics">
-  {[['پروژه‌ها',projects.length],['پورتفولیوها',portfolios.length],['صفحه‌ها',pages.length],['قالب‌ها',(workspace.templates||[]).length]].map(([label,value])=><Statistic key={String(label)} title={label} value={value}/>)}</div>
-  <Typography.Title level={4}>ادامهٔ کار</Typography.Title><Space wrap><Button type="primary" icon={<FolderOpenOutlined/>} onClick={()=>void runtime.navigate('v76projects')}>پروژه‌ها و پورتفولیوها</Button><Button onClick={()=>void runtime.navigate('v137library')}>کتابخانه قالب‌ها</Button><Button onClick={()=>void runtime.navigate('v355-data-profiles')}>کوئری‌ها</Button></Space>
-  <Typography.Paragraph className="pb-intro">داده‌ها و طرح سند از Workspace جاری خوانده می‌شوند. مختصات سند، ابعاد چاپ و اتصال‌های داده با تغییر اندازهٔ نمایشگر تغییر نمی‌کنند.</Typography.Paragraph>
+ return <><Typography.Title level={2}>{t('داشبورد پورتفولیو')}</Typography.Title><div className="pb-statistics">
+  {[[t('پروژه‌ها'),projects.length],[t('پورتفولیوها'),portfolios.length],[t('صفحه‌ها'),pages.length],[t('قالب‌ها'),(workspace.templates||[]).length]].map(([label,value])=><Statistic key={String(label)} title={label} value={value}/>)}</div>
+  <Typography.Title level={4}>{t('ادامهٔ کار')}</Typography.Title><Space wrap><Button type="primary" icon={<FolderOpenOutlined/>} onClick={()=>void runtime.navigate('v76projects')}>{t('پروژه‌ها و پورتفولیوها')}</Button><Button onClick={()=>void runtime.navigate('v137library')}>{t('کتابخانه قالب‌ها')}</Button><Button onClick={()=>void runtime.navigate('v355-data-profiles')}>{t('کوئری‌ها')}</Button></Space>
+  <Typography.Paragraph className="pb-intro">{t('داده‌ها و طرح سند از Workspace جاری خوانده می‌شوند. مختصات سند، ابعاد چاپ و اتصال‌های داده با تغییر اندازهٔ نمایشگر تغییر نمی‌کنند.')}</Typography.Paragraph>
  </>;
 }
 export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
@@ -59,14 +60,14 @@ export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
  });
  const [peek,setPeek]=useState(false),[mobileOpen,setMobileOpen]=useState(false);
  const collapsed=!navPinned&&!peek;
- const pinLabel=navPinned?'جمع‌شدن خودکار منو':'ثابت کردن منو';
+ const pinLabel=navPinned?t('جمع‌شدن خودکار منو'):t('ثابت کردن منو');
  const toggleMenu=()=>{setPeek(false);setNavPinned(!navPinned);
   try{localStorage.setItem('nsp-portfolio:menu-pinned',String(!navPinned));}catch{/* Session only. */}
  };
  const engine=runtime.engine,storage=engine.storage,route=engine.route;
  const ready=storage.startupReady===true,loading=!ready&&!storage.saveBlocked;
  const receiptStatus=storagePresentation(storage);
- const items=[{key:'dashboard',label:'داشبورد',icon:icons.dashboard},...engine.menu.map(([group,children],i)=>({icon:[<FolderOpenOutlined/>,<DatabaseOutlined/>,<AppstoreOutlined/>][i]||<ToolOutlined/>,key:'group-'+group,label:group,children:children.map(([key,label])=>({key,label,icon:icons[key]||<FileTextOutlined/>}))}))];
+ const items=[{key:'dashboard',label:t('داشبورد'),icon:icons.dashboard},...engine.menu.map(([group,children],i)=>({icon:[<FolderOpenOutlined/>,<DatabaseOutlined/>,<AppstoreOutlined/>][i]||<ToolOutlined/>,key:'group-'+group,label:t(group),children:children.map(([key,label])=>({key,label:t(label),icon:icons[key]||<FileTextOutlined/>}))}))];
  const navigate=async(destination:string)=>{if(await runtime.navigate(destination)){setMobileOpen(false);setPeek(false);}};
  const navigation=<Menu mode="inline" selectedKeys={[route]} items={items} inlineCollapsed={collapsed} onClick={({key})=>void navigate(key)}/>;
  const auxiliary=runtime.auxiliary.filter(node=>!(node instanceof HTMLDialogElement)&&!node.matches('.v222-lightbox,.v222-context,[role=dialog],.v13-modal-overlay,.v13-review-overlay,.v13-dialog-backdrop,#v37-print-snapshot,#v137-menu,.v211-context-menu'));
@@ -77,18 +78,18 @@ export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
    onFocus={()=>{if(!navPinned)setPeek(true);}}
    onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setPeek(false);}}
    onKeyDown={event=>{if(event.key==='Escape')setPeek(false);}}>
-   <div className="pb-menu-head">{!collapsed&&<strong>منوی اصلی</strong>}<Button type="text" size="small" title={pinLabel} aria-label={pinLabel} aria-pressed={navPinned} onClick={toggleMenu} icon={navPinned?<PushpinFilled/>:<PushpinOutlined/>}/></div>
+   <div className="pb-menu-head">{!collapsed&&<strong>{t('منوی اصلی')}</strong>}<Button type="text" size="small" title={pinLabel} aria-label={pinLabel} aria-pressed={navPinned} onClick={toggleMenu} icon={navPinned?<PushpinFilled/>:<PushpinOutlined/>}/></div>
    {navigation}
   </Layout.Sider>
-  <Layout className="pb-workspace"><Layout.Header className="pb-header"><div className="pb-actions"><Button className="pb-mobile-trigger" icon={<MenuOutlined/>} onClick={()=>setMobileOpen(true)} aria-label="نمایش منو"/><Typography.Text strong>Portfolio Builder</Typography.Text><Tag>V{storage.appVersion}</Tag></div><div className="pb-actions"><Tag color={receiptStatus.color} data-pb-storage-state={receiptStatus.state}>{receiptStatus.label}</Tag>{runtime.services.session?.user&&<Typography.Text>{runtime.services.session.user}</Typography.Text>}<AccountLink runtime={runtime}/></div></Layout.Header>
+  <Layout className="pb-workspace"><Layout.Header className="pb-header"><div className="pb-actions"><Button className="pb-mobile-trigger" icon={<MenuOutlined/>} onClick={()=>setMobileOpen(true)} aria-label={t('نمایش منو')}/><Typography.Text strong>Portfolio Builder</Typography.Text><Tag>V{storage.appVersion}</Tag></div><div className="pb-actions"><Tag color={receiptStatus.color} data-pb-storage-state={receiptStatus.state}>{t(receiptStatus.label)}</Tag>{runtime.services.session?.user&&<Typography.Text>{runtime.services.session.user}</Typography.Text>}<LanguageButton/><AccountLink runtime={runtime}/></div></Layout.Header>
    <Layout.Content className="pb-content">
-    {(storage.saveBlocked||storage.saveError)&&<Alert type="error" showIcon message={storage.saveBlocked?'ذخیره مسدود است؛ دادهٔ فعلی را پیش از خروج حفاظت کنید.':'ذخیره تأیید نشد؛ تغییرات فعلی حفظ شده‌اند.'} description={String(storage.saveError||'')}/>}
+    {(storage.saveBlocked||storage.saveError)&&<Alert type="error" showIcon message={storage.saveBlocked?t('ذخیره مسدود است؛ دادهٔ فعلی را پیش از خروج حفاظت کنید.'):t('ذخیره تأیید نشد؛ تغییرات فعلی حفظ شده‌اند.')} description={String(storage.saveError||'')}/>}
     {storage.startupNotice&&<Alert type="warning" showIcon message={String(storage.startupNotice)}/>}
-    {loading?<div className="pb-loading" role="status"><Spin/><span>در حال بازیابی Workspace…</span></div>:!ready?<Alert type="warning" showIcon message="Workspace معتبر هنوز آماده نشده است. ابزارهای بازیابی در پایین در دسترس‌اند؛ دادهٔ آزمایشی جایگزین نشده است."/>:<SurfaceBoundary runtime={runtime} storageMessage={receiptStatus.surfaceMessage} key={route}>{route==='v355-data-profiles'?<QueryBuilder runtime={runtime}/>:route==='dashboard'?<Dashboard runtime={runtime}/>:route==='v76projects'?<Projects runtime={runtime}/>:<LegacyScreen runtime={runtime}/>}</SurfaceBoundary>}
+    {loading?<div className="pb-loading" role="status"><Spin/><span>{t('در حال بازیابی Workspace…')}</span></div>:!ready?<Alert type="warning" showIcon message="Workspace معتبر هنوز آماده نشده است. ابزارهای بازیابی در پایین در دسترس‌اند؛ دادهٔ آزمایشی جایگزین نشده است."/>:<SurfaceBoundary runtime={runtime} storageMessage={receiptStatus.surfaceMessage} key={route}>{route==='v355-data-profiles'?<QueryBuilder runtime={runtime}/>:route==='dashboard'?<Dashboard runtime={runtime}/>:route==='v76projects'?<Projects runtime={runtime}/>:<LegacyScreen runtime={runtime}/>}</SurfaceBoundary>}
     {auxiliary.map(node=><section className="pb-auxiliary" key={node.tagName+node.id}><Nodes nodes={[node]} runtime={runtime}/></section>)}
    </Layout.Content>
   </Layout>
-  <Drawer title="پورتفولیو" placement="right" open={mobileOpen} width={280} onClose={()=>setMobileOpen(false)} getContainer={()=>runtime.portals} className="pb-navigation-drawer"><Menu mode="inline" selectedKeys={[route]} items={items} onClick={({key})=>void navigate(key)}/></Drawer>
+  <Drawer title={t('پورتفولیو')} placement={isEnglish()?'left':'right'} open={mobileOpen} width={280} onClose={()=>setMobileOpen(false)} getContainer={()=>runtime.portals} className="pb-navigation-drawer"><Menu mode="inline" selectedKeys={[route]} items={items} onClick={({key})=>void navigate(key)}/></Drawer>
   <LegacyDialogs runtime={runtime}/>
   <LegacyContextMenus runtime={runtime}/>
   <InteractionDialog runtime={runtime}/>

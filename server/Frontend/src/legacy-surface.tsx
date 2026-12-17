@@ -1,3 +1,4 @@
+import {t} from './language';
 import React,{useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {createPortal} from 'react-dom';
 import {Alert,AutoComplete,Button,Checkbox,Collapse,Form,Input,InputNumber,Menu,Modal,Radio,Select,Slider,Table,Tag,Typography} from 'antd';
@@ -86,7 +87,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    }} onKeyUp={keyboard} onClick={event=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}}
    onContextMenu={contextCommand?event=>{
     event.stopPropagation();if(!runtime.fire(node,'contextmenu',undefined,event.nativeEvent))event.preventDefault();
-   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:commandLabel(node)}</Button>;
+   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:node.closest('.toolbar,.v223-project-buttons,.v223-projects-bar,.v223-pf-actions')?t(commandLabel(node)):commandLabel(node)}</Button>;
  }
  if(node instanceof HTMLSelectElement){
   return <Select ref={ref} id={visibleId} aria-label={title} disabled={node.disabled} showSearch optionFilterProp="label" mode={node.multiple?'multiple':undefined}
@@ -183,14 +184,17 @@ function LegacyTable({node,runtime}:{node:HTMLTableElement;runtime:PortfolioRunt
  const rows=[...node.rows],head=rows.find(row=>[...row.cells].every(c=>c.tagName==='TH'));
  const data=rows.filter(row=>row!==head&&row.parentElement?.tagName!=='THEAD').map(row=>({key:nodeKey(row),cells:[...row.cells],source:row}));
  const count=Math.max(head?.cells.length||0,...data.map(r=>r.cells.length),0);
- const columns=Array.from({length:count},(_,index)=>({key:String(index),title:head?.cells[index]?.textContent||'',
+ const columns=Array.from({length:count},(_,index)=>({key:String(index),title:t(head?.cells[index]?.textContent||''),
   render:(_value:unknown,row:typeof data[number])=>({children:<Nodes nodes={[...(row.cells[index]?.childNodes||[])]} runtime={runtime}/>,props:{colSpan:row.cells[index]?.colSpan||1,rowSpan:row.cells[index]?.rowSpan||1}})}));
  return <div className="pb-table"><Table size="small" columns={columns} dataSource={data} rowKey="key" pagination={false} scroll={{x:'max-content'}} sticky locale={{emptyText:'رکوردی وجود ندارد.'}}/></div>;
 }
 export function Nodes({nodes,runtime}:{nodes:Node[];runtime:PortfolioRuntime}){return <>{nodes.map(node=><NodeView node={node} runtime={runtime} key={nodeKey(node)}/>)}</>;}
 export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):React.ReactNode{
  const imperative=nativeMarkers.get(node);if(imperative)return <ImperativeSurface node={imperative} runtime={runtime}/>;
- if(node.nodeType===Node.TEXT_NODE)return node.textContent;
+ if(node.nodeType===Node.TEXT_NODE){
+  const value=node.textContent||'';
+  return node.parentElement?.matches('h1,h2,h3,legend,.toolbar button,.v223-project-buttons button')?t(value.trim()):value;
+ }
  if(node instanceof SVGElement)return <ImperativeSurface node={node as unknown as HTMLElement} runtime={runtime}/>;
  if(!(node instanceof HTMLElement))return null;
  if(isHidden(node)||['SCRIPT','STYLE','META','DATALIST','OPTION'].includes(node.tagName)||node.hasAttribute('data-pb-original'))return null;
@@ -228,7 +232,7 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
   return <section className="pb-print-preview-pages" tabIndex={0} aria-label="صفحات پیش‌نمایش؛ در صورت نیاز افقی پیمایش کنید"><div className="pb-print-paper-track" style={{minWidth:widest?'max(100%, '+widest+'px)':undefined}}>{children}</div></section>;
  }
  if(node instanceof HTMLTableElement)return <LegacyTable node={node} runtime={runtime}/>;
- if(node instanceof HTMLDetailsElement){const summary=node.querySelector(':scope > summary');return <Collapse className={workClasses(node)||undefined} size="small" ghost activeKey={node.open?['open']:[]} onChange={keys=>{node.open=keys.includes('open');node.dispatchEvent(new Event('toggle'));runtime.changed();}} items={[{key:'open',label:summary?.textContent||'جزئیات',children:<Nodes nodes={[...node.childNodes].filter(n=>n!==summary)} runtime={runtime}/>} ]}/>;}
+ if(node instanceof HTMLDetailsElement){const summary=node.querySelector(':scope > summary');return <Collapse className={workClasses(node)||undefined} size="small" ghost activeKey={node.open?['open']:[]} onChange={keys=>{node.open=keys.includes('open');node.dispatchEvent(new Event('toggle'));runtime.changed();}} items={[{key:'open',label:t(summary?.textContent||'جزئیات'),children:<Nodes nodes={[...node.childNodes].filter(n=>n!==summary)} runtime={runtime}/>} ]}/>;}
  if(node.tagName==='SUMMARY')return null;
  if(node.tagName==='FORM')return <Form layout="vertical" onFinish={()=>{node.dispatchEvent(new SubmitEvent('submit',{bubbles:true,cancelable:true}));runtime.changed();}}>{children}</Form>;
  if(node.tagName==='LABEL'){
@@ -400,5 +404,5 @@ export function LegacyContextMenus({runtime}:{runtime:PortfolioRuntime}){
  if(!menu)return null;
  const buttons=[...menu.querySelectorAll<HTMLButtonElement>('button')].filter(button=>!button.hidden);
  const x=Number(menu.dataset.v236X)||runtime.lastPointer.x,y=Number(menu.dataset.v236Y)||runtime.lastPointer.y;
- return <div data-pb-visible-control="" className="pb-context-menu" style={{left:Math.max(8,Math.min(innerWidth-272,x)),top:Math.max(8,Math.min(innerHeight-80,y))}}><Menu selectable={false} items={buttons.map((button,index)=>({key:String(index),label:commandLabel(button),disabled:button.disabled,danger:/danger/.test(button.className)}))} onClick={({key})=>runtime.fire(buttons[Number(key)],'click')}/></div>;
+ return <div data-pb-visible-control="" className="pb-context-menu" style={{left:Math.max(8,Math.min(innerWidth-272,x)),top:Math.max(8,Math.min(innerHeight-80,y))}}><Menu selectable={false} items={buttons.map((button,index)=>({key:String(index),label:t(commandLabel(button)),disabled:button.disabled,danger:/danger/.test(button.className)}))} onClick={({key})=>runtime.fire(buttons[Number(key)],'click')}/></div>;
 }
