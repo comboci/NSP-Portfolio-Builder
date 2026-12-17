@@ -1,0 +1,77 @@
+{
+  "task": "I18N-FR-069",
+  "timestamp": "2026-12-17T16:49:22.307Z",
+  "sourceCommit": "3d050aa535deeaf8bee21d4b5e5d84de3fcc6801",
+  "observedMainSha": "10f312083ea2d93642e02b14e01cfb67c77ebee6",
+  "status": "PASS",
+  "testedProduct": "V492",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "492.0.0",
+    "managedInputSha256": "9ed773c7ed89e068e79e1e2cccfcd986f76bc4dfadf9349db45b50479d06a7b6",
+    "editorInputSha256": "9fa800f0becdae50dba479f84b79223516cc294da0bd68f9b0c1d61e32e0fe9c",
+    "files": 16,
+    "runtime": "NOT_RUN"
+  },
+  "baseSourceCompared": [
+    [
+      "server/Editor/parts/scripts/v137-page-first-model.js",
+      "81cad3ef31089ebe0ba3ff0daeea2921b8a4e45d"
+    ],
+    [
+      "deployment.manifest.json",
+      "422b27e8927a4459e43fa1fb5b0ec36b343b28e9"
+    ],
+    [
+      "server/Frontend/package.json",
+      "6a1f7d09bda8d14a255dce96458d9dc74f11880a"
+    ],
+    [
+      "server/Frontend/package-lock.json",
+      "78ac61c5711668a058a7462eb48665d80dfbdb36"
+    ],
+    [
+      "server/NSP.Portfolio.Server.csproj",
+      "985e276e5c87fe996bdf833431d75ce5b280c305"
+    ]
+  ],
+  "browser": {
+    "output": [
+      {
+        "test": "fr069-en",
+        "caption": "Column order and collapsed branch arrow in ltr",
+        "sha256": "a3aaa21a89163179f2c18b661d1cb9bdf80a38d7c8ec19078fb67bd6017f7f66"
+      },
+      {
+        "test": "fr069-fa",
+        "caption": "Column order and collapsed branch arrow in rtl",
+        "sha256": "f81e4d8ad115a0aa8248ea8bae2f760866ba4481136c98e216cba46e775c8b01"
+      },
+      {
+        "test": "fr069-narrow",
+        "caption": "Stacked columns at 870 px without gallery clipping",
+        "sha256": "bfe467dde595a57dc34b82400e6516f72825b58abc0e959a1b9e5500e0325590"
+      }
+    ],
+    "en": {
+      "sideX": 254,
+      "galleryX": 620,
+      "direction": "ltr"
+    },
+    "fa": {
+      "sideX": 762,
+      "galleryX": 24,
+      "direction": "rtl"
+    },
+    "narrowWidth": 870,
+    "stackedWithoutClipping": true,
+    "sqliteIdentical": true,
+    "actualBrowser": true
+  },
+  "screenshots": [
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-069/fr069-en.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-069/fr069-fa.png",
+    "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/FR-069/fr069-narrow.png"
+  ],
+  "source": "Remove hard-coded RTL from the template library grid and use logical tree inset and aligned controls. Mirror only the collapsed expansion indicator in RTL. Chromium checked side vs gallery coordinates, logical indentation, focusable controls, two directions and 870 pixel stacked gallery; user content and SQLite unchanged."
+}
