@@ -845,6 +845,18 @@ const words:Record<string,string>={
  "گام Baseline در همین کادر (۰ خاموش)": "Baseline step in this text box (0 = off)",
  "فاصلهٔ حروف لاتین (px)": "Latin letter spacing (px)",
  "فاصلهٔ واژه (px)": "Word spacing (px)",
+ "افکت‌ها در پیش‌نمایش و مسیر چاپ نیز اعمال می‌شوند؛ PDF باید در ران‌تایم بررسی شود.": "Effects are applied in previews and printing. Check the rendered PDF in the running app.",
+ "انتخاب رنگ حاشیه": "Choose border color",
+ "رنگ حاشیه": "Border color",
+ "ضخامت حاشیه (px)": "Border width (px)",
+ "قدرت سایه (%)": "Shadow strength (%)",
+ "محو سایه (px)": "Shadow blur (px)",
+ "سایه عمودی (px)": "Vertical shadow (px)",
+ "سایه افقی (px)": "Horizontal shadow (px)",
+ "رنگ پس‌زمینه در قسمت‌های شفاف تصویر و فضای خالی کادر دیده می‌شود.": "The background color shows through transparent areas and empty frame space.",
+ "نمایش تصویر در کادر": "Image fit in frame",
+ "تعویض از کتابخانه فقط مرجع فایل تصویر را تغییر می‌دهد؛ کادر، Crop، ماسک، سایه، حاشیه و افکت‌ها حفظ می‌شوند. نسبت متفاوت به‌صورت پیش‌فرض کادر را با Fill پر می‌کند.": "Replacing from the library changes only the image file reference. The frame, crop, mask, shadow, border and effects are preserved. An image with a different aspect ratio fills the frame by default.",
+ "تعویض تصویر": "Replace image",
  "استایل پاراگراف · Typography": "Paragraph style · Typography",
  "الگو": "Preset",
  "بدون تغییر الگو": "Keep current preset",
@@ -1703,6 +1715,8 @@ function translateTools(host:HTMLElement,en:boolean){
  const defaultNameLabels='.v85-thumb-meta b > span[data-pb-default-name-en],.v223-pf-tree .v272-pf-name[data-pb-default-name-en],.v223-pf-tree .v225-page-link > span[data-pb-default-name-en],.v206-library [data-pb-template-group-name-en]';
  const pageUI=[defaultNameLabels,'.v283-pinbar > span','.v284-toolbar','.v284-toolbar [role="group"]','.v85-sidebar','.v85-sidebar-head > strong','.v85-sidebar-head > small','.v85-pages-bar > span','[data-v85-move]','[data-v85-page]','[data-v244-format]','.v283-dock-pin','.v283-edge-tab','.v287-current-page > span','.v288-edit-visible'].join(',');
  const propertyUI=[
+  '.object-inspector select[data-nsp-image-source] option[value]',
+  '.object-inspector select[data-nsp-image-source] + .pb-ant-island .ant-select-selection-item',
   '.ge07-paragraph label','.ge07-paragraph select option','.v20-segment > span','.v20-segmented[aria-label]',
   '.object-inspector :is(select[data-v13-property=fontFamily],select[data-v13-property=styleId],select[data-v93-link]) option[value=""]',
   '.object-inspector .v18-color-toggle','.object-inspector .v18-color-caption','.object-inspector .v18-color-current',
@@ -1788,6 +1802,14 @@ function translateTools(host:HTMLElement,en:boolean){
   return Object.hasOwn(dictionary,label)?dictionary[label]:!en&&Object.hasOwn(officePersian,label)?officePersian[label]:en&&label.startsWith(usedPrefix)?'Reassign these pages first — '+label.slice(usedPrefix.length):label;
  };
  function uiText(el:Element,label:string){
+  if(!en&&el.closest('[data-v16-panel=properties] .object-inspector')){
+   if(el.matches('select[data-nsp-image-source] option,select[data-nsp-image-source] + .pb-ant-island .ant-select-selection-item')){
+    if(label==='Image Library')return 'کتابخانهٔ تصاویر';
+    if(label==='Data Control')return 'کنترل داده';
+   }
+   if(label==='تعویض از کتابخانه فقط مرجع فایل تصویر را تغییر می‌دهد؛ کادر، Crop، ماسک، سایه، حاشیه و افکت‌ها حفظ می‌شوند. نسبت متفاوت به‌صورت پیش‌فرض کادر را با Fill پر می‌کند.')
+    return 'تعویض از کتابخانه فقط مرجع فایل تصویر را عوض می‌کند. کادر، برش، ماسک، سایه، حاشیه و جلوه‌ها حفظ می‌شوند. تصویر با نسبت متفاوت، به‌طور پیش‌فرض کادر را پر می‌کند.';
+  }
   if(!en&&el.closest('[data-v16-panel=properties] .ge07-paragraph')){
    if(label==='استایل پاراگراف · Typography')return 'سبک پاراگراف';
    if(label==='گام Baseline در همین کادر (۰ خاموش)')return 'گام خط پایه در همین کادر (۰ یعنی خاموش)';
@@ -1807,7 +1829,7 @@ function translateTools(host:HTMLElement,en:boolean){
     if(pageFont)return 'From page ('+pageFont[1]+')';
    }
    if(el.matches('.object-inspector .v18-color-toggle')){
-    const color=/^(انتخاب رنگ(?: متن| پس‌زمینهٔ عنصر)?)[؛;] (#[a-fA-F0-9]{3,8}|شفاف)$/.exec(label);
+    const color=/^(انتخاب رنگ(?: متن| پس‌زمینهٔ عنصر| حاشیه)?)[؛;] (#[a-fA-F0-9]{3,8}|شفاف)$/.exec(label);
     if(color)return lookup(color[1])+'; '+(color[2]==='شفاف'?'Transparent':color[2]);
    }
   }
