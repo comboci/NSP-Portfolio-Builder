@@ -1,0 +1,814 @@
+{
+  "task": "RR-285",
+  "scope": "Interim exact-source V441; not full final release qualification; existing strict FAIL remains",
+  "main": "fe81c20f3ee11a8b745978e9d74cd712fb6f487b",
+  "tree": "5ec88183acc379e58211ff0c3d38d48de5e117e2",
+  "V441product": "d7c9806312a4796892407015c0c423b461f97199",
+  "lineage": {
+    "fromV439": "bc6e99f4c6d474af5e7533bfa73d852614848e1b",
+    "exactNativeTrackedInputCount": 733,
+    "untouched": 727,
+    "changed": [
+      "deployment.manifest.json",
+      "server/Editor/parts/scripts/editor-engine.js",
+      "server/Editor/parts/scripts/v134-thumbnail-virtualization.js",
+      "server/Frontend/package-lock.json",
+      "server/Frontend/package.json",
+      "server/NSP.Portfolio.Server.csproj"
+    ],
+    "mainDeltaOnlyLedgerAndEvidence": [
+      "project evolution/Project-Evolution-V15.1.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-417/V441-native-observer/RR417-V439-V441-native-observer-lifecycle.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-417/V441-native-observer/RR417-V441-complete.patch",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-417/V441-native-observer/RR417-V441-source-lineage.json",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-417/V441-native-observer/actual-v439-dashboard.png",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-417/V441-native-observer/actual-v441-dashboard.png",
+      "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-417/V441-native-observer/actual-v441-reopened-thumbnails.png"
+    ],
+    "verifiedDeltas": [
+      "f853ac41c71c592a8e0bcec7f0fa507c8b060b2e",
+      "75847f6ab364758e15fd6320ab01e4a3335fdfd4",
+      "d1fd9a1cce2043e2bea7190481501db317a082dc",
+      "7f2e530a3c1a254b8f93db1b5ee16c2d78b2aad7",
+      "c0c095809d47990acea4845cd0872958f9e916f3",
+      "f09f7dd41cbd5019b91ddae652e074315ef4c83e"
+    ]
+  },
+  "build": {
+    "environment": ".NET SDK 10.0.100 Release, cached offline dependencies, native --verify-artifact (16 records each) and Node verifier both successful for all runs; server and synthetic Office loopback only in separate network namespace; no hosted CI",
+    "dlls": [
+      "7af88014d863483beb1278cb5cfbfa29705d14130c7f9ddcbafbfbae5f2ebb17",
+      "23082be730817ffa26d272d9926f1642f1a8f205ebd45ce1c4ca9feae20fefd3",
+      "8c4f31d1e1abfbc9e7c6b031d21944d566021bb94935a1ed12f5c28f8ec6f21d"
+    ],
+    "publishManifests": [
+      "563e866f04c1bcb97c131aa4614a3b013cd47624cc4bbd8ec599927ebb17dd57",
+      "cf5c8593a1a34afdaffcd5d273297fd70798e098679ba6c7d9f06bb7d5dade09",
+      "2ab62ca098c9a9285adb7505e017b51b2b277ee3dfa81e9ff55e1bc378f81514"
+    ],
+    "editorIdentity": "dc9822a7e555c000d7aa298776dd591f52d9df336b18d6a06e9fafd1630f8d8e",
+    "dllEqualityNotClaimed": "Different DLL/managed identity per ephemeral build; artifact target includes restored project.assets.json. Product source and assembled editor identity verified identical; no package binaries retained."
+  },
+  "firstVisual": {
+    "status": "OBSERVED",
+    "attempt": "all",
+    "artifactSHA256": "7af88014d863483beb1278cb5cfbfa29705d14130c7f9ddcbafbfbae5f2ebb17",
+    "seedSha": "398244a2af13a47012293db1433fa7112f3e505a4da97bfa87de297235fd1d40",
+    "results": {
+      "editor": [
+        {
+          "id": "nsp-illustrator-page-01",
+          "css": [
+            "1191px",
+            "842px"
+          ],
+          "rect": [
+            567,
+            197,
+            1191,
+            842
+          ],
+          "viewport": [
+            2660,
+            1450
+          ],
+          "hit": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "nsp-illustrator-page-02",
+          "css": [
+            "1191px",
+            "842px"
+          ],
+          "rect": [
+            567,
+            353,
+            1191,
+            842
+          ],
+          "viewport": [
+            2660,
+            1450
+          ],
+          "hit": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "nsp-illustrator-page-03",
+          "css": [
+            "1191px",
+            "842px"
+          ],
+          "rect": [
+            567,
+            304,
+            1191,
+            842
+          ],
+          "viewport": [
+            2660,
+            1450
+          ],
+          "hit": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "preflight": {
+        "summary": "0 خطا، 3 هشدار",
+        "previewIds": [
+          "nsp-illustrator-page-01",
+          "nsp-illustrator-page-02",
+          "nsp-illustrator-page-03",
+          "nspr-live-hotel-view"
+        ],
+        "displayedIssueRows": 3
+      },
+      "print": {
+        "acknowledgedWarnings": [
+          "تأیید عملیات\n3 هشدار پیش‌بررسی چاپ شناسایی شد. با این وضعیت چاپ ادامه پیدا کند؟\nانصراف\nتأیید"
+        ],
+        "acceptedNativeDialogs": [],
+        "frozenIds": [
+          "nsp-illustrator-page-01",
+          "nsp-illustrator-page-02",
+          "nsp-illustrator-page-03",
+          "nspr-live-hotel-view"
+        ],
+        "document": "V441-genuine-native-print.pdf",
+        "bytes": 2367600,
+        "sha256": "59fe8d33966fec141e31e1bf2723959b79a083326795b3643ea40442a2818a19"
+      },
+      "readOnlyAfterOpen": {
+        "before": 3,
+        "after": 3
+      },
+      "assetRows": [
+        {
+          "Sha256": "1f7a66fd080cb31b1b6f7978e926bc0938298b7d1518fc0cf0c77425ee97ae37",
+          "Bytes": 55652,
+          "MediaType": "image/jpeg"
+        },
+        {
+          "Sha256": "2b1133ff1bf88253007a58d6c0765d2c81b7ff90a4cb8e2d687041446694a753",
+          "Bytes": 39895,
+          "MediaType": "image/jpeg"
+        },
+        {
+          "Sha256": "2f4608fb6f91a24c767a33b72eabf272764136c916eb3884b7bf36610c7771f3",
+          "Bytes": 2690,
+          "MediaType": "image/png"
+        },
+        {
+          "Sha256": "d48f9b9457ebd2889b2a9d14dd98611b83901de938594367452404a5f3df8458",
+          "Bytes": 369296,
+          "MediaType": "image/jpeg"
+        },
+        {
+          "Sha256": "f5cc1b28625062b9963fa2c00af585caad8818fae8e3b428f09e94339b1a60dc",
+          "Bytes": 3256,
+          "MediaType": "image/png"
+        }
+      ]
+    },
+    "screenshots": [
+      {
+        "name": "00-original-zip-import-control",
+        "bytes": 62266,
+        "sha256": "97c1f177e80cfabdcf7fbbc97bb2ec8037a53b637a3586f23ac7f1e6ce5ccecf"
+      },
+      {
+        "name": "intro-1-V441-unoccluded",
+        "bytes": 893439,
+        "sha256": "89aa430b138025a8e33b95411b8e612ec7d396bcab873abe72da16d959285d89"
+      },
+      {
+        "name": "intro-2-V441-unoccluded",
+        "bytes": 149703,
+        "sha256": "be805a4fa8abb0f2c75c8218f0d01067c36034964617747d99972db08121c5e5"
+      },
+      {
+        "name": "intro-3-V441-unoccluded",
+        "bytes": 89509,
+        "sha256": "8c5a999fc2e82dd2d2e9fb95015a98d093d0b5553935064e5afeada00e62f02a"
+      },
+      {
+        "name": "04-actual-full-print-preview",
+        "bytes": 974761,
+        "sha256": "95fde5b13bd2a39ea473eb1d8af815d5eab04b2161def733c40849a338ee6f7f"
+      },
+      {
+        "name": "05-actual-preflight",
+        "bytes": 992958,
+        "sha256": "79da038ff237dfdb2de47c19a6d044caed79ddf6e926e836c256b5f509f37979"
+      },
+      {
+        "name": "06-confirmed-actual-preflight-warning",
+        "bytes": 847996,
+        "sha256": "8093ebacc907798e5c41e5cfc70e5a41e2408afc3e52fb7356cbf6a576286124"
+      }
+    ],
+    "network": [
+      {
+        "method": "POST",
+        "path": "/api/v1/transport/zip/import",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/workspace",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "health": {
+      "status": "ready",
+      "service": "NSP.Portfolio.Server",
+      "schema": 3,
+      "databaseProvider": "SQLite",
+      "version": "441.0.0",
+      "browserVersion": 441,
+      "protocol": "http",
+      "releaseId": null,
+      "commit": null
+    },
+    "browser": "151.0.7922.34",
+    "import": {
+      "status": 200,
+      "archiveSha": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
+      "before": 2,
+      "afterOpen": 3,
+      "authoredPages": [
+        {
+          "id": "nsp-illustrator-page-01",
+          "title": "Cover",
+          "objects": 52
+        },
+        {
+          "id": "nsp-illustrator-page-02",
+          "title": "About NSP Electronics",
+          "objects": 149
+        },
+        {
+          "id": "nsp-illustrator-page-03",
+          "title": "Our Portfolio",
+          "objects": 98
+        },
+        {
+          "id": "nspr-live-hotel-view",
+          "title": "Featured project - Office",
+          "objects": 3
+        }
+      ]
+    },
+    "integrity": "ok",
+    "foreignKeys": [],
+    "utc": "2026-12-17T00:47:14.177Z"
+  },
+  "secondVisual": {
+    "status": "OBSERVED",
+    "attempt": "all",
+    "artifactSHA256": "8c4f31d1e1abfbc9e7c6b031d21944d566021bb94935a1ed12f5c28f8ec6f21d",
+    "seedSha": "398244a2af13a47012293db1433fa7112f3e505a4da97bfa87de297235fd1d40",
+    "results": {
+      "editor": [
+        {
+          "id": "nsp-illustrator-page-01",
+          "css": [
+            "1191px",
+            "842px"
+          ],
+          "rect": [
+            567,
+            197,
+            1191,
+            842
+          ],
+          "viewport": [
+            2660,
+            1450
+          ],
+          "hit": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "nsp-illustrator-page-02",
+          "css": [
+            "1191px",
+            "842px"
+          ],
+          "rect": [
+            567,
+            304,
+            1191,
+            842
+          ],
+          "viewport": [
+            2660,
+            1450
+          ],
+          "hit": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "nsp-illustrator-page-03",
+          "css": [
+            "1191px",
+            "842px"
+          ],
+          "rect": [
+            567,
+            304,
+            1191,
+            842
+          ],
+          "viewport": [
+            2660,
+            1450
+          ],
+          "hit": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "preflight": {
+        "summary": "0 خطا، 3 هشدار",
+        "previewIds": [
+          "nsp-illustrator-page-01",
+          "nsp-illustrator-page-02",
+          "nsp-illustrator-page-03",
+          "nspr-live-hotel-view"
+        ],
+        "rows": [
+          "هشدار، صفحه 1: تصویر «عکس مستقل 13» پس از برش/بزرگ‌نمایی حدود 99 DPI در برابر هدف 150 دارد.",
+          "هشدار، صفحه 1: تصویر «عکس مستقل 14» پس از برش/بزرگ‌نمایی حدود 70 DPI در برابر هدف 150 دارد.",
+          "هشدار، صفحه 1: تصویر «عکس مستقل 15» پس از برش/بزرگ‌نمایی حدود 144 DPI در برابر هدف 150 دارد."
+        ],
+        "displayedIssueRows": 3
+      },
+      "print": {
+        "acknowledgedWarnings": [
+          "تأیید عملیات\n3 هشدار پیش‌بررسی چاپ شناسایی شد. با این وضعیت چاپ ادامه پیدا کند؟\nانصراف\nتأیید"
+        ],
+        "acceptedNativeDialogs": [],
+        "frozenIds": [
+          "nsp-illustrator-page-01",
+          "nsp-illustrator-page-02",
+          "nsp-illustrator-page-03",
+          "nspr-live-hotel-view"
+        ],
+        "document": "V441-genuine-native-print.pdf",
+        "bytes": 2367600,
+        "sha256": "14f0a0f08b5dd8722d88225b017c35e9751ae0993f962287e115b30f1aaed762"
+      },
+      "readOnlyAfterOpen": {
+        "before": 3,
+        "after": 3
+      },
+      "assetRows": [
+        {
+          "Sha256": "1f7a66fd080cb31b1b6f7978e926bc0938298b7d1518fc0cf0c77425ee97ae37",
+          "Bytes": 55652,
+          "MediaType": "image/jpeg"
+        },
+        {
+          "Sha256": "2b1133ff1bf88253007a58d6c0765d2c81b7ff90a4cb8e2d687041446694a753",
+          "Bytes": 39895,
+          "MediaType": "image/jpeg"
+        },
+        {
+          "Sha256": "2f4608fb6f91a24c767a33b72eabf272764136c916eb3884b7bf36610c7771f3",
+          "Bytes": 2690,
+          "MediaType": "image/png"
+        },
+        {
+          "Sha256": "d48f9b9457ebd2889b2a9d14dd98611b83901de938594367452404a5f3df8458",
+          "Bytes": 369296,
+          "MediaType": "image/jpeg"
+        },
+        {
+          "Sha256": "f5cc1b28625062b9963fa2c00af585caad8818fae8e3b428f09e94339b1a60dc",
+          "Bytes": 3256,
+          "MediaType": "image/png"
+        }
+      ]
+    },
+    "screenshots": [
+      {
+        "name": "00-original-zip-import-control",
+        "bytes": 62266,
+        "sha256": "97c1f177e80cfabdcf7fbbc97bb2ec8037a53b637a3586f23ac7f1e6ce5ccecf"
+      },
+      {
+        "name": "intro-1-V441-unoccluded",
+        "bytes": 893439,
+        "sha256": "89aa430b138025a8e33b95411b8e612ec7d396bcab873abe72da16d959285d89"
+      },
+      {
+        "name": "intro-2-V441-unoccluded",
+        "bytes": 149703,
+        "sha256": "be805a4fa8abb0f2c75c8218f0d01067c36034964617747d99972db08121c5e5"
+      },
+      {
+        "name": "intro-3-V441-unoccluded",
+        "bytes": 89509,
+        "sha256": "8c5a999fc2e82dd2d2e9fb95015a98d093d0b5553935064e5afeada00e62f02a"
+      },
+      {
+        "name": "04-actual-full-print-preview",
+        "bytes": 974761,
+        "sha256": "95fde5b13bd2a39ea473eb1d8af815d5eab04b2161def733c40849a338ee6f7f"
+      },
+      {
+        "name": "05-actual-preflight",
+        "bytes": 992958,
+        "sha256": "79da038ff237dfdb2de47c19a6d044caed79ddf6e926e836c256b5f509f37979"
+      },
+      {
+        "name": "06-confirmed-actual-preflight-warning",
+        "bytes": 847996,
+        "sha256": "8093ebacc907798e5c41e5cfc70e5a41e2408afc3e52fb7356cbf6a576286124"
+      }
+    ],
+    "network": [
+      {
+        "method": "POST",
+        "path": "/api/v1/transport/zip/import",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/workspace",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "health": {
+      "status": "ready",
+      "service": "NSP.Portfolio.Server",
+      "schema": 3,
+      "databaseProvider": "SQLite",
+      "version": "441.0.0",
+      "browserVersion": 441,
+      "protocol": "http",
+      "releaseId": null,
+      "commit": null
+    },
+    "browser": "151.0.7922.34",
+    "import": {
+      "status": 200,
+      "archiveSha": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
+      "before": 2,
+      "afterOpen": 3,
+      "authoredPages": [
+        {
+          "id": "nsp-illustrator-page-01",
+          "title": "Cover",
+          "objects": 52
+        },
+        {
+          "id": "nsp-illustrator-page-02",
+          "title": "About NSP Electronics",
+          "objects": 149
+        },
+        {
+          "id": "nsp-illustrator-page-03",
+          "title": "Our Portfolio",
+          "objects": 98
+        },
+        {
+          "id": "nspr-live-hotel-view",
+          "title": "Featured project - Office",
+          "objects": 3
+        }
+      ]
+    },
+    "integrity": "ok",
+    "foreignKeys": [],
+    "utc": "2026-12-17T00:50:14.263Z"
+  },
+  "pdfIndependent": "Both native Chromium PDFs: 4 pages A4 landscape 841.92 x 594.96 pt, LiberationSans embedded subset with Unicode, no printer service. A browser print hook only captures the native print invocation to avoid an OS driver; actual frozen DOM printed by Chromium. Binary digests differ, no byte equivalence claimed.",
+  "officeAttempt1": "Harness stopped at readiness before Kestrel/browser; isolated sentinel and data directory missing from initial assembly, corrected before retry",
+  "officeAttempt2": {
+    "status": "NOT_FINISHED",
+    "attempt": "all",
+    "artifactSHA256": "23082be730817ffa26d272d9926f1642f1a8f205ebd45ce1c4ca9feae20fefd3",
+    "seedSha": "8ed7d459e3bbe12c87bfab7f9d2a11a6214028b910705b6e062422b247af109e",
+    "results": {
+      "storage": {
+        "initial": 4,
+        "final": 6,
+        "source": {
+          "provider": "NSPOffice",
+          "profileId": "query-862be455-274f-58c3-abf0-7230046d48b0",
+          "kind": "query",
+          "revision": "96b4051f-11c0-57dd-ba63-379e200cbab7"
+        },
+        "expectedIds": [
+          "1001",
+          "1002",
+          "1003",
+          "1004",
+          "1005",
+          "1006",
+          "1007",
+          "1008",
+          "1009",
+          "1010",
+          "1011",
+          "1012",
+          "1013",
+          "1014",
+          "1015",
+          "1016",
+          "1017",
+          "1018",
+          "1019",
+          "1020",
+          "1021",
+          "1022",
+          "1023",
+          "1024",
+          "1025",
+          "1026",
+          "1027",
+          "1028",
+          "1029",
+          "1030",
+          "1031",
+          "1032",
+          "1033",
+          "1034",
+          "1035",
+          "1036",
+          "1037",
+          "1038",
+          "1039",
+          "1040"
+        ],
+        "rawOne": {
+          "recordId": "1001",
+          "projectId": "1001",
+          "hotelName": "QA Hotel 01 source fallback",
+          "projectName": "QA Hotel 01 source fallback",
+          "countryCode": null,
+          "country": null,
+          "cityFa": null,
+          "provinceFa": null,
+          "latitude": null,
+          "longitude": null,
+          "stars": null,
+          "projectYear": null,
+          "description": "",
+          "lastModified": "2026-12-15T00:00:00Z",
+          "implementedSystems": null
+        },
+        "rawTwo": {
+          "recordId": "1002",
+          "projectId": "1002",
+          "hotelName": "QA HOTEL 02",
+          "projectName": "QA HOTEL 02",
+          "countryCode": "IR",
+          "country": "ایران",
+          "cityFa": "تهران",
+          "provinceFa": "تهران",
+          "latitude": null,
+          "longitude": null,
+          "stars": 3,
+          "projectYear": 0,
+          "description": "Synthetic project 2",
+          "lastModified": "2026-12-15T00:00:00Z",
+          "implementedSystems": [
+            "GRMS"
+          ]
+        },
+        "pages": 43,
+        "fixedSha": "999ac4be8e456764e8694a4ff08e38b426801ef40938e8c7c90c9d8a1b7c9e74",
+        "snapshotSHA": "633d28b93b79466582b5b60dad3dfde140340f7252894a7863b5179ecdb73203",
+        "unchangedAssetHashes": [
+          "1f7a66fd080cb31b1b6f7978e926bc0938298b7d1518fc0cf0c77425ee97ae37",
+          "2b1133ff1bf88253007a58d6c0765d2c81b7ff90a4cb8e2d687041446694a753",
+          "2f4608fb6f91a24c767a33b72eabf272764136c916eb3884b7bf36610c7771f3",
+          "d48f9b9457ebd2889b2a9d14dd98611b83901de938594367452404a5f3df8458",
+          "f5cc1b28625062b9963fa2c00af585caad8818fae8e3b428f09e94339b1a60dc"
+        ]
+      },
+      "report": {
+        "rowOne": "Record 1001 — Stars, Year, City, Province, Country, Coordinates, Description, Implemented systems, Photo not available in snapshot",
+        "rowTwo": "Record 1002 — Coordinates, Photo not available in snapshot",
+        "labels": [
+          "Stars",
+          "Year",
+          "City",
+          "Province",
+          "Country",
+          "Coordinates",
+          "Description",
+          "Implemented systems",
+          "Photo not available in snapshot"
+        ],
+        "expectedIds": [
+          "1001",
+          "1002",
+          "1003",
+          "1004",
+          "1005",
+          "1006",
+          "1007",
+          "1008",
+          "1009",
+          "1010",
+          "1011",
+          "1012",
+          "1013",
+          "1014",
+          "1015",
+          "1016",
+          "1017",
+          "1018",
+          "1019",
+          "1020",
+          "1021",
+          "1022",
+          "1023",
+          "1024",
+          "1025",
+          "1026",
+          "1027",
+          "1028",
+          "1029",
+          "1030",
+          "1031",
+          "1032",
+          "1033",
+          "1034",
+          "1035",
+          "1036",
+          "1037",
+          "1038",
+          "1039",
+          "1040"
+        ]
+      },
+      "cards": {
+        "source1001": {
+          "text": "QA Hotel 01 source fallback@font-face{font-family:\"NSP-Bahnschrift-40a691c43df4\";src:local(\"Myriad Pro\"),local(\"Arial\")}@font-face{font-family:\"NSP-SourceSansPro-Bold-4348aa111ddb\";src:local(\"Myriad Pro\"),local(\"Arial\")}40102030405060708090100110120130140150160170180190200210220230240250260270280290mm0102030405060708090100110120130140150160170180190200",
+          "images": 0,
+          "hit": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "source1002": {
+          "text": "QA HOTEL 02★ ★ ★تهران, ایرانYear:0GRMS\nGuest Room\nManagement System@font-face{font-family:\"NSP-Bahnschrift-40a691c43df4\";src:local(\"Myriad Pro\"),local(\"Arial\")}@font-face{font-family:\"NSP-SourceSansPro-Bold-4348aa111ddb\";src:local(\"Myriad Pro\"),local(\"Arial\")}50102030405060708090100110120130140150160170180190200210220230240250260270280290mm0102030405060708090100110120130140150160170180190200",
+          "images": 1,
+          "hit": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      },
+      "reload": {
+        "revision": 6,
+        "exact": true,
+        "fixedCoverImages": 3
+      }
+    },
+    "screenshots": [
+      {
+        "name": "01-native-selected-source-before-load",
+        "bytes": 1146106,
+        "sha256": "bc3b07688fa3c54153e7ae52f4a79e987e6a8cf7a3882b3fd98603d7ed5acdea"
+      },
+      {
+        "name": "02-real-visible-gap-list-record-1001",
+        "bytes": 1258072,
+        "sha256": "178d83dd240e7699f5c358983f912ae3cd67a1c6aa411ad70d6cb9fa1b39d962"
+      },
+      {
+        "name": "03-source-1001-fallback-no-empty-year",
+        "bytes": 24286,
+        "sha256": "1639a68d3bcfaf7f378e2ffa94b024b0fc36a3fabb17d2e0033c2c9b2fea841a"
+      },
+      {
+        "name": "04-source-1002-literal-year-zero",
+        "bytes": 32974,
+        "sha256": "773a81334cae6ff8fea5cd2158022c4b6b8fbf50612e37d95a1954c37f41d434"
+      },
+      {
+        "name": "05-original-fixed-cover-still-usable",
+        "bytes": 893369,
+        "sha256": "4f486b3bf61a2ca1e80ffd3d714b272627490270f2005cba5e7b3f65e16cc7b2"
+      },
+      {
+        "name": "06-missing-report-survives-reload",
+        "bytes": 1255480,
+        "sha256": "6bcdd3c90fe516387931e95defcb7dfd423d0a5b2c6270395f05302578d49a8c"
+      },
+      {
+        "name": "07-explicit-refresh-visible",
+        "bytes": 1255480,
+        "sha256": "6bcdd3c90fe516387931e95defcb7dfd423d0a5b2c6270395f05302578d49a8c"
+      }
+    ],
+    "network": [
+      {
+        "method": "POST",
+        "path": "/api/v1/office-query/snapshot",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/workspace",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/workspace",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "health": {
+      "status": "ready",
+      "service": "NSP.Portfolio.Server",
+      "schema": 3,
+      "databaseProvider": "SQLite",
+      "version": "441.0.0",
+      "browserVersion": 441,
+      "protocol": "http",
+      "releaseId": null,
+      "commit": null
+    },
+    "seed": {
+      "baseRevision": 3,
+      "baseMode": "live",
+      "testMode": "static",
+      "contextId": "46de9611-91ed-50bc-9faa-8d4777dbee67",
+      "originalPortfolio": "00d2d507-b184-526d-8a43-5cfede83264e"
+    },
+    "browser": "151.0.7922.34"
+  },
+  "officeTail": "After successful Load Data and reload, actual ordinary visible Refresh click hit 12.5s Playwright action bound; corresponding POST response was not seen in 45s. Unhandled response wait ended harness. No underlying product cause established; subsequent extended checks and final whole-office run integrity check NOT_RUN. No further identical attempts.",
+  "strictUnrun": [
+    "Full final build RR284 and exact-final SHA E2E",
+    "PB login/logout, separate complete create-edit-delete and backup restore on final product",
+    "Named 5-star and 3-star PDF variants and 43-page print stress (40-record derived model observed, no print attempted)",
+    "Clean PDF preflight without image warnings",
+    "Windows/IIS/production/real Office and physical printer"
+  ],
+  "photos": [
+    {
+      "filename": "rr285-visible-report.png",
+      "bytes": 7964,
+      "sha256": "c468b073609212db3cbdb1a4e8703d084f73d0f9e36df1e4c7ed824fe555e7ce",
+      "git": "7b91ad7e9ea8123f343c8ebe7104bab3f7377f00"
+    },
+    {
+      "filename": "rr285-preflight-header.png",
+      "bytes": 1744,
+      "sha256": "123192207246c7b2afe03426cfe89e97589f41dd8d1bd057fe928cc837b71c7d",
+      "git": "17617acf23021aaba60d69521519a43ad00b7283"
+    },
+    {
+      "filename": "rr285-import-title.png",
+      "bytes": 4305,
+      "sha256": "59b2baf21bcde7a657a5bb7845808902a329eda5a9e74c61494021f5fcebf526",
+      "git": "f2117f7ff28dc37bf98a34c1c98017f2e989c081"
+    }
+  ],
+  "photoQualification": "Three linked screenshot crops captured directly by Playwright locator screenshot on the corresponding actual view; broader screenshots captured and hashed in receipts but not retained after ephemeral runner; no fabricated images."
+}

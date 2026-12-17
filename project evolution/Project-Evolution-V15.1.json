@@ -11489,7 +11489,7 @@
         "On final SHA repeat login, create/edit/delete, save/reload, all/5-star/3-star queries, actual Resume 3 refresh/images/PDF and backup restore.",
         "Capture the actual outcome against the expected result and attach evidence; if defective, reproduce on baseline, repair narrowly and rerun."
       ],
-      "observed": "Fresh interim V400: real project rename, simulator query and original Resume3 import, and 43-page verified Chromium PDF pass their scoped controls. Strict final E2E gate remains unaccepted (271 warnings and two current variant runs pending RR-364; remaining fixes). Browser screenshots independently captured and Library index follows.",
+      "observed": "Exact V441 interim native build and actual Chromium passed original hash-verified Resume3 import and 4-page A4 landscape PDF with embedded Unicode LiberationSans. Preflight 0 errors and 3 image-resolution warnings at 99/70/144 DPI versus 150; five asset rows and direct SQLite rev2→3 stable on print. Owned isolated Office Load Data actual snapshot HTTP200 persisted 40 expected IDs and 43 derived pages at rev4→6; fixed pages and asset hashes unchanged, fallback and literal zero intact, reload verified. Explicit second Refresh had no observed corresponding response in 45 seconds; no cause attributed. Full final-build E2E, login/full CRUD, restore and 5-star/3-star variants not run. Strict FAIL retained; no code change.",
       "expected": "Final candidate reproduces required expected outputs; no carried-forward stale success.",
       "severity": "high",
       "source_commit": "b2ff30f8e36a5518b8129aa5b54b5dded2565325",
@@ -11504,7 +11504,11 @@
       ],
       "evidence_required": "commands and environment + actual results + applicable browser screenshot/trace, API receipt, SQLite verification and artifact hashes",
       "evidence": [
-        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-285/manifest.json"
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-285/manifest.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-285/V441-interim/RR285-V441-interim-native-critical-paths.json",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-285/V441-interim/rr285-visible-report.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-285/V441-interim/rr285-preflight-header.png",
+        "project evolution/evidence/PB-V369-SIM-AUDIT-01/RR-285/V441-interim/rr285-import-title.png"
       ],
       "owner_verification": {
         "status": "pending",
@@ -11514,7 +11518,8 @@
         "notes": "Simulator qualification does not imply live Office, production, IIS or owner acceptance."
       },
       "created_at": "2026-12-15",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-17",
+      "notes": "Interim scoped witness only, not a final acceptance decision."
     },
     {
       "id": "RR-286",
@@ -18461,7 +18466,7 @@
     "runbook": "project evolution/PB-V369-SIM-AUDIT-01-RUNBOOK.md",
     "fixture": "project evolution/PB-V369-SIM-AUDIT-01-FIXTURE.json",
     "policy": "One task at a time; start next immediately on evidence checkpoint. No artificial 5-minute wait. Blocked prerequisites block only dependent tests; continue runnable independent source tasks and revisit blockers. Runtime acceptance means isolated simulator only. Owner acceptance remains pending.",
-    "current_task": "RR-417",
+    "current_task": "RR-285",
     "execution_summary": {
       "PASS": 292,
       "BLOCKED": 11,
