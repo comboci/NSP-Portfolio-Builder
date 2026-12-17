@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-105",
+  "observedMainSha": "ebc84b0a67a732ac13d004d91be8222fe58fa996",
+  "timestamp": "2026-12-17T20:20:32.193Z",
+  "version": "V524",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "524.0.0",
+    "managedInputSha256": "e3da52c56f5cb2a00bf941ffbd8c2d2b37563ddd0bff2b65732c9f3ff029250b",
+    "editorInputSha256": "1cd2a8aecc5685a2930777111f2d89fd0758454c25723530338d27b3a76ab63f",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "f10fb893e9ddacc56878f80d6637d4ff1c224a6cb7cd185de629aac021bbb049"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr105-en-catalog-enums",
+        "caption": "System headers and three approved status labels are actually rendered in English.",
+        "sha256": "494d554a95b7dcf5035026b9d3c9220b384a4a5940d397dd43f439fc4663c524"
+      },
+      {
+        "test": "fr105-fa-catalog-enums",
+        "caption": "The same schema states render in Persian; user decision text remains separate.",
+        "sha256": "004fff4da6b3443abfec7b261fe120d28e16e2d8b216b05ed714bcdaf3a9df04"
+      }
+    ],
+    "roleAndObjectiveBothLocales": true,
+    "openApprovedProposedBothLocales": true,
+    "knownEnumPresentationOnly": true,
+    "noSQLitePayloadOrRevisionChange": true
+  },
+  "source": [
+    "server/Editor/parts/scripts/v261-editorial-sections.js (separates semantic role and status from authored text)",
+    "server/Frontend/src/legacy-surface.tsx (exact allowlisted visual schema labels)"
+  ],
+  "files": [
+    {
+      "path": "server/Editor/parts/scripts/v261-editorial-sections.js",
+      "before": "b42144f4e6509011c8606a974cc25fa21c850db1"
+    },
+    {
+      "path": "server/Frontend/src/legacy-surface.tsx",
+      "before": "b712b3f84b733ba39b868633a9e59f0c3e3f9f2b"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "497d1dd96895b66c6d496cc4b642e89b405b7417"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "43f36c30e8389a1f3392cc3805856babe1e5d301"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "625485cc3d7c9dffa7912d27dc956de8eb53e2a6"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "fc1b85287ba6c44d5fec5d0baba61c57763b5b68"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr105-en-catalog-enums.png",
+      "sha256": "494d554a95b7dcf5035026b9d3c9220b384a4a5940d397dd43f439fc4663c524",
+      "caption": "System headers and three approved status labels are actually rendered in English."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr105-fa-catalog-enums.png",
+      "sha256": "004fff4da6b3443abfec7b261fe120d28e16e2d8b216b05ed714bcdaf3a9df04",
+      "caption": "The same schema states render in Persian; user decision text remains separate."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

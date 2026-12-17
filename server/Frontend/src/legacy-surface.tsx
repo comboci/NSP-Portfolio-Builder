@@ -198,6 +198,20 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  if(node.nodeType===Node.TEXT_NODE){
   const value=node.textContent||'';
   const parent=node.parentElement;
+  if(parent instanceof HTMLElement&&parent.closest('.nsp-es-panel')){
+   const detail=parent.dataset.pbCatalogDetailCaption;
+   if(isEnglish()&&detail==='role')return 'Role:';
+   if(isEnglish()&&detail==='objective')return 'Objective:';
+   if(isEnglish()&&parent.hasAttribute('data-pb-catalog-kind')){
+    const kind=parent.dataset.pbCatalogKind;
+    return kind==='physical_cover'?'Independent physical cover (no page number)':kind==='system_chapter'?'System chapter':'Catalog section';
+   }
+   if(parent.hasAttribute('data-pb-catalog-item-status')){
+    const known:Readonly<Record<string,readonly [string,string]>>={open:['Open','باز'],approved:['Approved','تأییدشده'],proposed:['Proposed','پیشنهادی'],draft:['Draft','پیش‌نویس']};
+    const code=value.trim().replace(/^·\s*/,'');
+    if(Object.hasOwn(known,code))return ' · '+known[code][isEnglish()?0:1];
+   }
+  }
   if(parent instanceof HTMLElement&&parent.matches('.nsp-es-panel [data-pb-catalog-intro]')){
    const part=parent.dataset.pbCatalogIntro;
    if(part==='title')return isEnglish()?'NSP Catalog Sections':value;

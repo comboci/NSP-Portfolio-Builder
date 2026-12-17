@@ -81,14 +81,14 @@
  function bullets(items,empty){
   if(!Array.isArray(items)||!items.length)return '<p class="nsp-es-muted">'+htmlEsc(empty||"هنوز ثبت نشده است.")+'</p>';
   return '<ul class="nsp-es-bullets">'+items.map(item=>'<li>'+htmlEsc(asText(item))+
-   (item&&item.status?'<small> · '+htmlEsc(item.status)+'</small>':"")+'</li>').join("")+'</ul>';
+   (item&&item.status?'<small data-pb-catalog-item-status> · '+htmlEsc(item.status)+'</small>':"")+'</li>').join("")+'</ul>';
  }
  function detail(item){
   const label=item.kind==="physical_cover"?"جلد فیزیکی مستقل — فاقد شمارهٔ صفحه":item.kind==="system_chapter"?"فصل سیستم":"سکشن کاتالوگ";
-  if(!doc)return '<div class="nsp-es-detail">' + (item.purpose_fa?'<p><b>هدف:</b> '+htmlEsc(item.purpose_fa)+'</p>':"")+(Array.isArray(item.content_examples_fa)?'<section><h4>نمونه‌های محتوا</h4>'+bullets(item.content_examples_fa)+'</section>':"")+'<p>برای نمایش تصمیم‌ها و داده‌های کامل فایل اصلی <code>SECTIONS_STRUCTURE.json</code> را بارگذاری کنید. فهرست و جابه‌جایی ترتیب هم‌اکنون فعال است.</p></div>';
+  if(!doc)return '<div class="nsp-es-detail">' + (item.purpose_fa?'<p><b data-pb-catalog-detail-caption="objective">هدف:</b> '+htmlEsc(item.purpose_fa)+'</p>':"")+(Array.isArray(item.content_examples_fa)?'<section><h4>نمونه‌های محتوا</h4>'+bullets(item.content_examples_fa)+'</section>':"")+'<p>برای نمایش تصمیم‌ها و داده‌های کامل فایل اصلی <code>SECTIONS_STRUCTURE.json</code> را بارگذاری کنید. فهرست و جابه‌جایی ترتیب هم‌اکنون فعال است.</p></div>';
   return '<div class="nsp-es-detail">'+
-   '<p><b>نقش:</b> '+htmlEsc(label)+(item.content_level?' · '+htmlEsc(item.content_level):"")+'</p>'+
-   '<p><b>هدف:</b> '+htmlEsc(item.purpose_fa||"—")+'</p>'+
+   '<p><b data-pb-catalog-detail-caption="role">نقش:</b> <span data-pb-catalog-kind="'+htmlEsc(item.kind)+'">'+htmlEsc(label)+'</span>'+(item.content_level?' · '+htmlEsc(item.content_level):"")+'</p>'+
+   '<p><b data-pb-catalog-detail-caption="objective">هدف:</b> '+htmlEsc(item.purpose_fa||"—")+'</p>'+
    '<div class="nsp-es-detail-grid">'+
     '<section><h4>داده‌های مورد نیاز</h4>'+bullets(item.required_data,"داده‌ای تعریف نشده است.")+'</section>'+
     '<section><h4>تصمیم‌های شما</h4>'+bullets(item.user_decisions_fa)+'</section>'+
