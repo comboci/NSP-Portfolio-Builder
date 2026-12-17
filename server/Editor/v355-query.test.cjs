@@ -359,6 +359,12 @@ async function auditRestoreMigration(querySource,storageSource,assert){
  // Execute the authored detached planner, not an inline approximation.
  const start=storageSource.indexOf('function prepareWorkspaceReplacement(payload){'),restoreAt=storageSource.indexOf('async function restore(payload,confirmed=false){',start),end=storageSource.indexOf('reset=async function()',restoreAt);
  assert.ok(start>=0&&restoreAt>start&&end>restoreAt);
+ // The extracted restore entry point closes over the production confirmation
+ // adapter. Include its authored source rather than replacing the decision.
+ const confirmAt=storageSource.indexOf('const recoveryText='),confirmEnd=storageSource.indexOf('const transport=',confirmAt);
+ assert.ok(confirmAt>=0&&confirmEnd>confirmAt);
+ const restoreConfirmSource=storageSource.slice(confirmAt,confirmEnd);
+
  const boot=read('parts/scripts/app-bootstrap.js'),scenesAt=boot.indexOf('function backupScenes('),scenesEnd=boot.indexOf('// Check portable dependency identity',scenesAt);
  assert.ok(scenesAt>=0&&scenesEnd>scenesAt);
  const backupScenes=new Function(boot.slice(scenesAt,scenesEnd)+'\nreturn backupScenes;')();
@@ -367,7 +373,7 @@ async function auditRestoreMigration(querySource,storageSource,assert){
  const V={nsp:logic,flushStorage:async()=>{},blockMutationRecovery:()=>{V.saveBlocked=true;},media:{clearLibraryHistory:()=>{}},requireNoPendingDiskOperation:async()=>{}};
  const environment=new Function('V','initial','normalizeRestoreWorkspace','v78GlobalFields','v13Copy','backupScenes','hasUnsavedTemplateDraft','confirm','v290RestoreSummary','cover','document','save','createBrowserBackup','write','v13ResetEditorContext','status','render',
   "let state=initial,ready=true,browserRevision=1,revision=1,lastPayload='',selected=null,vGeLegacyFullSaveRequired=false,completed=0,lastError='',recoveryCode='';const failedWrites=new Map();\n"+
-  storageSource.slice(storageSource.indexOf('function writeErrorCode('),storageSource.indexOf('function v136ErrorCode('))+'\n'+storageSource.slice(start,end)+'\nreturn {restore,state:()=>state};')(
+  restoreConfirmSource+'\n'+storageSource.slice(storageSource.indexOf('function writeErrorCode('),storageSource.indexOf('function v136ErrorCode('))+'\n'+storageSource.slice(start,end)+'\nreturn {restore,state:()=>state};')(
   V,owner,JSON.parse,['globalQueries'],v=>JSON.parse(JSON.stringify(v)),backupScenes,()=>false,()=>accept,()=>'',{remove(){},textContent:''},{body:{appendChild(){}},querySelector(){return null;}},
   ()=>{events.push('save-current');return true;},async()=>{events.push('backup-current');},async payload=>{events.push('write');if(uncertain)throw Object.assign(Error('no definitive receipt'),{code:'WRITE_UNCERTAIN'});if(failWrite)throw Error('simulated write rejection');writes.push(JSON.parse(payload));},
   ()=>{},()=>{},()=>{});
@@ -384,6 +390,10 @@ async function auditRestoreMigration(querySource,storageSource,assert){
  }finally{logic.prepareRestoredQueries=realPrepare;}
  assert.equal(environment.state(),owner);assert.deepEqual(events,[]);assert.deepEqual(writes,[]);
  accept=false;await environment.restore(raw);assert.equal(writes.length,0);assert.equal(events.length,0);assert.equal(environment.state(),owner);
+ let confirmedInUi=0;
+ V.ui={confirmAsync:async()=>{confirmedInUi++;return false;}};
+ accept=true;await environment.restore(raw);assert.equal(confirmedInUi,1);assert.equal(writes.length,0);assert.equal(events.length,0);assert.equal(environment.state(),owner);
+ delete V.ui;
  accept=true;failWrite=true;await assert.rejects(()=>environment.restore(raw,true),/simulated write rejection/);
  assert.equal(writes.length,0);assert.equal(environment.state(),owner);assert.equal(JSON.stringify(owner),old);
  failWrite=false;uncertain=true;
