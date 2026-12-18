@@ -311,7 +311,9 @@
    .map(g=>g.name.trim().toLocaleLowerCase()));
   let n=1,proposal='';
   do{proposal='گروه جدید '+n.toLocaleString('fa-IR');n++;}while(siblingNames.has(proposal.toLocaleLowerCase()));
-  const name=prompt(parent?'نام زیرگروه در «'+parent.name+'»:':'نام گروه اصلی جدید:',proposal);
+  const fallback=parent?'نام زیرگروه در «'+parent.name+'»:':'نام گروه اصلی جدید:';
+  const display=V.ui?.templateWorkflowText?.('new-folder',parent?{name:systemGroupDisplayEn(parent)}:{});
+  const name=prompt(display??fallback,proposal);
   if(!name?.trim())return;
   const clean=name.trim();
   if(clean.length>80)return alert('نام گروه حداکثر ۸۰ نویسه است.');
@@ -337,7 +339,9 @@
   if(!allowed())return;const g=group(id);if(!g)return;
   const possible=[{id:null,name:'گروه‌بندی قالب‌ها (ریشه)'},
    ...groups().filter(p=>!groupWithin(p.id,id)).map(p=>({id:p.id,name:groupPath(p.id).join(' / ')}))];
-  const pick=prompt('انتقال «'+g.name+'» به زیر کدام گروه؟\n'+possible.map((p,i)=>(i+1)+' — '+p.name).join('\n'),
+  const root=V.ui?.templateWorkflowText?.('folder-root',{})??possible[0].name;
+  const display=V.ui?.templateWorkflowText?.('move-folder',{name:systemGroupDisplayEn(g),groups:possible.map(p=>p.id?groupPath(p.id,true).join(' / '):root)});
+  const pick=prompt(display??('انتقال «'+g.name+'» به زیر کدام گروه؟\n'+possible.map((p,i)=>(i+1)+' — '+p.name).join('\n')),
    String(Math.max(1,possible.findIndex(p=>p.id===(g.parentId||null))+1)));
   if(pick===null)return;
   const next=possible[Number(pick)-1];if(!next)return alert('مقصد نامعتبر است.');
@@ -351,7 +355,7 @@
   if(groups().length<=1)return alert('حداقل یک گروه قالب باید باقی بماند.');
   if(groups().some(child=>child.parentId===id))return alert('ابتدا زیرگروه‌های این گروه را جابه‌جا یا حذف کنید.');
   if(templates().some(t=>t.categoryId===id))return alert('ابتدا قالب‌های این گروه را جابه‌جا یا حذف کنید.');
-  if(!confirm('گروه خالی «'+g.name+'» حذف شود؟'))return;
+  if(!confirm(V.ui?.templateWorkflowText?.('delete-folder',{name:systemGroupDisplayEn(g)})??('گروه خالی «'+g.name+'» حذف شود؟')))return;
   const before=groups().slice();
   state.templateCategories=groups().filter(x=>x.id!==id);
   if(await persist(()=>{state.templateCategories=before;})){
