@@ -1,0 +1,95 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "e646398e3ae906db04d1c4d3703d2c4107816e82",
+  "version": "V574",
+  "timestamp": "2026-12-18T03:59:41.319Z",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "574.0.0",
+    "managedInputSha256": "671e7d84f70b66941568b95e08c7b4d0e1cc0b60118092eae7d24824f482feda",
+    "editorInputSha256": "5a5955cdaa6fb86f0394743cb976705ff0c95ec2baab94cf5fbec9c09811987c",
+    "files": 16,
+    "runtime": "V574 Chromium and isolated SQLite evaluated separately",
+    "serverSha256": "dc93dc5e883b5f95a0bfde0175673a384e1a273b646fead4d6ac958a4b279a0f"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr164af-pointer-crop-before-save",
+        "caption": "Pointer moved the crop handle on the four-color fixture while SQLite remained unchanged.",
+        "sha256": "1d48629248ddbb16878169480436e959e55d4b7b796032b35dff7dea0353d594"
+      },
+      {
+        "test": "fr164af-pointer-crop-saved",
+        "caption": "Crop confirmation persisted non-destructive metadata and retained original asset bytes.",
+        "sha256": "af659dc48c04a75a6ded544ffd9586548a0bea1c4cf82bc7a7be46c8ecb17b9b"
+      },
+      {
+        "test": "fr164af-fa-single-crop-title",
+        "caption": "Persian Crop dialog with a single accessible title after prior real crop save.",
+        "sha256": "566d89f96a9180014184a6fa073062e360f613ea8db3f30ec2bfc8d2785aa5a0"
+      }
+    ],
+    "explicitConfirmationBeforeWrite": true,
+    "singleCropTitleInBothLanguages": true,
+    "nonDestructivePointerCropPersisted": true,
+    "sourceImageBytesPreserved": true,
+    "workspaceReopenedWithoutUnexpectedWrite": true,
+    "coordinates": {
+      "cropX": 24,
+      "cropY": 18,
+      "cropW": 76,
+      "cropH": 82
+    },
+    "production": false
+  },
+  "source": "LegacyDialogs supplied the leading H3 as the Ant title and rendered that same H3 again. Only dialog.v72-crop with the same direct leading H3 now omits its duplicate body render; source DOM and event ownership are preserved.",
+  "files": [
+    {
+      "path": "server/Frontend/src/legacy-surface.tsx",
+      "before": "d28dcb40f652a4da0783c26002e485f67c635501",
+      "after": "ff5ab253f8c99930723fdc299eb4bc058e2d57ca"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "8efd51eb4811b765fa61220ac8cfb60bdb1e832a",
+      "after": "ee3ab3749c84672f2ec65ee69c6b51de687e64e8"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "66acac2f05bb87cd851675dd1c6293ceedbd9bee",
+      "after": "193520ed5ea09ea9d45917d6ccec74a86db84183"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "401896d276575220e2648951781414fbe1bac820",
+      "after": "98c838e8b6e5da225fcc4714b80871f90ab6995d"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "54c6c4a2f37a40ae572187d28b073d26fc34844d",
+      "after": "3dc09851b1b2133bec7415d1eb64ddd1375db97a"
+    }
+  ],
+  "production": false,
+  "officeCalls": false,
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164af-pointer-crop-before-save.png",
+      "sha256": "1d48629248ddbb16878169480436e959e55d4b7b796032b35dff7dea0353d594",
+      "caption": "Pointer moved the crop handle on the four-color fixture while SQLite remained unchanged."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164af-pointer-crop-saved.png",
+      "sha256": "af659dc48c04a75a6ded544ffd9586548a0bea1c4cf82bc7a7be46c8ecb17b9b",
+      "caption": "Crop confirmation persisted non-destructive metadata and retained original asset bytes."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164af-fa-single-crop-title.png",
+      "sha256": "566d89f96a9180014184a6fa073062e360f613ea8db3f30ec2bfc8d2785aa5a0",
+      "caption": "Persian Crop dialog with a single accessible title after prior real crop save."
+    }
+  ]
+}
