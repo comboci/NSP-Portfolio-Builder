@@ -1,0 +1,27 @@
+{
+  "checkpoint": "FR-164he",
+  "product": "5f0f696b6bcfe47c63c03aa36b9298f80be43973",
+  "description": "V628 native map-checkbox refresh flattened the inspector heading and removed the marked kind span, exposing Persian Object prefix in English. V629 shares the same escaped heading markup between initial rendering and fast refresh. Actual isolated Chromium + synthetic SQLite before/after checkbox interaction: correct Object / عنصر through bidirectional live language switches, identical object name and geometry, actual legend persistence. Screenshots. This narrow correction does not close FR-164 or imply release CI.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "version": "V629",
+    "iranResumeLegendVisibilityInBothLocales": true,
+    "geometryPreserved": true,
+    "fastRefreshPreservesLocalizedKindAndExactObjectName": true,
+    "persistedInSqlite": true,
+    "screenshots": [
+      {
+        "test": "fr164he-v629-inspector-heading-en",
+        "caption": "Iran Resume: actual legend enabled in English inspector",
+        "sha256": "6548c5b7571d9851c8450bd1003dcab860999dc777a39eb707d1a483a74e7e17"
+      },
+      {
+        "test": "fr164he-v629-inspector-heading-fa",
+        "caption": "Iran Resume: actual legend disabled in Persian inspector",
+        "sha256": "ee9d70db60c5d263414277714a731f51a3a2f75df9819fc8276dd247e1fb7a41"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T20:24:04.637Z"
+}
