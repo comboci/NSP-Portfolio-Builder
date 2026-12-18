@@ -1,0 +1,59 @@
+{
+  "checkpoint": "FR-164jk",
+  "product": "4b20f486fffc233987e7190d3878452af5ea859b",
+  "description": "Fixed the direct shadow-host portal CSS for image-folder menus without changing command or storage behavior. Exact V646 Chromium: English 1440x860 menu 249x248; Persian 980x650 menu 244x326. Both fully inside the viewport near the invoked trigger; six command rows stack without overlap. English ellipsis and Persian right-click triggered actual pointer actions, no viewport auto-scroll. Original image, memberships and reload passed. FR-164 stays open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V646",
+    "addedOtherMembershipWithoutRemovingSource": true,
+    "repeatingInPersianDidNotDuplicateMembership": true,
+    "singleCatalogRecordWithExactBytes": true,
+    "persistsAfterReload": true,
+    "folderMenuFixedWithinViewport": {
+      "en": {
+        "position": "fixed",
+        "display": "grid",
+        "x": 351,
+        "y": 320.046875,
+        "w": 249.453125,
+        "h": 248,
+        "width": 1440,
+        "height": 860
+      },
+      "fa": {
+        "position": "fixed",
+        "display": "grid",
+        "x": 375,
+        "y": 292,
+        "w": 244.453125,
+        "h": 326,
+        "width": 980,
+        "height": 650
+      }
+    },
+    "screenshots": [
+      {
+        "test": "fr164jk-v646-library-folder-menu-en",
+        "caption": "Actual clipped-menu repair: all vertical commands fit near the trigger.",
+        "sha256": "34e74a580189ab29b4b0192a515b843bb02ec70140add46eb55acc9834ca6fb7"
+      },
+      {
+        "test": "fr164jk-v646-library-folder-menu-en-result",
+        "caption": "One image visible in the destination folder; source membership independently retained.",
+        "sha256": "f27a6f97f693dca8177d826a3696042bb7c37dacc3790ee2c9c4dd700fe7f23a"
+      },
+      {
+        "test": "fr164jk-v646-library-folder-menu-fa",
+        "caption": "Actual clipped-menu repair: all vertical commands fit near the trigger.",
+        "sha256": "7f1e45b4f18ac5dc2a2940afbffb14ea4fab095f864b2688da50f754b2c71652"
+      },
+      {
+        "test": "fr164jk-v646-library-folder-menu-fa-result",
+        "caption": "One image visible in the destination folder; source membership independently retained.",
+        "sha256": "ea9b85bfaa6120a4d5e8698a0a8e9bd01a63b9522b50d5d08c922d6c567895c8"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:36:24.788Z"
+}
