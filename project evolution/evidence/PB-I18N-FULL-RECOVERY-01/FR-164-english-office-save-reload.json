@@ -1,0 +1,64 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "59e6c1b2daae2b5f9cfcd2c3eba625a774bd14ed",
+  "timestamp": "2026-12-18T08:45:57.572Z",
+  "version": "V589",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "589.0.0",
+    "managedInputSha256": "faba553be569e1b17ac4b42449c9d8b1b5beec0b9e9f933227d21d83ec4834ce",
+    "editorInputSha256": "26325d8098a165bddc9640aa3cf833250aca304d648696d08f14120aad9c6399",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "42ae92ae321b27f771c774d38c6e2ba7f1024d26bde049b305a340ad265073cd"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "officeMockOnly": true,
+    "realOfficeConnectionController": true,
+    "englishSaveAndReload": true,
+    "passwordNotReturnedOrRedisplayed": true,
+    "changedUserRequiresOwnPassword": true,
+    "persistedMockConnectionUnchangedOnRejectedEdit": true,
+    "production": false,
+    "output": [
+      {
+        "test": "fr164cc-en-office-test",
+        "caption": "The app tested the isolated mock and did not save the connection.",
+        "sha256": "f5647742bf66043e2cf7fba7144d438109c062c6443fe9ff69efc3fcf40bcad3"
+      },
+      {
+        "test": "fr164cc-en-office-configured",
+        "caption": "Actual English settings after saving and reloading only the local Office simulator profile.",
+        "sha256": "7b646fb8a1559d22e42d68071dcdf89d3441c0c923cf6e534fd15bc8d4e8063e"
+      },
+      {
+        "test": "fr164cc-en-office-new-user-password-required",
+        "caption": "Actual English validation for changed username without entering a password.",
+        "sha256": "2b644e7904cc658a859d11484a8e01457d728d2b43b67dc7caf3a86f34bb8d7c"
+      }
+    ]
+  },
+  "source": "Exact V589 and isolated native Chromium plus synthetic SQLite; contract-compatible loopback mock only, no external Office connection. Actual test-only request did not persist; UI Save and Reload succeeded and returned one unchanged connection ID. Password field cleared and API did not return the password. Changed username without password was rejected by English UI before PUT; prior connection unchanged. First test expected a distinct server-side message, but rendered equivalent client wording; corrected test selector and reran. No new product code or claims for production.",
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164cc-en-office-test.png",
+      "sha256": "f5647742bf66043e2cf7fba7144d438109c062c6443fe9ff69efc3fcf40bcad3",
+      "caption": "The app tested the isolated mock and did not save the connection."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164cc-en-office-configured.png",
+      "sha256": "7b646fb8a1559d22e42d68071dcdf89d3441c0c923cf6e534fd15bc8d4e8063e",
+      "caption": "Actual English settings after saving and reloading only the local Office simulator profile."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164cc-en-office-new-user-password-required.png",
+      "sha256": "2b644e7904cc658a859d11484a8e01457d728d2b43b67dc7caf3a86f34bb8d7c",
+      "caption": "Actual English validation for changed username without entering a password."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
