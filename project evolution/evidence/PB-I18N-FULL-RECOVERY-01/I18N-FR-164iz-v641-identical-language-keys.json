@@ -1,0 +1,29 @@
+{
+  "checkpoint": "FR-164iz",
+  "product": "802500b2ce8032f89d9833e73d67e2e8a571bd83",
+  "description": "Removed three editor/general duplicate entries only where both English values were identical; effective wording is retained. Static duplicate report reduces 15→12, not overall gate PASS. Actual Chromium unlinked Hotel Logos entry deletion confirmation and Cancel both EN/FA with unchanged exact SQLite. Control removal and invalid project number branch NOT_RUN in this proof. Separate visible finding to investigate: empty image selector in English still displayed its Persian sentinel.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V641",
+    "localizedNativeCancellations": {
+      "en-entry": "Delete this entry?",
+      "fa-entry": "این ورودی حذف شود؟"
+    },
+    "exactSQLiteUnchangedAfterCancels": true,
+    "staticDuplicatesRemovedOnlyIfExactWordingIdentical": 3,
+    "screenshots": [
+      {
+        "test": "fr164iz-v641-identical-language-keys-en-entry",
+        "caption": "Real implemented control deletion confirmation; cancellation verified.",
+        "sha256": "9f207456fe45a711d85b67d1bf831fc15ba7258f2ff611f1378fb0ff7eeab4ba"
+      },
+      {
+        "test": "fr164iz-v641-identical-language-keys-fa-entry",
+        "caption": "Real implemented control deletion confirmation; cancellation verified.",
+        "sha256": "9bf36b75505a87168cb4c9cd878a7113d0f9b9a8d8963f226a54f178d4ca61bf"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:12:41.495Z"
+}
