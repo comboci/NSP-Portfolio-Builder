@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-159",
+  "observedMainSha": "55c947444495582b05af6fb10ae20a2c558a9ab3",
+  "timestamp": "2026-12-18T00:30:53.246Z",
+  "version": "V563",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "563.0.0",
+    "managedInputSha256": "86070afb0ea833eb844220e5db9b295e989b599c8a2a0c9e02f7f0e43808fc47",
+    "editorInputSha256": "568be04877d80e716f0c9f73a6d86213d0a13d0369dd4c4739c3d6724b6464bf",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "ec1b8911862a75162a157b702d782cacd4726c986e4fdc46d5578f90b8da0188"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "noNativeDialogs": true,
+    "sqliteUnchanged": true,
+    "output": [
+      {
+        "test": "fr159-notification-ltr",
+        "caption": "Actual SVG import notification after selecting a harmless malformed file; prior vector and SQLite data are unchanged.",
+        "sha256": "9053576f63c92af5082c63b469a38e44d1da0b06a4548b4d7887ade89cdd42e7"
+      },
+      {
+        "test": "fr159-notification-rtl",
+        "caption": "Actual SVG import notification after selecting a harmless malformed file; prior vector and SQLite data are unchanged.",
+        "sha256": "182cfd4bd946fd230c8fb86003a97ecac61689412f196064f1dc9eb74d4fadd1"
+      }
+    ],
+    "observations": [
+      {
+        "lang": "ltr",
+        "message": "Could not import SVG: The SVG file is not well-formed.",
+        "persistedUnchanged": true
+      },
+      {
+        "lang": "rtl",
+        "message": "ورود فایل SVG انجام نشد: ساختار فایل SVG معتبر نیست.",
+        "persistedUnchanged": true
+      }
+    ],
+    "production": false
+  },
+  "source": [
+    "server/Editor/parts/scripts/editor-engine.js",
+    "server/Editor/parts/scripts/nsp-svg-import.js",
+    "server/Frontend/src/language.tsx"
+  ],
+  "files": [
+    {
+      "path": "deployment.manifest.json",
+      "before": "af2a0bdd0f579eabd553a9b2825e87c76c7ec302"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "edbd488ecc7c360694041ee6afc86245058ff04a"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "0b5aaf3299696be60676ea3c6291ce55935d958b"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "f6d2cd8af29af7614cc6bc48e3bbe2073c01ec1e"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "abd5fb518cb20fbcfb42daa169965357e60e7cc5"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr159-notification-ltr.png",
+      "sha256": "9053576f63c92af5082c63b469a38e44d1da0b06a4548b4d7887ade89cdd42e7",
+      "caption": "Actual SVG import notification after selecting a harmless malformed file; prior vector and SQLite data are unchanged."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr159-notification-rtl.png",
+      "sha256": "182cfd4bd946fd230c8fb86003a97ecac61689412f196064f1dc9eb74d4fadd1",
+      "caption": "Actual SVG import notification after selecting a harmless malformed file; prior vector and SQLite data are unchanged."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

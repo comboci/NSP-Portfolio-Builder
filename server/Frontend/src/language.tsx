@@ -1320,8 +1320,25 @@ function projectUnitCount(raw:string|null|undefined,unit:'page'|'portfolio'){
 }
 export function portfolioPageCount(raw:string|undefined){return projectUnitCount(raw,'page');}
 export function projectPortfolioCount(raw:string|null|undefined){return projectUnitCount(raw,'portfolio');}
+// Legacy SVG import reports a fixed operation and a parser reason in one
+// toast. Localize that envelope and its known reasons, never arbitrary payloads.
+const svgImportErrorPrefix='Import SVG انجام نشد: ';
+const svgImportReasons:Readonly<Record<string,string>>={
+ 'ساختار فایل SVG معتبر نیست.':'The SVG file is not well-formed.',
+ 'فایل SVG بیش از حد بزرگ یا دارای declaration ناامن است.':'The SVG file is too large or contains an unsafe declaration.',
+ 'پیچیدگی SVG از سقف پشتیبانی عبور کرده است.':'The SVG exceeds the supported complexity.',
+ 'هیچ شکل برداری پشتیبانی‌شده در فایل وجود ندارد.':'The file contains no supported vector shapes.',
+};
+const svgUnsupportedPrefix='SVG شامل قابلیت‌های پشتیبانی‌نشده است: ';
 export function t(value:string){
  if(typeof value!=='string')return value;
+ if(value.startsWith(svgImportErrorPrefix)){
+  const reason=value.slice(svgImportErrorPrefix.length);
+  if(!english)return 'ورود فایل SVG انجام نشد: '+reason;
+  const detail=Object.hasOwn(svgImportReasons,reason)?svgImportReasons[reason]:
+    reason.startsWith(svgUnsupportedPrefix)?'The SVG contains unsupported features: '+reason.slice(svgUnsupportedPrefix.length):reason;
+  return 'Could not import SVG: '+detail;
+ }
  if(!english){
   if(value==='کتابخانه تحقیق Work')return 'کتابخانه پژوهش';
   if(value==='حذف Region و محتوا')return 'حذف ناحیه و محتوا';
