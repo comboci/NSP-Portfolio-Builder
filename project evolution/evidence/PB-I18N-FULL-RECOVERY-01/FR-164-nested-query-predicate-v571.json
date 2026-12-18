@@ -1,0 +1,73 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "486d7f90777ff859bda0229b71095fd56bc6b32e",
+  "timestamp": "2026-12-18T02:27:12.257Z",
+  "version": "V571",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "571.0.0",
+    "managedInputSha256": "34b81fb510f00bb168ba5dbcfa35989d0490cc879e34f9693d64cd54eea7a994",
+    "editorInputSha256": "ba8dd2d3e9a3549f41c391b881e42852769d9bff9c1e2db4b704676f6eeeb289",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "15834c23cc989f5c5fbe9fe98ad9754b09cddcef00d81164899be364848014e9"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "nestedOR": true,
+    "englishPersianPredicateEqual": true,
+    "workspaceUnchanged": true,
+    "predicates": [
+      [
+        "description",
+        "isNull",
+        null
+      ],
+      [
+        "hotelStars",
+        "eq",
+        4
+      ],
+      [
+        "hotelStars",
+        "gt",
+        3
+      ],
+      [
+        "useInPortfolio",
+        "eq",
+        true
+      ]
+    ],
+    "output": [
+      {
+        "test": "fr164p-en-nested-query",
+        "caption": "Real preview sends nested OR groups, integer thresholds, null predicate, and mandatory eligibility.",
+        "sha256": "925f84631fd085398299335d89c0f94028d2920f9179ab11e543409f56460edf"
+      },
+      {
+        "test": "fr164p-fa-nested-query",
+        "caption": "Same nested structured payload after live locale switch.",
+        "sha256": "1b2fecad5cdc72acec1a875fb06df21f1f18f92537388e5d9f5016ac9ca4f425"
+      }
+    ]
+  },
+  "source": "Actual English authoring and preview; live switch into Persian and resend. Ant Select pointer first-attempt failure was a test harness selector, rerun clicked actual Select trigger. Mock includes contract field schema and project data. Neither the draft nor any production data was written; tested predicates and inner/outer logic, not exhaustive operator variants or FR-164 completion.",
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164p-en-nested-query.png",
+      "sha256": "925f84631fd085398299335d89c0f94028d2920f9179ab11e543409f56460edf",
+      "caption": "Real preview sends nested OR groups, integer thresholds, null predicate, and mandatory eligibility."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164p-fa-nested-query.png",
+      "sha256": "1b2fecad5cdc72acec1a875fb06df21f1f18f92537388e5d9f5016ac9ca4f425",
+      "caption": "Same nested structured payload after live locale switch."
+    }
+  ],
+  "production": false,
+  "officeCalls": false,
+  "loopbackOfficeMock": true
+}
