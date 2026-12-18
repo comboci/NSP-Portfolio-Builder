@@ -1,0 +1,30 @@
+{
+  "checkpoint": "FR-164if",
+  "product": "332336878cb8272a6f672c4ca2b335e9bc3d804e",
+  "description": "Exact V634 isolated Chromium. Both recovery selection dialogs show the same authored backup name and allow cancellation without modifying SQLite. The EN action dialog shows choices 1 and 2 but pre-fills Persian digit ۱; FA correctly pre-fills ۱. Actual restore not run. Regression finding, not a phase PASS.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V634",
+    "sameAuthoredNameDisplayedBothLanguages": true,
+    "recoveryCancelled": true,
+    "currentWorkspaceUnchanged": true,
+    "actualRestore": "NOT_RUN",
+    "menuDefaultChoice": {
+      "en": "۱",
+      "fa": "۱"
+    },
+    "englishNumberDoesNotMatchChoices": true,
+    "screenshots": [
+      {
+        "test": "fr164if-v634-restore-record-en",
+        "sha256": "9e8ff336740eff10758b7606c1fd9b96f9a1b295a5ee47147d046f556551125f"
+      },
+      {
+        "test": "fr164if-v634-restore-record-fa",
+        "sha256": "f0d31dd80663e75471a414715686480202d16456ea1c4bfbb54b43a143b07b39"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T21:59:18.762Z"
+}
