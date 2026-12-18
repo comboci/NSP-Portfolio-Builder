@@ -1,0 +1,74 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "5fbc7569bc2eb3d5eac8d704896c7238532e8130",
+  "timestamp": "2026-12-18T09:26:58.312Z",
+  "version": "V591",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "591.0.0",
+    "managedInputSha256": "65da62639f440738c71d66e22a837b9432ae3fcf48da37b87d047d6b9b43877e",
+    "editorInputSha256": "68804a2fcc0b056a6d626bfda51137e3ecfd3630ba8b37195b5904865e6e5a15",
+    "files": 16,
+    "runtime": "Real Chromium with isolated synthetic SQLite"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "localizedEnglishExportControls": true,
+    "actualReportAndManifestDownloads": true,
+    "matchingRows": 22,
+    "allScopeRows": 79,
+    "fullScopeExpansionVerified": true,
+    "localizedPersianDialogPreserved": true,
+    "identicalResourceIdentityAndOrder": true,
+    "noDiskReceiptClaimedBeforeDownload": true,
+    "noOutboundRequests": true,
+    "workspaceNoWrite": true,
+    "production": false,
+    "output": [
+      {
+        "test": "fr164ch-en-research-report-manifest-controls",
+        "caption": "English research dialog with two local JSON export actions before any external download was started.",
+        "sha256": "ab746bc2592a41eafcc657346830335aa36f6172badf09338a409b0cebd59b0d"
+      },
+      {
+        "test": "fr164ch-en-research-all-materials",
+        "caption": "English all-materials selection updates the manifest while no third-party fetch takes place.",
+        "sha256": "5156815942ba6e0488d73477beb00dfa477d39cc6079ba35da6488f158da8c6d"
+      },
+      {
+        "test": "fr164ch-fa-research-export-dialog",
+        "caption": "Persian wording and control labels are preserved without a workspace write.",
+        "sha256": "170c86119dd529deee7ecd4e05e17255e0866a52832ba8325ba36f95ca2cc8ee"
+      }
+    ]
+  },
+  "source": "V590 actual dialog exposed Persian introduction, legend, scope content and status in English. Scoped legacy dialog renderer now presents localized helper text, Close, actual scope options and accessible name, with parameterized counts and non-error style for zero failures. V591 exact isolated Chrome verified matching report/manifest order (22 selected rows; 79 all), preserved Persian, no resource retrieval or workspace write. No core workflow/settings change.",
+  "files": [
+    "deployment.manifest.json",
+    "server/Frontend/package-lock.json",
+    "server/Frontend/package.json",
+    "server/Frontend/src/language.tsx",
+    "server/Frontend/src/legacy-surface.tsx",
+    "server/NSP.Portfolio.Server.csproj"
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ch-en-research-report-manifest-controls.png",
+      "sha256": "ab746bc2592a41eafcc657346830335aa36f6172badf09338a409b0cebd59b0d",
+      "caption": "English research dialog with two local JSON export actions before any external download was started."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ch-en-research-all-materials.png",
+      "sha256": "5156815942ba6e0488d73477beb00dfa477d39cc6079ba35da6488f158da8c6d",
+      "caption": "English all-materials selection updates the manifest while no third-party fetch takes place."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ch-fa-research-export-dialog.png",
+      "sha256": "170c86119dd529deee7ecd4e05e17255e0866a52832ba8325ba36f95ca2cc8ee",
+      "caption": "Persian wording and control labels are preserved without a workspace write."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

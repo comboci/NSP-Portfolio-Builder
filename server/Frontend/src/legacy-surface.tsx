@@ -60,7 +60,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   runtime.bindFocus(node,control);
  };
  const disabled=(field.disabled||runtime.services.permissions?.canWrite?.()===false&&node.matches('button.danger,button.primary'));
- const title=t(node.getAttribute('aria-label')||node.title||node.closest('label')?.textContent?.trim()||'')||undefined;
+ const title=t(node.hasAttribute('data-work-download-scope')?'منابع':node.getAttribute('aria-label')||node.title||node.closest('label')?.textContent?.trim()||'')||undefined;
  const visibleId='pb-'+runtime.id+'-'+nodeKey(node);
  const input=(v:unknown)=>runtime.fire(node,'input',v);
  const textInput=(value:string)=>{input(value);mirroredText.current=originalText();};
@@ -100,13 +100,13 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    }} onKeyUp={keyboard} onClick={event=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}}
    onContextMenu={contextCommand?event=>{
     event.stopPropagation();if(!runtime.fire(node,'contextmenu',undefined,event.nativeEvent))event.preventDefault();
-   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:diagnosticJump??portfolioLabel??settingsQuery??catalogCommand??(node.closest('[data-v355-office-settings],.toolbar,.v13-page-editbar:has(input[data-catalog-title]),.v223-project-buttons,.v223-projects-bar,.v258-pf-actions > button,.v223-pf-menu > button,.v222-print-actions,.actions,.buttons,[role=menu],.panel button.primary,.panel button.danger')?t(commandLabel(node)):commandLabel(node))}</Button>;
+   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:diagnosticJump??portfolioLabel??settingsQuery??catalogCommand??(node.closest('[data-v355-office-settings],.toolbar,.v13-page-editbar:has(input[data-catalog-title]),.v223-project-buttons,.v223-projects-bar,.v258-pf-actions > button,.v223-pf-menu > button,.v222-print-actions,dialog.work-download-modal,.actions,.buttons,[role=menu],.panel button.primary,.panel button.danger')?t(commandLabel(node)):commandLabel(node))}</Button>;
  }
  if(node instanceof HTMLSelectElement){
   return <Select ref={ref} id={visibleId} aria-label={title} disabled={node.disabled} showSearch optionFilterProp="label" mode={node.multiple?'multiple':undefined}
    value={node.multiple?[...node.selectedOptions].map(x=>x.value):node.value} style={{minWidth:100,width:'100%'}}
    options={[...node.options].map(o=>({value:o.value,label:isEnglish()&&node.hasAttribute('data-ge04-component-version')&&/^\d+$/.test(o.value)&&(o.dataset.pbRevisionState==='current'||o.dataset.pbRevisionState==='archived')?
-    'v'+o.value+(o.dataset.pbRevisionState==='archived'?' · Archived':' · Current'):isEnglish()&&node.hasAttribute('data-ge09-filter')&&Object.hasOwn(diagnosticsLabels,o.value)?diagnosticsLabels[o.value]:node.hasAttribute('data-ge09-scan-page')&&!o.value?t(o.text):node.matches('[onchange*="v82SetPrintOption"],[onchange*="V13.media.adjust"],[onchange*="V13.media.fit"],[data-ge09-filter],[data-ge08-field="preset"],[data-nsp-page-number-visibility]')?t(o.text):o.text,disabled:o.disabled||o.hidden}))} onChange={commit}/>;
+    'v'+o.value+(o.dataset.pbRevisionState==='archived'?' · Archived':' · Current'):isEnglish()&&node.hasAttribute('data-ge09-filter')&&Object.hasOwn(diagnosticsLabels,o.value)?diagnosticsLabels[o.value]:node.hasAttribute('data-ge09-scan-page')&&!o.value?t(o.text):node.matches('[onchange*="v82SetPrintOption"],[onchange*="V13.media.adjust"],[onchange*="V13.media.fit"],[data-ge09-filter],[data-ge08-field="preset"],[data-nsp-page-number-visibility],[data-work-download-scope]')?t(o.text):o.text,disabled:o.disabled||o.hidden}))} onChange={commit}/>;
  }
  if(node instanceof HTMLTextAreaElement)return <Input.TextArea ref={ref} defaultValue={originalText()} disabled={node.disabled} readOnly={node.readOnly} rows={node.rows||3} maxLength={node.maxLength>0?node.maxLength:undefined} placeholder={t(node.placeholder)} aria-label={title} onChange={e=>textInput(e.target.value)} onBlur={()=>runtime.fire(node,'change')} onKeyDown={keyboard} onKeyUp={keyboard}/>;
  if(!(node instanceof HTMLInputElement))return null;
@@ -315,7 +315,7 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
    const [matches,total]=numeric(parent.dataset.ge09ResultCounts);
    if(total!==undefined)return matches+' matching · '+total+' total';
   }
-  if(parent?.matches('dialog.work-download-modal :is([data-work-download-status],a)'))return t(value.trim());
+  if(parent?.matches('dialog.work-download-modal :is([data-work-download-status],p,a)'))return t(value.trim());
   return node.parentElement?.matches('h1,h2,h3,h4,legend,label,summary,.hint,[data-v355-office-settings] p.muted,.toolbar button,.v223-project-buttons button')?t(value.trim()):value;
  }
  if(node instanceof SVGElement)return <ImperativeSurface node={node as unknown as HTMLElement} runtime={runtime}/>;
@@ -408,6 +408,10 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
   const complete=node.dataset.ge09Summary==='complete';
   const tone=complete&&errors>0?'error':complete&&(warnings>0||incomplete>0||skipped>0||omitted>0)?'warning':'info';
   return <Alert type={tone} role="status" showIcon message={children}/>;
+ }
+ if(node.matches('[data-work-download-summary]')&&node.textContent?.trim()){
+  const summary=node.textContent.trim(),hasFailures=/\| خطا: [1-9]\d*/.test(summary);
+  return <Alert type={hasFailures?'error':'info'} role="status" showIcon message={t(summary)}/>;
  }
  if(node.getAttribute('role')==='status'&&node.textContent?.trim())return <Alert type={/خطا|نامعتبر|Failed|Error|نشد/i.test(node.textContent)?'error':'info'} showIcon message={node.childElementCount?children:node.closest('[data-v355-office-settings]')?officeText(node.textContent.trim()):t(node.textContent.trim())}/>;
  if(node.tagName==='FIELDSET')return <section className="pb-section">{children}</section>;

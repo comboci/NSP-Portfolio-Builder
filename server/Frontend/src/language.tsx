@@ -790,6 +790,8 @@ const words:Record<string,string>={
  "جست‌وجوی تصویر": "Search images",
  "بررسی و دانلود": "Check and download",
  "↻ تلاش مجدد": "↻ Retry",
+ "بدون انتخاب پوشه: لینک‌ها بررسی می‌شوند، فایل‌های PDF واقعی دانلود و به سیستم دانلود مرورگر تحویل داده می‌شوند. مسیر ذخیره معمولاً Downloads است و از تنظیمات مرورگر پیروی می‌کند.": "No folder is needed to check links and hand actual PDF files to the browser. Your browser settings determine where files are saved, usually Downloads.",
+ "آبی: PDF به مرورگر تحویل شد، ذخیره روی هارد تأیید نشده. سبز: فایل PDF را واقعاً از پوشه انتخاب‌شده بررسی کردیم. زرد: دسترسی مرورگر به‌دلیل CORS/شبکه مسدود است؛ این الزاماً خرابی لینک نیست. قرمز: خطای واقعی دریافت یا اعتبارسنجی. خاکستری: صفحه ناشر/لینک غیرمستقیم. باز کردن لینک در تب جدید فایل را خودکار در پوشه ذخیره نمی‌کند. برای دانلود مستقیم در ویندوز از ابزار محلی و برای تأیید از دکمه «بررسی پوشه PDFهای محلی» استفاده کنید.": "Blue: handed to the browser; a disk save is not confirmed. Green: the PDF was verified in the selected folder. Yellow: browser access was restricted by CORS or the network; this does not prove the link is broken. Red: download or validation failed. Gray: a publisher page or indirect link. Opening a link in a new tab does not save it to a folder. Use the Windows downloader for direct retrieval and Check local PDF folder to verify saved files.",
  "دانلود منابع تحقیق Work": "Download Work research materials",
  "منابع": "Sources",
  "کاتالوگ‌های منتخب": "Selected catalogs",
@@ -1380,6 +1382,11 @@ export function t(value:string){
  if(deleteImages)return 'Delete '+deleteImages[1]+(deleteImages[1]==='1'?' selected image?':' selected images?')+' Images in use will be kept.';
  const resetImageCounts=/^کتابخانه تصاویر عمومی و خصوصی پروژه فعلی و همه آلبوم‌های آنها ریست شوند\؟\n(\d+) تصویر خصوصی بدون وابستگی حذف و (\d+) تصویر \(تمام تصاویر عمومی و تصاویر خصوصی وابسته\) به‌صورت مخفی نگهداری می‌شوند\. فایل‌های اصلی روی دیسک و تصاویر خصوصی سایر پروژه‌ها حذف نمی‌شوند\.$/.exec(value);
  if(resetImageCounts)return 'Reset the public library, the current project’s private images, and their albums?\n'+resetImageCounts[1]+' unreferenced private image(s) will be removed. '+resetImageCounts[2]+' public or referenced private image(s) will be kept but hidden. Original files and other projects’ private images won’t be deleted.';
+ const workDownloads=/^PDF تأییدشده در پوشه: (\d+) \| تحویل مرورگر \(تأییدنشده\): (\d+) \| محدودیت CORS: (\d+) \| خطا: (\d+) \| بررسی‌نشده: (\d+) \| صفحات ناشر: (\d+)(?: \| در حال دریافت: (\d+))?(?: \| متوقف: (\d+))?(?: \| بازشده در مرورگر: (\d+))?$/.exec(value);
+ if(workDownloads){
+  const labels=['Verified in folder','Handed to browser (unverified)','Blocked by CORS','Errors','Pending','Publisher pages','Downloading','Stopped','Opened in browser'];
+  return labels.flatMap((label,i)=>workDownloads[i+1]===undefined?[]:[label+': '+workDownloads[i+1]]).join(' · ');
+ }
  const styleRef=/^این استایل هنوز به (\d+) متن متصل است\.$/.exec(value);
  if(styleRef)return 'This style is still linked to '+styleRef[1]+(styleRef[1]==='1'?' text object.':' text objects.');
  const styleReflow=/^بازآرایی (\d+) جریان متن فقط در پورتفولیوی «([\s\S]*)» انجام شود؟ در اولین تعارض یا قفل، عملیات متوقف می‌شود\. هر جریان تاریخچهٔ مستقل خود را دارد\.$/.exec(value);
