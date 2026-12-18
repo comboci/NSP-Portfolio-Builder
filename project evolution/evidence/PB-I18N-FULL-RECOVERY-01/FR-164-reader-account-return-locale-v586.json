@@ -1,0 +1,74 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "dc012961dd84a973ddae3c44a69227f33c18157e",
+  "timestamp": "2026-12-18T08:00:00.512Z",
+  "version": "V586",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "586.0.0",
+    "managedInputSha256": "859fe2240328df65763de7ee15e6bbe44cf893f736ef6c4a647fe8830ca0589f",
+    "editorInputSha256": "ffe226ea75f40bcae0b5184dd80e75595a3c51c834b0610e2eac57569d22ebef",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "3fe3a4c6f9a7a180094b3c918050ea96343a1a466d0b6bfd9e7d4fac8db42794"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "production": false,
+    "readerProjectsCount": 2,
+    "realSummaryStatus": 200,
+    "readerAccountReturnedWithoutEditor": true,
+    "namesPreserved": true,
+    "localePersists": true,
+    "noProductWrites": true,
+    "output": [
+      {
+        "test": "fr164bu-reader-en",
+        "caption": "Reader summary defaults to English even in a browser with Persian locale.",
+        "sha256": "cbea4f7d9f939db1f25d8175a5c4ffed32684548087090159b211ed187b280b1"
+      },
+      {
+        "test": "fr164bu-reader-fa",
+        "caption": "Live Persian reader view preserves the original project names and order.",
+        "sha256": "ce37e553c2abbbaf72460755778673b04663c9a5c8bb50c503fa120a477e666e"
+      },
+      {
+        "test": "fr164bu-reader-fa-account",
+        "caption": "The isolated Reader opens the localized Account page.",
+        "sha256": "436107d322b74f9c89b695254449fe1aee8f2974e3a82b69f8e22ce232ea7ac2"
+      },
+      {
+        "test": "fr164bu-reader-en-back",
+        "caption": "Back from Account preserves the Reader summary and original project names.",
+        "sha256": "b5f96e7850222cfbe2bb57b511d0a1bb4f034609ddc99e657a1990482233c918"
+      }
+    ]
+  },
+  "source": "Actual Chromium and isolated synthetic SQLite on V586. A synthetic Reader view defaults to English even with Persian browser locale, switches to Persian, keeps it after reload, opens localized Account, returns with browser Back to the read-only list, switches to English and preserves project names and order. No editor surface was attached or app data mutation from reader. SQL integrity and relationships checked. No production.",
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bu-reader-en.png",
+      "sha256": "cbea4f7d9f939db1f25d8175a5c4ffed32684548087090159b211ed187b280b1",
+      "caption": "Reader summary defaults to English even in a browser with Persian locale."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bu-reader-fa.png",
+      "sha256": "ce37e553c2abbbaf72460755778673b04663c9a5c8bb50c503fa120a477e666e",
+      "caption": "Live Persian reader view preserves the original project names and order."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bu-reader-fa-account.png",
+      "sha256": "436107d322b74f9c89b695254449fe1aee8f2974e3a82b69f8e22ce232ea7ac2",
+      "caption": "The isolated Reader opens the localized Account page."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bu-reader-en-back.png",
+      "sha256": "b5f96e7850222cfbe2bb57b511d0a1bb4f034609ddc99e657a1990482233c918",
+      "caption": "Back from Account preserves the Reader summary and original project names."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
