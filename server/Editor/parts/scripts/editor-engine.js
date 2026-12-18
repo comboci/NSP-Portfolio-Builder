@@ -1180,7 +1180,7 @@
     r.layers=(r.layers||[]).filter(l=>l.id!==layer.id);
     r.layerOrder=(r.layerOrder||[]).filter(t=>t!==token);
     clearSelection(c);E.activeLayers.delete(key(c));E.selectedLayers.delete(key(c));
-    commit(c,before,true);V.dock?.open?.('layers');
+    if(commit(c,before,true)){V.dock?.open?.('layers');V.ui?.restoreEditorKeyboardFocus?.();}
   }
   function addLayer(c){
     if(!c||locked(c))return;const before=objectSnapshot(c),doc=documentFor(c),r=record(c,true),id='layer-'+uid();
@@ -2776,7 +2776,8 @@
     if(v274NativeTextUndo(event.target))return;
     const k=event.code==='KeyZ'?'z':event.code==='KeyY'?'y':String(event.key).toLowerCase(),redo=k==='y'||(k==='z'&&event.shiftKey);
     if(k!=='z'&&k!=='y')return;
-    event.preventDefault();undo(E.current,redo);
+    event.preventDefault();
+    if(undo(E.current,redo))V.ui?.restoreEditorKeyboardFocus?.();
   });
   const ge07Rich=V.graphicsCore.richText;
   const ge07Live=(edit)=>E.inline===edit&&edit.input.isConnected&&edit.epoch===E.epoch;

@@ -1,0 +1,63 @@
+{
+  "task": "FR-164fu",
+  "status": "CHECKPOINT",
+  "at": "2026-12-18T16:42:47.351Z",
+  "version": "V618",
+  "baseline": {
+    "version": "V617",
+    "source": "e710d7daa6097608c0fa69998b698abbe0e63e50",
+    "focusBecameBodyAfterLayerRemovalAndUndo": true
+  },
+  "change": "Restore focus after actual layer removal or keyboard history completion only if nothing else owns focus, in the same live workspace and route, to a single visible editor canvas; do not capture global shortcuts.",
+  "limitations": [
+    "Native exact Chromium and isolated SQLite, only English keyboard check; no Firefox, production or deployment.",
+    "Full FR-164 and global gates remain open."
+  ],
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V618",
+    "immediateUndoAfterConfirmation": true,
+    "focusAfterConfirmation": {
+      "tag": "DIV",
+      "role": "region",
+      "aria": "Page design canvas",
+      "type": null
+    },
+    "focusAfterCanvasClick": null,
+    "undoAfterCanvasInteractionOrImmediate": true,
+    "redoViaDocumentedShortcut": true,
+    "redoImmediatelyAfterUndo": true,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fu-v618-inline-keyboard-commit.png",
+        "sha256": "0aee3d411170ca0262cefa6bbb8e8ca7136bd48601c1dcde0e173c8699b16800"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fu-v618-populated-layer-delete-warning.png",
+        "sha256": "294aefe67a16e1d504fa59abdc2c8af3ec4e2d64b6f398d055284a11bebaff52"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fu-v618-populated-layer-keyboard-undo.png",
+        "sha256": "623317c801a687970ff7ff9e2d3fd3829afc18223a40a1305318eb7a90977950"
+      }
+    ],
+    "regression": {
+      "actualBrowser": true,
+      "version": "V618",
+      "focusOnEntryTrace": [
+        {
+          "focused": true,
+          "selection": [
+            9,
+            9
+          ]
+        }
+      ],
+      "textInputMethod": "already-focused",
+      "commitWithControlEnter": true,
+      "sameObjectIdAndSaved": true
+    },
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
