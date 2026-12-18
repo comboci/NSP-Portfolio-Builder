@@ -16,7 +16,12 @@
 [data-pb-runtime-host]>.v222-context>button{display:block;min-inline-size:0;padding:7px 8px;border:0;border-radius:5px;background:transparent;color:inherit;font:inherit;text-align:start;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
 [data-pb-runtime-host]>.v222-context>button:is(:hover,:focus-visible){background:#e3f3eb}
 [data-pb-runtime-host]>.v222-context>button:focus-visible{outline:2px solid #427c68;outline-offset:-2px}
-@media print{[data-pb-runtime-host]>.v222-context{display:none!important}}
+[data-pb-runtime-host]>.v222-lightbox{position:fixed;inset:0;z-index:1160;display:grid;place-items:center;padding:12px;background:#0d1b27bb}
+[data-pb-runtime-host]>.v222-lightbox>.v222-lightbox-panel{display:grid;justify-items:start;gap:8px;max-inline-size:min(92vw,100%);max-block-size:calc(100dvh - 24px);overflow:auto;padding:14px;border:1px solid #dfe6ef;border-radius:10px;background:#fff}
+[data-pb-runtime-host]>.v222-lightbox h3{margin:0;overflow-wrap:anywhere}
+[data-pb-runtime-host]>.v222-lightbox img{display:block;max-inline-size:100%;max-block-size:75dvh;object-fit:contain}
+[data-pb-runtime-host]>.v222-lightbox button:focus-visible{outline:2px solid #427c68;outline-offset:2px}
+@media print{[data-pb-runtime-host]>.v222-context,[data-pb-runtime-host]>.v222-lightbox{display:none!important}}
 
 .pb-context-menu{position:fixed;z-index:1100;width:min(264px,calc(100vw - 16px));max-height:72dvh;overflow:auto;box-shadow:0 6px 24px #132a4d26;border:1px solid #dfe6ef;border-radius:8px;background:#fff}.pb-portals .ant-popover{max-width:min(440px,calc(100vw - 24px))}
 .pb-app{min-height:100dvh;background:#f3f6fa;min-width:0}.pb-workspace,.pb-content{min-width:0!important}.pb-sidebar{background:#fff!important;border-inline-end:1px solid #e1e7ef;position:sticky!important;top:0;height:100dvh;overflow:auto}
