@@ -1,0 +1,27 @@
+{
+  "checkpoint": "FR-164ic",
+  "product": "497cf576ac9bdb6c33309f7406c47d9b2e9da298",
+  "description": "Confirmed in exact V633 Chromium: Named backup prompt itself uses translated Persian, but its generated name still begins with English Backup and uses browser-English date and digits. EN baseline, FA failure, no POST and SQLite unchanged. This is a defect checkpoint, not a PASS.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V633",
+    "prefills": {
+      "en": "Backup 12/19/2026, 1:49:14 AM",
+      "fa": "Backup 12/19/2026, 1:49:15 AM"
+    },
+    "persianDefaultNameRemainsUntranslated": true,
+    "actualDataUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164ic-v633-named-backup-default-en",
+        "sha256": "a86cf22fb5f48529d7cfb35d30c587ff428cfd37ede578c92042d9efb8cb71f5"
+      },
+      {
+        "test": "fr164ic-v633-named-backup-default-fa",
+        "sha256": "e9c26e942ff65b910c1628859172a13350aecd1edcd52fb2798f94e63fe35d0c"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T21:49:27.251Z"
+}
