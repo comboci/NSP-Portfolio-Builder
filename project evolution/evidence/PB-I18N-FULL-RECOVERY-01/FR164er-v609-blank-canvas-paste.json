@@ -1,0 +1,84 @@
+{
+  "taskId": "I18N-FR-164",
+  "checkpoint": "FR164er",
+  "status": "IN_PROGRESS",
+  "version": "V609",
+  "baselineProductSHA": "bf42e1176b86b65d52c572d3567a02440d6ea72b",
+  "rootCause": "Blank paper context-menu listener was wired to outer Window; in the React module composed contextmenu was retargeted to shadow host and missed the canvas. A document-scoped fallback handles only actual blank paper. Its explicit guarded paste action uses the current editable canvas and click-derived coordinates; preexisting keyboard/source offset semantics remain unchanged.",
+  "baseline": "Exact V608 Copy succeeded but six correctly hit-tested right-clicks on blank paper neither opened app menu nor suppressed default. On V609 normal Text copy and paste by English click and Persian Enter suppressed default, original unchanged, unique IDs, same sizes/text, max 3px canvas-relative tolerance even when viewport scroll shifts, three exact IDs on reload. No claim for Paste Text or other clipboard types, zoom variants, page thumbnails or full FR164.",
+  "utc": "2026-12-18T14:53:29.385Z",
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V609",
+    "realCoordinateWitnesses": [
+      {
+        "lang": "en",
+        "target": {
+          "x": 548.1,
+          "y": 359.98,
+          "xRel": 107.10000000000002,
+          "yRel": 159.98000000000002,
+          "blank": true
+        },
+        "actual": {
+          "x": 548,
+          "y": 359,
+          "w": 220,
+          "h": 75
+        },
+        "canvasRelativeResult": {
+          "x": 107,
+          "y": 159
+        },
+        "newId": "[\"page\",\"457330a6-0c81-47e7-b599-a6dc906e7050\",\"a303a9e4-cb3c-44c1-86df-23ad20798767\"]",
+        "nativeContextSuppressed": true
+      },
+      {
+        "lang": "fa",
+        "target": {
+          "x": 478.75,
+          "y": 464.02,
+          "xRel": 267.75,
+          "yRel": 261.02,
+          "blank": true
+        },
+        "actual": {
+          "x": 478,
+          "y": 455.28125,
+          "w": 220,
+          "h": 75
+        },
+        "canvasRelativeResult": {
+          "x": 267,
+          "y": 261
+        },
+        "newId": "[\"page\",\"457330a6-0c81-47e7-b599-a6dc906e7050\",\"bfba6195-c0fb-41d7-b862-c5e54f2c3c53\"]",
+        "nativeContextSuppressed": true
+      }
+    ],
+    "bothLocales": true,
+    "sameOriginalPreserved": true,
+    "savedReloadThreeExactObjects": true,
+    "physicalTolerancePx": 3,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164er-v609-menu-en.png",
+        "sha256": "e4c41204cea725aaa1a33508611a57fecc98d5cb2d8c073d8c56b68126745d5d"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164er-v609-menu-fa.png",
+        "sha256": "6f05cca5b23dd2a0eb51bec37ae9b5ca6c45bf922ce4fbc2cef9f49147b5d998"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164er-v609-result-en.png",
+        "sha256": "d88573579e1c491fbc8275c821fe453d4a091467c66b765e819ae26fe2aeb29e"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164er-v609-result-fa.png",
+        "sha256": "30193aa040afc156c6478d4e6afaebab8f525b561e5d2105df57358bcbbd30f7"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}

@@ -2459,7 +2459,7 @@
      }
      return publish();
   }
-  function v231PasteObjects(c){
+  function v231PasteObjects(c,point){
     if(!c||locked(c)||!v231Clipboard||v231Clipboard.workspaceId!==state.activeWorkspaceId)return false;
     if(v231Clipboard.libraryId){
       const def=v451LibraryDefinition(v231Clipboard.libraryId);
@@ -2491,7 +2491,14 @@
     const minX=Math.min(...bounds.map(q=>q.left)),minY=Math.min(...bounds.map(q=>q.top)),maxX=Math.max(...bounds.map(q=>q.right)),maxY=Math.max(...bounds.map(q=>q.bottom));
     if(maxX-minX>doc.width||maxY-minY>doc.height)return alert('انتخاب کامل بدون تغییر هندسه در صفحهٔ مقصد جا نمی‌شود.');
     const offset=18+(v231PasteSerial%5)*10;
-    const dx=Math.max(-minX,Math.min(offset,doc.width-maxX)),dy=Math.max(-minY,Math.min(offset,doc.height-maxY));
+    let desiredX=offset,desiredY=offset;
+    if(point){
+      const rect=point.surface.getBoundingClientRect();
+      if(!rect.width||!rect.height||!Number.isFinite(point.x)||!Number.isFinite(point.y))return false;
+      desiredX=(point.x-rect.left)*doc.width/rect.width-minX;
+      desiredY=(point.y-rect.top)*doc.height/rect.height-minY;
+    }
+    const dx=Math.max(-minX,Math.min(desiredX,doc.width-maxX)),dy=Math.max(-minY,Math.min(desiredY,doc.height-maxY));
     const ids=new Map(source.map(o=>[o.id,uid()])),groups=new Map(),layer=activeLayer(c);
     const next=source.map(o=>{
       const n={...o,id:ids.get(o.id)};
@@ -3874,6 +3881,13 @@
     v231PasteSerial=0;return true;
   };
   V.editor.canPasteObjects=function(){return !!v231Clipboard&&v231Clipboard.workspaceId===state.activeWorkspaceId;};
+  V.editor.pasteObjectsAt=function(point){
+    const c=E.current,surface=point?.surface;
+    if(!c||!surface?.isConnected||!surface.matches('[data-v13-canvas-host] [data-v13-surface]')||!finishInlineForDurableAction())return false;
+    const slot=surface.closest('[data-v287-active]');
+    if(slot&&(slot.dataset.v287Active!=='true'||String(slot.dataset.v287Page)!==String(c.id)))return false;
+    return v231PasteObjects(c,point);
+  };
   V.editor.insertClipboardText=function(content,position){
     const c=E.current,text=String(content||'');
     if(!c||c.type!=='page'||locked(c)||!text)return false;

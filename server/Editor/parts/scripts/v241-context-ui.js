@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const V=window.V13;
-let inlineInput=null,menuContext=null;
+let inlineInput=null,menuContext=null,blankSurface=null;
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=(a,label,other='')=>'<button type="button" '+a+' '+other+'>'+label+'</button>';
 const rule='<div class="v241-context-rule" role="separator"></div>';
@@ -35,10 +35,13 @@ function onContext(e){
     btn('data-v241-inline-paste','چسباندن متن · Ctrl+V'));
   return;
  }
- inlineInput=null;
+ inlineInput=null;blankSurface=null;
  if(!node){
+  const slot=paper?.closest('[data-v287-active]');
+  if(slot&&slot.dataset.v287Active!=='true')return;
+  blankSurface=paper;
   show(e,'<div class="v241-context-title">صفحه · فضای خالی</div>'+
-   btn('data-v13-action="clipboard-paste"','چسباندن آبجکت · Ctrl+V',V.editor?.canPasteObjects?.()?'':'disabled')+
+   btn('data-v241-blank-paste','چسباندن آبجکت · Ctrl+V',V.editor?.canPasteObjects?.()?'':'disabled')+
    btn('data-v236-paste-text','چسباندن متن از کلیپ‌بورد')+rule+
    btn('data-v13-action="add" data-v13-type="text"','افزودن متن'));
   return;
@@ -62,6 +65,16 @@ function onContext(e){
  show(e,common+extra,token);
 }
 window.addEventListener('contextmenu',onContext,true);
+// In the React module, the outer Window sees a retargeted shadow host.
+// Listen on the runtime document as well, only for the actual blank paper.
+// Object, inline text and form controls keep their existing handlers.
+document.addEventListener('contextmenu',e=>{
+ const target=e.target;
+ if(e.defaultPrevented||!target?.closest?.('[data-v13-editor] [data-v13-surface]'))return;
+ if(target.closest('[data-v13-object-token],input,textarea,select,button,[contenteditable],[data-v18-inline-editor]'))return;
+ onContext(e);
+},true);
+
 window.addEventListener('pointerdown',e=>{
  if(inlineInput&&e.target.closest?.('#v137-menu'))e.stopPropagation();
 },true);
@@ -72,6 +85,17 @@ async function clipboard(){
 window.addEventListener('click',async e=>{
  const opened=e.target.closest?.('#v137-menu.v241-context'),context=menuContext;
  const current=()=>opened?.isConnected&&menuContext===context&&tab==='visual'&&V.mediaContext.matches(context);
+ const blankPaste=e.target.closest?.('[data-v241-blank-paste]');
+ if(opened&&blankPaste){
+  e.preventDefault();e.stopImmediatePropagation();
+  const surface=blankSurface,fresh=V.mediaContext.capture();
+  if(blankPaste.disabled||!surface?.isConnected||!context||tab!=='visual'||fresh.owner!==context.owner||
+    fresh.page!==context.page||fresh.context!==context.context||fresh.epoch!==context.epoch){close();return;}
+  const x=Number(opened.dataset.v236X),y=Number(opened.dataset.v236Y);
+  close();
+  V.editor?.pasteObjectsAt?.({surface,x,y});
+  return;
+ }
  if(opened&&!current()){e.preventDefault();e.stopImmediatePropagation();opened.remove();return;}
  const all=e.target.closest?.('[data-v241-inline-all]'),paste=e.target.closest?.('[data-v241-inline-paste]'),
        objectAll=e.target.closest?.('[data-v241-object-all]');
