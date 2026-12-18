@@ -574,7 +574,7 @@ V.restoreBackup=async function(){
   let row=rows[Number(answer)-1];
   if(!row)return;
   row=await request('backups','get',row.id);
-  const action=await recoveryPrompt(recoveryText('۱: دریافت دادهٔ خام (بدون تغییر Workspace)\n۲: بازیابی Workspace (با تأیید و کنترل ذخیره)','1: Download raw data (no workspace changes)\n2: Restore the workspace (confirmation and save checks required)'),'۱');
+  const action=await recoveryPrompt(recoveryText('۱: دریافت دادهٔ خام (بدون تغییر Workspace)\n۲: بازیابی Workspace (با تأیید و کنترل ذخیره)','1: Download raw data (no workspace changes)\n2: Restore the workspace (confirmation and save checks required)'),recoveryText('۱','1'));
   const choice=String(action??'').trim();
   if(choice==='1'||choice==='۱'){vGeDownloadRawStorage(row.payload);return;}
   if(choice!=='2'&&choice!=='۲')return;
