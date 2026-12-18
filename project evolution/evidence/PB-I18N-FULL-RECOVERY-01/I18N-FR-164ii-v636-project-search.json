@@ -1,0 +1,30 @@
+{
+  "checkpoint": "FR-164ii",
+  "product": "f6b11859899f3d58d0a4ea1d966ffbff838d0297",
+  "description": "Exact V636 isolated Chromium and synthetic SQLite. Search ignored surrounding whitespace/case, retained the exact typed filter when switching EN/FA, and clearing returned authored project. Populated workspace with zero matching rows now shows dedicated localized no-match message, without a SQLite write. No change in search algorithm or document data.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V636",
+    "version": "V636",
+    "mixedCaseTrimmedFilterResultsSurviveLanguageSwitch": true,
+    "storedProjectAndAuthoredNameExact": true,
+    "searchAndLanguageNoSQLiteWrite": true,
+    "emptyMessages": {
+      "fa": "پروژه‌ای مطابق جست‌وجو پیدا نشد.",
+      "en": "No projects match your search."
+    },
+    "misleadingNoProjectsYetWithExistingRows": false,
+    "screenshots": [
+      {
+        "test": "fr164ii-v636-project-search-empty-fa",
+        "sha256": "bca139e37b564d296d17040e8596fc8636fb3ecd2c245cd0033382f4722b49dd"
+      },
+      {
+        "test": "fr164ii-v636-project-search-empty-en",
+        "sha256": "e76f30008675f30866c6b58178d107f90d2fee6a5aa0a6a32fdb57d2088024ce"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T22:09:36.919Z"
+}
