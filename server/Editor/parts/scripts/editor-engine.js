@@ -3563,7 +3563,9 @@
     const existingProperties=host.querySelector('[data-number-properties]');
     const sourceKey=legacy?'legacy':numberId?'id:'+numberId:'new';
     if(existingProperties&&existingProperties.dataset.sourceKey!==sourceKey){
-      if(!existingProperties.leaveNumber())return false;
+      const epoch=E.epoch;
+      if(!await existingProperties.leaveNumber()||E.current!==c||geOwner(c)!==p||state!==owner||
+         E.epoch!==epoch||!host.isConnected||V.dock?.propertiesBody?.()!==host||host.querySelector('[data-number-properties]'))return false;
     }else if(existingProperties){
       if(remove)return existingProperties.removeNumber();
       if(drop)return existingProperties.placeNumber(drop);
@@ -3716,9 +3718,20 @@
       sync();previewNumber();return true;
     };
     form.addEventListener('input',previewNumber);form.addEventListener('change',previewNumber);
-    dialog.leaveNumber=()=>{
-      if(busy)return false;
-      if([...fields].some(([key,input])=>(input.type==='checkbox'?input.checked:input.value)!==initial.get(key))&&!confirm('تغییرات ذخیره‌نشده کنار گذاشته شود؟'))return false;
+    let leavePending=false;
+    const draftEntries=()=>[...fields].map(([key,input])=>[key,input.type==='checkbox'?input.checked:input.value]);
+    dialog.leaveNumber=async()=>{
+      if(busy||leavePending)return false;
+      const entries=draftEntries();
+      if(entries.some(([key,value])=>value!==initial.get(key))){
+        const prompt='تغییرات ذخیره‌نشده کنار گذاشته شود؟',stamp=JSON.stringify(entries),epoch=E.epoch;
+        leavePending=true;
+        try{
+          const answer=V.ui?.confirmAsync?await V.ui.confirmAsync(prompt,{intent:'normal'}):V.ui?.reactQuery?false:confirm(prompt);
+          if(!answer||busy||E.current!==c||state!==owner||geOwner(c)!==p||E.epoch!==epoch||
+             !dialog.isConnected||dialog.parentElement!==host||JSON.stringify(draftEntries())!==stamp)return false;
+        }finally{leavePending=false;}
+      }
       closeProperties();return true;
     };
     function closeProperties(){layer?.remove();dialog.remove();}

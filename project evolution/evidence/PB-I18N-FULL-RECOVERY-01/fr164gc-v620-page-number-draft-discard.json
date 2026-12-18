@@ -1,0 +1,42 @@
+{
+  "task": "FR-164gc",
+  "status": "CHECKPOINT",
+  "at": "2026-12-18T17:08:06.839Z",
+  "version": "V620",
+  "baseline": {
+    "version": "V619",
+    "source": "e496b43c2f19cb585542c9e96d4592a1d3913c95",
+    "nativeDirtyPageNumberPrompt": true
+  },
+  "change": "Reuse shared bilingual asynchronous confirmation when switching dirty Page Number inspector, rejecting stale owner, context, inspector, epoch and altered draft. Authoritative number and document geometry remain untouched on cancel or discard.",
+  "limitations": [
+    "Native exact Chromium; EN/FA Cancel and Persian Confirm. Full task gates/Firefox not claimed; removing an unused saved Page Number is a separate path."
+  ],
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V620",
+    "discardLocalized": {
+      "en": "Confirm action\nDiscard unsaved changes?\nCancel\nConfirm",
+      "fa": "تأیید عملیات\nتغییرات ذخیره‌نشده کنار گذاشته شود؟\nانصراف\nتأیید"
+    },
+    "cancelPreservedUnsavedDraftBothLocalesAndSQLite": true,
+    "confirmSwitchedToFreshDraftWithoutSaving": true,
+    "nativeDialogs": 0,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164gc-v620-number-discard-en.png",
+        "sha256": "b202b0c091e0de7a3a0bf85f9107187b0f209d615ea287b1810c7555395bad2f"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164gc-v620-number-discard-fa.png",
+        "sha256": "1c9c500ab074946a21c97b97248448e1e7e97d62e0c48625a53a8e9a4dcc2b0b"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164gc-v620-number-new-after-discard.png",
+        "sha256": "002c20f7972444491a47ecea817721e00c687219aadaabf5a844f0801c92c66f"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
