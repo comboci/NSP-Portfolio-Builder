@@ -293,6 +293,18 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
    if(parent.hasAttribute('data-ge10-cap'))return 'Showing up to 80 items. Open Graphics diagnostics for the full report.';
    if(parent.hasAttribute('data-ge10-readiness-prefix'))return 'Error: ';
    if(parent.dataset.ge10Severity&&/^\d+$/.test(parent.dataset.ge10Page??''))return (parent.dataset.ge10Severity==='error'?'Error':'Warning')+', page '+parent.dataset.ge10Page+': ';
+   if(parent.dataset.ge10Issue==='fontLoadFailed'){
+    const issue=/^بارگیری فونت «(.*)» ناموفق بود؛ پیش‌نمایش ممکن است از فونت جایگزین استفاده کند\.$/.exec(value);
+    if(issue)return 'Font “'+issue[1]+'” could not be loaded. The preview may use a fallback font.';
+   }
+   if(parent.dataset.ge10Issue==='fontFallback'){
+    const issue=/^فونت «(.*)» از فونت جایگزین قابل تشخیص نبود؛ احتمال جایگزینی وجود دارد\.$/.exec(value);
+    if(issue)return 'Font “'+issue[1]+'” could not be distinguished from its fallback. Font substitution is possible.';
+   }
+   if(parent.dataset.ge10Issue==='fontUnverified'){
+    const issue=/^آماده‌بودن فونت «(.*)» تأیید نشد؛ ظاهر و شکست خطوط را در خروجی بررسی کنید\.$/.exec(value);
+    if(issue)return 'Font “'+issue[1]+'” could not be verified. Check its appearance and line breaks in the output.';
+   }
    if(parent.dataset.ge10Issue==='missingImage'){
     const missing=/^تصویر «(.*)» در کتابخانهٔ همین پروژه یا کتابخانهٔ عمومی پیدا نشد\.$/.exec(value);
     if(missing)return 'Image “'+missing[1]+'” was not found in the project or public library.';

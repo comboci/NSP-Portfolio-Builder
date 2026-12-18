@@ -1,0 +1,40 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "sourceVersion": "V604",
+  "baselineV603": {
+    "finding": "Real English Preflight kept Tahoma fallback warning in Persian."
+  },
+  "fix": "Scope localized font warnings to Preflight report sink and diagnostic type; preserve actual font name and severity.",
+  "coverage": "Real Chromium with synthetic SQLite: fallback branch shown, EN/FA live switch, identical SQLite; no system print, other font failure types source-reviewed only.",
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V604",
+    "normalPreflight": {
+      "en": {
+        "button": "Preflight",
+        "report": "0 errors, 1 warning\nWarning, page 1: Font “Tahoma” could not be distinguished from its fallback. Font substitution is possible.\n\nOpen Graphics diagnostics in this portfolio to locate or select an object.",
+        "role": "status"
+      },
+      "fa": {
+        "button": "پیش‌بررسی",
+        "report": "0 خطا، 1 هشدار\nهشدار، صفحه 1: فونت «Tahoma» از فونت جایگزین قابل تشخیص نبود؛ احتمال جایگزینی وجود دارد.\n\nبرای انتخاب عنصر و موقعیت آن، مرکز بررسی گرافیک را در همان پورتفولیو باز کنید.",
+        "role": "status"
+      }
+    },
+    "sameSQLite": true,
+    "systemPrinting": "NOT_RUN",
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ea-v604-print-preflight-en.png",
+        "sha256": "a1b4042cc87172474954b21c4f891d2564c0ed103f0bf620c56165413f193321"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ea-v604-print-preflight-fa.png",
+        "sha256": "7e9429e0d102b63da66bc7a0a67b466d491748e59c8029c34577d6faf51bb209"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
