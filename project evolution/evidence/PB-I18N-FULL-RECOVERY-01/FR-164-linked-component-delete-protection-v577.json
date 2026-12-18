@@ -1,0 +1,61 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "8d62419ff550c84b7b544b0eb4f7714f85c0503d",
+  "version": "V577",
+  "timestamp": "2026-12-18T05:14:39.313Z",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "577.0.0",
+    "managedInputSha256": "13ed847eecdc6747ae30b6c716b4a06dfeff09c27280fd35733cff1ae925f8b2",
+    "editorInputSha256": "29fe0d0cf8ff44184d6c695f7e67daa4bc300626fcce15e51f05ceb75b2b5ca2",
+    "files": 16,
+    "runtime": "Real Chromium with isolated synthetic SQLite",
+    "serverSha256": "6dcb66444f0afc40961738d1660700a3e7423c17691449e1a287058a5569976c"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "linkedComponentProtected": true,
+    "noSQLiteChange": true,
+    "observedMessage": "Component referenced by a definition, draft, history or clipboard. Resolve references first.",
+    "production": false,
+    "output": [
+      {
+        "test": "fr164ap-created-component",
+        "caption": "Actual custom component created and saved through Designer.",
+        "sha256": "e5e09f57d34954ef708e4b682021c7eee9a114ac3af0e496c94a3b96bed96173"
+      },
+      {
+        "test": "fr164ap-revised-component",
+        "caption": "Saved custom name and revision increment, retaining the same definition ID.",
+        "sha256": "eb6ab36405a98d57cf9932b91f33c0d50cf276d38f479d79e86a8877605d1cf1"
+      },
+      {
+        "test": "fr164ap-en-component-delete-guard",
+        "caption": "Actual linked component deletion is prevented without modifying SQLite.",
+        "sha256": "d80b385ef3d26a28ff74c3edc2144b87406df9440fcfa2fb472fd6d21283ea6d"
+      }
+    ]
+  },
+  "source": "Actual isolated Chromium and synthetic SQLite V577. Clicked Delete on a linked saved common component with an archived revision. Authored protection blocked deletion before confirmation, exposed actual English protection notification; component definition, workspace revision and payload hash stayed identical and browser sent no mutating request. Unlinked deletion, cancel/confirm, and FR-164 complete not asserted.",
+  "files": [],
+  "production": false,
+  "officeCalls": false,
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ap-created-component.png",
+      "sha256": "e5e09f57d34954ef708e4b682021c7eee9a114ac3af0e496c94a3b96bed96173",
+      "caption": "Actual custom component created and saved through Designer."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ap-revised-component.png",
+      "sha256": "eb6ab36405a98d57cf9932b91f33c0d50cf276d38f479d79e86a8877605d1cf1",
+      "caption": "Saved custom name and revision increment, retaining the same definition ID."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ap-en-component-delete-guard.png",
+      "sha256": "d80b385ef3d26a28ff74c3edc2144b87406df9440fcfa2fb472fd6d21283ea6d",
+      "caption": "Actual linked component deletion is prevented without modifying SQLite."
+    }
+  ]
+}
