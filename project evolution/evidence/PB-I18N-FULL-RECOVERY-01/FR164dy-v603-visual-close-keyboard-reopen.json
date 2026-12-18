@@ -1,0 +1,41 @@
+{
+  "mission": "PB-I18N-FULL-RECOVERY-01",
+  "task": "I18N-FR-164",
+  "checkpoint": "FR164dy",
+  "version": "V603",
+  "status": "IN_PROGRESS",
+  "sourceSHA": "a2cd392426c6aec5a98c5563b50a3f16d95794b2",
+  "scope": "Actual Chromium closed the built-in preview using its visible Close button in both locales. Focus moved to the visible Designer disclosure, then keyboard-only Enter reopened the menu and the same preview. SQLite and the saved Page Number ID stayed unchanged. No OS printing performed.",
+  "productionChanged": false,
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V603",
+    "observedKeyboardBehavior": {
+      "en": {
+        "closeButtonWorked": true,
+        "visibleFocusDestination": "visible-design-menu-summary",
+        "reopenedViaKeyboard": true
+      },
+      "fa": {
+        "closeButtonWorked": true,
+        "visibleFocusDestination": "visible-design-menu-summary",
+        "reopenedViaKeyboard": true
+      }
+    },
+    "samePageNumberIdentityAfterClose": true,
+    "identicalSQLiteAfterPreview": true,
+    "nativePrintInvoked": false,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164dy-v603-keyboard-reopened-en.png",
+        "sha256": "7aebacbe1bf5bc98bc9016ade4f7c3e21b5f7047f01189b99624eb578478f547"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164dy-v603-keyboard-reopened-fa.png",
+        "sha256": "c865ec1338d9b4a488ed82339e5b1eb711512a9d3448181629821052de94bd1f"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
