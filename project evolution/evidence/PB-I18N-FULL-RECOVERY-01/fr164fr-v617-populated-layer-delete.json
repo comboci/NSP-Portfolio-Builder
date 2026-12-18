@@ -1,0 +1,29 @@
+{
+  "task": "FR-164fr",
+  "status": "CHECKPOINT",
+  "at": "2026-12-18T16:32:09.882Z",
+  "version": "V617",
+  "productSha": "3e855f6c375b0ca1b20bd8c790194b2050b9f2fc",
+  "description": "Synthetic test inserted an actual user-authored Text object into a newly added layer, then verified the singular warning, byte-identical isolated SQLite after cancellation, and confirmed deletion of only that target and its object persisting after document reload.",
+  "limitations": [
+    "English native Chromium; no broader populated layer, lock, locale or undo parity claimed.",
+    "FR-164 and global dialog gates remain open."
+  ],
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V617",
+    "oneAuthoredObjectInSyntheticLayer": true,
+    "deleteWarningCount": 1,
+    "cancelNoSQLiteMutation": true,
+    "confirmedDeleteRemovedLayerAndObjectPreservingOtherLayers": true,
+    "sameAfterReload": true,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fr-v617-populated-layer-delete-warning.png",
+        "sha256": "c02da722977a1eeabed5d184c91c370a584e292a47e8fe614698839b806acba1"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
