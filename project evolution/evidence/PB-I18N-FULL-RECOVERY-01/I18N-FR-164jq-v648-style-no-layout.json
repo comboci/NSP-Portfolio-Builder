@@ -1,0 +1,39 @@
+{
+  "checkpoint": "FR-164jq",
+  "product": "889a8dfa32e7c88a7df11ddaeabef97afc0d792a",
+  "description": "Exact V648 Chromium and SQLite: new mixed-language authored style with zero linked targets keeps reflow control disabled in both locales. Native title attribute inspected in browser reveals English wording 'No reactive Auto Layout block is linked to this style.' The second conflicting lookup entry is not exercised by enabling or forcing a disabled action. Screenshots show the disabled UI; tooltip text is in DOM evidence. SQLite unchanged. FR-164 stays open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V648",
+    "disabledBothLocales": true,
+    "tooltipCaptures": [
+      {
+        "locale": "en",
+        "label": "Reflow Auto Layout across the open project",
+        "title": "No reactive Auto Layout block is linked to this style.",
+        "aria": null
+      },
+      {
+        "locale": "fa",
+        "label": "بازآرایی Auto Layout همهٔ پورتفولیوهای پروژهٔ باز",
+        "title": "کادر Auto Layout واکنشی متصل به این استایل یافت نشد.",
+        "aria": null
+      }
+    ],
+    "sqliteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164jq-v648-style-no-layout-en",
+        "caption": "Actual style card for a style with no linked responsive Auto Layout.",
+        "sha256": "070af7adebe90c1619b3cd312002230c27847e1d7dd689c34b40fdcb6ffb2576"
+      },
+      {
+        "test": "fr164jq-v648-style-no-layout-fa",
+        "caption": "Actual style card for a style with no linked responsive Auto Layout.",
+        "sha256": "831ea7bfe4df0ef0e750e651cdc2e85261aa2d43d3cdbb7b13c981fe29bbb66f"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:46:11.290Z"
+}
