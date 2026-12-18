@@ -1,0 +1,32 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "observed": "In exact sealed V612 Chromium/isolated SQLite, created a page through Add Page and intentionally renamed another page with mixed authored text. Verified the generated page name Page 2/صفحه 2 in English/Persian thumbnail context menu, authored title unchanged, no menu-triggered persisted changes. Missing Page Direction remains separate and unresolved; no scope completion.",
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V612",
+    "pageMenuTitles": {
+      "en": {
+        "generated": "Page 2",
+        "legacyPreserved": "Authored / صفحه 1"
+      },
+      "fa": {
+        "generated": "صفحه 2",
+        "legacyPreserved": "Authored / صفحه 1"
+      }
+    },
+    "workspaceAndPagesUnchangedAfterOpeningMenus": true,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ex-v612-page-title-en.png",
+        "sha256": "b1f62fda817b4871f2e0a6ee81984a02e16f7a13c7f985514a211c8810673d47"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ex-v612-page-title-fa.png",
+        "sha256": "9cd6b9f7e72130536adcbadcc6846fc92b1916afd5ea07b76c55b8933f646ecd"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}

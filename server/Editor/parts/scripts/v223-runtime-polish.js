@@ -43,7 +43,8 @@
   const option=(action,value,label,active)=>'<button type="button" class="v244-page-option" role="menuitemradio" aria-checked="'+active+'" data-v235-page-action="'+action+'" data-v244-value="'+value+'" data-v235-page-id="'+html(pageId)+'" '+disabled+'>'+(active?'<span aria-hidden="true" class="v283-option-check">✓</span>':'')+label+'</button>';
   const icon=(path)=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
   const shortcut=(action,label,short,path,extra='')=>pageAction(action,label,extra,icon(path)+'<span>'+short+'</span>');
-  menu.innerHTML='<div class="v223-page-context-title">'+html(current?.title||'صفحه')+'</div>'+
+  const title=(lang==='en'?pbEnglishDefaultName('page',pageId,current.title,current.pbDefaultName):null)??(current.title||(lang==='en'?'Page':'صفحه'));
+  menu.innerHTML='<div class="v223-page-context-title">'+html(title)+'</div>'+
    pageAction('rename',labels.rename,disabled)+
    pageAction('template',labels.template)+
    pageAction('clipboard-copy',labels.clipboardCopy)+
