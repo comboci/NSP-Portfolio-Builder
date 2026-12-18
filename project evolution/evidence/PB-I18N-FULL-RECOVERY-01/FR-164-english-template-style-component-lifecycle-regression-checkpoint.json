@@ -1,0 +1,103 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "c850877f15a3e91b541a47daabcc497f6b16bc43",
+  "timestamp": "2026-12-18T01:53:42.317Z",
+  "version": "V570",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "570.0.0",
+    "managedInputSha256": "d3aad8be702cfd02e1205c1d1d8a7fe395c9c3eead565d3a57681a1bc65f3a6b",
+    "editorInputSha256": "325aa31dcdc8c7e2220c1b86446921a40ab78d3a10294d8e4d126da226b8aa4e",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "3af0a8102ae4307c47bf7714b5d53f3772508339514663af72508283dff54dec"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "exactVersion": "V570",
+    "regressions": {
+      "070": {
+        "scenarios": [
+          {
+            "locale": "en",
+            "created": true,
+            "copiedDistinctId": true,
+            "searchFilteredAndRestored": true,
+            "opened": true,
+            "movedToGallery": true,
+            "cancelNoWrite": true,
+            "deletedOnlyTarget": true
+          },
+          {
+            "locale": "fa",
+            "created": true,
+            "copiedDistinctId": true,
+            "searchFilteredAndRestored": true,
+            "opened": true,
+            "movedToGallery": true,
+            "cancelNoWrite": true,
+            "deletedOnlyTarget": true
+          }
+        ],
+        "actualBrowser": true,
+        "sqliteVerified": true
+      },
+      "090": {
+        "actualBrowser": true,
+        "styleCreatedAppliedEditedAndIndependentStyleDeletedViaUi": true,
+        "linkedStyleProtected": true,
+        "reopenedTextRenderedNewColor": true,
+        "textAndGeometryPreserved": true,
+        "sqliteForeignKeyAndIntegrityPass": true
+      },
+      "098": {
+        "actualBrowser": true,
+        "localizedDependencyReports": true,
+        "actualPublishAndDeactivate": true,
+        "testedOnlyDependencyAndPublishing": "Revision pin/live and detach require separate browser proof before acceptance"
+      }
+    },
+    "output": [
+      {
+        "test": "fr164k-070-fr070-en-move",
+        "caption": "Localized move dialog and translated system path",
+        "sha256": "b9b5beb0367366cd9027dc621ae40914f56822837d2a75cf7412c6909c8d7311"
+      },
+      {
+        "test": "fr164k-090-fr090-library-linked-protected",
+        "caption": "Referenced style protected; independent synthetic style was deleted.",
+        "sha256": "90c93fc8a1529cc4441195642174613d0ae306c12dfef1d15e307fe801340136"
+      },
+      {
+        "test": "fr164k-098-fr098-en-dependency-report",
+        "caption": "Real dependency report uses English without translating the user-defined variant.",
+        "sha256": "2cc3330fbef6916cda4f45d13a3e6a7b5efdd81d4ea758422b42947da2169245"
+      }
+    ],
+    "production": false
+  },
+  "source": {
+    "scope": "Actual Chromium and independent isolated fixture regression on exact V570 for template create/copy/move/open/delete and cancellation, shared style create/apply/modify/protection/delete of unreferenced style including SQLite integrity and stable geometry, component dependency dialog and actual publish/deactivate. No revision pin/live/detach acceptance claimed in these specific runs. FR164 still open."
+  },
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164k-070-fr070-en-move.png",
+      "sha256": "b9b5beb0367366cd9027dc621ae40914f56822837d2a75cf7412c6909c8d7311",
+      "caption": "Localized move dialog and translated system path"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164k-090-fr090-library-linked-protected.png",
+      "sha256": "90c93fc8a1529cc4441195642174613d0ae306c12dfef1d15e307fe801340136",
+      "caption": "Referenced style protected; independent synthetic style was deleted."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164k-098-fr098-en-dependency-report.png",
+      "sha256": "2cc3330fbef6916cda4f45d13a3e6a7b5efdd81d4ea758422b42947da2169245",
+      "caption": "Real dependency report uses English without translating the user-defined variant."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
