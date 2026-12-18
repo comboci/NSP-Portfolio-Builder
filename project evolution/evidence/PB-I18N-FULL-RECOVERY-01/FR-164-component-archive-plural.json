@@ -1,0 +1,62 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "7a9d2f0024f4ef7f9f090da087967d6e7f3039a8",
+  "timestamp": "2026-12-18T08:41:20.144Z",
+  "version": "V589",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "589.0.0",
+    "managedInputSha256": "faba553be569e1b17ac4b42449c9d8b1b5beec0b9e9f933227d21d83ec4834ce",
+    "editorInputSha256": "26325d8098a165bddc9640aa3cf833250aca304d648696d08f14120aad9c6399",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "42ae92ae321b27f771c774d38c6e2ba7f1024d26bde049b305a340ad265073cd"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "archivalPluralWarningVerified": true,
+    "twoActualArchivedRevisions": true,
+    "mixedNameUnchanged": true,
+    "cancelKeepsDefinitionsAndPageObjects": true,
+    "production": false,
+    "output": [
+      {
+        "test": "fr164cb-detach-command",
+        "caption": "Actual Detach Component command on the synthetic linked object.",
+        "sha256": "9bb31e678badbe320af1b189f7da70635d21cdf345d54274cde39bb772d12b84"
+      },
+      {
+        "test": "fr164cb-detached-object-saved",
+        "caption": "Real independent text after detach, same bounds and preserved component definition.",
+        "sha256": "a034170a34e7bd6e33fd79941499287453c1840eb507caaddff4a1ba56c483d0"
+      },
+      {
+        "test": "fr164cb-archived-delete-plural",
+        "caption": "Actual English warning correctly pluralizes two archived revisions while preserving the mixed-language component name.",
+        "sha256": "f8d8a83408490bf171705c05f3499299502174369d5f7db8581cd485f71ad96b"
+      }
+    ]
+  },
+  "source": "Exact V589 running in isolated Chromium/SQLite. Created a common component by toolbar context, detached the canvas copy; edited and saved two actual revisions through Component Editor. SQLite confirmed two archived revisions after reload. Warning displayed exact English plural and preserved authored mixed-language name. Cancel left all definitions and page objects unchanged. This is distinct from earlier singular warning and confirmed deletion. No new code change desired.",
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164cb-detach-command.png",
+      "sha256": "9bb31e678badbe320af1b189f7da70635d21cdf345d54274cde39bb772d12b84",
+      "caption": "Actual Detach Component command on the synthetic linked object."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164cb-detached-object-saved.png",
+      "sha256": "a034170a34e7bd6e33fd79941499287453c1840eb507caaddff4a1ba56c483d0",
+      "caption": "Real independent text after detach, same bounds and preserved component definition."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164cb-archived-delete-plural.png",
+      "sha256": "f8d8a83408490bf171705c05f3499299502174369d5f7db8581cd485f71ad96b",
+      "caption": "Actual English warning correctly pluralizes two archived revisions while preserving the mixed-language component name."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
