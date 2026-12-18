@@ -1,0 +1,31 @@
+{
+  "checkpoint": "FR-164ht",
+  "product": "497cf576ac9bdb6c33309f7406c47d9b2e9da298",
+  "description": "Actual exact V633 Chromium, isolated SQLite and real product HTTP calls to loopback Office simulator. Initial cached recovery test received 503 and retains snapshot; then the same endpoint resumed normal success and user pressed Persian Refresh. Original profile identity and exact records unchanged, successful sync timestamp advanced, HTTP503 hidden, and persisted after native reopen. No external Office/production/CI. FR-164 remains open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "version": "V633",
+    "actualMockRecoveryAfter503AndPersistedRefresh": true,
+    "sameEligibleRecordIdsAndFieldValues": true,
+    "persistedInSqlite": true,
+    "screenshots": [
+      {
+        "test": "fr164ht-v633-hotel-context-recovery-en",
+        "caption": "Failed mock refresh preserves previously committed Hotel Context snapshot and exposes cached status",
+        "sha256": "ea9babab4d22e0a5015c47751b76e0efa3657871e457772fa0c52993090502a9"
+      },
+      {
+        "test": "fr164ht-v633-hotel-context-recovery-fa",
+        "caption": "Persian UI retains same cached snapshot after failed refresh",
+        "sha256": "ed99b9ffc9d6a1819a4f72a555a4d007d2fa38474539c977ce1a4b703d87cfac"
+      },
+      {
+        "test": "fr164ht-v633-hotel-context-recovery-success-fa",
+        "caption": "Actual same Hotel Context recovered on ordinary Persian Refresh",
+        "sha256": "0d1b8d253503e000bae7071108eb9b8b259175d6e561470174e5641960cfa9af"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T21:14:22.293Z"
+}
