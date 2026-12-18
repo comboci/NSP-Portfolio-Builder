@@ -1,0 +1,44 @@
+{
+  "task": "FR-164ft",
+  "status": "CHECKPOINT",
+  "at": "2026-12-18T16:38:56.141Z",
+  "version": "V617",
+  "productSha": "3e855f6c375b0ca1b20bd8c790194b2050b9f2fc",
+  "description": "Confirmed two independent keyboard-focus drops. After layer-delete transfer focus became BODY, Ctrl+KeyZ did not restore until clicking blank canvas. After keyboard undo focus again became BODY, Ctrl+KeyY required another canvas click before working. Actual SQLite and native Chromium checked the after-focus history transitions.",
+  "limitations": [
+    "This independently reproduces a real navigation/focus defect in the tested task; no keyboard acceptance without refocusing.",
+    "FR-164 remains in progress."
+  ],
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V617",
+    "immediateUndoAfterConfirmation": false,
+    "focusAfterConfirmation": {
+      "tag": "BODY",
+      "role": null,
+      "aria": null,
+      "type": null
+    },
+    "focusAfterCanvasClick": {
+      "tag": "DIV",
+      "role": "region",
+      "aria": "Page design canvas",
+      "type": null
+    },
+    "undoAfterCanvasInteractionOrImmediate": true,
+    "redoViaDocumentedShortcut": true,
+    "redoImmediatelyAfterUndo": false,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ft-v617-populated-layer-delete-warning.png",
+        "sha256": "8012408190a9adf0eab27dd1a27080a2e3733959814939f80bc3ad517d9b7cc7"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ft-v617-populated-layer-keyboard-undo.png",
+        "sha256": "9677fc19cb59d74cc4be2763b0f7fbb4d19a6f923f1918a729a63e93fa780768"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
