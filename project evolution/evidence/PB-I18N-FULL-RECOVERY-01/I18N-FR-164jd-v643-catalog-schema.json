@@ -1,0 +1,37 @@
+{
+  "checkpoint": "FR-164jd",
+  "product": "0c552c6e20f67704c7e6b87c30f85aec8b8ccda3",
+  "description": "Consolidated two conflicting English translation keys at their visible production wording. Remaining static audit findings went from 12 to 10, not a clean gate. Exact V643 browser confirmed the two messages and independent page-reference error in both languages; no native dialog, changed export, or SQLite write. FR-164 remains in progress.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V643",
+    "schemaCases": [
+      "count",
+      "duplicate",
+      "page"
+    ],
+    "localizedStatusENFA": true,
+    "originalExportBytesUnchanged": true,
+    "sqliteUnchanged": true,
+    "noNativeDialog": true,
+    "screenshots": [
+      {
+        "test": "fr164jd-v643-catalog-schema-en-duplicate",
+        "caption": "Duplicate or unknown section IDs.",
+        "sha256": "78c0136b323a84bca398152a05dacde24f8173a1021041674c6fbbdd89d9ed17"
+      },
+      {
+        "test": "fr164jd-v643-catalog-schema-en-page",
+        "caption": "Page IDs in section BINDER_COVER must be a list of nonempty strings.",
+        "sha256": "06d826947331c762e6ec7224c2c0f37626f1729be72d4538af2785a33604611c"
+      },
+      {
+        "test": "fr164jd-v643-catalog-schema-fa-page",
+        "caption": "شناسه‌های صفحه در سکشن BINDER_COVER باید فهرست متن‌های غیرخالی باشند.",
+        "sha256": "f13e0779b80f14064b78b25a1aab1ad41532bb2d8e6400fc7f9ea6731c41cfef"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:24:36.007Z"
+}
