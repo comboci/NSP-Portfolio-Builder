@@ -422,7 +422,8 @@ V.exportDraft=function(){
 // Raw recovery preserves even an existing empty textual payload.
 function createBrowserBackup(name,rawOnly=false){return transport.createBackup(name,browserRevision,rawOnly);}
 V.createBackup=async function(){
- const name=await recoveryPrompt(recoveryText('نام نسخهٔ پشتیبان:','Backup name:'),'Backup '+new Date().toLocaleString());
+ const defaultName=recoveryText('پشتیبان ','Backup ')+new Date().toLocaleString(recoveryText('fa-IR','en-US'));
+ const name=await recoveryPrompt(recoveryText('نام نسخهٔ پشتیبان:','Backup name:'),defaultName);
  if(!name?.trim())return;
  try{
   if(hasUnsavedTemplateDraft())throw Error('پیش‌نویس قالب/صفحه هنوز ذخیره نشده است. ابتدا در ویرایشگر ذخیره کنید یا «خروجی پیش‌نویس JSON» بگیرید.');
