@@ -432,7 +432,7 @@ V.createBackup=async function(){
   await createBrowserBackup(name.trim());
  }catch(e){
   if(recoveryError(e)){V.saveBlocked=true;recoveryCode=writeErrorCode(e);lastError=String(e?.message||e);status();}
-  alert('بکاپ نام‌دار ایجاد نشد؛ '+String(e?.message||e));
+  alert(recoveryText('بکاپ نام‌دار ایجاد نشد؛ ','Named backup could not be created. ')+String(e?.message||e));
   return;
  }
  const successMessage='پشتیبان نام‌دار از وضعیت تأییدشدهٔ پایگاه داده ساخته شد.';

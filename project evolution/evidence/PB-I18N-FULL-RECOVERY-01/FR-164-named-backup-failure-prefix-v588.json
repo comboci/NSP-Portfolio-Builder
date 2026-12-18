@@ -1,0 +1,67 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "20d3820de09dd0e3bc21793d9bfd19e7c9158064",
+  "timestamp": "2026-12-18T08:16:49.155Z",
+  "version": "V588",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "588.0.0",
+    "managedInputSha256": "d59c6ce0768488459e5c79fff0774320cd203ad0d9de436121c0407fbf034f2a",
+    "editorInputSha256": "84c3dcc8cb9dadb64c8af3975bd6dd79ca6e312d012d6bd91e4d45815c9fd707",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "510147bcd4db8b4b9bab737c0587ea5d0f053bf012d201db3623ce1254629f9e"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "simulatedBackupApiFailure": true,
+    "localizedEnglishFeedback": true,
+    "feedback": "Named backup could not be created. WRITE_UNCERTAIN: The server did not confirm the outcome (HTTP 503).",
+    "failedBackupNotPersisted": true,
+    "documentUnchanged": true,
+    "changedTopLevelFields": [
+      "savedAt"
+    ],
+    "production": false,
+    "output": [
+      {
+        "test": "fr164bx-named-backup-failure",
+        "caption": "Actual application’s English-mode feedback after an isolated simulated backup API error.",
+        "sha256": "98123dc52569aa4305f6613cfcfd42ab42ebeae1efbccd4f2cd1fd2374bfa5ab"
+      }
+    ]
+  },
+  "source": "Actual verified V587 reproduced a Persian error prefix in English after an isolated browser-intercepted HTTP 503; the source concatenated a Persian authored prefix with technical information. V588 uses the existing locale selector for the prefix only. Exact native Chromium with the same simulated dependency response showed English, preserving WRITE_UNCERTAIN and HTTP 503; no backup row, independent SQLite integrity and unchanged logical document except existing savedAt, no production. Does not claim actual live service outage or Persian runtime failure-path regression.",
+  "files": [
+    {
+      "path": "deployment.manifest.json",
+      "before": "ccd575410d0a6cc99af808cf6306613d75e4b357"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "86104c0ec11a40fa0376efab114c38733b0ac5d8"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "1b7c00200212e668ead96ad8e4ffedcf2e7a8440"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "e63575a5a09bc8072f3e9c83fa5859ca7cef7b3b"
+    },
+    {
+      "path": "server/Editor/parts/scripts/v74-storage.js",
+      "before": "92a78c79c2b03f2bfc41ec7862c29ab343298d73"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bx-named-backup-failure.png",
+      "sha256": "98123dc52569aa4305f6613cfcfd42ab42ebeae1efbccd4f2cd1fd2374bfa5ab",
+      "caption": "Actual application’s English-mode feedback after an isolated simulated backup API error."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
