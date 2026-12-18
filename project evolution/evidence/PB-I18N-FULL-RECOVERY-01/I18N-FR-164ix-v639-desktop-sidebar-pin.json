@@ -1,0 +1,36 @@
+{
+  "checkpoint": "FR-164ix",
+  "product": "6a0da49ba52b8eda5ff0e24c4a9a751b17b8e195",
+  "description": "Exact V639 isolated desktop Chromium actual default sidebar left in EN and right in FA, keyboard pin/unpin, Escape collapse, focus-triggered reveal and blur-triggered collapse. Observed transitioning rectangles satisfy bounds full >=215 and collapsed <=75 CSS px; not exact final widths. No SQLite changes.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V639",
+    "desktopSidebar": {
+      "en": {
+        "correctSide": true,
+        "pinnedWidth": 230,
+        "collapsedWidth": 62.328125,
+        "keyboardPinAndPeek": true
+      },
+      "fa": {
+        "correctSide": true,
+        "pinnedWidth": 223.265625,
+        "collapsedWidth": 60,
+        "keyboardPinAndPeek": true
+      }
+    },
+    "exactSQLiteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164ix-v639-desktop-sidebar-pin-en",
+        "sha256": "c9f0048a55732a8490126cbafb158e22839e7c9f197667a99f11d1783d04da64"
+      },
+      {
+        "test": "fr164ix-v639-desktop-sidebar-pin-fa",
+        "sha256": "f26701801d0b98133da972fecfc614a0826d7dd62336123e34735a6aea38854d"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:00:21.601Z"
+}
