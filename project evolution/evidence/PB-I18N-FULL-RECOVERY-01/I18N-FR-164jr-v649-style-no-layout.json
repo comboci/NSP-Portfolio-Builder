@@ -1,0 +1,39 @@
+{
+  "checkpoint": "FR-164jr",
+  "product": "170e8c7c3736b608b89614c12777702d8e757273",
+  "description": "Consolidated the two duplicate lookup keys into existing authoritative words entries. Exact V649 isolated Chromium confirms reflow action with no linked targets disabled and visible English/Persian native title unchanged, no SQLite mutation. Static matching issue count drops from 11 on V648 to 9, not clean.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V649",
+    "disabledBothLocales": true,
+    "tooltipCaptures": [
+      {
+        "locale": "en",
+        "label": "Reflow Auto Layout across the open project",
+        "title": "No reactive Auto Layout block is linked to this style.",
+        "aria": null
+      },
+      {
+        "locale": "fa",
+        "label": "بازآرایی Auto Layout همهٔ پورتفولیوهای پروژهٔ باز",
+        "title": "کادر Auto Layout واکنشی متصل به این استایل یافت نشد.",
+        "aria": null
+      }
+    ],
+    "sqliteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164jr-v649-style-no-layout-en",
+        "caption": "Actual style card for a style with no linked responsive Auto Layout.",
+        "sha256": "a845839f7f079c7a4b07276637b12b6f835b811506afcb140a8eae7bf5ce38a5"
+      },
+      {
+        "test": "fr164jr-v649-style-no-layout-fa",
+        "caption": "Actual style card for a style with no linked responsive Auto Layout.",
+        "sha256": "4788609e3556dedb5feb367b194c6bb744aad188c3e4b5a70cf98101b53606c9"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:49:43.283Z"
+}
