@@ -80,7 +80,12 @@
  }
  function bundleText(item,field,value,index){
   const body=htmlEsc(value);
-  if(!docSourceHash||!item)return body;
+  if(!item)return body;
+  if(!doc&&fallback.includes(item)){
+   if(field==="title_fa")return '<span data-pb-catalog-fallback-title="'+htmlEsc(item.section_id)+'">'+body+'</span>';
+   if(field==="content_examples_fa"&&Number.isSafeInteger(index))return '<span data-pb-catalog-fallback-example="'+index+'">'+body+'</span>';
+  }
+  if(!docSourceHash)return body;
   const idx=Number.isSafeInteger(index)?' data-pb-catalog-bundle-index="'+index+'"':"";
   return '<span data-pb-catalog-bundle-section="'+htmlEsc(item.section_id)+'" data-pb-catalog-bundle-field="'+htmlEsc(field)+'"'+idx+'>'+body+'</span>';
  }
@@ -91,7 +96,7 @@
  }
  function detail(item){
   const label=item.kind==="physical_cover"?"جلد فیزیکی مستقل — فاقد شمارهٔ صفحه":item.kind==="system_chapter"?"فصل سیستم":"سکشن کاتالوگ";
-  if(!doc)return '<div class="nsp-es-detail">' + (item.purpose_fa?'<p><b data-pb-catalog-detail-caption="objective">هدف:</b> '+htmlEsc(item.purpose_fa)+'</p>':"")+(Array.isArray(item.content_examples_fa)?'<section><h4>نمونه‌های محتوا</h4>'+bullets(item.content_examples_fa)+'</section>':"")+'<p>برای نمایش تصمیم‌ها و داده‌های کامل فایل اصلی <code>SECTIONS_STRUCTURE.json</code> را بارگذاری کنید. فهرست و جابه‌جایی ترتیب هم‌اکنون فعال است.</p></div>';
+  if(!doc)return '<div class="nsp-es-detail">' + (item.purpose_fa?'<p><b data-pb-catalog-detail-caption="objective">هدف:</b> '+'<span data-pb-catalog-fallback-copy="purpose">'+htmlEsc(item.purpose_fa)+'</span></p>':"")+(Array.isArray(item.content_examples_fa)?'<section><h4 data-pb-catalog-fallback-copy="examples">نمونه‌های محتوا</h4>'+bullets(item.content_examples_fa,null,item,"content_examples_fa")+'</section>':"")+'<p><span data-pb-catalog-fallback-copy="load">برای نمایش تصمیم‌ها و داده‌های کامل فایل اصلی </span><code>SECTIONS_STRUCTURE.json</code><span data-pb-catalog-fallback-copy="order"> را بارگذاری کنید. فهرست و جابه‌جایی ترتیب هم‌اکنون فعال است.</span></p></div>';
   return '<div class="nsp-es-detail">'+
    '<p><b data-pb-catalog-detail-caption="role">نقش:</b> <span data-pb-catalog-kind="'+htmlEsc(item.kind)+'">'+htmlEsc(label)+'</span>'+(item.content_level?' · '+htmlEsc(item.content_level):"")+'</p>'+
    '<p><b data-pb-catalog-detail-caption="objective">هدف:</b> '+bundleText(item,'purpose_fa',item.purpose_fa||"—")+'</p>'+

@@ -220,6 +220,22 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
   }
   if(parent instanceof HTMLElement&&parent.closest('.nsp-es-panel')){
    if(isEnglish()&&parent.matches('.nsp-es-footer'))return 'Drag sections or use the move buttons to change the catalog order. Export the file to keep or share the new order. Actual catalog pages do not move automatically.';
+   if(isEnglish()){
+    // These markers are emitted only for authored fallback rows, not for imported records.
+    const sections:Readonly<Record<string,{readonly title_fa:string}>>=bundledCatalogEnglish.sections;
+    const fallbackTitle=parent.dataset.pbCatalogFallbackTitle??'';
+    if(Object.hasOwn(sections,fallbackTitle))return sections[fallbackTitle].title_fa;
+    const fallbackCopy:Readonly<Record<string,string>>={
+     purpose:'These pages create visual pauses between sections. They may be blank or contain optional content.',
+     examples:'Content examples',load:'To view all decisions and data, load ',
+     order:'. The basic list and reordering are available now.'
+    };
+    const key=parent.dataset.pbCatalogFallbackCopy??'';
+    if(Object.hasOwn(fallbackCopy,key))return fallbackCopy[key];
+    const example=parent.dataset.pbCatalogFallbackExample;
+    if(example!==undefined&&/^[0-5]$/.test(example))
+     return ['Completely blank page','Simple image','Iranian flag','Invocation','Short tagline','Inspirational line'][Number(example)];
+   }
    const meta=parent.dataset.pbCatalogMeta??'';
    const catalogMeta:Readonly<Record<string,string>>={'stable-key':'Stable ID:','current-pages':'Current pages:',unassigned:'No page assignment'};
    if(isEnglish()&&Object.hasOwn(catalogMeta,meta))return catalogMeta[meta];
