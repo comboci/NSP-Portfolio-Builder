@@ -1,0 +1,27 @@
+{
+  "checkpoint": "FR-164ju",
+  "product": "170e8c7c3736b608b89614c12777702d8e757273",
+  "description": "Exact V649 real isolated Chromium and SQLite: English Add to project persisted a separate project image ID and source provenance, with exact same original PNG bytes and authored name. Public catalog remained unchanged. After switching to Persian, repeating the command produced localized duplicate prevention with no SQLite write. Reload retained the one project copy and source bytes intact. FR-164 stays open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V649",
+    "privateProjectCopyWithSeparateId": true,
+    "publicSourceAndBytesUnchanged": true,
+    "repeatBlockedWithoutSQLiteWrite": true,
+    "persistedAfterReload": true,
+    "screenshots": [
+      {
+        "test": "fr164ju-v649-library-add-to-project-en",
+        "caption": "Original remains public; a single private project copy was persisted separately.",
+        "sha256": "0133278b040fbd7eae9ccb3e77c72379ef1bacf0f997a15a18db1c59c7af9555"
+      },
+      {
+        "test": "fr164ju-v649-library-add-to-project-fa",
+        "caption": "Localized repeat rejection; no duplicate or changed bytes.",
+        "sha256": "e91c87e0962f3573ad6eefc9c55a0dadf3e3c6c5514813e7071e62f584146272"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:52:46.996Z"
+}
