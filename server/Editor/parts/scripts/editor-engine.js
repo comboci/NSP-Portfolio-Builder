@@ -1214,13 +1214,25 @@
     const o=resolvedObject(c,token);if(!o||locked(c))return;
     const before=objectSnapshot(c);writeObjectValues(c,o,{visible:o.visible===false});commit(c,before,true);V.dock?.open?.('layers');
   }
-  function v90RenameObject(c,token){
-    const o=resolvedObject(c,token);if(!o||!ownObject(c,o)||locked(c)||objectLocked(c,o))return;
-    const response=prompt('نام عنصر را وارد کنید:',o.name||o.type);
-    if(response===null)return;
-    const name=String(response).trim();if(!name||name===o.name)return;
-    const before=objectSnapshot(c);if(writeObjectValues(c,o,{name}))commit(c,before,true);
-    V.dock?.open?.('layers');
+  let objectRenamePending=false;
+  async function v90RenameObject(c,token){
+    const original=resolvedObject(c,token);
+    if(objectRenamePending||!original||!ownObject(c,original)||locked(c)||objectLocked(c,original)||!v329CanMutate())return;
+    const owner=state,workspaceId=owner.activeWorkspaceId,epoch=E.epoch,source=record(c),before=objectSnapshot(c);
+    const stamp=JSON.stringify(before),label='نام عنصر را وارد کنید:';
+    objectRenamePending=true;
+    try{
+      const answer=V.ui?.promptAsync?await V.ui.promptAsync(label,original.name||original.type)
+        :V.ui?.reactQuery?null:prompt(label,original.name||original.type);
+      if(answer==null||state!==owner||owner.activeWorkspaceId!==workspaceId||E.epoch!==epoch||!E.current||
+         key(E.current)!==key(c)||record(c)!==source||!v329CanMutate()||locked(c)||JSON.stringify(objectSnapshot(c))!==stamp)return;
+      const target=resolvedObject(c,token);
+      if(!target||!ownObject(c,target)||objectLocked(c,target))return;
+      const name=String(answer).trim();if(!name||name===target.name)return;
+      if(writeObjectValues(c,target,{name})&&commit(c,before,true)){
+        V.dock?.open?.('layers');V.ui?.restoreEditorKeyboardFocus?.();
+      }
+    }finally{objectRenamePending=false;}
   }
   function v90ToggleObjectLock(c,token){
     const o=resolvedObject(c,token);if(!o||!ownObject(c,o)||locked(c))return;
@@ -3316,7 +3328,7 @@
       const tokens=members.map(objectToken);setSelection(c,tokens,tokens[tokens.length-1]);
       mutate(c,'ungroup');V.dock?.open?.('layers');return;
     }
-    if(action==='rename-object'){v90RenameObject(c,id);return;}
+    if(action==='rename-object'){void v90RenameObject(c,id);return;}
     if(action==='toggle-object-lock'){v90ToggleObjectLock(c,id);return;}
     if(action==='detach-block'){assignBlock(c,'');return;}
     if(action==='block-add-child'){if(currentObject(c)?.type==='block'&&['text','image','shape','block'].includes(b.dataset.v13Type))add(c,b.dataset.v13Type);return;}

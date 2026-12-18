@@ -1,0 +1,43 @@
+{
+  "task": "FR-164fx",
+  "status": "CHECKPOINT",
+  "at": "2026-12-18T16:48:34.714Z",
+  "version": "V619",
+  "baseline": {
+    "version": "V618",
+    "source": "d4bc8e836038bc23fa37fe94a6645d140d7cbba1",
+    "nativePromptBothLocales": true
+  },
+  "change": "Reuse existing app prompt; guard pending rename and revalidate current workspace, record, epoch, scoped permission, original page snapshot, object ownership and lock state before committing a literal authored name.",
+  "limitations": [
+    "Exact isolated Chromium, no Firefox or production. Concurrent stale ownership paths enforced in source but not all dynamically injected.",
+    "FR-164 remains in progress."
+  ],
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V619",
+    "cancelNoSQLiteMutation": {
+      "en": true,
+      "fa": true
+    },
+    "emptyInputNoSQLiteMutation": true,
+    "nativeDialogs": 0,
+    "confirmedAuthoredMixedRenameSameObjectAndTextAfterReload": true,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fx-v619-object-rename-en.png",
+        "sha256": "c3b69f9cfeec06738e9f61e0e3c999e438b3b21ab55dc350dac0eaa0a17f484d"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fx-v619-object-rename-fa.png",
+        "sha256": "98ed623fd98ab7aa676ed462b20e24c30745d53a104027b46bcc24643d7a8f6a"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fx-v619-object-renamed.png",
+        "sha256": "b2998c4a9caa4af07a4785766f31760454919a5c65304aab874b7c7ef74c93ae"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
