@@ -3,7 +3,7 @@
  'use strict';
  const V=window.V13,H=esc;
  const selected=new Set();
- let chosenFolder='',searchText='',projectId=state.activeWorkspaceId,viewOwner=state,uploadFolder=null,popup=null,popupOwner=null,picker=null,writing=false;
+ let chosenFolder='',searchText='',projectId=state.activeWorkspaceId,viewOwner=state,uploadFolder=null,popup=null,popupOwner=null,popupTrigger=null,picker=null,writing=false;
  const local=()=>Array.isArray(state.imageLibrary)?state.imageLibrary:(state.imageLibrary=[]);
  const shared=()=>Array.isArray(state.globalImageLibrary)?state.globalImageLibrary:(state.globalImageLibrary=[]);
  const localFolders=()=>Array.isArray(state.imageAlbums)?state.imageAlbums:(state.imageAlbums=[]);
@@ -119,7 +119,11 @@
      '<input type="file" hidden data-v222-import accept="image/png,image/jpeg,image/webp,image/gif" multiple onchange="V13.media.importUnified(this)">'+
      '</section>';
  }
- function removePopup(){popup?.remove();popup=null;popupOwner=null;}
+ function removePopup(restore=false){
+   const trigger=restore&&popupOwner===state?popupTrigger:null;
+   popup?.remove();popup=null;popupOwner=null;popupTrigger=null;
+   if(trigger?.isConnected&&trigger.getClientRects().length&&!trigger.matches(':disabled,[aria-disabled=true]'))trigger.focus({preventScroll:true});
+ }
  // Move only selected, direct memberships between two current albums of
  // the same scope and catalog. Asset records and unrelated albums are untouched.
  function moveSource(destination){
@@ -131,7 +135,7 @@
    const ids=(source.imageIds||[]).filter(id=>selected.has(id)&&allowed.has(id));
    return ids.length?{source,ids}:null;
  }
- function popupAt(id,x,y){
+ function popupAt(id,x,y,trigger){
    removePopup();
    const a=folder(id),name=a?.name||'کتابخانه تصاویر';
    const menu=document.createElement('div');menu.className='v222-context';menu.dataset.v222Context=id;
@@ -144,12 +148,19 @@
      ...(moveSource(a)?[['move-selected','انتقال تصاویر انتخاب‌شده به این پوشه']]:[])
    ];
    menu.innerHTML='<b'+(a?'':' data-pb-image-library-chrome')+'>'+H(name)+'</b>'+list.map(([action,text])=>
-     '<button type="button" data-v222-menu-action="'+action+'" data-pb-image-library-chrome data-v222-folder-id="'+H(id)+'">'+text+'</button>').join('');
-   document.body.appendChild(menu);popup=menu;popupOwner=state;
+     '<button type="button" role="menuitem" data-v222-menu-action="'+action+'" data-pb-image-library-chrome data-v222-folder-id="'+H(id)+'">'+text+'</button>').join('');
+   document.body.appendChild(menu);popup=menu;popupOwner=state;popupTrigger=trigger;
    const rect=menu.getBoundingClientRect();
    menu.style.left=Math.max(6,Math.min(innerWidth-rect.width-6,x))+'px';
    menu.style.top=Math.max(6,Math.min(innerHeight-rect.height-6,y))+'px';
-   menu.querySelector('button')?.focus({preventScroll:true});
+   const items=[...menu.querySelectorAll('button:not(:disabled)')];
+   menu.addEventListener('keydown',event=>{
+     const current=items.indexOf(event.target);if(current<0||!items.length)return;
+     const index=event.key==='Home'?0:event.key==='End'?items.length-1:
+       event.key==='ArrowDown'?(current+1)%items.length:event.key==='ArrowUp'?(current+items.length-1)%items.length:-1;
+     if(index<0)return;event.preventDefault();event.stopPropagation();items[index].focus();
+   });
+   items[0]?.focus({preventScroll:true});
  }
  function validateName(scope,name,exclude){
    name=String(name||'').trim();
@@ -381,7 +392,7 @@
      const owner=popupOwner;removePopup();if(owner===state)folderCommand(action,id);return;
    }
    const more=e.target.closest?.('[data-v222-more]');
-   if(more){e.preventDefault();e.stopPropagation();const rect=more.getBoundingClientRect();popupAt(more.dataset.v222More,rect.right-180,rect.bottom+4);return;}
+   if(more){e.preventDefault();e.stopPropagation();const rect=more.getBoundingClientRect();popupAt(more.dataset.v222More,rect.right-180,rect.bottom+4,more);return;}
    if(popup&&!e.target.closest('.v222-context'))removePopup();
    const root=e.target.closest?.('[data-v222-explorer]');if(!root)return;
    const folder=e.target.closest('[data-v222-folder]');
@@ -420,9 +431,9 @@
  document.addEventListener('contextmenu',e=>{
    const row=e.target.closest?.('[data-v222-explorer] [data-v222-folder-row]');
    if(!row)return;
-   e.preventDefault();popupAt(row.dataset.v222FolderRow,e.clientX,e.clientY);
+   e.preventDefault();popupAt(row.dataset.v222FolderRow,e.clientX,e.clientY,row.querySelector('button[data-v222-more]')||row.querySelector('button[data-v222-folder]'));
  });
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&popup){removePopup();e.preventDefault();}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&popup){removePopup(true);e.preventDefault();}});
  document.addEventListener('change',e=>{
    const box=e.target.closest?.('[data-v222-check]'),root=box?.closest('[data-v222-explorer]');
    if(!root)return;
