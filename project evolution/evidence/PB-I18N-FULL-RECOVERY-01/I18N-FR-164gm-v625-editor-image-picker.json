@@ -1,0 +1,42 @@
+{
+  "taskId": "I18N-FR-164gm",
+  "parent": "I18N-FR-164",
+  "version": "V625",
+  "at": "2026-12-18T18:21:45.346Z",
+  "baselineVersion": "V624",
+  "baselineSha": "a6334d846baa3ffb646a5d6d35f1c8aaacaa8074",
+  "baselineResult": "Native image chooser showed all captions, input placeholder and dialog accessible label in Persian in English mode. Actual typed search and SQLite unchanged.",
+  "change": "Explicit English strings and strict selector for system-only chooser heading, close, generated root album, search label/placeholder, empty state and accessible dialog name. No scanning user names, neither selected asset text nor search input values are translated.",
+  "limits": "Native empty album, mixed user search text, EN→FA live and Escape; no actual file attachment or populated album behavior implied. FR‑164 remains IN_PROGRESS.",
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V625",
+    "pickerVisibleActual": {
+      "en": {
+        "label": "Choose image",
+        "body": "Choose an image from the library\nClose ×\n🗂\nAll images\nSearch\n\nThis album has no images.",
+        "placeholder": "Image name"
+      },
+      "fa": {
+        "label": "انتخاب تصویر",
+        "body": "انتخاب تصویر از کتابخانه\nبستن ×\n🗂\nهمهٔ تصاویر\nجست‌وجو\n\nدر این آلبوم تصویری وجود ندارد.",
+        "placeholder": "نام تصویر"
+      }
+    },
+    "mixedAuthoredSearchPreserved": true,
+    "noSQLiteChangesFromPickerOrLocale": true,
+    "nativeDialogs": [],
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164gm-v625-image-picker-en.png",
+        "sha256": "efdc18f3f9c5d09acb8dfd0ffeeb3a51259e8154aac6f15d2f56d01db90e6b6a"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164gm-v625-image-picker-fa.png",
+        "sha256": "29bcb5ca22d87e1274695d69ccd550723860f30c30817559aec4c0dff1b9c6f1"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
