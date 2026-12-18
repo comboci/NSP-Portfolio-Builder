@@ -1,0 +1,106 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "sourceVersion": "V605",
+  "coverage": "Actual Chromium 500px viewport, preview region 452px with 595px document. Physical ArrowLeft/ArrowRight reach scroll endpoints 0 and 143 in both language shells with a keyboard-focused native region. The track is intentionally LTR in both locales to preserve paper geometry; the prior horizontal offset remained through switching and was explicitly reversed using ArrowLeft. Same stable order, paper geometry, and SQLite. No system printing or product change. Initial harness did not allow native smooth scrolling to settle.",
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V605",
+    "pageOrderAndDimensions": {
+      "en": [
+        [
+          "9b28aa70-dcbc-44b6-ae13-b02308f8b6f1",
+          595,
+          842
+        ],
+        [
+          "7f264bb2-38ee-4908-82fc-bfaa910a2a19",
+          595,
+          842
+        ]
+      ],
+      "fa": [
+        [
+          "9b28aa70-dcbc-44b6-ae13-b02308f8b6f1",
+          595,
+          842
+        ],
+        [
+          "7f264bb2-38ee-4908-82fc-bfaa910a2a19",
+          595,
+          842
+        ]
+      ]
+    },
+    "narrowScroll": {
+      "en": {
+        "fromPreviousLocale": {
+          "scrollLeft": 0,
+          "scrollWidth": 595,
+          "clientWidth": 452,
+          "dir": "ltr",
+          "focus": true,
+          "activeTag": "SECTION"
+        },
+        "before": {
+          "scrollLeft": 0,
+          "scrollWidth": 595,
+          "clientWidth": 452,
+          "dir": "ltr",
+          "focus": true,
+          "activeTag": "SECTION"
+        },
+        "after": {
+          "scrollLeft": 143,
+          "scrollWidth": 595,
+          "clientWidth": 452,
+          "dir": "ltr",
+          "focus": true,
+          "activeTag": "SECTION"
+        },
+        "usingRealArrowKeys": true
+      },
+      "fa": {
+        "fromPreviousLocale": {
+          "scrollLeft": 143,
+          "scrollWidth": 595,
+          "clientWidth": 452,
+          "dir": "ltr",
+          "focus": true,
+          "activeTag": "SECTION"
+        },
+        "before": {
+          "scrollLeft": 0,
+          "scrollWidth": 595,
+          "clientWidth": 452,
+          "dir": "ltr",
+          "focus": true,
+          "activeTag": "SECTION"
+        },
+        "after": {
+          "scrollLeft": 143,
+          "scrollWidth": 595,
+          "clientWidth": 452,
+          "dir": "ltr",
+          "focus": true,
+          "activeTag": "SECTION"
+        },
+        "usingRealArrowKeys": true
+      }
+    },
+    "sameSQLiteAcrossTwoPagePreview": true,
+    "systemPrinting": "NOT_RUN",
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164eg-v605-narrow-scroll-en.png",
+        "sha256": "651e44fabe1007d9a9fc5014d5a85cac6ccd83fc1fce37c8cb7051092666c8c4"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164eg-v605-narrow-scroll-fa.png",
+        "sha256": "45ebbccc7c7c7f551c4a4e23d6272cebede4133bcb52b6fe5c8d54b5da3f9ce9"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
