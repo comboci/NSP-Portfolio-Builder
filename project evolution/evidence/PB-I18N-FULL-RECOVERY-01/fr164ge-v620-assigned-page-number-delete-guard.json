@@ -1,0 +1,50 @@
+{
+  "task": "FR-164ge",
+  "status": "CHECKPOINT",
+  "at": "2026-12-18T17:23:46.434Z",
+  "version": "V620",
+  "productSha": "4b5be03631466cc67ea338e256d2a0c8c6f66e2f",
+  "description": "Assigned Page Number deletion was safely blocked in both locales with exact SQLite unchanged. English warning localizes its outer sentence but displays a proven generated page title as raw Persian even though persisted page marker matches. The portfolio title lacks a marker and must not be inferred to be system-owned from its string.",
+  "limitations": [
+    "One observed untranslated proven page default, not a deletion safety failure. No product fix in this evidence checkpoint."
+  ],
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V620",
+    "fixtureTargetNames": [
+      {
+        "portfolioName": "پورتفولیوی اصلی",
+        "portfolioMarker": false,
+        "pages": [
+          {
+            "title": "صفحه 1",
+            "pageMarker": {
+              "v": 1,
+              "id": "bfe21b39-b7d6-4b7e-8fee-d82f46783f99",
+              "kind": "page",
+              "ordinal": 1
+            }
+          }
+        ]
+      }
+    ],
+    "assignedPageNumberDeleteDenied": {
+      "en": "Reassign these pages first — پورتفولیوی اصلی / صفحه 1",
+      "fa": "ابتدا شمارهٔ این صفحه‌ها را تغییر دهید — پورتفولیوی اصلی / صفحه 1"
+    },
+    "sameAssignedDefinitionAndSQLite": true,
+    "nativeDialogs": 0,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ge-v620-assigned-number-delete-denied-en.png",
+        "sha256": "384cc5c5b377fb17ef74fe1d9bcbf73056f4a2648932e90675b21b8a59c4a989"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ge-v620-assigned-number-delete-denied-fa.png",
+        "sha256": "ddd3ef6587ad2be50996b5a51566cd383d23223d643195d263def934282650d5"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
