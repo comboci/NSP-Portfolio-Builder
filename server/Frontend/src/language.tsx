@@ -1822,7 +1822,17 @@ function translateTools(host:HTMLElement,en:boolean){
  const chromeControls=[toolbarFields,'.v16-dock-tabs','.v16-pin-button','.v16-dock-tabs button','[data-v92-action]','.v284-toolbar summary','.v284-toolbar button','.v284-toolbar .v284-summary-label','.v284-toolbar .v284-action-label','.v284-menu-body label','.v284-menu-body strong','.v284-menu-body button span','[data-v220-toolbox-slot] [data-v13-action]','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title button','.v85-pages-bar button'].join(',');
  const defaultNameLabels='.v85-thumb-meta b > span[data-pb-default-name-en],.v223-pf-tree .v272-pf-name[data-pb-default-name-en],.v223-pf-tree .v225-page-link > span[data-pb-default-name-en],.v206-library [data-pb-template-group-name-en]';
  const pageUI=[defaultNameLabels,'.v283-pinbar > span','.v284-toolbar','.v284-toolbar [role="group"]','.v85-sidebar','.v85-sidebar-head > strong','.v85-sidebar-head > small','.v85-pages-bar > span','[data-v85-move]','[data-v85-page]','[data-v244-format]','.v283-dock-pin','.v283-edge-tab','.v287-current-page > span','.v288-edit-visible'].join(',');
+ const paletteSwatch='.v18-color-presets > button.v18-color-swatch[data-v18-color]';
+ const paletteNames:Readonly<Record<string,string>>={
+  '#ffffff':'White','#152638':'Navy','#000000':'Black','#647683':'Gray',
+  '#087b80':'Dark Teal','#0ea5e9':'Light Blue','#2563eb':'Blue','#7c3aed':'Purple',
+  '#db2777':'Pink','#dc2626':'Red','#ea580c':'Orange','#f59e0b':'Gold',
+  '#65a30d':'Olive Green','#16a34a':'Green','#99f6e4':'Mint','#b8cce2':'Blue Gray',
+  '#dbeafe':'Soft Blue','#ede9fe':'Soft Purple','#fce7f3':'Soft Pink','#ffedd5':'Soft Orange',
+  '#fef3c7':'Soft Yellow','#dcfce7':'Soft Green','#f1f5f9':'Light Gray','#cbd5e1':'Silver'
+ };
  const propertyUI=[
+  paletteSwatch,
   '.object-property-tabs[aria-label],strong[data-v18-inspector-target] [data-pb-inspector-kind],[data-v219-close=properties]',
   '[data-nsp-control-properties] select[data-nsp-context-profile] option[value=""],[data-nsp-control-properties] [data-nsp-record-gaps] summary,[data-nsp-control-properties] [data-nsp-record-gaps] ul[aria-label]',
   '.nsp-map-section select:is([data-v13-property="map.legendStyle"],[data-v13-property="map.legendPosition"],[data-v13-property="map.markerStyle"],[data-v13-property="map.countPosition"],[data-v13-property="map.groupBy"],[data-v13-property="map.countMode"]) + .pb-ant-island .ant-select-selection-item',
@@ -2246,7 +2256,10 @@ function translateTools(host:HTMLElement,en:boolean){
    for(const attr of attrs){
     const value=el.getAttribute(attr);
     if(!value)continue;
-    const translated=en&&el instanceof HTMLElement&&el.matches(layerObjectControl)
+    const swatch=en&&el instanceof HTMLElement&&el.matches(paletteSwatch)?el.dataset.v18Color:undefined;
+    const translated=swatch&&paletteNames[swatch]
+     ?paletteNames[swatch]+(attr==='title'?' · '+swatch.toUpperCase():' '+swatch)
+     :en&&el instanceof HTMLElement&&el.matches(layerObjectControl)
      ?(el.dataset.v13Action==='rename-object'?'Rename':el.getAttribute('aria-pressed')==='true'?'Unlock':'Lock')+(attr==='title'?' object':' '+(el.dataset.pbLayerObjectName||'object'))
      :en&&el instanceof HTMLElement&&el.matches(layerEye)
      ?(el.getAttribute('aria-pressed')==='true'?'Hide ':'Show ')+(attr==='title'?'layer':el.hasAttribute('data-pb-layer-system-default')?'default layer':el.dataset.pbLayerGeneratedEn??el.dataset.pbLayerCaption??'layer')
