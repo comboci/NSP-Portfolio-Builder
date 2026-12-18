@@ -1,0 +1,31 @@
+{
+  "checkpoint": "FR-164iy",
+  "product": "e67d6bb4dd4f66eb5045543cd05f89d3955193dd",
+  "description": "Static audit found missing English system-only fallback for design page; V640 dictionary now covers it (static issues reduced 16→15, all remaining are cross-dictionary duplicate keys). Actual Chromium confirms a user-authored title with exactly identical Persian text survives both EN/FA previews and unrelated SQLite payload remains unchanged. System fallback branch itself not reachable in this browser fixture, no whole-language gate PASS and no claim native print.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V640",
+    "printPreviewPreservesAuthoredTitleEvenIfItMatchesSystemFallback": true,
+    "observed": {
+      "en": "Print preview · صفحه طراحی (1 page)",
+      "fa": "پیش‌نمایش چاپ · صفحه طراحی (1 صفحه)"
+    },
+    "exactSQLiteUnchangedByPreview": true,
+    "staticFallbackTranslationAdded": true,
+    "fallbackItselfNotReachedInNativeFixture": true,
+    "screenshots": [
+      {
+        "test": "fr164iy-v640-print-fallback-localization-en",
+        "caption": "Native authored title in print preview.",
+        "sha256": "2b08d4ae0e1c4597292351691aaf0aca3c02d025e4fa02826400a89d635480ba"
+      },
+      {
+        "test": "fr164iy-v640-print-fallback-localization-fa",
+        "caption": "Native authored title in print preview.",
+        "sha256": "16ada80fc9464b3df6f17f69cca92c423debb7ba26a24dc9dbc99f9e3fbbeb4a"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:07:07.040Z"
+}
