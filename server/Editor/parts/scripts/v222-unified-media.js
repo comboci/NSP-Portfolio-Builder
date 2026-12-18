@@ -168,16 +168,16 @@
       return await v329AfterCommit(owner,()=>render());
     }finally{writing=false;}
   }
- let folderNamingPending=false;
+ let folderDialogPending=false;
  async function nameFolder(action,id,scope,rawId){
    const rename=action==='rename-folder';
-   if(folderNamingPending||!v329CanMutate())return;
+   if(folderDialogPending||!v329CanMutate())return;
    const owner=state,workspaceId=owner.activeWorkspaceId,route=tab;
    const record=id?store(scope).find(f=>f.id===rawId):null;
    if(id&&!record||rename&&!record)return;
    const originalName=record?.name;
    const label=rename?'تغییر نام پوشه:':'نام پوشه جدید:';
-   folderNamingPending=true;
+   folderDialogPending=true;
    try{
      const answer=V.ui?.promptAsync?await V.ui.promptAsync(label,rename?originalName:'')
        :V.ui?.reactQuery?null:prompt(label,rename?originalName:'');
@@ -192,7 +192,25 @@
        await mutate(()=>{store(scope).push({id:newId,name,parentId:rawId||null,imageIds:[],...(record?.catalogKind?{catalogKind:record.catalogKind}:{})});chosenFolder=folderKey(scope,newId);});
      }
    }catch(error){alert(String(error?.message||error));}
-   finally{folderNamingPending=false;}
+   finally{folderDialogPending=false;}
+ }
+ async function deleteFolder(id,scope,rawId){
+   if(!id||folderDialogPending||!v329CanMutate())return;
+   const owner=state,workspaceId=owner.activeWorkspaceId,route=tab;
+   const record=store(scope).find(f=>f.id===rawId);
+   if(!record)return;
+   const originalName=record.name, hasChildren=()=>folders().some(x=>x.parentId===id);
+   if(hasChildren())return alert('ابتدا زیرپوشه‌ها را حذف یا منتقل کنید.');
+   const notice='پوشه «'+originalName+'» حذف شود؟ تصاویر داخل آن حذف نمی‌شوند.';
+   folderDialogPending=true;
+   try{
+     const agreed=V.ui?.confirmAsync?await V.ui.confirmAsync(notice):V.ui?.reactQuery?false:confirm(notice);
+     if(!agreed||state!==owner||owner.activeWorkspaceId!==workspaceId||tab!==route||
+        !v329CanMutate()||store(scope).find(f=>f.id===rawId)!==record||record.name!==originalName)return;
+     if(hasChildren())return alert('ابتدا زیرپوشه‌ها را حذف یا منتقل کنید.');
+     await mutate(()=>{const arr=store(scope);arr.splice(arr.indexOf(record),1);if(chosenFolder===id)chosenFolder='';});
+   }catch(error){alert(String(error?.message||error));}
+   finally{folderDialogPending=false;}
  }
  function folderCommand(action,id){
    const a=folder(id),scope=a?.scope||'public',rawId=a?.rawId;
@@ -204,13 +222,7 @@
      return;
    }
    if(action==='new-folder'||action==='rename-folder')return nameFolder(action,id,scope,rawId);
-   if(action==='delete-folder'){
-     if(!a)return;
-     if(folders().some(x=>x.parentId===id))return alert('ابتدا زیرپوشه‌ها را حذف یا منتقل کنید.');
-     if(!confirm('پوشه «'+a.name+'» حذف شود؟ تصاویر داخل آن حذف نمی‌شوند.'))return;
-     mutate(()=>{const arr=store(scope),index=arr.findIndex(x=>x.id===rawId);if(index>=0)arr.splice(index,1);if(chosenFolder===id)chosenFolder='';});
-     return;
-   }
+   if(action==='delete-folder')return deleteFolder(id,scope,rawId);
    if(action==='move-selected'){
      const request=moveSource(a);if(!request)return alert('پوشهٔ مبدأ یا تصاویر انتخاب‌شده تغییر کرده‌اند.');
      mutate(()=>{
