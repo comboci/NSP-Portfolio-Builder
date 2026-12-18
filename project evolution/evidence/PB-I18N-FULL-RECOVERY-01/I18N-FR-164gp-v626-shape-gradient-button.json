@@ -1,0 +1,33 @@
+{
+  "taskId": "I18N-FR-164gp",
+  "parent": "I18N-FR-164",
+  "version": "V626",
+  "at": "2026-12-18T18:41:33.199Z",
+  "baselineVersion": "V625",
+  "baselineSha": "c79266fde80c3545928b5d2191f6e140f5a1d77e",
+  "baselineResult": "Native pinned shape inspector applied a genuine radial gradient, but Persian mode persisted mixed 'حذف Gradient'. Before pinning, pointer stability of the unpinned test harness prevented acceptance; no defect attributed to unpinned runtime by this witness.",
+  "change": "Expand explicit known-system localization selector to gradient action buttons, reusing existing Persian phrase.",
+  "limits": "Native basic shape, radial gradient, default endpoints, live locale and SQLite, same shape after real reload. Removal action not activated in this witness. FR‑164 remains IN_PROGRESS.",
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V626",
+    "actualGradientControls": {
+      "en": "Element gradient\nType\nLinear\nFirst color\nChoose color\n#087B80\n⌄\nSecond color\nChoose color\n#F7931E\n⌄\nAngle\nApply Remove gradient",
+      "fa": "طیف رنگ عنصر\nنوع\nشعاعی\nرنگ اول\nانتخاب رنگ\n#087B80\n⌄\nرنگ دوم\nانتخاب رنگ\n#F7931E\n⌄\nزاویه\nاعمال حذف طیف رنگ"
+    },
+    "exactShapeAndGradientAfterReload": true,
+    "localeDidNotMutateSQLite": true,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164gp-v626-shape-gradient-en.png",
+        "sha256": "a60576684774260c118ba386c6a0e8b27d2d88ce4a6c5900be8867b0a4fd2f75"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164gp-v626-shape-gradient-fa.png",
+        "sha256": "4de6335a0e4cf661e4199f734a1dbea3e58e92da68e2673511badf5c33ea16e8"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}

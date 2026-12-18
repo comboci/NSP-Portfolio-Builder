@@ -1836,6 +1836,7 @@ function translateTools(host:HTMLElement,en:boolean){
   'select[data-v89-parent] option[value=""]','select[data-v89-parent] + .pb-ant-island .ant-select-selection-item',
   '[data-pb-svg-import-status] > span','[data-nsp-import-svg]','label:has([data-v13-property=pathFill]),label:has([data-v13-property=pathStroke])',
   '[data-ge-paint] label','[data-ge-paint] select option[value]',
+  '[data-ge-paint] [data-ge-paint-action]',
   '[data-ge-paint] select + .pb-ant-island .ant-select-selection-item',
   '.object-inspector select[data-nsp-image-source] option[value]',
   '.object-inspector select[data-nsp-image-source] + .pb-ant-island .ant-select-selection-item',
