@@ -250,6 +250,24 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
   }
   if(isEnglish()&&parent instanceof HTMLElement&&parent.matches('.v223-pf-tree :is(.v272-pf-name,.v225-page-link > span)[data-pb-default-name-en]'))return parent.dataset.pbDefaultNameEn??value;
   if(parent instanceof HTMLElement&&parent.matches('.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]'))return portfolioPageCount(parent.dataset.pbPortfolioPageCount)??value;
+  const printReport=parent?.closest<HTMLElement>('[data-ge10-print-report]');
+  if(isEnglish()&&parent instanceof HTMLElement&&printReport){
+   if(parent.hasAttribute('data-ge10-count')){
+    const errors=Number(printReport.dataset.ge10Errors),warnings=Number(printReport.dataset.ge10Warnings);
+    if(Number.isSafeInteger(errors)&&Number.isSafeInteger(warnings))return errors+(errors===1?' error, ':' errors, ')+warnings+(warnings===1?' warning':' warnings');
+   }
+   if(parent.hasAttribute('data-ge10-tip'))return 'Open Graphics diagnostics in this portfolio to locate or select an object.';
+   if(parent.hasAttribute('data-ge10-cap'))return 'Showing up to 80 items. Open Graphics diagnostics for the full report.';
+   if(parent.hasAttribute('data-ge10-readiness-prefix'))return 'Error: ';
+   if(parent.dataset.ge10Severity&&/^\d+$/.test(parent.dataset.ge10Page??''))return (parent.dataset.ge10Severity==='error'?'Error':'Warning')+', page '+parent.dataset.ge10Page+': ';
+   if(parent.dataset.ge10Issue==='missingImage'){
+    const missing=/^تصویر «(.*)» در کتابخانهٔ همین پروژه یا کتابخانهٔ عمومی پیدا نشد\.$/.exec(value);
+    if(missing)return 'Image “'+missing[1]+'” was not found in the project or public library.';
+   }
+   if(value==='در حال بررسی خروجی…')return 'Checking print output…';
+   if(value==='صفحات پیش‌نمایش تغییر کرده‌اند؛ دوباره باز کنید.')return 'The preview pages changed. Reopen the preview.';
+   if(value==='پیش‌نمایش قدیمی یا ذخیره در حال انجام است؛ پیش‌نمایش را دوباره باز کنید.')return 'The preview is out of date or a save is in progress. Reopen the preview.';
+  }
   if(isEnglish()&&parent instanceof HTMLElement&&parent.closest('[data-ge09-center]')){
    const tips:Readonly<Record<string,string>>={geometry:'Check coordinates, scaling, regions, or the print boundary.',text:'Check the frame, style, and font of this text.',images:'Check the asset, mask, crop, and image quality.',components:'Check the definition, dependencies, or connected data for this instance.',structure:'Check page structure, links, or the version.'};
    const label=parent.dataset.ge09Label??'',tip=parent.dataset.ge09Tip??'';
@@ -359,6 +377,11 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
    const message=pages?'Page IDs in section '+pages[1]+' must be a list of nonempty strings.':t(detail);
    return <Alert type="error" role="status" showIcon message={'Could not load the file: '+message}/>;
   }
+ }
+ if(node.hasAttribute('data-ge10-print-report')){
+  const errors=Number(node.dataset.ge10Errors),warnings=Number(node.dataset.ge10Warnings);
+  const tone=errors>0?'error':warnings>0?'warning':errors===0&&warnings===0?'success':'info';
+  return <Alert type={tone} role="status" showIcon message={children}/>;
  }
  if(node.hasAttribute('data-ge09-status')){
   const [,errors,warnings,,incomplete,skipped,omitted]=(node.dataset.ge09Counts??'').split(',').map(Number);

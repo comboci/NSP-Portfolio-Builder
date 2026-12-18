@@ -1,0 +1,145 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-154",
+  "observedMainSha": "a9200d88de73b8bebaf66514917fcfcb32a0be3e",
+  "timestamp": "2026-12-18T00:01:33.204Z",
+  "version": "V558",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "558.0.0",
+    "managedInputSha256": "5516867ec7a7bc44029d9dd109032501b535ca66b9d0bd2d264a53dde437812b",
+    "editorInputSha256": "cf347c7bbb75b750459409cc235ba2343a7fcd5df827234cd4943eb9a6611f80",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "104bb10a48218e2f77ab8bd085502da3ddc9562a77b3578ba47c2e9a49ee156b"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "preflightOpened": true,
+    "emptyAndMissingImageBilingual": true,
+    "printInvoked": false,
+    "output": [
+      {
+        "test": "fr154-preflight-0-ltr",
+        "caption": "Real print preflight fr154-preflight-0-ltr",
+        "sha256": "e49b3ba77b6ed006c3f035973a9341e92ad086f9cdac73e2c18f174dc15c35bb"
+      },
+      {
+        "test": "fr154-preflight-0-rtl",
+        "caption": "Real print preflight fr154-preflight-0-rtl",
+        "sha256": "af47bf6c9e8c21fd69e4a10852fb9fbc745d05ab178fb14dffab0e254e38b28f"
+      },
+      {
+        "test": "fr154-preflight-1-ltr",
+        "caption": "Real print preflight fr154-preflight-1-ltr",
+        "sha256": "f29c369d31163cc879277dcb90d802461b24fdfc74fa59f0c42c2eea1ad4404f"
+      },
+      {
+        "test": "fr154-preflight-1-rtl",
+        "caption": "Real print preflight fr154-preflight-1-rtl",
+        "sha256": "dd86438233b3acff7aba1ac1340da89a62d053b33a6e4bb4875026ddff44bb3b"
+      }
+    ],
+    "observations": [
+      {
+        "lang": "ltr",
+        "body": "Print preview\n\nFor printing or saving a PDF, use Print / PDF in Portfolio Builder so that preflight can finish.\n\nPrint preview · پورتفولیوی اصلی (1 page)\nPrint / PDF\nPreflight\nClose ×\n0 errors, 0 warnings\n\nOpen Graphics diagnostics in this portfolio to locate or select an object.",
+        "issues": 0,
+        "controls": [
+          "",
+          "Print / PDF",
+          "Preflight",
+          "Close ×"
+        ]
+      },
+      {
+        "lang": "rtl",
+        "body": "پیش‌نمایش چاپ\n\nبرای چاپ یا ذخیره PDF، ابتدا از دکمه چاپ / PDF داخل Portfolio Builder استفاده کنید تا پیش‌بررسی کامل شود.\n\nپیش‌نمایش چاپ · پورتفولیوی اصلی (1 صفحه)\nچاپ / PDF\nپیش‌بررسی\nبستن ×\n0 خطا، 0 هشدار\n\nبرای انتخاب عنصر و موقعیت آن، مرکز بررسی گرافیک را در همان پورتفولیو باز کنید.",
+        "issues": 0,
+        "controls": [
+          "",
+          "چاپ / PDF",
+          "پیش‌بررسی",
+          "بستن ×"
+        ]
+      },
+      {
+        "lang": "ltr",
+        "body": "Print preview\n\nFor printing or saving a PDF, use Print / PDF in Portfolio Builder so that preflight can finish.\n\nPrint preview · پورتفولیوی اصلی (1 page)\nPrint / PDF\nPreflight\nClose ×\n1 error, 0 warnings\nError, page 1: Image “Image 1” was not found in the project or public library.\n\nOpen Graphics diagnostics in this portfolio to locate or select an object.\n\nتصویر انتخاب نشده",
+        "issues": 1,
+        "controls": [
+          "",
+          "Print / PDF",
+          "Preflight",
+          "Close ×"
+        ]
+      },
+      {
+        "lang": "rtl",
+        "body": "پیش‌نمایش چاپ\n\nبرای چاپ یا ذخیره PDF، ابتدا از دکمه چاپ / PDF داخل Portfolio Builder استفاده کنید تا پیش‌بررسی کامل شود.\n\nپیش‌نمایش چاپ · پورتفولیوی اصلی (1 صفحه)\nچاپ / PDF\nپیش‌بررسی\nبستن ×\n1 خطا، 0 هشدار\nخطا، صفحه 1: تصویر «Image 1» در کتابخانهٔ همین پروژه یا کتابخانهٔ عمومی پیدا نشد.\n\nبرای انتخاب عنصر و موقعیت آن، مرکز بررسی گرافیک را در همان پورتفولیو باز کنید.\n\nتصویر انتخاب نشده",
+        "issues": 1,
+        "controls": [
+          "",
+          "چاپ / PDF",
+          "پیش‌بررسی",
+          "بستن ×"
+        ]
+      }
+    ],
+    "production": false
+  },
+  "source": [
+    "server/Frontend/src/legacy-surface.tsx",
+    "server/Editor/parts/scripts/v82-print-preflight.js"
+  ],
+  "files": [
+    {
+      "path": "deployment.manifest.json",
+      "before": "1e6c6e2c1ab9757a172c6268bcc4e8bcdbc2d438"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "1e63aa778005f76b5fc09645b2cf5fb066789bce"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "6c7ff51a994f36667b5af8bad794e21373b540ec"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "c70a5d83ad64516940c33be626fde214481702c6"
+    },
+    {
+      "path": "server/Frontend/src/legacy-surface.tsx",
+      "before": "e01e84eb799a0771cfc6569a0ea6d6e5b07b8f32"
+    },
+    {
+      "path": "server/Editor/parts/scripts/v82-print-preflight.js",
+      "before": "87ebfca93f86dbb91b842c440752505d64ba93a5"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr154-preflight-0-ltr.png",
+      "sha256": "e49b3ba77b6ed006c3f035973a9341e92ad086f9cdac73e2c18f174dc15c35bb",
+      "caption": "Real print preflight fr154-preflight-0-ltr"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr154-preflight-0-rtl.png",
+      "sha256": "af47bf6c9e8c21fd69e4a10852fb9fbc745d05ab178fb14dffab0e254e38b28f",
+      "caption": "Real print preflight fr154-preflight-0-rtl"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr154-preflight-1-ltr.png",
+      "sha256": "f29c369d31163cc879277dcb90d802461b24fdfc74fa59f0c42c2eea1ad4404f",
+      "caption": "Real print preflight fr154-preflight-1-ltr"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr154-preflight-1-rtl.png",
+      "sha256": "dd86438233b3acff7aba1ac1340da89a62d053b33a6e4bb4875026ddff44bb3b",
+      "caption": "Real print preflight fr154-preflight-1-rtl"
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

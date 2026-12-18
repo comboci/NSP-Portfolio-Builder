@@ -500,6 +500,7 @@
  V.inspectPrintPreview=async function(root,pages,ctx,markup){
   const host=root.querySelector('[data-ge10-print-report]');
   if(!host||V.printPending||V.printCheckPending)return;
+  delete host.dataset.ge10Errors;delete host.dataset.ge10Warnings;
   if(!contextCurrent(ctx)){host.hidden=false;host.textContent='پیش‌نمایش قدیمی یا ذخیره در حال انجام است؛ پیش‌نمایش را دوباره باز کنید.';return;}
   // The UI may portal painted document nodes out of the legacy dialog.
   // Validate an independent immutable snapshot from the exact same pages and
@@ -520,11 +521,16 @@
   await appendFontIssues(issues,measured,pages);
   if(!contextCurrent(ctx)||!root.isConnected||host.dataset.job!==token||pageStamp(pages)!==ctx.sourceStamp)return;
   const errorCount=issues.filter(issue=>issue.severity==='error').length+(readiness?1:0);
-  const rows=(readiness?'<li>خطا: '+safeText(readiness)+'</li>':'')+
-   issues.slice(0,80).map(issue=>'<li>'+safeText((issue.severity==='error'?'خطا':'هشدار')+'، صفحه '+(issue.index+1)+': '+issue.message)+'</li>').join('');
-  host.innerHTML='<strong>'+errorCount+' خطا، '+(issues.length+(readiness?1:0)-errorCount)+' هشدار</strong>'+
-   (rows?'<ol>'+rows+'</ol>':'')+(issues.length>80?'<p>نمایش محدود به ۸۰ مورد؛ گزارش کامل را از مرکز بررسی گرافیک باز کنید.</p>':'')+
-   '<p>برای انتخاب عنصر و موقعیت آن، مرکز بررسی گرافیک را در همان پورتفولیو باز کنید.</p>';
+  const warningCount=issues.length+(readiness?1:0)-errorCount;
+  host.dataset.ge10Errors=String(errorCount);host.dataset.ge10Warnings=String(warningCount);
+  const rows=(readiness?'<li><span data-ge10-readiness-prefix>خطا: </span>'+safeText(readiness)+'</li>':'')+
+   issues.slice(0,80).map(issue=>{
+    const severity=issue.severity==='error'?'error':'warning',index=issue.index+1;
+    return '<li><span data-ge10-severity="'+severity+'" data-ge10-page="'+index+'">'+safeText((severity==='error'?'خطا':'هشدار')+'، صفحه '+index+': ')+'</span><span data-ge10-issue="'+safeText(issue.type)+'">'+safeText(issue.message)+'</span></li>';
+   }).join('');
+  host.innerHTML='<strong data-ge10-count>'+errorCount+' خطا، '+warningCount+' هشدار</strong>'+
+   (rows?'<ol>'+rows+'</ol>':'')+(issues.length>80?'<p data-ge10-cap>نمایش محدود به ۸۰ مورد؛ گزارش کامل را از مرکز بررسی گرافیک باز کنید.</p>':'')+
+   '<p data-ge10-tip>برای انتخاب عنصر و موقعیت آن، مرکز بررسی گرافیک را در همان پورتفولیو باز کنید.</p>';
   }finally{measured.remove();V.printCheckPending=false;}
  };
  const uncheckedNotice=document.createElement('p');
