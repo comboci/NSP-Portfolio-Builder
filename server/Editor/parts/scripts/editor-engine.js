@@ -735,8 +735,9 @@
   function v91HistoryTitle(before,after) {
     const a=before.objects||[],b=after.objects||[],oldIds=new Set(a.map(o=>o.id)),newIds=new Set(b.map(o=>o.id));
     const added=b.filter(o=>!oldIds.has(o.id)),removed=a.filter(o=>!newIds.has(o.id));
-    if(added.length)return 'افزودن '+(added.length===1?(added[0].name||'عنصر'):added.length+' عنصر');
-    if(removed.length)return 'حذف '+(removed.length===1?(removed[0].name||'عنصر'):removed.length+' عنصر');
+    const accepted=(action,description,items)=>Object.freeze({action,description,count:items.length,name:items.length===1?String(items[0].name||''):''});
+    if(added.length)return accepted('add','افزودن '+(added.length===1?(added[0].name||'عنصر'):added.length+' عنصر'),added);
+    if(removed.length)return accepted('remove','حذف '+(removed.length===1?(removed[0].name||'عنصر'):removed.length+' عنصر'),removed);
     if(JSON.stringify(before.layers)!==JSON.stringify(after.layers)||JSON.stringify(before.layerOrder)!==JSON.stringify(after.layerOrder))return 'تغییر لایه‌ها';
     if(JSON.stringify(before.objectOrder)!==JSON.stringify(after.objectOrder))return 'تغییر ترتیب عناصر';
     if(before.styles?.orientation!==after.styles?.orientation)return 'تغییر جهت صفحه (Portrait / Landscape)';
@@ -747,19 +748,21 @@
     if(JSON.stringify(before.pageMeta)!==JSON.stringify(after.pageMeta))return 'تغییر خطوط راهنمای صفحه';
     const previous=new Map(a.map(o=>[o.id,o]));
     const changed=b.filter(o=>JSON.stringify(previous.get(o.id))!==JSON.stringify(o));
-    if(changed.length>1)return 'ویرایش گروهی '+changed.length+' عنصر';
-    if(changed.length===1)return 'ویرایش '+(changed[0].name||'عنصر');
+    if(changed.length>1)return accepted('edit','ویرایش گروهی '+changed.length+' عنصر',changed);
+    if(changed.length===1)return accepted('edit','ویرایش '+(changed[0].name||'عنصر'),changed);
     return 'ویرایش ویژگی‌ها یا ارث‌بری';
   }
   function historyPanel(c) {
     const h=history(c),current=h.past.length,labels=h.past.map((s,i)=>s.__v91Transition||'تغییر '+(i+1))
       .concat(h.future.slice().reverse().map((s,i)=>s.__v91Transition||'تغییر آینده '+(i+1)));
     const items=['آغاز تاریخچه'].concat(labels);
-    return '<p class="v91-history-info">تاریخچهٔ همین '+html(label(c.type))+' فقط تا پایان جلسهٔ جاری نگهداری می‌شود. ۱۰۰ تغییر اخیر؛ Zoom و Pan ثبت نمی‌شوند.</p>'+
-      '<p class="v91-history-count">'+current+' مرحله انجام‌شده · '+h.future.length+' مرحله قابل انجام دوباره</p>'+
+    const stageLabel=entry=>typeof entry==='string'?'<span data-pb-history-label>'+html(entry)+'</span>':
+      '<span data-pb-history-action="'+html(entry.action)+'" data-pb-history-items="'+entry.count+'" data-pb-history-name="'+html(entry.name)+'">'+html(entry.description)+'</span>';
+    return '<p class="v91-history-info" data-pb-history-scope="'+html(c.type)+'">تاریخچهٔ همین '+html(label(c.type))+' فقط تا پایان جلسهٔ جاری نگهداری می‌شود. ۱۰۰ تغییر اخیر؛ Zoom و Pan ثبت نمی‌شوند.</p>'+
+      '<p class="v91-history-count" data-pb-history-applied="'+current+'" data-pb-history-redo="'+h.future.length+'">'+current+' مرحله انجام‌شده · '+h.future.length+' مرحله قابل انجام دوباره</p>'+
       '<ol class="v91-history-list">'+items.map((name,index)=>'<li><button type="button" class="v91-history-step'+(index===current?' is-current':'')+(index>current?' is-future':'')+
       '" data-v91-history-step="'+index+'" '+(locked(c)||index===current?'disabled':'')+' aria-current="'+(index===current?'step':'false')+
-      '"><span class="v91-history-index">'+index+'</span><span>'+html(name)+'</span></button></li>').join('')+'</ol>';
+      '"><span class="v91-history-index">'+index+'</span>'+stageLabel(name)+'</button></li>').join('')+'</ol>';
   }
   // V289: scope a single resolved page to a synchronous read-only UI pass.
   // Never retain a resolved scene across edits, events or asynchronous work.

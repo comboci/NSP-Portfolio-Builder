@@ -1812,7 +1812,8 @@ function translateTools(host:HTMLElement,en:boolean){
  const dictionary=en?words:faControls;
  // Allow only application chrome; catalog excerpts and review content stay untouched.
  const workChrome='.work-research .work-tabs,.work-research .work-tabs button,.work-research .toolbar button,.work-research label:has(>input[type=search]),.work-research input[type=search],.work-research .work-catalog-grid th';
- const selectors=en?[tools,workChrome,templateSearch,imageEditor,imageCount,styleLibraryGuide,styleLibraryField,styleWeightOptions,styleLibraryActions,styleEmpty,styleNameExample,fontPicker,componentLifecycle,nspEditorLabel,componentCardTooltip,componentHelp,componentActions,componentStatuses,componentsCount,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools+','+imageCount+','+imageEditor+','+builtinComponentName+','+nspEditorBase;
+ const historyChrome='[data-v91-history] :is([data-pb-history-label],[data-pb-history-action],[data-pb-history-scope],[data-pb-history-applied])';
+ const selectors=en?[tools,workChrome,historyChrome,templateSearch,imageEditor,imageCount,styleLibraryGuide,styleLibraryField,styleWeightOptions,styleLibraryActions,styleEmpty,styleNameExample,fontPicker,componentLifecycle,nspEditorLabel,componentCardTooltip,componentHelp,componentActions,componentStatuses,componentsCount,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools+','+imageCount+','+imageEditor+','+builtinComponentName+','+nspEditorBase;
  // Treat every authored editing subtree as content, including empty and
  // plaintext-only contenteditable. Inherited editing can start at the host.
  const protectedContent='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable],.pb-source';
@@ -2031,6 +2032,19 @@ function translateTools(host:HTMLElement,en:boolean){
    const n=/^\d+$/.test(raw)?Number(raw):NaN;
    if(deleting&&Number.isSafeInteger(n))return (en?'Delete selected':'حذف انتخاب‌شده')+' ('+imageCountFormat.format(n)+')';
    if(Number.isSafeInteger(n))return imageCountFormat.format(n)+(en?(n===1?' image':' images'):' تصویر')+(selected?(en?' selected':' انتخاب‌شده'):'');
+  }
+  if(en&&el instanceof HTMLElement&&el.matches(historyChrome)){
+   const {pbHistoryScope:scope,pbHistoryApplied:applied,pbHistoryRedo:redo,pbHistoryAction:action,pbHistoryItems:items,pbHistoryName:name}=el.dataset;
+   if(scope==='page'||scope==='template')return 'History for this '+scope+' is kept for this session only. The last 100 edits are recorded; zoom and pan are not.';
+   if(applied!==undefined&&redo!==undefined&&/^\d+$/.test(applied)&&/^\d+$/.test(redo))return applied+(applied==='1'?' step applied':' steps applied')+' · '+redo+' available to redo';
+   const verbs:Readonly<Record<string,string>>={add:'Add',remove:'Delete',edit:'Edit'};
+   if(action&&Object.hasOwn(verbs,action)&&items&&/^\d+$/.test(items))
+    return verbs[action]+' '+(items==='1'?(name||'object'):items+' objects');
+   const labels:Readonly<Record<string,string>>={'آغاز تاریخچه':'Start of history','تغییر لایه‌ها':'Change layers','تغییر ترتیب عناصر':'Reorder objects','تغییر جهت صفحه (Portrait / Landscape)':'Change paper orientation','تغییر اندازه کاغذ':'Change paper size','تغییر پس‌زمینه صفحه':'Change page background','تغییر تنظیمات صفحه':'Change page settings','تغییر عنوان صفحه':'Rename page','تغییر خطوط راهنمای صفحه':'Change page guides','ویرایش ویژگی‌ها یا ارث‌بری':'Edit properties or inheritance'};
+   if(Object.hasOwn(labels,label))return labels[label];
+   const fallback=/^تغییر (آینده )?(\d+)$/.exec(label);
+   if(fallback)return (fallback[1]?'Future change ':'Change ')+fallback[2];
+   return label;
   }
   if(en&&el.matches(defaultNameLabels))return el.getAttribute('data-pb-default-name-en')??el.getAttribute('data-pb-template-group-name-en')??label;
   if(en&&el.matches('.v206-library [data-pb-template-visible-count]')){
