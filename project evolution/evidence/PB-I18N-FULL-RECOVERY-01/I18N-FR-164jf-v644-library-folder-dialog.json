@@ -1,0 +1,29 @@
+{
+  "checkpoint": "FR-164jf",
+  "product": "5f04f0ea76ec841a8fa54a71eae397182bdffa7b",
+  "description": "Replaced native browser prompts for create/rename with existing asynchronous Ant Design service in React while preserving unintegrated legacy fallback. Revalidates owner/workspace/route and folder before write; pending guard prevents opening another naming dialog. Exact V644 Chromium: live locale change preserves draft, Cancel leaves SQLite unchanged, real create then Persian rename preserves row ID, duplicate rejected without mutation, rename survives reload, no raw dialog in tested paths. First test's malformed JSON-key selector corrected, no product change. Delete and other media operations untouched; FR-164 remains open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V644",
+    "liveLocalePreservesDraft": true,
+    "cancelLeavesSQLite": true,
+    "createdAndRenamedSameFolderId": true,
+    "duplicateRejectedWithNoSQLiteWrite": true,
+    "renamedFolderSurvivesReload": true,
+    "noNativeDialog": true,
+    "screenshots": [
+      {
+        "test": "fr164jf-v644-library-folder-dialog-en",
+        "caption": "Actual Ant Design folder-name dialog in English.",
+        "sha256": "a07970f6fc546f04b47eef42a4781c717590f4f904284c0a06e87c5b8e7376ab"
+      },
+      {
+        "test": "fr164jf-v644-library-folder-dialog-fa",
+        "caption": "Same open form in Persian, with authored draft preserved.",
+        "sha256": "a461beeb9a97b03ae2622b256d9c734ce2052edb0275d70d9313d599db61863e"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:27:34.992Z"
+}
