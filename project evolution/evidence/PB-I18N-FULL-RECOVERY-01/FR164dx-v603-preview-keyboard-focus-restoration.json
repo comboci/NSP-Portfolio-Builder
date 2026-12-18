@@ -1,0 +1,41 @@
+{
+  "mission": "PB-I18N-FULL-RECOVERY-01",
+  "task": "I18N-FR-164",
+  "checkpoint": "FR164dx",
+  "version": "V603",
+  "status": "IN_PROGRESS",
+  "observedBaseline": "V602",
+  "finding": "Actual Escape closed built-in print preview in EN/FA but left keyboard focus off the active Designer toolbar; compact Designer can hide the PDF control beneath closed disclosures.",
+  "fix": "After this preview portal closes and only while the same route has no other open dialog, restore focus to the visible original command, otherwise the nearest visible Designer disclosure for that command, without forcing a menu open or altering other dialogs.",
+  "scope": "Candidate native Chromium verified EN and FA Escape and actual focus to a visible Designer menu summary on each. Page Number identity and disposable SQLite did not change. Native printing remains NOT_RUN.",
+  "productionChanged": false,
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V603",
+    "observedKeyboardBehavior": {
+      "en": {
+        "escapeClosed": true,
+        "visibleFocusDestination": "visible-design-menu-summary"
+      },
+      "fa": {
+        "escapeClosed": true,
+        "visibleFocusDestination": "visible-design-menu-summary"
+      }
+    },
+    "samePageNumberIdentityAfterClose": true,
+    "identicalSQLiteAfterPreview": true,
+    "nativePrintInvoked": false,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164dx-v603-print-preview-restored-focus-en.png",
+        "sha256": "cbfaac30c44af272f9a3444e7e4350bae05ec423c8abeaba7b6ff1511b8c0437"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164dx-v603-print-preview-restored-focus-fa.png",
+        "sha256": "4d663c7f7cc63a0904bbec63869ada212c73d2c3071f509e899f53385b2546ce"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}

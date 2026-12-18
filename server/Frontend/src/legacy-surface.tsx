@@ -559,6 +559,36 @@ export function LegacyDialogs({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
  const dialogs=runtime.auxiliary.filter(node=>node instanceof HTMLDialogElement?node.open:node.matches('[role=dialog],.v13-modal-overlay,.v13-review-overlay,.v13-dialog-backdrop'));
  const top=dialogs.at(-1);
+ const printSource=top?.id==='v222-print-root'?top:null;
+ useLayoutEffect(()=>{
+  if(!printSource)return;
+  const route=runtime.engine.route;
+  return ()=>{
+   requestAnimationFrame(()=>{
+    // The legacy close restores focus before React unmounts its portal.
+    // Reconcile against the current visible trigger after that render.
+    if(!runtime.body.isConnected||runtime.engine.route!==route||runtime.interaction)return;
+    if(runtime.auxiliary.some(node=>node instanceof HTMLDialogElement?node.open:node.matches('[role=dialog],.v13-modal-overlay,.v13-review-overlay,.v13-dialog-backdrop')))return;
+    const available=(element:HTMLElement)=>{
+     if(element.matches(':disabled')||!element.getClientRects().length||getComputedStyle(element).visibility!=='visible'||element.closest('[inert]'))return false;
+     for(let parent=element.parentElement;parent;parent=parent.parentElement)if(parent instanceof HTMLDetailsElement&&!parent.open&&!parent.querySelector(':scope > summary')?.contains(element))return false;
+     return true;
+    };
+    const commands=[...runtime.shadow.querySelectorAll<HTMLElement>('button[data-v222-print-preview]')];
+    let target=commands.find(available);
+    // A compact Designer can nest the action in two disclosures. If the
+    // action is hidden, focus the nearest visible disclosure, not its contents.
+    for(const command of commands){
+     for(let parent=command.parentElement;!target&&parent;parent=parent.parentElement){
+      const summary=parent instanceof HTMLDetailsElement?parent.querySelector<HTMLElement>(':scope > summary'):null;
+      if(summary&&available(summary))target=summary;
+     }
+     if(target)break;
+    }
+    if(target&&runtime.shadow.activeElement!==target)target.focus({preventScroll:true});
+   });
+  };
+ },[runtime,printSource]);
  if(!top)return null;
  const close=()=>{
   if(top instanceof HTMLDialogElement){const cancel=new Event('cancel',{cancelable:true});if(top.dispatchEvent(cancel))top.close('cancel');}
@@ -583,7 +613,7 @@ export function LegacyDialogs({runtime}:{runtime:PortfolioRuntime}){
  // Do not render that one legacy heading twice; leave its source node and event targets intact.
  const heading=top.querySelector('h2,h3');
  const redundantCropHeading=top.matches('dialog.v72-crop')&&heading===top.firstElementChild&&heading?.matches('h3')?heading:null;
- return <Modal open centered transitionName={pageNumber||templateChooser?'':undefined} focusTriggerAfterClose={!templateChooser&&!pageNumber} afterOpenChange={templateChooser?focusTemplateAfterAnt:undefined} modalRender={templateChooser?node=><TemplateChooserFocus runtime={runtime} source={top}>{node}</TemplateChooserFocus>:pageNumber?node=><PageNumberFocus runtime={runtime} source={top}>{node}</PageNumberFocus>:undefined} width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={redundantCropHeading?systemChromeText('media.crop.dialog.title',{en:'Crop',fa:'برش تصویر'},'Crop'):t(printPreview?'پیش‌نمایش چاپ':heading?.textContent||'جزئیات')} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':'pb-dialog'}>{printPreview&&<PrintHelp/>}<Nodes nodes={[...top.childNodes].filter(node=>node!==redundantCropHeading)} runtime={runtime}/></Modal>;
+ return <Modal open centered transitionName={pageNumber||templateChooser?'':undefined} focusTriggerAfterClose={!templateChooser&&!pageNumber&&!printPreview} afterOpenChange={templateChooser?focusTemplateAfterAnt:undefined} modalRender={templateChooser?node=><TemplateChooserFocus runtime={runtime} source={top}>{node}</TemplateChooserFocus>:pageNumber?node=><PageNumberFocus runtime={runtime} source={top}>{node}</PageNumberFocus>:undefined} width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={redundantCropHeading?systemChromeText('media.crop.dialog.title',{en:'Crop',fa:'برش تصویر'},'Crop'):t(printPreview?'پیش‌نمایش چاپ':heading?.textContent||'جزئیات')} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':'pb-dialog'}>{printPreview&&<PrintHelp/>}<Nodes nodes={[...top.childNodes].filter(node=>node!==redundantCropHeading)} runtime={runtime}/></Modal>;
 }
 export function LegacyContextMenus({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
