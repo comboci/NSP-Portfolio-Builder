@@ -1,0 +1,41 @@
+{
+  "checkpoint": "FR-164gu",
+  "task": "I18N-FR-164",
+  "timeUtc": "2026-12-18T19:28:46.951Z",
+  "baseline": "V627 real Chromium emitted Persian group, slider, aria-valuetext, hue and error in English mode. Actual invalid hex kept SQLite byte-content witness unchanged in both.",
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V628",
+    "actualInvalidHexRejectedInBothLocales": true,
+    "SQLiteUnchanged": true,
+    "colorControlLocaleWitness": {
+      "en": {
+        "group": "Preset colors",
+        "slider": "Color saturation and brightness; use the arrow keys",
+        "valueText": "Saturation 6%, brightness 95%",
+        "hue": "Hue",
+        "error": "Enter a valid hex color, such as #087B80 or #FFF."
+      },
+      "fa": {
+        "group": "رنگ‌های آماده",
+        "slider": "اشباع و روشنایی رنگ؛ با کلیدهای جهت تغییر دهید",
+        "valueText": "اشباع 6 درصد، روشنایی 95 درصد",
+        "hue": "طیف رنگ",
+        "error": "کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF."
+      }
+    },
+    "screenshots": [
+      {
+        "test": "fr164gu-v628-palette-validation-en",
+        "caption": "Actual invalid hex field and accessible color controls en",
+        "sha256": "d14ca14b201f19de89911589a5d4bc54324a42a87769784124ed92042e2bf8ac"
+      },
+      {
+        "test": "fr164gu-v628-palette-validation-fa",
+        "caption": "Actual invalid hex field and accessible color controls fa",
+        "sha256": "ab6ee744bea48d09402409c667aa350aeba827fb501671f23305d11cead7547d"
+      }
+    ]
+  },
+  "status": "checkpoint; FR-164 stays open"
+}

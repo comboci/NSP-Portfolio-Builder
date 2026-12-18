@@ -1831,8 +1831,14 @@ function translateTools(host:HTMLElement,en:boolean){
   '#dbeafe':'Soft Blue','#ede9fe':'Soft Purple','#fce7f3':'Soft Pink','#ffedd5':'Soft Orange',
   '#fef3c7':'Soft Yellow','#dcfce7':'Soft Green','#f1f5f9':'Light Gray','#cbd5e1':'Silver'
  };
+ const paletteControl='.v18-color-field :is(.v18-color-toggle,.v18-color-presets,.v18-color-sv,.v18-color-hue,.v18-color-error,.v18-color-panel label)';
+ const paletteEnglish:Readonly<Record<string,string>>={
+  'رنگ‌های آماده':'Preset colors','اشباع و روشنایی رنگ؛ با کلیدهای جهت تغییر دهید':'Color saturation and brightness; use the arrow keys',
+  'طیف رنگ':'Hue','کد رنگ':'Hex color code',
+  'کد رنگ معتبر وارد کنید؛ مانند ‎#087B80 یا ‎#FFF.':'Enter a valid hex color, such as #087B80 or #FFF.'
+ };
  const propertyUI=[
-  paletteSwatch,
+  paletteSwatch,paletteControl,
   '.object-property-tabs[aria-label],strong[data-v18-inspector-target] [data-pb-inspector-kind],[data-v219-close=properties]',
   '[data-nsp-control-properties] select[data-nsp-context-profile] option[value=""],[data-nsp-control-properties] [data-nsp-record-gaps] summary,[data-nsp-control-properties] [data-nsp-record-gaps] ul[aria-label]',
   '.nsp-map-section select:is([data-v13-property="map.legendStyle"],[data-v13-property="map.legendPosition"],[data-v13-property="map.markerStyle"],[data-v13-property="map.countPosition"],[data-v13-property="map.groupBy"],[data-v13-property="map.countMode"]) + .pb-ant-island .ant-select-selection-item',
@@ -1968,6 +1974,14 @@ function translateTools(host:HTMLElement,en:boolean){
   pin:'Pin',dot:'Dot',circle:'Circle',inside:'Inside',beside:'Beside',city:'City',province:'Province',country:'Country',hotels:'Hotels',projects:'Projects',
  };
  function uiText(el:Element,label:string){
+  if(en&&el.matches(paletteControl)){
+   const values=/^اشباع (\d+) درصد، روشنایی (\d+) درصد$/.exec(label);
+   if(values)return 'Saturation '+values[1]+'%, brightness '+values[2]+'%';
+   const shape=/^انتخاب رنگ شکل؛ (#[a-f0-9]{6})$/i.exec(label);
+   if(shape)return 'Choose shape color; '+shape[1];
+   if(paletteEnglish[label])return paletteEnglish[label];
+  }
+
   if(el.matches('.object-property-tabs[aria-label],[data-v219-close=properties]'))return en?t(label):label;
   if(en&&el.matches('[data-pb-inspector-kind]')){
    const types:Readonly<Record<string,string>>={'متن':'Text','تصویر':'Image','شماره صفحه':'Page number','خط':'Line','مستطیل':'Rectangle','دایره':'Circle','بلوک':'Block','مسیر برداری':'Vector path','عنصر':'Object'};
@@ -2252,7 +2266,7 @@ function translateTools(host:HTMLElement,en:boolean){
   if(ownsContent(el)||el.closest('[data-pb-locale-autonym]'))return;
   if(!el.matches(tray)&&el.closest(skip))return;
   if(el.matches(designerA11y)||el.matches(imageEditor)||el.matches(imageLibraryPicker)||el.matches(styleNameExample)||el.matches(fontPicker)||el.matches(styleLibraryActions)||el.matches(workChrome)||el.matches(layerEye)||el.matches(layerObjectControl)||el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches(portfolioCardChrome)||el.matches(portfolioPageControls)||el.matches(componentCardTooltip)||el.matches('button[data-v268-import-zip]')||el.matches(pageUI)||el.matches(propertyUI)||el.matches(chromeControls)||el.matches(tray)||el.matches('[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-number-properties] input,[data-number-properties] select,.nsp-tool-item')){
-   const attrs=el.matches('.work-research input[type=search],.work-feature-review textarea[data-pb-work-feature-ui]')||el.matches('input[data-v96-align-gap]')||el.matches(styleNameExample)||el.matches('.v206-library input[data-v137-search],.v222-explorer input[data-v222-search],.v222-picker input[data-v222-pick-search],dialog[data-font-dialog] input[name=family]')?['aria-label','title','placeholder']:['aria-label','title'];
+   const attrs=el.matches('.v18-color-sv')?['aria-label','title','aria-valuetext']:el.matches('.work-research input[type=search],.work-feature-review textarea[data-pb-work-feature-ui]')||el.matches('input[data-v96-align-gap]')||el.matches(styleNameExample)||el.matches('.v206-library input[data-v137-search],.v222-explorer input[data-v222-search],.v222-picker input[data-v222-pick-search],dialog[data-font-dialog] input[name=family]')?['aria-label','title','placeholder']:['aria-label','title'];
    for(const attr of attrs){
     const value=el.getAttribute(attr);
     if(!value)continue;
@@ -2336,7 +2350,7 @@ function translateTools(host:HTMLElement,en:boolean){
    attributes.delete(el);
   }
  });
- observer.observe(host,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder','data-v222-results-count','data-v222-selection-count','data-v222-delete-count']});
+ observer.observe(host,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label','aria-valuetext','title','placeholder','data-v222-results-count','data-v222-selection-count','data-v222-delete-count']});
  return ()=>{observer.disconnect();for(const [el,saved] of attributes)for(const [attr,[before,after]] of saved)if(!ownsContent(el)&&el.getAttribute(attr)===after)el.setAttribute(attr,before);for(const [node,[before,after]] of originals)if(!ownsContent(node.parentElement)&&node.data===after)node.data=before;};
 }
 
