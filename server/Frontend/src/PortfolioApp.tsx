@@ -1,7 +1,7 @@
 import {createPortal} from 'react-dom';
 import {t,isEnglish,LanguageButton,projectPortfolioCount} from './language';
 import {Component,useEffect,useRef,useState,useSyncExternalStore} from 'react';
-import type {ReactNode} from 'react';
+import type {KeyboardEvent,ReactNode} from 'react';
 import {App,Alert,Button,Drawer,Input,Layout,Menu,Modal,Popconfirm,Space,Spin,Statistic,Table,Tag,Typography} from 'antd';
 import {PictureOutlined,BgColorsOutlined,BlockOutlined,BookOutlined,ProfileOutlined,DashboardOutlined,FileTextOutlined,FolderOpenOutlined,PushpinOutlined,PushpinFilled,DatabaseOutlined,AppstoreOutlined,MenuOutlined,SettingOutlined,ToolOutlined} from '@ant-design/icons';
 import type {PortfolioRuntime} from './runtime';
@@ -69,6 +69,27 @@ function Dashboard({runtime}:{runtime:PortfolioRuntime}){
   <Typography.Paragraph className="pb-intro">{t('داده‌ها و طرح سند از Workspace جاری خوانده می‌شوند. مختصات سند، ابعاد چاپ و اتصال‌های داده با تغییر اندازهٔ نمایشگر تغییر نمی‌کنند.')}</Typography.Paragraph>
  </>;
 }
+// rc-menu looks up keyboard targets in document, outside this app's shadow root.
+function onMainMenuKeyDown(event:KeyboardEvent<HTMLElement>){
+ if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||!(event.target instanceof HTMLElement))return;
+ const root=event.currentTarget;
+ const current=event.target.closest<HTMLElement>('[role=menuitem]');
+ if(current&&!root.contains(current))return;
+ const items=[...root.querySelectorAll<HTMLElement>('[role=menuitem]')].filter(item=>!item.closest('[aria-hidden="true"]')&&item.getAttribute('aria-disabled')!=='true'&&item.getClientRects().length>0);
+ if(!items.length)return;
+ const consumed=()=>{event.preventDefault();event.stopPropagation();};
+ const key=event.key;
+ if((key==='Enter'||key===' ')&&current&&items.includes(current)){
+  consumed();
+  if(!event.repeat)current.click();
+  return;
+ }
+ if(!['ArrowDown','ArrowUp','Home','End'].includes(key))return;
+ consumed();
+ const index=current?items.indexOf(current):-1;
+ const next=key==='Home'?0:key==='End'?items.length-1:key==='ArrowDown'?(index+1)%items.length:index<=0?items.length-1:index-1;
+ items[next]?.focus();
+}
 export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
  const {message}=App.useApp();runtime.setNotifications(runtime.services.notifications||{error:text=>void message.error(text),info:text=>void message.info(text),success:text=>void message.success(text)});
@@ -98,7 +119,7 @@ export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
  const receiptStatus=storagePresentation(storage);
  const items=[{key:'dashboard',label:t('داشبورد'),icon:icons.dashboard},...engine.menu.map(([group,children],i)=>({icon:[<FolderOpenOutlined aria-hidden="true"/>,<DatabaseOutlined aria-hidden="true"/>,<AppstoreOutlined aria-hidden="true"/>][i]||<ToolOutlined aria-hidden="true"/>,key:'group-'+group,label:t(group),children:children.map(([key,label])=>({key,label:t(label),icon:icons[key]||<FileTextOutlined aria-hidden="true"/>}))}))];
  const navigate=async(destination:string)=>{if(await runtime.navigate(destination)){setMobileOpen(false);setPeek(false);}};
- const navigation=<Menu mode="inline" selectedKeys={[route]} items={items} inlineCollapsed={collapsed} onClick={({key})=>void navigate(key)}/>;
+ const navigation=<Menu mode="inline" onKeyDownCapture={onMainMenuKeyDown} selectedKeys={[route]} items={items} inlineCollapsed={collapsed} onClick={({key})=>void navigate(key)}/>;
  const auxiliary=runtime.auxiliary.filter(node=>!(node instanceof HTMLDialogElement)&&!node.matches('.v222-lightbox,.v222-context,[role=dialog],.v13-modal-overlay,.v13-review-overlay,.v13-dialog-backdrop,#v37-print-snapshot,#nsp-unchecked-print-notice,#v137-menu,.v211-context-menu,[data-pb-template-menu-items]'));
  return <Layout className="pb-app">
   <Layout.Sider width={230} collapsedWidth={60} collapsed={collapsed} collapsible trigger={null} className="pb-sidebar"
@@ -118,7 +139,7 @@ export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
     {auxiliary.map(node=><section className="pb-auxiliary" key={node.tagName+node.id}><Nodes nodes={[node]} runtime={runtime}/></section>)}
    </Layout.Content>
   </Layout>
-  <Drawer title={t('پورتفولیو')} placement={isEnglish()?'left':'right'} open={mobileOpen} width={280} onClose={dismissMobileMenu} afterOpenChange={restoreMobileMenuFocus} getContainer={()=>runtime.portals} className="pb-navigation-drawer"><Menu mode="inline" selectedKeys={[route]} items={items} onClick={({key})=>void navigate(key)}/></Drawer>
+  <Drawer title={t('پورتفولیو')} placement={isEnglish()?'left':'right'} open={mobileOpen} width={280} onClose={dismissMobileMenu} afterOpenChange={restoreMobileMenuFocus} getContainer={()=>runtime.portals} className="pb-navigation-drawer"><Menu mode="inline" onKeyDownCapture={onMainMenuKeyDown} selectedKeys={[route]} items={items} onClick={({key})=>void navigate(key)}/></Drawer>
   {route==='preview'&&ready&&<PrintHelp/>}
   {runtime.services.standalone&&createPortal(<PrintHelp printOnly/>,runtime.printHost)}
   <LegacyDialogs runtime={runtime}/>
