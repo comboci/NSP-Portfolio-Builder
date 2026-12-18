@@ -1,0 +1,26 @@
+{
+  "checkpoint": "FR-164in",
+  "product": "3dcd8425ab52c4051798e6f484dc27def262667b",
+  "description": "V637 sealed candidate built and verified. Actual Chromium system-font picker exposes Close in EN and بستن in FA; English Escape and Persian close-button click both dismiss, SQLite revision and payload unchanged. Shared legacy modal chrome fix; only font picker verified here. Windows import and other consumers not inferred; FR164 remains IN_PROGRESS.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V637",
+    "observedPicker": {
+      "en": "- dialog \"Choose a system font\":\n  - button \"Close\":\n    - img \"close\"\n  - text: Choose a system font\n  - heading \"Choose a system font\" [level=3]\n  - text: Font family name\n  - textbox \"Font family name\":\n    - /placeholder: e.g. Vazirmatn\n    - text: Tahoma\n  - combobox \"Font families\"\n  - paragraph: Hospitality technology · Portfolio 123 · NSP\n  - alert:\n    - img \"info-circle\"\n    - text: The browser did not provide the full list. Type an installed font name or import your Windows font list.\n  - button \"collapsed Import a Windows font list on the local network\":\n    - img \"collapsed\"\n    - text: Import a Windows font list on the local network\n  - button \"Apply font\"\n  - button \"Refresh font list\"\n  - button \"Cancel\"",
+      "fa": "- dialog \"انتخاب فونت سیستم\":\n  - button \"بستن\":\n    - img \"close\"\n  - text: انتخاب فونت سیستم\n  - heading \"انتخاب فونت سیستم\" [level=3]\n  - text: نام خانوادهٔ فونت\n  - textbox \"نام خانوادهٔ فونت\":\n    - /placeholder: مثلاً Vazirmatn\n    - text: Tahoma\n  - combobox \"فهرست خانواده‌های فونت\"\n  - paragraph: فناوری هتلداری · نمونه‌کارها ۱۲۳ · NSP\n  - alert:\n    - img \"info-circle\"\n    - text: مرورگر فهرست کامل را در اختیار نگذاشت. نام فونت نصب‌شده را وارد کنید یا فهرست ویندوز را بخوانید.\n  - button \"collapsed خواندن فهرست ویندوز در شبکهٔ داخلی\":\n    - img \"collapsed\"\n    - text: خواندن فهرست ویندوز در شبکهٔ داخلی\n  - button \"اعمال فونت\"\n  - button \"بازخوانی فهرست\"\n  - button \"انصراف\""
+    },
+    "exactSQLiteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164in-v637-legacy-dialog-close-en",
+        "sha256": "95796c872eb55e5b607b7139630a01b19e2ba84631597d5a1682cfe13ce9697f"
+      },
+      {
+        "test": "fr164in-v637-legacy-dialog-close-fa",
+        "sha256": "69550cecf1376e0fb9476d265fdbb326359f23bec1939351be1ca3c87eb4efb4"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T22:27:22.296Z"
+}
