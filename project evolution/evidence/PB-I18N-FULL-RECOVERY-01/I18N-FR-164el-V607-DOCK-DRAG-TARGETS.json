@@ -1,0 +1,67 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "sourceVersion": "V607",
+  "baselineV606": {
+    "finding": "Actual pointer drag moves Properties to both physical sides; visible and accessible drop prompt stays Persian under EN."
+  },
+  "fix": "Only generated [data-v218-drop-side] text and ARIA localization; no changes to drag geometry, physical side logic, panel state or user documents.",
+  "coverage": "Real Chromium pin-preserving pointer drag and return through both physical targets under live EN→FA→EN; exact localized visual and accessible strings, geometry relative to the editor grid, unchanged SQLite. The earlier absolute x-pixel expectation was not a valid test across locale layouts. Keyboard move control remains unexposed in this product.",
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V607",
+    "propertiesDockPhysicalMove": {
+      "en": {
+        "before": "left",
+        "after": "right",
+        "enabledTarget": "Drop panel on the right",
+        "targetA11y": "Drop panel on the right",
+        "xAfter": 920,
+        "return": {
+          "enabledTarget": "Drop panel on the left",
+          "targetA11y": "Drop panel on the left",
+          "xAfter": 279
+        }
+      },
+      "fa": {
+        "before": "left",
+        "after": "right",
+        "enabledTarget": "رهاکردن پنل در سمت راست",
+        "targetA11y": "رهاکردن پنل در سمت راست",
+        "xAfter": 690,
+        "return": {
+          "enabledTarget": "رهاکردن پنل در سمت چپ",
+          "targetA11y": "رهاکردن پنل در سمت چپ",
+          "xAfter": 49
+        }
+      },
+      "enAgain": {
+        "before": "left",
+        "after": "right",
+        "enabledTarget": "Drop panel on the right",
+        "targetA11y": "Drop panel on the right",
+        "xAfter": 920,
+        "return": {
+          "enabledTarget": "Drop panel on the left",
+          "targetA11y": "Drop panel on the left",
+          "xAfter": 279
+        }
+      }
+    },
+    "returnedToInitialSide": true,
+    "sameSQLite": true,
+    "keyboardMoveCommand": "not exposed by current product",
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164el-v607-dock-drop-target-en.png",
+        "sha256": "a653890cc4d7bf3142e9b70559705176e061064b2f7cd93a6adb35f9488019d3"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164el-v607-dock-drop-target-fa-return.png",
+        "sha256": "140255959fa9fb9a60bc6f6d96db97d35e5a71d28988bdb24200823a29502a4f"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
