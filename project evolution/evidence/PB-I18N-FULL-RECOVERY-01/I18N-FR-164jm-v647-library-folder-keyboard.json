@@ -1,0 +1,37 @@
+{
+  "checkpoint": "FR-164jm",
+  "product": "ec1598f446e109d2da0f7aeae053bb18dc443988",
+  "description": "Exact V647 isolated Chromium and SQLite: Arrow keys wrap, Home/End reach boundary, Escape closes and restores trigger, Enter opens a real Ant Design folder-name dialog and Cancel avoids writes. English and Persian both passed. Other ContextMenu surfaces and Firefox not covered in this checkpoint; FR-164 remains open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V647",
+    "keyboardCases": [
+      {
+        "locale": "en",
+        "arrowDownReachedNextItem": true,
+        "escapeRestoredTrigger": true
+      },
+      {
+        "locale": "fa",
+        "arrowDownReachedNextItem": true,
+        "escapeRestoredTrigger": true
+      }
+    ],
+    "homeEndWrapAndEnterVerified": true,
+    "sqliteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164jm-v647-library-folder-keyboard-en",
+        "caption": "Actual keyboard-open folder menu and current focus.",
+        "sha256": "1e26622a2c8cc17d5c740a58fe4c0d6d769dbe2ae732a83f3c9353f28e5496df"
+      },
+      {
+        "test": "fr164jm-v647-library-folder-keyboard-fa",
+        "caption": "Actual keyboard-open folder menu and current focus.",
+        "sha256": "a666d6f0a5ff5136bdd179dc179725f8877c56a97e6263cc0f46cb71860c59c8"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:40:41.207Z"
+}
