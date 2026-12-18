@@ -1,0 +1,53 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "88265821322d6ad503bfe4ebb6491f3fbdbad920",
+  "timestamp": "2026-12-18T08:49:40.695Z",
+  "version": "V589",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "589.0.0",
+    "managedInputSha256": "faba553be569e1b17ac4b42449c9d8b1b5beec0b9e9f933227d21d83ec4834ce",
+    "editorInputSha256": "26325d8098a165bddc9640aa3cf833250aca304d648696d08f14120aad9c6399",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "42ae92ae321b27f771c774d38c6e2ba7f1024d26bde049b305a340ad265073cd"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "caseInsensitiveExistingNameRejected": true,
+    "snapshotUnchangedOnRejectedDuplicate": true,
+    "distinctCopyWithPreservedVisualFields": true,
+    "copyPersistsOnReload": true,
+    "originalUnchanged": true,
+    "production": false,
+    "output": [
+      {
+        "test": "fr164cd-en-style-name-collision",
+        "caption": "Real English validation rejects a whitespace/case variant of a saved mixed-language style name.",
+        "sha256": "91662c239523f6f9a23bfbff30912935161ded4f6a3f064d966f9eccbe83197c"
+      },
+      {
+        "test": "fr164cd-en-style-copy-persisted",
+        "caption": "Actual English library after reload shows both independent styles with their original mixed-language names.",
+        "sha256": "ac456b478575de9ef088869c76ea8595f2dd8009a208bf6c02adf3d05e247202"
+      }
+    ]
+  },
+  "source": "Exact V589 native browser and private synthetic SQLite. Same name with whitespace/case variation rejected in English with exact revision and payload integrity unchanged. Valid duplicate through the same dialog has a new ID and matches original font, size, color and weight. Both authored mixed-language names preserved, incremental styles persisted after reload, native dialog did not open. No new product code.",
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164cd-en-style-name-collision.png",
+      "sha256": "91662c239523f6f9a23bfbff30912935161ded4f6a3f064d966f9eccbe83197c",
+      "caption": "Real English validation rejects a whitespace/case variant of a saved mixed-language style name."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164cd-en-style-copy-persisted.png",
+      "sha256": "ac456b478575de9ef088869c76ea8595f2dd8009a208bf6c02adf3d05e247202",
+      "caption": "Actual English library after reload shows both independent styles with their original mixed-language names."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
