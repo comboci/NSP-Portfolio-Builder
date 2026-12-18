@@ -390,6 +390,7 @@
   const p={id:'template-preview-'+t.id,designMode:'independent',pageStyleOverrides:t.style||{}};
   const next=instantiate(t,p,true);p.visualObjects=next.objects;p.layers=next.layers;
   const dialog=document.createElement('dialog');
+  dialog.setAttribute('data-pb-template-preview','');
   dialog.style.cssText='max-width:95vw;max-height:92vh;overflow:auto;';
   dialog.innerHTML='<form method="dialog" class="toolbar"><strong>'+html(t.name)+'</strong><button class="btn" autofocus>بستن</button></form>'+V.renderDocument(p,1);
   dialog.addEventListener('close',()=>dialog.remove(),{once:true});

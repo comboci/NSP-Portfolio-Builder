@@ -963,6 +963,9 @@ const words:Record<string,string>={
  "صفحهٔ جدید از قالب": "New page from template",
  "اعمال به صفحهٔ فعلی": "Apply to current page",
  "طراحی / ویرایش": "Design / Edit",
+ "قالب را بکشید و روی گروه دلخواه یا قالب دیگر رها کنید": "Drag the template onto a group or another template",
+ "ورود به صفحه طراحی قالب": "Open template designer",
+ "قالب خالی — آمادهٔ طراحی": "Blank template — ready to design",
  "جستجو در گروه‌ها و قالب‌ها": "Search groups and templates",
  "＋ گروه اصلی جدید": "＋ New top-level group",
  "ساخت صفحه و ویرایش": "Create and edit page",
@@ -1843,7 +1846,7 @@ function translateTools(host:HTMLElement,en:boolean){
   'select[data-nsp-hprop] option[value=""]','select[data-nsp-data-source] option[value]','[data-nsp-control-properties] select option:is([value="static"],[value="live"])'
  ].map(selector=>'[data-v16-panel="properties"] '+selector).join(',');
  const tools=pageUI+','+propertyUI+','+chromeControls+','+tray+',[data-v16-panel] label,[data-v16-panel] legend,[data-v16-panel] summary,[data-v16-panel] select:is([data-v13-property="pageNumberDigits"],[data-v13-property="pageNumberShape"],[data-v13-property="pageNumberPosition"],[data-v13-property="textAlign"],[data-v13-property="verticalAlign"],[data-v13-property="direction"]) option[value],[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-nsp-tray-menu] bdi,[data-number-properties] input,[data-number-properties] select,[data-number-properties] label > span,[data-number-properties] select option[value],[data-number-properties] button,[data-number-properties] p,[data-number-properties] h3,[data-v220-toolbox-slot] button,[data-v220-toolbox-slot] button span,[data-v220-toolbox-slot] summary,.nsp-tool-item,.nsp-tool-item span,.nsp-tool-item bdi,.v18-field-caption span,.v18-field-caption label';
- const templateSearch='.v206-library[aria-label],.v206-library .v206-sidebar[aria-label],.v206-library .v206-gallery[aria-label],.v206-library .v206-searchrow label,.v206-library input[data-v137-search],.v206-library [data-pb-template-instructions],.v206-library [data-pb-template-group-chrome],.v206-library [data-pb-template-visible-count],.v206-library [data-pb-template-empty-state],[data-pb-template-menu-items] > button,.v206-library [data-pb-template-menu-trigger],.v13-page-editbar label:has(input[data-catalog-title]),.v13-page-editbar:has(input[data-catalog-title]) > button,.v222-explorer [data-pb-image-library-chrome],.v222-context [data-pb-image-library-chrome]';
+ const templateSearch='.v206-library[aria-label],.v206-library .v206-sidebar[aria-label],.v206-library .v206-gallery[aria-label],.v206-library .v206-searchrow label,.v206-library input[data-v137-search],.v206-library [data-pb-template-instructions],.v206-library [data-pb-template-group-chrome],.v206-library [data-pb-template-visible-count],.v206-library [data-pb-template-empty-state],[data-pb-template-menu-items] > button,.v206-library [data-pb-template-menu-trigger],.v206-library .v206-template-card[title],.v206-library .v206-card-symbol[title],.v206-library .v206-thumb[title],.v206-library .v206-blank-tip,.v206-library .v206-card-foot > button,dialog[data-pb-template-preview] > form > button,.v13-page-editbar label:has(input[data-catalog-title]),.v13-page-editbar:has(input[data-catalog-title]) > button,.v222-explorer [data-pb-image-library-chrome],.v222-context [data-pb-image-library-chrome]';
  const imageEditor=':is(.v105-image-edit,.v113-image-filters,[data-ge08-panel]) :is(label,legend,button,summary,p,option,[data-ge08-status]),:is(.v72-crop,.ge08-dialog) :is(h3,p,button,figcaption)';
  const imageEditorFa:Readonly<Record<string,string>>={
   'Image Editor · رنگ / Gradient و Crop دقیق':'ویرایشگر تصویر · رنگ، گرادیان و برش دقیق',
