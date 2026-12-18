@@ -1,0 +1,45 @@
+{
+  "taskId": "I18N-FR-164",
+  "checkpoint": "FR164ep",
+  "status": "IN_PROGRESS",
+  "version": "V608",
+  "baselineProductSHA": "6d1c8768d5c998c8f0ce5e9212c768a4e8231cd0",
+  "rootCause": "V607 generated rotation UI is mounted within the protected document, so its system-owned aria-label and title escaped localization. V608 applies a narrow allowlist for the generated nonprinting rotate control; actual document text stays protected.",
+  "baseline": "Exact V607 runtime showed both Persian attributes in English and on returning to English; actual runtime V608 proved English/Persian strings under live switching on the same Text object and compared unmodified SQLite payload/revision. No keyboard rotation, group resizing, or blank clipboard success is claimed.",
+  "utc": "2026-12-18T14:37:46.776Z",
+  "candidate": {
+    "actualBrowser": true,
+    "sameSQLite": true,
+    "sameAuthoredObject": true,
+    "rotation": {
+      "en": {
+        "aria": "Rotate selection; Shift: 15° steps",
+        "title": "Rotate; Shift: 15° steps, Left/Right: 1° steps"
+      },
+      "fa": {
+        "aria": "چرخش انتخاب؛ Shift گام ۱۵ درجه",
+        "title": "چرخش؛ Shift گام ۱۵ درجه، کلید چپ/راست گام ۱ درجه"
+      },
+      "enAgain": {
+        "aria": "Rotate selection; Shift: 15° steps",
+        "title": "Rotate; Shift: 15° steps, Left/Right: 1° steps"
+      }
+    },
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ep-1-rotation-en.png",
+        "sha256": "5f95e49697d8d3a446e2868771b8067e315f2c6615ba39293b58b0b38d416209"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ep-1-rotation-enAgain.png",
+        "sha256": "e4cc2ffabbc6ac6d32922261325b277794c1ba4f79f495b72c5b02fac3188d89"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ep-1-rotation-fa.png",
+        "sha256": "7568b91a464aa5b5c966c81aa6c03182acf72f3e357a7683c0b8bd9cffe57157"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}

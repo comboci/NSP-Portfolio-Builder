@@ -2262,7 +2262,23 @@ function translateTools(host:HTMLElement,en:boolean){
    originals.set(node,[source,result]);node.data=result;
   }
  }
+ // The rotate handle is generated, non-printing editor chrome, even though
+ // its overlay is mounted within the protected paper. Touch only these exact
+ // system-owned attributes and leave authored document text/attributes alone.
+ const rotationHandle='[data-ge03-tools].no-print > button.ge03-rotate[data-ge03-mode="rotate"]';
+ const rotationLabels=[
+  ['aria-label','چرخش انتخاب؛ Shift گام ۱۵ درجه','Rotate selection; Shift: 15° steps'],
+  ['title','چرخش؛ Shift گام ۱۵ درجه، کلید چپ/راست گام ۱ درجه','Rotate; Shift: 15° steps, Left/Right: 1° steps']
+ ] as const;
+ function translateRotationHandle(el:Element){
+  for(const [attr,fa,english] of rotationLabels){
+   const current=el.getAttribute(attr),desired=en?english:fa;
+   if((current===fa||current===english)&&current!==desired)el.setAttribute(attr,desired);
+  }
+ }
  function update(el:Element){
+  if(el.matches(rotationHandle))translateRotationHandle(el);
+  el.querySelectorAll(rotationHandle).forEach(translateRotationHandle);
   if(el.closest(skip)&&!el.closest("[data-nsp-tray]"))return;
   if(el.matches(selectors))translate(el);
   el.querySelectorAll(selectors).forEach(translate);
@@ -2270,6 +2286,7 @@ function translateTools(host:HTMLElement,en:boolean){
  update(host);
  const observer=new MutationObserver(records=>{
   for(const rec of records){
+   if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(rotationHandle))translateRotationHandle(rec.target);
    if(rec.target instanceof Element&&rec.target.matches(selectors))translate(rec.target);
    for(const node of rec.addedNodes)if(node instanceof Element)update(node);
    if(rec.type==='characterData'&&rec.target.parentElement?.matches(selectors))translate(rec.target.parentElement);
