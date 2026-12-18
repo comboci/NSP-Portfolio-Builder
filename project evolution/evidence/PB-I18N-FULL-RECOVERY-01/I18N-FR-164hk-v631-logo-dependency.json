@@ -1,0 +1,57 @@
+{
+  "checkpoint": "FR-164hk",
+  "product": "959b35e69fd9308948f78b6d500c8aaf64174290",
+  "description": "Actual exact V631 Chromium in isolated workspace: attempt to delete the concrete logo entry used by a Designer Image was rejected with visible Persian in-app warning. No native alert. Exact logo entries and image control/variant binding unchanged immediately, during locale switch, and after reload in independent SQLite. No asset deletion attempted. FR-164 stays open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "version": "V631",
+    "nativeInUseLogoEntryDeletionSafelyDenied": true,
+    "nativeAlertPresent": false,
+    "visualWarningObserved": true,
+    "persistedInSqlite": true,
+    "screenshots": [
+      {
+        "test": "fr164hk-v631-logo-dependency-input-input-control-en",
+        "caption": "Actual Hotel Logos toolbox creation and bottom tray in English",
+        "sha256": "a5505627bb36a78325633f3d48f8d1206fa78424ef54f758578641beb5218fae"
+      },
+      {
+        "test": "fr164hk-v631-logo-dependency-input-input-control-fa",
+        "caption": "Actual System Logos creation and bottom tray in Persian",
+        "sha256": "691c9d3d5f06115315011bebb158d59a55b6c82ed8782ed3fea046a8953c9ab4"
+      },
+      {
+        "test": "fr164hk-v631-logo-dependency-input-input-fa",
+        "caption": "Actual Persian System Logos entry retains synthetic image selection",
+        "sha256": "37cd750dba99ae85f2ccf14e893b32f09b7a43575184075492d76ce7730801dd"
+      },
+      {
+        "test": "fr164hk-v631-logo-dependency-input-input-en",
+        "caption": "Actual English Hotel Logos entry retains same exact synthetic image asset ID",
+        "sha256": "d02688c9964b9aa03075b4c37291955c7a9a727329b91caeb9be47ecfe6cc1d7"
+      },
+      {
+        "test": "fr164hk-v631-logo-dependency-input-en",
+        "caption": "Actual Image object bound to the exact Hotel Logos control and authored variant",
+        "sha256": "d6aae4b5ca9cb062669a2cccb0a493c4776e26f6338c47c994f3a15b600b8117"
+      },
+      {
+        "test": "fr164hk-v631-logo-dependency-input-fa",
+        "caption": "After switch to Persian, actual Image object retains exact Hotel Logos control and variant identities",
+        "sha256": "68fe250f6f85fffb1cc3833f34a313721232425cc4692326e0b70c6dfa40639f"
+      },
+      {
+        "test": "fr164hk-v631-logo-dependency-warning-fa",
+        "caption": "Visible rejection after attempted deletion of the bound entry",
+        "sha256": "d6e6f853b9b94b1677f517824ba391c457db5cfdb0fe8737214b13a607ad8624"
+      },
+      {
+        "test": "fr164hk-v631-logo-dependency-fa",
+        "caption": "After protected delete attempt, exact entry and image binding are retained",
+        "sha256": "d6e6f853b9b94b1677f517824ba391c457db5cfdb0fe8737214b13a607ad8624"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T20:48:42.538Z"
+}
