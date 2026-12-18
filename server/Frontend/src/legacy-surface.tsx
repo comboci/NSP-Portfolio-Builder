@@ -220,6 +220,9 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
   }
   if(parent instanceof HTMLElement&&parent.closest('.nsp-es-panel')){
    if(isEnglish()&&parent.matches('.nsp-es-footer'))return 'Drag sections or use the move buttons to change the catalog order. Export the file to keep or share the new order. Actual catalog pages do not move automatically.';
+   const meta=parent.dataset.pbCatalogMeta??'';
+   const catalogMeta:Readonly<Record<string,string>>={'stable-key':'Stable ID:','current-pages':'Current pages:',unassigned:'No page assignment'};
+   if(isEnglish()&&Object.hasOwn(catalogMeta,meta))return catalogMeta[meta];
    const detail=parent.dataset.pbCatalogDetailCaption;
    if(isEnglish()&&detail==='role')return 'Role:';
    if(isEnglish()&&detail==='objective')return 'Objective:';

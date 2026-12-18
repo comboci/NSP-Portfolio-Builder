@@ -102,8 +102,8 @@
     '<section><h4>موارد باز</h4>'+bullets(item.unresolved_fa,null,item,"unresolved_fa")+'</section>'+
     (Array.isArray(item.content_examples_fa)?'<section><h4>نمونه‌های احتمالی محتوا</h4>'+bullets(item.content_examples_fa,null,item,'content_examples_fa')+'</section>':"")+
    '</div>'+
-   '<p class="nsp-es-muted">شناسهٔ ثابت: <code>'+htmlEsc(item.section_id)+'</code> · صفحات فعلی: '+
-   htmlEsc((item.page_ids||[]).length?item.page_ids.join("، "):"مستقل از صفحات")+'</p></div>';
+   '<p class="nsp-es-muted"><span data-pb-catalog-meta="stable-key">شناسهٔ ثابت:</span> <code>'+htmlEsc(item.section_id)+'</code> · <span data-pb-catalog-meta="current-pages">صفحات فعلی:</span> '+
+   ((item.page_ids||[]).length?htmlEsc(item.page_ids.join("، ")):'<span data-pb-catalog-meta="unassigned">مستقل از صفحات</span>')+'</p></div>';
  }
  window.editorialSectionsView=function(){
   if(!loadAttempted&&!loadBusy&&/^https?:$/.test(location.protocol)){

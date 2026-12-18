@@ -1821,8 +1821,8 @@ function translateTools(host:HTMLElement,en:boolean){
  const componentCardTooltip='.v353-components-library button[data-v137-action=insert-component]';
  const componentHelp='.v353-components-library [data-pb-component-help]';
  const componentHelpEnglish:Readonly<Record<string,string>>={guide:'To create a component, select objects on the page and choose Convert Selection to Component from the selection menu. To insert a saved component, click its name.',empty:'No personal components yet.'};
- const componentActions='.v353-components-library button:is([data-v137-action="copy-library-component"],[data-v137-action="insert-nsp-library"],[data-v137-action="edit-component"],[data-nsp-def-action="edit"],[data-nsp-def-action="duplicate"])';
- const componentActionEnglish:Readonly<Record<string,string>>={'copy-library-component':'Copy','insert-nsp-library':'Insert on Page','edit-component':'Edit',edit:'Edit',duplicate:'Duplicate'};
+ const componentActions='.v353-components-library button:is([data-v137-action="copy-library-component"],[data-v137-action="insert-nsp-library"],[data-v137-action="edit-component"],[data-nsp-def-action="edit"],[data-nsp-def-action="duplicate"]),[data-nsp-component-editor] button:is([data-nsp-def-action="new"],[data-nsp-def-action="edit"],[data-nsp-def-action="duplicate"],[data-nsp-def-action="saveas"],[data-nsp-def-action="variant"],[data-nsp-def-action="delete"])';
+ const componentActionEnglish:Readonly<Record<string,string>>={'copy-library-component':'Copy','insert-nsp-library':'Insert on Page','edit-component':'Edit',edit:'Edit',duplicate:'Duplicate',new:'＋ New',saveas:'Save as',variant:'Create variant',delete:'Delete'};
  const componentStatuses='.v353-components-library [data-pb-component-status],[data-nsp-component-editor] [data-pb-component-status]';
  const componentStatusEnglish:Readonly<Record<string,string>>={published:'Published',draft:'Draft',default:'Default','modified-default':'Modified default','version-label':'Version','status-label':'Status'};
  const componentsCount='.v353-components-library h3[data-pb-component-count][data-pb-count]';
