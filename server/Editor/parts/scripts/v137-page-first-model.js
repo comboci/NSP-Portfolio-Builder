@@ -1025,6 +1025,7 @@ function componentsPage(){
   if(e.target.matches('[data-v137-apply]')&&e.target.value)await applyTemplate(e.target.value);
  },true);
  document.addEventListener('contextmenu',function(e){
+  if(e.target.closest?.('input,textarea,select,[contenteditable],[data-v18-inline-editor]'))return;
   const node=e.target.closest('[data-v13-editor] [data-v13-object-token]');
   // Keep the active continuous-canvas slot and scroll anchor intact.
   // Rebuilding the viewport here schedules a scroll event that dismisses

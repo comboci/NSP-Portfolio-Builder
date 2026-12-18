@@ -2276,7 +2276,15 @@ function translateTools(host:HTMLElement,en:boolean){
    if((current===fa||current===english)&&current!==desired)el.setAttribute(attr,desired);
   }
  }
+ const canvasTextEditor='textarea[data-v18-inline-editor]';
+ function translateCanvasTextEditor(el:Element){
+  const fa='ویرایش متن روی بوم',english='Edit canvas text',current=el.getAttribute('aria-label');
+  const desired=en?english:fa;
+  if((current===fa||current===english)&&current!==desired)el.setAttribute('aria-label',desired);
+ }
  function update(el:Element){
+  if(el.matches(canvasTextEditor))translateCanvasTextEditor(el);
+  el.querySelectorAll(canvasTextEditor).forEach(translateCanvasTextEditor);
   if(el.matches(rotationHandle))translateRotationHandle(el);
   el.querySelectorAll(rotationHandle).forEach(translateRotationHandle);
   if(el.closest(skip)&&!el.closest("[data-nsp-tray]"))return;
@@ -2287,6 +2295,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const observer=new MutationObserver(records=>{
   for(const rec of records){
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(rotationHandle))translateRotationHandle(rec.target);
+   if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(canvasTextEditor))translateCanvasTextEditor(rec.target);
    if(rec.target instanceof Element&&rec.target.matches(selectors))translate(rec.target);
    for(const node of rec.addedNodes)if(node instanceof Element)update(node);
    if(rec.type==='characterData'&&rec.target.parentElement?.matches(selectors))translate(rec.target.parentElement);

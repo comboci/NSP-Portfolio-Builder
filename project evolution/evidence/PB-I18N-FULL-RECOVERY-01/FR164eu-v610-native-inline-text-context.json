@@ -1,0 +1,39 @@
+{
+  "taskId": "I18N-FR-164",
+  "checkpoint": "FR164eu",
+  "status": "IN_PROGRESS",
+  "version": "V610",
+  "baselineProductSHA": "e9f22ae5ec84b8220760e0b10586d1e6fdbbdbe5",
+  "rootCause": "V609 legacy object context handler consumed right-clicks bubbled from actual inline textarea and selected the object, closing editor, and generated textarea accessibility label remained Persian in English. Native-field guard in both context handlers and scoped generated aria localization restore behavior without editing authored text.",
+  "baseline": "Exact V609 native event default prevented, custom menu shown, inline editor gone; English aria Persian. Exact sealed V610 definitive proof: actual native default event allowed, no application menu on text input, same textarea open/content/identity retained in both English and Persian. Real object Copy/blank Paste separately regressed in same browser. Native OS chrome menu not captured by headless renderer; event witness distinguishes mechanism.",
+  "utc": "2026-12-18T15:04:49.690Z",
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V610",
+    "inlineRightClickNativeBothLanguages": {
+      "en": {
+        "aria": "Edit canvas text",
+        "nativeDefaultWasPreserved": true,
+        "originalTextUnchanged": true
+      },
+      "fa": {
+        "aria": "ویرایش متن روی بوم",
+        "nativeDefaultWasPreserved": true,
+        "originalTextUnchanged": true
+      }
+    },
+    "objectAndBlankContextPathsPreserved": true,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164eu-v610-inline-native-context-en.png",
+        "sha256": "01fd0753a49d0da0ab27b8285bcc655a453a9eec51cb61b58e2dcb6ab3c4ff4a"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164eu-v610-inline-native-context-fa.png",
+        "sha256": "6b5986b402839d50992e2f07efbdb0a71864555d1346a894c569076c69ff0323"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}

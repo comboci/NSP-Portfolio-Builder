@@ -23,18 +23,11 @@ function show(e,html,token){
 }
 function onContext(e){
  if(!e.target?.closest?.('[data-v13-editor]'))return;
- const input=e.target.closest?.('[data-v18-inline-editor]');
+ if(e.target.closest?.('input,textarea,select,[contenteditable],[data-v18-inline-editor]'))return;
  const node=e.target.closest?.('[data-v13-canvas-host] [data-v13-object-token]');
  const paper=e.target.closest?.('[data-v13-editor] [data-v13-surface]');
- if(!input&&!node&&!paper)return;
+ if(!node&&!paper)return;
  e.preventDefault();e.stopImmediatePropagation();
- if(input){
-  inlineInput=input;
-  show(e,'<div class="v241-context-title">ویرایش متن</div>'+
-    btn('data-v241-inline-all','انتخاب همهٔ متن · Ctrl+A')+
-    btn('data-v241-inline-paste','چسباندن متن · Ctrl+V'));
-  return;
- }
  inlineInput=null;blankSurface=null;
  if(!node){
   const slot=paper?.closest('[data-v287-active]');
