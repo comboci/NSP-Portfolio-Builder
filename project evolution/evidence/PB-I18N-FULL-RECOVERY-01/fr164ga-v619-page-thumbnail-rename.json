@@ -1,0 +1,48 @@
+{
+  "task": "FR-164ga",
+  "status": "CHECKPOINT",
+  "at": "2026-12-18T16:59:48.992Z",
+  "version": "V619",
+  "productSha": "ba5493896ec857b09ccf27db423b947db5964a7e",
+  "description": "Actual page thumbnail Rename already routes to the shared app dialog in both languages; no native prompt. Cancel did not alter SQLite. Confirmed an authored mixed-language name on a non-current thumbnail while preserving the active canvas, its identity and the targeted page identity after reload.",
+  "limitations": [
+    "English affirmative only; opposite locale Cancel and independent Firefox not claimed. No code change. FR-164 remains in progress."
+  ],
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V619",
+    "pageThumbnailRenameDialogBothLocales": {
+      "en": {
+        "route": "app",
+        "text": "Enter value\nNew page name:\nCancel\nConfirm"
+      },
+      "fa": {
+        "route": "app",
+        "text": "ورود مقدار\nنام جدید صفحه:\nانصراف\nتأیید"
+      }
+    },
+    "sqliteUnchangedAfterDismiss": true,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fz-v619-page-rename-dialog-en.png",
+        "sha256": "df5a1e01e025e96ad0f6027a36002424bb382d9c7c234cf2f162d7460eefc360"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fz-v619-page-rename-dialog-fa.png",
+        "sha256": "67837c86c871526afa91ad13386f10bcd32947017fc1b98158cc0d1985dab961"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ga-v619-page-rename-other.png",
+        "sha256": "d5cce367a8325ed541254eb22fbfd52bb991a88ccecdb91754bb11dfe2f40b92"
+      }
+    ],
+    "affirmative": {
+      "actualBrowser": true,
+      "version": "V619",
+      "confirmedRenameOfNonCurrentThumbnailPreservesActiveCanvas": true,
+      "samePageIdentityAndAuthoredNameAfterReload": true
+    },
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
