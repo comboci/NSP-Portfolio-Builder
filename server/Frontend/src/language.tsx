@@ -1942,6 +1942,9 @@ function translateTools(host:HTMLElement,en:boolean){
    };
    const kind=el.dataset.pbWorkCount??'',raw=el.dataset.pbWorkN??'',firm=el.dataset.pbWorkFirmCounts??'';
    if(Object.hasOwn(units,kind)&&/^\d+$/.test(raw))return count(Number(raw),...units[kind]);
+   const emptyQuery=el.dataset.pbWorkFeatureEmptyQuery, catalogueCount=el.dataset.pbWorkCatalogueCount;
+   if(emptyQuery!==undefined)return 'No items found for “'+emptyQuery+'”.';
+   if(catalogueCount!==undefined&&/^\d+$/.test(catalogueCount))return count(Number(catalogueCount),'item','items');
    const reviewCount=el.dataset.pbWorkFeatureCount,reviewOrigin=el.dataset.pbWorkFeatureOrigin;
    if(reviewCount!==undefined&&reviewOrigin!==undefined&&/^\d+$/.test(reviewCount))
     return 'Source: '+lookup(reviewOrigin)+' · '+count(Number(reviewCount),'item','items');

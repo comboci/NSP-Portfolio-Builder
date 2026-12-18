@@ -634,9 +634,9 @@ function workFeatureTreeHTML(){
    return `<details class="work-feature-category" ${term||selected?'open':''}><summary>${esc(cat.title_fa)} <span>${filtered.length.toLocaleString('fa-IR')}</span></summary><div class="work-feature-nodes">${buttons}</div></details>`;
   }).join('');
   if(!cats)return '';
-  return `<details class="work-feature-catalog" open><summary><b dir="ltr">${esc(c.company)}</b><small>${esc(c.title)} · ${c.features.length.toLocaleString('fa-IR')} نکته</small></summary><div class="work-feature-catalog-inner"><div class="work-feature-file">${esc(c.filename)}</div>${cats}</div></details>`;
+  return `<details class="work-feature-catalog" open><summary><b dir="ltr">${esc(c.company)}</b><small>${esc(c.title)} · <span data-pb-work-feature-ui data-pb-work-catalogue-count="${c.features.length}">${c.features.length.toLocaleString('fa-IR')} نکته</span></small></summary><div class="work-feature-catalog-inner"><div class="work-feature-file">${esc(c.filename)}</div>${cats}</div></details>`;
  }).join('');
- return parts || `<p class="work-feature-empty">هیچ موردی برای «${esc(workFeatureFilterText)}» پیدا نشد.</p>`;
+ return parts || `<p class="work-feature-empty" data-pb-work-feature-ui data-pb-work-feature-empty-query="${esc(workFeatureFilterText)}">هیچ موردی برای «${esc(workFeatureFilterText)}» پیدا نشد.</p>`;
 }
 function workFeatureTableHTML(c,f){
  const ids=new Set(f.quantitative_table_ids||[]);
