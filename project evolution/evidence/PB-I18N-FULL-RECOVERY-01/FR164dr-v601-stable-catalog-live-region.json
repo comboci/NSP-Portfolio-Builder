@@ -1,0 +1,53 @@
+{
+  "mission": "PB-I18N-FULL-RECOVERY-01",
+  "task": "I18N-FR-164",
+  "checkpoint": "FR164dr",
+  "version": "V601",
+  "status": "IN_PROGRESS",
+  "observedBaseline": "V600",
+  "finding": "Actual V600 Chromium showed that the live-region element was replaced on failure/recovery, and successful file upload copy remained Persian on the English route.",
+  "fix": "Keep one scoped catalog live region mounted and translate both normal and error status paths; maintain file-button focus and avoid an inner live Alert.",
+  "scope": "Candidate native Chromium and independent SQLite, actual malformed and valid file uploads in both locales. Container identity, locale-appropriate copy and stable focus verified on all transitions; SQLite unchanged; screen-reader speech not run. No production changes.",
+  "productionChanged": false,
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V601",
+    "statusNode": [
+      {
+        "locale": "en",
+        "nodePersistedOnError": true,
+        "nodePersistedOnRecovery": true,
+        "successLanguage": "en",
+        "focusStayedWithImport": true
+      },
+      {
+        "locale": "fa",
+        "nodePersistedOnError": true,
+        "nodePersistedOnRecovery": true,
+        "successLanguage": "fa",
+        "focusStayedWithImport": true
+      }
+    ],
+    "screenReaderSpeech": "NOT_RUN",
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164dr-v601-live-node-error-en.png",
+        "sha256": "7f80d761e1b9d5a1424c3570e81540b247d7b19b629d29c2ada41d0df6d784af"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164dr-v601-live-node-error-fa.png",
+        "sha256": "600c61ce56c86902893c6cb20b46414c6b8db606f5cd8e7b6a685df6d1cc7bf7"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164dr-v601-live-node-recovery-en.png",
+        "sha256": "f32e21ba2c099b4f2fb5bb4744aae8296b7093d8768576e3697e71e4a0d76085"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164dr-v601-live-node-recovery-fa.png",
+        "sha256": "af2994adefd021f18d52f1eb5ddfaefcd80a618c6d46599834caa00af0b41179"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}

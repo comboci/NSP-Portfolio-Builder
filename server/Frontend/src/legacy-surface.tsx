@@ -202,7 +202,20 @@ function LegacyTable({node,runtime}:{node:HTMLTableElement;runtime:PortfolioRunt
   render:(_value:unknown,row:typeof data[number])=>({children:<Nodes nodes={[...(row.cells[index]?.childNodes||[])]} runtime={runtime}/>,props:{colSpan:row.cells[index]?.colSpan||1,rowSpan:row.cells[index]?.rowSpan||1}})}));
  return <div className="pb-table"><Table size="small" columns={columns} dataSource={data} rowKey="key" pagination={false} scroll={{x:'max-content'}} sticky locale={{emptyText:t('رکوردی وجود ندارد.')}}/></div>;
 }
-export function Nodes({nodes,runtime}:{nodes:Node[];runtime:PortfolioRuntime}){return <>{nodes.map(node=><NodeView node={node} runtime={runtime} key={nodeKey(node)}/>)}</>;}
+// The legacy catalog rebuilds its HTML for each notice. Keep the matching
+// React region and its command path mounted so status updates are announced
+// as changes, and so opening a file does not discard the focused button.
+function mirroredNodeKey(node:Node){
+ if(node instanceof HTMLElement){
+  if(node.matches('#nsp-editorial-sections.nsp-es-panel'))return 'catalog-panel';
+  if(node.closest('#nsp-editorial-sections.nsp-es-panel')){
+   if(node.matches('.nsp-es-status,.nsp-es-top,.nsp-es-actions'))return 'catalog:'+node.className;
+   if(node.matches('button[data-nsp-es-action="import"],button[data-nsp-es-action="export"]'))return 'catalog-action:'+node.dataset.nspEsAction;
+  }
+ }
+ return nodeKey(node);
+}
+export function Nodes({nodes,runtime}:{nodes:Node[];runtime:PortfolioRuntime}){return <>{nodes.map(node=><NodeView node={node} runtime={runtime} key={mirroredNodeKey(node)}/>)}</>;}
 export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):React.ReactNode{
  const imperative=nativeMarkers.get(node);if(imperative)return <ImperativeSurface node={imperative} runtime={runtime}/>;
  if(node.nodeType===Node.TEXT_NODE){
@@ -395,9 +408,9 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
    const detail=label.slice(prefix.length);
    const pages=/^شناسه‌های صفحه در سکشن ([A-Z_]+) باید فهرست متن‌های غیرخالی باشند\.$/.exec(detail);
    const message=pages?'Page IDs in section '+pages[1]+' must be a list of nonempty strings.':t(detail);
-   return <Alert type="error" role="status" showIcon message={isEnglish()?'Could not load the file: '+message:label}/>;
+   return <div role="status" aria-atomic="true"><Alert type="error" role="presentation" showIcon message={isEnglish()?'Could not load the file: '+message:label}/></div>;
   }
-  return <Typography.Paragraph role="status" className={retainedPresentation('pb-section',node)}>{children}</Typography.Paragraph>;
+  return <div role="status" aria-atomic="true"><Typography.Paragraph className={retainedPresentation('pb-section',node)}>{t(label)}</Typography.Paragraph></div>;
  }
  if(node.hasAttribute('data-ge10-print-report')){
   const errors=Number(node.dataset.ge10Errors),warnings=Number(node.dataset.ge10Warnings);
