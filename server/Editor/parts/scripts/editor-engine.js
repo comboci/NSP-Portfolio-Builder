@@ -1340,7 +1340,7 @@
     document.querySelectorAll('[data-v13-action="redo"]').forEach(b=>b.disabled=locked(c)||!h.future.length);
     const active=currentObject(c);
     const targetTitle=document.querySelector('[data-v18-inspector-target]');
-    if(targetTitle)targetTitle.textContent=inspectorTargetName(c);
+    if(targetTitle)targetTitle.innerHTML=inspectorTargetHeading(c);
     syncSelectionTools(c);v96SyncControls(c);syncLayerControls(c);v284SyncToolbar(c);
     if(active&&active.type==='text'){
       // Canvas-only refresh is also used by the toolbar. Synchronize the
