@@ -1,0 +1,28 @@
+{
+  "checkpoint": "FR-164jb",
+  "product": "fe189f3fc4a2dbdacf3683e0047e51917f50053c",
+  "description": "Real Chromium and isolated SQLite: selected a public image by catalog ID, verified exact stored PNG bytes and API hydration, changed locale without a workspace write, then cleared the association and confirmed it remained empty after reload without deleting the original asset. Earlier fixture assertions incorrectly expected the binary digest in the ID field and a string in compact SQLite JSON; final test checks each separately. FR-164 remains in progress.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V642",
+    "realSelectionPersistsExactPublicAssetId": true,
+    "exactAssetBytesVerifiedSha256": "50239187fff2e6bd415a76c5cc1ca80633b76ec3f90041456bb36ded537a99fd",
+    "liveLocaleIsPresentationOnly": true,
+    "clearPersistsAfterReload": true,
+    "sourceImageBytesUnaffected": true,
+    "screenshots": [
+      {
+        "test": "fr164jb-v642-entry-image-save-clear-fa",
+        "caption": "Exact authored image and persisted ID after locale change.",
+        "sha256": "115bafd8eac01e7ca5ab312b0585ae0c5ec41bf4ed4e2d29543f7f8e2e21db05"
+      },
+      {
+        "test": "fr164jb-v642-entry-image-save-clear-reloaded",
+        "caption": "Real reload retains empty association and intact synthetic asset.",
+        "sha256": "ded81e4da4b63c3cee8fd365befd7a0de63f3d164f67b6335b1a439b915f7baa"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:21:52.290Z"
+}
