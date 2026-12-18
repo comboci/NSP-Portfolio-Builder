@@ -1152,14 +1152,27 @@
     return '<div class="v20-layer-properties"><div class="v18-property-label"><label>نام لایه</label></div><input type="text" data-v20-layer-name="'+html(token)+'" value="'+html(layer.name)+'" '+(off?'disabled':'')+'><div class="v18-property-label"><label class="v13-check"><input type="checkbox" data-v20-layer-visible="'+html(token)+'" '+(layer.visible!==false?'checked':'')+' '+(off?'disabled':'')+'> نمایش لایه</label></div><p class="muted">عناصر جدید به این لایه افزوده می‌شوند. پنهان‌کردن لایه، وضعیت نمایش مستقل عناصرش را تغییر نمی‌دهد.</p></div>';
   }
   function selectLayer(c,token){const layer=resolveLayer(c,token);if(!layer)return;clearSelection(c);E.activeLayers.set(key(c),token);E.selectedLayers.set(key(c),token);render();V.dock?.open?.('layers');}
-  function deleteLocalLayer(c,token){
-    const layer=resolveLayer(c,token);if(!layer||!ownLayer(c,layer)||locked(c))return;
+  let layerRemovalPending=false;
+  async function deleteLocalLayer(c,token){
+    const layer=resolveLayer(c,token);
+    if(layerRemovalPending||!layer||!ownLayer(c,layer)||locked(c)||!v329CanMutate())return;
+    const owner=state, epoch=E.epoch, before=objectSnapshot(c), stamp=JSON.stringify(before);
     const selected=new Set(expandBlocks(c,documentFor(c).objects.filter(o=>ownObject(c,o)&&o.layerKey===token).map(objectToken)));
     const members=documentFor(c).objects.filter(o=>selected.has(objectToken(o)));
      const memberIds=new Set(members.map(o=>String(o.id)));
     if(members.some(o=>objectLocked(c,o)))return alert('لایه دارای عضو یا والد قفل‌شده است.');
-    if(!confirm('لایه «'+layer.name+'» و '+members.length+' آبجکت آن حذف شوند؟'))return;
-    const before=objectSnapshot(c),r=record(c,true);
+    const marker=record(c)?.layers?.find(item=>item?.id===layer.id)?.pbGeneratedLayerName;
+    const nameEn=marker?.v===1&&marker.id===layer.id&&Number.isSafeInteger(marker.ordinal)&&marker.ordinal>0&&layer.name==='لایهٔ '+marker.ordinal?'Layer '+marker.ordinal:layer.name;
+    const fa='لایه «'+layer.name+'» و '+members.length+' آبجکت آن حذف شوند؟';
+    const en='Delete layer “'+nameEn+'”'+(members.length?' and its '+members.length+(members.length===1?' object':' objects'):'')+'?';
+    const message=V.ui?.recoveryText?.(fa,en)??fa;
+    layerRemovalPending=true;
+    try{
+      const answer=V.ui?.confirmAsync?await V.ui.confirmAsync(message):V.ui?.reactQuery?false:confirm(message);
+      if(!answer||state!==owner||E.epoch!==epoch||!E.current||key(E.current)!==key(c)||
+         !v329CanMutate()||locked(c)||JSON.stringify(objectSnapshot(c))!==stamp)return;
+    }finally{layerRemovalPending=false;}
+    const r=record(c,true);
     setObjects(c,objects(c).filter(o=>!memberIds.has(String(o.id))));
     r.objectOrder=(r.objectOrder||[]).filter(t=>{
       try{const parts=JSON.parse(t);return !memberIds.has(String(parts[2]));}catch{return true;}
@@ -3309,7 +3322,7 @@
     if(action==='select-root'){clearSelection(c);render();return;}
     if(action==='select-object'){if(!selectTarget(c,id,event,true))return;render();V.dock?.open?.('layers');return;}
     if(action==='new-layer'){addLayer(c);return;}
-    if(action==='delete-layer'){deleteLocalLayer(c,id);return;}
+    if(action==='delete-layer'){void deleteLocalLayer(c,id);return;}
     if(action==='select-layer'){selectLayer(c,id);return;}
     if(action==='toggle-layer-visible'){const layer=resolveLayer(c,id);if(layer)layerProperty(c,id,'visible',layer.visible===false,null,false);return;}
     if(action==='toggle-object-visible'){toggleObjectVisible(c,id);return;}

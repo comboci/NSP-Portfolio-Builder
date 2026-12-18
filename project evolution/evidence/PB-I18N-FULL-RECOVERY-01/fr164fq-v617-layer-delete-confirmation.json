@@ -1,0 +1,50 @@
+{
+  "task": "FR-164fq",
+  "status": "CHECKPOINT",
+  "at": "2026-12-18T16:29:43.461Z",
+  "version": "V617",
+  "baseline": {
+    "version": "V616",
+    "nativePersianConfirmInBothLocales": true,
+    "source": "1647e07715491202218eed67af6896fa93e54628"
+  },
+  "change": "Use existing app confirmation, generated-layer display name in both locales, per-layer pending guard and post-confirm revalidation of the live editor owner, scope, epoch and original Layer snapshot.",
+  "limitations": [
+    "Positive confirmation tested only for deleting the newly created empty synthetic layer in English; canceled in both locales with identical SQLite state.",
+    "Full FR-164 and global dialog gates remain open.",
+    "No production or deployment."
+  ],
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V617",
+    "layerDeleteCancel": {
+      "en": "Delete layer “Layer 2”?\nCancel\nDelete",
+      "fa": "لایه «لایهٔ 2» و 0 آبجکت آن حذف شوند؟\nانصراف\nحذف"
+    },
+    "addedLayerAndSQLiteUnchanged": true,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fq-v617-layer-delete-confirm.png",
+        "sha256": "f4eaddb113cf8d0ff74d59fda5af06aaef1e927cf76c53376add5f8febfcc28d"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fq-v617-layer-delete-en.png",
+        "sha256": "2089f5581a9c47732c809e9d83f0b1826b5ad33785c0df6a8ce5fb0592055c01"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fq-v617-layer-delete-fa.png",
+        "sha256": "d99e4fc7fd515d28f8aaac9b8a96c7fad497b47654fa99d0b8372f8cf4087cfb"
+      }
+    ],
+    "affirmative": {
+      "actualBrowser": true,
+      "version": "V617",
+      "affirmativeSyntheticEmptyLayerRemoval": true,
+      "existingLayersAfterReload": 1,
+      "onlyNewLayerRemovedAndPersisted": true,
+      "nativeDialogs": 0
+    },
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
