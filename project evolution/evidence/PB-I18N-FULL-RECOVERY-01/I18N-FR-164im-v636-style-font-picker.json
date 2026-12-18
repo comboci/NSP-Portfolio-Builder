@@ -1,0 +1,26 @@
+{
+  "checkpoint": "FR-164im",
+  "product": "f6b11859899f3d58d0a4ea1d966ffbff838d0297",
+  "description": "Actual Chromium system font picker opens in both locales, localized available content, closes with Escape, no native dialog and unchanged workspace SQLite. FAIL for Persian accessible name of top-right/left close icon: it still reports English Close. Windows list import NOT_RUN, FR164 remains open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V636",
+    "observedPicker": {
+      "en": "- dialog \"Choose a system font\":\n  - button \"Close\":\n    - img \"close\"\n  - text: Choose a system font\n  - heading \"Choose a system font\" [level=3]\n  - text: Font family name\n  - textbox \"Font family name\":\n    - /placeholder: e.g. Vazirmatn\n    - text: Tahoma\n  - combobox \"Font families\"\n  - paragraph: Hospitality technology · Portfolio 123 · NSP\n  - alert:\n    - img \"info-circle\"\n    - text: The browser did not provide the full list. Type an installed font name or import your Windows font list.\n  - button \"collapsed Import a Windows font list on the local network\":\n    - img \"collapsed\"\n    - text: Import a Windows font list on the local network\n  - button \"Apply font\"\n  - button \"Refresh font list\"\n  - button \"Cancel\"",
+      "fa": "- dialog \"انتخاب فونت سیستم\":\n  - button \"Close\":\n    - img \"close\"\n  - text: انتخاب فونت سیستم\n  - heading \"انتخاب فونت سیستم\" [level=3]\n  - text: نام خانوادهٔ فونت\n  - textbox \"نام خانوادهٔ فونت\":\n    - /placeholder: مثلاً Vazirmatn\n    - text: Tahoma\n  - combobox \"فهرست خانواده‌های فونت\"\n  - paragraph: فناوری هتلداری · نمونه‌کارها ۱۲۳ · NSP\n  - alert:\n    - img \"info-circle\"\n    - text: مرورگر فهرست کامل را در اختیار نگذاشت. نام فونت نصب‌شده را وارد کنید یا فهرست ویندوز را بخوانید.\n  - button \"collapsed خواندن فهرست ویندوز در شبکهٔ داخلی\":\n    - img \"collapsed\"\n    - text: خواندن فهرست ویندوز در شبکهٔ داخلی\n  - button \"اعمال فونت\"\n  - button \"بازخوانی فهرست\"\n  - button \"انصراف\""
+    },
+    "exactSQLiteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164im-v636-style-font-picker-en",
+        "sha256": "b762714fd92f903ff7885b2074999507f2505d2ce697c429fdb1d2438dfe5c19"
+      },
+      {
+        "test": "fr164im-v636-style-font-picker-fa",
+        "sha256": "fad6610c7b6cd50c622cd94622cd8bd042b2210ab2f80db7bf76a7847e615e62"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T22:25:51.625Z"
+}
