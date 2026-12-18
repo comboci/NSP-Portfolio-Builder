@@ -1813,7 +1813,10 @@ function translateTools(host:HTMLElement,en:boolean){
  // Allow only application chrome; catalog excerpts and review content stay untouched.
  const workChrome='.work-research .work-tabs,.work-research .work-tabs button,.work-research .toolbar button,.work-research label:has(>input[type=search]),.work-research input[type=search],.work-research .work-catalog-grid th';
  const historyChrome='[data-v91-history] :is([data-pb-history-label],[data-pb-history-action],[data-pb-history-scope],[data-pb-history-applied])';
- const selectors=en?[tools,workChrome,historyChrome,templateSearch,imageEditor,imageCount,styleLibraryGuide,styleLibraryField,styleWeightOptions,styleLibraryActions,styleEmpty,styleNameExample,fontPicker,componentLifecycle,nspEditorLabel,componentCardTooltip,componentHelp,componentActions,componentStatuses,componentsCount,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools+','+imageCount+','+imageEditor+','+builtinComponentName+','+nspEditorBase;
+ const layerEye='[data-v20-layer-header] [data-pb-layer-caption]';
+ const layerChrome='[data-v13-layer-list] :is([data-pb-layer-root],[data-pb-layer-count],span[data-pb-layer-system-default],.v20-layer-tools button span,.v20-layer-hint,.v20-layer-heading button.danger)';
+ const layerObjectControl='[data-v20-object-row] [data-pb-layer-object-name]';
+ const selectors=en?[tools,workChrome,historyChrome,layerChrome,layerEye,layerObjectControl,templateSearch,imageEditor,imageCount,styleLibraryGuide,styleLibraryField,styleWeightOptions,styleLibraryActions,styleEmpty,styleNameExample,fontPicker,componentLifecycle,nspEditorLabel,componentCardTooltip,componentHelp,componentActions,componentStatuses,componentsCount,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools+','+imageCount+','+imageEditor+','+builtinComponentName+','+nspEditorBase;
  // Treat every authored editing subtree as content, including empty and
  // plaintext-only contenteditable. Inherited editing can start at the host.
  const protectedContent='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable],.pb-source';
@@ -2046,6 +2049,17 @@ function translateTools(host:HTMLElement,en:boolean){
    if(fallback)return (fallback[1]?'Future change ':'Change ')+fallback[2];
    return label;
   }
+  if(en&&el instanceof HTMLElement&&el.matches(layerChrome)){
+   if(el.matches('span[data-pb-layer-system-default]'))return 'Default layer';
+   const {pbLayerRoot:scope,pbLayerOwner:owner,pbLayerCount:count,pbLayerSelection:selection}=el.dataset;
+   const scopes:Readonly<Record<string,string>>={page:'Page',template:'Template',component:'Component'};
+   if(scope&&Object.hasOwn(scopes,scope))return scopes[scope]+' · '+(owner||'Unnamed');
+   if(count!==undefined&&/^\d+$/.test(count)&&selection!==undefined&&/^\d+$/.test(selection))
+    return count+(count==='1'?' layer':' layers')+(selection==='0'?'':' · '+selection+' selected');
+   if(label==='لایهٔ جدید')return 'New layer';
+   if(label==='جابجایی عناصر و لایه‌های محلی مجاز است. Ctrl / Shift: انتخاب چندتایی.')return 'Move local objects and layers. Use Ctrl or Shift to select multiple items.';
+   if(label==='حذف')return 'Delete';
+  }
   if(en&&el.matches(defaultNameLabels))return el.getAttribute('data-pb-default-name-en')??el.getAttribute('data-pb-template-group-name-en')??label;
   if(en&&el.matches('.v206-library [data-pb-template-visible-count]')){
    const raw=el.getAttribute('data-pb-template-visible-count')??'';
@@ -2081,12 +2095,16 @@ function translateTools(host:HTMLElement,en:boolean){
   if(definition&&!definition.matches('[data-nsp-insert="nsp-hotel-text"],[data-nsp-insert="nsp-hotel-view"],[data-nsp-insert="nsp-hotel-grid"]'))return;
   if(ownsContent(el)||el.closest('[data-pb-locale-autonym]'))return;
   if(!el.matches(tray)&&el.closest(skip))return;
-  if(el.matches(imageEditor)||el.matches(styleNameExample)||el.matches(fontPicker)||el.matches(styleLibraryActions)||el.matches(workChrome)||el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches(portfolioCardChrome)||el.matches(portfolioPageControls)||el.matches(componentCardTooltip)||el.matches(pageUI)||el.matches(propertyUI)||el.matches(chromeControls)||el.matches(tray)||el.matches('[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-number-properties] input,[data-number-properties] select,.nsp-tool-item')){
+  if(el.matches(imageEditor)||el.matches(styleNameExample)||el.matches(fontPicker)||el.matches(styleLibraryActions)||el.matches(workChrome)||el.matches(layerEye)||el.matches(layerObjectControl)||el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches(portfolioCardChrome)||el.matches(portfolioPageControls)||el.matches(componentCardTooltip)||el.matches(pageUI)||el.matches(propertyUI)||el.matches(chromeControls)||el.matches(tray)||el.matches('[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-number-properties] input,[data-number-properties] select,.nsp-tool-item')){
    const attrs=el.matches('.work-research input[type=search]')||el.matches('input[data-v96-align-gap]')||el.matches(styleNameExample)||el.matches('.v206-library input[data-v137-search],.v222-explorer input[data-v222-search],dialog[data-font-dialog] input[name=family]')?['aria-label','title','placeholder']:['aria-label','title'];
    for(const attr of attrs){
     const value=el.getAttribute(attr);
     if(!value)continue;
-    const translated=en&&attr==='aria-label'&&el instanceof HTMLElement&&el.hasAttribute('data-pb-portfolio-more')
+    const translated=en&&el instanceof HTMLElement&&el.matches(layerObjectControl)
+     ?(el.dataset.v13Action==='rename-object'?'Rename':el.getAttribute('aria-pressed')==='true'?'Unlock':'Lock')+(attr==='title'?' object':' '+(el.dataset.pbLayerObjectName||'object'))
+     :en&&el instanceof HTMLElement&&el.matches(layerEye)
+     ?(el.getAttribute('aria-pressed')==='true'?'Hide ':'Show ')+(attr==='title'?'layer':el.hasAttribute('data-pb-layer-system-default')?'default layer':el.dataset.pbLayerCaption??'layer')
+     :en&&attr==='aria-label'&&el instanceof HTMLElement&&el.hasAttribute('data-pb-portfolio-more')
      ?'More portfolio actions: '+(el.dataset.pbPortfolioMore??'')
      :en&&attr==='aria-label'&&el.matches('.v222-explorer [data-pb-v222-folder-label]')
       ?t('عملیات پوشه')+' — '+(el.getAttribute('data-pb-v222-folder-label')??'')

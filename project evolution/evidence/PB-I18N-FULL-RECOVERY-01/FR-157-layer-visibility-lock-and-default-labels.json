@@ -1,0 +1,113 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-157",
+  "observedMainSha": "e9243764848b6c1c2e75a3e9641a0b040994e54e",
+  "timestamp": "2026-12-18T00:22:14.471Z",
+  "version": "V561",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "561.0.0",
+    "managedInputSha256": "ebc2de5a57bbe1d07671f2029ef832f7e442cfd8836d172ea3453f0f576b7273",
+    "editorInputSha256": "99226083229fdb848e078842d90d936fe6870bdebed4d836a48add6bbab2b4ad",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "5774124211852ba903d101a0a05d1e45d4c11edee85f834b3184439a4d0d8799"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "layerVisibilityVerified": true,
+    "objectLockVerified": true,
+    "output": [
+      {
+        "test": "fr157-layer-hidden-ltr",
+        "caption": "Real layer hidden in ltr",
+        "sha256": "d1b3df4d0202b69e28922356c4b051c00bbb97db45436898ce9932e974e7826d"
+      },
+      {
+        "test": "fr157-layer-visible-ltr",
+        "caption": "Real layer visible in ltr",
+        "sha256": "f6f15738851fe870a4e2cb9a032c8926b484891df67effa512341596ab723626"
+      },
+      {
+        "test": "fr157-layer-hidden-rtl",
+        "caption": "Real layer hidden in rtl",
+        "sha256": "3a7439a2891d3d62dfbc47f72452c3abcf138ad366dea58681aa2c7d9adbd7dc"
+      },
+      {
+        "test": "fr157-layer-visible-rtl",
+        "caption": "Real layer visible in rtl",
+        "sha256": "06eaaf826243f4afc0e3ed23886a9ebc4c0ef47b6842a5540edaa803274952cf"
+      }
+    ],
+    "observations": [
+      {
+        "lang": "ltr",
+        "labels": "Page · صفحه 1\nNew layer\n2 layers · 1 selected\nMove selection to layer\nلایهٔ 2\nلایهٔ 2\n1\nDelete\n◉\nمتن جدید\n✎\n🔓\nDefault layer\n0\nDelete\n\nEmpty layer. Drop an element here.\n\nMove local objects and layers. Use Ctrl or Shift to select multiple items.",
+        "visibleAction": "Hide لایهٔ 2",
+        "layerId": "[\"page\",\"9ad660bb-ab4e-48d5-bae9-0be855b15810\",\"layer-2b4b9b48-9408-4144-92fc-acf71eea2a1d\"]"
+      },
+      {
+        "lang": "rtl",
+        "labels": "صفحه · صفحه 1\nلایهٔ جدید\n2 لایه · 1 انتخاب\nانتقال انتخاب به لایه\nلایهٔ 2\nلایهٔ 2\n1\nحذف\n◉\nمتن جدید\n✎\n🔓\nلایهٔ پیش‌فرض\n0\nحذف\n\nلایه خالی است؛ عنصر را اینجا رها کنید.\n\nجابجایی عناصر و لایه‌های محلی مجاز است. Ctrl / Shift: انتخاب چندتایی.",
+        "visibleAction": "پنهان‌کردن لایهٔ 2",
+        "layerId": "[\"page\",\"9ad660bb-ab4e-48d5-bae9-0be855b15810\",\"layer-2b4b9b48-9408-4144-92fc-acf71eea2a1d\"]"
+      }
+    ],
+    "production": false
+  },
+  "source": [
+    "server/Frontend/src/language.tsx",
+    "server/Editor/parts/scripts/editor-engine.js",
+    "server/Editor/parts/scripts/nsp-graphics-core-scene.js"
+  ],
+  "files": [
+    {
+      "path": "deployment.manifest.json",
+      "before": "e3083084bfd6fa74fcaa329e30f5aacc6f0ed601"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "fe6d9497ebf63d9bd80455a31b8c7fda64ba1e43"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "3d85992c56e8e121a9434f1bab6db480855e8777"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "c27c9b94a3c1b6209f65ebc01eb42938628f7334"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "4e80947e32b75464e31af1a535026dce0ceea457"
+    },
+    {
+      "path": "server/Editor/parts/scripts/editor-engine.js",
+      "before": "6f734259a52e32a4e6150c0e6678b4502dc6b679"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr157-layer-hidden-ltr.png",
+      "sha256": "d1b3df4d0202b69e28922356c4b051c00bbb97db45436898ce9932e974e7826d",
+      "caption": "Real layer hidden in ltr"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr157-layer-visible-ltr.png",
+      "sha256": "f6f15738851fe870a4e2cb9a032c8926b484891df67effa512341596ab723626",
+      "caption": "Real layer visible in ltr"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr157-layer-hidden-rtl.png",
+      "sha256": "3a7439a2891d3d62dfbc47f72452c3abcf138ad366dea58681aa2c7d9adbd7dc",
+      "caption": "Real layer hidden in rtl"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr157-layer-visible-rtl.png",
+      "sha256": "06eaaf826243f4afc0e3ed23886a9ebc4c0ef47b6842a5540edaa803274952cf",
+      "caption": "Real layer visible in rtl"
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
