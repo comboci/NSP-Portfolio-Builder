@@ -2567,7 +2567,8 @@
     // Pasted artwork stays independent; pagination is an explicit command.
     return saved;
   }
-  function mutate(c,action,cutIds=null){
+  let regionRemovalPending=false;
+  function mutate(c,action,cutIds=null,regionConfirmed=false){
     if(action==='duplicate'){v97Duplicate(c);return;}
     if(!c||locked(c))return;
     const doc=documentFor(c);let list=selectedObjects(c);if(!list.length)return;
@@ -2584,7 +2585,26 @@
     if(action==='delete-object'){
       const regions=list.filter(o=>o.type==='block'&&ownObject(c,o));
       if(list.some(o=>objectLocked(c,o)))return alert('ابتدا قفل تمام اعضا و والدهای Region را باز کنید.');
-      if(regions.length&&!confirm('Region Block و همهٔ فرزندان آن حذف شوند؟'))return;
+      if(regions.length&&!regionConfirmed){
+        const fa='Region Block و همهٔ فرزندان آن حذف شوند؟';
+        if(!V.ui?.confirmAsync){if(V.ui?.reactQuery||!confirm(fa))return false;}
+        else {
+          if(regionRemovalPending||!v329CanMutate())return false;
+          const owner=state,epoch=E.epoch,stamp=JSON.stringify(objectSnapshot(c));
+          const selection=JSON.stringify(selectedTokens(c));
+          const message=V.ui.recoveryText?.(fa,'Delete the Region Block and all its children?')??fa;
+          regionRemovalPending=true;
+          return (async()=>{
+            try{
+              const answer=await V.ui.confirmAsync(message);
+              if(!answer||state!==owner||E.epoch!==epoch||!E.current||key(E.current)!==key(c)||
+                 !v329CanMutate()||locked(c)||JSON.stringify(selectedTokens(c))!==selection||
+                 JSON.stringify(objectSnapshot(c))!==stamp)return false;
+              return mutate(c,action,cutIds,true);
+            }finally{regionRemovalPending=false;}
+          })();
+        }
+      }
     }else if(!membershipOnly&&action!=='toggle-lock'&&list.some(o=>objectLocked(c,o)))return;
     if(!['toggle-lock','delete-object','raise','lower','front','back','group','ungroup'].includes(action))return;
     if(list.some(o=>!ownObject(c,o)))return;
