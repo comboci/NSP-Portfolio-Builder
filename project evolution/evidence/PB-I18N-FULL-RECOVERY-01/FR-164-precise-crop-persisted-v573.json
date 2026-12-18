@@ -1,0 +1,58 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "2951548a07c116565fd5c72d92dfc7f90d9dedbd",
+  "timestamp": "2026-12-18T03:42:36.661Z",
+  "version": "V573",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "573.0.0",
+    "managedInputSha256": "d9afe9ea6ea185bdb62a4cab77509ac416f1a58b3319b6c1c5df155046adfae1",
+    "editorInputSha256": "fe4558403eaad4d2bf7a87f2dfd6164827751fc314a77dffad5f0b031fb94245",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "d1817b974cc493bf0b7821ee0e3086367512e11df2585863c3c004b19353cedd"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr164ac-precise-crop-before-save",
+        "caption": "Native precise crop settings changed in the actual form while SQLite remains unchanged before Apply.",
+        "sha256": "e1bd461f1b60315bc68d0b1da9003a7130b09e796e96b95df192e5ec59b75005"
+      },
+      {
+        "test": "fr164ac-precise-crop-saved",
+        "caption": "Crop confirmation persisted non-destructive metadata and retained original asset bytes.",
+        "sha256": "e15b603615eb56174d694ffd17a7564ac6c528a55258d24d2ce356eff1858a17"
+      }
+    ],
+    "explicitConfirmationBeforeWrite": true,
+    "nonDestructivePreciseCropPersisted": true,
+    "sourceImageBytesPreserved": true,
+    "workspaceReopenedWithoutUnexpectedWrite": true,
+    "coordinates": {
+      "cropX": 24,
+      "cropY": 18,
+      "cropW": 70,
+      "cropH": 75
+    },
+    "production": false
+  },
+  "source": "Native precise Crop X/Y/W/H 24/18/70/75. Actual PUT /api/v1/pages HTTP 200. Independent PB_Page and original PNG file verified; reopening did not write. Prior witness checked the workspace shadow instead of the page. Pointer crop not part of this proof.",
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ac-precise-crop-before-save.png",
+      "sha256": "e1bd461f1b60315bc68d0b1da9003a7130b09e796e96b95df192e5ec59b75005",
+      "caption": "Native precise crop settings changed in the actual form while SQLite remains unchanged before Apply."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ac-precise-crop-saved.png",
+      "sha256": "e15b603615eb56174d694ffd17a7564ac6c528a55258d24d2ce356eff1858a17",
+      "caption": "Crop confirmation persisted non-destructive metadata and retained original asset bytes."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
