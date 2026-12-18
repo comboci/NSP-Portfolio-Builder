@@ -2020,6 +2020,8 @@ function translateTools(host:HTMLElement,en:boolean){
      label===el.value&&Object.hasOwn(pageNumberEnglishDisplay,el.value))return pageNumberEnglishDisplay[el.value];
   if(en&&el.matches('[data-number-properties]')&&label==='ویژگی‌های شماره صفحه')return 'Page number properties';
   if(en&&el.matches('[data-number-properties] p[role=status]')){
+   const dependentNames=el.getAttribute('data-pb-number-dependent-names-en');
+   if(dependentNames!==null&&label.startsWith(usedPrefix))return 'Reassign these pages first — '+dependentNames;
    if(label==='Visible in portfolio را فعال کنید.')return 'Turn on “Visible in portfolio” to show this number.';
    if(label==='Show on First Page را فعال کنید.')return 'Turn on “Show on First Page” to show this number on page one.';
   }

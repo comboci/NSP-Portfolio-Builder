@@ -1,0 +1,42 @@
+{
+  "task": "FR-164gf",
+  "status": "CHECKPOINT",
+  "at": "2026-12-18T17:28:25.525Z",
+  "version": "V621",
+  "baseline": {
+    "version": "V620",
+    "source": "ffe1561b1243c7795c0b9f8748bc8b948f2b013f",
+    "generatedPageUsedRawInEnglishWarning": true
+  },
+  "change": "Pass only English display captions verified via the existing stable provenance helper to the scoped warning translator. Keep unmarked portfolio/marked-false authored page captions literal, legacy Persian status preserved at source, and deletion guard unchanged.",
+  "limitations": [
+    "Native exact Chromium; EN/FA marked case, EN identical authored case. No full FR-164 or localization release gates claimed."
+  ],
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V621",
+    "generatedDependencyLocalizedBoth": {
+      "en": "Reassign these pages first — پورتفولیوی اصلی / Page 1",
+      "fa": "ابتدا شمارهٔ این صفحه‌ها را تغییر دهید — پورتفولیوی اصلی / صفحه 1"
+    },
+    "sameLiteralAuthoredPageNotTranslated": true,
+    "noLocaleOrGuardSQLiteMutation": true,
+    "nativeDialogs": 0,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164gf-v621-number-dependent-authored-en.png",
+        "sha256": "68dad4dd1b7f0dd44f3c8f763fed9c873c1f3734f01e0a282c5f5af440e803ee"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164gf-v621-number-dependent-generated-en.png",
+        "sha256": "384cc5c5b377fb17ef74fe1d9bcbf73056f4a2648932e90675b21b8a59c4a989"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164gf-v621-number-dependent-generated-fa.png",
+        "sha256": "ddd3ef6587ad2be50996b5a51566cd383d23223d643195d263def934282650d5"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}

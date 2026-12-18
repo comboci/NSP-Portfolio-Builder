@@ -3648,8 +3648,13 @@
     async function apply(remove){
       if(busy||state!==owner||E.current!==c||geOwner(c)!==p||fingerprint()!==baseline||!v329CanMutate()){status.textContent='Workspace changed or storage is busy. Close and reopen.';return;}
       if(remove&&!legacy){
-        const used=owner.portfolios.flatMap(pf=>pf.pages.filter(pg=>pg.pageNumberControlId===numberId).map(pg=>pf.name+' / '+pg.title));
-        if(used.length){status.textContent='ابتدا شمارهٔ این صفحه‌ها را تغییر دهید — '+used.slice(0,5).join('، ');return;}
+        const used=owner.portfolios.flatMap(pf=>pf.pages.filter(pg=>pg.pageNumberControlId===numberId).map(pg=>({pf,pg}))).slice(0,5);
+        if(used.length){
+          const label=(kind,id,raw,marker)=>pbEnglishDefaultName(kind,id,raw,marker)??raw;
+          status.dataset.pbNumberDependentNamesEn=used.map(({pf,pg})=>label('portfolio',pf.id,pf.name,pf.pbDefaultName)+' / '+label('page',pg.id,pg.title,pg.pbDefaultName)).join(', ');
+          status.textContent='ابتدا شمارهٔ این صفحه‌ها را تغییر دهید — '+used.map(({pf,pg})=>pf.name+' / '+pg.title).join('، ');
+          return;
+        }
       }
       if(remove&&!confirm(legacy?'Remove default Page Number from this portfolio?':'Delete '+original.name+'?'))return;
       if(creating&&locked(c)){status.textContent='صفحه قفل است.';return;}
