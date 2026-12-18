@@ -2334,7 +2334,7 @@ function v76Projects(){
    '<button class="btn" onclick="'+link('v76RenameProject',project.id)+'">نام</button>'+ 
    '<button class="btn" onclick="'+link('v230ChangeProjectCreator',project.id)+'">سازنده</button>'+
    '<button class="btn" onclick="'+link('v77CopyProject',project.id)+'">کپی</button>'+
-   '<button class="btn" onclick="'+link('v265SaveRepository',project.id)+'">ذخیره پروژه</button>'+
+   '<button class="btn" onclick="'+link('window.v265SaveRepository',project.id)+'">خروجی JSON پروژه</button>'+
     '<button class="btn" onclick="'+link('window.v223ExportProject',project.id)+'">Export ZIP</button>'+
    '<button class="btn" onclick="'+link('v111ImportPortfolio',project.id)+'">Import</button>'+
    '<button class="btn danger" onclick="'+link('v77DeleteProject',project.id)+'">حذف</button></div></div>'+subtree+'</div>';

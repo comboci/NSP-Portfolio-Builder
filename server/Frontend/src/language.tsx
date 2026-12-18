@@ -580,6 +580,7 @@ const words:Record<string,string>={
  "نام": "Name",
  "سازنده": "Creator",
  "ذخیره پروژه": "Save project",
+ "خروجی JSON پروژه": "Export project JSON",
  "شماره صفحه": "Page Number",
  "پیش‌فرض پورتفولیو": "Portfolio default",
  "بدون شماره": "No number",
