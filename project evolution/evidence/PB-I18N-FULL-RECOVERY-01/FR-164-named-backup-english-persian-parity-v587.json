@@ -1,0 +1,70 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "336ca1de1e5e86bc1d23861fd4ccdd4c6d3c89f2",
+  "timestamp": "2026-12-18T08:09:16.960Z",
+  "version": "V587",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "587.0.0",
+    "managedInputSha256": "4debac908b5d234d78a0b36c32f3e75f46eb0bf2e84be2c85e51b40229caa59e",
+    "editorInputSha256": "2fb1a6d83b6748c883353a4129099c6b9444b1c36f6b91ca1aafa4c1e3faaaee",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "38a21f4051fed1ecaf364c5326eaa01626638d7ab0b5f91ff6b779db657163ea"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "twoIsolatedBackupsContentEquivalent": true,
+    "persianNamedBackupFeedback": true,
+    "englishNamedBackupFeedback": true,
+    "feedback": "Named backup created from the verified database state.",
+    "namedBackupPersisted": true,
+    "backupMatchesVerifiedWorkspace": true,
+    "documentIdentityAndContentUnchanged": true,
+    "changedTopLevelFields": [
+      "savedAt"
+    ],
+    "productHttp": 200,
+    "backupRevision": 2,
+    "production": false,
+    "output": [
+      {
+        "test": "fr164bw-named-backup-form",
+        "caption": "English named-backup form containing a mixed-language user-defined name.",
+        "sha256": "7fa98df8ca6b6d2d02b87b21935ae9cb3b297ec9bf63ebb57d803245958f3790"
+      },
+      {
+        "test": "fr164bw-named-backup-success",
+        "caption": "English named-backup completion feedback from the actual isolated product.",
+        "sha256": "519a43de4a1e7eeab51fb7ce01ec814efb1ed7bb4313071bf330d4bd4a6df85f"
+      },
+      {
+        "test": "fr164bw-named-backup-farsi-success",
+        "caption": "The same actual V587 backup path retains its correct Persian confirmation.",
+        "sha256": "8b9080bc2963d4c59e3d6ef22e3403a91821c9dd92e914162ce484dc6882bda5"
+      }
+    ]
+  },
+  "source": "Actual verified V587 Chromium: same administrator and private workspace, two independently named backups in English then Persian. Both correct visible confirmation texts, distinct stored user-defined names and identical logical JSON aside from savedAt timestamp; verified independent SQLite integrity and relationships. Evidence demonstrates only this UI path; no restore or production tests.",
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bw-named-backup-form.png",
+      "sha256": "7fa98df8ca6b6d2d02b87b21935ae9cb3b297ec9bf63ebb57d803245958f3790",
+      "caption": "English named-backup form containing a mixed-language user-defined name."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bw-named-backup-success.png",
+      "sha256": "519a43de4a1e7eeab51fb7ce01ec814efb1ed7bb4313071bf330d4bd4a6df85f",
+      "caption": "English named-backup completion feedback from the actual isolated product."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bw-named-backup-farsi-success.png",
+      "sha256": "8b9080bc2963d4c59e3d6ef22e3403a91821c9dd92e914162ce484dc6882bda5",
+      "caption": "The same actual V587 backup path retains its correct Persian confirmation."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
