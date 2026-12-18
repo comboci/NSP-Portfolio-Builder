@@ -810,6 +810,10 @@ const words:Record<string,string>={
  "سکشن‌ها و منابع تحقیق": "Sections and research sources",
  "ایده‌های طراحی صفحات": "Page design ideas",
  "نمای کتابخانه تحقیق": "Research library views",
+ "همان دادهٔ پژوهشی داخل فایل HTML؛ تمام سکشن‌ها و شرکت‌های مرجع بدون حذف منابع اصلی. منابع زیر صرفاً برای تحلیل و طراحی تمپلیت اختصاصی NSP هستند؛ PDF شرکت‌ها در مخزن کپی نشده‌اند.": "The research includes all original sections and reference companies. These sources inform NSP template design; company PDFs are not copied into the repository.",
+ "بازکردن PDF فهرست منابع": "Open the reference index PDF",
+ "بدون انتخاب پوشه؛ دریافت PDF با نوار پیشرفت، گزارش خطا و Retry واقعی. ذخیرهٔ نهایی تابع تنظیمات مرورگر است.": "Download PDFs without selecting a folder. Progress, errors, and retries are shown here; your browser settings determine where files are saved.",
+ "موارد باز": "Open items",
  "نام شرکت یا موضوع": "Company name or topic",
  "شعار، انرژی، PMS، نرم‌افزار...": "Slogan, energy, PMS, software…",
  "دریافت منابع PDF پژوهشی": "Research PDF downloads",
@@ -1829,7 +1833,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const portfolioCounts='.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]';
  const dictionary=en?words:faControls;
  // Allow only application chrome; catalog excerpts and review content stay untouched.
- const workChrome='.work-research .work-tabs,.work-research .work-tabs button,.work-research .toolbar button,.work-research label:has(>input[type=search]),.work-research input[type=search],.work-research .work-catalog-grid th';
+ const workChrome='.work-research .work-tabs,.work-research .work-tabs button,.work-research .toolbar button,.work-research label:has(>input[type=search]),.work-research input[type=search],.work-research .work-catalog-grid th,.work-research :is([data-pb-work-count],[data-pb-work-firm-counts],[data-pb-work-ui-note],.work-note,.work-note > a)';
  const historyChrome='[data-v91-history] :is([data-pb-history-label],[data-pb-history-action],[data-pb-history-scope],[data-pb-history-applied])';
  const layerEye='[data-v20-layer-header] [data-pb-layer-caption]';
  const layerChrome='[data-v13-layer-list] :is([data-pb-layer-root],[data-pb-layer-count],span[data-pb-layer-system-default],.v20-layer-tools button span,.v20-layer-hint,.v20-layer-heading button.danger)';
@@ -1877,6 +1881,21 @@ function translateTools(host:HTMLElement,en:boolean){
   pin:'Pin',dot:'Dot',circle:'Circle',inside:'Inside',beside:'Beside',city:'City',province:'Province',country:'Country',hotels:'Hotels',projects:'Projects',
  };
  function uiText(el:Element,label:string){
+  if(en&&el instanceof HTMLElement&&el.matches(workChrome)){
+   const count=(n:number,one:string,many:string)=>n+' '+(n===1?one:many);
+   const units:Readonly<Record<string,readonly [string,string]>>={
+    sections:['section','sections'],firms:['reference company','reference companies'],
+    links:['unique link','unique links'],selected:['item selected for review','items selected for review'],
+   };
+   const kind=el.dataset.pbWorkCount??'',raw=el.dataset.pbWorkN??'',firm=el.dataset.pbWorkFirmCounts??'';
+   if(Object.hasOwn(units,kind)&&/^\d+$/.test(raw))return count(Number(raw),...units[kind]);
+   if(/^\d+,\d+,\d+$/.test(firm)){
+    const [sections,recorded,extra]=firm.split(',').map(Number);
+    return count(sections,'section','sections')+' · '+count(recorded,'recorded source','recorded sources')+
+      (extra?' · '+count(extra,'additional source','additional sources'):'');
+   }
+  }
+
   if(!en&&el.matches('[data-nsp-control-properties] select[data-nsp-context-profile] option[value=""]')&&label==='— Select Source —')
    return '— منبع را انتخاب کنید —';
   if(!en&&el.matches('[data-nsp-control-properties] [data-nsp-record-gaps] summary')){
