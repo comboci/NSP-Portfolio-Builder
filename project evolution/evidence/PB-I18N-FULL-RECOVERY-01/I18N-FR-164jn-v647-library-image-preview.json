@@ -1,0 +1,48 @@
+{
+  "checkpoint": "FR-164jn",
+  "product": "ec1598f446e109d2da0f7aeae053bb18dc443988",
+  "description": "Reproduced exact V647 full-image preview defect. Appending the preview directly to the shadow host produces a static block at y706 in a height-860 viewport, rather than a centered overlay. In English, the close control remains Persian. Genuine browser screenshots capture both languages; Escape leaves SQLite unchanged.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V647",
+    "previewLayouts": [
+      {
+        "locale": "en",
+        "position": "static",
+        "display": "block",
+        "y": 706,
+        "h": 153.75,
+        "panelBottom": 859.75,
+        "viewport": 860,
+        "close": "بستن ×",
+        "focus": true
+      },
+      {
+        "locale": "fa",
+        "position": "static",
+        "display": "block",
+        "y": 706,
+        "h": 153.75,
+        "panelBottom": 859.75,
+        "viewport": 860,
+        "close": "بستن ×",
+        "focus": true
+      }
+    ],
+    "sqliteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164jn-v647-library-image-preview-en",
+        "caption": "Actual Image Library full image preview as rendered on the same page.",
+        "sha256": "ed030223c5c8400f65ffb78349ba385fac8145d6ed1627e0c2660e67d1abdbbe"
+      },
+      {
+        "test": "fr164jn-v647-library-image-preview-fa",
+        "caption": "Actual Image Library full image preview as rendered on the same page.",
+        "sha256": "4420828e806a49b5ae85e5cb16a834ef78e179d72e06c060bbe983d630e30b9c"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:41:11.548Z"
+}
