@@ -1,0 +1,50 @@
+{
+  "checkpoint": "FR-164jo",
+  "product": "889a8dfa32e7c88a7df11ddaeabef97afc0d792a",
+  "description": "Exact V648 Chromium and SQLite: centered fixed overlay in both locales, English and Persian close label, accessible name and alt preserve authored file name, actual 8x8 PNG renders, Escape and Close restore focus without SQLite changes. No other generic modal coverage implied; FR-164 stays open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V648",
+    "previewLayouts": [
+      {
+        "locale": "en",
+        "position": "fixed",
+        "display": "grid",
+        "y": 0,
+        "h": 860,
+        "panelBottom": 492,
+        "viewport": 860,
+        "close": "Close ×",
+        "focus": true
+      },
+      {
+        "locale": "fa",
+        "position": "fixed",
+        "display": "grid",
+        "y": 0,
+        "h": 860,
+        "panelBottom": 498.5,
+        "viewport": 860,
+        "close": "بستن ×",
+        "focus": true
+      }
+    ],
+    "focusRestored": true,
+    "exactAuthoredTitlePreserved": true,
+    "sqliteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164jo-v648-library-image-preview-en",
+        "caption": "Actual Image Library full image preview as rendered on the same page.",
+        "sha256": "60b60fa7c481542713ceb3958b2b92bc961c6ea7a28f2287d97cde1cf2ee982d"
+      },
+      {
+        "test": "fr164jo-v648-library-image-preview-fa",
+        "caption": "Actual Image Library full image preview as rendered on the same page.",
+        "sha256": "9ad3c72676467d0017a308e4feb8df84fc2ac279bd8613bd9f4e9b0db38a5099"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:43:00.620Z"
+}
