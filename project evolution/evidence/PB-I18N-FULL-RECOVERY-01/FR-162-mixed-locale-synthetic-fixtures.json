@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-162",
+  "observedMainSha": "5c9f73fe87d3ddef4ad3ca2246ccf1b3e2df9f28",
+  "timestamp": "2026-12-18T00:42:17.175Z",
+  "version": "V564",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "564.0.0",
+    "managedInputSha256": "96ac2e60b1a77d09a9d1a7f86c31df10c73172c03614f8fac6ed8bba1cbe9b9a",
+    "editorInputSha256": "e254760d54bfe8f93be0c20fab2fc7840d49f3bb4bb0d84fb89e1da1b2c09fb5",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "0b2640e457e6b66459af630a0b9fe3a4e99756d96af83eaaa473ca2f93fdfe38"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "fixturesSynthetic": true,
+    "projectRows": [
+      [
+        "FR162 Empty — پروژه خالی",
+        0,
+        0
+      ],
+      [
+        "FR162 Populated — پروژه نمونه",
+        1,
+        1
+      ]
+    ],
+    "assets": [
+      [
+        "19d917812136ff2a32a5398537d9750e724652ab4b96a4833cea2b4404217fd1",
+        "image/png",
+        198
+      ],
+      [
+        "359f1099d6a90237c6d1e8f9beaf9fdae2b6f8c950321669cb178defed443809",
+        "image/png",
+        197
+      ]
+    ],
+    "imageNames": [
+      "نمونه تصویر نارنجی FR162.png",
+      "FR162 turquoise sample.png"
+    ],
+    "production": false,
+    "sqliteIntegrity": "ok",
+    "output": [
+      {
+        "test": "fr162-populated-page",
+        "caption": "Synthetic populated project opened with a saved page.",
+        "sha256": "fe84d08282b526b53c4aecff235406193433bfae9178851fe431930a0e26951c"
+      },
+      {
+        "test": "fr162-synthetic-images",
+        "caption": "Actual Library with a Persian and an English image name and two different generated PNGs.",
+        "sha256": "77033ae40a86bafa9de582b281df2cd6e602523260f557a2ac54410a063a01c6"
+      },
+      {
+        "test": "fr162-synthetic-project-list",
+        "caption": "Real project list after reload with empty and populated fixtures.",
+        "sha256": "aebd0d6a0e69bfc46edab733c9133bd4bd655ebeaf74232ee27a2edd677e3538"
+      }
+    ]
+  },
+  "source": [
+    "server/PortfolioSqlStore.cs",
+    "server/Frontend/src/PortfolioApp.tsx"
+  ],
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr162-populated-page.png",
+      "sha256": "fe84d08282b526b53c4aecff235406193433bfae9178851fe431930a0e26951c",
+      "caption": "Synthetic populated project opened with a saved page."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr162-synthetic-images.png",
+      "sha256": "77033ae40a86bafa9de582b281df2cd6e602523260f557a2ac54410a063a01c6",
+      "caption": "Actual Library with a Persian and an English image name and two different generated PNGs."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr162-synthetic-project-list.png",
+      "sha256": "aebd0d6a0e69bfc46edab733c9133bd4bd655ebeaf74232ee27a2edd677e3538",
+      "caption": "Real project list after reload with empty and populated fixtures."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
