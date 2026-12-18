@@ -1,0 +1,552 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "e50de6dd9e93ca73bfa7ca32a3d3a427cb973b23",
+  "timestamp": "2026-12-18T02:59:58.846Z",
+  "version": "V572",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "572.0.0",
+    "managedInputSha256": "61be88b98106aab87833c9c9eb4e68e2a9bb11f64f44d1bb99b83d96377a33aa",
+    "editorInputSha256": "0abfaa9aa506036aa5638516d05915fc63696c18f08c829fe5b33db8b8342acf",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "cd781ceaae19135e40614f5b5cf1f33ac1e2d1aa2ddd81a80543af925c192862"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "suite": {
+      "137": {
+        "actualBrowser": true,
+        "output": [
+          {
+            "test": "fr137-region-ltr",
+            "caption": "Real Region Block controls and child actions in ltr",
+            "sha256": "1fa0ac0aaab8a6835d6eb6d6714ed19d2a6ed39585abd1fac0f8819cbeeedfe1"
+          },
+          {
+            "test": "fr137-region-rtl",
+            "caption": "Real Region Block controls and child actions in rtl",
+            "sha256": "3a4430ab80b922f9b646e0059754d354352191e07efc3093b62cdc81bfef9004"
+          },
+          {
+            "test": "fr137-child-ltr",
+            "caption": "Existing child with actual Region parent and hierarchy/size constraints in ltr",
+            "sha256": "f4947d39afa5e05099f760135b26c59fc083d6e3134850b43e4717250c297a84"
+          },
+          {
+            "test": "fr137-child-rtl",
+            "caption": "Existing child with actual Region parent and hierarchy/size constraints in rtl",
+            "sha256": "1acc42b3cfddef333f53682f2be5206dfba7f77365028a0838833a29a4748a3d"
+          }
+        ],
+        "region": [
+          {
+            "lang": "ltr",
+            "resizeChoices": [
+              [
+                "frame",
+                "Frame only"
+              ],
+              [
+                "proportional",
+                "Scale frame and members"
+              ]
+            ],
+            "visible": "Resize block\nFrame only\n+ Text\n+ Image\n+ Rectangle\n+ Child Region"
+          },
+          {
+            "lang": "rtl",
+            "resizeChoices": [
+              [
+                "frame",
+                "فقط کادر"
+              ],
+              [
+                "proportional",
+                "کادر و اعضا به‌تناسب"
+              ]
+            ],
+            "visible": "تغییر اندازهٔ بلوک\nفقط کادر\n+ متن\n+ تصویر\n+ مستطیل\n+ ناحیهٔ فرزند"
+          }
+        ],
+        "children": [
+          {
+            "lang": "ltr",
+            "parentId": "e92dbeb3-5df3-49ca-b6a7-3fdc7a087d49",
+            "constraints": "Member Auto Layout constraints\nMinimum width\nMaximum width\nMinimum height\nMaximum height\n\nLeave blank to use the default limit. Saving this setting does not change the geometry.\n\nApply constraints",
+            "root": "4b91ed53-445e-46d3-80db-3d10ac4ab9a7"
+          },
+          {
+            "lang": "rtl",
+            "parentId": "e92dbeb3-5df3-49ca-b6a7-3fdc7a087d49",
+            "constraints": "قیود چیدمان خودکار عضو\nحداقل عرض\nحداکثر عرض\nحداقل ارتفاع\nحداکثر ارتفاع\n\nمقدار خالی یعنی حد پیش‌فرض. هنگام ثبت این گزینه، هندسه تغییر نمی‌کند.\n\nثبت قیود",
+            "root": "4b91ed53-445e-46d3-80db-3d10ac4ab9a7"
+          }
+        ],
+        "sqliteParentRelation": true,
+        "production": false
+      },
+      "138": {
+        "actualBrowser": true,
+        "output": [
+          {
+            "test": "fr138-layout-ltr",
+            "caption": "Real Auto Layout Grid preview with no change to persisted document in ltr",
+            "sha256": "6ba2f8b8d936a8a94bab4eefe9711e17d25427e097253d4f186b7280775d8ef2"
+          },
+          {
+            "test": "fr138-layout-rtl",
+            "caption": "Real Auto Layout Grid preview with no change to persisted document in rtl",
+            "sha256": "88d4a5760774a908df3dd11dabccb3ae0e2c2d38654f913ae4d16fff2ba462e2"
+          }
+        ],
+        "snapshots": [
+          {
+            "lang": "ltr",
+            "optionChoices": [
+              [
+                "row",
+                "Row"
+              ],
+              [
+                "column",
+                "Column"
+              ],
+              [
+                "grid",
+                "Grid"
+              ]
+            ],
+            "config": {
+              "reactive": false,
+              "includeRegions": false,
+              "fitTextHeight": false,
+              "mode": "grid",
+              "top": "0",
+              "right": "0",
+              "bottom": "0",
+              "left": "16",
+              "gap": "8",
+              "rowGap": "8",
+              "columnGap": "8",
+              "columns": "3",
+              "align": "start",
+              "justify": "start"
+            },
+            "caption": "Region Auto Layout\n\nManual layout is the default. Responsive layout is enabled only after applying the option below.\n\nResponsive layout for this Region\nInclude existing child regions at fixed dimensions, with all their members\nFit plain text height after width is set (up to 100 boxes)\n\nNew options are optional. Copying overflow from nested regions and unsafe text-flow changes are not supported.\n\nMode\nGrid\nTop padding\nRight padding\nBottom padding\nLeft padding\nRow / column gap\nRow gap\nColumn gap\nGrid columns\nCross-axis alignment\nStart\nMain-axis alignment\nStart\nPreview Apply all Copy overflow to continuation page\n\nValues are in document pixels. Changes apply as a whole. Copying overflow keeps the original and creates a separate continuation page.\n\n0 members · 0 overflow · 0 locked, rotated or grouped",
+            "status": "0 members · 0 overflow · 0 locked, rotated or grouped"
+          },
+          {
+            "lang": "rtl",
+            "optionChoices": [
+              [
+                "row",
+                "ردیف"
+              ],
+              [
+                "column",
+                "ستون"
+              ],
+              [
+                "grid",
+                "شبکه"
+              ]
+            ],
+            "config": {
+              "reactive": false,
+              "includeRegions": false,
+              "fitTextHeight": false,
+              "mode": "grid",
+              "top": "0",
+              "right": "0",
+              "bottom": "0",
+              "left": "16",
+              "gap": "8",
+              "rowGap": "8",
+              "columnGap": "8",
+              "columns": "3",
+              "align": "start",
+              "justify": "start"
+            },
+            "caption": "چیدمان خودکار ناحیه\n\nچیدمان دستی پیش‌فرض است. چیدمان واکنشی فقط پس از اعمال گزینهٔ زیر فعال می‌شود.\n\nچیدمان واکنشی همین ناحیه\nناحیه‌های فرزند موجود با ابعاد ثابت و همهٔ اعضایشان\nتنظیم ارتفاع متن عادی پس از تعیین عرض (حداکثر ۱۰۰ کادر)\n\nگزینه‌های تازه اختیاری‌اند. کپی سرریز ناحیه‌های تودرتو و تغییر نامطمئن جریان متن مجاز نیست.\n\nحالت\nشبکه\nحاشیهٔ بالا\nحاشیهٔ راست\nحاشیهٔ پایین\nحاشیهٔ چپ\nفاصلهٔ ردیف/ستون\nفاصلهٔ ردیف شبکه\nفاصلهٔ ستون شبکه\nتعداد ستون شبکه\nچینش عرضی\nآغاز\nچینش اصلی\nآغاز\nپیش‌نمایش اعمال یکجا کپی سرریز به صفحهٔ ادامه\n\nواحد پیکسل سند است. اعمال ناقص انجام نمی‌شود. کپی سرریز اصل را نگه می‌دارد و صفحهٔ ادامه را جداگانه می‌سازد.\n\n0 عضو · 0 سرریز · 0 عضو قفل، چرخیده یا گروهی",
+            "status": "0 عضو · 0 سرریز · 0 عضو قفل، چرخیده یا گروهی"
+          }
+        ],
+        "defaultManual": true,
+        "previewDoesNotWrite": true,
+        "sqliteSettings": {
+          "mode": "grid",
+          "padding": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 16
+          },
+          "gap": 8,
+          "rowGap": 8,
+          "columnGap": 8,
+          "columns": 3,
+          "align": "start",
+          "justify": "start",
+          "reactive": true
+        },
+        "production": false
+      },
+      "139": {
+        "actualBrowser": true,
+        "output": [
+          {
+            "test": "fr139-portfolio-number-ltr",
+            "caption": "Active circle Page Number with language-independent Persian rendering and draft settings in ltr",
+            "sha256": "b7869020ad0bb7d6bea10729337a4456cf9a9e1cba12e63db53edcae90d880ab"
+          },
+          {
+            "test": "fr139-portfolio-number-rtl",
+            "caption": "Active circle Page Number with language-independent Persian rendering and draft settings in rtl",
+            "sha256": "4bf2c1ddea98cb659b72a147439bba7bef062e4b2c24d4d9e97ee118f6d05862"
+          }
+        ],
+        "observations": [
+          {
+            "lang": "ltr",
+            "labels": "Page Number\n\nSaving adds this number to the project and assigns it to this page.\n\nSave\nDelete\nCancel\nName\nNumber Format\nEnglish — 123\nPersian — ۱۲۳\nShape\nPlain\nCircle\nRounded\nCorner Tab\nCapsule\nOutline\nUnderline\nResume Footer\nPosition\nFree\nTop left\nTop center\nTop right\nBottom left\nBottom center\nBottom right\nEdge margin (px)\nX (px)\nY (px)\nWidth (px)\nHeight (px)\nFont size (px)\nFont family (empty = page font)\nText color source\nPage text color\nCustom\nNumber color\nShape color\nHorizontal alignment\nLeft\nCenter\nRight\nJustify\nVertical alignment\nTop\nMiddle\nBottom\nRotation (deg)\nFlip horizontally\nFlip vertically\nVisible in portfolio\nShow on First Page\nLock shared number",
+            "values": {
+              "name": "Synthetic Label 139",
+              "pageNumberDigits": "fa",
+              "pageNumberShape": "circle",
+              "pageNumberPosition": "top-left",
+              "pageNumberMargin": "24",
+              "x": "521",
+              "y": "798",
+              "w": "62",
+              "h": "32",
+              "fontSize": "30",
+              "fontFamily": "",
+              "colorSource": "custom",
+              "color": "#ffffff",
+              "pageNumberShapeColor": "#897634",
+              "textAlign": "center",
+              "verticalAlign": "middle",
+              "rotation": "0",
+              "flipH": false,
+              "flipV": false,
+              "visible": true,
+              "showOnFirstPage": true,
+              "locked": false
+            },
+            "choices": {
+              "pageNumberDigits": [
+                [
+                  "en",
+                  "English — 123"
+                ],
+                [
+                  "fa",
+                  "Persian — ۱۲۳"
+                ]
+              ],
+              "pageNumberShape": [
+                [
+                  "plain",
+                  "Plain"
+                ],
+                [
+                  "circle",
+                  "Circle"
+                ],
+                [
+                  "rounded",
+                  "Rounded"
+                ],
+                [
+                  "corner",
+                  "Corner Tab"
+                ],
+                [
+                  "capsule",
+                  "Capsule"
+                ],
+                [
+                  "outline",
+                  "Outline"
+                ],
+                [
+                  "underline",
+                  "Underline"
+                ],
+                [
+                  "resume-tab",
+                  "Resume Footer"
+                ]
+              ],
+              "pageNumberPosition": [
+                [
+                  "free",
+                  "Free"
+                ],
+                [
+                  "top-left",
+                  "Top left"
+                ],
+                [
+                  "top-center",
+                  "Top center"
+                ],
+                [
+                  "top-right",
+                  "Top right"
+                ],
+                [
+                  "bottom-left",
+                  "Bottom left"
+                ],
+                [
+                  "bottom-center",
+                  "Bottom center"
+                ],
+                [
+                  "bottom-right",
+                  "Bottom right"
+                ]
+              ],
+              "colorSource": [
+                [
+                  "template",
+                  "Page text color"
+                ],
+                [
+                  "custom",
+                  "Custom"
+                ]
+              ],
+              "textAlign": [
+                [
+                  "left",
+                  "Left"
+                ],
+                [
+                  "center",
+                  "Center"
+                ],
+                [
+                  "right",
+                  "Right"
+                ],
+                [
+                  "justify",
+                  "Justify"
+                ]
+              ],
+              "verticalAlign": [
+                [
+                  "top",
+                  "Top"
+                ],
+                [
+                  "middle",
+                  "Middle"
+                ],
+                [
+                  "bottom",
+                  "Bottom"
+                ]
+              ]
+            },
+            "preview": "۱"
+          },
+          {
+            "lang": "rtl",
+            "labels": "شماره صفحه\n\nبا ذخیره، شماره به پروژه اضافه و به این صفحه متصل می‌شود.\n\nذخیره\nحذف\nانصراف\nنام\nقالب شماره\nانگلیسی — 123\nفارسی — ۱۲۳\nشکل\nساده\nدایره\nگرد\nزبانهٔ گوشه\nکپسولی\nدورخط\nخط زیرین\nپابرگ رزومه\nموقعیت\nآزاد\nبالا چپ\nبالا وسط\nبالا راست\nپایین چپ\nپایین وسط\nپایین راست\nفاصله از لبه (پیکسل)\nمختصات X (پیکسل)\nمختصات Y (پیکسل)\nعرض (پیکسل)\nارتفاع (پیکسل)\nاندازه قلم (پیکسل)\nقلم (خالی برای استفاده از قلم صفحه)\nمنبع رنگ متن\nرنگ متن صفحه\nسفارشی\nرنگ شماره\nرنگ شکل\nتراز افقی\nچپ\nوسط\nراست\nدوطرفه\nتراز عمودی\nبالا\nوسط\nپایین\nچرخش (درجه)\nقرینه افقی\nقرینه عمودی\nنمایش در پورتفولیو\nنمایش در صفحه اول\nقفل شماره مشترک",
+            "values": {
+              "name": "Synthetic Label 139",
+              "pageNumberDigits": "fa",
+              "pageNumberShape": "circle",
+              "pageNumberPosition": "top-left",
+              "pageNumberMargin": "24",
+              "x": "521",
+              "y": "798",
+              "w": "62",
+              "h": "32",
+              "fontSize": "30",
+              "fontFamily": "",
+              "colorSource": "custom",
+              "color": "#ffffff",
+              "pageNumberShapeColor": "#897634",
+              "textAlign": "center",
+              "verticalAlign": "middle",
+              "rotation": "0",
+              "flipH": false,
+              "flipV": false,
+              "visible": true,
+              "showOnFirstPage": true,
+              "locked": false
+            },
+            "choices": {
+              "pageNumberDigits": [
+                [
+                  "en",
+                  "انگلیسی — 123"
+                ],
+                [
+                  "fa",
+                  "فارسی — ۱۲۳"
+                ]
+              ],
+              "pageNumberShape": [
+                [
+                  "plain",
+                  "ساده"
+                ],
+                [
+                  "circle",
+                  "دایره"
+                ],
+                [
+                  "rounded",
+                  "گرد"
+                ],
+                [
+                  "corner",
+                  "زبانهٔ گوشه"
+                ],
+                [
+                  "capsule",
+                  "کپسولی"
+                ],
+                [
+                  "outline",
+                  "دورخط"
+                ],
+                [
+                  "underline",
+                  "خط زیرین"
+                ],
+                [
+                  "resume-tab",
+                  "پابرگ رزومه"
+                ]
+              ],
+              "pageNumberPosition": [
+                [
+                  "free",
+                  "آزاد"
+                ],
+                [
+                  "top-left",
+                  "بالا چپ"
+                ],
+                [
+                  "top-center",
+                  "بالا وسط"
+                ],
+                [
+                  "top-right",
+                  "بالا راست"
+                ],
+                [
+                  "bottom-left",
+                  "پایین چپ"
+                ],
+                [
+                  "bottom-center",
+                  "پایین وسط"
+                ],
+                [
+                  "bottom-right",
+                  "پایین راست"
+                ]
+              ],
+              "colorSource": [
+                [
+                  "template",
+                  "رنگ متن صفحه"
+                ],
+                [
+                  "custom",
+                  "سفارشی"
+                ]
+              ],
+              "textAlign": [
+                [
+                  "left",
+                  "چپ"
+                ],
+                [
+                  "center",
+                  "وسط"
+                ],
+                [
+                  "right",
+                  "راست"
+                ],
+                [
+                  "justify",
+                  "دوطرفه"
+                ]
+              ],
+              "verticalAlign": [
+                [
+                  "top",
+                  "بالا"
+                ],
+                [
+                  "middle",
+                  "وسط"
+                ],
+                [
+                  "bottom",
+                  "پایین"
+                ]
+              ]
+            },
+            "preview": "۱"
+          }
+        ],
+        "draftPreserved": true,
+        "production": false
+      }
+    },
+    "output": [
+      {
+        "test": "fr137-child-ltr",
+        "caption": "Existing child with actual Region parent and hierarchy/size constraints in ltr",
+        "sha256": "f4947d39afa5e05099f760135b26c59fc083d6e3134850b43e4717250c297a84",
+        "suite": "137"
+      },
+      {
+        "test": "fr138-layout-ltr",
+        "caption": "Real Auto Layout Grid preview with no change to persisted document in ltr",
+        "sha256": "6ba2f8b8d936a8a94bab4eefe9711e17d25427e097253d4f186b7280775d8ef2",
+        "suite": "138"
+      },
+      {
+        "test": "fr139-portfolio-number-ltr",
+        "caption": "Active circle Page Number with language-independent Persian rendering and draft settings in ltr",
+        "sha256": "b7869020ad0bb7d6bea10729337a4456cf9a9e1cba12e63db53edcae90d880ab",
+        "suite": "139"
+      }
+    ]
+  },
+  "source": "Exact V572 real browser and isolated SQLite. Region hierarchy persists actual parent relation and both-language inspector. Auto-layout options and preview verified read-only before actual SQLite save. Page-number format editor in both locales and live draft preserved; does not assert every named-page-number workflow or whole FR164.",
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164y-fr137-child-ltr.png",
+      "sha256": "f4947d39afa5e05099f760135b26c59fc083d6e3134850b43e4717250c297a84",
+      "caption": "Existing child with actual Region parent and hierarchy/size constraints in ltr"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164y-fr138-layout-ltr.png",
+      "sha256": "6ba2f8b8d936a8a94bab4eefe9711e17d25427e097253d4f186b7280775d8ef2",
+      "caption": "Real Auto Layout Grid preview with no change to persisted document in ltr"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164y-fr139-portfolio-number-ltr.png",
+      "sha256": "b7869020ad0bb7d6bea10729337a4456cf9a9e1cba12e63db53edcae90d880ab",
+      "caption": "Active circle Page Number with language-independent Persian rendering and draft settings in ltr"
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
