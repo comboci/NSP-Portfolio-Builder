@@ -1,0 +1,61 @@
+{
+  "checkpoint": "FR-164ha",
+  "product": "8e7e53b50f1ea58f894d6e074bade755707caf67",
+  "description": "Actual app print entry and sealed snapshot led to Chromium PDF generation; only native OS print dialog substituted. One A4-like page in both locales, same href, authored caption, identical raster at 100 dpi, unchanged SQLite, zero navigation to the synthetic website. Physical printing not tested.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "version": "V628",
+    "nativePrintDialogMockedOnly": true,
+    "chromiumGeneratedActualPDF": true,
+    "PDF": {
+      "en": {
+        "pages": 1,
+        "sizesPt": [
+          [
+            594.95996,
+            841.91998
+          ]
+        ],
+        "links": [
+          "https://example.invalid/portfolio"
+        ],
+        "sha256": "b9807d942616e4a094f201b0f4225cab0c122a8e8a5a17d2fa9c55c00bc9c7c0"
+      },
+      "fa": {
+        "pages": 1,
+        "sizesPt": [
+          [
+            594.95996,
+            841.91998
+          ]
+        ],
+        "links": [
+          "https://example.invalid/portfolio"
+        ],
+        "sha256": "8458274734712c97f102bb450c25fde308a3c941bcfc17862e926625ecb5b8f2"
+      }
+    },
+    "SQLiteUnchanged": true,
+    "externalWebsiteNotOpened": true,
+    "screenshots": [
+      {
+        "test": "fr164ha-v628-website-pdf-preview-en",
+        "caption": "Actual Website link in en print preview",
+        "sha256": "1ecfe376420f2303c683ca74c02d929eb3d207caac4558b441bbee4f5531ec4d"
+      },
+      {
+        "test": "fr164ha-v628-website-pdf-preview-fa",
+        "caption": "Actual Website link in fa print preview",
+        "sha256": "8c032e04c52bb12908d42cbd3510b8a4423c39a25c38ce5aae3053a390e99f38"
+      },
+      {
+        "test": "fr164ha-v628-website-pdf-render-fa",
+        "caption": "Actual saved PDF raster with authored bilingual caption, same pixels in EN and FA",
+        "sha256": "68b076739b56af0a93ea84b3a8793ce1581e8c7fb0c93048b19e0a585afb9106"
+      }
+    ],
+    "rasterizedFirstPageIdenticalAt100dpi": true
+  },
+  "timeUtc": "2026-12-18T20:06:44.411Z"
+}
