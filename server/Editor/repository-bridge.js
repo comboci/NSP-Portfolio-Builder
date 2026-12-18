@@ -78,7 +78,9 @@ async function serverImportZip(file,owner,progress,confirmReplacement,chooseDist
  if(!plan)return false;
  await progress?.(5);
  if(plan.duplicate){
-  const message='پروژه «'+plan.target.activeWorkspaceName+'» از ZIP جایگزین شود؟ پشتیبان‌های قبلی حفظ می‌شوند.';
+  const name=plan.target.activeWorkspaceName;
+  const fa='پروژه «'+name+'» از ZIP جایگزین شود؟ پشتیبان‌های قبلی حفظ می‌شوند.';
+  const message=window.V13.ui?.recoveryText?.(fa,'Replace the existing project “'+name+'” with the version from this ZIP? Previous backups will be kept.')??fa;
   const accepted=confirmReplacement?await confirmReplacement(message):await confirm(message);
   if(!accepted)return false;
  }

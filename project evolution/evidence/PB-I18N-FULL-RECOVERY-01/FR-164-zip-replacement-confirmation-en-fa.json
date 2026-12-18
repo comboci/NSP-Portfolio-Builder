@@ -1,0 +1,87 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "187c03b4b0ea203a50e44b9ce86708e88ccc67a5",
+  "timestamp": "2026-12-18T08:57:53.265Z",
+  "version": "V590",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "590.0.0",
+    "managedInputSha256": "6be0d6f8afbafb562997cba73664604aa5966cc5c0e66024d512a1a10153d5d3",
+    "editorInputSha256": "d9c5eccacd89d4ed7c13b24436f0d30a1ff9003bf3dbbad18105133900650a03",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "ce981e24faf519fd63142a6b4edf1ea730a3caeebe4808a3e94ce17dd2a3e198"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "zipActuallyValidatedByServer": true,
+    "persianMessageAndCancelUnchanged": true,
+    "englishReplacementWarning": true,
+    "noWriteBeforeConfirmation": true,
+    "activeProjectIdentityPreserved": true,
+    "otherProjectsUnchanged": true,
+    "importedPagePersistedAfterReload": true,
+    "noDuplicateProject": true,
+    "production": false,
+    "output": [
+      {
+        "test": "fr164cf-en-zip-project-replace-confirmation",
+        "caption": "Actual English replacement confirmation before mutating the disposable fixture.",
+        "sha256": "a4436b927a935b8c942e4c3013c1f75e3d7b95214fc973d7950ede4e28ffb0df"
+      },
+      {
+        "test": "fr164cf-en-zip-project-replaced-and-reopened",
+        "caption": "Actual reopened synthetic project after confirming existing-ID replacement, without a duplicate project.",
+        "sha256": "0e51beb18bc62369beef501759d2ee4be7b16b0d1f0d432789a7a3fd739fc894"
+      },
+      {
+        "test": "fr164cf-fa-zip-replacement-confirmation",
+        "caption": "Actual Persian warning remains in Persian while preserving the mixed-language project name.",
+        "sha256": "fd16d9ea66dd6185d3e4a83a730e2996c4c1f3d1907799d38b8319e4db3ed772"
+      }
+    ]
+  },
+  "source": "Reproduced V589 raw Persian replacement text in an English Ant Design confirmation when the server accepted a disposable ZIP with the active project ID. Root cause repository-bridge.js direct Persian composition bypassing locale selection; use existing bridge recoveryText with English/Persian wording and preserve user-authored name, confirmation/progress/save and existing backup behavior. Exact V590 local artifact byte evidence then real Chromium on isolated SQLite; backend ZIP validation HTTP 200, English warning and confirmation, no unconfirmed write, same project ID, unaffected other project, title update persists after reload; Persian warning remains exactly as before and Cancel causes no write. No production access. Four canonical version mirrors synchronized.",
+  "files": [
+    {
+      "path": "server/Editor/repository-bridge.js",
+      "before": "8e394a949ab036830535ad3a79f8c6730b329134"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "8e70d1ee1a5738446fee42afc8713fa0dc57c13a"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "e3ebd124def0af98bc0aa3827ee048f32b1ced27"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "0217189e8e8f368e90c9c532a4d9f33678dd2ac4"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "795944cf7c67e98f85c8eecf7847f3325bd46bfd"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164cf-en-zip-project-replace-confirmation.png",
+      "sha256": "a4436b927a935b8c942e4c3013c1f75e3d7b95214fc973d7950ede4e28ffb0df",
+      "caption": "Actual English replacement confirmation before mutating the disposable fixture."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164cf-en-zip-project-replaced-and-reopened.png",
+      "sha256": "0e51beb18bc62369beef501759d2ee4be7b16b0d1f0d432789a7a3fd739fc894",
+      "caption": "Actual reopened synthetic project after confirming existing-ID replacement, without a duplicate project."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164cf-fa-zip-replacement-confirmation.png",
+      "sha256": "fd16d9ea66dd6185d3e4a83a730e2996c4c1f3d1907799d38b8319e4db3ed772",
+      "caption": "Actual Persian warning remains in Persian while preserving the mixed-language project name."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
