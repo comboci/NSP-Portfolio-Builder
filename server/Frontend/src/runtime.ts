@@ -77,7 +77,15 @@ export class PortfolioRuntime {
     if(focused?.closest(isInteractive)||focused?.closest('[role=dialog]'))return;
     const current=original.isConnected&&original.getClientRects().length?original:
       [...shadow.querySelectorAll<HTMLElement>('.pb-content [data-v13-editor] .v13-canvas-scroll')].find(el=>el.getClientRects().length>0);
-    if(current&&current!==focused)focus(current);
+    if(!current)return;
+    // The second pointer-down of a text double-click can queue a canvas
+    // restore while the inline textarea is still being mounted/reparented.
+    // Prefer the live editor of this same canvas; never steal real field focus.
+    const inline=current.querySelector<HTMLTextAreaElement>('[data-v18-inline-editor]');
+    if(inline?.isConnected&&inline.getClientRects().length&&!inline.disabled&&!inline.closest('[hidden],[inert]')){
+     inline.focus({preventScroll:true});return;
+    }
+    if(current!==focused)focus(current);
    };
    queueMicrotask(restore);
    requestAnimationFrame(restore);

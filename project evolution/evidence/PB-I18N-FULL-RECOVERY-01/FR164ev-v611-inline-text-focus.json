@@ -1,0 +1,34 @@
+{
+  "taskId": "I18N-FR-164",
+  "checkpoint": "FR164ev",
+  "status": "IN_PROGRESS",
+  "version": "V611",
+  "baselineProductSHA": "a228c9a8afd35ee64e9287f956af85b3643ed88a",
+  "rootCause": "V610 canvas focus restore ran around the double-click render and left keyboard focus on scroll container rather than the mounted textarea. Same-editor routing now favors an existing live inline field within the selected canvas and retains existing no-focus-stealing guards.",
+  "baseline": "Exact V610 status showed shadow root scroll container after ten checks; only explicit focus made typing/Ctrl+Enter possible. V611 first check shows the textarea already focused without synthetic focus; typed mixed text, saved via Ctrl+Enter and original object ID unchanged. Separate sealed V611 regressions confirmed en/fa right-click in text input native, and actual object/blank Copy/Paste still worked.",
+  "utc": "2026-12-18T15:12:30.991Z",
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V611",
+    "focusOnEntryTrace": [
+      {
+        "focused": true,
+        "selection": [
+          9,
+          9
+        ]
+      }
+    ],
+    "textInputMethod": "already-focused",
+    "commitWithControlEnter": true,
+    "sameObjectIdAndSaved": true,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ev-v611-inline-keyboard-commit.png",
+        "sha256": "4998d6dac6a2ceeecc1bfd29398f31967b5d2ecfa7395a190dcba6ae2e6f8063"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
