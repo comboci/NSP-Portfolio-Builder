@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-160",
+  "observedMainSha": "f29da2c95ed4deb1a7f67154396e1a71de39ea92",
+  "timestamp": "2026-12-18T00:34:00.675Z",
+  "version": "V564",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "564.0.0",
+    "managedInputSha256": "96ac2e60b1a77d09a9d1a7f86c31df10c73172c03614f8fac6ed8bba1cbe9b9a",
+    "editorInputSha256": "e254760d54bfe8f93be0c20fab2fc7840d49f3bb4bb0d84fb89e1da1b2c09fb5",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "0b2640e457e6b66459af630a0b9fe3a4e99756d96af83eaaa473ca2f93fdfe38"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "production": false,
+    "readerProjectsCount": 2,
+    "realSummaryStatus": 200,
+    "workspace": 403,
+    "backup": 403,
+    "namesPreserved": true,
+    "localePersists": true,
+    "isolated503": true,
+    "noProductWrites": true,
+    "output": [
+      {
+        "test": "fr160-reader-en",
+        "caption": "Reader summary defaults to English even in a browser with Persian locale.",
+        "sha256": "eb011d9f09dd0be30dce9af1c4a84e96b53d849bc6fb7e2d5b9c85c460bc76bc"
+      },
+      {
+        "test": "fr160-reader-fa",
+        "caption": "Live Persian reader view preserves the original project names and order.",
+        "sha256": "93e3cc62d1eaeb1dfda0d573bd5d647b5a8b4fc7af19524f032f5e1f915f70d6"
+      },
+      {
+        "test": "fr160-reader-fa-unavailable",
+        "caption": "Persian reader summary reports a deliberately simulated unavailable response.",
+        "sha256": "9a3227283eaba292428a37c993cdea67c4546b3de08d6fa44cd76e2fe4f6460d"
+      },
+      {
+        "test": "fr160-reader-en-unavailable",
+        "caption": "The same simulated unavailable state switches live to English.",
+        "sha256": "478eeda7e4f9ae827d2237a062347b70b52d12821ae0c5d74b463ea1c3fa8f07"
+      }
+    ]
+  },
+  "source": [
+    "server/PortfolioAccess.cs",
+    "server/Program.cs",
+    "server/LocalPortfolioAccounts.cs"
+  ],
+  "files": [
+    {
+      "path": "deployment.manifest.json",
+      "before": "6c13264bfd6ab2084206df179ce93c8b447ecff4"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "b21cb175be30644ec771123023549906dccee941"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "1ff40382be07856a726af1d81dab4e5923535e7e"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "6cfdbab765a68cad63c7a2d94a9074a48905808e"
+    },
+    {
+      "path": "server/PortfolioAccess.cs",
+      "before": "83b8789bdecf8ce6d1b00ac5950b16bdc698d57a"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr160-reader-en.png",
+      "sha256": "eb011d9f09dd0be30dce9af1c4a84e96b53d849bc6fb7e2d5b9c85c460bc76bc",
+      "caption": "Reader summary defaults to English even in a browser with Persian locale."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr160-reader-fa.png",
+      "sha256": "93e3cc62d1eaeb1dfda0d573bd5d647b5a8b4fc7af19524f032f5e1f915f70d6",
+      "caption": "Live Persian reader view preserves the original project names and order."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr160-reader-fa-unavailable.png",
+      "sha256": "9a3227283eaba292428a37c993cdea67c4546b3de08d6fa44cd76e2fe4f6460d",
+      "caption": "Persian reader summary reports a deliberately simulated unavailable response."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr160-reader-en-unavailable.png",
+      "sha256": "478eeda7e4f9ae827d2237a062347b70b52d12821ae0c5d74b463ea1c3fa8f07",
+      "caption": "The same simulated unavailable state switches live to English."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

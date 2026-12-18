@@ -49,17 +49,53 @@ public sealed class PortfolioAccess
     }
 
     public const string ReaderHtml="""
-<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NSP Portfolio — مشاهده فهرست</title>
-<style>body{font-family:Tahoma,Arial,sans-serif;max-width:950px;margin:3rem auto;padding:0 1rem;color:#203446;background:#f4f7f9}section{background:white;border:1px solid #d5dfe6;padding:1.5rem;border-radius:12px}table{width:100%;border-collapse:collapse}th,td{text-align:right;border-bottom:1px solid #ddd;padding:.7rem}small{color:#60717d}</style>
-<section><h1>NSP Portfolio — فهرست پروژه‌ها</h1><p>سطح دسترسی: مشاهده‌گر فهرست. امکان ویرایش یا دریافت فایل پروژه و تصاویر وجود ندارد.</p>
-<p id="status" role="status">در حال دریافت فهرست…</p><table><thead><tr><th>پروژه</th><th>پورتفولیو</th><th>صفحه</th></tr></thead><tbody id="projects"></tbody></table></section>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NSP Portfolio — Projects</title>
+<style>body{font-family:Tahoma,Arial,sans-serif;max-width:950px;margin:3rem auto;padding:0 1rem;color:#203446;background:#f4f7f9}section{background:white;border:1px solid #d5dfe6;padding:1.5rem;border-radius:12px}table{width:100%;border-collapse:collapse;overflow-wrap:anywhere}th,td{text-align:start;border-bottom:1px solid #ddd;padding:.7rem}button{font:inherit;padding:.35rem .65rem}small{color:#60717d}html[dir=rtl] a[data-nsp-local-account]{right:auto!important;left:8px}</style>
+</head><body><main><section><button type="button" id="language" lang="fa">فارسی</button>
+<h1 id="heading">NSP Portfolio — Projects</h1><p id="access">Read-only access. You can view the project list, but cannot edit or download projects or images.</p>
+<p id="status" role="status">Loading projects…</p><table><thead><tr><th id="project" scope="col">Project</th><th id="portfolio" scope="col">Portfolios</th><th id="page" scope="col">Pages</th></tr></thead><tbody id="projects"></tbody></table></section></main>
 <script>
-(async()=>{const status=document.getElementById('status'),body=document.getElementById('projects');
-try{const r=await fetch('./api/v1/projects',{credentials:'same-origin',cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
-const rows=await r.json();if(!Array.isArray(rows))throw Error('invalid list');
-for(const row of rows){const tr=document.createElement('tr');for(const v of [row.name,row.portfolios,row.pages]){const td=document.createElement('td');td.textContent=String(v??'');tr.append(td)}body.append(tr)}
-status.textContent=rows.length+' پروژه';}catch(e){status.textContent='فهرست پروژه‌ها در دسترس نیست.'}})();
-</script></html>
+document.addEventListener('DOMContentLoaded',async()=>{
+// Readers obtain only the summary endpoint; share the account locale key
+// without loading manager resources or changing authorization.
+const key='nsp-portfolio:ui-language',el=id=>document.getElementById(id);
+const words={
+ en:{heading:'NSP Portfolio — Projects',access:'Read-only access. You can view the project list, but cannot edit or download projects or images.',project:'Project',portfolio:'Portfolios',page:'Pages',loading:'Loading projects…',error:'The project list is unavailable.',account:'Account',count:n=>n+' '+(n===1?'project':'projects')},
+ fa:{heading:'NSP Portfolio — فهرست پروژه‌ها',access:'سطح دسترسی: مشاهدهٔ فهرست. امکان ویرایش یا دریافت فایل پروژه و تصاویر وجود ندارد.',project:'پروژه',portfolio:'پورتفولیوها',page:'صفحه‌ها',loading:'در حال دریافت فهرست…',error:'فهرست پروژه‌ها در دسترس نیست.',account:'حساب کاربری',count:n=>new Intl.NumberFormat('fa-IR').format(n)+' پروژه'}
+};
+let lang='en',state='loading',count=0;
+function read(){try{return localStorage.getItem(key)==='fa'?'fa':'en';}catch{return 'en';}}
+function render(){
+ const lex=words[lang],next=lang==='en'?'fa':'en',switcher=el('language');
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';document.title=lex.heading;
+ for(const id of ['heading','access','project','portfolio','page'])el(id).textContent=lex[id];
+ el('status').textContent=state==='loaded'?lex.count(count):lex[state];
+ const account=document.querySelector('a[data-nsp-local-account]');if(account)account.textContent=lex.account;
+ switcher.lang=next;switcher.textContent=next==='fa'?'فارسی':'English';
+}
+lang=read();render();
+el('language').addEventListener('click',()=>{lang=lang==='en'?'fa':'en';try{localStorage.setItem(key,lang);}catch{}render();});
+window.addEventListener('storage',event=>{if(event.key===key||event.key===null){lang=read();render();}});
+try{
+ const r=await fetch('./api/v1/projects',{credentials:'same-origin',cache:'no-store'});
+ if(!r.ok)throw Error('HTTP '+r.status);
+ const rows=await r.json();if(!Array.isArray(rows))throw Error('invalid list');
+ const body=el('projects');
+ for(const row of rows){
+  const tr=document.createElement('tr');
+  for(const [i,value] of [row.name,row.portfolios,row.pages].entries()){
+   const td=document.createElement('td');
+   if(i===0){const name=document.createElement('bdi');name.textContent=String(value??'');td.append(name);}
+   else td.textContent=String(value??'');
+   tr.append(td);
+  }
+  body.append(tr);
+ }
+ state='loaded';count=rows.length;
+}catch{state='error';}
+render();
+});
+</script></body></html>
 """;
 }
