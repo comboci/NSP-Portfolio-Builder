@@ -1,0 +1,40 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "observed": "Native Chromium, sealed V612 and isolated SQLite verified requested Cut under EN and FA opens app confirmation, not native prompt. Cancel leaves page paste disabled and workspace bytes plus page overlay unchanged. Positive paste after confirmation not tested here.",
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V612",
+    "pageCutCancellationBothLanguages": {
+      "en": {
+        "appDialog": "Confirm action\nMark page for moving? Source stays until paste is confirmed.\nCancel\nConfirm",
+        "buttons": [
+          "",
+          "Cancel",
+          "Confirm"
+        ]
+      },
+      "fa": {
+        "appDialog": "تأیید عملیات\nصفحه برای انتقال علامت‌گذاری شود؟ مبدأ تا ثبت قطعی چسباندن باقی می‌ماند.\nانصراف\nتأیید",
+        "buttons": [
+          "",
+          "انصراف",
+          "تأیید"
+        ]
+      }
+    },
+    "pasteRemainedDisabledAndSQLiteUnchanged": true,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ey-v612-page-cut-en.png",
+        "sha256": "dd18db3da87b581f5110f77ec2f2691b104115dac2a525d059b6f94a624ebfa2"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ey-v612-page-cut-fa.png",
+        "sha256": "345b37d20f433094769c6573a6051a958c80a98a68ecc8e6b07b65153a07f6e2"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
