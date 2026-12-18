@@ -1,0 +1,37 @@
+{
+  "task": "I18N-FR-164",
+  "testStatus": "PASS",
+  "taskStatus": "IN_PROGRESS",
+  "scope": "English Designer Page Number Toolbox drag, explicit Save, tray, blank click and reload",
+  "version": "V594",
+  "observedMainSha": "77bcfd81ecfeae9438139de6e1eca20621ce022c",
+  "observation": "A drag opens a draft; no tray row before explicit Save. After Save the same control ID was assigned to page and available in the tray. A click on empty canvas did not rewrite the SQLite workspace or remove the number. Reload showed the same ID and rendered digit 1. Not the acceptance of any later unregistered page-number handoff.",
+  "production": false,
+  "actualBrowser": true,
+  "realNativePointerDrag": true,
+  "propertiesSaveCommits": true,
+  "trayBeforeSave": 0,
+  "stableNumberId": "7e9e5be9-e140-4293-9837-2df9e45b6e45",
+  "independentSQLite": true,
+  "blankClickAndReloadPreserved": true,
+  "screenshots": [
+    {
+      "test": "fr164cl-v594-number-drop-draft",
+      "caption": "Real Toolbox drag opens a Page Number configuration for the current page.",
+      "sha256": "c7a39198aa18b21a190d088f36d8863b47f9763719c75fb75b3630cf8ff1bee3",
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164cl-v594-number-drop-draft.png"
+    },
+    {
+      "test": "fr164cl-v594-number-registered",
+      "caption": "Saved number exists in the tray and on the selected page.",
+      "sha256": "e86a7cb52b2a3bf5e1ae6ab307c3a6249cb4e6967c1221d23abd05f47306f982",
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164cl-v594-number-registered.png"
+    },
+    {
+      "test": "fr164cl-v594-number-reloaded",
+      "caption": "Same number ID and visible 1 remain after a blank click and browser reload.",
+      "sha256": "c036db2c0ce688e05fca725c4974e91265bf49ee4171ab04b13ae1c6258b4687",
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164cl-v594-number-reloaded.png"
+    }
+  ]
+}
