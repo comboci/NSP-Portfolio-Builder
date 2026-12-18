@@ -388,15 +388,16 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  }
  if(node instanceof HTMLImageElement)return <img {...events} draggable={node.draggable} src={runtime.asset(node.getAttribute('src')||'')} alt={node.alt||''} className={retainedPresentation("pb-media",node)} loading="lazy"/>;
  if(node.classList.contains('tag')||node.classList.contains('pb-tag'))return <Tag>{children}</Tag>;
- if(node.matches('.nsp-es-status')&&isEnglish()){
+ if(node.matches('.nsp-es-status')){
   const label=node.textContent?.trim()||'';
   const prefix='خطا: فایل قابل بارگذاری نیست: ';
   if(label.startsWith(prefix)){
    const detail=label.slice(prefix.length);
    const pages=/^شناسه‌های صفحه در سکشن ([A-Z_]+) باید فهرست متن‌های غیرخالی باشند\.$/.exec(detail);
    const message=pages?'Page IDs in section '+pages[1]+' must be a list of nonempty strings.':t(detail);
-   return <Alert type="error" role="status" showIcon message={'Could not load the file: '+message}/>;
+   return <Alert type="error" role="status" showIcon message={isEnglish()?'Could not load the file: '+message:label}/>;
   }
+  return <Typography.Paragraph role="status" className={retainedPresentation('pb-section',node)}>{children}</Typography.Paragraph>;
  }
  if(node.hasAttribute('data-ge10-print-report')){
   const errors=Number(node.dataset.ge10Errors),warnings=Number(node.dataset.ge10Warnings);

@@ -1,0 +1,33 @@
+{
+  "mission": "PB-I18N-FULL-RECOVERY-01",
+  "task": "I18N-FR-164",
+  "checkpoint": "FR164dn",
+  "version": "V600",
+  "status": "IN_PROGRESS",
+  "observedBaseline": "V599",
+  "finding": "Catalog load result gained a status announcement only in EN, not FA.",
+  "fix": "Use shared Ant status rendering in both locales. Error keeps the exact Persian message in FA and translated message in EN.",
+  "scope": "Candidate native Chromium and independent SQLite, malformed catalog file rejected, existing download bytes and workspace data unchanged, accessible status confirmed in both locales; complete route traversal remains open.",
+  "productionChanged": false,
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V600",
+    "syntheticMalformedFileRejected": true,
+    "localizedErrorWithStatusRoleENAndFA": true,
+    "originalExportBytesUnchanged": true,
+    "workspaceSqliteUnchanged": true,
+    "noNativeDialog": true,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164dn-v600-catalog-invalid-en.png",
+        "sha256": "c645e931ed13dee431986a9d5a6c9c43f2af4be48585d95d38f2f995d049e4a3"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164dn-v600-catalog-invalid-fa.png",
+        "sha256": "5f70b9f7b48a6e1883331122e6891d79fc3d1208b75c48a28894dd652446d4f6"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
