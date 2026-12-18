@@ -1,0 +1,39 @@
+{
+  "mission": "PB-I18N-FULL-RECOVERY-01",
+  "task": "I18N-FR-164",
+  "checkpoint": "FR164dw",
+  "version": "V602",
+  "status": "IN_PROGRESS",
+  "sourceSHA": "2f6a4244e76df7344bd4b8d0365d29dd3688719e",
+  "scope": "Actual Chromium focused the print command inside the built-in preview in EN and FA. Escape closed the dialog in both, but the original visible trigger did not regain keyboard focus. SQLite and the synthetic page-number ID stayed unchanged; physical printing not performed. Images are of the pre-Escape preview, not proof of post-Escape focus.",
+  "productionChanged": false,
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V602",
+    "observedKeyboardBehavior": {
+      "en": {
+        "escapeClosed": true,
+        "focusReturnedToPreviewButton": false
+      },
+      "fa": {
+        "escapeClosed": true,
+        "focusReturnedToPreviewButton": false
+      }
+    },
+    "samePageNumberIdentityAfterClose": true,
+    "identicalSQLiteAfterPreview": true,
+    "nativePrintInvoked": false,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164dw-v602-print-preview-keyboard-en.png",
+        "sha256": "7128323cab222ef11bef3b68b5d5262487762fe8c8f0687c02712e10708bf535"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164dw-v602-print-preview-keyboard-fa.png",
+        "sha256": "79d57bd1641f62ce646cb6d7065f13ffe3ca3ef884540e65bf10a6e6fa4c273c"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
