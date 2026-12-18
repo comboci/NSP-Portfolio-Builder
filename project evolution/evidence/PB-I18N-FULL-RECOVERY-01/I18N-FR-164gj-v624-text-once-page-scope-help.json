@@ -1,0 +1,33 @@
+{
+  "taskId": "I18N-FR-164gj",
+  "parent": "I18N-FR-164",
+  "version": "V624",
+  "at": "2026-12-18T18:05:32.835Z",
+  "baselineVersion": "V623",
+  "baselineSha": "6598d2444920840847f48cdce090d09569a66bee",
+  "baselineResult": "Both UI locales displayed the same mixed English/Persian system message for a persisted Once Text object.",
+  "change": "Canonical Persian sentence plus narrow exact translation marker on the legacy page-only inspector help. Live locale toggling changes only system-owned caption, never object property or user text.",
+  "limits": "Native palette insertion and saved Once Text proven. EN→FA→EN live help and byte-identical SQLite proven. Does not rerun actual page deletion or Once Image. Parent remains IN_PROGRESS.",
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V624",
+    "systemHintWitness": {
+      "en": "This page only: This object is saved on the current page and is deleted with it.",
+      "fa": "فقط همین صفحه: این عنصر در همین صفحه ذخیره می‌شود و با حذف صفحه حذف می‌شود."
+    },
+    "noSQLiteChangeDueToSwitch": true,
+    "nativeDialogs": [],
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164gj-v624-once-help-en.png",
+        "sha256": "4fb6003eb208c400fcb87364047eaca98ad3c96e71032007a287afd5a86f360a"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164gj-v624-once-help-fa.png",
+        "sha256": "f966ff5440801a2c0045465dfec5e28fd82b222dab1512a57411d0efee979aaa"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}

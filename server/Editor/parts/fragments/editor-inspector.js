@@ -394,7 +394,7 @@
     }
     out+='</fieldset>'+ge06Panel(c,o,off);
     if(o.vectorClips?.length)out+='<label><input type="checkbox" data-v13-property="vectorClipEnabled" '+(o.vectorClipEnabled!==false?'checked':'')+' '+disabled+'> حفظ برش برداری اصل طراحی</label>';
-    if(o.once)out+='<p class="muted">Once: این عنصر فقط متعلق به صفحهٔ فعلی است؛ فقط در همین صفحه ذخیره می‌شود و با حذف صفحه حذف می‌شود.</p>';
+    if(o.once)out+='<p class="muted" data-pb-once-page-hint>فقط همین صفحه: این عنصر در همین صفحه ذخیره می‌شود و با حذف صفحه حذف می‌شود.</p>';
     if(!off){
       const local=documentFor(c).objects.filter(x=>ownObject(c,x));
       const descendants=o.type==='block'?ge13Subtree(o,local):[];
