@@ -238,7 +238,7 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
      return ['Completely blank page','Simple image','Iranian flag','Invocation','Short tagline','Inspirational line'][Number(example)];
    }
    const meta=parent.dataset.pbCatalogMeta??'';
-   const catalogMeta:Readonly<Record<string,string>>={'stable-key':'Stable ID:','current-pages':'Current pages:',unassigned:'No page assignment'};
+   const catalogMeta:Readonly<Record<string,string>>={'stable-key':'Stable ID:','current-pages':'Current pages:',unassigned:'No page assignment','page-separator':', '};
    if(isEnglish()&&Object.hasOwn(catalogMeta,meta))return catalogMeta[meta];
    const detail=parent.dataset.pbCatalogDetailCaption;
    if(isEnglish()&&detail==='role')return 'Role:';

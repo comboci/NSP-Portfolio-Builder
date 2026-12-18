@@ -818,6 +818,7 @@ const words:Record<string,string>={
  "بازکردن PDF فهرست منابع": "Open the reference index PDF",
  "بدون انتخاب پوشه؛ دریافت PDF با نوار پیشرفت، گزارش خطا و Retry واقعی. ذخیرهٔ نهایی تابع تنظیمات مرورگر است.": "Download PDFs without selecting a folder. Progress, errors, and retries are shown here; your browser settings determine where files are saved.",
  "موارد باز": "Open items",
+ "نمونه‌های احتمالی محتوا": "Possible content examples",
  "نام شرکت یا موضوع": "Company name or topic",
  "شعار، انرژی، PMS، نرم‌افزار...": "Slogan, energy, PMS, software…",
  "دریافت منابع PDF پژوهشی": "Research PDF downloads",

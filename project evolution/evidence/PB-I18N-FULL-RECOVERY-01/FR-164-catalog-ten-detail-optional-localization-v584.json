@@ -1,0 +1,235 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "11b0de66180eaf9327a806cdbd52cd6e780d623c",
+  "timestamp": "2026-12-18T06:51:45.813Z",
+  "version": "V584",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "584.0.0",
+    "managedInputSha256": "328da6227ba8bdb709afe71c0c49ec46779c0c5836d90f520be3cb4fd4eed4fa",
+    "editorInputSha256": "e2e0f6e40d136b96fc1511bc880a5ced2ae8d118c243e4d5f6760dcae53c157c",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "97673c4a9783dd890aadb1a832c2430cd6d7d669904968bf1bd498272137d434"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "allTenCatalogDetailsObserved": true,
+    "optionalExamplesAndStableIdsVerified": true,
+    "downloadOriginalFieldsAndSQLiteUnchanged": true,
+    "englishNoResidualSystemPersian": true,
+    "pageIdsLocalizedSeparatorBothLocales": true,
+    "results": [
+      {
+        "id": "BINDER_COVER",
+        "kind": "physical_cover",
+        "headings": [
+          "Required Data",
+          "Your Decisions",
+          "Analytical Suggestions",
+          "Open items"
+        ],
+        "scope": "verified official bundled content",
+        "residualPersian": []
+      },
+      {
+        "id": "COVER",
+        "kind": "catalog_section",
+        "headings": [
+          "Required Data",
+          "Your Decisions",
+          "Analytical Suggestions",
+          "Open items"
+        ],
+        "scope": "verified official bundled content",
+        "residualPersian": []
+      },
+      {
+        "id": "IDENTITY_PAGES",
+        "kind": "catalog_section",
+        "headings": [
+          "Required Data",
+          "Your Decisions",
+          "Analytical Suggestions",
+          "Open items",
+          "Possible content examples"
+        ],
+        "scope": "verified official bundled content",
+        "residualPersian": []
+      },
+      {
+        "id": "COMPANY_INTRO",
+        "kind": "catalog_section",
+        "headings": [
+          "Required Data",
+          "Your Decisions",
+          "Analytical Suggestions",
+          "Open items"
+        ],
+        "scope": "verified official bundled content",
+        "residualPersian": []
+      },
+      {
+        "id": "CHALLENGES_VALUE",
+        "kind": "catalog_section",
+        "headings": [
+          "Required Data",
+          "Your Decisions",
+          "Analytical Suggestions",
+          "Open items"
+        ],
+        "scope": "verified official bundled content",
+        "residualPersian": []
+      },
+      {
+        "id": "HOTEL_OVERVIEW",
+        "kind": "catalog_section",
+        "headings": [
+          "Required Data",
+          "Your Decisions",
+          "Analytical Suggestions",
+          "Open items"
+        ],
+        "scope": "verified official bundled content",
+        "residualPersian": []
+      },
+      {
+        "id": "GRMS",
+        "kind": "system_chapter",
+        "headings": [
+          "Required Data",
+          "Your Decisions",
+          "Analytical Suggestions",
+          "Open items"
+        ],
+        "scope": "verified official bundled content",
+        "residualPersian": []
+      },
+      {
+        "id": "IPTV",
+        "kind": "system_chapter",
+        "headings": [
+          "Required Data",
+          "Your Decisions",
+          "Analytical Suggestions",
+          "Open items"
+        ],
+        "scope": "verified official bundled content",
+        "residualPersian": []
+      },
+      {
+        "id": "PUBLIC_AREAS",
+        "kind": "system_chapter",
+        "headings": [
+          "Required Data",
+          "Your Decisions",
+          "Analytical Suggestions",
+          "Open items"
+        ],
+        "scope": "verified official bundled content",
+        "residualPersian": []
+      },
+      {
+        "id": "CASE_STUDIES",
+        "kind": "catalog_section",
+        "headings": [
+          "Required Data",
+          "Your Decisions",
+          "Analytical Suggestions",
+          "Open items"
+        ],
+        "scope": "verified official bundled content",
+        "residualPersian": []
+      }
+    ],
+    "production": false,
+    "output": [
+      {
+        "test": "fr164bk-binder_cover",
+        "caption": "Actual English catalog details for BINDER_COVER.",
+        "sha256": "1cd0485ae0e7f0d10767f0c43d5930cf066b7852548513542d3f94763da881c1"
+      },
+      {
+        "test": "fr164bk-identity_pages",
+        "caption": "Actual English catalog details for IDENTITY_PAGES.",
+        "sha256": "e5835366cb3396d3186932bcbaa29354a10121cefbf9f484d25a263043a6e551"
+      },
+      {
+        "test": "fr164bk-grms",
+        "caption": "Actual English catalog details for GRMS.",
+        "sha256": "6af8e4f2602903b459508e51eb6aff03a4ade9883058e7de429f785b4daf3d72"
+      },
+      {
+        "test": "fr164bk-en-page-id-separator",
+        "caption": "Actual English metadata separates unmodified page IDs with a comma.",
+        "sha256": "97253d7bbd01564a145ed3cf2142f5e5842d213ec42989e61385a9d847350812"
+      },
+      {
+        "test": "fr164bk-fa-page-id-separator",
+        "caption": "Actual Persian metadata separates those same page IDs with Persian punctuation.",
+        "sha256": "543179af3f68f07151a429d117b83ae946f4f852d291fccc106a2874e4437db1"
+      }
+    ]
+  },
+  "source": "V583 native scans identified two authored issues in the ten detailed built-in sections: optional examples heading in Persian, and Persian separator between immutable page IDs in English. V584 exact isolated Chromium scan traversed all ten, no residual Persian system text in sampled catalog detail scopes, verified exact IDs with locale-specific separator, unchanged export fields/source/SQLite. No unexecuted app scope or owner release claimed.",
+  "files": [
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "af588edaa3a8c31c25492e1f850b12a6b8961f4d"
+    },
+    {
+      "path": "server/Frontend/src/legacy-surface.tsx",
+      "before": "1108b80790ac86667cc687c177ae24c8de48ba2d"
+    },
+    {
+      "path": "server/Editor/parts/scripts/v261-editorial-sections.js",
+      "before": "fa2cbf03cde95cc501aae2ca2f561a8ddce1c7be"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "e8f7419c113edc2866bac98687ad0135bcec5151"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "0d3b49797fb8fa9bf5a04f367533f47f1f4f37d5"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "a60cbb86434687e98f4694bf2cade7b73eaa73e9"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "ce03b667faed93c7fbe4aef38e230368c93dc18d"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bk-binder_cover.png",
+      "sha256": "1cd0485ae0e7f0d10767f0c43d5930cf066b7852548513542d3f94763da881c1",
+      "caption": "Actual English catalog details for BINDER_COVER."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bk-identity_pages.png",
+      "sha256": "e5835366cb3396d3186932bcbaa29354a10121cefbf9f484d25a263043a6e551",
+      "caption": "Actual English catalog details for IDENTITY_PAGES."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bk-grms.png",
+      "sha256": "6af8e4f2602903b459508e51eb6aff03a4ade9883058e7de429f785b4daf3d72",
+      "caption": "Actual English catalog details for GRMS."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bk-en-page-id-separator.png",
+      "sha256": "97253d7bbd01564a145ed3cf2142f5e5842d213ec42989e61385a9d847350812",
+      "caption": "Actual English metadata separates unmodified page IDs with a comma."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bk-fa-page-id-separator.png",
+      "sha256": "543179af3f68f07151a429d117b83ae946f4f852d291fccc106a2874e4437db1",
+      "caption": "Actual Persian metadata separates those same page IDs with Persian punctuation."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
