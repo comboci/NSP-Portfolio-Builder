@@ -1,0 +1,155 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "2c57627fa9c9725abd1ffa97bf3d0fb0ac18dc5b",
+  "timestamp": "2026-12-18T01:45:08.656Z",
+  "version": "V570",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "570.0.0",
+    "managedInputSha256": "d3aad8be702cfd02e1205c1d1d8a7fe395c9c3eead565d3a57681a1bc65f3a6b",
+    "editorInputSha256": "325aa31dcdc8c7e2220c1b86446921a40ab78d3a10294d8e4d126da226b8aa4e",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "3af0a8102ae4307c47bf7714b5d53f3772508339514663af72508283dff54dec"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "exactVersion": "V570",
+    "regressions": {
+      "112": {
+        "actualBrowser": true,
+        "appConfirmations": {
+          "en": "Confirm action\nThe entire workspace, including all projects and the shared library, will be replaced.\nReplace: پورتفولیوی NSP ← پورتفولیوی NSP\nTo add only one project, cancel and use Import Project.\nReplace the workspace?\nCancel\nConfirm",
+          "fa": "تأیید عملیات\nکل Workspace شامل همه پروژه‌ها و کتابخانه مشترک جایگزین می‌شود.\nجایگزینی: پورتفولیوی NSP ← پورتفولیوی NSP\nبرای افزودن تنها یک پروژه، انصراف دهید و از «ورود پروژه» استفاده کنید.\nجایگزینی انجام شود؟\nانصراف\nتأیید"
+        },
+        "unexpectedNativeDialogs": [],
+        "namedBackupCanceled": true,
+        "downloadedPortableBackup": true,
+        "englishRestoreCanceledWithoutWrite": true,
+        "persianRestoreExplicitlyApproved": true,
+        "restoredSyntheticTitle": true,
+        "sqliteRevisions": [
+          1,
+          3
+        ],
+        "storageIntegrity": "ok",
+        "startupRecoveryFaultInjection": [
+          {
+            "locale": "fa",
+            "visibleRecovery": true,
+            "http503InjectedOnLocalRead": true,
+            "sqliteUnchanged": true
+          },
+          {
+            "locale": "en",
+            "visibleRecovery": true,
+            "http503InjectedOnLocalRead": true,
+            "sqliteUnchanged": true
+          }
+        ]
+      },
+      "126": {
+        "actualBrowser": true,
+        "localeObservations": [
+          {
+            "locale": "ltr",
+            "head": "Pages\n+\nPages “پورتفولیوی اصلی”\n2 pages · Drag or use arrows to reorder",
+            "aria": "Add page",
+            "contextMenus": [],
+            "menuText": "صفحه 2\nRename page…Choose template from library…Copy to paste elsewhere\nPaper orientation\n✓PortraitLandscape\nPaper size\n✓A4A5A3\nCopyCutPasteDelete",
+            "menuLabels": [
+              "Rename page…",
+              "Choose template from library…",
+              "Copy to paste elsewhere",
+              "✓Portrait",
+              "Landscape",
+              "✓A4",
+              "A5",
+              "A3",
+              "Copy page below original",
+              "Cut page",
+              "Paste page after this page",
+              "Delete page"
+            ]
+          },
+          {
+            "locale": "rtl",
+            "head": "صفحات\n+\nصفحات «پورتفولیوی اصلی»\n2 صفحه · جابه‌جایی با کشیدن یا فلش‌ها",
+            "aria": "افزودن صفحه",
+            "contextMenus": [],
+            "menuText": "صفحه 1\nتغییر نام صفحه…انتخاب قالب از کتابخانه…کپی برای چسباندن در محل دیگر\nحالت کاغذ\n✓عمودیافقی\nاندازه کاغذ\n✓A4A5A3\nکپیبرشچسباندنحذف",
+            "menuLabels": [
+              "تغییر نام صفحه…",
+              "انتخاب قالب از کتابخانه…",
+              "کپی برای چسباندن در محل دیگر",
+              "✓عمودی",
+              "افقی",
+              "✓A4",
+              "A5",
+              "A3",
+              "کپی صفحه در زیر صفحهٔ اصلی",
+              "برش صفحه",
+              "چسباندن صفحه بعد از این صفحه",
+              "حذف صفحه"
+            ]
+          }
+        ],
+        "production": false
+      },
+      "097": {
+        "actualBrowser": true,
+        "componentEditorHeadingsAndBaseTypesLocalized": true,
+        "sameBaseTypeValues": [
+          "hotelText",
+          "hotelView",
+          "hotelGrid"
+        ],
+        "variantLabelsPreserved": true,
+        "unchangedSqliteAcrossLocaleSwitch": true,
+        "revisionMetadataScope": "table column and unchanged version; lifecycle and compare workflow are separate"
+      }
+    },
+    "output": [
+      {
+        "test": "fr164i-097-fr097-en-component-editor",
+        "caption": "English Component Editor headings, base types and separated user variant label.",
+        "sha256": "047983e66c73e100e83a55435d2f32cc2487401d86c7a3c1f8312234f902316e"
+      },
+      {
+        "test": "fr164i-112-fr112-en-confirmation",
+        "caption": "Actual localized workspace replacement confirmation and its consequences.",
+        "sha256": "de1880ed5fcca121db7e54b84aee10b8f054109ac5fab73e431c537b8e586187"
+      },
+      {
+        "test": "fr164i-126-fr126-ltr-page-menu",
+        "caption": "Actual thumbnail context menu in ltr",
+        "sha256": "656f7bd62df3ab80cd8a7cd0a6bd61852d5d9f84b894d86b3005fe1561f3840a"
+      }
+    ],
+    "production": false
+  },
+  "source": {
+    "scope": "Three additional native Chromium regressions on exact V570: editable Component Editor metadata and stored base type preservation, localized Ant recovery confirmations and read-only 503 startup failure (English Cancel did not change data; explicit Persian restore changed only intended synthetic state), and actual page thumbnail context controls. FR164 remains open and incomplete."
+  },
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164i-097-fr097-en-component-editor.png",
+      "sha256": "047983e66c73e100e83a55435d2f32cc2487401d86c7a3c1f8312234f902316e",
+      "caption": "English Component Editor headings, base types and separated user variant label."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164i-112-fr112-en-confirmation.png",
+      "sha256": "de1880ed5fcca121db7e54b84aee10b8f054109ac5fab73e431c537b8e586187",
+      "caption": "Actual localized workspace replacement confirmation and its consequences."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164i-126-fr126-ltr-page-menu.png",
+      "sha256": "656f7bd62df3ab80cd8a7cd0a6bd61852d5d9f84b894d86b3005fe1561f3840a",
+      "caption": "Actual thumbnail context menu in ltr"
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
