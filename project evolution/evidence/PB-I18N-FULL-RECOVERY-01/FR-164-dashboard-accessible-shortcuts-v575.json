@@ -1,0 +1,100 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "ef60474fee21895f5adefa8021917a8464b771f9",
+  "version": "V575",
+  "timestamp": "2026-12-18T04:09:44.724Z",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "575.0.0",
+    "managedInputSha256": "a7b72a1a9b203d5f23a4d312844530129b4140bfa36e11389efdb6d9027d36a1",
+    "editorInputSha256": "080f8c3d0fad9129d777883474bdc4ff32dd1da22c47ba7d0583df0f074c8c99",
+    "files": 16,
+    "runtime": "V575 Chromium and isolated SQLite evaluated separately",
+    "serverSha256": "614f1ab336997235b3d93addde336aef5246060817c618443646b3ce1bd27b1e"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "version": "V575",
+    "dashboardShortcutNavigation": true,
+    "decorativeIconExcludedFromEnglishAndPersianAccessibleName": true,
+    "destinationCount": 3,
+    "activeMenuAndExpectedControlForEach": true,
+    "sqliteUnchanged": true,
+    "production": false,
+    "output": [
+      {
+        "test": "fr164ah-dashboard-to-projects",
+        "caption": "English Dashboard shortcut navigated to Projects.",
+        "sha256": "776e25aebe0ebb0628b4bfda71bce97f8f9750888204d57878d358a2bb4a5acc"
+      },
+      {
+        "test": "fr164ah-dashboard-to-template-designer",
+        "caption": "English Dashboard shortcut navigated to Template designer.",
+        "sha256": "407f2ca43e746d4bae604b047e1f3b03f28217ff231c37a28e4e115b53ac713a"
+      },
+      {
+        "test": "fr164ah-dashboard-to-queries",
+        "caption": "English Dashboard shortcut navigated to Queries.",
+        "sha256": "bfcb6e62031939e3637e44b2e8902e859304cf2f349af602d7ba024590f96b87"
+      },
+      {
+        "test": "fr164ah-fa-dashboard-accessible-shortcut",
+        "caption": "Persian Dashboard; the decorative English folder icon is not part of the shortcut accessible name.",
+        "sha256": "4133826c8f41ee09af4b3473c759d5df3ce18c6cdefa077fb14e7f1773081048"
+      }
+    ]
+  },
+  "source": "Dashboard primary shortcut included the decorative Ant icon accessible label folder-open before visible text. Hide that one decorative SVG from the accessibility tree without removing the icon or changing routes.",
+  "files": [
+    {
+      "path": "server/Frontend/src/PortfolioApp.tsx",
+      "before": "87814a73252693ee84aae7e179da06acf1a9fa4e",
+      "after": "cc18e173d35d22c272a66c8ca9d72418860b2305"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "ee3ab3749c84672f2ec65ee69c6b51de687e64e8",
+      "after": "69bac9a39613563d3ce2605bfb0df3cb55e986b6"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "193520ed5ea09ea9d45917d6ccec74a86db84183",
+      "after": "9ca4be731e686d81b738d43f71b6a332ddb0e4fa"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "98c838e8b6e5da225fcc4714b80871f90ab6995d",
+      "after": "629ae2093220b382b0b43c7ba4b98fcae1c572ab"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "3dc09851b1b2133bec7415d1eb64ddd1375db97a",
+      "after": "caf1bf1b5ef1a57f800508d31c7af49383d7200e"
+    }
+  ],
+  "production": false,
+  "officeCalls": false,
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ah-dashboard-to-projects.png",
+      "sha256": "776e25aebe0ebb0628b4bfda71bce97f8f9750888204d57878d358a2bb4a5acc",
+      "caption": "English Dashboard shortcut navigated to Projects."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ah-dashboard-to-template-designer.png",
+      "sha256": "407f2ca43e746d4bae604b047e1f3b03f28217ff231c37a28e4e115b53ac713a",
+      "caption": "English Dashboard shortcut navigated to Template designer."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ah-dashboard-to-queries.png",
+      "sha256": "bfcb6e62031939e3637e44b2e8902e859304cf2f349af602d7ba024590f96b87",
+      "caption": "English Dashboard shortcut navigated to Queries."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ah-fa-dashboard-accessible-shortcut.png",
+      "sha256": "4133826c8f41ee09af4b3473c759d5df3ce18c6cdefa077fb14e7f1773081048",
+      "caption": "Persian Dashboard; the decorative English folder icon is not part of the shortcut accessible name."
+    }
+  ]
+}
