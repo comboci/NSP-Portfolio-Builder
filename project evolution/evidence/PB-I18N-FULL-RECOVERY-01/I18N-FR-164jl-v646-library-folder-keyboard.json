@@ -1,0 +1,36 @@
+{
+  "checkpoint": "FR-164jl",
+  "product": "4b20f486fffc233987e7190d3878452af5ea859b",
+  "description": "Exact V646 Chromium reproduced two keyboard defects in both locales: Enter opens folder menu and first item receives focus, but ArrowDown does not reach the second item and Escape closes without restoring the actual trigger. SQLite unchanged. Records defect only; FR-164 stays open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V646",
+    "keyboardCases": [
+      {
+        "locale": "en",
+        "arrowDownReachedNextItem": false,
+        "escapeRestoredTrigger": false
+      },
+      {
+        "locale": "fa",
+        "arrowDownReachedNextItem": false,
+        "escapeRestoredTrigger": false
+      }
+    ],
+    "sqliteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164jl-v646-library-folder-keyboard-en",
+        "caption": "Actual keyboard-open folder menu and current focus.",
+        "sha256": "a4e792e4d041fda06f4d1160662fa597cf026a83c0660d9554f9d10a11ceedce"
+      },
+      {
+        "test": "fr164jl-v646-library-folder-keyboard-fa",
+        "caption": "Actual keyboard-open folder menu and current focus.",
+        "sha256": "b00b6d1a46124db942f3a6bf957f39c84e5b0902c3bdbdcf7f8a7027cd6c40bb"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:37:23.228Z"
+}
