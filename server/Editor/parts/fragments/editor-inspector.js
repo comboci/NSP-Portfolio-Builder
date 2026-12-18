@@ -476,7 +476,7 @@
       out+='<p class="muted">'+(o.geCommonPin?'Pinned · v':'Live · v')+html(effective?.geRevision||1)+' — '+html(effective?.name||'تعریف ناموجود')+'</p>';
       if(active&&(!catalogContext(c)||V.editor.catalogDefinitionId?.()&&!V.nsp?.definitionEditor?.isDraft?.())){
        out+='<label>نسخهٔ کامپوننت</label><select data-ge04-component-version '+disabled+'>'+
-        revisions.map(v=>'<option value="'+v.revision+'">'+ 'v'+v.revision+(v.capturedAt?' · آرشیو':' · جاری')+'</option>').join('')+'</select>'+
+        revisions.map(v=>'<option value="'+v.revision+'" data-pb-revision-state="'+(v.capturedAt?'archived':'current')+'">'+ 'v'+v.revision+(v.capturedAt?' · آرشیو':' · جاری')+'</option>').join('')+'</select>'+
         '<button type="button" class="btn" data-ge04-component-link="pinned" '+disabled+'>سنجاق نسخهٔ انتخابی و وابستگی‌ها</button>'+
         (o.geCommonPin?'<button type="button" class="btn" data-ge04-component-link="live" '+disabled+'>اتصال به نسخه جاری</button>':'');
       }

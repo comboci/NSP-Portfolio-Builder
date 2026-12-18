@@ -1,0 +1,95 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "dec6349e0b8ffd2e7f7f0375e931313375b3140a",
+  "version": "V576",
+  "timestamp": "2026-12-18T04:31:12.491Z",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "576.0.0",
+    "managedInputSha256": "246d044c47afc587ff5d310326fcec14a9307727d4d9bc0bb3371bb467d16935",
+    "editorInputSha256": "9e670f827b61e9063cf6a78533148d71db75853fee136555cc4e903d83c72ce6",
+    "files": 16,
+    "runtime": "Real Chromium with isolated synthetic SQLite",
+    "serverSha256": "9effc7948231213f3e036970dbfa3b080d12a3d09eb186da850ea88064c2e7ce"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "version": "V576",
+    "actualPinPersisted": true,
+    "currentRevisionOptionBilingualValueStable": true,
+    "pinRootMatchesDefinition": true,
+    "geometryAndSourceDefinitionUnchanged": true,
+    "retainedOnReload": true,
+    "production": false,
+    "output": [
+      {
+        "test": "fr164ak-fa-current-version",
+        "caption": "Actual Persian current revision label; native value remains 1.",
+        "sha256": "2cef460c1882e3ec3e7d1d982d4d2e75b778d58357dc18869cffc053a0e47321"
+      },
+      {
+        "test": "fr164ak-pin-current-version",
+        "caption": "Actual component inspector before pinning its current revision.",
+        "sha256": "a2fe797311f0b922ef46a98d080f2e2b8152706d146541fa2d8ed527ce6b9f95"
+      },
+      {
+        "test": "fr164ak-pin-version-saved",
+        "caption": "Actual pinned instance with unchanged bounds and original definition.",
+        "sha256": "86dc044525f2f9cb61175e1d3b7653a3bef583fe7433aae972614e9f8ff24f41"
+      }
+    ]
+  },
+  "source": "Scoped numeric component revision state authored in editor and localized only in its React select. Actual EN Current and FA جاری remain native option value 1 through language roundtrip; source/bounds unchanged and independent pin/SQLite reload regression succeeds. Archived rendering has typed branch but no actual archive fixture claimed in this checkpoint.",
+  "files": [
+    {
+      "path": "server/Editor/parts/fragments/editor-inspector.js",
+      "before": "10fb9ee244d067abc8ce555eeb75606211354b1a",
+      "after": "1800f13f9d649c399362f35fe5cd9fc1b6d0460a"
+    },
+    {
+      "path": "server/Frontend/src/legacy-surface.tsx",
+      "before": "ff5ab253f8c99930723fdc299eb4bc058e2d57ca",
+      "after": "1108b80790ac86667cc687c177ae24c8de48ba2d"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "69bac9a39613563d3ce2605bfb0df3cb55e986b6",
+      "after": "b3830c62bed906b0a1a3612a971a789fe3007774"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "9ca4be731e686d81b738d43f71b6a332ddb0e4fa",
+      "after": "f19e7d02d48a9ef9ffff9ecca6c03182a60bd896"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "629ae2093220b382b0b43c7ba4b98fcae1c572ab",
+      "after": "337f26de7ef06e7c428abeb72ead2459af4cc71e"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "caf1bf1b5ef1a57f800508d31c7af49383d7200e",
+      "after": "8d0b82a838e5a24364c28b57070c114c4362e33c"
+    }
+  ],
+  "production": false,
+  "officeCalls": false,
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ak-fa-current-version.png",
+      "sha256": "2cef460c1882e3ec3e7d1d982d4d2e75b778d58357dc18869cffc053a0e47321",
+      "caption": "Actual Persian current revision label; native value remains 1."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ak-pin-current-version.png",
+      "sha256": "a2fe797311f0b922ef46a98d080f2e2b8152706d146541fa2d8ed527ce6b9f95",
+      "caption": "Actual component inspector before pinning its current revision."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ak-pin-version-saved.png",
+      "sha256": "86dc044525f2f9cb61175e1d3b7653a3bef583fe7433aae972614e9f8ff24f41",
+      "caption": "Actual pinned instance with unchanged bounds and original definition."
+    }
+  ]
+}
