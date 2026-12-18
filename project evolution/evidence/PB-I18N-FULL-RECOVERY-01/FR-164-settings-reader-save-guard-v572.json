@@ -1,0 +1,132 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "d57b45b51bf3a35b8e3682c93da164e59d1a41f9",
+  "timestamp": "2026-12-18T02:35:48.120Z",
+  "version": "V572",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "572.0.0",
+    "managedInputSha256": "61be88b98106aab87833c9c9eb4e68e2a9bb11f64f44d1bb99b83d96377a33aa",
+    "editorInputSha256": "0abfaa9aa506036aa5638516d05915fc63696c18f08c829fe5b33db8b8342acf",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "cd781ceaae19135e40614f5b5cf1f33ac1e2d1aa2ddd81a80543af925c192862"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "suite": {
+      "113": {
+        "actualBrowser": true,
+        "output": [
+          {
+            "test": "fr113-en-office-test",
+            "caption": "The app tested the isolated mock and did not save the connection.",
+            "sha256": "956a38dc177a7e2c287d5fe93dca1e0a387c38f9d001d2dff7eef9267ac54630"
+          },
+          {
+            "test": "fr113-fa-office-saved",
+            "caption": "Persian display shows only the saved mock connection status; no password is visible.",
+            "sha256": "5e88848e5b25a1cb5504934d82c02e03e3760bb403dd40886dc59fcfc4b00243"
+          }
+        ],
+        "mockOnly": true,
+        "usedRealOfficeConnectionController": true,
+        "realMockSchemaAndReadProbes": 3,
+        "testDidNotSave": true,
+        "saveThenPasswordCleared": true,
+        "localizedReloadAndSavedPasswordHint": true,
+        "realUserCredentialsUsed": false
+      },
+      "119": {
+        "actualBrowser": true,
+        "output": [
+          {
+            "test": "fr119-en-save-rejected",
+            "caption": "Isolated validation rejection is presented as save failed without mutating SQLite.",
+            "sha256": "e71b2531bc362aa555489dae9361ba51dc5e30e287215b033a3d56d0f6017f11"
+          }
+        ],
+        "nonConflictValidationRejectionWithoutWrite": true,
+        "httpStatus": 400,
+        "actualSQLite": true
+      },
+      "160": {
+        "actualBrowser": true,
+        "production": false,
+        "readerProjectsCount": 2,
+        "realSummaryStatus": 200,
+        "workspace": 403,
+        "backup": 403,
+        "namesPreserved": true,
+        "localePersists": true,
+        "isolated503": true,
+        "noProductWrites": true,
+        "output": [
+          {
+            "test": "fr160-reader-en",
+            "caption": "Reader summary defaults to English even in a browser with Persian locale.",
+            "sha256": "eb011d9f09dd0be30dce9af1c4a84e96b53d849bc6fb7e2d5b9c85c460bc76bc"
+          },
+          {
+            "test": "fr160-reader-fa",
+            "caption": "Live Persian reader view preserves the original project names and order.",
+            "sha256": "93e3cc62d1eaeb1dfda0d573bd5d647b5a8b4fc7af19524f032f5e1f915f70d6"
+          },
+          {
+            "test": "fr160-reader-fa-unavailable",
+            "caption": "Persian reader summary reports a deliberately simulated unavailable response.",
+            "sha256": "9a3227283eaba292428a37c993cdea67c4546b3de08d6fa44cd76e2fe4f6460d"
+          },
+          {
+            "test": "fr160-reader-en-unavailable",
+            "caption": "The same simulated unavailable state switches live to English.",
+            "sha256": "2c025d3e4dab5913594fd84d5b83e49f86f701f3750275569dd72499b602660d"
+          }
+        ]
+      }
+    },
+    "output": [
+      {
+        "test": "fr113-en-office-test",
+        "caption": "The app tested the isolated mock and did not save the connection.",
+        "sha256": "956a38dc177a7e2c287d5fe93dca1e0a387c38f9d001d2dff7eef9267ac54630",
+        "suite": "113"
+      },
+      {
+        "test": "fr119-en-save-rejected",
+        "caption": "Isolated validation rejection is presented as save failed without mutating SQLite.",
+        "sha256": "e71b2531bc362aa555489dae9361ba51dc5e30e287215b033a3d56d0f6017f11",
+        "suite": "119"
+      },
+      {
+        "test": "fr160-reader-en",
+        "caption": "Reader summary defaults to English even in a browser with Persian locale.",
+        "sha256": "eb011d9f09dd0be30dce9af1c4a84e96b53d849bc6fb7e2d5b9c85c460bc76bc",
+        "suite": "160"
+      }
+    ]
+  },
+  "source": "Native settings exercised tested/saved/reloaded/replaced/cleared mock connection and localized status. Actual HTTP 400 invalid isolated workspace save rejected; SQLite unchanged. Restricted Reader real summary with 2 projects and native 403 for workspace/backup; injected client-only 503 recovery. This is not whole FR164.",
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164s-fr113-en-office-test.png",
+      "sha256": "956a38dc177a7e2c287d5fe93dca1e0a387c38f9d001d2dff7eef9267ac54630",
+      "caption": "The app tested the isolated mock and did not save the connection."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164s-fr119-en-save-rejected.png",
+      "sha256": "e71b2531bc362aa555489dae9361ba51dc5e30e287215b033a3d56d0f6017f11",
+      "caption": "Isolated validation rejection is presented as save failed without mutating SQLite."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164s-fr160-reader-en.png",
+      "sha256": "eb011d9f09dd0be30dce9af1c4a84e96b53d849bc6fb7e2d5b9c85c460bc76bc",
+      "caption": "Reader summary defaults to English even in a browser with Persian locale."
+    }
+  ],
+  "production": false,
+  "officeCalls": false,
+  "loopbackOfficeMock": true
+}
