@@ -76,6 +76,18 @@ export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
   try{return localStorage.getItem('nsp-portfolio:menu-pinned')!=='false';}catch{return true;}
  });
  const [peek,setPeek]=useState(false),[mobileOpen,setMobileOpen]=useState(false);
+ const mobileOpener=useRef<HTMLElement|null>(null);
+ const mobileFocusPending=useRef(false);
+ const dismissMobileMenu=()=>{mobileFocusPending.current=true;setMobileOpen(false);};
+ const restoreMobileMenuFocus=(open:boolean)=>{
+  if(open||!mobileFocusPending.current)return;
+  requestAnimationFrame(()=>{
+   if(!mobileFocusPending.current)return;
+   mobileFocusPending.current=false;
+   const button=mobileOpener.current;
+   if(button?.isConnected&&button.getClientRects().length)button.focus({preventScroll:true});
+  });
+ };
  const collapsed=!navPinned&&!peek;
  const pinLabel=navPinned?t('جمع‌شدن خودکار منو'):t('ثابت کردن منو');
  const toggleMenu=()=>{setPeek(false);setNavPinned(!navPinned);
@@ -98,7 +110,7 @@ export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
    <div className="pb-menu-head">{!collapsed&&<strong>{t('منوی اصلی')}</strong>}<Button type="text" size="small" title={pinLabel} aria-label={pinLabel} aria-pressed={navPinned} onClick={toggleMenu} icon={navPinned?<PushpinFilled/>:<PushpinOutlined/>}/></div>
    {navigation}
   </Layout.Sider>
-  <Layout className="pb-workspace"><Layout.Header className="pb-header"><div className="pb-actions"><Button className="pb-mobile-trigger" icon={<MenuOutlined/>} onClick={()=>setMobileOpen(true)} aria-label={t('نمایش منو')}/><Typography.Text strong>Portfolio Builder</Typography.Text><Tag>V{storage.appVersion}</Tag></div><div className="pb-actions"><Tag color={receiptStatus.color} data-pb-storage-state={receiptStatus.state}>{t(receiptStatus.label)}</Tag>{runtime.services.session?.user&&<Typography.Text>{runtime.services.session.user}</Typography.Text>}<LanguageButton/><AccountLink runtime={runtime}/></div></Layout.Header>
+  <Layout className="pb-workspace"><Layout.Header className="pb-header"><div className="pb-actions"><Button className="pb-mobile-trigger" icon={<MenuOutlined/>} onClick={event=>{mobileOpener.current=event.currentTarget;mobileFocusPending.current=false;setMobileOpen(true);}} aria-expanded={mobileOpen} aria-haspopup="dialog" aria-label={t('نمایش منو')}/><Typography.Text strong>Portfolio Builder</Typography.Text><Tag>V{storage.appVersion}</Tag></div><div className="pb-actions"><Tag color={receiptStatus.color} data-pb-storage-state={receiptStatus.state}>{t(receiptStatus.label)}</Tag>{runtime.services.session?.user&&<Typography.Text>{runtime.services.session.user}</Typography.Text>}<LanguageButton/><AccountLink runtime={runtime}/></div></Layout.Header>
    <Layout.Content className="pb-content">
     {(storage.saveBlocked||storage.saveError)&&<Alert type="error" showIcon message={storage.saveBlocked?t('ذخیره مسدود است؛ دادهٔ فعلی را پیش از خروج حفاظت کنید.'):t('ذخیره تأیید نشد؛ تغییرات فعلی حفظ شده‌اند.')} description={storageDiagnosticText(String(storage.saveError||''),isEnglish())}/>}
     {storage.startupNotice&&<Alert type="warning" showIcon message={t(String(storage.startupNotice))}/>}
@@ -106,7 +118,7 @@ export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
     {auxiliary.map(node=><section className="pb-auxiliary" key={node.tagName+node.id}><Nodes nodes={[node]} runtime={runtime}/></section>)}
    </Layout.Content>
   </Layout>
-  <Drawer title={t('پورتفولیو')} placement={isEnglish()?'left':'right'} open={mobileOpen} width={280} onClose={()=>setMobileOpen(false)} getContainer={()=>runtime.portals} className="pb-navigation-drawer"><Menu mode="inline" selectedKeys={[route]} items={items} onClick={({key})=>void navigate(key)}/></Drawer>
+  <Drawer title={t('پورتفولیو')} placement={isEnglish()?'left':'right'} open={mobileOpen} width={280} onClose={dismissMobileMenu} afterOpenChange={restoreMobileMenuFocus} getContainer={()=>runtime.portals} className="pb-navigation-drawer"><Menu mode="inline" selectedKeys={[route]} items={items} onClick={({key})=>void navigate(key)}/></Drawer>
   {route==='preview'&&ready&&<PrintHelp/>}
   {runtime.services.standalone&&createPortal(<PrintHelp printOnly/>,runtime.printHost)}
   <LegacyDialogs runtime={runtime}/>

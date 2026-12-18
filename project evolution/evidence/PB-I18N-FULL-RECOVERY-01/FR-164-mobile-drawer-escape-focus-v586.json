@@ -1,0 +1,107 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "273d69fe1797befe8892cdd4682167a52d23c4cc",
+  "timestamp": "2026-12-18T07:44:50.773Z",
+  "version": "V586",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "586.0.0",
+    "managedInputSha256": "859fe2240328df65763de7ee15e6bbe44cf893f736ef6c4a647fe8830ca0589f",
+    "editorInputSha256": "ffe226ea75f40bcae0b5184dd80e75595a3c51c834b0610e2eac57569d22ebef",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "3fe3a4c6f9a7a180094b3c918050ea96343a1a466d0b6bfd9e7d4fac8db42794"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "englishMobileKeyboardMenu": true,
+    "escapeRestoredFocus": true,
+    "persianEscapeRestoredFocus": true,
+    "nextTabStayedInVisibleUI": true,
+    "keyboardNavigationReachedQueries": true,
+    "activeRouteRetained": true,
+    "noHorizontalDocumentOverflow": true,
+    "sqliteUnchanged": true,
+    "production": false,
+    "output": [
+      {
+        "test": "mobile-keyboard-focus-restored",
+        "caption": "Escape closed the Drawer and restored focus to its invoking menu button.",
+        "sha256": "f10dbd6ba9ff954a8b8b164ed48f46d28fd84f68e778712624b295fd3501ce1c"
+      },
+      {
+        "test": "mobile-keyboard-open-actions",
+        "caption": "English mobile menu and nested Actions group.",
+        "sha256": "da778709fea50ac2685c2e36466b6d47229b71d01370d16d3e587ba5c91c3730"
+      },
+      {
+        "test": "mobile-query-active-route",
+        "caption": "Reopened mobile menu in Queries: selected route remains Queries.",
+        "sha256": "18f58be841e60b9c1a93072ba7cd5d9b4fb17470a81182c86f9bf13f85c84709"
+      },
+      {
+        "test": "mobile-persian-menu-active-route",
+        "caption": "Persian RTL mobile Drawer showing the current Queries route.",
+        "sha256": "71716d43612d1bd91e9dcd2afdf7f925f469f363a0a6a3f262bf00e827c6b6df"
+      },
+      {
+        "test": "mobile-persian-focus-restored",
+        "caption": "Persian mobile menu button regains focus after Escape.",
+        "sha256": "1ff5bec0bb6e2d76ac681c5a49089b9279b858762f06ae5838e67d5386237581"
+      }
+    ]
+  },
+  "source": "Native Chromium at 390 px; V585 Escape closes mobile drawer but leaves its trigger unfocused. The drawer library restores the outer document active element, which is the ShadowRoot host, after its callback. V586 restores the connected and visible invoking control after dismissal animation and library focus handling; successful route choice retains normal navigation rather than forcing focus back to the trigger. Verified final ShadowRoot focus, visible next Tab, English keyboard Actions → Queries and active route re-opening, Persian RTL Escape, no horizontal document overflow and unchanged initialized SQLite workspace. No production, independent clean SQLite, no deploy.",
+  "files": [
+    {
+      "path": "deployment.manifest.json",
+      "before": "86dacb39d3d917faa315edf96bcd945007047cfd"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "53b1be4490d1b24490a82adf05e2adc790baa80a"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "03a11797912a0c0c32fee5d842d75082a8092a20"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "86fc44bc4826dcbe93781dfe64f88869ef569912"
+    },
+    {
+      "path": "server/Frontend/src/PortfolioApp.tsx",
+      "before": "cc18e173d35d22c272a66c8ca9d72418860b2305"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/mobile-keyboard-focus-restored.png",
+      "sha256": "f10dbd6ba9ff954a8b8b164ed48f46d28fd84f68e778712624b295fd3501ce1c",
+      "caption": "Escape closed the Drawer and restored focus to its invoking menu button."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/mobile-keyboard-open-actions.png",
+      "sha256": "da778709fea50ac2685c2e36466b6d47229b71d01370d16d3e587ba5c91c3730",
+      "caption": "English mobile menu and nested Actions group."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/mobile-query-active-route.png",
+      "sha256": "18f58be841e60b9c1a93072ba7cd5d9b4fb17470a81182c86f9bf13f85c84709",
+      "caption": "Reopened mobile menu in Queries: selected route remains Queries."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/mobile-persian-menu-active-route.png",
+      "sha256": "71716d43612d1bd91e9dcd2afdf7f925f469f363a0a6a3f262bf00e827c6b6df",
+      "caption": "Persian RTL mobile Drawer showing the current Queries route."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/mobile-persian-focus-restored.png",
+      "sha256": "1ff5bec0bb6e2d76ac681c5a49089b9279b858762f06ae5838e67d5386237581",
+      "caption": "Persian mobile menu button regains focus after Escape."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
