@@ -1,0 +1,32 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "observed": "Native Chromium/SQLite V616: activating Delete on newly added layer in either locale fired an actual browser confirm event, both in Persian, and dismissal left SQLite unchanged. Headless images show genuine application immediately before activation, not browser chrome. This is a confirmed gap, no fix yet.",
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V616",
+    "layerDeleteCancel": {
+      "en": [
+        "confirm",
+        "لایه «لایهٔ 2» و 0 آبجکت آن حذف شوند؟"
+      ],
+      "fa": [
+        "confirm",
+        "لایه «لایهٔ 2» و 0 آبجکت آن حذف شوند؟"
+      ]
+    },
+    "addedLayerAndSQLiteUnchanged": true,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fp-v616-native-layer-delete-en.png",
+        "sha256": "0c04e30a29e189be1cd453e163939c28971609e7257e3da97e3fd3408f96fe46"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fp-v616-native-layer-delete-fa.png",
+        "sha256": "185a064cfb7ab7f9c65b791a0ff402dd3cb61bce959cf9d00a4eb46e17eb42e9"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
