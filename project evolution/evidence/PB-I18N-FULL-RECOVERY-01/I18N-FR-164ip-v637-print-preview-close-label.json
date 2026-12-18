@@ -1,0 +1,61 @@
+{
+  "checkpoint": "FR-164ip",
+  "product": "3dcd8425ab52c4051798e6f484dc27def262667b",
+  "description": "Actual Chromium second consumer of shared legacy Modal: native Page Number setup from toolbox and Print Preview correctly exposes Close in EN and بستن in FA, with Escape focus restored to visible designer menu summary both times. Same saved number identity and exact SQLite from before preview, native print NOT_RUN.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "version": "V637",
+    "observedKeyboardBehavior": {
+      "en": {
+        "escapeClosed": true,
+        "visibleFocusDestination": "visible-design-menu-summary"
+      },
+      "fa": {
+        "escapeClosed": true,
+        "visibleFocusDestination": "visible-design-menu-summary"
+      }
+    },
+    "samePageNumberIdentityAfterClose": true,
+    "identicalSQLiteAfterPreview": true,
+    "nativePrintInvoked": false,
+    "screenshots": [
+      {
+        "test": "fr164ip-v637-draft-before-preview",
+        "caption": "Real Toolbox drag opens a Page Number configuration for the current page.",
+        "sha256": "acc7b5324262c7a140bf58de124a1548258ec4e1ea287f9fdeb3860b1503da01"
+      },
+      {
+        "test": "fr164ip-v637-number-before-preview",
+        "caption": "Saved number exists in the tray and on the selected page.",
+        "sha256": "2d531d3807b9a3f6bed390fdf955d7690bc7c78149fb68b6b3ee2984a93c3bda"
+      },
+      {
+        "test": "fr164ip-v637-native-print-preview",
+        "caption": "Real English Print Preview from the saved isolated page; print itself was not invoked.",
+        "sha256": "bfe4f1af2ed1baab31c71d3de9f0a60c86284fd1ab70a2deaecb5faacb175489"
+      },
+      {
+        "test": "fr164ip-v637-print-preview-keyboard-en",
+        "caption": "Actual print-preview focus before pressing Escape.",
+        "sha256": "068da5e660f2c028ac46c32199fc07264bad63bfdcbd8badff4e43fc0c0d8b8c"
+      },
+      {
+        "test": "fr164ip-v637-print-preview-restored-focus-en",
+        "caption": "Actual focus restored to visible preview trigger after Escape.",
+        "sha256": "8a21ace466893cc67dc208a71dd6474c366642d2e7b766eed06b36233adf5649"
+      },
+      {
+        "test": "fr164ip-v637-print-preview-keyboard-fa",
+        "caption": "Actual print-preview focus before pressing Escape.",
+        "sha256": "2f34d61437d10d6044693fa54d37e40716036d305576c165031146f94868ae30"
+      },
+      {
+        "test": "fr164ip-v637-print-preview-restored-focus-fa",
+        "caption": "Actual focus restored to visible preview trigger after Escape.",
+        "sha256": "d5d9bdd35d366c6fde740e68d9ab6f18c45f74ffebd8dc1b14dc5c2367e98bb5"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T22:29:43.287Z"
+}
