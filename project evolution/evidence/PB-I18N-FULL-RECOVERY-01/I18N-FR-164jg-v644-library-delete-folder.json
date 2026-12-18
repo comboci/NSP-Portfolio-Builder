@@ -1,0 +1,35 @@
+{
+  "checkpoint": "FR-164jg",
+  "product": "5f04f0ea76ec841a8fa54a71eae397182bdffa7b",
+  "description": "Confirmed product defect. In real V644 Chromium, deleting a synthetic folder from Image Library opens native confirm in both locales. Playwright captured actual native confirm events. Both cancelled without any changes; images-preserved wording present. Images show trigger, not browser chrome. No product fix in this checkpoint.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V644",
+    "observedNativeDeviceDialog": [
+      [
+        "confirm",
+        "Delete folder “FR164 Folder آزمایشی”? Its images will be preserved."
+      ],
+      [
+        "confirm",
+        "پوشه «FR164 Folder آزمایشی» حذف شود؟ تصاویر داخل آن حذف نمی‌شوند."
+      ]
+    ],
+    "dismissedBothWithoutSqliteWrite": true,
+    "screenshotShowsTriggerNotBrowserDialog": true,
+    "screenshots": [
+      {
+        "test": "fr164jg-v644-library-delete-folder-en",
+        "caption": "Image Library folder delete command that triggers the native confirmation.",
+        "sha256": "ce58ef55f48911ac95d34455ea65c60f33ecade21843ecb794e51adb974370e8"
+      },
+      {
+        "test": "fr164jg-v644-library-delete-folder-fa",
+        "caption": "Image Library folder delete command that triggers the native confirmation.",
+        "sha256": "f249b445b43b32f50288ef34735804d31c89ceac13e4b8a062f5bbd9dca01bcd"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:28:54.050Z"
+}
