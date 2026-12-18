@@ -1,0 +1,38 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "observed": "Native Chromium/SQLite V614: thumbnail Delete prompts localized Ant Popconfirm, not window.confirm, in both languages. Cancel in each locale preserved total page count and all workspace/page overlay bytes. Positive deletion and locked-page denial not covered here.",
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V614",
+    "pageDeleteCancellationBothLanguages": {
+      "en": {
+        "appDialog": "Delete this page?\nCancel\nDelete",
+        "buttons": [
+          "Cancel",
+          "Delete"
+        ]
+      },
+      "fa": {
+        "appDialog": "این صفحه حذف شود؟\nانصراف\nحذف",
+        "buttons": [
+          "انصراف",
+          "حذف"
+        ]
+      }
+    },
+    "pageCountAndSQLiteUnchanged": true,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fi-v614-page-delete-en.png",
+        "sha256": "b67382a50b9693f03e4f582f93e4f46743e86d020bd68bfa7c051bf7a3af7902"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fi-v614-page-delete-fa.png",
+        "sha256": "4623e29b63d2c4906bbb775233f444248d8cf8fdbbb90c63c322cb8c7b9f664e"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
