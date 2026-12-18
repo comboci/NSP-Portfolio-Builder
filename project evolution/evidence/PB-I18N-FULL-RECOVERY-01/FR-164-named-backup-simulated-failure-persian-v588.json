@@ -1,0 +1,44 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "40b64738ac5ca1b7abcb372f49194d2b20282c48",
+  "timestamp": "2026-12-18T08:23:52.922Z",
+  "version": "V588",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "588.0.0",
+    "managedInputSha256": "d59c6ce0768488459e5c79fff0774320cd203ad0d9de436121c0407fbf034f2a",
+    "editorInputSha256": "84c3dcc8cb9dadb64c8af3975bd6dd79ca6e312d012d6bd91e4d45815c9fd707",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "510147bcd4db8b4b9bab737c0587ea5d0f053bf012d201db3623ce1254629f9e"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "persianBackupFailurePrefix": true,
+    "technicalCodePreserved": true,
+    "failedBackupNotPersisted": true,
+    "documentUnchanged": true,
+    "feedback": "بکاپ نام‌دار ایجاد نشد؛ WRITE_UNCERTAIN: The server did not confirm the outcome (HTTP 503).",
+    "explicitRetry": "NOT_RUN",
+    "production": false,
+    "output": [
+      {
+        "test": "fr164by-named-backup-failure",
+        "caption": "Persian product message after an isolated simulated backup API error; the technical code remains visible.",
+        "sha256": "2efecfadebbade6a82b96d5c82caf469a4b6cddfc871b7e990fc229953661d08"
+      }
+    ]
+  },
+  "source": "Verified exact V588 Chromium and fresh isolated SQLite. Simulated 503 on named-backup creation in Persian RTL. Confirmed Persian authored prefix with original technical WRITE_UNCERTAIN / HTTP 503, no failed backup row, unchanged logical document except existing timestamp, SQL integrity. Scope only error presentation and absence of a write; explicit retry/reload was not part of this accepted witness.",
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164by-named-backup-failure.png",
+      "sha256": "2efecfadebbade6a82b96d5c82caf469a4b6cddfc871b7e990fc229953661d08",
+      "caption": "Persian product message after an isolated simulated backup API error; the technical code remains visible."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
