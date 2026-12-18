@@ -1,0 +1,37 @@
+{
+  "checkpoint": "FR-164jc",
+  "product": "fe189f3fc4a2dbdacf3683e0047e51917f50053c",
+  "description": "Real Chromium verified the three authorized synthetic Catalog Sections schema errors (wrong count, duplicate IDs, empty page reference) in English and Persian. Error status was accessible; original export and isolated SQLite were unchanged. Retains technical section IDs and keeps FR-164 open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V642",
+    "schemaCases": [
+      "count",
+      "duplicate",
+      "page"
+    ],
+    "localizedStatusENFA": true,
+    "originalExportBytesUnchanged": true,
+    "sqliteUnchanged": true,
+    "noNativeDialog": true,
+    "screenshots": [
+      {
+        "test": "fr164jc-v642-catalog-schema-en-duplicate",
+        "caption": "Duplicate or unknown section IDs.",
+        "sha256": "df3455609dc8d5a5496537eb29eeb0a651ef9c1e534be4c4cce4cf5b40eabd61"
+      },
+      {
+        "test": "fr164jc-v642-catalog-schema-en-page",
+        "caption": "Page IDs in section BINDER_COVER must be a list of nonempty strings.",
+        "sha256": "1a0c2a68c3ae141a757b2aca7c9c797cbac371150024f7d2f4c1cc5f1adc8ccc"
+      },
+      {
+        "test": "fr164jc-v642-catalog-schema-fa-page",
+        "caption": "شناسه‌های صفحه در سکشن BINDER_COVER باید فهرست متن‌های غیرخالی باشند.",
+        "sha256": "ec1f746b6ff0b4436e3155967eb4c85d3c818ec89ffb5e3dd76feaec8528572d"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:23:07.562Z"
+}
