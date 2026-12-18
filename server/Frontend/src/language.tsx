@@ -1905,7 +1905,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const workChrome='.work-research .work-tabs,.work-research .work-tabs button,.work-research .toolbar button,.work-research label:has(>input[type=search]),.work-research input[type=search],.work-research .work-catalog-grid th,.work-research :is([data-pb-work-count],[data-pb-work-primary-count],[data-pb-work-source-kind],[data-pb-work-section-copy],[data-pb-work-feature-ui],[data-pb-work-firm-counts],[data-pb-work-ui-note],.work-note,.work-note > a)';
  const historyChrome='[data-v91-history] :is([data-pb-history-label],[data-pb-history-action],[data-pb-history-scope],[data-pb-history-applied])';
  const layerEye='[data-v20-layer-header] [data-pb-layer-caption]';
- const layerChrome='[data-v13-layer-list] :is([data-pb-layer-root],[data-pb-layer-count],span[data-pb-layer-system-default],.v20-layer-tools button span,.v20-layer-hint,.v20-layer-heading button.danger)';
+ const layerChrome='[data-v13-layer-list] :is([data-pb-layer-root],[data-pb-layer-count],span[data-pb-layer-system-default],span[data-pb-layer-generated-en],.v20-layer-tools button span,.v20-layer-hint,.v20-layer-heading button.danger)';
  const layerObjectControl='[data-v20-object-row] [data-pb-layer-object-name]';
  const selectors=en?[tools,workChrome,historyChrome,layerChrome,layerEye,layerObjectControl,templateSearch,imageEditor,imageCount,styleLibraryGuide,styleLibraryField,styleWeightOptions,styleLibraryActions,styleEmpty,styleNameExample,fontPicker,componentLifecycle,nspEditorLabel,componentCardTooltip,componentHelp,componentActions,componentStatuses,'.v353-components-library [data-library-copy-status]',componentsCount,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'button[data-v268-import-zip]', '.v275-leave-dialog :is([data-v275-leave-message][data-pb-leave-name-en],p.muted)', '.v88-empty-pages > p,.v88-empty-pages > button[data-v13-action=project-pages-back]','.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools+','+imageCount+','+imageEditor+','+builtinComponentName+','+nspEditorBase;
  // Treat every authored editing subtree as content, including empty and
@@ -2186,6 +2186,7 @@ function translateTools(host:HTMLElement,en:boolean){
   }
   if(en&&el instanceof HTMLElement&&el.matches(layerChrome)){
    if(el.matches('span[data-pb-layer-system-default]'))return 'Default layer';
+   if(el.matches('span[data-pb-layer-generated-en]'))return el.dataset.pbLayerGeneratedEn??label;
    const {pbLayerRoot:scope,pbLayerOwner:owner,pbLayerCount:count,pbLayerSelection:selection}=el.dataset;
    const scopes:Readonly<Record<string,string>>={page:'Page',template:'Template',component:'Component'};
    if(scope&&Object.hasOwn(scopes,scope))return scopes[scope]+' · '+(owner||'Unnamed');
@@ -2238,7 +2239,7 @@ function translateTools(host:HTMLElement,en:boolean){
     const translated=en&&el instanceof HTMLElement&&el.matches(layerObjectControl)
      ?(el.dataset.v13Action==='rename-object'?'Rename':el.getAttribute('aria-pressed')==='true'?'Unlock':'Lock')+(attr==='title'?' object':' '+(el.dataset.pbLayerObjectName||'object'))
      :en&&el instanceof HTMLElement&&el.matches(layerEye)
-     ?(el.getAttribute('aria-pressed')==='true'?'Hide ':'Show ')+(attr==='title'?'layer':el.hasAttribute('data-pb-layer-system-default')?'default layer':el.dataset.pbLayerCaption??'layer')
+     ?(el.getAttribute('aria-pressed')==='true'?'Hide ':'Show ')+(attr==='title'?'layer':el.hasAttribute('data-pb-layer-system-default')?'default layer':el.dataset.pbLayerGeneratedEn??el.dataset.pbLayerCaption??'layer')
      :en&&attr==='aria-label'&&el instanceof HTMLElement&&el.hasAttribute('data-pb-portfolio-more')
      ?'More portfolio actions: '+(el.dataset.pbPortfolioMore??'')
      :en&&attr==='aria-label'&&el.matches(designerA11y)?designerA11yEn.get(value)??value

@@ -1134,9 +1134,13 @@
     const add='<div class="v20-layer-tools"><button type="button" class="btn" data-v13-action="new-layer" '+(locked(c)?'disabled':'')+'>'+uiIcon('add','+')+'<span>لایهٔ جدید</span></button><span class="muted" data-pb-layer-count="'+layers.length+'" data-pb-layer-selection="'+chosen.size+'">'+layers.length+' لایه'+(chosen.size?' · '+chosen.size+' انتخاب':'')+'</span></div>';
     const rows=layers.slice().reverse().map(layer=>{
       const token=layerToken(layer),children=doc.objects.filter(o=>o.layerKey===token&&ownObject(c,o)),visible=layer.visible!==false;
+      const source=Array.isArray(r.layers)?r.layers.find(item=>item?.id===layer.id):null;
+      const hint=source?.pbGeneratedLayerName;
+      const generated=hint?.v===1&&hint.id===layer.id&&Number.isSafeInteger(hint.ordinal)&&hint.ordinal>0&&layer.name==='لایهٔ '+hint.ordinal?'Layer '+hint.ordinal:'';
+      const textMarker=generated?' data-pb-layer-generated-en="'+html(generated)+'"':'';
       const systemDefault=ownLayer(c,layer)&&layer.id==='default'&&!(Array.isArray(r.layers)&&r.layers.some(item=>item?.id==='default'));
       const defaultMarker=systemDefault?' data-pb-layer-system-default':'';
-      const heading='<div class="v20-layer-heading" data-v20-layer-header="'+html(token)+'"><button type="button" class="v20-eye" data-v13-action="toggle-layer-visible" data-v13-id="'+html(token)+'" data-pb-layer-caption="'+html(layer.name)+'"'+defaultMarker+' title="'+(visible?'پنهان‌کردن لایه':'نمایش لایه')+'" aria-label="'+(visible?'پنهان‌کردن ':'نمایش ')+html(layer.name)+'" aria-pressed="'+visible+'" '+(locked(c)?'disabled':'')+'>'+uiIcon(visible?'eye':'eye-closed',visible?'◉':'○')+'</button><button type="button" class="v20-layer-select" data-v13-action="select-layer" data-v13-id="'+html(token)+'">'+uiIcon('layers','▤')+'<span'+defaultMarker+'>'+html(layer.name)+'</span></button><small>'+children.length+'</small><button type="button" class="btn danger" data-v13-action="delete-layer" data-v13-id="'+html(token)+'" '+(locked(c)?'disabled':'')+'>حذف</button></div>';
+      const heading='<div class="v20-layer-heading" data-v20-layer-header="'+html(token)+'"><button type="button" class="v20-eye" data-v13-action="toggle-layer-visible" data-v13-id="'+html(token)+'" data-pb-layer-caption="'+html(layer.name)+'"'+defaultMarker+textMarker+' title="'+(visible?'پنهان‌کردن لایه':'نمایش لایه')+'" aria-label="'+(visible?'پنهان‌کردن ':'نمایش ')+html(layer.name)+'" aria-pressed="'+visible+'" '+(locked(c)?'disabled':'')+'>'+uiIcon(visible?'eye':'eye-closed',visible?'◉':'○')+'</button><button type="button" class="v20-layer-select" data-v13-action="select-layer" data-v13-id="'+html(token)+'">'+uiIcon('layers','▤')+'<span'+defaultMarker+textMarker+'>'+html(layer.name)+'</span></button><small>'+children.length+'</small><button type="button" class="btn danger" data-v13-action="delete-layer" data-v13-id="'+html(token)+'" '+(locked(c)?'disabled':'')+'>حذف</button></div>';
       const objectsHtml=v90LayerRows(c,children,chosen,visible);
       return '<section class="v20-layer-block '+(active&&layerToken(active)===token?'is-active ':'')+(!visible?'is-hidden':'')+'" data-v20-layer-row="'+html(token)+'" draggable="'+!locked(c)+'">'+heading+'<div class="v20-layer-objects">'+(objectsHtml||'<p class="muted v20-empty-layer">لایه خالی است؛ عنصر را اینجا رها کنید.</p>')+'</div></section>';
     }).join('');
@@ -1168,7 +1172,8 @@
   function addLayer(c){
     if(!c||locked(c))return;const before=objectSnapshot(c),doc=documentFor(c),r=record(c,true),id='layer-'+uid();
     if(!Array.isArray(r.layers))r.layers=[];
-    const layer={id,name:'لایهٔ '+(V.pageScene.ownLayers(r,c.type).length+1),visible:true};r.layers.push(layer);
+    const ordinal=V.pageScene.ownLayers(r,c.type).length+1;
+    const layer={id,name:'لایهٔ '+ordinal,visible:true,pbGeneratedLayerName:{v:1,id,ordinal}};r.layers.push(layer);
     const token=layerToken({origin:c.type,ownerId:c.id,id});r.layerOrder=(doc.layers||[]).map(layerToken).concat(token);
     clearSelection(c);E.activeLayers.set(key(c),token);E.selectedLayers.set(key(c),token);commit(c,before,true);
     // Stay in the Layers panel; renaming remains optional through its properties.
@@ -1179,7 +1184,9 @@
     if(property==='name'){value=String(value).trim();if(!value&&!reset)return false;}else value=!!value;
     if(!ownLayer(c,layer))return false;
     const before=objectSnapshot(c);
-    writableOwnLayer(c,layer)[property]=value;
+    const persistedLayer=writableOwnLayer(c,layer);
+    if(property==='name'&&persistedLayer.name!==value)delete persistedLayer.pbGeneratedLayerName;
+    persistedLayer[property]=value;
     const prior=E.propertyEdit,same=!!liveElement&&prior&&prior.element===liveElement&&prior.context===key(c)&&prior.objectId==='@layer:'+token&&prior.property===property;
     E.propertyEdit=liveElement?{element:liveElement,context:key(c),objectId:'@layer:'+token,property,epoch:E.epoch}:null;
     if(JSON.stringify(before)===JSON.stringify(objectSnapshot(c)))return true;

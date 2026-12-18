@@ -1,0 +1,75 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "observed": "Exact sealed V616, native Chromium and isolated SQLite. UI-created layer generated EN Layer 2 and Hide Layer 2; FA canonical name retained, locale switch produces no SQLite change. Real Properties rename away then explicitly enter identical old Persian name preserves user-entered raw text in English and removes provenance marker from SQLite. No historical-name migration.",
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V616",
+    "runResults": [
+      {
+        "actualBrowser": true,
+        "version": "V616",
+        "generatedLayerUI": {
+          "en": {
+            "displayedName": "Layer 2",
+            "eyeAria": "Hide Layer 2"
+          },
+          "fa": {
+            "displayedName": "لایهٔ 2",
+            "eyeAria": "پنهان‌کردن لایهٔ 2"
+          }
+        },
+        "storedLayerKeys": [
+          "id",
+          "name",
+          "pbGeneratedLayerName",
+          "visible"
+        ],
+        "storedName": "لایهٔ 2",
+        "unchangedAcrossLocale": true,
+        "screenshots": [
+          {
+            "test": "fr164fm-v616-generated-layer-en",
+            "caption": "Name and accessible visibility label for an actual new layer.",
+            "sha256": "0c04e30a29e189be1cd453e163939c28971609e7257e3da97e3fd3408f96fe46"
+          },
+          {
+            "test": "fr164fm-v616-generated-layer-fa",
+            "caption": "Name and accessible visibility label for an actual new layer.",
+            "sha256": "185a064cfb7ab7f9c65b791a0ff402dd3cb61bce959cf9d00a4eb46e17eb42e9"
+          }
+        ]
+      },
+      {
+        "actualBrowser": true,
+        "version": "V616",
+        "appGeneratedCaptionLocalized": true,
+        "authoredIdenticalCaptionRetained": true,
+        "persistedMarkerClearedOnRename": true,
+        "screenshots": [
+          {
+            "test": "fr164fn-v616-authored-layer-en",
+            "caption": "Identical authored Persian text remains Persian in English mode.",
+            "sha256": "b3a2d29cd56bfa82eb3390a884f9bc4d44e8775e53f9071e7b2219148877774f"
+          }
+        ]
+      }
+    ],
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fm-v616-generated-layer-en.png",
+        "sha256": "0c04e30a29e189be1cd453e163939c28971609e7257e3da97e3fd3408f96fe46"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fm-v616-generated-layer-fa.png",
+        "sha256": "185a064cfb7ab7f9c65b791a0ff402dd3cb61bce959cf9d00a4eb46e17eb42e9"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fn-v616-authored-layer-en.png",
+        "sha256": "b3a2d29cd56bfa82eb3390a884f9bc4d44e8775e53f9071e7b2219148877774f"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
