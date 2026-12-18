@@ -1,0 +1,64 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "f91363e44cea8491c87211a7cb982854a18036d1",
+  "timestamp": "2026-12-18T08:34:58.804Z",
+  "version": "V589",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "589.0.0",
+    "managedInputSha256": "faba553be569e1b17ac4b42449c9d8b1b5beec0b9e9f933227d21d83ec4834ce",
+    "editorInputSha256": "26325d8098a165bddc9640aa3cf833250aca304d648696d08f14120aad9c6399",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "42ae92ae321b27f771c774d38c6e2ba7f1024d26bde049b305a340ad265073cd"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "malformedJsonRejectedBeforeConfirmation": true,
+    "noWorkspaceWrite": true,
+    "workspaceUnchanged": true,
+    "localizedEnglish": true,
+    "feedback": "Restore file import did not complete. Unexpected end of JSON input",
+    "production": false,
+    "output": [
+      {
+        "test": "fr164bz-invalid-restore-rejected",
+        "caption": "Actual application feedback when a disposable invalid JSON backup is selected.",
+        "sha256": "631331774787cbecb62e6fe0abc2e34cd67d073375fb2a2921f1750dddcbf145"
+      }
+    ]
+  },
+  "source": "Exact V588 Chromium isolated baseline: routine truncated JSON backup selection was safely rejected before confirmation, with no workspace mutation, but the source Persian prefix was visible in English. V589 chooses the existing locale for the same prefix without changing parser, replacement, validation, or technical detail. Actual Chromium selects the same ordinary incomplete local JSON and verifies English message, no confirmation or mutation, exact SQLite version and payload hash unchanged. Persian runtime branch was not rerun in this witness. No production.",
+  "files": [
+    {
+      "path": "deployment.manifest.json",
+      "before": "65d7f8376384585c177a171d8a3d72654914889d"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "bffd4f7c2cba6e7f7b49b5354736a44616747636"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "f7c4a19c1c5f183411a8771f71bd96eb654bc96b"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "a241d27780ee0997f9516f385c46a7628202436b"
+    },
+    {
+      "path": "server/Editor/parts/scripts/v74-storage.js",
+      "before": "6f3d055e914a176666c508531cb207af99c0975a"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bz-invalid-restore-rejected.png",
+      "sha256": "631331774787cbecb62e6fe0abc2e34cd67d073375fb2a2921f1750dddcbf145",
+      "caption": "Actual application feedback when a disposable invalid JSON backup is selected."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

@@ -610,7 +610,7 @@ importData=async function(event){
      alert(message+'\n'+String(error?.message||error));
     }
    }
- }catch(e){alert('ورود فایل کامل نشد؛ '+String(e?.message||e));}
+ }catch(e){alert(recoveryText('ورود فایل کامل نشد؛ ','Restore file import did not complete. ')+String(e?.message||e));}
 };
 function backupPayload(){v78SyncGlobal();v13SyncPages();return JSON.stringify(state);}
 const settingsBefore=settingsView;settingsView=function(){return settingsBefore()+'<div class="panel"><h3>Backup / Restore</h3><div class="toolbar"><button class="btn" onclick="download()">Backup قابل‌انتقال JSON + تصاویر</button><button class="btn" onclick="document.getElementById(\'importFile\').click()">بازیابی کل Workspace از JSON</button><button class="btn" onclick="V13.createBackup()">پشتیبان نام‌گذاری‌شده</button><button class="btn" onclick="V13.exportDraft()">خروجی پیش‌نویس JSON (غیر Recovery)</button><button class="btn" onclick="V13.restoreBackup()">بازیابی پشتیبان</button></div></div>';};
