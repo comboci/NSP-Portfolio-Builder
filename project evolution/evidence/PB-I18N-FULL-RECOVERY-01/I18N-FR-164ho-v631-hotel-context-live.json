@@ -1,0 +1,26 @@
+{
+  "checkpoint": "FR-164ho",
+  "product": "959b35e69fd9308948f78b6d500c8aaf64174290",
+  "description": "Actual exact V631 Chromium + isolated SQLite with actual Portfolio Office adapter and localhost synthetic HTTP stub. Started static saved snapshot, native mode change to Live caused real new query activity and fresh loadedAt with exactly three eligible rows. Selected query identity/profile stays same and live mode persists over EN→FA and reload. Five total simulator query records in complete scenario, not five mode-switch requests. No real Office. FR-164 remains open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "version": "V631",
+    "nativeStaticToLiveTriggersRealMockRefreshAndPersists": true,
+    "actualMockQueryCount": 5,
+    "persistedInSqlite": true,
+    "screenshots": [
+      {
+        "test": "fr164ho-v631-hotel-context-live-en",
+        "caption": "Actual live mode triggers one fresh mock read for the same query",
+        "sha256": "9c627ed8a563cb1f6a9059901beb480cdb2a2ed737f15834004c95d6bb4da2c6"
+      },
+      {
+        "test": "fr164ho-v631-hotel-context-live-fa",
+        "caption": "Live mode and saved query profile preserved across language switching",
+        "sha256": "5d885b0ef24426bc42c478e304b294fb84210e7e57dae2268aa4b78c797f7d6b"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T21:02:59.680Z"
+}
