@@ -1,0 +1,43 @@
+{
+  "mission": "PB-I18N-FULL-RECOVERY-01",
+  "task": "I18N-FR-164",
+  "checkpoint": "FR164dq",
+  "version": "V600",
+  "status": "IN_PROGRESS",
+  "sourceSHA": "2eb6f1704cf35ac2dbe72a3b03f6f9d0782cdba5",
+  "outcome": "FINDING",
+  "finding": "Actual Chromium showed that the status element is replaced at both transitions in EN and FA. After successful file replacement, the message remained Persian in English mode. No screen-reader speech was tested.",
+  "guidance": "https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA22.html#tests",
+  "productionChanged": false,
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V600",
+    "statusNode": [
+      {
+        "locale": "en",
+        "nodePersistedOnError": false,
+        "nodePersistedOnRecovery": false,
+        "successLanguage": "fa"
+      },
+      {
+        "locale": "fa",
+        "nodePersistedOnError": false,
+        "nodePersistedOnRecovery": false,
+        "successLanguage": "fa"
+      }
+    ],
+    "screenReaderSpeech": "NOT_RUN",
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164dq-v600-live-node-error-en.png",
+        "sha256": "c645e931ed13dee431986a9d5a6c9c43f2af4be48585d95d38f2f995d049e4a3"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164dq-v600-live-node-error-fa.png",
+        "sha256": "5fca59156be6a1317d57f190ff6633237e2d3e9209b59b5e929878ef88656aa9"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
