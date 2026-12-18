@@ -90,7 +90,9 @@ function imagePanel(o,off){
  const b=o.nspBinding,ct=collections(p).filter(x=>x.type==='logo'&&x.entries.length);
  const f=make('fieldset',{class:'nsp-property',...(off?{disabled:''}:{})},[make('legend',{text:'Image Source'})]);
  field(f,'منبع',selector([['library','Image Library'],['control','Data Control']],b?'control':'library',null,{'data-nsp-image-source':''}));
- if(b){field(f,'Logo',selector(ct.map(x=>[x.id,x.name]),b.controlId,null,{'data-nsp-image-control':''}));
+ if(b){const logo=selector(ct.map(x=>[x.id,x.name]),b.controlId,null,{'data-nsp-image-control':''});
+  for(const option of logo.options)if(ct.some(c=>c.id===option.value&&N.systemControlName(c)))option.setAttribute('data-pb-system-image-logo','');
+  field(f,'Logo',logo);
   field(f,'Variant',selector((ct.find(c=>c.id===b.controlId)?.entries||[]).map(x=>[x.id,x.name]),b.variantId,null,{'data-nsp-image-variant':''}));}
  else if(!ct.length)f.append(make('small',{text:'ابتدا یک Logo و نسخهٔ لوگو به سینی اضافه کنید.'}));return f.outerHTML;
 }

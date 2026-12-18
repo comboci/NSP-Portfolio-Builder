@@ -1,4 +1,4 @@
-import {t,isEnglish,officeText,LanguageSettings,portfolioPageCount,systemChromeText,bundledCatalogEnglish} from './language';
+import {t,isEnglish,officeText,LanguageSettings,portfolioPageCount,systemChromeText,systemDataControlDisplay,bundledCatalogEnglish} from './language';
 import React,{useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {createPortal} from 'react-dom';
 import {Alert,AutoComplete,Button,Checkbox,Collapse,Form,Input,InputNumber,Menu,Modal,Radio,Select,Slider,Table,Tag,Typography} from 'antd';
@@ -106,7 +106,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
  if(node instanceof HTMLSelectElement){
   return <Select ref={ref} id={visibleId} aria-label={title} disabled={node.disabled} showSearch optionFilterProp="label" mode={node.multiple?'multiple':undefined}
    value={node.multiple?[...node.selectedOptions].map(x=>x.value):node.value} style={{minWidth:100,width:'100%'}}
-   options={[...node.options].map(o=>({value:o.value,label:isEnglish()&&node.hasAttribute('data-ge04-component-version')&&/^\d+$/.test(o.value)&&(o.dataset.pbRevisionState==='current'||o.dataset.pbRevisionState==='archived')?
+   options={[...node.options].map(o=>({value:o.value,label:node.hasAttribute('data-nsp-image-control')&&o.hasAttribute('data-pb-system-image-logo')?systemDataControlDisplay(o.text):isEnglish()&&node.hasAttribute('data-ge04-component-version')&&/^\d+$/.test(o.value)&&(o.dataset.pbRevisionState==='current'||o.dataset.pbRevisionState==='archived')?
     'v'+o.value+(o.dataset.pbRevisionState==='archived'?' · Archived':' · Current'):isEnglish()&&node.hasAttribute('data-ge09-filter')&&Object.hasOwn(diagnosticsLabels,o.value)?diagnosticsLabels[o.value]:node.hasAttribute('data-ge09-scan-page')&&!o.value?t(o.text):node.matches('[onchange*="v82SetPrintOption"],[onchange*="V13.media.adjust"],[onchange*="V13.media.fit"],[data-ge09-filter],[data-ge08-field="preset"],[data-nsp-page-number-visibility],[data-work-download-scope]')?t(o.text):o.text,disabled:o.disabled||o.hidden}))} onChange={commit}/>;
  }
  if(node instanceof HTMLTextAreaElement)return <Input.TextArea ref={ref} defaultValue={originalText()} disabled={node.disabled} readOnly={node.readOnly} rows={node.rows||3} maxLength={node.maxLength>0?node.maxLength:undefined} placeholder={t(node.placeholder)} aria-label={title} onChange={e=>textInput(e.target.value)} onBlur={()=>runtime.fire(node,'change')} onKeyDown={keyboard} onKeyUp={keyboard}/>;

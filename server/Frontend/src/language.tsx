@@ -1323,6 +1323,10 @@ function setLanguage(next:boolean,persist=true){
  listeners.forEach(fn=>fn());
 }
 export function isEnglish(){return english;}
+const dataControlNamesFa:Readonly<Record<string,string>>={'Hotel Logos':'نشان هتل‌ها','System Logos':'نشان سیستم‌ها','Hotel Context':'زمینهٔ هتل'};
+export function systemDataControlDisplay(name:string,en=english){
+ return en||!Object.hasOwn(dataControlNamesFa,name)?name:dataControlNamesFa[name];
+}
 // These formatters accept user names as literal parameters, never dictionary keys.
 export function projectFormText(kind:'portfolio-export'|'portfolio-import',data:{projectName:string;portfolioName:string;pageCount?:number;privateImageCount?:number;publicImageCount?:number;componentCount?:number}):string|undefined{
  if(!english)return undefined;
@@ -1975,7 +1979,7 @@ function translateTools(host:HTMLElement,en:boolean){
   pin:'Pin',dot:'Dot',circle:'Circle',inside:'Inside',beside:'Beside',city:'City',province:'Province',country:'Country',hotels:'Hotels',projects:'Projects',
  };
  function uiText(el:Element,label:string){
-  if(el.matches(systemControlName))return en?label:({ 'Hotel Logos':'نشان هتل‌ها','System Logos':'نشان سیستم‌ها','Hotel Context':'زمینهٔ هتل' } as Record<string,string>)[label]??label;
+  if(el.matches(systemControlName))return systemDataControlDisplay(label,en);
   if(en&&el.matches(paletteControl)){
    const values=/^اشباع (\d+) درصد، روشنایی (\d+) درصد$/.exec(label);
    if(values)return 'Saturation '+values[1]+'%, brightness '+values[2]+'%';

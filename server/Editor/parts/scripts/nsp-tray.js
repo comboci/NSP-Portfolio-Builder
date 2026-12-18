@@ -243,6 +243,6 @@ function accept(e){return pfc()&&e.target.closest('[data-v13-editor] .v13-canvas
 document.addEventListener('dragover',e=>{if(accept(e)){e.preventDefault();e.dataTransfer.dropEffect='copy';}},true);
 document.addEventListener('drop',e=>{if(!accept(e))return;e.preventDefault();e.stopPropagation();const t=e.dataTransfer.getData(K);if(t)return void selectOrAddControl(pfc(),t);
  const d=N.toolDefinitions?.().find(x=>x.id===e.dataTransfer.getData(C)),surface=e.target.closest('[data-v13-surface]')||document.querySelector('[data-v13-editor] [data-v13-surface]');if(d&&surface)N.insert(d,{surface,x:e.clientX,y:e.clientY});},true);
-Object.assign(N,{copy,storeBy,pfc,collections,make,btn,trayButton,patch,change,addControl,view,selectDataTarget});
+Object.assign(N,{copy,storeBy,pfc,collections,make,btn,trayButton,patch,change,addControl,view,selectDataTarget,systemControlName});
 const before=render;render=function(){const r=before.apply(this,arguments);patch();return r;};patch();
 })();
