@@ -1,0 +1,39 @@
+{
+  "task": "FR-164fv",
+  "status": "CHECKPOINT",
+  "at": "2026-12-18T16:44:45.860Z",
+  "version": "V618",
+  "productSha": "6b4dc6721e199decf3bb6ceb791b037f6017967c",
+  "description": "Persian RTL native Chromium on exact main product: localized one-object confirmation with Cancel leaving SQLite unchanged; Confirm then keyboard-only Ctrl+Z/Ctrl+Y both take immediate effect without a secondary pointer action, and visible canvas regained keyboard focus with its localized accessible name.",
+  "limitations": [
+    "FR-164 remains in progress; no global release-gate closure."
+  ],
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V618",
+    "locale": "fa",
+    "immediateUndoAfterConfirmation": true,
+    "focusAfterConfirmation": {
+      "tag": "DIV",
+      "role": "region",
+      "aria": "بوم طراحی صفحه",
+      "type": null
+    },
+    "focusAfterCanvasClick": null,
+    "undoAfterCanvasInteractionOrImmediate": true,
+    "redoViaDocumentedShortcut": true,
+    "redoImmediatelyAfterUndo": true,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fv-v618-populated-layer-delete-warning.png",
+        "sha256": "3096c1da6ff49ea75b1f3a1a2f0f6058d9b3e33d2f902555c5140151ebb16ffb"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fv-v618-populated-layer-keyboard-undo.png",
+        "sha256": "a7cad6c48110f9cc8b1b605a8a5941826ab4fba6d13362867bd72905d1d3a1fa"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
