@@ -794,6 +794,7 @@ const words:Record<string,string>={
  "آبی: PDF به مرورگر تحویل شد، ذخیره روی هارد تأیید نشده. سبز: فایل PDF را واقعاً از پوشه انتخاب‌شده بررسی کردیم. زرد: دسترسی مرورگر به‌دلیل CORS/شبکه مسدود است؛ این الزاماً خرابی لینک نیست. قرمز: خطای واقعی دریافت یا اعتبارسنجی. خاکستری: صفحه ناشر/لینک غیرمستقیم. باز کردن لینک در تب جدید فایل را خودکار در پوشه ذخیره نمی‌کند. برای دانلود مستقیم در ویندوز از ابزار محلی و برای تأیید از دکمه «بررسی پوشه PDFهای محلی» استفاده کنید.": "Blue: handed to the browser; a disk save is not confirmed. Green: the PDF was verified in the selected folder. Yellow: browser access was restricted by CORS or the network; this does not prove the link is broken. Red: download or validation failed. Gray: a publisher page or indirect link. Opening a link in a new tab does not save it to a folder. Use the Windows downloader for direct retrieval and Check local PDF folder to verify saved files.",
  "دانلود منابع تحقیق Work": "Download Work research materials",
  "منابع": "Sources",
+ "صفحه رسمی": "Official page",
  "کاتالوگ‌های منتخب": "Selected catalogs",
  "همه منابع تحقیق Work": "All Work research materials",
  "بررسی و دانلود گروهی": "Batch check and download",
@@ -1862,7 +1863,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const portfolioCounts='.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]';
  const dictionary=en?words:faControls;
  // Allow only application chrome; catalog excerpts and review content stay untouched.
- const workChrome='.work-research .work-tabs,.work-research .work-tabs button,.work-research .toolbar button,.work-research label:has(>input[type=search]),.work-research input[type=search],.work-research .work-catalog-grid th,.work-research :is([data-pb-work-count],[data-pb-work-firm-counts],[data-pb-work-ui-note],.work-note,.work-note > a)';
+ const workChrome='.work-research .work-tabs,.work-research .work-tabs button,.work-research .toolbar button,.work-research label:has(>input[type=search]),.work-research input[type=search],.work-research .work-catalog-grid th,.work-research :is([data-pb-work-count],[data-pb-work-primary-count],[data-pb-work-source-kind],[data-pb-work-firm-counts],[data-pb-work-ui-note],.work-note,.work-note > a)';
  const historyChrome='[data-v91-history] :is([data-pb-history-label],[data-pb-history-action],[data-pb-history-scope],[data-pb-history-applied])';
  const layerEye='[data-v20-layer-header] [data-pb-layer-caption]';
  const layerChrome='[data-v13-layer-list] :is([data-pb-layer-root],[data-pb-layer-count],span[data-pb-layer-system-default],.v20-layer-tools button span,.v20-layer-hint,.v20-layer-heading button.danger)';
@@ -1923,6 +1924,8 @@ function translateTools(host:HTMLElement,en:boolean){
    };
    const kind=el.dataset.pbWorkCount??'',raw=el.dataset.pbWorkN??'',firm=el.dataset.pbWorkFirmCounts??'';
    if(Object.hasOwn(units,kind)&&/^\d+$/.test(raw))return count(Number(raw),...units[kind]);
+   const primary=el.dataset.pbWorkPrimaryCount;
+   if(primary!==undefined&&/^\d+$/.test(primary))return 'Primary Work research sources ('+count(Number(primary),'link','links')+')';
    if(/^\d+,\d+,\d+$/.test(firm)){
     const [sections,recorded,extra]=firm.split(',').map(Number);
     return count(sections,'section','sections')+' · '+count(recorded,'recorded source','recorded sources')+
