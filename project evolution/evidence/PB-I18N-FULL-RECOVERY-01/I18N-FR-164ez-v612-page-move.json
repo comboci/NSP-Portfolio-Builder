@@ -1,0 +1,23 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "observed": "Native Chromium on sealed V612 and isolated SQLite verified positive English Cut/Paste flow with an empty page: source stayed present until Paste was confirmed, target stayed present, page count and post-Paste workspace persisted after reload. Original page ID was replaced by a newly cloned ID, consistent with current action implementation. Populated content and external page references were not exercised in this witness.",
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V612",
+    "sourcePresentUntilPaste": true,
+    "targetStayedPresent": true,
+    "confirmedPagePaste": true,
+    "samePageCount": true,
+    "documentPersistenceAfterReload": true,
+    "originalPageIdRetained": false,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ez-v612-page-move.png",
+        "sha256": "19a61452ffe151c38dcf558ef2d641175a7eb038e744930805bf2cb5c279563e"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
