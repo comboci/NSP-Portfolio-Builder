@@ -447,6 +447,7 @@ const words:Record<string,string>={
  "تلاش مجدد": "Retry",
  "جست‌وجوی پروژه": "Search projects",
  "پروژه‌ای وجود ندارد.": "No projects yet.",
+ "پروژه‌ای مطابق جست‌وجو پیدا نشد.": "No projects match your search.",
  "نام پروژه": "Project name",
  "اطلاعات ثبت‌شده": "Details",
  "عملیات": "Actions",
