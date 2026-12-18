@@ -1,0 +1,38 @@
+{
+  "checkpoint": "FR-164hw",
+  "product": "497cf576ac9bdb6c33309f7406c47d9b2e9da298",
+  "description": "V633 regression of Work Research library bilingual bulk download dialog. Native Chromium downloaded both JSON documents. Selected-catalog exports matched at 22 rows with identical identity and order; all materials manifest had 79 rows. No external PDF requests or workspace writes. This is a scoped regression, not completion of the entire EN route traversal.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "localizedEnglishExportControls": true,
+    "actualReportAndManifestDownloads": true,
+    "matchingRows": 22,
+    "allScopeRows": 79,
+    "fullScopeExpansionVerified": true,
+    "localizedPersianDialogPreserved": true,
+    "identicalResourceIdentityAndOrder": true,
+    "noDiskReceiptClaimedBeforeDownload": true,
+    "noOutboundRequests": true,
+    "workspaceNoWrite": true,
+    "production": false,
+    "screenshots": [
+      {
+        "test": "fr164hw-v633-en-research-report-manifest-controls",
+        "caption": "English research dialog with two local JSON export actions before any external download was started.",
+        "sha256": "e7e941f54e555de7fd0aad7e8f4be08e91a4f23f6509ad77c8c649eb90ac3442"
+      },
+      {
+        "test": "fr164hw-v633-en-research-all-materials",
+        "caption": "English all-materials selection updates the manifest while no third-party fetch takes place.",
+        "sha256": "5156815942ba6e0488d73477beb00dfa477d39cc6079ba35da6488f158da8c6d"
+      },
+      {
+        "test": "fr164hw-v633-fa-research-export-dialog",
+        "caption": "Persian wording and control labels are preserved without a workspace write.",
+        "sha256": "170c86119dd529deee7ecd4e05e17255e0866a52832ba8325ba36f95ca2cc8ee"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T21:24:55.983Z"
+}
