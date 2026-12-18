@@ -1,0 +1,104 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "3d32a636888f8d6a002b08ab993d262a97ed5d0f",
+  "timestamp": "2026-12-18T05:25:17.658Z",
+  "version": "V578",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "578.0.0",
+    "managedInputSha256": "8e6da20fd5307d5a60d57df8a40c67e66df2a11f922725e0acf74e32edb84631",
+    "editorInputSha256": "03744bf795313e43abe9f66628690e5beb7f5966c2bcdf769325c2bd60c2c75c",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "deba19c3e13aa08c3afe6a845bffb41d11e5bf2bb2894efdf748e7a7fd40a601"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "copyDoesNotWriteSQLite": true,
+    "pasteCreatesOneNewLinkedInstance": true,
+    "originalInstancePreserved": true,
+    "pasteSurvivesReload": true,
+    "copyStatusBothLocales": true,
+    "production": false,
+    "output": [
+      {
+        "test": "fr164ar-created-component",
+        "caption": "Actual custom component created and saved through Designer.",
+        "sha256": "ece93696e5bda430fb3d37fbea131a852fbcac235ac650e133256eb424476546"
+      },
+      {
+        "test": "fr164ar-revised-component",
+        "caption": "Saved custom name and revision increment, retaining the same definition ID.",
+        "sha256": "d5dba376c80fd446093024b704fb5409207215f3ee6cb59ae19a0b7c1362490e"
+      },
+      {
+        "test": "fr164ar-en-library-copy",
+        "caption": "Actual English copy status; no SQLite write before paste.",
+        "sha256": "ad239b54dca12dff0ac536188f4e92c7ab445d3f53bf62603bcaeed6a2df2497"
+      },
+      {
+        "test": "fr164ar-fa-library-copy",
+        "caption": "Same unchanged clipboard state and Persian copy status.",
+        "sha256": "36486d6cc9fc5416e74188e0ad2c8a3d5f1dad452e3d78e06b4f0e1533d790b6"
+      },
+      {
+        "test": "fr164ar-en-pasted-instance",
+        "caption": "New linked instance actually appears on the canvas after clipboard paste.",
+        "sha256": "c75cef1d96cfc317f87d65e4ac00f2623231e653498168ffbafe750d15d35c41"
+      }
+    ]
+  },
+  "source": "Baseline V577 actual Copy from library then successful Ctrl+V persisted one new linked instance, but English showed Persian status. V578 only permits translating the authored scoped component-library status and localizes the two authored status messages. Actual Chromium EN→FA→EN localized success feedback without requiring a second copy, SQLite unchanged before paste, exactly one linked instance created by actual Pages PUT, original preserved and restored evidence after browser reload. Failure message source localized but not exercised. Verified sealed artifact, no external clipboard access, no FR-164 completion.",
+  "files": [
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "e8d8995b9e394520462bb40ff1c40488fc9877e4"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "f46c8fcf4eed8a8a8e1a3cf91596c7531965a574"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "4629971e3a2471e0fcd7143a431041d17a5b8699"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "a941fbb3bf7c3ff52e23e3117bb45bbe1c5cd33a"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "3f87bfb28f6c9288a83bc94de9a284ffa08e73c1"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ar-created-component.png",
+      "sha256": "ece93696e5bda430fb3d37fbea131a852fbcac235ac650e133256eb424476546",
+      "caption": "Actual custom component created and saved through Designer."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ar-revised-component.png",
+      "sha256": "d5dba376c80fd446093024b704fb5409207215f3ee6cb59ae19a0b7c1362490e",
+      "caption": "Saved custom name and revision increment, retaining the same definition ID."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ar-en-library-copy.png",
+      "sha256": "ad239b54dca12dff0ac536188f4e92c7ab445d3f53bf62603bcaeed6a2df2497",
+      "caption": "Actual English copy status; no SQLite write before paste."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ar-fa-library-copy.png",
+      "sha256": "36486d6cc9fc5416e74188e0ad2c8a3d5f1dad452e3d78e06b4f0e1533d790b6",
+      "caption": "Same unchanged clipboard state and Persian copy status."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ar-en-pasted-instance.png",
+      "sha256": "c75cef1d96cfc317f87d65e4ac00f2623231e653498168ffbafe750d15d35c41",
+      "caption": "New linked instance actually appears on the canvas after clipboard paste."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
