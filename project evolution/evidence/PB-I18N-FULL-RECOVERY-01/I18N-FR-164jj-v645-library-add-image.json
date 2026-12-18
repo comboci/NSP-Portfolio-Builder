@@ -1,0 +1,59 @@
+{
+  "checkpoint": "FR-164jj",
+  "product": "7bbeca7dae2d32adbef54f416b4a50564b3e255f",
+  "description": "Actual exact V645 Chromium, SQLite confirms adding a public image to a second folder leaves first membership, repeating in FA is idempotent and source PNG bytes/metadata survive reload. Found separate product defect: folder context menu computed position static, viewport width 1440 at y848 in an 860px-high viewport; menu height 29/35px, clipped in EN/FA. Captured both menu geometry and post-action output. Continue layout correction; FR-164 stays open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V645",
+    "addedOtherMembershipWithoutRemovingSource": true,
+    "repeatingInPersianDidNotDuplicateMembership": true,
+    "singleCatalogRecordWithExactBytes": true,
+    "persistsAfterReload": true,
+    "folderMenuLayoutDefect": {
+      "en": {
+        "position": "static",
+        "display": "block",
+        "x": 0,
+        "y": 848,
+        "w": 1440,
+        "h": 29,
+        "width": 1440,
+        "height": 860
+      },
+      "fa": {
+        "position": "static",
+        "display": "block",
+        "x": 0,
+        "y": 848,
+        "w": 1440,
+        "h": 35,
+        "width": 1440,
+        "height": 860
+      }
+    },
+    "screenshots": [
+      {
+        "test": "fr164jj-v645-library-add-image-en",
+        "caption": "Image Library folder menu geometry before the action.",
+        "sha256": "2d2cdd02a3b81c2b7c583b6d2dbb4db8d477d4651a16d427d10bf6db08577292"
+      },
+      {
+        "test": "fr164jj-v645-library-add-image-en-result",
+        "caption": "One image visible in the destination folder; source membership independently retained.",
+        "sha256": "1941af92a58956db001679960a5227bc6b021afcdb26acb1664d8175af22e9d6"
+      },
+      {
+        "test": "fr164jj-v645-library-add-image-fa",
+        "caption": "Image Library folder menu geometry before the action.",
+        "sha256": "2685d9926b9f3c0ad90cbd2eebbc6d6037f81a4e970e76b39cda02e6f086dd29"
+      },
+      {
+        "test": "fr164jj-v645-library-add-image-fa-result",
+        "caption": "One image visible in the destination folder; source membership independently retained.",
+        "sha256": "578c2cb45ec0e62b20912b47ec66d5fa2a8e6df276cfcfc4014624074373da20"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:32:42.863Z"
+}
