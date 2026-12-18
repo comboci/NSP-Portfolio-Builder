@@ -1,0 +1,52 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "7136806c5efcc821d21af9552901fad6d52f23bf",
+  "timestamp": "2026-12-18T07:20:27.344Z",
+  "version": "V585",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "585.0.0",
+    "managedInputSha256": "10858ec10cb3d2d679088c425f3115fbb9e0f8cc1b77c7028d5679b54454341c",
+    "editorInputSha256": "0f9b127ab02ce45332a66ab370510e65be05eb74aec8534aac71bbcc5a62707b",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "b71aab4b2836a4804761ff690db94ce261725e88ac56b1d141290bc3267265f3"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "englishAccountSignoutDialog": true,
+    "cancelRetainedSessionAfterReload": true,
+    "noAuthenticationMutationsAfterLogin": true,
+    "sqlitePasswordHashUnchanged": true,
+    "production": false,
+    "output": [
+      {
+        "test": "account-signout-cancel-dialog",
+        "caption": "Actual English account sign-out confirmation before cancellation.",
+        "sha256": "d09198e727bf3bece1f1f20c2e040875ddfbdb04938faa091276446fde3ec00b"
+      },
+      {
+        "test": "account-signout-cancel-retained",
+        "caption": "The Account screen remains signed in after Cancel.",
+        "sha256": "76d897d4f2011b7041b42b24159b3cf49aa26dcb52a118a49bc4dd1429cdb7ca"
+      }
+    ]
+  },
+  "source": "Exact V585 isolated regular account route: opened English sign-out confirmation, clicked Cancel, retained session after reload. Actual auth requests and independent read-only SQLite check showed no mutation after login and unchanged password hash. No production account or real credentials. Confirmation affirmative is not in scope.",
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/account-signout-cancel-dialog.png",
+      "sha256": "d09198e727bf3bece1f1f20c2e040875ddfbdb04938faa091276446fde3ec00b",
+      "caption": "Actual English account sign-out confirmation before cancellation."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/account-signout-cancel-retained.png",
+      "sha256": "76d897d4f2011b7041b42b24159b3cf49aa26dcb52a118a49bc4dd1429cdb7ca",
+      "caption": "The Account screen remains signed in after Cancel."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
