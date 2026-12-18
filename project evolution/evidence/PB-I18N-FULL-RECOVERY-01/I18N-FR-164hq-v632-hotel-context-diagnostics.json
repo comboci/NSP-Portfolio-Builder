@@ -1,0 +1,28 @@
+{
+  "checkpoint": "FR-164hq",
+  "product": "2ba052a71bd6d40f0f045a87f0b5ff69d08d18d4",
+  "description": "V631 screenshot shows untranslated diagnostic and type plus raw timestamp in FA. V632 scoped control chrome formats sync time with Tehran timezone and selected locale, translates proven type and fixed Office diagnostic text while retaining HTTP status. Actual exact V632 Chromium, loopback mock HTTP503 and isolated SQLite verified EN/FA including exact original cached snapshot after locale switch/reload. No production Office or CI/deploy. FR‑164 remains open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "version": "V632",
+    "actualControlledMock503": true,
+    "failedRefreshPreservedExactPreviouslySavedSnapshot": true,
+    "visibleEnglishCachedStateObserved": true,
+    "exactLocalizedDiagnosticAndTypeAndSyncTimestamp": true,
+    "persistedInSqlite": true,
+    "screenshots": [
+      {
+        "test": "fr164hq-v632-hotel-context-diagnostics-en",
+        "caption": "Failed mock refresh preserves previously committed Hotel Context snapshot and exposes cached status",
+        "sha256": "3e4f1f8edc47bbe8ea98b8c9459dfc0ee5bf914f5cb7d0caf390815004633494"
+      },
+      {
+        "test": "fr164hq-v632-hotel-context-diagnostics-fa",
+        "caption": "Persian UI retains same cached snapshot after failed refresh",
+        "sha256": "67ab762484931e17f971aa1232225a1eea3e9ac1661f54523f1357851f71d9c3"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T21:06:50.759Z"
+}
