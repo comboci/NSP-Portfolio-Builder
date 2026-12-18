@@ -1,0 +1,65 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "897c3ce656306a433ad4bc7877748847c4a9f7c2",
+  "timestamp": "2026-12-18T06:08:43.313Z",
+  "version": "V581",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "581.0.0",
+    "managedInputSha256": "d4a713ef063ef1b8860dff896145907d926f70b8e0a00834937f0f85a2581a37",
+    "editorInputSha256": "c544b2e9ef1da5e6b3e674df72215340430da7c54782c5562b76c2c0bc33ffbc",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "027ef5e23c00975d707c838ea989106fce66d9601ae12ee3eeab312d2cfe6c4b"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "actualExportedJsonRoundTrip": true,
+    "duplicateConfirmObserved": true,
+    "duplicateCancelNoWrite": true,
+    "witness": {
+      "type": "app",
+      "message": "Confirm action\nProject “FR164 CopySource پروژه” already exists. Replace it with the file version? This will overwrite current changes and private resources.\nCancel\nConfirm"
+    },
+    "production": false,
+    "output": [
+      {
+        "test": "fr164bd-en-open-project-file",
+        "caption": "Actual English Open project action; synthetic export only.",
+        "sha256": "d1e54449aa672e842a69d9518c4d842123f6847403315b05dfe7ab03b5e1b439"
+      },
+      {
+        "test": "fr164bd-en-duplicate-project-confirm",
+        "caption": "Actual safe replacement confirmation for the synthetic duplicate, before cancellation.",
+        "sha256": "5b739fbb42a5d2ab8ea151ddaf8194a7961a0288e6afa196062491774f51d14e"
+      },
+      {
+        "test": "fr164bd-en-duplicate-project-cancelled",
+        "caption": "Actual project list after cancelling imported duplicate; SQLite unchanged.",
+        "sha256": "82a3590d555164a4340bc828fb6e51ef3d662c9d24d3adc7b42d1085450e46ce"
+      }
+    ]
+  },
+  "source": "Actual isolated V581 Chromium and synthetic SQLite. Exported an actual single-page project JSON via real download, verified trusted file identity without publishing fixture file, chose it via actual Open project file chooser, and confirmed the English hosted duplicate replacement confirmation specified exact mixed-language custom name and data consequences. Cancel produced no mutation request or SQLite revision/payload change. No affirmative replacement, ZIP roundtrip or FR-164 complete claimed.",
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bd-en-open-project-file.png",
+      "sha256": "d1e54449aa672e842a69d9518c4d842123f6847403315b05dfe7ab03b5e1b439",
+      "caption": "Actual English Open project action; synthetic export only."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bd-en-duplicate-project-confirm.png",
+      "sha256": "5b739fbb42a5d2ab8ea151ddaf8194a7961a0288e6afa196062491774f51d14e",
+      "caption": "Actual safe replacement confirmation for the synthetic duplicate, before cancellation."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bd-en-duplicate-project-cancelled.png",
+      "sha256": "82a3590d555164a4340bc828fb6e51ef3d662c9d24d3adc7b42d1085450e46ce",
+      "caption": "Actual project list after cancelling imported duplicate; SQLite unchanged."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
