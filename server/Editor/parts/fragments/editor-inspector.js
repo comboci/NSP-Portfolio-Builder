@@ -600,6 +600,10 @@
   }
   function v289BuildPropertyPanel(c) {
     const body=selectedTokens(c).length>1?multiPropertyPanel(c):currentObject(c)?propertyPanel(c):selectedLayer(c)?layerPropertyPanel(c):stylePanel(c);
-    return '<div class="v18-inspector-target"><strong data-v18-inspector-target style="display:block;overflow-wrap:anywhere;margin-bottom:12px">'+html(inspectorTargetName(c))+'</strong></div>'+body;
+    const title=inspectorTargetName(c),delimiter=title.indexOf(' · ');
+    const heading=currentObject(c)&&!selectedLayer(c)&&selectedTokens(c).length<=1&&delimiter>=0
+      ?'<span data-pb-inspector-kind>'+html(title.slice(0,delimiter))+'</span>'+html(title.slice(delimiter))
+      :html(title);
+    return '<div class="v18-inspector-target"><strong data-v18-inspector-target style="display:block;overflow-wrap:anywhere;margin-bottom:12px">'+heading+'</strong></div>'+body;
   }
 

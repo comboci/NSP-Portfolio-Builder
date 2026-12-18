@@ -1,0 +1,76 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "dc2e2d4c44f360eaa33610ac52e103e763713f6e",
+  "timestamp": "2026-12-18T07:01:57.636Z",
+  "version": "V585",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "585.0.0",
+    "managedInputSha256": "10858ec10cb3d2d679088c425f3115fbb9e0f8cc1b77c7028d5679b54454341c",
+    "editorInputSha256": "0f9b127ab02ce45332a66ab370510e65be05eb74aec8534aac71bbcc5a62707b",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "b71aab4b2836a4804761ff690db94ce261725e88ac56b1d141290bc3267265f3"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "propertyGeometryAccessibleBothLocales": true,
+    "inspectorHeadingAndControlsBothLocales": true,
+    "objectNameAndGeometryUnchanged": true,
+    "production": false,
+    "output": [
+      {
+        "test": "fr164bm-en-inspector-labels",
+        "caption": "Actual English Properties panel and translated geometry controls.",
+        "sha256": "ac651fc82ca1aa4df322e5fb6e3c1f58e4c0cba1d54442f31dad6d7f8295f66f"
+      },
+      {
+        "test": "fr164bm-fa-inspector-labels",
+        "caption": "Actual Persian Properties panel with identical geometry and object name.",
+        "sha256": "503039abc9176ddb865f68e28cd91df39e3b5513d17a527ac945b560d4feeced"
+      }
+    ]
+  },
+  "source": "Exact native isolated V585 Chromium tested image Properties of the same reported object, localized four geometry inputs, Object properties tablist, Close Properties and object-type prefix; EN→FA→EN retains authored object name, identical numeric field values and original SQLite page payload. No document shape or unrelated control changed.",
+  "files": [
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "ea1fcfc8d3ebdebc4ed3a07ee3e0593ab8d97851"
+    },
+    {
+      "path": "server/Editor/parts/fragments/editor-inspector.js",
+      "before": "1800f13f9d649c399362f35fe5cd9fc1b6d0460a"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "d4aa94fa3477c128d823cdf9742bb151a6eea6b7"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "6656fd22ba6a001bc6d9b186a4db36be73256e8c"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "824157648927982c2ca35e41b41e5f260cbadac5"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "9d67648d4bbdce62bacf72aa8f478f6949a21e03"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bm-en-inspector-labels.png",
+      "sha256": "ac651fc82ca1aa4df322e5fb6e3c1f58e4c0cba1d54442f31dad6d7f8295f66f",
+      "caption": "Actual English Properties panel and translated geometry controls."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bm-fa-inspector-labels.png",
+      "sha256": "503039abc9176ddb865f68e28cd91df39e3b5513d17a527ac945b560d4feeced",
+      "caption": "Actual Persian Properties panel with identical geometry and object name."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
