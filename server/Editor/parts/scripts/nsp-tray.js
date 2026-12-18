@@ -4,6 +4,7 @@
 const V=V13,N=V.nsp={},K='application/x-nsp-data-control',C='application/x-nsp-component',views=new Map();let sharedEdits=Promise.resolve();
 const copy=x=>JSON.parse(JSON.stringify(x)),storeBy=id=>(state.portfolios||[]).find(p=>p.id===id),pfc=()=>storeBy(V.editor.currentPage()?.portfolioId);
 const collections=p=>p?.nspDataControls||[],labels={logo:'Hotel Logos',systems:'System Logos',hotelContext:'Hotel Context'};
+const systemControlName=c=>c.systemName===true&&Object.hasOwn(labels,c.type)&&labels[c.type]===c.name;
 function make(tag,a={},kids=[]){const e=document.createElement(tag);for(const[k,v] of Object.entries(a))if(k==='text')e.textContent=v;else if(k==='onclick')e.onclick=v;else e.setAttribute(k,String(v));e.append(...kids);return e;}
 const btn=(text,onclick,attrs={})=>make('button',{class:'btn',type:'button',text,onclick,...attrs});
 function trayButton(name,kind,onclick,attrs){
@@ -58,7 +59,7 @@ async function addControl(p,type){
  const id=uid(),pageId=V.editor.currentPage()?.pageId;
  if(!await change(p,'nspDataControls',a=>{
   if(a.length>=40)return false;
-  a.push({id,type,name:labels[type],entries:[],...(type==='hotelContext'?{sourceKind:'query',dataMode:'static',sourceProfileId:''}:{})});
+  a.push({id,type,name:labels[type],systemName:true,entries:[],...(type==='hotelContext'?{sourceKind:'query',dataMode:'static',sourceProfileId:''}:{})});
  }))return false;
  if(p===pfc()&&pageId===V.editor.currentPage()?.pageId)selectDataTarget(p,{control:id});
  return id;
@@ -210,7 +211,7 @@ function patch(){
   // Left click selects the control; Properties is revealed only by an explicit dock/action request.
   const controlButton=trayButton(c.name,c.type,()=>{
    selectDataTarget(p,{control:c.id});
-  },{'data-nsp-control':c.id,'aria-pressed':u.control===c.id});
+  },{'data-nsp-control':c.id,'aria-pressed':u.control===c.id,...(systemControlName(c)?{'data-pb-system-control-name':''}:{})});
   // Right click / context-menu key provides the actions without the browser's menu.
   controlButton.oncontextmenu=e=>{
    e.preventDefault();
@@ -228,7 +229,7 @@ function patch(){
   if(u.control){
    const c=collections(p).find(x=>x.id===u.control);
    if(!c){selectDataTarget(p,null);return;}
-   const section=make('section',{'data-nsp-control-properties':''},[make('strong',{text:c.name})]);
+   const section=make('section',{'data-nsp-control-properties':''},[make('strong',{text:c.name,...(systemControlName(c)?{'data-pb-system-control-name':''}:{})})]);
    N.mountControl?.(section,p,c);inspector.append(section);
    setTypeFooter(editor,labels[c.type]||c.type);
   }else{setTypeFooter(editor,'');N.mountSection?.(inspector,p,u);}

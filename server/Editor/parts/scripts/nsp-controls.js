@@ -72,7 +72,7 @@ function input(value,onchange,attrs={}){const el=make('input',{type:'text',value
 function selector(items,value,change,attrs={}){const el=make('select',attrs,items.map(([id,text])=>make('option',{value:id,text,...(id===value?{selected:''}:{})})));if(change)el.onchange=()=>change(el.value);return el;}
 const assetInput=(v,c,a={})=>selector([['','— بدون تصویر —'],...assetList().map(x=>[x.id,x.name])],v,c,a);
 function mountControl(host,p,c){
- field(host,'Name',input(c.name,v=>{if(named(v))change(p,'nspDataControls',a=>{const target=a.find(o=>o.id===c.id);if(!target)return false;target.name=v.trim();});}));
+ field(host,'Name',input(c.name,v=>{if(named(v))change(p,'nspDataControls',a=>{const target=a.find(o=>o.id===c.id);if(!target)return false;target.name=v.trim();delete target.systemName;});}));
  if(c.type==='hotelContext'){N.mountHotelContext?.(host,p,c);return;}
  const id={value:''};
  host.append(make('p',{class:'muted',text:'Data Source: Image Library (local)'}));
