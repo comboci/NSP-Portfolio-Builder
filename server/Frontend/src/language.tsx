@@ -975,6 +975,7 @@ const words:Record<string,string>={
  "طراحی / ویرایش": "Design / Edit",
  "قالب را بکشید و روی گروه دلخواه یا قالب دیگر رها کنید": "Drag the template onto a group or another template",
  "ورود به صفحه طراحی قالب": "Open template designer",
+ "صفحه طراحی": "Design page",
  "قالب خالی — آمادهٔ طراحی": "Blank template — ready to design",
  "جستجو در گروه‌ها و قالب‌ها": "Search groups and templates",
  "＋ گروه اصلی جدید": "＋ New top-level group",
