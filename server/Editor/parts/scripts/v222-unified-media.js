@@ -168,6 +168,32 @@
       return await v329AfterCommit(owner,()=>render());
     }finally{writing=false;}
   }
+ let folderNamingPending=false;
+ async function nameFolder(action,id,scope,rawId){
+   const rename=action==='rename-folder';
+   if(folderNamingPending||!v329CanMutate())return;
+   const owner=state,workspaceId=owner.activeWorkspaceId,route=tab;
+   const record=id?store(scope).find(f=>f.id===rawId):null;
+   if(id&&!record||rename&&!record)return;
+   const originalName=record?.name;
+   const label=rename?'تغییر نام پوشه:':'نام پوشه جدید:';
+   folderNamingPending=true;
+   try{
+     const answer=V.ui?.promptAsync?await V.ui.promptAsync(label,rename?originalName:'')
+       :V.ui?.reactQuery?null:prompt(label,rename?originalName:'');
+     if(answer==null||state!==owner||owner.activeWorkspaceId!==workspaceId||tab!==route||
+        !v329CanMutate()||id&&(store(scope).find(f=>f.id===rawId)!==record||record.name!==originalName))return;
+     const name=validateName(scope,answer,rename?rawId:undefined);
+     if(rename){
+       if(name!==originalName)await mutate(()=>{record.name=name;});
+     }else{
+       let newId;do{newId=uid();}while(store(scope).some(f=>f.id===newId));
+       // V342: retain the parent's catalog kind, including legacy hotel-logo trees.
+       await mutate(()=>{store(scope).push({id:newId,name,parentId:rawId||null,imageIds:[],...(record?.catalogKind?{catalogKind:record.catalogKind}:{})});chosenFolder=folderKey(scope,newId);});
+     }
+   }catch(error){alert(String(error?.message||error));}
+   finally{folderNamingPending=false;}
+ }
  function folderCommand(action,id){
    const a=folder(id),scope=a?.scope||'public',rawId=a?.rawId;
    if(id&&!a)return alert('پوشه دیگر در محدودهٔ جاری وجود ندارد.');
@@ -177,20 +203,7 @@
      if(input)input.click();
      return;
    }
-   if(action==='new-folder'){
-     const proposed=prompt('نام پوشه جدید:');if(proposed===null)return;
-     try{const name=validateName(scope,proposed);let newId;do{newId=uid();}while(store(scope).some(f=>f.id===newId));
-       // V342: retain the parent's catalog kind, including legacy hotel-logo trees.
-       mutate(()=>{store(scope).push({id:newId,name,parentId:rawId||null,imageIds:[],...(a?.catalogKind?{catalogKind:a.catalogKind}:{})});chosenFolder=folderKey(scope,newId);});
-     }catch(e){alert(e.message);}
-     return;
-   }
-   if(action==='rename-folder'){
-     if(!a)return;
-     const answer=prompt('تغییر نام پوشه:',a.name);if(answer===null)return;
-     try{const name=validateName(scope,answer,rawId);mutate(()=>{const raw=store(scope).find(f=>f.id===rawId);if(raw)raw.name=name;});}catch(e){alert(e.message);}
-     return;
-   }
+   if(action==='new-folder'||action==='rename-folder')return nameFolder(action,id,scope,rawId);
    if(action==='delete-folder'){
      if(!a)return;
      if(folders().some(x=>x.parentId===id))return alert('ابتدا زیرپوشه‌ها را حذف یا منتقل کنید.');

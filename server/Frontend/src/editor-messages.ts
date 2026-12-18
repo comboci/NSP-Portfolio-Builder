@@ -135,6 +135,7 @@ export const editorEnglish:Record<string,string> = {
   "ابتدا یک صفحه یا قالب را در طراح باز کنید.": "Open a page or template in the designer first.",
   "پورتفولیو صفحه‌ای برای پیش‌نمایش ندارد.": "No portfolio pages to preview.",
   "نام پوشه جدید:": "New folder name:",
+  "تغییر نام پوشه:": "Rename folder:",
   "ابتدا زیرپوشه‌ها را حذف یا منتقل کنید.": "Delete or move subfolders first.",
   "پوشهٔ مبدأ یا تصاویر انتخاب‌شده تغییر کرده‌اند.": "Source folder or selected images changed.",
   "تصاویر انتخاب‌شده به این نوع پوشه تعلق ندارند.": "Selected images do not belong in this folder type.",
