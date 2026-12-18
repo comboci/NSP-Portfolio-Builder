@@ -144,6 +144,9 @@ export const editorEnglish:Record<string,string> = {
   "تصویر عمومی ثبت شد، اما مقصد یا وضعیت ویرایش تغییر کرده است؛ هیچ ارجاعی تغییر نکرد.": "Public image saved. Destination or editor changed. No references changed.",
   "تصویر عمومی ثبت شد، اما درج در قالب انجام نشد. تصویر منتشرشده حفظ شده است.": "Public image saved but not inserted into template. Published image retained.",
   "کتابخانه تصاویر ریست شد.": "Image library reset.",
+  "تصاویر به کتابخانهٔ مشترک افزوده می‌شوند. ادامه می‌دهید؟": "Add these images to the shared library?",
+  "لوگوها به کتابخانهٔ مشترک لوگوهای هتل‌ها افزوده می‌شوند. ادامه می‌دهید؟": "Add these logos to the shared hotel logo library?",
+
   "پروژه یا عنصر انتخاب‌شده تغییر کرده است؛ دوباره انتخاب کنید.": "Project or selected element changed. Select again.",
   "ابتدا وضعیت ذخیرهٔ فعلی را مشخص کنید.": "Resolve current save status first.",
   "ابتدا قفل صفحه را باز کنید.": "Unlock the page first.",

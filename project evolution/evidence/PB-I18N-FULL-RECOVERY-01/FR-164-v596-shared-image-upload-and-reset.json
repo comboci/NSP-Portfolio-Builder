@@ -1,0 +1,37 @@
+{
+  "task": "I18N-FR-164",
+  "testStatus": "PASS",
+  "taskStatus": "IN_PROGRESS",
+  "baseline": {
+    "version": "V595",
+    "englishSharedImageUploadConfirmationHadPersianBody": true
+  },
+  "scope": "English shared image upload confirmation, reset cancellation and confirmed reset preserves public asset metadata",
+  "limitation": "Adjacent hotel-logo confirmation received a dictionary entry but the hotel-logo workflow was not exercised; only ordinary shared image upload and reset are claimed.",
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V596",
+    "isolatedPublicUpload": true,
+    "translatedSharedUploadConfirmation": true,
+    "cancelHadNoWrite": true,
+    "confirmedResetHidesPublicImage": true,
+    "samePublicImageIdAndMetadata": true,
+    "sqliteReadback": true,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164cp-v596-image-library-reset-confirmation.png",
+        "sha256": "a0a43eddddccb704713239005beaab503dde826769d3bd8d63fe74b9d9454eb8"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164cp-v596-image-library-reset-hidden.png",
+        "sha256": "413c18891a4b19575b2380041d6e87a74b36c11e19be57fae8cb3baa52530296"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164cp-v596-shared-image-upload-confirmation.png",
+        "sha256": "7f65f5bacde88527c01c3f41a3d6414cebaba2ef64c9218eaee8e6828ee3b092"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
