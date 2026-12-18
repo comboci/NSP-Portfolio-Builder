@@ -1,0 +1,274 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "964b32e3ec5b4363aa0828b11f84d7300f737c5b",
+  "timestamp": "2026-12-18T02:39:47.950Z",
+  "version": "V572",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "572.0.0",
+    "managedInputSha256": "61be88b98106aab87833c9c9eb4e68e2a9bb11f64f44d1bb99b83d96377a33aa",
+    "editorInputSha256": "0abfaa9aa506036aa5638516d05915fc63696c18f08c829fe5b33db8b8342acf",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "cd781ceaae19135e40614f5b5cf1f33ac1e2d1aa2ddd81a80543af925c192862"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "suite": {
+      "100": {
+        "actualBrowser": true,
+        "output": [
+          {
+            "test": "fr100-created-component",
+            "caption": "Actual custom component created and saved through Designer.",
+            "sha256": "ad265a8d4049f515e1cc0b16c9675a32e67abcf339cb704dee2909bd157ec4b8"
+          },
+          {
+            "test": "fr100-edited-component",
+            "caption": "Saved custom name and revision increment, retaining the same definition ID.",
+            "sha256": "dad33e406f3949606b1b5fd7b61a5f9fbef5e811c4521d8f5144608b4309f62b"
+          },
+          {
+            "test": "fr100-inserted-copied-components",
+            "caption": "Direct insertion and clipboard paste produce separate actual instances beside the original.",
+            "sha256": "3f21c976a111a656101244030a626662466171c45e754078924c22cc2c8bcf60"
+          },
+          {
+            "test": "fr100-only-unused-draft-deleted",
+            "caption": "Unused duplicate removed without removing the live custom definition.",
+            "sha256": "ce21e0f6530789014b9ba90a3f777a988b9eb0911657deea00fa1607eb10b03a"
+          }
+        ],
+        "actualCreation": true,
+        "actualEditWithPreservedId": true,
+        "actualDirectInsertionAndClipboardPaste": true,
+        "unusedSeparateDraftDeleted": true,
+        "usedDefinitionPreserved": true
+      },
+      "128": {
+        "actualBrowser": true,
+        "output": [
+          {
+            "test": "fr128-ltr-tray",
+            "caption": "Bottom data tray and actual data context popup ltr",
+            "sha256": "119d830744bd12929264e5766f5cdc89a4a83c4e4c65e8080c69706edf9a4090"
+          },
+          {
+            "test": "fr128-rtl-tray",
+            "caption": "Bottom data tray and actual data context popup rtl",
+            "sha256": "a6bb61c76c0d6b65fb283dc49e66545bc28417376026a0e75df12b3693225384"
+          }
+        ],
+        "observations": [
+          {
+            "lang": "ltr",
+            "trayAria": "Data Contexts",
+            "pinCollapse": "Collapse bottom panel",
+            "pinExpand": "Open and pin bottom panel",
+            "menuAria": "Data Context actions",
+            "commands": [
+              {
+                "label": "Delete",
+                "title": "Delete"
+              },
+              {
+                "label": "Refresh",
+                "title": "Refresh"
+              },
+              {
+                "label": "Set Data Source",
+                "title": "Set Data Source"
+              }
+            ],
+            "sourcePreserved": true
+          },
+          {
+            "lang": "rtl",
+            "trayAria": "منابع داده",
+            "pinCollapse": "جمع کردن نوار پایین",
+            "pinExpand": "باز کردن و ثابت نگه داشتن نوار پایین",
+            "menuAria": "عملیات منبع داده",
+            "commands": [
+              {
+                "label": "حذف",
+                "title": "حذف"
+              },
+              {
+                "label": "به‌روزرسانی",
+                "title": "به‌روزرسانی"
+              },
+              {
+                "label": "تنظیم منبع داده",
+                "title": "تنظیم منبع داده"
+              }
+            ],
+            "sourcePreserved": true
+          }
+        ],
+        "userDataNameUnchanged": true,
+        "production": false
+      },
+      "129": {
+        "actualBrowser": true,
+        "output": [
+          {
+            "test": "fr129-0-ltr",
+            "caption": "Same page, document size and two pinned foreground docks after locale change: ltr",
+            "sha256": "4f3060110ee697b47d19fe7f5a82728661b73c1086ac3b2650f0f06a6306dc42"
+          },
+          {
+            "test": "fr129-1-rtl",
+            "caption": "Same page, document size and two pinned foreground docks after locale change: rtl",
+            "sha256": "cb8b82dbc712b569a989ad2c8d33e21e7f3dbe8b9a38efc731d0d6ce9cb164a3"
+          },
+          {
+            "test": "fr129-2-ltr",
+            "caption": "Same page, document size and two pinned foreground docks after locale change: ltr",
+            "sha256": "05ccfaf9f12514b1b22d87e157592de68b5cc861b241904271fb930b303ee129"
+          }
+        ],
+        "stable": {
+          "dock": {
+            "version": 4,
+            "profiles": {
+              "template": {
+                "pinned": {
+                  "properties": false,
+                  "layers": false,
+                  "history": false,
+                  "toolbox": false
+                },
+                "side": {
+                  "properties": "left",
+                  "layers": "left",
+                  "history": "left",
+                  "toolbox": "left"
+                },
+                "visible": {
+                  "properties": true,
+                  "layers": true,
+                  "history": true,
+                  "toolbox": true
+                },
+                "activeBySide": {
+                  "left": "properties",
+                  "right": "layers"
+                }
+              },
+              "page": {
+                "pinned": {
+                  "properties": true,
+                  "layers": true,
+                  "history": false,
+                  "toolbox": false
+                },
+                "side": {
+                  "properties": "left",
+                  "layers": "right",
+                  "history": "right",
+                  "toolbox": "left"
+                },
+                "visible": {
+                  "properties": true,
+                  "layers": true,
+                  "history": true,
+                  "toolbox": true
+                },
+                "activeBySide": {
+                  "left": "properties",
+                  "right": "layers"
+                }
+              },
+              "component": {
+                "pinned": {
+                  "properties": false,
+                  "layers": false,
+                  "history": false,
+                  "toolbox": false
+                },
+                "side": {
+                  "properties": "left",
+                  "layers": "left",
+                  "history": "left",
+                  "toolbox": "left"
+                },
+                "visible": {
+                  "properties": true,
+                  "layers": true,
+                  "history": true,
+                  "toolbox": true
+                },
+                "activeBySide": {
+                  "left": "properties",
+                  "right": "layers"
+                }
+              }
+            }
+          },
+          "document": [
+            "595px",
+            "842px"
+          ],
+          "dimension": [
+            595,
+            842
+          ],
+          "page": "c7d1e318-bf03-499a-8d00-c1a4e51cf1ac",
+          "database": [
+            2,
+            "bf5ae852c8944dbb0a4dd5e5b8998c7bda4c103dfef83fabe5fcdd99d5e6d5f3"
+          ]
+        },
+        "localeSequence": [
+          "en",
+          "fa",
+          "en"
+        ],
+        "sqliteUnchanged": true,
+        "production": false
+      }
+    },
+    "output": [
+      {
+        "test": "fr100-inserted-copied-components",
+        "caption": "Direct insertion and clipboard paste produce separate actual instances beside the original.",
+        "sha256": "3f21c976a111a656101244030a626662466171c45e754078924c22cc2c8bcf60",
+        "suite": "100"
+      },
+      {
+        "test": "fr128-ltr-tray",
+        "caption": "Bottom data tray and actual data context popup ltr",
+        "sha256": "119d830744bd12929264e5766f5cdc89a4a83c4e4c65e8080c69706edf9a4090",
+        "suite": "128"
+      },
+      {
+        "test": "fr129-1-rtl",
+        "caption": "Same page, document size and two pinned foreground docks after locale change: rtl",
+        "sha256": "cb8b82dbc712b569a989ad2c8d33e21e7f3dbe8b9a38efc731d0d6ce9cb164a3",
+        "suite": "129"
+      }
+    ]
+  },
+  "source": "Exact V572 browser isolated. Component creation/edit retained ID, direct insert and clipboard paste, only unused draft deletion, referenced definition survives. Data tray context menus and preservation of user-supplied names across locales. Dock side/preferences and page geometry unchanged on live en-fa-en in this legacy baseline; no claim of later Pages-as-first-class Dock criteria or whole FR164.",
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164t-fr100-inserted-copied-components.png",
+      "sha256": "3f21c976a111a656101244030a626662466171c45e754078924c22cc2c8bcf60",
+      "caption": "Direct insertion and clipboard paste produce separate actual instances beside the original."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164t-fr128-ltr-tray.png",
+      "sha256": "119d830744bd12929264e5766f5cdc89a4a83c4e4c65e8080c69706edf9a4090",
+      "caption": "Bottom data tray and actual data context popup ltr"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164t-fr129-1-rtl.png",
+      "sha256": "cb8b82dbc712b569a989ad2c8d33e21e7f3dbe8b9a38efc731d0d6ce9cb164a3",
+      "caption": "Same page, document size and two pinned foreground docks after locale change: rtl"
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
