@@ -1,0 +1,51 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "7a03b67fa695db30bbe3efad44337ee6c3048c44",
+  "timestamp": "2026-12-18T09:13:04.088524+00:00",
+  "version": "V590",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "590.0.0",
+    "managedInputSha256": "acff612c756e1c8cd7f5fd4e7d925dc3e5f6b2bbc6494c19c5bbc9ba8f68448e",
+    "editorInputSha256": "d9c5eccacd89d4ed7c13b24436f0d30a1ff9003bf3dbbad18105133900650a03",
+    "files": 16,
+    "runtime": "NOT_RUN"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "actualAutoLayoutBatch": true,
+    "englishCountsMatchOneCommitAndOneLockedSkip": true,
+    "editableGeometryUpdated": true,
+    "lockedPageUnchanged": true,
+    "authoredTextAndStylePreserved": true,
+    "production": false,
+    "output": [
+      {
+        "test": "fr164cg-en-layout-batch-confirmation",
+        "caption": "Enabled reflow shows two synthetic pages and the conditions for saving.",
+        "sha256": "11c037b5e92e3de7bd9c7aa9efdc2e38c0092fabf92977a3df6b407768f62d44"
+      },
+      {
+        "test": "fr164cg-en-layout-batch-result",
+        "caption": "Exact visible report: one isolated page committed and one blocked.",
+        "sha256": "3868df6e9e5b788a3f2796ba1cc5504227e22d167a3a647bc862fbe51965db33"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164cg-en-layout-batch-confirmation.png",
+      "sha256": "11c037b5e92e3de7bd9c7aa9efdc2e38c0092fabf92977a3df6b407768f62d44",
+      "caption": "Enabled reflow shows two synthetic pages and the conditions for saving."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164cg-en-layout-batch-result.png",
+      "sha256": "3868df6e9e5b788a3f2796ba1cc5504227e22d167a3a647bc862fbe51965db33",
+      "caption": "Exact visible report: one isolated page committed and one blocked."
+    }
+  ],
+  "files": [],
+  "production": false,
+  "source": "Native isolated Chromium and separate SQLite with a valid imported disposable project containing one editable and one locked reactive layout. Real Central Style Library Reflow button; English report says one saved, one blocked. Read-only SQLite confirms changed target geometry, preserved authored text/style and unchanged locked object. No tested themes beyond exact scope, no production."
+}
