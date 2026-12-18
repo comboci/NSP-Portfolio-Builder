@@ -10,6 +10,14 @@
 /* Preserve the page menu's native pointer and keyboard handlers in the shadow host. */
 [data-pb-runtime-host]>.v223-page-context{position:fixed;z-index:1150;min-width:min(210px,90vw);max-width:min(380px,90vw);max-height:55dvh;overflow:auto;padding:7px;background:#fff;border:1px solid #b6d1c5;border-radius:9px;box-shadow:0 11px 28px #0c322729;direction:rtl}
 
+/* This legacy popup is attached directly to the shadow host, not inside a scoped editor surface. */
+[data-pb-runtime-host]>.v222-context{position:fixed;z-index:1140;display:grid;grid-auto-rows:max-content;align-content:start;gap:2px;inline-size:max-content;block-size:max-content;min-inline-size:min(218px,calc(100vw - 12px));max-inline-size:min(360px,calc(100vw - 12px));max-block-size:calc(100dvh - 12px);overflow:auto;padding:6px;border:1px solid #b6d1c5;border-radius:9px;background:#fff;box-shadow:0 10px 24px #0c322729}
+[data-pb-runtime-host]>.v222-context>b{padding:6px 8px;border-block-end:1px solid #e0e9e3;overflow-wrap:anywhere}
+[data-pb-runtime-host]>.v222-context>button{display:block;min-inline-size:0;padding:7px 8px;border:0;border-radius:5px;background:transparent;color:inherit;font:inherit;text-align:start;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+[data-pb-runtime-host]>.v222-context>button:is(:hover,:focus-visible){background:#e3f3eb}
+[data-pb-runtime-host]>.v222-context>button:focus-visible{outline:2px solid #427c68;outline-offset:-2px}
+@media print{[data-pb-runtime-host]>.v222-context{display:none!important}}
+
 .pb-context-menu{position:fixed;z-index:1100;width:min(264px,calc(100vw - 16px));max-height:72dvh;overflow:auto;box-shadow:0 6px 24px #132a4d26;border:1px solid #dfe6ef;border-radius:8px;background:#fff}.pb-portals .ant-popover{max-width:min(440px,calc(100vw - 24px))}
 .pb-app{min-height:100dvh;background:#f3f6fa;min-width:0}.pb-workspace,.pb-content{min-width:0!important}.pb-sidebar{background:#fff!important;border-inline-end:1px solid #e1e7ef;position:sticky!important;top:0;height:100dvh;overflow:auto}
 .pb-header{background:#fff!important;height:auto!important;min-height:58px;padding:10px 20px!important;border-bottom:1px solid #e1e7ef;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;line-height:1.6!important}
