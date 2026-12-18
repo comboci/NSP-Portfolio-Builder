@@ -1585,13 +1585,15 @@
     if(!v275Session||v275Session.owner!==state||v275Session.scope!==key(c))return false;
     return v275Fingerprint(v275Capture(c))!==v275Session.fingerprint;
   }
-  function v275Choice(name){
+  function v275Choice(name,englishName=name){
     return new Promise(resolve=>{
       const dialog=document.createElement('dialog');
-      dialog.className='v275-leave-dialog';dialog.dir='rtl';
+      dialog.className='v275-leave-dialog';
       dialog.setAttribute('aria-labelledby','v275-leave-title');
       dialog.innerHTML='<form method="dialog"><h3 id="v275-leave-title">ذخیره تغییرات صفحه</h3><p data-v275-leave-message></p><p class="muted">بازگشت بدون ذخیره، این صفحه و صفحات ادامه خودکار آن را به آخرین وضعیت تأییدشده بازمی‌گرداند.</p><div class="toolbar"><button type="submit" class="btn primary" value="save">ذخیره و بازگشت</button><button type="submit" class="btn danger" value="discard">بازگشت بدون ذخیره</button><button type="submit" class="btn" value="cancel" autofocus>ادامه ویرایش</button></div></form>';
-      dialog.querySelector('[data-v275-leave-message]').textContent='در «'+String(name||'صفحه')+'» تغییر ایجاد کرده‌اید. آیا می‌خواهید تغییرات را ذخیره کنید؟';
+      const message=dialog.querySelector('[data-v275-leave-message]');
+      message.dataset.pbLeaveNameEn=String(englishName||'Page');
+      message.textContent='در «'+String(name||'صفحه')+'» تغییر ایجاد کرده‌اید. آیا می‌خواهید تغییرات را ذخیره کنید؟';
       dialog.returnValue='cancel';
       dialog.addEventListener('keydown',event=>event.stopPropagation());
       dialog.addEventListener('close',()=>{const value=dialog.returnValue;dialog.remove();resolve(['save','discard'].includes(value)?value:'cancel');},{once:true});
@@ -1655,7 +1657,7 @@
     const session=v275Session,shown=v275Fingerprint(v275Capture(c));
     const portfolio=geOwner(c),pages=portfolio?.pages,source=record(c),epoch=E.epoch;
     if(!portfolio||state.pages!==pages||!source)return false;
-    const choice=await v275Choice(source.title);
+    const choice=await v275Choice(source.title,pbEnglishDefaultName('page',source.id,source.title,source.pbDefaultName)??source.title);
     if(choice==='cancel')return false;
     if(v275Session!==session||state!==session.owner||E.current!==c||E.epoch!==epoch||
        geOwner(c)!==portfolio||state.activePortfolioId!==portfolio.id||portfolio.pages!==pages||

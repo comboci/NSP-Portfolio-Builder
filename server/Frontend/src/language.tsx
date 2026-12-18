@@ -861,6 +861,7 @@ const words:Record<string,string>={
  "واگرد تغییر صفحه": "Undo page change",
  "انجام مجدد": "Redo",
  "ذخیره تغییرات صفحه": "Save page changes",
+ "بازگشت بدون ذخیره، این صفحه و صفحات ادامه خودکار آن را به آخرین وضعیت تأییدشده بازمی‌گرداند.": "Returning without saving restores this page and its automatically generated continuation pages to their last confirmed state.",
  "بازگشت بدون ذخیره": "Return without saving",
  "آماده‌سازی، ذخیره و نمایش صفحهٔ جدید": "Prepare, save and display new page",
  "بازگشت به پروژه‌ها": "Back to projects",
@@ -1844,7 +1845,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const layerEye='[data-v20-layer-header] [data-pb-layer-caption]';
  const layerChrome='[data-v13-layer-list] :is([data-pb-layer-root],[data-pb-layer-count],span[data-pb-layer-system-default],.v20-layer-tools button span,.v20-layer-hint,.v20-layer-heading button.danger)';
  const layerObjectControl='[data-v20-object-row] [data-pb-layer-object-name]';
- const selectors=en?[tools,workChrome,historyChrome,layerChrome,layerEye,layerObjectControl,templateSearch,imageEditor,imageCount,styleLibraryGuide,styleLibraryField,styleWeightOptions,styleLibraryActions,styleEmpty,styleNameExample,fontPicker,componentLifecycle,nspEditorLabel,componentCardTooltip,componentHelp,componentActions,componentStatuses,'.v353-components-library [data-library-copy-status]',componentsCount,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'.v88-empty-pages > p,.v88-empty-pages > button[data-v13-action=project-pages-back]','.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools+','+imageCount+','+imageEditor+','+builtinComponentName+','+nspEditorBase;
+ const selectors=en?[tools,workChrome,historyChrome,layerChrome,layerEye,layerObjectControl,templateSearch,imageEditor,imageCount,styleLibraryGuide,styleLibraryField,styleWeightOptions,styleLibraryActions,styleEmpty,styleNameExample,fontPicker,componentLifecycle,nspEditorLabel,componentCardTooltip,componentHelp,componentActions,componentStatuses,'.v353-components-library [data-library-copy-status]',componentsCount,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'.v275-leave-dialog :is([data-v275-leave-message][data-pb-leave-name-en],p.muted)', '.v88-empty-pages > p,.v88-empty-pages > button[data-v13-action=project-pages-back]','.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):tools+','+imageCount+','+imageEditor+','+builtinComponentName+','+nspEditorBase;
  // Treat every authored editing subtree as content, including empty and
  // plaintext-only contenteditable. Inherited editing can start at the host.
  const protectedContent='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable],.pb-source';
@@ -2004,6 +2005,7 @@ function translateTools(host:HTMLElement,en:boolean){
    if(el.matches('.v284-toolbar .ant-select-selection-search-input')&&label.startsWith('Align relative to'))return 'Align relative to';
   }
 
+  if(en&&el.matches('.v275-leave-dialog [data-v275-leave-message][data-pb-leave-name-en]'))return 'You changed “'+el.getAttribute('data-pb-leave-name-en')+'”. Save your changes?';
   if(en&&el.matches(componentLifecycle)){
    if(el.matches('[data-nsp-def-action=dependencies]'))return 'Dependencies';
    if(el.matches('[data-nsp-def-action=toggle]'))return el.closest('tr')?.querySelector('[data-pb-component-status]')?.getAttribute('data-pb-component-status')==='draft'?'Publish':'Deactivate';

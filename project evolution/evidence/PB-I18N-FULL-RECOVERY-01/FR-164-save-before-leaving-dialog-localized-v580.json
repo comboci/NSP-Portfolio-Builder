@@ -1,0 +1,77 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "2b955aedc0c86708ee716793f08d16143daaaf4e",
+  "timestamp": "2026-12-18T05:44:04.808Z",
+  "version": "V580",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "580.0.0",
+    "managedInputSha256": "970f2fc81dc1b4cb117ea05a3946272ccdc016bcbdf36e29b21b4a5438d64e7c",
+    "editorInputSha256": "19aee3d9ed6b10259ae5cf5eacd42eeaf66c48719d0619a0c8b49c7555dec8a1",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "7f38a8d5a13dde71fccf5a48d8da9d241e04f4e3c95d2a3cb6834a0c041e2eb2"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "savePageDialogEnglishPersian": true,
+    "dialogDirectionFollowsLocale": true,
+    "continueEditingPreserved": true,
+    "sqliteUnchangedWhileCanceling": true,
+    "production": false,
+    "output": [
+      {
+        "test": "fr164ax-en-unsaved-page-dialog",
+        "caption": "Actual save-before-leaving dialog in the selected locale.",
+        "sha256": "ef0c769c7e9fa83c7889e00639d1d8b858867b87663af2eef6de386149256e8d"
+      },
+      {
+        "test": "fr164ax-fa-unsaved-page-dialog",
+        "caption": "Actual save-before-leaving dialog in the selected locale.",
+        "sha256": "a917e8c87d4db91e6d1009a062d821fc225a4bfa24ca0a2aa7966d02d20881bb"
+      }
+    ]
+  },
+  "source": "Baseline V579 actual English save-before-leaving gate had Persian body despite English headings/actions. Fix scopes translation to authored dialog body, obtains trusted display alias only when page default name marker validates, preserves custom names verbatim, and inherits locale direction. Genuine V580 Chromium tested the gate in EN and FA, actual dialog CSS direction, Continue editing in both without extra write or SQLite mutation, preserves original editing route. Built and verified artifact; no blanket dialog or FR-164 completion.",
+  "files": [
+    {
+      "path": "server/Editor/parts/scripts/editor-engine.js",
+      "before": "f463abee685770716217b0aa3ef181e259d2f0ac"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "ce4f91a095ff7bf80b92ad6945d872d66a919505"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "3afec561b900a4c7a35dae7928f9f05f219da9ca"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "7d4848f212f0745267df6a89cb5be57ef7f3fba0"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "c09a6cd31efbb2f2d6c630df71bff7b8f9aaf70a"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "f84364320d51e1bd3fc82ef52fcd635d7e424949"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ax-en-unsaved-page-dialog.png",
+      "sha256": "ef0c769c7e9fa83c7889e00639d1d8b858867b87663af2eef6de386149256e8d",
+      "caption": "Actual save-before-leaving dialog in the selected locale."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ax-fa-unsaved-page-dialog.png",
+      "sha256": "a917e8c87d4db91e6d1009a062d821fc225a4bfa24ca0a2aa7966d02d20881bb",
+      "caption": "Actual save-before-leaving dialog in the selected locale."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
