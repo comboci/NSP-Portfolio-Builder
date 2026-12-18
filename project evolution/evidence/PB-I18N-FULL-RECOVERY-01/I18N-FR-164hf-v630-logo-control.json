@@ -1,0 +1,30 @@
+{
+  "checkpoint": "FR-164hf",
+  "product": "36528a9cfaba8afce62a298170bbeae72e8137c6",
+  "description": "V629 real Persian browser toolbox labels localized, persisted native tray default controls incorrectly remained English. V630 marks only native new system names (optional persisted/exported provenance), clears marker on entered override, renders translated system tray label, title and inspector heading only in bounded chrome; no source name change on locale switch. Actual isolated Chromium + SQLite: Hotel Logos created in English, System Logos in Persian, both Persian labels with stable IDs and exact saved records after reload, explicitly renamed identical System Logos remained authored English beside translated Hotel Logos. No external Office, Firefox, deployment or CI claims. FR-164 stays open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "version": "V630",
+    "hotelAndSystemLogoToolboxControlsWithStableStorage": true,
+    "persistedInSqlite": true,
+    "screenshots": [
+      {
+        "test": "fr164hf-v630-logo-control-en",
+        "caption": "Actual Hotel Logos toolbox creation and bottom tray in English",
+        "sha256": "ef509f6304ff1ffd3aa8d157fe3a9cc40151fd53341ad7c3904f0b3f9c7e50ab"
+      },
+      {
+        "test": "fr164hf-v630-logo-control-fa",
+        "caption": "Actual System Logos creation and bottom tray in Persian",
+        "sha256": "34e8fd17bb904cf345234bd468ed553df808617aa2ec34099b071d3319514f79"
+      },
+      {
+        "test": "fr164hf-v630-logo-control-authored-fa",
+        "caption": "Identical authored name is not localized, while neighboring system name is localized",
+        "sha256": "b3400d31e33699f9e56fbbf697279845077b92df92b8e554ebf0f233eac50724"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T20:32:16.442Z"
+}
