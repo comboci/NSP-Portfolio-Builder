@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-163",
+  "observedMainSha": "d5eba1adb5efe6340a41f264a4ca59b3c343bb94",
+  "timestamp": "2026-12-18T00:49:05.864Z",
+  "version": "V565",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "565.0.0",
+    "managedInputSha256": "ceb50a48ae582aeb7461ce8989524634c9451f2671ed3654b53709495db898a5",
+    "editorInputSha256": "cfa395027bafc86e8403ca2b0169ae174406344b5ff2cd4e2ea84f354dd8dea1",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "3ec6016c53e890a5a6a94d57ebda45d3c32677c3fa6ae8d9bfb1ca88fd18c600"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "originalLibraryArchive": true,
+    "sha256": "ac97feef45d06394d1e6b3d08890a5d505fe23333e69c2ed486ce20492b98da1",
+    "byteSize": 662600,
+    "archiveCrc": true,
+    "projectRows": 1,
+    "pages": 4,
+    "authoredObjectCounts": [
+      52,
+      149,
+      98,
+      3
+    ],
+    "checkedOriginalImages": 5,
+    "sqliteIntegrity": "ok",
+    "outsideRequests": 0,
+    "realOfficeConnected": false,
+    "production": false,
+    "responses": [
+      [
+        "PUT",
+        "/api/v1/workspace",
+        200
+      ],
+      [
+        "POST",
+        "/api/v1/transport/zip/import",
+        200
+      ],
+      [
+        "PUT",
+        "/api/v1/workspace",
+        200
+      ]
+    ],
+    "output": [
+      {
+        "test": "fr163-exact-archive-project-entry",
+        "caption": "The exact Library archive imported into isolated SQLite; project list row only, no document preview.",
+        "sha256": "7004cbfb0783865bcc7ba710c32e03de96a32f63006ccd011be9923e0c2d3c75"
+      }
+    ]
+  },
+  "source": [
+    "server/Editor/parts/scripts/v265-repository-projects.js",
+    "server/Editor/parts/scripts/app-bootstrap.js",
+    "server/ProjectZip.cs",
+    "server/Frontend/src/language.tsx"
+  ],
+  "files": [
+    {
+      "path": "deployment.manifest.json",
+      "before": "b3a30af27bf76c2d4faffc50a4c4264b27f9eafc"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "7bf76df99df8d927044a71473579969878718d24"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "6f6707aa67b411742a71573f8b2f67554d1bde3d"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "b0ff74e8b8acb8aee30c0c50124fe7562d45724d"
+    },
+    {
+      "path": "server/Editor/parts/scripts/v265-repository-projects.js",
+      "before": "c578709a5804bfa112ea9192b0acde714a60d42c"
+    },
+    {
+      "path": "server/Editor/parts/scripts/app-bootstrap.js",
+      "before": "3b72fa450464b7cb5b9bb373da1715013daec69c"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "39b0aa982fa4b2a93c9f02577d1dbb390828002a"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr163-exact-archive-project-entry.png",
+      "sha256": "7004cbfb0783865bcc7ba710c32e03de96a32f63006ccd011be9923e0c2d3c75",
+      "caption": "The exact Library archive imported into isolated SQLite; project list row only, no document preview."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

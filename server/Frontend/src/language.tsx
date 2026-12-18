@@ -569,6 +569,7 @@ const words:Record<string,string>={
  "در حال ذخیره": "Saving",
  "افزودن پروژه": "Add project",
  "باز کردن پروژه": "Open project",
+ "ورود فایل پروژه JSON یا ZIP به سرور": "Open a JSON or ZIP project file",
  "ورود پروژه ZIP": "Import ZIP",
  "باز کردن": "Open",
  "باز کردن پورتفولیو در طراح صفحات": "Open portfolio in Page Designer",

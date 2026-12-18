@@ -342,13 +342,54 @@ async function openProjectFile(file,owner){
  return v277CommitOpen(plan);
 }
 
-async function openRepository(){
+async function openRepositoryZip(file,owner){
+ await vPb03AssertClear();
+ if(!canApplyBackupImport(owner))return false;
+ if(!file.size||file.size>64*1024*1024)fail('حجم فایل ZIP پروژه نامعتبر است.');
+ const response=await window.fetch('./api/v1/transport/zip/import',{
+  method:'POST',headers:{'Content-Type':'application/zip','X-NSP-Write':'1'},body:file
+ });
+ if(!response.ok)fail('سرور نتوانست فایل ZIP پروژه را اعتبارسنجی کند.');
+ const decoded=await response.json();
+ if(typeof decoded?.projectJson!=='string'||!decoded.images||typeof decoded.images!=='object'||Array.isArray(decoded.images))
+  fail('پاسخ بررسی ZIP پروژه نامعتبر است.');
+ const raw=JSON.parse(decoded.projectJson);
+ const {payload,originals}=await hydrate(raw,name=>{
+  if(!Object.hasOwn(decoded.images,name))fail('اصل تصویر در فایل ZIP موجود نیست.');
+  const encoded=decoded.images[name];
+  if(typeof encoded!=='string'||encoded.length>Math.ceil(maxAsset/3)*4)fail('حجم تصویر ZIP نامعتبر است.');
+  const bytes=Uint8Array.from(atob(encoded),char=>char.charCodeAt(0));
+  return new Blob([bytes],{type:fileMime(name)});
+ });
+ const plan=v277PrepareOpen(payload,owner);
+ if(!plan)return false;
+ if(plan.duplicate){
+  const message='پروژه «'+plan.duplicate.name+'» در برنامه وجود دارد. نسخه فایل جایگزین شود؟ تغییرات و منابع خصوصی پروژه فعلی جایگزین خواهند شد.';
+  const ask=window.V13?.ui?.confirmAsync;
+  if(!(typeof ask==='function'?await ask(message):confirm(message)))return false;
+ }
+ if(!await v277CommitOpen(plan))return false;
+ for(const [src,original] of originals)originalImages.set(src,original);
+ return true;
+}
+function selectRepositoryFile(zipOnly=false){
  if(busy||!v76ValidateCanSwitch())return;
  const owner=state,input=document.createElement('input');
- input.type='file';input.accept='.json,application/json';input.hidden=true;document.body.appendChild(input);
- input.addEventListener('change',async()=>{const file=input.files?.[0];input.remove();if(!file||busy)return;busy=true;try{await openProjectFile(file,owner);}catch(e){alert('ورود پروژه انجام نشد: '+String(e?.message||e));}finally{busy=false;}},{once:true});
+ input.type='file';input.accept=zipOnly?'.zip,application/zip':'.json,.zip,application/json,application/zip';
+ input.hidden=true;document.body.appendChild(input);
+ input.addEventListener('change',async()=>{
+  const file=input.files?.[0];input.remove();if(!file||busy)return;
+  busy=true;
+  try{
+   if(zipOnly||/\.zip$/i.test(file.name))await openRepositoryZip(file,owner);
+   else await openProjectFile(file,owner);
+  }catch(e){alert('ورود پروژه انجام نشد: '+String(e?.message||e));}
+  finally{busy=false;}
+ },{once:true});
  input.addEventListener('cancel',()=>input.remove(),{once:true});input.click();
 }
+function openRepository(){return selectRepositoryFile();}
+function chooseRepositoryZip(){return selectRepositoryFile(true);}
 const crcTable=Array.from({length:256},(_,i)=>{let c=i;for(let n=0;n<8;n++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0});
 function crc32(bytes){let c=0xffffffff;for(const v of bytes)c=crcTable[(c^v)&255]^(c>>>8);return (c^0xffffffff)>>>0}
 function zipParts(files){
