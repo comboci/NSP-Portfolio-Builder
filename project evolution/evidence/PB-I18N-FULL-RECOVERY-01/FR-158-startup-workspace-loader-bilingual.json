@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "task": "I18N-FR-158",
+  "observedMainSha": "14add43d1db71674f6e99753e228209fafd2928c",
+  "timestamp": "2026-12-18T00:26:37.198Z",
+  "version": "V562",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "562.0.0",
+    "managedInputSha256": "0d3c11877e5898a66da24492b07616a5f752d4e1ca7bcfa4af3684137b74f4bf",
+    "editorInputSha256": "d42033bcca3e924f2c67e49d6cc3bf9371509955fc0d41359b1b9a09d4352926",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "97f36cf51c084b28da3803b6a6e534ce7c8f330048f6a85633863d5d03cf7f3a"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "startupBothLocalesRecovered": true,
+    "observations": [
+      {
+        "lang": "ltr",
+        "workspaceLoading": "Restoring workspace…",
+        "actualHeldReads": 1,
+        "realReadResumed": true,
+        "loadedState": "Saved"
+      },
+      {
+        "lang": "rtl",
+        "workspaceLoading": "در حال بازیابی فضای کاری…",
+        "actualHeldReads": 1,
+        "realReadResumed": true,
+        "loadedState": "Saved"
+      }
+    ],
+    "output": [
+      {
+        "test": "fr158-startup-ltr",
+        "caption": "Actual workspace loading spinner with the real read reserved until capture",
+        "sha256": "3cfa5352fcf96fefa146a6ec5a4a363ffaacbed54cf6e786d65fe26b5e285aa0"
+      },
+      {
+        "test": "fr158-startup-rtl",
+        "caption": "Actual workspace loading spinner with the real read reserved until capture",
+        "sha256": "9de6b546044bd608f5bb9fd4e21aea9eac246833be5eb3105e133cf851725630"
+      }
+    ],
+    "production": false
+  },
+  "source": [
+    "server/Frontend/src/PortfolioApp.tsx",
+    "server/Frontend/src/language.tsx"
+  ],
+  "files": [
+    {
+      "path": "deployment.manifest.json",
+      "before": "d01aa2914861338634068a8fedbe3fee5b83b6d3"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "f0f1d1e67fffd272ba3b9047c1887fc2cf8d2441"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "793dd2a863b6fc19c833e2f9e89d8cec9721fcf8"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "0a055237d9a77b4bf3b634e225632896e243d28d"
+    },
+    {
+      "path": "server/Frontend/src/PortfolioApp.tsx",
+      "before": "b2fbbcbdc62bbeb56bdab2911f6c5d2efef77aea"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "806202e9194a60596f91de3a28cee52d8e541b07"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr158-startup-ltr.png",
+      "sha256": "3cfa5352fcf96fefa146a6ec5a4a363ffaacbed54cf6e786d65fe26b5e285aa0",
+      "caption": "Actual workspace loading spinner with the real read reserved until capture"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr158-startup-rtl.png",
+      "sha256": "9de6b546044bd608f5bb9fd4e21aea9eac246833be5eb3105e133cf851725630",
+      "caption": "Actual workspace loading spinner with the real read reserved until capture"
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
