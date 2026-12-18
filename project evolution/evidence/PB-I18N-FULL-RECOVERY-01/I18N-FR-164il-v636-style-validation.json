@@ -1,0 +1,38 @@
+{
+  "checkpoint": "FR-164il",
+  "product": "f6b11859899f3d58d0a4ea1d966ffbff838d0297",
+  "description": "Actual Chromium with isolated SQLite: blank style name and below-minimum size rejected with exact localized Ant notifications in both locales, no native dialog and unchanged workspace payload/revision. FR-164 remains open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V636",
+    "messagesEnglish": true,
+    "messagesPersian": true,
+    "messages": {
+      "en-blank-name": "Style names must contain 1–80 characters.",
+      "en-size-below-minimum": "Size must be between 6 and 200 pixels.",
+      "fa-blank-name": "نام استایل باید بین ۱ تا ۸۰ نویسه باشد.",
+      "fa-size-below-minimum": "اندازه باید بین ۶ تا ۲۰۰ پیکسل باشد."
+    },
+    "exactSQLiteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164il-v636-style-validation-en-blank-name",
+        "sha256": "26634ad67358d454abfa80dfd6331b4f0d5606e94f28f1cd3cdba15a63d23a36"
+      },
+      {
+        "test": "fr164il-v636-style-validation-en-size-below-minimum",
+        "sha256": "8d49b085fd7cfc17774d57fc6b62939a0b67f3738af922cb7d98bfd15882ed84"
+      },
+      {
+        "test": "fr164il-v636-style-validation-fa-blank-name",
+        "sha256": "a9bb831d0091051fd02f924ce4c5e6c395f703658beec7ce361fb7e881db44dc"
+      },
+      {
+        "test": "fr164il-v636-style-validation-fa-size-below-minimum",
+        "sha256": "392a5958bd2cdcf80256d6572a0318831f2f5d1d92bc3c2d439f87ae52fdcb7f"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T22:25:14.527Z"
+}
