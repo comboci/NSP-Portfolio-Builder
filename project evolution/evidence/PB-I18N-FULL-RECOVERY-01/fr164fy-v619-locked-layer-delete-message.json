@@ -1,0 +1,27 @@
+{
+  "task": "FR-164fy",
+  "status": "CHECKPOINT",
+  "at": "2026-12-18T16:54:55.328Z",
+  "version": "V619",
+  "productSha": "ba5493896ec857b09ccf27db423b947db5964a7e",
+  "description": "Independent actual Chromium: lock an actual Text child using native row action, request layer deletion while English is active. The app toast is correctly translated despite a Persian literal at the source entry point. No native popup/confirmation, no SQLite mutation on rejection, and locked child/layer continue to display.",
+  "limitations": [
+    "One genuine locked child, not a separate ancestor-lock test. No code change; no FR-164 full PASS."
+  ],
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V619",
+    "englishModeGuardToast": "This layer has a locked member or parent.",
+    "localized": true,
+    "lockedLayerAndTextUnchangedSQLiteExact": true,
+    "nativeDialogs": 0,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fy-v619-locked-layer-delete-en.png",
+        "sha256": "9cc4926959785566ba8dc8eb6969f9ec7e4f18f694905accdc91701d97fb2bbb"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
