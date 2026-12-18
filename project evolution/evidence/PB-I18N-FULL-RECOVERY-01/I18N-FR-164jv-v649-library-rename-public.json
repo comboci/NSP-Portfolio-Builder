@@ -1,0 +1,28 @@
+{
+  "checkpoint": "FR-164jv",
+  "product": "170e8c7c3736b608b89614c12777702d8e757273",
+  "description": "Exact V649 Chromium already uses the shared in-app interaction for this route (despite the historical prompt-shaped source call). English Cancel left SQLite unchanged; Persian rename persisted the same synthetic public asset ID and mixed-script rename, and the original file bytes were exact after reload. Both default names and labels were observed; no native prompt. FR-164 stays open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V649",
+    "actualSharedDialogWithoutNativePrompt": true,
+    "bothLabelsAndAuthoredDefaultVerified": true,
+    "cancelLeavesSQLite": true,
+    "renamePreservesIdAndBytes": true,
+    "persistedAfterReload": true,
+    "screenshots": [
+      {
+        "test": "fr164jv-v649-library-rename-public-en",
+        "caption": "Actual translated in-app rename form; the authored name was preserved as default.",
+        "sha256": "821fce3d53ca331e9ac843e72ef66cd3cf613652497e14da84fecabed9a77ec2"
+      },
+      {
+        "test": "fr164jv-v649-library-rename-public-fa",
+        "caption": "Actual in-app Persian rename form with mixed-script authored replacement.",
+        "sha256": "ef15eb70b429b47764d1acec65c825a60bbc4e2d6a13abf15a41af58671d42f6"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:56:43.703Z"
+}
