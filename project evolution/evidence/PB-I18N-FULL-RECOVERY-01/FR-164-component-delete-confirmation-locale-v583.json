@@ -1,0 +1,113 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "fd5e6a5b44b5962498d51832e5c25387afc2abf0",
+  "timestamp": "2026-12-18T06:36:38.709Z",
+  "version": "V583",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "583.0.0",
+    "managedInputSha256": "43eb4ca288fcc6f46292d4194cd982d2c9174b137119717c5110012268a8885d",
+    "editorInputSha256": "c88037ae54da54608bd9433a3de25a1af1c18d48dcd1396bd64920c1ded38c9c",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "39fdf41898bb6f8f4be9e6c68e6317650fdc0023402f87d3716cec2fd6b947b9"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "unlinkedDeleteConfirmationObserved": true,
+    "cancelPreservedDefinitionAndIndependentObject": true,
+    "noWrites": true,
+    "actualConfirmationBothLocales": true,
+    "production": false,
+    "output": [
+      {
+        "test": "fr164bh-detach-command",
+        "caption": "Actual Detach Component command on the synthetic linked object.",
+        "sha256": "d5d0db083ebaaec0a3c8653894098468f875129db1723d5248c55bcb640b77a4"
+      },
+      {
+        "test": "fr164bh-detached-object-saved",
+        "caption": "Real independent text after detach, same bounds and preserved component definition.",
+        "sha256": "2f586b609c82dd34fa8d24aa6a09207ad764a705bbde1bbfcca4721274c40bc6"
+      },
+      {
+        "test": "fr164bh-library-before-delete",
+        "caption": "Actual disposable component definition after detaching its sole instance and reloading.",
+        "sha256": "5c887cff85d0066d881d071bb4136a4ba48b3148ad4e3776783cf9ed088ed6e1"
+      },
+      {
+        "test": "fr164bh-en-confirmation",
+        "caption": "Actual component deletion confirmation, preserving the authored name and offering cancellation.",
+        "sha256": "e1755a638ff9ef48b25040d8ce5abb571eb6430edff6740af4c390cb1078d6b6"
+      },
+      {
+        "test": "fr164bh-fa-confirmation",
+        "caption": "Actual component deletion confirmation, preserving the authored name and offering cancellation.",
+        "sha256": "781c8d8814f9930a543f59872e88c5f81f4dce888eff883400e892c4b06a629b"
+      },
+      {
+        "test": "fr164bh-unlinked-delete-cancelled",
+        "caption": "Actual component remains in the library after declining deletion.",
+        "sha256": "80cc29f20a49965c155fa636921c78c22c4da14868907a59e0164b4a050c501d"
+      }
+    ]
+  },
+  "source": "V582 actual unlinked component Popconfirm had Persian body with English actions. Exact V583 actual Chromium fixture verified English and Persian body, exact name, safe Cancel, zero mutation, and preserved independent canvas object with SQLite. Archived-version singular/plural branch is source-reviewed only.",
+  "files": [
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "d1b49e3c78b1e9dde9b15f13acd1256dbaf7a731"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "2bd15bebc72d8f2a56e6a9e1dd8d469248ab6e96"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "19d8a6cafe78c594f47fbc679c8f2ed3bcadf524"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "d60d2b60c03cdbbf71c61cee8dc4fa9addff053f"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "e8eaf1e5c6c9e0a2abbe711c289e9da1590e951e"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bh-detach-command.png",
+      "sha256": "d5d0db083ebaaec0a3c8653894098468f875129db1723d5248c55bcb640b77a4",
+      "caption": "Actual Detach Component command on the synthetic linked object."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bh-detached-object-saved.png",
+      "sha256": "2f586b609c82dd34fa8d24aa6a09207ad764a705bbde1bbfcca4721274c40bc6",
+      "caption": "Real independent text after detach, same bounds and preserved component definition."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bh-library-before-delete.png",
+      "sha256": "5c887cff85d0066d881d071bb4136a4ba48b3148ad4e3776783cf9ed088ed6e1",
+      "caption": "Actual disposable component definition after detaching its sole instance and reloading."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bh-en-confirmation.png",
+      "sha256": "e1755a638ff9ef48b25040d8ce5abb571eb6430edff6740af4c390cb1078d6b6",
+      "caption": "Actual component deletion confirmation, preserving the authored name and offering cancellation."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bh-fa-confirmation.png",
+      "sha256": "781c8d8814f9930a543f59872e88c5f81f4dce888eff883400e892c4b06a629b",
+      "caption": "Actual component deletion confirmation, preserving the authored name and offering cancellation."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bh-unlinked-delete-cancelled.png",
+      "sha256": "80cc29f20a49965c155fa636921c78c22c4da14868907a59e0164b4a050c501d",
+      "caption": "Actual component remains in the library after declining deletion."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

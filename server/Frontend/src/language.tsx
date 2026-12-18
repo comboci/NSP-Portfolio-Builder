@@ -1363,6 +1363,11 @@ export function t(value:string){
  }
  if(Object.hasOwn(editorEnglish,value))return editorEnglish[value];
  if(Object.hasOwn(words,value))return words[value];
+ const componentDelete=/^کامپوننت «([\s\S]*)»(?: و (\d+) نسخهٔ آرشیوی آن)? حذف شود؟ قبل از حذف نسخه‌های آرشیو خروجی پروژه بگیرید\.$/.exec(value);
+ if(componentDelete){
+  const [ , name, archived]=componentDelete;
+  return 'Delete component “'+name+'”'+(archived?' and '+archived+(archived==='1'?' archived version':' archived versions'):'')+'? Export the project before deleting archived versions.';
+ }
  const deleteImages=/^(\d+) تصویر انتخاب‌شده حذف شود\؟ تصاویر در حال استفاده حفظ می‌شوند\.$/.exec(value);
  if(deleteImages)return 'Delete '+deleteImages[1]+(deleteImages[1]==='1'?' selected image?':' selected images?')+' Images in use will be kept.';
  const resetImageCounts=/^کتابخانه تصاویر عمومی و خصوصی پروژه فعلی و همه آلبوم‌های آنها ریست شوند\؟\n(\d+) تصویر خصوصی بدون وابستگی حذف و (\d+) تصویر \(تمام تصاویر عمومی و تصاویر خصوصی وابسته\) به‌صورت مخفی نگهداری می‌شوند\. فایل‌های اصلی روی دیسک و تصاویر خصوصی سایر پروژه‌ها حذف نمی‌شوند\.$/.exec(value);
