@@ -811,6 +811,23 @@ const words:Record<string,string>={
  "نوع سیستم / Honeywell": "System type / Honeywell",
  "ساختار": "Structure",
  "کاهش زمان کارکرد HVAC": "Reduce HVAC runtime",
+ "از شرکت، کاتالوگ و دسته‌بندی وارد هر قابلیت شوید. متن اصلی، ترجمه، جدول یا تصویر مستند و محل استفادهٔ احتمالی در NSP در پنل مقابل نمایش داده می‌شود.": "Browse features by company, catalogue and category. The detail pane shows the original text, its translation, supporting tables or images, and possible uses for NSP.",
+ "یکی از نکته‌ها را از درخت انتخاب کنید.": "Select an item from the tree.",
+ "متن انگلیسی کاتالوگ": "Original English catalogue text",
+ "ترجمه و توضیح فارسی": "Persian translation and notes",
+ "تصمیم و یادداشت بررسی من": "My decision and review notes",
+ "وضعیت مرور": "Review status",
+ "بررسی نشده": "Not reviewed",
+ "برای طراحی NSP مناسب است": "Suitable for NSP design",
+ "نیازمند بررسی فنی": "Needs technical review",
+ "فعلاً استفاده نشود": "Do not use for now",
+ "برای مثال: مناسب برای صفحه انرژی؛ ارقام NSP نیاز به آزمون دارند": "Example: suitable for the energy page; NSP figures need verification.",
+ "هنوز نظری ثبت نشده است": "No feedback submitted yet.",
+ "در همین مرورگر ثبت شد": "Saved in this browser.",
+ "feature.js (آفلاین)": "feature.js (offline)",
+ "feature.json (نسخهٔ اصلی)": "feature.json (original)",
+ "بارگذاری نشده": "Not loaded",
+ "JSON انتخاب‌شده از دستگاه": "JSON selected from this device",
  "یادداشت / نتیجه‌گیری": "Notes / conclusions",
  "ثبت نظر این مورد": "Save feedback",
  "ورود فایل feature.json": "Import feature.json",
@@ -1864,7 +1881,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const portfolioCounts='.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]';
  const dictionary=en?words:faControls;
  // Allow only application chrome; catalog excerpts and review content stay untouched.
- const workChrome='.work-research .work-tabs,.work-research .work-tabs button,.work-research .toolbar button,.work-research label:has(>input[type=search]),.work-research input[type=search],.work-research .work-catalog-grid th,.work-research :is([data-pb-work-count],[data-pb-work-primary-count],[data-pb-work-source-kind],[data-pb-work-section-copy],[data-pb-work-firm-counts],[data-pb-work-ui-note],.work-note,.work-note > a)';
+ const workChrome='.work-research .work-tabs,.work-research .work-tabs button,.work-research .toolbar button,.work-research label:has(>input[type=search]),.work-research input[type=search],.work-research .work-catalog-grid th,.work-research :is([data-pb-work-count],[data-pb-work-primary-count],[data-pb-work-source-kind],[data-pb-work-section-copy],[data-pb-work-feature-ui],[data-pb-work-firm-counts],[data-pb-work-ui-note],.work-note,.work-note > a)';
  const historyChrome='[data-v91-history] :is([data-pb-history-label],[data-pb-history-action],[data-pb-history-scope],[data-pb-history-applied])';
  const layerEye='[data-v20-layer-header] [data-pb-layer-caption]';
  const layerChrome='[data-v13-layer-list] :is([data-pb-layer-root],[data-pb-layer-count],span[data-pb-layer-system-default],.v20-layer-tools button span,.v20-layer-hint,.v20-layer-heading button.danger)';
@@ -1925,6 +1942,11 @@ function translateTools(host:HTMLElement,en:boolean){
    };
    const kind=el.dataset.pbWorkCount??'',raw=el.dataset.pbWorkN??'',firm=el.dataset.pbWorkFirmCounts??'';
    if(Object.hasOwn(units,kind)&&/^\d+$/.test(raw))return count(Number(raw),...units[kind]);
+   const reviewCount=el.dataset.pbWorkFeatureCount,reviewOrigin=el.dataset.pbWorkFeatureOrigin;
+   if(reviewCount!==undefined&&reviewOrigin!==undefined&&/^\d+$/.test(reviewCount))
+    return 'Source: '+lookup(reviewOrigin)+' · '+count(Number(reviewCount),'item','items');
+   if(el.id==='work-feature-review-feedback'&&label.startsWith('آخرین ثبت: '))
+    return 'Last saved: '+label.slice('آخرین ثبت: '.length);
    const section=el.closest<HTMLElement>('[data-pb-work-seed-section]')?.dataset.pbWorkSeedSection??'';
    const field=el.dataset.pbWorkSectionCopy;
    if(field&&Object.hasOwn(workResearchSectionEnglish,section)){
@@ -2185,7 +2207,7 @@ function translateTools(host:HTMLElement,en:boolean){
   if(ownsContent(el)||el.closest('[data-pb-locale-autonym]'))return;
   if(!el.matches(tray)&&el.closest(skip))return;
   if(el.matches(imageEditor)||el.matches(styleNameExample)||el.matches(fontPicker)||el.matches(styleLibraryActions)||el.matches(workChrome)||el.matches(layerEye)||el.matches(layerObjectControl)||el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches(portfolioCardChrome)||el.matches(portfolioPageControls)||el.matches(componentCardTooltip)||el.matches('button[data-v268-import-zip]')||el.matches(pageUI)||el.matches(propertyUI)||el.matches(chromeControls)||el.matches(tray)||el.matches('[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-number-properties] input,[data-number-properties] select,.nsp-tool-item')){
-   const attrs=el.matches('.work-research input[type=search]')||el.matches('input[data-v96-align-gap]')||el.matches(styleNameExample)||el.matches('.v206-library input[data-v137-search],.v222-explorer input[data-v222-search],dialog[data-font-dialog] input[name=family]')?['aria-label','title','placeholder']:['aria-label','title'];
+   const attrs=el.matches('.work-research input[type=search],.work-feature-review textarea[data-pb-work-feature-ui]')||el.matches('input[data-v96-align-gap]')||el.matches(styleNameExample)||el.matches('.v206-library input[data-v137-search],.v222-explorer input[data-v222-search],dialog[data-font-dialog] input[name=family]')?['aria-label','title','placeholder']:['aria-label','title'];
    for(const attr of attrs){
     const value=el.getAttribute(attr);
     if(!value)continue;

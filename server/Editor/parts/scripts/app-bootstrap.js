@@ -604,7 +604,7 @@ async function workFeatureTryFetch(){
  }catch(e){
   if(startedImportEpoch!==workFeatureImportEpoch)return;
   const status=document.getElementById('work-feature-source-status');
-  if(status)status.textContent=(workFeatureData?'نمایش نسخهٔ آفلاین؛ ':'داده بارگذاری نشد؛ ')+'دسترسی به JSON: '+String(e.message||e);
+  if(status){delete status.dataset.pbWorkFeatureCount;delete status.dataset.pbWorkFeatureOrigin;status.textContent=(workFeatureData?'نمایش نسخهٔ آفلاین؛ ':'داده بارگذاری نشد؛ ')+'دسترسی به JSON: '+String(e.message||e);}
  }
 }
 function workFeatureKindLabel(f){
@@ -654,36 +654,36 @@ function workFeatureImagesHTML(c,f){
  }).join('')}</section>`;
 }
 function workFeatureDetailHTML(match){
- if(!match)return '<div class="work-feature-empty">یکی از نکته‌ها را از درخت سمت راست انتخاب کنید.</div>';
+ if(!match)return '<div class="work-feature-empty" data-pb-work-feature-ui>یکی از نکته‌ها را از درخت انتخاب کنید.</div>';
  const {catalog:c,feature:f}=match;
  const review=workFeatureReviews[f.id]||{};
  const levels={unreviewed:'بررسی نشده',selected:'برای طراحی NSP مناسب است',needs_validation:'نیازمند بررسی فنی',rejected:'فعلاً استفاده نشود'};
- const options=Object.entries(levels).map(([k,label])=>`<option value="${k}"${(review.decision||'unreviewed')===k?' selected':''}>${label}</option>`).join('');
+ const options=Object.entries(levels).map(([k,label])=>`<option data-pb-work-feature-ui value="${k}"${(review.decision||'unreviewed')===k?' selected':''}>${label}</option>`).join('');
  const pdfLink=/^https:\/\//.test(c.source_pdf_url||'')?`${c.source_pdf_url}#page=${Number(f.page)||1}`:'';
  return `<article class="work-feature-detail">
   <div class="work-feature-meta"><b>${esc(c.company)} / ${esc(c.title)}</b><span>صفحهٔ ${Number(f.page)||'?'} از ${Number(c.page_count)||'?'}</span><span>${esc(workFeatureKindLabel(f))}</span></div>
   <h3>${esc(f.meaning_fa || f.keyword_or_phrase_en)}</h3><div class="work-feature-heading" dir="ltr">${esc(f.keyword_or_phrase_en||'')}</div>
   <p class="work-feature-status">${esc(workFeatureStatusLabel(f))}</p>
   <div class="work-feature-parallel">
-   <section><h4>متن انگلیسی کاتالوگ</h4><div class="work-feature-source-en" dir="ltr">${esc(f.source_text_en||'')}</div></section>
-   <section><h4>ترجمه و توضیح فارسی</h4><div class="work-feature-source-fa">${esc(f.translation_fa||f.meaning_fa||'')}</div></section>
+   <section><h4 data-pb-work-feature-ui>متن انگلیسی کاتالوگ</h4><div class="work-feature-source-en" dir="ltr">${esc(f.source_text_en||'')}</div></section>
+   <section><h4 data-pb-work-feature-ui>ترجمه و توضیح فارسی</h4><div class="work-feature-source-fa">${esc(f.translation_fa||f.meaning_fa||'')}</div></section>
   </div>
   ${workFeatureTableHTML(c,f)}
   ${workFeatureImagesHTML(c,f)}
   <section class="work-feature-nsp"><h4>برداشت پیشنهادی برای NSP</h4><p>${esc(f.capability_or_claim_fa||'')}</p><p><b>جایگاه پیشنهادی:</b> ${esc(f.nsp_proposed_location||'نامشخص')}</p><p class="work-feature-warning">${esc(f.nsp_validation_warning||'')}</p></section>
   <div class="work-feature-sourcelink"><b>منبع:</b> ${esc(c.filename)}، صفحه ${Number(f.page)||'?'} ${pdfLink?`· <a href="${esc(pdfLink)}" target="_blank" rel="noopener noreferrer">مشاهدهٔ صفحه در PDF رسمی</a>`:''}</div>
-  <section class="work-feature-review"><h4>تصمیم و یادداشت بررسی من</h4><label>وضعیت مرور
+  <section class="work-feature-review"><h4 data-pb-work-feature-ui>تصمیم و یادداشت بررسی من</h4><label data-pb-work-feature-ui>وضعیت مرور
    <select id="work-feature-review-choice">${options}</select></label>
-   <label>یادداشت / نتیجه‌گیری<textarea id="work-feature-review-note" rows="3" placeholder="برای مثال: مناسب برای صفحه انرژی؛ ارقام NSP نیاز به آزمون دارند">${esc(review.note||'')}</textarea></label>
-   <div class="toolbar"><button type="button" class="btn primary" onclick="workFeatureSaveReview()">ثبت نظر این مورد</button><span id="work-feature-review-feedback" class="muted">${review.updatedAt?'آخرین ثبت: '+esc(review.updatedAt):'هنوز نظری ثبت نشده است'}</span></div>
+   <label data-pb-work-feature-ui>یادداشت / نتیجه‌گیری<textarea data-pb-work-feature-ui id="work-feature-review-note" rows="3" placeholder="برای مثال: مناسب برای صفحه انرژی؛ ارقام NSP نیاز به آزمون دارند">${esc(review.note||'')}</textarea></label>
+   <div class="toolbar"><button type="button" class="btn primary" onclick="workFeatureSaveReview()" data-pb-work-feature-ui>ثبت نظر این مورد</button><span id="work-feature-review-feedback" class="muted" data-pb-work-feature-ui>${review.updatedAt?'آخرین ثبت: '+esc(review.updatedAt):'هنوز نظری ثبت نشده است'}</span></div>
   </section>
  </article>`;
 }
 function workFeatureBrowser(){
  if(!workFeatureSelectedId && workFeatureData?.catalogs?.[0]?.features?.length)workFeatureSelectedId=workFeatureData.catalogs[0].features[0].id;
  const count=(workFeatureData?.catalogs||[]).reduce((n,c)=>n+(c.features?.length||0),0);
- return `<div class="work-feature-top"><p>از شرکت، کاتالوگ و دسته‌بندی وارد هر قابلیت شوید. متن اصلی، ترجمه، جدول یا تصویر مستند و محل استفادهٔ احتمالی در NSP در پنل مقابل نمایش داده می‌شود.</p>
-  <div class="toolbar"><label class="work-feature-json-upload btn">ورود فایل feature.json<input type="file" hidden accept=".json,application/json" onchange="workFeatureImportJSON(this)"></label><button type="button" class="btn" onclick="workFeatureExportSummary()">دریافت جمع‌بندی تصمیم‌ها</button><span id="work-feature-source-status" class="muted">منبع: ${esc(workFeatureOrigin)} · ${count.toLocaleString('fa-IR')} نکته</span></div></div>
+ return `<div class="work-feature-top"><p data-pb-work-feature-ui>از شرکت، کاتالوگ و دسته‌بندی وارد هر قابلیت شوید. متن اصلی، ترجمه، جدول یا تصویر مستند و محل استفادهٔ احتمالی در NSP در پنل مقابل نمایش داده می‌شود.</p>
+  <div class="toolbar"><label class="work-feature-json-upload btn" data-pb-work-feature-ui>ورود فایل feature.json<input type="file" hidden accept=".json,application/json" onchange="workFeatureImportJSON(this)"></label><button type="button" class="btn" onclick="workFeatureExportSummary()">دریافت جمع‌بندی تصمیم‌ها</button><span id="work-feature-source-status" class="muted" data-pb-work-feature-ui data-pb-work-feature-count="${count}" data-pb-work-feature-origin="${esc(workFeatureOrigin)}">منبع: ${esc(workFeatureOrigin)} · ${count.toLocaleString('fa-IR')} نکته</span></div></div>
   <div class="work-feature-layout"><aside class="work-feature-tree-panel"><label>جست‌وجو در عنوان و محتوای دسته‌ها<input type="search" value="${esc(workFeatureFilterText)}" placeholder="شعار، انرژی، PMS، نرم‌افزار..." oninput="workFeatureFilterChange(this.value)"></label><div id="work-feature-tree" onclick="workFeatureTreeClick(event)">${workFeatureTreeHTML()}</div></aside><div id="work-feature-detail-target" class="work-feature-detail-panel">${workFeatureDetailHTML(workFeatureFind(workFeatureSelectedId))}</div></div>`;
 }
 function workFeatureTreeClick(event){
