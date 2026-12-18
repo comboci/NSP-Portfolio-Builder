@@ -1,0 +1,34 @@
+{
+  "checkpoint": "FR-164ia",
+  "product": "497cf576ac9bdb6c33309f7406c47d9b2e9da298",
+  "description": "Exact V633 isolated Chromium and synthetic SQLite. Settings Reset demo opens an in-app localized confirmation in English and Persian, warns that all workspace data are affected and backup precedes reset. Cancel in both locales retained the exact SQLite workspace revision and payload hash. Actual destructive confirmation not run.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V633",
+    "bothDialogsAreApplicationUI": true,
+    "cancelInBothLocalesPreservesSqlite": true,
+    "destructiveConfirmation": "NOT_RUN",
+    "confirmation": [
+      {
+        "lang": "en",
+        "confirmationVisible": "Confirm action\nReset all current workspace data? A backup will be created before the reset.\nCancel\nConfirm"
+      },
+      {
+        "lang": "fa",
+        "confirmationVisible": "تأیید عملیات\nتمام داده‌های فعلی برنامه بازنشانی شوند؟ نسخهٔ قبلی پیش از تغییر پشتیبان‌گیری می‌شود.\nانصراف\nتأیید"
+      }
+    ],
+    "screenshots": [
+      {
+        "test": "fr164ia-v633-reset-cancel-en",
+        "sha256": "40b1c12865892f31f7be4e3273e7a99fc7330f505962fd0aea368a189353f39b"
+      },
+      {
+        "test": "fr164ia-v633-reset-cancel-fa",
+        "sha256": "819b501f9439d52786721433de75e17f07ee7b6447177cae369415985cd50a35"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T21:38:58.190Z"
+}
