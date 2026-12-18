@@ -1,0 +1,155 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "sourceVersion": "V605",
+  "baselineV604": {
+    "finding": "Both locales, ten Tab/Shift+Tab presses from actual Close never moved; inaccessible Preflight and Print."
+  },
+  "fix": "Use visible Print Preview shadow-portal focus targets for a scoped Tab ring; preserve prior Escape, original close, and conflicting dialog behavior.",
+  "coverage": "Real Chromium with synthetic SQLite: Preflight, Print/PDF, visible Close controls and scrollable page region cycle forwards/backwards, with no background focus. Both separate Escape/reveal and button Close/Enter-reopen actual regressions exit zero in EN/FA. No OS printing.",
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V605",
+    "keyboardFocusTrail": {
+      "en": [
+        {
+          "key": "Tab",
+          "inside": true,
+          "tag": "SECTION",
+          "label": "Preview pages. Scroll horizontally if needed."
+        },
+        {
+          "key": "Tab",
+          "inside": true,
+          "tag": "BUTTON",
+          "label": "Close"
+        },
+        {
+          "key": "Tab",
+          "inside": true,
+          "tag": "BUTTON",
+          "label": "Print / PDF"
+        },
+        {
+          "key": "Tab",
+          "inside": true,
+          "tag": "BUTTON",
+          "label": "Preflight"
+        },
+        {
+          "key": "Tab",
+          "inside": true,
+          "tag": "BUTTON",
+          "label": "Close ×"
+        },
+        {
+          "key": "Shift+Tab",
+          "inside": true,
+          "tag": "BUTTON",
+          "label": "Preflight"
+        },
+        {
+          "key": "Shift+Tab",
+          "inside": true,
+          "tag": "BUTTON",
+          "label": "Print / PDF"
+        },
+        {
+          "key": "Shift+Tab",
+          "inside": true,
+          "tag": "BUTTON",
+          "label": "Close"
+        },
+        {
+          "key": "Shift+Tab",
+          "inside": true,
+          "tag": "SECTION",
+          "label": "Preview pages. Scroll horizontally if needed."
+        },
+        {
+          "key": "Shift+Tab",
+          "inside": true,
+          "tag": "BUTTON",
+          "label": "Close ×"
+        }
+      ],
+      "fa": [
+        {
+          "key": "Tab",
+          "inside": true,
+          "tag": "SECTION",
+          "label": "صفحات پیش‌نمایش؛ در صورت نیاز افقی پیمایش کنید"
+        },
+        {
+          "key": "Tab",
+          "inside": true,
+          "tag": "BUTTON",
+          "label": "Close"
+        },
+        {
+          "key": "Tab",
+          "inside": true,
+          "tag": "BUTTON",
+          "label": "چاپ / PDF"
+        },
+        {
+          "key": "Tab",
+          "inside": true,
+          "tag": "BUTTON",
+          "label": "پیش‌بررسی"
+        },
+        {
+          "key": "Tab",
+          "inside": true,
+          "tag": "BUTTON",
+          "label": "بستن ×"
+        },
+        {
+          "key": "Shift+Tab",
+          "inside": true,
+          "tag": "BUTTON",
+          "label": "پیش‌بررسی"
+        },
+        {
+          "key": "Shift+Tab",
+          "inside": true,
+          "tag": "BUTTON",
+          "label": "چاپ / PDF"
+        },
+        {
+          "key": "Shift+Tab",
+          "inside": true,
+          "tag": "BUTTON",
+          "label": "Close"
+        },
+        {
+          "key": "Shift+Tab",
+          "inside": true,
+          "tag": "SECTION",
+          "label": "صفحات پیش‌نمایش؛ در صورت نیاز افقی پیمایش کنید"
+        },
+        {
+          "key": "Shift+Tab",
+          "inside": true,
+          "tag": "BUTTON",
+          "label": "بستن ×"
+        }
+      ]
+    },
+    "focusAlwaysInside": true,
+    "sameSQLite": true,
+    "systemPrinting": "NOT_RUN",
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ec-v605-preview-tab-trap-en.png",
+        "sha256": "82a82f1ae64c43a0c949531cdea306bc8a7c48063b59e850516238c4ff88882d"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ec-v605-preview-tab-trap-fa.png",
+        "sha256": "3c174668b5f8e8033533984f1af5aafe72de80c32331b427597361ea781d3cd5"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}

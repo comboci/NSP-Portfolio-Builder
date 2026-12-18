@@ -562,6 +562,29 @@ function PageNumberFocus({runtime,source,children}:{runtime:PortfolioRuntime;sou
  },[runtime,source]);
  return <div ref={frame} tabIndex={-1}>{children}</div>;
 }
+// The editable preview is mirrored into a shadow portal, so native legacy
+// focus handlers cannot use the hidden source dialog's controls for tabbing.
+function PrintPreviewFocus({runtime,source,children}:{runtime:PortfolioRuntime;source:Element;children:React.ReactNode}){
+ const frame=useRef<HTMLDivElement>(null);
+ useLayoutEffect(()=>{
+  const panel=frame.current;if(!panel)return;
+  const key=(event:KeyboardEvent)=>{
+   if(event.key!=='Tab'||event.altKey||event.ctrlKey||event.metaKey||!source.isConnected||runtime.interaction)return;
+   const active=runtime.shadow.activeElement;
+   if(!active||!panel.contains(active)||!event.composedPath().includes(panel))return;
+   const stops=[...panel.querySelectorAll<HTMLElement>('button,a[href],input,select,textarea,[tabindex],[contenteditable="true"]')].filter(el=>
+    el.tabIndex>=0&&el.getClientRects().length>0&&!el.matches(':disabled,[aria-disabled="true"]')&&
+    !el.closest('[hidden],[inert],[aria-hidden="true"]')&&getComputedStyle(el).visibility==='visible');
+   if(!stops.length)return;
+   const current=stops.indexOf(active as HTMLElement);
+   const next=current<0?(event.shiftKey?stops.length-1:0):(current+(event.shiftKey?-1:1)+stops.length)%stops.length;
+   event.preventDefault();event.stopPropagation();stops[next].focus({preventScroll:true});
+  };
+  window.addEventListener('keydown',key,true);
+  return ()=>window.removeEventListener('keydown',key,true);
+ },[runtime,source]);
+ return <div ref={frame} data-pb-print-preview-focus>{children}</div>;
+}
 export function PrintHelp({printOnly=false}:{printOnly?:boolean}){
  const en='For printing or saving a PDF, use Print / PDF in Portfolio Builder so that preflight can finish.';
  const fa='برای چاپ یا ذخیره PDF، ابتدا از دکمه چاپ / PDF داخل Portfolio Builder استفاده کنید تا پیش‌بررسی کامل شود.';
@@ -625,7 +648,7 @@ export function LegacyDialogs({runtime}:{runtime:PortfolioRuntime}){
  // Do not render that one legacy heading twice; leave its source node and event targets intact.
  const heading=top.querySelector('h2,h3');
  const redundantCropHeading=top.matches('dialog.v72-crop')&&heading===top.firstElementChild&&heading?.matches('h3')?heading:null;
- return <Modal open centered transitionName={pageNumber||templateChooser?'':undefined} focusTriggerAfterClose={!templateChooser&&!pageNumber&&!printPreview} afterOpenChange={templateChooser?focusTemplateAfterAnt:undefined} modalRender={templateChooser?node=><TemplateChooserFocus runtime={runtime} source={top}>{node}</TemplateChooserFocus>:pageNumber?node=><PageNumberFocus runtime={runtime} source={top}>{node}</PageNumberFocus>:undefined} width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={redundantCropHeading?systemChromeText('media.crop.dialog.title',{en:'Crop',fa:'برش تصویر'},'Crop'):t(printPreview?'پیش‌نمایش چاپ':heading?.textContent||'جزئیات')} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':'pb-dialog'}>{printPreview&&<PrintHelp/>}<Nodes nodes={[...top.childNodes].filter(node=>node!==redundantCropHeading)} runtime={runtime}/></Modal>;
+ return <Modal open centered transitionName={pageNumber||templateChooser?'':undefined} focusTriggerAfterClose={!templateChooser&&!pageNumber&&!printPreview} afterOpenChange={templateChooser?focusTemplateAfterAnt:undefined} modalRender={templateChooser?node=><TemplateChooserFocus runtime={runtime} source={top}>{node}</TemplateChooserFocus>:pageNumber?node=><PageNumberFocus runtime={runtime} source={top}>{node}</PageNumberFocus>:printPreview?node=><PrintPreviewFocus runtime={runtime} source={top}>{node}</PrintPreviewFocus>:undefined} width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={redundantCropHeading?systemChromeText('media.crop.dialog.title',{en:'Crop',fa:'برش تصویر'},'Crop'):t(printPreview?'پیش‌نمایش چاپ':heading?.textContent||'جزئیات')} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':'pb-dialog'}>{printPreview&&<PrintHelp/>}<Nodes nodes={[...top.childNodes].filter(node=>node!==redundantCropHeading)} runtime={runtime}/></Modal>;
 }
 export function LegacyContextMenus({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
