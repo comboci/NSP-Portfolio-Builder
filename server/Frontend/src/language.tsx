@@ -1017,6 +1017,7 @@ const words:Record<string,string>={
  "عرض Crop %": "Crop width (%)",
  "ارتفاع Crop %": "Crop height (%)",
  "لایهٔ Gradient": "Gradient overlay",
+ "زاویه (°)": "Angle (°)",
  "+ ایستگاه": "+ Stop",
  "Gradient در محدودهٔ آلفای تصویر و Crop اعمال می‌شود.": "The gradient applies within the image alpha and crop.",
  "ابعاد منبع ثبت نشده؛ Gradient برای این تصویر پیش‌نمایش نمی‌شود.": "Source dimensions are unavailable; the gradient preview is disabled.",

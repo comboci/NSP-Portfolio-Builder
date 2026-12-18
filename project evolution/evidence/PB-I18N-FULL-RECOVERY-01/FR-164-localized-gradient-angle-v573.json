@@ -1,0 +1,72 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "967f4ca8030ff85303049127a2ee66b4003ce971",
+  "timestamp": "2026-12-18T03:39:52.870Z",
+  "version": "V573",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "573.0.0",
+    "managedInputSha256": "d9afe9ea6ea185bdb62a4cab77509ac416f1a58b3319b6c1c5df155046adfae1",
+    "editorInputSha256": "fe4558403eaad4d2bf7a87f2dfd6164827751fc314a77dffad5f0b031fb94245",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "d1817b974cc493bf0b7821ee0e3086367512e11df2585863c3c004b19353cedd"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "output": [
+      {
+        "test": "fr164ad-en-angle",
+        "caption": "Actual gradient angle field translated in the live image editor.",
+        "sha256": "30e47ca6096ff14cad18056d2ea669aead7d003f545f6fb2f2e53be0166c4af4"
+      },
+      {
+        "test": "fr164ad-fa-angle",
+        "caption": "Actual gradient angle field translated in the live image editor.",
+        "sha256": "05ceb18d0425b8587e4fd1973249973712ee7d77f8b2c07c4916c3b9db00fd40"
+      }
+    ],
+    "gradientAngleAccessibleEnglishAndPersian": true,
+    "sourceImageNotEdited": true,
+    "workspaceSQLiteUnchanged": true,
+    "production": false
+  },
+  "source": "V572 rendered Persian gradient-angle accessible label in EN; added exact dictionary key and coherent version. Real V573 Chromium confirmed the angle field in both languages, visible screenshots; source image not edited and SQLite unchanged. Crop persistence not covered.",
+  "files": [
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "605b88416e8d7d35cc6163a9ad93499dfc60cde7"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "7d73dece72c2126fe4b26ad3cc1306b2fe301746"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "dda66886d8b737f040cc10402ecbc85c221a9477"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "6c31f4d926b4ca2164ee700050cb4cfbe9448413"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "6008bb01b409ac7507546d0b23b28e0127a6e272"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ad-en-angle.png",
+      "sha256": "30e47ca6096ff14cad18056d2ea669aead7d003f545f6fb2f2e53be0166c4af4",
+      "caption": "Actual gradient angle field translated in the live image editor."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ad-fa-angle.png",
+      "sha256": "05ceb18d0425b8587e4fd1973249973712ee7d77f8b2c07c4916c3b9db00fd40",
+      "caption": "Actual gradient angle field translated in the live image editor."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
