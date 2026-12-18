@@ -1,0 +1,73 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "932761590bfa6b3c4800ecc1af92f7d77468c07e",
+  "timestamp": "2026-12-18T05:31:52.773Z",
+  "version": "V579",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "579.0.0",
+    "managedInputSha256": "67a6946d9f60e335a659b3b74ffd43647606cf233d4a7745a7e93a4c0c03569e",
+    "editorInputSha256": "2b6e78cab00f934e3b67155c102f0fca53c9cac0da536b92bf93845afad7259c",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "3748fb0759af32ced56befebdef0df6daeb91d5449bceca2220d703991fa4fb8"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "emptyPortfolioBothLocales": true,
+    "backCommandBothLocales": true,
+    "liveLanguageSwitchNoMutation": true,
+    "backRouteVerified": true,
+    "production": false,
+    "output": [
+      {
+        "test": "fr164au-en-empty-portfolio",
+        "caption": "Genuine empty synthetic portfolio with localized caption and Back action.",
+        "sha256": "a0c20559ec7d8a3cd94165c6ead863d7a849a2bea14598d0c7f0870b5c0145c9"
+      },
+      {
+        "test": "fr164au-fa-empty-portfolio",
+        "caption": "Genuine empty synthetic portfolio with localized caption and Back action.",
+        "sha256": "70c16b8848948c2da0c113e27dd40fe059308ae40459e3a9116f68bfac65618b"
+      }
+    ]
+  },
+  "source": "Baseline V578 real Chromium English shell showed authored Persian empty-portfolio paragraph and back action. V579 adds only the specific empty-state paragraph and Back button to the existing localized chrome allowlist. Actual isolated Chromium EN→FA→EN confirmed captions, existing Add page action, unchanged synthetic SQLite and no mutating request during language changes; Back to projects used genuine navigation. No selected-template apply or all FR-164 acceptance claimed.",
+  "files": [
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "5275ffd624747f09e68a484caa60146fb0549ce7"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "69999fbb2e8d05919214033a2c7a3ff048c8d3e8"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "85a8af5dfdd6251ad39a15512746a411bf06b167"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "99b2d76248ba3df781eb45d5406d18656c386a62"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "5af3d9f5811e072ef5103d968419525d7e98c276"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164au-en-empty-portfolio.png",
+      "sha256": "a0c20559ec7d8a3cd94165c6ead863d7a849a2bea14598d0c7f0870b5c0145c9",
+      "caption": "Genuine empty synthetic portfolio with localized caption and Back action."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164au-fa-empty-portfolio.png",
+      "sha256": "70c16b8848948c2da0c113e27dd40fe059308ae40459e3a9116f68bfac65618b",
+      "caption": "Genuine empty synthetic portfolio with localized caption and Back action."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
