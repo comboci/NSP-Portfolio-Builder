@@ -1,0 +1,26 @@
+{
+  "checkpoint": "FR-164hv",
+  "product": "497cf576ac9bdb6c33309f7406c47d9b2e9da298",
+  "description": "Actual exact V633 Chromium, isolated SQLite and loopback synthetic Office API. Ordinary HTTP200 with no eligible records on Refresh after three-row snapshot results in new valid empty snapshot and visible Record Count 0 in EN/FA, not an error/cache. Same Context and query IDs persist across locale and reload. No real Office or CI/deploy. FR‑164 remains open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "version": "V633",
+    "realSuccessfulMockEmptyResponseReplacesOldSnapshotWithoutError": true,
+    "sameQueryAndContextIds": true,
+    "persistedInSqlite": true,
+    "screenshots": [
+      {
+        "test": "fr164hv-v633-hotel-context-empty-en",
+        "caption": "Actual zero eligible results accepted as a fresh snapshot, not an Office failure",
+        "sha256": "d27324ac6a07e5ef424e4942168a1a9af785951dc1c6aebfe18b791530a7eb46"
+      },
+      {
+        "test": "fr164hv-v633-hotel-context-empty-fa",
+        "caption": "Same stored zero snapshot in Persian",
+        "sha256": "9839af19c9bbd6b7341c9f505204ca1b1366a7ac856649d8c17f9484eb41f37f"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T21:18:51.039Z"
+}
