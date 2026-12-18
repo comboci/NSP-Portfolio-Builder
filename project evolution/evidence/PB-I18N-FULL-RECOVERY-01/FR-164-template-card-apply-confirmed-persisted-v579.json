@@ -1,0 +1,73 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "c640f3fc75056eab88056313b28063fad2a8923d",
+  "timestamp": "2026-12-18T05:40:04.991Z",
+  "version": "V579",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "579.0.0",
+    "managedInputSha256": "67a6946d9f60e335a659b3b74ffd43647606cf233d4a7745a7e93a4c0c03569e",
+    "editorInputSha256": "2b6e78cab00f934e3b67155c102f0fca53c9cac0da536b92bf93845afad7259c",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "3748fb0759af32ced56befebdef0df6daeb91d5449bceca2220d703991fa4fb8"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "selectedTemplateApplied": true,
+    "singleIntendedPageOnly": true,
+    "independentObjectUnchanged": true,
+    "savedAfterReload": true,
+    "native": false,
+    "production": false,
+    "output": [
+      {
+        "test": "fr164aw-en-page-save-gate",
+        "caption": "Actual active workspace save gate before leaving the Designer.",
+        "sha256": "6fd1565649d80a8e05bb5ae1e3ed46119df0eb1f9e6d8118917cb14d5519512d"
+      },
+      {
+        "test": "fr164aw-en-card-apply-command",
+        "caption": "Actual template card menu with its apply-to-current-page command.",
+        "sha256": "f690fb763a38b8cac659eec333b6babcca3d6d7cfa7a512e93eb5fb9c19c6f82"
+      },
+      {
+        "test": "fr164aw-en-confirming-template",
+        "caption": "Actual hosted confirmation before applying the synthetic template to the selected page.",
+        "sha256": "012ddfe658d868f92a0cc250d8b57990041c98c9b6eb57997bf403fc34f5a92e"
+      },
+      {
+        "test": "fr164aw-en-template-applied-and-saved",
+        "caption": "Current page linked to chosen template; actual application confirms SQLite saved.",
+        "sha256": "012ddfe658d868f92a0cc250d8b57990041c98c9b6eb57997bf403fc34f5a92e"
+      }
+    ]
+  },
+  "source": "Actual isolated V579 Chromium and SQLite. Used the English Template Designer template card menu with a real current synthetic page and an independently placed text object. Confirmed the real hosted dialog, witnessed successful intended API write, selected template ID persisted for exactly the one page, full independent object JSON unchanged and exact page records persisted after browser reload. No native dialog in this test. Earlier cancel proof retained separately. FR-164 stays active.",
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164aw-en-page-save-gate.png",
+      "sha256": "6fd1565649d80a8e05bb5ae1e3ed46119df0eb1f9e6d8118917cb14d5519512d",
+      "caption": "Actual active workspace save gate before leaving the Designer."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164aw-en-card-apply-command.png",
+      "sha256": "f690fb763a38b8cac659eec333b6babcca3d6d7cfa7a512e93eb5fb9c19c6f82",
+      "caption": "Actual template card menu with its apply-to-current-page command."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164aw-en-confirming-template.png",
+      "sha256": "012ddfe658d868f92a0cc250d8b57990041c98c9b6eb57997bf403fc34f5a92e",
+      "caption": "Actual hosted confirmation before applying the synthetic template to the selected page."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164aw-en-template-applied-and-saved.png",
+      "sha256": "012ddfe658d868f92a0cc250d8b57990041c98c9b6eb57997bf403fc34f5a92e",
+      "caption": "Current page linked to chosen template; actual application confirms SQLite saved."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
