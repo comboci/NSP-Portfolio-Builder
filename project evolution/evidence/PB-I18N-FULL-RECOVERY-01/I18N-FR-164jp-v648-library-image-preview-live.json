@@ -1,0 +1,46 @@
+{
+  "checkpoint": "FR-164jp",
+  "product": "889a8dfa32e7c88a7df11ddaeabef97afc0d792a",
+  "description": "Actual exact V648 Chromium at 980×650: same Image Library image preview remained continuously open through EN→FA→EN, visible translated Close and authored file name verified, no SQLite mutation. Backdrop click closed the preview and restored focus to the original real trigger. FR-164 stays open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V648",
+    "previewStayedOpenThroughLiveLocaleSwitch": true,
+    "authoredNameAndSqlitePreserved": true,
+    "backdropRestoresFocus": true,
+    "viewportCases": [
+      {
+        "mode": "fa",
+        "x": 338.921875,
+        "y": 256.5,
+        "w": 302.171875,
+        "h": 137,
+        "width": 980,
+        "height": 650
+      },
+      {
+        "mode": "en",
+        "x": 338.90625,
+        "y": 263,
+        "w": 302.171875,
+        "h": 124,
+        "width": 980,
+        "height": 650
+      }
+    ],
+    "screenshots": [
+      {
+        "test": "fr164jp-v648-library-image-preview-live-fa",
+        "caption": "Actual preview continuously open during language switch at 980×650.",
+        "sha256": "b74a06b5de931e9b50e8c1afb1cb935b5f055902bb306a8bf914eb5977c0b158"
+      },
+      {
+        "test": "fr164jp-v648-library-image-preview-live-en",
+        "caption": "Actual preview continuously open during language switch at 980×650.",
+        "sha256": "4bf040b07689d89998f1b9e3b31cca9db56008889b44778b9fa12918a05785a8"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:44:40.405Z"
+}
