@@ -1,3 +1,4 @@
+import {workResearchSectionEnglish} from './work-research-section-en';
 import {editorEnglish,editorPersian} from './editor-messages';
 import {useLayoutEffect,useSyncExternalStore} from 'react';
 import {Button,Dropdown} from 'antd';
@@ -1863,7 +1864,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const portfolioCounts='.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]';
  const dictionary=en?words:faControls;
  // Allow only application chrome; catalog excerpts and review content stay untouched.
- const workChrome='.work-research .work-tabs,.work-research .work-tabs button,.work-research .toolbar button,.work-research label:has(>input[type=search]),.work-research input[type=search],.work-research .work-catalog-grid th,.work-research :is([data-pb-work-count],[data-pb-work-primary-count],[data-pb-work-source-kind],[data-pb-work-firm-counts],[data-pb-work-ui-note],.work-note,.work-note > a)';
+ const workChrome='.work-research .work-tabs,.work-research .work-tabs button,.work-research .toolbar button,.work-research label:has(>input[type=search]),.work-research input[type=search],.work-research .work-catalog-grid th,.work-research :is([data-pb-work-count],[data-pb-work-primary-count],[data-pb-work-source-kind],[data-pb-work-section-copy],[data-pb-work-firm-counts],[data-pb-work-ui-note],.work-note,.work-note > a)';
  const historyChrome='[data-v91-history] :is([data-pb-history-label],[data-pb-history-action],[data-pb-history-scope],[data-pb-history-applied])';
  const layerEye='[data-v20-layer-header] [data-pb-layer-caption]';
  const layerChrome='[data-v13-layer-list] :is([data-pb-layer-root],[data-pb-layer-count],span[data-pb-layer-system-default],.v20-layer-tools button span,.v20-layer-hint,.v20-layer-heading button.danger)';
@@ -1924,6 +1925,19 @@ function translateTools(host:HTMLElement,en:boolean){
    };
    const kind=el.dataset.pbWorkCount??'',raw=el.dataset.pbWorkN??'',firm=el.dataset.pbWorkFirmCounts??'';
    if(Object.hasOwn(units,kind)&&/^\d+$/.test(raw))return count(Number(raw),...units[kind]);
+   const section=el.closest<HTMLElement>('[data-pb-work-seed-section]')?.dataset.pbWorkSeedSection??'';
+   const field=el.dataset.pbWorkSectionCopy;
+   if(field&&Object.hasOwn(workResearchSectionEnglish,section)){
+    const [goal,layout,required]=workResearchSectionEnglish[section];
+    if(field==='title')return el.dataset.pbWorkSectionTitleEn||label;
+    if(field==='goal')return goal;
+    if(field==='layout')return layout;
+    if(field==='required')return required;
+    if(field==='layout-label')return 'Research layout idea:';
+    if(field==='required-label')return 'NSP information needed:';
+    const n=el.dataset.pbWorkSectionN??'',priority=el.dataset.pbWorkSectionPriority??'';
+    if(field==='count'&&/^\d+$/.test(n)&&/^P\d+$/.test(priority))return priority+' · '+count(Number(n),'company','companies');
+   }
    const primary=el.dataset.pbWorkPrimaryCount;
    if(primary!==undefined&&/^\d+$/.test(primary))return 'Primary Work research sources ('+count(Number(primary),'link','links')+')';
    if(/^\d+,\d+,\d+$/.test(firm)){
