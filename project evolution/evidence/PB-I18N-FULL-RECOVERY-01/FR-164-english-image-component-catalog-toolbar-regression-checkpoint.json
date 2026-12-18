@@ -1,0 +1,137 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "05b45e5064f7031e74ac80a2e4005e98a0c61214",
+  "timestamp": "2026-12-18T01:57:33.970Z",
+  "version": "V570",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "570.0.0",
+    "managedInputSha256": "d3aad8be702cfd02e1205c1d1d8a7fe395c9c3eead565d3a57681a1bc65f3a6b",
+    "editorInputSha256": "325aa31dcdc8c7e2220c1b86446921a40ab78d3a10294d8e4d126da226b8aa4e",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "3af0a8102ae4307c47bf7714b5d53f3772508339514663af72508283dff54dec"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "exactVersion": "V570",
+    "regressions": {
+      "110": {
+        "actualBrowser": true,
+        "realDragBeforeTarget": true,
+        "sqliteExactOrder": [
+          "BINDER_COVER",
+          "IDENTITY_PAGES",
+          "COVER",
+          "COMPANY_INTRO",
+          "CHALLENGES_VALUE",
+          "HOTEL_OVERVIEW",
+          "GRMS",
+          "IPTV",
+          "PUBLIC_AREAS",
+          "CASE_STUDIES"
+        ],
+        "sqliteRevisionAfterDrag": 2,
+        "sqliteUnchangedByLocaleAndExportImport": true,
+        "canonicalFileName": "SECTIONS_STRUCTURE.json",
+        "realDownloadBothLocales": true,
+        "reimportedActualDownload": true,
+        "sectionFieldsUnchangedExceptOrder": true,
+        "bundledSha256Unchanged": "fed053f87d3c67d29ec1d18b4e1e174da6ff338dd79c935f4944b490144b9caa"
+      },
+      "123": {
+        "actualBrowser": true,
+        "checked": [
+          {
+            "mode": "ltr",
+            "optionValues": [
+              "selection",
+              "key",
+              "page"
+            ]
+          },
+          {
+            "mode": "rtl",
+            "optionValues": [
+              "selection",
+              "key",
+              "page"
+            ]
+          }
+        ],
+        "documentGeometryUnchanged": [
+          "595px",
+          "842px"
+        ],
+        "production": false
+      },
+      "078": {
+        "actualBrowser": true,
+        "cropAndCompareBothLocales": true,
+        "maskAndFilterPanelLabelsBothLocales": true,
+        "nonDestructivePreviewAndCancel": true,
+        "sqliteIdentical": true,
+        "commitOfAnEdit": "NOT_RUN in localization scope"
+      },
+      "099": {
+        "actualBrowser": true,
+        "contextMenuWithinViewportInBothLocales": true,
+        "nativeTooltipTitleLocalizedBothLocales": true,
+        "nativeBrowserTooltipOverChromeNotClaimed": true,
+        "customNameIntact": true
+      }
+    },
+    "output": [
+      {
+        "test": "fr164l-078-fr078-en-crop",
+        "caption": "Actual crop dialog and mapped controls.",
+        "sha256": "89d43bb91911c40f03495a9c761e7e7938c11a22622b63a0a4be9e8a2e807f90"
+      },
+      {
+        "test": "fr164l-099-fr099-en-context-menu",
+        "caption": "Component context menu is inside the English viewport.",
+        "sha256": "86be5fba76ea38649b2f010263523c2d7bd739c236eb65fc3422bc276d073725"
+      },
+      {
+        "test": "fr164l-110-fr110-en-reimport-export",
+        "caption": "The real exported file re-imports in English without altering original Persian content or persisted order.",
+        "sha256": "3d4e354d92778615aa87c3715515b31e1e92ebebd335fa19ead1f23eba5d7888"
+      },
+      {
+        "test": "fr164l-123-fr123-ltr-align",
+        "caption": "Actual Designer alignment choices and tooltips in ltr",
+        "sha256": "667f3d4d024b8821ef08f540d7ff018bc1cd24ade0bf63283b1920ba9722742d"
+      }
+    ],
+    "production": false
+  },
+  "source": {
+    "scope": "Actual Chromium and fresh isolated fixtures. English/Persian Crop, Compare, Mask and filters preview/cancel without write; English/Persian actual custom-component context menu within viewport and accessible tooltip title; real catalog drag/export/reimport with only order changed and canonical file bytes untouched; actual Guides and Align menus with unchanged option values and document size. Image edit commit and other toolbar commands not claimed. FR164 remains open."
+  },
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164l-078-fr078-en-crop.png",
+      "sha256": "89d43bb91911c40f03495a9c761e7e7938c11a22622b63a0a4be9e8a2e807f90",
+      "caption": "Actual crop dialog and mapped controls."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164l-099-fr099-en-context-menu.png",
+      "sha256": "86be5fba76ea38649b2f010263523c2d7bd739c236eb65fc3422bc276d073725",
+      "caption": "Component context menu is inside the English viewport."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164l-110-fr110-en-reimport-export.png",
+      "sha256": "3d4e354d92778615aa87c3715515b31e1e92ebebd335fa19ead1f23eba5d7888",
+      "caption": "The real exported file re-imports in English without altering original Persian content or persisted order."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164l-123-fr123-ltr-align.png",
+      "sha256": "667f3d4d024b8821ef08f540d7ff018bc1cd24ade0bf63283b1920ba9722742d",
+      "caption": "Actual Designer alignment choices and tooltips in ltr"
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
