@@ -1,0 +1,40 @@
+{
+  "checkpoint": "FR-164iu",
+  "product": "f5003ad888c29a6ae511e196dbfb2623295e12dc",
+  "description": "Reproduced exact Chromium V638 EN and FA desktop native File group. Mouse expanded correctly, but Enter from exact focused group did not expand, and ArrowDown did not focus the first visible child. Active Ant data-menu-id resolves inside the shadow root but not global document, matching rc-menu useAccessibility.refreshElements direct document query. No mutation.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V638",
+    "desktopFileInBothLocales": {
+      "en": {
+        "firstFileCommand": "Template designer",
+        "keyboardOpened": false,
+        "downFocusedFirstChild": false,
+        "mouseOpened": true,
+        "menuHostShadow": true,
+        "documentCanFindId": false
+      },
+      "fa": {
+        "firstFileCommand": "طراحی قالب‌ها",
+        "keyboardOpened": false,
+        "downFocusedFirstChild": false,
+        "mouseOpened": true,
+        "menuHostShadow": true,
+        "documentCanFindId": false
+      }
+    },
+    "exactSQLiteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164iu-v638-desktop-file-menu-en",
+        "sha256": "d73ee88793817b62490828589cd26373aeae0b70373cbefb57976b54b5c8c51f"
+      },
+      {
+        "test": "fr164iu-v638-desktop-file-menu-fa",
+        "sha256": "6022635891a24ea6dc50739526e6651b60eb5b599ec481b0357e5a09e0cafb46"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T22:50:17.631Z"
+}
