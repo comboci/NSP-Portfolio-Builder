@@ -1,0 +1,35 @@
+{
+  "checkpoint": "FR-164ja",
+  "product": "fe189f3fc4a2dbdacf3683e0047e51917f50053c",
+  "description": "V641 actual data-control selector in English displayed Persian empty choice. V642 localizes only option value empty on the exact logo entry asset selector. Real Chromium EN/FA tests both opened dropdown: empty choice translated, authored matching-stem Persian image basename preserved, neither locale nor opening changes exact SQLite payload. No selection/save attempted.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V642",
+    "emptyImageLabelLocalizedAndAssetNamePreserved": true,
+    "exactSQLiteUnchangedAfterPicker": true,
+    "observed": {
+      "en": {
+        "empty": "— No image —",
+        "authoredNamePreserved": true
+      },
+      "fa": {
+        "empty": "— بدون تصویر —",
+        "authoredNamePreserved": true
+      }
+    },
+    "screenshots": [
+      {
+        "test": "fr164ja-v642-entry-image-empty-label-en",
+        "caption": "System sentinel translated; authored image basename is not rewritten.",
+        "sha256": "168264fbd05332479437b9481b72b6040da0ecac06526ad12d7cf2b1799b479d"
+      },
+      {
+        "test": "fr164ja-v642-entry-image-empty-label-fa",
+        "caption": "System sentinel translated; authored image basename is not rewritten.",
+        "sha256": "a5506e0e7d92b0dffaf84c7fc6423ddc0f02d9948f7c00a97c1e420776e1229e"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:15:22.236Z"
+}
