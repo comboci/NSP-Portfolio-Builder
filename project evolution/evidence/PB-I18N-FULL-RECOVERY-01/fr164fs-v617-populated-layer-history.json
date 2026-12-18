@@ -1,0 +1,30 @@
+{
+  "task": "FR-164fs",
+  "status": "CHECKPOINT",
+  "at": "2026-12-18T16:35:22.199Z",
+  "version": "V617",
+  "productSha": "3e855f6c375b0ca1b20bd8c790194b2050b9f2fc",
+  "description": "English native designer toolbar Undo restored the deleted synthetic layer and authored text; toolbar Redo removed both again while preserving unrelated layers. Actual SQLite reads independently confirm both transitions.",
+  "limitations": [
+    "Initial keyboard probe after popconfirm did not trigger Undo; keyboard focus path remains unverified. Redo phase was not reached on the keyboard probe.",
+    "No global release-gate closure."
+  ],
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V617",
+    "layerDeleteThenUndoRestoreTextThenRedoRemove": true,
+    "historyPersistedToSQLite": true,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fs-v617-populated-layer-delete-undo.png",
+        "sha256": "cf4ac4f3b0bbc6a12950d223f9f1b4fc81a3e90061add27836a694427eb08dae"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fs-v617-populated-layer-delete-warning.png",
+        "sha256": "8012408190a9adf0eab27dd1a27080a2e3733959814939f80bc3ad517d9b7cc7"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
