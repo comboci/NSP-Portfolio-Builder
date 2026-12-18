@@ -1809,7 +1809,7 @@
       }
       let clone;
       try{clone=v100CloneScene(origin);}catch(error){alert('کپی صفحه انجام نشد: '+String(error?.message||error));return false;}
-      clone.title=(origin.title||'صفحه')+' — کپی';
+      pbSetCopiedPageName(clone,origin);
       const position=previous.indexOf(scope.page),oldSelected=selected;
       const next=previous.slice();next.splice(position+1,0,clone);
       const undoNumber=v363TryNumberBeforePageChange(owner);

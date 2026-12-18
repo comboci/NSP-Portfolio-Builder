@@ -1,0 +1,73 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "observed": "Exact sealed V613, native Chromium and isolated SQLite. Verified generated Page 1 — Copy / صفحه 1 — کپی after locale switch without persisted changes; a user-authored title ending with the original Persian suffix was retained exactly and only newly generated suffix localized. Both tests used real canvas Text, real copy and distinct page identities.",
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V613",
+    "runResults": [
+      {
+        "actualBrowser": true,
+        "version": "V613",
+        "sourceName": "Page 1",
+        "cloneName": "Page 1 — Copy",
+        "independentIds": true,
+        "cloneAuthoredContent": true,
+        "persisted": true,
+        "screenshots": [
+          {
+            "test": "fr164fb-v613-page-copy-title-en",
+            "caption": "New cloned page has a proven English copy caption.",
+            "sha256": "777b65a2eda3890c7faab48a9f4712a27a1bf0baecb779c661df6ea3aae859ca"
+          },
+          {
+            "test": "fr164fb-v613-page-copy-title-fa",
+            "caption": "The same stored copy after live Persian switching.",
+            "sha256": "2cd153155625c557b8c1322845f16fd7a45db980f229d74734d2697e518e99c4"
+          }
+        ]
+      },
+      {
+        "actualBrowser": true,
+        "version": "V613",
+        "sourceName": "عنوان اختصاصی — کپی",
+        "cloneName": "عنوان اختصاصی — کپی — Copy",
+        "independentIds": true,
+        "cloneAuthoredContent": true,
+        "persisted": true,
+        "screenshots": [
+          {
+            "test": "fr164fc-v613-custom-page-copy-en",
+            "caption": "New cloned page has a proven English copy caption.",
+            "sha256": "4f0017b94719ebd44d87ed01615a4ebb26d810abe7d921b4b861820797dc7191"
+          },
+          {
+            "test": "fr164fc-v613-custom-page-copy-fa",
+            "caption": "The same stored copy after live Persian switching.",
+            "sha256": "8937f9670e4b16fe0d156864390f2886664e5e320d65e4a93c8bee9c21c4930d"
+          }
+        ]
+      }
+    ],
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fb-v613-page-copy-title-en.png",
+        "sha256": "777b65a2eda3890c7faab48a9f4712a27a1bf0baecb779c661df6ea3aae859ca"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fb-v613-page-copy-title-fa.png",
+        "sha256": "2cd153155625c557b8c1322845f16fd7a45db980f229d74734d2697e518e99c4"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fc-v613-custom-page-copy-en.png",
+        "sha256": "4f0017b94719ebd44d87ed01615a4ebb26d810abe7d921b4b861820797dc7191"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fc-v613-custom-page-copy-fa.png",
+        "sha256": "8937f9670e4b16fe0d156864390f2886664e5e320d65e4a93c8bee9c21c4930d"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}

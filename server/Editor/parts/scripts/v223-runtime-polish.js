@@ -117,7 +117,7 @@
    if(!clip.cut){await V.duplicatePageAfter(id,clip.page);return;}
    let clone;
    try{clone=v100CloneScene(clip.page);}catch(error){alert('کپی صفحه نامعتبر است: '+String(error));return;}
-   clone.title=clip.cut?String(clip.page.title||'صفحه'):(String(clip.page.title||'صفحه')+' — کپی');
+   clone.title=String(clip.page.title||'صفحه');
    if(clip.cut){
     const from=owner.portfolios.find(p=>p.id===clip.portfolioId),to=owner.portfolios.find(p=>p.id===owner.activePortfolioId);
     const fromPages=from?.pages,toPages=to?.pages,oldSelected=selected;

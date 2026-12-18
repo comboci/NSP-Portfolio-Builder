@@ -1131,7 +1131,26 @@ const pbDefaultNameLabels=Object.freeze({
  portfolio:Object.freeze({storage:'پورتفولیو',en:'Portfolio'}),
  page:Object.freeze({storage:'صفحه',en:'Page'})
 });
+const pbPageCopySuffix=' — کپی';
+function pbPageCopyName(id,raw,marker){
+ if(typeof id!=='string'||!id||marker?.id!==id||marker.kind!=='page'||marker.v!==2||
+    typeof marker.base!=='string'||!marker.base||!Number.isSafeInteger(marker.copies)||marker.copies<1||marker.copies>100||
+    (marker.ordinal!==null&&(!Number.isSafeInteger(marker.ordinal)||marker.ordinal<1||marker.base!=='صفحه '+marker.ordinal))||
+    raw!==marker.base+pbPageCopySuffix.repeat(marker.copies))return null;
+ return marker;
+}
+function pbSetCopiedPageName(clone,source){
+ const raw=source.title||'صفحه',prior=pbPageCopyName(source.id,raw,source.pbDefaultName);
+ let base=raw,ordinal=source.pbDefaultName?.v===1&&pbEnglishDefaultName('page',source.id,raw,source.pbDefaultName)?source.pbDefaultName.ordinal:null,copies=1;
+ if(prior&&prior.copies<100)({base,ordinal,copies}={base:prior.base,ordinal:prior.ordinal,copies:prior.copies+1});
+ clone.title=raw+pbPageCopySuffix;
+ clone.pbDefaultName={id:clone.id,kind:'page',v:2,base,ordinal,copies};
+}
 function pbEnglishDefaultName(kind,id,raw,marker){
+ if(kind==='page'){
+  const copy=pbPageCopyName(id,raw,marker);
+  if(copy)return (copy.ordinal===null?copy.base:'Page '+copy.ordinal)+' — Copy'.repeat(copy.copies);
+ }
  if(!Object.hasOwn(pbDefaultNameLabels,kind)||typeof id!=='string'||!id||marker?.id!==id||marker.kind!==kind||marker.v!==1||
     !Number.isSafeInteger(marker.ordinal)||marker.ordinal<1||raw!==pbDefaultNameLabels[kind].storage+' '+marker.ordinal)return null;
  return pbDefaultNameLabels[kind].en+' '+marker.ordinal;
