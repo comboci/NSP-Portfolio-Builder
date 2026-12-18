@@ -1,0 +1,54 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "4aedbbc786a4d43119a25440f865b73bda72db29",
+  "timestamp": "2026-12-18T05:27:02.771Z",
+  "version": "V578",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "578.0.0",
+    "managedInputSha256": "8e6da20fd5307d5a60d57df8a40c67e66df2a11f922725e0acf74e32edb84631",
+    "editorInputSha256": "03744bf795313e43abe9f66628690e5beb7f5966c2bcdf769325c2bd60c2c75c",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "deba19c3e13aa08c3afe6a845bffb41d11e5bf2bb2894efdf748e7a7fd40a601"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "observedApplyLabel": "Apply to current page",
+    "result": {
+      "type": "message",
+      "message": "No page or template selected."
+    },
+    "cancelOrGuardLeftSQLiteUnchanged": true,
+    "production": false,
+    "output": [
+      {
+        "test": "fr164as-en-card-apply-command",
+        "caption": "Actual template card menu with its apply-to-current-page command.",
+        "sha256": "0a28bd406d4172ad5b7266643bd5070967027a7f03a19037c459720f16c3fdc5"
+      },
+      {
+        "test": "fr164as-en-card-apply-warning",
+        "caption": "Actual application warning after applying without an eligible destination.",
+        "sha256": "f5e018f743a504b3b86212a69d172d823b3579e38e762d4ffef9c0c03bd3f4b5"
+      }
+    ]
+  },
+  "source": "Actual isolated V578 in Chromium and SQLite, Template Designer card's authored Ant Design menu showed Apply to current page in EN. Selected a synthetic card with no eligible active destination. Product reported No page or template selected, captured actual screenshots and no API writes or SQLite mutation. Positive apply/cancel with eligible destination not covered, FR-164 stays active.",
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164as-en-card-apply-command.png",
+      "sha256": "0a28bd406d4172ad5b7266643bd5070967027a7f03a19037c459720f16c3fdc5",
+      "caption": "Actual template card menu with its apply-to-current-page command."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164as-en-card-apply-warning.png",
+      "sha256": "f5e018f743a504b3b86212a69d172d823b3579e38e762d4ffef9c0c03bd3f4b5",
+      "caption": "Actual application warning after applying without an eligible destination."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
