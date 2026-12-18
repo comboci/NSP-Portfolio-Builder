@@ -1,0 +1,35 @@
+{
+  "checkpoint": "FR-164je",
+  "product": "0c552c6e20f67704c7e6b87c30f85aec8b8ccda3",
+  "description": "Confirmed product defect. In real Chromium, Image Library > New Folder opened a raw browser prompt in both locales. Playwright captured both actual native prompt events; screenshots depict the UI trigger, not browser chrome. Both prompts cancelled without SQLite mutation. No fix is claimed in this checkpoint.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V643",
+    "observedNativeDeviceDialog": [
+      [
+        "prompt",
+        "New folder name:"
+      ],
+      [
+        "prompt",
+        "نام پوشه جدید:"
+      ]
+    ],
+    "dismissedBothWithoutSqliteWrite": true,
+    "screenshotShowsTriggerNotBrowserDialog": true,
+    "screenshots": [
+      {
+        "test": "fr164je-v643-library-new-folder-en",
+        "caption": "New Folder entry before opening the native prompt in English.",
+        "sha256": "25f8b4a9e868cf02a31bfb4f9c9d664fb20795d1bc8f4ce443981c1c1132496f"
+      },
+      {
+        "test": "fr164je-v643-library-new-folder-fa",
+        "caption": "New Folder entry before opening the native prompt in Persian.",
+        "sha256": "7af454aa371b08fb0b4cfe69ddcd841c4000a03cd58574980d38b0c19a583ad7"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:25:18.784Z"
+}
