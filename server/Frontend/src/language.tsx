@@ -474,6 +474,8 @@ const words:Record<string,string>={
  "نام کاربری را وارد کنید.": "Enter your username.",
  "رمز عبور": "Password",
  "رمز عبور را وارد کنید.": "Enter your password.",
+ "نمایش رمز عبور": "Show password",
+ "پنهان کردن رمز عبور": "Hide password",
  "رمز فعلی": "Current password",
  "رمز فعلی را وارد کنید.": "Enter your current password.",
  "رمز جدید": "New password",
