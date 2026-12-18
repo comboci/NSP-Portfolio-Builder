@@ -1,0 +1,29 @@
+{
+  "checkpoint": "FR-164js",
+  "product": "170e8c7c3736b608b89614c12777702d8e757273",
+  "description": "Exact V649 Chromium: real folder create and rename preserved the same ID; active dialog survived live EN↔FA, Cancel and duplication rejection left SQLite unchanged, renamed folder survived refresh, no native prompt. FR-164 remains open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V649",
+    "liveLocalePreservesDraft": true,
+    "cancelLeavesSQLite": true,
+    "createdAndRenamedSameFolderId": true,
+    "duplicateRejectedWithNoSQLiteWrite": true,
+    "renamedFolderSurvivesReload": true,
+    "noNativeDialog": true,
+    "screenshots": [
+      {
+        "test": "fr164js-v649-library-folder-rename-en",
+        "caption": "Actual Ant Design folder-name dialog in English.",
+        "sha256": "39ff6454e7ff11d99c5ef1ceedcebd6fca05a9cf7adec753c87c352a4ffd6605"
+      },
+      {
+        "test": "fr164js-v649-library-folder-rename-fa",
+        "caption": "Same open form in Persian, with authored draft preserved.",
+        "sha256": "542a92cac06b79b7d280571be2df794ac6324e928e52cf1fc6229ca79f5f36bd"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:50:30.350Z"
+}
