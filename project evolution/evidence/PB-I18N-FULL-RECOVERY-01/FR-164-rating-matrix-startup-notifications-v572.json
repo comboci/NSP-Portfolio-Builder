@@ -1,0 +1,256 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "52b2e0191bb0db87c191375bd4ac540dce58309e",
+  "timestamp": "2026-12-18T03:10:12.273Z",
+  "version": "V572",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "572.0.0",
+    "managedInputSha256": "61be88b98106aab87833c9c9eb4e68e2a9bb11f64f44d1bb99b83d96377a33aa",
+    "editorInputSha256": "0abfaa9aa506036aa5638516d05915fc63696c18f08c829fe5b33db8b8342acf",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "cd781ceaae19135e40614f5b5cf1f33ac1e2d1aa2ddd81a80543af925c192862"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "suite": {
+      "120": {
+        "actualBrowser": true,
+        "output": [
+          {
+            "test": "fr120-en-no-conditions",
+            "caption": "Actual browser query with stable eligibility filter and expected marked hotel rows.",
+            "sha256": "fc6e031d3dcf20c47797584463f09658dc47e98ce60f89cc1d97405d09d4b887"
+          },
+          {
+            "test": "fr120-en-three-stars",
+            "caption": "Actual browser query with stable eligibility filter and expected marked hotel rows.",
+            "sha256": "09cf4a7dfab395ff7a457f034d0fad76c7cc79e624bfbf1333547a8f2f571b01"
+          },
+          {
+            "test": "fr120-en-4-stars",
+            "caption": "Actual browser query with stable eligibility filter and expected marked hotel rows.",
+            "sha256": "be070061fe7755de2b380593dbcf68155c7a3f0859089a6193e49d984accda6f"
+          },
+          {
+            "test": "fr120-en-5-stars",
+            "caption": "Actual browser query with stable eligibility filter and expected marked hotel rows.",
+            "sha256": "a133b021a443246fdb6c30bacdf3e9f0f5f6f4f3ce344498670736cffdc7cc1d"
+          },
+          {
+            "test": "fr120-fa-five-stars",
+            "caption": "Actual browser query with stable eligibility filter and expected marked hotel rows.",
+            "sha256": "9f1ccfba5945a7788777431e90c3e08a83234a90ee5f3de1a8f7769d9202a1da"
+          }
+        ],
+        "fourMatrixCasesPassed": true,
+        "syntheticReturnsMatched": true,
+        "unmarkedRowsExcluded": true,
+        "numericPredicateVerified": true,
+        "liveLocalePreservedFilter": true,
+        "trace": [
+          {
+            "locale": "en",
+            "stars": [
+              3,
+              4,
+              5
+            ],
+            "visibleRows": 3,
+            "predicates": [
+              {
+                "field": "useInPortfolio",
+                "operator": "eq",
+                "value": true
+              }
+            ]
+          },
+          {
+            "locale": "en",
+            "stars": [
+              3
+            ],
+            "visibleRows": 1,
+            "predicates": [
+              {
+                "field": "useInPortfolio",
+                "operator": "eq",
+                "value": true
+              },
+              {
+                "field": "hotelStars",
+                "operator": "eq",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "locale": "en",
+            "stars": [
+              4
+            ],
+            "visibleRows": 1,
+            "predicates": [
+              {
+                "field": "useInPortfolio",
+                "operator": "eq",
+                "value": true
+              },
+              {
+                "field": "hotelStars",
+                "operator": "eq",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "locale": "en",
+            "stars": [
+              5
+            ],
+            "visibleRows": 1,
+            "predicates": [
+              {
+                "field": "useInPortfolio",
+                "operator": "eq",
+                "value": true
+              },
+              {
+                "field": "hotelStars",
+                "operator": "eq",
+                "value": 5
+              }
+            ]
+          },
+          {
+            "locale": "fa",
+            "stars": [
+              5
+            ],
+            "visibleRows": 1,
+            "predicates": [
+              {
+                "field": "useInPortfolio",
+                "operator": "eq",
+                "value": true
+              },
+              {
+                "field": "hotelStars",
+                "operator": "eq",
+                "value": 5
+              }
+            ]
+          }
+        ],
+        "production": false
+      },
+      "158": {
+        "actualBrowser": true,
+        "startupBothLocalesRecovered": true,
+        "observations": [
+          {
+            "lang": "ltr",
+            "workspaceLoading": "Restoring workspace…",
+            "actualHeldReads": 1,
+            "realReadResumed": true,
+            "loadedState": "Saved"
+          },
+          {
+            "lang": "rtl",
+            "workspaceLoading": "در حال بازیابی فضای کاری…",
+            "actualHeldReads": 1,
+            "realReadResumed": true,
+            "loadedState": "Saved"
+          }
+        ],
+        "output": [
+          {
+            "test": "fr158-startup-ltr",
+            "caption": "Actual workspace loading spinner with the real read reserved until capture",
+            "sha256": "8d2a36058e35de5a5b0717217b9d850c1809dbac6cab002efe2b8b17ae51c0ea"
+          },
+          {
+            "test": "fr158-startup-rtl",
+            "caption": "Actual workspace loading spinner with the real read reserved until capture",
+            "sha256": "22f3df88ebfbc4a591ce9c16bc1c6fead54232e73e0b356787cb86607aff446c"
+          }
+        ],
+        "production": false
+      },
+      "159": {
+        "actualBrowser": true,
+        "noNativeDialogs": true,
+        "sqliteUnchanged": true,
+        "output": [
+          {
+            "test": "fr159-notification-ltr",
+            "caption": "Actual SVG import notification after selecting a harmless malformed file; prior vector and SQLite data are unchanged.",
+            "sha256": "3b02d7530eaf8a90a172e66c3786ba70f7cae1de9d8f474ceb84d5e6dbe3985b"
+          },
+          {
+            "test": "fr159-notification-rtl",
+            "caption": "Actual SVG import notification after selecting a harmless malformed file; prior vector and SQLite data are unchanged.",
+            "sha256": "56ed39011690d632a95b515a0149089adb8e26d7ef4e55f57baca842e648641e"
+          }
+        ],
+        "observations": [
+          {
+            "lang": "ltr",
+            "message": "Could not import SVG: The SVG file is not well-formed.",
+            "persistedUnchanged": true
+          },
+          {
+            "lang": "rtl",
+            "message": "ورود فایل SVG انجام نشد: ساختار فایل SVG معتبر نیست.",
+            "persistedUnchanged": true
+          }
+        ],
+        "production": false
+      }
+    },
+    "output": [
+      {
+        "test": "fr120-en-5-stars",
+        "caption": "Actual browser query with stable eligibility filter and expected marked hotel rows.",
+        "sha256": "a133b021a443246fdb6c30bacdf3e9f0f5f6f4f3ce344498670736cffdc7cc1d",
+        "suite": "120"
+      },
+      {
+        "test": "fr158-startup-ltr",
+        "caption": "Actual workspace loading spinner with the real read reserved until capture",
+        "sha256": "8d2a36058e35de5a5b0717217b9d850c1809dbac6cab002efe2b8b17ae51c0ea",
+        "suite": "158"
+      },
+      {
+        "test": "fr159-notification-ltr",
+        "caption": "Actual SVG import notification after selecting a harmless malformed file; prior vector and SQLite data are unchanged.",
+        "sha256": "3b02d7530eaf8a90a172e66c3786ba70f7cae1de9d8f474ceb84d5e6dbe3985b",
+        "suite": "159"
+      }
+    ]
+  },
+  "source": "Exact V572 isolated Chromium. Actual local Office emulator no-condition and three to five stars with typed numeric predicates, excludes unmarked projects, no real Office. Startup recovery both languages; actual SVG notification paths without a native browser dialog and no SQLite change. No whole FR164 closure.",
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164aa-fr120-en-5-stars.png",
+      "sha256": "a133b021a443246fdb6c30bacdf3e9f0f5f6f4f3ce344498670736cffdc7cc1d",
+      "caption": "Actual browser query with stable eligibility filter and expected marked hotel rows."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164aa-fr158-startup-ltr.png",
+      "sha256": "8d2a36058e35de5a5b0717217b9d850c1809dbac6cab002efe2b8b17ae51c0ea",
+      "caption": "Actual workspace loading spinner with the real read reserved until capture"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164aa-fr159-notification-ltr.png",
+      "sha256": "3b02d7530eaf8a90a172e66c3786ba70f7cae1de9d8f474ceb84d5e6dbe3985b",
+      "caption": "Actual SVG import notification after selecting a harmless malformed file; prior vector and SQLite data are unchanged."
+    }
+  ],
+  "production": false,
+  "officeCalls": false,
+  "loopbackOfficeMock": true
+}
