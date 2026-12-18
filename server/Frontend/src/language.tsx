@@ -1019,6 +1019,8 @@ const words:Record<string,string>={
  "SECTIONS_STRUCTURE.json از پوشهٔ پروژه بارگذاری شد؛ نمایش جزئیات و خروجی فعال است.": "SECTIONS_STRUCTURE.json was loaded from the project folder. Details and export are available.",
  "بارگذاری خودکار انجام نشد؛ از «بارگذاری SECTIONS_STRUCTURE.json» استفاده کنید.": "Automatic loading failed. Use Load SECTIONS_STRUCTURE.json to select the file.",
  "SECTIONS_STRUCTURE.json از فایل انتخابی بارگذاری شد؛ شناسه‌ها و داده‌ها حفظ شدند.": "The selected SECTIONS_STRUCTURE.json was loaded. Section IDs and data were preserved.",
+ "ترتیب جدید در پروژهٔ محلی ثبت و در صف ذخیره قرار گرفت.": "The new catalog order was queued for saving in the local project.",
+ "خروجی SECTIONS_STRUCTURE.json با ترتیب جدید آماده شد؛ برای تغییر مخزن، فایل را در GitHub جایگزین کنید.": "SECTIONS_STRUCTURE.json was exported with the current order. Replace the file on GitHub to update the repository.",
  "محتوای JSON معتبر نیست.": "The file is not valid JSON.",
  "تعداد سکشن‌های فایل با استاندارد فعلی تطابق ندارد.": "The file does not have the required number of sections.",
  "شناسه‌های سکشن تکراری یا ناشناخته‌اند.": "Section IDs are duplicated or unknown.",

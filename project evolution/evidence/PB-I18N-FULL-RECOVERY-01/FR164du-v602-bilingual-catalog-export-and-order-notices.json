@@ -1,0 +1,35 @@
+{
+  "mission": "PB-I18N-FULL-RECOVERY-01",
+  "task": "I18N-FR-164",
+  "checkpoint": "FR164du",
+  "version": "V602",
+  "status": "IN_PROGRESS",
+  "observedBaseline": "V601",
+  "finding": "English still presented Persian notices after a real catalog JSON export and local reorder.",
+  "fix": "Add the two exact localization entries used by the shared catalog status. Document and export code unchanged.",
+  "scope": "Candidate native Chromium and isolated SQLite verified export and reorder notices EN/FA, unchanged authored fields and all 10 IDs after export, order after reload and restoration, unchanged document records. Actual screen reader speech remains NOT_RUN.",
+  "productionChanged": false,
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V602",
+    "englishMoveDown": true,
+    "exportAndReorderNoticesENFA": true,
+    "orderPersistedAcrossReloadAndLocale": true,
+    "exportValidatedAll10StableSectionIdsAndContent": true,
+    "persianMoveUpRestoredOrder": true,
+    "SQLiteDocumentContentUnchanged": true,
+    "noNativeDialog": true,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164du-v602-catalog-reordered-en.png",
+        "sha256": "bc87a681c713e184c2638e27c6b3cad698dbdbcb47b8a150768d4dacc44fdb4b"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164du-v602-catalog-restored-fa.png",
+        "sha256": "53d61ac53bcf2709a0d55318d51be361567a7e22130cc8a98b5ad442ca3d9f50"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
