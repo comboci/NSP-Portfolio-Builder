@@ -1,0 +1,86 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "f6e291863f7adc837d815312369b1159fe7d2cd7",
+  "timestamp": "2026-12-18T06:04:42.942Z",
+  "version": "V581",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "581.0.0",
+    "managedInputSha256": "d4a713ef063ef1b8860dff896145907d926f70b8e0a00834937f0f85a2581a37",
+    "editorInputSha256": "c544b2e9ef1da5e6b3e674df72215340430da7c54782c5562b76c2c0bc33ffbc",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "027ef5e23c00975d707c838ea989106fce66d9601ae12ee3eeab312d2cfe6c4b"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "copyCreatedOneProject": true,
+    "sourceUnchanged": true,
+    "distinctProjectAndPortfolioKeys": true,
+    "workspaceLocalPageIdPreserved": true,
+    "copyPersisted": true,
+    "copySuffixBothLanguages": true,
+    "originalNameExact": true,
+    "production": false,
+    "output": [
+      {
+        "test": "fr164bc-en-project-copy-command",
+        "caption": "Actual Copy project command for the synthetic source.",
+        "sha256": "9c0d7600c83cc06d6a4af3066d25d4cc1ae651fdb848ea61ef1187c597091974"
+      },
+      {
+        "test": "fr164bc-en-project-copy-saved",
+        "caption": "Synthetic project copy with separate identifiers and intact original.",
+        "sha256": "3b69b44eeb150ede16fe7013de8699e1cadbab606aa0e256949443fb5b9f745e"
+      },
+      {
+        "test": "fr164bc-fa-project-copy-saved",
+        "caption": "Copy in Persian uses the Persian generated suffix only; source projects remain unchanged.",
+        "sha256": "88e14edd1d68799c12b7b4dfd9c6dc9ae7e7ea4e8c2725bb5b2d3b92f6428f4b"
+      }
+    ]
+  },
+  "source": "Baseline V580 real isolated copy successfully created a new project with distinct matching project/portfolio keys and retained workspace-local page identity by design, but generated a Persian suffix even in English. V581 only localizes freshly produced copy suffix in the creation locale, never translates user-controlled original name or rewrites old names. Actual browser EN and FA copy commands created exactly one additional synthetic project each, exact source unchanged, distinct project+portfolio keys with same page-local content, SQLite integrity/foreign-key controls and reload verified. Does not close FR-164 or imply release CI.",
+  "files": [
+    {
+      "path": "server/Editor/parts/scripts/app-bootstrap.js",
+      "before": "e07bbadb8b0b246e0aa9633be7c1dae277175ccc"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "a1158c05d13f55d1f46a10d31eab1dca793ce49e"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "28a83147a20818426322f308e488418f14303f47"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "b3084d69e8eb217f349e89b55b13510540435967"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "933acea2ff461cd56552315f4154689b8b1f3155"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bc-en-project-copy-command.png",
+      "sha256": "9c0d7600c83cc06d6a4af3066d25d4cc1ae651fdb848ea61ef1187c597091974",
+      "caption": "Actual Copy project command for the synthetic source."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bc-en-project-copy-saved.png",
+      "sha256": "3b69b44eeb150ede16fe7013de8699e1cadbab606aa0e256949443fb5b9f745e",
+      "caption": "Synthetic project copy with separate identifiers and intact original."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bc-fa-project-copy-saved.png",
+      "sha256": "88e14edd1d68799c12b7b4dfd9c6dc9ae7e7ea4e8c2725bb5b2d3b92f6428f4b",
+      "caption": "Copy in Persian uses the Persian generated suffix only; source projects remain unchanged."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

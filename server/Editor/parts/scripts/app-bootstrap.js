@@ -1577,7 +1577,8 @@ async function v77CopyProject(id){
  delete core.projectWorkspaces;delete core.activeWorkspaceId;delete core.activeWorkspaceName;delete core.globalTemplates;delete core.globalImageLibrary;delete core.globalImageAlbums;delete core.styleLibrary;delete core.globalQueries;
  const author=v225AuthorPreference();
  delete core.pbDefaultName;delete core.activeWorkspaceCreatorKind;
- const copy={id:uid(),name:src.name+' (کپی)',createdBy:author.value,createdByKind:author.kind,createdAt:new Date().toISOString(),data:core};
+ const suffix=window.V13?.ui?.recoveryText?.(' (کپی)',' (Copy)')??' (کپی)';
+ const copy={id:uid(),name:src.name+suffix,createdBy:author.value,createdByKind:author.kind,createdAt:new Date().toISOString(),data:core};
  state.projectWorkspaces.push(copy);
  if(await v77Persist(()=>state.projectWorkspaces.pop(),{sourceProjectId:id,targetProjectId:copy.id})){v77ExpandedProjects.add(copy.id);render();}
 }
