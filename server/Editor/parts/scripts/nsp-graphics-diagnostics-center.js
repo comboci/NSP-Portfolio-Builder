@@ -3,7 +3,7 @@
  'use strict';
  const V=window.V13,core=V.graphicsCore.diagnostics,route='graphics-diagnostics';
  const labels={error:'خطا',warning:'هشدار',info:'اطلاع',geometry:'هندسه',text:'متن و فونت',images:'تصویر',components:'کامپوننت',structure:'ساختار صفحه'};
- const fixes={geometry:'مختصات/مقیاس، Region یا محدودهٔ چاپ را بررسی کنید.',text:'کادر، سبک و فونت همین متن را بررسی کنید.',images:'Asset، ماسک، Crop و کیفیت تصویر را بررسی کنید.',components:'تعریف، وابستگی‌ها یا دادهٔ متصل همین نمونه را بررسی کنید.',structure:'ساختار صفحه، اتصال یا نسخه را بررسی کنید.'};
+ const fixes={geometry:'مختصات، مقیاس، ناحیه یا محدودهٔ چاپ را بررسی کنید.',text:'کادر، سبک و فونت همین متن را بررسی کنید.',images:'فایل تصویر، ماسک، برش و کیفیت تصویر را بررسی کنید.',components:'تعریف، وابستگی‌ها یا دادهٔ متصل همین نمونه را بررسی کنید.',structure:'ساختار صفحه، اتصال یا نسخه را بررسی کنید.'};
  let active=null,generation=0;
  const menu=menuGroups.find(g=>g[0]==='عملیات');
  if(menu&&!menu[1].some(item=>item[0]===route))menu[1].push([route,'عیب‌یابی گرافیک']);

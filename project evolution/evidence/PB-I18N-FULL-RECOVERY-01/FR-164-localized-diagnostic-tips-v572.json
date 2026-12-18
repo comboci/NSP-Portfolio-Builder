@@ -1,0 +1,118 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "79496561ca4c06f2f195bcb5997e52f704d0eb06",
+  "timestamp": "2026-12-18T02:29:47.195Z",
+  "version": "V572",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "572.0.0",
+    "managedInputSha256": "61be88b98106aab87833c9c9eb4e68e2a9bb11f64f44d1bb99b83d96377a33aa",
+    "editorInputSha256": "0abfaa9aa506036aa5638516d05915fc63696c18f08c829fe5b33db8b8342acf",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "cd781ceaae19135e40614f5b5cf1f33ac1e2d1aa2ddd81a80543af925c192862"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "diagnosticsExport": true,
+    "output": [
+      {
+        "test": "fr164r-diagnostics-ltr",
+        "caption": "Actual graphics diagnostics and filters in ltr",
+        "sha256": "3b03b13f382617de1d666f6e93c14aabbfbbb7ba952dc96ef3a71097a2db4fd3"
+      },
+      {
+        "test": "fr164r-diagnostics-rtl",
+        "caption": "Actual graphics diagnostics and filters in rtl",
+        "sha256": "496d7848df07ee00cea8fabd6d13ad732eac942c90253c3f907182d27de425b1"
+      }
+    ],
+    "observations": [
+      {
+        "lang": "ltr",
+        "body": "Graphics diagnostics\n\nScope: پورتفولیوی NSP / پورتفولیوی اصلی · This check does not modify the design or project file.\n\nPage\nAll (up to 500 pages)\nCheck\nCancel\nExport JSON report\nScanned 1 page: 1 error, 0 warnings, 0 notices. This report does not replace checking the exported PDF.\nSeverity\nError\nCategory\nImage\nImage\nSearch\n\n1 matching · 1 total\n\nPrevious\n1 / 1\nNext\n\t\t\t\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\nError\tImage\tPage 1\t\nImage “Image 1” was not found in the project or public library.\nCheck the asset, mask, crop, and image quality.\t\nGo to object\n\nSQLite: Saved",
+        "reportCount": 1,
+        "filtersVerified": true,
+        "scope": {
+          "scannedAt": "2026-12-18T02:29:40.347Z",
+          "selectedPageId": null,
+          "portfolioPageCount": 1,
+          "scannedPageCount": 1,
+          "incompletePageCount": 0,
+          "unscannedPageCount": 0,
+          "omittedIssueCount": 0,
+          "completeWithinScope": true,
+          "pages": [
+            {
+              "pageId": "dc54eef9-ba0f-49de-83c9-3f61cf5c55f0",
+              "pageNumber": 1,
+              "title": "صفحه 1"
+            }
+          ]
+        }
+      },
+      {
+        "lang": "rtl",
+        "body": "مرکز عیب‌یابی گرافیک\n\nدامنه: پورتفولیوی NSP / پورتفولیوی اصلی · این بررسی طرح و فایل پروژه را تغییر نمی‌دهد.\n\nصفحه\nهمه (تا ۵۰۰ صفحه)\nبررسی\nلغو\nخروجی گزارش JSON\nبررسی 1 صفحه: 1 خطا، 0 هشدار، 0 اطلاع. این گزارش جایگزین بررسی PDF خروجی نیست.\nشدت\nخطا\nدسته\nتصویر\nتصویر\nجست‌وجو\n\n1 نتیجهٔ مطابق · 1 کل نتیجه\n\nقبلی\n1 / 1\nبعدی\n\t\t\t\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\nخطا\tتصویر\tصفحه 1\t\nتصویر «Image 1» در کتابخانهٔ همین پروژه یا کتابخانهٔ عمومی پیدا نشد.\nفایل تصویر، ماسک، برش و کیفیت تصویر را بررسی کنید.\t\nرفتن به عنصر\n\nSQLite: ذخیره‌شده",
+        "reportCount": 1,
+        "filtersVerified": true,
+        "scope": {
+          "scannedAt": "2026-12-18T02:29:42.080Z",
+          "selectedPageId": null,
+          "portfolioPageCount": 1,
+          "scannedPageCount": 1,
+          "incompletePageCount": 0,
+          "unscannedPageCount": 0,
+          "omittedIssueCount": 0,
+          "completeWithinScope": true,
+          "pages": [
+            {
+              "pageId": "dc54eef9-ba0f-49de-83c9-3f61cf5c55f0",
+              "pageNumber": 1,
+              "title": "صفحه 1"
+            }
+          ]
+        }
+      }
+    ],
+    "production": false
+  },
+  "source": "V571 real browser showed authored Asset/Crop tokens in Persian missing-image guidance; also found authored Region in adjacent geometry hint during source audit. Corrected only predefined guidance strings in legacy diagnostics; no rewrite of user names, issue types, statuses or machine export. V572 runtime verifies exact bilingual missing-image hint, SQLite unchanged and JSON structure. Geometry wording manually reviewed in source; its issue row not asserted by this regression.",
+  "files": [
+    {
+      "path": "server/Editor/parts/scripts/nsp-graphics-diagnostics-center.js",
+      "before": "52057763d96995c8eb7dbb07e744b8e4f4fefea1"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "16a48e8b5587415c2e20e43ad16f12a568e63cd5"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "a5823a450a6c5ef688b1f44e1df6294fbc79b8a3"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "3a2b5fc2ebf6d6cd9e9761fb59e026d4f40ca6b3"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "378c98f0d1abef29fa96a9c37dc5d9cfed1049e0"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164r-diagnostics-ltr.png",
+      "sha256": "3b03b13f382617de1d666f6e93c14aabbfbbb7ba952dc96ef3a71097a2db4fd3",
+      "caption": "Actual graphics diagnostics and filters in ltr"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164r-diagnostics-rtl.png",
+      "sha256": "496d7848df07ee00cea8fabd6d13ad732eac942c90253c3f907182d27de425b1",
+      "caption": "Actual graphics diagnostics and filters in rtl"
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
