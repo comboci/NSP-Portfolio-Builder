@@ -1,0 +1,51 @@
+{
+  "checkpoint": "FR-164jw",
+  "product": "170e8c7c3736b608b89614c12777702d8e757273",
+  "description": "Exact V649 Chromium: actual in-app bulk Delete Selected confirmation EN/FA; cancellation preserved synthetic public and private image records and original bytes. Browser DOM exposed a Latin 1 in the Persian confirmation. Prompt language and genuine no-write cancellation proven; preserving original image after an actual confirmed archive not yet run. FR-164 stays open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V649",
+    "sheetControlCases": [
+      {
+        "locale": "en",
+        "type": "in-app",
+        "text": "Delete 1 selected image? Images in use will be kept.\nCancel\nDelete"
+      },
+      {
+        "locale": "fa",
+        "type": "in-app",
+        "text": "1 تصویر انتخاب‌شده حذف شود؟ تصاویر در حال استفاده حفظ می‌شوند.\nانصراف\nحذف"
+      }
+    ],
+    "cancelLeavesBothImageRecordsAndBytes": true,
+    "screenshots": [
+      {
+        "test": "fr164ju-v649-library-add-to-project-en",
+        "caption": "Original remains public; a single private project copy was persisted separately.",
+        "sha256": "0133278b040fbd7eae9ccb3e77c72379ef1bacf0f997a15a18db1c59c7af9555"
+      },
+      {
+        "test": "fr164jw-v649-library-delete-selected-en",
+        "caption": "Actual Image Library bulk-delete trigger with one synthetic public asset selected.",
+        "sha256": "24d85e708ec1f0dd4830c8f8dc56437d2e2fa1bb204194f37253407f3eb5514d"
+      },
+      {
+        "test": "fr164jw-v649-library-delete-selected-en-popup",
+        "caption": "Actual in-app delete-selected confirmation.",
+        "sha256": "cee0364a1e843b9eeccae1d0ac2e35a34ec11b033d82725af1e87f295e06f64e"
+      },
+      {
+        "test": "fr164jw-v649-library-delete-selected-fa",
+        "caption": "Actual Image Library bulk-delete trigger with one synthetic public asset selected.",
+        "sha256": "766e99be366b0ae79a48380a36ddf6e77f8d106420ce96763d1067ae4f06694b"
+      },
+      {
+        "test": "fr164jw-v649-library-delete-selected-fa-popup",
+        "caption": "Actual in-app delete-selected confirmation.",
+        "sha256": "766e99be366b0ae79a48380a36ddf6e77f8d106420ce96763d1067ae4f06694b"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:59:24.258Z"
+}
