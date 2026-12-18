@@ -16,9 +16,14 @@
   ['about',['معرفی','Introduction']],['projects',['پروژه‌ها','Projects']],
   ['gallery',['گالری','Gallery']],['final',['صفحه پایانی','Closing Page']],['other',['سایر','Other']]
  ]);
+ const generatedGroupName=n=>'گروه جدید '+n.toLocaleString('fa-IR');
  function systemGroupDisplayEn(g){
   const pair=systemGroupNamesEn.get(g.id);
-  return g.pbSystemTemplateGroup===g.id&&pair?.[0]===g.name?pair[1]:g.name;
+  if(g.pbSystemTemplateGroup===g.id&&pair?.[0]===g.name)return pair[1];
+  const marker=g.pbGeneratedTemplateGroupName;
+  if(marker?.id===g.id&&marker?.v===1&&Number.isSafeInteger(marker.ordinal)&&marker.ordinal>0&&g.name===generatedGroupName(marker.ordinal))
+   return 'New group '+marker.ordinal;
+  return g.name;
  }
  function groupNameAttribute(fa,en){
   return fa===en?'':' data-pb-template-group-name-en="'+html(en)+'"';
@@ -307,18 +312,24 @@
   if(!allowed())return;
   const parent=parentId?group(parentId):null;
   if(parentId&&!parent)return alert('گروه والد پیدا نشد.');
-  const siblingNames=new Set(groups().filter(g=>(g.parentId||null)===(parentId||null))
-   .map(g=>g.name.trim().toLocaleLowerCase()));
-  let n=1,proposal='';
-  do{proposal='گروه جدید '+n.toLocaleString('fa-IR');n++;}while(siblingNames.has(proposal.toLocaleLowerCase()));
+  const siblings=groups().filter(g=>(g.parentId||null)===(parentId||null));
+  const siblingNames=new Set(siblings.map(g=>g.name.trim().toLocaleLowerCase()));
+  const visibleNames=new Set(siblings.map(g=>systemGroupDisplayEn(g).trim().toLocaleLowerCase()));
+  let ordinal=1,proposal=generatedGroupName(ordinal);
+  while(siblingNames.has(proposal.toLocaleLowerCase())||visibleNames.has(('New group '+ordinal).toLocaleLowerCase()))
+    proposal=generatedGroupName(++ordinal);
   const fallback=parent?'نام زیرگروه در «'+parent.name+'»:':'نام گروه اصلی جدید:';
   const display=V.ui?.templateWorkflowText?.('new-folder',parent?{name:systemGroupDisplayEn(parent)}:{});
-  const name=prompt(display??fallback,proposal);
-  if(!name?.trim())return;
-  const clean=name.trim();
+  const displayProposal=V.ui?.templateWorkflowText?.('group-default-name',{ordinal})??proposal;
+  const hosted=V.ui?.promptDefaultName;
+  const answer=hosted?await hosted(display??fallback,displayProposal):{value:prompt(fallback,proposal),usedDefault:false};
+  const proposed=answer?.usedDefault===true?proposal:answer?.value;
+  if(typeof proposed!=='string'||!proposed.trim())return;
+  const clean=proposed.trim();
   if(clean.length>80)return alert('نام گروه حداکثر ۸۰ نویسه است.');
   if(siblingNames.has(clean.toLocaleLowerCase()))return alert('در این شاخه گروه هم‌نام وجود دارد.');
   const created={id:uid(),name:clean,parentId:parentId||null};
+  if(answer.usedDefault===true)created.pbGeneratedTemplateGroupName={id:created.id,v:1,ordinal};
   groups().push(created);
   if(await persist(()=>{state.templateCategories=groups().filter(g=>g.id!==created.id);})){
    filter=created.id;expandToGroup(created.id);render();
@@ -332,8 +343,10 @@
   if(groups().some(x=>x.id!==id&&(x.parentId||null)===(g.parentId||null)&&
      x.name.trim().toLocaleLowerCase()===next.toLocaleLowerCase()))return alert('در این شاخه گروه هم‌نام وجود دارد.');
   const previous=g.name,hadOrigin=Object.hasOwn(g,'pbSystemTemplateGroup'),origin=g.pbSystemTemplateGroup;
-  g.name=next;delete g.pbSystemTemplateGroup;
-  await persist(()=>{g.name=previous;if(hadOrigin)g.pbSystemTemplateGroup=origin;});
+  const hadGenerated=Object.hasOwn(g,'pbGeneratedTemplateGroupName'),generated=g.pbGeneratedTemplateGroupName;
+  if(next===previous)return;
+  g.name=next;delete g.pbSystemTemplateGroup;delete g.pbGeneratedTemplateGroupName;
+  await persist(()=>{g.name=previous;if(hadOrigin)g.pbSystemTemplateGroup=origin;if(hadGenerated)g.pbGeneratedTemplateGroupName=generated;});
  }
  async function moveGroup(id){
   if(!allowed())return;const g=group(id);if(!g)return;

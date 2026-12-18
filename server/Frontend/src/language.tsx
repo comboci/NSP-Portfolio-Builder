@@ -1327,7 +1327,7 @@ export function projectFormText(kind:'portfolio-export'|'portfolio-import',data:
  ].join('\n');
 }
 // Keep authored copy and template targets separate from user-provided text.
-export function templateWorkflowText(kind:'new-name'|'copy-name'|'apply'|'choose-group'|'move-group'|'delete'|'new-folder'|'move-folder'|'delete-folder'|'folder-root',data:{ordinal?:number;name?:string;page?:string;portfolio?:string;groups?:readonly string[]}):string|undefined{
+export function templateWorkflowText(kind:'new-name'|'copy-name'|'apply'|'choose-group'|'move-group'|'delete'|'new-folder'|'move-folder'|'delete-folder'|'folder-root'|'group-default-name',data:{ordinal?:number;name?:string;page?:string;portfolio?:string;groups?:readonly string[]}):string|undefined{
  if(!english)return undefined;
  switch(kind){
   case 'new-name':return 'New template '+data.ordinal;
@@ -1336,6 +1336,7 @@ export function templateWorkflowText(kind:'new-name'|'copy-name'|'apply'|'choose
   case 'delete':return 'Delete template “'+(data.name??'')+'”?';
   case 'new-folder':return data.name!==undefined?'Name of the new subgroup under “'+data.name+'”:':'Name of the new top-level group:';
   case 'folder-root':return 'Template groups (root)';
+  case 'group-default-name':return 'New group '+data.ordinal;
   case 'move-folder':return 'Move group “'+(data.name??'')+'” under which group?\n'+(data.groups??[]).map((name,i)=>(i+1)+' — '+name).join('\n');
   case 'delete-folder':return 'Delete empty group “'+(data.name??'')+'”?';
   case 'move-group':

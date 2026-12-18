@@ -1850,7 +1850,7 @@ function importBackupDependencies(backup,portfolios,components,privateImages,pri
    const remappedParent=parent?categoryIds.get(parent):null;
    const existing=templateCategories.find(c=>c.name===item.name&&(c.parentId||null)===remappedParent);
    const id=existing?.id||uid();categoryIds.set(item.id,id);
-   if(!existing){const imported={...item,id,parentId:remappedParent};delete imported.pbSystemTemplateGroup;templateCategories.push(imported);}
+   if(!existing){const imported={...item,id,parentId:remappedParent};delete imported.pbSystemTemplateGroup;delete imported.pbGeneratedTemplateGroupName;templateCategories.push(imported);}
    pendingCategories.splice(i,1);advanced=true;
   }
   if(!advanced)throw Error('ساختار والد/فرزند گروه‌های قالب در فایل ورودی ناقص یا چرخه‌ای است.');
