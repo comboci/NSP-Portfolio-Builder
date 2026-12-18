@@ -1,0 +1,114 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "760340def60ad2e725a15f3e79e2d47d1917aa7b",
+  "timestamp": "2026-12-18T02:23:52.417Z",
+  "version": "V571",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "571.0.0",
+    "managedInputSha256": "34b81fb510f00bb168ba5dbcfa35989d0490cc879e34f9693d64cd54eea7a994",
+    "editorInputSha256": "ba8dd2d3e9a3549f41c391b881e42852769d9bff9c1e2db4b704676f6eeeb289",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "15834c23cc989f5c5fbe9fe98ad9754b09cddcef00d81164899be364848014e9"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "reversibleHistory": true,
+    "generatedTextHistoryEnglish": true,
+    "persistedOriginalObjectNameUnchanged": true,
+    "output": [
+      {
+        "test": "fr164o-history-undone-ltr",
+        "caption": "Actual History and designer controls fr164o-history-undone-ltr",
+        "sha256": "d7d4df84e7a046795be467812204c80db1e9556443ceb9f914e0685bcbf4dd32"
+      },
+      {
+        "test": "fr164o-history-restored-ltr",
+        "caption": "Actual History and designer controls fr164o-history-restored-ltr",
+        "sha256": "99ab2de1829eb068d9533864c2bee86c31c87940b3068b446bd683eba34ad16b"
+      },
+      {
+        "test": "fr164o-history-undone-rtl",
+        "caption": "Actual History and designer controls fr164o-history-undone-rtl",
+        "sha256": "9f882fea66ca7c71ee7d67ec0a0c7a99bda8edf4015eb216df38d8eaa9429805"
+      },
+      {
+        "test": "fr164o-history-restored-rtl",
+        "caption": "Actual History and designer controls fr164o-history-restored-rtl",
+        "sha256": "9b0fc49f7b425b567e820ef1c2b296ab1a04e91d94b3808ebbf797bd38767ec6"
+      }
+    ],
+    "observations": [
+      {
+        "lang": "ltr",
+        "visible": "History\n×\n\nHistory for this page is kept for this session only. The last 100 edits are recorded; zoom and pan are not.\n\n1 step applied · 0 available to redo\n\n0\nStart of history\n1\nAdd text",
+        "toolbar": [
+          "Undo (Ctrl+Z)",
+          "Redo (Ctrl+Y)"
+        ],
+        "tokenPreserved": true,
+        "undoneCount": 0,
+        "restoredCount": 1
+      },
+      {
+        "lang": "rtl",
+        "visible": "تاریخچه\n×\n\nتاریخچهٔ همین صفحه فقط تا پایان جلسهٔ جاری نگهداری می‌شود. ۱۰۰ تغییر اخیر؛ Zoom و Pan ثبت نمی‌شوند.\n\n1 مرحله انجام‌شده · 0 مرحله قابل انجام دوباره\n\n0\nآغاز تاریخچه\n1\nافزودن متن جدید",
+        "toolbar": [
+          "واگرد (Ctrl+Z)",
+          "انجام دوباره (Ctrl+Y)"
+        ],
+        "tokenPreserved": true,
+        "undoneCount": 0,
+        "restoredCount": 1
+      }
+    ],
+    "production": false
+  },
+  "source": {
+    "before": "Exact V570 actual history displayed 'Add متن جدید' when the product created a default Text item.",
+    "after": "A creation-only, nonpersistent operation marker labels the English history Add text; Persian operation intact. Actual isolated V571 Chromium verifies both locales, real undo/redo restoring the same object token, and independent SQLite retains the original synthetic object name and passes integrity/foreign key checks. Explicit/custom names are not guessed by matching stored text.",
+    "remaining": "FR164 remains open; this checkpoint does not claim all nested workflows and provenance cases."
+  },
+  "files": [
+    {
+      "path": "server/Editor/parts/scripts/editor-engine.js",
+      "before": "acb5f443282c2341ed91fe2ff592aa8a47bb16e4"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "a24837b0565b846b3f757103639147406424d902"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "ae3c99feeff4ac204191b752e98e86cff4e52b6e"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "b4828ba75ce532671782519513df2f3c4adf92e6"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "94a9418b6d2b86428b8de042050f602cd4648c76"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "3b6a8bf4bffd87d57e0a9b8d00e8770eb70d3cea"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164o-history-restored-ltr.png",
+      "sha256": "99ab2de1829eb068d9533864c2bee86c31c87940b3068b446bd683eba34ad16b",
+      "caption": "Actual History and designer controls fr164o-history-restored-ltr"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164o-history-restored-rtl.png",
+      "sha256": "9b0fc49f7b425b567e820ef1c2b296ab1a04e91d94b3808ebbf797bd38767ec6",
+      "caption": "Actual History and designer controls fr164o-history-restored-rtl"
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}

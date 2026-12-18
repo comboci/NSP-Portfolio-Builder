@@ -757,7 +757,7 @@
       .concat(h.future.slice().reverse().map((s,i)=>s.__v91Transition||'تغییر آینده '+(i+1)));
     const items=['آغاز تاریخچه'].concat(labels);
     const stageLabel=entry=>typeof entry==='string'?'<span data-pb-history-label>'+html(entry)+'</span>':
-      '<span data-pb-history-action="'+html(entry.action)+'" data-pb-history-items="'+entry.count+'" data-pb-history-name="'+html(entry.name)+'">'+html(entry.description)+'</span>';
+      '<span data-pb-history-action="'+html(entry.action)+'" data-pb-history-items="'+entry.count+'" data-pb-history-name="'+html(entry.name)+'"'+(entry.generatedText?' data-pb-history-generated-text="1"':'')+'>'+html(entry.description)+'</span>';
     return '<p class="v91-history-info" data-pb-history-scope="'+html(c.type)+'">تاریخچهٔ همین '+html(label(c.type))+' فقط تا پایان جلسهٔ جاری نگهداری می‌شود. ۱۰۰ تغییر اخیر؛ Zoom و Pan ثبت نمی‌شوند.</p>'+
       '<p class="v91-history-count" data-pb-history-applied="'+current+'" data-pb-history-redo="'+h.future.length+'">'+current+' مرحله انجام‌شده · '+h.future.length+' مرحله قابل انجام دوباره</p>'+
       '<ol class="v91-history-list">'+items.map((name,index)=>'<li><button type="button" class="v91-history-step'+(index===current?' is-current':'')+(index>current?' is-future':'')+
@@ -2066,6 +2066,10 @@
     const target=record(c,true),token=ownToken(c,o);
     target.objectOrder=localObjectOrder(c,doc).concat(token);
     if(durableCustom)return commitCustomInsert(c,target,token,before);
+    // This is the creation boundary, not a guess based on a persisted name.
+    // Keep the authored operation hint in session history only, outside the document.
+    if(type==='text'&&!Object.hasOwn(extra||{},'name')&&o.name==='متن جدید')
+      before.__v96Title=Object.freeze({action:'add',description:'افزودن '+o.name,count:1,name:o.name,generatedText:true});
     setSelection(c,[token],token);return commit(c,before,true);
   }
   // A Common Component insertion is successful only on its own durable page receipt.

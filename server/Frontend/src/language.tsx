@@ -2082,7 +2082,7 @@ function translateTools(host:HTMLElement,en:boolean){
    if(applied!==undefined&&redo!==undefined&&/^\d+$/.test(applied)&&/^\d+$/.test(redo))return applied+(applied==='1'?' step applied':' steps applied')+' · '+redo+' available to redo';
    const verbs:Readonly<Record<string,string>>={add:'Add',remove:'Delete',edit:'Edit'};
    if(action&&Object.hasOwn(verbs,action)&&items&&/^\d+$/.test(items))
-    return verbs[action]+' '+(items==='1'?(name||'object'):items+' objects');
+    return verbs[action]+' '+(items==='1'?(action==='add'&&el.dataset.pbHistoryGeneratedText==='1'?'text':name||'object'):items+' objects');
    const labels:Readonly<Record<string,string>>={'آغاز تاریخچه':'Start of history','تغییر لایه‌ها':'Change layers','تغییر ترتیب عناصر':'Reorder objects','تغییر جهت صفحه (Portrait / Landscape)':'Change paper orientation','تغییر اندازه کاغذ':'Change paper size','تغییر پس‌زمینه صفحه':'Change page background','تغییر تنظیمات صفحه':'Change page settings','تغییر عنوان صفحه':'Rename page','تغییر خطوط راهنمای صفحه':'Change page guides','ویرایش ویژگی‌ها یا ارث‌بری':'Edit properties or inheritance'};
    if(Object.hasOwn(labels,label))return labels[label];
    const fallback=/^تغییر (آینده )?(\d+)$/.exec(label);
