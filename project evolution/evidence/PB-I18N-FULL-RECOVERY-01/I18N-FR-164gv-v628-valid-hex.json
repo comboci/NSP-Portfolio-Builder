@@ -1,0 +1,27 @@
+{
+  "checkpoint": "FR-164gv",
+  "product": "8e7e53b50f1ea58f894d6e074bade755707caf67",
+  "description": "Actual invalid hex produces no SQLite write; corrective valid 3- and 6-digit input is applied in EN/FA and persisted after reload. FR-164 stays open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "version": "V628",
+    "invalidThenValidHexBothLocales": true,
+    "threeDigitNormalized": true,
+    "selectionAndGeometryPreserved": true,
+    "persistedInSqlite": true,
+    "screenshots": [
+      {
+        "test": "fr164gv-v628-valid-hex-en",
+        "caption": "Actual custom background color after invalid hex correction en",
+        "sha256": "fd810ea81e36e452e1d28f768c8f202783fe4c181dfa6b6ada4f5c2689c4b464"
+      },
+      {
+        "test": "fr164gv-v628-valid-hex-fa",
+        "caption": "Actual custom background color after invalid hex correction fa",
+        "sha256": "4cbc5d1394ec0d763268bbe6e0baac8a7cc4705a9f31a3a0746ca06beca8559c"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T19:35:15.803Z"
+}
