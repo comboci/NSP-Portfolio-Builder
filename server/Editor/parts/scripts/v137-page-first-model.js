@@ -246,6 +246,9 @@
    root.className='v235-template-overlay no-print';root.dataset.v235TemplateOverlay='1';root.dataset.v235TemplatePage=pageId;
    root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');
    root.setAttribute('aria-label','انتخاب قالب صفحه');
+   const chooserEnglish=text=>' data-pb-chooser-en="'+html(text)+'"';
+   const pageTitle=source.title||'صفحه';
+   const pageTitleEn=pbEnglishDefaultName('page',source.id,source.title,source.pbDefaultName)??(source.title||'Page');
    let chosenGroup='all',query='',busy=false;
    function close(){
     root.remove();document.removeEventListener('keydown',key,true);
@@ -253,25 +256,25 @@
    }
    function cards(){
     const list=templates().filter(t=>(chosenGroup==='all'||groupWithin(t.categoryId,chosenGroup))&&
-      (!query||(t.name+' '+groupPath(t.categoryId).join(' / ')).toLocaleLowerCase().includes(query)));
+      (!query||[t.name,groupPath(t.categoryId).join(' / '),groupPath(t.categoryId,true).join(' / ')].join(' ').toLocaleLowerCase().includes(query)));
     const mount=root.querySelector('[data-v235-template-results]');if(!mount)return;
     mount.innerHTML=list.length?
-      '<div class="v235-template-count">'+list.length.toLocaleString('fa-IR')+' قالب پیدا شد</div>'+
+      '<div class="v235-template-count"'+chooserEnglish(list.length.toLocaleString('en')+(list.length===1?' template found':' templates found'))+'>'+list.length.toLocaleString('fa-IR')+' قالب پیدا شد</div>'+
       '<div class="v235-template-grid">'+list.slice(0,30).map(t=>
-        '<button type="button" class="v235-template-choice" data-v235-choose-template="'+html(t.id)+'" title="نسبت دادن «'+html(t.name)+'» به صفحه">'+
+        '<button type="button" class="v235-template-choice" data-v235-choose-template="'+html(t.id)+'" title="نسبت دادن «'+html(t.name)+'» به صفحه"'+chooserEnglish('Apply “'+t.name+'” · '+groupPath(t.categoryId,true).join(' / '))+'>'+
         '<div class="v235-template-thumb">'+templateThumb(t)+'</div><strong>'+html(t.name)+'</strong>'+
-        '<small>'+html(groupPath(t.categoryId).join(' / '))+'</small></button>').join('')+'</div>'+
-      (list.length>30?'<p class="muted">۳۰ مورد اول نمایش داده شده؛ برای موارد دیگر جستجو کنید.</p>':''):
-      '<p class="muted">قالبی با این فیلتر پیدا نشد.</p>';
+        '<small'+chooserEnglish(groupPath(t.categoryId,true).join(' / '))+'>'+html(groupPath(t.categoryId).join(' / '))+'</small></button>').join('')+'</div>'+
+      (list.length>30?'<p class="muted"'+chooserEnglish('Showing the first 30 templates. Search to find more.')+'>۳۰ مورد اول نمایش داده شده؛ برای موارد دیگر جستجو کنید.</p>':''):
+      '<p class="muted"'+chooserEnglish('No templates match this filter.')+'>قالبی با این فیلتر پیدا نشد.</p>';
    }
    root.innerHTML='<div class="v235-template-dialog" role="document">'+
-    '<header><div><strong>انتخاب قالب برای «'+html(source.title||'صفحه')+'»</strong>'+
-    '<small>از کتابخانهٔ اصلی قالب‌ها، دسته‌بندی یا جستجو استفاده کنید.</small></div>'+
-    '<button type="button" class="btn" data-v235-close>انصراف ×</button></header>'+
+    '<header><div><strong'+chooserEnglish('Choose a template for “'+pageTitleEn+'”')+'>انتخاب قالب برای «'+html(pageTitle)+'»</strong>'+
+    '<small'+chooserEnglish('Browse the template library, choose a category, or search.')+'>از کتابخانهٔ اصلی قالب‌ها، دسته‌بندی یا جستجو استفاده کنید.</small></div>'+
+    '<button type="button" class="btn" data-v235-close'+chooserEnglish('Cancel')+'>انصراف ×</button></header>'+
     '<div class="v235-template-search"><label>جستجو در قالب‌ها <input type="search" data-v235-template-search placeholder="نام قالب یا دسته‌بندی"></label></div>'+
     '<div class="v235-template-body"><aside class="v235-template-categories">'+
-    '<button type="button" data-v235-category="all" class="v235-active">همهٔ قالب‌ها</button>'+
-    groups().map(g=>'<button type="button" data-v235-category="'+html(g.id)+'" style="padding-right:'+(10+12*(groupPath(g.id).length-1))+'px">'+
+    '<button type="button" data-v235-category="all" class="v235-active"'+chooserEnglish('All templates')+'>همهٔ قالب‌ها</button>'+
+    groups().map(g=>'<button type="button" data-v235-category="'+html(g.id)+'" style="padding-inline-start:'+(10+12*(groupPath(g.id).length-1))+'px"'+chooserEnglish('▸ '+systemGroupDisplayEn(g))+'>'+
       '▸ '+html(g.name)+'</button>').join('')+'</aside>'+
     '<section data-v235-template-results class="v235-template-results" aria-live="polite"></section></div></div>';
    cards();

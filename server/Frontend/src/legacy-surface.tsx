@@ -12,6 +12,7 @@ export const nodeKey=(node:Node)=>{
  const identity=nativeMarkers.get(node)??node;
  let id=ids.get(identity);if(!id){id='node-'+ ++serial;ids.set(identity,id);}return id;
 };
+const chooserLabel=(node:HTMLElement)=>isEnglish()&&node.closest('[data-v235-template-overlay][data-v235-template-page]')?node.dataset.pbChooserEn:undefined;
 const commandLabel=(node:HTMLElement)=>node.textContent?.trim()||node.getAttribute('aria-label')||node.title||'عملیات';
 const isHidden=(node:HTMLElement)=>node.hidden||node.style.display==='none'&&!node.hasAttribute('data-pb-original');
 
@@ -88,7 +89,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   const trayAction=node.closest('[data-nsp-tray-menu]')&&node.getAttribute('role')==='menuitem';
   const diagnosticJump=isEnglish()&&node.closest('[data-ge09-center]')&&commandLabel(node)==='رفتن به عنصر'?'Go to object':null;
   const contextCommand=trayControl||node.matches('.v206-tree-title,.v206-tree-leaf,.v206-tree-all');
-  return <Button ref={ref} className={workClasses(node)||undefined} title={diagnosticJump??settingsQuery??catalogLabel??label} aria-label={diagnosticJump??settingsQuery??catalogLabel??label} aria-expanded={catalogAction==='expand'?node.getAttribute('aria-expanded')==='true':undefined} disabled={disabled} danger={node.classList.contains('danger')} type={node.classList.contains('primary')?'primary':'default'}
+  return <Button ref={ref} className={workClasses(node)||undefined} title={chooserLabel(node)??diagnosticJump??settingsQuery??catalogLabel??label} aria-label={chooserLabel(node)??diagnosticJump??settingsQuery??catalogLabel??label} aria-expanded={catalogAction==='expand'?node.getAttribute('aria-expanded')==='true':undefined} disabled={disabled} danger={node.classList.contains('danger')} type={node.classList.contains('primary')?'primary':'default'}
    style={previewImage?{height:'auto',minHeight:32,padding:4}:undefined}
    id={visibleId} role={trayAction?'menuitem':undefined} aria-haspopup={trayControl?'menu':undefined}
    onKeyDown={event=>{
@@ -100,7 +101,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    }} onKeyUp={keyboard} onClick={event=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}}
    onContextMenu={contextCommand?event=>{
     event.stopPropagation();if(!runtime.fire(node,'contextmenu',undefined,event.nativeEvent))event.preventDefault();
-   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:diagnosticJump??portfolioLabel??settingsQuery??catalogCommand??(node.closest('[data-v355-office-settings],.toolbar,.v13-page-editbar:has(input[data-catalog-title]),.v223-project-buttons,.v223-projects-bar,.v258-pf-actions > button,.v223-pf-menu > button,.v222-print-actions,dialog.work-download-modal,.actions,.buttons,[role=menu],.panel button.primary,.panel button.danger')?t(commandLabel(node)):commandLabel(node))}</Button>;
+   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:chooserLabel(node)??diagnosticJump??portfolioLabel??settingsQuery??catalogCommand??(node.closest('[data-v355-office-settings],.toolbar,.v13-page-editbar:has(input[data-catalog-title]),.v223-project-buttons,.v223-projects-bar,.v258-pf-actions > button,.v223-pf-menu > button,.v222-print-actions,dialog.work-download-modal,.actions,.buttons,[role=menu],.panel button.primary,.panel button.danger')?t(commandLabel(node)):commandLabel(node))}</Button>;
  }
  if(node instanceof HTMLSelectElement){
   return <Select ref={ref} id={visibleId} aria-label={title} disabled={node.disabled} showSearch optionFilterProp="label" mode={node.multiple?'multiple':undefined}
@@ -221,6 +222,8 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  if(node.nodeType===Node.TEXT_NODE){
   const value=node.textContent||'';
   const parent=node.parentElement;
+  const chooserText=parent instanceof HTMLElement?chooserLabel(parent):undefined;
+  if(chooserText!==undefined)return chooserText;
   if(isEnglish()&&parent instanceof HTMLElement&&parent.hasAttribute('data-pb-catalog-bundle-field')&&
      parent.closest<HTMLElement>('.nsp-es-panel')?.dataset.pbCatalogSourceSha256===bundledCatalogEnglish.sourceSha256){
    const section=parent.dataset.pbCatalogBundleSection??'';
@@ -648,7 +651,7 @@ export function LegacyDialogs({runtime}:{runtime:PortfolioRuntime}){
  // Do not render that one legacy heading twice; leave its source node and event targets intact.
  const heading=top.querySelector('h2,h3');
  const redundantCropHeading=top.matches('dialog.v72-crop')&&heading===top.firstElementChild&&heading?.matches('h3')?heading:null;
- return <Modal open centered transitionName={pageNumber||templateChooser?'':undefined} focusTriggerAfterClose={!templateChooser&&!pageNumber&&!printPreview} afterOpenChange={templateChooser?focusTemplateAfterAnt:undefined} modalRender={templateChooser?node=><TemplateChooserFocus runtime={runtime} source={top}>{node}</TemplateChooserFocus>:pageNumber?node=><PageNumberFocus runtime={runtime} source={top}>{node}</PageNumberFocus>:printPreview?node=><PrintPreviewFocus runtime={runtime} source={top}>{node}</PrintPreviewFocus>:undefined} width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={redundantCropHeading?systemChromeText('media.crop.dialog.title',{en:'Crop',fa:'برش تصویر'},'Crop'):t(printPreview?'پیش‌نمایش چاپ':heading?.textContent||'جزئیات')} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':'pb-dialog'}>{printPreview&&<PrintHelp/>}<Nodes nodes={[...top.childNodes].filter(node=>node!==redundantCropHeading)} runtime={runtime}/></Modal>;
+ return <Modal open centered transitionName={pageNumber||templateChooser?'':undefined} focusTriggerAfterClose={!templateChooser&&!pageNumber&&!printPreview} afterOpenChange={templateChooser?focusTemplateAfterAnt:undefined} modalRender={templateChooser?node=><TemplateChooserFocus runtime={runtime} source={top}>{node}</TemplateChooserFocus>:pageNumber?node=><PageNumberFocus runtime={runtime} source={top}>{node}</PageNumberFocus>:printPreview?node=><PrintPreviewFocus runtime={runtime} source={top}>{node}</PrintPreviewFocus>:undefined} width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={redundantCropHeading?systemChromeText('media.crop.dialog.title',{en:'Crop',fa:'برش تصویر'},'Crop'):templateChooser?(isEnglish()?'Choose page template':'انتخاب قالب صفحه'):t(printPreview?'پیش‌نمایش چاپ':heading?.textContent||'جزئیات')} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':'pb-dialog'}>{printPreview&&<PrintHelp/>}<Nodes nodes={[...top.childNodes].filter(node=>node!==redundantCropHeading)} runtime={runtime}/></Modal>;
 }
 export function LegacyContextMenus({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);

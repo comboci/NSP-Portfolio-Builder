@@ -1,0 +1,70 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "observed": "Exact sealed V614, native Chromium and isolated SQLite. English page-thumbnail chooser localized active heading, guide, categories, controls and no-result, Persian retained. With real created template the count localized, queries in English Cover and Persian جلد both found the same authored mixed title, unmatched search showed translated no-results, closing did not mutate SQLite. Confirmation/apply positive path not rerun here.",
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V614",
+    "runResults": [
+      {
+        "actualBrowser": true,
+        "version": "V614",
+        "templateChooser": {
+          "en": {
+            "body": "Choose page template\nChoose a template for “Page 1”Browse the template library, choose a category, or search.\nCancel\nSearch templates\nAll templates\n▸ Cover\n▸ Table of Contents\n▸ Introduction\n▸ Projects\n▸ Gallery\n▸ Closing Page\n▸ Other\n\nNo templates match this filter.",
+            "dir": "ltr"
+          },
+          "fa": {
+            "body": "انتخاب قالب صفحه\nانتخاب قالب برای «صفحه 1»از کتابخانهٔ اصلی قالب‌ها، دسته‌بندی یا جستجو استفاده کنید.\nانصراف ×\nجستجو در قالب‌ها\nهمهٔ قالب‌ها\n▸ جلد\n▸ فهرست\n▸ معرفی\n▸ پروژه‌ها\n▸ گالری\n▸ صفحه پایانی\n▸ سایر\n\nقالبی با این فیلتر پیدا نشد.",
+            "dir": "rtl"
+          }
+        },
+        "cancelPreservedWorkspace": true,
+        "screenshots": [
+          {
+            "test": "fr164fd-v614-page-context-chooser-en",
+            "caption": "Page thumbnail template chooser in en.",
+            "sha256": "6e7b02e54bdfb74d14920b9f5ac5cde0e3e126ad7aee6a1ef5bee2129417ab95"
+          },
+          {
+            "test": "fr164fd-v614-page-context-chooser-fa",
+            "caption": "Page thumbnail template chooser in fa.",
+            "sha256": "280ee603586651c5efd6e2c1f0b6c6e505eea0058b9227fbfb112c4d4a13bed2"
+          }
+        ]
+      },
+      {
+        "actualBrowser": true,
+        "version": "V614",
+        "localizedCount": true,
+        "foundByBothCategoryNames": true,
+        "authoredTemplateNamePreserved": true,
+        "scopedNoMatches": true,
+        "workspaceUnchangedAfterSearchAndCancel": true,
+        "screenshots": [
+          {
+            "test": "fr164fe-v614-template-chooser-nonempty",
+            "caption": "Real authored template remains unchanged and is found by English category search.",
+            "sha256": "481f519ed5c44a657653559b0fc6ed9970619eb073f55df79cc3110ec60ab9c3"
+          }
+        ]
+      }
+    ],
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fd-v614-page-context-chooser-en.png",
+        "sha256": "6e7b02e54bdfb74d14920b9f5ac5cde0e3e126ad7aee6a1ef5bee2129417ab95"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fd-v614-page-context-chooser-fa.png",
+        "sha256": "280ee603586651c5efd6e2c1f0b6c6e505eea0058b9227fbfb112c4d4a13bed2"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164fe-v614-template-chooser-nonempty.png",
+        "sha256": "481f519ed5c44a657653559b0fc6ed9970619eb073f55df79cc3110ec60ab9c3"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
