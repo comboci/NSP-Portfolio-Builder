@@ -1,0 +1,54 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "b7409f8d48391fce8e023e6a58ef27d24760acfc",
+  "timestamp": "2026-12-18T05:35:39.349Z",
+  "version": "V579",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "579.0.0",
+    "managedInputSha256": "67a6946d9f60e335a659b3b74ffd43647606cf233d4a7745a7e93a4c0c03569e",
+    "editorInputSha256": "2b6e78cab00f934e3b67155c102f0fca53c9cac0da536b92bf93845afad7259c",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "3748fb0759af32ced56befebdef0df6daeb91d5449bceca2220d703991fa4fb8"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "observedApplyLabel": "Apply to current page",
+    "result": {
+      "type": "app",
+      "message": "Confirm action\nApply template “FR164 card template طرح” to page “Page 1” in portfolio “پورتفولیوی اصلی”?\nIndependent objects on the page will be kept.\nCancel\nConfirm"
+    },
+    "cancelOrGuardLeftSQLiteUnchanged": true,
+    "production": false,
+    "output": [
+      {
+        "test": "fr164av-en-card-apply-command",
+        "caption": "Actual template card menu with its apply-to-current-page command.",
+        "sha256": "2a0fcf70395545f8e6ef36eed5661e89bd855f2d138c9faaec84e30ea1bea110"
+      },
+      {
+        "test": "fr164av-en-card-apply-dialog",
+        "caption": "Actual hosted confirmation for applying this template to the current page.",
+        "sha256": "a1204138530fc6d6eac873fe0c10f7b05bc6ef381a77ce2ef627bc0b16233d05"
+      }
+    ]
+  },
+  "source": "Actual isolated V579 Chromium and SQLite. Selected a synthetic current portfolio page, opened the actual Template Designer card menu, observed the hosted Apply to current page confirm with template and Page 1. Cancel emitted no writes and kept SQLite revision and payload. The portfolio name in this legacy fixture is rendered verbatim; this is not an assertion that it has a trusted default-name marker. No positive apply, native prompt regression, or FR-164 full claimed.",
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164av-en-card-apply-command.png",
+      "sha256": "2a0fcf70395545f8e6ef36eed5661e89bd855f2d138c9faaec84e30ea1bea110",
+      "caption": "Actual template card menu with its apply-to-current-page command."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164av-en-card-apply-dialog.png",
+      "sha256": "a1204138530fc6d6eac873fe0c10f7b05bc6ef381a77ce2ef627bc0b16233d05",
+      "caption": "Actual hosted confirmation for applying this template to the current page."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
