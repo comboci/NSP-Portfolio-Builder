@@ -1,0 +1,68 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "sourceVersion": "V606",
+  "baselineV605": {
+    "finding": "Actual zoom value accessible name and left/right/auto-hide dock landmarks stayed Persian with EN UI. Pinned labels already worked."
+  },
+  "fix": "Only allowlisted generated Designer aria-labels; named exact EN map and automatic restoration of the original FA names.",
+  "coverage": "Native Chromium actual saved page, EN→FA→EN; exact zoom and all dock/pinned/auto-hide accessible DOM labels, persisted document/SQLite unchanged. Scope is accessible names only; no synthesized screen reader speech.",
+  "candidate": {
+    "actualBrowser": true,
+    "version": "V606",
+    "designerAccessibleNames": {
+      "en": {
+        "zoom": "Canvas zoom",
+        "leftDock": "Left dock panels",
+        "rightDock": "Right dock panels",
+        "tabLabels": [
+          "Pinned panels",
+          "Pinned panels"
+        ],
+        "autoTabs": [
+          "Auto-hide panels",
+          "Auto-hide panels"
+        ]
+      },
+      "fa": {
+        "zoom": "مقیاس بوم",
+        "leftDock": "پنل‌های سمت چپ",
+        "rightDock": "پنل‌های سمت راست",
+        "tabLabels": [
+          "پنل‌های سنجاق‌شده",
+          "پنل‌های سنجاق‌شده"
+        ],
+        "autoTabs": [
+          "پنل‌های جمع‌شونده",
+          "پنل‌های جمع‌شونده"
+        ]
+      },
+      "enAgain": {
+        "zoom": "Canvas zoom",
+        "leftDock": "Left dock panels",
+        "rightDock": "Right dock panels",
+        "tabLabels": [
+          "Pinned panels",
+          "Pinned panels"
+        ],
+        "autoTabs": [
+          "Auto-hide panels",
+          "Auto-hide panels"
+        ]
+      }
+    },
+    "sameSQLite": true,
+    "screenshots": [
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ei-v606-designer-label-en.png",
+        "sha256": "e9fe67a4e2d9be26586e934b96ffdc6867ee29d7770462ff762a1919c235d1d7"
+      },
+      {
+        "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164ei-v606-designer-label-fa.png",
+        "sha256": "02893eea042e6f35379fe234e154d446ee766ff297e374155e61986b834a519f"
+      }
+    ],
+    "sealedArtifactVerified": true,
+    "isolatedSQLite": true
+  }
+}
