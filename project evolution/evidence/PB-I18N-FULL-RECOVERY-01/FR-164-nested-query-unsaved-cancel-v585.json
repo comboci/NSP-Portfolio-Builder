@@ -1,0 +1,52 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "ad7f029dc1ca8bd01513a06fff97b874e05bb907",
+  "timestamp": "2026-12-18T07:12:29.316Z",
+  "version": "V585",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "585.0.0",
+    "managedInputSha256": "10858ec10cb3d2d679088c425f3115fbb9e0f8cc1b77c7028d5679b54454341c",
+    "editorInputSha256": "0f9b127ab02ce45332a66ab370510e65be05eb74aec8534aac71bbcc5a62707b",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "b71aab4b2836a4804761ff690db94ce261725e88ac56b1d141290bc3267265f3"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "dirtyQueryConfirmationObserved": true,
+    "continueEditingPreservesNestedDraft": true,
+    "discardLeavesNoSavedQueryOrWorkspaceWrite": true,
+    "mockOnly": true,
+    "production": false,
+    "output": [
+      {
+        "test": "fr164bp-en-keep-draft",
+        "caption": "Actual English guard before discarding a nested synthetic query draft.",
+        "sha256": "92b25c3d5d21b4ba908a62dc7280de14d8a8428ea4e38b07a8f6d1eb326233e1"
+      },
+      {
+        "test": "fr164bp-en-discarded-draft",
+        "caption": "Actual query list after explicitly discarding the synthetic draft; no save.",
+        "sha256": "ea8bf07fb9705acb317f7f6b16d66a771e75f8bc16dc0eccd0edc64b46141aea"
+      }
+    ]
+  },
+  "source": "Exact V585 app, real Chromium, private loopback mock Office only and isolated SQLite. After creating nested conditions in real modal, English discard confirmation Continue editing preserved the query name and full conditions, explicit Close discarded the unwritten draft, no subsequent API writes or workspace changes. No real Office contacted.",
+  "files": [],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bp-en-keep-draft.png",
+      "sha256": "92b25c3d5d21b4ba908a62dc7280de14d8a8428ea4e38b07a8f6d1eb326233e1",
+      "caption": "Actual English guard before discarding a nested synthetic query draft."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bp-en-discarded-draft.png",
+      "sha256": "ea8bf07fb9705acb317f7f6b16d66a771e75f8bc16dc0eccd0edc64b46141aea",
+      "caption": "Actual query list after explicitly discarding the synthetic draft; no save."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
