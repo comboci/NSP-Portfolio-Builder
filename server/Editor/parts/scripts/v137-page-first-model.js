@@ -834,14 +834,23 @@ function componentFromSelection(list,name){
    const renderName=x=>x.name||x.id;
    const upstream=V.componentDependencies.parents(components(),id).map(renderName);
    const downstream=[...graph.values()].filter(x=>x.def.id!==id).map(x=>renderName(x.def));
+   const english=V.ui?.recoveryText?.('fa','en')==='en';
    const positions=[];
    for(const p of state.portfolios||[])for(const pg of p.pages||[])
-    if(portfolioComponentInstances({pages:[pg]}).some(o=>o.componentId===id))positions.push(p.name+' / '+pg.title);
-   alert([def.name,'والد مستقیم: '+(upstream.join('، ')||'—'),
-    'وابستگی‌ها (شامل تو در تو): '+(downstream.join('، ')||'—'),
-    'نسخهٔ جاری: '+(def.geRevision||1)+'؛ نسخه‌های آرشیوی: '+(def.geCommonRevisions||[]).map(r=>'v'+r.revision).join('، '),
-    'عمق: '+child.depth+'؛ عناصر گسترش‌یافته: '+child.expanded,
-    'صفحات نمونهٔ مستقیم: '+(positions.join('، ')||'—')].join('\n'));
+    if(portfolioComponentInstances({pages:[pg]}).some(o=>o.componentId===id)){
+     const portfolioName=english?(pbEnglishDefaultName('portfolio',p.id,p.name,p.pbDefaultName)??p.name):p.name;
+     const pageTitle=english?(pbEnglishDefaultName('page',pg.id,pg.title,pg.pbDefaultName)??pg.title):pg.title;
+     positions.push(portfolioName+' / '+pageTitle);
+    }
+   const list=xs=>xs.join(english?', ':'، ')||'—';
+   const archived=list((def.geCommonRevisions||[]).map(r=>'v'+r.revision));
+   const summary=english?[def.name,'Direct parents: '+list(upstream),'Dependencies (including nested): '+list(downstream),
+    'Current revision: '+(def.geRevision||1)+'; Archived revisions: '+archived,
+    'Depth: '+child.depth+'; Expanded elements: '+child.expanded,'Pages with direct instances: '+list(positions)]:
+    [def.name,'والد مستقیم: '+list(upstream),'وابستگی‌ها (شامل تو در تو): '+list(downstream),
+     'نسخهٔ جاری: '+(def.geRevision||1)+'؛ نسخه‌های آرشیوی: '+archived,
+     'عمق: '+child.depth+'؛ عناصر گسترش‌یافته: '+child.expanded,'صفحات نمونهٔ مستقیم: '+list(positions)];
+   (V.ui?.info||alert)(summary.join('\n'));
   }catch(error){alert(String(error.message||error));}
  }
 function componentsPage(){
