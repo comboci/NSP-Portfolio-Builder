@@ -1,0 +1,28 @@
+{
+  "checkpoint": "FR-164jh",
+  "product": "7bbeca7dae2d32adbef54f416b4a50564b3e255f",
+  "description": "Replaced native browser confirmation for deleting a folder with shared localized Ant Design controls in React. Standalone fallback, pending action guard, ownership, folder and child revalidation remain. Exact V645 Chromium, real isolated SQLite: parent with child refused deletion, Cancel unchanged, confirmed deletion of child removed only the folder while preserving the original PNG bytes and catalog metadata, confirmed again after reload. Both locales show real app confirmation. FR-164 remains open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V645",
+    "parentWithChildProtected": true,
+    "cancelLeavesSQLite": true,
+    "deletedOnlyTargetAndKeptOriginalPublicImageBytes": true,
+    "persistsAfterReload": true,
+    "noNativeDialog": true,
+    "screenshots": [
+      {
+        "test": "fr164jh-v645-library-delete-folder-en",
+        "caption": "Actual Ant Design confirmation; folder and media retention notice.",
+        "sha256": "cab91106418ecfbab2ef0b13261adb263c63d346833989570d922eb8bd7e791e"
+      },
+      {
+        "test": "fr164jh-v645-library-delete-folder-fa",
+        "caption": "Actual Ant Design confirmation; folder and media retention notice.",
+        "sha256": "e75d3841301fee7ee827ed6f360c3ecc2d778bf3a532c5e6cde1c7fac243bfbf"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-18T23:30:04.726Z"
+}
