@@ -2,6 +2,7 @@ import {editorEnglish,editorPersian} from './editor-messages';
 import {useLayoutEffect,useSyncExternalStore} from 'react';
 import {Button,Dropdown} from 'antd';
 const words:Record<string,string>={
+ "پشتیبان نام‌دار از وضعیت تأییدشدهٔ پایگاه داده ساخته شد.": "Named backup created from the verified database state.",
  "حداقل عرض": "Minimum width",
  "حداکثر عرض": "Maximum width",
  "حداقل ارتفاع": "Minimum height",

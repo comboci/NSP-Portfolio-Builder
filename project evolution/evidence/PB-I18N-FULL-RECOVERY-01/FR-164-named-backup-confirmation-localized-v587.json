@@ -1,0 +1,79 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "88ffac3ca71c49623ac4b0054a6434b8e411489f",
+  "timestamp": "2026-12-18T08:07:19.459Z",
+  "version": "V587",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "587.0.0",
+    "managedInputSha256": "4debac908b5d234d78a0b36c32f3e75f46eb0bf2e84be2c85e51b40229caa59e",
+    "editorInputSha256": "2fb1a6d83b6748c883353a4129099c6b9444b1c36f6b91ca1aafa4c1e3faaaee",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "38a21f4051fed1ecaf364c5326eaa01626638d7ab0b5f91ff6b779db657163ea"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "englishNamedBackupFeedback": true,
+    "feedback": "Named backup created from the verified database state.",
+    "namedBackupPersisted": true,
+    "backupMatchesVerifiedWorkspace": true,
+    "documentIdentityAndContentUnchanged": true,
+    "changedTopLevelFields": [
+      "savedAt"
+    ],
+    "productHttp": 200,
+    "backupRevision": 2,
+    "production": false,
+    "output": [
+      {
+        "test": "fr164bv-named-backup-form",
+        "caption": "English named-backup form containing a mixed-language user-defined name.",
+        "sha256": "7fa98df8ca6b6d2d02b87b21935ae9cb3b297ec9bf63ebb57d803245958f3790"
+      },
+      {
+        "test": "fr164bv-named-backup-success",
+        "caption": "English named-backup completion feedback from the actual isolated product.",
+        "sha256": "519a43de4a1e7eeab51fb7ce01ec814efb1ed7bb4313071bf330d4bd4a6df85f"
+      }
+    ]
+  },
+  "source": "Exact V586 isolated Chromium reproduced a Persian authored success notification in English after HTTP 200, because legacy recovery supplied a source sentence absent from the English presentation dictionary. V587 adds that exact dictionary entry. Native English form and localized success; independent SQLite integrity, single backup row with untouched mixed-language chosen name, matching committed workspace revision and JSON; only existing save timestamp changed. No production. Persian source string unchanged; Persian runtime confirmation not rerun.",
+  "files": [
+    {
+      "path": "deployment.manifest.json",
+      "before": "880681ace550f53525cf94db8c86c1c8ddae89fe"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "0ca883d5239226acde0472b1a1ec9c3388f5ad7e"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "8c66ee2e59a88db632795fbd06ebfb408ab0b1b4"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "bbc71b329826719e1ffc8aaa7ffdf7af9b47ad38"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "c5804a036eaddb11c6e25f2158fe45ffde4ecf4e"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bv-named-backup-form.png",
+      "sha256": "7fa98df8ca6b6d2d02b87b21935ae9cb3b297ec9bf63ebb57d803245958f3790",
+      "caption": "English named-backup form containing a mixed-language user-defined name."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164bv-named-backup-success.png",
+      "sha256": "519a43de4a1e7eeab51fb7ce01ec814efb1ed7bb4313071bf330d4bd4a6df85f",
+      "caption": "English named-backup completion feedback from the actual isolated product."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
