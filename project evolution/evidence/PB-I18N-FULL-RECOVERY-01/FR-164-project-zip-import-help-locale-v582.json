@@ -1,0 +1,72 @@
+{
+  "status": "CHECKPOINT",
+  "task": "I18N-FR-164",
+  "observedMainSha": "158ddc7d6b6768efea61a7d803e827cbc33b0641",
+  "timestamp": "2026-12-18T06:20:26.752Z",
+  "version": "V582",
+  "artifact": {
+    "status": "ARTIFACT_BYTES_VERIFIED",
+    "version": "582.0.0",
+    "managedInputSha256": "fe9a11f20aaa55c2c11226749249ac45fb69f948f42dbe45f60c9811ec4f017f",
+    "editorInputSha256": "ef9d61089d657b9c1952fd61da8f1252f88f8fed0ccc8fc748f1dc80b0752767",
+    "files": 16,
+    "runtime": "Real Chromium plus isolated synthetic SQLite",
+    "serverSha256": "c1d247c0022c6f037e0bc3510823224cfa205bfd61838cc1e395437ab6da46b0"
+  },
+  "browser": {
+    "actualBrowser": true,
+    "zipImportHelpBothLocales": true,
+    "zipFileChooserStillZipOnly": true,
+    "cancelNoWrite": true,
+    "production": false,
+    "output": [
+      {
+        "test": "fr164be-en-zip-import",
+        "caption": "Actual ZIP-only project import action with localized help.",
+        "sha256": "6fe50279e022b9cd0ebb86bcaff7e66d6dab5c11d3a1df3c94bd5a4ba43d5b2e"
+      },
+      {
+        "test": "fr164be-fa-zip-import",
+        "caption": "Actual ZIP-only project import action with localized help.",
+        "sha256": "17ef6faf1057c86c8fe17b06481055eda202ae258a84c1f7f8cfc389ad9bec75"
+      }
+    ]
+  },
+  "source": "Actual isolated Chromium in both English and Persian confirms the localized button title, actual ZIP-only chooser, Cancel without SQLite or API write, and a return to English. No positive ZIP import was executed.",
+  "files": [
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "before": "aea5f50f333e05c562952b540458fb9eb51ed302"
+    },
+    {
+      "path": "deployment.manifest.json",
+      "before": "3ffefcf7581fd422c6cb403f32971dd87e43ab85"
+    },
+    {
+      "path": "server/NSP.Portfolio.Server.csproj",
+      "before": "03164ff5bc4758e4b928f242c1005c560d37481c"
+    },
+    {
+      "path": "server/Frontend/package.json",
+      "before": "1569d1cfd566a5086b5b6ea5660bf0a85305bfa3"
+    },
+    {
+      "path": "server/Frontend/package-lock.json",
+      "before": "389ace14c4325f0e5fc1ec6e3e9701edab1008ba"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164be-en-zip-import.png",
+      "sha256": "6fe50279e022b9cd0ebb86bcaff7e66d6dab5c11d3a1df3c94bd5a4ba43d5b2e",
+      "caption": "Actual ZIP-only project import action with localized help."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164be-fa-zip-import.png",
+      "sha256": "17ef6faf1057c86c8fe17b06481055eda202ae258a84c1f7f8cfc389ad9bec75",
+      "caption": "Actual ZIP-only project import action with localized help."
+    }
+  ],
+  "production": false,
+  "officeCalls": false
+}
