@@ -14,14 +14,14 @@
   return '<section class="panel ge09-center no-print" data-ge09-center><h2>مرکز عیب‌یابی گرافیک</h2>'+
    '<p><span data-ge09-caption="scope">دامنه: </span>'+esc(state.activeWorkspaceName||state.title||'پروژه')+' / '+esc(pf?.name||'بدون پورتفولیو')+
    ' <span data-ge09-caption="readonly">· این بررسی طرح و فایل پروژه را تغییر نمی‌دهد.</span></p>'+
-   '<div class="toolbar"><label>صفحه <select data-ge09-scan-page '+disabled+'><option value="">همه (تا ۵۰۰ صفحه)</option>'+
+   '<div class="toolbar"><label>صفحه <select aria-label="صفحه" data-ge09-scan-page '+disabled+'><option value="">همه (تا ۵۰۰ صفحه)</option>'+
    pages.slice(0,500).map((p,i)=>'<option value="'+esc(p.id)+'">'+(i+1)+' · '+esc(p.title||'صفحه')+'</option>').join('')+'</select></label>'+
    '<button type="button" class="btn primary" data-ge09-action="scan" '+disabled+'>بررسی</button>'+
    '<button type="button" class="btn" data-ge09-action="cancel" disabled>لغو</button>'+
    '<button type="button" class="btn" data-ge09-action="export" disabled>خروجی گزارش JSON</button></div>'+
    '<p data-ge09-status role="status">'+(pages.length?'بررسی هنوز آغاز نشده است.':'ابتدا پورتفولیویی با صفحه باز کنید.')+'</p>'+
-   '<div class="toolbar"><label>شدت <select data-ge09-filter="severity">'+selectOptions(core.severities)+'</select></label>'+
-   '<label>دسته <select data-ge09-filter="category">'+selectOptions(core.categories)+'</select></label>'+
+   '<div class="toolbar"><label>شدت <select aria-label="شدت" data-ge09-filter="severity">'+selectOptions(core.severities)+'</select></label>'+
+   '<label>دسته <select aria-label="دسته" data-ge09-filter="category">'+selectOptions(core.categories)+'</select></label>'+
    '<label>جست‌وجو <input type="search" data-ge09-filter="search" maxlength="160"></label></div>'+
    '<div data-ge09-results></div></section>';
  }
