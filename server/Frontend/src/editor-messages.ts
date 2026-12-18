@@ -455,8 +455,6 @@ export const editorEnglish:Record<string,string> = {
   "آماده‌شدن فونت متن در مهلت بررسی تأیید نشد.": "Font readiness timed out.",
   "کادر متن ادامه وجود ندارد.": "Missing continuation text frame.",
   "اندازهٔ تازه در کادر قدیمی صفحهٔ ادامه جا نمی‌شود. نسخهٔ موجود حفظ شد.": "New size does not fit previous continuation frame. Existing version preserved.",
-  "تعداد سکشن‌های فایل با استاندارد فعلی تطابق ندارد.": "Section count differs from current standard.",
-  "شناسه‌های سکشن تکراری یا ناشناخته‌اند.": "Duplicate or unknown section IDs.",
   "گام تاریخچه تغییر کرده است.": "History step changed.",
   "تصویر قابل خواندن نیست": "Unreadable image.",
   "فقط PNG، JPEG، WebP و GIF پشتیبانی می‌شود": "Only PNG, JPEG, WebP and GIF supported.",
