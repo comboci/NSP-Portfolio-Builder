@@ -670,7 +670,7 @@ function workFeatureDetailHTML(match){
   </div>
   ${workFeatureTableHTML(c,f)}
   ${workFeatureImagesHTML(c,f)}
-  <section class="work-feature-nsp"><h4>برداشت پیشنهادی برای NSP</h4><p>${esc(f.capability_or_claim_fa||'')}</p><p><b>جایگاه پیشنهادی:</b> ${esc(f.nsp_proposed_location||'نامشخص')}</p><p class="work-feature-warning">${esc(f.nsp_validation_warning||'')}</p></section>
+  <section class="work-feature-nsp"><h4 data-pb-work-feature-ui>برداشت پیشنهادی برای NSP</h4><p>${esc(f.capability_or_claim_fa||'')}</p><p><b data-pb-work-feature-ui>جایگاه پیشنهادی:</b> ${f.nsp_proposed_location?esc(f.nsp_proposed_location):'<span data-pb-work-feature-ui>نامشخص</span>'}</p><p class="work-feature-warning">${esc(f.nsp_validation_warning||'')}</p></section>
   <div class="work-feature-sourcelink"><b>منبع:</b> ${esc(c.filename)}، صفحه ${Number(f.page)||'?'} ${pdfLink?`· <a href="${esc(pdfLink)}" target="_blank" rel="noopener noreferrer">مشاهدهٔ صفحه در PDF رسمی</a>`:''}</div>
   <section class="work-feature-review"><h4 data-pb-work-feature-ui>تصمیم و یادداشت بررسی من</h4><label data-pb-work-feature-ui>وضعیت مرور
    <select id="work-feature-review-choice">${options}</select></label>
