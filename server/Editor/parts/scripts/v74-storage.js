@@ -4,7 +4,7 @@
 const V=window.V13;
 const recoveryText=(fa,en)=>V.ui?.recoveryText?.(fa,en)??fa;
 const recoveryPrompt=(message,defaultValue='')=>V.ui?.promptAsync?V.ui.promptAsync(message,defaultValue):prompt(message,defaultValue);
-const recoveryConfirm=message=>V.ui?.confirmAsync?V.ui.confirmAsync(message):confirm(message);
+const recoveryConfirm=(message,localizedMessage)=>V.ui?.confirmAsync?V.ui.confirmAsync(message,localizedMessage?{localizedMessage}:undefined):confirm(message);
 const transport=window.NspServerStorage.create(KEY);
 const storageLabel=V.storageLabel;
 let ready=false,db=null,queue=Promise.resolve(),revision=0,completed=0,lastError='',lastPayload='',pending=0,browserRevision=0;
@@ -468,16 +468,16 @@ function normalizeRestoreWorkspace(payload){
  candidate.globalTemplates=Object.fromEntries(v78GlobalFields.map(field=>[field,v13Copy(candidate[field]||[])]));
  return candidate;
 }
-function v290RestoreSummary(candidate,current){
+function v290RestoreSummary(candidate,current,text=recoveryText){
  const projectMap=workspace=>new Map([[workspace.activeWorkspaceId,workspace.activeWorkspaceName||workspace.title||'پروژه فعال'],
   ...(workspace.projectWorkspaces||[]).map(p=>[p.id,p.name||p.id])]);
  const after=projectMap(candidate),before=current?projectMap(current):new Map();
  const rows=[];
- for(const [id,title] of before)rows.push(after.has(id)?recoveryText('جایگزینی: ','Replace: ')+title+' ← '+after.get(id):recoveryText('در نسخه پشتیبان نیست و کنار گذاشته می‌شود: ','Not in the backup and will be removed: ')+title);
- for(const [id,title] of after)if(!before.has(id))rows.push((current?recoveryText('افزوده از پشتیبان: ','Added from backup: '):recoveryText('در نسخه پشتیبان: ','In the backup: '))+title);
- return [recoveryText('کل Workspace شامل همه پروژه‌ها و کتابخانه مشترک جایگزین می‌شود.','The entire workspace, including all projects and the shared library, will be replaced.'),
-  ...(!current?[recoveryText('وضعیت فعلی قابل خواندن نیست؛ فهرست پروژه‌های فعلی قابل مقایسه نیست.','The current workspace cannot be read, so the current projects cannot be compared.')]:[]),
-  ...rows,recoveryText('برای افزودن تنها یک پروژه، انصراف دهید و از «ورود پروژه» استفاده کنید.','To add only one project, cancel and use Import Project.'),recoveryText('جایگزینی انجام شود؟','Replace the workspace?')].join('\n');
+ for(const [id,title] of before)rows.push(after.has(id)?text('جایگزینی: ','Replace: ')+title+' ← '+after.get(id):text('در نسخه پشتیبان نیست و کنار گذاشته می‌شود: ','Not in the backup and will be removed: ')+title);
+ for(const [id,title] of after)if(!before.has(id))rows.push((current?text('افزوده از پشتیبان: ','Added from backup: '):text('در نسخه پشتیبان: ','In the backup: '))+title);
+ return [text('کل Workspace شامل همه پروژه‌ها و کتابخانه مشترک جایگزین می‌شود.','The entire workspace, including all projects and the shared library, will be replaced.'),
+  ...(!current?[text('وضعیت فعلی قابل خواندن نیست؛ فهرست پروژه‌های فعلی قابل مقایسه نیست.','The current workspace cannot be read, so the current projects cannot be compared.')]:[]),
+  ...rows,text('برای افزودن تنها یک پروژه، انصراف دهید و از «ورود پروژه» استفاده کنید.','To add only one project, cancel and use Import Project.'),text('جایگزینی انجام شود؟','Replace the workspace?')].join('\n');
 }
 // Raw text is not a portable JSON recovery file. Do not expand it into a JSON wrapper.
 function vGeDownloadRawStorage(payload){
@@ -510,7 +510,16 @@ async function restore(payload,confirmed=false){
  if(!ready||V.saveBlocked||V.saveError||V.persistencePending)throw Error('ابتدا ذخیره و تعارض قبلی را تعیین تکلیف کنید؛ بازیابی شروع نشد.');
  if(hasUnsavedTemplateDraft())throw Error('پیش از Restore، پیش‌نویس قالب/صفحه را ذخیره کنید یا از آن خروجی JSON مستقل بگیرید.');
  const owner=state,ownerPayload=JSON.stringify(owner),expectedRevision=browserRevision,expectedWrite=revision;
- if(!confirmed&&!await recoveryConfirm(v290RestoreSummary(candidate,owner)+(migration.message?'\n'+migration.message:'')))return;
+ if(!confirmed){
+  // Freeze both localized summaries before opening the dialog. The names and
+  // any technical migration detail stay unchanged as the interface switches.
+  const detail=migration.message?'\n'+migration.message:'';
+  const localizedMessage={
+   en:v290RestoreSummary(candidate,owner,(_fa,en)=>en)+detail,
+   fa:v290RestoreSummary(candidate,owner,(fa)=>fa)+detail
+  };
+  if(!await recoveryConfirm(recoveryText(localizedMessage.fa,localizedMessage.en),localizedMessage))return;
+ }
  await V.requireNoPendingDiskOperation?.();
  if(state!==owner||JSON.stringify(owner)!==ownerPayload||browserRevision!==expectedRevision||revision!==expectedWrite||!ready||V.saveBlocked||V.saveError||V.persistencePending||hasUnsavedTemplateDraft())
   throw Error('وضعیت Workspace هنگام آماده‌سازی Restore تغییر کرد؛ دوباره تلاش کنید.');

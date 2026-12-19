@@ -14,7 +14,7 @@ export class PortfolioRuntime {
  readonly id=crypto.randomUUID?.()||'portfolio-'+Date.now();
  engine!:Engine;
  navigationBlocked=false;
- interaction:null|{kind:'prompt'|'confirm';title:string;initial:string;intent?:'normal';trackDefault:boolean;finish:(value:string|boolean|null|{value:string;usedDefault:boolean})=>void}=null;
+ interaction:null|{kind:'prompt'|'confirm';title:string;initial:string;intent?:'normal';localizedMessage?:Readonly<{en:string;fa:string}>;trackDefault:boolean;finish:(value:string|boolean|null|{value:string;usedDefault:boolean})=>void}=null;
  lastActionRect:DOMRect|null=null;
  private interactionSerial=0;
  lastPointer={x:8,y:8};
@@ -143,7 +143,7 @@ export class PortfolioRuntime {
   try{window.print();}catch(error){cleanup();throw error;}
  }
  notify(error:unknown){this.notifications.error(t(error instanceof Error?error.message:String(error)));}
- requestInteraction(kind:'prompt'|'confirm',title:string,initial='',intent?:'normal',trackDefault=false):Promise<any>{
+ requestInteraction(kind:'prompt'|'confirm',title:string,initial='',intent?:'normal',trackDefault=false,localizedMessage?:Readonly<{en:string;fa:string}>):Promise<any>{
   // A checked print can prompt once from its own frozen preview. No other
   // operation or pre-existing dialog gets the nested-confirmation exception.
   const printWarning=kind==='confirm'&&/^\d+ هشدار پیش‌بررسی چاپ شناسایی شد\. با این وضعیت چاپ ادامه پیدا کند؟$/.test(title)&&
@@ -162,7 +162,7 @@ export class PortfolioRuntime {
   const workspaceReset=kind==='confirm'&&original?.hasAttribute('data-pb-workspace-demo-reset');
   const trigger=kind==='prompt'||workspaceReset?activeButton:null;
   this.engine.storage.uiBusy=true;
-  return new Promise(resolve=>{this.interaction={kind,title:String(title),initial:String(initial),intent,trackDefault,finish:value=>{
+  return new Promise(resolve=>{this.interaction={kind,title:String(title),initial:String(initial),intent,localizedMessage,trackDefault,finish:value=>{
    this.interaction=null;this.engine.storage.uiBusy=false;
    const valid=this.engine.workspace===owner&&this.engine.storage.workspaceRevision===revision&&!this.engine.storage.persistencePending&&JSON.stringify(owner)===stamp;
    if(!valid){this.notify('داده یا مالکیت هنگام باز بودن پنجره تغییر کرد؛ عملیات اجرا نشد.');value=kind==='prompt'?null:false;}
@@ -304,7 +304,7 @@ export class PortfolioRuntime {
    MutationObserver:class extends MutationObserver{constructor(callback:MutationCallback){super(callback);observers.push(this);}},
    ResizeObserver:class extends ResizeObserver{constructor(callback:ResizeObserverCallback){super(callback);observers.push(this);}},
    bind:(bindings:Record<string,any>)=>{runtime.bindings=bindings;runtime.bindActions(globals);},changed:runtime.changed,
-   ui:{reactQuery:true,printHardError:(count:number,kind:string|undefined,detail:string)=>runtime.notifications.error(printHardErrorText(count,kind,detail)),restoreEditorKeyboardFocus:()=>runtime.restoreEditorKeyboardFocus(),info:(text:string)=>runtime.notifications.info(t(text)),recoveryText:(fa:string,en:string)=>isEnglish()?en:fa,alert:globals.alert,success:notifySuccess,confirm:globals.confirm,prompt:globals.prompt,promptAsync:(title:string,value?:string)=>runtime.requestInteraction('prompt',title,value),promptDefaultName:(title:string,value:string)=>runtime.requestInteraction('prompt',title,value,undefined,true),projectFormText,templateWorkflowText,confirmAsync:(title:string,options?:{intent?:'normal'})=>runtime.requestInteraction('confirm',title,'',options?.intent)},window:win,document:doc,location,
+   ui:{reactQuery:true,printHardError:(count:number,kind:string|undefined,detail:string)=>runtime.notifications.error(printHardErrorText(count,kind,detail)),restoreEditorKeyboardFocus:()=>runtime.restoreEditorKeyboardFocus(),info:(text:string)=>runtime.notifications.info(t(text)),recoveryText:(fa:string,en:string)=>isEnglish()?en:fa,alert:globals.alert,success:notifySuccess,confirm:globals.confirm,prompt:globals.prompt,promptAsync:(title:string,value?:string)=>runtime.requestInteraction('prompt',title,value),promptDefaultName:(title:string,value:string)=>runtime.requestInteraction('prompt',title,value,undefined,true),projectFormText,templateWorkflowText,confirmAsync:(title:string,options?:{intent?:'normal';localizedMessage?:Readonly<{en:string;fa:string}>})=>runtime.requestInteraction('confirm',title,'',options?.intent,false,options?.localizedMessage)},window:win,document:doc,location,
    canNavigate:(_destination:string)=>{if(runtime.navigationBlocked||runtime.interaction){runtime.notify('ابتدا ویرایش یا پنجرهٔ باز را ذخیره یا با انصراف صریح ببندید.');return false;}return true;},
   };
   for(const key of ['setTimeout','clearTimeout','setInterval','clearInterval','requestAnimationFrame','cancelAnimationFrame','MutationObserver','ResizeObserver','localStorage','sessionStorage'])own[key]=(environment as any)[key];
