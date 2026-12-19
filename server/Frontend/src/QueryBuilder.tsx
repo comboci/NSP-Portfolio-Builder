@@ -78,7 +78,7 @@ export function QueryBuilder({runtime}:{runtime:PortfolioRuntime}){
  async function remove(query:Query){try{await service.remove(query,service.token());runtime.changed();}catch(e){setError((e as Error).message);}}
  return <>
   <div className="pb-page-title"><Typography.Title level={2}>{t('کوئری‌ها')}</Typography.Title><Button type="primary" icon={<PlusOutlined aria-hidden="true"/>} aria-label={t('کوئری جدید')} disabled={!writable||migrationBusy} onClick={()=>open(newQuery(allQueries))}>{t('کوئری جدید')}</Button></div>
-  <Input.Search aria-label={t('جست‌وجوی کوئری')} allowClear placeholder={t('جست‌وجوی نام کوئری')} value={search} onChange={event=>setSearch(event.target.value)} className="pb-search"/>
+  <Input.Search aria-label={t('جست‌وجوی کوئری')} enterButton={<Button aria-label={t('جست‌وجوی کوئری')} icon={<SearchOutlined aria-hidden="true"/>}/>} allowClear placeholder={t('جست‌وجوی نام کوئری')} value={search} onChange={event=>setSearch(event.target.value)} className="pb-search"/>
   {error&&<Alert type="error" showIcon message={officeText(error)}/>}
   {service.legacyCount()>0&&<Alert type="warning" showIcon message={t('کوئری‌های قدیمی هنوز به فهرست مشترک منتقل نشده‌اند؛ اطلاعات اصلی حفظ شده‌اند.')} action={<Button size="small" disabled={!writable||!!editing} loading={migrationBusy} onClick={()=>void retryMigration()}>{t('تلاش مجدد')}</Button>}/>}
   <Table size="small" rowKey="id" dataSource={rows} scroll={{x:'max-content'}} pagination={{pageSize:15,showSizeChanger:true}} locale={{emptyText:<Empty description={t(allQueries.length&&search.trim()?'هیچ کوئری با جست‌وجو مطابقت ندارد.':'کوئری ذخیره‌شده‌ای وجود ندارد.')}/>}} columns={[

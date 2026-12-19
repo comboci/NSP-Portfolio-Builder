@@ -3,7 +3,7 @@ import {t,isEnglish,LanguageButton,LiveLocalizedMessage,projectPortfolioCount} f
 import {Component,useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import type {KeyboardEvent,ReactNode} from 'react';
 import {App,Alert,Button,Drawer,Input,Layout,Menu,Modal,Popconfirm,Space,Spin,Statistic,Table,Tag,Typography} from 'antd';
-import {CloseOutlined,PictureOutlined,BgColorsOutlined,BlockOutlined,BookOutlined,ProfileOutlined,DashboardOutlined,FileTextOutlined,FolderOpenOutlined,PushpinOutlined,PushpinFilled,DatabaseOutlined,AppstoreOutlined,MenuOutlined,SettingOutlined,ToolOutlined} from '@ant-design/icons';
+import {CloseOutlined,PictureOutlined,BgColorsOutlined,BlockOutlined,BookOutlined,ProfileOutlined,DashboardOutlined,SearchOutlined,FileTextOutlined,FolderOpenOutlined,PushpinOutlined,PushpinFilled,DatabaseOutlined,AppstoreOutlined,MenuOutlined,SettingOutlined,ToolOutlined} from '@ant-design/icons';
 import type {PortfolioRuntime} from './runtime';
 import {LegacyContextMenus,LegacyDialogs,LegacyScreen,Nodes,PrintHelp} from './legacy-surface';
 import {QueryBuilder} from './QueryBuilder';
@@ -49,7 +49,7 @@ function Projects({runtime}:{runtime:PortfolioRuntime}){
   .filter(row=>row.name.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()));
  const actions=screen.querySelector('.v223-projects-bar .toolbar');
  return <><div className="pb-page-title"><Typography.Title level={2}>{t('پروژه‌ها و پورتفولیوها')}</Typography.Title>{actions&&<div className="pb-actions"><Nodes nodes={[...actions.childNodes]} runtime={runtime}/></div>}</div>
-  <Input.Search allowClear className="pb-search" placeholder={t('جست‌وجوی پروژه')} aria-label={t('جست‌وجوی پروژه')} value={search} onChange={event=>setSearch(event.target.value)}/>
+  <Input.Search allowClear enterButton={<Button aria-label={t('جست‌وجوی پروژه')} icon={<SearchOutlined aria-hidden="true"/>}/>} className="pb-search" placeholder={t('جست‌وجوی پروژه')} aria-label={t('جست‌وجوی پروژه')} value={search} onChange={event=>setSearch(event.target.value)}/>
   <Table className="pb-project-table" size="small" dataSource={rows} rowKey="key" scroll={{x:850}} pagination={{defaultPageSize:15,showSizeChanger:true}} locale={{emptyText:search.trim()&&entries.length?t('پروژه‌ای مطابق جست‌وجو پیدا نشد.'):t('پروژه‌ای وجود ندارد.')}} columns={[
    {title:t('نام پروژه'),dataIndex:'name',width:'22%',render:(_value,row)=><Button type="link" className="pb-project-link" onClick={()=>{const trigger=row.node.querySelector<HTMLElement>('.v223-project-arrow');if(trigger)runtime.fire(trigger,'click');}}>{row.name}</Button>},
    {title:t('اطلاعات ثبت‌شده'),width:'28%',render:(_value,row)=><span>
