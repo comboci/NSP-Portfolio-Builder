@@ -228,7 +228,15 @@ function mirroredNodeKey(node:Node){
  if(node instanceof HTMLElement){
   if(node.matches('#nsp-editorial-sections.nsp-es-panel'))return 'catalog-panel';
   if(node.closest('#nsp-editorial-sections.nsp-es-panel')){
-   if(node.matches('.nsp-es-status,.nsp-es-top,.nsp-es-actions'))return 'catalog:'+node.className;
+   if(node.matches('.nsp-es-status,.nsp-es-top,.nsp-es-actions,.nsp-es-list'))return 'catalog:'+node.className;
+   const row=node.closest<HTMLElement>('[data-nsp-es-row]');
+   const rowId=row?.dataset.nspEsRow;
+   if(rowId){
+    if(node===row)return 'catalog-row:'+rowId;
+    if(node.matches('.nsp-es-row-head'))return 'catalog-row-head:'+rowId;
+    if(node.matches('.nsp-es-controls'))return 'catalog-row-controls:'+rowId;
+    if(node.matches('button[data-nsp-es-action]')&&node.dataset.nspEsId===rowId)return 'catalog-row-action:'+rowId+':'+node.dataset.nspEsAction;
+   }
    if(node.matches('button[data-nsp-es-action="import"],button[data-nsp-es-action="export"]'))return 'catalog-action:'+node.dataset.nspEsAction;
   }
  }
