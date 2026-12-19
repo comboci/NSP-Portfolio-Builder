@@ -1,0 +1,31 @@
+{
+  "checkpoint": "FR-164lc",
+  "product": "51cc18b5938ee85169ae4f4ae769e577b2137fbf",
+  "description": "V665 print preflight used Latin digits for severity counts and page labels in Persian. V666 localizes only those trusted structured values; English remains unchanged, all four issue descriptions and authored content unaffected, exact SQLite unchanged, no print submission.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V666",
+    "preflightNumbersLocalized": true,
+    "fourObservedPrintWarningsStillLocalized": true,
+    "observedPopulatedReports": {
+      "en": "2 errors, 2 warnings\nWarning, page 1: Object “FR164 outside page authored name” extends into the 10 mm safe margin.\nWarning, page 1: The saved geometry is outside the design area, so it is clipped in print.\nError, page 1: Text in object “fr164-reflow-text” exceeds its frame width.\nError, page 1: Text in object “fr164-reflow-text” exceeds its frame height.\n\nOpen Graphics diagnostics in this portfolio to locate or select an object.",
+      "fa": "۲ خطا، ۲ هشدار\nهشدار، صفحه ۱: عنصر «FR164 outside page authored name» وارد حاشیهٔ امن 10 میلی‌متری شده است.\nهشدار، صفحه ۱: هندسهٔ ذخیره‌شده خارج از کادر طراحی است و نمایش چاپی آن محدود شده است.\nخطا، صفحه ۱: متن عنصر «fr164-reflow-text» از عرض کادر محلی عبور کرده است.\nخطا، صفحه ۱: متن عنصر «fr164-reflow-text» از ارتفاع کادر محلی عبور کرده است.\n\nبرای انتخاب عنصر و موقعیت آن، مرکز بررسی گرافیک را در همان پورتفولیو باز کنید."
+    },
+    "sqliteUnchanged": true,
+    "printSubmitted": false,
+    "screenshots": [
+      {
+        "test": "fr164lc-v666-print-preflight-numbers-en",
+        "caption": "Actual print preflight with the four localized findings, preserving names and geometry.",
+        "sha256": "46e3178c539fe8a32e42f809132c80505d63126a37e8bece00ba07d6282eb33a"
+      },
+      {
+        "test": "fr164lc-v666-print-preflight-numbers-fa",
+        "caption": "Actual print preflight with the four localized findings, preserving names and geometry.",
+        "sha256": "e0a0194ac2ccf611a60a73fc77757ec970121e62ba2880ffb8890fe8cdaf5047"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T01:32:09.487Z"
+}
