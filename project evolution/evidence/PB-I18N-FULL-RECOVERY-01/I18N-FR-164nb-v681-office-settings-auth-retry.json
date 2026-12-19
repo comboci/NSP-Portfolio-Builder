@@ -1,0 +1,35 @@
+{
+  "checkpoint": "FR-164nb",
+  "product": "421c697298d6a73586f38d1c92676f9d8cf58d19",
+  "description": "Ordinary rejected synthetic mock login clears the field. Immediate retry is blocked locally without another upstream request; normal retry after the existing cooldown works in EN/FA and does not save connection settings or modify SQLite. Existing cooldown retained.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V681",
+    "realMockHttpInBothLocales": true,
+    "wrongMockCredentialsSafelyRejectedInBothLocales": true,
+    "cooldownBlockedImmediateRetryWithoutMockRequest": true,
+    "recoveryAfterCooldownInBothLocales": true,
+    "retrySucceededWithoutSaving": true,
+    "sqliteWorkspaceUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164nb-v681-office-settings-auth-retry-en-error",
+        "sha256": "0d89aec7aa89ce06b3e53201cbb3ef8ec85a3ddb254b589be568d0421d646b4f"
+      },
+      {
+        "test": "fr164nb-v681-office-settings-auth-retry-en",
+        "sha256": "f072d1150d6e844c59eaa5b274d97c2abe1c3128903ac0a16622741d59a3bc3f"
+      },
+      {
+        "test": "fr164nb-v681-office-settings-auth-retry-fa-error",
+        "sha256": "f4e2575795a6350b79dc2721311d4fc7e7f5e5aa93878c2a77c2eeb6882d13ba"
+      },
+      {
+        "test": "fr164nb-v681-office-settings-auth-retry-fa",
+        "sha256": "91371e9f88bb041dab9b213655d989134b9e42f72d3dc163428edf078046531e"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T05:53:41.603Z"
+}
