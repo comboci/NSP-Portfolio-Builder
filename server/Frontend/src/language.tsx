@@ -1421,6 +1421,11 @@ export function t(value:string){
   }
   return 'Reset the public library, the current project’s private images, and their albums?\n'+removed+' unreferenced private '+(removed==='1'?'image':'images')+' will be removed. '+hidden+' public or referenced private '+(hidden==='1'?'image':'images')+' will be kept but hidden. Original files and other projects’ private images won’t be deleted.';
  }
+ const styleMetric=/^این استایل در (\d+) صفحهٔ دارای جریان در پروژهٔ باز استفاده می‌شود\. صفحات ادامه خودکار تغییر نمی‌کنند؛ پس از ذخیره فقط موارد قابل‌ویرایش را از طراح بازآرایی کنید\. تغییر استایل ثبت شود؟$/.exec(value);
+ if(styleMetric){
+  if(!english)return value.replace(styleMetric[1],new Intl.NumberFormat('fa').format(Number(styleMetric[1])));
+  return 'This style is used on '+styleMetric[1]+(styleMetric[1]==='1'?' page':' pages')+' with flowing text in the open project. Continuation pages will not update automatically. After saving, reflow only the editable pages in Designer. Save this change?';
+ }
  if(!english){
   if(value==='کتابخانه تحقیق Work')return 'کتابخانه پژوهش';
   if(value==='حذف Region و محتوا')return 'حذف ناحیه و محتوا';
@@ -1449,8 +1454,6 @@ export function t(value:string){
  if(styleReflow)return 'Reflow '+styleReflow[1]+' text '+(styleReflow[1]==='1'?'flow':'flows')+' only in portfolio “'+styleReflow[2]+'”? The first conflict or lock stops the operation. Each flow has its own history.';
  const stylePages=/^بازآرایی (\d+) صفحه در همهٔ پورتفولیوهای پروژهٔ باز؟ صفحات قفل‌شده، نامطمئن یا دارای سرریز ثبت نمی‌شوند\.$/.exec(value);
  if(stylePages)return 'Reflow '+stylePages[1]+(stylePages[1]==='1'?' page':' pages')+' across the open project? Locked pages, pages with uncertain results, and pages with overflow will not be saved.';
- const styleMetric=/^این استایل در (\d+) صفحهٔ دارای جریان در پروژهٔ باز استفاده می‌شود\. صفحات ادامه خودکار تغییر نمی‌کنند؛ پس از ذخیره فقط موارد قابل‌ویرایش را از طراح بازآرایی کنید\. تغییر استایل ثبت شود؟$/.exec(value);
- if(styleMetric)return 'This style is used on '+styleMetric[1]+(styleMetric[1]==='1'?' page':' pages')+' with flowing text in the open project. Continuation pages will not update automatically. After saving, reflow only the editable pages in Designer. Save this change?';
  const styleSaved=/^تأیید ذخیره: (\d+)؛ بدون تغییر: (\d+)؛ مسدود: (\d+)؛ ذخیره نامطمئن: (\d+)؛ بررسی‌نشده: (\d+)$/.exec(value);
  if(styleSaved)return 'Saved: '+styleSaved[1]+' · Unchanged: '+styleSaved[2]+' · Blocked: '+styleSaved[3]+' · Save unconfirmed: '+styleSaved[4]+' · Not checked: '+styleSaved[5];
  const styleFlowReport=/^بازآرایی تأییدشده: (\d+)؛ تغییرکرده یا رفع‌شده از قبل: (\d+)(?:؛ موارد هنوز نیازمند بررسی: (\d+))?؛ (عملیات متوقف شد|پایان عملیات)\.$/.exec(value);
