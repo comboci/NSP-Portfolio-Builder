@@ -1,0 +1,32 @@
+{
+  "checkpoint": "FR-164lk",
+  "product": "e7d390b1e80a6545041267e9797993140bc1e893",
+  "description": "V672 populated real isolated browser print preflight, 2 errors and 2 warnings both locales. Only structured safe-margin measurement changed from 10 to Persian ۱۰ in Persian display; authored object label including FR164 stayed exact. No SQLite change or actual print.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V672",
+    "marginNumeralLocalizedWithoutRenamingObject": true,
+    "preflightNumbersLocalized": true,
+    "fourObservedPrintWarningsStillLocalized": true,
+    "observedPopulatedReports": {
+      "en": "2 errors, 2 warnings\nWarning, page 1: Object “FR164 outside page authored name” extends into the 10 mm safe margin.\nWarning, page 1: The saved geometry is outside the design area, so it is clipped in print.\nError, page 1: Text in object “fr164-reflow-text” exceeds its frame width.\nError, page 1: Text in object “fr164-reflow-text” exceeds its frame height.\n\nOpen Graphics diagnostics in this portfolio to locate or select an object.",
+      "fa": "۲ خطا، ۲ هشدار\nهشدار، صفحه ۱: عنصر «FR164 outside page authored name» وارد حاشیهٔ امن ۱۰ میلی‌متری شده است.\nهشدار، صفحه ۱: هندسهٔ ذخیره‌شده خارج از کادر طراحی است و نمایش چاپی آن محدود شده است.\nخطا، صفحه ۱: متن عنصر «fr164-reflow-text» از عرض کادر محلی عبور کرده است.\nخطا، صفحه ۱: متن عنصر «fr164-reflow-text» از ارتفاع کادر محلی عبور کرده است.\n\nبرای انتخاب عنصر و موقعیت آن، مرکز بررسی گرافیک را در همان پورتفولیو باز کنید."
+    },
+    "sqliteUnchanged": true,
+    "printSubmitted": false,
+    "screenshots": [
+      {
+        "test": "fr164lk-v672-print-margin-locale-en",
+        "caption": "Actual print preflight with the four localized findings, preserving names and geometry.",
+        "sha256": "e5e7f6b4bb155878a321e26510c3a89df3c047083d3b6fac57db249ebef8138b"
+      },
+      {
+        "test": "fr164lk-v672-print-margin-locale-fa",
+        "caption": "Actual print preflight with the four localized findings, preserving names and geometry.",
+        "sha256": "eb88f7a9abe345eac0aa7e4b753f85c31a6c11d7b1450ec4c997facffdb8eba8"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T02:10:50.387Z"
+}
