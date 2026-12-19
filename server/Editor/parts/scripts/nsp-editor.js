@@ -4,6 +4,9 @@
  const V=window.V13,N=V.nsp, pane='nsp-component-editor';
  if(!N)throw Error('NSP component registry missing');
  const baseNames={hotelText:'Hotel Names',hotelView:'Hotel View',hotelGrid:'Hotel Grid'};
+ const baseNamesFa={hotelText:'نام هتل‌ها',hotelView:'نمای هتل',hotelGrid:'جدول هتل‌ها'};
+ // Only original system definitions receive a display alias; custom and overridden names are authored.
+ const reportName=(d,english)=>!english&&defaults().includes(d)&&Object.hasOwn(baseNamesFa,d.nspBase)?baseNamesFa[d.nspBase]:d.name;
  const slotTypes={hotelText:'text',image:'image',name:'text',city:'text',stars:'text',year:'text',systems:'text',province:'text',country:'text',description:'text',resumeText:'text'};
  const primitive=new Set(['text','image','line','shape','circle','vectorPath']);
  const keys='id type name x y w h visible locked color background gePaint colorSource fontFamily fontSize fontStyle fontWeight direction textAlign verticalAlign lineHeight opacity borderColor borderWidth cornerRadius shadowX shadowY shadowBlur shadowStrength rotation flipH flipV transformPivot objectFit imageEdit assetId text strokeColor strokeWidth strokeStyle pathData pathWidth pathHeight pathRule pathFill pathStroke fillRule nspField'.split(' ');
@@ -293,7 +296,7 @@
   lines.push((english?'Variants: ':'گونه‌ها: ')+(revisions.siblings(list(),d).map(x=>x.name+' v'+x.nspVersion).join(comma)||'—'));
   lines.push((english?'Definition assets (current and archived): ':'دارایی‌های تعریف (جاری و آرشیوی): ')+v111AssetIds({definition:d}).size);
   lines.push(english?'This definition uses hotel data from the same portfolio. Nested shared components are not allowed in hotel definitions.':'این تعریف از دادهٔ هتل همان پورتفولیو استفاده می‌کند؛ در تعریف هتل، کامپوننت مشترک تو در تو مجاز نیست.');
-  showDetails((english?'Dependencies: ':'وابستگی‌های ')+d.name,lines.join('\n'),english);
+  showDetails((english?'Dependencies: ':'وابستگی‌های ')+reportName(d,english),lines.join('\n'),english);
  }
  async function toggle(id){
   const d=custom().find(o=>o.id===id);if(isBuiltin(id)||!d||!allowed()||!await write(existing().map(o=>o===d?{...o,nspStatus:d.nspStatus==='published'?'draft':'published'}:o)))return false;
