@@ -1406,6 +1406,12 @@ export function t(value:string){
     reason.startsWith(svgUnsupportedPrefix)?'The SVG contains unsupported features: '+reason.slice(svgUnsupportedPrefix.length):reason;
   return 'Could not import SVG: '+detail;
  }
+ const deleteImages=/^(\d+) تصویر انتخاب‌شده حذف شود\؟ تصاویر در حال استفاده حفظ می‌شوند\.$/.exec(value);
+ if(deleteImages){
+  const count=deleteImages[1];
+  if(!english)return new Intl.NumberFormat('fa').format(Number(count))+' تصویر انتخاب‌شده حذف شود؟ تصاویر در حال استفاده حفظ می‌شوند.';
+  return 'Delete '+count+(count==='1'?' selected image?':' selected images?')+' Images in use will be kept.';
+ }
  if(!english){
   if(value==='کتابخانه تحقیق Work')return 'کتابخانه پژوهش';
   if(value==='حذف Region و محتوا')return 'حذف ناحیه و محتوا';
@@ -1422,8 +1428,6 @@ export function t(value:string){
   const [ , name, archived]=componentDelete;
   return 'Delete component “'+name+'”'+(archived?' and '+archived+(archived==='1'?' archived version':' archived versions'):'')+'? Export the project before deleting archived versions.';
  }
- const deleteImages=/^(\d+) تصویر انتخاب‌شده حذف شود\؟ تصاویر در حال استفاده حفظ می‌شوند\.$/.exec(value);
- if(deleteImages)return 'Delete '+deleteImages[1]+(deleteImages[1]==='1'?' selected image?':' selected images?')+' Images in use will be kept.';
  const resetImageCounts=/^کتابخانه تصاویر عمومی و خصوصی پروژه فعلی و همه آلبوم‌های آنها ریست شوند\؟\n(\d+) تصویر خصوصی بدون وابستگی حذف و (\d+) تصویر \(تمام تصاویر عمومی و تصاویر خصوصی وابسته\) به‌صورت مخفی نگهداری می‌شوند\. فایل‌های اصلی روی دیسک و تصاویر خصوصی سایر پروژه‌ها حذف نمی‌شوند\.$/.exec(value);
  if(resetImageCounts)return 'Reset the public library, the current project’s private images, and their albums?\n'+resetImageCounts[1]+' unreferenced private image(s) will be removed. '+resetImageCounts[2]+' public or referenced private image(s) will be kept but hidden. Original files and other projects’ private images won’t be deleted.';
  const workDownloads=/^PDF تأییدشده در پوشه: (\d+) \| تحویل مرورگر \(تأییدنشده\): (\d+) \| محدودیت CORS: (\d+) \| خطا: (\d+) \| بررسی‌نشده: (\d+) \| صفحات ناشر: (\d+)(?: \| در حال دریافت: (\d+))?(?: \| متوقف: (\d+))?(?: \| بازشده در مرورگر: (\d+))?$/.exec(value);
