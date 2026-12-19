@@ -121,12 +121,15 @@
   }
   return null;
  }
- function describeDiff(diff){
-  const describe=x=>x.role||x.id||'—';
+ function describeDiff(diff,english=false){
+  const describe=x=>x.role||x.id||'—',comma=english?', ':'، ';
+  const frameLabelsFa={width:'عرض',height:'ارتفاع'};
+  const frame=diff.frame.map(x=>!english&&Object.hasOwn(frameLabelsFa,x)?frameLabelsFa[x]:x);
   const lines=['v'+diff.beforeVersion+' → v'+diff.afterVersion,
-   'تغییر کادر: '+(diff.frame.join('، ')||'—'),'افزوده: '+(diff.added.map(describe).join('، ')||'—'),
-   'حذف‌شده: '+(diff.removed.map(describe).join('، ')||'—')];
-  for(const row of diff.changed)lines.push(describe(row.after)+': '+[...row.geometry,...row.fields,row.orderChanged?'ترتیب':''].filter(Boolean).join('، '));
+   (english?'Frame changes: ':'تغییر کادر: ')+(frame.join(comma)||'—'),
+   (english?'Added: ':'افزوده: ')+(diff.added.map(describe).join(comma)||'—'),
+   (english?'Removed: ':'حذف‌شده: ')+(diff.removed.map(describe).join(comma)||'—')];
+  for(const row of diff.changed)lines.push(describe(row.after)+': '+[...row.geometry,...row.fields,row.orderChanged?(english?'Order':'ترتیب'):''].filter(Boolean).join(comma));
   return lines.join('\n');
  }
  function showDetails(title,body,english=false){
@@ -142,7 +145,8 @@
   if(!d||!prior.length)return false;
   const b=document.querySelector('[data-nsp-def-row="'+CSS.escape(id)+'"] [data-nsp-compare-version]');
   const older=prior.find(v=>String(v.nspVersion)===b?.value)||prior[0];
-  showDetails('مقایسهٔ نسخه‌های '+d.name,describeDiff(revisions.compare(older,d)));return true;
+  const english=document.body.lang==='en';
+  showDetails((english?'Compare revisions: ':'مقایسهٔ نسخه‌های ')+reportName(d,english),describeDiff(revisions.compare(older,d),english),english);return true;
  }
  function instanceTools(o){
   const tools=document.createElement('details');tools.className='nsp-g05-tools';
