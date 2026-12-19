@@ -1,0 +1,52 @@
+{
+  "scope": "FR-164 nested designer object context menu only; phase not complete",
+  "baselineV710": {
+    "actualChromium": true,
+    "runtime": "V710",
+    "isolatedSqlite": true,
+    "lockedObjectPreserved": true,
+    "cutMenuEnabledDespiteLock": true,
+    "screenshot": "fr164sb-v710-object-lock-context-en.png",
+    "sha256": "fbba863c113234ed26971eead24b839fa614b4809b1aa0ded6d2702688195395"
+  },
+  "candidateV711": {
+    "actualChromium": true,
+    "runtime": "V711 local candidate",
+    "isolatedSqlite": true,
+    "cutEnabledAfterUnlock": true,
+    "cases": [
+      {
+        "language": "en",
+        "cutDisabledWhenLocked": true,
+        "copyStillAvailable": true,
+        "payloadUnchanged": true,
+        "screenshot": "fr164sc-v711-locked-context-cut-en.png",
+        "sha256": "effab76a9376eda7b15f85f84c190b08f7a901c7724479b19782d9fb3404d5e0"
+      },
+      {
+        "language": "fa",
+        "cutDisabledWhenLocked": true,
+        "copyStillAvailable": true,
+        "payloadUnchanged": true,
+        "screenshot": "fr164sc-v711-locked-context-cut-fa.png",
+        "sha256": "929db49c56816271b76f25276fc51458c437795e37070f6d020a617cd12aa1a1"
+      }
+    ]
+  },
+  "unlockedCutPasteRegression": {
+    "actualChromium": true,
+    "runtime": "V711 local candidate",
+    "isolatedSqlite": true,
+    "originalPageCut": true,
+    "destinationPageId": "7a13d4fa-d436-4ef9-83bd-c7e1d9471103",
+    "actualPayloadObjectId": "c9d60976-4145-4249-84f4-7fd1bd3ba037",
+    "geometrySizePreserved": true,
+    "reloadPersisted": true,
+    "screenshot": "fr164sd-v711-unlocked-cut-regression-en.png",
+    "sha256": "ba899b33a85be8f7dc219151ae2d84954da37fa469c305e31e9a5fe71ca4ba81"
+  },
+  "hostedCI": "NOT_RUN",
+  "production": false,
+  "publishedV711ProductSha": "397d217c0cc806624f25c885e9b5b229c86aa95f",
+  "testedCandidateMatchesPublishedSourceFiles": true
+}
