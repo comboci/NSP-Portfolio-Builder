@@ -1,0 +1,40 @@
+{
+  "checkpoint": "FR-164or",
+  "product": "9253eb5ab3f30a65599a4ceb3a79692cd8c9e082",
+  "description": "V689 actual English browser reproduced a Persian notification for an incompatible synthetic Work feature.json. Exact V690 isolated Chromium validated three separate errors (JSON syntax, schema, >5 MB) in both languages through normal file input. Existing catalogue/selection and synthetic SQLite unchanged, no native dialog nor external traffic. FR-164 remains open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V690",
+    "allSixLocalizedValidationNotices": true,
+    "previousCatalogueAndSqlitePreserved": true,
+    "usesNativeDialog": false,
+    "screenshots": [
+      {
+        "test": "fr164or-v690-work-import-invalid-en-schema",
+        "sha256": "2ffa72f26d4a0255d2f3a92470489e1b415dc5e55d8787699c866c53d4853a12"
+      },
+      {
+        "test": "fr164or-v690-work-import-invalid-en-syntax",
+        "sha256": "ca87c8b78226044c0be129d06f49fbd1ba3b35ee70cc6c7d406daab6fe333c77"
+      },
+      {
+        "test": "fr164or-v690-work-import-invalid-en-size",
+        "sha256": "2030e869a387264fcd62f57422e25034393c8281c10fdc4f2dd83c8c88af1037"
+      },
+      {
+        "test": "fr164or-v690-work-import-invalid-fa-schema",
+        "sha256": "db661cf33b03442e30f10047d1256272951497899bab837e44b9ccb359eadc0a"
+      },
+      {
+        "test": "fr164or-v690-work-import-invalid-fa-syntax",
+        "sha256": "2e66c29598e689d508686cf7911c3477acf3a1546f2ebf302a871c53e5097976"
+      },
+      {
+        "test": "fr164or-v690-work-import-invalid-fa-size",
+        "sha256": "ae0c215ce9d215500c60ace09daba13bd325f6036ca42d8f2dae429305f20dc7"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T08:02:17.420Z"
+}
