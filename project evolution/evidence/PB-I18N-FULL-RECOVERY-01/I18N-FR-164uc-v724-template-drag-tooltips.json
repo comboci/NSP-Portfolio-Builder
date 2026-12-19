@@ -1,0 +1,45 @@
+{
+  "task": "I18N-FR-164",
+  "related": "I18N-FR-069",
+  "status": "IN_PROGRESS",
+  "testedVersion": "724.0.0",
+  "chromium": "156.0.8078.149",
+  "cases": [
+    {
+      "loc": "en",
+      "exactDOMTitle": [
+        "Drop a group here to move it to the top level",
+        "Drag to move this group and all its subgroups",
+        "Edit template; drag to move it"
+      ]
+    },
+    {
+      "loc": "fa",
+      "exactDOMTitle": [
+        "گروه را برای بازگشت به ریشه روی این سربرگ رها کنید",
+        "برای جابه‌جایی گروه و تمام زیرشاخه‌هایش بکشید",
+        "ویرایش قالب؛ برای انتقال بکشید"
+      ]
+    }
+  ],
+  "tooltipVisualCapture": "Chromium native tooltips are not included in screenshots; exact actual visible controls checked by reading their title attributes. The photo documents the successful browser drag and drop result.",
+  "noWritesDuringLocaleChanges": true,
+  "realDragToTopLevel": true,
+  "persistedId": "fff0c822-2a64-4d03-a3a8-7534d2e87d21",
+  "originalParent": "about",
+  "newParent": null,
+  "templatePayloadsSame": true,
+  "dragWrites": [
+    [
+      "PUT",
+      "/api/v1/workspace",
+      200
+    ]
+  ],
+  "screenshot": "v724-template-drag-root-fa.png",
+  "screenshotSha256": "43423c437f87199648e6c779acbce0a0fa1d02b786101c0371a78767ea91d157",
+  "productCommit": "9cf89c55a8c23a296faa3a28d9cad6a4dabbf43d",
+  "baselineProductCommit": "b813ec2144e5da69a5d87e08850a663a3e438fb9",
+  "baseline": "v723-primary-screen-candidates.json",
+  "persistenceScope": "Independent SQLite payload comparison excludes only the expected parentId change for the same moved group in the two canonical representations. Template names, IDs, category IDs, and objects remain identical."
+}
