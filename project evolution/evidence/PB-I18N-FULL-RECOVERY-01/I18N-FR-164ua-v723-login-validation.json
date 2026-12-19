@@ -1,0 +1,62 @@
+{
+  "task": "I18N-FR-164",
+  "related": "I18N-FR-032",
+  "testedVersion": "723.0.0",
+  "scope": "Isolated standalone Login form. Blank required fields and synthetic username draft; no password entered or authentication requests; local SQLite unchanged. Password change and real accounts not exercised.",
+  "cases": {
+    "0": {
+      "loc": "en",
+      "observed": [
+        "Enter your username.",
+        "Enter your password."
+      ],
+      "expected": [
+        "Enter your username.",
+        "Enter your password."
+      ],
+      "match": true,
+      "image": "v723-login-validation-0-en.png"
+    },
+    "1": {
+      "loc": "fa",
+      "observed": [
+        "نام کاربری را وارد کنید.",
+        "رمز عبور را وارد کنید."
+      ],
+      "expected": [
+        "نام کاربری را وارد کنید.",
+        "رمز عبور را وارد کنید."
+      ],
+      "match": true,
+      "image": "v723-login-validation-1-fa.png"
+    },
+    "2": {
+      "loc": "en",
+      "observed": [
+        "Enter your username.",
+        "Enter your password."
+      ],
+      "expected": [
+        "Enter your username.",
+        "Enter your password."
+      ],
+      "match": true,
+      "image": "v723-login-validation-2-en.png"
+    }
+  },
+  "untouchedBeforeFirstSubmit": true,
+  "userNameDraftRetained": true,
+  "writes": [],
+  "sqliteUnchanged": true,
+  "productCommit": "b813ec2144e5da69a5d87e08850a663a3e438fb9",
+  "publishedBaseline": "v722-login-validation-baseline.json",
+  "baselineProductCommit": "43504591c38087d24a07a506c28c394c3c37c7d4",
+  "screenshotSha256": {
+    "v722-login-validation-2-en.png": "7eb6d484f9b7ab7dc3069926bcae9222709660ad62784f19ec72eee94515ed4f",
+    "v723-login-validation-2-en.png": "adf6e5ec79ad7e510c145cd45bb195f9ab6b54132714f3b23a6c8062bb9d4634",
+    "v723-login-validation-0-en.png": "03fae026da597de3a21ff19bba58b3fe80bc1ec88202772bae4ea1cf44a916fa",
+    "v722-login-validation-1-fa.png": "50e6086491828241d36cfebefdf47a7367ebabe28e20c0bc2aab189f9fbd8e74",
+    "v722-login-validation-0-en.png": "6509f27032da1dc6b323fdfa17a8ade328b002f198ed41f4ea63987e32686a6e",
+    "v723-login-validation-1-fa.png": "d101d27fa0bfc0f93082d91163878a8708624c5963ca8187107e28062e54c572"
+  }
+}

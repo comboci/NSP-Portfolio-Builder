@@ -1,0 +1,50 @@
+{
+  "task": "I18N-FR-164",
+  "related": "I18N-FR-032",
+  "testedVersion": "722.0.0",
+  "exactProduct": "43504591c38087d24a07a506c28c394c3c37c7d4",
+  "scope": "Real standalone login browser surface, blank required fields only. No credentials entered and no authentication sent. Isolated synthetic SQLite unchanged.",
+  "cases": {
+    "0": {
+      "loc": "en",
+      "observed": [
+        "Enter your username.",
+        "Enter your password."
+      ],
+      "expected": [
+        "Enter your username.",
+        "Enter your password."
+      ],
+      "match": true,
+      "image": "v722-login-validation-0-en.png"
+    },
+    "1": {
+      "loc": "fa",
+      "observed": [
+        "Enter your username.",
+        "Enter your password."
+      ],
+      "expected": [
+        "نام کاربری را وارد کنید.",
+        "رمز عبور را وارد کنید."
+      ],
+      "match": false,
+      "image": "v722-login-validation-1-fa.png"
+    },
+    "2": {
+      "loc": "en",
+      "observed": [
+        "Enter your username.",
+        "Enter your password."
+      ],
+      "expected": [
+        "Enter your username.",
+        "Enter your password."
+      ],
+      "match": true,
+      "image": "v722-login-validation-2-en.png"
+    }
+  },
+  "writes": [],
+  "sqliteUnchanged": true
+}
