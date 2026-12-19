@@ -646,11 +646,11 @@ function workFeatureTableHTML(c,f){
 function workFeatureImagesHTML(c,f){
  const images=(c.images||[]).filter(a=>(f.image_ids||[]).includes(a.id));
  if(!images.length)return '';
- return `<section class="work-feature-images"><h4>تصویر استخراج‌شده از PDF</h4>${images.map(a=>{
+ return `<section class="work-feature-images"><h4 data-pb-work-feature-ui>تصویر استخراج‌شده از PDF</h4>${images.map(a=>{
   const path=String(a.path||'');
   const relative=/^Portfolio Instruction\/assets\/[a-z0-9-]+\.webp$/.test(path)?'./'+encodeURI(path):'';
   const safe=relative?(window.V13?.hostServices?.workCatalogueImageHref?.(relative)??relative):'';
-  return safe?`<figure><img src="${esc(safe)}" alt="${esc(a.caption_fa)}" loading="lazy"/><figcaption>${esc(a.caption_fa)} · صفحهٔ ${Number(a.page)}</figcaption></figure>`:'';
+  return safe?`<figure><img src="${esc(safe)}" alt="${esc(a.caption_fa)}" loading="lazy"/><figcaption>${esc(a.caption_fa)} · <span data-pb-work-feature-ui data-pb-work-feature-image-page="${Number(a.page)}">صفحهٔ ${Number(a.page).toLocaleString('fa-IR')}</span></figcaption></figure>`:'';
  }).join('')}</section>`;
 }
 function workFeatureDetailHTML(match){

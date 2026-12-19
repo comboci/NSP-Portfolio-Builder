@@ -836,6 +836,7 @@ const words:Record<string,string>={
  "یکی از نکته‌ها را از درخت انتخاب کنید.": "Select an item from the tree.",
  "متن انگلیسی کاتالوگ": "Original English catalogue text",
  "ترجمه و توضیح فارسی": "Persian translation and notes",
+ "تصویر استخراج‌شده از PDF": "Image from the PDF",
  "تصمیم و یادداشت بررسی من": "My decision and review notes",
  "وضعیت مرور": "Review status",
  "بررسی نشده": "Not reviewed",
@@ -2089,6 +2090,8 @@ function translateTools(host:HTMLElement,en:boolean){
    const page=el.dataset.pbWorkFeaturePage,total=el.dataset.pbWorkFeaturePageCount,refPage=el.dataset.pbWorkFeatureRefPage;
    if(page!==undefined&&total!==undefined)return 'Page '+page+' of '+total;
    if(refPage!==undefined)return ', page '+refPage;
+   const imagePage=el.dataset.pbWorkFeatureImagePage;
+   if(imagePage!==undefined&&/^\d+$/.test(imagePage))return 'Page '+imagePage;
    const featureKind=el.dataset.pbWorkFeatureKind;
    if(featureKind!==undefined){
     const labels:Readonly<Record<string,string>>={'':'Item',slogan:'Slogan',feature:'Feature',design_idea:'Design idea',quantitative_evidence:'Table / metric',evidence:'Evidence',architecture:'Architecture',integration:'Integration'};
