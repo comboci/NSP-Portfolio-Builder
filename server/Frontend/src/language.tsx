@@ -1403,6 +1403,12 @@ const svgImportReasons:Readonly<Record<string,string>>={
 const svgUnsupportedPrefix='SVG شامل قابلیت‌های پشتیبانی‌نشده است: ';
 export function t(value:string){
  if(typeof value!=='string')return value;
+ const warnings=/^(\d+) هشدار پیش‌بررسی چاپ شناسایی شد\. با این وضعیت چاپ ادامه پیدا کند؟$/.exec(value);
+ if(warnings){
+  const count=warnings[1];
+  if(!english)return new Intl.NumberFormat('fa').format(Number(count))+' هشدار پیش‌بررسی چاپ شناسایی شد. با این وضعیت چاپ ادامه پیدا کند؟';
+  return count+(count==='1'?' print preflight warning.':' print preflight warnings.')+' Continue printing?';
+ }
  if(value.startsWith(svgImportErrorPrefix)){
   const reason=value.slice(svgImportErrorPrefix.length);
   if(!english)return 'ورود فایل SVG انجام نشد: '+reason;
@@ -1468,8 +1474,7 @@ export function t(value:string){
  if(field)return words[field[1]]+words[field[2]]+field[3];
  const op=/^عملگر (.+) برای (.+) در دسترس نیست\.$/.exec(value);
  if(op)return 'Operator '+op[1]+' is unavailable for '+op[2]+'.';
- const warnings=/^(\d+) هشدار پیش‌بررسی چاپ شناسایی شد\. با این وضعیت چاپ ادامه پیدا کند؟$/.exec(value);
- if(warnings)return warnings[1]+' print preflight warning(s). Continue printing?';
+
  const integer=/^عدد صحیح وارد کنید برای (.+)\.$/.exec(value);
  if(integer)return 'Enter an integer for '+(Object.hasOwn(words,integer[1])?words[integer[1]]:integer[1])+'.';
  const length=/^بین ۱ تا ۳۰۰ نویسه وارد کنید\. (.+)\.$/.exec(value);
