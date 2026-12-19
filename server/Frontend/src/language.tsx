@@ -1,6 +1,6 @@
 import {workResearchSectionEnglish} from './work-research-section-en';
 import {editorEnglish,editorPersian} from './editor-messages';
-import {useLayoutEffect,useSyncExternalStore} from 'react';
+import {useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {Button,Dropdown} from 'antd';
 const words:Record<string,string>={
  "پشتیبان نام‌دار از وضعیت تأییدشدهٔ پایگاه داده ساخته شد.": "Named backup created from the verified database state.",
@@ -1789,12 +1789,26 @@ const faControls:Record<string,string>={
 export function LanguageButton(){
  const en=useSyncExternalStore(subscribe,()=>english);
  const current=en?'en':'fa';
- return <Dropdown trigger={['click']} menu={{
+ const [open,setOpen]=useState(false);
+ const opener=useRef<HTMLButtonElement|HTMLAnchorElement>(null);
+ useLayoutEffect(()=>{
+  if(!open)return;
+  const dismiss=(event:KeyboardEvent)=>{
+   if(event.key!=='Escape')return;
+   event.preventDefault();
+   event.stopPropagation();
+   setOpen(false);
+   opener.current?.focus();
+  };
+  window.addEventListener('keydown',dismiss,true);
+  return ()=>window.removeEventListener('keydown',dismiss,true);
+ },[open]);
+ return <Dropdown trigger={['click']} open={open} onOpenChange={setOpen} menu={{
   selectable:true,selectedKeys:[current],
   items:[{key:'en',label:<span lang="en" data-pb-locale-autonym>English</span>},{key:'fa',label:<span lang="fa" data-pb-locale-autonym>فارسی</span>}],
-  onClick:({key})=>setLanguage(key==='en')
+  onClick:({key})=>{setOpen(false);setLanguage(key==='en');}
  }}>
-  <Button htmlType="button" size="small" title="Alt + Shift + L" aria-haspopup="menu" aria-keyshortcuts="Alt+Shift+L">
+  <Button ref={opener} htmlType="button" size="small" title="Alt + Shift + L" aria-haspopup="menu" aria-expanded={open} aria-keyshortcuts="Alt+Shift+L">
    {en?'Language · EN':'زبان · فارسی'} ▾
   </Button>
  </Dropdown>;
