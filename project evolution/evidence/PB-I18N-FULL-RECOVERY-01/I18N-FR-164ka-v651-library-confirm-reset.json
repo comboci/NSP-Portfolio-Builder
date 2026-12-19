@@ -1,0 +1,30 @@
+{
+  "checkpoint": "FR-164ka",
+  "product": "0eca1d34c30818080e1b131ffc1eef90aa36f594",
+  "description": "Exact V651 isolated Chromium: actual Persian confirmed reset removed a single unused private image record, archived rather than deleted the one public image record, cleared albums, kept all observed portfolio and workspace records unchanged and verified original PNG bytes after reload. A separate populated project was not exercised; no full phase acceptance.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V651",
+    "confirmedSyntheticReset": true,
+    "oneUnusedPrivateRemoved": true,
+    "onePublicArchivedNotDeleted": true,
+    "catalogFoldersCleared": true,
+    "documentAndWorkspaceRecordsUnchanged": true,
+    "originalFileBytesAndReloadVerified": true,
+    "otherPopulatedProject": "NOT_RUN",
+    "screenshots": [
+      {
+        "test": "fr164ka-v651-library-confirm-reset-fa",
+        "caption": "Actual scoped synthetic Image Library reset and translated counts.",
+        "sha256": "ca5d7b7f42707540acd4417a8eece452f05593f27e1ab8e698442021c190a4b0"
+      },
+      {
+        "test": "fr164ka-v651-library-confirm-reset-result-fa",
+        "caption": "Catalog empty after reset; isolated storage work proves original file preserved.",
+        "sha256": "65f0f696d2e385a256e108d967bd97ba495a01d4ce0312bcdd79fe2ea2213e07"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T00:09:12.803Z"
+}
