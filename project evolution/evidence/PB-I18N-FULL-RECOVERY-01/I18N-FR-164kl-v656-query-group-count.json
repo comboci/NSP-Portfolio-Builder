@@ -1,0 +1,30 @@
+{
+  "checkpoint": "FR-164kl",
+  "product": "4ace1bf7e301e50fd431ec88de9c80538afcbfe4",
+  "description": "V655 showed 1 conditions and 2 شرط. V656 actual EN/FA query builder distinguishes singular/plural and displays ۲ شرط in FA; same Office mock wire filter in both languages and exact SQLite unchanged. Valid 3/5-star nested group retained mandatory eligibility.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V656",
+    "contractMockOfficeHTTP": true,
+    "nestedOrAndEligibilitySemantics": true,
+    "sameWireFilterBothLocales": true,
+    "firstEN": "1 condition",
+    "manyEN": "2 conditions",
+    "manyFA": "۲ شرط",
+    "independentSqliteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164kl-v656-query-group-count-en",
+        "caption": "Actual nested OR returns only three- and five-star eligible fixture records.",
+        "sha256": "1cd76799b2e97631e930fb4540baeb4a142b724179a8e4f04f4daae7e3717b75"
+      },
+      {
+        "test": "fr164kl-v656-query-group-count-fa",
+        "caption": "Actual Persian nested controls and identical independent result.",
+        "sha256": "741e6f5b578766de40a815f226411e070be19e3c194ea983c089efa1a6ddbb69"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T00:37:23.823Z"
+}
