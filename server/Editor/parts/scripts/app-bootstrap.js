@@ -641,7 +641,7 @@ function workFeatureTreeHTML(){
 function workFeatureTableHTML(c,f){
  const ids=new Set(f.quantitative_table_ids||[]);
  const tables=(c.tables||[]).filter(t=>ids.has(t.id));
- return tables.map(t=>`<section class="work-feature-quant"><h4>${esc(t.title_fa||t.title_en)}</h4><p>${esc(t.metric_fa||'')}</p><div class="work-feature-table-scroll"><table><thead><tr><th>نوع سیستم / Honeywell</th><th>ساختار</th><th>کاهش زمان کارکرد HVAC</th></tr></thead><tbody>${(t.rows||[]).map(r=>`<tr><td dir="ltr">${esc(r.system_en)}</td><td dir="ltr">${esc(r.configuration_en)}</td><td dir="ltr"><b>${esc(r.display_range)}</b></td></tr>`).join('')}</tbody></table></div><p class="work-feature-footnote" dir="ltr">${esc(t.footnote_en||'')}</p><p class="work-feature-warning">اعداد مربوط به Honeywell است؛ درصد صرفه‌جویی برق یا عملکرد اثبات‌شدهٔ NSP نیست.</p></section>`).join('');
+ return tables.map(t=>`<section class="work-feature-quant"><h4>${esc(t.title_fa||t.title_en)}</h4><p>${esc(t.metric_fa||'')}</p><div class="work-feature-table-scroll"><table><thead><tr><th data-pb-work-feature-ui>نوع سیستم / Honeywell</th><th data-pb-work-feature-ui>ساختار</th><th data-pb-work-feature-ui>کاهش زمان کارکرد HVAC</th></tr></thead><tbody>${(t.rows||[]).map(r=>`<tr><td dir="ltr">${esc(r.system_en)}</td><td dir="ltr">${esc(r.configuration_en)}</td><td dir="ltr"><b>${esc(r.display_range)}</b></td></tr>`).join('')}</tbody></table></div><p class="work-feature-footnote" dir="ltr">${esc(t.footnote_en||'')}</p><p class="work-feature-warning" data-pb-work-feature-ui>اعداد مربوط به Honeywell است؛ درصد صرفه‌جویی برق یا عملکرد اثبات‌شدهٔ NSP نیست.</p></section>`).join('');
 }
 function workFeatureImagesHTML(c,f){
  const images=(c.images||[]).filter(a=>(f.image_ids||[]).includes(a.id));
