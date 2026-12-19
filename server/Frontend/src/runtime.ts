@@ -180,7 +180,7 @@ export class PortfolioRuntime {
      if(target?.isConnected&&target.getClientRects().length&&!target.matches(':disabled,[aria-disabled=true]')&&!target.closest('[inert],[hidden]'))
       target.focus({preventScroll:true});
     }));
-   }else if(kind==='confirm'&&portfolioExportFocusKey&&valid&&value===false){
+   }else if(kind==='confirm'&&portfolioExportFocusKey&&valid&&typeof value==='boolean'){
     // If the project card was rebuilt during a live language switch,
     // find its visible disclosure by stable project/portfolio identity.
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
