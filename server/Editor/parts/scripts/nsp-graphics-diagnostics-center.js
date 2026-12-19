@@ -18,7 +18,10 @@
    scopeName('portfolio',pf?.id,portfolioName,pf?.pbDefaultName)+
    ' <span data-ge09-caption="readonly">· این بررسی طرح و فایل پروژه را تغییر نمی‌دهد.</span></p>'+
    '<div class="toolbar"><label>صفحه <select aria-label="صفحه" data-ge09-scan-page '+disabled+'><option value="">همه (تا ۵۰۰ صفحه)</option>'+
-   pages.slice(0,500).map((p,i)=>'<option value="'+esc(p.id)+'">'+(i+1)+' · '+esc(p.title||'صفحه')+'</option>').join('')+'</select></label>'+
+   pages.slice(0,500).map((p,i)=>{
+    const prefix=(i+1)+' · ',title=p.title||'صفحه',english=pbEnglishDefaultName('page',p.id,p.title,p.pbDefaultName);
+    return '<option value="'+esc(p.id)+'"'+(english?' data-ge09-page-option-en="'+esc(prefix+english)+'"':'')+'>'+esc(prefix+title)+'</option>';
+   }).join('')+'</select></label>'+
    '<button type="button" class="btn primary" data-ge09-action="scan" '+disabled+'>بررسی</button>'+
    '<button type="button" class="btn" data-ge09-action="cancel" disabled>لغو</button>'+
    '<button type="button" class="btn" data-ge09-action="export" disabled>خروجی گزارش JSON</button></div>'+
