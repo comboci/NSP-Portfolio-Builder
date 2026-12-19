@@ -24,6 +24,26 @@ function Account(){
  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[form]=Form.useForm();
  const [signoutOpen,setSignoutOpen]=useState(false);
  const signoutTrigger=useRef<HTMLButtonElement|null>(null),returnSignoutFocus=useRef(false);
+ useLayoutEffect(()=>{
+  if(!signoutOpen)return;
+  // rc-dialog checks focus in the outer document, where shadow focus is
+  // reported as the host. Cycle only this account modal's real tab stops.
+  const cycle=(event:KeyboardEvent)=>{
+   if(event.key!=='Tab'||event.altKey||event.ctrlKey||event.metaKey||event.defaultPrevented)return;
+   const dialog=portals.querySelector<HTMLElement>('[role="dialog"]');
+   if(!dialog?.getClientRects().length)return;
+   const stops=[...dialog.querySelectorAll<HTMLElement>('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]')].filter(el=>
+    el.tabIndex>=0&&el.getClientRects().length>0&&!el.matches(':disabled,[aria-disabled="true"]')&&
+    !el.closest('[hidden],[inert],[aria-hidden="true"]')&&getComputedStyle(el).visibility==='visible');
+   if(!stops.length)return;
+   const index=stops.findIndex(el=>el===shadow.activeElement);
+   const next=index<0?(event.shiftKey?stops.length-1:0):(index+(event.shiftKey?-1:1)+stops.length)%stops.length;
+   event.preventDefault();event.stopPropagation();stops[next].focus({preventScroll:true});
+  };
+  window.addEventListener('keydown',cycle,true);
+  return ()=>window.removeEventListener('keydown',cycle,true);
+ },[signoutOpen]);
+
  function dismissSignout(){
   if(busy)return;
   returnSignoutFocus.current=true;
