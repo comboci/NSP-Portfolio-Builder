@@ -20,8 +20,15 @@ function PasswordVisibilityButton({onClick,...props}:ButtonProps){
 function passwordVisibilityIcon(visible:boolean){
  return <PasswordVisibilityButton type="text" size="small" htmlType="button" aria-label={t(visible?'پنهان کردن رمز عبور':'نمایش رمز عبور')} icon={visible?<EyeOutlined aria-hidden="true"/>:<EyeInvisibleOutlined aria-hidden="true"/>}/>;
 }
-function Account(){
+function Account({en}:{en:boolean}){
  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[form]=Form.useForm();
+ // Ant Form retains the last rendered validation strings until a field is
+ // validated again. Refresh only existing errors, without submitting or
+ // changing draft values when the interface language changes.
+ useLayoutEffect(()=>{
+  const failed=form.getFieldsError().filter(field=>field.errors.length>0).map(field=>field.name);
+  if(failed.length)void form.validateFields(failed).catch(()=>{});
+ },[en,form]);
  const [signoutOpen,setSignoutOpen]=useState(false);
  const signoutTrigger=useRef<HTMLButtonElement|null>(null),returnSignoutFocus=useRef(false);
  useLayoutEffect(()=>{
@@ -92,5 +99,5 @@ function AccountRoot(){const en=useLanguage(mount,portals);
   document.documentElement.dir=en?'ltr':'rtl';
   document.title='NSP Portfolio — '+t(login?'ورود':'حساب کاربری');
  },[en]);
- return (<StyleProvider container={shadow} cache={styleCache} autoClear><ConfigProvider direction={en?'ltr':'rtl'} locale={en?enUS:faIR} getPopupContainer={()=>portals} theme={{token:{fontFamily:'Tahoma, Arial, sans-serif',colorPrimary:'#315fce',controlHeight:40}}}><Account/></ConfigProvider></StyleProvider>);}
+ return (<StyleProvider container={shadow} cache={styleCache} autoClear><ConfigProvider direction={en?'ltr':'rtl'} locale={en?enUS:faIR} getPopupContainer={()=>portals} theme={{token:{fontFamily:'Tahoma, Arial, sans-serif',colorPrimary:'#315fce',controlHeight:40}}}><Account en={en}/></ConfigProvider></StyleProvider>);}
 createRoot(mount).render(<AccountRoot/>);
