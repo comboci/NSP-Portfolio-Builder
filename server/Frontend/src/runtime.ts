@@ -155,15 +155,19 @@ export class PortfolioRuntime {
   const owner=this.engine.workspace,revision=this.engine.storage.workspaceRevision,stamp=JSON.stringify(owner);
   const serial=++this.interactionSerial,route=this.engine.route;
   const active=this.shadow.activeElement;
-  const trigger=kind==='prompt'&&active instanceof HTMLButtonElement&&this.reactHost.contains(active)?active:null;
-  const original=this.originalFor(trigger);
+  const activeButton=active instanceof HTMLButtonElement&&this.reactHost.contains(active)?active:null;
+  const original=this.originalFor(activeButton);
+  // Only the workspace reset confirmation opts into the prompt focus-return
+  // path. Other confirmations and their popup focus policies are unchanged.
+  const workspaceReset=kind==='confirm'&&original?.hasAttribute('data-pb-workspace-demo-reset');
+  const trigger=kind==='prompt'||workspaceReset?activeButton:null;
   this.engine.storage.uiBusy=true;
   return new Promise(resolve=>{this.interaction={kind,title:String(title),initial:String(initial),intent,trackDefault,finish:value=>{
    this.interaction=null;this.engine.storage.uiBusy=false;
    const valid=this.engine.workspace===owner&&this.engine.storage.workspaceRevision===revision&&!this.engine.storage.persistencePending&&JSON.stringify(owner)===stamp;
    if(!valid){this.notify('داده یا مالکیت هنگام باز بودن پنجره تغییر کرد؛ عملیات اجرا نشد.');value=kind==='prompt'?null:false;}
    this.changed();resolve(value);
-   if(value===null&&trigger)requestAnimationFrame(()=>{
+   if(trigger&&(value===null||workspaceReset&&value===false))requestAnimationFrame(()=>{
     if(this.disposed||serial!==this.interactionSerial||this.interaction||route!==this.engine.route)return;
     // Modal focus is retargeted to the outer shadow host. Restore only after
     // teardown and only if no intervening user or host action owns focus.
