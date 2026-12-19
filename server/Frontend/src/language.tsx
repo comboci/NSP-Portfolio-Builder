@@ -496,6 +496,7 @@ const words:Record<string,string>={
  "جست‌وجوی کوئری": "Search queries",
  "جست‌وجوی نام کوئری": "Search by query name",
  "کوئری ذخیره‌شده‌ای وجود ندارد.": "No saved queries.",
+ "هیچ کوئری با جست‌وجو مطابقت ندارد.": "No queries match your search.",
  "نام کوئری": "Query name",
  "تعداد شرط": "Conditions",
  "» حذف شود؟": "” ?",
