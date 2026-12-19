@@ -78,6 +78,7 @@ export const editorEnglish:Record<string,string> = {
   "نام نمایشی معتبر لازم است.": "Valid display name required.",
   "سیاست نسخه فقط برای همین نمونه تغییر کند؟": "Change version policy only for this instance?",
   "این نام Variant در همین خانواده موجود است.": "Variant name already exists in this family.",
+  "این نام گونه در همین خانواده موجود است.": "Variant name already exists in this family.",
   "حذف تعریف مورد استفاده مجاز نیست؛ می‌توانید آن را غیرفعال کنید.": "Definition in use. Disable it instead of deleting it.",
   "این تعریف حذف شود؟": "Delete this definition?",
   "نسخه عوض شده است؛ طرح را دوباره باز کنید.": "Version changed. Reopen the design.",

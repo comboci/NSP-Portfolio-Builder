@@ -280,7 +280,7 @@
   try{
    const meta=revisions.variant(d.nspVariantGroup||d.id,label);
    if(revisions.siblings(list(),d).some(x=>x.nspVariantLabel===meta.nspVariantLabel)){
-    alert('این نام Variant در همین خانواده موجود است.');return false;
+    alert('این نام گونه در همین خانواده موجود است.');return false;
    }
    const def={id:uid(),nspBase:d.nspBase,nspVersion:1,nspStatus:'draft',...meta};
    const name=(d.name+' — '+meta.nspVariantLabel).slice(0,100);
