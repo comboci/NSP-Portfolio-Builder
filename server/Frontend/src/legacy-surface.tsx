@@ -295,6 +295,10 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
    }
    if((parent.dataset.ge10Severity==='error'||parent.dataset.ge10Severity==='warning')&&/^\d+$/.test(parent.dataset.ge10Page??''))
     return (parent.dataset.ge10Severity==='error'?'خطا':'هشدار')+'، صفحه '+number.format(Number(parent.dataset.ge10Page))+': ';
+   if(parent.dataset.ge10Issue==='safeMargin'){
+    const margin=/^(عنصر «.*» وارد حاشیهٔ امن )(\d+(?:\.\d+)?)( میلی‌متری شده است\.)$/.exec(value);
+    if(margin)return margin[1]+margin[2].replace(/[0-9.]/g,digit=>digit==='.'?'٫':'۰۱۲۳۴۵۶۷۸۹'[Number(digit)])+margin[3];
+   }
   }
   if(isEnglish()&&parent instanceof HTMLElement&&printReport){
    if(parent.hasAttribute('data-ge10-count')){
