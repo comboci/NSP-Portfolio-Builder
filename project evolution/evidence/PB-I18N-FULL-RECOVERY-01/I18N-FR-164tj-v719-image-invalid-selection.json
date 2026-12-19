@@ -1,0 +1,26 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "719.0.0",
+  "chromium": "156.0.8078.149",
+  "isolatedSqliteUnchanged": true,
+  "apiWritesAfterBaseline": [],
+  "cases": [
+    {
+      "locale": "en",
+      "message": "Only PNG, JPEG, WebP and GIF supported.",
+      "screenshot": "fr164tj-v719-image-reject-en.png",
+      "sha256": "5ad76372ef453c21f9aea24c6c26ab3dcf14b6c15914d564bc59886d2e7d0621"
+    },
+    {
+      "locale": "fa",
+      "message": "فقط PNG، JPEG، WebP و GIF پشتیبانی می‌شود",
+      "screenshot": "fr164tj-v719-image-reject-fa.png",
+      "sha256": "c3b9a3f4dd680bd8008878cccdd4a6344b0f0135ce3a969c52e2daffa5b76976"
+    }
+  ],
+  "scope": "Ordinary plain-text file rejected by the current product through its real input; no assets written and no external action",
+  "productSHA": "9bef695ff456404e5bba0200c26e482a90a81be7",
+  "productTree": "af2d08b5f247b601211f91c9be9071ef730529ab",
+  "readback": "Both isolates used actual upload picker, approved only the synthetic shared library confirmation, and saw localized non-modal application errors without any API write."
+}
