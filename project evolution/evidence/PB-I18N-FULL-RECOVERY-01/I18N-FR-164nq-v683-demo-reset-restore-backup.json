@@ -1,0 +1,33 @@
+{
+  "checkpoint": "FR-164nq",
+  "product": "b81216220ff4fefcf86cc7b3d0acb3fb007465ea",
+  "description": "Actual V683 browser on synthetic SQLite performed demo reset in EN, then through the FA normal Restore Backup form selected the exact automatically created pre-reset backup. The original synthetic title returned only after confirmation and remained after actual browser reload. No real user data.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V683",
+    "automaticBackupSelectableAfterReset": true,
+    "restoredOriginalSyntheticTitleThroughAppAndReload": true,
+    "sqliteUpdatedOnlyAfterConfirmation": true,
+    "allApplicationDialogs": true,
+    "screenshots": [
+      {
+        "test": "fr164nq-v683-demo-reset-restore-backup-en-warning",
+        "sha256": "413cb0044d2eead41df2b98a10e6aceb4678665c0c012dbcf31c84c3e6fb3feb"
+      },
+      {
+        "test": "fr164nq-v683-demo-reset-restore-backup-en-restored",
+        "sha256": "2e67e025c08a39e85624eb4135230866efe73a0925d1551cf040cfff2a9be097"
+      },
+      {
+        "test": "fr164nq-v683-demo-reset-restore-backup-fa-restore-confirm",
+        "sha256": "acf366ebd6acf716222f96239a6be899213be69f1f77fd85b1c180b32c96ee8f"
+      },
+      {
+        "test": "fr164nq-v683-demo-reset-restore-backup-fa-restored-and-reloaded",
+        "sha256": "9801c38cba0551a509f139412bc6a3d6709c3a0fe249368c6426e2051d54b4f7"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T06:41:58.919Z"
+}
