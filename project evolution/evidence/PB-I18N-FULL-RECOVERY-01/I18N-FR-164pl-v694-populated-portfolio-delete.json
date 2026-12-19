@@ -1,0 +1,25 @@
+{
+  "checkpoint": "FR-164pl",
+  "product": "da9781e6612b32fd4498355cce864e062ba6983e",
+  "description": "Actual English Chromium created two synthetic sibling portfolios each with a retained named page. Confirmed only the target portfolio and page were removed from the workspace and relational page index. The sibling definition and full effective page payload (including the pre-save overlay), ID, title and position matched and reloaded visibly. Ordinary full save folded the overlay into the workspace and cleared staging fields; this is not physical storage verification.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V694",
+    "selectedPortfolioAndPageRemoved": true,
+    "siblingDocumentAndSqlIdentityPreservedAfterReload": true,
+    "screenshots": [
+      {
+        "test": "fr164pl-v694-populated-portfolio-delete-before",
+        "caption": "Exact English native reference to the selected portfolio and its page.",
+        "sha256": "6f08fb3ee55bbb9b376254d5a7db5cef1e61c8933127193cf3dab9b10a503ff8"
+      },
+      {
+        "test": "fr164pl-v694-populated-portfolio-delete-after",
+        "caption": "After ordinary reload, exact sibling page is still available in Projects.",
+        "sha256": "32b8979f9fe14b48edcc875942b2e4f88e87b6a9119497d45998bc05bf7c5922"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T09:30:06.359Z"
+}
