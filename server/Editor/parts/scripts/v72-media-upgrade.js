@@ -730,7 +730,7 @@ M.editCustomMask=function(){
  dialog.innerHTML='<h3>ماسک چندضلعی دلخواه</h3><p>رئوس را بکشید یا برای افزودن رأس روی تصویر کلیک کنید. برای رسم شکل جدید «پاک‌کردن نقاط» را بزنید.</p>'+
   '<div class="v105-mask-stage" style="aspect-ratio:'+Math.max(1,Number(o.w)||220)+' / '+Math.max(1,Number(o.h)||150)+'">'+
   '<div class="v105-mask-preview">'+frame(Object.assign({},o,{imageEdit:JSON.stringify(Object.assign({},e,{shape:'rectangle'}))}))+'</div>'+
-  '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="رئوس ماسک"><polygon></polygon><g></g></svg></div>'+
+  '<svg viewBox="0 0 100 100" preserveAspectRatio="none" data-pb-mask-vertices aria-label="رئوس ماسک"><polygon></polygon><g></g></svg></div>'+
   '<p data-v105-mask-count></p><div class="toolbar"><button class="btn" data-back>حذف آخرین رأس</button><button class="btn" data-clear>پاک‌کردن نقاط</button><button class="btn primary" data-apply>اعمال ماسک</button><button class="btn" data-cancel>انصراف</button></div>';
  document.body.appendChild(dialog);dialog.showModal();
  const stage=dialog.querySelector('.v105-mask-stage'),poly=stage.querySelector('polygon'),dots=stage.querySelector('g'),count=dialog.querySelector('[data-v105-mask-count]');
@@ -740,6 +740,7 @@ M.editCustomMask=function(){
  function redraw(){
   poly.setAttribute('points',points.map(p=>p.join(',')).join(' '));
   dots.innerHTML=points.map((p,i)=>'<circle data-v105-vertex="'+i+'" cx="'+p[0]+'" cy="'+p[1]+'" r="2.5"/>').join('');
+  count.dataset.pbMaskVertexCount=String(points.length);
   count.textContent=points.length+' نقطه از حداکثر ۲۴ — حداقل ۳ نقطه لازم است.';
   dialog.querySelector('[data-apply]').disabled=points.length<3;
  }

@@ -151,6 +151,12 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
 const libraryRoots='.v206-library,.v222-explorer,.v93-style-library,.v353-components-library,.work-research,.v223-pf-tree,[data-nsp-component-editor]';
 export function ImperativeSurface({node,runtime}:{node:HTMLElement;runtime:PortfolioRuntime}){
  const mount=useRef<HTMLDivElement>(null),[controls,setControls]=useState<{node:HTMLElement;mount:HTMLElement}[]>([]);
+ const english=isEnglish();
+ useLayoutEffect(()=>{
+  if(!node.matches('.v105-mask-stage'))return;
+  node.querySelector('svg[data-pb-mask-vertices]')?.setAttribute('aria-label',english?'Mask vertices':'رئوس ماسک');
+ },[node,english]);
+
  useLayoutEffect(()=>{
   const target=mount.current;if(!target)return;
   const marker=document.createComment('portfolio imperative surface');nativeMarkers.set(marker,node);
@@ -395,6 +401,15 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  if(node instanceof SVGElement)return <ImperativeSurface node={node as unknown as HTMLElement} runtime={runtime}/>;
  if(!(node instanceof HTMLElement))return null;
  if(isHidden(node)||['SCRIPT','STYLE','META','DATALIST','OPTION'].includes(node.tagName)||node.hasAttribute('data-pb-original'))return null;
+ if(node.matches('dialog.v105-mask-dialog [data-v105-mask-count][data-pb-mask-vertex-count]')){
+  const n=Number(node.dataset.pbMaskVertexCount);
+  if(Number.isInteger(n)&&n>=0&&n<=24){
+   const count=new Intl.NumberFormat(isEnglish()?'en':'fa').format(n);
+   return <p data-v105-mask-count role="status">{isEnglish()
+    ?count+(n===1?' vertex':' vertices')+' of 24. At least 3 required.'
+    :count+' رأس از حداکثر ۲۴. دست‌کم ۳ رأس لازم است.'}</p>;
+  }
+ }
  if(node.matches('.nsp-storage-status')){
   const receipt=storagePresentation(runtime.engine.storage);
   const prefix=node.textContent?.split(':',1)[0].trim()||'SQLite';
@@ -411,7 +426,7 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  // inner transform. A React field-by-field mirror loses that clipping and
  // layout, even though the vector itself is valid. Keep its geometry, dock
  // and associated canvas in one native workspace; controls still use Ant.
- if((node.matches(libraryRoots)&&runtime.services.permissions?.canWrite?.()!==false)||previewPage||node.matches('.v85-portfolio-layout,[data-v13-editor],.v72-crop-stage,.ge08-editor,.print-zone,.paper,#v37-print-snapshot,[contenteditable],canvas,svg'))return <ImperativeSurface node={node} runtime={runtime}/>;
+ if((node.matches(libraryRoots)&&runtime.services.permissions?.canWrite?.()!==false)||previewPage||node.matches('.v85-portfolio-layout,[data-v13-editor],.v72-crop-stage,.v105-mask-stage,.ge08-editor,.print-zone,.paper,#v37-print-snapshot,[contenteditable],canvas,svg'))return <ImperativeSurface node={node} runtime={runtime}/>;
  if(node.matches('#v222-print-root .v222-print-header strong[data-pb-preview-count]')){
   const name=node.querySelector('[data-pb-preview-name]');
   const label=name?.hasAttribute('data-pb-preview-system-name')?t('صفحه طراحی'):name?.textContent;
@@ -697,8 +712,9 @@ export function LegacyDialogs({runtime}:{runtime:PortfolioRuntime}){
  // Keep the legacy source and event targets; omit only its duplicate visual heading.
  const heading=top.querySelector('h2,h3');
  const isCropDialog=top.matches('dialog.v72-crop');
+ const isCustomMask=top.matches('dialog.v105-mask-dialog');
  const repeatedBodyHeading=(isCropDialog||top.matches('dialog.nsp-g05-dialog'))&&heading===top.firstElementChild&&heading?.matches('h3')?heading:null;
- return <Modal open centered closable={{'aria-label':isEnglish()?'Close':'بستن'}} transitionName={pageNumber||templateChooser?'':undefined} focusTriggerAfterClose={!templateChooser&&!pageNumber&&!printPreview} afterOpenChange={templateChooser?focusTemplateAfterAnt:undefined} modalRender={templateChooser?node=><TemplateChooserFocus runtime={runtime} source={top}>{node}</TemplateChooserFocus>:pageNumber?node=><PageNumberFocus runtime={runtime} source={top}>{node}</PageNumberFocus>:printPreview?node=><PrintPreviewFocus runtime={runtime} source={top}>{node}</PrintPreviewFocus>:undefined} width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={isCropDialog&&repeatedBodyHeading?systemChromeText('media.crop.dialog.title',{en:'Crop',fa:'برش تصویر'},'Crop'):templateChooser?(isEnglish()?'Choose page template':'انتخاب قالب صفحه'):t(printPreview?'پیش‌نمایش چاپ':heading?.textContent||'جزئیات')} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':'pb-dialog'}>{printPreview&&<PrintHelp/>}<Nodes nodes={[...top.childNodes].filter(node=>node!==repeatedBodyHeading)} runtime={runtime}/></Modal>;
+ return <Modal open centered closable={{'aria-label':isEnglish()?'Close':'بستن'}} transitionName={pageNumber||templateChooser?'':undefined} focusTriggerAfterClose={!templateChooser&&!pageNumber&&!printPreview} afterOpenChange={templateChooser?focusTemplateAfterAnt:undefined} modalRender={templateChooser?node=><TemplateChooserFocus runtime={runtime} source={top}>{node}</TemplateChooserFocus>:pageNumber?node=><PageNumberFocus runtime={runtime} source={top}>{node}</PageNumberFocus>:printPreview?node=><PrintPreviewFocus runtime={runtime} source={top}>{node}</PrintPreviewFocus>:undefined} width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={isCustomMask?t('ماسک چندضلعی دلخواه'):isCropDialog&&repeatedBodyHeading?systemChromeText('media.crop.dialog.title',{en:'Crop',fa:'برش تصویر'},'Crop'):templateChooser?(isEnglish()?'Choose page template':'انتخاب قالب صفحه'):t(printPreview?'پیش‌نمایش چاپ':heading?.textContent||'جزئیات')} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':'pb-dialog'}>{printPreview&&<PrintHelp/>}<Nodes nodes={[...top.childNodes].filter(node=>node!==repeatedBodyHeading)} runtime={runtime}/></Modal>;
 }
 export function LegacyContextMenus({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
