@@ -1,0 +1,36 @@
+{
+  "checkpoint": "FR-164nu",
+  "product": "acbba75bbf06a6acfac1337c4611d825dff349a5",
+  "description": "On sealed V684 in isolated Chromium, Cancel in both localized application dialogs preserved the exact SQLite revision and payload, did not initiate a workspace write after baseline, and did not add backup IDs. Confirmation not exercised in this specific run; tested separately.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V684",
+    "bothDialogsAreApplicationUI": true,
+    "cancelInBothLocalesPreservesSqlite": true,
+    "noNewBackupOnCancel": true,
+    "noWorkspaceWriteDuringCancel": true,
+    "destructiveConfirmation": "NOT_RUN",
+    "confirmation": [
+      {
+        "lang": "en",
+        "confirmationVisible": "Confirm action\nReset all current workspace data? A backup will be created before the reset.\nCancel\nConfirm"
+      },
+      {
+        "lang": "fa",
+        "confirmationVisible": "تأیید عملیات\nتمام داده‌های فعلی برنامه بازنشانی شوند؟ نسخهٔ قبلی پیش از تغییر پشتیبان‌گیری می‌شود.\nانصراف\nتأیید"
+      }
+    ],
+    "screenshots": [
+      {
+        "test": "fr164nu-v684-reset-cancel-en",
+        "sha256": "8bf7177bfe48d46479d1ffb87a4d5f932483cb9b42b242cdcc9c2a765144180f"
+      },
+      {
+        "test": "fr164nu-v684-reset-cancel-fa",
+        "sha256": "d6cc42813a92b4930b551840335d9d9e9d5b56cbad76dd78233a42571e483feb"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T06:56:09.358Z"
+}
