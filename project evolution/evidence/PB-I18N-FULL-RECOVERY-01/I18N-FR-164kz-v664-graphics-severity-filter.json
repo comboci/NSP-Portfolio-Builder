@@ -1,0 +1,27 @@
+{
+  "checkpoint": "FR-164kz",
+  "product": "95436bcbb58a6440d1c6ef14c6f46e2473bb662b",
+  "description": "Actual Chromium tests error-only 2, error+geometry 0, warning+geometry 2; filters persist when switching Persian; canonical selected-page JSON and exact SQLite unchanged.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V664",
+    "severityAndCategoryIntersections": true,
+    "actualFiltersPreservedOnLanguageChange": true,
+    "canonicalJsonUnchanged": true,
+    "sqliteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164kz-v664-graphics-severity-filter-en",
+        "caption": "The severity filter shows only the two actual native text errors.",
+        "sha256": "52ca502645c044fdc429efea0fa6e72e1cf4411841a142ffe23c804dd746858f"
+      },
+      {
+        "test": "fr164kz-v664-graphics-severity-filter-fa",
+        "caption": "The selected warning and geometry filters remain applied after Persian switch.",
+        "sha256": "93c8fab6afeee183b95cf8670f5f278b437aefa1e3b5713302cbeb560637366a"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T01:20:10.695Z"
+}
