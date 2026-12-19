@@ -327,6 +327,12 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
    if(Object.hasOwn(diagnosticsLabels,label))return diagnosticsLabels[label];
    if(Object.hasOwn(tips,tip))return tips[tip];
    if(label==='page'&&/^\d+$/.test(parent.dataset.ge09Page??''))return 'Page '+parent.dataset.ge09Page;
+   if(parent.dataset.ge09Issue==='sourceBounds'&&value==='هندسهٔ ذخیره‌شده خارج از کادر طراحی است و نمایش چاپی آن محدود شده است.')
+    return 'The saved geometry is outside the design area, so it is clipped in print.';
+   if(parent.dataset.ge09Issue==='safeMargin'){
+    const warning=/^عنصر «(.*)» وارد حاشیهٔ امن (\d+(?:\.\d+)?) میلی‌متری شده است\.$/.exec(value);
+    if(warning)return 'Object “'+warning[1]+'” extends into the '+warning[2]+' mm safe margin.';
+   }
    if(parent.dataset.ge09Issue==='missingImage'){
     const missing=/^تصویر «(.*)» در کتابخانهٔ همین پروژه یا کتابخانهٔ عمومی پیدا نشد\.$/.exec(value);
     if(missing)return 'Image “'+missing[1]+'” was not found in the project or public library.';
