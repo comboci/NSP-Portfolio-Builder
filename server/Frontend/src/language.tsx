@@ -722,6 +722,7 @@ const words:Record<string,string>={
  "حذف صفحه": "Delete page",
  "نام نسخهٔ تکثیرشده:": "Duplicate name:",
  "نام Variant جدید:": "New variant name:",
+ "نام گونهٔ جدید:": "New variant name:",
  "نام کامپوننت تازه:": "New component name:",
  "نام قالب جدید:": "New template name:",
  "نام قالب را وارد کنید.": "Enter a template name.",

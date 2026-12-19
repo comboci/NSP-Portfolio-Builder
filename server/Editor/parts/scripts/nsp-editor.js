@@ -210,7 +210,7 @@
   '<div class="nsp-def-table-scroll"><table class="nsp-def-grid"><thead><tr><th scope="col" data-pb-nsp-editor-label="name">نام</th><th scope="col" data-pb-nsp-editor-label="base">نوع پایه</th><th scope="col" data-pb-component-status="version-label">نسخه</th><th scope="col" data-pb-component-status="status-label">وضعیت</th><th scope="col" data-pb-nsp-editor-label="actions">عملیات</th></tr></thead><tbody>'+
   list().map(d=>'<tr data-nsp-def-row="'+esc(d.id)+'"><td><bdi'+(defaults().includes(d)?' data-pb-builtin-component="'+esc(d.nspBase)+'"':'')+'>'+esc(d.name)+'</bdi>'+(d.nspVariantLabel?' <small><span data-pb-nsp-editor-label="variant">گونه:</span> <bdi>'+esc(d.nspVariantLabel)+'</bdi></small>':'')+'</td><td data-pb-nsp-base-type="'+esc(d.nspBase)+'">'+esc(baseNames[d.nspBase]||'')+'</td><td>'+Number(d.nspVersion||1)+'</td><td data-pb-component-status="'+(isBuiltin(d.id)?(defaults().includes(d)?'default':'modified-default'):d.nspStatus==='published'?'published':'draft')+'">'+(isBuiltin(d.id)?(defaults().includes(d)?'پیش‌فرض':'پیش‌فرض ویرایش‌شده'):d.nspStatus==='published'?'منتشرشده':'پیش‌نویس')+'</td><td>'+
   button('edit','ویرایش',d.id,!allowed())+button('duplicate','تکثیر',d.id,!allowed())+button('saveas','ذخیره با نام جدید',d.id,!allowed())+
-  button('variant','ساخت Variant',d.id,!allowed())+button('dependencies','وابستگی‌ها',d.id)+
+  button('variant','ساخت گونه',d.id,!allowed())+button('dependencies','وابستگی‌ها',d.id)+
   (d.nspRevisions?.length?'<select data-nsp-compare-version aria-label="نسخهٔ قدیمی برای مقایسه">'+
     d.nspRevisions.map(r=>option(r.nspVersion,'v'+r.nspVersion,false)).join('')+'</select>'+button('compare','مقایسهٔ نسخه',d.id):'')+
   button('toggle',d.nspStatus==='published'?'غیرفعال‌کردن':'انتشار',d.id,!allowed()||isBuiltin(d.id))+button('delete','حذف',d.id,!allowed()||isBuiltin(d.id))+'</td></tr>').join('')+'</tbody></table></div>'+
@@ -276,7 +276,7 @@
  }
  async function newVariant(id){
   const d=lookup(id);if(!d||!allowed())return false;
-  const label=prompt('نام Variant جدید:','ظاهر دوم');if(label===null||!label.trim())return false;
+  const label=prompt('نام گونهٔ جدید:','ظاهر دوم');if(label===null||!label.trim())return false;
   try{
    const meta=revisions.variant(d.nspVariantGroup||d.id,label);
    if(revisions.siblings(list(),d).some(x=>x.nspVariantLabel===meta.nspVariantLabel)){
