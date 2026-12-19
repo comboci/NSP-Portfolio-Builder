@@ -1,0 +1,35 @@
+{
+  "checkpoint": "FR-164kn",
+  "product": "ed94370a2240ac31eb62df1a572d74e66b10299c",
+  "description": "V657 showed Latin digits in Persian for the 1–5 star System controls. Exact V658 preserves chosen draft while switching locale, presents Persian dropdown and condition row digits, independently captured mock Office numeric value 3 and retained eligibility, with SQLite unchanged. Arbitrary named Office items are not changed.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V658",
+    "contractMockOfficeHTTP": true,
+    "draftKeptAcrossLocale": true,
+    "numericOfficeWirePreserved": true,
+    "faOptions": [
+      "۱",
+      "۲",
+      "۳",
+      "۴",
+      "۵"
+    ],
+    "faRowValue": "۳",
+    "sqliteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164kn-v658-query-star-options-r2-fa",
+        "caption": "Actual five system-owned star choices shown after live locale switch.",
+        "sha256": "6fba5faa855f826308e6d91454f08b62bd900de5bc5bd2f387a0c023a11e2e12"
+      },
+      {
+        "test": "fr164kn-v658-query-star-row-r2-fa",
+        "caption": "Actual Persian condition retains source value and mandatory eligibility.",
+        "sha256": "3db3921fa9225d8ea44ffa43d93d94ed0027f2649d63932b900cc6f1510ab2e3"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T00:44:27.520Z"
+}
