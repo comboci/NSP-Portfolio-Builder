@@ -1,0 +1,28 @@
+{
+  "checkpoint": "FR-164ke",
+  "product": "00857dfa01bff9e03007d1f34a73f6dc8fe3bc35",
+  "description": "Two queries saved using actual browser with synthetic HTTP Office. English Cancel caused no SQLite writes. Persian accepted deletion removed only intended query; independent SQLite and browser reload preserve other query and page records. Hotel Context dependency protection not part of this test.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V653",
+    "contractMockOfficeHTTP": true,
+    "cancelExactSQLiteUnchanged": true,
+    "confirmedTargetOnlyAfterReload": true,
+    "preservedOtherQuery": true,
+    "preservedPages": true,
+    "screenshots": [
+      {
+        "test": "fr164ke-v653-query-delete-en",
+        "caption": "Actual English confirmation shows the exact authored name.",
+        "sha256": "eb7ebc61f7aaca8febb7db04b31a15192efa03633a12a36478bd3752b7fd7374"
+      },
+      {
+        "test": "fr164ke-v653-query-delete-fa",
+        "caption": "Actual Persian confirmation with identical authored target and another query intact.",
+        "sha256": "66d336f4859514e9e8849a88c90816d8e97f2412566c43a3ae71835bb06faa60"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T00:21:09.146Z"
+}
