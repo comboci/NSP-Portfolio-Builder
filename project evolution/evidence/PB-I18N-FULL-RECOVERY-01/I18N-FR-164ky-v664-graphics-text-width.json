@@ -1,0 +1,28 @@
+{
+  "checkpoint": "FR-164ky",
+  "product": "95436bcbb58a6440d1c6ef14c6f46e2473bb662b",
+  "description": "V663 Chromium baseline actual horizontal overflow leaked Persian in English. V664 localizes confirmed X warning and retests Y; actual both languages with authored identifier, canonical JSON and SQLite unchanged. First build hit host disk pressure; isolated tmpfs rerun verified.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V664",
+    "textWidthWarningLocalized": true,
+    "textHeightRegression": true,
+    "originalObjectId": true,
+    "canonicalJsonUnchanged": true,
+    "sqliteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164ky-v664-graphics-text-width-en",
+        "caption": "The text-width and text-height messages in English with same actual object identifier.",
+        "sha256": "721529eec4ac6d69a38107aa180ebdb0bcb1f3c9ace3270cb3e72feb0d27e635"
+      },
+      {
+        "test": "fr164ky-v664-graphics-text-width-fa",
+        "caption": "The original Persian warnings and object identifier are preserved.",
+        "sha256": "5d17977a1dcfe268c58c87f9dcf36daacdaa00684141e63714a6738cde1e5a4f"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T01:19:05.524Z"
+}
