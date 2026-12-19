@@ -1,0 +1,35 @@
+{
+  "checkpoint": "FR-164mo",
+  "product": "ce4e4fb8d3a73da016a42f541c1301aeceefbbc5",
+  "description": "V679 native dropdown stayed open after Escape with focus in an option. On V680 the actual opened dropdown closes with Escape and focus returns to the opener in both EN/FA; activation and language autonyms still work. Independent SQLite remained unchanged through routing interaction. No wider FR-164 acceptance.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V680",
+    "languageDropdownCases": [
+      {
+        "mode": "en",
+        "keyboardOpenEscapeCancel": true,
+        "linkAutonymsPreserved": true,
+        "sqliteUnchanged": true
+      },
+      {
+        "mode": "fa",
+        "keyboardOpenEscapeCancel": true,
+        "linkAutonymsPreserved": true,
+        "sqliteUnchanged": true
+      }
+    ],
+    "screenshots": [
+      {
+        "test": "fr164mo-v680-language-dropdown-keyboard-en",
+        "sha256": "9997de3cffcad1c1893286644b3e0d2871efeb5e17a7dd3900db08f0587e7d6d"
+      },
+      {
+        "test": "fr164mo-v680-language-dropdown-keyboard-fa",
+        "sha256": "c4edb9a6fc62668b0aebc8b8c0151dfb6e8175cde5926894c42f91ac1ad7720a"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T04:52:52.222Z"
+}
