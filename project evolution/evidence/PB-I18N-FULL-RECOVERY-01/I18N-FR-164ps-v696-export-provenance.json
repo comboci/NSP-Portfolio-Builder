@@ -1,0 +1,106 @@
+{
+  "checkpoint": "FR-164ps",
+  "product": "6b5723478facb5f14aa5d8a71e8f29bd4fa17a01",
+  "scope": "isolated Chromium and synthetic SQLite",
+  "description": "V695 export preview dropped validated numeric display aliases. V696 reuses existing explicit provenance for English preview text only. Markerless authored lookalikes, stored names, manifest, and filenames remain unchanged. Actual JSON bytes match across EN/FA in both cases. Initial markerless names remain out of scope. FR-164 stays open.",
+  "baseline": {
+    "actualBrowser": true,
+    "exactRuntime": "V695",
+    "generatedDisplayAliasDroppedInEnglishExportPreview": true,
+    "manualNamesPreserved": true,
+    "SQLiteUnchanged": true,
+    "cases": [
+      {
+        "generated": true,
+        "projectNav": "Project 1",
+        "portfolioNav": "Portfolio 1",
+        "projectInDialog": "پروژه 1",
+        "portfolioInDialog": "پورتفولیو 1"
+      },
+      {
+        "generated": false,
+        "projectNav": "پروژه 49",
+        "portfolioNav": "پورتفولیو 49",
+        "projectInDialog": "پروژه 49",
+        "portfolioInDialog": "پورتفولیو 49"
+      }
+    ],
+    "screenshots": [
+      {
+        "test": "fr164ps-v695-export-provenance-generated",
+        "caption": "Native export preview for generated numeric names.",
+        "sha256": "9ac259cc0b903488faa1eea8023002060ad9b0b323da437f6fc500c2180a7e01"
+      },
+      {
+        "test": "fr164ps-v695-export-provenance-authored",
+        "caption": "Native export preview for manual names with the same textual pattern.",
+        "sha256": "ea151c09d2663247285db1828cb7091f763ecafe2ae655f24361c9142859b067"
+      }
+    ]
+  },
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V696",
+    "generatedDisplayAliasesRestoredInEnglishExportPreview": true,
+    "manualNamesPreserved": true,
+    "fileNamesManifestAndSQLiteUnchangedByLocale": true,
+    "identicalExportBytesBothLocales": true,
+    "cases": [
+      {
+        "locale": "en",
+        "generated": true,
+        "projectPreview": "Project 1",
+        "portfolioPreview": "Portfolio 1",
+        "rawManifestName": "پورتفولیو 1",
+        "sha256": "fa3c15679c8afdceafa25e7056fbcc685b5e8ec66120c29ae196e98a18d9c999"
+      },
+      {
+        "locale": "en",
+        "generated": false,
+        "projectPreview": "پروژه 49",
+        "portfolioPreview": "پورتفولیو 49",
+        "rawManifestName": "پورتفولیو 49",
+        "sha256": "6cebf4c372ae293eec050cca41742f17b9310f5c527625c4bc9d7979c4ee4657"
+      },
+      {
+        "locale": "fa",
+        "generated": true,
+        "projectPreview": "پروژه 1",
+        "portfolioPreview": "پورتفولیو 1",
+        "rawManifestName": "پورتفولیو 1",
+        "sha256": "fa3c15679c8afdceafa25e7056fbcc685b5e8ec66120c29ae196e98a18d9c999"
+      },
+      {
+        "locale": "fa",
+        "generated": false,
+        "projectPreview": "پروژه 49",
+        "portfolioPreview": "پورتفولیو 49",
+        "rawManifestName": "پورتفولیو 49",
+        "sha256": "6cebf4c372ae293eec050cca41742f17b9310f5c527625c4bc9d7979c4ee4657"
+      }
+    ],
+    "screenshots": [
+      {
+        "test": "fr164ps-v696-export-provenance-en-generated",
+        "caption": "Native portfolio export preview with generated aliases in en.",
+        "sha256": "93abcd4a35531a5387a13261acb06b283eef80d356375309219f68838ed59b13"
+      },
+      {
+        "test": "fr164ps-v696-export-provenance-en-authored",
+        "caption": "Native portfolio export preview with manually entered names in en.",
+        "sha256": "32075810171e2509c44b340ad3583f4b7e0e5a29f0c32dfe86e9ff65483a8336"
+      },
+      {
+        "test": "fr164ps-v696-export-provenance-fa-generated",
+        "caption": "Native portfolio export preview with generated aliases in fa.",
+        "sha256": "79138ee19379590c2b035326ea841539c033aa05904a51498b4f9af7b0c6b67f"
+      },
+      {
+        "test": "fr164ps-v696-export-provenance-fa-authored",
+        "caption": "Native portfolio export preview with manually entered names in fa.",
+        "sha256": "7aa52167b230124cc0b0ee6e64128c505dacdc84a50ca1b3385df7baaa187b76"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T10:08:50.405064+00:00"
+}
