@@ -1041,7 +1041,7 @@ function componentsPage(){
   menu.style.cssText='position:fixed;z-index:2147483640;left:'+Math.max(0,Math.min(innerWidth-245,e.clientX))+'px;top:'+Math.max(0,Math.min(innerHeight-300,e.clientY))+'px;padding:8px;background:white;border:1px solid #c7d7df;box-shadow:0 6px 16px #0003;direction:rtl';
   const actions=object.type==='custom'?V.editor.componentContextActions():null;
   const common='<button type="button" data-v13-action="clipboard-copy">کپی آبجکت · Ctrl+C</button>'+
-   '<button type="button" data-v13-action="clipboard-cut">برش آبجکت · Ctrl+X</button>'+
+   '<button type="button" data-v13-action="clipboard-cut" '+(V.editor.canCutContextSelection?.()?'':'disabled')+'>برش آبجکت · Ctrl+X</button>'+
    '<button type="button" data-v13-action="clipboard-paste" '+(V.editor.canPasteObjects?.()?'':'disabled')+'>چسباندن آبجکت · Ctrl+V</button>'+
    '<button type="button" data-v236-paste-text>چسباندن متن از کلیپ‌بورد</button>'+
    '<div class="v236-context-separator"></div>';

@@ -2461,11 +2461,17 @@
     return V.nsp?.effectiveDefinitions?.().find(d=>d.id===id&&d.nspStatus==='published')||
       (state.customComponents||[]).find(d=>d.id===id&&!d.nspBase);
   }
-  function v231CopyObjects(c,cut=false){
-    if(!c||locked(c))return false;
+  function v231ClipboardSelection(c){
+    if(!c||locked(c))return [];
     const keys=new Set(expandBlocks(c,expandGroups(c,selectedTokens(c))));
-    const list=documentFor(c).objects.filter(o=>keys.has(objectToken(o)));
-    if(!list.length||list.some(o=>!ownObject(c,o))||cut&&list.some(o=>objectLocked(c,o)))return false;
+    return documentFor(c).objects.filter(o=>keys.has(objectToken(o)));
+  }
+  function v231ClipboardSelectionAllowed(c,list,cut){
+    return list.length>0&&list.every(o=>ownObject(c,o)&&(!cut||!objectLocked(c,o)));
+  }
+  function v231CopyObjects(c,cut=false){
+    const list=v231ClipboardSelection(c);
+    if(!v231ClipboardSelectionAllowed(c,list,cut))return false;
     const ids=v231CascadeIds(c,list);
     const originals=objects(c,true).filter(o=>ids.has(o.id));
     if(!originals.length)return false;
@@ -4183,6 +4189,7 @@
   V.editor.runComponentAction=function(action){
    if(V.editor.componentContextActions()?.[action==='duplicate'?'duplicate':'remove'])mutate(E.current,action);
   };
+  V.editor.canCutContextSelection=function(){const c=E.current;return v231ClipboardSelectionAllowed(c,v231ClipboardSelection(c),true);};
   V.editor.selectContextObject=function(token,keepViewport=false){
    const c=E.current;if(!c||c.type!=='page'||!documentFor(c).objects.some(o=>objectToken(o)===token))return false;
    if(!selectedTokens(c).includes(token))setSelection(c,[token],token);

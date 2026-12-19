@@ -45,7 +45,7 @@ function onContext(e){
  const common='<div class="v241-context-title">آبجکت · '+esc(obj.name||obj.type)+'</div>'+
   (isText?btn('data-v241-object-all','انتخاب همهٔ متن · Ctrl+A'):'')+
   btn('data-v13-action="clipboard-copy"','کپی آبجکت · Ctrl+C')+
-  btn('data-v13-action="clipboard-cut"','برش آبجکت · Ctrl+X')+
+  btn('data-v13-action="clipboard-cut"','برش آبجکت · Ctrl+X',V.editor?.canCutContextSelection?.()?'':'disabled')+
   btn('data-v13-action="clipboard-paste"','چسباندن آبجکت · Ctrl+V',V.editor?.canPasteObjects?.()?'':'disabled')+
   btn('data-v236-paste-text','چسباندن متن از کلیپ‌بورد')+rule;
  const extra=custom?
