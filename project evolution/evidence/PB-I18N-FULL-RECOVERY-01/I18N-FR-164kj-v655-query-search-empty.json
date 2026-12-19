@@ -1,0 +1,30 @@
+{
+  "checkpoint": "FR-164kj",
+  "product": "e750abcba8e99871d7e542a6adb3009494346a09",
+  "description": "V654 displayed No saved queries when filtering out two existing synthetic saved queries. V655 uses separate no-results wording in EN and FA; true-empty remains unchanged. Mixed-name search and clearing were actual browser operations; locale preserved input and did not update SQLite.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V655",
+    "contractMockOfficeHTTP": true,
+    "filterMatchesMixedAuthorNames": true,
+    "searchRetainedAcrossLocale": true,
+    "clearRestoredBothRows": true,
+    "sqliteUnchanged": true,
+    "noMatchesEN": "No queries match your search.",
+    "noMatchesFA": "هیچ کوئری با جست‌وجو مطابقت ندارد.",
+    "screenshots": [
+      {
+        "test": "fr164kj-v655-query-search-empty-fa",
+        "caption": "Actual Persian query search with two saved rows and no matching result.",
+        "sha256": "63cdc1a1177026ccc94d1d09c68b77710569b59969b23cc079e603c11cc3db15"
+      },
+      {
+        "test": "fr164kj-v655-query-search-empty-en",
+        "caption": "Actual English query search with existing rows but no result matching search.",
+        "sha256": "687f80bee50d41c355cbe7e8c81cc83b114b676caa30da1521d072983ae90abe"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T00:33:13.254Z"
+}
