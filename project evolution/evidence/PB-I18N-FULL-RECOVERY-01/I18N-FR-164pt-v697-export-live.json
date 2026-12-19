@@ -1,0 +1,67 @@
+{
+  "checkpoint": "FR-164pt",
+  "product": "868971e0ad85f713d93220a9ffb72e9239471a81",
+  "scope": "isolated Chromium and synthetic SQLite",
+  "description": "V696 kept English export detail under a Persian localized modal shell after a live switch. V697 presents both localized texts to the same hosted interaction and updates the detail without remounting. EN→FA→EN tested for generated and manually authored names. Cancellation produced no download; confirmation produced one scoped file with exact raw names. SQLite did not change. FR-164 stays open.",
+  "baseline": {
+    "actualBrowser": true,
+    "exactRuntime": "V696",
+    "confirmedMixedLanguageAfterLiveLocaleSwitch": true,
+    "SQLiteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164pt-v696-export-live-en",
+        "caption": "Native scoped export modal before live locale switch.",
+        "sha256": "5bf89626a62b3733eb57ea83143ca5f6207c49df996f737701c0534867004273"
+      },
+      {
+        "test": "fr164pt-v696-export-live-fa",
+        "caption": "Same native open modal in Persian retains the original English detail text.",
+        "sha256": "71c85f1e89cfce17b9c3769dbbedcb51854e984352fef3badfce66be9825ac3c"
+      }
+    ]
+  },
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V697",
+    "sameDialogContentFollowsLiveLocale": true,
+    "cancelAndConfirmPreserved": true,
+    "rawNamesManifestUnchanged": true,
+    "SQLiteUnchanged": true,
+    "cases": [
+      {
+        "generated": true,
+        "outcome": "canceled",
+        "noDownload": true
+      },
+      {
+        "generated": false,
+        "outcome": "downloaded-once",
+        "filename": "NSP_Portfolio_پورتفولیو 49_V697.json"
+      }
+    ],
+    "screenshots": [
+      {
+        "test": "fr164pt-v697-export-live-en-generated",
+        "caption": "Actual open native export modal in English.",
+        "sha256": "dbd611991736fb5f6c2a9657e0798024c0c7a9460d3f2649b60afc66096b1c0a"
+      },
+      {
+        "test": "fr164pt-v697-export-live-fa-generated",
+        "caption": "Same live native modal in Persian, no English system detail.",
+        "sha256": "aef3ac768daa5c68fbd8c7b6190e58c3031eea841c67fb1181fe909dd8632c37"
+      },
+      {
+        "test": "fr164pt-v697-export-live-en-authored",
+        "caption": "Actual open native export modal in English.",
+        "sha256": "72eb2275e9f6929ccb59c622f42a46dd6dc654e505b268aac8290e4da46e7391"
+      },
+      {
+        "test": "fr164pt-v697-export-live-fa-authored",
+        "caption": "Same live native modal in Persian, no English system detail.",
+        "sha256": "588a10e93657dcc998963fcd167ffcd46932cd80374605ef883b2f19b2d51dd5"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T10:20:37.761615+00:00"
+}
