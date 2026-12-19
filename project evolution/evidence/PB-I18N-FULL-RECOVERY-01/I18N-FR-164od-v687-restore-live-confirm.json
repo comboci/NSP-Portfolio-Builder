@@ -1,0 +1,39 @@
+{
+  "checkpoint": "FR-164od",
+  "product": "270157d87d392785dc6577563c006afd3aa8d238",
+  "description": "V687 native authenticated Chromium and isolated SQLite verified FA-to-EN while restore remained open, no writes or backup before explicit confirmer, successful restoration of the authored mixed-language title, exactly one additional safety backup while original backup retained, and workspace title visible after actual browser reload matched SQLite.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V687",
+    "restoreDialogStayedOpenOnLanguageSwitch": true,
+    "englishBodyFollowsLanguage": true,
+    "noPreconfirmationWriteOrBackup": true,
+    "confirmedRestorePreservedAuthoredMixedLanguageTitle": true,
+    "oneAdditionalBackupAndOriginalRetained": true,
+    "sqliteAndActualReloadAgree": true,
+    "screenshots": [
+      {
+        "test": "fr164od-v687-demo-reset-restore-backup-en-warning",
+        "sha256": "151ab51b682a348ec6b04c235aa160103462220a2284fc847b6eba2db6340543"
+      },
+      {
+        "test": "fr164od-v687-demo-reset-restore-backup-en-restored",
+        "sha256": "0bcd7ef2692b90ee228c4d670de458f25ac3d2981e9a66668c910177f94c5761"
+      },
+      {
+        "test": "fr164od-v687-demo-reset-restore-backup-fa-restore-confirm",
+        "sha256": "56f05648933e37e9344db50db1efe0c8a03e6c71e0e2fd38260a15e089062b16"
+      },
+      {
+        "test": "fr164od-v687-demo-reset-restore-backup-en-restore-confirm",
+        "sha256": "ab95854290c72b98a6f0ee37c850e51858988bbb2c36c2b184233732d3cc508b"
+      },
+      {
+        "test": "fr164od-v687-demo-reset-restore-backup-en-restored-after-reload",
+        "sha256": "2ce891506bf8327a4e37250055219c0aa9f27a87e004632d3904ff79065718be"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T07:11:22.551Z"
+}
