@@ -1,0 +1,28 @@
+{
+  "checkpoint": "FR-164kg",
+  "product": "00857dfa01bff9e03007d1f34a73f6dc8fe3bc35",
+  "description": "A real saved query from synthetic Office was bound and loaded. The EN edit form retained mixed name draft when switched to FA, then saved exactly the new name. Browser reloaded same query identity and same bound context; independent SQLite verified name, result snapshot and page data.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V653",
+    "contractMockOfficeHTTP": true,
+    "preservedFormDraftAcrossLocale": true,
+    "sameQueryAndHotelContextIdAfterReload": true,
+    "storedSnapshotAndPagesUnchanged": true,
+    "sqliteQueryNameSaved": true,
+    "screenshots": [
+      {
+        "test": "fr164kg-v653-query-linked-rename-en",
+        "caption": "Actual editing form with changed authored query name before saving.",
+        "sha256": "65a0fe8e6e011023eadd57ebb70da858aa3f30c96af0330d1c0b87247839dad2"
+      },
+      {
+        "test": "fr164kg-v653-query-linked-rename-fa",
+        "caption": "Persisted cross-language rename, same independently checked binding and SQLite page state.",
+        "sha256": "f1fe6520c69505e44117661665630162af65a3f12bcff9774f73bd572a2320e4"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T00:24:50.436Z"
+}
