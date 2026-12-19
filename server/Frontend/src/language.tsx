@@ -419,6 +419,7 @@ const words:Record<string,string>={
  "عنوان سند:": "Document title:",
  "دریافت فایل پروژه JSON": "Download project JSON",
  "بازنشانی نسخه آزمایشی": "Reset demo",
+ "بازنشانی فضای کاری به داده‌های نمونه": "Reset workspace to demo data",
  "دربارهٔ آیکون‌ها": "About icons",
  "بازیابی پشتیبان": "Restore backup",
  "پشتیبان نام‌گذاری‌شده": "Named backup",
