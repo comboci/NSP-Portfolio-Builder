@@ -4005,12 +4005,15 @@
     if(!r)return false;
     if(locked(c)){alert('ابتدا قفل این صفحه را باز کنید.');return false;}
     const owner=state,revision=V.workspaceRevision;
-    const answer=await prompt('نام جدید صفحه:',r.title||'صفحه');
+    // Match the thumbnail without rewriting a valid automatic-name marker.
+    const english=(document.body.getAttribute('lang')||'').toLowerCase().startsWith('en');
+    const displayName=(english?pbEnglishDefaultName('page',id,r.title,r.pbDefaultName):null)??(r.title||(english?'Page':'صفحه'));
+    const answer=await prompt('نام جدید صفحه:',displayName);
     if(answer===null||owner!==state||revision!==V.workspaceRevision||record(c)!==r||
        tab!=='visual'||V.pageEditScope!=='project'||V.saveBlocked||V.saveError||V.persistencePending)return false;
     const name=answer.trim();
     if(!name){alert('نام صفحه نمی‌تواند خالی باشد.');return false;}
-    if(name===r.title)return true;
+    if(name===r.title||name===displayName)return true;
     // A right-click rename targets the indicated page, not the open canvas.
     // Preserve existing inline edits and record the rename in that page's history.
     finishInline(true,false);
