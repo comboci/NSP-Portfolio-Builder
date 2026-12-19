@@ -1,0 +1,39 @@
+{
+  "checkpoint": "FR-164mp",
+  "product": "ce4e4fb8d3a73da016a42f541c1301aeceefbbc5",
+  "description": "Actual 390×844 mobile-width native Chromium in English/Persian: language menu bounds remain inside viewport, both autonyms visible, Escape returns focus and re-opening/selecting the alternate language works without any SQLite change. Evidence-only checkpoint; the rest of FR-164 remains open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V680",
+    "languageDropdownCases": [
+      {
+        "mode": "en",
+        "keyboardOpenEscapeCancel": true,
+        "linkAutonymsPreserved": true,
+        "viewportWidth": 390,
+        "popoverNotClipped": true,
+        "sqliteUnchanged": true
+      },
+      {
+        "mode": "fa",
+        "keyboardOpenEscapeCancel": true,
+        "linkAutonymsPreserved": true,
+        "viewportWidth": 390,
+        "popoverNotClipped": true,
+        "sqliteUnchanged": true
+      }
+    ],
+    "screenshots": [
+      {
+        "test": "fr164mp-v680-language-dropdown-narrow-en",
+        "sha256": "a0ec2152c88bbad77ebf4f556737716f6ed7ebd87c4b3997468ea9c73a88d70a"
+      },
+      {
+        "test": "fr164mp-v680-language-dropdown-narrow-fa",
+        "sha256": "156a149a0ec6fb1a96d0805529e501fa6cf35ba1615bec5da0a046c25aa48036"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T04:58:37.989Z"
+}
