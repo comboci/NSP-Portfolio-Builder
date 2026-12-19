@@ -1,0 +1,43 @@
+{
+  "checkpoint": "FR-164mi",
+  "product": "7f6dad1362a8f10cf38194682438c92fbbe66c12",
+  "description": "V677 actual UI revision comparison title remained Persian in English. V678 tested actual duplicate, edit of width, independent SQLite revision v1→v2, then native comparison in EN and FA with localized headings and frame change terms. Authored custom name unchanged; viewing the diff left SQLite unchanged. Scope is the registry comparison; separate designer frame chrome remains unverified/unfixed.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V678",
+    "revisionCases": [
+      {
+        "mode": "en",
+        "authoredNamePreserved": true,
+        "reportDir": "ltr",
+        "dialogTitle": "Compare revisions: Hotel Names — آزمایش نسخه",
+        "englishHeading": true
+      },
+      {
+        "mode": "fa",
+        "authoredNamePreserved": true,
+        "reportDir": "rtl",
+        "dialogTitle": "مقایسهٔ نسخه‌های Hotel Names — آزمایش نسخه",
+        "englishHeading": false
+      }
+    ],
+    "independentDbRevisionFrom": 1,
+    "independentDbRevisionTo": 2,
+    "actualWidthChange": true,
+    "comparisonReadOnlySqlite": true,
+    "screenshots": [
+      {
+        "test": "fr164mh-v678-component-revision-compare-en",
+        "caption": "Actual component revision comparison after a real synthetic width edit.",
+        "sha256": "5e0ca12e58572e5a3a7668af5e937bc4c14584f00590248ae6d0dbc683a22552"
+      },
+      {
+        "test": "fr164mh-v678-component-revision-compare-fa",
+        "caption": "Actual component revision comparison after a real synthetic width edit.",
+        "sha256": "285ff7bd04b001889caf94fa078a284c0f6cb8569f278eb2ace2707537cbe815"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T04:00:20.321Z"
+}
