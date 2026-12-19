@@ -1,0 +1,24 @@
+{
+  "checkpoint": "FR-164nz",
+  "product": "1a9fa18bf1f86b7408f0d0513dc106582a3207d6",
+  "description": "V685 native Chromium reproduced stale English body after live EN→FA; title and direction reacted but the body had already been translated before the React render. V686 passes the stable original message into the existing dialog translation path and preserves the exact English message through its catalog. Native EN→FA→EN while the same dialog remained open translated the body, Escape restored focus, and SQLite revision/payload and backup IDs stayed identical.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V686",
+    "englishToPersianToEnglishWhileOpen": true,
+    "persianBodyLocalized": true,
+    "persistedWorkspaceAndBackupUntouched": true,
+    "screenshots": [
+      {
+        "test": "fr164nz-v686-reset-live-locale-en",
+        "sha256": "207755e8b080df4571f90bbf7eef974b2b9c9d3a57ba24ce82701020b540a24d"
+      },
+      {
+        "test": "fr164nz-v686-reset-live-locale-fa",
+        "sha256": "a4ca6de29e055bface83bb9803967b2894deb2755417f84583a46a8b2891bee4"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T07:03:46.247Z"
+}
