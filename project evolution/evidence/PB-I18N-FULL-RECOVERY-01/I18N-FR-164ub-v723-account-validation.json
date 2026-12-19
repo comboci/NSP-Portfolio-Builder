@@ -1,0 +1,41 @@
+{
+  "task": "I18N-FR-164",
+  "related": "I18N-FR-032",
+  "status": "IN_PROGRESS",
+  "testedVersion": "723.0.0",
+  "exactProduct": "b813ec2144e5da69a5d87e08850a663a3e438fb9",
+  "chromium": "156.0.8078.149",
+  "cases": [
+    {
+      "locale": "en",
+      "messages": [
+        "Enter your current password.",
+        "Enter a new password."
+      ],
+      "screenshot": "v723-account-required-0-en.png"
+    },
+    {
+      "locale": "fa",
+      "messages": [
+        "رمز فعلی را وارد کنید.",
+        "رمز جدید را وارد کنید."
+      ],
+      "screenshot": "v723-account-required-1-fa.png"
+    },
+    {
+      "locale": "en",
+      "messages": [
+        "Enter your current password.",
+        "Enter a new password."
+      ],
+      "screenshot": "v723-account-required-2-en.png"
+    }
+  ],
+  "authenticatedIsolatedFixture": true,
+  "preSubmitNoErrorsOnLanguageChange": true,
+  "shortDraftRetained": true,
+  "shortHintLiveLocalized": true,
+  "passwordChangeRequests": [],
+  "sqliteUnchangedAfterLogin": true,
+  "scope": "Authenticated standalone account form in a fresh loopback-only fixture. Tested blank required messages and a deliberately too-short synthetic draft, without sending a change-password request."
+}
