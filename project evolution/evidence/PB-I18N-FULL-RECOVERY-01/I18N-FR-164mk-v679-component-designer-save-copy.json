@@ -1,0 +1,40 @@
+{
+  "checkpoint": "FR-164mk",
+  "product": "567674266d2355ef5db5cd6d1e0f702296e716d9",
+  "description": "Actual English localized Save with a new name prompt canceled without SQLite write. Live Persian save persisted one distinct synthetic component ID revision 1 while leaving the original component row and frame dimensions unchanged. No source changes and no wider FR-164 completion.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V679",
+    "saveCopyCases": [
+      {
+        "mode": "en",
+        "nativeCancelReadOnly": true
+      },
+      {
+        "mode": "fa",
+        "sqliteCopyConfirmed": true,
+        "distinctId": true,
+        "originalUnchanged": true
+      }
+    ],
+    "screenshots": [
+      {
+        "test": "fr164mk-v679-component-designer-save-copy-en",
+        "caption": "Actual English Save with a new name prompt for a synthetic component.",
+        "sha256": "ebc9d45b2e81680cf703de24343c4e5b8c3f1dfbece28404f8db8cf4657bf5e6"
+      },
+      {
+        "test": "fr164mk-v679-component-designer-save-copy-fa",
+        "caption": "Actual Persian Save with a new name prompt with authored synthetic name.",
+        "sha256": "2fb9bb9d1ca5462db8e0fe3683ce883e55e3a6ce7b67bc27da7e85a1637cf2d2"
+      },
+      {
+        "test": "fr164mk-v679-component-designer-save-copy-persisted",
+        "caption": "Actual accepted Persian save-with-new-name, after independent SQLite confirmation.",
+        "sha256": "80b490ec1a2714d27a33cec5f9b8edb4109bd9418a56ab893ece8b3e81b96231"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T04:23:33.233Z"
+}
