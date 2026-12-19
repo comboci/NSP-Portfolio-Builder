@@ -1,0 +1,63 @@
+{
+  "checkpoint": "FR-164lx",
+  "product": "78875c60dd4c423f2ed4746ca35ea5ad77579009",
+  "description": "Actual isolated Chromium synthetic PNG: singular result in English and Persian; zero/one selected with correct digits and text, actual checkbox and deletion-button enablement, selection persists through live locale change, then clear of selection only. Synthetic SQLite and source PNG bytes unchanged after setup. Delete never submitted.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V676",
+    "imageSelectionCases": [
+      {
+        "mode": "en",
+        "selected": 0,
+        "results": "1 image",
+        "label": "0 images selected",
+        "delete": "Delete selected (0)"
+      },
+      {
+        "mode": "en",
+        "selected": 1,
+        "results": "1 image",
+        "label": "1 image selected",
+        "delete": "Delete selected (1)"
+      },
+      {
+        "mode": "fa",
+        "selected": 1,
+        "results": "۱ تصویر",
+        "label": "۱ تصویر انتخاب‌شده",
+        "delete": "حذف انتخاب‌شده (۱)"
+      },
+      {
+        "mode": "fa",
+        "selected": 0,
+        "results": "۱ تصویر",
+        "label": "۰ تصویر انتخاب‌شده",
+        "delete": "حذف انتخاب‌شده (۰)"
+      },
+      {
+        "mode": "en",
+        "selected": 0,
+        "results": "1 image",
+        "label": "0 images selected",
+        "delete": "Delete selected (0)"
+      }
+    ],
+    "sqliteUnchangedAfterUpload": true,
+    "binaryUnchanged": true,
+    "deleteInvoked": false,
+    "screenshots": [
+      {
+        "test": "fr164lx-v676-image-selection-en",
+        "caption": "Actual Image Library singular selection and enabled Delete in English.",
+        "sha256": "094ac682c0c21c944f149bc398f079177d55a62a7627ec3f16ccd12b95e3c534"
+      },
+      {
+        "test": "fr164lx-v676-image-selection-fa",
+        "caption": "Same selection retained through live Persian switch.",
+        "sha256": "2956dffb2ddd5b328275ac365a4f00173a86b8bdb97cf993d9fca98e5aa1b071"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T03:11:31.454Z"
+}
