@@ -1,0 +1,26 @@
+{
+  "checkpoint": "FR-164na",
+  "product": "421c697298d6a73586f38d1c92676f9d8cf58d19",
+  "description": "Native same-tab same-ID named restore: cancel retained whole-page clipboard, approved replacement cleared the pre-restore clipboard, stale page absent in independent SQLite PB_Page and a fresh restored-page Copy/Paste worked. Historical V333 defect not reproduced on V681; no product change.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V681",
+    "sameTabAndWorkspaceBeforeReload": true,
+    "cancelKeptWholePageClipboard": true,
+    "sameIdRestoreRemovedPriorClipboard": true,
+    "freshCopyPasteStillWorks": true,
+    "staleMarkerAbsentFromSqlite": true,
+    "screenshots": [
+      {
+        "test": "fr164na-v681-restore-page-clipboard-stale-disabled",
+        "sha256": "66cf200c50a3c4c6f1f7d99ac177cb519225ff9d88b93a65c97ab754e06a82a3"
+      },
+      {
+        "test": "fr164na-v681-restore-page-clipboard-fresh-enabled",
+        "sha256": "ae31666b97e88840a83f301b4706f65836111c5b26c45b6fa935645b6494cb80"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T05:46:01.238Z"
+}
