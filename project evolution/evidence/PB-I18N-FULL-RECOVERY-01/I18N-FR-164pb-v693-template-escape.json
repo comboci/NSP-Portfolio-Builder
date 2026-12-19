@@ -1,0 +1,38 @@
+{
+  "checkpoint": "FR-164pb",
+  "product": "aded60723f2a395a6b714b24d8af904237551dfd",
+  "description": "Actual isolated Chromium at 390px proved pressing Escape cancels the unsaved Template subgroup prompt in both locales, a fresh default on reopening, and no SQLite writes. Immediate shadow-root focus after dialog became hidden was null; focus restoration is not verified and requires separate measurement. FR164 remains incomplete.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V693",
+    "escapeDismissedInBothLocales": true,
+    "reopenedWithFreshDefault": true,
+    "unchangedSqliteAfterBothEscapes": true,
+    "focusAfterEscapeFa": null,
+    "focusAfterEscapeEn": null,
+    "screenshots": [
+      {
+        "test": "fr164pb-v693-template-escape-en",
+        "caption": "",
+        "sha256": "ddb303f34ecda0cf64cd701dbc10c3c55a427170f3eed65e6d606010e662deb9"
+      },
+      {
+        "test": "fr164pb-v693-template-escape-fa",
+        "caption": "",
+        "sha256": "5c31b20685de8276430aba08859f51bbf425876d3f5068e44f223fe84ceec6ee"
+      },
+      {
+        "test": "fr164pb-v693-template-escape-fa-after",
+        "caption": "",
+        "sha256": "fbbe9269435fb32a86b8f51f038ac43750e802f9856b9f58a370e30541efac2b"
+      },
+      {
+        "test": "fr164pb-v693-template-escape-en-after",
+        "caption": "",
+        "sha256": "a1d7d57d6b3e8824ae10ead81d601931b638bd0e73e269e3c431ab02cc2b7def"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T08:36:25.807Z"
+}
