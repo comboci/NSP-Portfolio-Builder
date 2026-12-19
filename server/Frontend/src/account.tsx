@@ -1,8 +1,8 @@
 import enUS from 'antd/locale/en_US';
 import {t,LanguageButton,useLanguage} from './language';
-import {useLayoutEffect,useState} from 'react';
+import {useLayoutEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {Alert,Button,ConfigProvider,Form,Input,Popconfirm,Space,Typography} from 'antd';
+import {Alert,Button,ConfigProvider,Form,Input,Modal,Space,Typography} from 'antd';
 import type {ButtonProps} from 'antd';
 import faIR from 'antd/locale/fa_IR';
 import {StyleProvider,createCache} from '@ant-design/cssinjs';
@@ -22,6 +22,23 @@ function passwordVisibilityIcon(visible:boolean){
 }
 function Account(){
  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[form]=Form.useForm();
+ const [signoutOpen,setSignoutOpen]=useState(false);
+ const signoutTrigger=useRef<HTMLButtonElement|null>(null),returnSignoutFocus=useRef(false);
+ function dismissSignout(){
+  if(busy)return;
+  returnSignoutFocus.current=true;
+  setSignoutOpen(false);
+ }
+ function restoreSignoutFocus(open:boolean){
+  if(open||!returnSignoutFocus.current)return;
+  returnSignoutFocus.current=false;
+  // Ant sees the shadow host as document.activeElement. Only reclaim focus
+  // if it stayed in this dismissing dialog or there is no other target.
+  const active=shadow.activeElement;
+  const trigger=signoutTrigger.current;
+  if(trigger?.isConnected&&!trigger.disabled&&(!active||portals.contains(active)))trigger.focus({preventScroll:true});
+ }
+
  async function post(path:string,values:unknown){return fetch(new URL('./api/v1/auth/'+path,base),{method:'POST',credentials:'same-origin',mode:'same-origin',redirect:'error',headers:{'Content-Type':'application/json','X-NSP-Write':'1'},body:JSON.stringify(values)});}
  async function submit(values:Record<string,string>){
   if(busy)return;setBusy(true);setError('');
@@ -38,7 +55,13 @@ function Account(){
    {login?<><Form.Item name="userName" label={t('نام کاربری')} rules={[{required:true,message:t('نام کاربری را وارد کنید.')},{max:128}]}><Input autoComplete="username" maxLength={128} autoFocus/></Form.Item><Form.Item name="password" label={t('رمز عبور')} rules={[{required:true,message:t('رمز عبور را وارد کنید.')},{max:256}]}><Input.Password iconRender={passwordVisibilityIcon} autoComplete="current-password" maxLength={256}/></Form.Item></>:<><Typography.Paragraph>{t('تغییر رمز اختیاری است. رمز جدید باید حداقل ۱۲ نویسه داشته باشد و با رمز فعلی متفاوت باشد.')}</Typography.Paragraph><Form.Item name="currentPassword" label={t('رمز فعلی')} rules={[{required:true,message:t('رمز فعلی را وارد کنید.')}]}><Input.Password iconRender={passwordVisibilityIcon} autoComplete="current-password" maxLength={256}/></Form.Item><Form.Item name="newPassword" label={t('رمز جدید')} dependencies={['currentPassword']} rules={[{required:true,message:t('رمز جدید را وارد کنید.')},{min:12,max:256,message:t('رمز باید بین ۱۲ تا ۲۵۶ نویسه باشد.')},({getFieldValue})=>({validator:(_rule,value)=>!value||value!==getFieldValue('currentPassword')?Promise.resolve():Promise.reject(Error(t('رمز جدید باید متفاوت باشد.')))})]}><Input.Password iconRender={passwordVisibilityIcon} autoComplete="new-password" maxLength={256}/></Form.Item></>}
    <Button type="primary" htmlType="submit" loading={busy} block>{login?t('ورود'):t('تغییر رمز')}</Button>
   </Form>
-  {!login&&<Space style={{marginTop:16}}><Button href={base.href} disabled={busy}>{t('بازگشت')}</Button><Popconfirm title={t('از حساب کاربری خارج شوید؟')} okText={t('خروج')} cancelText={t('انصراف')} onConfirm={logout}><Button danger disabled={busy}>{t('خروج')}</Button></Popconfirm></Space>}
+  {!login&&<Space style={{marginTop:16}}><Button href={base.href} disabled={busy}>{t('بازگشت')}</Button><Button danger disabled={busy} aria-haspopup="dialog" aria-expanded={signoutOpen} onClick={event=>{
+   signoutTrigger.current=event.currentTarget instanceof HTMLButtonElement?event.currentTarget:null;returnSignoutFocus.current=false;setSignoutOpen(true);
+  }}>{t('خروج')}</Button>
+  <Modal open={signoutOpen} title={t('از حساب کاربری خارج شوید؟')} getContainer={()=>portals}
+   maskClosable={false} focusTriggerAfterClose={false} afterOpenChange={restoreSignoutFocus}
+   onCancel={dismissSignout} onOk={()=>{setSignoutOpen(false);void logout();}}
+   okText={t('خروج')} cancelText={t('انصراف')} okButtonProps={{danger:true}}/></Space>}
  </main>;
 }
 const styleCache=createCache();
