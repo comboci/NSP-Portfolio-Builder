@@ -574,11 +574,28 @@
   '<path d="m4 7 9-4 9 4-9 4z" fill="#B5E5C2" stroke="#3B9583"/>'+
   '<path d="m4 12 9 4 9-4M4 17l9 4 9-4" stroke="#D2F4E3" stroke-width="2.7" stroke-linejoin="round"/>'+
   '<path d="m4 12 9 4 9-4M4 17l9 4 9-4" stroke="#407F74" stroke-width=".8" stroke-linejoin="round"/></svg>';
- function treeNode(g,depth=0){
-  if(depth>40)return '';
+ function templateSearchMatches(t,query){
+  return !query||[t.name,groupPath(t.categoryId).join(' '),groupPath(t.categoryId,true).join(' ')]
+   .join(' ').toLocaleLowerCase().includes(query);
+ }
+ function matchingSearchGroups(query,matchingTemplates){
+  if(!query)return null;
+  const byId=new Map(groups().map(g=>[g.id,g])),visible=new Set();
+  const includeBranch=id=>{
+   for(let g=byId.get(id);g&&!visible.has(g.id);g=byId.get(g.parentId))visible.add(g.id);
+  };
+  for(const g of groups()){
+   const names=[groupPath(g.id).join(' '),groupPath(g.id,true).join(' ')];
+   if(names.some(name=>name.toLocaleLowerCase().includes(query)))includeBranch(g.id);
+  }
+  for(const t of matchingTemplates)includeBranch(t.categoryId);
+  return visible;
+ }
+ function treeNode(g,depth=0,search=null){
+  if(depth>40||(search&&!search.groups.has(g.id)))return '';
   const children=groups().filter(child=>child.parentId===g.id);
   const leaves=templates().filter(t=>t.categoryId===g.id);
-  const expanded=expandedGroups.has(g.id)||!!searchQuery.trim();
+  const expanded=expandedGroups.has(g.id)||!!search;
   const active=filter===g.id;
   const id=html(g.id),label=html(g.name),nameAttr=groupNameAttribute(g.name,systemGroupDisplayEn(g));
   const toggle=children.length||leaves.length
@@ -594,8 +611,8 @@
    '<button type="button" data-v137-action="move-group" data-v137-id="'+id+'">انتقال گروه</button>'+
    '<button type="button" class="v206-danger" data-v137-action="delete-group" data-v137-id="'+id+'">حذف گروه خالی</button></div></details></div>';
   if(!expanded)return '<div class="v206-branch">'+row+'</div>';
-  const nested=children.map(child=>treeNode(child,depth+1)).join('')+
-   leaves.filter(t=>!searchQuery.trim()||[t.name,groupPath(g.id).join(' '),groupPath(g.id,true).join(' ')].join(' ').toLocaleLowerCase().includes(searchQuery.trim().toLocaleLowerCase()))
+  const nested=children.map(child=>treeNode(child,depth+1,search)).join('')+
+   leaves.filter(t=>!search||search.templates.has(t.id))
    .map(t=>{
     const tid=html(t.id),tname=html(t.name);
     return '<div class="v214-tree-template-row" data-v210-drop-kind="template" data-v210-drop-id="'+tid+'" style="--v206-depth:'+(depth+1)+'">'+
@@ -636,8 +653,9 @@
   initTree();
   if(filter!=='all'&&!group(filter))filter='all';
   const selected=filter==='all'?null:group(filter),query=searchQuery.trim().toLocaleLowerCase();
-  const shown=templates().filter(t=>(filter==='all'||groupWithin(t.categoryId,filter))&&
-   (!query||[t.name,groupPath(t.categoryId).join(' '),groupPath(t.categoryId,true).join(' ')].join(' ').toLocaleLowerCase().includes(query)));
+  const matchingTemplates=templates().filter(t=>templateSearchMatches(t,query));
+  const search=query?{groups:matchingSearchGroups(query,matchingTemplates),templates:new Set(matchingTemplates.map(t=>t.id))}:null;
+  const shown=matchingTemplates.filter(t=>filter==='all'||groupWithin(t.categoryId,filter));
   const cards=shown.slice(0,30).map(templateCard).join('');
   const faSelected=selected?groupPath(selected.id).join(' / '):'',enSelected=selected?groupPath(selected.id,true).join(' / '):'';
   return '<section class="v206-library" aria-label="کتابخانه قالب‌های صفحه">'+
@@ -648,7 +666,7 @@
     '<details class="v206-small-menu v211-root-menu"><summary data-pb-template-menu-trigger title="عملیات گروه‌بندی" aria-label="عملیات گروه‌بندی">•••</summary>'+
     '<div class="v206-pop" data-pb-template-menu-items><button type="button" data-v137-action="add-group" data-v137-id="">＋ گروه اصلی جدید</button></div></details></div>'+
     '<button type="button" class="v206-tree-all '+(filter==='all'?'v206-current':'')+'" data-v137-action="select-group" data-v137-id="all"><span class="v213-all-label">'+v213LibraryIcon+'<span data-pb-template-group-chrome>همهٔ قالب‌ها</span></span><small>'+templates().length+'</small></button>'+
-    '<div class="v206-tree-scroll">'+groups().filter(g=>!g.parentId).map(g=>treeNode(g)).join('')+'</div></aside>'+
+    '<div class="v206-tree-scroll">'+groups().filter(g=>!g.parentId).map(g=>treeNode(g,0,search)).join('')+'</div></aside>'+
    '<main class="v206-gallery" aria-label="قالب‌های گروه انتخاب‌شده">'+
     '<div class="v206-gallery-header"><div><strong'+(selected?groupNameAttribute(faSelected,enSelected):' data-pb-template-group-chrome')+'>'+(selected?html(faSelected):'همهٔ قالب‌ها')+'</strong>'+
     '<p class="muted" data-pb-template-visible-count="'+shown.length+'" data-pb-template-count-scope="'+(selected?'group':'library')+'">'+shown.length.toLocaleString('fa-IR')+' قالب'+(selected?' در این شاخه و زیرشاخه‌هایش':' در کتابخانه')+'</p></div></div>'+
