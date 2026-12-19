@@ -1,0 +1,28 @@
+{
+  "checkpoint": "FR-164kx",
+  "product": "98654289475dd77f1705a1e1ecb9e0b779ee8cd0",
+  "description": "V662 native graphics diagnostics exposed required textOverflowY warning in Persian in English. V663 localizes that exact system warning only, preserving object ID and canonical JSON and SQLite, tested in both languages. Text width remains NOT_RUN.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V663",
+    "textHeightWarningLocalized": true,
+    "originalObjectId": true,
+    "canonicalJsonUnchanged": true,
+    "sqliteUnchanged": true,
+    "textWidthWarning": "NOT_RUN",
+    "screenshots": [
+      {
+        "test": "fr164kx-v663-graphics-text-height-en",
+        "caption": "The actual text-height warning in English with its original object identifier.",
+        "sha256": "81d20f0667eb85f15061fd936a75b259edca1885bce647e2c060899c7d280589"
+      },
+      {
+        "test": "fr164kx-v663-graphics-text-height-fa",
+        "caption": "The original Persian warning and object identifier are preserved.",
+        "sha256": "bd3a7bcf56a5b4e2064b4deda6c1ea2876de78742e600ae59e5906c214a3f8e4"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T01:15:10.967Z"
+}
