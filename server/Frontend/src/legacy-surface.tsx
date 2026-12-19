@@ -333,6 +333,10 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
     const warning=/^عنصر «(.*)» وارد حاشیهٔ امن (\d+(?:\.\d+)?) میلی‌متری شده است\.$/.exec(value);
     if(warning)return 'Object “'+warning[1]+'” extends into the '+warning[2]+' mm safe margin.';
    }
+   if(parent.dataset.ge09Issue==='textOverflowY'){
+    const overflow=/^متن عنصر «(.*)» از ارتفاع کادر محلی عبور کرده است\.$/.exec(value);
+    if(overflow)return 'Text in object “'+overflow[1]+'” exceeds its frame height.';
+   }
    if(parent.dataset.ge09Issue==='missingImage'){
     const missing=/^تصویر «(.*)» در کتابخانهٔ همین پروژه یا کتابخانهٔ عمومی پیدا نشد\.$/.exec(value);
     if(missing)return 'Image “'+missing[1]+'” was not found in the project or public library.';
