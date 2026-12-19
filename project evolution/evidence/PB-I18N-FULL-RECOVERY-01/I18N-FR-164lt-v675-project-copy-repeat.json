@@ -1,0 +1,37 @@
+{
+  "checkpoint": "FR-164lt",
+  "product": "9f872ce109da06783bba5a052c4bfc2dd434fd60",
+  "description": "V675 isolated native Chromium and SQLite: create a Project copy in EN, a second copy in FA, verify both known generated suffixes in each locale, then manual Rename discards copy provenance and preserves the exact authored name. Original source and locale-only SQLite state unchanged. Evidence only.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V675",
+    "repeatCopyAcrossLocalesVerified": true,
+    "manualRenameDiscardsCopyProvenance": true,
+    "untouchedSourceProject": true,
+    "sqliteUnchangedWhileSwitchingLanguage": true,
+    "screenshots": [
+      {
+        "test": "fr164lt-v675-project-copy-repeat-en",
+        "caption": "Real generated copy suffix in English, with an authored look-alike already in the source title.",
+        "sha256": "f8ccc81be4b7c13c0319986d13e1f0a4aeb1702545187006325194ed5e3e0832"
+      },
+      {
+        "test": "fr164lt-v675-project-copy-repeat-fa",
+        "caption": "Generated suffix becomes Persian after live locale switch; authored English substring still exact.",
+        "sha256": "2cbbf9bdd51da3ebd8b0e604e2f61aecc758abc7d3f4a508a20017faa4c98c9e"
+      },
+      {
+        "test": "fr164lt-v675-project-copy-repeat-two",
+        "caption": "Actual two generated copy suffixes translated while preserving the original custom name.",
+        "sha256": "a09340e2d755afa2c258017fb93546c5d2fa5d5bef664462b2a5fd85a9e07286"
+      },
+      {
+        "test": "fr164lt-v675-project-copy-repeat-rename",
+        "caption": "The real renamed project preserves its manually authored Persian suffix.",
+        "sha256": "1a2523f85a49b0cda5263ee6284e430a837a78310b4f53cbfecb8c0df837632a"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T02:51:48.199Z"
+}
