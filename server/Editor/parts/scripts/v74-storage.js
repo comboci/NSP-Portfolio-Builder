@@ -562,7 +562,7 @@ async function restore(payload,confirmed=false){
  if(restoreFailure)throw restoreFailure;
  return committed;
 }
-reset=async function(){if(!await recoveryConfirm(recoveryText('تمام داده‌های فعلی برنامه بازنشانی شوند؟ نسخهٔ قبلی پیش از تغییر پشتیبان‌گیری می‌شود.','Reset all current workspace data? A backup will be created before the reset.')))return;try{await restore(JSON.stringify(v13NormalizeProject(initialProjectData())),true);}catch(e){alert(String(e));}};
+reset=async function(){if(!await recoveryConfirm('تمام داده‌های فعلی برنامه بازنشانی شوند؟ نسخهٔ قبلی پیش از تغییر پشتیبان‌گیری می‌شود.'))return;try{await restore(JSON.stringify(v13NormalizeProject(initialProjectData())),true);}catch(e){alert(String(e));}};
 V.restoreBackup=async function(){
  try{
   // Listing and export are read-only even during a storage error.

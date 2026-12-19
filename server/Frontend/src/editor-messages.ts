@@ -188,7 +188,7 @@ export const editorEnglish:Record<string,string> = {
   "تلاش مجدد ایمن ممکن نیست؛ تعارض نسخه یا عدم آمادگی پایگاه داده. ابتدا JSON خروجی بگیرید و پروژه را دوباره بارگذاری کنید.": "Cannot safely retry due to version conflict or unavailable database. Export JSON first, then reload project.",
   "تمام ذخیره‌های معوق در پایگاه داده تأیید شدند.": "All pending database saves confirmed.",
   "این فایل پیش‌نویس ذخیره‌نشده است؛ بکاپ Recovery تأییدشده نیست.": "This file is an unsaved draft, not a verified recovery backup.",
-  "تمام داده‌های فعلی برنامه بازنشانی شوند؟ نسخهٔ قبلی پیش از تغییر پشتیبان‌گیری می‌شود.": "Reset all application data? The previous version will be backed up first.",
+  "تمام داده‌های فعلی برنامه بازنشانی شوند؟ نسخهٔ قبلی پیش از تغییر پشتیبان‌گیری می‌شود.": "Reset all current workspace data? A backup will be created before the reset.",
   "پشتیبانی موجود نیست.": "No backup available.",
   "در حال حاضر تعارض ذخیرهٔ قابل بازیابی گزارش نشده است.": "No recoverable save conflict reported.",
   "پیش از بازخوانی، از تغییرات این پنجره خروجی JSON بگیرید. ادامه می‌دهید؟": "Export changes from this window as JSON before reloading. Continue?",
