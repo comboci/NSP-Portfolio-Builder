@@ -1,0 +1,36 @@
+{
+  "checkpoint": "FR-164oh",
+  "product": "cc563e445a313656039ecb9b0a93c1246ce59e03",
+  "description": "V687 reproduced Escape not dismissing an open sign-out tooltip from the Cancel button in standalone Account. V688 uses a scoped Ant modal with standard keyboard dismissal and guarded shadow-root trigger focus. Sealed native Chromium verifies both languages, Escape and focus return, retained synthetic account draft/session, no logout/password request and unchanged workspace SQLite. Separate positive and negative sign-out regression also passed on V688 before release.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V688",
+    "escapeClosesSignoutBothLocales": true,
+    "focusReturnsToSignoutTrigger": true,
+    "sessionDraftAndSqlitePreserved": true,
+    "screenshots": [
+      {
+        "test": "fr164oh-v688-account-signout-escape-en-before",
+        "caption": "",
+        "sha256": "e23f50ec872c4181bb096b2639b0eda7f653ab13c8096a27b53e6ae3e3a9e931"
+      },
+      {
+        "test": "fr164oh-v688-account-signout-escape-en-after",
+        "caption": "",
+        "sha256": "bb0314c54c6397f8b70db3492a5380245477a60b910e03859254ef7a48ffde12"
+      },
+      {
+        "test": "fr164oh-v688-account-signout-escape-fa-before",
+        "caption": "",
+        "sha256": "6937d06ef2db7fe6b75b45e68e7be55b10be14d176b94e7182247901962bf3e2"
+      },
+      {
+        "test": "fr164oh-v688-account-signout-escape-fa-after",
+        "caption": "",
+        "sha256": "790bafbcdac2cb08247bc439156fa9f886234cc2622ff7b950bd57761c5391e1"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T07:23:44.518Z"
+}
