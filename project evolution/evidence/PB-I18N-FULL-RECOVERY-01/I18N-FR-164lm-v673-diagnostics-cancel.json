@@ -1,0 +1,33 @@
+{
+  "checkpoint": "FR-164lm",
+  "product": "18b643c36641e28c435447eb91664562592710dc",
+  "description": "Actual exact V673 Chromium, normal import of 240-page synthetic portfolio: cancel an in-progress Graphics scan in English and Persian, require localized cancellation and no partial report export; then use the real selector and successfully repeat/export one page matching its stable ID. SQLite unchanged. No source or release change.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V673",
+    "pagesInSyntheticFixture": 240,
+    "canceledRealScanBothLocales": true,
+    "exportDisabledNoPartialReport": true,
+    "successfulScopedRetry": true,
+    "sqliteUnchangedWhileScanningChoices": true,
+    "screenshots": [
+      {
+        "test": "fr164lm-v673-diagnostics-cancel-en",
+        "caption": "Actual cancelled 240-page graphics scan; no partial report export.",
+        "sha256": "3ac474d40b811f0cd541c67aa86bf84bc7e8ecf905e914fd7c73e907a892e4f1"
+      },
+      {
+        "test": "fr164lm-v673-diagnostics-cancel-fa",
+        "caption": "Actual cancelled 240-page graphics scan; no partial report export.",
+        "sha256": "1b7adb4d0e899881356315edf7c289432846c74963d5bce29f46bd25c3e3921c"
+      },
+      {
+        "test": "fr164lm-v673-diagnostics-cancel-restart",
+        "caption": "Native successful scoped recheck and export after two cancelled batch scans.",
+        "sha256": "189b34a8d5926fed788eb6c5573150155ddf01515f9ff2579d6d55d0036a2914"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T02:18:23.303Z"
+}
