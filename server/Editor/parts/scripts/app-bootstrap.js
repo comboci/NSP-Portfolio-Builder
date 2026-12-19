@@ -2101,7 +2101,13 @@ async function v111ExportPortfolio(projectId,portfolioId){
    'فقط همین پورتفولیو و تصاویر ارجاع‌شده (با دادهٔ اصلی تصاویر) در فایل قرار می‌گیرند.\n'+
    'سایر پروژه‌ها، پورتفولیوها، کتابخانه‌های نامرتبط و بکاپ‌ها حذف شده‌اند.\n\n'+
    'فایل JSON با این محدوده ایجاد شود؟';
-  if(!confirm(window.V13.ui?.projectFormText?.('portfolio-export',m)||preview,{intent:'normal'}))return;
+  // Presentation only: keep stored names, manifest and filename untouched.
+  const display={
+   ...m,
+   projectName:pbEnglishDefaultName('project',project.id,m.projectName,project.data?.pbDefaultName)||m.projectName,
+   portfolioName:pbEnglishDefaultName('portfolio',source.id,m.portfolioName,source.pbDefaultName)||m.portfolioName
+  };
+  if(!confirm(window.V13.ui?.projectFormText?.('portfolio-export',display)||preview,{intent:'normal'}))return;
   await v237SaveBackupJSON(envelope,'NSP_Portfolio_'+m.portfolioName+
    '_V'+window.V13.appVersion+'.json');
  }catch(error){alert('خروجی پورتفولیو انجام نشد: '+String(error.message||error));}
