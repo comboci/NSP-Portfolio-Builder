@@ -1,0 +1,33 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "721.0.0",
+  "chromium": "156.0.8078.149",
+  "isolatedSqliteUnchangedAfterLanguageSwitch": true,
+  "apiWritesAfterBaseline": [],
+  "cases": [
+    {
+      "appLocale": "en",
+      "directionControl": "Left to right",
+      "canonicalDirection": "ltr",
+      "objectId": "[\"page\",\"ccaeeda3-e671-410c-ad92-20e151844f2f\",\"9311ce98-207f-41d1-a186-32bdee5504d7\"]",
+      "screenshot": "text-direction-control-en.png"
+    },
+    {
+      "appLocale": "fa",
+      "directionControl": "چپ به راست",
+      "canonicalDirection": "ltr",
+      "objectId": "[\"page\",\"ccaeeda3-e671-410c-ad92-20e151844f2f\",\"9311ce98-207f-41d1-a186-32bdee5504d7\"]",
+      "screenshot": "text-direction-control-fa.png"
+    },
+    {
+      "appLocale": "en",
+      "directionControl": "Left to right",
+      "canonicalDirection": "ltr",
+      "objectId": "[\"page\",\"ccaeeda3-e671-410c-ad92-20e151844f2f\",\"9311ce98-207f-41d1-a186-32bdee5504d7\"]"
+    }
+  ],
+  "scope": "New synthetic text object: actual text direction control; English -> Persian -> English. This is object direction, not Page Direction.",
+  "productCommit": "24896c49cdf9693c3f28b7fac4e3f218057abaf0",
+  "observedFlyoutBehavior": "Header interaction dismissed the unpinned transient Properties flyout. Reopened using native localized button to read the selected text-specific property; this test does not assert persistence of a pinned panel or flyout visibility."
+}
