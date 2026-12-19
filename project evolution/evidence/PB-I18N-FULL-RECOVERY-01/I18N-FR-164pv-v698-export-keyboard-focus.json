@@ -1,0 +1,65 @@
+{
+  "actualBrowser": true,
+  "exactRuntime": "V698",
+  "escapeAfterLiveLocaleSwitch": true,
+  "noDownload": true,
+  "sqliteUnchanged": true,
+  "screenshots": [
+    {
+      "caption": "Actual open native export modal in English.",
+      "sha256": "91c36b5a857f85223b22b4d817db2bcc9af075daa0f6fa2841817af7dfc1ab97",
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164pvr3-v698-export-keyboard-en-generated.png"
+    },
+    {
+      "caption": "Same live native modal in Persian, no English system detail.",
+      "sha256": "a69f793d0c2543785d09bc19b661a04f840bb63bb15eabb6cc6d65cb004790da",
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164pvr3-v698-export-keyboard-fa-generated.png"
+    },
+    {
+      "caption": "Escape closes the same export dialog in Persian without exporting or changing SQLite.",
+      "sha256": "eaa4d996036002f094258f2617b05cbff63d4a173f621e065c9b6eeb130df818",
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/screenshots/fr164pvr3-v698-export-keyboard-after-fa.png"
+    }
+  ],
+  "task": "I18N-FR-164",
+  "result": "PASS",
+  "taskStatus": "IN_PROGRESS",
+  "scope": "Keyboard Enter opens scoped export; live EN→FA; Escape restores same portfolio actions summary after modal teardown",
+  "baselineV697": {
+    "keyboardOpened": true,
+    "immediateFocus": {
+      "tag": "BODY",
+      "text": "Loading Portfolio Builder…Enable JavaScript to use Portfolio Builder.",
+      "visible": true,
+      "isBody": true
+    },
+    "settledFocus": {
+      "tag": "BODY",
+      "isBody": true,
+      "visible": true,
+      "label": null,
+      "text": null,
+      "withinPortfolioActions": false
+    }
+  },
+  "candidateV698": {
+    "keyboardOpened": true,
+    "immediateFocus": {
+      "tag": "BODY",
+      "text": "Loading Portfolio Builder…Enable JavaScript to use Portfolio Builder.",
+      "visible": true,
+      "isBody": true
+    },
+    "settledFocus": {
+      "tag": "SUMMARY",
+      "isBody": false,
+      "visible": true,
+      "label": "سایر عملیات پورتفولیو پورتفولیو 1",
+      "text": "•••",
+      "withinPortfolioActions": true
+    }
+  },
+  "testedSourceBase": "9dee9880ff84fa686e345ef891ab6430b50e320f",
+  "production": "NOT_TOUCHED",
+  "hostedCI": "NOT_RUN"
+}
