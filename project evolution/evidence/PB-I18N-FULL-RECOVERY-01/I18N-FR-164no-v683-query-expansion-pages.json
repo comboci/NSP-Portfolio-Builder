@@ -1,0 +1,34 @@
+{
+  "checkpoint": "FR-164no",
+  "product": "b81216220ff4fefcf86cc7b3d0acb3fb007465ea",
+  "description": "Actual V683 browser and loopback Office: project preview paging 1→2→1 retained eligibility and a 50-row page, expanded content followed the current project's row identity, language toggling kept the active row and original mixed description, and no document SQLite mutation occurred.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V683",
+    "expandedContentMatchesPageAndIdentity": true,
+    "contractMockOfficeHTTP": true,
+    "firstSecondAndBackWirePages": [
+      1,
+      2,
+      1
+    ],
+    "pageSize": 50,
+    "eligibilityAndOrderingPreserved": true,
+    "pageAndRowsRetainedAcrossLocale": true,
+    "sqliteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164no-v683-query-expansion-pages-en",
+        "caption": "Actual second page, no duplicate first-page results.",
+        "sha256": "ce454f074845d6981c5059c64c0d812e6719302aa3f7b310bb569d0889c277d2"
+      },
+      {
+        "test": "fr164no-v683-query-expansion-pages-fa",
+        "caption": "Same second page after locale switch and Persian page number.",
+        "sha256": "5db33da963ad0f10479abab21c28264d7965bd02d7802e1e57608737d62d9258"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T06:29:56.964Z"
+}
