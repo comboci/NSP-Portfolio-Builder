@@ -868,6 +868,8 @@ const words:Record<string,string>={
  "برداشت پیشنهادی برای NSP": "Suggested use for NSP",
  "جایگاه پیشنهادی:": "Suggested location:",
  "نامشخص": "Not specified",
+ "منبع:": "Source:",
+ "مشاهدهٔ صفحه در PDF رسمی": "View page in official PDF",
  "شعار، انرژی، PMS، نرم‌افزار...": "Slogan, energy, PMS, software…",
  "دریافت منابع PDF پژوهشی": "Research PDF downloads",
  "منبع رسمی": "Official source",
@@ -2075,6 +2077,14 @@ function translateTools(host:HTMLElement,en:boolean){
    const emptyQuery=el.dataset.pbWorkFeatureEmptyQuery, catalogueCount=el.dataset.pbWorkCatalogueCount;
    if(emptyQuery!==undefined)return 'No items found for “'+emptyQuery+'”.';
    if(catalogueCount!==undefined&&/^\d+$/.test(catalogueCount))return count(Number(catalogueCount),'item','items');
+   const page=el.dataset.pbWorkFeaturePage,total=el.dataset.pbWorkFeaturePageCount,refPage=el.dataset.pbWorkFeatureRefPage;
+   if(page!==undefined&&total!==undefined)return 'Page '+page+' of '+total;
+   if(refPage!==undefined)return ', page '+refPage;
+   const featureKind=el.dataset.pbWorkFeatureKind;
+   if(featureKind!==undefined){
+    const labels:Readonly<Record<string,string>>={'':'Item',slogan:'Slogan',feature:'Feature',design_idea:'Design idea',quantitative_evidence:'Table / metric',evidence:'Evidence',architecture:'Architecture',integration:'Integration'};
+    return Object.hasOwn(labels,featureKind)?labels[featureKind]:label;
+   }
    const reviewCount=el.dataset.pbWorkFeatureCount,reviewOrigin=el.dataset.pbWorkFeatureOrigin;
    if(reviewCount!==undefined&&reviewOrigin!==undefined&&/^\d+$/.test(reviewCount))
     return 'Source: '+lookup(reviewOrigin)+' · '+count(Number(reviewCount),'item','items');

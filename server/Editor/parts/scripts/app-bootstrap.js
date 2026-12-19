@@ -661,7 +661,7 @@ function workFeatureDetailHTML(match){
  const options=Object.entries(levels).map(([k,label])=>`<option data-pb-work-feature-ui value="${k}"${(review.decision||'unreviewed')===k?' selected':''}>${label}</option>`).join('');
  const pdfLink=/^https:\/\//.test(c.source_pdf_url||'')?`${c.source_pdf_url}#page=${Number(f.page)||1}`:'';
  return `<article class="work-feature-detail">
-  <div class="work-feature-meta"><b>${esc(c.company)} / ${esc(c.title)}</b><span>صفحهٔ ${Number(f.page)||'?'} از ${Number(c.page_count)||'?'}</span><span>${esc(workFeatureKindLabel(f))}</span></div>
+  <div class="work-feature-meta"><b>${esc(c.company)} / ${esc(c.title)}</b><span data-pb-work-feature-ui data-pb-work-feature-page="${Number(f.page)||'?'}" data-pb-work-feature-page-count="${Number(c.page_count)||'?'}">صفحهٔ ${Number(f.page)||'?'} از ${Number(c.page_count)||'?'}</span><span data-pb-work-feature-ui data-pb-work-feature-kind="${esc(f.item_type||'')}">${esc(workFeatureKindLabel(f))}</span></div>
   <h3>${esc(f.meaning_fa || f.keyword_or_phrase_en)}</h3><div class="work-feature-heading" dir="ltr">${esc(f.keyword_or_phrase_en||'')}</div>
   <p class="work-feature-status">${esc(workFeatureStatusLabel(f))}</p>
   <div class="work-feature-parallel">
@@ -671,7 +671,7 @@ function workFeatureDetailHTML(match){
   ${workFeatureTableHTML(c,f)}
   ${workFeatureImagesHTML(c,f)}
   <section class="work-feature-nsp"><h4 data-pb-work-feature-ui>برداشت پیشنهادی برای NSP</h4><p>${esc(f.capability_or_claim_fa||'')}</p><p><b data-pb-work-feature-ui>جایگاه پیشنهادی:</b> ${f.nsp_proposed_location?esc(f.nsp_proposed_location):'<span data-pb-work-feature-ui>نامشخص</span>'}</p><p class="work-feature-warning">${esc(f.nsp_validation_warning||'')}</p></section>
-  <div class="work-feature-sourcelink"><b>منبع:</b> ${esc(c.filename)}، صفحه ${Number(f.page)||'?'} ${pdfLink?`· <a href="${esc(pdfLink)}" target="_blank" rel="noopener noreferrer">مشاهدهٔ صفحه در PDF رسمی</a>`:''}</div>
+  <div class="work-feature-sourcelink"><b data-pb-work-feature-ui>منبع:</b> ${esc(c.filename)}<span data-pb-work-feature-ui data-pb-work-feature-ref-page="${Number(f.page)||'?'}">، صفحه ${Number(f.page)||'?'}</span> ${pdfLink?`· <a data-pb-work-feature-ui href="${esc(pdfLink)}" target="_blank" rel="noopener noreferrer">مشاهدهٔ صفحه در PDF رسمی</a>`:''}</div>
   <section class="work-feature-review"><h4 data-pb-work-feature-ui>تصمیم و یادداشت بررسی من</h4><label data-pb-work-feature-ui>وضعیت مرور
    <select id="work-feature-review-choice">${options}</select></label>
    <label data-pb-work-feature-ui>یادداشت / نتیجه‌گیری<textarea data-pb-work-feature-ui id="work-feature-review-note" rows="3" placeholder="برای مثال: مناسب برای صفحه انرژی؛ ارقام NSP نیاز به آزمون دارند">${esc(review.note||'')}</textarea></label>
