@@ -1,0 +1,33 @@
+{
+  "checkpoint": "FR-164oc",
+  "product": "270157d87d392785dc6577563c006afd3aa8d238",
+  "description": "V686 kept the Persian restore summary after a mid-dialog switch to English. V687 snapshots both locale variants before confirmation and renders the selected one without changing names, technical details, ownership guards or mutation ordering. In real Chromium the open restore dialog switched FA to EN, the authorized synthetic backup retained its authored title, and cancelling left SQLite and backup IDs unchanged. Positive restore in this version is a separate regression.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V687",
+    "restoreDialogStayedOpenOnLanguageSwitch": true,
+    "englishBodyFollowsLanguage": true,
+    "cancelPreservedWorkspaceAndBackups": true,
+    "authoredBackupTitleIntact": true,
+    "screenshots": [
+      {
+        "test": "fr164oc-v687-demo-reset-restore-backup-en-warning",
+        "sha256": "b78f3928c97557157f87662e57f7137e1d7495c5d504a5161867a86dd7a7559b"
+      },
+      {
+        "test": "fr164oc-v687-demo-reset-restore-backup-en-restored",
+        "sha256": "fc3f4ae0930b6b2c5195616114856b5b1f657f9c9a4cfaded0ca1e7c069185d4"
+      },
+      {
+        "test": "fr164oc-v687-demo-reset-restore-backup-fa-restore-confirm",
+        "sha256": "d6794a91483e33b80ee4b64fef83c1d56c155bfc2a4337662bcdc8dac804e218"
+      },
+      {
+        "test": "fr164oc-v687-demo-reset-restore-backup-en-restore-confirm",
+        "sha256": "ab95854290c72b98a6f0ee37c850e51858988bbb2c36c2b184233732d3cc508b"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T07:10:15.081Z"
+}
