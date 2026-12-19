@@ -1,0 +1,27 @@
+{
+  "checkpoint": "FR-164mm",
+  "product": "567674266d2355ef5db5cd6d1e0f702296e716d9",
+  "description": "Actual English width edit stayed unsaved across live Persian switch; before-save SQLite matched its independent baseline. Native Persian Save and return committed exactly one new revision, same name/id and height, expected width. No source changes and no wider FR-164 acceptance.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V679",
+    "pendingWidthRetainedAcrossLocale": true,
+    "sqliteUnchangedBeforeSave": true,
+    "oneNewRevision": true,
+    "authoredNamePreserved": true,
+    "screenshots": [
+      {
+        "test": "fr164mm-v679-component-unsaved-locale-en",
+        "caption": "Native English unsaved component frame width edit.",
+        "sha256": "43558dddd6802e8bbe167ba84fdcf5a320bbc638b0afe550c970e6038835210e"
+      },
+      {
+        "test": "fr164mm-v679-component-unsaved-locale-fa",
+        "caption": "Native Persian editor retained unsaved size and authored name before SQLite save.",
+        "sha256": "0cba9b7ea2722ac9ac4b36358f29966d4c843e6633eb315989cfe2d6745b8d57"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T04:35:21.940Z"
+}
