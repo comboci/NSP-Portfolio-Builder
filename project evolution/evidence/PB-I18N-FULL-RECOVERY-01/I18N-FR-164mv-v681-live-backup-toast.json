@@ -1,0 +1,30 @@
+{
+  "checkpoint": "FR-164mv",
+  "product": "421c697298d6a73586f38d1c92676f9d8cf58d19",
+  "description": "V680 displayed English backup success after UI was switched to Persian; the fresh Persian notice was correct. V681 native isolated regression kept the same active notice element, translated on locale switch, preserved expiry and SQLite workspace during language change. Custom service notification strings keep the prior contract.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V681",
+    "sameExistingToastLocalizesAfterChange": true,
+    "sameNoticeNode": true,
+    "freshPersianToastCorrect": true,
+    "automaticDismissalPreserved": true,
+    "sqliteWorkspaceUnchangedDuringSwitch": true,
+    "screenshots": [
+      {
+        "test": "fr164mv-v681-live-backup-toast-en-before",
+        "sha256": "c316d3aafabf25ede748605422381ebc86b0cf511f31d6fbae8f736aab93766c"
+      },
+      {
+        "test": "fr164mv-v681-live-backup-toast-fa-live",
+        "sha256": "e4523c864abc21b752bee04e85e22ccd60e4eb07cf6ec3ec8340d313a551ad10"
+      },
+      {
+        "test": "fr164mv-v681-live-backup-toast-fa-fresh",
+        "sha256": "c626d9be73079abd1683fa8e77d44724368b96dcecc1f061f83d11fc4c944c7c"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T05:30:21.098Z"
+}
