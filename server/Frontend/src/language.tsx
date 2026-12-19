@@ -1922,7 +1922,8 @@ function translateTools(host:HTMLElement,en:boolean){
  const imageCount='.v222-explorer :is([data-v222-results-count],[data-v222-selection-count],[data-v222-delete-count])';
  const imageLibraryPicker='.v222-picker[aria-label],.v222-picker .v81-picker-heading > strong,.v222-picker [data-v222-pick-close],.v222-picker .v222-picker-sidebar [data-pb-image-library-chrome],.v222-picker .v222-picker-results > label,.v222-picker [data-v222-pick-search],.v222-picker .v222-picker-results > p.muted';
  const imageCountFormat=new Intl.NumberFormat(en?'en':'fa');
- const styleLibraryGuide='.v93-style-library [data-pb-style-library-guide],.v93-style-library [data-pb-style-library-uses]';
+ const styleLibraryGuide='.v93-style-library [data-pb-style-library-guide]';
+ const styleLibraryUses='.v93-style-library [data-pb-style-library-uses]';
  const styleEmpty='.v93-style-library [data-pb-empty-style-library]';
  const styleNameExample='.v93-style-library input#v93-new-name';
  const styleLibraryField='.v93-style-library label[data-pb-style-library-field]';
@@ -1956,7 +1957,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const layerEye='[data-v20-layer-header] [data-pb-layer-caption]';
  const layerChrome='[data-v13-layer-list] :is([data-pb-layer-root],[data-pb-layer-count],span[data-pb-layer-system-default],span[data-pb-layer-generated-en],.v20-layer-tools button span,.v20-layer-hint,.v20-layer-heading button.danger)';
  const layerObjectControl='[data-v20-object-row] [data-pb-layer-object-name]';
- const selectors=en?[contextGapLabel,controlType,systemControlName,tools,workChrome,historyChrome,layerChrome,layerEye,layerObjectControl,templateSearch,imageEditor,imageLibraryPicker,imageCount,styleLibraryGuide,styleLibraryField,styleWeightOptions,styleLibraryActions,styleEmpty,styleNameExample,fontPicker,componentLifecycle,nspEditorLabel,componentCardTooltip,componentHelp,componentActions,componentStatuses,'.v353-components-library [data-library-copy-status]',componentsCount,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'button[data-v268-import-zip]', '.v275-leave-dialog :is([data-v275-leave-message][data-pb-leave-name-en],p.muted)', '.v88-empty-pages > p,.v88-empty-pages > button[data-v13-action=project-pages-back]','.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):contextGapLabel+','+controlType+','+systemControlName+','+tools+','+imageCount+','+imageEditor+','+builtinComponentName+','+nspEditorBase;
+ const selectors=en?[contextGapLabel,controlType,systemControlName,tools,workChrome,historyChrome,layerChrome,layerEye,layerObjectControl,templateSearch,imageEditor,imageLibraryPicker,imageCount,styleLibraryGuide,styleLibraryUses,styleLibraryField,styleWeightOptions,styleLibraryActions,styleEmpty,styleNameExample,fontPicker,componentLifecycle,nspEditorLabel,componentCardTooltip,componentHelp,componentActions,componentStatuses,'.v353-components-library [data-library-copy-status]',componentsCount,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'button[data-v268-import-zip]', '.v275-leave-dialog :is([data-v275-leave-message][data-pb-leave-name-en],p.muted)', '.v88-empty-pages > p,.v88-empty-pages > button[data-v13-action=project-pages-back]','.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):contextGapLabel+','+controlType+','+systemControlName+','+tools+','+imageCount+','+imageEditor+','+styleLibraryUses+','+builtinComponentName+','+nspEditorBase;
  // Treat every authored editing subtree as content, including empty and
  // plaintext-only contenteditable. Inherited editing can start at the host.
  const protectedContent='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable],.pb-source';
@@ -2226,10 +2227,10 @@ function translateTools(host:HTMLElement,en:boolean){
    const key=el.getAttribute('data-pb-style-library-field')??'';
    if(Object.hasOwn(styleLibraryFieldLabels,key))return styleLibraryFieldLabels[key];
   }
-  if(en&&el.matches(styleLibraryGuide)){
-   if(el.hasAttribute('data-pb-style-library-guide'))return 'Styles are shared across projects and templates. Linked text gets its color, font, size, and weight from this library. Object size and position stay independent.';
+  if(en&&el.matches(styleLibraryGuide))return 'Styles are shared across projects and templates. Linked text gets its color, font, size, and weight from this library. Object size and position stay independent.';
+   if(el.matches(styleLibraryUses)){
    const count=el.getAttribute('data-pb-style-library-uses')??'';
-   if(/^\d+$/.test(count)&&Number.isSafeInteger(Number(count)))return 'Linked text objects: '+imageCountFormat.format(Number(count))+' · Changes apply across projects.';
+   if(/^\d+$/.test(count)&&Number.isSafeInteger(Number(count)))return en?'Linked text objects: '+imageCountFormat.format(Number(count))+' · Changes apply across projects.':'متن‌های متصل: '+imageCountFormat.format(Number(count))+' · تغییرات در همه پروژه‌ها جاری می‌شود.';
   }
   if(el.matches(imageEditor)){
    const tile=/^(برش و ماسک تصویر|فیلترهای غیرمخرب تصویر) — Tile (\d+)$/.exec(label);
