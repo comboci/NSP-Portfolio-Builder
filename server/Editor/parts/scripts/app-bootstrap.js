@@ -2107,7 +2107,13 @@ async function v111ExportPortfolio(projectId,portfolioId){
    projectName:pbEnglishDefaultName('project',project.id,m.projectName,project.data?.pbDefaultName)||m.projectName,
    portfolioName:pbEnglishDefaultName('portfolio',source.id,m.portfolioName,source.pbDefaultName)||m.portfolioName
   };
-  if(!confirm(window.V13.ui?.projectFormText?.('portfolio-export',display)||preview,{intent:'normal'}))return;
+  const ui=window.V13.ui;
+  const englishPreview=ui?.projectFormText?.('portfolio-export',display,true);
+  // Keep the same confirmation open while React renders its body in the live locale.
+  const accepted=englishPreview&&ui?.confirmAsync
+   ? await ui.confirmAsync(preview,{intent:'normal',localizedMessage:{en:englishPreview,fa:preview}})
+   : confirm(ui?.projectFormText?.('portfolio-export',display)||preview,{intent:'normal'});
+  if(!accepted)return;
   await v237SaveBackupJSON(envelope,'NSP_Portfolio_'+m.portfolioName+
    '_V'+window.V13.appVersion+'.json');
  }catch(error){alert('خروجی پورتفولیو انجام نشد: '+String(error.message||error));}

@@ -1348,8 +1348,8 @@ export function systemDataControlDisplay(name:string,en=english){
  return en||!Object.hasOwn(dataControlNamesFa,name)?name:dataControlNamesFa[name];
 }
 // These formatters accept user names as literal parameters, never dictionary keys.
-export function projectFormText(kind:'portfolio-export'|'portfolio-import',data:{projectName:string;portfolioName:string;pageCount?:number;privateImageCount?:number;publicImageCount?:number;componentCount?:number}):string|undefined{
- if(!english)return undefined;
+export function projectFormText(kind:'portfolio-export'|'portfolio-import',data:{projectName:string;portfolioName:string;pageCount?:number;privateImageCount?:number;publicImageCount?:number;componentCount?:number},en=english):string|undefined{
+ if(!en)return undefined;
  if(kind==='portfolio-import')return 'Add portfolio “'+(data.portfolioName||'Unnamed portfolio')+'” to project “'+data.projectName+'”?';
  if(kind!=='portfolio-export')return undefined;
  return [
