@@ -1,0 +1,27 @@
+{
+  "checkpoint": "FR-164lj",
+  "product": "1968ad751321b6fcf844c0e1d8a9cdc8f421b71b",
+  "description": "Exact V671 Chromium read the generated page region accessible name in EN and FA; manually authored Persian name did not change. Verified exact same slot node, selected page, size, and SQLite after EN→FA→EN. Screenshots show canvas; accessibility assertions separately record region names. No route-wide FR-164 closure.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V671",
+    "defaultPageRegionAccessibleNameLocalized": true,
+    "authoredNamePreserved": true,
+    "sameCanvasNodeGeometryAndSelection": true,
+    "sqliteUnchangedWhileSwitchingLanguage": true,
+    "screenshots": [
+      {
+        "test": "fr164lj-v671-canvas-page-region-en",
+        "caption": "Actual continuous canvas with translated page rail; accessible page region labels asserted separately.",
+        "sha256": "4507363ff0705084114abd6fe16961b266798e8773f3a483147b185c2adbb781"
+      },
+      {
+        "test": "fr164lj-v671-canvas-page-region-fa",
+        "caption": "Same real continuous canvas and selected page after live Persian switch.",
+        "sha256": "b36c97edefffa0c7abdd471558e1c015055fd4bb536ff72134a67026461bd627"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T02:08:38.292Z"
+}
