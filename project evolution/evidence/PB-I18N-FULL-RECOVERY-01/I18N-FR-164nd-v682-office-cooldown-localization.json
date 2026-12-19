@@ -1,0 +1,28 @@
+{
+  "checkpoint": "FR-164nd",
+  "product": "c5eb8fe7385536680936348eb816836c4ce0f61b",
+  "description": "V681 real Chromium showed the English cooldown on Persian Settings. Exact V682 verified corrected visible Persian and unchanged English; synthetic immediate retry remained blocked with no upstream request, normal retry after expiry succeeded without saving in both languages, SQLite unchanged. Full FR-164 remains open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V682",
+    "cooldownNoticeLocalizedBothDirections": true,
+    "realMockHttpInBothLocales": true,
+    "wrongMockCredentialsSafelyRejectedInBothLocales": true,
+    "cooldownBlockedImmediateRetryWithoutMockRequest": true,
+    "recoveryAfterCooldownInBothLocales": true,
+    "retrySucceededWithoutSaving": true,
+    "sqliteWorkspaceUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164nd-v682-office-cooldown-localization-en",
+        "sha256": "c74e327687f9c23531745995dca2baf67932fb38cb044c5431a634eb89540825"
+      },
+      {
+        "test": "fr164nd-v682-office-cooldown-localization-fa",
+        "sha256": "7ad1163ae1b8cad365b9b612147bcdd0733cbc4a845bb1e9f027e8a0a6ea234f"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T06:00:04.651Z"
+}
