@@ -1,0 +1,27 @@
+{
+  "checkpoint": "FR-164ni",
+  "product": "b81216220ff4fefcf86cc7b3d0acb3fb007465ea",
+  "description": "V682 actual Chromium retained stale visible URL and user name after approved reload even though legacy source and returned connection identity reflected the saved settings. Exact V683 Chromium restored both visible fields in EN and FA, retained a blank password field and the protected configuration, made no new upstream mock request and did not mutate SQLite. Only the two opt-in Office fields consume the explicit reload signal.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V683",
+    "unsavedOfficeEditsDiscardedByReloadBothLocales": true,
+    "noUpstreamRequestFromReload": true,
+    "reloadBothLocales": true,
+    "passwordNotReturnedOrRendered": true,
+    "protectedConfigSeparateFromSQLite": true,
+    "sqliteWorkspaceUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164ni-v683-office-reload-discard-en",
+        "sha256": "7f5d6f0cd3a1b051d5a8d782f8da28297faa2ba1fae673c589c636a2974a9d54"
+      },
+      {
+        "test": "fr164ni-v683-office-reload-discard-fa",
+        "sha256": "f248613e011cee2deede80c1def9af9d167682e90c08244ee868f1f740bcad8c"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T06:10:29.436Z"
+}
