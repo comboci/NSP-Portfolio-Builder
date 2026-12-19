@@ -1,0 +1,36 @@
+{
+  "checkpoint": "FR-164jy",
+  "product": "2acf0e76065e2855f28148a16017c3aad2dc71fb",
+  "description": "Exact V650 isolated Chromium: real Ant reset confirmation displayed two fixture-derived counts. English uses literal image(s) in both sentences; Persian displays Latin counts. Cancel in both locales preserved identical SQLite and both public/private image records and bytes. Actual reset was not confirmed in this baseline. FR-164 stays open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V650",
+    "resetCancelRecorded": [
+      {
+        "locale": "en",
+        "type": "in-app",
+        "text": "Reset the public library, the current project’s private images, and their albums? 1 unreferenced private image(s) will be removed. 1 public or referenced private image(s) will be kept but hidden. Original files and other projects’ private images won’t be deleted.\nCancel\nDelete"
+      },
+      {
+        "locale": "fa",
+        "type": "in-app",
+        "text": "کتابخانه تصاویر عمومی و خصوصی پروژه فعلی و همه آلبوم‌های آنها ریست شوند؟ 1 تصویر خصوصی بدون وابستگی حذف و 1 تصویر (تمام تصاویر عمومی و تصاویر خصوصی وابسته) به‌صورت مخفی نگهداری می‌شوند. فایل‌های اصلی روی دیسک و تصاویر خصوصی سایر پروژه‌ها حذف نمی‌شوند.\nانصراف\nحذف"
+      }
+    ],
+    "cancelLeavesSQLiteAndBothImageRecords": true,
+    "screenshots": [
+      {
+        "test": "fr164jy-v650-library-reset-en",
+        "caption": "Actual Image Library reset confirmation with fixture-derived counts.",
+        "sha256": "422fa60557f546cc5ef671d066d99699b3958c682ceb897c83529d46a53c3ea3"
+      },
+      {
+        "test": "fr164jy-v650-library-reset-fa",
+        "caption": "Actual Image Library reset confirmation with fixture-derived counts.",
+        "sha256": "6a60ea888ed8d78015e3ea56f6aa9c341a5a1c8aee991b3a50a0dc071aacf3fc"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T00:05:28.553Z"
+}
