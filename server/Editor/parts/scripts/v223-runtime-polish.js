@@ -144,7 +144,15 @@
    }
    return;
   }
-  if(action==='delete')await V.deletePortfolioPage(id);
+  if(action==='delete'){
+   // The detached thumbnail menu cannot anchor a keyboard-accessible confirmation.
+   if(!V.ui?.confirmAsync){await V.deletePortfolioPage(id);return;}
+   const owner=state,revision=V.workspaceRevision;
+   const accepted=await V.ui.confirmAsync('این صفحه حذف شود؟',{intent:'normal'});
+   if(!accepted||owner!==state||revision!==V.workspaceRevision||scope.portfolioId!==state.activePortfolioId||
+      !state.pages?.includes(source)||tab!=='visual'||V.pageEditScope!=='project')return;
+   await V.deletePortfolioPage(id,true);
+  }
  });
  // Keyboard events local to the popup must not become editor shortcuts.
  function handleMenuKey(e){
