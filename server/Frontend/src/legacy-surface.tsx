@@ -302,6 +302,15 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
   if(isEnglish()&&parent instanceof HTMLElement&&parent.matches('.v223-pf-tree :is(.v272-pf-name,.v225-page-link > span)[data-pb-default-name-en]'))return parent.dataset.pbDefaultNameEn??value;
   if(parent instanceof HTMLElement&&parent.matches('.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]'))return portfolioPageCount(parent.dataset.pbPortfolioPageCount)??value;
   const printReport=parent?.closest<HTMLElement>('[data-ge10-print-report]');
+  if(!isEnglish()&&parent instanceof HTMLElement&&printReport){
+   const number=new Intl.NumberFormat('fa');
+   if(parent.hasAttribute('data-ge10-count')){
+    const errors=Number(printReport.dataset.ge10Errors),warnings=Number(printReport.dataset.ge10Warnings);
+    if(Number.isSafeInteger(errors)&&Number.isSafeInteger(warnings))return number.format(errors)+' خطا، '+number.format(warnings)+' هشدار';
+   }
+   if((parent.dataset.ge10Severity==='error'||parent.dataset.ge10Severity==='warning')&&/^\d+$/.test(parent.dataset.ge10Page??''))
+    return (parent.dataset.ge10Severity==='error'?'خطا':'هشدار')+'، صفحه '+number.format(Number(parent.dataset.ge10Page))+': ';
+  }
   if(isEnglish()&&parent instanceof HTMLElement&&printReport){
    if(parent.hasAttribute('data-ge10-count')){
     const errors=Number(printReport.dataset.ge10Errors),warnings=Number(printReport.dataset.ge10Warnings);
