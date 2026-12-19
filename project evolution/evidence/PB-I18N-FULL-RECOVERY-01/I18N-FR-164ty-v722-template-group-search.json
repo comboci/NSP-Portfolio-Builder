@@ -1,0 +1,89 @@
+{
+  "task": "I18N-FR-164",
+  "related": "I18N-FR-062",
+  "status": "IN_PROGRESS",
+  "testedVersion": "722.0.0",
+  "chromium": "156.0.8078.149",
+  "isolatedSqliteUnchanged": true,
+  "apiWritesAfterBaseline": [],
+  "cases": [
+    {
+      "loc": "en",
+      "query": "Introduction",
+      "initialGroups": [
+        "Cover",
+        "Table of Contents",
+        "Introduction",
+        "Projects",
+        "Gallery",
+        "Closing Page",
+        "Other"
+      ],
+      "matchingQueryGroups": [
+        "Introduction"
+      ],
+      "unmatchedQueryGroups": [],
+      "galleryEmptyState": [
+        "No templates match your search.",
+        "Change or clear your search."
+      ],
+      "screenshot": "v722-template-group-search-en.png"
+    },
+    {
+      "loc": "fa",
+      "query": "معرفی",
+      "initialGroups": [
+        "جلد",
+        "فهرست",
+        "معرفی",
+        "پروژه‌ها",
+        "گالری",
+        "صفحه پایانی",
+        "سایر"
+      ],
+      "matchingQueryGroups": [
+        "معرفی"
+      ],
+      "unmatchedQueryGroups": [],
+      "galleryEmptyState": [
+        "هیچ قالبی با جست‌وجو مطابقت ندارد.",
+        "عبارت جست‌وجو را تغییر دهید یا پاک کنید."
+      ],
+      "screenshot": "v722-template-group-search-fa.png"
+    },
+    {
+      "loc": "en",
+      "query": "unique template",
+      "groupAncestors": [
+        "about",
+        "55357a09-904d-439b-9376-fb007960ac83"
+      ],
+      "templateID": "90dbd66a-a571-4575-b907-caff0cb5eaae",
+      "authoredTitle": "QA unique template — نمونه",
+      "screenshot": "v722-template-nested-title-en.png"
+    },
+    {
+      "loc": "fa",
+      "query": "نمونه",
+      "groupAncestors": [
+        "about",
+        "55357a09-904d-439b-9376-fb007960ac83"
+      ],
+      "templateID": "90dbd66a-a571-4575-b907-caff0cb5eaae",
+      "authoredTitle": "QA unique template — نمونه",
+      "screenshot": "v722-template-nested-title-fa.png"
+    }
+  ],
+  "scope": "Actual Chromium and network-isolated SQLite. Template Designer library search, not the page template chooser. Fresh SQLite for baseline and candidate. Fixtures created through app UI; comparisons confirm no writes during filtering or locale switching.",
+  "productCommit": "43504591c38087d24a07a506c28c394c3c37c7d4",
+  "publishedBaseline": "v721-template-group-search-baseline.json",
+  "baselineProductCommit": "24896c49cdf9693c3f28b7fac4e3f218057abaf0",
+  "screenshotSha256": {
+    "v722-template-group-search-fa.png": "d6a96f826d27acdd050db0b11451b9f940df5dd457a8cda62b168b8605d80937",
+    "v721-template-group-search-fa.png": "e494699fdcfef59504f1c21782933db01edf6277b8fd77d35cd2756b068d3f14",
+    "v721-template-group-search-en.png": "2b9a451020be7baf6cac1ad2417bb6bbfff97187df4b0ccc6e2a79dc1c98da92",
+    "v722-template-nested-title-en.png": "b5a1c4276d5ead153d1090de978398ed5d951448b915f4cb1cac55d92be345c2",
+    "v722-template-group-search-en.png": "843ffd03061397143e3dc3f7f45b266f48591b9e1cc69695d92c09397235bc73",
+    "v722-template-nested-title-fa.png": "7639209960dbb67180d6b6fe464d8382859263cc6353a0516a2772455691bcc0"
+  }
+}
