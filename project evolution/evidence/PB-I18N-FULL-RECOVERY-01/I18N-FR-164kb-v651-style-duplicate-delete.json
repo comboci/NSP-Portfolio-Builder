@@ -1,0 +1,28 @@
+{
+  "checkpoint": "FR-164kb",
+  "product": "0eca1d34c30818080e1b131ffc1eef90aa36f594",
+  "description": "Exact V651 isolated Chromium: bound English duplicate-style form stayed open through Persian locale switch and kept a mixed-language draft. Actual SQLite clone retained source font, size, weight and color with a new ID. Unused duplicate deletion cancelled without writes, then confirmed without touching original style and portfolio documents, including after reload. FR-164 stays open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V651",
+    "duplicatePreservesStyleValuesAndDraftAcrossLocale": true,
+    "deleteCancelUnchanged": true,
+    "onlyUnusedDuplicateDeleted": true,
+    "originalAuthoringAndPortfoliosUnchanged": true,
+    "persistedAfterReload": true,
+    "screenshots": [
+      {
+        "test": "fr164kb-v651-style-duplicate-en",
+        "caption": "Actual translated duplicate-style form with a mixed-script name.",
+        "sha256": "039cc03bfa73a7bb0ecfb87a7be66122350e78e97ea02c183ce1a49a59920a12"
+      },
+      {
+        "test": "fr164kb-v651-style-duplicate-delete-fa",
+        "caption": "Actual Persian confirmation with nontranslated authored name.",
+        "sha256": "ebe480656064de4588ef09dec8ced3e45c5cf24b5c4350d2983aef59b3eaac92"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T00:10:33.202Z"
+}
