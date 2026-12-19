@@ -1,0 +1,35 @@
+{
+  "checkpoint": "FR-164kc",
+  "product": "dee489da0e2d59de53a8a289cf554f1d59b015a3",
+  "description": "Baseline V651 displayed a Latin usage count in Persian. Exact sealed V652 Chromium displayed ۲ in Persian and 2 in English. A style referenced by two synthetic text objects could not be deleted in either locale, both tooltips localized, no SQLite changes. No Firefox or unrelated coverage claimed.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V652",
+    "linkedStyleDeleteDisabledBothLocales": true,
+    "labels": {
+      "en": {
+        "title": "Unlink the text objects first",
+        "countLabel": "Linked text objects: 2 · Changes apply across projects."
+      },
+      "fa": {
+        "title": "ابتدا اتصال متن‌ها را بردارید",
+        "countLabel": "متن‌های متصل: ۲ · تغییرات در همه پروژه‌ها جاری می‌شود."
+      }
+    },
+    "sqliteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164kc-v652-style-linked-delete-en",
+        "caption": "Native style card shows deletion disabled for a referenced style.",
+        "sha256": "5f293f59d8ca6c33de0505fb9f7708f789a4e389a1922fab67e3c5cb680fd199"
+      },
+      {
+        "test": "fr164kc-v652-style-linked-delete-fa",
+        "caption": "Native style card shows deletion disabled for a referenced style.",
+        "sha256": "ae73720d34530029460841dc2435ba3fa5707ee59414c2ea5736f132ba19610a"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T00:16:22.057Z"
+}
