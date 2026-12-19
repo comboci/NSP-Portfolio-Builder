@@ -1146,26 +1146,26 @@ function pbSetCopiedPageName(clone,source){
  clone.title=raw+pbPageCopySuffix;
  clone.pbDefaultName={id:clone.id,kind:'page',v:2,base,ordinal,copies};
 }
-const pbPortfolioCopySuffix=' (کپی)';
-function pbPortfolioCopyName(id,raw,marker){
- if(typeof id!=='string'||!id||marker?.id!==id||marker.kind!=='portfolio'||marker.v!==2||
+const pbNamedCopySuffix=' (کپی)';
+function pbNamedCopyName(kind,id,raw,marker){
+ if(!['project','portfolio'].includes(kind)||typeof id!=='string'||!id||marker?.id!==id||marker.kind!==kind||marker.v!==2||
     typeof marker.base!=='string'||!marker.base||!Number.isSafeInteger(marker.copies)||marker.copies<1||marker.copies>100||
-    (marker.ordinal!==null&&(!Number.isSafeInteger(marker.ordinal)||marker.ordinal<1||marker.base!=='پورتفولیو '+marker.ordinal))||
-    raw!==marker.base+pbPortfolioCopySuffix.repeat(marker.copies))return null;
+    (marker.ordinal!==null&&(!Number.isSafeInteger(marker.ordinal)||marker.ordinal<1||marker.base!==pbDefaultNameLabels[kind].storage+' '+marker.ordinal))||
+    raw!==marker.base+pbNamedCopySuffix.repeat(marker.copies))return null;
  return marker;
 }
-function pbSetCopiedPortfolioName(clone,source,trustSourceName){
- const raw=String(source.name||'پورتفولیو');
- const prior=trustSourceName?pbPortfolioCopyName(source.id,raw,source.pbDefaultName):null;
- let base=raw,ordinal=trustSourceName&&source.pbDefaultName?.v===1&&pbEnglishDefaultName('portfolio',source.id,raw,source.pbDefaultName)?source.pbDefaultName.ordinal:null,copies=1;
+function pbSetCopiedNamedRecord(kind,clone,source,trustSourceName){
+ const raw=String(source.name||pbDefaultNameLabels[kind].storage);
+ const prior=trustSourceName?pbNamedCopyName(kind,source.id,raw,source.pbDefaultName):null;
+ let base=raw,ordinal=trustSourceName&&source.pbDefaultName?.v===1&&pbEnglishDefaultName(kind,source.id,raw,source.pbDefaultName)?source.pbDefaultName.ordinal:null,copies=1;
  if(prior&&prior.copies<100)({base,ordinal,copies}={base:prior.base,ordinal:prior.ordinal,copies:prior.copies+1});
- clone.name=raw+pbPortfolioCopySuffix;
- clone.pbDefaultName={id:clone.id,kind:'portfolio',v:2,base,ordinal,copies};
+ clone.name=raw+pbNamedCopySuffix;
+ clone.pbDefaultName={id:clone.id,kind,v:2,base,ordinal,copies};
 }
 function pbEnglishDefaultName(kind,id,raw,marker){
- if(kind==='portfolio'){
-  const copy=pbPortfolioCopyName(id,raw,marker);
-  if(copy)return (copy.ordinal===null?copy.base:'Portfolio '+copy.ordinal)+' (Copy)'.repeat(copy.copies);
+ if(kind==='project'||kind==='portfolio'){
+  const copy=pbNamedCopyName(kind,id,raw,marker);
+  if(copy)return (copy.ordinal===null?copy.base:pbDefaultNameLabels[kind].en+' '+copy.ordinal)+' (Copy)'.repeat(copy.copies);
  }
  if(kind==='page'){
   const copy=pbPageCopyName(id,raw,marker);
@@ -1491,7 +1491,7 @@ function v100CloneScene(source,preserveFlow=false,reuse=null){
 function v100ClonePortfolio(source,trustSourceName=true){
  const clone=v13Copy(source);
  clone.id=uid();
- pbSetCopiedPortfolioName(clone,source,trustSourceName);
+ pbSetCopiedNamedRecord('portfolio',clone,source,trustSourceName);
  clone.createdAt=new Date().toISOString();
  const pages=Array.isArray(source.pages)?source.pages:[];
  clone.pages=pages.map(p=>v100CloneScene(p,true));
@@ -1615,8 +1615,10 @@ async function v77CopyProject(id){
  delete core.projectWorkspaces;delete core.activeWorkspaceId;delete core.activeWorkspaceName;delete core.globalTemplates;delete core.globalImageLibrary;delete core.globalImageAlbums;delete core.styleLibrary;delete core.globalQueries;
  const author=v225AuthorPreference();
  delete core.pbDefaultName;delete core.activeWorkspaceCreatorKind;
- const suffix=window.V13?.ui?.recoveryText?.(' (کپی)',' (Copy)')??' (کپی)';
- const copy={id:uid(),name:src.name+suffix,createdBy:author.value,createdByKind:author.kind,createdAt:new Date().toISOString(),data:core};
+ const named={id:uid()};
+ pbSetCopiedNamedRecord('project',named,{id:src.id,name:src.name,pbDefaultName:data.pbDefaultName},true);
+ core.pbDefaultName=named.pbDefaultName;
+ const copy={id:named.id,name:named.name,createdBy:author.value,createdByKind:author.kind,createdAt:new Date().toISOString(),data:core};
  state.projectWorkspaces.push(copy);
  if(await v77Persist(()=>state.projectWorkspaces.pop(),{sourceProjectId:id,targetProjectId:copy.id})){v77ExpandedProjects.add(copy.id);render();}
 }
