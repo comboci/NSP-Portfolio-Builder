@@ -1,5 +1,5 @@
 import {createPortal} from 'react-dom';
-import {t,isEnglish,LanguageButton,projectPortfolioCount} from './language';
+import {t,isEnglish,LanguageButton,LiveLocalizedMessage,projectPortfolioCount} from './language';
 import {Component,useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import type {KeyboardEvent,ReactNode} from 'react';
 import {App,Alert,Button,Drawer,Input,Layout,Menu,Modal,Popconfirm,Space,Spin,Statistic,Table,Tag,Typography} from 'antd';
@@ -93,7 +93,10 @@ function onMainMenuKeyDown(event:KeyboardEvent<HTMLElement>){
 }
 export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
- const {message}=App.useApp();runtime.setNotifications(runtime.services.notifications||{error:text=>void message.error(text),info:text=>void message.info(text),success:text=>void message.success(text)});
+ const {message}=App.useApp();
+ const customNotifications=runtime.services.notifications;
+ runtime.setNotifications(customNotifications||{error:text=>void message.error(text),info:text=>void message.info(text),success:text=>void message.success(text)},
+  customNotifications?undefined:source=>void message.success(<LiveLocalizedMessage source={source}/>));
  const [navPinned,setNavPinned]=useState(()=>{
   try{return localStorage.getItem('nsp-portfolio:menu-pinned')!=='false';}catch{return true;}
  });

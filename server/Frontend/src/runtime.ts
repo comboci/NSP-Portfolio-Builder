@@ -29,6 +29,7 @@ export class PortfolioRuntime {
  private eventWrappers=new Map<EventTarget,Map<EventListenerOrEventListenerObject,Map<string,EventListener>>>();
  private rawStyles=new Map<HTMLStyleElement,string>();private scopedStyles=new WeakMap<HTMLStyleElement,string>();
  private notifications:NonNullable<PortfolioServices['notifications']>;
+ private renderLocalizedSuccess?:(source:string)=>void;
  private prefix:URL;
  constructor(readonly shadow:ShadowRoot,readonly services:PortfolioServices){
   this.prefix=new URL(services.baseUrl,location.href);
@@ -109,7 +110,9 @@ export class PortfolioRuntime {
   queueMicrotask(restore);
   requestAnimationFrame(restore);
  }
- setNotifications(value:typeof this.notifications){this.notifications=value;}
+ setNotifications(value:typeof this.notifications,renderLocalizedSuccess?:(source:string)=>void){
+  this.notifications=value;this.renderLocalizedSuccess=renderLocalizedSuccess;
+ }
  private rebaseCss(css:string){return css.replace(/url\(\s*(['"]?)([^'"\)]+)\1\s*\)/g,(_match,quote:string,url:string)=>/^#|^(?:data|blob|https?):/i.test(url)?'url('+quote+url+quote+')':'url("'+new URL(url,this.prefix).href+'")');}
  private print(){
   const snapshot=this.shadow.getElementById('v37-print-snapshot');
@@ -285,7 +288,10 @@ export class PortfolioRuntime {
    if(key==='setTimeout')return schedule;
    const v=Reflect.get(target,key,target);return typeof v==='function'&&!/^[A-Z]/.test(String(key))?v.bind(target):v;
   },set(_target,key,value){if(typeof key==='string'&&Object.getOwnPropertyDescriptor(runtime.bindings,key)?.set)runtime.bindings[key]=value;else own[key as string]=value;return true;},has(target,key){return Object.hasOwn(own,key)||Object.hasOwn(runtime.bindings,key)||key in target;}});
-  const notifySuccess=(text:string)=>{const notifications=runtime.notifications; if(notifications.success)notifications.success(t(text));else notifications.info(t(text));};
+  const notifySuccess=(text:string)=>{
+   if(runtime.renderLocalizedSuccess){runtime.renderLocalizedSuccess(text);return;}
+   const notifications=runtime.notifications;if(notifications.success)notifications.success(t(text));else notifications.info(t(text));
+  };
   const globals={window:win,document:doc,V13:own.V13,Math,Number,String,JSON,Array,Object,Boolean,Date,parseInt,parseFloat,isFinite,location,history:scopedHistory,alert:(text:unknown)=>runtime.notify(String(text)),confirm:(text:string)=>window.confirm(t(text)),prompt:(text:string,initial?:string)=>window.prompt(t(text),initial)};
   const environment={...globals,fetch:runtime.apiFetch,localStorage:storage(localStorage),sessionStorage:storage(sessionStorage),
    setTimeout:schedule,clearTimeout:(id:ReturnType<typeof setTimeout>)=>{timers.delete(id);clearTimeout(id);},

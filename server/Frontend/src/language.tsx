@@ -1813,6 +1813,12 @@ export function LanguageButton(){
   </Button>
  </Dropdown>;
 }
+// Ant message content can remain mounted when the rest of the interface
+// changes language. Resolve the original source again without recreating it.
+export function LiveLocalizedMessage({source}:{source:string}){
+ const value=useSyncExternalStore(subscribe,()=>t(source));
+ return <>{value}</>;
+}
 export function LanguageSettings(){
  const en=useSyncExternalStore(subscribe,()=>english);
  return <label style={{display:'inline-flex',alignItems:'center',gap:12,marginBlock:12}}>
