@@ -316,6 +316,11 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
    if(value==='صفحات پیش‌نمایش تغییر کرده‌اند؛ دوباره باز کنید.')return 'The preview pages changed. Reopen the preview.';
    if(value==='پیش‌نمایش قدیمی یا ذخیره در حال انجام است؛ پیش‌نمایش را دوباره باز کنید.')return 'The preview is out of date or a save is in progress. Reopen the preview.';
   }
+  if(!isEnglish()&&parent instanceof HTMLElement&&parent.hasAttribute('data-ge09-status')&&parent.closest('[data-ge09-center]')&&
+     (parent.dataset.ge09Summary==='scanning'||parent.dataset.ge09Summary==='complete')){
+   const number=new Intl.NumberFormat('fa');
+   return value.replace(/[0-9]+/g,part=>number.format(Number(part)));
+  }
   if(isEnglish()&&parent instanceof HTMLElement&&parent.closest('[data-ge09-center]')){
    const tips:Readonly<Record<string,string>>={geometry:'Check coordinates, scaling, regions, or the print boundary.',text:'Check the frame, style, and font of this text.',images:'Check the asset, mask, crop, and image quality.',components:'Check the definition, dependencies, or connected data for this instance.',structure:'Check page structure, links, or the version.'};
    const label=parent.dataset.ge09Label??'',tip=parent.dataset.ge09Tip??'';
