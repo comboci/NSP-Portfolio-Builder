@@ -206,6 +206,21 @@ function LegacyTable({node,runtime}:{node:HTMLTableElement;runtime:PortfolioRunt
 // The legacy catalog rebuilds its HTML for each notice. Keep the matching
 // React region and its command path mounted so status updates are announced
 // as changes, and so opening a file does not discard the focused button.
+function diagnosticGeometryOrTextEn(kind:string|undefined,value:string):string|undefined{
+  if(kind==='sourceBounds'&&value==='هندسهٔ ذخیره‌شده خارج از کادر طراحی است و نمایش چاپی آن محدود شده است.')
+   return 'The saved geometry is outside the design area, so it is clipped in print.';
+  if(kind==='safeMargin'){
+   const warning=/^عنصر «(.*)» وارد حاشیهٔ امن (\d+(?:\.\d+)?) میلی‌متری شده است\.$/.exec(value);
+   if(warning)return 'Object “'+warning[1]+'” extends into the '+warning[2]+' mm safe margin.';
+  }
+  if(kind==='textOverflowX'||kind==='textOverflowY'){
+   const overflow=/^متن عنصر «(.*)» از (عرض|ارتفاع) کادر محلی عبور کرده است\.$/.exec(value);
+   const horizontal=kind==='textOverflowX';
+   if(overflow&&overflow[2]===(horizontal?'عرض':'ارتفاع'))
+    return 'Text in object “'+overflow[1]+'” exceeds its frame '+(horizontal?'width.':'height.');
+  }
+}
+
 function mirroredNodeKey(node:Node){
  if(node instanceof HTMLElement){
   if(node.matches('#nsp-editorial-sections.nsp-es-panel'))return 'catalog-panel';
@@ -296,6 +311,8 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
    if(parent.hasAttribute('data-ge10-cap'))return 'Showing up to 80 items. Open Graphics diagnostics for the full report.';
    if(parent.hasAttribute('data-ge10-readiness-prefix'))return 'Error: ';
    if(parent.dataset.ge10Severity&&/^\d+$/.test(parent.dataset.ge10Page??''))return (parent.dataset.ge10Severity==='error'?'Error':'Warning')+', page '+parent.dataset.ge10Page+': ';
+   const issue=diagnosticGeometryOrTextEn(parent.dataset.ge10Issue,value);
+   if(issue)return issue;
    if(parent.dataset.ge10Issue==='fontLoadFailed'){
     const issue=/^بارگیری فونت «(.*)» ناموفق بود؛ پیش‌نمایش ممکن است از فونت جایگزین استفاده کند\.$/.exec(value);
     if(issue)return 'Font “'+issue[1]+'” could not be loaded. The preview may use a fallback font.';
@@ -327,18 +344,8 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
    if(Object.hasOwn(diagnosticsLabels,label))return diagnosticsLabels[label];
    if(Object.hasOwn(tips,tip))return tips[tip];
    if(label==='page'&&/^\d+$/.test(parent.dataset.ge09Page??''))return 'Page '+parent.dataset.ge09Page;
-   if(parent.dataset.ge09Issue==='sourceBounds'&&value==='هندسهٔ ذخیره‌شده خارج از کادر طراحی است و نمایش چاپی آن محدود شده است.')
-    return 'The saved geometry is outside the design area, so it is clipped in print.';
-   if(parent.dataset.ge09Issue==='safeMargin'){
-    const warning=/^عنصر «(.*)» وارد حاشیهٔ امن (\d+(?:\.\d+)?) میلی‌متری شده است\.$/.exec(value);
-    if(warning)return 'Object “'+warning[1]+'” extends into the '+warning[2]+' mm safe margin.';
-   }
-   if(parent.dataset.ge09Issue==='textOverflowX'||parent.dataset.ge09Issue==='textOverflowY'){
-    const overflow=/^متن عنصر «(.*)» از (عرض|ارتفاع) کادر محلی عبور کرده است\.$/.exec(value);
-    const horizontal=parent.dataset.ge09Issue==='textOverflowX';
-    if(overflow&&overflow[2]===(horizontal?'عرض':'ارتفاع'))
-     return 'Text in object “'+overflow[1]+'” exceeds its frame '+(horizontal?'width.':'height.');
-   }
+   const issue=diagnosticGeometryOrTextEn(parent.dataset.ge09Issue,value);
+   if(issue)return issue;
    if(parent.dataset.ge09Issue==='missingImage'){
     const missing=/^تصویر «(.*)» در کتابخانهٔ همین پروژه یا کتابخانهٔ عمومی پیدا نشد\.$/.exec(value);
     if(missing)return 'Image “'+missing[1]+'” was not found in the project or public library.';
