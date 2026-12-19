@@ -1,0 +1,24 @@
+{
+  "checkpoint": "FR-164ms",
+  "product": "ce4e4fb8d3a73da016a42f541c1301aeceefbbc5",
+  "description": "A real isolated named backup is selected by its visible index. Cancel at the second action prompt in English and Persian leaves workspace and backup rows unchanged with no write API; actual restoration is not tested.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V680",
+    "namedBackupActionCancelBothLocales": true,
+    "sqlAndBackupRowsUnchangedAfterCancel": true,
+    "noWorkspaceWriteAfterCancel": true,
+    "screenshots": [
+      {
+        "test": "fr164ms-v680-named-restore-cancel-en",
+        "sha256": "3709fde8245406d1893f69d937e37116250d38200acf4219002b7e0e5b59f06d"
+      },
+      {
+        "test": "fr164ms-v680-named-restore-cancel-fa",
+        "sha256": "1bd18e2725e100be788c37d48e0511eb4ff34a9b24b35e26f7dfb9feb771ba99"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T05:19:24.895Z"
+}
