@@ -1,0 +1,41 @@
+{
+  "checkpoint": "FR-164pr",
+  "product": "63d8e96560c27b9617f4ea218b1f14c07bf10c8d",
+  "scope": "isolated Chromium and synthetic SQLite",
+  "description": "Native project-screen scoped export of an image-bearing portfolio preserved the referenced public PNG bytes and binding, excluded another uploaded unrelated public PNG, produced byte-identical EN/FA JSON, and left SQLite unchanged. Follow-up: English preview displayed initial fixture names in Persian; confirm reliable default-name provenance vs user-authored identity before changing display. FR-164 stays open, and not a full localization pass.",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V695",
+    "exactOriginalReferencedPublicImage": true,
+    "unreferencedPublicImageExcluded": true,
+    "SQLiteUnchanged": true,
+    "sameBytesBothLocales": true,
+    "cases": [
+      {
+        "locale": "en",
+        "actualJSONSHA256": "b6be525ec70738e442b3f0d31e3dd742772dc980f00002be9ba698becdbcf18d",
+        "originalImageSHA256": "50239187fff2e6bd415a76c5cc1ca80633b76ec3f90041456bb36ded537a99fd",
+        "unreferencedImageAbsent": true
+      },
+      {
+        "locale": "fa",
+        "actualJSONSHA256": "b6be525ec70738e442b3f0d31e3dd742772dc980f00002be9ba698becdbcf18d",
+        "originalImageSHA256": "50239187fff2e6bd415a76c5cc1ca80633b76ec3f90041456bb36ded537a99fd",
+        "unreferencedImageAbsent": true
+      }
+    ],
+    "screenshots": [
+      {
+        "test": "fr164pr-v695-public-image-scope-en",
+        "caption": "Native portfolio export confirmation for one referenced public image in en.",
+        "sha256": "e9d1fc28adfc9274eb223bd8112b1daf734e83e58e2d2b64ba5512b88419f66e"
+      },
+      {
+        "test": "fr164pr-v695-public-image-scope-fa",
+        "caption": "Native portfolio export confirmation for one referenced public image in fa.",
+        "sha256": "95a8b9cb4648eeeeab51b495b9243be4666a6b58129b4cb60ca523258649a0be"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T10:05:09.219751+00:00"
+}
