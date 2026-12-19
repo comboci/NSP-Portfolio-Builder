@@ -11,8 +11,11 @@
  const selectOptions=values=>'<option value="">همه</option>'+values.map(k=>'<option value="'+k+'">'+labels[k]+'</option>').join('');
  function view(){
   const pf=currentPortfolio(),pages=pf?.pages||[],disabled=pages.length?'':'disabled';
+  const projectName=state.activeWorkspaceName||state.title||'پروژه',portfolioName=pf?.name||'بدون پورتفولیو';
+  const scopeName=(kind,id,name,marker)=>'<span data-ge09-scope-name'+pbDefaultNameAttr(kind,id,name,marker)+'>'+esc(name)+'</span>';
   return '<section class="panel ge09-center no-print" data-ge09-center><h2>مرکز عیب‌یابی گرافیک</h2>'+
-   '<p><span data-ge09-caption="scope">دامنه: </span>'+esc(state.activeWorkspaceName||state.title||'پروژه')+' / '+esc(pf?.name||'بدون پورتفولیو')+
+   '<p><span data-ge09-caption="scope">دامنه: </span>'+scopeName('project',state.activeWorkspaceId,projectName,state.pbDefaultName)+' / '+
+   scopeName('portfolio',pf?.id,portfolioName,pf?.pbDefaultName)+
    ' <span data-ge09-caption="readonly">· این بررسی طرح و فایل پروژه را تغییر نمی‌دهد.</span></p>'+
    '<div class="toolbar"><label>صفحه <select aria-label="صفحه" data-ge09-scan-page '+disabled+'><option value="">همه (تا ۵۰۰ صفحه)</option>'+
    pages.slice(0,500).map((p,i)=>'<option value="'+esc(p.id)+'">'+(i+1)+' · '+esc(p.title||'صفحه')+'</option>').join('')+'</select></label>'+

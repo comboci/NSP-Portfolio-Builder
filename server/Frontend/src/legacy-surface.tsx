@@ -344,6 +344,7 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
     const missing=/^تصویر «(.*)» در کتابخانهٔ همین پروژه یا کتابخانهٔ عمومی پیدا نشد\.$/.exec(value);
     if(missing)return 'Image “'+missing[1]+'” was not found in the project or public library.';
    }
+   if(parent.hasAttribute('data-ge09-scope-name')&&parent.dataset.pbDefaultNameEn)return parent.dataset.pbDefaultNameEn;
    if(parent.dataset.ge09Caption==='scope')return 'Scope: ';
    if(parent.dataset.ge09Caption==='readonly')return '· This check does not modify the design or project file.';
    const numeric=(raw:string|undefined)=>raw&&/^\d+(,\d+)*$/.test(raw)?raw.split(',').map(Number):[];
