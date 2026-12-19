@@ -1403,6 +1403,12 @@ const svgImportReasons:Readonly<Record<string,string>>={
 const svgUnsupportedPrefix='SVG شامل قابلیت‌های پشتیبانی‌نشده است: ';
 export function t(value:string){
  if(typeof value!=='string')return value;
+ const portfolioImportFailure='ورود یا نمایش پورتفولیو کامل نشد؛ وضعیت ذخیره و مقصد را بررسی کنید.\n';
+ if(english&&value.startsWith(portfolioImportFailure)){
+  const detail=value.slice(portfolioImportFailure.length);
+  const known=Object.hasOwn(editorEnglish,detail)?editorEnglish[detail as keyof typeof editorEnglish]:detail;
+  return 'Could not import or display the portfolio. Check the save status and destination.\n'+known;
+ }
  const warnings=/^(\d+) هشدار پیش‌بررسی چاپ شناسایی شد\. با این وضعیت چاپ ادامه پیدا کند؟$/.exec(value);
  if(warnings){
   const count=warnings[1];
