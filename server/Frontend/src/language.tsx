@@ -2789,6 +2789,19 @@ export const bundledCatalogEnglish = {
 } as const;
 
 export function diagnosticGeometryOrTextEn(kind:string|undefined,value:string):string|undefined{
+  // Print preflight and Graphics diagnostics both render the same font issue kinds.
+   if(kind==='fontLoadFailed'){
+    const issue=/^بارگیری فونت «(.*)» ناموفق بود؛ پیش‌نمایش ممکن است از فونت جایگزین استفاده کند\.$/.exec(value);
+    if(issue)return 'Font “'+issue[1]+'” could not be loaded. The preview may use a fallback font.';
+   }
+   if(kind==='fontFallback'){
+    const issue=/^فونت «(.*)» از فونت جایگزین قابل تشخیص نبود؛ احتمال جایگزینی وجود دارد\.$/.exec(value);
+    if(issue)return 'Font “'+issue[1]+'” could not be distinguished from its fallback. Font substitution is possible.';
+   }
+   if(kind==='fontUnverified'){
+    const issue=/^آماده‌بودن فونت «(.*)» تأیید نشد؛ ظاهر و شکست خطوط را در خروجی بررسی کنید\.$/.exec(value);
+    if(issue)return 'Font “'+issue[1]+'” could not be verified. Check its appearance and line breaks in the output.';
+   }
   if(kind==='sourceBounds'&&value==='هندسهٔ ذخیره‌شده خارج از کادر طراحی است و نمایش چاپی آن محدود شده است.')
    return 'The saved geometry is outside the design area, so it is clipped in print.';
   if(kind==='safeMargin'){
