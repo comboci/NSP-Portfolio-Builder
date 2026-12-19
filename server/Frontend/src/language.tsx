@@ -1285,6 +1285,7 @@ const officeDiagnosticLabels:Readonly<Record<string,string>>={
  'Office login timed out; check the server and port.':'مهلت ورود به آفیس تمام شد؛ سرور و پورت را بررسی کنید.',
  'Office connection or response is unavailable.':'اتصال به آفیس یا پاسخ آن در دسترس نیست.',
  'Office connection is not configured.':'اتصال به آفیس تنظیم نشده است.',
+ 'An Office login was recently rejected. Retry shortly.':'ورود قبلی به آفیس رد شد. کمی صبر کنید و دوباره تلاش کنید.',
  'Unsupported NSPOffice query schema.':'ساختار کوئری NSPOffice پشتیبانی نمی‌شود.',
  'Invalid Office filter options.':'گزینه‌های فیلتر آفیس معتبر نیستند.',
  'Invalid Office capabilities.':'اطلاعات ویژگی‌های آفیس معتبر نیست.',
