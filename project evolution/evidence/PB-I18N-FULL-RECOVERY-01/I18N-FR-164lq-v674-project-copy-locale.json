@@ -1,0 +1,27 @@
+{
+  "checkpoint": "FR-164lq",
+  "product": "4cc363c85ea69096087c4864f2b1d3dc1978b893",
+  "description": "Actual exact V674 browser on isolated SQLite: creating a Project copy in English appended the generated Copy suffix, which stayed English after live Persian switch. The authored look-alike suffix and source project remained preserved. Copy got a distinct ID and locale-only changes left the database unchanged. No product change.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V674",
+    "ordinaryProjectCopyLocalizedAtCreationOnly": true,
+    "unchangedAuthoredSubstring": true,
+    "newProjectId": true,
+    "sqliteUnchangedWhileSwitchingLanguage": true,
+    "screenshots": [
+      {
+        "test": "fr164lq-v674-project-copy-locale-en",
+        "caption": "Real generated copy suffix in English, with an authored look-alike already in the source title.",
+        "sha256": "a933095b6eb4b4216a981b6f01b999fff9872d063488450549eae7ad4fa51a2c"
+      },
+      {
+        "test": "fr164lq-v674-project-copy-locale-fa",
+        "caption": "Generated English copy suffix remains after live Persian switch; authored substring still preserved.",
+        "sha256": "8fd1af3bd605a25f56a3949177f793b54dd2f8a9b8068898832b1ce5aadb8ad8"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T02:38:47.130Z"
+}
