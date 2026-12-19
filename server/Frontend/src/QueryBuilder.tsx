@@ -104,6 +104,7 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
  useEffect(()=>{runtime.navigationBlocked=true;return()=>{runtime.navigationBlocked=false;};},[runtime]);
  useEffect(()=>()=>{serial.current++;controller.current?.abort();},[]);
  const parts=service.parts(query);
+ const english=isEnglish(),groupCountFormat=new Intl.NumberFormat(english?'en':'fa');
  const known=parts.every(p=>schemas[p.entity]?.connectionId===connection);
  function change(next:Query){setQuery(next);setResults(null);setError('');}
  async function connect(){
@@ -191,7 +192,7 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
    <Table size="small" pagination={false} rowKey="index" locale={{emptyText:t('هنوز شرطی اضافه نشده است.')}} dataSource={group.children.map((filter,index)=>({filter,index}))} columns={[
     {title:t('فیلد'),render:(_v,row)=>isGroup(row.filter)?t('گروه شرط'):t(service.labels[row.filter.field]||row.filter.field)},
     {title:t('عملگر'),render:(_v,row)=>isGroup(row.filter)?queryLogicLabel(row.filter.logic):t(service.operators[row.filter.operator]||row.filter.operator)},
-    {title:t('مقدار'),render:(_v,row)=>{if(isGroup(row.filter))return count(row.filter)+t(' شرط');const f=row.filter,data=schemas[entity];const label=(v:unknown)=>data?.options?.[f.field]?.items.find(o=>String(o.value)===String(v))?.label||(f.field==='systemId'?data?.systemOptions?.find(o=>String(o.id)===String(v))?.name:undefined)||String(v??'—');return Array.isArray(f.value)?f.value.map(label).join(t('، ')):label(f.value);}},
+    {title:t('مقدار'),render:(_v,row)=>{if(isGroup(row.filter)){const total=count(row.filter);return groupCountFormat.format(total)+(english?(total===1?' condition':' conditions'):' شرط');}const f=row.filter,data=schemas[entity];const label=(v:unknown)=>data?.options?.[f.field]?.items.find(o=>String(o.value)===String(v))?.label||(f.field==='systemId'?data?.systemOptions?.find(o=>String(o.id)===String(v))?.name:undefined)||String(v??'—');return Array.isArray(f.value)?f.value.map(label).join(t('، ')):label(f.value);}},
     ...(!readOnly?[{title:t('عملیات'),key:'actions',render:(_v:unknown,row:{filter:Filter;index:number})=><Space><Button size="small" disabled={busy||isGroup(row.filter)} icon={<EditOutlined/>} onClick={()=>{if(isGroup(row.filter))return;const f=row.filter;setComposer(entity,{path,edit:row.index,field:f.field,operator:f.operator,value:Array.isArray(f.value)?f.value.map(String).join('\n'):f.value==null?'':String(f.value)});}}>{t('ویرایش')}</Button><Popconfirm title={t('این شرط حذف شود؟')} okText={t('حذف')} cancelText={t('انصراف')} onConfirm={()=>remove(entity,path,row.index)}><Button size="small" disabled={busy} danger icon={<DeleteOutlined/>}/></Popconfirm></Space>}]:[])
    ]}/>
    {group.children.map((filter,index)=>isGroup(filter)?drawGroup(entity,filter,[...path,index]):null)}
