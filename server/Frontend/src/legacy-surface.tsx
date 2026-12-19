@@ -734,5 +734,19 @@ export function LegacyContextMenus({runtime}:{runtime:PortfolioRuntime}){
  },[menu,templateMenu,y]);
  if(!menu)return null;
  const buttons=[...menu.querySelectorAll<HTMLButtonElement>('button')].filter(button=>!button.hidden);
- return <div ref={panel} data-pb-visible-control="" className="pb-context-menu" data-pb-template-overflow={overflow||undefined} style={{left:Math.max(8,Math.min(innerWidth-272,x)),top:Math.max(8,Math.min(innerHeight-80,y))}}><Menu selectable={false} items={buttons.map((button,index)=>({key:String(index),label:t(commandLabel(button)),disabled:button.disabled,danger:/danger/.test(button.className)}))} onClick={({key})=>runtime.fire(buttons[Number(key)],'click')}/></div>;
+ const objectShortcuts:Readonly<Record<string,{en:string;fa:string;keys:string}>>={
+  'clipboard-copy':{en:'Copy',fa:'کپی',keys:'Ctrl+C'},
+  'clipboard-cut':{en:'Cut',fa:'برش',keys:'Ctrl+X'},
+  'clipboard-paste':{en:'Paste',fa:'چسباندن',keys:'Ctrl+V'},
+ };
+ const label=(button:HTMLButtonElement)=>{
+  const shortcut=menu.id==='v137-menu'?objectShortcuts[button.dataset.v13Action||'']:undefined;
+  if(!shortcut)return t(commandLabel(button));
+  return <span style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:12}}>
+   <span>{isEnglish()?shortcut.en:shortcut.fa}</span>
+   <kbd dir="ltr" aria-hidden="true" style={{fontSize:'0.83em',whiteSpace:'nowrap'}}>{shortcut.keys}</kbd>
+  </span>;
+ };
+
+ return <div ref={panel} data-pb-visible-control="" className="pb-context-menu" data-pb-template-overflow={overflow||undefined} style={{left:Math.max(8,Math.min(innerWidth-272,x)),top:Math.max(8,Math.min(innerHeight-80,y))}}><Menu selectable={false} items={buttons.map((button,index)=>({key:String(index),label:label(button),disabled:button.disabled,danger:/danger/.test(button.className)}))} onClick={({key})=>runtime.fire(buttons[Number(key)],'click')}/></div>;
 }
