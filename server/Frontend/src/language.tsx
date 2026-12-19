@@ -1412,6 +1412,15 @@ export function t(value:string){
   if(!english)return new Intl.NumberFormat('fa').format(Number(count))+' تصویر انتخاب‌شده حذف شود؟ تصاویر در حال استفاده حفظ می‌شوند.';
   return 'Delete '+count+(count==='1'?' selected image?':' selected images?')+' Images in use will be kept.';
  }
+ const resetImageCounts=/^کتابخانه تصاویر عمومی و خصوصی پروژه فعلی و همه آلبوم‌های آنها ریست شوند\؟\n(\d+) تصویر خصوصی بدون وابستگی حذف و (\d+) تصویر \(تمام تصاویر عمومی و تصاویر خصوصی وابسته\) به‌صورت مخفی نگهداری می‌شوند\. فایل‌های اصلی روی دیسک و تصاویر خصوصی سایر پروژه‌ها حذف نمی‌شوند\.$/.exec(value);
+ if(resetImageCounts){
+  const [,removed,hidden]=resetImageCounts;
+  if(!english){
+   const count=new Intl.NumberFormat('fa');
+   return 'کتابخانه تصاویر عمومی و خصوصی پروژه فعلی و همه آلبوم‌های آنها ریست شوند؟\n'+count.format(Number(removed))+' تصویر خصوصی بدون وابستگی حذف و '+count.format(Number(hidden))+' تصویر (تمام تصاویر عمومی و تصاویر خصوصی وابسته) به‌صورت مخفی نگهداری می‌شوند. فایل‌های اصلی روی دیسک و تصاویر خصوصی سایر پروژه‌ها حذف نمی‌شوند.';
+  }
+  return 'Reset the public library, the current project’s private images, and their albums?\n'+removed+' unreferenced private '+(removed==='1'?'image':'images')+' will be removed. '+hidden+' public or referenced private '+(hidden==='1'?'image':'images')+' will be kept but hidden. Original files and other projects’ private images won’t be deleted.';
+ }
  if(!english){
   if(value==='کتابخانه تحقیق Work')return 'کتابخانه پژوهش';
   if(value==='حذف Region و محتوا')return 'حذف ناحیه و محتوا';
@@ -1428,8 +1437,7 @@ export function t(value:string){
   const [ , name, archived]=componentDelete;
   return 'Delete component “'+name+'”'+(archived?' and '+archived+(archived==='1'?' archived version':' archived versions'):'')+'? Export the project before deleting archived versions.';
  }
- const resetImageCounts=/^کتابخانه تصاویر عمومی و خصوصی پروژه فعلی و همه آلبوم‌های آنها ریست شوند\؟\n(\d+) تصویر خصوصی بدون وابستگی حذف و (\d+) تصویر \(تمام تصاویر عمومی و تصاویر خصوصی وابسته\) به‌صورت مخفی نگهداری می‌شوند\. فایل‌های اصلی روی دیسک و تصاویر خصوصی سایر پروژه‌ها حذف نمی‌شوند\.$/.exec(value);
- if(resetImageCounts)return 'Reset the public library, the current project’s private images, and their albums?\n'+resetImageCounts[1]+' unreferenced private image(s) will be removed. '+resetImageCounts[2]+' public or referenced private image(s) will be kept but hidden. Original files and other projects’ private images won’t be deleted.';
+
  const workDownloads=/^PDF تأییدشده در پوشه: (\d+) \| تحویل مرورگر \(تأییدنشده\): (\d+) \| محدودیت CORS: (\d+) \| خطا: (\d+) \| بررسی‌نشده: (\d+) \| صفحات ناشر: (\d+)(?: \| در حال دریافت: (\d+))?(?: \| متوقف: (\d+))?(?: \| بازشده در مرورگر: (\d+))?$/.exec(value);
  if(workDownloads){
   const labels=['Verified in folder','Handed to browser (unverified)','Blocked by CORS','Errors','Pending','Publisher pages','Downloading','Stopped','Opened in browser'];
