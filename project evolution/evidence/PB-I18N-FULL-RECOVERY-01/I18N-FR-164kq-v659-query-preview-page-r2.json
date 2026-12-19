@@ -1,0 +1,33 @@
+{
+  "checkpoint": "FR-164kq",
+  "product": "8259120eabb2873480fe57f5d611553113425274",
+  "description": "The real browser exercised 1→2→1 against independent simulated Office catalog of 206 records. Requests kept eligibility and page size 50; no first page result repeated in page two. Live locale preserved page and data, Persian number two rendered properly, SQLite was unchanged.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V659",
+    "contractMockOfficeHTTP": true,
+    "firstSecondAndBackWirePages": [
+      1,
+      2,
+      1
+    ],
+    "pageSize": 50,
+    "eligibilityAndOrderingPreserved": true,
+    "pageAndRowsRetainedAcrossLocale": true,
+    "sqliteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164kq-v659-query-preview-page-r2-en",
+        "caption": "Actual second page, no duplicate first-page results.",
+        "sha256": "3c6db9aecb39e7bfb63aaf35e997349a721e88b1ff2bbfe65c22def237e91d7f"
+      },
+      {
+        "test": "fr164kq-v659-query-preview-page-r2-fa",
+        "caption": "Same second page after locale switch and Persian page number.",
+        "sha256": "17623eb67079afbf0c2b0e847c9c1fd576fc2d11122dbaf2dd89b5b1fb02a580"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T00:51:55.409Z"
+}
