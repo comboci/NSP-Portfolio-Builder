@@ -1,0 +1,27 @@
+{
+  "checkpoint": "FR-164kp",
+  "product": "8259120eabb2873480fe57f5d611553113425274",
+  "description": "Actual English Preview and Persian Save both reject a whitespace-only name before any request to the mock Office or any SQLite record changes, preserving the draft. A valid mixed-language name then saves through normal UI.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V659",
+    "contractMockOfficeHTTP": true,
+    "noOfficeRequestOrSqliteWriteForWhitespaceName": true,
+    "bilingualValidation": true,
+    "validNameAcceptedAfterCorrection": true,
+    "screenshots": [
+      {
+        "test": "fr164kp-v659-query-name-validation-en",
+        "caption": "Actual English validation before sending a query with an empty name.",
+        "sha256": "ee159abeafc26c8b354a7e06ad5c7fda118c947d01dc69d32c4c6c0f5176ccaa"
+      },
+      {
+        "test": "fr164kp-v659-query-name-validation-fa",
+        "caption": "Actual Persian validation preserved the same draft and did not store anything.",
+        "sha256": "8413740ce0eea3d29bb417760171697b5103fb1a912c13e84e9231edcb63b85b"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T00:49:59.201Z"
+}
