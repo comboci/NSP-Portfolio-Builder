@@ -1,0 +1,38 @@
+{
+  "checkpoint": "FR-164ly",
+  "product": "78875c60dd4c423f2ed4746ca35ea5ad77579009",
+  "description": "Actual isolated Chromium synthetic two-PNG upload: select all, ordinary Persian text search prunes selection outside results, language switching preserves entered search and selected matching record, zero matches cannot select hidden records, clearing search returns both images without restoring stale selection. Both original byte sequences and SQLite unchanged during checks. No delete.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V676",
+    "searchVisibleCounts": [
+      2,
+      1,
+      0,
+      2
+    ],
+    "selectedCounts": [
+      2,
+      1,
+      0,
+      0
+    ],
+    "liveLocaleKeptAuthoredSearch": true,
+    "sqliteAndBothImagesUnchanged": true,
+    "deleteInvoked": false,
+    "screenshots": [
+      {
+        "test": "fr164ly-v676-image-filter-en",
+        "caption": "Actual search prunes the hidden selection and retains the matching image.",
+        "sha256": "079c5288b32034a6f1cf59333b54e9d0575380df2a83c870c40d3f1e58275927"
+      },
+      {
+        "test": "fr164ly-v676-image-filter-no-matches-fa",
+        "caption": "Actual Persian zero-results state; Select all cannot select filtered-out images.",
+        "sha256": "03c87dcbec05058ffe2566b0902bd563c2117127ed67bc3209fa07b237c890a7"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T03:12:49.485Z"
+}
