@@ -1,0 +1,26 @@
+{
+  "checkpoint": "FR-164pq",
+  "product": "63d8e96560c27b9617f4ea218b1f14c07bf10c8d",
+  "scope": "isolated Chromium and synthetic SQLite",
+  "description": "The V695 shared prompt was also exercised through Add project, independent of export confirmation. Live EN→FA retained an authored name draft in the same prompt. Accessible Persian Close canceled without a SQLite change; a new prompt accepted the exact name and left one project row. FR-164 stays open.",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V695",
+    "sameOpenPromptPreservedDraftOnLocaleSwitch": true,
+    "localizedXCancelledWithoutSQLiteWrite": true,
+    "nextPromptCreatedExactlyOneProject": true,
+    "screenshots": [
+      {
+        "test": "fr164pq-v695-project-prompt-close-en",
+        "caption": "Native Add project prompt with an unsaved synthetic draft before changing language.",
+        "sha256": "3c21d27046275f48759730d802a084a4d78cdbf5b6becc95a1a59d77a6280959"
+      },
+      {
+        "test": "fr164pq-v695-project-prompt-close-fa",
+        "caption": "Same native open prompt preserves its draft and exposes the Persian close name.",
+        "sha256": "1d0d7290d6c18350de4befb1727f525d305d1d649b2ae202a006a6be2676e85b"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T09:59:10.467100+00:00"
+}
