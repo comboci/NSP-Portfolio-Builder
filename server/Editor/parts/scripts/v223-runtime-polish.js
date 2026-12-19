@@ -89,7 +89,7 @@
    return;
   }
   e.preventDefault();e.stopPropagation();
-  const id=btn.dataset.v235PageId,action=btn.dataset.v235PageAction,scope=v235MenuScope;
+  const id=btn.dataset.v235PageId,action=btn.dataset.v235PageAction,scope=v235MenuScope,origin=menuOrigin;
   if(!menu?.contains(btn))return;
   close();v235MenuScope=null;
   const source=state.pages?.find(p=>p.id===id);
@@ -149,9 +149,19 @@
    if(!V.ui?.confirmAsync){await V.deletePortfolioPage(id);return;}
    const owner=state,revision=V.workspaceRevision;
    const accepted=await V.ui.confirmAsync('این صفحه حذف شود؟',{intent:'normal'});
-   if(!accepted||owner!==state||revision!==V.workspaceRevision||scope.portfolioId!==state.activePortfolioId||
-      !state.pages?.includes(source)||tab!=='visual'||V.pageEditScope!=='project')return;
-   await V.deletePortfolioPage(id,true);
+   const stillCurrent=()=>owner===state&&revision===V.workspaceRevision&&scope.portfolioId===state.activePortfolioId&&
+      !!state.pages?.includes(source)&&tab==='visual'&&V.pageEditScope==='project';
+   if(!accepted){
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+     if(!stillCurrent()||!origin?.isConnected||!origin.getClientRects().length)return;
+     // Leave focus alone if the user or another host interaction already owns it.
+     const root=origin.getRootNode(),focus=root.activeElement,outer=origin.ownerDocument.activeElement;
+     if(focus&&focus!==document.body||outer&&outer!==origin.ownerDocument.body&&outer!==root.host)return;
+     origin.focus({preventScroll:true});
+    }));
+    return;
+   }
+   if(stillCurrent())await V.deletePortfolioPage(id,true);
   }
  });
  // Keyboard events local to the popup must not become editor shortcuts.
