@@ -858,6 +858,12 @@ const words:Record<string,string>={
  "جست‌وجو در عنوان و محتوای دسته‌ها": "Search category titles and content",
  "دریافت داخلی": "Internal retrieval",
  "نام کاتالوگ": "Catalog name",
+ "سکشن‌های مرتبط:": "Related sections:",
+ "کاتالوگ‌ها و منابع تکمیلی": "Catalogs and additional sources",
+ "دریافت آنلاین ↗": "Download online ↗",
+ "صفحه ناشر ↗": "Publisher page ↗",
+ "موجود نیست": "Not available",
+ "منبع تکمیلی هنوز بررسی نشده؛ منابع تحقیق اصلی را باز کنید.": "No additional source has been reviewed yet. Open the primary research sources.",
  "سال": "Year",
  "دانلود آنلاین": "Online download",
  "دانلود داخلی": "Internal download",
@@ -2013,7 +2019,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const portfolioCounts='.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]';
  const dictionary=en?words:faControls;
  // Allow only application chrome; catalog excerpts and review content stay untouched.
- const workChrome='.work-research .work-tabs,.work-research .work-tabs button,.work-research .toolbar button,.work-research label:has(>input[type=search]),.work-research input[type=search],.work-research .work-catalog-grid th,.work-research :is([data-pb-work-count],[data-pb-work-primary-count],[data-pb-work-source-kind],[data-pb-work-section-copy],[data-pb-work-feature-ui],[data-pb-work-firm-counts],[data-pb-work-ui-note],.work-note,.work-note > a)';
+ const workChrome='.work-research .work-tabs,.work-research .work-tabs button,.work-research .toolbar button,.work-research label:has(>input[type=search]),.work-research input[type=search],.work-research .work-catalog-grid th,.work-research .work-catalog-grid td:nth-child(4) a,.work-research .work-catalog-grid td:last-child > :is(button[data-work-local-download],span.muted),.work-research [data-work-firm] > .work-firm-inner > :is(h4,p.muted),.work-research [data-work-firm] > .work-firm-inner > p > strong,.work-research :is([data-pb-work-count],[data-pb-work-primary-count],[data-pb-work-source-kind],[data-pb-work-section-copy],[data-pb-work-feature-ui],[data-pb-work-firm-counts],[data-pb-work-ui-note],.work-note,.work-note > a)';
  const historyChrome='[data-v91-history] :is([data-pb-history-label],[data-pb-history-action],[data-pb-history-scope],[data-pb-history-applied])';
  const layerEye='[data-v20-layer-header] [data-pb-layer-caption]';
  const layerChrome='[data-v13-layer-list] :is([data-pb-layer-root],[data-pb-layer-count],span[data-pb-layer-system-default],span[data-pb-layer-generated-en],.v20-layer-tools button span,.v20-layer-hint,.v20-layer-heading button.danger)';
