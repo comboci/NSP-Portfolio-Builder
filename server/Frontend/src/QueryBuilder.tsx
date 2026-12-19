@@ -72,6 +72,7 @@ export function QueryBuilder({runtime}:{runtime:PortfolioRuntime}){
  const [error,setError]=useState(''),[migrationBusy,setMigrationBusy]=useState(false);
  const writable=runtime.services.permissions?.canWrite?.()!==false;
  const allQueries=service.list(),rows=allQueries.filter(q=>q.name.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()));
+ const conditionCountFormat=new Intl.NumberFormat(isEnglish()?'en':'fa');
  async function retryMigration(){if(migrationBusy||!writable)return;setMigrationBusy(true);setError('');try{const result=await service.migrate();if(!result.ok)throw Error(result.message||'انتقال کوئری‌ها تأیید نشد.');runtime.changed();}catch(e){setError((e as Error).message);}finally{setMigrationBusy(false);}}
  const open=(query:Query,readOnly=false)=>{setError('');setEditing({query:copy(query),readOnly,token:service.token()});};
  async function remove(query:Query){try{await service.remove(query,service.token());runtime.changed();}catch(e){setError((e as Error).message);}}
@@ -82,7 +83,7 @@ export function QueryBuilder({runtime}:{runtime:PortfolioRuntime}){
   {service.legacyCount()>0&&<Alert type="warning" showIcon message={t('کوئری‌های قدیمی هنوز به فهرست مشترک منتقل نشده‌اند؛ اطلاعات اصلی حفظ شده‌اند.')} action={<Button size="small" disabled={!writable||!!editing} loading={migrationBusy} onClick={()=>void retryMigration()}>{t('تلاش مجدد')}</Button>}/>}
   <Table size="small" rowKey="id" dataSource={rows} scroll={{x:'max-content'}} pagination={{pageSize:15,showSizeChanger:true}} locale={{emptyText:<Empty description={t('کوئری ذخیره‌شده‌ای وجود ندارد.')}/>}} columns={[
    {title:t('نام کوئری'),dataIndex:'name'},
-   {title:t('تعداد شرط'),render:(_value,q)=>service.parts(q).reduce((sum,p)=>sum+count(p.entity==='projects'?visibleFilter(p.filter):p.filter),0)},
+   {title:t('تعداد شرط'),render:(_value,q)=>conditionCountFormat.format(service.parts(q).reduce((sum,p)=>sum+count(p.entity==='projects'?visibleFilter(p.filter):p.filter),0))},
    {title:t('عملیات'),key:'actions',render:(_value,q)=><Space wrap><Button icon={<SearchOutlined aria-hidden="true"/>} aria-label={t('پیش‌نمایش')} onClick={()=>open(q,true)}>{t('پیش‌نمایش')}</Button><Button disabled={!writable||migrationBusy} icon={<EditOutlined aria-hidden="true"/>} aria-label={t('ویرایش')} onClick={()=>open(q)}>{t('ویرایش')}</Button><Popconfirm title={isEnglish()?'Delete “'+q.name+'”?':'کوئری «'+q.name+'» حذف شود؟'} description={t('کوئری متصل به Hotel Context حذف نخواهد شد.')} okText={t('حذف')} cancelText={t('انصراف')} onConfirm={()=>remove(q)}><Button disabled={!writable||migrationBusy} danger icon={<DeleteOutlined aria-hidden="true"/>} aria-label={t('حذف')}>{t('حذف')}</Button></Popconfirm></Space>}
   ]}/>
   {editing&&<QueryEditor key={editing.query.id||'new'} runtime={runtime} initial={editing.query} readOnly={editing.readOnly} token={editing.token} close={()=>{setEditing(null);runtime.navigationBlocked=false;runtime.changed();}}/>}
