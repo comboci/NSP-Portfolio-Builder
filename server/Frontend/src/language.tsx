@@ -2649,3 +2649,26 @@ export const bundledCatalogEnglish = {
   }
  }
 } as const;
+
+export function diagnosticGeometryOrTextEn(kind:string|undefined,value:string):string|undefined{
+  if(kind==='sourceBounds'&&value==='هندسهٔ ذخیره‌شده خارج از کادر طراحی است و نمایش چاپی آن محدود شده است.')
+   return 'The saved geometry is outside the design area, so it is clipped in print.';
+  if(kind==='safeMargin'){
+   const warning=/^عنصر «(.*)» وارد حاشیهٔ امن (\d+(?:\.\d+)?) میلی‌متری شده است\.$/.exec(value);
+   if(warning)return 'Object “'+warning[1]+'” extends into the '+warning[2]+' mm safe margin.';
+  }
+  if(kind==='textOverflowX'||kind==='textOverflowY'){
+   const overflow=/^متن عنصر «(.*)» از (عرض|ارتفاع) کادر محلی عبور کرده است\.$/.exec(value);
+   const horizontal=kind==='textOverflowX';
+   if(overflow&&overflow[2]===(horizontal?'عرض':'ارتفاع'))
+    return 'Text in object “'+overflow[1]+'” exceeds its frame '+(horizontal?'width.':'height.');
+  }
+}
+
+export function printHardErrorText(count:number,kind:string|undefined,detail:string){
+ if(isEnglish()){
+  const summary=count===1?'1 error was found during preflight.':count+' errors were found during preflight.';
+  return 'Printing stopped: '+summary+' '+(diagnosticGeometryOrTextEn(kind,detail)??t(detail));
+ }
+ return 'چاپ متوقف شد: '+new Intl.NumberFormat('fa').format(count)+' خطا در پیش‌بررسی وجود دارد. '+detail;
+}

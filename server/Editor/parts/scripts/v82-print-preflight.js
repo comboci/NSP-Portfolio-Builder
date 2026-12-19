@@ -575,7 +575,12 @@
    ++reportToken;
    if(frozen.scope&&frozen.scope.id===state.activePortfolioId)renderReport(issues,frozen);
    const errors=issues.filter(i=>i.severity==='error'),warnings=issues.length-errors.length;
-   if(errors.length){alert('چاپ متوقف شد: '+errors.length+' خطا در پیش‌بررسی وجود دارد. '+errors[0].message);return false;}
+   if(errors.length){
+    const first=errors[0];
+    if(typeof V.ui?.printHardError==='function')V.ui.printHardError(errors.length,first.type,first.message);
+    else alert('چاپ متوقف شد: '+errors.length+' خطا در پیش‌بررسی وجود دارد. '+first.message);
+    return false;
+   }
    if(warnings&&!confirm(warnings+' هشدار پیش‌بررسی چاپ شناسایی شد. با این وضعیت چاپ ادامه پیدا کند؟'))return false;
    if(!stillCurrent()||!snapshot.isConnected)return false;
    if(!contextCurrent(frozen)||!exactPages())throw Error('نسخهٔ ثابت پیش‌نمایش دیگر معتبر نیست.');

@@ -1,4 +1,4 @@
-import {t,isEnglish,officeText,LanguageSettings,portfolioPageCount,systemChromeText,systemDataControlDisplay,bundledCatalogEnglish} from './language';
+import {t,isEnglish,officeText,LanguageSettings,portfolioPageCount,systemChromeText,systemDataControlDisplay,bundledCatalogEnglish,diagnosticGeometryOrTextEn} from './language';
 import React,{useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {createPortal} from 'react-dom';
 import {Alert,AutoComplete,Button,Checkbox,Collapse,Form,Input,InputNumber,Menu,Modal,Radio,Select,Slider,Table,Tag,Typography} from 'antd';
@@ -206,21 +206,6 @@ function LegacyTable({node,runtime}:{node:HTMLTableElement;runtime:PortfolioRunt
 // The legacy catalog rebuilds its HTML for each notice. Keep the matching
 // React region and its command path mounted so status updates are announced
 // as changes, and so opening a file does not discard the focused button.
-function diagnosticGeometryOrTextEn(kind:string|undefined,value:string):string|undefined{
-  if(kind==='sourceBounds'&&value==='هندسهٔ ذخیره‌شده خارج از کادر طراحی است و نمایش چاپی آن محدود شده است.')
-   return 'The saved geometry is outside the design area, so it is clipped in print.';
-  if(kind==='safeMargin'){
-   const warning=/^عنصر «(.*)» وارد حاشیهٔ امن (\d+(?:\.\d+)?) میلی‌متری شده است\.$/.exec(value);
-   if(warning)return 'Object “'+warning[1]+'” extends into the '+warning[2]+' mm safe margin.';
-  }
-  if(kind==='textOverflowX'||kind==='textOverflowY'){
-   const overflow=/^متن عنصر «(.*)» از (عرض|ارتفاع) کادر محلی عبور کرده است\.$/.exec(value);
-   const horizontal=kind==='textOverflowX';
-   if(overflow&&overflow[2]===(horizontal?'عرض':'ارتفاع'))
-    return 'Text in object “'+overflow[1]+'” exceeds its frame '+(horizontal?'width.':'height.');
-  }
-}
-
 function mirroredNodeKey(node:Node){
  if(node instanceof HTMLElement){
   if(node.matches('#nsp-editorial-sections.nsp-es-panel'))return 'catalog-panel';
