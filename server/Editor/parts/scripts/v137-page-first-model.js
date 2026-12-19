@@ -325,7 +325,7 @@
   const display=V.ui?.templateWorkflowText?.('new-folder',parent?{name:systemGroupDisplayEn(parent)}:{});
   const displayProposal=V.ui?.templateWorkflowText?.('group-default-name',{ordinal})??proposal;
   const hosted=V.ui?.promptDefaultName;
-  const answer=hosted?await hosted(display??fallback,displayProposal):{value:prompt(fallback,proposal),usedDefault:false};
+  const answer=hosted?await hosted(display??fallback,displayProposal,parentId):{value:prompt(fallback,proposal),usedDefault:false};
   const proposed=answer?.usedDefault===true?proposal:answer?.value;
   if(typeof proposed!=='string'||!proposed.trim())return;
   const clean=proposed.trim();
