@@ -725,12 +725,27 @@ function workFeatureExportSummary(){
 }
 async function workFeatureImportJSON(input){
  const file=input.files?.[0];if(!file)return;
+ const notify=(fa,en)=>alert(V13.ui?.recoveryText?.(fa,en)??fa);
  try{
-  if(file.size>5*1024*1024)throw Error('حجم فایل بیش از پنج مگابایت است');
-  const obj=JSON.parse(await file.text());if(!workFeatureValid(obj))throw Error('ساختار feature.json سازگار نیست');
+  if(file.size>5*1024*1024){
+   notify('فایل feature.json نباید بیشتر از ۵ مگابایت باشد.','The feature.json file must be 5 MB or less.');
+   return;
+  }
+  const raw=await file.text();
+  let obj;
+  try{obj=JSON.parse(raw);}catch{
+   notify('فایل feature.json حاوی JSON معتبر نیست.','The feature.json file does not contain valid JSON.');
+   return;
+  }
+  if(!workFeatureValid(obj)){
+   notify('ساختار feature.json با کتابخانهٔ ویژگی‌ها سازگار نیست.','The feature.json structure is not compatible with the feature library.');
+   return;
+  }
   workFeatureImportEpoch++;workFeatureData=obj;workFeatureOrigin='JSON انتخاب‌شده از دستگاه';workFeatureSource=file.name;workFeatureSelectedId='';workFeatureFilterText='';
   const root=document.getElementById('work-feature-content');if(root)root.innerHTML=workFeatureBrowser();
- }catch(e){alert('خواندن feature.json ممکن نشد: '+String(e.message||e));}finally{input.value='';}
+ }catch{
+  notify('خواندن feature.json ممکن نشد. فایل را دوباره انتخاب کنید.','Could not read feature.json. Select the file again.');
+ }finally{input.value='';}
 }
 function library(){
   const firms=workResearchIndex();
