@@ -1,0 +1,50 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "719.0.0",
+  "chromium": "156.0.8078.149",
+  "isolatedSqliteUnchanged": true,
+  "apiWritesAfterBaseline": [],
+  "cases": [
+    {
+      "locale": "en",
+      "stableCoverId": "COVER",
+      "expandedPreserved": true,
+      "focusAfterAction": {
+        "inRow": false,
+        "tag": null,
+        "text": null
+      },
+      "screenshot": "fr164tn-v719-catalog-details-0-en.png",
+      "sha256": "c6f6c68b77c10293424f34a358c678d1df5ec51879867c33ff5b7977a760c63e"
+    },
+    {
+      "locale": "fa",
+      "stableCoverId": "COVER",
+      "expandedPreserved": true,
+      "focusAfterAction": {
+        "inRow": false,
+        "tag": null,
+        "text": null
+      },
+      "screenshot": "fr164tn-v719-catalog-details-1-fa.png",
+      "sha256": "cb11796d728de9de09dd75c7b3c08a014a556aa2a7c4f549deb23fa5109bc577"
+    },
+    {
+      "locale": "en",
+      "stableCoverId": "COVER",
+      "expandedPreserved": true,
+      "focusAfterAction": {
+        "inRow": false,
+        "tag": "LI",
+        "text": "English"
+      },
+      "screenshot": "fr164tn-v719-catalog-details-2-en.png",
+      "sha256": "a67774f6b56840e7e938c0163228b4ae6d42e5695a64d3a889c444b2a0af5987"
+    }
+  ],
+  "scope": "Real keyboard expansion and collapse of the bundled cover row, no reordering, live EN→FA→EN retains row and all ten stable IDs; focus reported as observed.",
+  "productSHA": "9bef695ff456404e5bba0200c26e482a90a81be7",
+  "productTree": "af2d08b5f247b601211f91c9be9071ef730529ab",
+  "finding": "After the first real keyboard Enter activation in EN the Catalog row expanded but focus was lost from the row (shadow active element was null). Later locale-menu focus readings reflect language selection and are not expansion results."
+}
