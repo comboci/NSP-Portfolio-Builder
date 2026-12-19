@@ -1,0 +1,50 @@
+{
+  "checkpoint": "FR-164km",
+  "product": "d5d879224199871355414d3df15d3df2033750fb",
+  "description": "V656 gave both icon buttons the generic delete accessible name in both locales. V657 exposes localized named actions, groups get a distinct confirmation. Cancel preserves full OR, the separate single-condition confirm removes only intended condition, eligibility still filters and SQLite remains unchanged.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V657",
+    "contractMockOfficeHTTP": true,
+    "nestedOrAndEligibilitySemantics": true,
+    "sameWireFilterBothLocales": true,
+    "rootDeleteEN": "Delete condition group",
+    "conditionDeleteEN": "Delete condition",
+    "rootDeleteFA": "حذف گروه شرط",
+    "conditionDeleteFA": "حذف شرط",
+    "cancelPreservedGroupAndConfirmRemovedOnlyOne": true,
+    "firstEN": "1 condition",
+    "manyEN": "2 conditions",
+    "manyFA": "۲ شرط",
+    "independentSqliteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164km-v657-query-condition-remove-en",
+        "caption": "Actual nested OR returns only three- and five-star eligible fixture records.",
+        "sha256": "aba7afb6d569a1453f8adec9dc82d59a67e668ae7d9b008097d5a4cae3465fa4"
+      },
+      {
+        "test": "fr164km-v657-query-condition-remove-fa",
+        "caption": "Actual Persian nested controls and identical independent result.",
+        "sha256": "9724c7ebb3d10c4382a9e5b0516d062999c1f25979cac15418f2f1c76ab89a2f"
+      },
+      {
+        "test": "fr164km-v657-query-group-remove-fa",
+        "caption": "Distinct native confirmation warns about the entire group and its conditions.",
+        "sha256": "e7fa83d32c2bad069566e66131a936a91aa76b7f47f815fb2e009a85903da0c8"
+      },
+      {
+        "test": "fr164km-v657-query-condition-remove-fa-confirm",
+        "caption": "Actual Persian condition deletion confirmation on the OR group.",
+        "sha256": "6b552a00c150fb53c0e8aee8d815df883f3e78602c41bc1a9192a6c1e6b0d12b"
+      },
+      {
+        "test": "fr164km-v657-query-condition-remove-result-fa",
+        "caption": "Only the remaining five-star condition matches, while the eligibility guard remains.",
+        "sha256": "802f8521804751764875cb526e84d61a65233fe90262e2369e2add039e1c04b1"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T00:40:58.669Z"
+}
