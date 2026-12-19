@@ -2385,7 +2385,15 @@ function translateTools(host:HTMLElement,en:boolean){
   const desired=en?english:fa;
   if((current===fa||current===english)&&current!==desired)el.setAttribute('aria-label',desired);
  }
+ const canvasPageRegion='.v287-page-stack > .v287-page-slot[data-v287-page][data-pb-v287-page-label-en]';
+ function translateCanvasPageRegion(el:Element){
+  const fa=el.getAttribute('data-pb-v287-page-label-fa'),english=el.getAttribute('data-pb-v287-page-label-en'),current=el.getAttribute('aria-label');
+  const desired=en?english:fa;
+  if(desired&&(current===fa||current===english)&&current!==desired)el.setAttribute('aria-label',desired);
+ }
  function update(el:Element){
+  if(el.matches(canvasPageRegion))translateCanvasPageRegion(el);
+  el.querySelectorAll(canvasPageRegion).forEach(translateCanvasPageRegion);
   if(el.matches(canvasTextEditor))translateCanvasTextEditor(el);
   el.querySelectorAll(canvasTextEditor).forEach(translateCanvasTextEditor);
   if(el.matches(rotationHandle))translateRotationHandle(el);
@@ -2399,6 +2407,7 @@ function translateTools(host:HTMLElement,en:boolean){
   for(const rec of records){
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(rotationHandle))translateRotationHandle(rec.target);
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(canvasTextEditor))translateCanvasTextEditor(rec.target);
+   if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(canvasPageRegion))translateCanvasPageRegion(rec.target);
    if(rec.target instanceof Element&&rec.target.matches(selectors))translate(rec.target);
    for(const node of rec.addedNodes)if(node instanceof Element)update(node);
    if(rec.type==='characterData'&&rec.target.parentElement?.matches(selectors))translate(rec.target.parentElement);

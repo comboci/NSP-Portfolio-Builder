@@ -286,7 +286,10 @@
    const isActive=page.id===active,previous=reusable.get(page.id);
    const slot=document.createElement('section');slot.className='v287-page-slot';
    slot.dataset.v287Page=page.id;slot.dataset.v287Index=String(index);slot.dataset.v287Active=String(isActive);
-   slot.setAttribute('aria-label',(index+1)+' — '+(page.title||'صفحه'));
+   const regionPrefix=(index+1)+' — ',regionLabel=regionPrefix+(page.title||'صفحه');
+   slot.setAttribute('aria-label',regionLabel);
+   const defaultEnglish=pbEnglishDefaultName('page',page.id,page.title,page.pbDefaultName);
+   if(defaultEnglish){slot.dataset.pbV287PageLabelFa=regionLabel;slot.dataset.pbV287PageLabelEn=regionPrefix+defaultEnglish;}
    const paper=document.createElement('div');paper.className='v287-page-paper';
    const size=V.v287MeasurePage(page);paper.style.width=size.width+'px';paper.style.height=size.height+'px';slot.appendChild(paper);
    if(isActive)paper.appendChild(host);
