@@ -1869,7 +1869,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const syncTimeEn=new Intl.DateTimeFormat('en-GB',{dateStyle:'short',timeStyle:'medium',timeZone:'Asia/Tehran'});
  const syncTimeFa=new Intl.DateTimeFormat('fa-IR',{dateStyle:'short',timeStyle:'medium',timeZone:'Asia/Tehran'});
  const systemControlName='[data-nsp-tray] button[data-pb-system-control-name],[data-nsp-tray] button[data-pb-system-control-name] > bdi,[data-nsp-control-properties] > strong[data-pb-system-control-name]';
- const toolbarFields='.v284-toolbar .v219-guide-entry > span,.v284-toolbar input[aria-label],.v284-toolbar input[data-v96-align-gap],.v284-toolbar [data-v96-align-reference] option,.v284-toolbar .v96-align-popup p,.v284-toolbar .v83-guide-panel p,.v284-toolbar .v83-guide-row > span,.v284-toolbar .v288-edit-visible';
+ const toolbarFields='.v284-toolbar .v219-guide-entry > span,.v284-toolbar input[aria-label],.v284-toolbar input[data-v96-align-gap],.v284-toolbar [data-v96-align-reference] option,.v284-toolbar .v96-align-popup p,.v284-toolbar .v83-guide-panel p,.v284-toolbar .v83-guide-panel .ge04-options > legend,.v284-toolbar .v83-guide-row > span,.v284-toolbar .v288-edit-visible';
  const toolbarEnglish:Readonly<Record<string,string>>={
   'خروجی پیش‌نویس و بازخوانی':'Export draft and reload',
   'پنهان‌کردن خط‌کش‌ها':'Hide rulers','نمایش خط‌کش‌ها':'Show rulers',
@@ -1880,6 +1880,7 @@ function translateTools(host:HTMLElement,en:boolean){
   'نمایش/پنهان‌سازی خطوط راهنما روی بوم':'Show or hide canvas guides',
   'تراز هوشمند و فاصله':'Smart alignment and spacing','چسبیدن به شبکه':'Snap to grid',
   'نمایش شبکه در بوم':'Show grid on canvas','گام شبکه به میلی‌متر':'Grid spacing (mm)',
+  'گزینه‌ها برای نمای این جلسه‌اند و چاپ یا پروژه را تغییر نمی‌دهند. Alt هنگام حرکت، چسبیدن را موقتاً خاموش می‌کند.':'These view settings apply only to this session and do not change the printout or project. Hold Alt while moving to temporarily turn off snapping.',
   'انتقال ویرایشگر به صفحه‌ای که اکنون در دید است':'Move editor to the page in view',
   'راست‌چین':'Align text right','وسط‌چین':'Center text','چپ‌چین':'Align text left','تراز دوطرفه (Justify)':'Justify text',
   'تراز بالا':'Align top','تراز وسط عمودی':'Align vertically centered','تراز پایین':'Align bottom',
@@ -2223,6 +2224,13 @@ function translateTools(host:HTMLElement,en:boolean){
    }
   }
 
+  if(el.matches('.v284-toolbar .v83-guide-panel .ge04-options > legend')&&label==='Smart Guides و Grid'){
+   return en?'Smart guides and grid':'راهنماهای هوشمند و شبکه';
+  }
+  if(en&&el.matches('.v284-toolbar .v83-guide-row > span:first-child')){
+   if(label==='عمودی')return 'Vertical';
+   if(label==='افقی')return 'Horizontal';
+  }
   if(en&&el.closest('.v284-toolbar')){
    if(Object.hasOwn(toolbarEnglish,label))return toolbarEnglish[label];
    const guide=/^(نمایش راهنماها|پنهان‌کردن راهنماها|راهنماهای این صفحه) \((\d+)\)$/.exec(label);
