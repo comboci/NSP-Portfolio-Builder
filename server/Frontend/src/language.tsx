@@ -733,6 +733,8 @@ const words:Record<string,string>={
  "نام کپی قالب:": "Template copy name:",
  "نام قالب:": "Template name:",
  "نام قالب": "Template name",
+ "نام کامپوننت": "Component name",
+ "ذخیره با نام جدید": "Save with a new name",
  "برای Paste در Firefox متن را با Ctrl+V در این کادر بچسبانید و تأیید کنید:": "In Firefox paste text here with Ctrl+V and confirm:",
  "نام جدید پوشه:": "New folder name:",
  "تغییر نام پوشه:": "Rename folder:",

@@ -222,6 +222,16 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  if(node.nodeType===Node.TEXT_NODE){
   const value=node.textContent||'';
   const parent=node.parentElement;
+  if(parent instanceof HTMLElement&&parent.closest('[data-nsp-def-toolbar]')){
+   const frames:Readonly<Record<string,readonly [string,string]>>={
+    hotelText:['Hotel Names','نام هتل‌ها'],hotelView:['Hotel View','نمای هتل'],hotelGrid:['Hotel Grid','جدول هتل‌ها']
+   };
+   const base=parent.dataset.pbComponentFrameBase??'';
+   if(parent.tagName==='LEGEND'&&Object.hasOwn(frames,base))
+    return isEnglish()?frames[base][0]+' · Design frame':frames[base][1]+' · کادر طرح';
+   if(isEnglish()&&parent.hasAttribute('data-pb-component-frame-help'))
+    return 'You can hide slots. When you save, layer visibility is applied to its elements. Use General tools to add fixed elements.';
+  }
   const chooserText=parent instanceof HTMLElement?chooserLabel(parent):undefined;
   if(chooserText!==undefined)return chooserText;
   if(isEnglish()&&parent instanceof HTMLElement&&parent.hasAttribute('data-pb-catalog-bundle-field')&&

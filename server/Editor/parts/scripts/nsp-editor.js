@@ -340,9 +340,9 @@
  function toolbar(c){
   const bar=document.querySelector('.v13-page-editbar');if(!bar||bar.querySelector('[data-nsp-def-toolbar]'))return;
   const node=document.createElement('fieldset');node.className='nsp-def-toolbar no-print';node.dataset.nspDefToolbar='';
-  node.innerHTML='<legend>'+esc(baseNames[c.base])+' · کادر طرح</legend><label>عرض <input data-nsp-def-size="width" type="number" min="40" max="1191" step=".1" value="'+Number(c.width)+'"></label>'+
+  node.innerHTML='<legend data-pb-component-frame-base="'+esc(c.base)+'">'+esc(baseNames[c.base])+' · کادر طرح</legend><label>عرض <input data-nsp-def-size="width" type="number" min="40" max="1191" step=".1" value="'+Number(c.width)+'"></label>'+
    '<label>ارتفاع <input data-nsp-def-size="height" type="number" min="40" max="842" step=".1" value="'+Number(c.height)+'"></label>'+button('draft-copy','ذخیره با نام جدید')+
-   '<small>جایگاه‌ها را می‌توانید پنهان کنید. هنگام ذخیره، نتیجهٔ پنهان‌سازی لایه روی عناصر آن ثبت می‌شود. ابزارهای General برای افزودن اجزای ثابت‌اند.</small>';
+   '<small data-pb-component-frame-help>جایگاه‌ها را می‌توانید پنهان کنید. هنگام ذخیره، نتیجهٔ پنهان‌سازی لایه روی عناصر آن ثبت می‌شود. ابزارهای General برای افزودن اجزای ثابت‌اند.</small>';
   bar.append(node);drawFrame(c);
  }
  const css=document.createElement('style');css.textContent='.nsp-g05-tools{border-top:1px solid #cad5da;padding:6px;margin-top:8px}.nsp-g05-tools .btn,.nsp-g05-tools select{margin:2px}.nsp-g05-dialog{width:min(740px,95vw);max-height:84vh}.nsp-g05-dialog pre{white-space:pre-wrap;overflow:auto;max-height:62vh;font:14px Tahoma,sans-serif}.nsp-def-grid{border-collapse:collapse;width:100%}.nsp-def-grid td,.nsp-def-grid th{border-bottom:1px solid #c4d6e1;padding:8px;text-align:start;overflow-wrap:anywhere}.nsp-def-table-scroll{min-inline-size:0;max-inline-size:100%;overflow:auto}.nsp-def-grid .btn{margin:2px}.nsp-def-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:7px}.nsp-def-toolbar input{max-width:7rem}.nsp-def-frame::after{content:"";position:absolute;inset:0 auto auto 0;width:var(--nsp-def-w);height:var(--nsp-def-h);border:1px dashed #137ea5;pointer-events:none;z-index:999;box-sizing:border-box}@media print{.nsp-def-frame::after{display:none}}';document.head.append(css);
