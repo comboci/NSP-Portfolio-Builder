@@ -1,0 +1,105 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "717.0.0",
+  "chromium": "156.0.8078.149",
+  "isolatedSqliteUnchanged": true,
+  "apiWritesAfterBaseline": [],
+  "cases": [
+    {
+      "route": "v76projects",
+      "locale": "en",
+      "accessibleName": "Search projects",
+      "keyboardActivated": true,
+      "clearRestored": true,
+      "screenshot": "v717-en-v76projects-search.png",
+      "screenshotSHA256": "1414712f707f0c75abc630bc5775582bb9e5c9c3e90d3db8a885c70ca8985762",
+      "ariaExcerpt": [
+        "- main:",
+        "  - heading \"Projects and portfolios\" [level=2]",
+        "  - button \"+ Add project\"",
+        "  - button \"Open a JSON or ZIP project file\": Open project",
+        "  - button \"Import project.json and its linked images from a ZIP file without creating layers manually\": Import ZIP",
+        "  - searchbox \"Search projects\"",
+        "  - button \"Search projects\"",
+        "  - table:",
+        "    - rowgroup:",
+        "      - row \"Project name Details Actions\":"
+      ]
+    },
+    {
+      "route": "v355-data-profiles",
+      "locale": "en",
+      "accessibleName": "Search queries",
+      "keyboardActivated": true,
+      "clearRestored": true,
+      "screenshot": "v717-en-v355-data-profiles-search.png",
+      "screenshotSHA256": "dfaedab6af856afa4e30994a42059c426d7904e79d18a31446193d5ab59df06d",
+      "ariaExcerpt": [
+        "- main:",
+        "  - heading \"Queries\" [level=2]",
+        "  - button \"New query\"",
+        "  - searchbox \"Search queries\"",
+        "  - button \"Search queries\"",
+        "  - table:",
+        "    - rowgroup:",
+        "      - row \"Query name Conditions Actions\":",
+        "        - columnheader \"Query name\"",
+        "        - columnheader \"Conditions\""
+      ]
+    },
+    {
+      "route": "v76projects",
+      "locale": "fa",
+      "accessibleName": "جست‌وجوی پروژه",
+      "keyboardActivated": true,
+      "clearRestored": true,
+      "screenshot": "v717-fa-v76projects-search.png",
+      "screenshotSHA256": "a889cf816d3ba3ee6b1d8c1453daecf7baa3bb847fad7bebde4d73fd76aaf156",
+      "ariaExcerpt": [
+        "- main:",
+        "  - heading \"پروژه‌ها و پورتفولیوها\" [level=2]",
+        "  - button \"+ افزودن پروژه\"",
+        "  - button \"ورود فایل پروژه JSON یا ZIP به سرور\": باز کردن پروژه",
+        "  - button \"ورود project.json و تصاویر نسبی از فایل ZIP بدون ساخت دستی لایه‌ها\": ورود پروژه ZIP",
+        "  - searchbox \"جست‌وجوی پروژه\"",
+        "  - button \"جست‌وجوی پروژه\"",
+        "  - table:",
+        "    - rowgroup:",
+        "      - row \"نام پروژه اطلاعات ثبت‌شده عملیات\":"
+      ]
+    },
+    {
+      "route": "v355-data-profiles",
+      "locale": "fa",
+      "accessibleName": "جست‌وجوی کوئری",
+      "keyboardActivated": true,
+      "clearRestored": true,
+      "screenshot": "v717-fa-v355-data-profiles-search.png",
+      "screenshotSHA256": "e925cbf8ab3efbd1e8b5ce13dae3732e91fc314464d3f3037026599c27318998",
+      "ariaExcerpt": [
+        "- main:",
+        "  - heading \"کوئری‌ها\" [level=2]",
+        "  - button \"کوئری جدید\"",
+        "  - searchbox \"جست‌وجوی کوئری\"",
+        "  - button \"جست‌وجوی کوئری\"",
+        "  - table:",
+        "    - rowgroup:",
+        "      - row \"نام کوئری تعداد شرط عملیات\":",
+        "        - columnheader \"نام کوئری\"",
+        "        - columnheader \"تعداد شرط\""
+      ]
+    }
+  ],
+  "productSHA": "088fb6af9587dbc54d385f7b863957c4af36f860",
+  "productTree": "54644566342811166b93f060387aa7f000fc9792",
+  "finding": "Ant Input.Search default icon supplied an English accessible name in the Persian Project and Queries views. Localized explicit accessible name, decorative icon hidden, existing filter and clear behavior retained.",
+  "localBuild": {
+    "configuration": "Release",
+    "warnings": 0,
+    "errors": 0,
+    "productHealth": "717.0.0",
+    "provider": "SQLite",
+    "schema": 3
+  }
+}
