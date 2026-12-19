@@ -1,0 +1,27 @@
+{
+  "checkpoint": "FR-164ku",
+  "product": "9e139bbb8d05051e46126bdb0396cbb6c979efc7",
+  "description": "Real Chromium and isolated SQLite: synthetic out-of-bounds page produced its geometry warning, healthy sibling excluded, search did not mutate complete selected-page JSON, same SQLite.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V661",
+    "actualGeometrySourceBoundsWarning": true,
+    "healthySiblingExcluded": true,
+    "searchFilterDoesNotAlterFullJson": true,
+    "sqliteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164ku-v661-graphics-filter-r2-en",
+        "caption": "Actual out-of-bounds issue discovered by the product, selected page only.",
+        "sha256": "d56143ad4f25a64054d86ad7b9cdf0ba3ad5ccc067da781de8078c095d69bf0c"
+      },
+      {
+        "test": "fr164ku-v661-graphics-filter-r2-fa",
+        "caption": "Native Persian diagnostics with the same identified geometry issue.",
+        "sha256": "54e36f10d5236b62b5f15e072c48f02377bd6d4b4e3cd4933fac19daf52c3faf"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T01:08:25.423Z"
+}
