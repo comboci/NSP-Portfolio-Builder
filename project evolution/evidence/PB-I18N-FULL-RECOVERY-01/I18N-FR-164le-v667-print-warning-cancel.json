@@ -1,0 +1,25 @@
+{
+  "checkpoint": "FR-164le",
+  "product": "b61dfdbfe14baf3f640cd7aa9faf1185f14c505e",
+  "description": "Actual English Chromium warning-only fixture gave zero errors and two geometry warnings. Print/PDF opened application confirmation (no native prompt); Cancel produced no beforeprint and exact SQLite unchanged. Did not approve printing.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V667",
+    "warningOnlyConfirmedAndCancelled": true,
+    "sqliteUnchanged": true,
+    "noPrintSubmitted": true,
+    "observed": {
+      "native": [],
+      "appDialog": "Confirm action\n2 print preflight warning(s). Continue printing?\nCancel\nConfirm"
+    },
+    "screenshots": [
+      {
+        "test": "fr164le-v667-print-warning-cancel-en",
+        "caption": "Actual warning-only print confirmation before the user cancels.",
+        "sha256": "1052342b6c0040d1b17139ce95cc267566ed816c6b45130cd72ba120931948cf"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T01:42:34.922Z"
+}
