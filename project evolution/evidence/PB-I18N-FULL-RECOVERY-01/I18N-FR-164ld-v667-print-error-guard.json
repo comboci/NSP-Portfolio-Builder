@@ -1,0 +1,31 @@
+{
+  "checkpoint": "FR-164ld",
+  "product": "b61dfdbfe14baf3f640cd7aa9faf1185f14c505e",
+  "description": "V666 native Print/PDF hard-error refusal was in Persian in English. V667 localized structured notification for the already-existing guard, preserving authored object ID; Chromium verified both languages without native dialogs, no beforeprint and unchanged SQLite. No print or PDF submitted.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V667",
+    "hardErrorStopsPrint": true,
+    "hardErrorLocalized": true,
+    "noNativeDialogOrPrint": true,
+    "sqliteUnchanged": true,
+    "printObservation": {
+      "en": "Printing stopped: 2 errors were found during preflight. Text in object “fr164-reflow-text” exceeds its frame width.",
+      "fa": "چاپ متوقف شد: ۲ خطا در پیش‌بررسی وجود دارد. متن عنصر «fr164-reflow-text» از عرض کادر محلی عبور کرده است."
+    },
+    "screenshots": [
+      {
+        "test": "fr164ld-v667-print-error-guard-en",
+        "caption": "Actual localized hard-error refusal; no native alert, no print submission.",
+        "sha256": "8f55454f325350efee8168528a6462571ebd617b1ae2d733bc92af4282187bc4"
+      },
+      {
+        "test": "fr164ld-v667-print-error-guard-fa",
+        "caption": "Actual localized hard-error refusal; no native alert, no print submission.",
+        "sha256": "0178dfc99931a20e28bb6428ccc4a61b79c150d60a0ddb27fc7df355432ef574"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T01:37:57.198Z"
+}
