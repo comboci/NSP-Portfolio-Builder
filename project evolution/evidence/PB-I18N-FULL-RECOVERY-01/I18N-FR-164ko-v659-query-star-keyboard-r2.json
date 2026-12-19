@@ -1,0 +1,45 @@
+{
+  "checkpoint": "FR-164ko",
+  "product": "8259120eabb2873480fe57f5d611553113425274",
+  "description": "In actual V658 the value combobox had no accessible name in FA. Exact V659 exposes مقدار شرط and Condition value, preserves typed draft, and keyboard search plus Enter changes the intended selection. Numeric wire payload and eligibility remain correct in actual synthetic Office; SQLite unchanged.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V659",
+    "contractMockOfficeHTTP": true,
+    "draftKeptAcrossLocale": true,
+    "numericOfficeWirePreserved": true,
+    "valueNameFA": "مقدار شرط",
+    "valueNameEN": "Condition value",
+    "valueTitleFA": "",
+    "valueTitleEN": "",
+    "keyboardSelectionChangesOnlyIntendedCondition": true,
+    "faOptions": [
+      "۱",
+      "۲",
+      "۳",
+      "۴",
+      "۵"
+    ],
+    "faRowValue": "۳",
+    "sqliteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164ko-v659-query-star-keyboard-r2-options-fa",
+        "caption": "Actual five system-owned star choices shown after live locale switch.",
+        "sha256": "c11425e40311458904987236500ecb63deaa01c5b1684c6fc4572f9403705832"
+      },
+      {
+        "test": "fr164ko-v659-query-star-keyboard-r2-row-fa",
+        "caption": "Actual Persian condition retains source value and mandatory eligibility.",
+        "sha256": "3b56c51c1f82617d1556e4e05be3f229c1783e8a9aae3f67b5a80ed047296d76"
+      },
+      {
+        "test": "fr164ko-v659-query-star-keyboard-r2-en",
+        "caption": "Actual keyboard selection in the English condition editor.",
+        "sha256": "03fe6f1d257be47b73a160061976ab0d5afa0190737d5f81f1757c92f0851a59"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T00:47:25.246Z"
+}
