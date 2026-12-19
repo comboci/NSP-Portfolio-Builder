@@ -1,0 +1,28 @@
+{
+  "checkpoint": "FR-164ki",
+  "product": "75228165a964c9559cfa563c59dc8d56453a9221",
+  "description": "V653 actual Persian Query list showed a Latin digit. Exact V654 browser displays 1 in English and ۱ in Persian; mandatory Office eligibility stayed in the observed wire query but did not inflate the one explicit filter. SQLite was unchanged during locale switching. Third-party pagination is not part of this verification.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V654",
+    "contractMockOfficeHTTP": true,
+    "conditionCountExcludesImplicitEligibility": true,
+    "countEN": "1",
+    "countFA": "۱",
+    "localeSwitchSqliteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164ki-v654-query-condition-count-en",
+        "caption": "Actual saved query has one user filter; the required eligibility filter is not counted.",
+        "sha256": "2d8b6da521c6eb4b247e11e9bc404ffd8a3e8e8d77e1b1162762000a36a720ea"
+      },
+      {
+        "test": "fr164ki-v654-query-condition-count-fa",
+        "caption": "Actual count in the Persian saved-query table.",
+        "sha256": "e93f94b6ef93750899d733a4f068108d59f22ed70ecabb1cc3260025acdf8a21"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T00:29:35.681Z"
+}
