@@ -2,8 +2,9 @@
 (function v223RuntimePolish(){
  'use strict';
  const V=window.V13;
- let menu=null;
- const close=()=>{menu?.remove();menu=null;};
+ let menu=null,menuOrigin=null;
+ const close=()=>{menu?.remove();menu=null;menuOrigin=null;};
+ const menuItems=()=>[...menu.querySelectorAll('button:not(:disabled)')];
  const html=esc;
  window.v223ExportProject=async function(projectId){
   // The project export is a portable ZIP including image files, not a JSON-only backup.
@@ -58,11 +59,13 @@
    shortcut('cut',labels.cutLabel,labels.cut,'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l12 12M8 16L20 4M14 14l-3-3"/>',disabled)+
    shortcut('paste',labels.pasteLabel,labels.paste,'<rect x="7" y="3" width="10" height="4" rx="1"/><path d="M7 5H5a2 2 0 0 0-2 2v13h18V7a2 2 0 0 0-2-2h-2M12 10v7M9 14l3 3 3-3"/>',canPaste?'':'disabled')+
    shortcut('delete',labels.deleteLabel,labels.delete,'<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>','class="danger"')+'</div>';
+  menuOrigin=card;
   document.body.appendChild(menu);
   const rect=menu.getBoundingClientRect();
   menu.style.left=Math.max(8,Math.min(innerWidth-rect.width-8,e.clientX))+'px';
   menu.style.top=Math.max(8,Math.min(innerHeight-rect.height-8,e.clientY))+'px';
-  menu.querySelector('button')?.focus({preventScroll:true});
+  menu.addEventListener('keydown',handleMenuKey);
+  menuItems()[0]?.focus({preventScroll:true});
  });
  document.addEventListener('pointerdown',e=>{
   if(menu&&!menu.contains(e.target))close();
@@ -143,7 +146,28 @@
   }
   if(action==='delete')await V.deletePortfolioPage(id);
  });
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu){e.preventDefault();close();}},true);
+ // Keyboard events local to the popup must not become editor shortcuts.
+ function handleMenuKey(e){
+  if(!menu||e.isComposing||e.altKey||e.ctrlKey||e.metaKey)return;
+  const focused=e.target.closest?.('button');
+  if(!menu.contains(focused))return;
+  if(!['Escape','ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(e.key==='Escape'){
+   const origin=menuOrigin;
+   close();
+   if(origin?.isConnected)origin.focus({preventScroll:true});
+   return;
+  }
+  const items=menuItems(),i=items.indexOf(focused);
+  if(!items.length)return;
+  const next=items[e.key==='Home'?0:e.key==='End'?items.length-1:e.key==='ArrowDown'?(i+1)%items.length:i<=0?items.length-1:i-1];
+  next.focus({preventScroll:true});
+  // Bring the focused button into view without scrolling the surrounding editor.
+  const itemRect=next.getBoundingClientRect(),menuRect=menu.getBoundingClientRect();
+  if(itemRect.top<menuRect.top)menu.scrollTop+=itemRect.top-menuRect.top;
+  else if(itemRect.bottom>menuRect.bottom)menu.scrollTop+=itemRect.bottom-menuRect.bottom;
+ }
  document.addEventListener('scroll',e=>{if(menu&&!menu.contains(e.target))close();},true);
  const sheet=document.createElement('style');sheet.id='v223-page-context-style';
  sheet.textContent=`
