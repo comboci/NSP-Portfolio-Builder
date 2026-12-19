@@ -105,6 +105,7 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
  useEffect(()=>()=>{serial.current++;controller.current?.abort();},[]);
  const parts=service.parts(query);
  const english=isEnglish(),groupCountFormat=new Intl.NumberFormat(english?'en':'fa');
+ const starLabel=(value:unknown,label:string)=>label===String(value)&&/^[1-5]$/.test(label)?groupCountFormat.format(Number(value)):label;
  const known=parts.every(p=>schemas[p.entity]?.connectionId===connection);
  function change(next:Query){setQuery(next);setResults(null);setError('');}
  async function connect(){
@@ -192,7 +193,7 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
    <Table size="small" pagination={false} rowKey="index" locale={{emptyText:t('هنوز شرطی اضافه نشده است.')}} dataSource={group.children.map((filter,index)=>({filter,index}))} columns={[
     {title:t('فیلد'),render:(_v,row)=>isGroup(row.filter)?t('گروه شرط'):t(service.labels[row.filter.field]||row.filter.field)},
     {title:t('عملگر'),render:(_v,row)=>isGroup(row.filter)?queryLogicLabel(row.filter.logic):t(service.operators[row.filter.operator]||row.filter.operator)},
-    {title:t('مقدار'),render:(_v,row)=>{if(isGroup(row.filter)){const total=count(row.filter);return groupCountFormat.format(total)+(english?(total===1?' condition':' conditions'):' شرط');}const f=row.filter,data=schemas[entity];const label=(v:unknown)=>data?.options?.[f.field]?.items.find(o=>String(o.value)===String(v))?.label||(f.field==='systemId'?data?.systemOptions?.find(o=>String(o.id)===String(v))?.name:undefined)||String(v??'—');return Array.isArray(f.value)?f.value.map(label).join(t('، ')):label(f.value);}},
+    {title:t('مقدار'),render:(_v,row)=>{if(isGroup(row.filter)){const total=count(row.filter);return groupCountFormat.format(total)+(english?(total===1?' condition':' conditions'):' شرط');}const f=row.filter,data=schemas[entity];const label=(v:unknown)=>{const shown=data?.options?.[f.field]?.items.find(o=>String(o.value)===String(v))?.label||(f.field==='systemId'?data?.systemOptions?.find(o=>String(o.id)===String(v))?.name:undefined)||String(v??'—');return f.field==='hotelStars'?starLabel(v,shown):shown;};return Array.isArray(f.value)?f.value.map(label).join(t('، ')):label(f.value);}},
     ...(!readOnly?[{title:t('عملیات'),key:'actions',render:(_v:unknown,row:{filter:Filter;index:number})=><Space><Button size="small" disabled={busy||isGroup(row.filter)} icon={<EditOutlined/>} onClick={()=>{if(isGroup(row.filter))return;const f=row.filter;setComposer(entity,{path,edit:row.index,field:f.field,operator:f.operator,value:Array.isArray(f.value)?f.value.map(String).join('\n'):f.value==null?'':String(f.value)});}}>{t('ویرایش')}</Button><Popconfirm title={t(isGroup(row.filter)?'این گروه و شرط‌هایش حذف شوند؟':'این شرط حذف شود؟')} okText={t('حذف')} cancelText={t('انصراف')} onConfirm={()=>remove(entity,path,row.index)}><Button size="small" disabled={busy} danger aria-label={t(isGroup(row.filter)?'حذف گروه شرط':'حذف شرط')} icon={<DeleteOutlined aria-hidden="true"/>}/></Popconfirm></Space>}]:[])
    ]}/>
    {group.children.map((filter,index)=>isGroup(filter)?drawGroup(entity,filter,[...path,index]):null)}
@@ -214,7 +215,7 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
    const partial=schema?.options?.[composer.field]?.complete===false||field?.type==='system'&&!schema?.options?.[composer.field];
    const geography=['country','province','city'].includes(composer.field);
    const choices=schema?.fields.filter(f=>!technicalFields.has(f.name)||composer.edit!==null&&f.name===composer.field).map(f=>({value:f.name,label:t(service.labels[f.name]||f.name)}));
-   const selectOptions=(options||[]).map(o=>({value:String(o.value),label:o.label}));
+   const selectOptions=(options||[]).map(o=>({value:String(o.value),label:composer.field==='hotelStars'?starLabel(o.value,o.label):o.label}));
    for(const v of composer.value.split('\n').filter(Boolean))if(!selectOptions.some(o=>o.value===v))selectOptions.push({value:v,label:v});
    const set=(change:Partial<Composer>)=>{setComposer(part.entity,{...composer,...change});setComposerErrors(before=>({...before,[part.entity]:''}));};
    const nullOperator=['isNull','isNotNull'].includes(composer.operator),multiple=composer.operator==='in';
