@@ -2461,6 +2461,41 @@ function translateTools(host:HTMLElement,en:boolean){
   translateAttribute('title',faTitle+' — ',enTitle+' — ',' mm');
   if(handle)translateAttribute('aria-label',faTitle+': ',enTitle+': ',' میلی‌متر');
  }
+ const inlineTextChrome='[data-ge07-inline-tools].no-print > :is(button,input,[role=status])';
+ const inlineTextLabels=[
+  ['Bold','Bold','پررنگ'],['Italic','Italic','مورب'],['RTL','RTL','RTL'],['LTR','LTR','LTR'],
+  ['اعمال رنگ','Apply color','اعمال رنگ'],['استایل تأکید','Emphasis style','سبک تأکیدی'],['استایل عادی','Normal style','سبک عادی']
+ ] as const;
+ function translateInlineTextChrome(el:Element){
+  const pair=(current:string|null,source:string,english:string,persian:string)=>
+   current===source||current===english||current===persian?(en?english:persian):null;
+  if(el.tagName==='INPUT'){
+   const current=el.getAttribute('aria-label'),desired=pair(current,'رنگ آزاد نویسه','Custom character color','رنگ آزاد نویسه');
+   if(desired&&desired!==current)el.setAttribute('aria-label',desired);
+  }
+  if(el.tagName==='BUTTON'){
+   for(const [source,english,persian] of inlineTextLabels){
+    const value=el.textContent, desired=pair(value,source,english,persian);
+    if(!desired)continue;
+    if(value!==desired)el.textContent=desired;
+    const label='استایل انتخاب: '+source, nameEn='Selection style: '+english, nameFa='سبک انتخاب: '+persian;
+    const current=el.getAttribute('aria-label'),name=pair(current,label,nameEn,nameFa);
+    if(name&&name!==current)el.setAttribute('aria-label',name);
+    return;
+   }
+  }
+  if(el.getAttribute('role')==='status'){
+   const value=el.textContent;
+   const messages=[
+    ['ابتدا بخشی از متن را انتخاب کنید.','Select part of the text first.'],
+    ['استایل ثبت موقت شد؛ Ctrl+Enter برای اعمال.','Style staged. Press Ctrl+Enter to apply.']
+   ] as const;
+   for(const [fa,english] of messages){
+    const desired=pair(value,fa,english,fa);
+    if(desired&&desired!==value)el.textContent=desired;
+   }
+  }
+ }
  const canvasTextEditor='textarea[data-v18-inline-editor]';
  function translateCanvasTextEditor(el:Element){
   const fa='ویرایش متن روی بوم',english='Edit canvas text',current=el.getAttribute('aria-label');
@@ -2474,6 +2509,8 @@ function translateTools(host:HTMLElement,en:boolean){
   if(desired&&(current===fa||current===english)&&current!==desired)el.setAttribute('aria-label',desired);
  }
  function update(el:Element){
+  if(el.matches(inlineTextChrome))translateInlineTextChrome(el);
+  el.querySelectorAll(inlineTextChrome).forEach(translateInlineTextChrome);
   if(el.matches(canvasGuide))translateCanvasGuide(el);
   el.querySelectorAll(canvasGuide).forEach(translateCanvasGuide);
   if(el.matches(canvasPageRegion))translateCanvasPageRegion(el);
@@ -2489,6 +2526,8 @@ function translateTools(host:HTMLElement,en:boolean){
  update(host);
  const observer=new MutationObserver(records=>{
   for(const rec of records){
+   if(rec.target instanceof Element&&rec.target.matches(inlineTextChrome))translateInlineTextChrome(rec.target);
+   if(rec.type==='characterData'&&rec.target.parentElement?.matches(inlineTextChrome))translateInlineTextChrome(rec.target.parentElement);
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(canvasGuide))translateCanvasGuide(rec.target);
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(rotationHandle))translateRotationHandle(rec.target);
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(canvasTextEditor))translateCanvasTextEditor(rec.target);
