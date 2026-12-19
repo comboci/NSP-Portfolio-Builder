@@ -350,6 +350,7 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
    }
    if(parent.hasAttribute('data-ge09-scope-name')&&parent.dataset.pbDefaultNameEn)return parent.dataset.pbDefaultNameEn;
    if(parent.dataset.ge09Caption==='scope')return 'Scope: ';
+   if(parent.dataset.ge09Caption==='no-portfolio')return 'No portfolio';
    if(parent.dataset.ge09Caption==='readonly')return '· This check does not modify the design or project file.';
    const numeric=(raw:string|undefined)=>raw&&/^\d+(,\d+)*$/.test(raw)?raw.split(',').map(Number):[];
    if(parent.hasAttribute('data-ge09-status')){
