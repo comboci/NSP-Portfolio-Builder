@@ -1,0 +1,31 @@
+{
+  "checkpoint": "FR-164kf",
+  "product": "00857dfa01bff9e03007d1f34a73f6dc8fe3bc35",
+  "description": "An actual browser bound a synthetic named saved query to Hotel Context and fetched three approved records via mock Office. A delete confirmation in both locales was refused, with localized guidance. After browser reload the persisted query, dependency, snapshot and synthetic SQLite tables were unchanged. Trial 1 failed locator timing when changing locale with the preceding feedback still open; repeat used reload between languages.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V653",
+    "contractMockOfficeHTTP": true,
+    "referenceRefusalBothLocales": true,
+    "independentSqliteUnchanged": true,
+    "afterReloadSameDependency": true,
+    "messages": {
+      "en": "Unlink this query from Hotel Context first.",
+      "fa": "این کوئری به Hotel Context متصل است؛ ابتدا اتصال آن را صریحاً جدا کنید."
+    },
+    "screenshots": [
+      {
+        "test": "fr164kf-v653-query-protected-r2-en",
+        "caption": "Native rejection retains the query and its saved Hotel Context dependency.",
+        "sha256": "e8a9f83689b805d18f97197cd510b460ecd0a445894e92756dd8e157ba48f1b9"
+      },
+      {
+        "test": "fr164kf-v653-query-protected-r2-fa",
+        "caption": "Native rejection retains the query and its saved Hotel Context dependency.",
+        "sha256": "06475a8aa970c9e12fd6d11191c80ca6cc73d5e4b14ac2cd7f1461a970a24842"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T00:23:58.945Z"
+}
