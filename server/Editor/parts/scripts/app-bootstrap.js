@@ -2111,7 +2111,7 @@ async function v111ExportPortfolio(projectId,portfolioId){
   const englishPreview=ui?.projectFormText?.('portfolio-export',display,true);
   // Keep the same confirmation open while React renders its body in the live locale.
   const accepted=englishPreview&&ui?.confirmAsync
-   ? await ui.confirmAsync(preview,{intent:'normal',localizedMessage:{en:englishPreview,fa:preview}})
+   ? await ui.confirmAsync(preview,{intent:'normal',localizedMessage:{en:englishPreview,fa:preview},portfolioExportFocusKey:v243PortfolioKey(projectId,portfolioId)})
    : confirm(ui?.projectFormText?.('portfolio-export',display)||preview,{intent:'normal'});
   if(!accepted)return;
   await v237SaveBackupJSON(envelope,'NSP_Portfolio_'+m.portfolioName+
@@ -2383,7 +2383,7 @@ function v76Projects(){
       '<div class="v258-pf-actions">'+
       '<button type="button" class="btn" onclick="'+edit+'" title="باز کردن پورتفولیو در طراح صفحات">باز کردن</button>'+
       '<button type="button" class="btn danger" onclick="'+link('v77DeletePortfolio',project.id,pf.id)+'">حذف</button>'+
-      '<details class="v223-pf-tools"><summary data-pb-portfolio-more="'+esc(pf.name)+'" aria-label="سایر عملیات پورتفولیو '+esc(pf.name)+'">•••</summary><div class="v223-pf-menu">'+
+      '<details class="v223-pf-tools"><summary data-pb-portfolio-export-focus-key="'+esc(v243PortfolioKey(project.id,pf.id))+'" data-pb-portfolio-more="'+esc(pf.name)+'" aria-label="سایر عملیات پورتفولیو '+esc(pf.name)+'">•••</summary><div class="v223-pf-menu">'+
       '<button type="button" onclick="'+link('v77RenamePortfolio',project.id,pf.id)+'">تغییر نام</button>'+
       '<button type="button" onclick="'+link('v77CopyPortfolio',project.id,pf.id)+'">کپی</button>'+
       '<button type="button" onclick="'+link('v111ExportPortfolio',project.id,pf.id)+'">خروجی پورتفولیو</button>'+

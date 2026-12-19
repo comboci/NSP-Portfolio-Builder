@@ -143,7 +143,7 @@ export class PortfolioRuntime {
   try{window.print();}catch(error){cleanup();throw error;}
  }
  notify(error:unknown){this.notifications.error(t(error instanceof Error?error.message:String(error)));}
- requestInteraction(kind:'prompt'|'confirm',title:string,initial='',intent?:'normal',trackDefault=false,localizedMessage?:Readonly<{en:string;fa:string}>,templateParentId?:string|null):Promise<any>{
+ requestInteraction(kind:'prompt'|'confirm',title:string,initial='',intent?:'normal',trackDefault=false,localizedMessage?:Readonly<{en:string;fa:string}>,templateParentId?:string|null,portfolioExportFocusKey?:string):Promise<any>{
   // A checked print can prompt once from its own frozen preview. No other
   // operation or pre-existing dialog gets the nested-confirmation exception.
   const printWarning=kind==='confirm'&&/^\d+ هشدار پیش‌بررسی چاپ شناسایی شد\. با این وضعیت چاپ ادامه پیدا کند؟$/.test(title)&&
@@ -179,6 +179,18 @@ export class PortfolioRuntime {
      const target=originalTrigger&&(this.visibleFocusTarget(originalTrigger)||originalTrigger);
      if(target?.isConnected&&target.getClientRects().length&&!target.matches(':disabled,[aria-disabled=true]')&&!target.closest('[inert],[hidden]'))
       target.focus({preventScroll:true});
+    }));
+   }else if(kind==='confirm'&&portfolioExportFocusKey&&valid&&value===false){
+    // If the project card was rebuilt during a live language switch,
+    // find its visible disclosure by stable project/portfolio identity.
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+     if(this.disposed||serial!==this.interactionSerial||this.interaction||route!==this.engine.route||this.engine.workspace!==owner)return;
+     if(this.shadow.activeElement||document.activeElement!==document.body&&document.activeElement!==this.shadow.host)return;
+     if(this.auxiliary.some(node=>node instanceof HTMLDialogElement?node.open:node.matches('[role=dialog],.v13-modal-overlay,.v13-dialog-backdrop')))return;
+     const target=[...this.reactHost.querySelectorAll<HTMLElement>('[data-pb-portfolio-export-focus-key]')]
+      .find(node=>node.dataset.pbPortfolioExportFocusKey===portfolioExportFocusKey&&node.getClientRects().length&&
+       !node.matches(':disabled,[aria-disabled=true]')&&!node.closest('[inert],[hidden]'));
+     target?.focus({preventScroll:true});
     }));
    }else if(trigger&&(value===null||workspaceReset&&value===false))requestAnimationFrame(()=>{
     if(this.disposed||serial!==this.interactionSerial||this.interaction||route!==this.engine.route)return;
@@ -317,7 +329,7 @@ export class PortfolioRuntime {
    MutationObserver:class extends MutationObserver{constructor(callback:MutationCallback){super(callback);observers.push(this);}},
    ResizeObserver:class extends ResizeObserver{constructor(callback:ResizeObserverCallback){super(callback);observers.push(this);}},
    bind:(bindings:Record<string,any>)=>{runtime.bindings=bindings;runtime.bindActions(globals);},changed:runtime.changed,
-   ui:{reactQuery:true,printHardError:(count:number,kind:string|undefined,detail:string)=>runtime.notifications.error(printHardErrorText(count,kind,detail)),restoreEditorKeyboardFocus:()=>runtime.restoreEditorKeyboardFocus(),info:(text:string)=>runtime.notifications.info(t(text)),recoveryText:(fa:string,en:string)=>isEnglish()?en:fa,alert:globals.alert,success:notifySuccess,confirm:globals.confirm,prompt:globals.prompt,promptAsync:(title:string,value?:string)=>runtime.requestInteraction('prompt',title,value),promptDefaultName:(title:string,value:string,templateParentId?:string|null)=>runtime.requestInteraction('prompt',title,value,undefined,true,undefined,templateParentId),projectFormText,templateWorkflowText,confirmAsync:(title:string,options?:{intent?:'normal';localizedMessage?:Readonly<{en:string;fa:string}>})=>runtime.requestInteraction('confirm',title,'',options?.intent,false,options?.localizedMessage)},window:win,document:doc,location,
+   ui:{reactQuery:true,printHardError:(count:number,kind:string|undefined,detail:string)=>runtime.notifications.error(printHardErrorText(count,kind,detail)),restoreEditorKeyboardFocus:()=>runtime.restoreEditorKeyboardFocus(),info:(text:string)=>runtime.notifications.info(t(text)),recoveryText:(fa:string,en:string)=>isEnglish()?en:fa,alert:globals.alert,success:notifySuccess,confirm:globals.confirm,prompt:globals.prompt,promptAsync:(title:string,value?:string)=>runtime.requestInteraction('prompt',title,value),promptDefaultName:(title:string,value:string,templateParentId?:string|null)=>runtime.requestInteraction('prompt',title,value,undefined,true,undefined,templateParentId),projectFormText,templateWorkflowText,confirmAsync:(title:string,options?:{intent?:'normal';localizedMessage?:Readonly<{en:string;fa:string}>;portfolioExportFocusKey?:string})=>runtime.requestInteraction('confirm',title,'',options?.intent,false,options?.localizedMessage,undefined,options?.portfolioExportFocusKey)},window:win,document:doc,location,
    canNavigate:(_destination:string)=>{if(runtime.navigationBlocked||runtime.interaction){runtime.notify('ابتدا ویرایش یا پنجرهٔ باز را ذخیره یا با انصراف صریح ببندید.');return false;}return true;},
   };
   for(const key of ['setTimeout','clearTimeout','setInterval','clearInterval','requestAnimationFrame','cancelAnimationFrame','MutationObserver','ResizeObserver','localStorage','sessionStorage'])own[key]=(environment as any)[key];
