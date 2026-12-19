@@ -38,6 +38,15 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
  const visibleText=useRef<HTMLInputElement|HTMLTextAreaElement|null>(null);
  const mirroredText=useRef(originalText());
  const [credentialMirror,setCredentialMirror]=useState({value:originalText(),reset:0});
+ const officeReloadField=node instanceof HTMLInputElement&&node.hasAttribute('data-pb-office-reload-value');
+ const [officeText,setOfficeText]=useState(originalText);
+ useLayoutEffect(()=>{
+  if(!officeReloadField||!(node instanceof HTMLInputElement))return;
+  const sync=()=>setOfficeText(node.value);
+  sync();
+  node.addEventListener('pb-office-value-reloaded',sync);
+  return()=>node.removeEventListener('pb-office-value-reloaded',sync);
+ },[node,officeReloadField]);
  // Let the browser own the live editor value, caret and undo stack. Mirror
  // explicit changes made by the legacy engine without replaying local input.
  useLayoutEffect(()=>{
@@ -126,6 +135,9 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
  if(node.type==='range')return <Slider min={Number(node.min)||0} max={Number(node.max)||100} step={node.step==='any'?0.1:Number(node.step)||1} value={Number(node.value)} disabled={node.disabled} onChange={input} onChangeComplete={()=>runtime.fire(node,'change')}/>;
  if(node.type==='number')return <InputNumber ref={ref} {...common} value={node.value===''?null:Number(node.value)} min={node.min?Number(node.min):undefined} max={node.max?Number(node.max):undefined} step={node.step==='any'?0.1:Number(node.step)||1} style={{width:'100%'}} onChange={input} onBlur={()=>runtime.fire(node,'change')}/>;
  if(node.type==='password')return <Input.Password key={credentialMirror.reset} ref={ref} {...common} autoComplete={node.autocomplete} value={credentialMirror.value} maxLength={node.maxLength>0?node.maxLength:undefined} onChange={e=>{textInput(e.target.value);setCredentialMirror(previous=>({...previous,value:originalText()}));}} onBlur={()=>runtime.fire(node,'change')}/>;
+ // Only the two Office settings inputs are reset by the explicit Reload button.
+ if(officeReloadField)return <Input ref={ref} {...common} value={officeText} maxLength={node.maxLength>0?node.maxLength:undefined} autoComplete={node.autocomplete}
+  onChange={e=>{textInput(e.target.value);setOfficeText(node.value);}} onBlur={()=>runtime.fire(node,'change')}/>;
  const list=node.getAttribute('list'),datalist=list?runtime.shadow.getElementById(list):null;
  if(datalist)return <AutoComplete value={node.value} options={[...datalist.querySelectorAll('option')].map(o=>({value:o.value,label:o.label||o.value}))} onChange={input} onSelect={commit} filterOption={(term,option)=>String(option?.label).toLocaleLowerCase().includes(term.toLocaleLowerCase())}><Input {...common} onBlur={()=>runtime.fire(node,'change')}/></AutoComplete>;
  return <Input ref={ref} {...common} type={['color','date','time','email','url','search'].includes(node.type)?node.type:'text'} defaultValue={originalText()} maxLength={node.maxLength>0?node.maxLength:undefined} autoComplete={node.autocomplete} onChange={e=>textInput(e.target.value)} onBlur={()=>runtime.fire(node,'change')} onPressEnter={()=>{runtime.fire(node,'change');if(node.form)node.form.requestSubmit();}}/>;

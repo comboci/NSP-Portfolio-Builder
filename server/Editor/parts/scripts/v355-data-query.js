@@ -338,6 +338,7 @@
   const message=make('p',{role:'status',text:'Loading connection settings…'}),form=make('div',{class:'v355-office-fields'});
   const url=field(form,'Server URL',textField('http://localhost:8085',null,{maxlength:512,autocomplete:'off',placeholder:'http://localhost:8085'}));
   const username=field(form,'User Name',textField('',null,{maxlength:128,autocomplete:'off'}));
+  for(const node of [url,username])node.setAttribute('data-pb-office-reload-value','');
   const password=field(form,'Password',make('input',{type:'password',maxlength:512,autocomplete:'new-password',placeholder:'Enter password'}));
   const actions=make('div',{class:'toolbar'}),test=btn('Test Connection',()=>void submit(false)),save=btn('Save',()=>void submit(true),{class:'btn primary'});
   const reload=btn('Reload Settings',()=>void loadSettings());
@@ -403,6 +404,7 @@
     const r=await readOfficeStatus();
     if(!host.isConnected)return;
     url.value=r.baseUrl||'http://localhost:8085';username.value=r.userName||'';password.value='';
+    for(const node of [url,username])node.dispatchEvent(new Event('pb-office-value-reloaded'));
     observedConnection=r.configured?r.connectionId:null;
     testedIdentity=null;savedIdentity=r.configured&&r.passwordSet?identity():null;
     password.placeholder=r.passwordSet?'Saved securely — leave blank to retain':'Enter password';
