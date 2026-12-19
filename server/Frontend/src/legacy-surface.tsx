@@ -91,6 +91,20 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   const label=portfolioLabel||(previewImage?.alt?t('پیش‌نمایش تصویر ')+previewImage.alt:title);
   const settingsQuery=node.hasAttribute('data-pb-settings-queries')?(isEnglish()?'Open Queries':commandLabel(node)):null;
   const catalogAction=node.closest('.nsp-es-panel')?node.dataset.nspEsAction:undefined;
+  const moveCatalogFocus=(visible:HTMLButtonElement)=>{
+   const row=visible.closest<HTMLElement>('[data-pb-editorial-row]');
+   if(!row||runtime.shadow.activeElement!==visible)return;
+   requestAnimationFrame(()=>{
+    // Moving a keyed node can still clear native focus. Do not steal focus
+    // from another control, modal, or a route the user has left.
+    const active=runtime.shadow.activeElement;
+    const owner=runtime.shadow.host.ownerDocument;
+    if(active||!row.isConnected||runtime.engine.route!=='editorial-sections'||
+       (owner.activeElement!==owner.body&&owner.activeElement!==runtime.shadow.host))return;
+    if(visible.isConnected&&!visible.disabled){visible.focus({preventScroll:true});return;}
+    row.querySelector<HTMLButtonElement>('.pb-catalog-controls button:not(:disabled)')?.focus({preventScroll:true});
+   });
+  };
   const catalogCommand=catalogAction==='import'||catalogAction==='export'?t(commandLabel(node)):
    catalogAction==='expand'?(node.getAttribute('aria-expanded')==='true'?(isEnglish()?'Close details':'بستن جزئیات'):(isEnglish()?'Details':'جزئیات')):null;
   const catalogLabel=catalogAction==='up'?(isEnglish()?'Move up':'انتقال به بالا'):catalogAction==='down'?(isEnglish()?'Move down':'انتقال به پایین'):catalogCommand;
@@ -107,7 +121,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
      runtime.fire(node,'contextmenu',undefined,new MouseEvent('contextmenu',{clientX:rect.left+rect.width/2,clientY:rect.top+rect.height/2}));return;
     }
     keyboard(event);
-   }} onKeyUp={keyboard} onClick={event=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}}
+   }} onKeyUp={keyboard} onClick={event=>{event.stopPropagation();if(catalogAction==='up'||catalogAction==='down')moveCatalogFocus(event.currentTarget as HTMLButtonElement);runtime.fire(node,'click',undefined,event.nativeEvent);}}
    onContextMenu={contextCommand?event=>{
     event.stopPropagation();if(!runtime.fire(node,'contextmenu',undefined,event.nativeEvent))event.preventDefault();
    }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:chooserLabel(node)??diagnosticJump??portfolioLabel??settingsQuery??catalogCommand??(node.closest('[data-v355-office-settings],.toolbar,.v13-page-editbar:has(input[data-catalog-title]),.v223-project-buttons,.v223-projects-bar,.v258-pf-actions > button,.v223-pf-menu > button,.v222-print-actions,dialog.work-download-modal,.actions,.buttons,[role=menu],.panel button.primary,.panel button.danger')?t(commandLabel(node)):commandLabel(node))}</Button>;
