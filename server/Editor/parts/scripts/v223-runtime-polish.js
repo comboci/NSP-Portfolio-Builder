@@ -149,10 +149,10 @@
  sheet.textContent=`
  .v223-page-context{position:fixed;z-index:2147482000;background:#fff;border:1px solid #b6d1c5;
   border-radius:9px;min-width:210px;max-width:min(380px,90vw);max-height:55vh;overflow:auto;padding:7px;
-  box-shadow:0 11px 28px #0c322729;direction:rtl}
+  box-shadow:0 11px 28px #0c322729}
  .v223-page-context-title{font-weight:bold;font-size:12px;color:#2d6f55;border-bottom:1px solid #e0eee6;padding:8px}
  .v223-page-context button{display:block;width:100%;border:0;border-radius:5px;background:transparent;
-  padding:9px;text-align:right;cursor:pointer;color:#315844}
+  padding:9px;text-align:start;cursor:pointer;color:#315844}
  .v223-page-context button:hover,.v223-page-context button:focus-visible{background:#e8f4ea}
  .v223-page-context .muted{padding:9px;font-size:11px}
  .v223-page-context .v244-page-menu-heading{font-size:11px;font-weight:700;padding:8px 8px 4px;color:#476777}
