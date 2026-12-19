@@ -1,0 +1,68 @@
+{
+  "checkpoint": "FR-164pj",
+  "product": "da9781e6612b32fd4498355cce864e062ba6983e",
+  "description": "Actual English and Persian Chromium verified malformed JSON and clean retry, plus regressions of earlier V643 schema validation (wrong count, duplicate IDs and invalid page references). Previous authored catalog and export data remain equivalent, stable IDs and original SQLite rows unchanged, no native dialog. FR-164 remains open.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V694",
+    "catalogInvalidCases": [
+      {
+        "locale": "en",
+        "case": "syntax",
+        "message": "Could not load the file: The file is not valid JSON."
+      },
+      {
+        "locale": "en",
+        "case": "count",
+        "message": "Could not load the file: Section count differs from current standard."
+      },
+      {
+        "locale": "en",
+        "case": "duplicate",
+        "message": "Could not load the file: Duplicate or unknown section IDs."
+      },
+      {
+        "locale": "en",
+        "case": "page",
+        "message": "Could not load the file: Page IDs in section BINDER_COVER must be a list of nonempty strings."
+      },
+      {
+        "locale": "fa",
+        "case": "syntax",
+        "message": "خطا: فایل قابل بارگذاری نیست: محتوای JSON معتبر نیست."
+      },
+      {
+        "locale": "fa",
+        "case": "count",
+        "message": "خطا: فایل قابل بارگذاری نیست: تعداد سکشن‌های فایل با استاندارد فعلی تطابق ندارد."
+      },
+      {
+        "locale": "fa",
+        "case": "duplicate",
+        "message": "خطا: فایل قابل بارگذاری نیست: شناسه‌های سکشن تکراری یا ناشناخته‌اند."
+      },
+      {
+        "locale": "fa",
+        "case": "page",
+        "message": "خطا: فایل قابل بارگذاری نیست: شناسه‌های صفحه در سکشن BINDER_COVER باید فهرست متن‌های غیرخالی باشند."
+      }
+    ],
+    "validImportRecoveryBothLocales": true,
+    "previousCatalogDownloadEquivalent": true,
+    "sqliteUnchanged": true,
+    "screenshots": [
+      {
+        "test": "fr164pj-v694-catalog-sections-invalid-en",
+        "caption": "Actual validation message and unchanged catalog rows.",
+        "sha256": "32bba54867bb299c5ebabbc64bc06f87e33f80de1c85d75849688808f2c6ac5b"
+      },
+      {
+        "test": "fr164pj-v694-catalog-sections-invalid-fa",
+        "caption": "Actual validation message and unchanged catalog rows.",
+        "sha256": "29a120e9af042dd7e5ad321890e35496d6b0b85002a04b0a03b73f47a6112cb9"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T09:10:11.146Z"
+}
