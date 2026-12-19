@@ -1,0 +1,31 @@
+{
+  "checkpoint": "FR-164kd",
+  "product": "00857dfa01bff9e03007d1f34a73f6dc8fe3bc35",
+  "description": "V652 displayed the English digit in the Persian style metric confirmation. V653 Chromium displayed ۲ in Persian and 2 in English. English Cancel left SQLite unchanged, Persian approval stored new size only, preserving both dependent pages and their stored objects; no browser-native dialog.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V653",
+    "nativeDialogFallback": false,
+    "cancelUnchanged": true,
+    "confirmedStyleCommitted": true,
+    "dependentPageObjectsUnchanged": true,
+    "messages": {
+      "en": "This style is used on 2 pages with flowing text in the open project. Continuation pages will not update automatically. After saving, reflow only the editable pages in Designer. Save this change?",
+      "fa": "این استایل در ۲ صفحهٔ دارای جریان در پروژهٔ باز استفاده می‌شود. صفحات ادامه خودکار تغییر نمی‌کنند؛ پس از ذخیره فقط موارد قابل‌ویرایش را از طراح بازآرایی کنید. تغییر استایل ثبت شود؟"
+    },
+    "screenshots": [
+      {
+        "test": "fr164kd-v653-style-linked-metrics-en",
+        "caption": "Native confirmation for changing a font size referenced by real persisted synthetic page records.",
+        "sha256": "460c98416e6a8ae84edef9205c77f4c8a7cfffcae027d40514b604e8415f7e3e"
+      },
+      {
+        "test": "fr164kd-v653-style-linked-metrics-fa",
+        "caption": "Native confirmation for changing a font size referenced by real persisted synthetic page records.",
+        "sha256": "5059e17935ef70ff9713cd763f7ab060f98a5f343c265477f7af4ae60d44a077"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T00:19:26.656Z"
+}
