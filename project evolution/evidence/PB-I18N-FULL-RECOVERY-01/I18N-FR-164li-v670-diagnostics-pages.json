@@ -1,0 +1,27 @@
+{
+  "checkpoint": "FR-164li",
+  "product": "da50eb0682cb10311f6c71d311f10f9fad4cff29",
+  "description": "V670 exact isolated Chromium and SQLite: live page chooser localized a generated verified page name; explicitly authored Persian-shaped name stayed exact in both languages; selecting and switching language preserved selected page and SQLite; no parent traversal closure.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V670",
+    "pageOptionMarkerVerified": true,
+    "authoredNamePreserved": true,
+    "selectedPageRetainedAfterLocaleChange": true,
+    "sqliteUnchangedWhileScanningChoices": true,
+    "screenshots": [
+      {
+        "test": "fr164li-v670-diagnostics-pages-en",
+        "caption": "Native English page selector: verified default translated; authored Persian name preserved.",
+        "sha256": "71287007a8abe658fdaba4183c3b47f5f01e73802cfdd8ffd8fb8682587b5b6d"
+      },
+      {
+        "test": "fr164li-v670-diagnostics-pages-fa",
+        "caption": "Same selection and authored name in the Persian native page selector.",
+        "sha256": "d2585a41c7b582efc0a697c2d1ea696f1bccf423a04fd577fb06e5d60fa2f54b"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T02:06:00.944Z"
+}
