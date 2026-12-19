@@ -1,0 +1,27 @@
+{
+  "checkpoint": "FR-164ol",
+  "product": "2100cc2b09aa245300f0b861d9d92223261db222",
+  "description": "At 375×650 V688 native Chromium reproduced forward Tab escaping the account sign-out dialog into document body. V689 cycles actual visible enabled tab stops only while this account modal is open, including reverse Tab. Native Chromium verifies no clipping and contained forward/reverse focus in English and Persian, correct trigger focus and preserved draft after Cancel, no auth requests and unchanged SQLite.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V689",
+    "narrowDialogFits375By650": true,
+    "focusContainedDuringForwardAndReverseTabBothLocales": true,
+    "cancelFocusAndDraftRetained": true,
+    "noAuthOrWorkspaceMutation": true,
+    "screenshots": [
+      {
+        "test": "fr164ol-v689-account-signout-narrow-en",
+        "caption": "",
+        "sha256": "5bb79f695be13597fa6628b724562e8d213695baf7af69b9233e21d6a9d66b7f"
+      },
+      {
+        "test": "fr164ol-v689-account-signout-narrow-fa",
+        "caption": "",
+        "sha256": "84d6deda34c0ceb54f62c5128dd3bd30937321bef1d30a56f578f47b2482107a"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T07:31:27.676Z"
+}
