@@ -663,7 +663,7 @@ function workFeatureDetailHTML(match){
  return `<article class="work-feature-detail">
   <div class="work-feature-meta"><b>${esc(c.company)} / ${esc(c.title)}</b><span data-pb-work-feature-ui data-pb-work-feature-page="${Number(f.page)||'?'}" data-pb-work-feature-page-count="${Number(c.page_count)||'?'}">صفحهٔ ${Number(f.page)||'?'} از ${Number(c.page_count)||'?'}</span><span data-pb-work-feature-ui data-pb-work-feature-kind="${esc(f.item_type||'')}">${esc(workFeatureKindLabel(f))}</span></div>
   <h3>${esc(f.meaning_fa || f.keyword_or_phrase_en)}</h3><div class="work-feature-heading" dir="ltr">${esc(f.keyword_or_phrase_en||'')}</div>
-  <p class="work-feature-status">${esc(workFeatureStatusLabel(f))}</p>
+  <p class="work-feature-status" data-pb-work-feature-ui>${esc(workFeatureStatusLabel(f))}</p>
   <div class="work-feature-parallel">
    <section><h4 data-pb-work-feature-ui>متن انگلیسی کاتالوگ</h4><div class="work-feature-source-en" dir="ltr">${esc(f.source_text_en||'')}</div></section>
    <section><h4 data-pb-work-feature-ui>ترجمه و توضیح فارسی</h4><div class="work-feature-source-fa">${esc(f.translation_fa||f.meaning_fa||'')}</div></section>
