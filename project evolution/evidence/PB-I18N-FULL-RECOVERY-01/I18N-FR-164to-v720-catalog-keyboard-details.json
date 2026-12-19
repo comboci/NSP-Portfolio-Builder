@@ -1,0 +1,58 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "720.0.0",
+  "chromium": "156.0.8078.149",
+  "isolatedSqliteUnchanged": true,
+  "apiWritesAfterBaseline": [],
+  "cases": [
+    {
+      "locale": "en",
+      "stableCoverId": "COVER",
+      "expandedPreserved": true,
+      "focusAfterAction": {
+        "inRow": true,
+        "tag": "BUTTON",
+        "text": "Close details"
+      },
+      "screenshot": "fr164to-v720-catalog-details-0-en.png",
+      "sha256": "c6f6c68b77c10293424f34a358c678d1df5ec51879867c33ff5b7977a760c63e"
+    },
+    {
+      "locale": "fa",
+      "stableCoverId": "COVER",
+      "expandedPreserved": true,
+      "focusAfterAction": {
+        "inRow": false,
+        "tag": "LI",
+        "text": "فارسی"
+      },
+      "screenshot": "fr164to-v720-catalog-details-1-fa.png",
+      "sha256": "729aa317402002a4796f35155ec9867cd8f444ffcb37b5c5341806127497ed34"
+    },
+    {
+      "locale": "en",
+      "stableCoverId": "COVER",
+      "expandedPreserved": true,
+      "focusAfterAction": {
+        "inRow": false,
+        "tag": "LI",
+        "text": "English"
+      },
+      "screenshot": "fr164to-v720-catalog-details-2-en.png",
+      "sha256": "41d036fcdc752e5f79c769a632debf100c1a3c1e9c02b2d41f587124c4053762"
+    }
+  ],
+  "scope": "Real keyboard expansion and collapse of the bundled cover row, no reordering, live EN→FA→EN retains row and all ten stable IDs; keyboard focus stays on the exact row toggle after Enter and Space.",
+  "productSHA": "17cc3d82d122f7a6bca6fb344fe20b69ac197d2a",
+  "productTree": "31b3e4a44ea3d99cb1f2e1c067e6b7c3c3a01abd",
+  "localBuild": {
+    "configuration": "Release",
+    "warnings": 0,
+    "errors": 0,
+    "productHealth": "720.0.0",
+    "provider": "SQLite",
+    "schema": 3
+  },
+  "focusAssertions": "Exact catalog row button remains focused after keyboard Enter to expand and Space to collapse. Focus while using the language menu is recorded separately."
+}
