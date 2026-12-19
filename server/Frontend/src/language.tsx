@@ -2429,6 +2429,30 @@ function translateTools(host:HTMLElement,en:boolean){
    if((current===fa||current===english)&&current!==desired)el.setAttribute(attr,desired);
   }
  }
+ // Only the engine's own non-printing guide overlays carry these labels.
+ const canvasGuide='.v83-guides.no-print > button.v83-guide[data-v83-guide],.v208-ruler.no-print > button.v208-ruler-handle[data-v83-guide]';
+ function translateCanvasGuide(el:Element){
+  const axis=el.matches('.v83-guide-x,.v208-ruler-x')?'x':el.matches('.v83-guide-y,.v208-ruler-y')?'y':null;
+  if(!axis)return;
+  const faAxis=axis==='x'?'عمودی':'افقی',enAxis=axis==='x'?'vertical':'horizontal';
+  const handle=el.matches('.v208-ruler-handle');
+  const faTitle=handle?'جابجایی راهنمای '+faAxis:'راهنمای '+faAxis;
+  const enTitle=handle?'Move '+enAxis+' guide':(axis==='x'?'Vertical':'Horizontal')+' guide';
+  function translateAttribute(attr:string,fa:string,english:string,faSuffix:string){
+   const current=el.getAttribute(attr);
+   if(!current)return;
+   for(const [prefix,suffix] of [[fa,faSuffix],[english,' mm']]){
+    if(!current.startsWith(prefix)||!current.endsWith(suffix))continue;
+    const value=current.slice(prefix.length,current.length-suffix.length);
+    if(!/^\d+\.\d$/.test(value))continue;
+    const desired=en?english+value+' mm':fa+value+faSuffix;
+    if(current!==desired)el.setAttribute(attr,desired);
+    return;
+   }
+  }
+  translateAttribute('title',faTitle+' — ',enTitle+' — ',' mm');
+  if(handle)translateAttribute('aria-label',faTitle+': ',enTitle+': ',' میلی‌متر');
+ }
  const canvasTextEditor='textarea[data-v18-inline-editor]';
  function translateCanvasTextEditor(el:Element){
   const fa='ویرایش متن روی بوم',english='Edit canvas text',current=el.getAttribute('aria-label');
@@ -2442,6 +2466,8 @@ function translateTools(host:HTMLElement,en:boolean){
   if(desired&&(current===fa||current===english)&&current!==desired)el.setAttribute('aria-label',desired);
  }
  function update(el:Element){
+  if(el.matches(canvasGuide))translateCanvasGuide(el);
+  el.querySelectorAll(canvasGuide).forEach(translateCanvasGuide);
   if(el.matches(canvasPageRegion))translateCanvasPageRegion(el);
   el.querySelectorAll(canvasPageRegion).forEach(translateCanvasPageRegion);
   if(el.matches(canvasTextEditor))translateCanvasTextEditor(el);
@@ -2455,6 +2481,7 @@ function translateTools(host:HTMLElement,en:boolean){
  update(host);
  const observer=new MutationObserver(records=>{
   for(const rec of records){
+   if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(canvasGuide))translateCanvasGuide(rec.target);
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(rotationHandle))translateRotationHandle(rec.target);
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(canvasTextEditor))translateCanvasTextEditor(rec.target);
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(canvasPageRegion))translateCanvasPageRegion(rec.target);
