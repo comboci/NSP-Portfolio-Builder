@@ -1,0 +1,47 @@
+{
+  "checkpoint": "FR-164nw",
+  "product": "bbc71b7cbea57c71749369f1d3c0a7e787a789b7",
+  "description": "V684 Chromium reproduced lost focus after Escape: the visible workspace reset opener remained unfocused. V685 opts only this confirmation into the existing guarded focus-return path. In both languages on sealed V685, Enter opened the dialog, Escape and Cancel restored focus to the visible opener, and neither path changed SQLite or created a backup. Destructive confirmation not exercised in this specific run; V684 confirmed branch had a separate isolated witness.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V685",
+    "bothDialogsAreApplicationUI": true,
+    "cancelInBothLocalesPreservesSqlite": true,
+    "escapeRestoresFocusInBothLocales": true,
+    "cancelButtonAlsoRestoresFocus": true,
+    "keyboardEnterOpensDialog": true,
+    "noNewBackupOnCancel": true,
+    "noWorkspaceWriteDuringCancel": true,
+    "destructiveConfirmation": "NOT_RUN",
+    "confirmation": [
+      {
+        "lang": "en",
+        "confirmationVisible": "Confirm action\nReset all current workspace data? A backup will be created before the reset.\nCancel\nConfirm"
+      },
+      {
+        "lang": "fa",
+        "confirmationVisible": "تأیید عملیات\nتمام داده‌های فعلی برنامه بازنشانی شوند؟ نسخهٔ قبلی پیش از تغییر پشتیبان‌گیری می‌شود.\nانصراف\nتأیید"
+      }
+    ],
+    "screenshots": [
+      {
+        "test": "fr164nw-v685-reset-escape-en",
+        "sha256": "3f63bd664d038014e2b8247be827b8faeeedc61876ee1be19cc8e169655a4f03"
+      },
+      {
+        "test": "fr164nw-v685-reset-escape-en-restored-focus",
+        "sha256": "8bb5aff5d08b7c5481c64591f16128337bbe40b7ce078226b16c50bfb734ecfa"
+      },
+      {
+        "test": "fr164nw-v685-reset-escape-fa",
+        "sha256": "010c7c9604529ef165877daa0c768017cffc707ca1e49c2fe10e8b813b947793"
+      },
+      {
+        "test": "fr164nw-v685-reset-escape-fa-restored-focus",
+        "sha256": "d8b1f9b83aa923089a3e8a53ac2d07f575c96c1ba0bc781e2731287828e8585e"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T07:00:02.485Z"
+}
