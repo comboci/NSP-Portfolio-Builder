@@ -1,0 +1,53 @@
+{
+  "checkpoint": "FR-164pd",
+  "product": "da9781e6612b32fd4498355cce864e062ba6983e",
+  "description": "Actual isolated Chromium V693 baseline at 390px found keyboard focus dropped to document BODY after keyboard-opening Template Cover subgroup menu then Escape, in both languages. Exact V694 uses the verified subgroup domain ID and guarded focus return to the same visible group trigger; both menu summaries refocused, fresh default on reopen, exact SQLite unchanged. Other prompt behavior unchanged by opt-in. FR164 remains incomplete.",
+  "scope": "isolated browser/SQLite",
+  "proof": {
+    "actualBrowser": true,
+    "exactRuntime": "V694",
+    "escapeDismissedInBothLocales": true,
+    "focusReturnedToGroupMenuInBothLocales": true,
+    "reopenedWithFreshDefault": true,
+    "unchangedSqliteAfterBothEscapes": true,
+    "focusAfterEscapeFa": {
+      "tag": "SUMMARY",
+      "role": null,
+      "aria": "عملیات جلد",
+      "inGroup": true,
+      "isOpener": true,
+      "cls": ""
+    },
+    "focusAfterEscapeEn": {
+      "tag": "SUMMARY",
+      "role": null,
+      "aria": "Group actions: Cover",
+      "inGroup": true,
+      "isOpener": true,
+      "cls": ""
+    },
+    "screenshots": [
+      {
+        "test": "fr164pd-v694-template-focus-en",
+        "caption": "",
+        "sha256": "d397b5d7644e5060a1a3e3e29e78ddaa087b20af625d1d667c9cfe9140bf8876"
+      },
+      {
+        "test": "fr164pd-v694-template-focus-fa",
+        "caption": "",
+        "sha256": "906398914a8d45811d528bf6798690cad0dcd6e4dcc83725d3c96c8c9a392a7d"
+      },
+      {
+        "test": "fr164pd-v694-template-focus-fa-after",
+        "caption": "",
+        "sha256": "43fcfe819db47d41440a257200ff983b591f35aa8fcf06ddcb0c897d79b80fdf"
+      },
+      {
+        "test": "fr164pd-v694-template-focus-en-after",
+        "caption": "",
+        "sha256": "e74a03fc66867e9d13bf1e7834ce8971051f66a500df833f8aa61cf3df2ee4ec"
+      }
+    ]
+  },
+  "timeUtc": "2026-12-19T08:41:12.763Z"
+}
