@@ -1,0 +1,50 @@
+{
+  "checkpoint": "abm",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Native stock synthetic Hotel Context tray: user creates static Query control with no source profile; keyboard menu entry and Set Data Source opens form in EN/FA. Observe visible/accessibility labels and actual focus. No connection or external Office request, synthetic SQLite unchanged after setup.",
+  "cases": [
+    {
+      "locale": "en",
+      "menuName": "Data Context actions",
+      "actions": [
+        "Delete",
+        "Refresh",
+        "Set Data Source"
+      ],
+      "visibleSourceControlCount": 0,
+      "focusAfterMenuAction": {
+        "tag": "BODY",
+        "name": null,
+        "role": null,
+        "inProperties": false,
+        "isDataSource": false
+      },
+      "screenshot": "stock-hotel-source-en.png",
+      "screenshotSha256": "742c138d157bd46c1b0eddabf4533b58ebefbf324419aeea46064c3a3327644a",
+      "sqliteUnchangedAfterSetup": true
+    },
+    {
+      "locale": "fa",
+      "menuName": "عملیات منبع داده",
+      "actions": [
+        "حذف",
+        "به‌روزرسانی",
+        "تنظیم منبع داده"
+      ],
+      "visibleSourceControlCount": 0,
+      "focusAfterMenuAction": {
+        "tag": "BODY",
+        "name": null,
+        "role": null,
+        "inProperties": false,
+        "isDataSource": false
+      },
+      "screenshot": "stock-hotel-source-fa.png",
+      "screenshotSha256": "cdaf1dbc41e76a23cb075ed2684c7393682c61f37c127dd77165b065d77ee297",
+      "sqliteUnchangedAfterSetup": true
+    }
+  ]
+}
