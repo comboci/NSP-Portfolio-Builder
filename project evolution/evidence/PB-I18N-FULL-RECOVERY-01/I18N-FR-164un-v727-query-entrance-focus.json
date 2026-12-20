@@ -1,0 +1,191 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "727.0.0",
+  "chromium": "156.0.8078.149",
+  "cases": [
+    {
+      "locale": "en",
+      "focusRetainedPastAnimation": true,
+      "selection": [
+        3,
+        10
+      ],
+      "draftPreserved": true,
+      "screenshot": "v727-query-early-focus-en.png",
+      "screenshotSha256": "827020b3221d7b5b9157c4952675fc47b6e014dc040f40226786008bb704f6ae"
+    },
+    {
+      "locale": "fa",
+      "focusRetainedPastAnimation": true,
+      "selection": [
+        3,
+        10
+      ],
+      "draftPreserved": true,
+      "screenshot": "v727-query-early-focus-fa.png",
+      "screenshotSha256": "c85f301dcad1b3a9c9f1a399fc68363b3d8481bd285b01720817d24b48187f2d"
+    }
+  ],
+  "sqliteUnchanged": true,
+  "scope": "New Query, early input focus held in both locales. V726 stock control in a real browser reproduced focus moving to the Ant dialog wrapper with no key chord; candidate removes only the content transition in this editor.",
+  "productCommit": "1a46ab431824c3536bed7ee96871cdd6f10dface",
+  "tree": "4aee2b6e1e26b42d798035b58c5f6b42211f8858",
+  "baseline": "296baa59d4034d3526e3052f46050d4b4e31de6f",
+  "build": {
+    "configuration": "Release",
+    "errors": 0,
+    "exitCode": 0
+  },
+  "priorEvidence": "I18N-FR-164um-v726-shortcut-composition.json",
+  "baselineAssets": [
+    {
+      "file": "v726-dialog-early-focus-control-en.png",
+      "sha256": "054ffd17d7a9ccfc95a93866b633abd2d1ea411b70c9183151393fe0e6ebe4c2"
+    },
+    {
+      "file": "v726-query-early-focus-observed.txt",
+      "sha256": "07e09b37386469087f02bfb9d9e8a791314958154d383f98de14e26e8d7a58bd"
+    }
+  ],
+  "regressions": {
+    "newQueryDiscard": {
+      "testedVersion": "727.0.0",
+      "chromium": "156.0.8078.149",
+      "sqliteUnchanged": true,
+      "scope": "New Query at 390px, resize while unsaved, in-app continue/discard, focus on return. Office intentionally not configured; no query or association saved.",
+      "cases": [
+        {
+          "locale": "en",
+          "draftRetainedAfterContinue": true,
+          "discardReturnsToList": true,
+          "focusReturnedToNewQuery": true,
+          "focusSnapshot": {
+            "shadow": "<button aria-label=\"New query\" type=\"button\" class=\"ant-btn css-aixxtf ant-btn-primary ant-btn-color-primary ant-btn-variant-solid\"><div style=\"position: absolute; left: 0px; top: 0px;\"></div><span cl",
+            "document": "DIV"
+          },
+          "closeWithoutChangesRestoresFocus": true
+        },
+        {
+          "locale": "fa",
+          "draftRetainedAfterContinue": true,
+          "discardReturnsToList": true,
+          "focusReturnedToNewQuery": true,
+          "focusSnapshot": {
+            "shadow": "<button aria-label=\"کوئری جدید\" type=\"button\" class=\"ant-btn css-aixxtf ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-rtl\"><div style=\"position: absolute; left: 0px; top: 0px;\"><",
+            "document": "DIV"
+          },
+          "closeWithoutChangesRestoresFocus": true
+        }
+      ]
+    },
+    "savedQueryEditAndPreview": {
+      "testedVersion": "727.0.0",
+      "chromium": "156.0.8078.149",
+      "sqliteUnchangedAfterSetup": true,
+      "scope": "Saved Query Edit and Preview at 390px, real loopback Office simulator and actual Portfolio backend; verify focus on return without changes.",
+      "cases": [
+        {
+          "locale": "en",
+          "action": "edit",
+          "returnedFocus": true,
+          "queryNamePreserved": true,
+          "mockPreviewExecuted": false
+        },
+        {
+          "locale": "en",
+          "action": "preview",
+          "returnedFocus": true,
+          "queryNamePreserved": true,
+          "mockPreviewExecuted": true
+        },
+        {
+          "locale": "fa",
+          "action": "edit",
+          "returnedFocus": true,
+          "queryNamePreserved": true,
+          "mockPreviewExecuted": false
+        },
+        {
+          "locale": "fa",
+          "action": "preview",
+          "returnedFocus": true,
+          "queryNamePreserved": true,
+          "mockPreviewExecuted": true
+        }
+      ]
+    },
+    "languageShortcutAndComposition": {
+      "testedVersion": "727.0.0",
+      "chromium": "156.0.8078.149",
+      "scope": "Alt+Shift+L actual Chromium keyboard in a dirty Query form, EN→FA→EN; input value, selection and focus preserved. Key with isComposing verified by a synthetic keyboard event; separately Chromium IME via CDP inserted Persian text. No OS IME claim.",
+      "sqliteUnchanged": true,
+      "observations": {
+        "keys": [
+          [
+            false,
+            true,
+            true,
+            true,
+            false,
+            "down"
+          ],
+          [
+            false,
+            true,
+            true,
+            true,
+            false,
+            "up"
+          ],
+          [
+            false,
+            true,
+            true,
+            true,
+            false,
+            "down"
+          ],
+          [
+            false,
+            true,
+            true,
+            true,
+            false,
+            "up"
+          ],
+          [
+            true,
+            false,
+            true,
+            true,
+            false,
+            "down"
+          ]
+        ],
+        "compositions": [
+          [
+            "compositionstart",
+            "",
+            true
+          ],
+          [
+            "compositionupdate",
+            " فارسی",
+            true
+          ],
+          [
+            "compositionupdate",
+            " فارسی",
+            true
+          ],
+          [
+            "compositionend",
+            " فارسی",
+            false
+          ]
+        ]
+      }
+    }
+  }
+}
