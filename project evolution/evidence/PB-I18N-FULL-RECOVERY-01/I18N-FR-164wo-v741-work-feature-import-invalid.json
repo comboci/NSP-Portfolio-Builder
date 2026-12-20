@@ -1,0 +1,42 @@
+{
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "noWritesAfterSetup": true,
+  "cases": [
+    {
+      "variant": "syntax",
+      "locale": "en",
+      "message": "The feature.json file does not contain valid JSON.",
+      "sourceUnchanged": true,
+      "shot": "v741-work-import-syntax-en.png",
+      "shotSha256": "47d7c23e3a9deb780eaeae42f5ef896ad460b322823812ebeb47fe6b54b20132"
+    },
+    {
+      "variant": "shape",
+      "locale": "en",
+      "message": "The feature.json structure is not compatible with the feature library.",
+      "sourceUnchanged": true,
+      "shot": "v741-work-import-shape-en.png",
+      "shotSha256": "4f8de1ecbb0e5c1361387a2744a1a4fb2b5d9d498c457000cd277d4d33eadb68"
+    },
+    {
+      "variant": "syntax",
+      "locale": "fa",
+      "message": "فایل feature.json حاوی JSON معتبر نیست.",
+      "sourceUnchanged": true,
+      "shot": "v741-work-import-syntax-fa.png",
+      "shotSha256": "4b6a0fa9c5b37c326428145880599d8819cd02fbbc3efad4920dd430fb6e632d"
+    },
+    {
+      "variant": "shape",
+      "locale": "fa",
+      "message": "ساختار feature.json با کتابخانهٔ ویژگی‌ها سازگار نیست.",
+      "sourceUnchanged": true,
+      "shot": "v741-work-import-shape-fa.png",
+      "shotSha256": "29bdb099b754e2f9e0927d5abdf21beff4d1555cbabd412414b9ad5b2b97ddb4"
+    }
+  ],
+  "evidenceParent": "7f6952913185f84d9a919499c97688173c152c11",
+  "scope": "Exact published V741, isolated native Chromium. Built-in feature.json HTTP 200 settled before baseline. Real work library file chooser input; malformed JSON and JSON of wrong structure. No raw native dialog, no external traffic or SQLite writes.",
+  "result": "PASS for localized invalid-input rejection in both locales, retaining active built-in source and count."
+}
