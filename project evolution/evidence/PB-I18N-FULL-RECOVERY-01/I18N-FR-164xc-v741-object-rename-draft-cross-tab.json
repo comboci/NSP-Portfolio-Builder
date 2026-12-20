@@ -1,0 +1,31 @@
+{
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Native Layers rename dialog keeps synthetic draft through cross-tab language changes in Designer; cancel and reopen confirm no mutation. Separate SQLite.",
+  "noWritesAfterSetup": true,
+  "cases": [
+    {
+      "locale": "fa",
+      "bothTabsDirection": "rtl",
+      "nameStillPresent": true,
+      "objectTokenUnchanged": true,
+      "renderedDialog": "ورود مقدار\nنام عنصر را وارد کنید:\nانصراف\nتأیید",
+      "photo": "v741-object-draft-switch-fa.png",
+      "sha256": "48bc1473f6a09345847feddcecffc1309dcda834db51653455eb31bc85c27fac"
+    },
+    {
+      "locale": "en",
+      "bothTabsDirection": "ltr",
+      "nameStillPresent": true,
+      "objectTokenUnchanged": true,
+      "renderedDialog": "Enter value\nEnter element name:\nCancel\nConfirm",
+      "photo": "v741-object-draft-switch-en.png",
+      "sha256": "921e0b36d5f70c5359b1cda340fd0b9218c9d051fcfed02e360dbdbf045f2936"
+    }
+  ],
+  "task": "I18N-FR-164",
+  "checkpoint": "I18N-FR-164xc",
+  "observedRemoteMain": "6b8f2833b453534172b124434f8bf52803d5985b",
+  "result": "PASS for this specific scenario only; parent and active microtask remain open",
+  "cancelVerified": "No mutations after fixture and exact initial name on reopening the same object by token. Read-only SQLite dump unchanged. No write responses and no browser page errors."
+}
