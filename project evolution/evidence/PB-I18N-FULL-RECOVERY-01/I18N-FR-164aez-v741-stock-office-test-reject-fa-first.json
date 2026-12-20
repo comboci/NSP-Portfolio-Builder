@@ -1,0 +1,26 @@
+{
+  "checkpoint": "aez",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock real Settings Test Connection in EN+FA, deliberately use a wrong synthetic password submitted only to local mock, record actual server rejection and clearing of input. No save or SQLite mutation.",
+  "cases": [
+    {
+      "language": "fa",
+      "status": "ورود به آفیس: HTTP 401: اطلاعات ورود یا نشست پذیرفته نشد",
+      "httpCode": 503,
+      "passwordCleared": true,
+      "serverReturnedSaved": null,
+      "photoSha256": "5cc616898b0501036a67bb18d61cfc039648c71c8fcce1a0a9fb4b6e72a33be9"
+    },
+    {
+      "language": "en",
+      "status": "An Office login was recently rejected. Retry shortly.",
+      "httpCode": 503,
+      "passwordCleared": true,
+      "serverReturnedSaved": null,
+      "photoSha256": "1b136eae48787f2cd03b4d94706145fbb106d7c81015fba20826a4fc9cbc8b50"
+    }
+  ]
+}

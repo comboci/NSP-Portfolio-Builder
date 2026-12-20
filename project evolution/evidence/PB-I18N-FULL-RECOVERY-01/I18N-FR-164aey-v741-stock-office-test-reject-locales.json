@@ -1,0 +1,27 @@
+{
+  "checkpoint": "aey",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock real Settings Test Connection in EN+FA, deliberately use a wrong synthetic password submitted only to local mock, record actual server rejection and clearing of input. No save or SQLite mutation.",
+  "cases": [
+    {
+      "language": "en",
+      "status": "Office login: HTTP 401: credentials or session rejected",
+      "httpCode": 503,
+      "passwordCleared": true,
+      "serverReturnedSaved": null,
+      "photoSha256": "10f1b0c5fb0f0c241b801c8cdbe10b637054d23519a67aaea9b1e0b10ad407bc"
+    },
+    {
+      "language": "fa",
+      "status": "ورود قبلی به آفیس رد شد. کمی صبر کنید و دوباره تلاش کنید.",
+      "httpCode": 503,
+      "passwordCleared": true,
+      "serverReturnedSaved": null,
+      "photoSha256": "08232ab0ba855493128e819a7709933088672fc6ec50e824c8dd064e4381bb38"
+    }
+  ],
+  "companionReversedOrder": "I18N-FR-164aez-v741-stock-office-test-reject-fa-first.json"
+}
