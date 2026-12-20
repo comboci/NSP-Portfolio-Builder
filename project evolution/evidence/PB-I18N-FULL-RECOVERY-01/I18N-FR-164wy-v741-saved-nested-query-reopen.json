@@ -1,0 +1,47 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "cases": [
+    {
+      "locale": "en",
+      "nativeNestedLogic": {
+        "logic": "or",
+        "children": [
+          {
+            "field": "projectName",
+            "operator": "contains",
+            "value": "QA Hotel 01"
+          },
+          {
+            "field": "projectName",
+            "operator": "contains",
+            "value": "QA Hotel 03"
+          }
+        ]
+      },
+      "actualSyntheticResultIds": [
+        1001,
+        1003
+      ],
+      "photo": "v741-query-saved-nested-en.png",
+      "sha256": "7c36a0c21fec7fc8f2f9374f403d3560ba534c249e60508d181f916db7c0da97"
+    },
+    {
+      "locale": "fa",
+      "savedQueryId": "query-c61a8787-360b-420e-aca2-0c54583665a1",
+      "storedDefinitionUnchanged": true,
+      "sameResultIds": [
+        1001,
+        1003
+      ],
+      "actualReopenAfterReload": true,
+      "photo": "v741-query-saved-nested-fa.png",
+      "sha256": "d573cc4fdb6f9157132e6736b2c2eeeefc825e43724cd5763047b20516599ce9"
+    }
+  ],
+  "sqliteUnchangedAfterInitialQuerySave": true,
+  "evidenceParent": "127a6a265baf877312e8fc17ef5c3c9655db1c02",
+  "scope": "Exact V741, isolated native Chromium and actual ASP.NET/SQLite with synthetic loopback HTTP Office mock. Save one nested AND/OR query in EN, check canonical and selection mirror filter and existing useInPortfolio eligibility in database, switch FA then reload and reopen as read-only from saved list. Same result IDs [1001,1003]; exact prior saved record and database unchanged by read-only reopen. No operational Office."
+}
