@@ -1,5 +1,5 @@
 import {t,officeText,isEnglish} from './language';
-import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
+import {useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react';
 import type {ReactNode} from 'react';
 import {Alert,AutoComplete,Button,Empty,Form,Input,Modal,Popconfirm,Select,Segmented,Space,Table,Tag,Typography} from 'antd';
 import {DeleteOutlined,EditOutlined,ExpandOutlined,PlusOutlined,ReloadOutlined,SearchOutlined} from '@ant-design/icons';
@@ -70,21 +70,35 @@ export function QueryBuilder({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
  const service=runtime.query,[search,setSearch]=useState(''),[editing,setEditing]=useState<{query:Query;readOnly:boolean;token:ScopeToken}|null>(null);
  const [error,setError]=useState(''),[migrationBusy,setMigrationBusy]=useState(false);
+ const queryOpener=useRef<HTMLButtonElement|null>(null);
+ useLayoutEffect(()=>{
+  if(editing)return;
+  const trigger=queryOpener.current;queryOpener.current=null;
+  if(!trigger?.isConnected||trigger.disabled||!trigger.getClientRects().length)return;
+  const root=trigger.getRootNode();
+  // The dialog lives in a ShadowRoot; the default Ant focus restoration
+  // reads the outer document. Only reclaim focus if it was actually lost.
+  const active=root instanceof ShadowRoot?root.activeElement:trigger.ownerDocument.activeElement;
+  const outer=trigger.ownerDocument.activeElement;
+  if((!active||active===trigger.ownerDocument.body)&&
+     (!outer||outer===trigger.ownerDocument.body||root instanceof ShadowRoot&&outer===root.host))
+   trigger.focus({preventScroll:true});
+ },[editing]);
  const writable=runtime.services.permissions?.canWrite?.()!==false;
  const allQueries=service.list(),rows=allQueries.filter(q=>q.name.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()));
  const conditionCountFormat=new Intl.NumberFormat(isEnglish()?'en':'fa');
  async function retryMigration(){if(migrationBusy||!writable)return;setMigrationBusy(true);setError('');try{const result=await service.migrate();if(!result.ok)throw Error(result.message||'انتقال کوئری‌ها تأیید نشد.');runtime.changed();}catch(e){setError((e as Error).message);}finally{setMigrationBusy(false);}}
- const open=(query:Query,readOnly=false)=>{setError('');setEditing({query:copy(query),readOnly,token:service.token()});};
+ const open=(query:Query,readOnly:boolean,trigger:HTMLElement)=>{queryOpener.current=trigger instanceof HTMLButtonElement?trigger:null;setError('');setEditing({query:copy(query),readOnly,token:service.token()});};
  async function remove(query:Query){try{await service.remove(query,service.token());runtime.changed();}catch(e){setError((e as Error).message);}}
  return <>
-  <div className="pb-page-title"><Typography.Title level={2}>{t('کوئری‌ها')}</Typography.Title><Button type="primary" icon={<PlusOutlined aria-hidden="true"/>} aria-label={t('کوئری جدید')} disabled={!writable||migrationBusy} onClick={()=>open(newQuery(allQueries))}>{t('کوئری جدید')}</Button></div>
+  <div className="pb-page-title"><Typography.Title level={2}>{t('کوئری‌ها')}</Typography.Title><Button type="primary" icon={<PlusOutlined aria-hidden="true"/>} aria-label={t('کوئری جدید')} disabled={!writable||migrationBusy} onClick={e=>open(newQuery(allQueries),false,e.currentTarget)}>{t('کوئری جدید')}</Button></div>
   <Input.Search aria-label={t('جست‌وجوی کوئری')} enterButton={<Button aria-label={t('جست‌وجوی کوئری')} icon={<SearchOutlined aria-hidden="true"/>}/>} allowClear placeholder={t('جست‌وجوی نام کوئری')} value={search} onChange={event=>setSearch(event.target.value)} className="pb-search"/>
   {error&&<Alert type="error" showIcon message={officeText(error)}/>}
   {service.legacyCount()>0&&<Alert type="warning" showIcon message={t('کوئری‌های قدیمی هنوز به فهرست مشترک منتقل نشده‌اند؛ اطلاعات اصلی حفظ شده‌اند.')} action={<Button size="small" disabled={!writable||!!editing} loading={migrationBusy} onClick={()=>void retryMigration()}>{t('تلاش مجدد')}</Button>}/>}
   <Table size="small" rowKey="id" dataSource={rows} scroll={{x:'max-content'}} pagination={{pageSize:15,showSizeChanger:true}} locale={{emptyText:<Empty description={t(allQueries.length&&search.trim()?'هیچ کوئری با جست‌وجو مطابقت ندارد.':'کوئری ذخیره‌شده‌ای وجود ندارد.')}/>}} columns={[
    {title:t('نام کوئری'),dataIndex:'name'},
    {title:t('تعداد شرط'),render:(_value,q)=>conditionCountFormat.format(service.parts(q).reduce((sum,p)=>sum+count(p.entity==='projects'?visibleFilter(p.filter):p.filter),0))},
-   {title:t('عملیات'),key:'actions',render:(_value,q)=><Space wrap><Button icon={<SearchOutlined aria-hidden="true"/>} aria-label={t('پیش‌نمایش')} onClick={()=>open(q,true)}>{t('پیش‌نمایش')}</Button><Button disabled={!writable||migrationBusy} icon={<EditOutlined aria-hidden="true"/>} aria-label={t('ویرایش')} onClick={()=>open(q)}>{t('ویرایش')}</Button><Popconfirm title={isEnglish()?'Delete “'+q.name+'”?':'کوئری «'+q.name+'» حذف شود؟'} description={t('کوئری متصل به Hotel Context حذف نخواهد شد.')} okText={t('حذف')} cancelText={t('انصراف')} onConfirm={()=>remove(q)}><Button disabled={!writable||migrationBusy} danger icon={<DeleteOutlined aria-hidden="true"/>} aria-label={t('حذف')}>{t('حذف')}</Button></Popconfirm></Space>}
+   {title:t('عملیات'),key:'actions',render:(_value,q)=><Space wrap><Button icon={<SearchOutlined aria-hidden="true"/>} aria-label={t('پیش‌نمایش')} onClick={e=>open(q,true,e.currentTarget)}>{t('پیش‌نمایش')}</Button><Button disabled={!writable||migrationBusy} icon={<EditOutlined aria-hidden="true"/>} aria-label={t('ویرایش')} onClick={e=>open(q,false,e.currentTarget)}>{t('ویرایش')}</Button><Popconfirm title={isEnglish()?'Delete “'+q.name+'”?':'کوئری «'+q.name+'» حذف شود؟'} description={t('کوئری متصل به Hotel Context حذف نخواهد شد.')} okText={t('حذف')} cancelText={t('انصراف')} onConfirm={()=>remove(q)}><Button disabled={!writable||migrationBusy} danger icon={<DeleteOutlined aria-hidden="true"/>} aria-label={t('حذف')}>{t('حذف')}</Button></Popconfirm></Space>}
   ]}/>
   {editing&&<QueryEditor key={editing.query.id||'new'} runtime={runtime} initial={editing.query} readOnly={editing.readOnly} token={editing.token} close={()=>{setEditing(null);runtime.navigationBlocked=false;runtime.changed();}}/>}
  </>;
@@ -200,7 +214,7 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
   </section>;
  }
  const cancel=<Button disabled={busy&&!readOnly} onClick={close}>{t('انصراف')}</Button>;
- return <Modal open centered width={maximized?'100vw':1280} getContainer={()=>runtime.portals} closable={false} keyboard={false} maskClosable={false} destroyOnClose className={'pb-query-dialog '+(maximized?'pb-maximized':'')}
+ return <Modal open centered width={maximized?'100vw':1280} getContainer={()=>runtime.portals} closable={false} keyboard={false} maskClosable={false} focusTriggerAfterClose={false} destroyOnClose className={'pb-query-dialog '+(maximized?'pb-maximized':'')}
   title={<div className="pb-page-title"><span>{readOnly?t('پیش‌نمایش کوئری ذخیره‌شده'):initial.id?t('ویرایش کوئری'):t('کوئری جدید')}</span><Button icon={<ExpandOutlined/>} onClick={()=>setMaximized(!maximized)} aria-label={t('تغییر اندازهٔ ویرایشگر')}/></div>}
   styles={{body:{overflow:'auto',maxHeight:maximized?'calc(100dvh - 154px)':'calc(90dvh - 154px)'}}}
   footer={<Space wrap>{dirty?<Popconfirm title={t('تغییرات ذخیره‌نشده کنار گذاشته شوند؟')} okText={t('بستن')} cancelText={t('ادامه ویرایش')} onConfirm={close}><Button disabled={busy}>{t('انصراف')}</Button></Popconfirm>:cancel}<Button loading={busy} disabled={loading||!known} onClick={()=>preview(1)}>{t('پیش‌نمایش')}</Button>{!readOnly&&<Button type="primary" loading={busy} disabled={loading||!known} onClick={()=>void save()}>{t('ذخیره کوئری')}</Button>}</Space>}>
