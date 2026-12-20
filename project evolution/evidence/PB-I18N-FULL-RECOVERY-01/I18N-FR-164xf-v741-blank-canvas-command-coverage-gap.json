@@ -1,0 +1,51 @@
+{
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Native Chromium with isolated real SQLite, empty object clipboard; inventory live blank-canvas menu after locale change. Also verify Escape and no DB writes. Coverage gap, not full task PASS.",
+  "cases": [
+    {
+      "locale": "en",
+      "commands": [
+        {
+          "label": "Paste object · Ctrl+V",
+          "disabled": true
+        },
+        {
+          "label": "Paste clipboard text",
+          "disabled": false
+        },
+        {
+          "label": "Add text",
+          "disabled": false
+        }
+      ],
+      "screenshot": "v741-blank-menu-inventory-en.png",
+      "screenshotSha256": "a51f9ced53b568cc026ca0e13f06ef6a12187226392e0f3638732c1b0ec630d0"
+    },
+    {
+      "locale": "fa",
+      "commands": [
+        {
+          "label": "چسباندن آبجکت · Ctrl+V",
+          "disabled": true
+        },
+        {
+          "label": "چسباندن متن از کلیپ‌بورد",
+          "disabled": false
+        },
+        {
+          "label": "افزودن متن",
+          "disabled": false
+        }
+      ],
+      "screenshot": "v741-blank-menu-inventory-fa.png",
+      "screenshotSha256": "3c7808b4875ab5bddba66bb4a97d9b7ff9caab943475f701aa4230eba05fbd4f"
+    }
+  ],
+  "task": "I18N-FR-164",
+  "relatedTask": "I18N-FR-187",
+  "checkpoint": "I18N-FR-164xf",
+  "observedRemoteMain": "a833569a6ad78282129a9c47e9c28e8824731bb1",
+  "finding": "FAIL for complete blank-canvas menu contract. With empty application object clipboard, Paste Object is properly disabled, Paste Clipboard Text and Add Text available in both locales. Select All, Page Direction, Paper Orientation and Page Properties absent in actual rendered blank-canvas menu. Escape and unchanged independent SQLite confirmed. This is not a change to the status of either task; fix and regression pending.",
+  "source": "server/Editor/parts/scripts/v241-context-ui.js lines 32–39; consumer server/Frontend/src/legacy-surface.tsx lines 741–771."
+}
