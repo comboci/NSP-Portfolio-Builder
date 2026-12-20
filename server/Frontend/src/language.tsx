@@ -2522,7 +2522,17 @@ function translateTools(host:HTMLElement,en:boolean){
   const desired=en?english:fa;
   if(desired&&(current===fa||current===english)&&current!==desired)el.setAttribute('aria-label',desired);
  }
+ // The renderer marks only its own editor-only status spans. The map SVG,
+ // document label language, imported labels and print output remain untouched.
+ const canvasMapBadge='[data-v13-canvas-host] [data-v13-object-token] span.no-print[data-pb-map-badge-en][data-pb-map-badge-fa]';
+ function translateCanvasMapBadge(el:Element){
+  const fa=el.getAttribute('data-pb-map-badge-fa'),english=el.getAttribute('data-pb-map-badge-en'),current=el.textContent;
+  const desired=en?english:fa;
+  if(desired&&(current===fa||current===english)&&current!==desired)el.textContent=desired;
+ }
  function update(el:Element){
+  if(el.matches(canvasMapBadge))translateCanvasMapBadge(el);
+  el.querySelectorAll(canvasMapBadge).forEach(translateCanvasMapBadge);
   if(el.matches(inlineTextChrome))translateInlineTextChrome(el);
   el.querySelectorAll(inlineTextChrome).forEach(translateInlineTextChrome);
   if(el.matches(canvasGuide))translateCanvasGuide(el);

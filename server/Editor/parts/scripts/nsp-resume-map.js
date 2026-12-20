@@ -277,7 +277,13 @@
   }
   svg+='<a href="'+(o.type==='worldResume'?'https://www.naturalearthdata.com/':'https://www.openstreetmap.org/copyright')+'"><text x="4" y="'+(h-3)+'" style="font:7px Calibri,sans-serif;fill:#536973">'+(o.type==='worldResume'?'Natural Earth (public domain)':'© OpenStreetMap contributors · geoBoundaries (ODbL)')+' · GeoNames (CC BY 4.0)</text></a></svg>';
   // Connection status is editor chrome, never part of the printable SVG.
-  if(opts.editor)svg+='<span class="no-print" style="position:absolute;bottom:12px;right:4px;padding:2px 5px;background:#fff3dc;color:#77551a;font:11px Calibri,sans-serif;pointer-events:none">'+(o.type==='worldResume'?'World Resume':'Iran Resume')+' · '+bound.status+(bound.skipped?' · Unmapped: '+bound.skipped:'')+'</span>';
+  if(opts.editor){
+   const faTitle=o.type==='worldResume'?'رزومه جهانی':'رزومه ایران';
+   const faStatus={'Not Connected':'بدون اتصال','Loading':'در حال بارگذاری','Cached':'نسخهٔ ذخیره‌شده','Loaded':'بارگذاری‌شده','Failed':'ناموفق'}[bound.status]??'نامشخص';
+   const badgeEn=mapTitle+' · '+bound.status+(bound.skipped?' · Unmapped: '+bound.skipped:'');
+   const badgeFa=faTitle+' · '+faStatus+(bound.skipped?' · بدون موقعیت: '+bound.skipped.toLocaleString('fa-IR'):'');
+   svg+='<span class="no-print" data-pb-map-badge-en="'+esc(badgeEn)+'" data-pb-map-badge-fa="'+esc(badgeFa)+'" style="position:absolute;bottom:12px;right:4px;padding:2px 5px;background:#fff3dc;color:#77551a;font:11px Calibri,sans-serif;pointer-events:none">'+esc(badgeEn)+'</span>';
+  }
   return svg;
  }
  const groups=[
