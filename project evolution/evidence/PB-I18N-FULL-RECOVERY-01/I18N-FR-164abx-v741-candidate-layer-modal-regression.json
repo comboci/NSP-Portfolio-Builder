@@ -1,0 +1,31 @@
+{
+  "checkpoint": "abx",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "candidate": "local-inspector-labels-plus-layer-modal",
+  "scope": "Layer-modal regression on the current combined unpublished candidate after introducing system-logo focus handling, using native Chromium and synthetic SQLite. No global or release verdict.",
+  "cases": [
+    {
+      "locale": "en",
+      "cancelFocused": true,
+      "tabAndShiftTabContained": true,
+      "escapeClosedAndFocusReturned": true,
+      "escapeLeftSQLiteUnchanged": true,
+      "explicitOutcome": "cancel-no-write",
+      "screenshot": "layer-modal-keyboard-en.png",
+      "screenshotSha256": "19d1f7c8fd23fc698ffb5cac2c99a3e002fd09c619f50328c6099180cd969c90"
+    },
+    {
+      "locale": "fa",
+      "cancelFocused": true,
+      "tabAndShiftTabContained": true,
+      "escapeClosedAndFocusReturned": true,
+      "escapeLeftSQLiteUnchanged": true,
+      "explicitOutcome": "deleted-only-target-layer-and-object",
+      "screenshot": "layer-modal-keyboard-fa.png",
+      "screenshotSha256": "e20beb64112c1a6ab6d25b09e6205d0545f9732f3c501e038dc53be284613cc5"
+    }
+  ]
+}
