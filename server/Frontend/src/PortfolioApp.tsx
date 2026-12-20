@@ -1,7 +1,7 @@
 import {createPortal} from 'react-dom';
 import {t,isEnglish,LanguageButton,LiveLocalizedMessage,projectPortfolioCount} from './language';
-import {Component,useEffect,useRef,useState,useSyncExternalStore} from 'react';
-import type {KeyboardEvent,ReactNode} from 'react';
+import {cloneElement,Component,isValidElement,useEffect,useRef,useState,useSyncExternalStore} from 'react';
+import type {KeyboardEvent,ReactNode,ReactElement} from 'react';
 import {App,Alert,Button,Drawer,Input,Layout,Menu,Modal,Popconfirm,Space,Spin,Statistic,Table,Tag,Typography} from 'antd';
 import {CloseOutlined,PictureOutlined,BgColorsOutlined,BlockOutlined,BookOutlined,ProfileOutlined,DashboardOutlined,SearchOutlined,FileTextOutlined,FolderOpenOutlined,PushpinOutlined,PushpinFilled,DatabaseOutlined,AppstoreOutlined,MenuOutlined,SettingOutlined,ToolOutlined} from '@ant-design/icons';
 import type {PortfolioRuntime} from './runtime';
@@ -50,7 +50,12 @@ function Projects({runtime}:{runtime:PortfolioRuntime}){
  const actions=screen.querySelector('.v223-projects-bar .toolbar');
  return <><div className="pb-page-title"><Typography.Title level={2}>{t('پروژه‌ها و پورتفولیوها')}</Typography.Title>{actions&&<div className="pb-actions"><Nodes nodes={[...actions.childNodes]} runtime={runtime}/></div>}</div>
   <Input.Search allowClear enterButton={<Button aria-label={t('جست‌وجوی پروژه')} icon={<SearchOutlined aria-hidden="true"/>}/>} className="pb-search" placeholder={t('جست‌وجوی پروژه')} aria-label={t('جست‌وجوی پروژه')} value={search} onChange={event=>setSearch(event.target.value)}/>
-  <Table className="pb-project-table" size="small" dataSource={rows} rowKey="key" scroll={{x:850}} pagination={{defaultPageSize:15,showSizeChanger:true}} locale={{emptyText:search.trim()&&entries.length?t('پروژه‌ای مطابق جست‌وجو پیدا نشد.'):t('پروژه‌ای وجود ندارد.')}} columns={[
+  <Table className="pb-project-table" size="small" dataSource={rows} rowKey="key" scroll={{x:850}} pagination={{defaultPageSize:15,showSizeChanger:true,itemRender:(_page,kind,element)=>{
+   if((kind!=='prev'&&kind!=='next')||!isValidElement(element))return element;
+   const button=element as ReactElement<{children?:ReactNode;'aria-label'?:string}>;
+   const label=kind==='prev'?(isEnglish()?'Previous Page':'صفحه قبلی'):(isEnglish()?'Next Page':'صفحه بعدی');
+   return cloneElement(button,{'aria-label':label},<span aria-hidden="true">{button.props.children}</span>);
+  }}} locale={{emptyText:search.trim()&&entries.length?t('پروژه‌ای مطابق جست‌وجو پیدا نشد.'):t('پروژه‌ای وجود ندارد.')}} columns={[
    {title:t('نام پروژه'),dataIndex:'name',width:'22%',render:(_value,row)=><Button type="link" className="pb-project-link" onClick={()=>{const trigger=row.node.querySelector<HTMLElement>('.v223-project-arrow');if(trigger)runtime.fire(trigger,'click');}}>{row.name}</Button>},
    {title:t('اطلاعات ثبت‌شده'),width:'28%',render:(_value,row)=><span>
     <span data-pb-project-created-by>{t('ایجادکننده')}: <bdi>{row.creatorKind==='missing'?t('ثبت نشده'):row.creatorKind==='local-default'?t('کاربر محلی'):row.creator}</bdi></span>{' · '}
