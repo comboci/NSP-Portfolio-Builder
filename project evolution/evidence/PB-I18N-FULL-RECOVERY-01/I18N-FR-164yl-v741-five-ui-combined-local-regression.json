@@ -1,0 +1,237 @@
+{
+  "baseProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "buildScope": "local combined regression only, no source shipped; each candidate retained separately",
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "patches": {
+    "portfolio-v741-verified-graphics-scope-candidate.patch": "ac20a79ae380307f4d86c267d10e9ba64a726e1944b1b44224f2d0702bdd34d0",
+    "portfolio-v741-verified-style-delete-accessibility.patch": "d8dd7be63860c909a77265ac04ff8d3fcc9f676aafeb2091b02abcd8e60ebd7e",
+    "portfolio-v741-verified-font-case-alias.patch": "27f82401aa5a11a834e3421890df5362a5375fa020927f3bbfd86188330ee39a",
+    "portfolio-v741-verified-recovery-confirm.patch": "019a4df4fbda596a408ab15c187fda9326f787d740571ded70812686df2d560d",
+    "portfolio-v741-verified-website-url-message.patch": "e228d49251db618604df43eda97ae76386c8f9b4e8f2f15fa76606966fee1be2"
+  },
+  "completedBrowserSuites": [
+    {
+      "scope": "portfolio-v741-five-ui-pb-v741-font-case-alias-fixed-proof",
+      "sha256": "99b41bf8f8a95b48ee80c9fef1b4f078db1f2b78b9e3e6b39c321ab87dfd98bf",
+      "result": {
+        "baseProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+        "actualBrowser": true,
+        "scope": "Pasted synthetic input only; Windows and installed fonts not accessed. Two case-only variants now report one imported family but the visible filtered picker has just one actual family. Cancel without applying. Read-only SQLite unchanged.",
+        "cases": [
+          {
+            "locale": "en",
+            "reportedCount": 1,
+            "actualMatchingOptions": 1,
+            "visibleOption": "pb synthetic family case",
+            "shot": "font-case-alias-en.png",
+            "sha256": "e80c893caeb88e5856d56473342984b09a19a8c3947641c58a6c3efc8a40a907"
+          },
+          {
+            "locale": "fa",
+            "reportedCount": 1,
+            "actualMatchingOptions": 1,
+            "visibleOption": "pb synthetic family persian case",
+            "shot": "font-case-alias-fa.png",
+            "sha256": "140aede400cf47b08c8f9837867aef44273440b1e38a72382cab65dbd2d1dc68"
+          }
+        ]
+      }
+    },
+    {
+      "scope": "portfolio-v741-five-ui-pb-v741-font-list-import-candidate-proof",
+      "sha256": "98571f850f0ef8a4b875d5d5bc5a1b782d15598bb15b967936c3b3b34e321d20",
+      "result": {
+        "baseProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+        "actualBrowser": true,
+        "scope": "Pasted synthetic input only; Windows and installed fonts not accessed. Exact duplicate and invalid entry behavior verified with localized feedback; cancel without applying. Read-only SQLite unchanged.",
+        "cases": [
+          {
+            "locale": "en",
+            "invalidRejected": true,
+            "exactDuplicateRemoved": true,
+            "selectedFamilyFiltered": true,
+            "shot": "font-list-en.png",
+            "sha256": "22ce10c0e164d8f861a3136ecfbb4d9d49ee99c12f4cacd6398cc5869c91be25"
+          },
+          {
+            "locale": "fa",
+            "invalidRejected": true,
+            "exactDuplicateRemoved": true,
+            "selectedFamilyFiltered": true,
+            "shot": "font-list-fa.png",
+            "sha256": "f0bf8de302daacbb620414ce4a247893d79598089237b977e26f2eda38161a55"
+          }
+        ]
+      }
+    },
+    {
+      "scope": "portfolio-v741-five-ui-pb-v741-font-picker-live-switch-proof",
+      "sha256": "8b5e4265c931e2fe41609d0994f3b32ddc97200d9fa76f5ff4a1eb6d24543db4",
+      "result": {
+        "product": "afc86f26fa433bce85e39eaf3afc703af156950c",
+        "actualBrowser": true,
+        "scope": "Live EN→FA→EN while system font picker contains unsaved text, Persian close accessible label, native Escape, unsubmitted form and SQLite untouched.",
+        "shot": "font-picker-live-switch-fa.png",
+        "sha256": "03cef2d8c6936fbc6cc3061a16c03e97bd4bf7f85df79c3ab1c6752384f1d663"
+      }
+    },
+    {
+      "scope": "portfolio-v741-five-ui-pb-v741-graphics-scope-fixed-proof",
+      "sha256": "843d4c5ec8158c97ef201377785f9ea93756fa927115b9f3d7a0ae9c6f8f0a4a",
+      "result": {
+        "actualBase": "afc86f26fa433bce85e39eaf3afc703af156950c",
+        "buildScope": "V741 integrated regression candidate; not released",
+        "firstPageId": "3d17a2a2-745a-438d-a3ec-5e0339dfe3a2",
+        "secondPageId": "a05359b8-5ba0-4214-9884-87228ab44bd7",
+        "cases": [
+          {
+            "locale": "en",
+            "onePageAndAllPagesAfterRescan": true,
+            "resultFilterDidNotInvalidate": true,
+            "screenshot": "graphics-scope-fixed-en.png",
+            "screenshotSha256": "0a1659d9b931dfa44facea7ef53374d27bbb95957b591cccefd1c233e43b1f21"
+          },
+          {
+            "locale": "fa",
+            "onePageAndAllPagesAfterRescan": true,
+            "resultFilterDidNotInvalidate": true,
+            "screenshot": "graphics-scope-fixed-fa.png",
+            "screenshotSha256": "709c66bf0b54dfb2043484237e3f6349a57f9cdb1df1aa2fa1cd23ca84dd7313"
+          }
+        ]
+      }
+    },
+    {
+      "scope": "portfolio-v741-five-ui-pb-v741-object-save-concurrency-manual-reapply-proof",
+      "sha256": "490c583b775fd51046b0fe6b58d53e6eba51193b7fad9a31d67d619d7788b54b",
+      "result": {
+        "baseProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+        "publication": "local-only recovery candidate",
+        "actualBrowser": true,
+        "scope": "Same page, two separate objects. True backend 409 rejected a stale update. Exported losing draft without importing it; confirmed authoritative reload then manually reapplied only the second object name. Both names now coexist, one new actual revision, and all unrelated object content, geometry and print settings preserved. Not a merge and not a whole-workspace restore.",
+        "beforeRevision": 4,
+        "winningRevision": 5,
+        "manualReapplyRevision": 6,
+        "reapplyRequests": [
+          [
+            "PUT",
+            "/api/v1/pages",
+            200
+          ]
+        ],
+        "draftSha256": "1b107875b286fa0bb9d45c1ac843efde224cb75e9ff9186a17558a29bb5bb8cb",
+        "screenshot": "object-manual-reapply-en.png",
+        "screenshotSha256": "60042ef98421625bceb9b326eee9660c02fbf0049aafb9ea42cd1aaeaec2d0e8"
+      }
+    },
+    {
+      "scope": "portfolio-v741-five-ui-pb-v741-object-save-draft-export-candidate-proof",
+      "sha256": "8f75a47a2fd570a262cfb3ffad45f56974fdf3660a42f6e3f90c351f88218afc",
+      "result": {
+        "publication": "local-only",
+        "baseProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+        "actualBrowser": true,
+        "scope": "After intercepted transport failure of actual synthetic page PUT, use the actual Designer Export draft and reload command through its confirmation and cancel before reload, verify unapplied authored edit and unchanged committed object/SQLite. Not a restore or retry.",
+        "attemptedSave": [
+          [
+            "PUT",
+            "/api/v1/pages"
+          ]
+        ],
+        "nativeConfirmPrompts": [],
+        "twoStageAntDialogAndLiveLocale": true,
+        "downloadedSha256": "72d4ce99995cc462507de1c6fb3886858ef78b58ed8d378616bd59c77ad8ea14",
+        "screenshot": "object-save-draft-export-confirm-fa.png",
+        "screenshotSha256": "1bba34116077c14a635909b0343a043b7988e8991659ea76d8c508ee35ca4d0f"
+      }
+    },
+    {
+      "scope": "portfolio-v741-five-ui-pb-v741-style-delete-accessibility-fixed-proof",
+      "sha256": "83dd847a29083e1ba684b1dc6b106d1e516f32f866f6afffa43de0323f449372",
+      "result": {
+        "publication": "local-only",
+        "baseProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+        "usesActualKeyboard": true,
+        "cases": [
+          {
+            "locale": "en",
+            "role": "dialog",
+            "safeCancelFocused": true,
+            "escapeDismissed": true,
+            "focusRestored": true,
+            "enterOnCancelPreservedStyle": true,
+            "screenshot": "style-delete-modal-en.png",
+            "screenshotSha256": "6399a728690b92a9e42e0486d922f35b0d8f2debc6bccac369ee9607e5d6e039"
+          },
+          {
+            "locale": "fa",
+            "role": "dialog",
+            "safeCancelFocused": true,
+            "escapeDismissed": true,
+            "focusRestored": true,
+            "enterOnCancelPreservedStyle": true,
+            "screenshot": "style-delete-modal-fa.png",
+            "screenshotSha256": "c097205b3a6aa4870af893cf774735ab5e44f04dc8b8ba3dc6a961dc73c63c25"
+          }
+        ]
+      }
+    },
+    {
+      "scope": "portfolio-v741-five-ui-pb-v741-style-delete-protected-candidate-proof",
+      "sha256": "1d4f5313846a65a0f746f2e62c5a69ddd31ea4bdf585c9db5dbde79a031d1f82",
+      "result": {
+        "testedVersion": "741.0.0 local candidate",
+        "baseProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+        "actualBrowser": "Chromium",
+        "linkedDeleteDisabledBothLocales": true,
+        "cancelAfterUnlinkPreservedSQLiteBothLocales": true,
+        "explicitDeletionUnlinkedOnly": true,
+        "remainingUndoOrDraftReferenceBeforeReload": true,
+        "sameObjectSQLitePayloadAfterDeletion": true,
+        "cases": [
+          {
+            "locale": "en",
+            "linkedDeleteDisabled": true,
+            "screenshotSha256": "0da423ce6e72b8875a82afff46423ac1e508326a81edc5f7d7ae71043d7c926f"
+          },
+          {
+            "locale": "fa",
+            "linkedDeleteDisabled": true,
+            "screenshotSha256": "f8f086803c2d27201b436af2ed9c33c897cd6d8611eedc6364f8a76ba00df84a"
+          }
+        ]
+      }
+    },
+    {
+      "scope": "portfolio-v741-five-ui-pb-v741-website-invalid-url-candidate-proof",
+      "sha256": "6659f7c52da365b9fb9ab5a54b2da8f89cdc613c63c9b45a6f6186f177652adf",
+      "result": {
+        "baseProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+        "actualBrowser": true,
+        "scope": "Reject ordinary malformed URL typed in standalone Designer Our Website inspector, preserve previously persisted valid URL and authored caption; no external fetch or navigation. Valid fixture only in synthetic SQLite.",
+        "cases": [
+          {
+            "locale": "en",
+            "visibleMessage": [
+              "Enter a valid HTTP or HTTPS address."
+            ],
+            "restoredField": "not a url",
+            "shot": "invalid-website-url-en.png",
+            "sha256": "228a3b36b7ac20e8141159b4ce88cd3b44861e081161f9e0875d682586df8eaa"
+          },
+          {
+            "locale": "fa",
+            "visibleMessage": [
+              "نشانی باید HTTP یا HTTPS معتبر باشد."
+            ],
+            "restoredField": "not a url",
+            "shot": "invalid-website-url-fa.png",
+            "sha256": "9ebb6d949403d0386ae081c60cf6cde2ec01808ee931e68a210746d7a796c791"
+          }
+        ]
+      }
+    }
+  ],
+  "runnerNote": "First run completed seven suites; manual reapply browser fixture tried to expand an unrelated catalog submenu after reload. The same combined build completed manual reapply and URL suites after limiting navigation to the intended File > Projects group. No product rebuild or logic change between attempts."
+}
