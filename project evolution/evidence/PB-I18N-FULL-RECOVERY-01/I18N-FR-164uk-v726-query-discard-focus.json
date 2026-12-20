@@ -1,0 +1,47 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "726.0.0",
+  "chromium": "156.0.8078.149",
+  "cases": [
+    {
+      "locale": "en",
+      "draftRetainedAfterContinue": true,
+      "discardReturnsToList": true,
+      "focusReturnedToNewQuery": true,
+      "focusSnapshot": {
+        "shadow": "<button aria-label=\"New query\" type=\"button\" class=\"ant-btn css-aixxtf ant-btn-primary ant-btn-color-primary ant-btn-variant-solid\"><div style=\"position: absolute; left: 0px; top: 0px;\"></div><span cl",
+        "document": "DIV"
+      },
+      "closeWithoutChangesRestoresFocus": true,
+      "returnedFocusScreenshot": "v726-query-return-focus-en.png",
+      "screenshot": "v726-query-discard-en.png"
+    },
+    {
+      "locale": "fa",
+      "draftRetainedAfterContinue": true,
+      "discardReturnsToList": true,
+      "focusReturnedToNewQuery": true,
+      "focusSnapshot": {
+        "shadow": "<button aria-label=\"کوئری جدید\" type=\"button\" class=\"ant-btn css-aixxtf ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-rtl\"><div style=\"position: absolute; left: 0px; top: 0px;\"><",
+        "document": "DIV"
+      },
+      "closeWithoutChangesRestoresFocus": true,
+      "returnedFocusScreenshot": "v726-query-return-focus-fa.png",
+      "screenshot": "v726-query-discard-fa.png"
+    }
+  ],
+  "sqliteUnchanged": true,
+  "scope": "Actual Chromium on 390px New Query in both locales. Continue preserves unsaved draft, discard and pristine close restore focus, Enter activates the original button. No saved query or configured Office; editing and saved preview are not claimed.",
+  "productCommit": "296baa59d4034d3526e3052f46050d4b4e31de6f",
+  "baseline": "v725-query-discard-focus-baseline.json",
+  "baselineProductCommit": "1e19a5a3c4112850a93f6357c750e41058704121",
+  "screenshotSha256": {
+    "v726-query-return-focus-fa.png": "cb25efa6ff7532372c8f00fe6887f287b1d217713d1ba6c583ad782b0700365a",
+    "v725-query-discard-en.png": "974f98be06dbd3a7aefcd1b7042cbbc58c057d8963044e42c9eeeb7607f5773e",
+    "v726-query-return-focus-en.png": "d4efee31089ea3304ab70c0f99c3eff0c0e6c03096ed1b91644310e7d014950c",
+    "v726-query-discard-en.png": "cdc11b81be12fa0136c74743ed45ca03a2c66e307f7acb4efe0591400595320f",
+    "v726-query-discard-fa.png": "c57fbf855412afc6d4cb0789795414edb3e26aa3b09e0ffd0ac6a7f5f24482fa",
+    "v725-query-discard-fa.png": "1a749896aec6c3fd798415e93460250b35d5d973b2cd73ab245ea46f25a62752"
+  }
+}
