@@ -353,14 +353,19 @@
  }
  async function moveGroup(id){
   if(!allowed())return;const g=group(id);if(!g)return;
-  const possible=[{id:null,name:'گروه‌بندی قالب‌ها (ریشه)'},
-   ...groups().filter(p=>!groupWithin(p.id,id)).map(p=>({id:p.id,name:groupPath(p.id).join(' / ')}))];
-  const root=V.ui?.templateWorkflowText?.('folder-root',{})??possible[0].name;
-  const display=V.ui?.templateWorkflowText?.('move-folder',{name:systemGroupDisplayEn(g),groups:possible.map(p=>p.id?groupPath(p.id,true).join(' / '):root)});
-  const pick=prompt(display??('انتقال «'+g.name+'» به زیر کدام گروه؟\n'+possible.map((p,i)=>(i+1)+' — '+p.name).join('\n')),
-   String(Math.max(1,possible.findIndex(p=>p.id===(g.parentId||null))+1)));
+  const possible=[{id:null,fa:'گروه‌بندی قالب‌ها (ریشه)',en:'Template groups (root)'},
+   ...groups().filter(p=>!groupWithin(p.id,id)).map(p=>({id:p.id,fa:groupPath(p.id).join(' / '),en:groupPath(p.id,true).join(' / ')}))];
+  const faQuestion='انتقال «'+g.name+'» به زیر کدام گروه؟',enQuestion='Move group “'+systemGroupDisplayEn(g)+'” under which group?';
+  const fa=faQuestion+'\n'+possible.map((p,i)=>(i+1)+' — '+p.fa).join('\n');
+  const en=enQuestion+'\n'+possible.map((p,i)=>(i+1)+' — '+p.en).join('\n');
+  // Keep the intended destination stable when only the prompt language changes.
+  const originalParent=g.parentId||null,initial=String(Math.max(1,possible.findIndex(p=>p.id===originalParent)+1));
+  const pick=V.ui?.promptAsync
+   ? await V.ui.promptAsync(faQuestion,initial,{localizedMessage:{en,fa}})
+   : prompt(V.ui?.templateWorkflowText?.('move-folder',{name:systemGroupDisplayEn(g),groups:possible.map(p=>p.en)})??fa,initial);
   if(pick===null)return;
-  const next=possible[Number(pick)-1];if(!next)return alert('مقصد نامعتبر است.');
+  const next=possible[Number(pick)-1];if(!next||next.id!==null&&(!group(next.id)||groupWithin(next.id,id)))return alert('مقصد نامعتبر است.');
+  if(!allowed()||group(id)!==g||(g.parentId||null)!==originalParent)return;
   if(groups().some(x=>x.id!==id&&(x.parentId||null)===next.id&&x.name.trim().toLocaleLowerCase()===g.name.trim().toLocaleLowerCase()))
    return alert('در مقصد، گروه هم‌نام وجود دارد.');
   const oldParent=g.parentId||null;g.parentId=next.id;
