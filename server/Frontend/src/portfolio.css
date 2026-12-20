@@ -243,3 +243,8 @@
    kept separate from the checked snapshot and normal on-screen navigation. */
 [data-pb-unchecked-print-guard]{display:none}
 @media print{.pb-print-host>[data-pb-unchecked-print-guard]{display:block;font:14pt Tahoma,Arial,sans-serif;padding:12mm}}
+
+/* Keep the legacy visibility affordance keyboard-operable without changing field layout. */
+button[data-pb-password-visibility]{display:inline-grid;place-items:center;min-inline-size:24px;min-block-size:24px;border:0;border-radius:4px;padding:0;background:transparent;font:inherit;}
+button[data-pb-password-visibility]:focus-visible{outline:2px solid currentColor;outline-offset:1px;}
+button[data-pb-password-visibility]:disabled{cursor:default;}

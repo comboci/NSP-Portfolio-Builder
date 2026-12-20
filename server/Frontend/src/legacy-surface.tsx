@@ -2,7 +2,7 @@ import {t,isEnglish,officeText,LanguageSettings,portfolioPageCount,systemChromeT
 import React,{useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {createPortal} from 'react-dom';
 import {Alert,AutoComplete,Button,Checkbox,Collapse,Form,Input,InputNumber,Menu,Modal,Radio,Select,Slider,Table,Tag,Typography} from 'antd';
-import {RightOutlined} from '@ant-design/icons';
+import {EyeInvisibleOutlined,EyeOutlined,RightOutlined} from '@ant-design/icons';
 import type {PortfolioRuntime} from './runtime';
 import {storagePresentation} from './storage-presentation';
 
@@ -31,6 +31,12 @@ const retainedPresentation=(base:string,node:HTMLElement)=>[
  node.classList.contains('panel')?'pb-settings-panel':'',
  node.closest('.v93-style-library')?[...node.classList].filter(c=>['v93-style-library','v93-style-grid','v93-style-card'].includes(c)).join(' '):''
 ].filter(Boolean).join(' ');
+
+// Ant adds its own click handler to the rendered visibility control. Let it
+// toggle first, then prevent the surrounding input from pulling focus back.
+function LegacyPasswordVisibility({visible,onClick,...button}:React.ComponentPropsWithoutRef<'button'>&{visible:boolean}){
+ return <button {...button} type="button" data-pb-password-visibility="true" onClick={event=>{onClick?.(event);event.stopPropagation();}}>{visible?<EyeOutlined aria-hidden="true"/>:<EyeInvisibleOutlined aria-hidden="true"/>}</button>;
+}
 
 export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:PortfolioRuntime}){
  const epoch=useSyncExternalStore(runtime.subscribe,runtime.snapshot);
@@ -149,7 +155,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
  if(node.type==='radio')return <Radio ref={ref} name={node.name?'pb-visible-'+runtime.id+'-'+node.name:undefined} value={node.value} checked={node.checked} disabled={node.disabled} aria-label={title} onChange={()=>runtime.fire(node,'click')}/>;
  if(node.type==='range')return <Slider min={Number(node.min)||0} max={Number(node.max)||100} step={node.step==='any'?0.1:Number(node.step)||1} value={Number(node.value)} disabled={node.disabled} onChange={input} onChangeComplete={()=>runtime.fire(node,'change')}/>;
  if(node.type==='number')return <InputNumber ref={ref} {...common} value={node.value===''?null:Number(node.value)} min={node.min?Number(node.min):undefined} max={node.max?Number(node.max):undefined} step={node.step==='any'?0.1:Number(node.step)||1} style={{width:'100%'}} onChange={input} onBlur={()=>runtime.fire(node,'change')}/>;
- if(node.type==='password')return <Input.Password key={credentialMirror.reset} ref={ref} {...common} autoComplete={node.autocomplete} value={credentialMirror.value} maxLength={node.maxLength>0?node.maxLength:undefined} onChange={e=>{textInput(e.target.value);setCredentialMirror(previous=>({...previous,value:originalText()}));}} onBlur={()=>runtime.fire(node,'change')}/>;
+ if(node.type==='password')return <Input.Password iconRender={visible=><LegacyPasswordVisibility visible={visible} disabled={node.disabled} aria-label={visible?(isEnglish()?'Hide password':'پنهان کردن رمز عبور'):(isEnglish()?'Show password':'نمایش رمز عبور')}/>} key={credentialMirror.reset} ref={ref} {...common} autoComplete={node.autocomplete} value={credentialMirror.value} maxLength={node.maxLength>0?node.maxLength:undefined} onChange={e=>{textInput(e.target.value);setCredentialMirror(previous=>({...previous,value:originalText()}));}} onBlur={()=>runtime.fire(node,'change')}/>;
  // Only the two Office settings inputs are reset by the explicit Reload button.
  if(officeReloadField)return <Input ref={ref} {...common} value={officeText} maxLength={node.maxLength>0?node.maxLength:undefined} autoComplete={node.autocomplete}
   onChange={e=>{textInput(e.target.value);setOfficeText(node.value);}} onBlur={()=>runtime.fire(node,'change')}/>;
