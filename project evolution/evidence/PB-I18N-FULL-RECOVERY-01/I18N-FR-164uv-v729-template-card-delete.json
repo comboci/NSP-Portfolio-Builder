@@ -1,0 +1,59 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "729.0.0",
+  "v728Baseline": "080b018a2adc9117f118a404c214e4ca0417668f",
+  "chromium": "156.0.8078.149",
+  "confirmationTitles": {
+    "en": "Delete template “Disposable template — قالب آزمایشی”?",
+    "fa": "قالب «Disposable template — قالب آزمایشی» حذف شود؟"
+  },
+  "cancelNoWrite": true,
+  "templateId": "a5d6b401-74f7-42bf-a111-9ff73b9c330e",
+  "explicitDeleteRemovedOnlySyntheticTemplate": true,
+  "otherTemplatesAndCategoriesUnchanged": true,
+  "scope": "Delete confirmation on a synthetic card in Template Designer. Live locale in both directions; cancel proves no write, second explicit delete verified by isolated SQLite.",
+  "screenshots": [
+    {
+      "file": "v729-template-card-delete-en.png",
+      "sha256": "f044443e76762e9946ce217ced98095186ba4c980bb08c6e09672eda430d0bd7"
+    },
+    {
+      "file": "v729-template-card-delete-fa.png",
+      "sha256": "20567f49151b48f22b6edca2d7027ebbc1f18a9e558d99de023af08b5e0d469b"
+    },
+    {
+      "file": "v729-template-card-delete-after-fa.png",
+      "sha256": "eef02ab1742380a9a4125e8e7050bc5e362e6719bdba3ea9a3316b189c693e5a"
+    }
+  ],
+  "productCommit": "3ef680a482883385dbff83a7f658a42c6882c7a2",
+  "tree": "b6226f649697acbe6f19cb3cb6eafa42fefe4ca3",
+  "build": {
+    "configuration": "Release",
+    "errors": 0,
+    "exitCode": 0
+  },
+  "knownRegressionBefore": "When a template card deletion confirmation switches EN to FA, English system word template remains inside the Persian question. Verified on V728.",
+  "baselineAssets": [
+    {
+      "file": "v728-template-card-delete-baseline-fa.png",
+      "sha256": "63a47599d9466e20fd5ffa68f42da226e58aa4e463ddfde23b23aad8178bb05c"
+    },
+    {
+      "file": "v728-template-card-delete-observation.json",
+      "sha256": "d275eb2d4953d86ab724644ee12b0b049e10ef6574198152d1419cf51ef7bafe"
+    }
+  ],
+  "separateSubgroupRegression": {
+    "confirmationTitles": {
+      "en": "Delete empty group “Disposable group — زیرگروه آزمایشی”?",
+      "fa": "گروه خالی «Disposable group — زیرگروه آزمایشی» حذف شود؟"
+    },
+    "authoredTitleUnchanged": true,
+    "cancelNoWrite": true,
+    "nonemptyParentDeleteRejected": true,
+    "explicitDeleteRemovedOnlySyntheticGroup": true,
+    "preservedParent": "about"
+  }
+}
