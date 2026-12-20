@@ -1,0 +1,71 @@
+{
+  "checkpoint": "abp",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "sourceReleased": false,
+  "scope": "Native unpublished candidate: synthetic Hotel Context no source profile. Actual Shift+F10 then Enter Set Data Source focuses the visible and operable Source combobox in both EN and FA. Source type, profile and mode have their exact localized accessible names, independent of option values. Opened the source type choices using ArrowDown and closed using Escape, without choosing any source. Value remains Query. No connection or external Office request, synthetic SQLite unchanged after setup.",
+  "cases": [
+    {
+      "locale": "en",
+      "menuName": "Data Context actions",
+      "actions": [
+        "Delete",
+        "Refresh",
+        "Set Data Source"
+      ],
+      "visibleSourceControlCount": 1,
+      "choices": [
+        "Saved Query",
+        "Legacy Resume Profile"
+      ],
+      "EscapeClosedWithoutSelection": true,
+      "exactAccessibleNames": [
+        "Source",
+        "Saved Query",
+        "Mode"
+      ],
+      "focusAfterMenuAction": {
+        "tag": "INPUT",
+        "name": "Source",
+        "role": "combobox",
+        "inProperties": true,
+        "isDataSource": false
+      },
+      "screenshot": "candidate-hotel-source-menu-en.png",
+      "screenshotSha256": "89c6926e84f5eabad23d232e9c6a05e101fbc14eb2dc8961c664400cc7c758dc",
+      "sqliteUnchangedAfterSetup": true
+    },
+    {
+      "locale": "fa",
+      "menuName": "عملیات منبع داده",
+      "actions": [
+        "حذف",
+        "به‌روزرسانی",
+        "تنظیم منبع داده"
+      ],
+      "visibleSourceControlCount": 1,
+      "choices": [
+        "کوئری ذخیره‌شده",
+        "پروفایل رزومه قدیمی"
+      ],
+      "EscapeClosedWithoutSelection": true,
+      "exactAccessibleNames": [
+        "منبع",
+        "کوئری ذخیره‌شده",
+        "حالت"
+      ],
+      "focusAfterMenuAction": {
+        "tag": "INPUT",
+        "name": "منبع",
+        "role": "combobox",
+        "inProperties": true,
+        "isDataSource": false
+      },
+      "screenshot": "candidate-hotel-source-menu-fa.png",
+      "screenshotSha256": "d84609971e2f584119dcbceb01da2d873606e3d7cc09e1d65ebab95d74fd02e1",
+      "sqliteUnchangedAfterSetup": true
+    }
+  ]
+}
