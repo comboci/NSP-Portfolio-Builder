@@ -1,0 +1,116 @@
+{
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "evidenceParent": "5d43995da0edfd49d66b156233224a3d67558875",
+  "noWritesAfterSetup": true,
+  "cases": [
+    {
+      "locale": "en",
+      "initialFocus": {
+        "tag": "DIV",
+        "label": null,
+        "text": null,
+        "inside": true
+      },
+      "tabCycle": [
+        {
+          "tag": "DIV",
+          "label": null,
+          "text": null,
+          "inside": true
+        },
+        {
+          "tag": "DIV",
+          "label": null,
+          "text": null,
+          "inside": true
+        },
+        {
+          "tag": "DIV",
+          "label": null,
+          "text": null,
+          "inside": true
+        },
+        {
+          "tag": "DIV",
+          "label": null,
+          "text": null,
+          "inside": true
+        },
+        {
+          "tag": "DIV",
+          "label": null,
+          "text": null,
+          "inside": true
+        }
+      ],
+      "escapeDismissed": true,
+      "focusRestoredToInvoker": false,
+      "focusAfter": {
+        "tag": "SUMMARY",
+        "label": "Main menu",
+        "text": null,
+        "inside": false
+      },
+      "shot": "v741-print-preview-escape-en.png",
+      "shotSha256": "5bbc367c43e7851f4ba250e69be9e2bc7733ad40ab0ac8596fa0fa0c34f000b9"
+    },
+    {
+      "locale": "fa",
+      "initialFocus": {
+        "tag": "DIV",
+        "label": null,
+        "text": null,
+        "inside": true
+      },
+      "tabCycle": [
+        {
+          "tag": "DIV",
+          "label": null,
+          "text": null,
+          "inside": true
+        },
+        {
+          "tag": "DIV",
+          "label": null,
+          "text": null,
+          "inside": true
+        },
+        {
+          "tag": "DIV",
+          "label": null,
+          "text": null,
+          "inside": true
+        },
+        {
+          "tag": "DIV",
+          "label": null,
+          "text": null,
+          "inside": true
+        },
+        {
+          "tag": "DIV",
+          "label": null,
+          "text": null,
+          "inside": true
+        }
+      ],
+      "escapeDismissed": true,
+      "focusRestoredToInvoker": false,
+      "focusAfter": {
+        "tag": "SUMMARY",
+        "label": "منوی اصلی",
+        "text": null,
+        "inside": false
+      },
+      "shot": "v741-print-preview-escape-fa.png",
+      "shotSha256": "a8d4bd2536163461c9296a93d13091655ca59ad8fbee102bdda32c046b68883e"
+    }
+  ],
+  "result": "PASS: Escape dismissal and fallback to visible localized menu summary in both locales. FAIL: initial modal panel focus does not advance to any control after four Tab presses and one Shift+Tab in either locale.",
+  "scope": "Exact V741, isolated ASP.NET Chromium and synthetic SQLite. Separate accessibility scenario; no status change for FR-164 and no source release.",
+  "source": [
+    "server/Frontend/src/legacy-surface.tsx:653–672 (keyboard handler is restricted to the inner frame; the Ant dialog gives initial focus to an ancestor outside it)",
+    "server/Frontend/src/legacy-surface.tsx:684–710 (intentional focus fallback after a disclosure closes)"
+  ]
+}
