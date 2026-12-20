@@ -1,0 +1,56 @@
+{
+  "checkpoint": "abf",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Native stock context menu for a synthetic Page Number definition in the bottom tray. Observe menu accessible name and item language, focus before and after actual Escape. No delete invoked; exact synthetic SQLite unchanged.",
+  "cases": [
+    {
+      "locale": "en",
+      "menuName": "Page Number",
+      "actionText": "Delete",
+      "initialFocus": {
+        "tag": "BUTTON",
+        "name": null,
+        "role": "menuitem",
+        "text": "Delete",
+        "tray": false,
+        "menu": true
+      },
+      "escapeReturnedFocus": {
+        "tag": "BUTTON",
+        "name": "Page Number · Synthetic Number — آزمایشی",
+        "role": null,
+        "text": "Synthetic Number — آزمایشی",
+        "tray": true,
+        "menu": false
+      },
+      "screenshot": "stock-tray-number-menu-en.png",
+      "screenshotSha256": "b7fece9181508c77e890482cba1b10363c58f5f9375966ec2b9d8e22ff48dd29"
+    },
+    {
+      "locale": "fa",
+      "menuName": "شماره صفحه",
+      "actionText": "حذف",
+      "initialFocus": {
+        "tag": "BUTTON",
+        "name": null,
+        "role": "menuitem",
+        "text": "حذف",
+        "tray": false,
+        "menu": true
+      },
+      "escapeReturnedFocus": {
+        "tag": "BUTTON",
+        "name": "Page Number · Synthetic Number — آزمایشی",
+        "role": null,
+        "text": "Synthetic Number — آزمایشی",
+        "tray": true,
+        "menu": false
+      },
+      "screenshot": "stock-tray-number-menu-fa.png",
+      "screenshotSha256": "fdaa1203378d4fd3fe39abbddb352fc5da714c4d0a2155799bfed6dad48c9bff"
+    }
+  ]
+}
