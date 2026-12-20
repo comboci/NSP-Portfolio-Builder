@@ -1,0 +1,63 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "731.0.0",
+  "v730Baseline": "65d7e7390a1189e47ba28e95b948fb9b007d7cf1",
+  "chromium": "156.0.8078.149",
+  "localizedMovePrompt": {
+    "en": "Move group “Movable group — زیرگروه آزمایشی” under which group?\n1 — Template groups (root)\n2 — Cover\n3 — Table of Contents\n4 — Introduction\n5 — Projects\n6 — Gallery\n7 — Closing Page\n8 — Other",
+    "fa": "انتقال «Movable group — زیرگروه آزمایشی» به زیر کدام گروه؟\n1 — گروه‌بندی قالب‌ها (ریشه)\n2 — جلد\n3 — فهرست\n4 — معرفی\n5 — پروژه‌ها\n6 — گالری\n7 — صفحه پایانی\n8 — سایر"
+  },
+  "draftIndexPreserved": true,
+  "cancelNoWrite": true,
+  "groupId": "eb7a6e31-8c2e-476d-90ee-de2e3748cf7c",
+  "childGroupId": "0a361ed4-d22c-4562-9931-0c2c53820d84",
+  "sourceParent": "about",
+  "destinationParent": "gallery",
+  "onlyTargetGroupParentChanged": true,
+  "descendantExcludedInBothLocales": true,
+  "scope": "Live language change in native move-group prompt with synthetic subgroup with a child, cancel then explicit confirmation and SQLite verifications.",
+  "screenshots": [
+    {
+      "file": "v731-group-move-en.png",
+      "sha256": "6e45834ef631007aaf91b8e4c026ef46edcb9758a9401529398302e898ef67b1"
+    },
+    {
+      "file": "v731-group-move-fa.png",
+      "sha256": "123a6372f77872c3ed3df8977dc0b6b79e8898dbafd0e7233fed6feaad4fed4e"
+    },
+    {
+      "file": "v731-group-moved-fa.png",
+      "sha256": "e5d5c71770b4d2769db94518326f1b654c5dbfd7b2fbf2c796479d2ed2256c2c"
+    }
+  ],
+  "productCommit": "08f73a4e70fb50740c357d5ffc33f743479ae7a5",
+  "tree": "45f03f102b42c18f83d8326984d1d60a1cae012a",
+  "build": {
+    "configuration": "Release",
+    "errors": 0,
+    "exitCode": 0
+  },
+  "knownRegressionBefore": "V730 move-group prompt preserved English application text and group labels after switching locale to Persian while open.",
+  "baselineAssets": [
+    {
+      "file": "v730-group-move-baseline-fa.png",
+      "sha256": "04ea870332a4f907f4f35ac5f45f5438e2a7411e06fb7ddb54c0bcad5b0ad7ab"
+    },
+    {
+      "file": "v730-group-move-observation.json",
+      "sha256": "094f1a6d94c259ff27263431ba95cd5b9899c99b9e9b8465c769ffacb9aba787"
+    }
+  ],
+  "separateTemplateMoveRegression": {
+    "localizedMovePrompt": {
+      "en": "Move the template to which group?\n1 — Cover\n2 — Table of Contents\n3 — Introduction\n4 — Projects\n5 — Gallery\n6 — Closing Page\n7 — Other",
+      "fa": "قالب به کدام گروه منتقل شود؟\n1 — جلد\n2 — فهرست\n3 — معرفی\n4 — پروژه‌ها\n5 — گالری\n6 — صفحه پایانی\n7 — سایر"
+    },
+    "draftIndexPreserved": true,
+    "cancelNoWrite": true,
+    "sourceCategory": "about",
+    "destinationCategory": "gallery",
+    "onlyTemplateCategoryChanged": true
+  }
+}
