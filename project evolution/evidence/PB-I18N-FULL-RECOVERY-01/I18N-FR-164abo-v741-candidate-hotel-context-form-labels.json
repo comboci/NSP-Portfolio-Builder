@@ -1,0 +1,64 @@
+{
+  "checkpoint": "abo",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "sourceReleased": false,
+  "scope": "Native unpublished candidate: synthetic Hotel Context no source profile. Actual Shift+F10 then Enter Set Data Source focuses the visible and operable Source combobox in both EN and FA. Source type, profile and mode have their exact localized accessible names, independent of option values. No source chosen, value remains Query. No connection or external Office request, synthetic SQLite unchanged after setup.",
+  "cases": [
+    {
+      "locale": "en",
+      "menuName": "Data Context actions",
+      "actions": [
+        "Delete",
+        "Refresh",
+        "Set Data Source"
+      ],
+      "visibleSourceControlCount": 1,
+      "exactAccessibleNames": [
+        "Source",
+        "Saved Query",
+        "Mode"
+      ],
+      "focusAfterMenuAction": {
+        "tag": "INPUT",
+        "name": "Source",
+        "role": "combobox",
+        "inProperties": true,
+        "isDataSource": false
+      },
+      "screenshot": "candidate-hotel-source-en.png",
+      "screenshotSha256": "f0a18edb49b6ea2c30db9982766e9c4638d571c3dabba4ac59a1bb36a881e017",
+      "sqliteUnchangedAfterSetup": true
+    },
+    {
+      "locale": "fa",
+      "menuName": "عملیات منبع داده",
+      "actions": [
+        "حذف",
+        "به‌روزرسانی",
+        "تنظیم منبع داده"
+      ],
+      "visibleSourceControlCount": 1,
+      "exactAccessibleNames": [
+        "منبع",
+        "کوئری ذخیره‌شده",
+        "حالت"
+      ],
+      "focusAfterMenuAction": {
+        "tag": "INPUT",
+        "name": "منبع",
+        "role": "combobox",
+        "inProperties": true,
+        "isDataSource": false
+      },
+      "screenshot": "candidate-hotel-source-fa.png",
+      "screenshotSha256": "048135e00454b28c1f9ad55db298f6784fbe317b6c6a60fdc0d3eae18754d591",
+      "sqliteUnchangedAfterSetup": true
+    }
+  ],
+  "localPatchSha256": "de6d5d81b4ac4cf33cf82f32d9d7d7ed9e9c48ca6105020802471a3ec4f9e550",
+  "alternateProfileSelection": "NOT_RUN; this test does not select a legacy backend profile.",
+  "photos": "Actual screenshot bytes match the preceding focus test pixel-for-pixel because the change only affects accessible names. Linked privately; no screenshot bytes in this changeset."
+}
