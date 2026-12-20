@@ -1,0 +1,27 @@
+{
+  "checkpoint": "abk",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "sourceReleased": false,
+  "scope": "Unpublished native candidate: after the guarded Page Number form opens via keyboard, an unsaved change triggers confirmation on Escape, and Cancel retains the exact draft. On another Escape, check explicit discard or whether auto-hidden panel actually retains the exact draft after reopen. No persisted writes in either case.",
+  "cases": [
+    {
+      "locale": "en",
+      "draftRetainedAfterCancel": true,
+      "secondEscapeOutcome": "un-pinned panel hid but draft survived reopening",
+      "screenshot": "candidate-number-dirty-en.png",
+      "screenshotSha256": "c954cbf78ffe1f2f774b5954536cc2c14a72714edad8392ff60792311dff2f1f",
+      "sqliteUnchanged": true
+    },
+    {
+      "locale": "fa",
+      "draftRetainedAfterCancel": true,
+      "secondEscapeOutcome": "un-pinned panel hid but draft survived reopening",
+      "screenshot": "candidate-number-dirty-fa.png",
+      "screenshotSha256": "0dca6c1d34a235bc920a910b5a9039e5b6684354c566409ad9ff362f28fde5de",
+      "sqliteUnchanged": true
+    }
+  ]
+}
