@@ -1,0 +1,67 @@
+{
+  "checkpoint": "afav",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock actual generated continuation rows have verified SQLite provenance. EN paints source Page 1 but leaves the generated continuation captions Persian. EN and FA recorded visible titles and aria-labels; live language switch leaves the exact SQLite dump unchanged. Authored title patterns are not assumed system-owned.",
+  "fixtureResult": "FAIL",
+  "cases": [
+    {
+      "language": "en",
+      "rows": [
+        {
+          "row": "140f548e-a927-4d7c-9c28-0ce454b25671",
+          "renderedTitle": "Page 1",
+          "ariaLabel": "Edit page 1, صفحه 1",
+          "canonicalStoredTitle": "صفحه 1",
+          "isProvenGeneratedContinuation": false
+        },
+        {
+          "row": "de3fb464-8de6-49bb-8bc8-78f705126950",
+          "renderedTitle": "صفحه 1 — ادامه 2",
+          "ariaLabel": "Edit page 2, صفحه 1 — ادامه 2",
+          "canonicalStoredTitle": "صفحه 1 — ادامه 2",
+          "isProvenGeneratedContinuation": true
+        },
+        {
+          "row": "31318bdf-6b9a-4691-85be-e344d2e0e33b",
+          "renderedTitle": "صفحه 1 — ادامه 3",
+          "ariaLabel": "Edit page 3, صفحه 1 — ادامه 3",
+          "canonicalStoredTitle": "صفحه 1 — ادامه 3",
+          "isProvenGeneratedContinuation": true
+        }
+      ],
+      "photo": "generated-labels-en.png",
+      "photoSha256": "43f685e90813065150d0c0abf6d18d8f63e885ad026dffdbf8cf46c8db000621"
+    },
+    {
+      "language": "fa",
+      "rows": [
+        {
+          "row": "140f548e-a927-4d7c-9c28-0ce454b25671",
+          "renderedTitle": "صفحه 1",
+          "ariaLabel": "ویرایش صفحه 1، صفحه 1",
+          "canonicalStoredTitle": "صفحه 1",
+          "isProvenGeneratedContinuation": false
+        },
+        {
+          "row": "de3fb464-8de6-49bb-8bc8-78f705126950",
+          "renderedTitle": "صفحه 1 — ادامه 2",
+          "ariaLabel": "ویرایش صفحه 2، صفحه 1 — ادامه 2",
+          "canonicalStoredTitle": "صفحه 1 — ادامه 2",
+          "isProvenGeneratedContinuation": true
+        },
+        {
+          "row": "31318bdf-6b9a-4691-85be-e344d2e0e33b",
+          "renderedTitle": "صفحه 1 — ادامه 3",
+          "ariaLabel": "ویرایش صفحه 3، صفحه 1 — ادامه 3",
+          "canonicalStoredTitle": "صفحه 1 — ادامه 3",
+          "isProvenGeneratedContinuation": true
+        }
+      ],
+      "photo": "generated-labels-fa.png",
+      "photoSha256": "e4c52cb28cb33821287c7a1e31821b4484dda8c032931de6db6dc290bc09dc86"
+    }
+  ]
+}
