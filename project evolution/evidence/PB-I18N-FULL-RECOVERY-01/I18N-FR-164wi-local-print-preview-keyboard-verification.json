@@ -1,0 +1,114 @@
+{
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "evidenceParent": "5d43995da0edfd49d66b156233224a3d67558875",
+  "noWritesAfterSetup": true,
+  "cases": [
+    {
+      "locale": "en",
+      "initialFocus": {
+        "tag": "BUTTON",
+        "label": null,
+        "text": "Close ×",
+        "inside": true
+      },
+      "tabCycle": [
+        {
+          "tag": "SECTION",
+          "label": "Preview pages. Scroll horizontally if needed.",
+          "text": null,
+          "inside": true
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Close",
+          "text": "",
+          "inside": true
+        },
+        {
+          "tag": "BUTTON",
+          "label": null,
+          "text": "Print / PDF",
+          "inside": true
+        },
+        {
+          "tag": "BUTTON",
+          "label": null,
+          "text": "Preflight",
+          "inside": true
+        },
+        {
+          "tag": "BUTTON",
+          "label": null,
+          "text": "Print / PDF",
+          "inside": true
+        }
+      ],
+      "escapeDismissed": true,
+      "focusRestoredToInvoker": false,
+      "focusAfter": {
+        "tag": "SUMMARY",
+        "label": "Main menu",
+        "text": null,
+        "inside": false
+      },
+      "shot": "v741-print-preview-escape-en.png",
+      "shotSha256": "4dc17fb9d58c256bf6413469000dd9c76921c63669d6db110303efe1c9cf333e"
+    },
+    {
+      "locale": "fa",
+      "initialFocus": {
+        "tag": "BUTTON",
+        "label": null,
+        "text": "بستن ×",
+        "inside": true
+      },
+      "tabCycle": [
+        {
+          "tag": "SECTION",
+          "label": "صفحات پیش‌نمایش؛ در صورت نیاز افقی پیمایش کنید",
+          "text": null,
+          "inside": true
+        },
+        {
+          "tag": "BUTTON",
+          "label": "بستن",
+          "text": "",
+          "inside": true
+        },
+        {
+          "tag": "BUTTON",
+          "label": null,
+          "text": "چاپ / PDF",
+          "inside": true
+        },
+        {
+          "tag": "BUTTON",
+          "label": null,
+          "text": "پیش‌بررسی",
+          "inside": true
+        },
+        {
+          "tag": "BUTTON",
+          "label": null,
+          "text": "چاپ / PDF",
+          "inside": true
+        }
+      ],
+      "escapeDismissed": true,
+      "focusRestoredToInvoker": false,
+      "focusAfter": {
+        "tag": "SUMMARY",
+        "label": "منوی اصلی",
+        "text": null,
+        "inside": false
+      },
+      "shot": "v741-print-preview-escape-fa.png",
+      "shotSha256": "a8d4bd2536163461c9296a93d13091655ca59ad8fbee102bdda32c046b68883e"
+    }
+  ],
+  "result": "PASS (local candidate only): initial Close focus, Tab/Shift+Tab moves through the scroll region and at least three distinct controls, Escape returns focus to the visible menu disclosure, EN and FA. No source on main.",
+  "patchSha256": "c7ce3859a40a180b917f8065bfc99c55a2caaf56aa64045f4fc497935ad5065b",
+  "sourcePath": "server/Frontend/src/legacy-surface.tsx",
+  "releaseStatus": "NOT_PUBLISHED"
+}
