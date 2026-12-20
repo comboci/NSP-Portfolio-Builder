@@ -1,0 +1,29 @@
+{
+  "checkpoint": "abj",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "sourceReleased": false,
+  "scope": "Unpublished native candidate: after the guarded Page Number form opens via keyboard, an unsaved change triggers confirmation on Escape. Cancel retains the exact draft; explicit discard closes without mutating SQLite. Repeated in EN and FA.",
+  "cases": [
+    {
+      "locale": "en",
+      "draftRetainedAfterCancel": true,
+      "draftDiscardedOnlyAfterExplicitConfirm": true,
+      "screenshot": "candidate-number-dirty-en.png",
+      "screenshotSha256": "04929f7121ba49bddc22affea9ed7e2e060431d826d91fb7b3600f7453a53fb4",
+      "sqliteUnchanged": true
+    },
+    {
+      "locale": "fa",
+      "draftRetainedAfterCancel": true,
+      "draftDiscardedOnlyAfterExplicitConfirm": true,
+      "screenshot": "candidate-number-dirty-fa.png",
+      "screenshotSha256": "b1747ff3110291da79215c2329e69bdf80c972e860cb20c7421ac0112c937271",
+      "sqliteUnchanged": true
+    }
+  ],
+  "candidateTrayNumberGuardDeltaSha256": "07e9f0412ce0bdfbbccf5d8a5454700c25afe321e4801933a371a84880c07ccc",
+  "dockMode": "pinned Properties"
+}
