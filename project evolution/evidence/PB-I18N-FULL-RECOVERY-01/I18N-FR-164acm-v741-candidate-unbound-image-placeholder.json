@@ -1,0 +1,23 @@
+{
+  "checkpoint": "acm",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Unpublished candidate in actual browser. On a synthetic page, the marked app-owned empty-image caption switches between exact English and Persian strings. SQLite remains exact; no claims about print or external Office. Implementation targets only the renderer-owned editor canvas marker.",
+  "cases": [
+    {
+      "locale": "en",
+      "actualText": "No image selected",
+      "screenshot": "image-empty-en.png",
+      "screenshotSha256": "752561e33d7d2a45fad81390709cf5dadbfdb5fa84cba4ce3cf36badd61ca6e6"
+    },
+    {
+      "locale": "fa",
+      "actualText": "تصویر انتخاب نشده",
+      "screenshot": "image-empty-fa.png",
+      "screenshotSha256": "608dfd37fe6eda506f8405e5113192f113ca26b4cfc4f0c0d575a8aa32addd42"
+    }
+  ],
+  "localPatchSha256": "04a6d6b868c169565ee4b113794c04c800679db9b27f66a239674e45659c145c"
+}
