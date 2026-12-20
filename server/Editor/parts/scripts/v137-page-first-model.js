@@ -554,8 +554,15 @@
  document.addEventListener('dragend',v210ResetDrag,true);
  async function deleteTemplate(id){
   if(!allowed())return;const t=templates().find(x=>x.id===id);if(!t)return;
-  const englishPrompt=V.ui?.templateWorkflowText?.('delete',{name:t.name});
-  if(!confirm(englishPrompt??('قالب «'+t.name+'» حذف شود؟')))return;
+  const originalName=t.name;
+  const fa='قالب «'+originalName+'» حذف شود؟',en='Delete template “'+originalName+'”?';
+  const accepted=V.ui?.confirmAsync
+   ? await V.ui.confirmAsync(fa,{localizedMessage:{en,fa}})
+   : confirm(V.ui?.templateWorkflowText?.('delete',{name:originalName})??fa);
+  if(!accepted)return;
+  // Do not delete a template that changed while the confirmation was open.
+  const current=templates().find(x=>x.id===id);
+  if(!allowed()||current!==t||current.name!==originalName)return;
   const before=templates().slice();state.templates=templates().filter(x=>x.id!==id);await persist(()=>{state.templates=before;});
  }
  function templateThumb(t){
