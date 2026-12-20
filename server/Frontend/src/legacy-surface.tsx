@@ -2,6 +2,7 @@ import {t,isEnglish,officeText,LanguageSettings,portfolioPageCount,systemChromeT
 import React,{useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {createPortal} from 'react-dom';
 import {Alert,AutoComplete,Button,Checkbox,Collapse,Form,Input,InputNumber,Menu,Modal,Radio,Select,Slider,Table,Tag,Typography} from 'antd';
+import {RightOutlined} from '@ant-design/icons';
 import type {PortfolioRuntime} from './runtime';
 import {storagePresentation} from './storage-presentation';
 
@@ -469,7 +470,7 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
   return <section className="pb-print-preview-pages" tabIndex={0} aria-label={t('صفحات پیش‌نمایش؛ در صورت نیاز افقی پیمایش کنید')}><div className="pb-print-paper-track" style={{minWidth:widest?'max(100%, '+widest+'px)':undefined}}>{children}</div></section>;
  }
  if(node instanceof HTMLTableElement)return <LegacyTable node={node} runtime={runtime}/>;
- if(node instanceof HTMLDetailsElement){const summary=node.querySelector(':scope > summary');return <Collapse className={workClasses(node)||undefined} size="small" ghost activeKey={node.open?['open']:[]} onChange={keys=>{node.open=keys.includes('open');node.dispatchEvent(new Event('toggle'));runtime.changed();}} items={[{key:'open',label:t(summary?.textContent||'جزئیات'),children:<Nodes nodes={[...node.childNodes].filter(n=>n!==summary)} runtime={runtime}/>} ]}/>;}
+ if(node instanceof HTMLDetailsElement){const summary=node.querySelector(':scope > summary');return <Collapse className={workClasses(node)||undefined} size="small" ghost expandIcon={({isActive})=><RightOutlined aria-hidden="true" rotate={isActive?(isEnglish()?90:-90):undefined}/>} activeKey={node.open?['open']:[]} onChange={keys=>{node.open=keys.includes('open');node.dispatchEvent(new Event('toggle'));runtime.changed();}} items={[{key:'open',label:t(summary?.textContent||'جزئیات'),children:<Nodes nodes={[...node.childNodes].filter(n=>n!==summary)} runtime={runtime}/>} ]}/>;}
  if(node.tagName==='SUMMARY')return null;
  if(node.tagName==='FORM')return <Form layout="vertical" onFinish={()=>{node.dispatchEvent(new SubmitEvent('submit',{bubbles:true,cancelable:true}));runtime.changed();}}>{children}</Form>;
  if(node.tagName==='LABEL'){
