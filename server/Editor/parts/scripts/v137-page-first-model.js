@@ -371,7 +371,16 @@
   if(groups().length<=1)return alert('حداقل یک گروه قالب باید باقی بماند.');
   if(groups().some(child=>child.parentId===id))return alert('ابتدا زیرگروه‌های این گروه را جابه‌جا یا حذف کنید.');
   if(templates().some(t=>t.categoryId===id))return alert('ابتدا قالب‌های این گروه را جابه‌جا یا حذف کنید.');
-  if(!confirm(V.ui?.templateWorkflowText?.('delete-folder',{name:systemGroupDisplayEn(g)})??('گروه خالی «'+g.name+'» حذف شود؟')))return;
+  const originalName=g.name;
+  const fa='گروه خالی «'+originalName+'» حذف شود؟',en='Delete empty group “'+systemGroupDisplayEn(g)+'”?';
+  const accepted=V.ui?.confirmAsync
+   ? await V.ui.confirmAsync(fa,{localizedMessage:{en,fa}})
+   : confirm(V.ui?.templateWorkflowText?.('delete-folder',{name:systemGroupDisplayEn(g)})??fa);
+  if(!accepted)return;
+  // The dialog can stay open while a different locale or workspace state arrives.
+  const current=group(id);
+  if(!allowed()||current!==g||current.name!==originalName||groups().length<=1||
+   groups().some(child=>child.parentId===id)||templates().some(t=>t.categoryId===id))return;
   const before=groups().slice();
   state.templateCategories=groups().filter(x=>x.id!==id);
   if(await persist(()=>{state.templateCategories=before;})){
