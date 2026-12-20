@@ -1,0 +1,43 @@
+{
+  "checkpoint": "ads",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock real portfolio rename dialog EN→FA preserves entered mixed-language value, Cancel keeps exact SQLite, confirmed rename persists only targeted ID, clears system provenance, surviving a switch to English and reload; same initial authored name in another portfolio unchanged.",
+  "cases": {
+    "storedBefore": [
+      [
+        "portfolio-original",
+        "پورتفولیوی اصلی",
+        {
+          "id": "portfolio-original",
+          "kind": "portfolio",
+          "v": 3,
+          "seed": "initial-workspace"
+        }
+      ],
+      [
+        "5ce19696-b5d4-4149-9a1a-64d3c96ab11b",
+        "پورتفولیوی اصلی",
+        null
+      ]
+    ],
+    "storedAfter": [
+      [
+        "portfolio-original",
+        "QA Portfolio — رزومهٔ نمونه",
+        null
+      ],
+      [
+        "5ce19696-b5d4-4149-9a1a-64d3c96ab11b",
+        "پورتفولیوی اصلی",
+        null
+      ]
+    ]
+  },
+  "screenshots": {
+    "rename-draft-fa.png": "19a6f348202f04e24dfff32f3f96c3cb82f7bd1eab23c2a5e4610e49931f2fd6",
+    "rename-after-reopen-en.png": "0982be4de621ee2c4122fd963a0369c316a3a87d461676b6b0925dac200b70f2"
+  }
+}
