@@ -1,0 +1,43 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "cases": [
+    {
+      "locale": "en",
+      "nativeNestedLogic": {
+        "logic": "or",
+        "children": [
+          {
+            "field": "projectName",
+            "operator": "contains",
+            "value": "QA Hotel 01"
+          },
+          {
+            "field": "projectName",
+            "operator": "contains",
+            "value": "QA Hotel 03"
+          }
+        ]
+      },
+      "actualSyntheticResultIds": [
+        1001,
+        1003
+      ],
+      "photo": "v741-query-saved-nested-en.png",
+      "sha256": "7e9c9370ab6bcf0d04a0f9eef4f9c02ecc43b774cd79e1783e93ef3bbf8f1594"
+    },
+    {
+      "locale": "fa",
+      "cancelRetainedExactSqlite": true,
+      "confirmedDeleteRemovedOnlyTargetNestedQuery": true,
+      "projectPortfolioAndPagePayloadsUnchanged": true,
+      "photo": "v741-query-delete-cancel-fa.png",
+      "sha256": "84fb78b0de413a591c29d646fbd4c74f4b253d8ab90bbd7e9988181a4734b84a"
+    }
+  ],
+  "onlyExpectedSyntheticLocalSaveAndDeleteWrites": true,
+  "evidenceParent": "1d7819aa35985d68bab8461db47f9a34a8599f97",
+  "scope": "Exact V741 isolated Chromium/AspNet/SQLite and authentic loopback Office simulator. Create disposable nested query, verify read-only reopen, cancel actual localized delete popup without mutation, then explicitly confirm and verify only that query was removed, underlying projects/portfolios/pages unchanged. No operational target."
+}
