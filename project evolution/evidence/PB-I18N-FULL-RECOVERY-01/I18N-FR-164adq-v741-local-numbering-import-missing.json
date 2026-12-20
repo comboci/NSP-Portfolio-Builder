@@ -1,0 +1,40 @@
+{
+  "checkpoint": "adq",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "candidateBase": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Local correction candidate: real portfolio file import with valid referenced page but omitted/empty page-number catalog; rejects before publication and leaves SQLite intact, visible notice captured in English and Persian.",
+  "cases": [
+    {
+      "lang": "fa",
+      "missingCatalogInput": "empty",
+      "visibleNotice": "ورود یا نمایش پورتفولیو کامل نشد؛ وضعیت ذخیره و مقصد را بررسی کنید. تعریف شمارهٔ صفحهٔ ارجاع‌شده در فایل وجود ندارد یا معتبر نیست.",
+      "screenshot": "number-dependency-fa-empty.png",
+      "sha256": "0250bbfa2c7b4ed41a7c30e5717ef9e5bb0b24f1ef3225ef0a3520d811c19e79"
+    },
+    {
+      "lang": "fa",
+      "missingCatalogInput": "absent",
+      "visibleNotice": "ورود یا نمایش پورتفولیو کامل نشد؛ وضعیت ذخیره و مقصد را بررسی کنید. فهرست تعریف‌های شمارهٔ صفحه در فایل وجود ندارد.",
+      "screenshot": "number-dependency-fa-absent.png",
+      "sha256": "15a3598a6aefdf0bd023b6ed853e254e4384943c1c3bf6926c082c1768b5ae78"
+    },
+    {
+      "lang": "en",
+      "missingCatalogInput": "empty",
+      "visibleNotice": "Could not import or display the portfolio. Check the save status and destination. Missing Page Number.",
+      "screenshot": "number-dependency-en-empty.png",
+      "sha256": "9161aff704481b250db30b4ab053f0164569b59302d9be76e9c83eb54c0e160b"
+    },
+    {
+      "lang": "en",
+      "missingCatalogInput": "absent",
+      "visibleNotice": "Could not import or display the portfolio. Check the save status and destination. Missing Page Number catalog.",
+      "screenshot": "number-dependency-en-absent.png",
+      "sha256": "a5bfa758343eaf683d1d13c6cef42e0fdbbe4dd3b4349dab0199ee74d374150c"
+    }
+  ],
+  "candidatePatchSha256": "445d453f18fc4b112161bbfbcd9f1432d85dad899ae3d30ae1a59025847af21e",
+  "companionRegression": "I18N-FR-164adr-v741-local-number-validation-valid-regression.json"
+}
