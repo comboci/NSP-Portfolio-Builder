@@ -1,0 +1,84 @@
+{
+  "checkpoint": "abe",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "sourceReleased": false,
+  "candidateTrayResizeDeltaSha256": "22ee617f1d322e0f1eae001eb3219b860085c2d2c97c88f2a2aed4acf627d734",
+  "scope": "Native candidate live short viewport reclamp, locale switch, and actual reload from larger saved height; preserve preference while enforcing legal rendered height. Then explicitly save distinct larger height and reopen; synthetic SQLite unchanged.",
+  "cases": [
+    {
+      "label": "wide-saved",
+      "locale": "en",
+      "aria": {
+        "min": 44,
+        "max": 345,
+        "now": 345
+      },
+      "savedPreference": 345,
+      "screenshot": "tray-wide-saved.png",
+      "screenshotSha256": "0546924389051d4fb112aef790ab4de06794bb46d46f19939221bb565b04168b"
+    },
+    {
+      "label": "short-viewport",
+      "locale": "en",
+      "aria": {
+        "min": 44,
+        "max": 289,
+        "now": 289
+      },
+      "savedPreference": 345,
+      "screenshot": "tray-short-viewport.png",
+      "screenshotSha256": "24d264ae4470b4ed603729202895121e8cfbd5bbd23fa703ee1ff932f3083a7e"
+    },
+    {
+      "label": "short-live-fa",
+      "locale": "fa",
+      "aria": {
+        "min": 44,
+        "max": 289,
+        "now": 289
+      },
+      "savedPreference": 345,
+      "screenshot": "tray-short-live-fa.png",
+      "screenshotSha256": "02a77b58e20ac2a9aa7d6bfc6ac524289dcc502de70e7f80c59c7e14b7f87c2f"
+    },
+    {
+      "label": "short-reopened-fa",
+      "locale": "fa",
+      "aria": {
+        "min": 44,
+        "max": 289,
+        "now": 289
+      },
+      "savedPreference": 345,
+      "screenshot": "tray-short-reopened-fa.png",
+      "screenshotSha256": "b294d1c5e35f94ec021cb8acc101bae16502ce0da5a9aafc21f8215df22d34f9"
+    },
+    {
+      "label": "taller-saved-fa",
+      "locale": "fa",
+      "aria": {
+        "min": 44,
+        "max": 349,
+        "now": 349
+      },
+      "savedPreference": 349,
+      "screenshot": "tray-taller-saved-fa.png",
+      "screenshotSha256": "1cbdc96dfdf669362b78c16d02b830a95d09afee6e7bbdd027bab94604624694"
+    },
+    {
+      "label": "taller-reopened-fa",
+      "locale": "fa",
+      "aria": {
+        "min": 44,
+        "max": 349,
+        "now": 349
+      },
+      "savedPreference": 349,
+      "screenshot": "tray-taller-reopened-fa.png",
+      "screenshotSha256": "96ae8187a5f8a968239daa7875741fc88be2a5c6078c2dc62b981d5ad0a2bd33"
+    }
+  ]
+}
