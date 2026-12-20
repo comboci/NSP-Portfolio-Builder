@@ -1,0 +1,76 @@
+{
+  "checkpoint": "afce",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testOutcome": "PASS_LOCAL_CANDIDATE",
+  "sourceReleased": false,
+  "candidatePatchSha256": "cf9e20ec187e9be8d221d82a7df9617fc1d39417e26db9c2098eeb691c1f3cf5",
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Native unpublished candidate: both numeric page-margin stepper commands use correct accessible names under EN→FA→EN; exact SQLite through locale switches. Actual pointer increment saves 48→49. Sequential decrease after this write was not verified and remains a separate follow-up; no functional change included.",
+  "shots": [
+    {
+      "lang": "en",
+      "controls": [
+        {
+          "input": "پیکسل",
+          "stepNames": [
+            "Increase Value",
+            "Decrease Value"
+          ]
+        },
+        {
+          "input": "پیکسل",
+          "stepNames": [
+            "Increase Value",
+            "Decrease Value"
+          ]
+        }
+      ],
+      "photo": "page-margin-stepper-en.png",
+      "photoSha256": "d3f33f807ae5218fa8df8b7ecd4764534d3f9468e737ebbe03e03cd32da020dc"
+    },
+    {
+      "lang": "fa",
+      "controls": [
+        {
+          "input": "پیکسل",
+          "stepNames": [
+            "افزایش مقدار",
+            "کاهش مقدار"
+          ]
+        },
+        {
+          "input": "پیکسل",
+          "stepNames": [
+            "افزایش مقدار",
+            "کاهش مقدار"
+          ]
+        }
+      ],
+      "photo": "page-margin-stepper-fa.png",
+      "photoSha256": "3a9888c1ed0f1f67e747732ac0206d6191b1e32e6c6b4fb77456b69efcad5b47"
+    },
+    {
+      "lang": "en-back",
+      "controls": [
+        {
+          "input": "پیکسل",
+          "stepNames": [
+            "Increase Value",
+            "Decrease Value"
+          ]
+        },
+        {
+          "input": "پیکسل",
+          "stepNames": [
+            "Increase Value",
+            "Decrease Value"
+          ]
+        }
+      ],
+      "photo": "page-margin-stepper-en-back.png",
+      "photoSha256": "f43bae0df95644c3d6a94b0e4e813b5546e115cc3db924593af743c340ad32ae"
+    }
+  ]
+}
