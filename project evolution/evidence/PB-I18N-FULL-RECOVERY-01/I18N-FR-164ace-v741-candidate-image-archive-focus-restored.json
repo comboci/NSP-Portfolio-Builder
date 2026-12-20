@@ -1,0 +1,56 @@
+{
+  "checkpoint": "ace",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Candidate accessible image archive confirmation for System Logos linked public synthetic PNG: cancel preserves gallery card and linked row; explicit archive hides gallery card while public catalog retains archived ID, PNG bytes and the linked System Logos entry exactly. Escape returns focus to original Delete selected button after English and Persian cancellation. Does not verify page rendering or private deletion.",
+  "dialogs": [
+    {
+      "confirmation": "Confirm action\nDelete 1 selected image? Images in use will be kept.\nCancel\nDelete",
+      "chosen": "Cancel",
+      "role": "dialog",
+      "initialCancelFocus": true,
+      "tabContained": true,
+      "screenshot": "image-archive-modal-en-Cancel.png",
+      "screenshotSha256": "1e366b344e26f183e028e345ef9e82d37524fcd451bb1f85195ee45b97ebbf27",
+      "focusAfterEscape": {
+        "tag": "BUTTON",
+        "name": null,
+        "visibleText": "Delete selected (1)",
+        "deleteAction": true
+      },
+      "postCancelScreenshot": "image-archive-post-cancel-en.png",
+      "postCancelScreenshotSha256": "8641856258f7244251911e527c7a636fbfab7db9a9d1695ce1c07cf51df2db4c"
+    },
+    {
+      "confirmation": "تأیید عملیات\n۱ تصویر انتخاب‌شده حذف شود؟ تصاویر در حال استفاده حفظ می‌شوند.\nانصراف\nحذف",
+      "chosen": "Cancel",
+      "role": "dialog",
+      "initialCancelFocus": true,
+      "tabContained": true,
+      "screenshot": "image-archive-modal-fa-Cancel.png",
+      "screenshotSha256": "6f6025a8e14fd4f083c3f7de566c440a3f026bd7c93024d93813bd44529ea257",
+      "focusAfterEscape": {
+        "tag": "BUTTON",
+        "name": null,
+        "visibleText": "حذف انتخاب‌شده (۱)",
+        "deleteAction": true
+      },
+      "postCancelScreenshot": "image-archive-post-cancel-fa.png",
+      "postCancelScreenshotSha256": "0b17649735f0b9bea4ba28d929f1aa54e5676323d0671db4a4a174d9bfb757b4"
+    },
+    {
+      "confirmation": "تأیید عملیات\n۱ تصویر انتخاب‌شده حذف شود؟ تصاویر در حال استفاده حفظ می‌شوند.\nانصراف\nحذف",
+      "chosen": "Delete",
+      "role": "dialog",
+      "initialCancelFocus": true,
+      "tabContained": true,
+      "screenshot": "image-archive-modal-fa-Delete.png",
+      "screenshotSha256": "6f6025a8e14fd4f083c3f7de566c440a3f026bd7c93024d93813bd44529ea257"
+    }
+  ],
+  "pngSha256": "49d1032c936ccdc847093760b474b79652f6d6bcf71bc8d73c7db4d9f8cf7af2",
+  "screenshot": "candidate-linked-public-archive.png",
+  "screenshotSha256": "78411df32369f118a5caa31cac8531fe15c815e01f3974a721d16d37488ed742"
+}
