@@ -1,0 +1,44 @@
+{
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "evidenceParent": "4bd21c1df1352b2a92e37a6f99d5a09bd27d8a15",
+  "noWritesAfterSetup": true,
+  "cases": [
+    {
+      "locale": "en",
+      "generated": true,
+      "count": "0 errors, 1 warning",
+      "tip": "Object “New rectangle” extends into the 10 mm safe margin.",
+      "shot": "v741-margin-preflight-warning-True-en.png",
+      "shotSha256": "4ad516ebb53bc0648c32f616e650e660b8e5d32d13e030569508775689819546"
+    },
+    {
+      "locale": "fa",
+      "generated": true,
+      "count": "۰ خطا، ۱ هشدار",
+      "tip": "عنصر «مستطیل جدید» وارد حاشیهٔ امن ۱۰ میلی‌متری شده است.",
+      "shot": "v741-margin-preflight-warning-True-fa.png",
+      "shotSha256": "942f0510b88d1f077fc0414e971717e9f511f5c035d356223f43d7d81164f5eb"
+    },
+    {
+      "locale": "en",
+      "generated": false,
+      "count": "0 errors, 1 warning",
+      "tip": "Object “مستطیل جدید” extends into the 10 mm safe margin.",
+      "shot": "v741-margin-preflight-warning-False-en.png",
+      "shotSha256": "4b20588269b7f1ea83824735cd62c17e748449a6af8e6ae7463e3e1753584e74"
+    },
+    {
+      "locale": "fa",
+      "generated": false,
+      "count": "۰ خطا، ۱ هشدار",
+      "tip": "عنصر «مستطیل جدید» وارد حاشیهٔ امن ۱۰ میلی‌متری شده است.",
+      "shot": "v741-margin-preflight-warning-False-fa.png",
+      "shotSha256": "2711926e013668316f6e1a272086478bbfd099fab5a0b76a6ad05fa893abd85e"
+    }
+  ],
+  "releaseStatus": "NOT_PUBLISHED",
+  "result": "PASS for isolated candidate: default fresh rectangle displays New rectangle in EN and unchanged Persian in FA. Rename to another name and back to the identical Persian literal clears provenance; both locales retain the manually authored name. Counts stable; SQLite read only during each preflight.",
+  "patchSha256": "36cfcc9cc2ab0642b4fde4aa6d911b953a6225c464398a7868f5aa287c6d7f0b",
+  "scope": "Synthetic, Chromium, no deployment/printing. Historical unmarked labels are not inferred. Covers only safe-margin report in the candidate."
+}
