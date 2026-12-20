@@ -1,0 +1,161 @@
+{
+  "baseProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "buildScope": "local combined regression only, no source shipped; each candidate retained separately",
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "patches": {
+    "portfolio-v741-verified-graphics-scope-candidate.patch": "ac20a79ae380307f4d86c267d10e9ba64a726e1944b1b44224f2d0702bdd34d0",
+    "portfolio-v741-verified-style-delete-accessibility.patch": "d8dd7be63860c909a77265ac04ff8d3fcc9f676aafeb2091b02abcd8e60ebd7e",
+    "portfolio-v741-verified-font-case-alias.patch": "27f82401aa5a11a834e3421890df5362a5375fa020927f3bbfd86188330ee39a"
+  },
+  "completedBrowserSuites": [
+    {
+      "scope": "portfolio-v741-three-ui-pb-v741-font-case-alias-fixed-proof",
+      "sha256": "8477a10119071d787c6239af3b3331c6348b807c6e6b153cb56be903caf298c6",
+      "result": {
+        "baseProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+        "actualBrowser": true,
+        "scope": "Pasted synthetic input only; Windows and installed fonts not accessed. Two case-only variants now report one imported family but the visible filtered picker has just one actual family. Cancel without applying. Read-only SQLite unchanged.",
+        "cases": [
+          {
+            "locale": "en",
+            "reportedCount": 1,
+            "actualMatchingOptions": 1,
+            "visibleOption": "pb synthetic family case",
+            "shot": "font-case-alias-en.png",
+            "sha256": "3c0f4bc0fd795e9dcad78d33ad8175ef0de345d955bae5a82c6b3b16cc5c9c8d"
+          },
+          {
+            "locale": "fa",
+            "reportedCount": 1,
+            "actualMatchingOptions": 1,
+            "visibleOption": "pb synthetic family persian case",
+            "shot": "font-case-alias-fa.png",
+            "sha256": "95beb30f87b272fbd2d6fd4bbc35a738693ea68a6db333a7da65a29258bb83d9"
+          }
+        ]
+      }
+    },
+    {
+      "scope": "portfolio-v741-three-ui-pb-v741-font-list-import-candidate-proof",
+      "sha256": "13be7363f26a233ffeb227058c3734e849530d5a48fd49ec32f39cd48918fef4",
+      "result": {
+        "baseProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+        "actualBrowser": true,
+        "scope": "Pasted synthetic input only; Windows and installed fonts not accessed. Exact duplicate and invalid entry behavior verified with localized feedback; cancel without applying. Read-only SQLite unchanged.",
+        "cases": [
+          {
+            "locale": "en",
+            "invalidRejected": true,
+            "exactDuplicateRemoved": true,
+            "selectedFamilyFiltered": true,
+            "shot": "font-list-en.png",
+            "sha256": "22ce10c0e164d8f861a3136ecfbb4d9d49ee99c12f4cacd6398cc5869c91be25"
+          },
+          {
+            "locale": "fa",
+            "invalidRejected": true,
+            "exactDuplicateRemoved": true,
+            "selectedFamilyFiltered": true,
+            "shot": "font-list-fa.png",
+            "sha256": "1922f4d1359c6c5eb41f7ac96bec088546a80a73ce7a7aedd3e79fc4c366e521"
+          }
+        ]
+      }
+    },
+    {
+      "scope": "portfolio-v741-three-ui-pb-v741-font-picker-live-switch-proof",
+      "sha256": "d3be69b5dcd836bc348532701cb696081aa8aa3a538613b56a24871559cc347e",
+      "result": {
+        "product": "afc86f26fa433bce85e39eaf3afc703af156950c",
+        "actualBrowser": true,
+        "scope": "Live EN→FA→EN while system font picker contains unsaved text, Persian close accessible label, native Escape, unsubmitted form and SQLite untouched.",
+        "shot": "font-picker-live-switch-fa.png",
+        "sha256": "55f2cb25de77ae1c262bb05bdd5cc072cb1c57b0d046d0cc482e2315eb8697f4"
+      }
+    },
+    {
+      "scope": "portfolio-v741-three-ui-pb-v741-graphics-scope-fixed-proof",
+      "sha256": "e52dbf839ee6e24ca927e2139393d7910ca12fbcf8314d8b4943bb6a4bfd96b9",
+      "result": {
+        "actualBase": "afc86f26fa433bce85e39eaf3afc703af156950c",
+        "buildScope": "V741 integrated regression candidate; not released",
+        "firstPageId": "16be126b-a619-4846-a717-882b48f42291",
+        "secondPageId": "1d8f7958-5b57-41d5-b651-d7a8825ed11f",
+        "cases": [
+          {
+            "locale": "en",
+            "onePageAndAllPagesAfterRescan": true,
+            "resultFilterDidNotInvalidate": true,
+            "screenshot": "graphics-scope-fixed-en.png",
+            "screenshotSha256": "ea66894bd74d98e25344316c7242950a03f27c48d2de6325cfb0bc60f3649f44"
+          },
+          {
+            "locale": "fa",
+            "onePageAndAllPagesAfterRescan": true,
+            "resultFilterDidNotInvalidate": true,
+            "screenshot": "graphics-scope-fixed-fa.png",
+            "screenshotSha256": "b2df2ce69e4b075c9dbf3d58cf951722b7200442e90e38f12554ef50aa7bf85d"
+          }
+        ]
+      }
+    },
+    {
+      "scope": "portfolio-v741-three-ui-pb-v741-style-delete-accessibility-fixed-proof",
+      "sha256": "a6305ca60549f5424a782e7e84edff9e2eb7c0d67dea6699403b0584325bc42d",
+      "result": {
+        "publication": "local-only",
+        "baseProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+        "usesActualKeyboard": true,
+        "cases": [
+          {
+            "locale": "en",
+            "role": "dialog",
+            "safeCancelFocused": true,
+            "escapeDismissed": true,
+            "focusRestored": true,
+            "enterOnCancelPreservedStyle": true,
+            "screenshot": "style-delete-modal-en.png",
+            "screenshotSha256": "6446bdb0402a74e08da2c08317033ffe3d1358ae908989a3a12f10e613f9bdf6"
+          },
+          {
+            "locale": "fa",
+            "role": "dialog",
+            "safeCancelFocused": true,
+            "escapeDismissed": true,
+            "focusRestored": true,
+            "enterOnCancelPreservedStyle": true,
+            "screenshot": "style-delete-modal-fa.png",
+            "screenshotSha256": "f7c4b7f8cc00fe0acdc1c05f071b220815c2996be5d99910884424399efb6605"
+          }
+        ]
+      }
+    },
+    {
+      "scope": "portfolio-v741-three-ui-pb-v741-style-delete-protected-candidate-proof",
+      "sha256": "bce0aa328f14c56f423d28754a17f02d2f8fdca15aa392d1470141a47584d843",
+      "result": {
+        "testedVersion": "741.0.0 local candidate",
+        "baseProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+        "actualBrowser": "Chromium",
+        "linkedDeleteDisabledBothLocales": true,
+        "cancelAfterUnlinkPreservedSQLiteBothLocales": true,
+        "explicitDeletionUnlinkedOnly": true,
+        "remainingUndoOrDraftReferenceBeforeReload": true,
+        "sameObjectSQLitePayloadAfterDeletion": true,
+        "cases": [
+          {
+            "locale": "en",
+            "linkedDeleteDisabled": true,
+            "screenshotSha256": "c36315ca54a2b9264b03f079e9323ee9c9414d6ce4bb7084b103e0a58449d14f"
+          },
+          {
+            "locale": "fa",
+            "linkedDeleteDisabled": true,
+            "screenshotSha256": "ab6d9dab566a2c9752a5777623168ad662947c1353ee2c5358ec90bac21eb9c0"
+          }
+        ]
+      }
+    }
+  ]
+}
