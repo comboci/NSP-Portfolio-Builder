@@ -1,0 +1,75 @@
+{
+  "checkpoint": "adx",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "candidateBase": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Local corrected application: actual keyboard activation of in-app destructive portfolio confirmation; test Escape, initial focus, and first eight Tab steps; mouse Cancel for cleanup only. No destructive operation accepted.",
+  "focusAtOpen": {
+    "tag": "BUTTON",
+    "text": "Cancel",
+    "name": null,
+    "inPopup": true
+  },
+  "escapeDismissed": true,
+  "focusAfterEscape": {
+    "tag": "BUTTON",
+    "text": "Delete",
+    "name": null,
+    "inPopup": false
+  },
+  "tabPath": [
+    {
+      "tag": "BUTTON",
+      "text": "Delete",
+      "name": null,
+      "inPopup": true
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "Close",
+      "inPopup": true
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Cancel",
+      "name": null,
+      "inPopup": true
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Delete",
+      "name": null,
+      "inPopup": true
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "Close",
+      "inPopup": true
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Cancel",
+      "name": null,
+      "inPopup": true
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Delete",
+      "name": null,
+      "inPopup": true
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "name": "Close",
+      "inPopup": true
+    }
+  ],
+  "image": "delete-confirm-keyboard.png",
+  "sha256": "70ef178408e0e3c3bc70e9b7f731283b11424d311861213a803d79dfc5913c34",
+  "candidatePatchSha256": "ffcbd1c65ef52e30c5cf6319b5d9686ac7e11a38b48ce0c97f37dedad6ea145a",
+  "companionRegression": "I18N-FR-164ady-v741-local-portfolio-delete-confirm-regression.json"
+}
