@@ -222,15 +222,24 @@
   const p=page(),t=templates().find(x=>x.id===id);
   if(!p||!t)return alert('صفحه یا قالب انتخاب نشده است.');
   if(p.locked||p.contentLocked)return alert('صفحه قفل است.');
+  const owner=state,portfolioId=owner.activePortfolioId;
+  const stillSelected=()=>owner===state&&owner.activePortfolioId===portfolioId&&page()===p&&
+   templates().find(x=>x.id===id)===t&&allowed()&&!p.locked&&!p.contentLocked;
   if((p.visualObjects||[]).some(o=>o.templateSourceId)&&
     !confirm('عناصر قالب قبلی جایگزین شوند؟ آبجکت‌های مستقلی که اضافه کرده‌اید حفظ می‌شوند.'))return;
+  if(!stillSelected())return;
   if(tab==='v137library'){
-   const portfolio=(state.portfolios||[]).find(x=>x.id===state.activePortfolioId);
-   const englishPrompt=V.ui?.templateWorkflowText?.('apply',{name:t.name,page:pbEnglishDefaultName('page',p.id,p.title,p.pbDefaultName)??p.title,portfolio:portfolio?.name});
-   if(!confirm(englishPrompt??('قالب «'+t.name+'» روی صفحه «'+(p.title||'بدون عنوان')+'» در پورتفولیوی «'+(portfolio?.name||'نامشخص')+'» اعمال شود؟\nعناصر مستقل صفحه حفظ خواهند شد.')))return;
+   const portfolio=(owner.portfolios||[]).find(x=>x.id===portfolioId);
+   const pageEn=pbEnglishDefaultName('page',p.id,p.title,p.pbDefaultName)??p.title;
+   const portfolioEn=portfolio?(pbEnglishDefaultName('portfolio',portfolio.id,portfolio.name,portfolio.pbDefaultName)??portfolio.name):null;
+   const fa='قالب «'+t.name+'» روی صفحه «'+(p.title||'بدون عنوان')+'» در پورتفولیوی «'+(portfolio?.name||'نامشخص')+'» اعمال شود؟\nعناصر مستقل صفحه حفظ خواهند شد.';
+   const en='Apply template “'+t.name+'” to page “'+(pageEn||'Untitled')+'” in portfolio “'+(portfolioEn||'Unknown')+'”?\nIndependent objects on the page will be kept.';
+   const accepted=V.ui?.confirmAsync
+    ? await V.ui.confirmAsync(fa,{localizedMessage:{en,fa}})
+    : confirm(V.ui?.templateWorkflowText?.('apply',{name:t.name,page:pageEn,portfolio:portfolioEn})??fa);
+   if(!accepted||!stillSelected())return;
   }
   if(!templateKeepsFlow(p))return alert('ابتدا صفحات ادامه را از جریان مبدأ مستقل کنید.');
-   const owner=state,portfolioId=owner.activePortfolioId;
    if(await persistTemplateToPage(owner,portfolioId,p,t))
     await v329AfterCommit(owner,()=>render());
  }
