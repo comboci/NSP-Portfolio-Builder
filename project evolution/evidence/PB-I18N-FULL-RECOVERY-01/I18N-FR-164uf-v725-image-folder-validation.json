@@ -1,0 +1,41 @@
+{
+  "task": "I18N-FR-164",
+  "related": "I18N-FR-076",
+  "status": "IN_PROGRESS",
+  "testedVersion": "725.0.0",
+  "exactProduct": "1e19a5a3c4112850a93f6357c750e41058704121",
+  "chromium": "156.0.8078.149",
+  "cases": [
+    {
+      "locale": "en",
+      "case": "trimmed case-insensitive duplicate",
+      "error": "Folder already exists.",
+      "sameFolderId": "[\"public\",\"506685a6-7c2c-46c3-a1ab-4b97a47cf69f\"]",
+      "screenshot": "v725-image-folder-validation-en-0.png"
+    },
+    {
+      "locale": "en",
+      "case": "81 characters",
+      "error": "Enter 1–80 characters for folder name.",
+      "sameFolderId": "[\"public\",\"506685a6-7c2c-46c3-a1ab-4b97a47cf69f\"]",
+      "screenshot": "v725-image-folder-validation-en-1.png"
+    },
+    {
+      "locale": "fa",
+      "case": "trimmed case-insensitive duplicate",
+      "error": "پوشه‌ای با این نام وجود دارد.",
+      "sameFolderId": "[\"public\",\"506685a6-7c2c-46c3-a1ab-4b97a47cf69f\"]",
+      "screenshot": "v725-image-folder-validation-fa-0.png"
+    },
+    {
+      "locale": "fa",
+      "case": "81 characters",
+      "error": "نام پوشه باید بین ۱ و ۸۰ کاراکتر باشد.",
+      "sameFolderId": "[\"public\",\"506685a6-7c2c-46c3-a1ab-4b97a47cf69f\"]",
+      "screenshot": "v725-image-folder-validation-fa-1.png"
+    }
+  ],
+  "sqliteUnchangedAfterFixture": true,
+  "apiWritesAfterFixture": [],
+  "scope": "Same-scope ordinary image-library folder name validation with genuine UI and synthetic SQLite. No duplicate or overlong folder persisted."
+}
