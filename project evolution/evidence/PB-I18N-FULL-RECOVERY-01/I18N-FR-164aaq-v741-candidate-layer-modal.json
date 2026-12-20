@@ -1,0 +1,38 @@
+{
+  "checkpoint": "aaq",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "candidate": "local-inspector-labels-plus-layer-modal",
+  "scope": "Native Chromium against combined unpublished candidate and synthetic SQLite. No global or release verdict.",
+  "cases": [
+    {
+      "locale": "en",
+      "cancelFocused": true,
+      "tabAndShiftTabContained": true,
+      "escapeClosedAndFocusReturnedToAutoHideRail": true,
+      "escapeLeftSQLiteUnchanged": true,
+      "explicitOutcome": "cancel-no-write",
+      "screenshot": "layer-modal-keyboard-en.png",
+      "screenshotSha256": "319fa7c0164853e96a407d607a7b79301b91d981a7c1a6bd2f0c157d1fcb61eb"
+    },
+    {
+      "locale": "fa",
+      "cancelFocused": true,
+      "tabAndShiftTabContained": true,
+      "escapeClosedAndFocusReturnedToAutoHideRail": true,
+      "escapeLeftSQLiteUnchanged": true,
+      "explicitOutcome": "deleted-only-target-layer-and-object-and-undo-redo-without-click",
+      "screenshot": "layer-modal-keyboard-fa.png",
+      "screenshotSha256": "66c04cbd20f6493e189eefc523447178faa6823c49c2feb3fbe5a6a0829cf9d1"
+    }
+  ],
+  "candidatePatchSha256": "56acd4a898219c26791ef0d7d4f9ac92c5d7a0a539b6ca5061a54ad18e70c8a1",
+  "sourceReleased": false,
+  "companionPinnedEvidence": {
+    "file": "I18N-FR-164aap-v741-candidate-layer-modal.json",
+    "gitBlob": "1b5441fdf88e16fb570651717880050ae49c3189",
+    "result": "Same patch also passed native pinned EN/FA keyboard and exact deletion scope."
+  }
+}
