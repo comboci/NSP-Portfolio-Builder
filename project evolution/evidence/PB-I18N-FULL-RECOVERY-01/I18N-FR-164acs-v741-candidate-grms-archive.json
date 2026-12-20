@@ -1,0 +1,73 @@
+{
+  "checkpoint": "acs",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Local candidate using existing archived references without changing new asset choices. Native Hotel View uses the uniquely matched GRMS System Logos entry via synthetic Mock Office Hotel Context; archive via actual Image Library, reopen after full reload, check exact archived bytes and relationship preservation, compare actual A4 PDF vs warning/block. Not the direct image binding. No physical print.",
+  "result": "ICON_IN_PDF",
+  "beforeCanvas": {
+    "mockHotel": "QA HOTEL 02",
+    "systemNames": [
+      "GRMS"
+    ],
+    "actualNativeSvg": [
+      {
+        "decoded": true,
+        "w": 32,
+        "h": 32,
+        "sha": "49d1032c936ccdc847093760b474b79652f6d6bcf71bc8d73c7db4d9f8cf7af2"
+      }
+    ],
+    "screenshot": "hotel-view-grms-baseline.png",
+    "screenshotSha256": "db9cac1f16eb457a0c932c7622e906ba7799f681687406568e7e3da57d333f20"
+  },
+  "afterCanvas": {
+    "assets": [
+      {
+        "decoded": true,
+        "w": 32,
+        "h": 32,
+        "sha": "49d1032c936ccdc847093760b474b79652f6d6bcf71bc8d73c7db4d9f8cf7af2"
+      }
+    ],
+    "screenshot": "hotel-view-grms-after-archive.png",
+    "sha256": "76561c3296cce930f613fa4f0e29686d5830815864d9f082bc29aab83a7b31af"
+  },
+  "beforePDF": {
+    "generated": true,
+    "warning": "Confirm action\n20 print preflight warnings. Continue printing?\nCancel\nConfirm",
+    "appLocale": "en",
+    "label": "grms-unarchived-en",
+    "tealPixelCount": 1225,
+    "pageGeometry": "594.96 x 841.92 pts (A4)",
+    "rawRasterSha256": "d74c1e2aaba3de69d44e8f0fb1a1832a5681c749314eada8bcbe90a531e38386",
+    "render": "grms-unarchived-en.png",
+    "renderSha256": "474fc1786f986368c7abd31b09a5c5685538bd1f709bf43eaeadac7625a93d8c",
+    "pdfSha256": "9a0b7a13dd957754bae80827a6dae321c8b154b67eb9ac4a4ef76811c7d79187"
+  },
+  "afterPDF": {
+    "generated": true,
+    "warning": "Confirm action\n20 print preflight warnings. Continue printing?\nCancel\nConfirm",
+    "appLocale": "en",
+    "label": "grms-archived-en",
+    "tealPixelCount": 1225,
+    "pageGeometry": "594.96 x 841.92 pts (A4)",
+    "rawRasterSha256": "d74c1e2aaba3de69d44e8f0fb1a1832a5681c749314eada8bcbe90a531e38386",
+    "render": "grms-archived-en.png",
+    "renderSha256": "474fc1786f986368c7abd31b09a5c5685538bd1f709bf43eaeadac7625a93d8c",
+    "pdfSha256": "531036bc7409794be408b375e5f24a66fe5981999fe17ce885129e40856c3b46"
+  },
+  "afterPDFPersian": {
+    "generated": true,
+    "warning": "تأیید عملیات\n۲۰ هشدار پیش‌بررسی چاپ شناسایی شد. با این وضعیت چاپ ادامه پیدا کند؟\nانصراف\nتأیید",
+    "appLocale": "fa",
+    "label": "grms-archived-fa",
+    "tealPixelCount": 1225,
+    "pageGeometry": "594.96 x 841.92 pts (A4)",
+    "rawRasterSha256": "d74c1e2aaba3de69d44e8f0fb1a1832a5681c749314eada8bcbe90a531e38386",
+    "render": "grms-archived-fa.png",
+    "renderSha256": "474fc1786f986368c7abd31b09a5c5685538bd1f709bf43eaeadac7625a93d8c",
+    "pdfSha256": "3d16c8a3eae67c5d55bc06d270f31e7fae316b8657ecac5b9bd1e0a09aef2a66"
+  }
+}
