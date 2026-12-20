@@ -2,7 +2,7 @@ import {t,isEnglish,officeText,LanguageSettings,portfolioPageCount,systemChromeT
 import React,{useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {createPortal} from 'react-dom';
 import {Alert,AutoComplete,Button,Checkbox,Collapse,Form,Input,InputNumber,Menu,Modal,Radio,Select,Slider,Table,Tag,Typography} from 'antd';
-import {EyeInvisibleOutlined,EyeOutlined,RightOutlined} from '@ant-design/icons';
+import {CloseCircleFilled,ExclamationCircleFilled,EyeInvisibleOutlined,EyeOutlined,InfoCircleFilled,RightOutlined} from '@ant-design/icons';
 import type {PortfolioRuntime} from './runtime';
 import {storagePresentation} from './storage-presentation';
 
@@ -514,13 +514,18 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
   const [,errors,warnings,,incomplete,skipped,omitted]=(node.dataset.ge09Counts??'').split(',').map(Number);
   const complete=node.dataset.ge09Summary==='complete';
   const tone=complete&&errors>0?'error':complete&&(warnings>0||incomplete>0||skipped>0||omitted>0)?'warning':'info';
-  return <Alert type={tone} role="status" showIcon message={children}/>;
+  const Icon=tone==='error'?CloseCircleFilled:tone==='warning'?ExclamationCircleFilled:InfoCircleFilled;
+  return <Alert type={tone} role="status" showIcon icon={<Icon aria-hidden="true"/>} message={children}/>;
  }
  if(node.matches('[data-work-download-summary]')&&node.textContent?.trim()){
   const summary=node.textContent.trim(),hasFailures=/\| خطا: [1-9]\d*/.test(summary);
   return <Alert type={hasFailures?'error':'info'} role="status" showIcon message={t(summary)}/>;
  }
- if(node.getAttribute('role')==='status'&&node.textContent?.trim())return <Alert type={/خطا|نامعتبر|Failed|Error|نشد/i.test(node.textContent)?'error':'info'} showIcon message={node.childElementCount?children:node.closest('[data-v355-office-settings]')?officeText(node.textContent.trim()):t(node.textContent.trim())}/>;
+ if(node.getAttribute('role')==='status'&&node.textContent?.trim()){
+  const tone=/خطا|نامعتبر|Failed|Error|نشد/i.test(node.textContent)?'error':'info';
+  const Icon=tone==='error'?CloseCircleFilled:InfoCircleFilled;
+  return <Alert type={tone} showIcon icon={<Icon aria-hidden="true"/>} message={node.childElementCount?children:node.closest('[data-v355-office-settings]')?officeText(node.textContent.trim()):t(node.textContent.trim())}/>;
+ }
  if(node.tagName==='FIELDSET')return <section className="pb-section">{children}</section>;
  if(node.tagName==='LEGEND')return <Typography.Title level={5}>{children}</Typography.Title>;
  if(node.tagName==='HR')return <hr className="pb-divider"/>;
