@@ -1,0 +1,34 @@
+{
+  "testedVersion": "741.0.0 local candidate only",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Native Chromium and isolated SQLite. Blank-canvas bilingual Select All selects visible editable page objects only; exact hidden and locked objects excluded. No document write. No shortcut added. Independent from Paper Orientation and Page Properties patches.",
+  "cases": [
+    {
+      "locale": "en",
+      "visibleEditableSelected": 2,
+      "hiddenExcluded": true,
+      "lockedExcluded": true,
+      "screenshot": "v741-blank-select-all-en.png",
+      "screenshotSha256": "d36e42f40cd0c0c405012167293e2545cfa08cc7b6ba4a7c3d4122d70cf665ec"
+    },
+    {
+      "locale": "fa",
+      "visibleEditableSelected": 2,
+      "hiddenExcluded": true,
+      "lockedExcluded": true,
+      "screenshot": "v741-blank-select-all-fa.png",
+      "screenshotSha256": "5d1ffcbc86cff006019fb10d4aac6fbc7e8f4817bb4d225dd4d831744fe40dc8"
+    }
+  ],
+  "task": "I18N-FR-164",
+  "checkpoint": "I18N-FR-164xj",
+  "relatedTask": "I18N-FR-187",
+  "observedRemoteMain": "26b8e29c33715ca97b695a23fcd24f7697fbc97b",
+  "publication": "LOCAL_CANDIDATE_ONLY; no product/source publication, version bump or deployment. Task statuses intentionally unchanged.",
+  "patchSha256": "676074141477185ef5bd36dce23068990ae2a0fddcf2b30841fc81101c6994ed",
+  "sourceFiles": [
+    "server/Editor/parts/scripts/v241-context-ui.js",
+    "server/Editor/parts/scripts/editor-engine.js"
+  ],
+  "build": "Isolated 0 warnings, 0 errors; sealed output. Browser fixture used two visible editable, one visibly locked and one hidden. Test does not establish empty-page, inherited template, or combined feature acceptance."
+}
