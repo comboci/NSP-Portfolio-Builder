@@ -1,0 +1,46 @@
+{
+  "checkpoint": "abi",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "sourceReleased": false,
+  "scope": "Unpublished native candidate: Shift+F10 opens tray menu, Enter Delete refuses linked number without any write; Properties receives exact focus and real Escape removes it in both locales. No mouse fallback.",
+  "cases": [
+    {
+      "locale": "en",
+      "shiftF10Opened": true,
+      "keyboardDeleteRefusedWith": "Reassign these pages first — Main Portfolio / Page 1",
+      "panelCloseFocusedElement": {
+        "tag": "SECTION",
+        "name": "Page number properties",
+        "role": null,
+        "text": "Page NumberChanges apply to every page using this number.Reassign these pages first — Main Portfolio",
+        "tray": false,
+        "menu": false
+      },
+      "escapeClosedGuardedPanel": true,
+      "screenshot": "stock-tray-number-keyboard-en.png",
+      "screenshotSha256": "9b6b1f11a86a538d71913ad38f2839811d098d8cfeaa77157e596fa007b40fd4",
+      "sqliteUnchanged": true
+    },
+    {
+      "locale": "fa",
+      "shiftF10Opened": true,
+      "keyboardDeleteRefusedWith": "ابتدا شمارهٔ این صفحه‌ها را تغییر دهید — پورتفولیوی اصلی / صفحه 1",
+      "panelCloseFocusedElement": {
+        "tag": "SECTION",
+        "name": "ویژگی‌های شماره صفحه",
+        "role": null,
+        "text": "شماره صفحهتغییرات روی همهٔ صفحه‌های متصل به این شماره اعمال می‌شود.ابتدا شمارهٔ این صفحه‌ها را تغییر",
+        "tray": false,
+        "menu": false
+      },
+      "escapeClosedGuardedPanel": true,
+      "screenshot": "stock-tray-number-keyboard-fa.png",
+      "screenshotSha256": "0e4824c4c8c4e58697173f7ab711481f9c18799f30af099dcb75b0999fb56d32",
+      "sqliteUnchanged": true
+    }
+  ],
+  "candidateTrayNumberGuardDeltaSha256": "07e9f0412ce0bdfbbccf5d8a5454700c25afe321e4801933a371a84880c07ccc"
+}
