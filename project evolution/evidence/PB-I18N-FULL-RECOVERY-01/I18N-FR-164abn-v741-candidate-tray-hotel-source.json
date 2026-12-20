@@ -1,0 +1,54 @@
+{
+  "checkpoint": "abn",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "sourceReleased": false,
+  "scope": "Native unpublished candidate: synthetic Hotel Context no source profile. Actual Shift+F10 then Enter Set Data Source focuses the visible and operable Source combobox in both EN and FA. No source chosen, value remains Query. No connection or external Office request, synthetic SQLite unchanged after setup.",
+  "cases": [
+    {
+      "locale": "en",
+      "menuName": "Data Context actions",
+      "actions": [
+        "Delete",
+        "Refresh",
+        "Set Data Source"
+      ],
+      "visibleSourceControlCount": 1,
+      "focusAfterMenuAction": {
+        "tag": "INPUT",
+        "name": "SourceSaved QueryLegacy Resume ProfileSaved Query",
+        "role": "combobox",
+        "inProperties": true,
+        "isDataSource": false
+      },
+      "screenshot": "candidate-hotel-source-en.png",
+      "screenshotSha256": "f0a18edb49b6ea2c30db9982766e9c4638d571c3dabba4ac59a1bb36a881e017",
+      "sqliteUnchangedAfterSetup": true
+    },
+    {
+      "locale": "fa",
+      "menuName": "عملیات منبع داده",
+      "actions": [
+        "حذف",
+        "به‌روزرسانی",
+        "تنظیم منبع داده"
+      ],
+      "visibleSourceControlCount": 1,
+      "focusAfterMenuAction": {
+        "tag": "INPUT",
+        "name": "منبعکوئری ذخیره‌شدهپروفایل رزومه قدیمیکوئری ذخیره‌شده",
+        "role": "combobox",
+        "inProperties": true,
+        "isDataSource": false
+      },
+      "screenshot": "candidate-hotel-source-fa.png",
+      "screenshotSha256": "048135e00454b28c1f9ad55db298f6784fbe317b6c6a60fdc0d3eae18754d591",
+      "sqliteUnchangedAfterSetup": true
+    }
+  ],
+  "localPatchSha256": "68fdc5173c47f1d30ed0ac29cabdf76e34020ff286c24847c12af7bd18e981cd",
+  "remainingFinding": "The accessible label includes option text concatenated to the displayed Source label in each locale; not part of this focus correction.",
+  "photos": "Real isolated evidence delivered privately, hashes recorded; no screenshot bytes in this changeset."
+}
