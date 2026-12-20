@@ -1178,6 +1178,8 @@ function pbSetCopiedNamedRecord(kind,clone,source,trustSourceName){
  clone.pbDefaultName={id:clone.id,kind,v:2,base,ordinal,copies};
 }
 function pbEnglishDefaultName(kind,id,raw,marker){
+ if(kind==='portfolio'&&id==='portfolio-original'&&marker?.id===id&&marker.kind===kind&&
+    marker.v===3&&marker.seed==='initial-workspace'&&raw==='پورتفولیوی اصلی')return 'Main Portfolio';
  if(kind==='project'||kind==='portfolio'){
   const copy=pbNamedCopyName(kind,id,raw,marker);
   if(copy)return (copy.ordinal===null?copy.base:pbDefaultNameLabels[kind].en+' '+copy.ordinal)+' (Copy)'.repeat(copy.copies);

@@ -244,7 +244,10 @@ function v291NormalizePageTemplate(t,categoryIds,publicImageIds){
   t.style=t.style==null?{}:v13Record(t.style,'استایل قالب');
 }
 function initialProjectData(){
+ // Mark only newly generated seed data; an identically named older/imported
+ // portfolio may have been named by a person and must remain literal.
  const portfolio={id:'portfolio-original',name:'پورتفولیوی اصلی',pages:[]};
+ portfolio.pbDefaultName={id:portfolio.id,kind:'portfolio',v:3,seed:'initial-workspace'};
  return {designModel:'page-first',title:'پورتفولیوی NSP',templates:[],portfolios:[portfolio],activePortfolioId:portfolio.id};
 }
 // G05: Declarative project-local dependency graph. Hotel components use
