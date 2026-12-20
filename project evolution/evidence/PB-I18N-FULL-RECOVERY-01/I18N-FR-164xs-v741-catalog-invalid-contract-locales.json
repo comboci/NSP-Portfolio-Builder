@@ -1,0 +1,61 @@
+{
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Native catalog import alternate invalid contracts in isolated stock runtime. UI errors and original valid catalog data retained, no SQLite writes. Locale-specific complete error text independently inspected. Synthetic data only.",
+  "rendered": [
+    {
+      "locale": "en",
+      "case": "duplicate",
+      "visibleMessage": "Could not load the file: Duplicate or unknown section IDs."
+    },
+    {
+      "locale": "en",
+      "case": "page_ids",
+      "visibleMessage": "Could not load the file: Page IDs in section BINDER_COVER must be a list of nonempty strings."
+    },
+    {
+      "locale": "fa",
+      "case": "duplicate",
+      "visibleMessage": "خطا: فایل قابل بارگذاری نیست: شناسه‌های سکشن تکراری یا ناشناخته‌اند."
+    },
+    {
+      "locale": "fa",
+      "case": "page_ids",
+      "visibleMessage": "خطا: فایل قابل بارگذاری نیست: شناسه‌های صفحه در سکشن BINDER_COVER باید فهرست متن‌های غیرخالی باشند."
+    }
+  ],
+  "cases": [
+    {
+      "locale": "en",
+      "case": "duplicate",
+      "screenshot": "catalog-invalid-duplicate-en.png",
+      "screenshotSha256": "f045caca5fd050a53133986e4e0fd17d1e97d8239989534f4056dbc44f5cfb1a"
+    },
+    {
+      "locale": "en",
+      "case": "page_ids",
+      "screenshot": "catalog-invalid-page_ids-en.png",
+      "screenshotSha256": "abc4d7f9631e7e5f35f220b0cf4fca4770cd58a46b47755167a162c7428d2fae"
+    },
+    {
+      "locale": "fa",
+      "case": "duplicate",
+      "screenshot": "catalog-invalid-duplicate-fa.png",
+      "screenshotSha256": "77067cdf0e2fa4b2322aa137798d51e56e546774818c871ad264d54094e39164"
+    },
+    {
+      "locale": "fa",
+      "case": "page_ids",
+      "screenshot": "catalog-invalid-page_ids-fa.png",
+      "screenshotSha256": "50073a9228da17ce646c1df11a1fe6f91d1bd263bef557bc5dd37adca47bfe14"
+    }
+  ],
+  "task": "I18N-FR-164",
+  "checkpoint": "I18N-FR-164xs",
+  "relatedTasks": [
+    "I18N-FR-103",
+    "I18N-FR-110"
+  ],
+  "observedRemoteMain": "df4a8958d239b00115917a064502d640f687ea77",
+  "scopeBoundary": "Published product code, no fix, version bump, production data or remote data write. Task status unchanged."
+}
