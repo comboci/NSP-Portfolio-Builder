@@ -1,0 +1,50 @@
+{
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "exactMain": "7862c60f0e6d0c757b086604308f9b21f42ba838",
+  "scope": "Read-only localized designer sidebar and print preview titles on known source, compare seeded and same literal authored name. No real printing.",
+  "noWritesAfterSetup": true,
+  "cases": [
+    {
+      "locale": "en",
+      "seedMarker": true,
+      "designerSidebar": "Pages “پورتفولیوی اصلی”",
+      "printPreviewHeading": "Print preview · پورتفولیوی اصلی (1 page)",
+      "shot": "v741-seed-alias-0-en.png",
+      "shotSha256": "7e4eeea9f08ddd727aac2e6949e7950865f760ab7dfc567b58099ebbe8c0e26a"
+    },
+    {
+      "locale": "fa",
+      "seedMarker": true,
+      "designerSidebar": "صفحات «پورتفولیوی اصلی»",
+      "printPreviewHeading": "پیش‌نمایش چاپ · پورتفولیوی اصلی (1 صفحه)",
+      "shot": "v741-seed-alias-0-fa.png",
+      "shotSha256": "cefaa42273f8be1ce9b465be0359c224e3fbf62bed287fabf5aab96ea516e0df"
+    },
+    {
+      "locale": "en",
+      "seedMarker": false,
+      "designerSidebar": "Pages “پورتفولیوی اصلی”",
+      "printPreviewHeading": "Print preview · پورتفولیوی اصلی (1 page)",
+      "shot": "v741-seed-alias-1-en.png",
+      "shotSha256": "629ea44445dd8f9547378e77eee39838e6e069dd8592ec6f05a46fe02bf6a604"
+    },
+    {
+      "locale": "fa",
+      "seedMarker": false,
+      "designerSidebar": "صفحات «پورتفولیوی اصلی»",
+      "printPreviewHeading": "پیش‌نمایش چاپ · پورتفولیوی اصلی (1 صفحه)",
+      "shot": "v741-seed-alias-1-fa.png",
+      "shotSha256": "0473992fca5e5bcd146c7219dfb98c7c6c47107977e0f442eff743c1ebbe2678"
+    }
+  ],
+  "task": "I18N-FR-164",
+  "related": "I18N-FR-055",
+  "status": "IN_PROGRESS",
+  "exactTree": "cf0420cfa256257ac00e27d5bed373daaee2b6b4",
+  "buildSourceVerification": {
+    "trackedFilesChecked": 337,
+    "mismatches": 0
+  },
+  "finding": "V741 generated Main Portfolio has correct English Project list label but designer Pages and print preview chrome both use the same literal as user-entered Persian. User-entered and Persian displays were correct. Only visible UI title inventory; not a print execution. Photos hashed locally; the verified finding, not the binaries, is recorded."
+}
