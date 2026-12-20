@@ -1,0 +1,58 @@
+{
+  "checkpoint": "abw",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Locally revised System Logos nested variant delete in native browser, ordinary synthetic unlinked entry. Accessible in-product modal cancel both languages leaves database exact; explicit Persian confirmation removes only the entry and preserves its parent control. Escape returns focus to the original Delete entry control or its visible dock disclosure in auto-hide Properties in both languages. No external Office, browser-native dialogs or dependency-deletion claim.",
+  "locales": [
+    {
+      "locale": "en",
+      "opener": "Delete entry",
+      "confirmationRole": "dialog",
+      "modal": "Confirm action\nDelete this entry?\nCancel\nDelete",
+      "buttons": [
+        "Cancel",
+        "Delete"
+      ],
+      "cancelNoWrite": true,
+      "initialFocusCancel": true,
+      "tabContained": true,
+      "escapeCancelled": true,
+      "focusAfterEscape": {
+        "tag": "BUTTON",
+        "name": null,
+        "visibleText": "Delete entry",
+        "inProperties": true
+      },
+      "focusScreenshot": "candidate-system-entry-post-cancel-en.png",
+      "focusScreenshotSha256": "988132b2dfb3b2ce2dd08fa15b567f613b064088c4bbc27a3e127ef60d4541f9",
+      "screenshot": "candidate-system-entry-delete-en.png",
+      "screenshotSha256": "994326dbd52b7bbb9b94f611617f8a67791c2c9d8d43788279cafeb57511f630"
+    },
+    {
+      "locale": "fa",
+      "opener": "حذف ورودی",
+      "confirmationRole": "dialog",
+      "modal": "تأیید عملیات\nاین ورودی حذف شود؟\nانصراف\nحذف",
+      "buttons": [
+        "انصراف",
+        "حذف"
+      ],
+      "cancelNoWrite": true,
+      "initialFocusCancel": true,
+      "tabContained": true,
+      "escapeCancelled": true,
+      "focusAfterEscape": {
+        "tag": "BUTTON",
+        "name": null,
+        "visibleText": "حذف ورودی",
+        "inProperties": true
+      },
+      "focusScreenshot": "candidate-system-entry-post-cancel-fa.png",
+      "focusScreenshotSha256": "6fdaebccbc76f769eabfc3c9c76ef65141fce035830e360833431f6b34d55ccb",
+      "screenshot": "candidate-system-entry-delete-fa.png",
+      "screenshotSha256": "6a0dec8378f309106d64c85bcab4e1c352d31e509c9648bdc5036f23d5c77cbc"
+    }
+  ]
+}
