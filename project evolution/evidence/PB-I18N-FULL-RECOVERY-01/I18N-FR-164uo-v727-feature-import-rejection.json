@@ -1,0 +1,53 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "727.0.0",
+  "productCommit": "1a46ab431824c3536bed7ee96871cdd6f10dface",
+  "chromium": "156.0.8078.149",
+  "cases": [
+    {
+      "locale": "en",
+      "validation": "malformedJson",
+      "message": "The feature.json file does not contain valid JSON.",
+      "screenshot": "v727-feature-import-reject-en-1.png",
+      "screenshotSha256": "8bffa6ec237b1f31ea052c0dff9e6c7f3128a797763d95ade5227a6fa01124de"
+    },
+    {
+      "locale": "en",
+      "validation": "wrongSchema",
+      "message": "The feature.json structure is not compatible with the feature library.",
+      "screenshot": "v727-feature-import-reject-en-2.png",
+      "screenshotSha256": "9433e27c9029db5f133cc6e2213081c8f1f66fb8f10f52e9daaa10103b9ccbe9"
+    },
+    {
+      "locale": "en",
+      "validation": "above5MiB",
+      "message": "The feature.json file must be 5 MB or less.",
+      "screenshot": "v727-feature-import-reject-en-3.png",
+      "screenshotSha256": "05db9f5f192b4c20a64d290a0bc5cf3bb00157fb0a5795043295b3ee1b7df454"
+    },
+    {
+      "locale": "fa",
+      "validation": "malformedJson",
+      "message": "فایل feature.json حاوی JSON معتبر نیست.",
+      "screenshot": "v727-feature-import-reject-fa-1.png",
+      "screenshotSha256": "0ab8cd8683b76034b02ead77b548640f12bc968634e8ca3b2cb69f31a78b0ba3"
+    },
+    {
+      "locale": "fa",
+      "validation": "wrongSchema",
+      "message": "ساختار feature.json با کتابخانهٔ ویژگی‌ها سازگار نیست.",
+      "screenshot": "v727-feature-import-reject-fa-2.png",
+      "screenshotSha256": "e199112ecb5d8269e0f28564a574a1a2ce384a095f4d6410fbfd628eaad69a54"
+    },
+    {
+      "locale": "fa",
+      "validation": "above5MiB",
+      "message": "فایل feature.json نباید بیشتر از ۵ مگابایت باشد.",
+      "screenshot": "v727-feature-import-reject-fa-3.png",
+      "screenshotSha256": "519aff5132eb1ba78396ec081551bcb80be6421ac6a424186826a4a1481e65de"
+    }
+  ],
+  "sqliteUnchanged": true,
+  "scope": "Feature Library upload error validation only, synthetic unsupported files, no real source writes."
+}
