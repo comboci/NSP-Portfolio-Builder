@@ -1,0 +1,35 @@
+{
+  "checkpoint": "aau",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "sourceReleased": false,
+  "scope": "Native candidate inspector EN→FA→EN: a mixed Persian/English authored title including literal digits and ampersand is preserved exactly in both heading and edit field. Only prefix, hint and accessibility text are localized. SQLite unchanged after deliberate rename.",
+  "cases": [
+    {
+      "locale": "en",
+      "panelVisibleText": "Layer · لایهٔ 3 — Branch 42 & Field\nLayer name\n Show layer\n\nNew objects are added to this layer. Hiding it does not change the individual visibility of its objects.",
+      "ariaTree": "- tabpanel \"Properties\":\n  - strong: Layer · لایهٔ 3 — Branch 42 & Field\n  - text: Layer name\n  - textbox: لایهٔ 3 — Branch 42 & Field\n  - checkbox \"Show layer\" [checked]\n  - text: Show layer\n  - paragraph: New objects are added to this layer. Hiding it does not change the individual visibility of its objects.",
+      "screenshot": "candidate-layer-inspector-0-en.png",
+      "screenshotSha256": "5bbb6151b2377833d40774712c77cf64119b0537a50fb9d9f26463941058aca2",
+      "sqliteUnchanged": true
+    },
+    {
+      "locale": "fa",
+      "panelVisibleText": "لایه · لایهٔ 3 — Branch 42 & Field\nنام لایه\n نمایش لایه\n\nعناصر جدید به این لایه افزوده می‌شوند. پنهان‌کردن لایه، وضعیت نمایش مستقل عناصرش را تغییر نمی‌دهد.",
+      "ariaTree": "- tabpanel \"ویژگی‌ها\":\n  - strong: لایه · لایهٔ 3 — Branch 42 & Field\n  - text: نام لایه\n  - textbox: لایهٔ 3 — Branch 42 & Field\n  - checkbox \"نمایش لایه\" [checked]\n  - text: نمایش لایه\n  - paragraph: عناصر جدید به این لایه افزوده می‌شوند. پنهان‌کردن لایه، وضعیت نمایش مستقل عناصرش را تغییر نمی‌دهد.",
+      "screenshot": "candidate-layer-inspector-1-fa.png",
+      "screenshotSha256": "f9c8fc74ea734a36204290b1d8aa449c9742c00c7a9651126fcf98739b30e1ae",
+      "sqliteUnchanged": true
+    },
+    {
+      "locale": "en",
+      "panelVisibleText": "Layer · لایهٔ 3 — Branch 42 & Field\nLayer name\n Show layer\n\nNew objects are added to this layer. Hiding it does not change the individual visibility of its objects.",
+      "ariaTree": "- tabpanel \"Properties\":\n  - strong: Layer · لایهٔ 3 — Branch 42 & Field\n  - text: Layer name\n  - textbox: لایهٔ 3 — Branch 42 & Field\n  - checkbox \"Show layer\" [checked]\n  - text: Show layer\n  - paragraph: New objects are added to this layer. Hiding it does not change the individual visibility of its objects.",
+      "screenshot": "candidate-layer-inspector-2-en.png",
+      "screenshotSha256": "64687b613c3e3dcb2591e7c9de022e656a7722f936e90ddcbe93846096483f13",
+      "sqliteUnchanged": true
+    }
+  ]
+}
