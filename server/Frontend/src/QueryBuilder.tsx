@@ -214,7 +214,9 @@ function QueryEditor({runtime,initial,readOnly,token,close}:{runtime:PortfolioRu
   </section>;
  }
  const cancel=<Button disabled={busy&&!readOnly} onClick={close}>{t('انصراف')}</Button>;
- return <Modal open centered width={maximized?'100vw':1280} getContainer={()=>runtime.portals} closable={false} keyboard={false} maskClosable={false} focusTriggerAfterClose={false} destroyOnClose className={'pb-query-dialog '+(maximized?'pb-maximized':'')}
+ // rc-dialog checks outer document focus after its entrance animation.
+ // In this shadow-hosted editor that can take focus from an active field.
+ return <Modal open centered transitionName="" width={maximized?'100vw':1280} getContainer={()=>runtime.portals} closable={false} keyboard={false} maskClosable={false} focusTriggerAfterClose={false} destroyOnClose className={'pb-query-dialog '+(maximized?'pb-maximized':'')}
   title={<div className="pb-page-title"><span>{readOnly?t('پیش‌نمایش کوئری ذخیره‌شده'):initial.id?t('ویرایش کوئری'):t('کوئری جدید')}</span><Button icon={<ExpandOutlined/>} onClick={()=>setMaximized(!maximized)} aria-label={t('تغییر اندازهٔ ویرایشگر')}/></div>}
   styles={{body:{overflow:'auto',maxHeight:maximized?'calc(100dvh - 154px)':'calc(90dvh - 154px)'}}}
   footer={<Space wrap>{dirty?<Popconfirm title={t('تغییرات ذخیره‌نشده کنار گذاشته شوند؟')} okText={t('بستن')} cancelText={t('ادامه ویرایش')} onConfirm={close}><Button disabled={busy}>{t('انصراف')}</Button></Popconfirm>:cancel}<Button loading={busy} disabled={loading||!known} onClick={()=>preview(1)}>{t('پیش‌نمایش')}</Button>{!readOnly&&<Button type="primary" loading={busy} disabled={loading||!known} onClick={()=>void save()}>{t('ذخیره کوئری')}</Button>}</Space>}>
