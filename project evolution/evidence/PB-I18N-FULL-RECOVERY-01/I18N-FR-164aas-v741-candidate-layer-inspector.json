@@ -1,0 +1,37 @@
+{
+  "checkpoint": "aas",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "sourceReleased": false,
+  "scope": "Native candidate inspector EN→FA→EN: localized generated layer title and hint, checkbox accessible name and stable checked state; raw editable name and synthetic SQLite unchanged.",
+  "cases": [
+    {
+      "locale": "en",
+      "panelVisibleText": "Layer · Layer 3\nLayer name\n Show layer\n\nNew objects are added to this layer. Hiding it does not change the individual visibility of its objects.",
+      "ariaTree": "- tabpanel \"Properties\":\n  - strong: Layer · Layer 3\n  - text: Layer name\n  - textbox: لایهٔ 3\n  - checkbox \"Show layer\" [checked]\n  - text: Show layer\n  - paragraph: New objects are added to this layer. Hiding it does not change the individual visibility of its objects.",
+      "screenshot": "candidate-layer-inspector-0-en.png",
+      "screenshotSha256": "499d992a74338351eaa66ce4672a538d274a47955e4fa6a36bfd08de20c12711",
+      "sqliteUnchanged": true
+    },
+    {
+      "locale": "fa",
+      "panelVisibleText": "لایه · لایهٔ ۳\nنام لایه\n نمایش لایه\n\nعناصر جدید به این لایه افزوده می‌شوند. پنهان‌کردن لایه، وضعیت نمایش مستقل عناصرش را تغییر نمی‌دهد.",
+      "ariaTree": "- tabpanel \"ویژگی‌ها\":\n  - strong: لایه · لایهٔ ۳\n  - text: نام لایه\n  - textbox: لایهٔ 3\n  - checkbox \"نمایش لایه\" [checked]\n  - text: نمایش لایه\n  - paragraph: عناصر جدید به این لایه افزوده می‌شوند. پنهان‌کردن لایه، وضعیت نمایش مستقل عناصرش را تغییر نمی‌دهد.",
+      "screenshot": "candidate-layer-inspector-1-fa.png",
+      "screenshotSha256": "5bf8f680af1e5fb1b0687e7f84734395c52900d29b6010c07c989070c115bfac",
+      "sqliteUnchanged": true
+    },
+    {
+      "locale": "en",
+      "panelVisibleText": "Layer · Layer 3\nLayer name\n Show layer\n\nNew objects are added to this layer. Hiding it does not change the individual visibility of its objects.",
+      "ariaTree": "- tabpanel \"Properties\":\n  - strong: Layer · Layer 3\n  - text: Layer name\n  - textbox: لایهٔ 3\n  - checkbox \"Show layer\" [checked]\n  - text: Show layer\n  - paragraph: New objects are added to this layer. Hiding it does not change the individual visibility of its objects.",
+      "screenshot": "candidate-layer-inspector-2-en.png",
+      "screenshotSha256": "013e0cb4c166414c5359c9fe17114a160d701827eb541b61ced72ebdcd308bda",
+      "sqliteUnchanged": true
+    }
+  ],
+  "candidateInspectorDeltaSha256": "3188a59f94232ebbec8ba118dfe666bc28699a7b4680bcc929769a3aec726cb0",
+  "additionalFunctionalEvidence": "I18N-FR-164aat-v741-candidate-layer-visibility.json"
+}
