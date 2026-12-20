@@ -1,0 +1,25 @@
+{
+  "checkpoint": "adc",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock actual private-photo share to another synthetic local project. Invalid selection zero rejected in FA; valid selection into a project that already owns the same photo rejected in EN. Exact SQLite and internal original/target/catalog unchanged after each refusal, no actual public sharing.",
+  "refusals": [
+    {
+      "scenario": "invalid",
+      "locale": "fa",
+      "actualWarning": "شماره پروژه نامعتبر است.",
+      "screenshot": "private-photo-share-invalid.png",
+      "sha256": "d6a04786cca60cb012048151764f2a02e2f6e75c5acd80b3ef1d4d9937c0426d"
+    },
+    {
+      "scenario": "duplicate",
+      "locale": "en",
+      "actualWarning": "Destination project already owns this image independently.",
+      "screenshot": "private-photo-share-duplicate.png",
+      "sha256": "c9ccb86cf37a82ec679cda6cfb93c0e00532f0b916ccac2a15b4c4aadea17363"
+    }
+  ],
+  "photoSha256": "0e2c3336b3014dceea53955296dbfe543bd6491d0e751be9e1fae0781625fc85"
+}
