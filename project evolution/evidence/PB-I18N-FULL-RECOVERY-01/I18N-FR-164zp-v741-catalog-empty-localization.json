@@ -1,0 +1,143 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "zp",
+  "taskStatus": "IN_PROGRESS",
+  "sourceParent": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "environment": "isolated ASP.NET V741 / Chromium / synthetic SQLite and synthetic catalog data only",
+  "finding": "Two distinct system empty states remained Persian in English. The reordering button labels and list boundaries were localized; reorder action was not tested.",
+  "localCandidate": {
+    "sourceReleased": false,
+    "patchSha256": "8f0701d041e79a4e0dcecf44d96db2627e387860d6bd26b87fe7601d7e219b7a",
+    "sourceFiles": [
+      "server/Editor/parts/scripts/v261-editorial-sections.js",
+      "server/Frontend/src/legacy-surface.tsx"
+    ],
+    "result": "Real browser confirms three placeholder occurrences in each locale, two distinct English messages, and exact user-authored text even where it matches a system message. Stable IDs/order and SQLite unchanged. Backend/MSBuild reported 0 errors; informational Vite bundle warnings observed."
+  },
+  "stock": {
+    "testedVersion": "741.0.0",
+    "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+    "scope": "Native catalog expandable section and reorder-button accessibility, live English to Persian, unchanged mixed user decision, stable order, independent SQLite unchanged. No reorder action performed.",
+    "cases": [
+      {
+        "locale": "en",
+        "labels": [
+          {
+            "text": "↑",
+            "aria": "Move up",
+            "title": "Move up"
+          },
+          {
+            "text": "↓",
+            "aria": "Move down",
+            "title": "Move down"
+          },
+          {
+            "text": "Close details",
+            "aria": "Close details",
+            "title": "Close details"
+          }
+        ],
+        "handles": [
+          "Move up",
+          "Move down",
+          "Close details"
+        ],
+        "ariaSnapshot": "- listitem:\n  - text: ⠿ 1 نام آزمایشی 1 BINDER_COVER\n  - button \"Move up\" [disabled]: ↑\n  - button \"Move down\": ↓\n  - button \"Close details\" [expanded]\n  - paragraph: \"Role: Independent physical cover (no page number)\"\n  - paragraph: \"Objective: هدف آزمون 1\"\n  - heading \"Required Data\" [level=4]\n  - paragraph: داده‌ای تعریف نشده است.\n  - heading \"Your Decisions\" [level=4]\n  - list:\n    - listitem: آزمون کاربر — Synthetic decision ۲۳\n  - heading \"Analytical Suggestions\" [level=4]\n  - paragraph: هنوز ثبت نشده است.\n  - heading \"Open items\" [level=4]\n  - paragraph: هنوز ثبت نشده است.\n  - paragraph:\n    - text: \"Stable ID:\"\n    - code: BINDER_COVER\n    - text: \"· Current pages: No page assignment\"",
+        "screenshot": "catalog-order-en.png",
+        "screenshotSha256": "c83d6b5c41c2d66da8d9093a89b1a0035668b5766c1699144fab7ca4243a3241"
+      },
+      {
+        "locale": "fa",
+        "labels": [
+          {
+            "text": "↑",
+            "aria": "انتقال به بالا",
+            "title": "انتقال به بالا"
+          },
+          {
+            "text": "↓",
+            "aria": "انتقال به پایین",
+            "title": "انتقال به پایین"
+          },
+          {
+            "text": "بستن جزئیات",
+            "aria": "بستن جزئیات",
+            "title": "بستن جزئیات"
+          }
+        ],
+        "handles": [
+          "انتقال به بالا",
+          "انتقال به پایین",
+          "بستن جزئیات"
+        ],
+        "ariaSnapshot": "- listitem:\n  - text: ⠿ 1 نام آزمایشی 1 BINDER_COVER\n  - button \"انتقال به بالا\" [disabled]: ↑\n  - button \"انتقال به پایین\": ↓\n  - button \"بستن جزئیات\" [expanded]\n  - paragraph: \"نقش: جلد فیزیکی مستقل — فاقد شمارهٔ صفحه\"\n  - paragraph: \"هدف: هدف آزمون 1\"\n  - heading \"داده‌های مورد نیاز\" [level=4]\n  - paragraph: داده‌ای تعریف نشده است.\n  - heading \"تصمیم‌های شما\" [level=4]\n  - list:\n    - listitem: آزمون کاربر — Synthetic decision ۲۳\n  - heading \"پیشنهادهای تحلیلی\" [level=4]\n  - paragraph: هنوز ثبت نشده است.\n  - heading \"موارد باز\" [level=4]\n  - paragraph: هنوز ثبت نشده است.\n  - paragraph:\n    - text: \"شناسهٔ ثابت:\"\n    - code: BINDER_COVER\n    - text: \"· صفحات فعلی: مستقل از صفحات\"",
+        "screenshot": "catalog-order-fa.png",
+        "screenshotSha256": "587dc8cfd68bd5d6c023b7d39bd956587c190badf0cbf57c78acfeaeb8b7b147"
+      }
+    ]
+  },
+  "candidate": {
+    "testedVersion": "741.0.0 local candidate",
+    "sourceParent": "afc86f26fa433bce85e39eaf3afc703af156950c",
+    "scope": "Local catalog-empty-label candidate: real browser asserts all three translated/system placeholder instances (two distinct messages), the exact Persian text when user-authored, live EN/FA switch, stable section IDs/order, and unchanged SQLite. Not released.",
+    "cases": [
+      {
+        "locale": "en",
+        "labels": [
+          {
+            "text": "↑",
+            "aria": "Move up",
+            "title": "Move up"
+          },
+          {
+            "text": "↓",
+            "aria": "Move down",
+            "title": "Move down"
+          },
+          {
+            "text": "Close details",
+            "aria": "Close details",
+            "title": "Close details"
+          }
+        ],
+        "handles": [
+          "Move up",
+          "Move down",
+          "Close details"
+        ],
+        "ariaSnapshot": "- listitem:\n  - text: ⠿ 1 نام آزمایشی 1 BINDER_COVER\n  - button \"Move up\" [disabled]: ↑\n  - button \"Move down\": ↓\n  - button \"Close details\" [expanded]\n  - paragraph: \"Role: Independent physical cover (no page number)\"\n  - paragraph: \"Objective: هدف آزمون 1\"\n  - heading \"Required Data\" [level=4]\n  - paragraph: No data requirements defined.\n  - heading \"Your Decisions\" [level=4]\n  - list:\n    - listitem: آزمون کاربر — Synthetic decision ۲۳\n    - listitem: هنوز ثبت نشده است.\n  - heading \"Analytical Suggestions\" [level=4]\n  - paragraph: Nothing recorded yet.\n  - heading \"Open items\" [level=4]\n  - paragraph: Nothing recorded yet.\n  - paragraph:\n    - text: \"Stable ID:\"\n    - code: BINDER_COVER\n    - text: \"· Current pages: No page assignment\"",
+        "screenshot": "catalog-order-en.png",
+        "screenshotSha256": "093ead8bc7b2e015e4067bc0ec5a12fe8d640734fa1dab1834a19b4c5e432245"
+      },
+      {
+        "locale": "fa",
+        "labels": [
+          {
+            "text": "↑",
+            "aria": "انتقال به بالا",
+            "title": "انتقال به بالا"
+          },
+          {
+            "text": "↓",
+            "aria": "انتقال به پایین",
+            "title": "انتقال به پایین"
+          },
+          {
+            "text": "بستن جزئیات",
+            "aria": "بستن جزئیات",
+            "title": "بستن جزئیات"
+          }
+        ],
+        "handles": [
+          "انتقال به بالا",
+          "انتقال به پایین",
+          "بستن جزئیات"
+        ],
+        "ariaSnapshot": "- listitem:\n  - text: ⠿ 1 نام آزمایشی 1 BINDER_COVER\n  - button \"انتقال به بالا\" [disabled]: ↑\n  - button \"انتقال به پایین\": ↓\n  - button \"بستن جزئیات\" [expanded]\n  - paragraph: \"نقش: جلد فیزیکی مستقل — فاقد شمارهٔ صفحه\"\n  - paragraph: \"هدف: هدف آزمون 1\"\n  - heading \"داده‌های مورد نیاز\" [level=4]\n  - paragraph: داده‌ای تعریف نشده است.\n  - heading \"تصمیم‌های شما\" [level=4]\n  - list:\n    - listitem: آزمون کاربر — Synthetic decision ۲۳\n    - listitem: هنوز ثبت نشده است.\n  - heading \"پیشنهادهای تحلیلی\" [level=4]\n  - paragraph: هنوز ثبت نشده است.\n  - heading \"موارد باز\" [level=4]\n  - paragraph: هنوز ثبت نشده است.\n  - paragraph:\n    - text: \"شناسهٔ ثابت:\"\n    - code: BINDER_COVER\n    - text: \"· صفحات فعلی: مستقل از صفحات\"",
+        "screenshot": "catalog-order-fa.png",
+        "screenshotSha256": "d4f96656816408b63d8a9d38bd158c4a614f4817190a01e071c488bb6984be45"
+      }
+    ]
+  }
+}
