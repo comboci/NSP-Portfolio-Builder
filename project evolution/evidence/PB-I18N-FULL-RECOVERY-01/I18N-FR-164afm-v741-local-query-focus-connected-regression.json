@@ -1,0 +1,46 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "localPatchSha256": "43289643bca0a14fe50ebcd045d892536acb176e8932f7c150b7ace8f2a4db84",
+  "cases": [
+    {
+      "locale": "en",
+      "nativeNestedLogic": {
+        "logic": "or",
+        "children": [
+          {
+            "field": "projectName",
+            "operator": "contains",
+            "value": "QA Hotel 01"
+          },
+          {
+            "field": "projectName",
+            "operator": "contains",
+            "value": "QA Hotel 03"
+          }
+        ]
+      },
+      "actualSyntheticResultIds": [
+        1001,
+        1003
+      ],
+      "photo": "v741-query-saved-nested-en.png",
+      "sha256": "dbadc27445f0f4e21f316b38e36ff685cd91552634c37e1628e97621fc9f3ac7"
+    },
+    {
+      "locale": "fa",
+      "savedQueryId": "query-74a7cb6f-14c6-4886-96e7-13ab9991f854",
+      "storedDefinitionUnchanged": true,
+      "sameResultIds": [
+        1001,
+        1003
+      ],
+      "actualReopenAfterReload": true,
+      "photo": "v741-query-saved-nested-fa.png",
+      "sha256": "479596334a90a31e172e9a6cd33bae2c6cf051e5c9906194c0bf7e30f43b34e1"
+    }
+  ],
+  "sqliteUnchangedAfterInitialQuerySave": true
+}
