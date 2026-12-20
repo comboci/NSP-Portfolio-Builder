@@ -1,0 +1,50 @@
+{
+  "testedVersion": "741.0.0 local candidate only",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Native Chromium trusted right-click. Actual text input contextmenu event not canceled and no application menu; blank editor surface canceled default and owned menu. Does not claim visible native Chrome popup in headless mode. No SQLite write.",
+  "cases": [
+    {
+      "locale": "en",
+      "nativeInput": {
+        "tag": "INPUT",
+        "prevented": false,
+        "isTrusted": true,
+        "editable": true
+      },
+      "applicationBlankCanvas": {
+        "tag": "DIV",
+        "prevented": true,
+        "isTrusted": true,
+        "editable": false
+      },
+      "image": "v741-blank-context-ownership-en.png",
+      "sha256": "9f44a0c5b2edc0a0af9071cf769d6a038dfe27b24ce22cbebbb56af658d4beca"
+    },
+    {
+      "locale": "fa",
+      "nativeInput": {
+        "tag": "INPUT",
+        "prevented": false,
+        "isTrusted": true,
+        "editable": true
+      },
+      "applicationBlankCanvas": {
+        "tag": "DIV",
+        "prevented": true,
+        "isTrusted": true,
+        "editable": false
+      },
+      "image": "v741-blank-context-ownership-fa.png",
+      "sha256": "201cb4ddc8162d1c0bd2cb482f0124272541aff3d826a795bb393b804f9a37ab"
+    }
+  ],
+  "task": "I18N-FR-164",
+  "checkpoint": "I18N-FR-164xo",
+  "relatedTasks": [
+    "I18N-FR-186",
+    "I18N-FR-199"
+  ],
+  "observedRemoteMain": "4123b08fc1a217199f25bca4bf6dfdbe6a21b219",
+  "publication": "LOCAL_CANDIDATE_ONLY; no product/source publication, version bump or deployment. Task statuses intentionally unchanged.",
+  "candidatePatchSha256": "068d114fd27ea3bdeb15d4cb731be95dded4b4976ab63b0107402f4db333bb35"
+}
