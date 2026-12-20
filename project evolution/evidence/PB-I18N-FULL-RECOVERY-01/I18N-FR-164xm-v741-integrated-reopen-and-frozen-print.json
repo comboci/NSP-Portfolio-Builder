@@ -1,0 +1,143 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0 local candidate only",
+  "isolatedSqliteUnchanged": true,
+  "exactBothPagesAfterReload": true,
+  "cases": [
+    {
+      "locale": "en",
+      "preflightWarningsAcceptedInSyntheticTest": "Confirm action\n2 print preflight warnings. Continue printing?\nCancel\nConfirm",
+      "mediaBoxesPoints": [
+        [
+          594.96,
+          841.92
+        ],
+        [
+          841.92,
+          594.96
+        ]
+      ],
+      "frozenDirectionAndMixedText": [
+        [
+          "44dd7675-ad7b-472e-9f9c-c81e08f6e62b",
+          "ltr",
+          [
+            [
+              "Revenue (۱۲۳) — متن ABC!",
+              "ltr"
+            ]
+          ]
+        ],
+        [
+          "f4361027-745c-457e-9c03-f0457ad7c9ec",
+          "rtl",
+          [
+            [
+              "صفحه دوم (ABC) — ۱۲۳",
+              "rtl"
+            ]
+          ]
+        ]
+      ],
+      "pdfSha256": "f4364af19b4c8be5061294c28831828e5ff7b27dfdcb4f8f38d6b5640c16c723",
+      "renderedPages": [
+        {
+          "page": 1,
+          "bounds": [
+            147,
+            129,
+            406,
+            194
+          ],
+          "render": "frozen-two-pages-en-page1.png",
+          "renderSHA256": "b9581cf1211d17ad9800741f0e112c86dbc1328b9410f9794b4a1d33ec68c30d"
+        },
+        {
+          "page": 2,
+          "bounds": [
+            114,
+            129,
+            407,
+            162
+          ],
+          "render": "frozen-two-pages-en-page2.png",
+          "renderSHA256": "48cf23cb3f39ea96649f2010f13eb2db199b9e1b61229966fd3624e3d003cbc2"
+        }
+      ]
+    },
+    {
+      "locale": "fa",
+      "preflightWarningsAcceptedInSyntheticTest": "تأیید عملیات\n۲ هشدار پیش‌بررسی چاپ شناسایی شد. با این وضعیت چاپ ادامه پیدا کند؟\nانصراف\nتأیید",
+      "mediaBoxesPoints": [
+        [
+          594.96,
+          841.92
+        ],
+        [
+          841.92,
+          594.96
+        ]
+      ],
+      "frozenDirectionAndMixedText": [
+        [
+          "44dd7675-ad7b-472e-9f9c-c81e08f6e62b",
+          "ltr",
+          [
+            [
+              "Revenue (۱۲۳) — متن ABC!",
+              "ltr"
+            ]
+          ]
+        ],
+        [
+          "f4361027-745c-457e-9c03-f0457ad7c9ec",
+          "rtl",
+          [
+            [
+              "صفحه دوم (ABC) — ۱۲۳",
+              "rtl"
+            ]
+          ]
+        ]
+      ],
+      "pdfSha256": "b66901fcdae2ab9039d479187c7e992a20625bddefdc4924d5d3e26db959aae4",
+      "renderedPages": [
+        {
+          "page": 1,
+          "bounds": [
+            147,
+            129,
+            406,
+            194
+          ],
+          "render": "frozen-two-pages-fa-page1.png",
+          "renderSHA256": "b9581cf1211d17ad9800741f0e112c86dbc1328b9410f9794b4a1d33ec68c30d"
+        },
+        {
+          "page": 2,
+          "bounds": [
+            114,
+            129,
+            407,
+            162
+          ],
+          "render": "frozen-two-pages-fa-page2.png",
+          "renderSHA256": "48cf23cb3f39ea96649f2010f13eb2db199b9e1b61229966fd3624e3d003cbc2"
+        }
+      ]
+    }
+  ],
+  "scope": "Same two pages and mixed text after native reload. App native checked print snapshots produced actual Chromium PDFs in English and Persian. Orientation independently portrait/landscape, separate LTR/RTL page and text directions, raster equality across UI locale and no clipping or DB writes. No physical print.",
+  "checkpoint": "I18N-FR-164xm",
+  "relatedTasks": [
+    "I18N-FR-194",
+    "I18N-FR-195",
+    "I18N-FR-199"
+  ],
+  "observedRemoteMain": "e9f6a22cf17c3aaaaaddff0da8c08be0a677ce98",
+  "exactProductBaseline": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "publication": "LOCAL_CANDIDATE_ONLY; no product/source publication, version bump or deployment. Task statuses unchanged. Chromium only.",
+  "candidatePatchSha256": "068d114fd27ea3bdeb15d4cb731be95dded4b4976ab63b0107402f4db333bb35",
+  "proof": "R4 native browser and Poppler rasters individually viewed. Both page directions, exact SQLite revisions across reload, one A4 portrait and one A4 landscape, intact mixed text, pixel equality across EN and FA. Standard two-warning preflight was explicitly confirmed in the isolated test (no physical print)."
+}
