@@ -1,0 +1,56 @@
+{
+  "checkpoint": "acr",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Native Hotel View uses the uniquely matched GRMS System Logos entry via synthetic Mock Office Hotel Context; archive via actual Image Library, reopen after full reload, check exact archived bytes and relationship preservation, compare actual A4 PDF vs warning/block. Not the direct image binding. No physical print.",
+  "result": "PRINT_BLOCKED",
+  "beforeCanvas": {
+    "mockHotel": "QA HOTEL 02",
+    "systemNames": [
+      "GRMS"
+    ],
+    "actualNativeSvg": [
+      {
+        "decoded": true,
+        "w": 32,
+        "h": 32,
+        "sha": "49d1032c936ccdc847093760b474b79652f6d6bcf71bc8d73c7db4d9f8cf7af2"
+      }
+    ],
+    "screenshot": "hotel-view-grms-baseline.png",
+    "screenshotSha256": "db9cac1f16eb457a0c932c7622e906ba7799f681687406568e7e3da57d333f20"
+  },
+  "afterCanvas": {
+    "assets": [],
+    "screenshot": "hotel-view-grms-after-archive.png",
+    "sha256": "57ffc438b26059e4e346c90ed6430f2fe127f288c46081ced06a35358777155b"
+  },
+  "beforePDF": {
+    "generated": true,
+    "warning": "Confirm action\n20 print preflight warnings. Continue printing?\nCancel\nConfirm",
+    "appLocale": "en",
+    "label": "grms-unarchived-en",
+    "tealPixelCount": 1225,
+    "pageGeometry": "594.96 x 841.92 pts (A4)",
+    "rawRasterSha256": "d74c1e2aaba3de69d44e8f0fb1a1832a5681c749314eada8bcbe90a531e38386",
+    "render": "grms-unarchived-en.png",
+    "renderSha256": "474fc1786f986368c7abd31b09a5c5685538bd1f709bf43eaeadac7625a93d8c",
+    "pdfSha256": "a7dfeae29cd385633d5fc1db190735e0b5f1bfa0d7c7d78ceadf8048204cb730"
+  },
+  "afterPDF": {
+    "generated": false,
+    "dialogs": [
+      "Print preview\n\nFor printing or saving a PDF, use Print / PDF in Portfolio Builder so that preflight can finish.\n\nPrint preview · پورتفولیوی اصلی (1 page)\nPrint / PDF\nPreflight\nClose ×\nQA HOTEL 02\nتهران\n★★★\n1401\nIMPLEMENTED SYSTEMS\nGRMS\nتهران\nایران\nSynthetic project 2"
+    ],
+    "alerts": [],
+    "status": [
+      "100%",
+      "SQLite: Saved"
+    ],
+    "warning": null,
+    "screenshot": "grms-archived-en-not-generated.png",
+    "screenshotSha256": "17b120efd410db61b7e351631e34ae997d0d967d771c24961ae5fdf52d45ce2c"
+  }
+}
