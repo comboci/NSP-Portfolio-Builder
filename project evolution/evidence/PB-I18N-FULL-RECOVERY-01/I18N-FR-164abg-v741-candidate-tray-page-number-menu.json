@@ -1,0 +1,81 @@
+{
+  "checkpoint": "abg",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "sourceReleased": false,
+  "scope": "Unpublished native candidate Page Number tray context menu and opener accessible label EN→FA→EN, authored suffix exact, Escape restores the exact localized opener. No delete invoked and synthetic SQLite unchanged.",
+  "cases": [
+    {
+      "locale": "en",
+      "menuName": "Page Number",
+      "actionText": "Delete",
+      "initialFocus": {
+        "tag": "BUTTON",
+        "name": null,
+        "role": "menuitem",
+        "text": "Delete",
+        "tray": false,
+        "menu": true
+      },
+      "escapeReturnedFocus": {
+        "tag": "BUTTON",
+        "name": "Page Number · Synthetic Number — آزمایشی",
+        "role": null,
+        "text": "Synthetic Number — آزمایشی",
+        "tray": true,
+        "menu": false
+      },
+      "screenshot": "candidate-tray-number-menu-0-en.png",
+      "screenshotSha256": "e4cf1246fb16e02cdc3d9b51fd7ce659a6ea0a674500d4c31baf872308a5a048"
+    },
+    {
+      "locale": "fa",
+      "menuName": "شماره صفحه",
+      "actionText": "حذف",
+      "initialFocus": {
+        "tag": "BUTTON",
+        "name": null,
+        "role": "menuitem",
+        "text": "حذف",
+        "tray": false,
+        "menu": true
+      },
+      "escapeReturnedFocus": {
+        "tag": "BUTTON",
+        "name": "شماره صفحه · Synthetic Number — آزمایشی",
+        "role": null,
+        "text": "Synthetic Number — آزمایشی",
+        "tray": true,
+        "menu": false
+      },
+      "screenshot": "candidate-tray-number-menu-1-fa.png",
+      "screenshotSha256": "77a3e62605c7c7f3a705dbe393dc18c0f17165e7b2f72e31e5d309e8202c2afb"
+    },
+    {
+      "locale": "en",
+      "menuName": "Page Number",
+      "actionText": "Delete",
+      "initialFocus": {
+        "tag": "BUTTON",
+        "name": null,
+        "role": "menuitem",
+        "text": "Delete",
+        "tray": false,
+        "menu": true
+      },
+      "escapeReturnedFocus": {
+        "tag": "BUTTON",
+        "name": "Page Number · Synthetic Number — آزمایشی",
+        "role": null,
+        "text": "Synthetic Number — آزمایشی",
+        "tray": true,
+        "menu": false
+      },
+      "screenshot": "candidate-tray-number-menu-2-en.png",
+      "screenshotSha256": "c0bcad46b1e8f65dc7c26ee72e12a95583104dd8315c8722a83e003821fde744"
+    }
+  ],
+  "candidateTrayPageNumberLabelDeltaSha256": "7ac07815f62ea9417177ed7b9be63c15de0f5956e16f48c999a5e481981c21d3"
+}
