@@ -1,0 +1,51 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "chromium": "156.0.8078.149",
+  "exactProductCommit": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "isolatedSqliteUnchanged": true,
+  "exactCaptionAndNoHrefAfterClearing": true,
+  "sameRasterAsPublishedV741": true,
+  "maxDataTrayDoesNotLeakIntoPrint": true,
+  "publication": "local-only",
+  "noLinkActivationOnCanvas": true,
+  "apiWritesAfterBaseline": [],
+  "cases": [
+    {
+      "locale": "en",
+      "a4Points": [
+        594.96,
+        841.92
+      ],
+      "pages": 1,
+      "nonWhitePrintBounds": [
+        123,
+        141,
+        497,
+        174
+      ],
+      "pdfSha256": "dbcd822f2ed25aba79d89d7ea551b0b2e20b25d08d8bd85466db60272f5a254d",
+      "render": "synthetic-v741-clear-link-print-en.png",
+      "renderSHA256": "e90a2c6d0990545939189998747921a3b218529ecc5c4bcc7c7c8bf4be85056b"
+    },
+    {
+      "locale": "fa",
+      "a4Points": [
+        594.96,
+        841.92
+      ],
+      "pages": 1,
+      "nonWhitePrintBounds": [
+        123,
+        141,
+        497,
+        174
+      ],
+      "pdfSha256": "8268cb2d5629a1ea31a5dfdc49728305130d06464d759231e3ae67baf59b3679",
+      "render": "synthetic-v741-clear-link-print-fa.png",
+      "renderSHA256": "e90a2c6d0990545939189998747921a3b218529ecc5c4bcc7c7c8bf4be85056b"
+    }
+  ],
+  "scope": "Tall data-tray/sidebar CSS candidate; cleared persisted URL retaining authored caption and all geometry. Product native print preview and checked standalone print snapshot; physical print dialog suppressed in test only and Chromium generated PDFs using actual CSS. A4 page density and bounding box stable by locale, no physical print."
+}
