@@ -1,0 +1,37 @@
+{
+  "testedVersion": "741.0.0 local candidate only",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Native Chromium same portfolio on two pages. Copy existing vector on page A in English, open an existing blank page B, switch UI to FA, verified clipboard survives, app right-click Paste inserts exact geometry with new ID and only destination revision changes. Source page and object unchanged in SQLite and native reopened page. Local combined menu candidate only.",
+  "screenshotSha256": "d54ecd8b0c837386c9889668385898eae241ce497c27f457330edf29a0a55dc8",
+  "task": "I18N-FR-164",
+  "checkpoint": "I18N-FR-164xp",
+  "relatedTasks": [
+    "I18N-FR-188",
+    "I18N-FR-189"
+  ],
+  "observedRemoteMain": "ca46cdc424a70013b60753f9959ac04a09cbe381",
+  "publication": "LOCAL_CANDIDATE_ONLY; no product/source publication, version bump or deployment. Task statuses intentionally unchanged.",
+  "candidatePatchSha256": "068d114fd27ea3bdeb15d4cb731be95dded4b4976ab63b0107402f4db333bb35",
+  "separateStockObservation": {
+    "testedVersion": "741.0.0",
+    "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+    "before": [
+      1051,
+      3
+    ],
+    "after": [
+      null,
+      null
+    ],
+    "observedRequests": [
+      [
+        "PUT",
+        "/api/v1/workspace",
+        200
+      ]
+    ],
+    "originalContentUnchangedViaWorkspaceProjection": true,
+    "scope": "On exact stock, add blank page after successfully saving a vector in original page, then inspect independent synthetic SQLite. Original canonical content stays byte-equivalent as JSON via workspace projection, but the per-page SQLite row no longer holds the prior standalone PagePayload or PageRevision. This verifies existing storage behavior only, not lost data or established concurrency impact.",
+    "screenshotSha256": "c8a6e9c67d423c38001312aa3a8fc0caa48b86fff514707218b31245c4535056"
+  }
+}
