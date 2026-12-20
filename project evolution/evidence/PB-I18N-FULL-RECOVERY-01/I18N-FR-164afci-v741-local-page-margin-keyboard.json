@@ -1,0 +1,63 @@
+{
+  "checkpoint": "afci",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testOutcome": "PASS_LOCAL_CANDIDATE",
+  "sourceReleased": false,
+  "candidatePatchSha256": "eb4913f07b60a0b3becbdc54a367d2de4b37e7e44b5a2efd3751b7af7e22474e",
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Native unpublished candidate: ArrowUp edits EN horizontal 48→49, ArrowDown edits FA vertical 48→47. Exactly one PUT each, only intended override, and actual reset controls restore inheritance rather than persisting the old number.",
+  "shots": [
+    {
+      "lang": "en",
+      "key": "margin",
+      "value": 49,
+      "photo": "page-margin-keyboard-en.png",
+      "photoSha256": "3328164aae2e9791dc3cb5bbe45965fdf3feb99ae43858e7de3103c75f112cbb"
+    },
+    {
+      "lang": "fa",
+      "key": "verticalMargin",
+      "value": 47,
+      "photo": "page-margin-keyboard-fa.png",
+      "photoSha256": "989cfc040a27c1392beef8f6738afc8559b7b5f3a4342ad9b94669a439229777"
+    }
+  ],
+  "stockComparison": [
+    {
+      "lang": "en",
+      "observed": {
+        "value": "48",
+        "dbChanged": true,
+        "responses": [
+          [
+            "PUT",
+            "/api/v1/pages",
+            200
+          ]
+        ],
+        "sqliteOverrides": {
+          "margin": 48
+        }
+      },
+      "photo": "en-stock.png",
+      "sha256": "4093d280ca85d0cf23de3239940df99cf5af5dd7b7281ad99ce9fb6c808ae033"
+    },
+    {
+      "lang": "fa",
+      "observed": {
+        "value": "48",
+        "dbChanged": false,
+        "responses": [],
+        "sqliteOverrides": {
+          "margin": 48,
+          "verticalMargin": 48
+        }
+      },
+      "photo": "fa-stock.png",
+      "sha256": "9f30289b505d8dbd8dec1062265ef3aafed6fee5ea90cfc785121145a7aef809"
+    }
+  ],
+  "stockDiskFinding": "Arrow keys did not change numeric value; focus exit could save a default override."
+}
