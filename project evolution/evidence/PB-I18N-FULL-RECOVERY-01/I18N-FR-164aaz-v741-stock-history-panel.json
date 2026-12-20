@@ -1,0 +1,41 @@
+{
+  "checkpoint": "aaz",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Real stock EN and FA History panel, capture history summary and labels with synthetic two-layer, two-object fixture; no write when switching locales. Actual history selection rewinds last object then restores same exact rows in SQLite. No global localization verdict.",
+  "cases": [
+    {
+      "locale": "en",
+      "steps": [
+        "0\nStart of history",
+        "1\nChange layers",
+        "2\nChange layers",
+        "3\nAdd خط جدید",
+        "4\nAdd خط جدید"
+      ],
+      "historyScope": "History for this page is kept for this session only. The last 100 edits are recorded; zoom and pan are not.",
+      "historyCounts": "4 steps applied · 0 available to redo",
+      "screenshot": "stock-history-panel-en.png",
+      "screenshotSha256": "904a0d99f1b59f773b29337ac609e15742724905b732f728ddc4cd4f452ca71c",
+      "sqliteUnchanged": true
+    },
+    {
+      "locale": "fa",
+      "steps": [
+        "0\nآغاز تاریخچه",
+        "1\nتغییر لایه‌ها",
+        "2\nتغییر لایه‌ها",
+        "3\nافزودن خط جدید",
+        "4\nافزودن خط جدید"
+      ],
+      "historyScope": "تاریخچهٔ همین صفحه فقط تا پایان جلسهٔ جاری نگهداری می‌شود. ۱۰۰ تغییر اخیر؛ Zoom و Pan ثبت نمی‌شوند.",
+      "historyCounts": "4 مرحله انجام‌شده · 0 مرحله قابل انجام دوباره",
+      "screenshot": "stock-history-panel-fa.png",
+      "screenshotSha256": "5ecc5702a095f2b9804cd00d005315354b9bcb33c73e5c13bc56cef1906a4ca6",
+      "sqliteUnchanged": true
+    }
+  ],
+  "historyStepNavigationVerified": true
+}
