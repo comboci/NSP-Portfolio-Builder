@@ -1,0 +1,45 @@
+{
+  "checkpoint": "aan",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "sourceReleased": false,
+  "candidate": "r7-local-count-phrasing",
+  "scope": "Native candidate dialog scope text for empty and two-object layers in both locales. Counts independently verified in synthetic SQLite; each Escape leaves exact original state and restores focus.",
+  "cases": [
+    {
+      "locale": "en",
+      "actualLayerObjectCount": 0,
+      "dialogText": "Confirm action\nDelete layer “Layer 2”?\nCancel\nDelete",
+      "unchangedSQLite": true,
+      "screenshot": "layer-modal-count-en-0.png",
+      "screenshotSha256": "806eb962558ef749528a22b0853161436da9a30818447c935a98c59f379bd415"
+    },
+    {
+      "locale": "en",
+      "actualLayerObjectCount": 2,
+      "dialogText": "Confirm action\nDelete layer “Layer 3” and its 2 objects?\nCancel\nDelete",
+      "unchangedSQLite": true,
+      "screenshot": "layer-modal-count-en-1.png",
+      "screenshotSha256": "a73a9df21e0ff1d0ea37b8d702823dbd539e25959e91b47e8b38925db5d421ec"
+    },
+    {
+      "locale": "fa",
+      "actualLayerObjectCount": 0,
+      "dialogText": "تأیید عملیات\nلایه «لایهٔ ۲» حذف شود؟\nانصراف\nحذف",
+      "unchangedSQLite": true,
+      "screenshot": "layer-modal-count-fa-0.png",
+      "screenshotSha256": "73b70f9bbe2d926338fb05e189cc09c12f7a9708bc2075db6bd26b360d2ed21a"
+    },
+    {
+      "locale": "fa",
+      "actualLayerObjectCount": 2,
+      "dialogText": "تأیید عملیات\nلایه «لایهٔ ۳» و ۲ آبجکت آن حذف شوند؟\nانصراف\nحذف",
+      "unchangedSQLite": true,
+      "screenshot": "layer-modal-count-fa-1.png",
+      "screenshotSha256": "9e384b18e04df6ef1d6053d87367ba4e55e324765dbbc677c9776b0e76283963"
+    }
+  ],
+  "candidatePatchSha256": "56acd4a898219c26791ef0d7d4f9ac92c5d7a0a539b6ca5061a54ad18e70c8a1"
+}
