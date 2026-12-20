@@ -415,12 +415,19 @@
  }
  async function moveTemplate(id){
   if(!allowed())return;const t=templates().find(x=>x.id===id);if(!t)return;
-  const options=groups();
-  const englishPrompt=V.ui?.templateWorkflowText?.('move-group',{groups:options.map(g=>groupPath(g.id,true).join(' / '))});
-  const pick=prompt(englishPrompt??('قالب به کدام گروه منتقل شود؟\n'+options.map((g,i)=>(i+1)+' — '+groupPath(g.id).join(' / ')).join('\n')),
-   String(Math.max(1,options.findIndex(g=>g.id===t.categoryId)+1)));
+  // The prompt display follows the locale, while the ordinal always maps to the
+  // same captured destination ID. Authored group names are not translated.
+  const options=groups().map(g=>({id:g.id,fa:groupPath(g.id).join(' / '),en:groupPath(g.id,true).join(' / ')}));
+  const fa='قالب به کدام گروه منتقل شود؟\n'+options.map((g,i)=>(i+1)+' — '+g.fa).join('\n');
+  const en='Move the template to which group?\n'+options.map((g,i)=>(i+1)+' — '+g.en).join('\n');
+  const initial=String(Math.max(1,options.findIndex(g=>g.id===t.categoryId)+1)),originalCategory=t.categoryId;
+  const pick=V.ui?.promptAsync
+   ? await V.ui.promptAsync('قالب به کدام گروه منتقل شود؟',initial,{localizedMessage:{en,fa}})
+   : prompt(V.ui?.templateWorkflowText?.('move-group',{groups:options.map(g=>g.en)})??fa,initial);
   if(pick===null)return;
-  const g=options[Number(pick)-1];if(!g)return alert('گروه معتبر نیست.');
+  const selected=options[Number(pick)-1],g=selected&&group(selected.id);
+  if(!g)return alert('گروه معتبر نیست.');
+  if(!allowed()||templates().find(x=>x.id===id)!==t||t.categoryId!==originalCategory)return;
   const previous=t.categoryId;t.categoryId=g.id;
   if(await persist(()=>{t.categoryId=previous;})){filter=g.id;expandToGroup(g.id);render();}
  }
