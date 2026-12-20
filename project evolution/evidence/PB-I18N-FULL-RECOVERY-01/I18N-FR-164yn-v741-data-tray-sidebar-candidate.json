@@ -1,0 +1,86 @@
+{
+  "baseProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "publication": "local-only source; evidence only in repository",
+  "patchSha256": "eaab03a8bc1074cf9c5c5d96e17dd93fbd747171755b2ca74d94ef612ebad4c4",
+  "applyCheck": true,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "desktopAndMobile": {
+    "publication": "local-only",
+    "baseProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+    "actualBrowser": true,
+    "scope": "Expand Data Contexts with native keyboard End on its separator, click Catalog menu with fully expanded tray in EN/FA, verify physical non-overlap and mobile drawer with full-width tray. No product mutation.",
+    "cases": [
+      {
+        "locale": "en",
+        "trayHeight": 346,
+        "geometry": {
+          "x": 114.5,
+          "y": 743.5,
+          "hitTray": false,
+          "hitMenu": true,
+          "tray": [
+            230,
+            1366,
+            422
+          ],
+          "menu": [
+            4,
+            225,
+            721
+          ]
+        },
+        "actualMenuClickWithTallTray": true,
+        "trayMeetsButDoesNotOverlapSidebar": true,
+        "screenshot": "tray-sidebar-fixed-en.png",
+        "screenshotSha256": "ad817842a12c485ca6fd3b47441fd50d86fab1142998fe0a40ba565040f76d5b"
+      },
+      {
+        "locale": "fa",
+        "trayHeight": 346,
+        "geometry": {
+          "x": 1251.5,
+          "y": 743.5,
+          "hitTray": false,
+          "hitMenu": true,
+          "tray": [
+            0,
+            1136,
+            422
+          ],
+          "menu": [
+            1141,
+            1362,
+            721
+          ]
+        },
+        "actualMenuClickWithTallTray": true,
+        "trayMeetsButDoesNotOverlapSidebar": true,
+        "screenshot": "tray-sidebar-fixed-fa.png",
+        "screenshotSha256": "b7fd0e77e9172db602dc5aa9f153ead5e77f0df573bbc91e7125f2f6b318b281"
+      }
+    ]
+  },
+  "autoPeekSettled": {
+    "publication": "local-only",
+    "baseProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+    "actualBrowser": true,
+    "scope": "Live sidebar auto-hide/hover expansion in EN and FA; tray starts at the same physical edge under collapsed and expanded layouts; no SQLite writes.",
+    "cases": [
+      {
+        "locale": "en",
+        "reservedCollapsed": 60,
+        "reservedAutoPeek": 229,
+        "shot": "tray-sidebar-hover-en.png",
+        "sha256": "aaaa14607cac2e3290f276aa2d50cc00b9a33afcf7bacffd5da5a8128e8aefb3"
+      },
+      {
+        "locale": "fa",
+        "reservedCollapsed": 60,
+        "reservedAutoPeek": 230,
+        "shot": "tray-sidebar-hover-fa.png",
+        "sha256": "071fb782df192c55593b2c4a7cb454dc5151738ad2be7b7e688bab58cd534ed4"
+      }
+    ]
+  }
+}
