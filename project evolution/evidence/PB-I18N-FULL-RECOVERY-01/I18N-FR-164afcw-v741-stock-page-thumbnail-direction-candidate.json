@@ -1,0 +1,89 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afcw",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "sourceReleased": false,
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Local candidate real Pages thumbnails: two distinct rows through EN/FA/EN, extract rendered visual positions and CSS direction of each ordinal, dot, and system default page title. No writes on locale switches. Aggregate not closed.",
+  "cases": [
+    {
+      "locale": "en",
+      "rows": [
+        {
+          "direction": "ltr",
+          "ordinal": "1. ",
+          "title": "Page 1",
+          "ordinalX": 1205,
+          "dotX": 1211.109375,
+          "titleX": 1217.234375,
+          "pageId": "25e64d40-d371-410c-b062-b25ff439eee9"
+        },
+        {
+          "direction": "ltr",
+          "ordinal": "2. ",
+          "title": "Page 2",
+          "ordinalX": 1205,
+          "dotX": 1211.109375,
+          "titleX": 1217.234375,
+          "pageId": "a11c3c35-518f-4880-95b1-7bbe2c900eb0"
+        }
+      ],
+      "screenshot": "pages-en.png",
+      "photoSha256": "9b99b0bbb0b3a1556a3e08e7ae8f866643584cb2195e138ef081275449cd1707"
+    },
+    {
+      "locale": "fa",
+      "rows": [
+        {
+          "direction": "rtl",
+          "ordinal": "1. ",
+          "title": "صفحه 1",
+          "ordinalX": 1096.875,
+          "dotX": 1093.796875,
+          "titleX": 1054.5625,
+          "pageId": "25e64d40-d371-410c-b062-b25ff439eee9"
+        },
+        {
+          "direction": "rtl",
+          "ordinal": "2. ",
+          "title": "صفحه 2",
+          "ordinalX": 1096.875,
+          "dotX": 1093.796875,
+          "titleX": 1054.5625,
+          "pageId": "a11c3c35-518f-4880-95b1-7bbe2c900eb0"
+        }
+      ],
+      "screenshot": "pages-fa.png",
+      "photoSha256": "a633c1865a2096d3d030141df26c867c2115e811b174261602986383d2c8f931"
+    },
+    {
+      "locale": "en-again",
+      "rows": [
+        {
+          "direction": "ltr",
+          "ordinal": "1. ",
+          "title": "Page 1",
+          "ordinalX": 1205,
+          "dotX": 1211.109375,
+          "titleX": 1217.234375,
+          "pageId": "25e64d40-d371-410c-b062-b25ff439eee9"
+        },
+        {
+          "direction": "ltr",
+          "ordinal": "2. ",
+          "title": "Page 2",
+          "ordinalX": 1205,
+          "dotX": 1211.109375,
+          "titleX": 1217.234375,
+          "pageId": "a11c3c35-518f-4880-95b1-7bbe2c900eb0"
+        }
+      ],
+      "screenshot": "pages-en-again.png",
+      "photoSha256": "ee8b2ff9d5a2984ee59b84e9c039aaa67ea2da5eea56bac4333a5ebdc63b158c"
+    }
+  ],
+  "chromium": "156.0.8078.149",
+  "candidatePatchSha256": "d9c8d16f5997e051414b3523f9f809727c081cd8c9a4b78371163855a874961f",
+  "exactSqliteUnchangedOnSwitch": true
+}
