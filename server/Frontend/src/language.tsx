@@ -2413,7 +2413,7 @@ function translateTools(host:HTMLElement,en:boolean){
      :en&&el instanceof HTMLElement&&el.matches(layerEye)
      ?(el.getAttribute('aria-pressed')==='true'?'Hide ':'Show ')+(attr==='title'?'layer':el.hasAttribute('data-pb-layer-system-default')?'default layer':el.dataset.pbLayerGeneratedEn??el.dataset.pbLayerCaption??'layer')
      :en&&attr==='aria-label'&&el instanceof HTMLElement&&el.hasAttribute('data-pb-portfolio-more')
-     ?'More portfolio actions: '+(el.dataset.pbPortfolioMore??'')
+     ?'More portfolio actions: '+(el.dataset.pbPortfolioMoreEn??el.dataset.pbPortfolioMore??'')
      :en&&attr==='aria-label'&&el.matches(designerA11y)?designerA11yEn.get(value)??value
      :en&&attr==='aria-label'&&el.matches('.v222-explorer [data-pb-v222-folder-label]')
       ?t('عملیات پوشه')+' — '+(el.getAttribute('data-pb-v222-folder-label')??'')

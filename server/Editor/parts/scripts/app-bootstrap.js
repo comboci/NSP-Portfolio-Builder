@@ -2378,6 +2378,7 @@ function v76Projects(){
      const pages=Array.isArray(pf.pages)?pf.pages:[];
      const pagesExpanded=v243ExpandedPortfolios.has(v243PortfolioKey(project.id,pf.id));
      const panelId=v285PortfolioPanelId(project.id,pf.id);
+     const englishPortfolioName=pbEnglishDefaultName('portfolio',pf.id,pf.name,pf.pbDefaultName);
      return '<div class="v223-pf-item"><div class="v223-pf-top v272-pf-row" onclick="'+toggleRow+'" ondblclick="'+doubleRow+'">'+
       '<button type="button" id="'+esc(panelId+'-toggle')+'" class="v223-pf-open v272-pf-header" onclick="'+toggle+'" aria-expanded="'+pagesExpanded+'" aria-controls="'+esc(panelId)+'" title="یک کلیک: باز / بسته کردن فهرست صفحات؛ دوبار کلیک: ورود به طراح پورتفولیو">'+
       '<span class="v243-pf-toggle" aria-hidden="true">'+(pagesExpanded?'▾':'▸')+'</span>'+v225Icon('portfolio')+
@@ -2385,7 +2386,7 @@ function v76Projects(){
       '<div class="v258-pf-actions">'+
       '<button type="button" class="btn" onclick="'+edit+'" title="باز کردن پورتفولیو در طراح صفحات">باز کردن</button>'+
       '<button type="button" class="btn danger" onclick="'+link('v77DeletePortfolio',project.id,pf.id)+'">حذف</button>'+
-      '<details class="v223-pf-tools"><summary data-pb-portfolio-export-focus-key="'+esc(v243PortfolioKey(project.id,pf.id))+'" data-pb-portfolio-more="'+esc(pf.name)+'" aria-label="سایر عملیات پورتفولیو '+esc(pf.name)+'">•••</summary><div class="v223-pf-menu">'+
+      '<details class="v223-pf-tools"><summary data-pb-portfolio-export-focus-key="'+esc(v243PortfolioKey(project.id,pf.id))+'" data-pb-portfolio-more="'+esc(pf.name)+'"'+(englishPortfolioName?' data-pb-portfolio-more-en="'+esc(englishPortfolioName)+'"':'')+' aria-label="سایر عملیات پورتفولیو '+esc(pf.name)+'">•••</summary><div class="v223-pf-menu">'+
       '<button type="button" onclick="'+link('v77RenamePortfolio',project.id,pf.id)+'">تغییر نام</button>'+
       '<button type="button" onclick="'+link('v77CopyPortfolio',project.id,pf.id)+'">کپی</button>'+
       '<button type="button" onclick="'+link('v111ExportPortfolio',project.id,pf.id)+'">خروجی پورتفولیو</button>'+
