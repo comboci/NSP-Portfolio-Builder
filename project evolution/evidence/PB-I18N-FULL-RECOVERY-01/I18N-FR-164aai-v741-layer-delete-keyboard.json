@@ -1,0 +1,52 @@
+{
+  "checkpoint": "aai",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Real keyboard on stock layer-delete confirmation EN and FA; enter opens, keyboard Tab and Escape observed, real cancel fallback, synthetic SQLite unchanged. No confirmation of deletion.",
+  "cases": [
+    {
+      "locale": "en",
+      "initialFocus": {
+        "tag": "BUTTON",
+        "text": "Delete",
+        "withinConfirmation": false
+      },
+      "tabFocus": {
+        "tag": "BUTTON",
+        "text": "◉",
+        "withinConfirmation": false
+      },
+      "escapedClosed": false,
+      "focusAfterEscape": {
+        "tag": "BUTTON",
+        "text": "◉",
+        "withinConfirmation": false
+      },
+      "screenshot": "v741-layer-keyboard-escape-en.png",
+      "screenshotSha256": "35c3912e3c06937b04eae11b34924def4f52c8fe7bebb6a7618862b925ee4761"
+    },
+    {
+      "locale": "fa",
+      "initialFocus": {
+        "tag": "BUTTON",
+        "text": "حذف",
+        "withinConfirmation": false
+      },
+      "tabFocus": {
+        "tag": "BUTTON",
+        "text": "◉",
+        "withinConfirmation": false
+      },
+      "escapedClosed": false,
+      "focusAfterEscape": {
+        "tag": "BUTTON",
+        "text": "◉",
+        "withinConfirmation": false
+      },
+      "screenshot": "v741-layer-keyboard-escape-fa.png",
+      "screenshotSha256": "a34c0570b6bed49cf3ada35d6dfc6aa1bd70bcae6de818e0ff679d11c0949d5d"
+    }
+  ]
+}
