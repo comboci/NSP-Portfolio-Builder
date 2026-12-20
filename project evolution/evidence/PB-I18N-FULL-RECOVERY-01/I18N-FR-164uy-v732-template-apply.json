@@ -1,0 +1,57 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "732.0.0",
+  "v731Baseline": "08f73a4e70fb50740c357d5ffc33f743479ae7a5",
+  "chromium": "156.0.8078.149",
+  "confirmationText": {
+    "en": "Apply template “Apply test — قالب آزمایشی” to page “Page 1” in portfolio “پورتفولیوی اصلی”?\nIndependent objects on the page will be kept.",
+    "fa": "قالب «Apply test — قالب آزمایشی» روی صفحه «صفحه 1» در پورتفولیوی «پورتفولیوی اصلی» اعمال شود؟\nعناصر مستقل صفحه حفظ خواهند شد."
+  },
+  "cancelNoWrite": true,
+  "independentObjectPreservedExactly": true,
+  "templateObjectApplied": true,
+  "pageIdPreserved": "b7c80ee2-5ccc-4dd7-bb4b-ae427d5c6b27",
+  "independentObjectId": "1a7fed11-8469-4488-9ef0-fab350c99647",
+  "scope": "Live locale change during real Template Designer apply-to-page modal. Cancel no writes; explicit apply preserves independent vector object and adds only template text in isolated SQLite.",
+  "screenshots": [
+    {
+      "file": "v732-template-apply-en.png",
+      "sha256": "44cc5ecd180d82567428d2ceb06432db95674591808430eeaf5a5f126536ef93"
+    },
+    {
+      "file": "v732-template-apply-fa.png",
+      "sha256": "422c114c446f71552d2687642e30f00beff71d912f0eb79f490075467196052e"
+    }
+  ],
+  "productCommit": "a9e3e89784fd12f30bf16a6f80262977b8ae8291",
+  "tree": "58c87ceb267d8e3d40ec6291c0b4713665286ba1",
+  "build": {
+    "configuration": "Release",
+    "errors": 0,
+    "exitCode": 0
+  },
+  "knownRegressionBefore": "V731 apply-template confirmation showed all English system guidance after switching live to Persian, even though editor direction changed.",
+  "baselineAssets": [
+    {
+      "file": "v731-template-apply-confirm-baseline-fa.png",
+      "sha256": "7519695dff6f46a0a11064b27a312398ed00bf8617ff7a987ff559fbde4d5d4f"
+    },
+    {
+      "file": "v731-template-apply-observation.json",
+      "sha256": "10e805b0c6d865d646e6a9ba387f88d777a9e5b2ba43d3d6b6ac5a263b30ad1a"
+    }
+  ],
+  "separateGroupMoveRegression": {
+    "localizedMovePrompt": {
+      "en": "Move group “Movable group — زیرگروه آزمایشی” under which group?\n1 — Template groups (root)\n2 — Cover\n3 — Table of Contents\n4 — Introduction\n5 — Projects\n6 — Gallery\n7 — Closing Page\n8 — Other",
+      "fa": "انتقال «Movable group — زیرگروه آزمایشی» به زیر کدام گروه؟\n1 — گروه‌بندی قالب‌ها (ریشه)\n2 — جلد\n3 — فهرست\n4 — معرفی\n5 — پروژه‌ها\n6 — گالری\n7 — صفحه پایانی\n8 — سایر"
+    },
+    "draftIndexPreserved": true,
+    "cancelNoWrite": true,
+    "sourceParent": "about",
+    "destinationParent": "gallery",
+    "onlyTargetGroupParentChanged": true,
+    "descendantExcludedInBothLocales": true
+  }
+}
