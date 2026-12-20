@@ -1,0 +1,30 @@
+{
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "evidenceParent": "b4d36f25f09300b81020c26dab3162f7b91cd067",
+  "noWritesAfterSetup": true,
+  "cases": [
+    {
+      "locale": "en",
+      "count": "0 errors, 1 warning",
+      "tip": "Warning, page 1: ",
+      "shot": "v741-margin-preflight-warning-en.png",
+      "shotSha256": "97c0736edcc787ed1c3cd6948c3ed3c4c4bbcaef9c5a6644d577d34d76c564d0"
+    },
+    {
+      "locale": "fa",
+      "count": "۰ خطا، ۱ هشدار",
+      "tip": "هشدار، صفحه ۱: ",
+      "shot": "v741-margin-preflight-warning-fa.png",
+      "shotSha256": "70c44e9ad81c64808093885d3f813136de2cb632d3e8613483f69de4b8688aaa"
+    }
+  ],
+  "scope": "Published V741, isolated native chromium, synthetic rectangle placed at X=1, no physical print, unchanged SQLite after arrangement.",
+  "result": "PASS for severity counts and warning geometry sentence in EN/FA. FAIL for translation coverage of the fresh system-generated rectangle label, retained Persian inside the otherwise English warning. Portfolio seed name is a separately tracked gap.",
+  "observedEnglishWarning": "Warning, page 1: Object “مستطیل جدید” extends into the 10 mm safe margin.",
+  "source": [
+    "server/Editor/parts/scripts/editor-engine.js:2056 names fresh rectangles",
+    "server/Editor/parts/scripts/v82-print-preflight.js:161–184 interpolates object label",
+    "server/Frontend/src/legacy-surface.tsx:346–378 presents the localized sentence but keeps object label"
+  ]
+}
