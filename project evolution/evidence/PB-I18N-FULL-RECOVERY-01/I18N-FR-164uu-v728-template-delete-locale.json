@@ -1,0 +1,93 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "728.0.0",
+  "v727Baseline": "1a46ab431824c3536bed7ee96871cdd6f10dface",
+  "chromium": "156.0.8078.149",
+  "confirmationTitles": {
+    "en": "Delete empty group “Disposable group — زیرگروه آزمایشی”?",
+    "fa": "گروه خالی «Disposable group — زیرگروه آزمایشی» حذف شود؟"
+  },
+  "authoredTitleUnchanged": true,
+  "cancelNoWrite": true,
+  "nonemptyParentDeleteRejected": true,
+  "explicitDeleteRemovedOnlySyntheticGroup": true,
+  "removedId": "c546d520-6b4d-4eba-bee1-01a824a3722f",
+  "preservedParent": "about",
+  "scope": "Delete confirmation on an empty synthetic subgroup. Both languages during a live switch; explicit cancel and confirm with isolated SQLite.",
+  "screenshots": [
+    {
+      "file": "v728-template-group-delete-en.png",
+      "sha256": "7fbb7f7a9d4f572aa351cf325ca12a223284f929b2a34a521a72cc5cb595ccbe"
+    },
+    {
+      "file": "v728-template-group-delete-fa.png",
+      "sha256": "cb8d80c1db14ec8f259122c4e4d3351aa06b4e383433015cda5f699b9e592000"
+    },
+    {
+      "file": "v728-template-group-after-delete-fa.png",
+      "sha256": "73906c56a7d5273c6445e431a1a8d161a3ec9813398448ae8cf0f51eb30e6651"
+    }
+  ],
+  "productCommit": "080b018a2adc9117f118a404c214e4ca0417668f",
+  "tree": "f9abc47be6c1e0c12ac5e07868bbfd275c3aaa12",
+  "build": {
+    "configuration": "Release",
+    "errors": 0,
+    "exitCode": 0
+  },
+  "knownRegressionBefore": "When changing EN to FA while the deletion confirmation is open, English \"empty group\" remains in the Persian system prompt. Confirm and cancel were still guarded in that baseline.",
+  "baselineAssets": [
+    {
+      "file": "v727-template-group-delete-fa.png",
+      "sha256": "f20ebd9b576630a10dbb348e2b7bafdcda80909268bfb83bf3b4d8222e368b87"
+    },
+    {
+      "file": "v727-template-delete-before-observation.json",
+      "sha256": "5fdf8823cbed1758e82864dd499e3918e7550a29da3a8cb9c7ee4db1ca7faf0c"
+    }
+  ],
+  "regressions": {
+    "templateGroupPrompt": {
+      "interfaceTitles": {
+        "en": [
+          "Enter value"
+        ],
+        "fa": [
+          "ورود مقدار"
+        ]
+      },
+      "draftPreservedThroughLanguageSwitches": true,
+      "cancelNoWrite": true,
+      "confirmedGroup": {
+        "id": "be3b1f7e-87c1-411e-9115-f3169f6f6e3f",
+        "name": "Synthetic subgroup — زیرگروه اختصاصی",
+        "parentId": "about"
+      }
+    },
+    "newQueryDiscard": [
+      {
+        "locale": "en",
+        "draftRetainedAfterContinue": true,
+        "discardReturnsToList": true,
+        "focusReturnedToNewQuery": true,
+        "focusSnapshot": {
+          "shadow": "<button aria-label=\"New query\" type=\"button\" class=\"ant-btn css-aixxtf ant-btn-primary ant-btn-color-primary ant-btn-variant-solid\"><div style=\"position: absolute; left: 0px; top: 0px;\"></div><span cl",
+          "document": "DIV"
+        },
+        "closeWithoutChangesRestoresFocus": true
+      },
+      {
+        "locale": "fa",
+        "draftRetainedAfterContinue": true,
+        "discardReturnsToList": true,
+        "focusReturnedToNewQuery": true,
+        "focusSnapshot": {
+          "shadow": "<button aria-label=\"کوئری جدید\" type=\"button\" class=\"ant-btn css-aixxtf ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-rtl\"><div style=\"position: absolute; left: 0px; top: 0px;\"><",
+          "document": "DIV"
+        },
+        "closeWithoutChangesRestoresFocus": true
+      }
+    ]
+  }
+}
