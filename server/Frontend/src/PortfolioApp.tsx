@@ -67,7 +67,7 @@ function Dashboard({runtime}:{runtime:PortfolioRuntime}){
  return <><Typography.Title level={2}>{t('داشبورد پورتفولیو')}</Typography.Title><div className="pb-statistics">
   {[[t('پروژه‌ها'),projects.length],[t('پورتفولیوها'),portfolios.length],[t('صفحه‌ها'),pages.length],[t('قالب‌ها'),(workspace.templates||[]).length]].map(([label,value])=><Statistic key={String(label)} title={label} value={value} formatter={n=>numberFormat.format(Number(n))}/>)}</div>
   <Typography.Title level={4}>{t('ادامهٔ کار')}</Typography.Title><Space wrap><Button type="primary" icon={<FolderOpenOutlined aria-hidden="true"/>} onClick={()=>void runtime.navigate('v76projects')}>{t('پروژه‌ها و پورتفولیوها')}</Button><Button onClick={()=>void runtime.navigate('v137library')}>{t('کتابخانه قالب‌ها')}</Button><Button onClick={()=>void runtime.navigate('v355-data-profiles')}>{t('کوئری‌ها')}</Button></Space>
-  <Typography.Paragraph className="pb-intro">{t('داده‌ها و طرح سند از Workspace جاری خوانده می‌شوند. مختصات سند، ابعاد چاپ و اتصال‌های داده با تغییر اندازهٔ نمایشگر تغییر نمی‌کنند.')}</Typography.Paragraph>
+  <Typography.Paragraph className="pb-intro">{t('داده‌ها و طرح سند از فضای کاری جاری خوانده می‌شوند. مختصات سند، ابعاد چاپ و اتصال‌های داده با تغییر اندازهٔ نمایشگر تغییر نمی‌کنند.')}</Typography.Paragraph>
  </>;
 }
 // rc-menu looks up keyboard targets in document, outside this app's shadow root.
