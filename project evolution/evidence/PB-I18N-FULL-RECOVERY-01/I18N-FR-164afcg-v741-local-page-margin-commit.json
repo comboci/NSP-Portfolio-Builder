@@ -1,0 +1,177 @@
+{
+  "checkpoint": "afcg",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "localCandidate": true,
+  "trace": {
+    "initial": 48.0,
+    "firstDown": {
+      "value": 47.0,
+      "beforeBlur": 47.0,
+      "writes": true,
+      "sqliteOverrides": {
+        "margin": 47
+      },
+      "responses": [
+        [
+          "PUT",
+          "/api/v1/pages",
+          200
+        ]
+      ],
+      "events": [
+        [
+          "pointerdown",
+          null,
+          null,
+          null,
+          true
+        ],
+        [
+          "mousedown",
+          null,
+          null,
+          null,
+          true
+        ],
+        [
+          "input",
+          null,
+          null,
+          "47",
+          false
+        ],
+        [
+          "input",
+          null,
+          null,
+          "47",
+          false
+        ],
+        [
+          "change",
+          null,
+          null,
+          "47",
+          false
+        ]
+      ]
+    },
+    "thenUp": {
+      "value": 48.0,
+      "beforeBlur": 48.0,
+      "writes": true,
+      "sqliteOverrides": {
+        "margin": 48
+      },
+      "responses": [
+        [
+          "PUT",
+          "/api/v1/pages",
+          200
+        ]
+      ],
+      "events": [
+        [
+          "pointerdown",
+          null,
+          null,
+          null,
+          true
+        ],
+        [
+          "mousedown",
+          null,
+          null,
+          null,
+          true
+        ],
+        [
+          "input",
+          null,
+          null,
+          "48",
+          false
+        ],
+        [
+          "input",
+          null,
+          null,
+          "48",
+          false
+        ],
+        [
+          "change",
+          null,
+          null,
+          "48",
+          false
+        ]
+      ]
+    },
+    "thenDownAgain": {
+      "value": 47.0,
+      "beforeBlur": 47.0,
+      "writes": true,
+      "sqliteOverrides": {
+        "margin": 47
+      },
+      "responses": [
+        [
+          "PUT",
+          "/api/v1/pages",
+          200
+        ]
+      ],
+      "events": [
+        [
+          "pointerdown",
+          null,
+          null,
+          null,
+          true
+        ],
+        [
+          "mousedown",
+          null,
+          null,
+          null,
+          true
+        ],
+        [
+          "input",
+          null,
+          null,
+          "47",
+          false
+        ],
+        [
+          "input",
+          null,
+          null,
+          "47",
+          false
+        ],
+        [
+          "change",
+          null,
+          null,
+          "47",
+          false
+        ]
+      ]
+    },
+    "reloaded": 47.0,
+    "sqliteFinal": {
+      "margin": 47
+    }
+  },
+  "photo": "page-margin-step-sequence-local.png",
+  "photoSha256": "9c366bd4b7d5a0792eca661e1f3b1b382fd30a56f49e10246817639cb2a787fc",
+  "testOutcome": "PASS_LOCAL_CANDIDATE",
+  "sourceReleased": false,
+  "candidatePatchSha256": "aca09b5eb55487dd89ff778f061896ab4da875bbf816209116517a60fb5c9af1",
+  "scope": "Actual product in unpublished candidate. Scope only page margin fields. Sequential real pointer down/up/down updates horizontal exactly 48→47→48→47; vertical remains inherited. Three writes 200, no extra write, exact reopen. Adjacent formatting semantics and typed edge cases require independent follow-up."
+}
