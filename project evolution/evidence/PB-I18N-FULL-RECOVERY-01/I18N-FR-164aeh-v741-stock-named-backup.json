@@ -1,0 +1,32 @@
+{
+  "checkpoint": "aeh",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock Named Backup dialog, English keyboard cancel unchanged tables; Persian synthetic named backup via actual browser/API and read-only SQLite verifies exact workspace payload. Restore NOT_RUN.",
+  "cases": [
+    {
+      "language": "en",
+      "cancelledExactTablesUnchanged": true
+    },
+    {
+      "language": "fa",
+      "exactBackupName": "Audit backup آزمایشی fa",
+      "backupTable": "PB_Backup",
+      "backupRowSha256": "4fd120873dd070a502ddc93cac6ea64e73b610173e1ef3474103edfa3a60efcd",
+      "workspacePayloadMatchesBackup": true,
+      "http": [
+        [
+          "POST",
+          "/api/v1/backups",
+          200
+        ]
+      ]
+    }
+  ],
+  "photos": {
+    "named-backup-en.png": "b83e75c3d31214bcb77faab215a0182d6a10bcea144f256a080165a0967032da",
+    "named-backup-fa.png": "4a880715f535905a5261d5e6e4a1d42abb52e1a9afdd00edf547d43428555a39"
+  }
+}
