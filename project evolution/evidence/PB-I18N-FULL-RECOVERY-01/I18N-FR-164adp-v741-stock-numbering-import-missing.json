@@ -1,0 +1,38 @@
+{
+  "checkpoint": "adp",
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock real portfolio file import with valid referenced page but omitted/empty page-number catalog; rejects before publication and leaves SQLite intact, visible notice captured in English and Persian.",
+  "cases": [
+    {
+      "lang": "fa",
+      "missingCatalogInput": "empty",
+      "visibleNotice": "ورود یا نمایش پورتفولیو کامل نشد؛ وضعیت ذخیره و مقصد را بررسی کنید. Missing Page Number.",
+      "screenshot": "number-dependency-fa-empty.png",
+      "sha256": "fcd3f32b86f8fc753a4c97b61a42ccafa81483baae33a580d252b2eafa31b211"
+    },
+    {
+      "lang": "fa",
+      "missingCatalogInput": "absent",
+      "visibleNotice": "ورود یا نمایش پورتفولیو کامل نشد؛ وضعیت ذخیره و مقصد را بررسی کنید. Missing Page Number catalog.",
+      "screenshot": "number-dependency-fa-absent.png",
+      "sha256": "d290a9c2978d7e8fce80004d0b2586ea8d99971b27c7b6495d594272ae354105"
+    },
+    {
+      "lang": "en",
+      "missingCatalogInput": "empty",
+      "visibleNotice": "Could not import or display the portfolio. Check the save status and destination. Missing Page Number.",
+      "screenshot": "number-dependency-en-empty.png",
+      "sha256": "9e8f94f87eb0e08ef84244afffca06055a82114cc16bda5b7e21351735e7b10b"
+    },
+    {
+      "lang": "en",
+      "missingCatalogInput": "absent",
+      "visibleNotice": "Could not import or display the portfolio. Check the save status and destination. Missing Page Number catalog.",
+      "screenshot": "number-dependency-en-absent.png",
+      "sha256": "bfb539275cb9d6410fbbe820408fd0cad9e25df0b5cc0f9843f4caabdd27c7d3"
+    }
+  ]
+}
