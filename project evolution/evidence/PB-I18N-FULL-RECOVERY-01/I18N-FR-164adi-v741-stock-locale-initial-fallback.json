@@ -1,0 +1,99 @@
+{
+  "checkpoint": "adi",
+  "task": "I18N-FR-164",
+  "supporting": "I18N-FR-031",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock app initial startup with absent, invalid and explicit profile preferences in four isolated Chromium profiles. The isolated application host and portal carry the selected lang/dir. Outer HTML shell stays EN to preserve host isolation. Initial DOM observation is not first-paint timing. No Office connection.",
+  "cases": [
+    {
+      "syntheticPreference": null,
+      "initialDomBeforeAppObservation": {
+        "lang": "en",
+        "dir": "ltr"
+      },
+      "outerDocumentLanguage": {
+        "lang": "en",
+        "dir": "ltr"
+      },
+      "activeLanguage": {
+        "lang": "en",
+        "dir": "ltr"
+      },
+      "portal": {
+        "lang": "en",
+        "dir": "ltr"
+      },
+      "expected": "en",
+      "screenshot": "initial-language-0-en.png",
+      "sha256": "33420c268e43a3518b6b709267060086e45b6744af59844fdbe773914b5c941a"
+    },
+    {
+      "syntheticPreference": "overlong-unknown-language",
+      "initialDomBeforeAppObservation": {
+        "lang": "en",
+        "dir": "ltr"
+      },
+      "outerDocumentLanguage": {
+        "lang": "en",
+        "dir": "ltr"
+      },
+      "activeLanguage": {
+        "lang": "en",
+        "dir": "ltr"
+      },
+      "portal": {
+        "lang": "en",
+        "dir": "ltr"
+      },
+      "expected": "en",
+      "screenshot": "initial-language-1-en.png",
+      "sha256": "33420c268e43a3518b6b709267060086e45b6744af59844fdbe773914b5c941a"
+    },
+    {
+      "syntheticPreference": "fa",
+      "initialDomBeforeAppObservation": {
+        "lang": "en",
+        "dir": "ltr"
+      },
+      "outerDocumentLanguage": {
+        "lang": "en",
+        "dir": "ltr"
+      },
+      "activeLanguage": {
+        "lang": "fa",
+        "dir": "rtl"
+      },
+      "portal": {
+        "lang": "fa",
+        "dir": "rtl"
+      },
+      "expected": "fa",
+      "screenshot": "initial-language-2-fa.png",
+      "sha256": "66c6429f5a263c82706516eb5597c408a6181dd23c55c18f3f017f6b7ff8da36"
+    },
+    {
+      "syntheticPreference": "en",
+      "initialDomBeforeAppObservation": {
+        "lang": "en",
+        "dir": "ltr"
+      },
+      "outerDocumentLanguage": {
+        "lang": "en",
+        "dir": "ltr"
+      },
+      "activeLanguage": {
+        "lang": "en",
+        "dir": "ltr"
+      },
+      "portal": {
+        "lang": "en",
+        "dir": "ltr"
+      },
+      "expected": "en",
+      "screenshot": "initial-language-3-en.png",
+      "sha256": "33420c268e43a3518b6b709267060086e45b6744af59844fdbe773914b5c941a"
+    }
+  ]
+}
