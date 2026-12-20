@@ -1,0 +1,33 @@
+{
+  "testedVersion": "741.0.0 local candidate only",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Native Chromium with isolated real SQLite; open existing Page Properties panel from the blank-canvas menu EN and FA while a synthetic object was selected. Clear selection, not data. Exact same object and no SQLite writes. Independent from Paper Orientation patch.",
+  "cases": [
+    {
+      "locale": "en",
+      "previousObjectPanelTerminated": true,
+      "existingPaperControlsVisible": true,
+      "screenshot": "v741-blank-page-properties-en.png",
+      "screenshotSha256": "747d9c1a209e034bc662d186d1ac83aad95fb90a5dfb646d84684c3b3e3cae92"
+    },
+    {
+      "locale": "fa",
+      "previousObjectPanelTerminated": true,
+      "existingPaperControlsVisible": true,
+      "screenshot": "v741-blank-page-properties-fa.png",
+      "screenshotSha256": "9ac4178b80dee05554f09bf759d766ae456f34264661d3e53c68a5e50785e96e"
+    }
+  ],
+  "task": "I18N-FR-164",
+  "checkpoint": "I18N-FR-164xi",
+  "relatedTask": "I18N-FR-187",
+  "observedRemoteMain": "0afb8777aee78de8812a4a352e01092053f491ea",
+  "publication": "LOCAL_CANDIDATE_ONLY; no product/source publication, version bump or deployment. Task statuses intentionally unchanged.",
+  "patchSha256": "8278fd4c070fe864c089937f09d28092c257bad79bf173cb95b9803869aacd14",
+  "sourceFiles": [
+    "server/Editor/parts/scripts/v241-context-ui.js",
+    "server/Editor/parts/scripts/editor-engine.js",
+    "server/Frontend/src/language.tsx"
+  ],
+  "build": "Isolated 0 warnings, 0 errors; sealed output. Existing Page Properties dock reused and full page data unchanged. Actual English and Persian. Tests for the other blank commands are independent."
+}
