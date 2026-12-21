@@ -1,0 +1,118 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdlv",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Published V741, English designer. Native normal and Alt drag previews and Escape cancellation, normal pointer release committed via HTTP PUT /api/v1/pages 200. SQLite coordinates and actual Undo restored complete original object. Ctrl+S did not cause an additional write because pointer release had already saved. SQLite integrity verified. Reload and Alt pointer-release persistence NOT_RUN in this successful run; an earlier stock run with no settle delay showed the visual preview without a persisted move, but was not reproduced in the completed harness.",
+  "browser": "156.0.8078.129",
+  "englishAccessibility": "- group \"Smart guides and grid\":\n  - text: Smart guides and grid\n  - checkbox \"Smart alignment and spacing\"\n  - text: Smart alignment and spacing\n  - checkbox \"Snap to grid\" [checked]\n  - text: Snap to grid\n  - checkbox \"Show grid on canvas\" [checked]\n  - text: Show grid on canvas Grid spacing (mm)\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"Grid spacing (mm)\": \"5\"\n  - paragraph: These view settings apply only to this session and do not change the printout or project. Hold Alt while moving to temporarily turn off snapping.",
+  "stepCssPx": 14.166666666666666,
+  "pointerDeltaCssPx": [
+    41.41666666666666,
+    21
+  ],
+  "original": [
+    60,
+    80.92592592592592
+  ],
+  "normalEscape": {
+    "preview": [
+      102.5,
+      104.251
+    ],
+    "gridHighlights": 2,
+    "afterPointerUp": [
+      60,
+      80.9259
+    ],
+    "afterSqlite": [
+      60,
+      80.92592592592592
+    ],
+    "traffic": [],
+    "photo": "en-grid-snap-in-drag.png"
+  },
+  "altEscape": {
+    "preview": [
+      101.417,
+      101.926
+    ],
+    "gridHighlights": 0,
+    "afterPointerUp": [
+      60,
+      80.9259
+    ],
+    "afterSqlite": [
+      60,
+      80.92592592592592
+    ],
+    "traffic": [],
+    "photo": "en-grid-alt-in-drag.png"
+  },
+  "normalPointerUp": {
+    "preview": [
+      102.5,
+      104.251
+    ],
+    "gridHighlights": 2,
+    "afterPointerUp": [
+      102.5,
+      104.251
+    ],
+    "afterSqlite": [
+      102.5,
+      104.25084175084174
+    ],
+    "traffic": [
+      [
+        "PUT",
+        "http://127.0.0.1:18341/api/v1/pages",
+        200
+      ]
+    ],
+    "photo": "en-grid-snap-in-drag.png"
+  },
+  "afterIdle": {
+    "style": [
+      102.5,
+      104.251
+    ],
+    "sqlite": [
+      102.5,
+      104.25084175084174
+    ],
+    "traffic": [
+      [
+        "PUT",
+        "http://127.0.0.1:18341/api/v1/pages",
+        200
+      ]
+    ],
+    "labeledStorage": "saved"
+  },
+  "afterCtrlS": {
+    "style": [
+      102.5,
+      104.251
+    ],
+    "sqlite": [
+      102.5,
+      104.25084175084174
+    ],
+    "traffic": [
+      [
+        "PUT",
+        "http://127.0.0.1:18341/api/v1/pages",
+        200
+      ]
+    ]
+  },
+  "afterReopenOrUndo": [
+    60,
+    80.9259
+  ],
+  "exactUndoVerified": true,
+  "photoSha256": "e6cb877e5b275036a52cf068fd41d9ad52a899fb960da4a73924e4e2c2e07124",
+  "altPhotoSha256": "c81eb5e11fdafb1a6aa532c99dd78be1641d991345d9ee67ad78b3fa4177b400"
+}
