@@ -1,0 +1,73 @@
+{
+  "task": "I18N-FR-165",
+  "checkpoint": "afdpg-component-duplicate-draft-fa",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "STOCK_FUNCTIONAL_PASS_LOCALIZATION_FAIL",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Native FA/RTL published Hotel Names > Duplicate through real app dialog with Escape and named Enter. Cancel exact SQLite no-op. Confirm adds one independent NSP draft, not a Personal Component, keeps published registry source unchanged, no draft Copy or Insert, payload survives reload. Synthetic only, no publish/Office/push.",
+  "sourceRegistryCard": {
+    "text": "نام هتل‌ها · v1",
+    "status": "published",
+    "actions": [
+      [
+        "nsp-hotel-text",
+        "کپی"
+      ],
+      [
+        "nsp-hotel-text",
+        "درج در صفحه"
+      ],
+      [
+        "nsp-hotel-text",
+        "تکثیر"
+      ],
+      [
+        "nsp-hotel-text",
+        "ویرایش"
+      ]
+    ]
+  },
+  "actualDialogLabel": "نام نسخهٔ تکثیرشده:",
+  "suggestedName": "Hotel Names ـ کپی",
+  "newDraft": {
+    "id": "3570cf20-8df5-473b-8f2e-12923c358604",
+    "nspBase": "hotelText",
+    "nspVersion": 1,
+    "nspStatus": "draft",
+    "name": "QA NSP duplicate نسخهٔ مستقل",
+    "width": 350,
+    "height": 118,
+    "objects": [
+      {
+        "id": "nsp-slot-hotel-text",
+        "type": "text",
+        "name": "hotelText",
+        "x": 8,
+        "y": 8,
+        "w": 334,
+        "h": 102,
+        "visible": true,
+        "color": "#152638",
+        "background": "transparent",
+        "fontFamily": "Tahoma",
+        "fontSize": 20,
+        "direction": "rtl",
+        "textAlign": "right",
+        "text": "Hotel Names",
+        "nspField": "hotelText",
+        "locked": false
+      }
+    ],
+    "updatedAt": "2026-12-21T17:08:42.993Z"
+  },
+  "browser": "156.0.8078.129",
+  "photos": {
+    "fa-component-duplicate-dialog.png": "14c2f4ddcf3553d444d96362dac55b726694fea52f2c4ffee16f6223d8388091",
+    "fa-component-draft-registry.png": "9482c64d0f612e67fc9c2bd3c1a74c67f5a7ede153cb00c729739957a3263ea9"
+  },
+  "localizationFinding": {
+    "expected": "نام هتل‌ها ـ کپی",
+    "observed": "Hotel Names ـ کپی",
+    "source": "server/Editor/parts/scripts/nsp-editor.js:270 uses d.name directly; built-in source card shows localized نام هتل‌ها. User-custom names must remain exact."
+  }
+}
