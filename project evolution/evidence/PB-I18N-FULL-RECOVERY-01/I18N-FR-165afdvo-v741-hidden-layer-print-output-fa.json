@@ -1,0 +1,34 @@
+{
+  "task": "I18N-FR-165",
+  "checkpoint": "afdvo",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock Persian actual application Print/PDF button created its standalone print snapshot in both layer visibility states. Isolated headless browser intercepted only OS-print boundary and rendered true PDF from product snapshot and CSS. No physical printer. SQLite and object data checks passed. Actual Chromium PDF output verified by Poppler metadata, text extraction and independently inspected raster in both states; single A4 in each, the always-visible marker unchanged pixel-for-pixel in its region; the hidden-layer marker absent when hidden and present when visible. Test arranged markers on separate lines via real Properties Y input.",
+  "browser": "156.0.8078.129",
+  "files": {
+    "fa-layer-hidden-output.pdf": "1f8bd605577e684a37237a3e945b6fb413a557a0129707c391dc9d283dff24b6",
+    "fa-layer-visible-output.pdf": "12318b27dd11ad863157c9a7dc28443c7430e9ec6d00ae3c1658279987cd6762"
+  },
+  "pdfVerification": {
+    "pages": 1,
+    "pageFormat": "A4",
+    "dimensionsPoints": [
+      594.96,
+      841.92
+    ],
+    "visibleMarker": "QAvisible123",
+    "conditionalMarker": "QAlayerhidden123",
+    "visibleMarkerUpperRegionIdentical": true,
+    "imageDifferenceBoundingBoxPx105Dpi": [
+      185,
+      267,
+      407,
+      295
+    ],
+    "renderSha256": {
+      "fa-layer-hidden-pdf-render.png": "c387f93cfbd036beca31d40d4f8824b0ce13d967855dc8999a1be4e756ea178d",
+      "fa-layer-visible-pdf-render.png": "7c65c76735bb7452dfd0d714e85b821e6c8e96d0ddd53b35740002fda900d28a"
+    }
+  }
+}
