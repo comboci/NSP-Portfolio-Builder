@@ -1,0 +1,76 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdow-style-linked-color",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "FUNCTIONAL_PASS_ACCESSIBILITY_FAIL",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock actual Chromium English central style application from the Designer and actual central style color change. Shared reference persisted in only selected authored text object, not copied; after navigating back/reopening, render derives the new shared color without changing either stored object or text. Unlinked neighbor unchanged in SQL and render; names preserved. SQLite integrity OK. No open concurrent canvas live update, external Office, RTL conclusion or source push.",
+  "actualUiDependencySummary": "Linked text objects: 2 · Changes apply across projects.",
+  "observedStylePickerAX": "- combobox",
+  "styleBefore": {
+    "id": "style-5d51d368-6c2d-40f3-8095-cbb4c4c50386",
+    "name": "QA Shared accent رنگ مشترک",
+    "fontFamily": "Tahoma",
+    "fontSize": 20,
+    "color": "#a46128",
+    "fontWeight": "normal"
+  },
+  "styleAfter": {
+    "id": "style-5d51d368-6c2d-40f3-8095-cbb4c4c50386",
+    "name": "QA Shared accent رنگ مشترک",
+    "fontFamily": "Tahoma",
+    "fontSize": 20,
+    "color": "#1257ab",
+    "fontWeight": "normal"
+  },
+  "linkedObjectId": "e81dd379-5e7c-4d2d-8f91-f487cac76bf3",
+  "unlinkedObjectId": "bca2bb25-ee7f-42b1-b15a-8aad8e069618",
+  "initialRender": [
+    {
+      "text": "سلام linked SAMPLE",
+      "colors": [
+        "rgb(21, 38, 56)"
+      ]
+    },
+    {
+      "text": "درود neighbor TEXT",
+      "colors": [
+        "rgb(21, 38, 56)"
+      ]
+    }
+  ],
+  "linkedRender": [
+    {
+      "text": "سلام linked SAMPLE",
+      "colors": [
+        "rgb(164, 97, 40)"
+      ]
+    },
+    {
+      "text": "درود neighbor TEXT",
+      "colors": [
+        "rgb(21, 38, 56)"
+      ]
+    }
+  ],
+  "afterEditRender": [
+    {
+      "text": "سلام linked SAMPLE",
+      "colors": [
+        "rgb(18, 87, 171)"
+      ]
+    },
+    {
+      "text": "درود neighbor TEXT",
+      "colors": [
+        "rgb(21, 38, 56)"
+      ]
+    }
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "en-designer-linked-old-color.png": "2ccc7ef179f029640b98826d54ca3cd626bb2887d9cd3b3cb44aeaf0d52e38f8",
+    "en-central-style-linked-color-edit.png": "96f75bd8cb8f47de779492eeadb09a19d6d4abe6d124cecceea00f1316914da9",
+    "en-designer-linked-new-color.png": "5803841b346f2325882799c00bb8c4f3ff229918e46b9406cbdaae9d3e23bdb3"
+  }
+}
