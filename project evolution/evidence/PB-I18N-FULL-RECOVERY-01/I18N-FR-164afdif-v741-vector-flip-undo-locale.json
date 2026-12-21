@@ -1,0 +1,69 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdif",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Actual EN then FA vector flip replay: two native Undo steps clear only one axis each and two Redo steps restore that same order, matching SVG/CSS mirror and isolated SQLite.",
+  "observations": [
+    {
+      "command": "undo",
+      "flipH": true,
+      "flipV": false,
+      "css": [
+        -1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "command": "undo",
+      "flipH": false,
+      "flipV": false,
+      "css": [
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "command": "redo",
+      "flipH": true,
+      "flipV": false,
+      "css": [
+        -1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "command": "redo",
+      "flipH": true,
+      "flipV": true,
+      "css": [
+        -1,
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "name": "en-vector-flip.png",
+      "sha256": "102ea6b97ca7aa07a0a82f6794a0cb7b1e277e14fa330a37e9521c8c8e4d9fd0"
+    },
+    {
+      "name": "fa-vector-flip.png",
+      "sha256": "af3058f9cac9c55ab4f6ee2e1fd920b7d4bb47003110f939378b4cc3fff00ad0"
+    },
+    {
+      "name": "fa-vector-flip-complete-undo.png",
+      "sha256": "b1468cdf6ed45472ee0978aa397ae0e56cb237dbe616ce306a867801f0d12138"
+    }
+  ]
+}
