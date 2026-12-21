@@ -1,0 +1,47 @@
+{
+  "task": "I18N-FR-165",
+  "checkpoint": "afdwt",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "localOnly": true,
+  "relatedPatchWitness": "I18N-FR-165afdws-v741-image-precise-crop-validation-local-bilingual.json",
+  "verifiedLocaleRuns": [
+    {
+      "task": "I18N-FR-165",
+      "checkpoint": "afdwt",
+      "status": "IN_PROGRESS",
+      "scenarioOutcome": "PASS",
+      "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+      "scope": "Local candidate based on V741: blank native hue input is rejected with a locale-specific independent hue validation message and no SQLite write; +180° is accepted, default crop and sibling preserved.",
+      "browser": "156.0.8078.129",
+      "locale": "fa",
+      "localOnly": true,
+      "invalidStatus": "زاویهٔ فام باید بین منفی ۱۸۰ و مثبت ۱۸۰ درجه باشد.",
+      "invalidSqliteUnchanged": true,
+      "validHue": 180,
+      "photos": {
+        "fa-hue-invalid-local.png": "0d6f505bb6e78e996defac2d989ba8c92018fb1c5341fe72bc3093e4f9bb67e5",
+        "fa-hue-boundary-local.png": "e66081549ea2f2547de77276b99d488a14738434bb25631aeb9de958b1364f6b"
+      }
+    },
+    {
+      "task": "I18N-FR-165",
+      "checkpoint": "afdwt",
+      "status": "IN_PROGRESS",
+      "scenarioOutcome": "PASS",
+      "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+      "scope": "Local candidate based on V741: blank native hue input is rejected with a locale-specific independent hue validation message and no SQLite write; +180° is accepted, default crop and sibling preserved.",
+      "browser": "156.0.8078.129",
+      "locale": "en",
+      "localOnly": true,
+      "invalidStatus": "Hue rotation must be between −180° and +180°.",
+      "invalidSqliteUnchanged": true,
+      "validHue": 180,
+      "photos": {
+        "en-hue-invalid-local.png": "904c2317892e4c5ab4a07f6baebd3ffbb845fa3ffda8c0eff7f59b877dee076b",
+        "en-hue-boundary-local.png": "256498f3de367cb4942a808a084a707bb1015b0c68cd40fcfbd62aa679a6008b"
+      }
+    }
+  ]
+}
