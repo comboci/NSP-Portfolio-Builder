@@ -1,0 +1,24 @@
+{
+  "task": "I18N-FR-165",
+  "checkpoint": "afdxc",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Local candidate based on V741 Persian real browser Settings Test Connection reports real mock HTTP 503 after the isolated Office schema becomes temporarily unavailable, retains configuration, then retries successfully using the same settings. Only expected mock reads following recovery; no SQLite writes, external Office or new credentials.",
+  "browser": "156.0.8078.129",
+  "httpStatuses": [
+    503,
+    200
+  ],
+  "faultMessage": "ورود و نشست آفیس تأیید شد، اما API کوئری در دسترس نیست: پروژه‌ها: ساختار: HTTP 503؛ اشخاص: ساختار: HTTP 503؛ شرکت‌ها: ساختار: HTTP 503",
+  "readProbeEntities": [
+    "projects",
+    "persons",
+    "companies"
+  ],
+  "postSaveLogicalSqlite": "b58bff0825bd48af49460cb55ea5b8d9597f39427f0882b077532a5ad45bc248",
+  "photos": {
+    "fa-office-mock-unavailable.png": "423e4ecb5e4cc29955e9ed1ce54bffdcd4871fb719dc4e676cf4df050c8cbce8",
+    "fa-office-mock-retest-after-restart.png": "5b1d6ad66f7c3984a55e8854f464a06f884c9c8c0469e912e03d5208e3073056"
+  }
+}
