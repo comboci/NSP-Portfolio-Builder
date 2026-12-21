@@ -1,0 +1,92 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdhl",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "candidatePatchSha256": "819ce278d70e2425e7f234cbbe371e95cb918d0ad6ed596aa43315489141f883",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Local source candidate, actual native direct SVG Import: XML attribute order permutations of equivalent benign artwork against direct Chromium source controls; computed canvas paints match stored SQLite attributes and object identity/geometry remain stable. Separate green intermediate guarantees the second equivalent file is applied rather than mistaken for the first.",
+  "observations": [
+    {
+      "fixture": "style-last",
+      "expected": {
+        "fill": "rgb(0, 0, 255)",
+        "stroke": "rgb(0, 0, 0)"
+      },
+      "computed": {
+        "fill": "rgb(0, 0, 255)",
+        "stroke": "rgb(0, 0, 0)"
+      },
+      "stored": {
+        "x": "10",
+        "y": "10",
+        "width": "60",
+        "height": "30",
+        "fill": "blue",
+        "stroke": "black"
+      }
+    },
+    {
+      "fixture": "deliberate-green-control",
+      "expected": {
+        "fill": "rgb(0, 128, 0)",
+        "stroke": "rgb(0, 0, 0)"
+      },
+      "computed": {
+        "fill": "rgb(0, 128, 0)",
+        "stroke": "rgb(0, 0, 0)"
+      },
+      "stored": {
+        "x": "10",
+        "y": "10",
+        "width": "60",
+        "height": "30",
+        "fill": "green",
+        "stroke": "black"
+      }
+    },
+    {
+      "fixture": "style-first",
+      "expected": {
+        "fill": "rgb(0, 0, 255)",
+        "stroke": "rgb(0, 0, 0)"
+      },
+      "computed": {
+        "fill": "rgb(0, 0, 255)",
+        "stroke": "rgb(0, 0, 0)"
+      },
+      "stored": {
+        "x": "10",
+        "y": "10",
+        "width": "60",
+        "height": "30",
+        "fill": "blue",
+        "stroke": "black"
+      }
+    }
+  ],
+  "reloadedPaint": {
+    "fill": "rgb(0, 0, 255)",
+    "stroke": "rgb(0, 0, 0)"
+  },
+  "unsupportedInlineStyleRejectedWithoutDatabaseMutation": "Could not import SVG: The SVG contains unsupported features: style:font-size",
+  "photos": [
+    {
+      "name": "style-last.png",
+      "sha256": "a4a1a4a6db6a0a0991c0fad23fd2e153ecd7f3729caa0ca6d80344808c3ed13e"
+    },
+    {
+      "name": "deliberate-green-control.png",
+      "sha256": "cac95a277bcd2d5db2966a7763f9527d9cbcd2497fc8b6d4e850b616bd389f6a"
+    },
+    {
+      "name": "style-first.png",
+      "sha256": "20600f7b7acf1f747c370488036390b7e682435b4833e09f33f6eb88ee65dbd7"
+    },
+    {
+      "name": "fa-reloaded-correct-svg.png",
+      "sha256": "103b4d3eb88d18a15388f4dbe1720bf43e5e2dbfa6940b2a1b2f6119a6e61909"
+    }
+  ]
+}
