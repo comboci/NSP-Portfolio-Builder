@@ -1,0 +1,35 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdhe",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Local candidate restores an exact bilingual accessible name and explicit LTR technical path input, with native edits persisting identical SVG d and isolated SQLite values and no change to identity, geometry or outline properties.",
+  "candidatePatchSha256": "334985be5eac0a33e9ff0a3bb23a547b210b381a05d62a24558ce629e38d05c5",
+  "observations": [
+    {
+      "lang": "en",
+      "input": "M5 10 L100 65 L215 15 Z",
+      "persisted": "M5 10 L100 65 L215 15 Z",
+      "dir": "ltr",
+      "textboxAX": "- textbox \"Vector path (SVG)\":\n  - /placeholder: \"\"\n  - text: M5 10 L100 65 L215 15 Z"
+    },
+    {
+      "lang": "fa",
+      "input": "M15 5 L110 70 L205 10 Z",
+      "persisted": "M15 5 L110 70 L205 10 Z",
+      "dir": "ltr",
+      "textboxAX": "- textbox \"مسیر برداری (SVG path)\":\n  - /placeholder: \"\"\n  - text: M15 5 L110 70 L205 10 Z"
+    }
+  ],
+  "photos": [
+    {
+      "name": "en-vector-path-a11y-local.png",
+      "sha256": "bc89cc9a1e0900d033f704c4ff98e6ddff686e99346b466caf80a5cf7cf87109"
+    },
+    {
+      "name": "fa-vector-path-a11y-local.png",
+      "sha256": "92bc349deff1eb2113eb1e2458f82e77e6e10bc86ce723ae40199fed8980e234"
+    }
+  ]
+}
