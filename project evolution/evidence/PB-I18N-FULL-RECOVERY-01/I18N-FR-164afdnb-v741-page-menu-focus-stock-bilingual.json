@@ -1,0 +1,168 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdnb",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "STOCK_PASS_CORRECTED_PROBE",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock real Chromium native keyboard in inactive page thumbnail context menu, EN and FA. Focused controls recorded by actual active element name, including visible Ant buttons which do not copy source data-v235-page-action. No source fix. Direction LTR/RTL, disabled Paste skipped, cycling, Escape restored exact inactive opener while previous page stays active; two page payloads and SQLite dump unchanged. No activation of a mutating command; no Phase PASS.",
+  "observations": {
+    "en": [
+      {
+        "nativeKey": null,
+        "expectedAction": "rename",
+        "name": "Rename page…",
+        "sourceAction": "rename",
+        "projected": false,
+        "visible": true,
+        "tag": "BUTTON"
+      },
+      {
+        "nativeKey": "ArrowDown",
+        "expectedAction": "template",
+        "name": "Choose template from library…",
+        "sourceAction": null,
+        "projected": true,
+        "visible": true,
+        "tag": "BUTTON"
+      },
+      {
+        "nativeKey": "End",
+        "expectedAction": "delete",
+        "name": "Delete page",
+        "sourceAction": null,
+        "projected": true,
+        "visible": true,
+        "tag": "BUTTON"
+      },
+      {
+        "nativeKey": "Home",
+        "expectedAction": "rename",
+        "name": "Rename page…",
+        "sourceAction": null,
+        "projected": true,
+        "visible": true,
+        "tag": "BUTTON"
+      },
+      {
+        "nativeKey": "ArrowUp",
+        "expectedAction": "delete",
+        "name": "Delete page",
+        "sourceAction": null,
+        "projected": true,
+        "visible": true,
+        "tag": "BUTTON"
+      },
+      {
+        "nativeKey": "ArrowUp",
+        "expectedAction": "cut",
+        "name": "Cut page",
+        "sourceAction": null,
+        "projected": true,
+        "visible": true,
+        "tag": "BUTTON"
+      },
+      {
+        "nativeKey": "ArrowDown",
+        "expectedAction": "delete",
+        "name": "Delete page",
+        "sourceAction": null,
+        "projected": true,
+        "visible": true,
+        "tag": "BUTTON"
+      },
+      {
+        "nativeKey": "ArrowDown",
+        "expectedAction": "rename",
+        "name": "Rename page…",
+        "sourceAction": null,
+        "projected": true,
+        "visible": true,
+        "tag": "BUTTON"
+      }
+    ],
+    "fa": [
+      {
+        "nativeKey": null,
+        "expectedAction": "rename",
+        "name": "تغییر نام صفحه…",
+        "sourceAction": "rename",
+        "projected": false,
+        "visible": true,
+        "tag": "BUTTON"
+      },
+      {
+        "nativeKey": "ArrowDown",
+        "expectedAction": "template",
+        "name": "انتخاب قالب از کتابخانه…",
+        "sourceAction": null,
+        "projected": true,
+        "visible": true,
+        "tag": "BUTTON"
+      },
+      {
+        "nativeKey": "End",
+        "expectedAction": "delete",
+        "name": "حذف صفحه",
+        "sourceAction": null,
+        "projected": true,
+        "visible": true,
+        "tag": "BUTTON"
+      },
+      {
+        "nativeKey": "Home",
+        "expectedAction": "rename",
+        "name": "تغییر نام صفحه…",
+        "sourceAction": null,
+        "projected": true,
+        "visible": true,
+        "tag": "BUTTON"
+      },
+      {
+        "nativeKey": "ArrowUp",
+        "expectedAction": "delete",
+        "name": "حذف صفحه",
+        "sourceAction": null,
+        "projected": true,
+        "visible": true,
+        "tag": "BUTTON"
+      },
+      {
+        "nativeKey": "ArrowUp",
+        "expectedAction": "cut",
+        "name": "برش صفحه",
+        "sourceAction": null,
+        "projected": true,
+        "visible": true,
+        "tag": "BUTTON"
+      },
+      {
+        "nativeKey": "ArrowDown",
+        "expectedAction": "delete",
+        "name": "حذف صفحه",
+        "sourceAction": null,
+        "projected": true,
+        "visible": true,
+        "tag": "BUTTON"
+      },
+      {
+        "nativeKey": "ArrowDown",
+        "expectedAction": "rename",
+        "name": "تغییر نام صفحه…",
+        "sourceAction": null,
+        "projected": true,
+        "visible": true,
+        "tag": "BUTTON"
+      }
+    ]
+  },
+  "browser": "156.0.8078.129",
+  "photoSha256": {
+    "en-stock-page-menu-focus-delete.png": "cc55812fa400b98ccdb00ab0817e4904f44481d74644f251a01a9e8e6f6396c9",
+    "fa-stock-page-menu-focus-delete.png": "994adcd3e1b7ef69c714c492bc1aeb0ef6dd1df4b72a7c738fb4352abe4c37e9"
+  },
+  "supersedes": {
+    "witness": "I18N-FR-164afdna-v741-page-thumbnail-menu-keyboard-en.json",
+    "finding": "KEYBOARD_ACCESSIBILITY_FAIL",
+    "reason": "Legacy attribute absent from real focused Ant Design projected controls; original detector used that attribute as the focus identity. Native visible focused names prove no product failure."
+  }
+}
