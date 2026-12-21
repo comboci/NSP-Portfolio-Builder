@@ -1,0 +1,60 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdlx",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Isolated local candidate based on published V741, English and Persian designer. Vertical distribution on three co-located editable synthetic rectangle objects; blank auto-spacing rejected due unavailable span without SQLite change. Explicit 10mm provided equal gaps, preserving all other object fields and exact one-operation Undo. English validation is an application toast, not a native prompt. Local CSS makes the Align popup follow toolbar direction; verified EN LTR and FA RTL. SQLite lab only.",
+  "browser": "156.0.8078.129",
+  "englishAccessibility": "- group \"Object alignment and spacing\":\n  - paragraph: Align sets a common edge or center for the selected objects. Distribute gives them equal spacing.\n  - text: Align relative to\n  - combobox \"Align relative to\"\n  - text: Selection bounds Spacing (mm; leave blank for automatic distribution)\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"Spacing (mm; leave blank for automatic distribution)\"\n  - paragraph: \"Selected units: 3 — groups and region blocks each count as one unit.\"\n  - button \"Left\"\n  - button \"Horizontal center\"\n  - button \"Right\"\n  - button \"Top\"\n  - button \"Vertical center\"\n  - button \"Bottom\"\n  - button \"Distribute horizontally\"\n  - button \"Distribute vertically\"\n  - paragraph: Last selected object keeps that object fixed. Automatic distribution within the selection keeps the first and last objects fixed. Page distribution also equalizes the side margins.",
+  "appToastText": "Insufficient room for spacing within the selection.",
+  "computedTextDirections": {
+    "popup": "ltr",
+    "menu": "ltr",
+    "toolbar": "ltr",
+    "actions": [
+      [
+        "Left",
+        425.359375
+      ],
+      [
+        "Horizontal center",
+        526.359375
+      ],
+      [
+        "Right",
+        627.359375
+      ]
+    ]
+  },
+  "persianComputedTextDirections": {
+    "popup": "rtl",
+    "menu": "rtl",
+    "toolbar": "rtl",
+    "actions": [
+      [
+        "چپ",
+        322.375
+      ],
+      [
+        "وسط افقی",
+        221.375
+      ],
+      [
+        "راست",
+        120.375
+      ]
+    ]
+  },
+  "nativeDialogs": [],
+  "gapModelPx": [
+    28.35016835016836,
+    28.35016835016836
+  ],
+  "exactUndo": true,
+  "photos": {
+    "en-distribute-overlap-warning.png": "e8e3bbb848ce06854ee79caf3e292dfab70b37567105f05d3f01405c372953bb",
+    "en-distribute-equal-vertical-gap.png": "a8912dcd6be950eb7230c9dda4de75b9f6c47a94b96c69d0596871642d7b4c79",
+    "fa-distribute-alignment-popup-rtl.png": "5b8540d7451d4bbdc84dddaa88a3c20a2b7afe0682af80940de55bffa29c884c"
+  }
+}
