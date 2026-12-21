@@ -1,0 +1,75 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdos-office-validation-focus-local",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "LOCAL_CANDIDATE_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Isolated V741 candidate real Chromium native Settings office input validation. Changed harmless synthetic username with blank password then clicked Save in both languages: client validation and zero API requests; visible projected Ant password input took actual focus after native keyboard Enter on Save in both languages. Then Test Connection with ordinary malformed URL: local backend only HTTP 503 validation; no requests reached synthetic Office, no configuration write, no credentials retained, and Reload restored prior identity and UI values. SQLite logical dump unchanged and integrity OK. FA text audited independently; no production/real Office or push.",
+  "findings": [
+    {
+      "locale": "en",
+      "blankText": "Enter the password for this server and user.",
+      "blankFocus": {
+        "sameVisibleField": true,
+        "outer": "DIV",
+        "passwordTag": "INPUT",
+        "passwordType": "password",
+        "tag": "INPUT",
+        "type": "password",
+        "label": "Password",
+        "visible": true,
+        "role": null
+      },
+      "blankRequestCount": 0,
+      "malformedNotice": "Enter the Office application root, without /api, credentials, query or fragment.",
+      "malformedHttpStatus": 503,
+      "existingSettingsPreserved": true
+    },
+    {
+      "locale": "fa",
+      "blankText": "رمز عبور این سرور و کاربر را وارد کنید.",
+      "blankFocus": {
+        "sameVisibleField": true,
+        "outer": "DIV",
+        "passwordTag": "INPUT",
+        "passwordType": "password",
+        "tag": "INPUT",
+        "type": "password",
+        "label": "رمز عبور",
+        "visible": true,
+        "role": null
+      },
+      "blankRequestCount": 0,
+      "malformedNotice": "نشانی پایهٔ برنامهٔ آفیس را بدون /api، اطلاعات ورود، بخش کوئری یا شناسهٔ بخش وارد کنید.",
+      "malformedHttpStatus": 503,
+      "existingSettingsPreserved": true
+    }
+  ],
+  "actualRequests": [
+    [
+      "POST",
+      "/api/v1/office-connection/test"
+    ],
+    [
+      "GET",
+      "/api/v1/office-connection"
+    ],
+    [
+      "POST",
+      "/api/v1/office-connection/test"
+    ],
+    [
+      "GET",
+      "/api/v1/office-connection"
+    ]
+  ],
+  "mockTraffic": 0,
+  "browser": "156.0.8078.129",
+  "photos": {
+    "en-office-blank-password.png": "4a040634d2149682366797eda200f06ad6ba59d52248ac414e942c1a2e4cd0c5",
+    "en-office-malformed-url.png": "ba5dc419c30a912437e53115e4debae11b8808b7d962391e463a0880987c8fe2",
+    "fa-office-blank-password.png": "32d92afdc2f0e9d42cce97b7d78454984ec4f2f1840cce6d000e2796e595006b",
+    "fa-office-malformed-url.png": "24313867de918e918d95f4c810fb74a837a5f2f3020a15e500a57bff1c846903"
+  },
+  "relatedTask": "I18N-FR-165"
+}
