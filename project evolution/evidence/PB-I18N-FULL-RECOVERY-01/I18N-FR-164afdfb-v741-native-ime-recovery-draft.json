@@ -1,0 +1,49 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdfb",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Actual Chromium DevTools IME simulation (not an OS keyboard) on page inline textbox, then native Ctrl+Enter with isolated transport fault on the save. Actual Export draft and reload offered and downloaded exact mixed-script text for same object ID; canceled reload; committed SQLite unchanged. Export during composition NOT_RUN.",
+  "downloadedSha256": "a909fa4e448a4efec56fab38c6116bb7f4b3b05f75f9a92b575aba54324f30fa",
+  "nativeImeEvents": [
+    [
+      "compositionstart",
+      true
+    ],
+    [
+      "compositionend",
+      false
+    ],
+    [
+      "blur",
+      true
+    ]
+  ],
+  "attemptedSave": [
+    [
+      "PUT",
+      "/api/v1/pages"
+    ]
+  ],
+  "confirmPrompts": [
+    {
+      "type": "confirm",
+      "message": "Export a JSON copy of your changes in this tab before reloading. Continue?"
+    },
+    {
+      "type": "confirm",
+      "message": "Have you saved the JSON file containing unsaved changes? Confirming reloads the latest server workspace."
+    }
+  ],
+  "photos": [
+    {
+      "name": "active-composition.png",
+      "sha256": "f98824ab192c8ff7b2577f15af7a016925f70d92a89161891ef79ecd2667eeb7"
+    },
+    {
+      "name": "object-save-draft-export-en.png",
+      "sha256": "e52b7f2c6826ab86c5789870900078a8811900c6613aefbd0cc227cd9c657e0e"
+    }
+  ]
+}
