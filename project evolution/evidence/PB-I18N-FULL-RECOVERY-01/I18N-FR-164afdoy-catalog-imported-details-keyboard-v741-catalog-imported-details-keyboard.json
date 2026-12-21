@@ -1,0 +1,68 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdoy-catalog-imported-details-keyboard",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "STOCK_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock actual Chromium Catalog Sections, manual valid synthetic catalog file and actual authored COVER title/purpose/decision plus valid source page ID. Native keyboard opened this distinct imported detail, old row collapsed, EN→FA→EN preserved selection and authored content; native Space/Enter collapse/reopen observed, 10 exact stable row IDs and order and SQLite unchanged. No writes or export, no claim of import durability after reload, production, real Office, or broader phase completion.",
+  "fixtureSha256": "af7aaf327eb85d5c9269a2a06fac1d8f732bcb29cb8605bc025b2512e626b7ad",
+  "catalogStableIds": [
+    "BINDER_COVER",
+    "COVER",
+    "IDENTITY_PAGES",
+    "COMPANY_INTRO",
+    "CHALLENGES_VALUE",
+    "HOTEL_OVERVIEW",
+    "GRMS",
+    "IPTV",
+    "PUBLIC_AREAS",
+    "CASE_STUDIES"
+  ],
+  "targetSection": "COVER",
+  "actualPageId": "6df4fb3d-add5-4d27-9f7f-4da804029cad",
+  "observedFocus": [
+    {
+      "locale": "en",
+      "transition": "Enter expands cover",
+      "focus": {
+        "exact": true,
+        "outer": "DIV",
+        "active": "Close details"
+      }
+    },
+    {
+      "locale": "fa",
+      "transition": "live locale changes without reselecting",
+      "focus": {
+        "exact": true,
+        "outer": "DIV",
+        "active": "بستن جزئیات"
+      }
+    },
+    {
+      "locale": "fa",
+      "transition": "Space collapses cover",
+      "focus": {
+        "exact": true,
+        "outer": "DIV",
+        "active": "جزئیات"
+      }
+    },
+    {
+      "locale": "fa",
+      "transition": "Enter re-expands cover",
+      "focus": {
+        "exact": true,
+        "outer": "DIV",
+        "active": "بستن جزئیات"
+      }
+    }
+  ],
+  "interactionRequests": [],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "en-imported-cover-details-keyboard.png": "57dfd884101946b4e5f4a1ae54bcf35bfbb8e6f231afecdacf95b396f283d309",
+    "fa-imported-cover-details-keyboard.png": "8fb2e64b19fed81618ca93b5e3714674d6431f5bf1f58df18fb01183f0cdb3a3"
+  },
+  "relatedTask": "I18N-FR-165"
+}
