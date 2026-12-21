@@ -1,0 +1,58 @@
+{
+  "task": "I18N-FR-210",
+  "status": "OPEN",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock real V741 Properties panel: Persian pin on physical left, native pointer drag/drop of Properties tab to physical right, locale EN plus native reload/reopen preserves pinned right (rectangles measured, compared to physical sides), EN unpin then FA and native reload preserves auto-hide right; explicit button opens flyout right. Only documented local browser dock preference changes; both synthetic pages and full SQLite remain exact. No unrelated drag/drop, grouped tabs, width stress or other panels claimed.",
+  "measurements": {
+    "leftFA": {
+      "rect": {
+        "x": 49,
+        "y": 93,
+        "width": 278,
+        "height": 747
+      },
+      "pinLabel": "برداشتن سنجاق و جمع‌شدن خودکار — ویژگی‌ها",
+      "dir": "rtl"
+    },
+    "rightFA": {
+      "rect": {
+        "x": 850,
+        "y": 93,
+        "width": 278,
+        "height": 747
+      },
+      "pinLabel": "برداشتن سنجاق و جمع‌شدن خودکار — ویژگی‌ها",
+      "dir": "rtl"
+    },
+    "rightENAfterReload": {
+      "rect": {
+        "x": 1080,
+        "y": 172,
+        "width": 278,
+        "height": 747
+      },
+      "pinLabel": "Unpin and auto-hide — Properties",
+      "dir": "ltr"
+    },
+    "rightFlyoutFAAfterReload": {
+      "rect": {
+        "x": 817.4237060546875,
+        "y": 133,
+        "width": 280,
+        "height": 788
+      },
+      "pinLabel": "سنجاق‌کردن و بازماندن پنل — ویژگی‌ها",
+      "dir": "rtl"
+    }
+  },
+  "dropLabelFA": "رهاکردن پنل در سمت راست",
+  "sqliteHash": "36d9a3db5d3ede13bf282f76d9b20da068d30acc24b4bfca0e35fd36e644a825",
+  "browser": "156.0.8078.129",
+  "photos": {
+    "fa-properties-pinned-right.png": "1c2cd9e6357253b71422d303edfa6f3127a851719e68eb0f42b7ce02c75b69ac",
+    "en-properties-pinned-right-reopened.png": "6c784944f59579e55aa1dbd69ddfe344803ea0ba8b530d17aa9e98911ee0f46f",
+    "fa-properties-auto-hide-right-reopened.png": "4ae93d6a62d885a7a2f0c68d8cd63e071fb2ae89412ac2b405c1007e42ae3770"
+  },
+  "checkpoint": "properties-dock-side-pin-reload-bilingual"
+}
