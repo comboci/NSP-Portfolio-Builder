@@ -1,0 +1,143 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdoa",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "STOCK_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock actual Chromium from Queries > New query, English and Persian live switchover, actual projectName contains and row edit to startsWith with mixed authored value. HTTP mock independently applied text matching, mandatory eligibility and default id ASC; results with identical project name remained separate by ID, no user-selectable sorting in stock React view. No SQLite mutation, real Office, or broader gate claims.",
+  "results": [
+    {
+      "locale": "en",
+      "operation": "contains",
+      "visibleOrderedIds": [
+        105,
+        302,
+        408,
+        501
+      ],
+      "status": 200
+    },
+    {
+      "locale": "fa",
+      "operation": "contains",
+      "visibleOrderedIds": [
+        105,
+        302,
+        408,
+        501
+      ],
+      "status": 200
+    },
+    {
+      "locale": "fa",
+      "operation": "startsWith",
+      "visibleOrderedIds": [
+        302,
+        408
+      ],
+      "status": 200
+    },
+    {
+      "locale": "en",
+      "operation": "startsWith",
+      "visibleOrderedIds": [
+        302,
+        408
+      ],
+      "status": 200
+    }
+  ],
+  "upstreamRequests": [
+    {
+      "filter": {
+        "logic": "and",
+        "children": [
+          {
+            "field": "useInPortfolio",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "field": "projectName",
+            "operator": "contains",
+            "value": "NSP هتل"
+          }
+        ]
+      },
+      "sort": "id",
+      "descending": false,
+      "page": 1,
+      "pageSize": 50
+    },
+    {
+      "filter": {
+        "logic": "and",
+        "children": [
+          {
+            "field": "useInPortfolio",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "field": "projectName",
+            "operator": "contains",
+            "value": "NSP هتل"
+          }
+        ]
+      },
+      "sort": "id",
+      "descending": false,
+      "page": 1,
+      "pageSize": 50
+    },
+    {
+      "filter": {
+        "logic": "and",
+        "children": [
+          {
+            "field": "useInPortfolio",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "field": "projectName",
+            "operator": "startsWith",
+            "value": "NSP هتل"
+          }
+        ]
+      },
+      "sort": "id",
+      "descending": false,
+      "page": 1,
+      "pageSize": 50
+    },
+    {
+      "filter": {
+        "logic": "and",
+        "children": [
+          {
+            "field": "useInPortfolio",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "field": "projectName",
+            "operator": "startsWith",
+            "value": "NSP هتل"
+          }
+        ]
+      },
+      "sort": "id",
+      "descending": false,
+      "page": 1,
+      "pageSize": 50
+    }
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "en-text-contains.png": "9a357b687d79b095e276e7ffefcba38829de63d0d21748e943d7a8ff523998da",
+    "fa-text-contains.png": "81915009068c069c24056db32873fbc253e0148b60740fb78d6e3cc790aa39f8",
+    "fa-text-startsWith.png": "36ae50945efff39a187bb40265b75740d6d43e1ef1e5934641439ef79de89533",
+    "en-text-startsWith.png": "627583958fdde608a7fd6d20df8472eee8e8ce21e229b421197ec742bcc201a0"
+  }
+}
