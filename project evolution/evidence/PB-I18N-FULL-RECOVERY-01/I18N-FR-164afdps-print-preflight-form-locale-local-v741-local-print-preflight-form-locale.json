@@ -1,0 +1,165 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdps-print-preflight-form-locale-local",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "LOCAL_PASS_SCOPED_FORM_TRANSLATION",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Isolated V741 candidate layered on prior dedicated print-report patch. Native EN/FA form and accessible labels, punch options without mutating their internal values or SQLite, whole-document heading and two help messages, previous report formatting and object jump. No print, unrelated dialogs, graphics diagnostics, production or deployment.",
+  "exactFormDescriptors": [
+    {
+      "onchange": null,
+      "value": "A4",
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "options": [
+        "A4",
+        "A5",
+        "A3"
+      ]
+    },
+    {
+      "onchange": null,
+      "value": "10",
+      "checked": null,
+      "min": "0",
+      "max": "30",
+      "step": "1",
+      "options": null
+    },
+    {
+      "onchange": null,
+      "value": "200",
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "options": [
+        "150",
+        "200",
+        "300"
+      ]
+    },
+    {
+      "onchange": null,
+      "value": "none",
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "options": [
+        "none",
+        "left",
+        "right",
+        "top",
+        "bottom"
+      ]
+    },
+    {
+      "onchange": null,
+      "value": "0",
+      "checked": null,
+      "min": "0",
+      "max": "50",
+      "step": "1",
+      "options": null
+    },
+    {
+      "onchange": null,
+      "value": "on",
+      "checked": false,
+      "min": "",
+      "max": "",
+      "step": "",
+      "options": null
+    },
+    {
+      "onchange": null,
+      "value": "0",
+      "checked": null,
+      "min": "0",
+      "max": "20",
+      "step": "1",
+      "options": null
+    }
+  ],
+  "enControlNames": [
+    [
+      "combobox",
+      "Paper size"
+    ],
+    [
+      "spinbutton",
+      "Safe print margin (mm)"
+    ],
+    [
+      "combobox",
+      "Image quality target"
+    ],
+    [
+      "combobox",
+      "Physical punch side (inside trim line)"
+    ],
+    [
+      "spinbutton",
+      "Punch clearance (mm)"
+    ],
+    [
+      "checkbox",
+      "Extend the sheet using the solid background color"
+    ],
+    [
+      "spinbutton",
+      "Bleed on each edge (mm)"
+    ]
+  ],
+  "faControlNames": [
+    [
+      "combobox",
+      "اندازه کاغذ"
+    ],
+    [
+      "spinbutton",
+      "حاشیهٔ امن چاپ (میلی‌متر)"
+    ],
+    [
+      "combobox",
+      "هدف کیفیت تصویر"
+    ],
+    [
+      "combobox",
+      "جهت فیزیکی پانچ (داخل خط برش)"
+    ],
+    [
+      "spinbutton",
+      "فاصلهٔ پانچ (میلی‌متر)"
+    ],
+    [
+      "checkbox",
+      "بزرگ‌تر کردن برگه با امتداد رنگ تخت"
+    ],
+    [
+      "spinbutton",
+      "اضافه‌برش از هر لبه (میلی‌متر)"
+    ]
+  ],
+  "patchSha256": "1244606264e6782f71546f2f24e4810999d784b382f06892d2ce36c131d7b18e",
+  "actualFaReport": {
+    "summary": "پیش‌بررسی چاپ: 0 خطا و 1 هشدار",
+    "issue": "هشدار، صفحه 1 — فونت «Tahoma» از فونت جایگزین قابل تشخیص نبود؛ احتمال جایگزینی وجود دارد."
+  },
+  "actualPrintConfirmation": "1 print preflight warning. Continue printing?",
+  "localizedAction": "Check print errors",
+  "actualIssueLabel": "Warning, page 1 — Font “Tahoma” could not be distinguished from its fallback. Font substitution is possible.",
+  "accessiblePreflightSnapshot": "- main:\n  - heading \"Professional print and browser PDF preflight\" [level=3]\n  - text: \"Paper size :\"\n  - combobox \"Paper size\"\n  - text: \"A4 Safe print margin (mm) :\"\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\":\n    - img \"down\"\n  - spinbutton \"Safe print margin (mm)\": \"10\"\n  - text: \"Image quality target :\"\n  - combobox \"Image quality target\"\n  - text: \"200 DPI Physical punch side (inside trim line) :\"\n  - combobox \"Physical punch side (inside trim line)\"\n  - text: \"Off Punch clearance (mm) :\"\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\" [disabled]:\n    - img \"down\"\n  - spinbutton \"Punch clearance (mm)\": \"0\"\n  - text: \"Extend the sheet using the solid background color :\"\n  - checkbox \"Extend the sheet using the solid background color\"\n  - text: \"Bleed on each edge (mm) :\"\n  - button \"Increase Value\":\n    - img \"up\"\n  - button \"Decrease Value\" [disabled]:\n    - img \"down\"\n  - spinbutton \"Bleed on each edge (mm)\": \"0\"\n  - button \"Check print errors\"\n  - paragraph: Punch clearance only warns about the area inside the trim line; it does not whiten the background. Optional bleed extends only the solid background color and enlarges the sheet. Print at 100% without headers or footers. Browser output is not certified for PDF/X, TrimBox, or BleedBox.\n  - alert:\n    - strong: \"Print preflight: 0 errors, 1 warning\"\n    - list:\n      - listitem:\n        - button \"Warning, page 1 — Font “Tahoma” could not be distinguished from its fallback. Font substitution is possible.\"\n  - heading \"Preview entire document — Version 741\" [level=2]\n  - button \"Print / Save PDF\"\n  - paragraph: The preview uses the same layout, size, and page elements as the Designer. For PDF output, set the print scale to 100% and turn off browser headers and footers.\n  - article: QA Diagnostic sample متن آزمایشی\n  - status: \"SQLite: Saved\"",
+  "pageId": "c463a974-ce8e-448c-89a9-7161cb2b9ec2",
+  "objectId": "6fbf68ab-f8ed-4870-916a-9e062575c2d4",
+  "targetClass": "v13-object visual-object v13-editable v13-is-selected is-selected",
+  "browser": "156.0.8078.129",
+  "photos": {
+    "en-print-preflight-localized-report.png": "1cc1a98be9d729bfc6756fe20a79cd12eef8d69d4e06c892f71793d35fddc660",
+    "fa-print-preflight-preserved-report.png": "a5574ea47fe2520b826fa47ba9d85ef93cef9a77d282bd1bf35a20f71fb6893c",
+    "en-returned-to-preflight-object.png": "abc40356a6c0c178a636f24346c836fc497952337e35f79ed2e6a6a5fd2148bb"
+  }
+}
