@@ -1,0 +1,55 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdop-office-pending",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "STOCK_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock real Chromium native Settings Test Connection with actual isolated loopback Office HTTP. Mock schema reply deliberately gated to inspect in-flight UI. Live EN→FA localized pending notice, all three fields and Test/Save/Reload remained disabled in both until HTTP succeeded, actual one test request with completion labeled not saved, same configured identity and SQLite unchanged. No live Office or standalone query execution; mock observed only the expected three built-in read probes, no configuration write or further coverage claim.",
+  "mockGateReached": true,
+  "sameConnectionMetadata": true,
+  "actualTestHttpStatus": 200,
+  "actualFinalFaStatus": "متصل · فقط آزمایش شد (ذخیره نشده) · پروژه‌ها: موفق · ساختار و خواندن داده تأیید شد · اشخاص: موفق · ساختار و خواندن داده تأیید شد · شرکت‌ها: موفق · ساختار و خواندن داده تأیید شد · برای کوئری مرتبط، آفیس را بررسی یا به‌روز کنید",
+  "actualRequests": [
+    [
+      "POST",
+      "/api/v1/office-connection/test"
+    ],
+    [
+      "GET",
+      "/api/v1/office-connection"
+    ]
+  ],
+  "mockBuiltinReadProbes": [
+    {
+      "entity": "projects",
+      "request": {
+        "sort": "id",
+        "page": 1,
+        "pageSize": 1
+      }
+    },
+    {
+      "entity": "persons",
+      "request": {
+        "sort": "id",
+        "page": 1,
+        "pageSize": 1
+      }
+    },
+    {
+      "entity": "companies",
+      "request": {
+        "sort": "id",
+        "page": 1,
+        "pageSize": 1
+      }
+    }
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "en-office-test-pending.png": "ffb2bf445c01d6ce2e9215ed76fc852381f7d6da063546c0601a8c2ce24a7f6c",
+    "fa-office-test-pending.png": "51571b8691320bda7a90740f7383951bb56ae9b7ff38979c0b71e78ba6442865",
+    "fa-office-test-completed.png": "74094c82a098f8eccf5045b797b4fe57a82036f67b6142f7e1fcef5991001706"
+  },
+  "relatedTask": "I18N-FR-165"
+}
