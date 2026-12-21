@@ -1,0 +1,33 @@
+{
+  "task": "I18N-FR-165",
+  "checkpoint": "afdvy",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Published V741, Persian nested Region Block. Actual frame-only width 200 rejected to preserve child bounds with Persian app toast and no SQLite writes. Actual کادر و اعضا به‌تناسب accepts same width, proportionally scales child X offset and width, preserving height/Y/IDs and relationship. Two actual Undo operations first restore width/member geometry then mode. SQLite integrity verified. No physical print or nested grandchildren claim. The displayed warning retains the product term Region; no full localization assertion.",
+  "browser": "156.0.8078.129",
+  "toast": "تغییر Region متوقف شد: قفل، جریان متن، نسبت یا محدودهٔ عضو معتبر نیست.",
+  "regionWidthBeforeAfter": [
+    280,
+    200
+  ],
+  "childWidthBeforeAfter": [
+    220,
+    157.14285714285714
+  ],
+  "childXBeforeAfter": [
+    76,
+    71.42857142857143
+  ],
+  "relationship": {
+    "region": "08c7731e-e633-4632-ae32-cff861c141ff",
+    "child": "27549e69-ef58-4d57-b394-4034e7b27357",
+    "parentPreserved": true
+  },
+  "exactUndoTwice": true,
+  "photos": {
+    "fa-region-frame-only-rejection.png": "467fe209ce42b685f8a7d08362945515255ab317bcdd19c4f9d7d72964840e15",
+    "fa-region-proportional-mode.png": "65f06fa1191be056fbb9dd4ec41b36c9b0fa503148bc97bc217c0eb6637259b1",
+    "fa-region-proportional-result.png": "1a86fc54885542a0a3c6fc0b7f7c450e5f3d4271861fc1a306ddd2278767eec6"
+  }
+}
