@@ -1,0 +1,37 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdhv",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Actual EN/FA out-of-range angle inputs through normal control; distinguish form clamping versus validation rejection, ensure no invalid angle persisted or unrelated object change.",
+  "observations": [
+    {
+      "lang": "en",
+      "input": "500",
+      "display": "360",
+      "sourceValue": "360",
+      "saved": 360,
+      "rejected": false
+    },
+    {
+      "lang": "fa",
+      "input": "-500",
+      "display": "-360",
+      "sourceValue": "-360",
+      "saved": -360,
+      "rejected": false
+    }
+  ],
+  "photos": [
+    {
+      "name": "en-vector-gradient-angle-bound.png",
+      "sha256": "abf034ef9d3cfaa754aacc0c59ecc30a604af7f3aa83dc7d984f236e19390218"
+    },
+    {
+      "name": "fa-vector-gradient-angle-bound.png",
+      "sha256": "a7071329523ccb419f01180bdc764fd75aca21a0f5001f37596e66d925d2bae9"
+    }
+  ]
+}
