@@ -1,0 +1,51 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdpv-account-signout-cancel-session-bilingual",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "STOCK_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Native EN/FA Account sign-out confirmation of exact stock V741 protected SQLite, synthetic first local login. Tab remains in locale-specific dialog; Escape cancels without logout and restores exact trigger focus. Explicit FA keyboard logout yields actual Login redirect; other authorized profile remains in its own session. FA real login succeeds and RTL persists. No password changes, credential or cookie capture, or environment outside isolated loopback. SQLite exact before and after.",
+  "observations": [
+    {
+      "language": "en",
+      "confirmation": "Sign out of your account?",
+      "safeKeyboardCancel": true,
+      "exactFocusRestored": true
+    },
+    {
+      "language": "fa",
+      "confirmation": "از حساب کاربری خارج شوید؟",
+      "safeKeyboardCancel": true,
+      "exactFocusRestored": true
+    }
+  ],
+  "actualAuthResponses": [
+    {
+      "context": "A",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "context": "B",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "context": "A",
+      "path": "/api/v1/auth/logout",
+      "status": 200
+    },
+    {
+      "context": "A",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    }
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "en-account-signout-confirmation.png": "db55ffa9d3b0ae4a59a161874aa0fd45e882f827b9d8257a9d1ed78534dd8b00",
+    "fa-account-signout-confirmation.png": "3c472c1c0b36483ba42ba063e3db84065127db7436daeadecc36d448a9a1f856",
+    "fa-account-signed-out.png": "f42df6292238eb690fcbba1870af6e1837c87d673a0c7fa317b48feff522fd2e"
+  },
+  "relatedTask": "I18N-FR-165"
+}
