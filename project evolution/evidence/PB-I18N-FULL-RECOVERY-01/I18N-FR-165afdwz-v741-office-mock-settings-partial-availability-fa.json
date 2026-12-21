@@ -1,0 +1,28 @@
+{
+  "task": "I18N-FR-165",
+  "checkpoint": "afdwz",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock Persian real browser Settings Test Connection returns partial HTTP 200 after real mock company schema HTTP 503; actual capability flags and Persian notice distinguish unavailable companies from working projects and persons, retains configuration, then retries successfully using the same settings. Only expected mock reads following recovery; no SQLite writes, external Office or new credentials.",
+  "browser": "156.0.8078.129",
+  "httpStatuses": [
+    200,
+    200
+  ],
+  "faultMessage": "متصل · فقط آزمایش شد (ذخیره نشده) · پروژه‌ها: موفق · ساختار و خواندن داده تأیید شد · اشخاص: موفق · ساختار و خواندن داده تأیید شد · شرکت‌ها: schema: HTTP 503 · برای کوئری مرتبط، آفیس را بررسی یا به‌روز کنید",
+  "faultSuccessfulReadProbes": [
+    "projects",
+    "persons"
+  ],
+  "readProbeEntities": [
+    "projects",
+    "persons",
+    "companies"
+  ],
+  "postSaveLogicalSqlite": "37b2df97739fedf3ae2f705f21c7728a0ce1dec1fc8de2cd41ae5a55c24ce6a4",
+  "photos": {
+    "fa-office-mock-unavailable.png": "9a25a8e8bc6e3e164fcd8df10c6ce729a6d1a486c5632f2e4c235e7a5269c40c",
+    "fa-office-mock-retest-after-restart.png": "f4d66b74bfb39e98a8e413205f2df5035184d658c4281fc438b0cf385af1fbff"
+  }
+}
