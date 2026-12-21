@@ -1,0 +1,30 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdfz",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "candidatePatchSha256": "3feb21c3409805838f4e4191e18b6d8a3537a0c12338629170eddb30ed7b1704",
+  "scope": "Local candidate actual accessible modal EN/FA, non-destructive initial focus, keyboard cycle in both languages and Escape is a no-op; FA explicit confirmation deletes exactly a synthetic layer and its own line. The second layer and its complete line payload stay identical in isolated SQLite.",
+  "messages": [
+    "Delete layer “Layer 3” and its 1 object?",
+    "لایه «لایهٔ 3» و 1 آبجکت آن حذف شوند؟"
+  ],
+  "mutationResponses": [
+    [
+      "PUT",
+      "/api/v1/pages",
+      200
+    ]
+  ],
+  "photos": [
+    {
+      "name": "en-delete-confirm.png",
+      "sha256": "5e3e4e818429b4d0dc9eb9272e85922a0d02133353d8c377435443d9a7b648c7"
+    },
+    {
+      "name": "fa-delete-confirm.png",
+      "sha256": "ce6269ef89368104250eae82b5ed85ce6f8c20dd4ee55478b062fdc71c722af3"
+    }
+  ]
+}
