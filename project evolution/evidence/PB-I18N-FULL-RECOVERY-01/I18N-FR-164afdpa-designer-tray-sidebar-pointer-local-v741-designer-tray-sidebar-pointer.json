@@ -1,0 +1,253 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdpa-designer-tray-sidebar-pointer-local",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "LOCAL_CANDIDATE_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Local V741 candidate, actual Chromium, same saved synthetic Designer. Physical pointer center of actual rendered Catalog Sections item, plain shadow DOM hit-test plus genuine p.mouse.click; expanded versus collapsed non-modal Data Tray on two common desktop viewports and open mobile drawer control. No forced click. SQLite unchanged. This check is not a full viewport/browser matrix; no production, Office or push. Actual tray pin and tray resize pointer controls, and real RTL sidebar pin/auto-hide/peek geometries verified.",
+  "rtlLane": {
+    "resizeHeight": [
+      44,
+      160
+    ],
+    "pinned": {
+      "trayLeft": 0,
+      "trayRight": 1136,
+      "trayWidth": 1136,
+      "workspaceLeft": 0,
+      "workspaceRight": 1136,
+      "sideLeft": 1136,
+      "sideRight": 1366,
+      "sideWidth": 230
+    },
+    "autoHidden": {
+      "trayLeft": 0,
+      "trayRight": 1306,
+      "trayWidth": 1306,
+      "workspaceLeft": 0,
+      "workspaceRight": 1306,
+      "sideLeft": 1306,
+      "sideRight": 1366,
+      "sideWidth": 60
+    },
+    "peek": {
+      "trayLeft": 0,
+      "trayRight": 1136,
+      "trayWidth": 1136,
+      "workspaceLeft": 0,
+      "workspaceRight": 1136,
+      "sideLeft": 1136,
+      "sideRight": 1366,
+      "sideWidth": 230
+    }
+  },
+  "tests": [
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "mode": "tray-open",
+      "nativePoint": [
+        114.5,
+        745.5
+      ],
+      "hitTest": {
+        "item": {
+          "x": 4,
+          "y": 723,
+          "width": 221,
+          "height": 45
+        },
+        "tray": {
+          "x": 230,
+          "y": 724,
+          "width": 1136,
+          "height": 44
+        },
+        "isItem": true,
+        "hitTray": false,
+        "hitTag": "SPAN",
+        "hitClass": "ant-menu-title-content",
+        "trayRole": null,
+        "trayAriaModal": null
+      },
+      "savePromptAfterClick": false,
+      "routeReached": true
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "mode": "tray-collapsed",
+      "nativePoint": [
+        114.5,
+        745.5
+      ],
+      "hitTest": {
+        "item": {
+          "x": 4,
+          "y": 723,
+          "width": 221,
+          "height": 45
+        },
+        "tray": {
+          "x": 230,
+          "y": 738,
+          "width": 1136,
+          "height": 30
+        },
+        "isItem": true,
+        "hitTray": false,
+        "hitTag": "SPAN",
+        "hitClass": "ant-menu-title-content",
+        "trayRole": null,
+        "trayAriaModal": null
+      },
+      "savePromptAfterClick": false,
+      "routeReached": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "mode": "tray-open",
+      "nativePoint": [
+        114.5,
+        688.5
+      ],
+      "hitTest": {
+        "item": {
+          "x": 4,
+          "y": 666,
+          "width": 221,
+          "height": 45
+        },
+        "tray": {
+          "x": 230,
+          "y": 676,
+          "width": 1050,
+          "height": 44
+        },
+        "isItem": true,
+        "hitTray": false,
+        "hitTag": "SPAN",
+        "hitClass": "ant-menu-title-content",
+        "trayRole": null,
+        "trayAriaModal": null
+      },
+      "savePromptAfterClick": false,
+      "routeReached": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "mode": "tray-collapsed",
+      "nativePoint": [
+        114.5,
+        688.5
+      ],
+      "hitTest": {
+        "item": {
+          "x": 4,
+          "y": 666,
+          "width": 221,
+          "height": 45
+        },
+        "tray": {
+          "x": 230,
+          "y": 690,
+          "width": 1050,
+          "height": 30
+        },
+        "isItem": true,
+        "hitTray": false,
+        "hitTag": "SPAN",
+        "hitClass": "ant-menu-title-content",
+        "trayRole": null,
+        "trayAriaModal": null
+      },
+      "savePromptAfterClick": false,
+      "routeReached": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "mode": "tray-open-mobile-drawer",
+      "nativePoint": [
+        139.5,
+        813.5
+      ],
+      "hitTest": {
+        "item": {
+          "x": 28,
+          "y": 791,
+          "width": 223,
+          "height": 45
+        },
+        "tray": {
+          "x": 0,
+          "y": 800,
+          "width": 390,
+          "height": 44
+        },
+        "isItem": true,
+        "hitTray": false,
+        "hitTag": "SPAN",
+        "hitClass": "ant-menu-title-content",
+        "trayRole": null,
+        "trayAriaModal": null
+      },
+      "savePromptAfterClick": false,
+      "routeReached": true
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "mode": "tray-open-rtl",
+      "nativePoint": [
+        1251.5,
+        735.5
+      ],
+      "hitTest": {
+        "item": {
+          "x": 1141,
+          "y": 713,
+          "width": 221,
+          "height": 45
+        },
+        "tray": {
+          "x": 0,
+          "y": 608,
+          "width": 1136,
+          "height": 160
+        },
+        "isItem": true,
+        "hitTray": false,
+        "hitTag": "SPAN",
+        "hitClass": "ant-menu-title-content",
+        "trayRole": null,
+        "trayAriaModal": null
+      },
+      "savePromptAfterClick": false,
+      "routeReached": true
+    }
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "1366x768-tray-open.png": "f546ab99cab0e263df1b70113ff3d476753603a565f44b27d4ef7389484c5c5a",
+    "1366x768-tray-collapsed.png": "072eb4457bfad5795a7dbb18904c7c0a0d6c1b840f9994c150fd80573869ebf4",
+    "1280x720-tray-open.png": "c996e0fc2428b5503653fab62c71a9dd42872ea679f3ad6dca027a4da5a22376",
+    "1280x720-tray-collapsed.png": "9cdc05ce4d7a21cefe78c3c2e035d85a813d24991103ac92459d4b1f9515fb35",
+    "390x844-tray-open-mobile-drawer.png": "81ed4e43b69283cd523cc1956e7515bda6d235797d9fec74c24de859321a431e",
+    "1366x768-tray-open-rtl.png": "5f9ebb01c2256492d16457e8aaf9286e641f39becf8f8c9d21f808c88f914a90"
+  }
+}
