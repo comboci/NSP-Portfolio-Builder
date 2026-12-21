@@ -1,0 +1,157 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdpx-designer-preview-focus-local",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "LOCAL_PASS_SCOPED_NATIVE_INITIAL_FOCUS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Real EN/FA isolated V741 Designer Preview. Native focused safe Close in transition and stable after animation; real Tab + Shift+Tab loop entirely inside visible preview controls; Escape returns visible Main menu disclosure, active landscape page and 150% zoom. Mixed A4 portrait and A5 landscape exact ordered IDs; SQLite and payloads unchanged, no print or remote effects.",
+  "patchSha256": "ac1ea5b684c941b5de9bd9f3e34e8991d0d67818ee8b8bac26981f2b244c8b99",
+  "designerZoom": "150%",
+  "previewPages": [
+    "11031cf0-695c-4ab6-9b9f-0f242757f2cb",
+    "864abb8d-f94b-46cb-93f9-a281fe5220cb"
+  ],
+  "activePageAfter": "864abb8d-f94b-46cb-93f9-a281fe5220cb",
+  "probes": [
+    {
+      "locale": "en",
+      "initialFocus": {
+        "inside": true,
+        "tag": "BUTTON",
+        "isDialog": false,
+        "inScope": true,
+        "name": "Close"
+      },
+      "afterTabs": [
+        [
+          "BUTTON",
+          "Print / PDF"
+        ],
+        [
+          "BUTTON",
+          "Preflight"
+        ],
+        [
+          "BUTTON",
+          "Close ×"
+        ],
+        [
+          "SECTION",
+          "Preview pages. Scroll horizontally if needed."
+        ],
+        [
+          "BUTTON",
+          "Close"
+        ],
+        [
+          "SECTION",
+          "Preview pages. Scroll horizontally if needed."
+        ],
+        [
+          "BUTTON",
+          "Close ×"
+        ],
+        [
+          "BUTTON",
+          "Preflight"
+        ],
+        [
+          "BUTTON",
+          "Print / PDF"
+        ],
+        [
+          "BUTTON",
+          "Close"
+        ]
+      ],
+      "escapeFocus": "Main menu",
+      "previewBoxes": [
+        {
+          "w": 595,
+          "h": 842,
+          "classes": "v13-document v13-portrait v244-paper-a4"
+        },
+        {
+          "w": 595,
+          "h": 420,
+          "classes": "v13-document v13-landscape v244-paper-a5"
+        }
+      ],
+      "photos": {
+        "en-designer-preview-safe-close-focus.png": "5910a6c504aafd13957ee917950825e74f27edc4b453285e2ff4f91bbf88965c",
+        "en-designer-after-preview-keyboard-return.png": "7960962fe473e733b91b0fbff909d2cf66a73dbde7f2758628a03130cbc3a2bb"
+      }
+    },
+    {
+      "locale": "fa",
+      "initialFocus": {
+        "inside": true,
+        "tag": "BUTTON",
+        "isDialog": false,
+        "inScope": true,
+        "name": "بستن"
+      },
+      "afterTabs": [
+        [
+          "BUTTON",
+          "چاپ / PDF"
+        ],
+        [
+          "BUTTON",
+          "پیش‌بررسی"
+        ],
+        [
+          "BUTTON",
+          "بستن ×"
+        ],
+        [
+          "SECTION",
+          "صفحات پیش‌نمایش؛ در صورت نیاز افقی پیمایش کنید"
+        ],
+        [
+          "BUTTON",
+          "بستن"
+        ],
+        [
+          "SECTION",
+          "صفحات پیش‌نمایش؛ در صورت نیاز افقی پیمایش کنید"
+        ],
+        [
+          "BUTTON",
+          "بستن ×"
+        ],
+        [
+          "BUTTON",
+          "پیش‌بررسی"
+        ],
+        [
+          "BUTTON",
+          "چاپ / PDF"
+        ],
+        [
+          "BUTTON",
+          "بستن"
+        ]
+      ],
+      "escapeFocus": "منوی اصلی",
+      "previewBoxes": [
+        {
+          "w": 595,
+          "h": 842,
+          "classes": "v13-document v13-portrait v244-paper-a4"
+        },
+        {
+          "w": 595,
+          "h": 420,
+          "classes": "v13-document v13-landscape v244-paper-a5"
+        }
+      ],
+      "photos": {
+        "fa-designer-preview-safe-close-focus.png": "a16d9c845bc751851ac06234d58e61018fbd341863bb40ff9c1e20f2192ef5a5",
+        "fa-designer-after-preview-keyboard-return.png": "454499b8a55500c87a0c6306e4e86490c9053bd92d6111b735192a2b2a02f1f8"
+      }
+    }
+  ],
+  "browser": "156.0.8078.129",
+  "relatedTask": "I18N-FR-165"
+}
