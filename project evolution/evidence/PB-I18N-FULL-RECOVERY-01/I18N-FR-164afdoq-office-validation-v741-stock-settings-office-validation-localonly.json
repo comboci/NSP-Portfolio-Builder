@@ -1,0 +1,75 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdoq-office-validation",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "FUNCTIONAL_PASS_FA_LOCALIZATION_FAIL",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock real Chromium native Settings office input validation. Changed harmless synthetic username with blank password then clicked Save in both languages: client validation and zero API requests; actual post-validation focus recorded. Then Test Connection with ordinary malformed URL: local backend only HTTP 503 validation; no requests reached synthetic Office, no configuration write, no credentials retained, and Reload restored prior identity and UI values. SQLite logical dump unchanged and integrity OK. FA text audited independently; no production/real Office or push.",
+  "findings": [
+    {
+      "locale": "en",
+      "blankText": "Enter the password for this server and user.",
+      "blankFocus": {
+        "sameVisibleField": false,
+        "outer": "BODY",
+        "passwordTag": "INPUT",
+        "passwordType": "password",
+        "tag": null,
+        "type": null,
+        "label": null,
+        "visible": false,
+        "role": null
+      },
+      "blankRequestCount": 0,
+      "malformedNotice": "Enter the Office application root, without /api, credentials, query or fragment.",
+      "malformedHttpStatus": 503,
+      "existingSettingsPreserved": true
+    },
+    {
+      "locale": "fa",
+      "blankText": "رمز عبور این سرور و کاربر را وارد کنید.",
+      "blankFocus": {
+        "sameVisibleField": false,
+        "outer": "BODY",
+        "passwordTag": "INPUT",
+        "passwordType": "password",
+        "tag": null,
+        "type": null,
+        "label": null,
+        "visible": false,
+        "role": null
+      },
+      "blankRequestCount": 0,
+      "malformedNotice": "Enter the Office application root, without /api, credentials, query or fragment.",
+      "malformedHttpStatus": 503,
+      "existingSettingsPreserved": true
+    }
+  ],
+  "actualRequests": [
+    [
+      "POST",
+      "/api/v1/office-connection/test"
+    ],
+    [
+      "GET",
+      "/api/v1/office-connection"
+    ],
+    [
+      "POST",
+      "/api/v1/office-connection/test"
+    ],
+    [
+      "GET",
+      "/api/v1/office-connection"
+    ]
+  ],
+  "mockTraffic": 0,
+  "browser": "156.0.8078.129",
+  "photos": {
+    "en-office-blank-password.png": "a4879f7eb4cd40e7bbe58bc5ef196dc43ec1b0d7a3692e49cf0aa635557b8637",
+    "en-office-malformed-url.png": "afb661f4b3cca948b786cd2f905ec65f7502236dc613ca63f26ca79f917390de",
+    "fa-office-blank-password.png": "b729cf311af9f21de92a25c3c29914777a4ea92c645f8ce2db9c89d1c5550d7f",
+    "fa-office-malformed-url.png": "65b677f97ec92b72f51ba550b704a03f1b76a7fef6fc041acab7a5eb3f64075d"
+  },
+  "relatedTask": "I18N-FR-165"
+}
