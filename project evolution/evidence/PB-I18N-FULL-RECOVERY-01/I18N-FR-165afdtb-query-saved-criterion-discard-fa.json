@@ -1,0 +1,72 @@
+{
+  "task": "I18N-FR-165",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Native FA saved conditional query; edits authored condition draft then explicit discard; original exact persisted and mirrored DTO plus full SQLite unchanged after abandon; native reopening original criterion. No mock data execution or real Office contacts.",
+  "original": {
+    "id": "query-41bc236c-af49-4e18-a5f0-6e4ef15c2a0e",
+    "revision": "27b72303-914a-4f1d-98ab-baf34a5680b1",
+    "name": "کوئری آزمون QA 27 و ۴۵",
+    "entity": "projects",
+    "filter": {
+      "logic": "and",
+      "children": [
+        {
+          "field": "useInPortfolio",
+          "operator": "eq",
+          "value": true
+        },
+        {
+          "field": "projectName",
+          "operator": "startsWith",
+          "value": "NSP هتل"
+        }
+      ]
+    },
+    "sort": "id",
+    "descending": false,
+    "selections": [
+      {
+        "entity": "projects",
+        "filter": {
+          "logic": "and",
+          "children": [
+            {
+              "field": "useInPortfolio",
+              "operator": "eq",
+              "value": true
+            },
+            {
+              "field": "projectName",
+              "operator": "startsWith",
+              "value": "NSP هتل"
+            }
+          ]
+        },
+        "sort": "id",
+        "descending": false,
+        "fields": [
+          "id",
+          "projectCode",
+          "projectName",
+          "propertyName",
+          "portfolioExportName",
+          "description",
+          "country",
+          "province",
+          "city",
+          "hotelStars",
+          "portfolioYear",
+          "systemId"
+        ]
+      }
+    ],
+    "relationMode": "separate",
+    "relationLogic": "and"
+  },
+  "sqliteSHA256": "ab67027db1787c8e72425853b319a74a0228e30a7fd63122026a856b74624e33",
+  "photo": "fa-saved-query-criterion-discard.png",
+  "photoSHA256": "2a67f299759bdb4eac6f2d3835b84edf5e98aa34aa17688849754fe3d856a0f3",
+  "status": "IN_PROGRESS",
+  "checkpoint": "afdtb"
+}
