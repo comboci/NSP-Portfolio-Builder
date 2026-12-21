@@ -1,0 +1,77 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdpc-catalog-session-notice-local",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "LOCAL_CANDIDATE_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Local V741 candidate actual Chromium Catalog Sections and fresh synthetic SQLite. Real move-down on manually imported COVER saved editorialSectionOrder and ordinary savedAt metadata, preserving exact physical page record, order, and authored content. Native EN/FA exports byte-identical with actual page ID and all entries content. Real browser reload retains SQLite catalog order, but restores bundled details rather than manual file; authors must preserve/export their manual file if needed. Scoped bilingual notice only, no persistence logic changes, no push, Office/production, or broader phase completion.",
+  "actualDisclosure": {
+    "en-before": "Manually imported details are kept only until this page is reloaded. Keep the original file or export a copy before reloading. The section order is saved separately.",
+    "fa-before": "جزئیاتی که دستی بارگذاری می‌کنید فقط تا زمان بارگذاری مجدد این صفحه باقی می‌مانند. فایل اصلی را نگه دارید یا پیش از بارگذاری مجدد خروجی بگیرید. ترتیب سکشن‌ها جداگانه ذخیره می‌شود.",
+    "en-after-import": "Manually imported details are kept only until this page is reloaded. Keep the original file or export a copy before reloading. The section order is saved separately.",
+    "fa-after-import": "جزئیاتی که دستی بارگذاری می‌کنید فقط تا زمان بارگذاری مجدد این صفحه باقی می‌مانند. فایل اصلی را نگه دارید یا پیش از بارگذاری مجدد خروجی بگیرید. ترتیب سکشن‌ها جداگانه ذخیره می‌شود.",
+    "fa-after-reload": "جزئیاتی که دستی بارگذاری می‌کنید فقط تا زمان بارگذاری مجدد این صفحه باقی می‌مانند. فایل اصلی را نگه دارید یا پیش از بارگذاری مجدد خروجی بگیرید. ترتیب سکشن‌ها جداگانه ذخیره می‌شود."
+  },
+  "changedWorkspaceKeys": [
+    "editorialSectionOrder",
+    "savedAt"
+  ],
+  "beforeOrder": [
+    "BINDER_COVER",
+    "COVER",
+    "IDENTITY_PAGES",
+    "COMPANY_INTRO",
+    "CHALLENGES_VALUE",
+    "HOTEL_OVERVIEW",
+    "GRMS",
+    "IPTV",
+    "PUBLIC_AREAS",
+    "CASE_STUDIES"
+  ],
+  "afterOrder": [
+    "BINDER_COVER",
+    "IDENTITY_PAGES",
+    "COVER",
+    "COMPANY_INTRO",
+    "CHALLENGES_VALUE",
+    "HOTEL_OVERVIEW",
+    "GRMS",
+    "IPTV",
+    "PUBLIC_AREAS",
+    "CASE_STUDIES"
+  ],
+  "postReloadOrder": [
+    "BINDER_COVER",
+    "IDENTITY_PAGES",
+    "COVER",
+    "COMPANY_INTRO",
+    "CHALLENGES_VALUE",
+    "HOTEL_OVERVIEW",
+    "GRMS",
+    "IPTV",
+    "PUBLIC_AREAS",
+    "CASE_STUDIES"
+  ],
+  "importedDetailsPersistAfterReload": false,
+  "actualPageId": "7cbc5c5e-4e70-4586-a8a0-96febe884b87",
+  "downloads": [
+    {
+      "locale": "en",
+      "sha256": "9601a829499e7b661b73ae77d309586e637474aee2a82f183cbaf711ffa2bfd0",
+      "bytes": 90561
+    },
+    {
+      "locale": "fa",
+      "sha256": "9601a829499e7b661b73ae77d309586e637474aee2a82f183cbaf711ffa2bfd0",
+      "bytes": 90561
+    }
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "en-before-manual-catalog-import-notice.png": "20fd153841a1ab4f030719cf16cdfb9260b8d0f50f7adbbeb2dfe6d0efc3c024",
+    "en-catalog-reordered-authored.png": "53ff58546f67d0c6d33776663f06962a8e854b4fbbf60b303f679a29b290edc4",
+    "fa-catalog-reordered-authored.png": "73318161149c61511c3e0bbc07307a79519c83c049772da9fe6a66f9fbcad599",
+    "fa-catalog-after-reload-order-retained.png": "fd3cae25e361cca5bfe3c6943e69f7cf4d0979485e1416c26485be132a097bee"
+  },
+  "relatedTask": "I18N-FR-165"
+}
