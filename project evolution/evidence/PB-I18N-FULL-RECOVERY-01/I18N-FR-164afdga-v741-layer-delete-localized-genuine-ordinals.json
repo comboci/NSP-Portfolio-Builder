@@ -1,0 +1,41 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdga",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "candidatePatchSha256": "812f9fb13054b1f74d40b2e982d9798a02ef50f29d3fe95e24474f0aca751aa4",
+  "scope": "Actual EN/FA deletion confirmation uses locale-specific generated ordinal and member count. Hand-authored Persian name with Western digits remains literally unchanged in both locales. Each of four prompts cancelled using Escape and no SQL/API writes after setup.",
+  "messages": [
+    {
+      "lang": "en",
+      "provenance": "generated",
+      "text": "Delete layer “Layer 3” and its 1 object?"
+    },
+    {
+      "lang": "en",
+      "provenance": "authored",
+      "text": "Delete layer “لایهٔ 99” and its 1 object?"
+    },
+    {
+      "lang": "fa",
+      "provenance": "generated",
+      "text": "لایه «لایهٔ ۳» و ۱ آبجکت آن حذف شوند؟"
+    },
+    {
+      "lang": "fa",
+      "provenance": "authored",
+      "text": "لایه «لایهٔ 99» و ۱ آبجکت آن حذف شوند؟"
+    }
+  ],
+  "photos": [
+    {
+      "name": "generated-layer-name-fa.png",
+      "sha256": "87537e0dfc46d502f6fd3919eb385f1bda5f4fb493752fc4a0906ba0514b8004"
+    },
+    {
+      "name": "authored-layer-name-fa.png",
+      "sha256": "86045ab52c975969cec913ed625737bf862ed9944ad8334c79ef3f99a3f73933"
+    }
+  ]
+}
