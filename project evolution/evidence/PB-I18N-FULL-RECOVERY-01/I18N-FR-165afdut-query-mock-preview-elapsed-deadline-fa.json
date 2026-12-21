@@ -1,0 +1,56 @@
+{
+  "task": "I18N-FR-165",
+  "checkpoint": "afdut",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock real V741 Query editor against a strictly local mock HTTP Office adapter and real SQLite. Actual unmodified 20 s OfficeConnection.Send request deadline on first upstream project preview; mock deliberately withheld any HTTP response until 24 seconds; actual Persian UI loading and exact diagnostic shown; native retry returns exact two mock projects and clears error; draft and SQLite unchanged. No real NSPOffice access, no query save, credential/config changes, other timeouts or HTTP statuses in this test. Synthetic login and cookie are not production authentication evidence.",
+  "actualError": "مهلت عملیات آفیس تمام شد.",
+  "elapsedSeconds": 20.13221789900126,
+  "builderError": {
+    "error": "OFFICE_TIMEOUT",
+    "message": "Office operation exceeded its deadline."
+  },
+  "mockWithheldDeadlineProof": true,
+  "sqliteHash": "5692171bc11f4b8e62c3ad93e67abaed322d7f6187c6190f83814a1a9c056ef9",
+  "httpStatuses": [
+    504,
+    200
+  ],
+  "mockRows": [
+    {
+      "id": "71",
+      "projectCode": "QA-71",
+      "projectName": "QA Mock Crystal Hotel",
+      "propertyName": "QA Mock Crystal Hotel",
+      "portfolioExportName": "QA Mock Crystal Hotel",
+      "description": "",
+      "country": null,
+      "province": null,
+      "city": null,
+      "hotelStars": 4,
+      "portfolioYear": null,
+      "executedSystems": []
+    },
+    {
+      "id": "72",
+      "projectCode": "QA-72",
+      "projectName": "QA Mock Orchard Hotel",
+      "propertyName": "QA Mock Orchard Hotel",
+      "portfolioExportName": "QA Mock Orchard Hotel",
+      "description": "",
+      "country": null,
+      "province": null,
+      "city": null,
+      "hotelStars": 4,
+      "portfolioYear": null,
+      "executedSystems": []
+    }
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "persian-mock-query-preview-failure.png": "91036ed5cb01c4cef994b18364eda4b6e0b465f241731d0515f6a0642eb663b8",
+    "persian-mock-query-preview-recovered.png": "32dbd4d36712653b1bf8d375bcaecc133f3664ed267a783598feb0ef05035e59"
+  },
+  "relatedTask": "I18N-FR-170"
+}
