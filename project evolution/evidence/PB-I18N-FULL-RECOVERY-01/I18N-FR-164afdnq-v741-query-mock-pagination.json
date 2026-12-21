@@ -1,0 +1,53 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdnq",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock V741 actual query preview pagination against strictly isolated synthetic local HTTP Office, 50 then 2 unique eligible mock roots with page-size and filter evidence. Next disabled on last page; switching to Persian retains current result and draft, Previous returns exact first results. No SQLite mutation, real Office, saved query, or total environmental benchmark.",
+  "upstreamRequests": [
+    {
+      "filter": {
+        "field": "useInPortfolio",
+        "operator": "eq",
+        "value": true
+      },
+      "sort": "id",
+      "descending": false,
+      "page": 1,
+      "pageSize": 50
+    },
+    {
+      "filter": {
+        "field": "useInPortfolio",
+        "operator": "eq",
+        "value": true
+      },
+      "sort": "id",
+      "descending": false,
+      "page": 2,
+      "pageSize": 50
+    },
+    {
+      "filter": {
+        "field": "useInPortfolio",
+        "operator": "eq",
+        "value": true
+      },
+      "sort": "id",
+      "descending": false,
+      "page": 1,
+      "pageSize": 50
+    }
+  ],
+  "pageCounts": [
+    50,
+    2,
+    50
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "english-mock-query-page-one.png": "984e229f5f122e45a8d6421edf77654b1fcb8667de5efa679661affd4df52516",
+    "persian-mock-query-page-two.png": "0568822b048395ccb53e5745cd87a1f0ab2e82c908023f835348109579526caf"
+  }
+}
