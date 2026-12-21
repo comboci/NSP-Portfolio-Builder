@@ -1,0 +1,59 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdhk",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "FAIL_SVG_FIDELITY",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Actual native direct SVG Import: XML attribute order permutations of equivalent benign artwork against direct Chromium source controls; computed canvas paints match stored SQLite attributes and object identity/geometry remain stable.",
+  "observations": [
+    {
+      "fixture": "style-last",
+      "expected": {
+        "fill": "rgb(0, 0, 255)",
+        "stroke": "rgb(0, 0, 0)"
+      },
+      "computed": {
+        "fill": "rgb(0, 0, 255)",
+        "stroke": "rgb(0, 0, 0)"
+      },
+      "stored": {
+        "x": "10",
+        "y": "10",
+        "width": "60",
+        "height": "30",
+        "fill": "blue",
+        "stroke": "black"
+      }
+    },
+    {
+      "fixture": "style-first",
+      "expected": {
+        "fill": "rgb(0, 0, 255)",
+        "stroke": "rgb(0, 0, 0)"
+      },
+      "computed": {
+        "fill": "rgb(255, 0, 0)",
+        "stroke": "rgb(255, 165, 0)"
+      },
+      "stored": {
+        "x": "10",
+        "y": "10",
+        "width": "60",
+        "height": "30",
+        "fill": "red",
+        "stroke": "orange"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "name": "style-last.png",
+      "sha256": "ad60ee340760763c46b209ab80de6b2e0dad6cbb3a1bca208bf6e9719a7b5597"
+    },
+    {
+      "name": "style-first.png",
+      "sha256": "db07258afaa150591c66e7936c004d91850412e589239489b558540c0d485d39"
+    }
+  ]
+}
