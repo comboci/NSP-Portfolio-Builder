@@ -1,0 +1,70 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdls",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Local candidate disables only the ZIP progress dialog transition to prevent delayed entry focus. Native Enter invalid name retains the same input immediately and after 900ms. Keyboard edits without refocus, validation clears, Escape closes and SQLite is unchanged. Not pushed or tested on exact stock code.",
+  "browser": "156.0.8078.129",
+  "focusRetained": true,
+  "directFocusAtError": {
+    "out": [
+      {
+        "tag": "DIV",
+        "id": "portfolio-root",
+        "aria": null,
+        "same": false
+      },
+      {
+        "tag": "INPUT",
+        "id": "pb-ace6df3e-1817-4687-aa0f-02b40895b046-node-158",
+        "aria": "New name for imported project",
+        "same": true
+      }
+    ],
+    "focused": true
+  },
+  "directFocusAfter900ms": {
+    "out": [
+      {
+        "tag": "DIV",
+        "id": "portfolio-root",
+        "aria": null,
+        "same": false
+      },
+      {
+        "tag": "INPUT",
+        "id": "pb-ace6df3e-1817-4687-aa0f-02b40895b046-node-158",
+        "aria": "New name for imported project",
+        "same": true
+      }
+    ],
+    "focused": true
+  },
+  "typedWithoutRefocus": true,
+  "focusLog": [
+    {
+      "ms": 5686.4000000003725,
+      "tag": "BUTTON",
+      "aria": "Import project.json and its linked images from a ZIP file without creating layers manually",
+      "cls": "ant-btn css-aixxtf ant-btn-default ant-btn-color-default ant-btn-variant-outlined",
+      "text": "Import ZIP"
+    },
+    {
+      "ms": 5782.0999999996275,
+      "tag": "DIV",
+      "aria": null,
+      "cls": "",
+      "text": "Importing project ZIP\nImporting project "
+    },
+    {
+      "ms": 6075.0999999996275,
+      "tag": "INPUT",
+      "aria": "New name for imported project",
+      "cls": "ant-input css-aixxtf ant-input-outlined",
+      "text": ""
+    }
+  ],
+  "escapeClosed": true,
+  "photoSha256": "20878688a2943f920ec34d68a0bc4043284aca7be748193dfa5ad46be57dac79"
+}
