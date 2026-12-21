@@ -1,0 +1,25 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdhi",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Actual directly imported two-path SVG: EN toolbar Undo restores exact original path and isolated SQLite object; FA toolbar Redo restores exact imported data and geometry while keeping object ID.",
+  "observations": {
+    "originalPath": "M0 75 L110 0 L220 75 Z",
+    "redoPaths": [
+      "M5 5 L65 5 L35 35 Z",
+      "M70 45 L110 45 L95 75 Z"
+    ],
+    "undoExact": true,
+    "redoAvailabilityEn": true,
+    "redoAvailabilityFa": true,
+    "redoExact": true
+  },
+  "photos": [
+    {
+      "name": "fa-vector-import-redo.png",
+      "sha256": "58e99940d44cd294e7eba88d2ae0735c2cd381ebccb7138d6a839468c89aff24"
+    }
+  ]
+}
