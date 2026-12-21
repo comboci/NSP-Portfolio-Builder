@@ -1,0 +1,78 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdip-afdiq",
+  "status": "IN_PROGRESS",
+  "localAccessibleName": {
+    "task": "I18N-FR-164",
+    "checkpoint": "afdip",
+    "status": "IN_PROGRESS",
+    "scenarioOutcome": "PASS",
+    "testedVersion": "741.0.0",
+    "candidatePatchSha256": "2dc3d48768ebf76b7f6e7bd7d40ff63dcff282a44186ab649053d6dfcd7b7c62",
+    "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+    "scope": "Actual visible EN and FA paragraph preset combobox and Apply label inspection with synthetic SQLite. No preset applied. Separate functional preset/Undo/Redo not concluded.",
+    "observations": [
+      {
+        "lang": "en",
+        "presetAccessibleName": "Preset",
+        "accessibleTree": "- combobox \"Preset\"",
+        "applyButtonText": "Apply paragraph"
+      },
+      {
+        "lang": "fa",
+        "presetAccessibleName": "الگو",
+        "accessibleTree": "- combobox \"الگو\"",
+        "applyButtonText": "اعمال پاراگراف"
+      }
+    ],
+    "photos": [
+      {
+        "name": "en-paragraph-preset.png",
+        "sha256": "0aae54bbd8cca94736edb76f07edbeca7176a4cfecb894cf02266b0d2522d40b"
+      },
+      {
+        "name": "fa-paragraph-preset.png",
+        "sha256": "dfbbe31385bf8aa07d37ff89c6b4373767731f0cc30c7606b90dc65077275e17"
+      }
+    ]
+  },
+  "publishedKeyboardFunctional": {
+    "task": "I18N-FR-164",
+    "checkpoint": "afdiq",
+    "status": "IN_PROGRESS",
+    "scenarioOutcome": "PASS",
+    "testedVersion": "741.0.0",
+    "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+    "scope": "Actual EN/FA keyboard paragraph presets, preview selection non-mutating, latest applied settings persist and Undo/Redo restores intended line height.",
+    "observations": [
+      {
+        "lang": "en",
+        "preset": "body",
+        "lineHeight": 1.5,
+        "objectDataUnchanged": true
+      },
+      {
+        "lang": "fa",
+        "preset": "caption",
+        "lineHeight": 1.25,
+        "objectDataUnchanged": true
+      },
+      {
+        "lang": "en",
+        "preset": "heading",
+        "lineHeight": 1.18,
+        "objectDataUnchanged": true
+      }
+    ],
+    "photos": [
+      {
+        "name": "en-paragraph-preset-functional.png",
+        "sha256": "079c605af47153c9eb5b4608bebce7405f3f1097cbef7790f0d6707610a58e02"
+      },
+      {
+        "name": "fa-paragraph-preset-functional.png",
+        "sha256": "29f26875da091fea0ed01bb94a52d6ecbe71d19e1cff81150c19a9157fc9f271"
+      }
+    ]
+  }
+}
