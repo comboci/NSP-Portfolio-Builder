@@ -1,0 +1,28 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afder",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Actual valid portable export, then innocuous truncated JSON restoration file rejected in EN and FA; immediate reselect of valid file opens genuine recovery confirmation. Explicit Cancel; no HTTP write or SQLite mutation in these steps.",
+  "observations": [
+    {
+      "lang": "en",
+      "message": "Restore file import did not complete. Expected property name or '}' in JSON at position 58 (line 1 column 59)"
+    },
+    {
+      "lang": "fa",
+      "message": "ورود فایل کامل نشد؛ Expected property name or '}' in JSON at position 58 (line 1 column 59)"
+    }
+  ],
+  "photos": [
+    {
+      "name": "restore-malformed-fa.png",
+      "sha256": "8b8a0297ab4cc10a1f401350ff9f621dc1dfc64b1e3901cfe0ed612290dc0f41"
+    },
+    {
+      "name": "restore-valid-after-rejection-fa.png",
+      "sha256": "0fb21ea8d324ff510fec91c3fb6113c712f700c345fcce110c37e765eb90823e"
+    }
+  ]
+}
