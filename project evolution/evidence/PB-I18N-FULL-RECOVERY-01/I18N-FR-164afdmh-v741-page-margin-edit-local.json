@@ -1,0 +1,47 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdmh",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Isolated local candidate based on V741, English and Persian nested page Properties. Focus and blur of untouched margins leaves inherited style and SQLite unchanged. Horizontal margin zero and vertical margin 120 saved independently; 201 rejected with unchanged SQLite. Reset horizontal clears only its override, vertical remains 120; resetting vertical returns to inherited values. Exact model object fields and width/height of page canvas unchanged. Browser accessibility snapshots independently check distinct English spinbutton names. SQLite integrity verified; print output not tested.",
+  "browser": "156.0.8078.129",
+  "names": {
+    "margin": {
+      "expected": "Horizontal margin",
+      "accessibility": "- spinbutton \"Horizontal margin\": \"48\"",
+      "label": "Horizontal margin",
+      "initial": "48"
+    },
+    "verticalMargin": {
+      "expected": "Vertical margin",
+      "accessibility": "- spinbutton \"Vertical margin\": \"48\"",
+      "label": "Vertical margin",
+      "initial": "48"
+    }
+  },
+  "englishNamesAfterChecks": {
+    "margin": "- spinbutton \"Horizontal margin\": \"48\"",
+    "verticalMargin": "- spinbutton \"Vertical margin\": \"48\""
+  },
+  "persianNames": {
+    "margin": "- spinbutton \"حاشیهٔ افقی\": \"48\"",
+    "verticalMargin": "- spinbutton \"حاشیهٔ عمودی\": \"48\""
+  },
+  "invalidResult": {
+    "margin": 0
+  },
+  "focusOnlyOverrides": {},
+  "focusOnlyDbUnchanged": true,
+  "horizontalResetVerticalRetained": true,
+  "exactPageCanvasSize": [
+    595,
+    842
+  ],
+  "photos": {
+    "en-page-both-margin-overrides.png": "7c3f194bdde093c2b4f16aba1ef16f02d06c3057d1c01f493d92362c038f42da",
+    "en-page-horizontal-margin-reset.png": "dd43f55eed035670a2ae5a3258f4e6462a32020f4ffda6407b25bb754e925cb5",
+    "en-page-vertical-margin-focus-only.png": "bf472a41d3b952fe344f1d82aef0df348b533df150588406844b9c02fd6c9e5f",
+    "fa-page-inherited-margin-names.png": "463f360fe343da3f2d720f6b20b0e2a019e628f078c1abbb71b5097af7ca0859"
+  }
+}
