@@ -1,0 +1,70 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdlr",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "FAIL",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Unchanged local candidate: native Enter shows validation for blank distinct ZIP name but focus can move from rendered input to the dialog wrapper and remain lost after 900ms. Typing without explicit refocus did not edit the field in captured failure. Escape closed the dialog, SQLite dump remained unchanged and no import was committed. One separate same-candidate run retained focus before prolonged diagnostic, so behavior is timing sensitive.",
+  "browser": "156.0.8078.129",
+  "focusRetained": false,
+  "directFocusAtError": {
+    "out": [
+      {
+        "tag": "DIV",
+        "id": "portfolio-root",
+        "aria": null,
+        "same": false
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "aria": null,
+        "same": false
+      }
+    ],
+    "focused": false
+  },
+  "directFocusAfter900ms": {
+    "out": [
+      {
+        "tag": "DIV",
+        "id": "portfolio-root",
+        "aria": null,
+        "same": false
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "aria": null,
+        "same": false
+      }
+    ],
+    "focused": false
+  },
+  "typedWithoutRefocus": false,
+  "focusLog": [
+    {
+      "ms": 5638.300000000745,
+      "tag": "BUTTON",
+      "aria": "Import project.json and its linked images from a ZIP file without creating layers manually",
+      "cls": "ant-btn css-aixxtf ant-btn-default ant-btn-color-default ant-btn-variant-outlined",
+      "text": "Import ZIP"
+    },
+    {
+      "ms": 6032.4000000003725,
+      "tag": "INPUT",
+      "aria": "New name for imported project",
+      "cls": "ant-input css-aixxtf ant-input-outlined",
+      "text": ""
+    },
+    {
+      "ms": 6106.300000000745,
+      "tag": "DIV",
+      "aria": null,
+      "cls": "",
+      "text": "Importing project ZIP\nImporting project "
+    }
+  ],
+  "escapeClosed": true,
+  "photoSha256": "b6e2c9ff1f6afc99dcc0e0f42c00dd30af09ea3d36f2eceabc699eb7d0db89c0"
+}
