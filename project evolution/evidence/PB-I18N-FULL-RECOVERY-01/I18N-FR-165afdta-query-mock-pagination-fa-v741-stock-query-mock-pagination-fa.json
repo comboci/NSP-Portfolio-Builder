@@ -1,0 +1,53 @@
+{
+  "task": "I18N-FR-165",
+  "checkpoint": "afdta-query-mock-pagination-fa",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock V741 actual query preview pagination against strictly isolated synthetic local HTTP Office, 50 then 2 unique eligible mock roots with page-size and filter evidence. All three previews use real Enter in Persian, with no user conditions. Fake Office independently excludes one ineligible row by exact filter; next disabled on last page, authored draft preserved, Previous returns exact first results. No SQLite mutation, real Office, saved query, or total environmental benchmark.",
+  "upstreamRequests": [
+    {
+      "filter": {
+        "field": "useInPortfolio",
+        "operator": "eq",
+        "value": true
+      },
+      "sort": "id",
+      "descending": false,
+      "page": 1,
+      "pageSize": 50
+    },
+    {
+      "filter": {
+        "field": "useInPortfolio",
+        "operator": "eq",
+        "value": true
+      },
+      "sort": "id",
+      "descending": false,
+      "page": 2,
+      "pageSize": 50
+    },
+    {
+      "filter": {
+        "field": "useInPortfolio",
+        "operator": "eq",
+        "value": true
+      },
+      "sort": "id",
+      "descending": false,
+      "page": 1,
+      "pageSize": 50
+    }
+  ],
+  "pageCounts": [
+    50,
+    2,
+    50
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "persian-mock-query-page-one.png": "6884885e47499f331d1be56c86085e500a294b8f4868a60c59a34fbe757f505e",
+    "persian-mock-query-page-two.png": "692896c2c2eec6d77fc4417e1c6d5f0725ad5bcb7684aa6a1db4535a2230bd6d"
+  }
+}
