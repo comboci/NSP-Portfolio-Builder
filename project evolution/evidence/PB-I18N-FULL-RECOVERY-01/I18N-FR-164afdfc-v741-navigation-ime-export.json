@@ -1,0 +1,37 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdfc",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Actual Chromium DevTools IME simulation on inline page; click native Settings while composition active and examine actual available route, then real draft download. Content readback by exact object ID and comparison to independently read SQLite.",
+  "downloadedSha256": "80c54775ca00e2e5af6642776535a2502dc5c2ef23870fa0a5082f9e751e1945",
+  "nativeImeEvents": [
+    [
+      "compositionstart",
+      true
+    ],
+    [
+      "compositionend",
+      false
+    ],
+    [
+      "blur",
+      true
+    ]
+  ],
+  "exportContainsEditorText": true,
+  "sqliteContainsEditorText": true,
+  "blockedWhileComposing": true,
+  "navigationChangedSql": true,
+  "photos": [
+    {
+      "name": "active-composition.png",
+      "sha256": "f98824ab192c8ff7b2577f15af7a016925f70d92a89161891ef79ecd2667eeb7"
+    },
+    {
+      "name": "draft-after-navigation.png",
+      "sha256": "9729b4071cb867a13062042732b525229d6efce47c8b9bd31882a7bea6391005"
+    }
+  ]
+}
