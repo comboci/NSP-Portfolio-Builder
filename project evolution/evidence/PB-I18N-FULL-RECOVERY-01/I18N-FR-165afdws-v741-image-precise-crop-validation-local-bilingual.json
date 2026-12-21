@@ -1,0 +1,60 @@
+{
+  "task": "I18N-FR-165",
+  "checkpoint": "afdws",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "localOnly": true,
+  "buildSucceeded": true,
+  "relatedStockFinding": "I18N-FR-165afdwr-v741-image-precise-crop-validation-fa.json",
+  "patchSha256": "08733efeb90500025ce9a27f68f59682e524db73fac3be16ea37f84d71131c14",
+  "verifiedLocaleRuns": [
+    {
+      "task": "I18N-FR-165",
+      "checkpoint": "afdws",
+      "status": "IN_PROGRESS",
+      "scenarioOutcome": "PASS",
+      "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+      "scope": "Local candidate based on V741 actual Image Editor rejects precise crop X=25 width=100 extending beyond image without writing; a valid boundary X=25+width=75 commits only imageEdit and leaves the sibling exact. Status text recorded verbatim for localization audit.",
+      "browser": "156.0.8078.129",
+      "locale": "fa",
+      "localOnly": true,
+      "invalidStatus": "محدودهٔ برش باید کاملاً داخل تصویر باشد.",
+      "invalidSqliteUnchanged": true,
+      "validCrop": {
+        "cropX": 25,
+        "cropY": 0,
+        "cropW": 75,
+        "cropH": 100
+      },
+      "photos": {
+        "fa-precise-crop-invalid-local.png": "ed552b76a5590991aa95659c2a5102aed0ec4947875135ff3939c0d36b116eb1",
+        "fa-precise-crop-valid-local.png": "73f30186302234a6f82f22130bef1e0aa758909e6b4bd921455bfa0fa88027de"
+      }
+    },
+    {
+      "task": "I18N-FR-165",
+      "checkpoint": "afdws",
+      "status": "IN_PROGRESS",
+      "scenarioOutcome": "PASS",
+      "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+      "scope": "Local candidate based on V741 actual Image Editor rejects precise crop X=25 width=100 extending beyond image without writing; a valid boundary X=25+width=75 commits only imageEdit and leaves the sibling exact. Status text recorded verbatim for localization audit.",
+      "browser": "156.0.8078.129",
+      "locale": "en",
+      "localOnly": true,
+      "invalidStatus": "The crop area must fit entirely inside the image.",
+      "invalidSqliteUnchanged": true,
+      "validCrop": {
+        "cropX": 25,
+        "cropY": 0,
+        "cropW": 75,
+        "cropH": 100
+      },
+      "photos": {
+        "en-precise-crop-invalid-local.png": "6f42c4bb2a4a783550a07748efe91979d27fb2658c833810f1b059416d34aeed",
+        "en-precise-crop-valid-local.png": "65ec47afef3d011a97fec41ec80ba29cf1fcaa0c004fd17706b4db2ae11b4736"
+      }
+    }
+  ],
+  "coverageLimit": "Precise crop outcomes and localized crop notice tested; separate hue validation branch only reviewed in source, not a runtime PASS."
+}
