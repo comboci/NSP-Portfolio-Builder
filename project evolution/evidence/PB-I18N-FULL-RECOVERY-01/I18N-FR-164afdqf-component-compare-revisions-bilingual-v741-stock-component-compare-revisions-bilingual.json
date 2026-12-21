@@ -1,0 +1,66 @@
+{
+  "task": "I18N-FR-164",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "DIFF_PASS_LOCALIZATION_AND_FOCUS_FAIL",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Native Component Editor compares real archived draft revisions v1 and v2 against v3. EN and FA native chooser and field diffs pass; Escape dismisses, but focus is not restored to Compare. EN chooser and command remain Persian; FA frame diff retains name. No writes after setup.",
+  "revisionId": "254c3fa9-d714-43a1-9c9d-f947c51814cb",
+  "sqlHashBeforeAfterCompare": "1acca1c7bd8ac58d9821c5a9e9177535b1d2d6acd427cb16b580d70e1c68e9c2",
+  "browser": "156.0.8078.129",
+  "comparisons": [
+    {
+      "locale": "en",
+      "version": 1,
+      "report": "v1 → v3\nFrame changes: width, height, name\nAdded: —\nRemoved: —",
+      "chooserAX": "- combobox \"نسخهٔ قدیمی برای مقایسه\":\n  - option \"v2\" [selected]\n  - option \"v1\"",
+      "openerAX": "- button \"مقایسهٔ نسخه\"",
+      "focusBeforeEscape": "<div tabindex=\"0\" style=\"outline: none;\"><div class=\"ant-modal-content\"><button type=\"button\" aria-label=\"Close\" class=\"ant-modal-close\"><span class=\"ant-modal-close-x\" aria-label=\"Close\"><span role=\"",
+      "escaped": true,
+      "openerRestored": false,
+      "dialogAX": "- 'dialog \"Compare revisions: QA Designer revised نام تازه\"':\n  - button \"Close\":\n    - img \"close\"\n  - text: \"Compare revisions: QA Designer revised نام تازه v1 → v3 Frame changes: width, height, name Added: — Removed: —\"\n  - button \"Close\"",
+      "image": "en-component-v1-v3-compare.png",
+      "sha256": "d9bed1c0efae4dde27d2266ded80e5c8166fa1bdd971fcd95f8535182c1039b4"
+    },
+    {
+      "locale": "en",
+      "version": 2,
+      "report": "v2 → v3\nFrame changes: height\nAdded: —\nRemoved: —",
+      "chooserAX": "- combobox \"نسخهٔ قدیمی برای مقایسه\":\n  - option \"v2\"\n  - option \"v1\" [selected]",
+      "openerAX": "- button \"مقایسهٔ نسخه\"",
+      "focusBeforeEscape": "<div tabindex=\"0\" style=\"outline: none;\"><div class=\"ant-modal-content\"><button type=\"button\" aria-label=\"Close\" class=\"ant-modal-close\"><span class=\"ant-modal-close-x\" aria-label=\"Close\"><span role=\"",
+      "escaped": true,
+      "openerRestored": false,
+      "dialogAX": "- 'dialog \"Compare revisions: QA Designer revised نام تازه\"':\n  - button \"Close\":\n    - img \"close\"\n  - text: \"Compare revisions: QA Designer revised نام تازه v2 → v3 Frame changes: height Added: — Removed: —\"\n  - button \"Close\"",
+      "image": "en-component-v2-v3-compare.png",
+      "sha256": "fb5adca4be5d80ad34110e86da3f8f0c1cb7ac77e50404cd98e68d29b7bd331b"
+    },
+    {
+      "locale": "fa",
+      "version": 1,
+      "report": "v1 → v3\nتغییر کادر: عرض، ارتفاع، name\nافزوده: —\nحذف‌شده: —",
+      "chooserAX": "- combobox \"نسخهٔ قدیمی برای مقایسه\":\n  - option \"v2\" [selected]\n  - option \"v1\"",
+      "openerAX": "- button \"مقایسهٔ نسخه\"",
+      "focusBeforeEscape": "<div tabindex=\"0\" style=\"outline: none;\"><div class=\"ant-modal-content\"><button type=\"button\" aria-label=\"بستن\" class=\"ant-modal-close\"><span class=\"ant-modal-close-x\" aria-label=\"بستن\"><span role=\"im",
+      "escaped": true,
+      "openerRestored": false,
+      "dialogAX": "- dialog \"مقایسهٔ نسخه‌های QA Designer revised نام تازه\":\n  - button \"بستن\":\n    - img \"close\"\n  - text: \"مقایسهٔ نسخه‌های QA Designer revised نام تازه v1 → v3 تغییر کادر: عرض، ارتفاع، name افزوده: — حذف‌شده: —\"\n  - button \"بستن\"",
+      "image": "fa-component-v1-v3-compare.png",
+      "sha256": "8b207fcc2da27b05485ee3e251a32a591de438ab0f365f68e4bee8dfadcb3bda"
+    },
+    {
+      "locale": "fa",
+      "version": 2,
+      "report": "v2 → v3\nتغییر کادر: ارتفاع\nافزوده: —\nحذف‌شده: —",
+      "chooserAX": "- combobox \"نسخهٔ قدیمی برای مقایسه\":\n  - option \"v2\"\n  - option \"v1\" [selected]",
+      "openerAX": "- button \"مقایسهٔ نسخه\"",
+      "focusBeforeEscape": "<div tabindex=\"0\" style=\"outline: none;\"><div class=\"ant-modal-content\"><button type=\"button\" aria-label=\"بستن\" class=\"ant-modal-close\"><span class=\"ant-modal-close-x\" aria-label=\"بستن\"><span role=\"im",
+      "escaped": true,
+      "openerRestored": false,
+      "dialogAX": "- dialog \"مقایسهٔ نسخه‌های QA Designer revised نام تازه\":\n  - button \"بستن\":\n    - img \"close\"\n  - text: \"مقایسهٔ نسخه‌های QA Designer revised نام تازه v2 → v3 تغییر کادر: ارتفاع افزوده: — حذف‌شده: —\"\n  - button \"بستن\"",
+      "image": "fa-component-v2-v3-compare.png",
+      "sha256": "4fa1da73cecc5a2e0a0ea0d39f15639da60e9f5040063453ea51966add3c0792"
+    }
+  ],
+  "checkpoint": "afdqf-component-compare-revisions-bilingual",
+  "relatedTask": "I18N-FR-165"
+}
