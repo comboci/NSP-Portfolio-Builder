@@ -1,0 +1,40 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdmg",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "FAIL",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Published V741, English nested page Properties. Horizontal margin zero and vertical margin 120 saved independently; 201 rejected with unchanged SQLite. Reset horizontal clears only its override, vertical remains 120; resetting vertical returns to inherited values. Exact model object fields and width/height of page canvas unchanged. Browser accessibility snapshots independently check distinct English spinbutton names. SQLite integrity verified; print output not tested. Two independently observed failures: identical Persian AX names in English, and focusing then blurring an inherited untouched vertical margin persisted an explicit 48px override; DOM/model remained otherwise unchanged.",
+  "browser": "156.0.8078.129",
+  "names": {
+    "margin": {
+      "expected": "Horizontal margin",
+      "accessibility": "- spinbutton \"پیکسل\": \"48\"",
+      "label": "پیکسل",
+      "initial": "48"
+    },
+    "verticalMargin": {
+      "expected": "Vertical margin",
+      "accessibility": "- spinbutton \"پیکسل\": \"48\"",
+      "label": "پیکسل",
+      "initial": "48"
+    }
+  },
+  "invalidResult": {
+    "margin": 0
+  },
+  "focusOnlyOverrides": {
+    "verticalMargin": 48
+  },
+  "focusOnlyDbUnchanged": false,
+  "horizontalResetVerticalRetained": true,
+  "exactPageCanvasSize": [
+    595,
+    842
+  ],
+  "photos": {
+    "en-page-both-margin-overrides.png": "7c3f194bdde093c2b4f16aba1ef16f02d06c3057d1c01f493d92362c038f42da",
+    "en-page-horizontal-margin-reset.png": "b5a6088df7d52c7a517aa42c44f9187ee8805a222af58cc2d283283ce4392bda",
+    "en-page-vertical-margin-focus-only.png": "36cf4cc4abfaeecd5a54ee6e1285b5c8826b5a86180f61abfac9eec4048a5b87"
+  }
+}
