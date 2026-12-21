@@ -1,0 +1,69 @@
+{
+  "task": "I18N-FR-165",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock Persian actual Queries optional Hotel Star null operators via loopback-only fake Office independent evaluator. Native editor hides value input and sends no value for either operator; mandatory eligibility remains, excludes synthetic ineligible null. Exact two null-match IDs and ten non-null-match IDs across distinct requests. Real preview no saved query/change to SQLite/auth configuration or use of real Office.",
+  "nullIds": [
+    601,
+    602
+  ],
+  "notNullIds": [
+    101,
+    102,
+    201,
+    202,
+    301,
+    302,
+    401,
+    402,
+    501,
+    502
+  ],
+  "wireQueries": [
+    {
+      "filter": {
+        "logic": "and",
+        "children": [
+          {
+            "field": "useInPortfolio",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "field": "hotelStars",
+            "operator": "isNull"
+          }
+        ]
+      },
+      "sort": "id",
+      "descending": false,
+      "page": 1,
+      "pageSize": 50
+    },
+    {
+      "filter": {
+        "logic": "and",
+        "children": [
+          {
+            "field": "useInPortfolio",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "field": "hotelStars",
+            "operator": "isNotNull"
+          }
+        ]
+      },
+      "sort": "id",
+      "descending": false,
+      "page": 1,
+      "pageSize": 50
+    }
+  ],
+  "sqliteHash": "a83ae51801ba57656756a77cddeb812aca51c6b32378625145368b4a4b019d13",
+  "photo": "fa-query-null-star-preview.png",
+  "photoSha256": "4c813af86b8ef00f62e39f71962fe4235eb12b99e52d00813689f2e42f156411",
+  "status": "IN_PROGRESS",
+  "checkpoint": "afdur"
+}
