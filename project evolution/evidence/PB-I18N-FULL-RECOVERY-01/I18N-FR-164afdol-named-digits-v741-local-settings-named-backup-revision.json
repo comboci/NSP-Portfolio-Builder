@@ -1,0 +1,76 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdol-named-digits",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "LOCAL_CANDIDATE_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Native Chromium on isolated V741 candidate. Genuine EN create of synthetic server named backup under mixed authored name. EN/FA list and raw download verified, proper localized revision label and Persian revision display digits only; names exact, JSON API workspaceRevision remains integer, downloaded historical snapshot byte-identical across locales and structural match to persisted snapshot plus verified original assets, unchanged SQLite during both reads. No named restore/RAW-only revision-null exercise, real Office, Git or release.",
+  "sqliteBackupRevisionColumn": {
+    "type": "INTEGER",
+    "notNull": true
+  },
+  "namedRevision": 4,
+  "laterActiveRevision": 5,
+  "localeResults": [
+    {
+      "locale": "en",
+      "listText": "Enter value\nEnter the backup number:\n1 — QA نام‌دار تاریخچه — 2026-12-21T16:22:05.785 — Revision 4\nCancel\nConfirm",
+      "uiLabel": "Revision 4",
+      "apiList": [
+        {
+          "id": 1,
+          "name": "QA نام‌دار تاریخچه",
+          "workspaceRevision": 4,
+          "createdAtUtc": "2026-12-21T16:22:05.785",
+          "rawOnly": false
+        }
+      ],
+      "filename": "NSP_Raw_Storage_NOT_RECOVERY_2026-12-21T16-22-07-048Z.raw.txt",
+      "downloadSha256": "1ebc05cc6995749ca3feabcbcabbd4a982ab38812a1eb009b70c3134d21acc71"
+    },
+    {
+      "locale": "fa",
+      "listText": "ورود مقدار\nشمارهٔ نسخهٔ پشتیبان را وارد کنید:\n1 — QA نام‌دار تاریخچه — 2026-12-21T16:22:05.785 — نسخهٔ فضای کاری ۴\nانصراف\nتأیید",
+      "uiLabel": "نسخهٔ فضای کاری ۴",
+      "apiList": [
+        {
+          "id": 1,
+          "name": "QA نام‌دار تاریخچه",
+          "workspaceRevision": 4,
+          "createdAtUtc": "2026-12-21T16:22:05.785",
+          "rawOnly": false
+        }
+      ],
+      "filename": "NSP_Raw_Storage_NOT_RECOVERY_2026-12-21T16-22-07-813Z.raw.txt",
+      "downloadSha256": "1ebc05cc6995749ca3feabcbcabbd4a982ab38812a1eb009b70c3134d21acc71"
+    }
+  ],
+  "actualResponses": [
+    [
+      "GET",
+      "/api/v1/backups",
+      200
+    ],
+    [
+      "GET",
+      "/api/v1/backups/1",
+      200
+    ],
+    [
+      "GET",
+      "/api/v1/backups",
+      200
+    ],
+    [
+      "GET",
+      "/api/v1/backups/1",
+      200
+    ]
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "en-named-backup-create.png": "790eb174d40c577ae3b32ecafa34a359d3ef8c1bc811dea1a29da89336b8392b",
+    "en-named-backup-localized-revision.png": "c8ead99c61b67f06dc161aa95284a84d814ed5ccb39b1d9cb2646e1c0bfe0e7a",
+    "fa-named-backup-localized-revision.png": "ae1752e3ea02e5e4b58bad40a8208da07a74846596aeb22ff7b9a2c58e26fced"
+  }
+}
