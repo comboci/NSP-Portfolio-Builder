@@ -1,0 +1,42 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdmo",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Isolated local candidate based on V741 with narrow creation-only rectangle/line history display hints. English labels and live Persian switch verified without database renaming; a manually entered same-looking Persian name remains exact on its edit-history row. English History panel. Actual keyboard activation jumps multiple saved editor states backward and forward, SQLite and canvas order match exact object snapshots and IDs. New text edit after earlier history invalidates stale redo branch, leaves prior original object intact, and disables toolbar redo; Ctrl+Y afterward no-ops without data writes. Synthetic SQLite integrity checked. Cross-page/session history and print not claimed.",
+  "browser": "156.0.8078.129",
+  "initialHistoryLabels": [
+    "0\nStart of history",
+    "1\nAdd rectangle",
+    "2\nAdd line",
+    "3\nAdd rectangle"
+  ],
+  "persianHistoryLabels": [
+    "0\nآغاز تاریخچه",
+    "1\nافزودن مستطیل جدید",
+    "2\nافزودن متن جدید"
+  ],
+  "englishHistoryAuthoredLabel": "3\nEdit مستطیل جدید",
+  "branchedHistoryLabels": [
+    "0\nStart of history",
+    "1\nAdd rectangle",
+    "2\nAdd text"
+  ],
+  "initialIds": [
+    "3b78fde4-42d5-46b9-aafe-05fbde2e9eb7",
+    "6b459794-b745-4a73-a9e0-84dc72135789",
+    "06e71b38-ee17-4cf9-91fb-bbfe05254f8f"
+  ],
+  "branchedIds": [
+    "3b78fde4-42d5-46b9-aafe-05fbde2e9eb7",
+    "50b938a0-f90f-4053-8794-edfd63f344fe"
+  ],
+  "staleRedoNoWrite": true,
+  "photos": {
+    "en-history-jump-to-earlier-step.png": "02c8f13b9d11604c9e16506f3cda4b6b28bb8585f53487756cf1e212df21eab2",
+    "en-history-new-branch-no-old-redo.png": "11d1f29d2e56bf5bcb804c0e43b0e3de6b86b9a5324164a4d1cae7955688139a",
+    "fa-history-generated-rectangle.png": "36274d8e7c5f12ce9b2efdbcffd363ca066fe166c4c68bf237a22097b41cbd21",
+    "en-history-authored-name-preserved.png": "baf05c788cfdb65726a677431ab288b9950e92bacf0c922b2d93ee2048662d90"
+  }
+}
