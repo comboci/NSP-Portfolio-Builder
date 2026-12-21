@@ -1,0 +1,69 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdme",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Isolated afdmd local overlay, native English inspector. Two distinct mixed Persian/Latin strings authored using the actual inline editor. Latin letter spacing of 4px applies to both objects, Chromium computed CSS only for Latin paint runs, Persian runs keep untracked letter spacing. Both authored strings and all geometry/non-typography fields unchanged. Invalid 13 rejected with no SQLite writes. Actual single Undo restores exact original objects and browser text runs; SQLite integrity OK. No physical print/PDF or OS screen-reader claim.",
+  "browser": "156.0.8078.129",
+  "fixture": [
+    "سلام AB",
+    "درود XY"
+  ],
+  "beforeCanvas": {
+    "7a1706d6-78f6-40e1-b582-ca1a2effd863": {
+      "fullText": "سلام AB",
+      "runs": [
+        {
+          "text": "سلام AB",
+          "letterSpacing": "normal",
+          "width": 70.796875
+        }
+      ]
+    },
+    "83375796-e9b7-46f6-822a-c4b5f4351c6e": {
+      "fullText": "درود XY",
+      "runs": [
+        {
+          "text": "درود XY",
+          "letterSpacing": "normal",
+          "width": 69.890625
+        }
+      ]
+    }
+  },
+  "afterCanvas": {
+    "7a1706d6-78f6-40e1-b582-ca1a2effd863": {
+      "fullText": "سلام AB",
+      "runs": [
+        {
+          "text": "سلام ",
+          "letterSpacing": "normal",
+          "width": 43
+        },
+        {
+          "text": "AB",
+          "letterSpacing": "4px",
+          "width": 35.796875
+        }
+      ]
+    },
+    "83375796-e9b7-46f6-822a-c4b5f4351c6e": {
+      "fullText": "درود XY",
+      "runs": [
+        {
+          "text": "درود ",
+          "letterSpacing": "normal",
+          "width": 41
+        },
+        {
+          "text": "XY",
+          "letterSpacing": "4px",
+          "width": 36.890625
+        }
+      ]
+    }
+  },
+  "exactUndo": true,
+  "photoSha256": "9b3ae3d433b529962121dc70fb18ee2b8a92b60e69b5a7a0331b456a130f749f"
+}
