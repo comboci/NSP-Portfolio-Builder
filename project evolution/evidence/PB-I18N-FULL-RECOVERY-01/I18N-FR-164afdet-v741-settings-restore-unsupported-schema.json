@@ -1,0 +1,34 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdet",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "localOnly": true,
+  "patchSha": "9e95ae1450a59c1eb674298d2b0334ef47de12bec9770b747ec19ca01eeb2dd6",
+  "scope": "Candidate rejects valid JSON with unsupported schema version with distinct error, but its detail is still Persian in EN; selecting original supported version opens restore confirmation, Cancel leaves every SQLite record unchanged.",
+  "observations": [
+    {
+      "lang": "en",
+      "message": "Restore file import did not complete. نسخهٔ ساختار فایل پشتیبانی نمی‌شود."
+    },
+    {
+      "lang": "fa",
+      "message": "ورود فایل کامل نشد؛ نسخهٔ ساختار فایل پشتیبانی نمی‌شود."
+    }
+  ],
+  "photos": [
+    {
+      "name": "restore-malformed-en.png",
+      "sha256": "ec4a4eadb80b0cd07face654547718edb204c4734f287fe44af0dc978487edef"
+    },
+    {
+      "name": "restore-malformed-fa.png",
+      "sha256": "073defb395935e02ed6ccebb70cf88842232b6cccd9864cc07bfe245cc9eeeb8"
+    },
+    {
+      "name": "restore-valid-after-rejection-fa.png",
+      "sha256": "5199973364dced5af26a402c549d4d6cec61e6beaed393973104770c11e2fcfc"
+    }
+  ]
+}
