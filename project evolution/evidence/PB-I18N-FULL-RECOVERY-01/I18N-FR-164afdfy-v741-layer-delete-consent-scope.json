@@ -1,0 +1,29 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdfy",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Actual EN cancel is a no-op; FA explicit confirmation deletes exactly a synthetic layer and its own line. The second layer and its complete line payload stay identical in isolated SQLite.",
+  "messages": [
+    "Delete layer “Layer 3” and its 1 object?",
+    "لایه «لایهٔ 3» و 1 آبجکت آن حذف شوند؟"
+  ],
+  "mutationResponses": [
+    [
+      "PUT",
+      "/api/v1/pages",
+      200
+    ]
+  ],
+  "photos": [
+    {
+      "name": "en-delete-confirm.png",
+      "sha256": "8ef069e46e1b4d27225b1aaa558dd7cd317021a102c663ff4909f10d2035ddb5"
+    },
+    {
+      "name": "fa-delete-confirm.png",
+      "sha256": "fdad8513054819a650e7d61d1d830d440dc93a2ea312c99bb606076ca4da1c24"
+    }
+  ]
+}
