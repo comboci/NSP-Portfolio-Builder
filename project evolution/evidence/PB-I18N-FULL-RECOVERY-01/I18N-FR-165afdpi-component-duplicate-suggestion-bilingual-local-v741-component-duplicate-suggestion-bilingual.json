@@ -1,0 +1,107 @@
+{
+  "task": "I18N-FR-165",
+  "checkpoint": "afdpi-component-duplicate-suggestion-bilingual-local",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "LOCAL_PASS",
+  "localization": {
+    "FA built-in expected and observed": "نام هتل‌ها ـ کپی",
+    "FA authored expected and observed": "QA NSP duplicate نسخهٔ مستقل ـ کپی",
+    "EN localized suggestion": "Hotel Names (copy)",
+    "EN authored expected and observed": "QA NSP duplicate نسخهٔ مستقل (copy)"
+  },
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Native FA/RTL published Hotel Names > Duplicate through real app dialog with Escape and named Enter. Cancel exact SQLite no-op. Confirm adds one independent NSP draft, not a Personal Component, keeps published registry source unchanged, no draft Copy or Insert, payload survives reload. Synthetic only, no publish/Office/push.",
+  "sourceRegistryCard": {
+    "text": "نام هتل‌ها · v1",
+    "status": "published",
+    "actions": [
+      [
+        "nsp-hotel-text",
+        "کپی"
+      ],
+      [
+        "nsp-hotel-text",
+        "درج در صفحه"
+      ],
+      [
+        "nsp-hotel-text",
+        "تکثیر"
+      ],
+      [
+        "nsp-hotel-text",
+        "ویرایش"
+      ]
+    ]
+  },
+  "actualDialogLabel": "نام نسخهٔ تکثیرشده:",
+  "suggestedName": "نام هتل‌ها ـ کپی",
+  "newDraft": {
+    "id": "44642e55-6efe-478e-8622-51f11564b6f8",
+    "nspBase": "hotelText",
+    "nspVersion": 1,
+    "nspStatus": "draft",
+    "name": "QA NSP duplicate نسخهٔ مستقل",
+    "width": 350,
+    "height": 118,
+    "objects": [
+      {
+        "id": "nsp-slot-hotel-text",
+        "type": "text",
+        "name": "hotelText",
+        "x": 8,
+        "y": 8,
+        "w": 334,
+        "h": 102,
+        "visible": true,
+        "color": "#152638",
+        "background": "transparent",
+        "fontFamily": "Tahoma",
+        "fontSize": 20,
+        "direction": "rtl",
+        "textAlign": "right",
+        "text": "Hotel Names",
+        "nspField": "hotelText",
+        "locked": false
+      }
+    ],
+    "updatedAt": "2026-12-21T17:11:34.043Z"
+  },
+  "newEnglishDraft": {
+    "id": "a73d537d-ee70-4538-9a68-7a8c82f9f449",
+    "nspBase": "hotelText",
+    "nspVersion": 1,
+    "nspStatus": "draft",
+    "name": "QA EN draft نام سفارشی",
+    "width": 350,
+    "height": 118,
+    "objects": [
+      {
+        "id": "nsp-slot-hotel-text",
+        "type": "text",
+        "name": "hotelText",
+        "x": 8,
+        "y": 8,
+        "w": 334,
+        "h": 102,
+        "visible": true,
+        "color": "#152638",
+        "background": "transparent",
+        "fontFamily": "Tahoma",
+        "fontSize": 20,
+        "direction": "rtl",
+        "textAlign": "right",
+        "text": "Hotel Names",
+        "nspField": "hotelText",
+        "locked": false
+      }
+    ],
+    "updatedAt": "2026-12-21T17:11:35.323Z"
+  },
+  "patchSha256": "00ed16a0f65ece94c9f66f4c6d732ee7192ec1464d8bd85ed2bf7c5ef4d55dae",
+  "browser": "156.0.8078.129",
+  "photos": {
+    "fa-component-duplicate-dialog.png": "0b4dc7ff79dc31cf1023b83db198628eed239ce092e870462788042d12bed0d4",
+    "fa-component-draft-registry.png": "e1dc16c8868360b290e21b1838be77710f81fa23101afc16e9786adcce93b468",
+    "en-component-duplicate-localized-suggestion.png": "8cc3699ea4a97ea939d7ad2dc11dc9cbfb27e403ea5393167b99dc1922d000de"
+  }
+}
