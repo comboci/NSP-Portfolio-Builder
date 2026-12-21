@@ -1,0 +1,76 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdin",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "testedVersion": "741.0.0",
+  "candidatePatchSha256": "f38cdde75653e0159893430982ed89ad7121c23b1905cf0707a9fea243bbf322",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Actual visible Text inspector across EN/FA: central style, font, font size, color-source accessible names and three alignment heading labels; verify no persistence.",
+  "observations": [
+    {
+      "lang": "en",
+      "fields": {
+        "style": {
+          "name": "Central text style",
+          "ax": "- combobox \"Central text style\""
+        },
+        "font": {
+          "name": "Text font",
+          "ax": "- combobox \"Text font\""
+        },
+        "fontSize": {
+          "name": "Font size; choose from the list or enter a number",
+          "ax": "- spinbutton \"Font size; choose from the list or enter a number\": \"20\""
+        },
+        "colorSource": {
+          "name": "Text color source",
+          "ax": "- combobox \"Text color source\""
+        }
+      },
+      "persianHeadingsVisible": {
+        "horizontal": false,
+        "direction": false,
+        "vertical": false
+      }
+    },
+    {
+      "lang": "fa",
+      "fields": {
+        "style": {
+          "name": "استایل مرکزی متن",
+          "ax": "- combobox \"استایل مرکزی متن\""
+        },
+        "font": {
+          "name": "فونت متن",
+          "ax": "- combobox \"فونت متن\""
+        },
+        "fontSize": {
+          "name": "اندازهٔ فونت؛ انتخاب از فهرست یا ورود عدد",
+          "ax": "- spinbutton \"اندازهٔ فونت؛ انتخاب از فهرست یا ورود عدد\": \"20\""
+        },
+        "colorSource": {
+          "name": "منبع رنگ متن",
+          "ax": "- combobox \"منبع رنگ متن\""
+        }
+      },
+      "persianHeadingsVisible": {
+        "horizontal": true,
+        "direction": true,
+        "vertical": true
+      }
+    }
+  ],
+  "absentNames": [],
+  "englishControlsWithPersianNames": [],
+  "photos": [
+    {
+      "name": "en-text-inspector-names.png",
+      "sha256": "a54b13e87473434eb8f4e48707669eab62da22ee83cbfaab86066d4ccef241e0"
+    },
+    {
+      "name": "fa-text-inspector-names.png",
+      "sha256": "4818c15dbb236b47dedf3635ccc8565c67c9d9ec50fb3b6c275b64ebd55fbfd0"
+    }
+  ]
+}
