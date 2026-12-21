@@ -1,0 +1,92 @@
+{
+  "task": "I18N-FR-165",
+  "patchSha256": "a81d7b5feec2d0c480bd27f5be54a16afadcbd7231aa9961aed77a725dfbd9fb",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Isolated V741 with scoped Font Picker selection state and no delayed dialog entry motion. Native sequential manual typing compared with bulk text entry (both DTO sides recorded); no family selection; localized Cancel in EN then FA after live switch, persistent shared style DTOs and full logical SQLite unchanged, parent authored draft and Tahoma intact. No applying font, OS enumeration, permission request, installation or external traffic.",
+  "runs": [
+    {
+      "locale": "en",
+      "typed": "QA Typed Family Alpha",
+      "actualSequential": "QA Typed Family Alpha",
+      "sourceSequential": "QA Typed Family Alpha",
+      "focusedAfterTyping": true,
+      "sequentialPhoto": "en-font-typed-actual.png",
+      "sequentialPhotoSha256": "13327d36dfaf8b50d3abd1844077d4b3202a49b4bc6ecdbe4e575c21626fb5df",
+      "photo": "en-font-typed-cancel.png",
+      "photoSha256": "13327d36dfaf8b50d3abd1844077d4b3202a49b4bc6ecdbe4e575c21626fb5df"
+    },
+    {
+      "locale": "fa",
+      "typed": "QA Typed Family Beta",
+      "actualSequential": "QA Typed Family Beta",
+      "sourceSequential": "QA Typed Family Beta",
+      "focusedAfterTyping": true,
+      "sequentialPhoto": "fa-font-typed-actual.png",
+      "sequentialPhotoSha256": "d9590bbefc64eea56fec7f68edea539ef7ef276b20487cf15bb8a767855016e5",
+      "photo": "fa-font-typed-cancel.png",
+      "photoSha256": "d9590bbefc64eea56fec7f68edea539ef7ef276b20487cf15bb8a767855016e5"
+    }
+  ],
+  "protectedStyles": [
+    "style-cf9818ac-52b1-4c80-a66a-4c5257f26a8e",
+    "style-765285ab-b58c-4760-b272-63e921fc5f0f"
+  ],
+  "hash": "7a126507db366b0010220e138dd0fff348cca1a0947cbe9b2539d704afe23e27",
+  "status": "IN_PROGRESS",
+  "checkpoint": "afdts",
+  "published": false,
+  "selectionRegression": {
+    "task": "I18N-FR-165",
+    "patchSha256": "a81d7b5feec2d0c480bd27f5be54a16afadcbd7231aa9961aed77a725dfbd9fb",
+    "keyRepeatSelection": [
+      "ArrowDown",
+      "QA Nimbus Sans",
+      "ArrowUp",
+      "QA Cypress Mono"
+    ],
+    "scenarioOutcome": "PASS",
+    "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+    "scope": "Locally built two-file candidate on V741: Persian pointer and text-field keyboard selection immediately mirror the source, without storage writes before explicit Style creation. Actual Central Style Library manual pasted name selected through normal visible options, applies synthetic font-family metadata to a new style and actual native reload shows exact persisted family. Two persisted authored peer styles exact. Tests font preference string only, not installation, availability, glyph rendering or Windows enumeration. No external traffic or product writes.",
+    "selectedSyntheticFamily": "QA Cypress Mono",
+    "visibleEntryAfterOption": "QA Cypress Mono",
+    "originalEntryAfterOption": "QA Cypress Mono",
+    "choicePhoto": "fa-central-style-font-choice.png",
+    "choicePhotoSha256": "2bee4ae96937f54e3b9dc70fbf07ee67919dc1fd735099c3b79aa2ae9bcd2c9f",
+    "newStyle": {
+      "id": "style-c132e467-685e-45a9-8d22-9d9f37331b2a",
+      "name": "نام پیش‌نویس فونت QA ۴۵",
+      "fontFamily": "QA Cypress Mono",
+      "fontSize": 20,
+      "color": "#152638",
+      "fontWeight": "normal"
+    },
+    "protectedStyles": [
+      "style-85e6bc17-b090-4b68-a866-cf004993531a",
+      "style-ef1d03ee-a904-4223-970b-8ca8711e1ca6"
+    ],
+    "hashBeforePicker": "05153c3f3a8980edb9412b17a1bf4ae67882ae30a8760a8d7cefda4869130f18",
+    "hashAfterPickerBeforeStyleSave": "05153c3f3a8980edb9412b17a1bf4ae67882ae30a8760a8d7cefda4869130f18",
+    "hashAfterStyleAndReload": "fc807427a21f067387e7df5de018da99b546b32adafb4a11266c3cd69c850b79",
+    "fontFieldValuesAfterReload": [
+      [
+        "Tahoma",
+        "v93-new-font"
+      ],
+      [
+        "Tahoma",
+        "v93-style-style-85e6bc17-b090-4b68-a866-cf004993531a-fontFamily"
+      ],
+      [
+        "Tahoma",
+        "v93-style-style-ef1d03ee-a904-4223-970b-8ca8711e1ca6-fontFamily"
+      ],
+      [
+        "QA Cypress Mono",
+        "v93-style-style-c132e467-685e-45a9-8d22-9d9f37331b2a-fontFamily"
+      ]
+    ],
+    "photo": "fa-central-style-font-manual-reopen.png",
+    "photoSha256": "0421c4649d250bd44451a4961950aad1243f4c6745cbdbb450d8e883456d0ec8"
+  }
+}
