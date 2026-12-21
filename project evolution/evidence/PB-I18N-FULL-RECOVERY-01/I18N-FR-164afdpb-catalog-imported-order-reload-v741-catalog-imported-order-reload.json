@@ -1,0 +1,69 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdpb-catalog-imported-order-reload",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "STOCK_PASS_WITH_IMPORT_SESSION_SCOPE",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock actual Chromium Catalog Sections and fresh synthetic SQLite. Real move-down on manually imported COVER saved editorialSectionOrder and ordinary savedAt metadata, preserving exact physical page record, order, and authored content. Native EN/FA exports byte-identical with actual page ID and all entries content. Real browser reload retains SQLite catalog order, but restores bundled details rather than manual file; authors must preserve/export their manual file if needed. No SQL injection writes, product edits/push, Office/production, or broader phase completion.",
+  "changedWorkspaceKeys": [
+    "editorialSectionOrder",
+    "savedAt"
+  ],
+  "beforeOrder": [
+    "BINDER_COVER",
+    "COVER",
+    "IDENTITY_PAGES",
+    "COMPANY_INTRO",
+    "CHALLENGES_VALUE",
+    "HOTEL_OVERVIEW",
+    "GRMS",
+    "IPTV",
+    "PUBLIC_AREAS",
+    "CASE_STUDIES"
+  ],
+  "afterOrder": [
+    "BINDER_COVER",
+    "IDENTITY_PAGES",
+    "COVER",
+    "COMPANY_INTRO",
+    "CHALLENGES_VALUE",
+    "HOTEL_OVERVIEW",
+    "GRMS",
+    "IPTV",
+    "PUBLIC_AREAS",
+    "CASE_STUDIES"
+  ],
+  "postReloadOrder": [
+    "BINDER_COVER",
+    "IDENTITY_PAGES",
+    "COVER",
+    "COMPANY_INTRO",
+    "CHALLENGES_VALUE",
+    "HOTEL_OVERVIEW",
+    "GRMS",
+    "IPTV",
+    "PUBLIC_AREAS",
+    "CASE_STUDIES"
+  ],
+  "importedDetailsPersistAfterReload": false,
+  "actualPageId": "74966129-d5e0-47ac-8ce1-7b2a2df0524e",
+  "downloads": [
+    {
+      "locale": "en",
+      "sha256": "4098671b554b0427e364df8f6e56efd802cace18069eea22cc67c3e1df2ca123",
+      "bytes": 90561
+    },
+    {
+      "locale": "fa",
+      "sha256": "4098671b554b0427e364df8f6e56efd802cace18069eea22cc67c3e1df2ca123",
+      "bytes": 90561
+    }
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "en-catalog-reordered-authored.png": "97e16337587973d4169e6575c19f09e04d8b111839cd5c947e809fe6632e832d",
+    "fa-catalog-reordered-authored.png": "cf604c1be11697fea45761c9e7ec99f98abe7363d1751d24922305f5b6600f00",
+    "fa-catalog-after-reload-order-retained.png": "1298a16d358c534237fb04830f77960362d76718de1360059b162de4db6def1d"
+  },
+  "relatedTask": "I18N-FR-165"
+}
