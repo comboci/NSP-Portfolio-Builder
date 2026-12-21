@@ -1,0 +1,19 @@
+{
+  "task": "I18N-FR-165",
+  "checkpoint": "afdvr",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "EXPLICIT_BATCH_NO_OP",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock Persian actual Central Style edit changes metrics for a linked flowing text. Built-in explicit active portfolio reflow: cancel no SQLite changes, then confirm one flow and measure whether stale state clears. Preserves full original manuscript, source object ID and style binding, protected other portfolio/page and other style unchanged. No general Auto Layout or PDF assertion.",
+  "browser": "156.0.8078.129",
+  "continuationPageCounts": [
+    2,
+    2
+  ],
+  "message": "بازآرایی تأییدشده: 0؛ تغییرکرده یا رفع‌شده از قبل: 0؛ موارد هنوز نیازمند بررسی: 1؛ عملیات متوقف شد.",
+  "photos": {
+    "fa-text-flow-reflow-complete.png": "ac44844d5c64ceff7cd4e2f5a7046cd91e31042b9789f3a37cdf6c9ea815bb2b",
+    "fa-text-flow-reflow-confirm.png": "df73534b4b3b085c32c3647659901b10d4d4a0751d284983770fddbad11bc792"
+  },
+  "rootCause": "vGeReflowStyleInPortfolio sends guard only while textFlow.schedule explicitly requires resume:true for any intentional pagination. Ordinary style save succeeds. Confirmed no writes from the rejected reflow."
+}
