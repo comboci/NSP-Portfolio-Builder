@@ -1,0 +1,33 @@
+{
+  "task": "I18N-FR-165",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "SCOPED_LOCAL_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Independent candidate: named native projected vector path input and explicitly LTR code in both locales; separately authored benign paths stored and painted exactly; real Undo restores target and neighbor exact, no other textarea affected by patch.",
+  "targetId": "e577f54d-dee3-4eb1-8b06-71e559009ebd",
+  "untouchedId": "d916294e-19af-406e-a389-57567ff8cb96",
+  "priorPath": "M0 75 L110 0 L220 75 Z",
+  "browser": "156.0.8078.129",
+  "scenarios": [
+    {
+      "locale": "fa",
+      "fieldName": "مسیر برداری (SVG path)",
+      "pathFieldAX": "- textbox \"مسیر برداری (SVG path)\":\n  - /placeholder: \"\"\n  - text: M0 75 L110 0 L220 75 Z",
+      "direction": "ltr",
+      "storedAndRenderedPath": "M8 8 L212 8 L146 65 L38 65 Z",
+      "image": "fa-vector-path-named-ltr.png",
+      "sha256": "e978f75535dd8109c50c13bd26814d28420f22bd77b188a725d520365cd0ef91"
+    },
+    {
+      "locale": "en",
+      "fieldName": "Vector path (SVG)",
+      "pathFieldAX": "- textbox \"Vector path (SVG)\":\n  - /placeholder: \"\"\n  - text: M0 75 L110 0 L220 75 Z",
+      "direction": "ltr",
+      "storedAndRenderedPath": "M8 13 L211 13 L110 68 Z",
+      "image": "en-vector-path-named-ltr.png",
+      "sha256": "de55a28b736e15f29417c515251aac94263e1651cdfc012cc4ba6b557b0f5554"
+    }
+  ],
+  "checkpoint": "afdqu-vector-path-property-local",
+  "relatedTask": "I18N-FR-164"
+}
