@@ -1,0 +1,143 @@
+{
+  "task": "I18N-FR-165",
+  "checkpoint": "afdve",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS_LOCAL_REGRESSION",
+  "scope": "Four immediate real Escape attempts in stock Persian V741 and four each in local candidate Persian and English. Exact local scope: animation disabled only for normal Page Cut confirmation, enabling modal focus before early Escape. Failed stock attempts explicitly canceled; all runs retain disabled target Paste and exact unchanged synthetic SQLite. No claim of other modal behavior, complete task, final CI, or publication. Candidate also includes the previous four independent local changes.",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "candidateDllSha256": "5ba09f371347b10657f69ab6919105d3eafe1d3c37a647ca2c5eca0712fa53d4",
+  "patchSha256": "d113d40b016d5ff234fd2ba58dbdaffb675b617bd3bc6816739ca29903ac3e22",
+  "stockPersian": {
+    "build": "stock",
+    "locale": "fa",
+    "browser": "156.0.8078.129",
+    "scenarioOutcome": "EARLY_ESCAPE_FAIL",
+    "attempts": [
+      {
+        "closed": false,
+        "focus": {
+          "inside": false,
+          "tag": null
+        },
+        "observationMs": 1649.0
+      },
+      {
+        "closed": false,
+        "focus": {
+          "inside": false,
+          "tag": null
+        },
+        "observationMs": 1599.5
+      },
+      {
+        "closed": false,
+        "focus": {
+          "inside": false,
+          "tag": null
+        },
+        "observationMs": 1695.2
+      },
+      {
+        "closed": false,
+        "focus": {
+          "inside": false,
+          "tag": null
+        },
+        "observationMs": 1596.3
+      }
+    ],
+    "sqliteUnchanged": true,
+    "photos": {
+      "stock-cut-escape-still-open.png": "940f3247db3b137914fea2d9c2075808698069829648671e2f685e9ce523dafc",
+      "stock-cut-escape-paste-disabled.png": "994adcd3e1b7ef69c714c492bc1aeb0ef6dd1df4b72a7c738fb4352abe4c37e9"
+    }
+  },
+  "localPersian": {
+    "build": "fa",
+    "locale": "fa",
+    "browser": "156.0.8078.129",
+    "scenarioOutcome": "PASS",
+    "attempts": [
+      {
+        "closed": true,
+        "focus": {
+          "inside": true,
+          "tag": "DIV"
+        },
+        "observationMs": 58.0
+      },
+      {
+        "closed": true,
+        "focus": {
+          "inside": true,
+          "tag": "DIV"
+        },
+        "observationMs": 45.1
+      },
+      {
+        "closed": true,
+        "focus": {
+          "inside": true,
+          "tag": "DIV"
+        },
+        "observationMs": 54.2
+      },
+      {
+        "closed": true,
+        "focus": {
+          "inside": true,
+          "tag": "DIV"
+        },
+        "observationMs": 67.0
+      }
+    ],
+    "sqliteUnchanged": true,
+    "photos": {
+      "fa-cut-escape-paste-disabled.png": "994adcd3e1b7ef69c714c492bc1aeb0ef6dd1df4b72a7c738fb4352abe4c37e9"
+    }
+  },
+  "localEnglish": {
+    "build": "en",
+    "locale": "en",
+    "browser": "156.0.8078.129",
+    "scenarioOutcome": "PASS",
+    "attempts": [
+      {
+        "closed": true,
+        "focus": {
+          "inside": true,
+          "tag": "DIV"
+        },
+        "observationMs": 52.2
+      },
+      {
+        "closed": true,
+        "focus": {
+          "inside": true,
+          "tag": "DIV"
+        },
+        "observationMs": 66.6
+      },
+      {
+        "closed": true,
+        "focus": {
+          "inside": true,
+          "tag": "DIV"
+        },
+        "observationMs": 83.7
+      },
+      {
+        "closed": true,
+        "focus": {
+          "inside": true,
+          "tag": "DIV"
+        },
+        "observationMs": 127.4
+      }
+    ],
+    "sqliteUnchanged": true,
+    "photos": {
+      "en-cut-escape-paste-disabled.png": "eb8a7f567ef83979481b585dda4c224a0f1c23b01c39bcef250372bcd36b9853"
+    }
+  }
+}
