@@ -1,0 +1,183 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdoz-designer-tray-sidebar-pointer",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "STOCK_POINTER_OBSTRUCTION_REPRODUCED",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock actual Chromium, same saved synthetic Designer. Physical pointer center of actual rendered Catalog Sections item, plain shadow DOM hit-test plus genuine p.mouse.click; expanded versus collapsed non-modal Data Tray on two common desktop viewports and open mobile drawer control. No forced click. SQLite unchanged. This check is not a full viewport/browser matrix; no UI fix, production, Office or push.",
+  "tests": [
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "mode": "tray-open",
+      "nativePoint": [
+        114.5,
+        745.5
+      ],
+      "hitTest": {
+        "item": {
+          "x": 4,
+          "y": 723,
+          "width": 221,
+          "height": 45
+        },
+        "tray": {
+          "x": 0,
+          "y": 724,
+          "width": 1366,
+          "height": 44
+        },
+        "isItem": false,
+        "hitTray": true,
+        "hitTag": "ASIDE",
+        "hitClass": "nsp-tray no-print",
+        "trayRole": null,
+        "trayAriaModal": null
+      },
+      "savePromptAfterClick": false,
+      "routeReached": false
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "mode": "tray-collapsed",
+      "nativePoint": [
+        114.5,
+        745.5
+      ],
+      "hitTest": {
+        "item": {
+          "x": 4,
+          "y": 723,
+          "width": 221,
+          "height": 45
+        },
+        "tray": {
+          "x": 0,
+          "y": 738,
+          "width": 1366,
+          "height": 30
+        },
+        "isItem": false,
+        "hitTray": true,
+        "hitTag": "ASIDE",
+        "hitClass": "nsp-tray no-print tray-collapsed",
+        "trayRole": null,
+        "trayAriaModal": null
+      },
+      "savePromptAfterClick": false,
+      "routeReached": false
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "mode": "tray-open",
+      "nativePoint": [
+        114.5,
+        688.5
+      ],
+      "hitTest": {
+        "item": {
+          "x": 4,
+          "y": 666,
+          "width": 221,
+          "height": 45
+        },
+        "tray": {
+          "x": 0,
+          "y": 676,
+          "width": 1280,
+          "height": 44
+        },
+        "isItem": false,
+        "hitTray": true,
+        "hitTag": "DIV",
+        "hitClass": "nsp-tray-row",
+        "trayRole": null,
+        "trayAriaModal": null
+      },
+      "savePromptAfterClick": false,
+      "routeReached": false
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "mode": "tray-collapsed",
+      "nativePoint": [
+        114.5,
+        688.5
+      ],
+      "hitTest": {
+        "item": {
+          "x": 4,
+          "y": 666,
+          "width": 221,
+          "height": 45
+        },
+        "tray": {
+          "x": 0,
+          "y": 690,
+          "width": 1280,
+          "height": 30
+        },
+        "isItem": true,
+        "hitTray": false,
+        "hitTag": "SPAN",
+        "hitClass": "ant-menu-title-content",
+        "trayRole": null,
+        "trayAriaModal": null
+      },
+      "savePromptAfterClick": false,
+      "routeReached": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "mode": "tray-open-mobile-drawer",
+      "nativePoint": [
+        139.5,
+        813.5
+      ],
+      "hitTest": {
+        "item": {
+          "x": 28,
+          "y": 791,
+          "width": 223,
+          "height": 45
+        },
+        "tray": {
+          "x": 0,
+          "y": 800,
+          "width": 390,
+          "height": 44
+        },
+        "isItem": true,
+        "hitTray": false,
+        "hitTag": "SPAN",
+        "hitClass": "ant-menu-title-content",
+        "trayRole": null,
+        "trayAriaModal": null
+      },
+      "savePromptAfterClick": false,
+      "routeReached": true
+    }
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "1366x768-tray-open.png": "eb85f693951155766d35c1ac5d481525649f516b3d576d5db9d6519ff6d6a0fe",
+    "1366x768-tray-collapsed.png": "1c7037f0f988d4cf054f67c7075929ccf969fe3780ba2db65f87dc1c5c2cf2ca",
+    "1280x720-tray-open.png": "243e8c8b590fab0e0ae01617cc2846afd8d81fe7f068e6ac92b4ce6d98271cf0",
+    "1280x720-tray-collapsed.png": "59a4dafa13c0269a35c67dedac59b707dff788b1db967d8d761166eba860c7cf",
+    "390x844-tray-open-mobile-drawer.png": "52dea9dd9e53cf07db6596a3ffa7d81d8a3a1b6a7c75e898c89783230527dfab"
+  }
+}
