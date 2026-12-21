@@ -1,0 +1,42 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afddq",
+  "status": "IN_PROGRESS",
+  "testedVersion": "741.0.0",
+  "exactProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Actual keyboard navigation through nested public folder context menus. Enter opened, End/Home and arrows wrap and focus commands, Escape closes. Product focus restoration recorded separately; no SQLite or asset change.",
+  "results": [
+    {
+      "language": "fa",
+      "labels": [
+        "افزودن زیرپوشه",
+        "افزودن تصویر",
+        "تغییر نام پوشه",
+        "حذف پوشه"
+      ],
+      "escapeRestoresTriggerFocus": true
+    },
+    {
+      "language": "en",
+      "labels": [
+        "Add subfolder",
+        "Add image",
+        "Rename folder",
+        "Delete folder"
+      ],
+      "escapeRestoresTriggerFocus": true
+    }
+  ],
+  "photos": [
+    {
+      "name": "album-keyboard-fa.png",
+      "sha256": "78e34f16be815aa804ea958b8f9dff5481b4d5d723e83865ae114f96a90ff29f"
+    },
+    {
+      "name": "album-keyboard-en.png",
+      "sha256": "fdeecaa35a2cfeb83bd4666855524f0ef8c72b0bd559007d9329f998c3b85997"
+    }
+  ],
+  "supersedes": "I18N-FR-164afddp-v741-album-keyboard.json",
+  "correction": "The earlier document.activeElement comparison was invalid for controls inside the runtime shadow tree. Verified using the trigger root activeElement and Playwright to_be_focused after actual Escape. No product defect or change."
+}
