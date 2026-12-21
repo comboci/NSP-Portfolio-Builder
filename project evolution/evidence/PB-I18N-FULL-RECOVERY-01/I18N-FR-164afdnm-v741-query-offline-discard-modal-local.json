@@ -1,0 +1,42 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdnm",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "LOCAL_CANDIDATE_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Native Chromium on isolated V741 candidate. Offline dirty Query editor opens named nested Ant dialog, safe Continue editing holds actual focus in EN/FA including live locale switch while open. EN/FA Escape and FA default Enter preserve exact draft and focus returns to editor Cancel. Editor standalone Escape remains guarded. Real Tab to explicit Close and Enter discard only the draft; SQLite dump and catalog unchanged, no native prompt. After first editor boot and the synthetic workspace initialization PUT, browser API requests loopback-only reads; no preview, execution, save, or real Office connection. No publication or broader acceptance.",
+  "actualConfirmRole": "dialog",
+  "actualLocalApi": [
+    [
+      "GET",
+      "/api/v1/session"
+    ],
+    [
+      "GET",
+      "/api/v1/workspace"
+    ],
+    [
+      "PUT",
+      "/api/v1/workspace"
+    ],
+    [
+      "GET",
+      "/api/v1/office-connection"
+    ],
+    [
+      "GET",
+      "/api/v1/office-connection"
+    ]
+  ],
+  "interactionApi": [
+    [
+      "GET",
+      "/api/v1/office-connection"
+    ]
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "english-query-draft-discard-dialog.png": "52d08b07cbc245f5c0744e5328900301adf7e986fb348a6433acadf10e784924",
+    "persian-query-draft-discard-dialog.png": "1f4455bafa868e53152031617e6341f11779acf648f83a0c402fc9a7e459f1a0"
+  }
+}
