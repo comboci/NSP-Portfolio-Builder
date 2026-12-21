@@ -1,0 +1,56 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdnw",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "LOCAL_CANDIDATE_PASS",
+  "independentSyntheticRuns": [
+    {
+      "task": "I18N-FR-164",
+      "checkpoint": "afdnw",
+      "status": "IN_PROGRESS",
+      "scenarioOutcome": "LOCAL_CANDIDATE_PASS",
+      "locale": "en",
+      "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+      "scope": "Separate actual Chromium profiles on same synthetic candidate SQLite + fake Office schema. Concurrent stale save generated actual HTTP 409, only successful first revision persisted, exact unsaved second draft still populated, unchanged SQLite logical dump after attempted second save. Known revision notice localized at presentation without changing persistence. No real Office/search/preview, other errors not covered, no push/deploy.",
+      "actualConflictText": "The operation was not saved; only its own changes were rolled back. WRITE_CONFLICT: The server revision changed. Export the draft and reload; no automatic overwrite.",
+      "actualStaleAttemptResponses": [
+        [
+          "GET",
+          "/api/v1/office-connection",
+          200
+        ],
+        [
+          "PUT",
+          "/api/v1/workspace",
+          409
+        ]
+      ],
+      "browser": "156.0.8078.129",
+      "photoSha256": "0443d33d25fddab2ad6d5c5cf43ae489e227a81716bd4b5fd65260381b67e2cb"
+    },
+    {
+      "task": "I18N-FR-164",
+      "checkpoint": "afdnw",
+      "status": "IN_PROGRESS",
+      "scenarioOutcome": "LOCAL_CANDIDATE_PASS",
+      "locale": "fa",
+      "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+      "scope": "Separate actual Chromium profiles on same synthetic candidate SQLite + fake Office schema. Concurrent stale save generated actual HTTP 409, only successful first revision persisted, exact unsaved second draft still populated, unchanged SQLite logical dump after attempted second save. Known revision notice localized at presentation without changing persistence. No real Office/search/preview, other errors not covered, no push/deploy.",
+      "actualConflictText": "عملیات ثبت نشد؛ فقط تغییر همان عملیات بازگردانده شد. WRITE_CONFLICT: نسخهٔ سرور تغییر کرده است. پیش از بازخوانی، از پیش‌نویس خروجی بگیرید؛ بازنویسی خودکار انجام نمی‌شود.",
+      "actualStaleAttemptResponses": [
+        [
+          "GET",
+          "/api/v1/office-connection",
+          200
+        ],
+        [
+          "PUT",
+          "/api/v1/workspace",
+          409
+        ]
+      ],
+      "browser": "156.0.8078.129",
+      "photoSha256": "17f598b675a3bef03c95a9dc9418a74f0aff440dcc2fbd41101bdf7aaca389a8"
+    }
+  ]
+}
