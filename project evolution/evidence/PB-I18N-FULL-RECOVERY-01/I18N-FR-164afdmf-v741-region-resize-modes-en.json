@@ -1,0 +1,33 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdmf",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Published V741, English nested Region Block. Actual frame-only width 200 rejected to preserve child bounds with English app toast and no SQLite writes. Actual Scale frame and members accepts same width, proportionally scales child X offset and width, preserving height/Y/IDs and relationship. Two actual Undo operations first restore width/member geometry then mode. SQLite integrity verified. No physical print or nested grandchildren claim.",
+  "browser": "156.0.8078.129",
+  "toast": "Region change blocked by a lock, text flow, aspect ratio or member bounds.",
+  "regionWidthBeforeAfter": [
+    280,
+    200
+  ],
+  "childWidthBeforeAfter": [
+    220,
+    157.14285714285714
+  ],
+  "childXBeforeAfter": [
+    76,
+    71.42857142857143
+  ],
+  "relationship": {
+    "region": "bb7b6784-8738-44b4-b504-4c7cd2124b9b",
+    "child": "4e564207-fda9-4611-9c86-7cd2f679b111",
+    "parentPreserved": true
+  },
+  "exactUndoTwice": true,
+  "photos": {
+    "en-region-frame-only-rejection.png": "981e971d65da54086c2f82402a2cee647b3f9d078c314f638eb0d65811d4ad05",
+    "en-region-proportional-mode.png": "2fbb100cda973723dcfc079e9ce4e3f1f0ecf592fbc28f41954541894bbac938",
+    "en-region-proportional-result.png": "3c8ef2ccf114f20f5fa22f426877d4264f17bf86a54bd8442d8283716662f4b6"
+  }
+}
