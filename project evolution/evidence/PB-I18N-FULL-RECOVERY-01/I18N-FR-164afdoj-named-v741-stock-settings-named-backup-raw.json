@@ -1,0 +1,36 @@
+{
+  "task": "I18N-FR-164",
+  "checkpoint": "afdoj-named",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "STOCK_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock real Chromium and synthetic SQLite. English Named backup produced a historical server snapshot (rawOnly false) with mixed authored name and original image reference, then the active title was changed independently. Persian Settings Restore backup list and option 1 raw download returned the named historical snapshot with expanded original image, exact equality to Stored Payload after verified asset reference expansion. No schema envelope, .raw.txt NOT_RECOVERY, not the separate Portable JSON function; no named restore executed. List/download only GET and exact SQLite unchanged. No production/real Office or push.",
+  "backupId": 1,
+  "namedRevision": 4,
+  "laterActiveRevision": 5,
+  "download": {
+    "filename": "NSP_Raw_Storage_NOT_RECOVERY_2026-12-21T16-19-15-365Z.raw.txt",
+    "sha256": "6750ec6dc73ae1023f547ff45caefa324fe0662ffc541e32c7fa25cab555dcd3",
+    "bytes": 2697,
+    "assetSha256": "9aef1da7eada89cd5afeca580e149d344cf9a3ead38f7e9134a2983e9c040f0d"
+  },
+  "listText": "ورود مقدار\nشمارهٔ نسخهٔ پشتیبان را وارد کنید:\n1 — QA نام‌دار تاریخچه — 2026-12-21T16:19:13.699 — Revision 4\nانصراف\nتأیید",
+  "actualResponses": [
+    [
+      "GET",
+      "/api/v1/backups",
+      200
+    ],
+    [
+      "GET",
+      "/api/v1/backups/1",
+      200
+    ]
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "en-named-backup-create.png": "64f9c1d9ce760e006f7ffa807fb978c98727ed76cbfd76627e6402c6b3440218",
+    "fa-named-backup-list.png": "e9494a371452aea3201981be7d89c551ee1d9e8bdab37f1274ad1a906da1e5ea",
+    "fa-named-backup-download-choice.png": "0621f34c2ff6746e0c3075b84036c66902c6852c5893870788c24e0bdcecb83e"
+  }
+}
