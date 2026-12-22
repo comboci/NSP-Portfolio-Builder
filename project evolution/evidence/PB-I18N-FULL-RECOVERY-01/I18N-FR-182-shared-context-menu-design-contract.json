@@ -1,0 +1,54 @@
+{
+  "mission": "PB-I18N-FULL-RECOVERY-01",
+  "task": "I18N-FR-182",
+  "status": "PASS",
+  "baselineProduct": "V741",
+  "baselineSha": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "recordedUtc": "2026-12-22T08:51:59.108Z",
+  "scope": "Design task only. This is the proposed reusable accessible menu contract grounded in verified source inventory and actual FR221/FR222 reproduction. No claim that implementation or runtime acceptance is complete.",
+  "sourceAnchors": [
+    {
+      "file": "server/Frontend/src/legacy-surface.tsx",
+      "lines": "741–772",
+      "finding": "Existing Ant Design Menu already presents native object/template commands; shared integration point."
+    },
+    {
+      "file": "server/Frontend/src/runtime.ts",
+      "lines": "380–398",
+      "finding": "Native focus mapping, event delivery and auxiliary children support native command source reuse."
+    },
+    {
+      "file": "server/Editor/parts/scripts/v223-runtime-polish.js",
+      "lines": "17–185",
+      "finding": "Native page command semantics, separate page clipboard, owner checks, format, delete confirmation and keyboard restoration; preserve these."
+    },
+    {
+      "file": "server/Editor/parts/scripts/v137-page-first-model.js",
+      "lines": "1085–1115,1194–1249",
+      "finding": "Separate canvas and template domain actions and target metadata; presentation does not imply authorization."
+    },
+    {
+      "file": "server/Editor/parts/scripts/v241-context-ui.js",
+      "lines": "10–70,78–115",
+      "finding": "Canvas context, actual object selection / blank space, scoped paste and exclusion for text inputs; leave browser interaction intact."
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-tray.js",
+      "lines": "72–107",
+      "finding": "Data context scope and action-specific controls; not same clipboard as canvas."
+    },
+    {
+      "file": "server/Frontend/src/portfolio.css",
+      "lines": "4,10–12",
+      "finding": "Direct host popup exception caused unstyled legacy thumbnail visuals; require one visible Ant surface."
+    }
+  ],
+  "design": {
+    "registry": "One reusable Menu presenter, adapter maps each native authoritative command element to stable semantic ID (surface/command/value, not translated text), display label or localized message key, icon key from shared Ant icon vocabulary, disabled/danger, optional real shortcut, checked state and optional children. Scope object references and generation belong to existing native authorities, not UI labels.",
+    "presentation": "Compact vertical menu rows, icon at logical start, short localized label, shortcut kbd in dedicated end column with LTR key glyph, group divider and checked state. Use Ant Menu theme and RTL/LTR ConfigProvider; no raw horizontal buttons, no emoji. Duplicate and clipboard Copy remain distinct actions; page copy semantics preserved and no shortcut claimed unless implemented. Paper direction, orientation, size independent submenus; only add working, supported actions.",
+    "nativeBridge": "Object/template/page use one visible menu component; legacy source stays as native command descriptor and hidden only when shared renderer owns it. Native fallback outside React remains functional. Use one stable native command element per item, on activation runtime.fire once after checking source still connected and enabled. Do not execute business logic in React renderer; native action already validates page/owner/lock/clipboard and handles async confirm. Do not infer permission from CSS.",
+    "lifecycle": "Record origin and pointer when native menu opens; measured width/height clamp to viewport including resize and overflow. Close on route/scope replacement, Escape or outside; page flyout owns transient overlay until closed. Focus first enabled command, keyboard ArrowUp/Down/Home/End, Enter/Space and submenu Escape/Arrow navigation in shadow root; restore focus to live origin if still valid; do not steal focus from dialog or text input. One active visual popup and one command source, avoid double dispatch.",
+    "accessibility": "Use menu/menuitem/checkable semantics and programmatic focus, disabled and danger distinct. Keep explicit page target ID and selection, aria-label independent of user-authored content. Native text/file/permission menus not suppressed.",
+    "validation": "Actual browser EN/FA × desktop/narrow sizes; real pointer and keyboard, outside/Escape, page flyout, rename/template, duplicate, page clipboard and object clipboard distinct, paper settings, delete Cancel and confirmation on artificial fixture, exact other page SQLite and no unexpected native dialogs. Full cross-surface migration and runtime gates remain open."
+  }
+}
