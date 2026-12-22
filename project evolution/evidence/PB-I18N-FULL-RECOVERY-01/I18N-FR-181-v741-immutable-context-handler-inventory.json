@@ -1,0 +1,622 @@
+{
+  "mission": "PB-I18N-FULL-RECOVERY-01",
+  "task": "I18N-FR-181",
+  "status": "PASS",
+  "baselineProduct": "V741",
+  "baselineSha": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "baselineTree": "f3aeca4b065096eb61f8109fc0e922bd04d78bcb",
+  "recordedUtc": "2026-12-22T08:49:05.144Z",
+  "scope": "Source-only audit. All 91 release-owned JS/TS/TSX/HTML composition sources checked against exact Git blob SHA; no mismatch and no omitted tree entries within Editor parts or Frontend src matching the source extensions. Source scan contextmenu/ContextMenu/onContextMenu/contextMenu, inspected targets/dispatchers/overflow paths and shared renderer. Third party node_modules, tests and generated copies excluded. No new runtime claim.",
+  "findings": [
+    {
+      "surface": "Canvas, normal/custom object, region, inline text",
+      "source": "server/Editor/parts/scripts/v137-page-first-model.js:1085–1115; v241-context-ui.js:10–70,78–115; server/Editor/portfolio-editor.html.in:81,138",
+      "finding": "Earlier v137 fallback selects canvas object and builds #v137-menu; v241 later capture window handler uses stopImmediatePropagation, excludes input/textarea/select/contenteditable/inline text; extra capture listener targets actual blank paper when outer shadow window retargets. Custom component actions branch in v137/v241, not separate standalone right-click registration. Two potential object registrations need priority and duplicate handling checks; blank active-page branch should remain distinct from inactive canvas and real input menus."
+    },
+    {
+      "surface": "Page thumbnails",
+      "source": "server/Editor/parts/scripts/v223-runtime-polish.js:17–88,89–185,190–204; HTML include:106",
+      "finding": "Dedicated native page menu, only project thumbnail data-v85-page, owner/portfolio/page scope, explicit clipboard copy/cut/paste, paper size/orientation, rename, choose template, delete. Separate page clipboard. Native keyboard navigation and outside dismiss; no shared Ant bridge selection. FR221 verified V741 visual defect separately."
+    },
+    {
+      "surface": "Template/Groups",
+      "source": "server/Editor/parts/scripts/v137-page-first-model.js:644–704,1194–1249; server/Frontend/src/legacy-surface.tsx:118–135,741–772",
+      "finding": "Right-click on root/group/template rows/cards; three-dot disclosure commands same native action selectors. Legacy renderer v211 and Ant renderer bridge; outside/Escape/resize/scroll dismissal. Distinct from canvas/menu id."
+    },
+    {
+      "surface": "Library folders/images",
+      "source": "server/Editor/parts/scripts/v222-unified-media.js:122–165,397–438; HTML include:103",
+      "finding": "Folder-row right-click and overflow button invoke same popupAt. Root/folder commands depend on selection/move source; image cards have explicit controls. Native menu directly mounted into runtime body, not shared Ant menu. Arrow/Home/End and Escape native."
+    },
+    {
+      "surface": "Layer list",
+      "source": "server/Editor/parts/scripts/editor-engine.js:1129–1158",
+      "finding": "Layer row rendering uses explicit visible/select/delete/new-layer actions and drag, no separate layer contextmenu listener; canvas fallback may match object-token only within data-v13-editor. Need actual layer right-click behavior tested later, not asserted."
+    },
+    {
+      "surface": "Component library",
+      "source": "server/Editor/parts/scripts/v137-page-first-model.js:951–953,1104; server/Editor/parts/scripts/editor-engine.js:4184–4191",
+      "finding": "Standalone component cards explicit copy/edit/delete; placed custom instances have relevant canvas context actions. No separate right-click registration for standalone card in scanned active sources."
+    },
+    {
+      "surface": "Bottom tray and data control",
+      "source": "server/Editor/parts/scripts/nsp-tray.js:72–107,203–224; nsp-hotels.js:36; server/Frontend/src/legacy-surface.tsx:118–134; HTML includes:164,177",
+      "finding": "Separate native tray menu for number definitions, legacy number and control; scope-checked actions, outside dismissal/Escape. Legacy local hotels entry suppresses contextmenu without custom actions. React explicit tray control forwarding via ContextMenu/Shift+F10. Number context handlers differ from data control forwarding; test actual keyboard support separately."
+    },
+    {
+      "surface": "Runtime bridge and presentation",
+      "source": "server/Frontend/src/PortfolioApp.tsx:155; runtime.ts:228–234,382–399,398; legacy-surface.tsx:461,741–772",
+      "finding": "Runtime listens/forwards native events and records pointer. Shared Ant bridge currently renders object/template/overflow native commands only. Independent page, media and tray visual menus preserved separately. Native commands must remain authoritative and not be invoked twice; collision, focus, clipping, keyboard and dismissal need runtime proof."
+    }
+  ],
+  "inventory": [
+    {
+      "file": "Portfolio Instruction/feature.js",
+      "sha": "452a09cd6f707c0fab13b551c5101a16ad957b68",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/assemble-editor.cjs",
+      "sha": "2cb8ecd66eed5321e46c2d34b5180f3ed069b23e",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/hotel-context.js",
+      "sha": "5e1fdb19e4704ca0581a625b06a888ed2fc75b51",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/hotel-pagination.js",
+      "sha": "0dbc5d580768d234bde84f19aaadb9ba582b54d7",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/fragments/editor-inspector.js",
+      "sha": "26e3ed62b4f95af320980badf7f91e668f3eebab",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/fragments/editor-pointer.js",
+      "sha": "f289c817e29bb6dc815c1f78ff8e88cdf2617dc6",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/fragments/workspace-model.js",
+      "sha": "b69c63d2be101d44ff47cd54b4e1269fd37e1443",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/app-bootstrap.js",
+      "sha": "dbe3be30f7df1f17f0c32df2d862598b2c87b26e",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/editor-engine.js",
+      "sha": "d0719327e4df868aab22774ed6e788fea7293d3f",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/finish-initialization.js",
+      "sha": "13f757c60d7e30764c4000d1e7d49ed4c5cae6ba",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/navigation-icons.js",
+      "sha": "9cb5370561f3e91e277ef479ef6ef99444b68086",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-controls.js",
+      "sha": "963c82a1b1994de350476b774344f19a863b408a",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-editor.js",
+      "sha": "f7105c8cfa9e8076514bbf02c8baa7a4a5adab69",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-graphics-core-affine.js",
+      "sha": "6cb2696b268263383a057a76f0a96005f9d1ed60",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-graphics-core-auto-layout.js",
+      "sha": "52160317a5247ed8f9f5c3b65d7da2c0d13b77da",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-graphics-core-component-revisions.js",
+      "sha": "b82f31a6cdfc7dab10880a8f1888288722fff91f",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-graphics-core-diagnostics.js",
+      "sha": "49ca92f669d2bc87cbfbef4b1ddceb5f4da7732d",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-graphics-core-image-treatment.js",
+      "sha": "af0423f13d333ede31d1505959128f0c4542f906",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-graphics-core-print-policy.js",
+      "sha": "ce64fd88ea306216e47693f9a8fbe54d0c3c2a1f",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-graphics-core-print-sampling.js",
+      "sha": "27bdf65e13c61c424c3363817d25803ec57478bf",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-graphics-core-rich-text.js",
+      "sha": "f12d18f5c54d898dabafe8ba3f791a55140ddf3b",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-graphics-core-scene.js",
+      "sha": "ccf69d85cca50203fab97d15a1de37932d0214ec",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-graphics-core-selection-geometry.js",
+      "sha": "44c55d1495239d49ea400cdf4983de39e85421d7",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-graphics-core-smart-guides.js",
+      "sha": "e50d059a442da3122a63de602a3a8035007bfb25",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-graphics-diagnostics-center.js",
+      "sha": "1c5ece4721ca07ef2f95f115c0947ada949f6a2f",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-hotel-context-ui.js",
+      "sha": "b0239d720ce0c6e62850cd8ae056743a0c063d66",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-hotel-pagination.js",
+      "sha": "dd96b381779990641ceef7898a293f478bc1043f",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-hotels.js",
+      "sha": "63d492b942151f63427ec851b108a22aa8b00eff",
+      "matches": [
+        {
+          "line": 36,
+          "token": "contextmenu"
+        }
+      ]
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-illustrator-primitives.js",
+      "sha": "0838db355a7abdf18a289bed3800c4743f89bc5c",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-resume-map.js",
+      "sha": "4136d733dae80926d96511f1f1f0b85c2789c3e7",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-slots.js",
+      "sha": "c61225beb04218d520497a5a4de8502c380bbc53",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-svg-import.js",
+      "sha": "8a9d880cb58cf4aaed3d08bdc8d1eaddbf13fbae",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-text-overflow.js",
+      "sha": "ce6e08be35735ba4665d51896788d633641e9d8b",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-tray.js",
+      "sha": "5a283ecec5788972257205d1fb8fe1df42327598",
+      "matches": [
+        {
+          "line": 203,
+          "token": "contextmenu"
+        },
+        {
+          "line": 207,
+          "token": "contextmenu"
+        },
+        {
+          "line": 216,
+          "token": "contextmenu"
+        }
+      ]
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-view.js",
+      "sha": "5aeb437311db2b1af3187a62221a7f66bd977700",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/nsp-website.js",
+      "sha": "2d4b8614793348d759d5cf1a99ffaea3b85abe5b",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/page-renderer.js",
+      "sha": "a2bca21ad72da7145171c6ed5c779a7f5d2c5b52",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/page-scene.js",
+      "sha": "a81b37ac14c54f114de6c83e1bb85b27125fadc4",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/portfolio-export.js",
+      "sha": "7a80f1e6a2d1cf195c2f0ea4007fa9b824ae8bc7",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/system-font-picker.js",
+      "sha": "ab99b312ef91354fe1160b6b9897833b929e6b2b",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/system-fonts.js",
+      "sha": "0b096d6e734070cdd3c816e727b8d3e6114b9c67",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v13-review-dialog.js",
+      "sha": "8aedba03a42a1f2348572d0127a3de062e49d2d3",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v134-thumbnail-virtualization.js",
+      "sha": "d1fd9a1cce2043e2bea7190481501db317a082dc",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v137-page-first-model.js",
+      "sha": "283f8a2cb6705313ba503876643bf1df3948ecff",
+      "matches": [
+        {
+          "line": 1085,
+          "token": "contextmenu"
+        },
+        {
+          "line": 1194,
+          "token": "ContextMenu"
+        },
+        {
+          "line": 1196,
+          "token": "ContextMenu"
+        },
+        {
+          "line": 1198,
+          "token": "contextmenu"
+        },
+        {
+          "line": 1231,
+          "token": "ContextMenu"
+        },
+        {
+          "line": 1238,
+          "token": "ContextMenu"
+        },
+        {
+          "line": 1239,
+          "token": "ContextMenu"
+        },
+        {
+          "line": 1245,
+          "token": "ContextMenu"
+        }
+      ]
+    },
+    {
+      "file": "server/Editor/parts/scripts/v16-docking-controller.js",
+      "sha": "c46d52c95b680443b671fa839440c9263993a273",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v18-colors-controller.js",
+      "sha": "6fa4f09ff14fc06b779d6dcf5e0b0779e6e558af",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v18-toolbar-controller.js",
+      "sha": "44e820143e7a0319f1e7f173e2ba1b90ed8ecfe6",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v208-toolbar-menu-exclusivity.js",
+      "sha": "afc7af23ac16c2c42990b523a83f4f91ab850370",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v219-designer-ui-controller.js",
+      "sha": "525c709ca7e515bc11b89eea5c4c356b46652bcf",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v220-media-explorer.js",
+      "sha": "9c70f62cd2aa05d9c3a603730908119315e93ce8",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v222-navigation-print.js",
+      "sha": "64a86ec68d64d6fe5f3941e87f2a2a0d481844da",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v222-unified-media.js",
+      "sha": "613c00f1a6b54d82bbe8d195d0c9df6c168c9f58",
+      "matches": [
+        {
+          "line": 434,
+          "token": "contextmenu"
+        }
+      ]
+    },
+    {
+      "file": "server/Editor/parts/scripts/v223-runtime-polish.js",
+      "sha": "7a513f408d0c372a9e8feca84852445282ab790b",
+      "matches": [
+        {
+          "line": 27,
+          "token": "contextmenu"
+        }
+      ]
+    },
+    {
+      "file": "server/Editor/parts/scripts/v224-template-nav.js",
+      "sha": "10d18ec881063c332b8c4a4748f15b0f5237c28f",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v225-project-runtime-review.js",
+      "sha": "a773faad2f365c4f1e5192d8ab97c2cac7de2a34",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v228-flow-engine.js",
+      "sha": "3c81fdb54c6f0c0be3a1fc113687c9536e38e7b7",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v232-project-page-open.js",
+      "sha": "9508c0c60e57a791a210922c31374ae99db6e7af",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v241-context-ui.js",
+      "sha": "6a0b52f34b4d96e66b0bd86a9c545a69a917c528",
+      "matches": [
+        {
+          "line": 60,
+          "token": "contextmenu"
+        },
+        {
+          "line": 64,
+          "token": "contextmenu"
+        }
+      ]
+    },
+    {
+      "file": "server/Editor/parts/scripts/v261-editorial-sections.js",
+      "sha": "c951248b12eb2af24ea2eb723b9987c1f60b2855",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v265-repository-projects.js",
+      "sha": "247caa7707ef1384ed0fbf1a897a6bf701323a1c",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v283-right-dock-runtime.js",
+      "sha": "d3368a77d5df58dae2836581ee31b597ac26ec20",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v284-single-toolbar-runtime.js",
+      "sha": "6422f0d7a6d7d31960fcb4d36a30c2a99f28dc9c",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v288-continuous-canvas.js",
+      "sha": "9747d57cc43ada8d0623241aa8b5bd1549c290a7",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v355-data-query.js",
+      "sha": "8d6d3fc8b3e82fa11aeefe51f2ad806c6d787f69",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v72-media-bridge.js",
+      "sha": "6de937f6274a61ca6f1152f90841aff27b43b34f",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v72-media-upgrade.js",
+      "sha": "7f5d844947f72662ccbb019c7494d48a7b715a2e",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v74-storage.js",
+      "sha": "2bb15ee18e5652673e0e05ea42a8f3946908efd8",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v82-print-preflight.js",
+      "sha": "1724cbe8a7305d7b31c296b8d782e9181c998f81",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v84-editor-scope.js",
+      "sha": "0b1a54acd40315951b5d42b5c0bd38cacb7b12ee",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/parts/scripts/v92-design-view-controls.js",
+      "sha": "27bac48b5db15a0445e973612747529a36859b4a",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/portfolio-editor.html.in",
+      "sha": "56bcfe966d7c0ed0c1e52219680641e81d4b45bd",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/portfolio-shell.html.in",
+      "sha": "cd1a5832d933b9675e359be134874c685ed4a9bc",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/repository-bridge.js",
+      "sha": "6be881eacd151d2c7a61d153c5beaf5951cb340e",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/sha256-http.js",
+      "sha": "087db6dc990c6e5895501ba8ffb6e40a1338b1cf",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/storage-bridge.js",
+      "sha": "1acd5648cd6d6b9c64a62712d82f0581d6564f6d",
+      "matches": []
+    },
+    {
+      "file": "server/Editor/workspace-client.js",
+      "sha": "456e04c7bc9e866359ccee2eea92628383ae235a",
+      "matches": []
+    },
+    {
+      "file": "server/Frontend/src/PortfolioApp.tsx",
+      "sha": "38af4248ce9593e42898185a8b582464f5a36ad1",
+      "matches": [
+        {
+          "line": 8,
+          "token": "ContextMenu"
+        },
+        {
+          "line": 155,
+          "token": "ContextMenu"
+        }
+      ]
+    },
+    {
+      "file": "server/Frontend/src/QueryBuilder.tsx",
+      "sha": "15b44a40ab16d60906dc65c9c742be41e5ffdea1",
+      "matches": []
+    },
+    {
+      "file": "server/Frontend/src/account.tsx",
+      "sha": "da5a1d6a957080769baa21435bc60625cb85400b",
+      "matches": []
+    },
+    {
+      "file": "server/Frontend/src/contracts.ts",
+      "sha": "f91007566061ccc7f7437802c5f8adc354f15537",
+      "matches": []
+    },
+    {
+      "file": "server/Frontend/src/editor-messages.ts",
+      "sha": "6922ea4548e463af1dca3592714638ee14e9f133",
+      "matches": []
+    },
+    {
+      "file": "server/Frontend/src/env.d.ts",
+      "sha": "a087d6a88d613fd721d8099a3e7781e9751319e7",
+      "matches": []
+    },
+    {
+      "file": "server/Frontend/src/index.tsx",
+      "sha": "0401cc57c6d0ff428939c00d4fac31ea4bb8437c",
+      "matches": []
+    },
+    {
+      "file": "server/Frontend/src/inline-actions.ts",
+      "sha": "15334ae5d80b0bfc5488a7450bfb6f89a8970ca4",
+      "matches": []
+    },
+    {
+      "file": "server/Frontend/src/language.tsx",
+      "sha": "598120d21bc26cabe04935576bf091a62577a72f",
+      "matches": []
+    },
+    {
+      "file": "server/Frontend/src/legacy-surface.tsx",
+      "sha": "71e0e6b7f2490b7a3581471be90ad573959a032f",
+      "matches": [
+        {
+          "line": 126,
+          "token": "ContextMenu"
+        },
+        {
+          "line": 128,
+          "token": "contextmenu"
+        },
+        {
+          "line": 132,
+          "token": "onContextMenu"
+        },
+        {
+          "line": 133,
+          "token": "contextmenu"
+        },
+        {
+          "line": 461,
+          "token": "onContextMenu"
+        },
+        {
+          "line": 741,
+          "token": "ContextMenu"
+        }
+      ]
+    },
+    {
+      "file": "server/Frontend/src/portfolio-bundled-fonts.ts",
+      "sha": "fb32756f333ac2dda4c3651f580d274c83abff20",
+      "matches": []
+    },
+    {
+      "file": "server/Frontend/src/runtime.ts",
+      "sha": "6659810d2bd5dc13c2d81194f33a3e21655b236b",
+      "matches": [
+        {
+          "line": 228,
+          "token": "contextmenu"
+        },
+        {
+          "line": 384,
+          "token": "contextmenu"
+        }
+      ]
+    },
+    {
+      "file": "server/Frontend/src/standalone.tsx",
+      "sha": "c5755b4650c661c149a71877b4ddf81588cdc28a",
+      "matches": []
+    },
+    {
+      "file": "server/Frontend/src/storage-presentation.ts",
+      "sha": "871e1c7b8d62ee017dbf30c60e3fcb72283e5118",
+      "matches": []
+    },
+    {
+      "file": "server/Frontend/src/work-research-section-en.ts",
+      "sha": "8ecd11fd128e47724abfa7a9bd176ddfb869ab6c",
+      "matches": []
+    }
+  ]
+}
