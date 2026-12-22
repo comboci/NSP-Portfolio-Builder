@@ -1,0 +1,70 @@
+{
+  "mission": "PB-I18N-FULL-RECOVERY-01",
+  "task": "I18N-FR-223",
+  "relatedTasks": [
+    "I18N-FR-188",
+    "I18N-FR-190",
+    "I18N-FR-229"
+  ],
+  "status": "IN_PROGRESS",
+  "publishedProduct": "V741",
+  "publishedProductSha": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "candidate": "local cumulative, unpublished",
+  "candidateBundleSha256": "b6f75c1e19733c91ae9c86498690e169e39a96004eb6f8bfe0728e93a813cd08",
+  "recordedUtc": "2026-12-22T09:06:51.462Z",
+  "scope": "Four independent actual fresh browser+SQLite candidate regressions, EN/FA and both clipboard directions. Shared thumbnail Ant Copy, then object Ctrl+C and shared page Paste copies full page with fresh page/object IDs and exact original; reverse object Ctrl+C then shared page Copy and blank canvas Paste copies only object onto target, page count unchanged. Original exact, geometry/style preserved, DB integrity checked where asserted, no unexpected dialogs. Per-scenario legacy filenames identify antecedent test; executed on local candidate, not stock. No product publication or full gate.",
+  "results": [
+    {
+      "lab": "pb-fr229-object-clipboard-page-independence-en-after-shared",
+      "result": {
+        "task": "I18N-FR-164",
+        "checkpoint": "afdni",
+        "status": "IN_PROGRESS",
+        "scenarioOutcome": "PASS",
+        "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+        "scope": "Local candidate V742 EN: real selected object Ctrl+C on source canvas, then thumbnail Copy to paste elsewhere, then actual blank-canvas Paste still inserts just the object on second page. Page count remains two; source exact; pasted geometry dimensions/style exact and fresh object ID. English only, synthetic SQLite.",
+        "browser": "156.0.8078.129",
+        "photoSha256": "07a2e77d7e9ae40dbd5a233c2bd7d349ec0cc823c37eddfc362432b3d1720327"
+      }
+    },
+    {
+      "lab": "pb-fr229-object-clipboard-page-independence-fa-after-shared",
+      "result": {
+        "task": "I18N-FR-165",
+        "checkpoint": "afduz",
+        "status": "IN_PROGRESS",
+        "scenarioOutcome": "PASS",
+        "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+        "scope": "Local candidate V742 FA: real selected object Ctrl+C on source canvas, then thumbnail Copy to paste elsewhere, then actual blank-canvas Paste still inserts just the object on second page. Page count remains two; source exact; pasted geometry dimensions/style exact and fresh object ID. Persian locale, synthetic SQLite.",
+        "browser": "156.0.8078.129",
+        "photoSha256": "66672a970198e6d4ec734ccf3f8d5d3b54a7cc1b425186295fa54fd228d898b5"
+      }
+    },
+    {
+      "lab": "pb-fr229-page-clipboard-object-independence-en-after-shared",
+      "result": {
+        "task": "I18N-FR-164",
+        "checkpoint": "afdnh",
+        "status": "IN_PROGRESS",
+        "scenarioOutcome": "PASS",
+        "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+        "scope": "Local candidate V742 EN: use native thumbnail Copy to paste elsewhere, then real selected object Ctrl+C on source canvas, then thumbnail Paste after another page still copies a full page rather than an object. Original pages exact; copy has fresh page/object IDs, matching type and geometry/style; SQLite integrity OK. Reverse direction and FA not tested.",
+        "browser": "156.0.8078.129",
+        "photoSha256": "58f2288aca0c56618116b4e8e9e003bdfd3fcd90a2a864086d6cfcc5d4bd7e3b"
+      }
+    },
+    {
+      "lab": "pb-fr229-page-clipboard-object-independence-fa-after-shared",
+      "result": {
+        "task": "I18N-FR-165",
+        "checkpoint": "afduy",
+        "status": "IN_PROGRESS",
+        "scenarioOutcome": "PASS",
+        "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+        "scope": "Local candidate V742 FA: use native thumbnail Copy to paste elsewhere, then real selected object Ctrl+C on source canvas, then thumbnail Paste after another page still copies a full page rather than an object. Original pages exact; copy has fresh page/object IDs, matching type and geometry/style; SQLite integrity OK. Reverse direction not tested.",
+        "browser": "156.0.8078.129",
+        "photoSha256": "320ef5bddb21e8a9335e405b05266c540ce2bb39d066d1dc0dcb1de2be935c2d"
+      }
+    }
+  ]
+}
