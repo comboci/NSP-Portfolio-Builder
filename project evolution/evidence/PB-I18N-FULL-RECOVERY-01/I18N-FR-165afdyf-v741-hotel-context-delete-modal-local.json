@@ -1,0 +1,33 @@
+{
+  "task": "I18N-FR-165",
+  "relatedTask": "I18N-FR-264",
+  "checkpoint": "afdyf",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "LOCAL_CANDIDATE_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "After V741 stock rendered destructive Hotel Context confirm as tooltip in EN/FA, local candidate uses named Ant modal only for Hotel Context deletion. Exact safe Cancel receives focus; Tab/Shift+Tab remain inside; EN Escape and FA Enter cancel and restore the exact tray keyboard focus with exact SQLite unchanged. Explicit Persian Delete removes only target, unrelated Hotel Logos and page exact. No native popup or real Office. Not product-published. No phase gate claimed.",
+  "patchSha256": "b170d701e84c5c46431be0f62376f50a34eb8cf8be5267813be3e27b9aadaad2",
+  "confirmations": [
+    {
+      "language": "en",
+      "confirmation": "Delete Hotel Context",
+      "semanticSnapshot": "- dialog \"Delete Hotel Context\":\n  - text: Delete Hotel Context Delete this Hotel Context? This cannot be undone.\n  - button \"Cancel\"\n  - button \"Delete\"",
+      "cancelKey": "Escape",
+      "focusRestored": true,
+      "cancelNoWrite": true
+    },
+    {
+      "language": "fa",
+      "confirmation": "حذف زمینهٔ هتل",
+      "semanticSnapshot": "- dialog \"حذف زمینهٔ هتل\":\n  - text: حذف زمینهٔ هتل زمینهٔ هتل حذف شود؟ این عملیات قابل بازگشت نیست.\n  - button \"انصراف\"\n  - button \"حذف\"",
+      "cancelKey": "Enter",
+      "focusRestored": true,
+      "cancelNoWrite": true
+    }
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "en-delete-hotel-context-modal.png": "b1ec69d3dc117eb1e37dc71987496a12cc63727f9eb0d4e2111dd3b341abdf71",
+    "fa-delete-hotel-context-modal.png": "a825a775caf84c24b870cc37ef25d7f3a539eeb91340ae85b912af66d4a03e46"
+  }
+}
