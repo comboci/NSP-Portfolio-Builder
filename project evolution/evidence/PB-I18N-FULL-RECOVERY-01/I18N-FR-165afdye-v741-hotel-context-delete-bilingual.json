@@ -1,0 +1,29 @@
+{
+  "task": "I18N-FR-165",
+  "relatedTask": "I18N-FR-264",
+  "checkpoint": "afdye",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "FUNCTIONAL_PASS_CONFIRMATION_MODAL_SEMANTICS_NOT_MET",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Original user V462 Hotel Context raw browser confirmation regression, stock V741. Genuine isolated app with one unused Hotel Context and one unrelated Hotel Logos control. FA/EN title as documented in samples, no native browser dialog, locale-correct Cancel no SQL write, explicit Persian confirm deletes only selected control and leaves exact other control and page content. Ant presentation/accessibility role measured separately. No Office connection.",
+  "confirmations": [
+    {
+      "language": "en",
+      "confirmation": "Delete this control?",
+      "semanticSnapshot": "- tooltip \"exclamation-circle Delete this control? Cancel Delete\":\n  - img \"exclamation-circle\"\n  - text: Delete this control?\n  - button \"Cancel\"\n  - button \"Delete\"",
+      "cancelNoWrite": true
+    },
+    {
+      "language": "fa",
+      "confirmation": "کنترل حذف شود؟",
+      "semanticSnapshot": "- tooltip \"exclamation-circle کنترل حذف شود؟ انصراف حذف\":\n  - img \"exclamation-circle\"\n  - text: کنترل حذف شود؟\n  - button \"انصراف\"\n  - button \"حذف\"",
+      "cancelNoWrite": true
+    }
+  ],
+  "semanticModal": false,
+  "browser": "156.0.8078.129",
+  "photos": {
+    "en-delete-hotel-context.png": "0c31eea1022bf6d23008f9b4570d1a3412f3b4aa04032711159bf8bbe60a66cb",
+    "fa-delete-hotel-context.png": "8efc3bfae3ab590124de69db91adcac4759515baec9fbe4ec2f2b263109ef79b"
+  }
+}
