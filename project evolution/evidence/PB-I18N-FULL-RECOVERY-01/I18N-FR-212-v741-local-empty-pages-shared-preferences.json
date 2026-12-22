@@ -1,0 +1,130 @@
+{
+  "mission": "PB-I18N-FULL-RECOVERY-01",
+  "relatedTasks": [
+    "I18N-FR-212",
+    "I18N-FR-272",
+    "I18N-FR-273",
+    "I18N-FR-278"
+  ],
+  "publishedProduct": "V741",
+  "publishedProductSha": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "candidate": "local cumulative V742; not published",
+  "candidateBundleSha256": "bb56160ea6c4a7448abb69071fc60f80c520f91ebb23956d7493cdc2b8841602",
+  "candidateSourceSha256": {
+    "v16-docking-controller.js": "9f61b4cf995590d59a8e76afc05f6e25934e7511784d0008a07e8d4400033dba",
+    "portfolio.css": "c1bd21378b372f15c65a9c017ccef39530d9514ac1dbf43bc423ac0970c81b86",
+    "language.tsx": "47366471c4bb872acc2874e68cfeee148ad55893ad332bd8b3e30bd9362ad28c"
+  },
+  "recordedUtc": "2026-12-22T08:42:00.861Z",
+  "build": "isolated 34.91s, zero errors",
+  "finding": "Empty portfolio previously uses old dedicated Pages slot; conflicting persisted new profile is ignored before first page is added. Candidate mounts Pages-only common dock (no page-bound phantom tools), removes legacy column, restores via explicit localized control if hidden and uses actual common native Add. Old test initially queried hidden native source for an Ant button; corrected to visible role, five fresh cases pass. No product publication or complete phase gate.",
+  "result": {
+    "before": {
+      "existingProfilePagePin": true,
+      "existingProfilePageSide": "left",
+      "legacyPagesPin": false,
+      "emptyLegacySlotCount": 1,
+      "emptyCommonFrameCount": 0,
+      "legacyPinned": "false",
+      "beforeSha": "ddaf51d6cc56b19f674e0be412a1df985fb61a1deb822246e5b070c4645f49f2",
+      "afterPageDock": "left",
+      "afterPinned": true,
+      "afterLegacySlotCount": 0,
+      "pageCount": 1,
+      "afterSha": "332ada3e3bdd2241c4c1f04e2911d617ae614cd3a02c59d09a39d28869fdb274",
+      "browser": "156.0.8078.129"
+    },
+    "after": [
+      {
+        "case": "explicit",
+        "initialSide": "left",
+        "initialPinned": true,
+        "initialVisible": true,
+        "commonEmpty": true,
+        "noPhantomPanels": true,
+        "dragEmptyTo": "right",
+        "closeRestoreEnFa": true,
+        "emptySqliteUnchanged": true,
+        "firstAddRetainsPreference": true,
+        "fivePanelsAfterAdd": true,
+        "photos": {
+          "explicit-empty-fa.png": "a768ea1a7391be06bf7fd0fba3149c2580037aa69b110da1bc184af7f61c5c47",
+          "explicit-populated-en.png": "64bb3406e85e03fbf3b4bd18d7d889bf36fab3a168f5b46e2678867bfd877617"
+        },
+        "browser": "156.0.8078.129"
+      },
+      {
+        "case": "missing",
+        "initialSide": "right",
+        "initialPinned": true,
+        "initialVisible": true,
+        "commonEmpty": true,
+        "noPhantomPanels": true,
+        "dragEmptyTo": "left",
+        "closeRestoreEnFa": true,
+        "emptySqliteUnchanged": true,
+        "firstAddRetainsPreference": true,
+        "fivePanelsAfterAdd": true,
+        "photos": {
+          "missing-empty-fa.png": "89a9cf7922b12fed1ce335189754f426e8f0fdcc5fa0db3efd73716d34227fa3",
+          "missing-populated-en.png": "da5de9a012e7120cf1f461dea35e09b2611085bb415b2b520afa34ec4835e02a"
+        },
+        "browser": "156.0.8078.129"
+      },
+      {
+        "case": "invalid",
+        "initialSide": "right",
+        "initialPinned": true,
+        "initialVisible": true,
+        "commonEmpty": true,
+        "noPhantomPanels": true,
+        "dragEmptyTo": "left",
+        "closeRestoreEnFa": true,
+        "emptySqliteUnchanged": true,
+        "firstAddRetainsPreference": true,
+        "fivePanelsAfterAdd": true,
+        "photos": {
+          "invalid-empty-fa.png": "7d0d063d694ccd0643b8c9802c18130c62ba93421fdd3a7cd33a0d4db00215b3",
+          "invalid-populated-en.png": "670d31a7c8a65890c8c5ca0365110cc3a46985d23d909444774652ba423107b4"
+        },
+        "browser": "156.0.8078.129"
+      },
+      {
+        "case": "legacy",
+        "initialSide": "right",
+        "initialPinned": false,
+        "initialVisible": true,
+        "commonEmpty": true,
+        "noPhantomPanels": true,
+        "dragEmptyTo": "left",
+        "closeRestoreEnFa": true,
+        "emptySqliteUnchanged": true,
+        "firstAddRetainsPreference": true,
+        "fivePanelsAfterAdd": true,
+        "photos": {
+          "legacy-empty-fa.png": "1467e3b595e6d4ad617c20c5aae545d4053e54c020cc2c8ae30e78a8c1f84ea1",
+          "legacy-populated-en.png": "509573cc08f81d96ef13292512944a7a6ce2c69dbd6683bbb3fe81933274455f"
+        },
+        "browser": "156.0.8078.129"
+      },
+      {
+        "case": "hidden",
+        "initialSide": "left",
+        "initialPinned": true,
+        "initialVisible": false,
+        "commonEmpty": true,
+        "noPhantomPanels": true,
+        "dragEmptyTo": "right",
+        "closeRestoreEnFa": true,
+        "emptySqliteUnchanged": true,
+        "firstAddRetainsPreference": true,
+        "fivePanelsAfterAdd": true,
+        "photos": {
+          "hidden-empty-fa.png": "de8caa0b0c8e74cd46a1e350d13652bfa7c216f056c2e1f33e61ef679392175a",
+          "hidden-populated-en.png": "ff26b27137c2f940badb6659ff5f8b04514f5eedb0bf4eba34860c0e98a13314"
+        },
+        "browser": "156.0.8078.129"
+      }
+    ]
+  }
+}
