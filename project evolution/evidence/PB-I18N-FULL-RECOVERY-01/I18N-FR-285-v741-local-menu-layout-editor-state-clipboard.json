@@ -1,0 +1,115 @@
+{
+  "task": "I18N-FR-285",
+  "relatedTasks": [
+    "I18N-FR-303",
+    "I18N-FR-304",
+    "I18N-FR-305",
+    "I18N-FR-306"
+  ],
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "LOCAL_CANDIDATE_EN_FA_EDITOR_STATE_AND_CLIPBOARD_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Two independent actual synthetic SQLite browser runs. Create three objects, jump history to one object with two redo entries available, select/copy source. Zoom in to 200%, scroll to top544/left272, switch Side→Top→Side via same-tab header Appearance modal. Both language runs preserve exact page/model, SQLite, selection, zoom and both scroll axes, pinned dock preferences and actual history counts. Actual keyboard history redo restores exact three original object models/IDs, then reset zoom and app blank-canvas Paste object creates fourth unique ID with same shape/style; original three untouched. Initial two EN harness attempts preserved state but right-click coordinate missed canvas, then generic Paste selector matched two menu items; corrected actual blank canvas and exact command on third run. No product defect inferred from harness errors. No all-documents/PDF/permission or final release acceptance.",
+  "bundleSHA256": "79cc02918301f73329b9e94e6bc151a514d4ec85728b8f81165cdf7a25ae90d8",
+  "utc": "2026-12-22T07:57:21.476Z",
+  "en": {
+    "observations": [
+      {
+        "layout": "top",
+        "zoom": "200%",
+        "scroll": {
+          "top": 544,
+          "left": 272,
+          "maxTop": 1225
+        },
+        "historyApplied": 1,
+        "historyRedo": 2,
+        "selected": "3583939f-3ac2-41e0-8eb1-1cb2b99a4898",
+        "dockPrefsUnchanged": true,
+        "pageUnchanged": true,
+        "sqliteUnchanged": true
+      },
+      {
+        "layout": "side",
+        "zoom": "200%",
+        "scroll": {
+          "top": 544,
+          "left": 272,
+          "maxTop": 1225
+        },
+        "historyApplied": 1,
+        "historyRedo": 2,
+        "selected": "3583939f-3ac2-41e0-8eb1-1cb2b99a4898",
+        "dockPrefsUnchanged": true,
+        "pageUnchanged": true,
+        "sqliteUnchanged": true
+      }
+    ],
+    "beforeScroll": {
+      "top": 544,
+      "left": 272,
+      "maxTop": 1225
+    },
+    "beforeZoom": "200%",
+    "redoRestoredExact": true,
+    "clipboardPasteNewId": "17eed29c-2ba0-4c80-9c38-c8ebba306453",
+    "sourceId": "3583939f-3ac2-41e0-8eb1-1cb2b99a4898",
+    "photos": {
+      "top-history-zoom.png": "951e7c4c4f74bfd6469ad60d08e64c4f5face24cbce3dcc33b9bbbdd7a97c40f",
+      "side-history-zoom.png": "8896204b1b6083a596b3542fd0d36179d3e080fb8e5b9fd258ae436f1bc2dc3b",
+      "paste-after-menu-switch.png": "135d7af583f7a4077bdc6ff8a225e6e45c05786bdec214c13633db0cf74fb682"
+    },
+    "browser": "156.0.8078.129",
+    "allStatePreserved": true
+  },
+  "fa": {
+    "observations": [
+      {
+        "layout": "top",
+        "zoom": "200%",
+        "scroll": {
+          "top": 544,
+          "left": 272,
+          "maxTop": 1225
+        },
+        "historyApplied": 1,
+        "historyRedo": 2,
+        "selected": "490739a1-73eb-4562-bf03-d191148225d1",
+        "dockPrefsUnchanged": true,
+        "pageUnchanged": true,
+        "sqliteUnchanged": true
+      },
+      {
+        "layout": "side",
+        "zoom": "200%",
+        "scroll": {
+          "top": 544,
+          "left": 272,
+          "maxTop": 1225
+        },
+        "historyApplied": 1,
+        "historyRedo": 2,
+        "selected": "490739a1-73eb-4562-bf03-d191148225d1",
+        "dockPrefsUnchanged": true,
+        "pageUnchanged": true,
+        "sqliteUnchanged": true
+      }
+    ],
+    "beforeScroll": {
+      "top": 544,
+      "left": 272,
+      "maxTop": 1225
+    },
+    "beforeZoom": "200%",
+    "redoRestoredExact": true,
+    "clipboardPasteNewId": "9ca3ffd2-956b-4a42-9842-9fc4f9011044",
+    "sourceId": "490739a1-73eb-4562-bf03-d191148225d1",
+    "photos": {
+      "top-history-zoom.png": "69e75d125d75afbefa51e9732bb6923fa894fecb095330e4b9752622ba138a2d",
+      "side-history-zoom.png": "3d22fdd2352f046678e8cef74758c79b77c668715ba770a8d2933e79e4566323",
+      "paste-after-menu-switch.png": "4f43d45acf3eac3061ae23c99f12da613456076810be56f6211d29c405a0fa4e"
+    },
+    "browser": "156.0.8078.129",
+    "allStatePreserved": true
+  }
+}
