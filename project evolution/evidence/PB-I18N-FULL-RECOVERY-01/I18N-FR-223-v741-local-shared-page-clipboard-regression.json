@@ -1,0 +1,60 @@
+{
+  "mission": "PB-I18N-FULL-RECOVERY-01",
+  "task": "I18N-FR-223",
+  "relatedTask": "I18N-FR-229",
+  "status": "IN_PROGRESS",
+  "publishedProduct": "V741",
+  "publishedProductSha": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "candidate": "local cumulative, unpublished",
+  "candidateBundleSha256": "fc4b8bd1caac8e8cb6111f8003dc757d908307150c05ba8f5d8f75db87796d31",
+  "recordedUtc": "2026-12-22T08:56:54.826Z",
+  "scope": "Real candidate Chromium in fresh independent SQLite. Page2 contains an actual new object; Duplicate created one distinct ID and preserved source; clipboard Copy did not write, Paste created one distinct page ID; Cut Cancel/Confirm left source untouched until Paste, then moved copy under fresh ID, doc count unchanged; Delete Cancel no write, explicit confirmation removed only duplicated target. Exact first and source page records unchanged. Actual Ant confirmations, no unexpected native dialog. Separate object clipboard cross-type tests not run in this invocation; no product publication or gate closure.",
+  "result": {
+    "results": [
+      {
+        "duplicate": true,
+        "ids": [
+          "9aad54f9-322c-42b3-91a9-6668cc7c7934",
+          "c463c3e5-6baa-4cb7-8c78-bf1c84c1d2fc",
+          "f25354c7-ddd2-477e-8548-b65217fbde15"
+        ]
+      },
+      {
+        "clipboardCopyPaste": true,
+        "ids": [
+          "9aad54f9-322c-42b3-91a9-6668cc7c7934",
+          "c463c3e5-6baa-4cb7-8c78-bf1c84c1d2fc",
+          "f25354c7-ddd2-477e-8548-b65217fbde15",
+          "d94a0114-4ba2-499e-ab6b-f0936c04c31b"
+        ]
+      },
+      {
+        "cutCancel": true,
+        "cutIntentBeforePaste": true,
+        "cutPaste": true,
+        "ids": [
+          "9aad54f9-322c-42b3-91a9-6668cc7c7934",
+          "68fbb687-dc52-495a-9e9b-1be03124b95a",
+          "c463c3e5-6baa-4cb7-8c78-bf1c84c1d2fc",
+          "d94a0114-4ba2-499e-ab6b-f0936c04c31b"
+        ]
+      },
+      {
+        "deleteCancel": true,
+        "deleteConfirmed": true,
+        "ids": [
+          "9aad54f9-322c-42b3-91a9-6668cc7c7934",
+          "68fbb687-dc52-495a-9e9b-1be03124b95a",
+          "c463c3e5-6baa-4cb7-8c78-bf1c84c1d2fc"
+        ]
+      }
+    ],
+    "photos": {
+      "delete-confirm-dialog.png": "e5af22f1122d5eb318648b63ed0dc2c984aa88b189547cdaff2377eb103c1d9c",
+      "final-pages.png": "54db0336a287472336e4eef57b970c8a6e6f168b369f5724bc1e8fb28a752d6e"
+    },
+    "browser": "156.0.8078.129",
+    "protectedSourceAndFirstUnchanged": true,
+    "pageClipboardScoped": true
+  }
+}
