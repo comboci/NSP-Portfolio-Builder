@@ -1,0 +1,50 @@
+{
+  "task": "I18N-FR-164",
+  "relatedTask": "I18N-FR-267",
+  "checkpoint": "afeay",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Actual V741 native Chromium, Projects Rename dialog unsaved title, EN→FA→EN while open, then real keyboard Cancel. Whole disposable SQLite exact, no JS errors or browser-native dialog. Single route scenario only.",
+  "englishAX": "- dialog \"Enter value\":\n  - button \"Close\"\n  - text: \"Enter value Rename project:\"\n  - textbox \"Rename project:\": پورتفولیوی NSP\n  - button \"Cancel\"\n  - button \"Confirm\"",
+  "persianAX": "- dialog \"ورود مقدار\":\n  - button \"بستن\"\n  - text: \"ورود مقدار نام جدید پروژه:\"\n  - textbox \"نام جدید پروژه:\": QA rename دفتر 47\n  - button \"انصراف\"\n  - button \"تأیید\"",
+  "expectedName": "QA rename دفتر 47",
+  "values": [
+    "QA rename دفتر 47",
+    "QA rename دفتر 47"
+  ],
+  "focusImmediately": [
+    true,
+    true
+  ],
+  "focusAfterTransition": [
+    {
+      "same": true,
+      "active": "INPUT",
+      "aria": "نام جدید پروژه:"
+    },
+    {
+      "same": true,
+      "active": "INPUT",
+      "aria": "Rename project:"
+    }
+  ],
+  "selection": [
+    [
+      0,
+      17,
+      "backward"
+    ],
+    [
+      0,
+      17,
+      "backward"
+    ]
+  ],
+  "sqliteHashAfterCancel": "455063b9f7390896e7d3fba59d4042fb0e3e4d102c0789ed8ec249eb09091525",
+  "browser": "156.0.8078.129",
+  "photos": {
+    "en-project-rename-draft.png": "4be01134779451b1e06d201641d7692aaafbb7f4aa46380320e2377acb4807e9",
+    "fa-project-rename-draft.png": "113ba6799ea1f80d3554f4b006848a4810cd2250c1391edf66f6080d225bcf33"
+  }
+}
