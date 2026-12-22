@@ -1,0 +1,40 @@
+{
+  "task": "I18N-FR-165",
+  "relatedTask": "I18N-FR-301",
+  "checkpoint": "afdyx",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "LOCAL_STABLE_PIN_DESKTOP_KEYBOARD_AND_MOBILE_DRAWER_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Real Chromium candidate V741 stable pin local CSS. Both locales desktop Space unpins, Escape collapses while retaining focus, Enter repins. At 390px desktop rail goes away, keyboard mobile drawer opens on correct physical edge and Escape restores focus, then 1366 retains pinned state. Exact logical SQLite unchanged. No Top Menu or production operations.",
+  "observations": [
+    {
+      "language": "en",
+      "sidePinEscapeKeepsFocus": true,
+      "sideRepinEnter": true,
+      "drawer": {
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 850
+      },
+      "drawerEscapeRestoresFocus": true
+    },
+    {
+      "language": "fa",
+      "sidePinEscapeKeepsFocus": true,
+      "sideRepinEnter": true,
+      "drawer": {
+        "x": 110.47333526611328,
+        "y": 0,
+        "width": 279.99999237060547,
+        "height": 850
+      },
+      "drawerEscapeRestoresFocus": true
+    }
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "en-mobile-side-menu-stable-pin.png": "e61b69aa78f751f24327b94f0e850d3b3b43735db171e30deb74aa181a27c439",
+    "fa-mobile-side-menu-stable-pin.png": "77360a0d97b4f3e721ac6fab647dd237e8e364f9cf889a7a9acd8d872749fc20"
+  }
+}
