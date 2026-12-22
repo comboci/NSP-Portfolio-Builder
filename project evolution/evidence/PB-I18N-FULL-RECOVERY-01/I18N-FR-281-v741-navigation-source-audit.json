@@ -1,0 +1,174 @@
+{
+  "task": "I18N-FR-281",
+  "status": "PASS",
+  "scope": "Independent source-only audit of main navigation architecture, not an implementation or runtime release gate. The current FR164 runtime task stays IN_PROGRESS and known unresolved localization publication remains blocked. Source blobs independently matched 18 exact files on current verified evidence HEAD; product baseline unchanged V741.",
+  "productSha": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "evidenceHead": "948ccacb48ff8e4ef8808f97eb9f73661fa8c07f",
+  "sourceFiles": [
+    {
+      "path": "server/Editor/parts/scripts/app-bootstrap.js",
+      "blob": "dbe3be30f7df1f17f0c32df2d862598b2c87b26e"
+    },
+    {
+      "path": "server/Editor/parts/scripts/navigation-icons.js",
+      "blob": "9cb5370561f3e91e277ef479ef6ef99444b68086"
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-editor.js",
+      "blob": "f7105c8cfa9e8076514bbf02c8baa7a4a5adab69"
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-graphics-diagnostics-center.js",
+      "blob": "1c5ece4721ca07ef2f95f115c0947ada949f6a2f"
+    },
+    {
+      "path": "server/Editor/parts/scripts/v137-page-first-model.js",
+      "blob": "283f8a2cb6705313ba503876643bf1df3948ecff"
+    },
+    {
+      "path": "server/Editor/parts/scripts/v220-media-explorer.js",
+      "blob": "9c70f62cd2aa05d9c3a603730908119315e93ce8"
+    },
+    {
+      "path": "server/Editor/parts/scripts/v222-navigation-print.js",
+      "blob": "64a86ec68d64d6fe5f3941e87f2a2a0d481844da"
+    },
+    {
+      "path": "server/Editor/parts/scripts/v261-editorial-sections.js",
+      "blob": "c951248b12eb2af24ea2eb723b9987c1f60b2855"
+    },
+    {
+      "path": "server/Editor/parts/scripts/v355-data-query.js",
+      "blob": "8d6d3fc8b3e82fa11aeefe51f2ad806c6d787f69"
+    },
+    {
+      "path": "server/Frontend/build/engine-plugin.mjs",
+      "blob": "d74a58a3790ab7d3982e55ead2d09338815f5517"
+    },
+    {
+      "path": "server/Frontend/src/PortfolioApp.tsx",
+      "blob": "38af4248ce9593e42898185a8b582464f5a36ad1"
+    },
+    {
+      "path": "server/Frontend/src/index.tsx",
+      "blob": "0401cc57c6d0ff428939c00d4fac31ea4bb8437c"
+    },
+    {
+      "path": "server/Frontend/src/legacy-surface.tsx",
+      "blob": "71e0e6b7f2490b7a3581471be90ad573959a032f"
+    },
+    {
+      "path": "server/Frontend/src/portfolio.css",
+      "blob": "dec2785d3e6ad23a73d8636be386ef178d614ed2"
+    },
+    {
+      "path": "server/Frontend/src/runtime.ts",
+      "blob": "6659810d2bd5dc13c2d81194f33a3e21655b236b"
+    },
+    {
+      "path": "server/Frontend/src/contracts.ts",
+      "blob": "f91007566061ccc7f7437802c5f8adc354f15537"
+    },
+    {
+      "path": "server/Frontend/src/standalone.tsx",
+      "blob": "c5755b4650c661c149a71877b4ddf81588cdc28a"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "blob": "598120d21bc26cabe04935576bf091a62577a72f"
+    }
+  ],
+  "findings": [
+    {
+      "path": "server/Editor/parts/scripts/app-bootstrap.js",
+      "lines": "10, 855, 1057",
+      "finding": "Legacy menuGroups mutable registry, original render constructs nav buttons and go sets tab/render. Subsequent registrations add routes."
+    },
+    {
+      "path": "server/Editor/parts/scripts/navigation-icons.js",
+      "lines": "5-9",
+      "finding": "Legacy visual route label is modified in registry."
+    },
+    {
+      "path": "server/Editor/parts/scripts/v137-page-first-model.js",
+      "lines": "967-968,1357-1370,1392-1398",
+      "finding": "Template route registry replaced, history recognizes registry plus explicit dashboard/designer routes, respects normal leave path and restore scope."
+    },
+    {
+      "path": "server/Editor/parts/scripts/v220-media-explorer.js",
+      "lines": "246-251",
+      "finding": "Media explorer mutates template labels, operations list and style routes."
+    },
+    {
+      "path": "server/Editor/parts/scripts/v222-navigation-print.js",
+      "lines": "9-22",
+      "finding": "Canonical current visible groups replaced with File and Actions; compatibility aliases resolve templates and global-image-library, designer toolbar controls are separate at lines 23-35."
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-editor.js",
+      "lines": "349-350",
+      "finding": "Component editor extends the operations group and wraps legacy render."
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-graphics-diagnostics-center.js",
+      "lines": "8-9",
+      "finding": "Diagnostics route registered once in operations."
+    },
+    {
+      "path": "server/Editor/parts/scripts/v355-data-query.js",
+      "lines": "811",
+      "finding": "Query route registered once in operations."
+    },
+    {
+      "path": "server/Editor/parts/scripts/v261-editorial-sections.js",
+      "lines": "234",
+      "finding": "Catalog Structure appended as distinct group."
+    },
+    {
+      "path": "server/Frontend/build/engine-plugin.mjs",
+      "lines": "89-110",
+      "finding": "Boot compiles adapted legacy source, exposes engine.menu getter and route, wraps go with canNavigate, render notifies runtime; close/flush/dispose intentionally separate from changing shell layout."
+    },
+    {
+      "path": "server/Frontend/src/PortfolioApp.tsx",
+      "lines": "12,78-98,105-131,133-156",
+      "finding": "React builds common Ant Design items from Dashboard and engine.menu, active selectedKeys from route; sidebar and mobile drawer use same items and guarded navigate. Desktop Sider width 230/60, pin preference browser-local independently from peek/drawer state, keyboard capture handles inline vertical focus in shadow root. Header contains version, saved state, language/account. Content keyed only by route; changing layout must not change parent/content identity."
+    },
+    {
+      "path": "server/Frontend/src/runtime.ts",
+      "lines": "208-215,246,333",
+      "finding": "Shared runtime navigate blocks active page-number draft; engine guard blocks pending interaction/navigation, write access handled separately by existing policy not menu visibility. Reuse guard and do not derive new route ACL."
+    },
+    {
+      "path": "server/Frontend/src/contracts.ts",
+      "lines": "25,34",
+      "finding": "Menu is nested tuple contract, permissions currently define canWrite rather than per-menu route grants."
+    },
+    {
+      "path": "server/Frontend/src/standalone.tsx",
+      "lines": "15",
+      "finding": "Standalone session role determines existing write permission; do not add different permission path in Top Menu."
+    },
+    {
+      "path": "server/Frontend/src/index.tsx",
+      "lines": "21-31,37-43",
+      "finding": "Single mounted runtime and ConfigProvider locale/direction/theme, StyleProvider shadow cache, portal ownership; embedded host navigation delegates to same runtime."
+    },
+    {
+      "path": "server/Frontend/src/legacy-surface.tsx",
+      "lines": "173-191,446,540-544",
+      "finding": "Imperative designer mounts existing nodes into React, reparenting can change scroll; Settings currently wraps LanguageSettings; add layout preference without remounting or altering document."
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "lines": "1341-1361,1815-1840,1848-1873",
+      "finding": "Locale separately persisted, storage event sync and shell direction; header and settings reflect common store. Layout preference must be independently validated and scoped, not reuse locale or pin."
+    },
+    {
+      "path": "server/Frontend/src/portfolio.css",
+      "lines": "2,28-30,35,38-41,65-76,126-128",
+      "finding": "Current CSS uses logical border, root width containment, sticky sidebar/full height, wrapping header, mobile hides Sider under 767 and drawer trigger appears, print hides shell. Top Menu must release Sider width only while preserving Designer toolbar, content, print and responsive popup bounds."
+    }
+  ],
+  "nextIndependentTasks": "FR282 inventory stable IDs, effective groups, source and existing permission behavior; FR283 canonical registry. No proposed code or acceptance of Top Menu; no runtime, build, CI or product change."
+}
