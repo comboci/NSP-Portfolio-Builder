@@ -1,0 +1,116 @@
+{
+  "task": "I18N-FR-165",
+  "checkpoint": "afdxk-l",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "localOnly": true,
+  "buildSucceeded": true,
+  "patchSha256": "57b27e45dc95830eef1e6d97fc445723676f03602bdeb0da237c926ba936dbd0",
+  "scope": "Stock without locale switch observed an Ant wrapper stealing focus after open; removing entry motion alone in candidate did not preserve initial focus and was rejected. Final scoped fix suppresses late entry focus and restores input only when the dialog container is actually focused. Local bilingual quick keyboard editing and selected-text replacement work; Escape leaves SQLite exact. No publication or changes to other modals.",
+  "stock": {
+    "task": "I18N-FR-165",
+    "checkpoint": "afdxk",
+    "status": "IN_PROGRESS",
+    "scenarioOutcome": "FAIL",
+    "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+    "scope": "Stock actual synthetic Rename template group form quick ordinary typing and selection immediately after open, then inspect focus after entry motion without switching language. Escape and exact SQLite unchanged. This separates initial focus issue from live locale switching after settling.",
+    "browser": "156.0.8078.129",
+    "selectionBefore": {
+      "focused": true,
+      "start": 0,
+      "end": 22,
+      "direction": "backward",
+      "value": "QA staged نام فارسی ۴۵"
+    },
+    "selectionAfter": {
+      "focused": false,
+      "start": 0,
+      "end": 22,
+      "direction": "backward",
+      "value": "QA staged نام فارسی ۴۵"
+    },
+    "activeAfter": {
+      "tag": "DIV",
+      "name": null,
+      "cls": null,
+      "role": null,
+      "html": "<div tabindex=\"0\" style=\"outline: none;\"><div class=\"ant-modal-content\"><button type=\"button\" aria-label=\"Close\" class=\"ant-modal-close\"><span class=\"ant-modal-close-x\" aria-label=\"Close\"><span role=\""
+    },
+    "photos": {
+      "en-template-rename-entry-focus.png": "d2259facbb81645c3a172c07b6ab46bd3830d1e6273c54cc9661c4351d6dad67"
+    }
+  },
+  "local": [
+    {
+      "task": "I18N-FR-165",
+      "checkpoint": "afdxl",
+      "status": "IN_PROGRESS",
+      "scenarioOutcome": "PASS",
+      "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+      "locale": "en",
+      "localOnly": true,
+      "scope": "Local candidate actual synthetic Rename template group form quick ordinary typing and selection immediately after open, then inspect focus after entry motion without switching language. Escape and exact SQLite unchanged. This separates initial focus issue from live locale switching after settling.",
+      "browser": "156.0.8078.129",
+      "selectionBefore": {
+        "focused": true,
+        "start": 0,
+        "end": 22,
+        "direction": "backward",
+        "value": "QA staged نام فارسی ۴۵"
+      },
+      "selectionAfter": {
+        "focused": true,
+        "start": 0,
+        "end": 22,
+        "direction": "backward",
+        "value": "QA staged نام فارسی ۴۵"
+      },
+      "activeAfter": {
+        "tag": "INPUT",
+        "name": "Group name:",
+        "cls": "ant-input css-aixxtf ant-input-outlined",
+        "role": null,
+        "html": "<input aria-label=\"Group name:\" class=\"ant-input css-aixxtf ant-input-outlined\" type=\"text\" value=\"QA staged نام فارسی ۴۵\">"
+      },
+      "photos": {
+        "en-template-rename-entry-focus-local.png": "570e77d8ea30f55f03600a725ef764bec543cb1c7ac3c35b17a9e05d9e5a43c5"
+      }
+    },
+    {
+      "task": "I18N-FR-165",
+      "checkpoint": "afdxl",
+      "status": "IN_PROGRESS",
+      "scenarioOutcome": "PASS",
+      "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+      "locale": "fa",
+      "localOnly": true,
+      "scope": "Local candidate actual synthetic Rename template group form quick ordinary typing and selection immediately after open, then inspect focus after entry motion without switching language. Escape and exact SQLite unchanged. This separates initial focus issue from live locale switching after settling.",
+      "browser": "156.0.8078.129",
+      "selectionBefore": {
+        "focused": true,
+        "start": 0,
+        "end": 22,
+        "direction": "backward",
+        "value": "QA staged نام فارسی ۴۵"
+      },
+      "selectionAfter": {
+        "focused": true,
+        "start": 0,
+        "end": 22,
+        "direction": "backward",
+        "value": "QA staged نام فارسی ۴۵"
+      },
+      "activeAfter": {
+        "tag": "INPUT",
+        "name": "نام گروه:",
+        "cls": "ant-input ant-input-rtl css-aixxtf ant-input-outlined",
+        "role": null,
+        "html": "<input aria-label=\"نام گروه:\" class=\"ant-input ant-input-rtl css-aixxtf ant-input-outlined\" type=\"text\" value=\"QA staged نام فارسی ۴۵\">"
+      },
+      "photos": {
+        "fa-template-rename-entry-focus-local.png": "6cad0536ab9e37e8d2cb038ccf7889205d5865741e3f38467c2428c61701725d"
+      }
+    }
+  ]
+}
