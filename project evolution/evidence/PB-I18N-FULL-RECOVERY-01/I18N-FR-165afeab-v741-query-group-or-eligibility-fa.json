@@ -1,0 +1,74 @@
+{
+  "task": "I18N-FR-165",
+  "relatedTask": "I18N-FR-116",
+  "checkpoint": "afeab",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "STOCK_FA_NESTED_OR_AND_GROUP_DELETE_PRESERVES_ELIGIBILITY_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Actual Persian Query UI on V741 with isolated contract mock. Nested OR with 2 different child conditions and root AND, preview 3 rows. Confirm group deletion through its own RTL control removes both children only, preserves exact root and eligible filter; preview 4 rows, SQLite unchanged. No save or real Office.",
+  "ids": [
+    [
+      302,
+      408,
+      501
+    ],
+    [
+      105,
+      302,
+      408,
+      501
+    ]
+  ],
+  "upstreamFilters": [
+    {
+      "logic": "and",
+      "children": [
+        {
+          "field": "useInPortfolio",
+          "operator": "eq",
+          "value": true
+        },
+        {
+          "field": "projectName",
+          "operator": "contains",
+          "value": "NSP هتل"
+        },
+        {
+          "logic": "or",
+          "children": [
+            {
+              "field": "projectName",
+              "operator": "contains",
+              "value": "آفتاب"
+            },
+            {
+              "field": "projectName",
+              "operator": "contains",
+              "value": "ابتدا"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "logic": "and",
+      "children": [
+        {
+          "field": "useInPortfolio",
+          "operator": "eq",
+          "value": true
+        },
+        {
+          "field": "projectName",
+          "operator": "contains",
+          "value": "NSP هتل"
+        }
+      ]
+    }
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "fa-query-nested-or-conditions.png": "d9fc2733264d399eea0ef0cf2a6476d7f85f291195e2f9a5e23b32c60afc173f",
+    "fa-query-group-removed-root-kept.png": "1a500d36a1ca5650f98fa0b9fb7cc1e672bf86f719d1d89a44a9b9be6d57d7b7"
+  }
+}
