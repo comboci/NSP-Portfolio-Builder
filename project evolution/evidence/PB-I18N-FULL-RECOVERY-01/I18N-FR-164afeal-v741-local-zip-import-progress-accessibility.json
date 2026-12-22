@@ -1,0 +1,20 @@
+{
+  "task": "I18N-FR-164",
+  "relatedTasks": [
+    "I18N-FR-049",
+    "I18N-FR-159"
+  ],
+  "checkpoint": "afeal",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "LOCAL_ZIP_PROGRESS_LOCALIZATION_AND_ACCESSIBLE_BARS_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Actual local candidate run with same benign missing-project ZIP fixture as stock. A paused real single validator POST establishes Stage 1, overall progress value 0 of 7 and indeterminate current stage, visible translated stage and instruction plus accessible names EN and FA, and exact filename before/after locale switch. Resume actual unchanged HTTP400 and close the bilingual error. Exact SQLite and no physical import. Candidate patch only: later success/stages and counted branch not dynamically exercised.",
+  "patchSha256": "3bd734bb73835e64d45493e18f042ae5f071f8e9e40376d8bee4",
+  "stockAria": "- dialog \"Importing project ZIP\":\n  - button \"Close\":\n    - img \"close\"\n  - text: Importing project ZIP\n  - heading \"Importing project ZIP\" [level=3]\n  - paragraph: synthetic-readme-no-project.zip\n  - text: مرحله 1 از ۷\n  - alert: ارسال فایل ZIP به سرور\n  - paragraph\n  - paragraph: لطفاً تا ثبت نهایی پروژه پنجره برنامه را نبندید.",
+  "englishAria": "- dialog \"Importing project ZIP\":\n  - button \"Close\":\n    - img \"close\"\n  - text: Importing project ZIP\n  - paragraph: synthetic-readme-no-project.zip\n  - text: Stage 1 of 7\n  - progressbar \"Completed import stages\"\n  - status: Uploading the ZIP to the server\n  - progressbar \"Current stage progress\"\n  - paragraph\n  - paragraph: Keep this window open until the project is saved.",
+  "browser": "156.0.8078.129",
+  "photos": {
+    "en-zip-progress-local-accessible.png": "d1636050adac1d4216bf4e8a9f13338999eb0eecf5066a3801da835a3f4e1afb",
+    "fa-zip-progress-visible.png": "04e862df63663cc670926efb44a29f02bcd40ac530fe42b7d2ab42165dc7c019"
+  }
+}
