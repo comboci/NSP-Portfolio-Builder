@@ -1,0 +1,216 @@
+{
+  "task": "I18N-FR-283",
+  "status": "PASS",
+  "scope": "Design only, based on verified FR281 architecture and FR282 effective inventory. No product code, build, runtime, implementation acceptance or CI claim. Independent work while FR164 remains open.",
+  "sourceProductSha": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "sourceEvidenceHead": "84ce8527a67fd89e9fa98b08ac3147863779ece2",
+  "priorEvidence": [
+    "I18N-FR-281-v741-navigation-source-audit.json",
+    "I18N-FR-282-v741-effective-menu-route-inventory.json"
+  ],
+  "sourceReferences": [
+    {
+      "path": "server/Frontend/src/PortfolioApp.tsx",
+      "blob": "38af4248ce9593e42898185a8b582464f5a36ad1",
+      "lines": "78-98,105-131,133-156"
+    },
+    {
+      "path": "server/Frontend/src/runtime.ts",
+      "blob": "6659810d2bd5dc13c2d81194f33a3e21655b236b",
+      "lines": "208-215,246,333"
+    },
+    {
+      "path": "server/Frontend/build/engine-plugin.mjs",
+      "blob": "d74a58a3790ab7d3982e55ead2d09338815f5517",
+      "lines": "101-109"
+    },
+    {
+      "path": "server/Frontend/src/index.tsx",
+      "blob": "0401cc57c6d0ff428939c00d4fac31ea4bb8437c",
+      "lines": "21-31,37-43"
+    },
+    {
+      "path": "server/Frontend/src/legacy-surface.tsx",
+      "blob": "71e0e6b7f2490b7a3581471be90ad573959a032f",
+      "lines": "173-191,540-544"
+    },
+    {
+      "path": "server/Frontend/src/portfolio.css",
+      "blob": "dec2785d3e6ad23a73d8636be386ef178d614ed2",
+      "lines": "28-30,38-41,65-76,126-128"
+    }
+  ],
+  "registryDesign": {
+    "root": {
+      "kind": "route",
+      "id": "dashboard",
+      "labelKey": "داشبورد",
+      "icon": "DashboardOutlined",
+      "route": "dashboard",
+      "handler": "guardedNavigate",
+      "visibility": "existing-shell-policy"
+    },
+    "groups": [
+      {
+        "id": "file",
+        "labelKey": "فایل",
+        "icon": "FolderOpenOutlined",
+        "legacyGroup": "فایل",
+        "kind": "group",
+        "children": [
+          {
+            "kind": "route",
+            "id": "v137library",
+            "route": "v137library",
+            "labelKey": "طراحی قالب‌ها",
+            "icon": "ProfileOutlined",
+            "handler": "guardedNavigate",
+            "visibility": "existing-shell-policy",
+            "writePolicy": "never handled by menu; existing runtime and server"
+          },
+          {
+            "kind": "route",
+            "id": "v76projects",
+            "route": "v76projects",
+            "labelKey": "پروژه‌ها",
+            "icon": "FolderOpenOutlined",
+            "handler": "guardedNavigate",
+            "visibility": "existing-shell-policy",
+            "writePolicy": "never handled by menu; existing runtime and server"
+          }
+        ]
+      },
+      {
+        "id": "actions",
+        "labelKey": "عملیات",
+        "icon": "DatabaseOutlined",
+        "legacyGroup": "عملیات",
+        "kind": "group",
+        "children": [
+          {
+            "kind": "route",
+            "id": "image-library",
+            "route": "image-library",
+            "labelKey": "کتابخانه تصاویر",
+            "icon": "PictureOutlined",
+            "handler": "guardedNavigate",
+            "visibility": "existing-shell-policy",
+            "writePolicy": "never handled by menu; existing runtime and server"
+          },
+          {
+            "kind": "route",
+            "id": "v93styles",
+            "route": "v93styles",
+            "labelKey": "کتابخانه استایل مرکزی",
+            "icon": "BgColorsOutlined",
+            "handler": "guardedNavigate",
+            "visibility": "existing-shell-policy",
+            "writePolicy": "never handled by menu; existing runtime and server"
+          },
+          {
+            "kind": "route",
+            "id": "v353components",
+            "route": "v353components",
+            "labelKey": "کامپوننت‌های من",
+            "icon": "BlockOutlined",
+            "handler": "guardedNavigate",
+            "visibility": "existing-shell-policy",
+            "writePolicy": "never handled by menu; existing runtime and server"
+          },
+          {
+            "kind": "route",
+            "id": "library",
+            "route": "library",
+            "labelKey": "کتابخانه تحقیق Work",
+            "icon": "BookOutlined",
+            "handler": "guardedNavigate",
+            "visibility": "existing-shell-policy",
+            "writePolicy": "never handled by menu; existing runtime and server"
+          },
+          {
+            "kind": "route",
+            "id": "settings",
+            "route": "settings",
+            "labelKey": "تنظیمات و داده‌ها",
+            "icon": "SettingOutlined",
+            "handler": "guardedNavigate",
+            "visibility": "existing-shell-policy",
+            "writePolicy": "never handled by menu; existing runtime and server"
+          },
+          {
+            "kind": "route",
+            "id": "nsp-component-editor",
+            "route": "nsp-component-editor",
+            "labelKey": "ویرایشگر کامپوننت",
+            "icon": "FileTextOutlined",
+            "handler": "guardedNavigate",
+            "visibility": "existing-shell-policy",
+            "writePolicy": "never handled by menu; existing runtime and server"
+          },
+          {
+            "kind": "route",
+            "id": "graphics-diagnostics",
+            "route": "graphics-diagnostics",
+            "labelKey": "عیب‌یابی گرافیک",
+            "icon": "ToolOutlined",
+            "handler": "guardedNavigate",
+            "visibility": "existing-shell-policy",
+            "writePolicy": "never handled by menu; existing runtime and server"
+          },
+          {
+            "kind": "route",
+            "id": "v355-data-profiles",
+            "route": "v355-data-profiles",
+            "labelKey": "کوئری‌ها",
+            "icon": "FileTextOutlined",
+            "handler": "guardedNavigate",
+            "visibility": "existing-shell-policy",
+            "writePolicy": "never handled by menu; existing runtime and server"
+          }
+        ]
+      },
+      {
+        "id": "catalog-structure",
+        "labelKey": "ساختار کاتالوگ",
+        "icon": "AppstoreOutlined",
+        "legacyGroup": "ساختار کاتالوگ",
+        "kind": "group",
+        "children": [
+          {
+            "kind": "route",
+            "id": "editorial-sections",
+            "route": "editorial-sections",
+            "labelKey": "سکشن‌ها",
+            "icon": "FileTextOutlined",
+            "handler": "guardedNavigate",
+            "visibility": "existing-shell-policy",
+            "writePolicy": "never handled by menu; existing runtime and server"
+          }
+        ]
+      }
+    ]
+  },
+  "contract": {
+    "routeNode": "kind=route, id=stable route ID, route=existing engine destination, labelKey=authoritative original app translation key, icon=semantic icon descriptor, handler=guardedNavigate, visibility=existing-shell-policy",
+    "groupNode": "kind=group, id=stable group ID not localized label, labelKey, icon, children in engine declared order; never treated as a navigation destination",
+    "registryOwnership": "At composition boundary derive canonical typed registry once per current engine.menu snapshot, prepend Dashboard; normalize known groups to explicit stable group ID and validate unique route IDs. Do not copy a hardcoded second list of route actions. Known dynamic additions already provided by engine.menu. For future unknown groups retain visible valid existing routes using stable raw source group key namespaced as legacy, record missing explicit stable group ID for review; do not use rendered-language text or ordinal as identity.",
+    "navigation": "Every route activation calls existing runtime.navigate and honors its return. UI only dismisses menu on successful navigation; preserve failed navigation and active edit. Reader remains separate summary-only shell; embedded host retains its existing callback. Never infer additional grants or duplicate authorization checks in menu.",
+    "active": "Route exact match is source of truth; preserve current behavior for FR284 refactor. Group active derived from descendant selected route. Contextual designer/preview parent attribution is future explicit FR293 design/testing, not silently mapped or asserted.",
+    "locale": "Resolve labelKey via t at render; stable IDs and route remain independent of locale; ARIA and RTL use current ConfigProvider.",
+    "views": "Convert registry to Ant items through one helper; Side inline and existing Drawer consume same projection first; Top horizontal consumes same registry later. Use existing shadow portal, adapt keyboard for horizontal mode instead of reusing vertical handler blindly.",
+    "preference": "MainMenuLayout validated union side|top; missing/invalid = side. Separate account-scoped UI preference if supported; otherwise local browser key from validated runtime scope with no user content. Existing navPinned separate, never overwrite when Top active. Keep current page/editor/route key and content subtree identity unchanged; only navigation chrome visibility/layout updates.",
+    "layout": "When Top enabled remove Sider from actual layout, not just collapse to 60; keep responsive non-overflow fallback and header/version/language/account/save. Do not reuse/change Designer toolbar, dock controller or document geometry. Close transient drawer/dropdown on switching representation without calling go or changing document; retain side pin state."
+  },
+  "staticChecks": {
+    "leafCount": 12,
+    "uniqueRegistryIds": 15,
+    "exactSameOrder": true,
+    "allLabelKeysAndIcons": true
+  },
+  "acceptanceSequence": [
+    "FR284 existing Side Menu and mobile Drawer unchanged for 12 routes in EN/FA, active and keyboard preserved; exact SQLite no writes for route-only test.",
+    "FR285–290 preference validation and live switching, scope/migration and storage failure, fresh and existing sessions; no content writes.",
+    "FR291–300 horizontal menu and shared registry, responsive clipping and RTL/LTR, account/version/menu separation, portal and keyboard.",
+    "FR301–310 complete editor/dock/clipboard/history and document PDF/SQLite regression, role restrictions; no unexecuted case PASS."
+  ]
+}
