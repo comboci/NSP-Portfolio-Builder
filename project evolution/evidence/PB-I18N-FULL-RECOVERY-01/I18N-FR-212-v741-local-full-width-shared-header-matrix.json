@@ -1,0 +1,2085 @@
+{
+  "task": "I18N-FR-212",
+  "relatedTasks": [
+    "I18N-FR-213",
+    "I18N-FR-214",
+    "I18N-FR-216",
+    "I18N-FR-217",
+    "I18N-FR-231",
+    "I18N-FR-233",
+    "I18N-FR-234",
+    "I18N-FR-235",
+    "I18N-FR-236",
+    "I18N-FR-238",
+    "I18N-FR-279"
+  ],
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "LOCAL_CANDIDATE_COMMON_FULL_HEADER_40_OF_40_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "rootCause": "Active pinned group contained Pin/Add/Close within horizontally overflowing tab strip; with multiple pinned tabs controls partly clipped. Keep one actual frame header visible in pinned and floating modes; single Pin/Add belong there, active tab close hidden only, inactive tab close retained. Scroll only tab strip to active group, not document/canvas. Standard existing button style and accent, 40px full-width header.",
+  "scope": "Actual Chromium all five pinned on same physical side through native drag. 40 cases: 5 panels × EN/FA × Side/Top × 1280x720/1920x1080. Full header width within 2 CSS px; each actual active Pin/Close (and Pages Add) rectangle contained, hit-tested at center, correct logical direction relative to title, non-red close hover. Actual Pages Add after matrix created second page, first page exact; every layout/locale case exact page and SQLite. Does not establish all states/positions, autofocus/pressed/disabled, printing or release; local candidate.",
+  "build": "Node syntax check; isolated Build verified 27.44s, zero errors",
+  "sourceHashes": [
+    {
+      "sha256": "fb52e03f9cbef57784b9daf0cfa85526029f225d8c8d2f8bb3bedbf8c696f514",
+      "file": "server/Editor/parts/scripts/v16-docking-controller.js"
+    },
+    {
+      "sha256": "e9b030876f8893188e2cbcc0fd64d07db5456802076db118bbee9bed4c5f42c1",
+      "file": "server/Frontend/src/portfolio.css"
+    },
+    {
+      "sha256": "ba29d328a4bc6f343018504413897d5f26d232048e16c4eef0be8c5b852983fd",
+      "file": "EditorSource/frontend/portfolio-app.js"
+    }
+  ],
+  "utc": "2026-12-22T08:30:10.277Z",
+  "observations": [
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "locale": "en",
+      "layout": "side",
+      "panel": "properties",
+      "header": {
+        "x": 243,
+        "y": 202.28125,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 243,
+        "y": 202.28125,
+        "width": 278,
+        "height": 467
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 453,
+          "y": 207.28125,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 485,
+          "y": 207.28125,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "locale": "en",
+      "layout": "side",
+      "panel": "layers",
+      "header": {
+        "x": 243,
+        "y": 202.28125,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 243,
+        "y": 202.28125,
+        "width": 278,
+        "height": 467
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 453,
+          "y": 207.28125,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 485,
+          "y": 207.28125,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "locale": "en",
+      "layout": "side",
+      "panel": "history",
+      "header": {
+        "x": 243,
+        "y": 202.28125,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 243,
+        "y": 202.28125,
+        "width": 278,
+        "height": 467
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 453,
+          "y": 207.28125,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 485,
+          "y": 207.28125,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "locale": "en",
+      "layout": "side",
+      "panel": "toolbox",
+      "header": {
+        "x": 243,
+        "y": 202.28125,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 243,
+        "y": 202.28125,
+        "width": 278,
+        "height": 467
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 453,
+          "y": 207.28125,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 485,
+          "y": 207.28125,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "locale": "en",
+      "layout": "side",
+      "panel": "pages",
+      "header": {
+        "x": 243,
+        "y": 202.28125,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 243,
+        "y": 202.28125,
+        "width": 278,
+        "height": 467
+      },
+      "actions": [
+        {
+          "kind": "add",
+          "x": 421,
+          "y": 207.28125,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        },
+        {
+          "kind": "pin",
+          "x": 453,
+          "y": 207.28125,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 485,
+          "y": 207.28125,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "locale": "en",
+      "layout": "top",
+      "panel": "properties",
+      "header": {
+        "x": 13,
+        "y": 216,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 216,
+        "width": 278,
+        "height": 467
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 223,
+          "y": 221,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 255,
+          "y": 221,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "locale": "en",
+      "layout": "top",
+      "panel": "layers",
+      "header": {
+        "x": 13,
+        "y": 216,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 216,
+        "width": 278,
+        "height": 467
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 223,
+          "y": 221,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 255,
+          "y": 221,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "locale": "en",
+      "layout": "top",
+      "panel": "history",
+      "header": {
+        "x": 13,
+        "y": 216,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 216,
+        "width": 278,
+        "height": 467
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 223,
+          "y": 221,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 255,
+          "y": 221,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "locale": "en",
+      "layout": "top",
+      "panel": "toolbox",
+      "header": {
+        "x": 13,
+        "y": 216,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 216,
+        "width": 278,
+        "height": 467
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 223,
+          "y": 221,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 255,
+          "y": 221,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "locale": "en",
+      "layout": "top",
+      "panel": "pages",
+      "header": {
+        "x": 13,
+        "y": 216,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 216,
+        "width": 278,
+        "height": 467
+      },
+      "actions": [
+        {
+          "kind": "add",
+          "x": 191,
+          "y": 221,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        },
+        {
+          "kind": "pin",
+          "x": 223,
+          "y": 221,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 255,
+          "y": 221,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "locale": "fa",
+      "layout": "side",
+      "panel": "properties",
+      "header": {
+        "x": 13,
+        "y": 173,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 173,
+        "width": 278,
+        "height": 467
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 53,
+          "y": 178,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 21,
+          "y": 178,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "locale": "fa",
+      "layout": "side",
+      "panel": "layers",
+      "header": {
+        "x": 13,
+        "y": 173,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 173,
+        "width": 278,
+        "height": 467
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 53,
+          "y": 178,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 21,
+          "y": 178,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "locale": "fa",
+      "layout": "side",
+      "panel": "history",
+      "header": {
+        "x": 13,
+        "y": 173,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 173,
+        "width": 278,
+        "height": 467
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 53,
+          "y": 178,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 21,
+          "y": 178,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "locale": "fa",
+      "layout": "side",
+      "panel": "toolbox",
+      "header": {
+        "x": 13,
+        "y": 173,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 173,
+        "width": 278,
+        "height": 467
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 53,
+          "y": 178,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 21,
+          "y": 178,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "locale": "fa",
+      "layout": "side",
+      "panel": "pages",
+      "header": {
+        "x": 13,
+        "y": 173,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 173,
+        "width": 278,
+        "height": 467
+      },
+      "actions": [
+        {
+          "kind": "add",
+          "x": 85,
+          "y": 178,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        },
+        {
+          "kind": "pin",
+          "x": 53,
+          "y": 178,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 21,
+          "y": 178,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "locale": "fa",
+      "layout": "top",
+      "panel": "properties",
+      "header": {
+        "x": 13,
+        "y": 217,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 217,
+        "width": 278,
+        "height": 467
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 53,
+          "y": 222,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 21,
+          "y": 222,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "locale": "fa",
+      "layout": "top",
+      "panel": "layers",
+      "header": {
+        "x": 13,
+        "y": 217,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 217,
+        "width": 278,
+        "height": 467
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 53,
+          "y": 222,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 21,
+          "y": 222,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "locale": "fa",
+      "layout": "top",
+      "panel": "history",
+      "header": {
+        "x": 13,
+        "y": 217,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 217,
+        "width": 278,
+        "height": 467
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 53,
+          "y": 222,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 21,
+          "y": 222,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "locale": "fa",
+      "layout": "top",
+      "panel": "toolbox",
+      "header": {
+        "x": 13,
+        "y": 217,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 217,
+        "width": 278,
+        "height": 467
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 53,
+          "y": 222,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 21,
+          "y": 222,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "locale": "fa",
+      "layout": "top",
+      "panel": "pages",
+      "header": {
+        "x": 13,
+        "y": 217,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 217,
+        "width": 278,
+        "height": 467
+      },
+      "actions": [
+        {
+          "kind": "add",
+          "x": 85,
+          "y": 222,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        },
+        {
+          "kind": "pin",
+          "x": 53,
+          "y": 222,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 21,
+          "y": 222,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "locale": "en",
+      "layout": "side",
+      "panel": "properties",
+      "header": {
+        "x": 243,
+        "y": 172,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 243,
+        "y": 172,
+        "width": 278,
+        "height": 827
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 453,
+          "y": 177,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 485,
+          "y": 177,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "locale": "en",
+      "layout": "side",
+      "panel": "layers",
+      "header": {
+        "x": 243,
+        "y": 172,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 243,
+        "y": 172,
+        "width": 278,
+        "height": 827
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 453,
+          "y": 177,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 485,
+          "y": 177,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "locale": "en",
+      "layout": "side",
+      "panel": "history",
+      "header": {
+        "x": 243,
+        "y": 172,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 243,
+        "y": 172,
+        "width": 278,
+        "height": 827
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 453,
+          "y": 177,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 485,
+          "y": 177,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "locale": "en",
+      "layout": "side",
+      "panel": "toolbox",
+      "header": {
+        "x": 243,
+        "y": 172,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 243,
+        "y": 172,
+        "width": 278,
+        "height": 827
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 453,
+          "y": 177,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 485,
+          "y": 177,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "locale": "en",
+      "layout": "side",
+      "panel": "pages",
+      "header": {
+        "x": 243,
+        "y": 172,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 243,
+        "y": 172,
+        "width": 278,
+        "height": 827
+      },
+      "actions": [
+        {
+          "kind": "add",
+          "x": 421,
+          "y": 177,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        },
+        {
+          "kind": "pin",
+          "x": 453,
+          "y": 177,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 485,
+          "y": 177,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "locale": "en",
+      "layout": "top",
+      "panel": "properties",
+      "header": {
+        "x": 13,
+        "y": 216,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 216,
+        "width": 278,
+        "height": 827
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 223,
+          "y": 221,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 255,
+          "y": 221,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "locale": "en",
+      "layout": "top",
+      "panel": "layers",
+      "header": {
+        "x": 13,
+        "y": 216,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 216,
+        "width": 278,
+        "height": 827
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 223,
+          "y": 221,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 255,
+          "y": 221,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "locale": "en",
+      "layout": "top",
+      "panel": "history",
+      "header": {
+        "x": 13,
+        "y": 216,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 216,
+        "width": 278,
+        "height": 827
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 223,
+          "y": 221,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 255,
+          "y": 221,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "locale": "en",
+      "layout": "top",
+      "panel": "toolbox",
+      "header": {
+        "x": 13,
+        "y": 216,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 216,
+        "width": 278,
+        "height": 827
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 223,
+          "y": 221,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 255,
+          "y": 221,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "locale": "en",
+      "layout": "top",
+      "panel": "pages",
+      "header": {
+        "x": 13,
+        "y": 216,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 216,
+        "width": 278,
+        "height": 827
+      },
+      "actions": [
+        {
+          "kind": "add",
+          "x": 191,
+          "y": 221,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        },
+        {
+          "kind": "pin",
+          "x": 223,
+          "y": 221,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 255,
+          "y": 221,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "locale": "fa",
+      "layout": "side",
+      "panel": "properties",
+      "header": {
+        "x": 13,
+        "y": 173,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 173,
+        "width": 278,
+        "height": 827
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 53,
+          "y": 178,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 21,
+          "y": 178,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "locale": "fa",
+      "layout": "side",
+      "panel": "layers",
+      "header": {
+        "x": 13,
+        "y": 173,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 173,
+        "width": 278,
+        "height": 827
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 53,
+          "y": 178,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 21,
+          "y": 178,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "locale": "fa",
+      "layout": "side",
+      "panel": "history",
+      "header": {
+        "x": 13,
+        "y": 173,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 173,
+        "width": 278,
+        "height": 827
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 53,
+          "y": 178,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 21,
+          "y": 178,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "locale": "fa",
+      "layout": "side",
+      "panel": "toolbox",
+      "header": {
+        "x": 13,
+        "y": 173,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 173,
+        "width": 278,
+        "height": 827
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 53,
+          "y": 178,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 21,
+          "y": 178,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "locale": "fa",
+      "layout": "side",
+      "panel": "pages",
+      "header": {
+        "x": 13,
+        "y": 173,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 173,
+        "width": 278,
+        "height": 827
+      },
+      "actions": [
+        {
+          "kind": "add",
+          "x": 85,
+          "y": 178,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        },
+        {
+          "kind": "pin",
+          "x": 53,
+          "y": 178,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 21,
+          "y": 178,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "locale": "fa",
+      "layout": "top",
+      "panel": "properties",
+      "header": {
+        "x": 13,
+        "y": 217,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 217,
+        "width": 278,
+        "height": 827
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 53,
+          "y": 222,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 21,
+          "y": 222,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "locale": "fa",
+      "layout": "top",
+      "panel": "layers",
+      "header": {
+        "x": 13,
+        "y": 217,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 217,
+        "width": 278,
+        "height": 827
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 53,
+          "y": 222,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 21,
+          "y": 222,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "locale": "fa",
+      "layout": "top",
+      "panel": "history",
+      "header": {
+        "x": 13,
+        "y": 217,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 217,
+        "width": 278,
+        "height": 827
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 53,
+          "y": 222,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 21,
+          "y": 222,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "locale": "fa",
+      "layout": "top",
+      "panel": "toolbox",
+      "header": {
+        "x": 13,
+        "y": 217,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 217,
+        "width": 278,
+        "height": 827
+      },
+      "actions": [
+        {
+          "kind": "pin",
+          "x": 53,
+          "y": 222,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 21,
+          "y": 222,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "locale": "fa",
+      "layout": "top",
+      "panel": "pages",
+      "header": {
+        "x": 13,
+        "y": 217,
+        "width": 278,
+        "height": 40
+      },
+      "frame": {
+        "x": 13,
+        "y": 217,
+        "width": 278,
+        "height": 827
+      },
+      "actions": [
+        {
+          "kind": "add",
+          "x": 85,
+          "y": 222,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        },
+        {
+          "kind": "pin",
+          "x": 53,
+          "y": 222,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(0, 111, 113)"
+        },
+        {
+          "kind": "close",
+          "x": 21,
+          "y": 222,
+          "w": 28,
+          "h": 28,
+          "hit": true,
+          "color": "rgb(54, 87, 106)"
+        }
+      ],
+      "containedAndHit": true,
+      "logicalOrder": true,
+      "closeHover": {
+        "color": "rgb(37, 71, 92)",
+        "background": "rgb(228, 243, 243)"
+      },
+      "noRedClose": true,
+      "pass": true
+    }
+  ],
+  "photos": {
+    "pages-1280-en-side.png": "255a26ec3e6569eab24a3e263c59d14c7ff9a0ec28c927e407b34cfe7a4b22f5",
+    "pages-1280-en-top.png": "e3cddc9bb27ab4d7f262a9b368d688b44d891d31855f88312f67b6871b545577",
+    "pages-1280-fa-side.png": "6110565d3fca416f9052013dff51c2bd825b1f4b46337bb853e66ef454e6443a",
+    "pages-1280-fa-top.png": "c82256b903d89fff441eb2d7adb5fe2d0e45c0f568df5281448b9efae22fa35b",
+    "pages-1920-en-side.png": "c4c6576d2dffa02d0bdbe73a309cfde5b1f23ec17c0ae862508554c7f8cc0ce3",
+    "pages-1920-en-top.png": "de14cc0521e88bc233266ebc81b38f3127839361fbb41cd37a2b8807ee14bcc7",
+    "pages-1920-fa-side.png": "71f6ee406331c57096b9c6a8bb5371aeec49fe711bbaaa701a257a2394438eae",
+    "pages-1920-fa-top.png": "c2edd2ab052fa9432a0490e3639a67d97c5ed3019855ff6d84f0e25fc7268fa3"
+  },
+  "browser": "156.0.8078.129",
+  "passed": 40,
+  "total": 40,
+  "actualAddAfterMatrix": true
+}
