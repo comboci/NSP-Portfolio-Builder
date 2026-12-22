@@ -1,0 +1,71 @@
+{
+  "task": "I18N-FR-165",
+  "checkpoint": "afdxj",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Stock actual synthetic Rename template group form EN-to-FA-to-EN retains pending authored mixed-language value, records exact text selection and focus on both directions. Escape is no-op, second English-to-Persian rename saves only same group, peer/pages/templates unchanged. No native browser dialog.",
+  "browser": "156.0.8078.129",
+  "selectionBefore": {
+    "focused": true,
+    "start": 0,
+    "end": 22,
+    "direction": "backward",
+    "value": "QA staged نام فارسی ۴۵"
+  },
+  "observations": [
+    {
+      "language": "fa",
+      "selection": {
+        "focused": true,
+        "start": 0,
+        "end": 22,
+        "direction": "backward",
+        "value": "QA staged نام فارسی ۴۵"
+      },
+      "matchesOriginalSelection": true,
+      "afterSettle": {
+        "focused": true,
+        "start": 0,
+        "end": 22,
+        "direction": "backward",
+        "value": "QA staged نام فارسی ۴۵"
+      },
+      "activeAfterSettle": {
+        "tag": "INPUT",
+        "name": "نام گروه:",
+        "cls": "ant-input ant-input-rtl css-aixxtf ant-input-outlined",
+        "outer": "DIV"
+      }
+    },
+    {
+      "language": "en",
+      "selection": {
+        "focused": true,
+        "start": 0,
+        "end": 22,
+        "direction": "backward",
+        "value": "QA staged نام فارسی ۴۵"
+      },
+      "matchesOriginalSelection": true,
+      "afterSettle": {
+        "focused": true,
+        "start": 0,
+        "end": 22,
+        "direction": "backward",
+        "value": "QA staged نام فارسی ۴۵"
+      },
+      "activeAfterSettle": {
+        "tag": "INPUT",
+        "name": "Group name:",
+        "cls": "ant-input css-aixxtf ant-input-outlined",
+        "outer": "DIV"
+      }
+    }
+  ],
+  "photos": {
+    "fa-template-rename-unsaved-live.png": "e0eef147f93695fc959be526138ad7035ea033c211d3626655a14d01a7e4f5c7",
+    "en-template-rename-unsaved-live.png": "c8dc483830d5533489bee385f50a34021307bb9457ca80d778e74d74779f8f59"
+  },
+  "coverageLimit": "PASS after prompt entry animation settled. An immediate-open probe observed late focus displacement before it was established as a language-switch effect; separate follow-up needed. No claim for entry-time focus."
+}
