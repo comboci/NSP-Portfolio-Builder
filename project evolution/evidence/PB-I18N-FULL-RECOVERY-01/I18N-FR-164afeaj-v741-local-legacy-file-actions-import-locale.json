@@ -1,0 +1,39 @@
+{
+  "task": "I18N-FR-164",
+  "relatedTasks": [
+    "I18N-FR-006",
+    "I18N-FR-049",
+    "I18N-FR-160"
+  ],
+  "checkpoint": "afeaj",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "LOCAL_LEGACY_FILE_ACTIONS_EN_FA_VISIBILITY_AND_ZIP_VALIDATION_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Actual cumulative local candidate based on V741 in disposable embedded host. File and export page helper and Import ZIP visible/accessible labels are localized; normal ZIP-only chooser still enabled. Invalid ZIP receives same actual validator HTTP400 and same English server diagnostic code in both locales, localized ZIP error title/action and English framing. Two validation-only POSTs, no SQLite mutation, no native prompt. Local patch, not product publication.",
+  "patchSha256": "447c2f5562df9ad42f21fe089f2dafa073bb2ffa0b851b523fe78211c13cba9d",
+  "observations": [
+    {
+      "language": "en",
+      "visibleZipLabel": "Import ZIP",
+      "visibleInstruction": "Choose a project action from the menu below.",
+      "notification": "ZIP import failed\n\nZIP server HTTP 400: Central Directory corrupt.\n\nConfirm",
+      "accept": ".zip,application/zip",
+      "httpStatus": 400
+    },
+    {
+      "language": "fa",
+      "visibleZipLabel": "ورود پروژه ZIP",
+      "visibleInstruction": "عملیات پروژه را از منوی زیر انتخاب کنید.",
+      "notification": "ورود ZIP تأیید نشد\n\nZIP server HTTP 400؛ Central Directory corrupt.\n\nتأیید",
+      "accept": ".zip,application/zip",
+      "httpStatus": 400
+    }
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "en-legacy-file-actual-labels.png": "fccbfcd3049bb706739f7a229d524bd026b5af4934ea64ccc5287e846aad0adc",
+    "en-legacy-import-rejected.png": "8477ee34065e885a5a450e3b1ca9aa6d35eeb95ce0d60a27859d0805a93865b1",
+    "fa-legacy-file-actual-labels.png": "7ca95bdd5561d787e7eb224d14c1ff06fb4e230ce27a58c2ea1be57f5d010807",
+    "fa-legacy-import-rejected.png": "5730ab2e5cc3dacf2c905165ece73255b71c65ed35232bf14cc9237f3779d2c8"
+  }
+}
