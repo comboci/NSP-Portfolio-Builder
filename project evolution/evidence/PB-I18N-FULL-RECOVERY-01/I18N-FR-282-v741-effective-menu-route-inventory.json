@@ -1,0 +1,362 @@
+{
+  "task": "I18N-FR-282",
+  "status": "PASS",
+  "scope": "Source-only effective application navigation inventory following FR281; current product V741, 23 immutable source files. Reuses already recorded V741 observed 12-leaf labels and headings, does not claim new runtime permission checks, feature implementation or full FR164/165 completion.",
+  "productSha": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "evidenceHead": "92d6d90babd57a25e1f022f263d224f52b607b4a",
+  "sourceFiles": [
+    {
+      "path": "server/Editor/parts/scripts/app-bootstrap.js",
+      "blob": "dbe3be30f7df1f17f0c32df2d862598b2c87b26e"
+    },
+    {
+      "path": "server/Editor/parts/scripts/navigation-icons.js",
+      "blob": "9cb5370561f3e91e277ef479ef6ef99444b68086"
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-editor.js",
+      "blob": "f7105c8cfa9e8076514bbf02c8baa7a4a5adab69"
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-graphics-diagnostics-center.js",
+      "blob": "1c5ece4721ca07ef2f95f115c0947ada949f6a2f"
+    },
+    {
+      "path": "server/Editor/parts/scripts/v137-page-first-model.js",
+      "blob": "283f8a2cb6705313ba503876643bf1df3948ecff"
+    },
+    {
+      "path": "server/Editor/parts/scripts/v220-media-explorer.js",
+      "blob": "9c70f62cd2aa05d9c3a603730908119315e93ce8"
+    },
+    {
+      "path": "server/Editor/parts/scripts/v222-navigation-print.js",
+      "blob": "64a86ec68d64d6fe5f3941e87f2a2a0d481844da"
+    },
+    {
+      "path": "server/Editor/parts/scripts/v261-editorial-sections.js",
+      "blob": "c951248b12eb2af24ea2eb723b9987c1f60b2855"
+    },
+    {
+      "path": "server/Editor/parts/scripts/v355-data-query.js",
+      "blob": "8d6d3fc8b3e82fa11aeefe51f2ad806c6d787f69"
+    },
+    {
+      "path": "server/Frontend/build/engine-plugin.mjs",
+      "blob": "d74a58a3790ab7d3982e55ead2d09338815f5517"
+    },
+    {
+      "path": "server/Frontend/src/PortfolioApp.tsx",
+      "blob": "38af4248ce9593e42898185a8b582464f5a36ad1"
+    },
+    {
+      "path": "server/Frontend/src/index.tsx",
+      "blob": "0401cc57c6d0ff428939c00d4fac31ea4bb8437c"
+    },
+    {
+      "path": "server/Frontend/src/legacy-surface.tsx",
+      "blob": "71e0e6b7f2490b7a3581471be90ad573959a032f"
+    },
+    {
+      "path": "server/Frontend/src/portfolio.css",
+      "blob": "dec2785d3e6ad23a73d8636be386ef178d614ed2"
+    },
+    {
+      "path": "server/Frontend/src/runtime.ts",
+      "blob": "6659810d2bd5dc13c2d81194f33a3e21655b236b"
+    },
+    {
+      "path": "server/Frontend/src/contracts.ts",
+      "blob": "f91007566061ccc7f7437802c5f8adc354f15537"
+    },
+    {
+      "path": "server/Frontend/src/standalone.tsx",
+      "blob": "c5755b4650c661c149a71877b4ddf81588cdc28a"
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "blob": "598120d21bc26cabe04935576bf091a62577a72f"
+    },
+    {
+      "path": "server/Editor/portfolio-editor.html.in",
+      "blob": "56bcfe966d7c0ed0c1e52219680641e81d4b45bd"
+    },
+    {
+      "path": "server/Program.cs",
+      "blob": "0a9da2aa39ef4678e791263008c9b3fae2ef9867"
+    },
+    {
+      "path": "server/PortfolioAccess.cs",
+      "blob": "d2dc349763f88f31b0aed07e337b64bf30bda59d"
+    },
+    {
+      "path": "server/LocalPortfolioAccounts.cs",
+      "blob": "11953a989ef8f166c03bfe8b643a304dd4c05aff"
+    },
+    {
+      "path": "server/Editor/parts/scripts/portfolio-export.js",
+      "blob": "7a80f1e6a2d1cf195c2f0ea4007fa9b824ae8bc7"
+    }
+  ],
+  "menuGroups": [
+    {
+      "stableInventoryId": "root",
+      "kind": "direct",
+      "labelEn": "Dashboard",
+      "labelFa": "داشبورد",
+      "icon": "DashboardOutlined"
+    },
+    {
+      "stableInventoryId": "file",
+      "currentRegistryKey": "group-فایل",
+      "labelEn": "File",
+      "labelFa": "فایل",
+      "icon": "FolderOpenOutlined"
+    },
+    {
+      "stableInventoryId": "actions",
+      "currentRegistryKey": "group-عملیات",
+      "labelEn": "Actions",
+      "labelFa": "عملیات",
+      "icon": "DatabaseOutlined"
+    },
+    {
+      "stableInventoryId": "catalog-structure",
+      "currentRegistryKey": "group-ساختار کاتالوگ",
+      "labelEn": "Catalog structure",
+      "labelFa": "ساختار کاتالوگ",
+      "icon": "AppstoreOutlined"
+    }
+  ],
+  "menuLeaves": [
+    {
+      "group": "root",
+      "id": "dashboard",
+      "labelEn": "Dashboard",
+      "labelFa": "داشبورد",
+      "headingEn": "Portfolio dashboard",
+      "headingFa": "داشبورد پورتفولیو",
+      "icon": "DashboardOutlined",
+      "source": "PortfolioApp.tsx:129",
+      "action": "runtime.navigate(dashboard) → engine guarded go; same desktop and drawer",
+      "active": "route===id",
+      "standalonePermission": "Manager shell; no per-leaf visibility predicate in PortfolioApp.tsx:129-131. Reader uses separate summary UI."
+    },
+    {
+      "group": "file",
+      "id": "v137library",
+      "labelEn": "Template designer",
+      "labelFa": "طراحی قالب‌ها",
+      "headingEn": "Template designer",
+      "headingFa": "طراحی قالب‌ها",
+      "icon": "ProfileOutlined",
+      "source": "v222-navigation-print.js:12",
+      "action": "runtime.navigate(v137library) → engine guarded go; same desktop and drawer",
+      "active": "route===id",
+      "standalonePermission": "Manager shell; no per-leaf visibility predicate in PortfolioApp.tsx:129-131. Reader uses separate summary UI."
+    },
+    {
+      "group": "file",
+      "id": "v76projects",
+      "labelEn": "Projects",
+      "labelFa": "پروژه‌ها",
+      "headingEn": "Projects and portfolios",
+      "headingFa": "پروژه‌ها و پورتفولیوها",
+      "icon": "FolderOpenOutlined",
+      "source": "v222-navigation-print.js:12",
+      "action": "runtime.navigate(v76projects) → engine guarded go; same desktop and drawer",
+      "active": "route===id",
+      "standalonePermission": "Manager shell; no per-leaf visibility predicate in PortfolioApp.tsx:129-131. Reader uses separate summary UI."
+    },
+    {
+      "group": "actions",
+      "id": "image-library",
+      "labelEn": "Image library",
+      "labelFa": "کتابخانه تصاویر",
+      "headingEn": "Image library",
+      "headingFa": "کتابخانه تصاویر",
+      "icon": "PictureOutlined",
+      "source": "v222-navigation-print.js:13",
+      "action": "runtime.navigate(image-library) → engine guarded go; same desktop and drawer",
+      "active": "route===id",
+      "standalonePermission": "Manager shell; no per-leaf visibility predicate in PortfolioApp.tsx:129-131. Reader uses separate summary UI."
+    },
+    {
+      "group": "actions",
+      "id": "v93styles",
+      "labelEn": "Central style library",
+      "labelFa": "کتابخانه استایل مرکزی",
+      "headingEn": "Central style library",
+      "headingFa": "کتابخانه استایل مرکزی",
+      "icon": "BgColorsOutlined",
+      "source": "v222-navigation-print.js:13",
+      "action": "runtime.navigate(v93styles) → engine guarded go; same desktop and drawer",
+      "active": "route===id",
+      "standalonePermission": "Manager shell; no per-leaf visibility predicate in PortfolioApp.tsx:129-131. Reader uses separate summary UI."
+    },
+    {
+      "group": "actions",
+      "id": "v353components",
+      "labelEn": "My components",
+      "labelFa": "کامپوننت‌های من",
+      "headingEn": "My components",
+      "headingFa": "کامپوننت‌های من",
+      "icon": "BlockOutlined",
+      "source": "v222-navigation-print.js:14",
+      "action": "runtime.navigate(v353components) → engine guarded go; same desktop and drawer",
+      "active": "route===id",
+      "standalonePermission": "Manager shell; no per-leaf visibility predicate in PortfolioApp.tsx:129-131. Reader uses separate summary UI."
+    },
+    {
+      "group": "actions",
+      "id": "library",
+      "labelEn": "Work research library",
+      "labelFa": "کتابخانه پژوهش",
+      "headingEn": "Work research library",
+      "headingFa": "کتابخانهٔ پژوهش",
+      "icon": "BookOutlined",
+      "source": "v222-navigation-print.js:14",
+      "action": "runtime.navigate(library) → engine guarded go; same desktop and drawer",
+      "active": "route===id",
+      "standalonePermission": "Manager shell; no per-leaf visibility predicate in PortfolioApp.tsx:129-131. Reader uses separate summary UI."
+    },
+    {
+      "group": "actions",
+      "id": "settings",
+      "labelEn": "Settings and data",
+      "labelFa": "تنظیمات و داده‌ها",
+      "headingEn": "Settings and backup",
+      "headingFa": "تنظیمات و پشتیبان‌گیری",
+      "icon": "SettingOutlined",
+      "source": "v222-navigation-print.js:14",
+      "action": "runtime.navigate(settings) → engine guarded go; same desktop and drawer",
+      "active": "route===id",
+      "standalonePermission": "Manager shell; no per-leaf visibility predicate in PortfolioApp.tsx:129-131. Reader uses separate summary UI."
+    },
+    {
+      "group": "actions",
+      "id": "nsp-component-editor",
+      "labelEn": "Component editor",
+      "labelFa": "ویرایشگر کامپوننت",
+      "headingEn": "Component Editor",
+      "headingFa": "ویرایشگر کامپوننت",
+      "icon": "FileTextOutlined",
+      "source": "nsp-editor.js:349",
+      "action": "runtime.navigate(nsp-component-editor) → engine guarded go; same desktop and drawer",
+      "active": "route===id",
+      "standalonePermission": "Manager shell; no per-leaf visibility predicate in PortfolioApp.tsx:129-131. Reader uses separate summary UI."
+    },
+    {
+      "group": "actions",
+      "id": "graphics-diagnostics",
+      "labelEn": "Graphics diagnostics",
+      "labelFa": "عیب‌یابی گرافیک",
+      "headingEn": "Graphics diagnostics",
+      "headingFa": "مرکز عیب‌یابی گرافیک",
+      "icon": "ToolOutlined",
+      "source": "nsp-graphics-diagnostics-center.js:8-9",
+      "action": "runtime.navigate(graphics-diagnostics) → engine guarded go; same desktop and drawer",
+      "active": "route===id",
+      "standalonePermission": "Manager shell; no per-leaf visibility predicate in PortfolioApp.tsx:129-131. Reader uses separate summary UI."
+    },
+    {
+      "group": "actions",
+      "id": "v355-data-profiles",
+      "labelEn": "Queries",
+      "labelFa": "کوئری‌ها",
+      "headingEn": "Queries",
+      "headingFa": "کوئری‌ها",
+      "icon": "FileTextOutlined",
+      "source": "v355-data-query.js:811",
+      "action": "runtime.navigate(v355-data-profiles) → engine guarded go; same desktop and drawer",
+      "active": "route===id",
+      "standalonePermission": "Manager shell; no per-leaf visibility predicate in PortfolioApp.tsx:129-131. Reader uses separate summary UI."
+    },
+    {
+      "group": "catalog-structure",
+      "id": "editorial-sections",
+      "labelEn": "Sections",
+      "labelFa": "سکشن‌ها",
+      "headingEn": "NSP Catalog Sections",
+      "headingFa": "سکشن‌های کاتالوگ NSP",
+      "icon": "FileTextOutlined",
+      "source": "v261-editorial-sections.js:234",
+      "action": "runtime.navigate(editorial-sections) → engine guarded go; same desktop and drawer",
+      "active": "route===id",
+      "standalonePermission": "Manager shell; no per-leaf visibility predicate in PortfolioApp.tsx:129-131. Reader uses separate summary UI."
+    }
+  ],
+  "permissions": [
+    {
+      "source": "server/Program.cs:176-190,199-210",
+      "policy": "Server resolves role, rejects unauthenticated/no access, applies PortfolioAccess.Allows before shell/API. Root emits distinct Reader summary or manager shell."
+    },
+    {
+      "source": "server/PortfolioAccess.cs:35-49",
+      "policy": "Manager shell routes existing access policy; Reader only GET/HEAD summary root/session/projects. Not a hidden menu substitute for authorization."
+    },
+    {
+      "source": "server/Frontend/src/standalone.tsx:15; contracts.ts:34; runtime.ts:246",
+      "policy": "Standalone canWrite callback based on manager role; embedded host supplies permission callback for existing write operations. No inferred per-route ACL."
+    },
+    {
+      "source": "server/Frontend/src/runtime.ts:208-215,333; engine-plugin.mjs:104-110",
+      "policy": "Existing draft and interaction navigation guards retained."
+    }
+  ],
+  "contextualRoutes": [
+    {
+      "id": "visual",
+      "entry": "Normal existing portfolio/page/template editor flow; not a duplicated menu leaf",
+      "source": "v137-page-first-model.js:969-983,1357-1370; legacy-surface.tsx:173-191,446"
+    },
+    {
+      "id": "preview",
+      "entry": "Normal portfolio preview/print command; not duplicate application menu",
+      "source": "portfolio-export.js:16-24; PortfolioApp.tsx:152"
+    },
+    {
+      "id": "file-actions",
+      "entry": "Legacy import route not current visible leaf",
+      "source": "app-bootstrap.js:10; v222-navigation-print.js:11-16"
+    },
+    {
+      "id": "/login",
+      "entry": "Separate local account entry where configured; not engine menu"
+    },
+    {
+      "id": "/account",
+      "entry": "Existing account link and guarded close; not engine menu"
+    },
+    {
+      "id": "mountPortfolio(container,services)",
+      "entry": "Embedded module reuses exact runtime and guarded navigate",
+      "source": "index.tsx:21-31,37-43"
+    }
+  ],
+  "aliases": [
+    [
+      "templates",
+      "v137library",
+      "v137-page-first-model.js:969-973; v222-navigation-print.js:18-21"
+    ],
+    [
+      "global-image-library",
+      "image-library",
+      "v222-navigation-print.js:18-21"
+    ],
+    [
+      "v8portfolios",
+      "v76projects",
+      "v137-page-first-model.js:969-973"
+    ],
+    [
+      "pages",
+      "visual",
+      "v137-page-first-model.js:969-973"
+    ]
+  ],
+  "currentActiveStateLimitation": "React selectedKeys uses exact engine route; contextual visual/preview not a visible leaf. Legacy nav render has own active update (v137-page-first-model.js:979-981); do not invent active mapping without source/runtime acceptance. Group active style is Ant inline and current CSS. FR293 needs deliberate contextual-active behavior test.",
+  "priorRuntimeEvidence": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/I18N-FR-165afdyr-v741-main-menu-route-inventory-bilingual.json",
+  "next": "FR283 design shared stable group IDs / route IDs, no second permission logic, preserve existing actions and selection. Then FR284 refactor with real regression."
+}
