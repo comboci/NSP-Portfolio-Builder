@@ -1,0 +1,34 @@
+{
+  "task": "I18N-FR-212",
+  "relatedTasks": [
+    "I18N-FR-215",
+    "I18N-FR-231",
+    "I18N-FR-276",
+    "I18N-FR-278",
+    "I18N-FR-279"
+  ],
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "LOCAL_CANDIDATE_LEGACY_UNPINNED_PAGES_MIGRATION_AND_CONTROLS_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Actual isolated Chromium with synthetic valid older v16 profile and v283 pages=false. Empty existing legacy rail Add first page, new common Pages starts unpinned, pin retains old unrelated prefs, actual second Add. Unpin, click outside and hover reopen; wait for reveal transition, actual native row context opens (target v85-thumb-meta inside row), Escape closes. Common Close hides non-destructively; Designer View menu restores; pin and reload preserve new preference and exact page IDs/SQLite. First right-click attempted before reveal settled and no menu observed; rerun actual settled row passed. Only EN, valid false migration, no rename/reorder/format, invalid legacy, template/component or all acceptance.",
+  "bundleSHA256": "74606e9e18b5cf40289b103abdab508cdcfd42786248bf76c37e7687d844590f",
+  "contextScreenshotSHA256": "8dbf6829691b56f7fe45ce293e376ff03198e5b4120f8e105e95192ae26df146",
+  "utc": "2026-12-22T08:17:48.059Z",
+  "legacyPinFalseMigrated": true,
+  "unrelatedPrefsPreserved": true,
+  "emptyAdd": true,
+  "commonAdd": true,
+  "autoHideHover": true,
+  "externalContextMenu": true,
+  "closeRestore": true,
+  "refreshPin": true,
+  "sqliteUnchanged": true,
+  "pageIds": [
+    "5180aeb8-6691-4a0e-8dd0-f5c447f54744",
+    "723c0613-639c-4c6d-8a50-4177821fcb91"
+  ],
+  "photos": {
+    "pages-restored.png": "abe66acfe3a88057f08afeae27c7bc3898db19291ce7146e9100224916020033"
+  },
+  "browser": "156.0.8078.129"
+}
