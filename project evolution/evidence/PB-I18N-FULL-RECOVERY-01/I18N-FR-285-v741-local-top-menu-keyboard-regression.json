@@ -1,0 +1,359 @@
+{
+  "task": "I18N-FR-285",
+  "relatedTasks": [
+    "I18N-FR-288",
+    "I18N-FR-303",
+    "I18N-FR-308"
+  ],
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "LOCAL_CANDIDATE_TOP_KEYBOARD_18_OF_18_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "rootCause": "rc-menu keyboard target lookup was document-level and could not traverse app shadow root. Before correction ten out of twelve directly observed navigation controls failed. Scope-specific capture handler now resolves menu and active item within actual shadow root, uses existing Ant click action for open/close and guarded route activation, handles physical RTL/LTR, and only handles relevant keys.",
+  "scope": "Actual native Chromium desktop EN/FA, ArrowRight/Left, ArrowDown, Escape returns group, Enter group opens, Enter template and dashboard route, Home/End. 18/18 actual checks on corrected local candidate, exact SQLite unchanged. Separate modal editor retest on earlier candidate with same modal: text saved via ordinary focus blur before layout change, then same page/object IDs, refreshed DOM, unchanged document and dock for regular layout switches. Not full acceptance/other viewport or role coverage; no product publication.",
+  "build": "isolated verified build 40.64s, 0 warnings/errors",
+  "sourceHash": "93975847a9f9dde6e966ae05ba6b9b4ebdbc62fc0e4bc34952426b5a974556a6",
+  "bundleSHA256": "79cc02918301f73329b9e94e6bc151a514d4ec85728b8f81165cdf7a25ae90d8",
+  "utc": "2026-12-22T07:50:27.134Z",
+  "before": {
+    "observations": [
+      {
+        "locale": "en",
+        "step": "ArrowRight",
+        "actual": {
+          "id": "rc-menu-uuid-68886-2-dashboard",
+          "role": "menuitem",
+          "text": "Dashboard"
+        },
+        "pass": false
+      },
+      {
+        "locale": "en",
+        "step": "ArrowDown opens and focuses leaf",
+        "actual": {
+          "id": "rc-menu-uuid-68886-2-group-file",
+          "role": "menuitem",
+          "text": "File"
+        },
+        "expanded": false,
+        "pass": false
+      },
+      {
+        "locale": "en",
+        "step": "next leaf",
+        "actual": {
+          "id": "rc-menu-uuid-68886-2-v137library",
+          "role": "menuitem",
+          "text": "Template designer"
+        },
+        "pass": false
+      },
+      {
+        "locale": "en",
+        "step": "Escape closes/focus group",
+        "actual": {
+          "id": "rc-menu-uuid-68886-2-v137library",
+          "role": "menuitem",
+          "text": "Template designer"
+        },
+        "expanded": true,
+        "pass": false
+      },
+      {
+        "locale": "en",
+        "step": "Enter opens group",
+        "actual": {
+          "id": "rc-menu-uuid-68886-2-group-actions",
+          "role": "menuitem",
+          "text": "Actions"
+        },
+        "expanded": false,
+        "pass": false
+      },
+      {
+        "locale": "en",
+        "step": "Enter dashboard",
+        "pass": true
+      },
+      {
+        "locale": "fa",
+        "step": "ArrowLeft",
+        "actual": {
+          "id": "rc-menu-uuid-68886-2-dashboard",
+          "role": "menuitem",
+          "text": "داشبورد"
+        },
+        "pass": false
+      },
+      {
+        "locale": "fa",
+        "step": "ArrowDown opens and focuses leaf",
+        "actual": {
+          "id": "rc-menu-uuid-68886-2-group-file",
+          "role": "menuitem",
+          "text": "فایل"
+        },
+        "expanded": false,
+        "pass": false
+      },
+      {
+        "locale": "fa",
+        "step": "next leaf",
+        "actual": {
+          "id": "rc-menu-uuid-68886-2-v137library",
+          "role": "menuitem",
+          "text": "طراحی قالب‌ها"
+        },
+        "pass": false
+      },
+      {
+        "locale": "fa",
+        "step": "Escape closes/focus group",
+        "actual": {
+          "id": "rc-menu-uuid-68886-2-v137library",
+          "role": "menuitem",
+          "text": "طراحی قالب‌ها"
+        },
+        "expanded": true,
+        "pass": false
+      },
+      {
+        "locale": "fa",
+        "step": "Enter opens group",
+        "actual": {
+          "id": "rc-menu-uuid-68886-2-group-actions",
+          "role": "menuitem",
+          "text": "عملیات"
+        },
+        "expanded": false,
+        "pass": false
+      },
+      {
+        "locale": "fa",
+        "step": "Enter dashboard",
+        "pass": true
+      }
+    ],
+    "photos": {
+      "en-keyboard-diagnostic.png": "5a9593bb08dbbc6f5b2ac0711e1430f749ea2d6299597951851f2b072c14759c",
+      "fa-keyboard-diagnostic.png": "7dc5f9a9fbdb07ae6f2a32c14fa44ff0f588c6818103766727273512b7b68013"
+    },
+    "browser": "156.0.8078.129"
+  },
+  "after": {
+    "observations": [
+      {
+        "locale": "en",
+        "step": "ArrowRight",
+        "actual": {
+          "id": "rc-menu-uuid-18509-2-group-file",
+          "role": "menuitem",
+          "text": "File"
+        },
+        "pass": true
+      },
+      {
+        "locale": "en",
+        "step": "ArrowDown opens and focuses leaf",
+        "actual": {
+          "id": "rc-menu-uuid-18509-2-v137library",
+          "role": "menuitem",
+          "text": "Template designer"
+        },
+        "expanded": true,
+        "pass": true
+      },
+      {
+        "locale": "en",
+        "step": "next leaf",
+        "actual": {
+          "id": "rc-menu-uuid-18509-2-v76projects",
+          "role": "menuitem",
+          "text": "Projects"
+        },
+        "pass": true
+      },
+      {
+        "locale": "en",
+        "step": "Escape closes/focus group",
+        "actual": {
+          "id": "rc-menu-uuid-18509-2-group-file",
+          "role": "menuitem",
+          "text": "File"
+        },
+        "expanded": false,
+        "pass": true
+      },
+      {
+        "locale": "en",
+        "step": "Enter opens group",
+        "actual": {
+          "id": "rc-menu-uuid-18509-2-image-library",
+          "role": "menuitem",
+          "text": "Image library"
+        },
+        "expanded": true,
+        "pass": true
+      },
+      {
+        "locale": "en",
+        "step": "Enter template route",
+        "pass": true
+      },
+      {
+        "locale": "en",
+        "step": "End last group",
+        "actual": {
+          "id": "rc-menu-uuid-18509-2-group-catalog-structure",
+          "role": "menuitem",
+          "text": "Catalog structure"
+        },
+        "pass": true
+      },
+      {
+        "locale": "en",
+        "step": "Home dashboard",
+        "actual": {
+          "id": "rc-menu-uuid-18509-2-dashboard",
+          "role": "menuitem",
+          "text": "Dashboard"
+        },
+        "pass": true
+      },
+      {
+        "locale": "en",
+        "step": "Enter dashboard",
+        "pass": true
+      },
+      {
+        "locale": "fa",
+        "step": "ArrowLeft",
+        "actual": {
+          "id": "rc-menu-uuid-18509-2-group-file",
+          "role": "menuitem",
+          "text": "فایل"
+        },
+        "pass": true
+      },
+      {
+        "locale": "fa",
+        "step": "ArrowDown opens and focuses leaf",
+        "actual": {
+          "id": "rc-menu-uuid-18509-2-v137library",
+          "role": "menuitem",
+          "text": "طراحی قالب‌ها"
+        },
+        "expanded": true,
+        "pass": true
+      },
+      {
+        "locale": "fa",
+        "step": "next leaf",
+        "actual": {
+          "id": "rc-menu-uuid-18509-2-v76projects",
+          "role": "menuitem",
+          "text": "پروژه‌ها"
+        },
+        "pass": true
+      },
+      {
+        "locale": "fa",
+        "step": "Escape closes/focus group",
+        "actual": {
+          "id": "rc-menu-uuid-18509-2-group-file",
+          "role": "menuitem",
+          "text": "فایل"
+        },
+        "expanded": false,
+        "pass": true
+      },
+      {
+        "locale": "fa",
+        "step": "Enter opens group",
+        "actual": {
+          "id": "rc-menu-uuid-18509-2-image-library",
+          "role": "menuitem",
+          "text": "کتابخانه تصاویر"
+        },
+        "expanded": true,
+        "pass": true
+      },
+      {
+        "locale": "fa",
+        "step": "Enter template route",
+        "pass": true
+      },
+      {
+        "locale": "fa",
+        "step": "End last group",
+        "actual": {
+          "id": "rc-menu-uuid-18509-2-group-catalog-structure",
+          "role": "menuitem",
+          "text": "ساختار کاتالوگ"
+        },
+        "pass": true
+      },
+      {
+        "locale": "fa",
+        "step": "Home dashboard",
+        "actual": {
+          "id": "rc-menu-uuid-18509-2-dashboard",
+          "role": "menuitem",
+          "text": "داشبورد"
+        },
+        "pass": true
+      },
+      {
+        "locale": "fa",
+        "step": "Enter dashboard",
+        "pass": true
+      }
+    ],
+    "photos": {
+      "en-keyboard-open-file.png": "ac09d44c2affbf2140338335fa9a70d4df13981a5631d4b45bd7ebda62d095a0",
+      "en-keyboard-diagnostic.png": "f46b166e48133f654b591e8160664702dc96891dbe60158886d7015f6591d0e8",
+      "fa-keyboard-open-file.png": "102656b05ce2eb4311b95eacd21b984b73f123817d313a3287245776520b73f1",
+      "fa-keyboard-diagnostic.png": "247c9318417785d1595ceca209905806ab8df21107458d0a7da8c2f3d37d0eaa"
+    },
+    "browser": "156.0.8078.129"
+  },
+  "modalEditorRetest": {
+    "task": "I18N-FR-285",
+    "relatedTasks": [
+      "I18N-FR-288",
+      "I18N-FR-303"
+    ],
+    "status": "IN_PROGRESS",
+    "scenarioOutcome": "LOCAL_CANDIDATE_SINGLE_TAB_EDITOR_LAYOUT_PASS",
+    "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+    "scope": "Actual single-tab header Appearance centered Ant Design Modal changes layout without leaving active designer. Existing document/prefs unchanged on ordinary toggle, and inline draft checked for retained or normally saved text. No broader clipboard/history/zoom or publication claim.",
+    "observations": [
+      {
+        "layout": "top",
+        "samePage": true,
+        "modelUnchanged": true,
+        "sqliteUnchanged": true,
+        "dockPrefsEqual": true,
+        "width": 1366
+      },
+      {
+        "layout": "side",
+        "samePage": true,
+        "modelUnchanged": true,
+        "sqliteUnchanged": true,
+        "dockPrefsEqual": true,
+        "width": 1136
+      }
+    ],
+    "draftStillPresent": false,
+    "normalBlurSavedText": true,
+    "draftBeforeSwitch": false,
+    "originalPageNodeSurvivedBlur": false,
+    "pageNodeSurvivedLayout": true,
+    "browser": "156.0.8078.129",
+    "photos": {
+      "top-single-tab-editor.png": "fb873cc83cad742dac96eb0a68c35429a313f6f3c265746fdc0fdbbfa72fbffb",
+      "side-single-tab-editor.png": "578bdc0f483802171edb11d379f71b5a3585099575093877e6c8b7878ca692d2",
+      "top-single-tab-text.png": "d48be364f424dd8bfaf949520ffba14aa32d8d0ef5cfed8486f52232eb839a3b"
+    }
+  }
+}
