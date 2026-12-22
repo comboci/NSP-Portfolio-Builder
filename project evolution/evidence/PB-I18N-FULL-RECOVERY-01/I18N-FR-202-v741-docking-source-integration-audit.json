@@ -1,0 +1,239 @@
+{
+  "task": "I18N-FR-202",
+  "status": "PASS",
+  "scope": "Source audit only; dependency FR005 PASS. All 22 exact immutable V741 source blobs match Git tree f3aeca4b065096eb61f8109fc0e922bd04d78bcb. No new runtime results inferred.",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "files": [
+    {
+      "path": "server/Editor/parts/scripts/editor-engine.js",
+      "sha": "d0719327e4df868aab22774ed6e788fea7293d3f",
+      "lines": 4236,
+      "verified": true
+    },
+    {
+      "path": "server/Editor/parts/scripts/v134-thumbnail-virtualization.js",
+      "sha": "d1fd9a1cce2043e2bea7190481501db317a082dc",
+      "lines": 152,
+      "verified": true
+    },
+    {
+      "path": "server/Editor/parts/scripts/v16-docking-controller.js",
+      "sha": "c46d52c95b680443b671fa839440c9263993a273",
+      "lines": 405,
+      "verified": true
+    },
+    {
+      "path": "server/Editor/parts/scripts/v219-designer-ui-controller.js",
+      "sha": "525c709ca7e515bc11b89eea5c4c356b46652bcf",
+      "lines": 147,
+      "verified": true
+    },
+    {
+      "path": "server/Editor/parts/scripts/v283-right-dock-runtime.js",
+      "sha": "d3368a77d5df58dae2836581ee31b597ac26ec20",
+      "lines": 151,
+      "verified": true
+    },
+    {
+      "path": "server/Editor/parts/scripts/v288-continuous-canvas.js",
+      "sha": "9747d57cc43ada8d0623241aa8b5bd1549c290a7",
+      "lines": 373,
+      "verified": true
+    },
+    {
+      "path": "server/Editor/parts/styles/v16-docking.css",
+      "sha": "0a2f5273db7bb2d6fd1a3ceb2276aab1355ec667",
+      "lines": 51,
+      "verified": true
+    },
+    {
+      "path": "server/Editor/parts/styles/v218-two-sided-dock.css",
+      "sha": "0e1c53ccaee116cefb2198f4f579fda5b1704c92",
+      "lines": 82,
+      "verified": true
+    },
+    {
+      "path": "server/Editor/parts/styles/v219-designer-ux.css",
+      "sha": "e9c17dbf1a0d3e5982b7c5630ff0aa5fd6ede14a",
+      "lines": 55,
+      "verified": true
+    },
+    {
+      "path": "server/Editor/parts/styles/v221-dock-layout.css",
+      "sha": "cd8143f249097398214b3f042ac179b2471e719b",
+      "lines": 34,
+      "verified": true
+    },
+    {
+      "path": "server/Editor/parts/styles/v223-tree-dock-css.css",
+      "sha": "3a6316b02eea297c04897851157863c2dbdd7f73",
+      "lines": 31,
+      "verified": true
+    },
+    {
+      "path": "server/Editor/parts/styles/v224-tabbed-dock.css",
+      "sha": "f3e21c67e2a7d2d50d38dfb902f1da12c7879a97",
+      "lines": 37,
+      "verified": true
+    },
+    {
+      "path": "server/Editor/parts/styles/v283-right-docks.css",
+      "sha": "875ef5590b329aefa28b71f24a3e5ea70fdf2cd9",
+      "lines": 40,
+      "verified": true
+    },
+    {
+      "path": "server/Editor/parts/styles/v289-dock-canvas-isolation.css",
+      "sha": "1293cb73d8606e004302a30152ac7798008e45a6",
+      "lines": 8,
+      "verified": true
+    },
+    {
+      "path": "server/Editor/parts/styles/v85-project-sidebar.css",
+      "sha": "f5ecc1dd2ebfa6f39a14ad573234ca38e544864f",
+      "lines": 48,
+      "verified": true
+    },
+    {
+      "path": "server/Frontend/src/language.tsx",
+      "sha": "598120d21bc26cabe04935576bf091a62577a72f",
+      "lines": 2850,
+      "verified": true
+    },
+    {
+      "path": "server/Frontend/src/legacy-surface.tsx",
+      "sha": "71e0e6b7f2490b7a3581471be90ad573959a032f",
+      "lines": 774,
+      "verified": true
+    },
+    {
+      "path": "server/Frontend/src/portfolio.css",
+      "sha": "dec2785d3e6ad23a73d8636be386ef178d614ed2",
+      "lines": 250,
+      "verified": true
+    },
+    {
+      "path": "server/Editor/portfolio-editor.html.in",
+      "sha": "56bcfe966d7c0ed0c1e52219680641e81d4b45bd",
+      "lines": 195,
+      "verified": true
+    },
+    {
+      "path": "server/Editor/parts/scripts/v284-single-toolbar-runtime.js",
+      "sha": "6422f0d7a6d7d31960fcb4d36a30c2a99f28dc9c",
+      "lines": 180,
+      "verified": true
+    },
+    {
+      "path": "server/Editor/parts/styles/v284-single-toolbar-css.css",
+      "sha": "47a8fe8fb1be520dba3b9538c062f5a0ad71bed6",
+      "lines": 46,
+      "verified": true
+    },
+    {
+      "path": "server/Frontend/src/runtime.ts",
+      "sha": "6659810d2bd5dc13c2d81194f33a3e21655b236b",
+      "lines": 400,
+      "verified": true
+    }
+  ],
+  "findings": [
+    {
+      "file": "server/Editor/portfolio-editor.html.in",
+      "lines": "44,78,97,105,107,150,152-153,159,161",
+      "finding": "Active order: v16 mounts dock; v134 thumbnail wrapper; v219 UX wrapper; v223 CSS then v224 active tabbed well; v283 independent right slots; v284 toolbar; v288 continuous canvas; v289 isolation."
+    },
+    {
+      "file": "server/Editor/parts/scripts/v16-docking-controller.js",
+      "lines": "5-37,43-156,157-218,246-348,350-404",
+      "finding": "Four registered IDs, profile keys template/page/component, stable physical side/pinned/visible/activeBySide. Separate flyout state with blur before hide and hover timers. DOM mounted from inspector details into two three-column roots, active pinned tab only per side. Native drag targets data-v218-drag-pane, separate from page row drag. No Pages identity."
+    },
+    {
+      "file": "server/Editor/parts/scripts/v283-right-dock-runtime.js",
+      "lines": "4-12,15-56,61-113,114-150",
+      "finding": "Separate preference key nav/pages booleans, independent sticky slot and edge pin, width variables and context-menu-aware hover/focus/click handling. Mount wraps sidebar separately on every render."
+    },
+    {
+      "file": "server/Editor/parts/styles/v16-docking.css",
+      "lines": "3-35,36-50",
+      "finding": "Dock frame sizing, 37px header, flyout versus pinned, pointer/inert, panel body scroll and mobile fallback. Print hides dock root."
+    },
+    {
+      "file": "server/Editor/parts/styles/v218-two-sided-dock.css",
+      "lines": "3-26,39-82",
+      "finding": "Physical LTR left/canvas/right grid, RTL contents, physical drag destinations, one-column narrow layout."
+    },
+    {
+      "file": "server/Editor/parts/styles/v223-tree-dock-css.css",
+      "lines": "24-30",
+      "finding": "Earlier stacked pinned well superseded by subsequent v224."
+    },
+    {
+      "file": "server/Editor/parts/styles/v224-tabbed-dock.css",
+      "lines": "3-37",
+      "finding": "One active pinned pane per side in flex well, shared 39px tab strip, logical locale header, body fills remaining height; no stacked pinned row."
+    },
+    {
+      "file": "server/Editor/parts/styles/v289-dock-canvas-isolation.css",
+      "lines": "3-8",
+      "finding": "Canvas isolated z0, dock z8, prevents guide overlays."
+    },
+    {
+      "file": "server/Editor/parts/styles/v85-project-sidebar.css",
+      "lines": "2-31",
+      "finding": "Legacy Pages reserves distinct 215/165px RTL grid tracks outside editor; responsive and print rules distinct."
+    },
+    {
+      "file": "server/Editor/parts/styles/v283-right-docks.css",
+      "lines": "3-40",
+      "finding": "Independent nav/pages sticky/edge slots on desktop, 32px collapsed plus full revealed width, media fallback and print hidden."
+    },
+    {
+      "file": "server/Editor/parts/scripts/v219-designer-ui-controller.js",
+      "lines": "5,85-90,112-146",
+      "finding": "Four pane toggle IDs; adds shared close button on native tab and flyout heading after v16 mount, hides via V.dock, existing red hover in original CSS."
+    },
+    {
+      "file": "server/Editor/parts/scripts/v284-single-toolbar-runtime.js",
+      "lines": "95-131",
+      "finding": "Moves existing view menu and page action/preview controls into one Designer toolbar; original toggle command path retained."
+    },
+    {
+      "file": "server/Frontend/src/legacy-surface.tsx",
+      "lines": "181-234,439-446",
+      "finding": "Retains actual native editor/layout and structural controls, skips portal replacement for native dock/page/buttons, restores canvas scroll after native reparent. Imperative surface is not duplicated."
+    },
+    {
+      "file": "server/Frontend/src/runtime.ts",
+      "lines": "34-51,285-292,335-350",
+      "finding": "Shadow host, scoped legacy CSS, selector/event proxy into shadow, lifecycle cleanup."
+    },
+    {
+      "file": "server/Frontend/src/language.tsx",
+      "lines": "1915-1917,2028,2377-2378",
+      "finding": "Locale structural text sinks for same native dock and independent Pages; use UI labels independent of authored page names."
+    },
+    {
+      "file": "server/Frontend/src/portfolio.css",
+      "lines": "83-103",
+      "finding": "Product chrome overrides and distinct per-panel accent tokens; existing Pages header separately styled."
+    },
+    {
+      "file": "server/Editor/parts/scripts/editor-engine.js",
+      "lines": "1740-1760,1884-1948,1968-1970",
+      "finding": "Stable page row ID, Add/reorder and scoped guard, separate page drag payload, app context; renderer v88 separate sidebar outside designer content."
+    },
+    {
+      "file": "server/Editor/parts/scripts/v134-thumbnail-virtualization.js",
+      "lines": "69-93,126-149",
+      "finding": "Single live thumbnail stack with observer and restoration of scroll/focus; must preserve actual DOM rather than clone."
+    },
+    {
+      "file": "server/Editor/parts/scripts/v288-continuous-canvas.js",
+      "lines": "308-328",
+      "finding": "Continuous canvas row map, scroll restoration and sidebar selection tied to same layout ancestor and stable IDs."
+    }
+  ],
+  "conclusion": "Source-only audit complete. Pages integration requires one shared registry/state, preserve existing native stack and page command IDs, remove external column after moving actual DOM, migrate only validated legacy pin boolean. Do not close FR203/211/271+ or runtime gates from this source audit; existing 16-case four-panel runtime proof separately recorded.",
+  "checkedUtc": "2026-12-22T08:04:47.840Z"
+}
