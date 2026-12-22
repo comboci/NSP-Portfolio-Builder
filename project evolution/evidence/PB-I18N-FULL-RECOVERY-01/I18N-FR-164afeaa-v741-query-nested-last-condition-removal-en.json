@@ -1,0 +1,97 @@
+{
+  "task": "I18N-FR-164",
+  "relatedTask": "I18N-FR-116",
+  "checkpoint": "afeaa",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "STOCK_NESTED_LAST_CONDITION_CANCEL_AND_REMOVE_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Native English Query form against local contract mock. Cancel leaves sole nested condition and exact outbound preview unchanged. Confirm removes only nested condition and prunes empty group, keeps authored root condition and mandatory portfolio eligibility. 3 actual HTTP previews; SQLite unchanged, not saved.",
+  "beforeAndAfterIds": [
+    [
+      302,
+      408
+    ],
+    [
+      302,
+      408
+    ],
+    [
+      105,
+      302,
+      408,
+      501
+    ]
+  ],
+  "upstreamFilters": [
+    {
+      "logic": "and",
+      "children": [
+        {
+          "field": "useInPortfolio",
+          "operator": "eq",
+          "value": true
+        },
+        {
+          "field": "projectName",
+          "operator": "contains",
+          "value": "NSP هتل"
+        },
+        {
+          "logic": "and",
+          "children": [
+            {
+              "field": "projectName",
+              "operator": "contains",
+              "value": "آفتاب"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "logic": "and",
+      "children": [
+        {
+          "field": "useInPortfolio",
+          "operator": "eq",
+          "value": true
+        },
+        {
+          "field": "projectName",
+          "operator": "contains",
+          "value": "NSP هتل"
+        },
+        {
+          "logic": "and",
+          "children": [
+            {
+              "field": "projectName",
+              "operator": "contains",
+              "value": "آفتاب"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "logic": "and",
+      "children": [
+        {
+          "field": "useInPortfolio",
+          "operator": "eq",
+          "value": true
+        },
+        {
+          "field": "projectName",
+          "operator": "contains",
+          "value": "NSP هتل"
+        }
+      ]
+    }
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "en-query-nested-criterion-before.png": "fbd1ee485b33f226434af95966790126e115e0fb1262484141bb3ce28e671c03",
+    "en-query-leftover-root-criterion.png": "ec58997f6876a63f40ea7763e5745fc6497f35b2bb7adb4cb49550dba9025eca"
+  }
+}
