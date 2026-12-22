@@ -1,0 +1,36 @@
+{
+  "task": "I18N-FR-164",
+  "relatedTasks": [
+    "I18N-FR-156",
+    "I18N-FR-167"
+  ],
+  "checkpoint": "afebc",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "LOCAL_ONLY_HISTORY_LOCALIZATION_AND_REDO_REGRESSION_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Actual isolated previously repaired V741 local candidate History: create three objects, keyboard jump to one, EN→FA retains same applied history index and two available redo steps, exact saved logical SQLite unchanged by locale and history labels re-rendered. Real FA history keyboard Enter restores exact three object models/IDs, switch back EN is write-free, second keyboard undo/redo restores exact state. No cross-page/reload or phase closure.",
+  "historyEn": [
+    "0\nStart of history",
+    "1\nAdd rectangle",
+    "2\nAdd line",
+    "3\nAdd rectangle"
+  ],
+  "historyFa": [
+    "0\nآغاز تاریخچه",
+    "1\nافزودن مستطیل جدید",
+    "2\nافزودن خط جدید",
+    "3\nافزودن مستطیل جدید"
+  ],
+  "restoredIds": [
+    "518e9c10-2b14-4f8d-896e-7d324af0b85d",
+    "41eee200-d1ea-4b1f-9f1d-83bc8dcf4693",
+    "f3416edd-8247-433d-8cce-2b8d78efe033"
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "en-history-retained-redo.png": "024d7d1215eb521b5bd83de93b1a4f2877f8aaf389fe43c440b9a36ef1aac39b",
+    "fa-history-retained-redo.png": "fb077d71283567617ea9f4cef2f1db2df78a923ac97a05d687858e7ebc526c1a"
+  },
+  "localCandidateAssemblySha256": "98f4c52b47bea258f3690511f656936bbdba318457944a86fe08f95e5aaeb4a6",
+  "localizationFixReference": "I18N-FR-164afdmo-v741-history-default-names-local.json (previous independently tested local correction; not published)"
+}
