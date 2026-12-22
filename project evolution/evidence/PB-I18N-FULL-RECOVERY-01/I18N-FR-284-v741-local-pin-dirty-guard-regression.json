@@ -1,0 +1,59 @@
+{
+  "task": "I18N-FR-284",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "LOCAL_CANDIDATE_PIN_MOBILE_AND_DIRTY_NAVIGATION_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "candidateAssemblySha256": "71b881fe087ffe934eb60b79b2c917f55452354eb10e45b73aa0ac7e302605ff",
+  "scope": "Exact local shared-registry candidate after FR284 48 route regression. In both locales actual keyboard Space unpins side menu, Escape collapses to 60px and Enter restores 230px pin; mobile drawer correct physical side and Escape restores focus; desktop pin retained. Separately actual edited document in designer; selecting Dashboard displays existing Save page changes in EN/FA, Continue editing preserves same object, page and SQLite. No product publication, no Top Menu or full role regression.",
+  "pin": {
+    "task": "I18N-FR-284",
+    "relatedTask": "I18N-FR-301",
+    "checkpoint": "afdyx",
+    "status": "IN_PROGRESS",
+    "scenarioOutcome": "LOCAL_REGISTRY_PIN_GUARD_PASS",
+    "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+    "scope": "Real Chromium candidate V741 stable pin local CSS. Both locales desktop Space unpins, Escape collapses while retaining focus, Enter repins. At 390px desktop rail goes away, keyboard mobile drawer opens on correct physical edge and Escape restores focus, then 1366 retains pinned state. Exact logical SQLite unchanged. No Top Menu or production operations.",
+    "observations": [
+      {
+        "language": "en",
+        "sidePinEscapeKeepsFocus": true,
+        "sideRepinEnter": true,
+        "drawer": {
+          "x": 0,
+          "y": 0,
+          "width": 280,
+          "height": 850
+        },
+        "drawerEscapeRestoresFocus": true
+      },
+      {
+        "language": "fa",
+        "sidePinEscapeKeepsFocus": true,
+        "sideRepinEnter": true,
+        "drawer": {
+          "x": 110,
+          "y": 0,
+          "width": 280,
+          "height": 850
+        },
+        "drawerEscapeRestoresFocus": true
+      }
+    ],
+    "browser": "156.0.8078.129",
+    "photos": {
+      "en-mobile-side-menu-stable-pin.png": "e61b69aa78f751f24327b94f0e850d3b3b43735db171e30deb74aa181a27c439",
+      "fa-mobile-side-menu-stable-pin.png": "77360a0d97b4f3e721ac6fab647dd237e8e364f9cf889a7a9acd8d872749fc20"
+    }
+  },
+  "dirtyGuard": {
+    "task": "I18N-FR-284",
+    "status": "IN_PROGRESS",
+    "scenarioOutcome": "LOCAL_GUARDED_NAVIGATION_PASS",
+    "browser": "156.0.8078.129",
+    "scope": "Actual local refactored registry, designer text modified via normal UI, existing page save guard displayed in EN and FA when Dashboard chosen from Side Menu. Cancel preserved edited document, exact page payload/object ID and SQLite. No actual navigation beyond cancellation, Top Menu or production.",
+    "photos": {
+      "fa-registry-dirty-editor-guard.png": "89c169f69b1d0de99980130ec9dade3f58022d7976e0303c517992b05e94c4e2",
+      "en-registry-dirty-editor-guard.png": "c8f9eebd229b26c744d3c9a3869aa327ca613c605c5716eb424539569575d7b6"
+    }
+  }
+}
