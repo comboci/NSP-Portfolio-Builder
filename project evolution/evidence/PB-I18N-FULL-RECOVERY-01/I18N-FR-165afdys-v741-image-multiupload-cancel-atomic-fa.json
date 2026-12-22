@@ -1,0 +1,26 @@
+{
+  "task": "I18N-FR-165",
+  "relatedTask": "I18N-FR-080",
+  "checkpoint": "afdys",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "STOCK_BATCH_CANCEL_BEFORE_WRITE_AND_COMMIT_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Original Image Library user flow: choose two synthetic PNGs in the stock Persian app. Before confirmation, Cancel sends no modifying request, leaves exact SQLite and content-addressed asset files unchanged. Confirming a fresh selection of the same two files stores two unique records, exact names and original bytes, each original and its referenced thumbnail account for all four added files. This does not establish server transaction behavior under interruption during commit, no production or external service.",
+  "originalCountAfterConfirm": 2,
+  "physicalFileCountAfterConfirm": 4,
+  "files": [
+    {
+      "name": "خانه نخست.png",
+      "sha256": "2a32bddae6235f6c2f3fababf0a07da65afd97a95ed4957cc1459b99cc6585cc"
+    },
+    {
+      "name": "Second authored عکس.png",
+      "sha256": "4af13d959b4e27e0820a8193e37c196239719e34cc547bb51ee4a89a86f1e0f5"
+    }
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "fa-image-batch-confirm-before-cancel.png": "15bc99f77b9df3999c1e87bff6b124f477394ad9018c6c2ddeff2c23e2fa4a45",
+    "fa-image-batch-confirmed.png": "c538383961e4ae34abfc9f33a1a6e92cdc7e358bd173f583dc2f9f2e98fb1573"
+  }
+}
