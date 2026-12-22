@@ -1,0 +1,359 @@
+{
+  "task": "I18N-FR-285",
+  "relatedTasks": [
+    "I18N-FR-288",
+    "I18N-FR-299",
+    "I18N-FR-300",
+    "I18N-FR-303"
+  ],
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "LOCAL_CANDIDATE_MODAL_VIEWPORT_8_OF_8_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "rootCause": "Header Appearance popover focus/realignment in shared end-of-workspace portal caused window scroll and clipped controls. A local anchored popover fixed desktop EN but six out of eight cases remained clipped. Replaced the same shortcut with existing Ant Design centered Modal; no route navigation.",
+  "scope": "Actual isolated Chromium 156.0.8078.129 on 1366x768 desktop and 390x844 mobile, English and Persian Side and Top layout. Actual Settings radio selections inside the shortcut; all eight modal rectangles in viewport, scrollY 0, header Y 0, exact synthetic SQLite and page content, Escape and opener focus restoration in all four viewport/locale combinations. Does not establish all dock, document clipboard, menu keyboard or release tests, nor publication.",
+  "build": "isolated build verified 35.43s, 0 warnings/errors",
+  "sourceHashes": {
+    "server/Frontend/src/PortfolioApp.tsx": "f89834717b94d4ff08c6c38e02d4df51f0c07ffd86cafed41f2042fa82447519",
+    "server/Frontend/src/main-menu-layout.tsx": "56036b89754ff920a1a666a56bbc5009590c92d900b21e7e5d8deff9121b337b"
+  },
+  "bundleSHA256": "49c643b2e3460e5f6660f3eab1f6257e50c162b978eeae2b6b596d051225b241",
+  "utc": "2026-12-22T07:44:29.629Z",
+  "anchorAttempt": {
+    "observations": [
+      {
+        "locale": "en",
+        "viewport": [
+          1366,
+          768
+        ],
+        "layout": "top",
+        "popup": {
+          "x": 926,
+          "y": 58.5,
+          "width": 440,
+          "height": 233.71875
+        },
+        "headerY": 0,
+        "scrollY": 0,
+        "inBounds": true,
+        "sqliteUnchanged": true,
+        "pageUnchanged": true
+      },
+      {
+        "locale": "en",
+        "viewport": [
+          1366,
+          768
+        ],
+        "layout": "side",
+        "popup": {
+          "x": 926,
+          "y": 58.5,
+          "width": 440,
+          "height": 233.71875
+        },
+        "headerY": 0,
+        "scrollY": 0,
+        "inBounds": true,
+        "sqliteUnchanged": true,
+        "pageUnchanged": true
+      },
+      {
+        "locale": "en",
+        "viewport": [
+          390,
+          844
+        ],
+        "layout": "top",
+        "popup": {
+          "x": 23.390625,
+          "y": -103,
+          "width": 366,
+          "height": 233.71875
+        },
+        "headerY": -209,
+        "scrollY": 209,
+        "inBounds": false,
+        "sqliteUnchanged": true,
+        "pageUnchanged": true
+      },
+      {
+        "locale": "en",
+        "viewport": [
+          390,
+          844
+        ],
+        "layout": "side",
+        "popup": {
+          "x": 23.390625,
+          "y": -103,
+          "width": 366,
+          "height": 233.71875
+        },
+        "headerY": -209,
+        "scrollY": 209,
+        "inBounds": false,
+        "sqliteUnchanged": true,
+        "pageUnchanged": true
+      },
+      {
+        "locale": "fa",
+        "viewport": [
+          1366,
+          768
+        ],
+        "layout": "top",
+        "popup": {
+          "x": 0,
+          "y": -61.5,
+          "width": 440,
+          "height": 211.71875
+        },
+        "headerY": -120,
+        "scrollY": 120,
+        "inBounds": false,
+        "sqliteUnchanged": true,
+        "pageUnchanged": true
+      },
+      {
+        "locale": "fa",
+        "viewport": [
+          1366,
+          768
+        ],
+        "layout": "side",
+        "popup": {
+          "x": 0,
+          "y": -61.5,
+          "width": 440,
+          "height": 211.71875
+        },
+        "headerY": -120,
+        "scrollY": 120,
+        "inBounds": false,
+        "sqliteUnchanged": true,
+        "pageUnchanged": true
+      },
+      {
+        "locale": "fa",
+        "viewport": [
+          390,
+          844
+        ],
+        "layout": "top",
+        "popup": {
+          "x": -0.625,
+          "y": -103,
+          "width": 366,
+          "height": 211.71875
+        },
+        "headerY": -209,
+        "scrollY": 209,
+        "inBounds": false,
+        "sqliteUnchanged": true,
+        "pageUnchanged": true
+      },
+      {
+        "locale": "fa",
+        "viewport": [
+          390,
+          844
+        ],
+        "layout": "side",
+        "popup": {
+          "x": -0.625,
+          "y": -103,
+          "width": 366,
+          "height": 211.71875
+        },
+        "headerY": -209,
+        "scrollY": 209,
+        "inBounds": false,
+        "sqliteUnchanged": true,
+        "pageUnchanged": true
+      }
+    ],
+    "photos": {
+      "en-1366-top.png": "c68d93bb818cb66e6af2c1908b405be2fdcf6e6b06216836c69ca953d6e9bb50",
+      "en-1366-side.png": "7420662bcc44b209f52705596b3e08af990a3ea247c4c43c65f33c289b713734",
+      "en-390-top.png": "60fef8a124b3783430112272dd78201b6e5a5cd6b2ccdc428f2d537a04e533da",
+      "en-390-side.png": "017704c456da075e3f4a72c7adc0e353c46d4a0dc54f255fde5b2e68d7102fb0",
+      "fa-1366-top.png": "c36fe43286119c37c8bf1f14a4c92b7f1a0a1031347a4e77bf74f7ab59b388fa",
+      "fa-1366-side.png": "2cb8c58cb6160c05770dac5fc0342dcaf1dae4af4022a1a6e29eee175c759944",
+      "fa-390-top.png": "626e1b96eb1a650980f1971b4e66c33f6dbdb0b978bae044a44e9d1477ebdd22",
+      "fa-390-side.png": "b210337217372bba6aa15399a38b1fa15ed14833b7b20349131d173e5dff8968"
+    },
+    "browser": "156.0.8078.129",
+    "complete": true,
+    "allInBounds": false
+  },
+  "modalCorrection": {
+    "observations": [
+      {
+        "locale": "en",
+        "viewport": [
+          1366,
+          768
+        ],
+        "layout": "top",
+        "popup": {
+          "x": 453,
+          "y": 264,
+          "width": 460,
+          "height": 240
+        },
+        "headerY": 0,
+        "scrollY": 0,
+        "inBounds": true,
+        "sqliteUnchanged": true,
+        "pageUnchanged": true
+      },
+      {
+        "locale": "en",
+        "viewport": [
+          1366,
+          768
+        ],
+        "layout": "side",
+        "popup": {
+          "x": 453,
+          "y": 264,
+          "width": 460,
+          "height": 240
+        },
+        "headerY": 0,
+        "scrollY": 0,
+        "inBounds": true,
+        "sqliteUnchanged": true,
+        "pageUnchanged": true
+      },
+      {
+        "locale": "en",
+        "viewport": [
+          390,
+          844
+        ],
+        "layout": "top",
+        "popup": {
+          "x": 8,
+          "y": 302,
+          "width": 374,
+          "height": 240
+        },
+        "headerY": 0,
+        "scrollY": 0,
+        "inBounds": true,
+        "sqliteUnchanged": true,
+        "pageUnchanged": true
+      },
+      {
+        "locale": "en",
+        "viewport": [
+          390,
+          844
+        ],
+        "layout": "side",
+        "popup": {
+          "x": 8,
+          "y": 302,
+          "width": 374,
+          "height": 240
+        },
+        "headerY": 0,
+        "scrollY": 0,
+        "inBounds": true,
+        "sqliteUnchanged": true,
+        "pageUnchanged": true
+      },
+      {
+        "locale": "fa",
+        "viewport": [
+          1366,
+          768
+        ],
+        "layout": "top",
+        "popup": {
+          "x": 453,
+          "y": 275,
+          "width": 460,
+          "height": 218
+        },
+        "headerY": 0,
+        "scrollY": 0,
+        "inBounds": true,
+        "sqliteUnchanged": true,
+        "pageUnchanged": true
+      },
+      {
+        "locale": "fa",
+        "viewport": [
+          1366,
+          768
+        ],
+        "layout": "side",
+        "popup": {
+          "x": 453,
+          "y": 275,
+          "width": 460,
+          "height": 218
+        },
+        "headerY": 0,
+        "scrollY": 0,
+        "inBounds": true,
+        "sqliteUnchanged": true,
+        "pageUnchanged": true
+      },
+      {
+        "locale": "fa",
+        "viewport": [
+          390,
+          844
+        ],
+        "layout": "top",
+        "popup": {
+          "x": 8,
+          "y": 302,
+          "width": 374,
+          "height": 240
+        },
+        "headerY": 0,
+        "scrollY": 0,
+        "inBounds": true,
+        "sqliteUnchanged": true,
+        "pageUnchanged": true
+      },
+      {
+        "locale": "fa",
+        "viewport": [
+          390,
+          844
+        ],
+        "layout": "side",
+        "popup": {
+          "x": 8,
+          "y": 302,
+          "width": 374,
+          "height": 240
+        },
+        "headerY": 0,
+        "scrollY": 0,
+        "inBounds": true,
+        "sqliteUnchanged": true,
+        "pageUnchanged": true
+      }
+    ],
+    "photos": {
+      "en-1366-top.png": "f37ea5b26d2f46d654c636cc01c21cf1d09e3b17a89e718b6212c06bdf294e8f",
+      "en-1366-side.png": "0b9220da276f9ccd6a021b5a6ffe3baa42b9b0a46c1442765c89c028a2a3778b",
+      "en-390-top.png": "c404e695beed82a373e5a6ff65a6a59ed8a9ab575a870e3477dc5661eaf1f5e2",
+      "en-390-side.png": "d9fb3284649475888b8d3a2abe3bf04e4003342c4461749f371602af7de0c818",
+      "fa-1366-top.png": "0e7cbfbd59df0c9fa4490645daeaa5968cf66fb0d45376be4ead8d97526e0e79",
+      "fa-1366-side.png": "ba2bd5ee0cd0d846f8ad49a8af947fe1e704503ab79d1a120e9716ef54874a84",
+      "fa-390-top.png": "f9b163d10572ec934e815f36e6eb139cf2f526bf1d149d0be9cd01b4c94e4a8c",
+      "fa-390-side.png": "3561a060c0d9fcbf839b414dcb666ed294a3cd33925fc054547be0c616649cc2"
+    },
+    "browser": "156.0.8078.129",
+    "complete": true,
+    "allInBounds": true
+  }
+}
