@@ -1,0 +1,294 @@
+{
+  "mission": "PB-I18N-FULL-RECOVERY-01",
+  "task": "I18N-FR-222",
+  "status": "PASS",
+  "baselineProduct": "V741",
+  "baselineSha": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "recordedUtc": "2026-12-22T08:50:45.604Z",
+  "scope": "Eight exact source blob SHAs verified against immutable baseline tree. Trace and actual computed style diagnostic, not product correction.",
+  "findings": [
+    {
+      "path": "server/Editor/parts/scripts/v223-runtime-polish.js:27–70,89–185,190–204",
+      "detail": "Page right-click builds independent div with native buttons and horizontal groups, appends to runtime body, measures then clamps pointer coordinates; native commands and scope checks are authoritative; native keyboard and dismissal handler distinct."
+    },
+    {
+      "path": "server/Frontend/src/legacy-surface.tsx:741–772; runtime.ts:398",
+      "detail": "Runtime enumerates direct children but React shared Ant bridge selects only object, template and overflow sources. Page popup is excluded from actual Ant renderer."
+    },
+    {
+      "path": "server/Frontend/src/runtime.ts:35–51,337–344; server/Frontend/src/portfolio.css:4,10–12",
+      "detail": "Legacy CSS is scoped during shadow-host setup, host-visible children generally hidden except page menu. Page-specific direct host rule supplies position/max width/max height 55dvh/padding/border only. No effective direct-host row layout, font, button border, block-size or grouped alignment. Effective browser layout confirms native default inline-block buttons and block groups; popup grows to 380x594 limits."
+    },
+    {
+      "path": "server/Editor/portfolio-editor.html.in:129,147; server/Editor/parts/styles/v235-template-picker-css.css:2–5; v283-compact-page-context.css:2–15",
+      "detail": "Both legacy styles authored/assembled, with competing display/width/gap declarations; stock scoped stylesheet text contains v235 references but actual direct host buttons and groups do not receive intended styles. Do not infer a single cascade winner solely from source. Fix must remove competing visible implementations, use explicit shared React context renderer and measured placement."
+    },
+    {
+      "path": "server/Editor/parts/scripts/v283-right-dock-runtime.js:14,128–134",
+      "detail": "Native menu lives outside dock slot; menu-open and pointer guards reference native classes. Bridge integration must retain open flyout when action selected and not accidentally dismiss or duplicate native event."
+    }
+  ],
+  "sourceBlobs": [
+    {
+      "path": "server/Frontend/src/portfolio.css",
+      "blob": "dec2785d3e6ad23a73d8636be386ef178d614ed2"
+    },
+    {
+      "path": "server/Frontend/src/runtime.ts",
+      "blob": "6659810d2bd5dc13c2d81194f33a3e21655b236b"
+    },
+    {
+      "path": "server/Frontend/src/legacy-surface.tsx",
+      "blob": "71e0e6b7f2490b7a3581471be90ad573959a032f"
+    },
+    {
+      "path": "server/Editor/portfolio-editor.html.in",
+      "blob": "56bcfe966d7c0ed0c1e52219680641e81d4b45bd"
+    },
+    {
+      "path": "server/Editor/parts/scripts/v223-runtime-polish.js",
+      "blob": "7a513f408d0c372a9e8feca84852445282ab790b"
+    },
+    {
+      "path": "server/Editor/parts/styles/v235-template-picker-css.css",
+      "blob": "43c9326c0a00d080ba48e1c0a68133f115c082a6"
+    },
+    {
+      "path": "server/Editor/parts/styles/v283-compact-page-context.css",
+      "blob": "2a0ea5f7b018643345fa2de01e129aaa4d6a4b58"
+    },
+    {
+      "path": "server/Editor/parts/scripts/v283-right-dock-runtime.js",
+      "blob": "d3368a77d5df58dae2836581ee31b597ac26ec20"
+    }
+  ],
+  "diagnostic": {
+    "observations": [
+      {
+        "rect": {
+          "x": 1532,
+          "y": 478,
+          "w": 380,
+          "h": 594
+        },
+        "scrollHeight": 592,
+        "clientHeight": 592,
+        "display": "block",
+        "children": [
+          {
+            "className": "v223-page-context-title",
+            "display": "block",
+            "text": "Page 2"
+          },
+          {
+            "className": "",
+            "display": "inline-block",
+            "text": "Rename page…"
+          },
+          {
+            "className": "",
+            "display": "inline-block",
+            "text": "Choose template from library…"
+          },
+          {
+            "className": "",
+            "display": "inline-block",
+            "text": "Copy to paste elsewhere"
+          },
+          {
+            "className": "v244-page-menu-heading",
+            "display": "block",
+            "text": "Paper orientation"
+          },
+          {
+            "className": "v283-option-row v283-orientation",
+            "display": "block",
+            "text": "✓PortraitLandscape"
+          },
+          {
+            "className": "v244-page-menu-heading",
+            "display": "block",
+            "text": "Paper size"
+          },
+          {
+            "className": "v283-option-row v283-paper",
+            "display": "block",
+            "text": "✓A4A5A3"
+          },
+          {
+            "className": "v244-page-menu-rule",
+            "display": "block",
+            "text": ""
+          },
+          {
+            "className": "v283-page-shortcuts",
+            "display": "block",
+            "text": "CopyCutPasteDelete"
+          }
+        ],
+        "actions": [
+          {
+            "action": "rename",
+            "label": "Rename page…",
+            "x": 1540,
+            "y": 517,
+            "w": 117.953125,
+            "h": 22,
+            "disabled": false
+          },
+          {
+            "action": "template",
+            "label": "Choose template from library…",
+            "x": 1657.953125,
+            "y": 517,
+            "w": 209.75,
+            "h": 22,
+            "disabled": false
+          },
+          {
+            "action": "clipboard-copy",
+            "label": "Copy to paste elsewhere",
+            "x": 1540,
+            "y": 539,
+            "w": 170.09375,
+            "h": 22,
+            "disabled": false
+          },
+          {
+            "action": "orientation",
+            "label": "✓Portrait",
+            "x": 1540,
+            "y": 577,
+            "w": 73.125,
+            "h": 22,
+            "disabled": false
+          },
+          {
+            "action": "orientation",
+            "label": "Landscape",
+            "x": 1613.125,
+            "y": 577,
+            "w": 84.515625,
+            "h": 22,
+            "disabled": false
+          },
+          {
+            "action": "paper",
+            "label": "✓A4",
+            "x": 1540,
+            "y": 615,
+            "w": 45.125,
+            "h": 22,
+            "disabled": false
+          },
+          {
+            "action": "paper",
+            "label": "A5",
+            "x": 1585.125,
+            "y": 615,
+            "w": 33.125,
+            "h": 22,
+            "disabled": false
+          },
+          {
+            "action": "paper",
+            "label": "A3",
+            "x": 1618.25,
+            "y": 615,
+            "w": 33.125,
+            "h": 22,
+            "disabled": false
+          },
+          {
+            "action": "copy",
+            "label": "Copy page below original",
+            "x": 1540,
+            "y": 637,
+            "w": 66.6875,
+            "h": 27,
+            "disabled": false
+          },
+          {
+            "action": "cut",
+            "label": "Cut page",
+            "x": 1606.6875,
+            "y": 637,
+            "w": 55.796875,
+            "h": 27,
+            "disabled": false
+          },
+          {
+            "action": "paste",
+            "label": "Paste page after this page",
+            "x": 1662.484375,
+            "y": 637,
+            "w": 69.8125,
+            "h": 27,
+            "disabled": true
+          },
+          {
+            "action": "delete",
+            "label": "Delete page",
+            "x": 1732.296875,
+            "y": 637,
+            "w": 74.46875,
+            "h": 27,
+            "disabled": false
+          }
+        ],
+        "viewport": [
+          1920,
+          1080
+        ],
+        "locale": "en",
+        "css": {
+          "outerHTML": "<div class=\"v223-page-context v235-page-context no-print\" role=\"menu\" lang=\"en\" dir=\"ltr\" aria-label=\"Page actions\" style=\"left: 1532px; top: 478px;\"><div class=\"v223-page-context-title\">Page 2</div><button type=\"button\" role=\"menuitem\" data-v235-page-action=\"rename\" data-v235-page-id=\"c6a887b4-b6f4-473c-a815-7f35f5b3574e\" aria-label=\"Rename page…\" title=\"Rename page…\">Rename page…</button><button type=\"button\" role=\"menuitem\" data-v235-page-acti",
+          "parentClass": "pb-runtime-body v285-docks v13-page-screen",
+          "computed": {
+            "display": "block",
+            "position": "fixed",
+            "width": "380px",
+            "height": "594px",
+            "minWidth": "210px",
+            "maxWidth": "380px",
+            "minHeight": "0px",
+            "maxHeight": "594px",
+            "top": "478px",
+            "right": "8px",
+            "bottom": "8px",
+            "left": "1532px",
+            "padding": "7px",
+            "boxSizing": "border-box",
+            "overflow": "auto",
+            "direction": "ltr",
+            "alignContent": "normal"
+          },
+          "button": {
+            "display": "inline-block",
+            "padding": "1px 6px",
+            "border": "2px outset rgb(0, 0, 0)",
+            "backgroundColor": "rgb(239, 239, 239)",
+            "fontFamily": "Tahoma, \"Segoe UI\", sans-serif",
+            "width": "117.953px"
+          },
+          "group": {
+            "display": "block",
+            "gridTemplateColumns": "none"
+          },
+          "scopedRules": [
+            {
+              "i": 45,
+              "scope": "@scope (.pb-imperative, .v223-page-context, .v222-context, .v222-lightbox) to (.pb-ant-island) {\n\n:scope{font-family:Tahoma,'Segoe",
+              "count": 21
+            }
+          ]
+        }
+      }
+    ],
+    "photos": {
+      "page-context-1920-en.png": "0402ee00b880210884136e934e6eb2bae11e358126dbf74b8d64cf1bb93430dd"
+    },
+    "browser": "156.0.8078.129",
+    "sqliteUnchanged": true
+  }
+}
