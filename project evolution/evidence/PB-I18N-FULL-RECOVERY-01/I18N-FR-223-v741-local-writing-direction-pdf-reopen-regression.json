@@ -1,0 +1,52 @@
+{
+  "mission": "PB-I18N-FULL-RECOVERY-01",
+  "task": "I18N-FR-223",
+  "relatedTasks": [
+    "I18N-FR-194",
+    "I18N-FR-195",
+    "I18N-FR-306"
+  ],
+  "status": "IN_PROGRESS",
+  "publishedProduct": "V741",
+  "publishedProductSha": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "candidate": "local cumulative, unpublished",
+  "candidateBundleSha256": "b6f75c1e19733c91ae9c86498690e169e39a96004eb6f8bfe0728e93a813cd08",
+  "recordedUtc": "2026-12-22T09:05:02.121Z",
+  "scope": "Actual product print preview/preflight on isolated Chromium + independent SQLite; browser PDF generation, not physical printer. Three A4 PDFs: FA implicit RTL, FA authored LTR, EN Top after real page reload preserving persisted writingDirection. Existing text objects exact, print paths read-only, all 794x1123 rendered rasters pixel-identical and same SHA256. Print invocation counter reset on browser reload; each preview asserted a new invocation, final reported count refers to final page lifecycle only. No production CI or product publication.",
+  "result": {
+    "files": {
+      "fa-rtl-default-output.pdf": {
+        "pdfSHA256": "6f8500438505e6f1413dc0f66a6d05adfe00dca7f3b63f6ffda5706d288808c0",
+        "rasterSHA256": "d2d87f9797dcc5dfd94759dd92fbf78136de58ac86600ae15e13e6b7dc1c8d2d",
+        "size": "594.96 x 841.92 pts (A4)"
+      },
+      "fa-ltr-output.pdf": {
+        "pdfSHA256": "d536dd154357a8cbf379f243644a579271a411fb75ef97521d62e8e232058dc0",
+        "rasterSHA256": "d2d87f9797dcc5dfd94759dd92fbf78136de58ac86600ae15e13e6b7dc1c8d2d",
+        "size": "594.96 x 841.92 pts (A4)"
+      },
+      "en-ltr-top-reopened-output.pdf": {
+        "pdfSHA256": "d795ecf5bf4fd32b2de1581250a076a960135f52f5d81a1715c4ed6bf1a288bf",
+        "rasterSHA256": "d2d87f9797dcc5dfd94759dd92fbf78136de58ac86600ae15e13e6b7dc1c8d2d",
+        "size": "594.96 x 841.92 pts (A4)"
+      }
+    },
+    "pixelDifferenceBounds": [
+      null,
+      null,
+      null
+    ],
+    "pixelIdentical": true,
+    "pageSize": "594.96 x 841.92 pts (A4)",
+    "rasterSize": [
+      794,
+      1123
+    ],
+    "sqliteUnchanged": true,
+    "documentUnchanged": true,
+    "writingDirectionPersisted": true,
+    "existingObjectsUnchanged": true,
+    "browser": "156.0.8078.129",
+    "printCalls": 1
+  }
+}
