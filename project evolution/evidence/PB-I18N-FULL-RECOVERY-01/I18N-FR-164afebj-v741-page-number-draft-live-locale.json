@@ -1,0 +1,24 @@
+{
+  "task": "I18N-FR-164",
+  "relatedTasks": [
+    "I18N-FR-140",
+    "I18N-FR-167"
+  ],
+  "checkpoint": "afebj",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Actual FA page-number draft retains mixed authored name across FA→EN→FA and Cancel leaves exact SQLite, real same shared number assigned to two pages, keyboard per-page visibility hides second only; preview preserves first and confirms second suppressed, shared definition and first payload exact. No actual printing.",
+  "englishDialogAX": "- region \"Page number properties\":\n  - heading \"Page Number\" [level=3]\n  - paragraph: Saving adds this number to the project and assigns it to this page.\n  - status\n  - button \"Save\"\n  - button \"Delete\" [disabled]\n  - button \"Cancel\"\n  - text: Name\n  - textbox \"Name\": QA discarded شمارهٔ لغوشده\n  - text: Number Format\n  - combobox \"Number Format\":\n    - option \"English — 123\" [selected]\n    - option \"Persian — ۱۲۳\"\n  - text: Shape\n  - combobox \"Shape\":\n    - option \"Plain\" [selected]\n    - option \"Circle\"\n    - option \"Rounded\"\n    - option \"Corner Tab\"\n    - option \"Capsule\"\n    - option \"Outline\"\n    - option \"Underline\"\n    - option \"Resume Footer\"\n  - text: Position\n  - combobox \"Position\":\n    - option \"Free\"\n    - option \"Top left\"\n    - option \"Top center\"\n    - option \"Top right\"\n    - option \"Bottom left\"\n    - option \"Bottom center\"\n    - option \"Bottom right\" [selected]\n  - text: Edge margin (px)\n  - spinbutton \"Edge margin (px)\": \"12\"\n  - text: X (px)\n  - spinbutton \"X (px)\" [disabled]: \"521\"\n  - text: Y (px)\n  - spinbutton \"Y (px)\" [disabled]: \"798\"\n  - text: Width (px)\n  - spinbutton \"Width (px)\": \"62\"\n  - text: Height (px)\n  - spinbutton \"Height (px)\": \"32\"\n  - text: Font size (px)\n  - spinbutton \"Font size (px)\": \"18\"\n  - text: Font family (empty = page font)\n  - textbox \"Font family (empty = page font)\"\n  - text: Text color source\n  - combobox \"Text color source\":\n    - option \"Page text color\" [selected]\n    - option \"Custom\"\n  - text: Number color\n  - textbox \"Number color\": \"#152638\"\n  - text: Shape color\n  - textbox \"Shape color\": \"#202020\"\n  - text: Horizontal alignment\n  - combobox \"Horizontal alignment\":\n    - option \"Left\"\n    - option \"Center\" [selected]\n    - option \"Right\"\n    - option \"Justify\"\n  - text: Vertical alignment\n  - combobox \"Vertical alignment\":\n    - option \"Top\"\n    - option \"Middle\" [selected]\n    - option \"Bottom\"\n  - text: Rotation (deg)\n  - spinbutton \"Rotation (deg)\": \"0\"\n  - text: Flip horizontally\n  - checkbox \"Flip horizontally\"\n  - text: Flip vertically\n  - checkbox \"Flip vertically\"\n  - text: Visible in portfolio\n  - checkbox \"Visible in portfolio\" [checked]\n  - text: Show on First Page\n  - checkbox \"Show on First Page\" [checked]\n  - text: Lock shared number\n  - checkbox \"Lock shared number\"",
+  "definitionId": "f5bd4dd2-89f3-42c8-af4a-c47ec2775d4e",
+  "protectedPageId": "15db35eb-4d32-441a-bbb9-ee40b23a9f69",
+  "targetPageId": "33296f0a-e316-4ee0-be81-c27a4354209c",
+  "visibilityAX": "- combobox \"نمایش شماره در این صفحه\":\n  - option \"طبق تنظیمات شماره صفحه\" [selected]\n  - option \"نمایش\"\n  - option \"مخفی\"",
+  "beforeCancelSqlHash": "090abf48231874b1861e1c36ca9abb167009c705c22c70ae4a8ae57abcfb64ae",
+  "browser": "156.0.8078.129",
+  "photos": {
+    "fa-page-number-draft-before-cancel.png": "1c2ee2fb2ef5656654cf6b0613bb1f036734361e4f0938d2861613fcadbf008a",
+    "fa-page-number-second-page-hidden.png": "1bdf3f2103813925a30382f560c36da9941da9934f065ee6c40a685517ab6f26",
+    "fa-page-number-preview-only-first.png": "56f2e7ecaeb0545c9ac8542d67c34c4d81d602517a60ff620e24e19e6facc989"
+  }
+}
