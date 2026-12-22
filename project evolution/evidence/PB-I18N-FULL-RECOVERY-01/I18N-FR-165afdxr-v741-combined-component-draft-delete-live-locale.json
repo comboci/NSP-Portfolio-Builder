@@ -1,0 +1,32 @@
+{
+  "task": "I18N-FR-165",
+  "checkpoint": "afdxr",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "SCOPED_LOCAL_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Combined local candidate; named EN/FA draft delete modal remains open during both live locale switches, traps Tab, retains initial safe Cancel focus and target caption; Escape restores exact opener without writing; explicit reverse-locale Delete removes only original unused draft, verified after reload.",
+  "deletedId": "722ff7f5-74e8-4e35-a5f9-0d79c9bc51f8",
+  "protectedId": "42c21cc1-37a5-4b5c-8973-cd2dcb8afc35",
+  "beforeCancelSqlHash": "98103248bba234ef0f96dff427a4f28ea5b8d1207aa0c793910dd8cd5bc24218",
+  "browser": "156.0.8078.129",
+  "keyboardResults": [
+    {
+      "startingLocale": "en",
+      "action": "escape",
+      "ax": "- dialog \"حذف پیش‌نویس کامپوننت\":\n  - text: حذف پیش‌نویس کامپوننت پیش‌نویس «QA disposable definition پیش‌نویس موقت» حذف شود؟ این عملیات قابل بازگشت نیست.\n  - button \"انصراف\"\n  - button \"حذف\"",
+      "photo": "en-to-fa-delete-modal-escape.png",
+      "sha256": "964a7dd3cdba771dea247eab67831c5bc19a81790e2f0a51e48962779f8d7110"
+    },
+    {
+      "startingLocale": "fa",
+      "action": "confirm",
+      "ax": "- dialog \"Delete component draft\":\n  - text: Delete component draft Delete the draft “QA disposable definition پیش‌نویس موقت”? This cannot be undone.\n  - button \"Cancel\"\n  - button \"Delete\"",
+      "photo": "fa-to-en-delete-modal-confirm.png",
+      "sha256": "f66f9401838b35d928f63b6e557cb45172cb77701ec3dda7fbb667de9036679e"
+    }
+  ],
+  "afterReloadImage": {
+    "name": "fa-component-draft-deleted-after-reopen.png",
+    "sha256": "8a1363eaa079d710f8e0cbffcbe36926b886301b0938125086b1f64c10663ebe"
+  }
+}
