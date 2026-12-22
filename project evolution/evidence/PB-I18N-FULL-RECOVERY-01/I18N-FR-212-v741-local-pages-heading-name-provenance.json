@@ -1,0 +1,44 @@
+{
+  "task": "I18N-FR-212",
+  "relatedTasks": [
+    "I18N-FR-042",
+    "I18N-FR-055",
+    "I18N-FR-126",
+    "I18N-FR-277"
+  ],
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "LOCAL_CANDIDATE_PAGES_PROVENANCE_LABEL_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "rootCause": "Pages header composed a translated prefix with raw stored default portfolio name; page row aria-label similarly echoed stored default page names. Chrome metadata also inherited RTL in EN. Existing pbEnglishDefaultName checks immutable system-name marker, kind/ID/value. Reuse it to compute presentation attribute rather than change persisted values; localize only Pages header and row metadata direction.",
+  "scope": "Native actual synthetic project default Main Portfolio and Page 1 correctly appear in EN header/row accessibility labels, then switch FA restores original labels with exact SQLite. Actual authored system-looking portfolio پورتفولیو 91 and page صفحه 91 created/renamed through product in EN, remain unchanged in header/row and after FA; no transliteration or DB name edits by language switch. No general all-name or entire release gate.",
+  "build": "node syntax and isolated Build verified 31.74s zero warnings/errors",
+  "sourceHashes": [
+    [
+      "527a91626bf9c6681453acd22e55c63cbf748ec82b930df7c09710fdb6b9568e",
+      ".pb-once-badge-local.C5P6DC/server/Editor/parts/scripts/editor-engine.js"
+    ],
+    [
+      "aacca5530fca9ec5bd449c3e9efd0e5bea6b881815796f61e160dc7dc868e532",
+      ".pb-once-badge-local.C5P6DC/server/Frontend/src/language.tsx"
+    ],
+    [
+      "396459cf2c90629d7d9430e031915e7762d877bd68237857a175521f3d2e3f3f",
+      ".pb-once-badge-local.C5P6DC/server/Frontend/src/portfolio.css"
+    ],
+    [
+      "836739933bb7c9bd40b7d0d98631ca8701b4b66434a9c4a8e11ab33e84b6cace",
+      "/tmp/pb-page-number-tray-compiled.3iAr4X/EditorSource/frontend/portfolio-app.js"
+    ]
+  ],
+  "utc": "2026-12-22T08:21:40.724Z",
+  "defaultHeadingEn": "Pages “Main Portfolio”",
+  "defaultRowEn": "Edit page 1, Page 1",
+  "authoredPortfolio": "پورتفولیو 91",
+  "authoredPage": "صفحه 91",
+  "SQLiteReadOnlyLocaleSwitch": true,
+  "photos": {
+    "en-default-pages-heading.png": "3a9d4f97ab21926d74f58b35fc9d938e878cc3b7c2e6140b6d14ee9150b925ee",
+    "en-authored-pages-heading.png": "48ee399d6e655c639df5379e51a9ef9ec4d9240bab231076f7eb42c89b692f52"
+  },
+  "browser": "156.0.8078.129"
+}
