@@ -1,0 +1,19 @@
+{
+  "task": "I18N-FR-164",
+  "relatedTasks": [
+    "I18N-FR-160",
+    "I18N-FR-159"
+  ],
+  "checkpoint": "afeae",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "STOCK_READER_LOADING_FAILURE_LOCALIZED_AND_REAL_RELOAD_RECOVERY_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Normal local Reader login in actual Chromium. Hold only first real isolated Reader summary GET, English loading switches live to Persian, then abort that real request and see localized failure without rows. Switch the same failure to English. Remove interception and regular page reload receives real 200 with summary rows. SQLite exact; no production, other request alterations, auth probes or synthetic response.",
+  "rereadRows": 1,
+  "browser": "156.0.8078.129",
+  "photos": {
+    "reader-fa-real-pending.png": "6a493781623a47f38cd9ebee816aff63938094f3613b401ba5d3147ffd79d20d",
+    "reader-fa-network-failure.png": "913afb0d65718c1bfe6fb1cc5ec7fdb00ebed1f913a2de1b3e8ee718b8e517a3",
+    "reader-en-network-failure.png": "b3a3be66084bf84aa11ed96be1731bc556c708df43fa7033c1847a2a0a8ebde5"
+  }
+}
