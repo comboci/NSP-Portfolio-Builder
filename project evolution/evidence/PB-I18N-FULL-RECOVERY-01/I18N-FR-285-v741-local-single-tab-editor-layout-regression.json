@@ -1,0 +1,49 @@
+{
+  "task": "I18N-FR-285",
+  "relatedTasks": [
+    "I18N-FR-288",
+    "I18N-FR-303"
+  ],
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "LOCAL_CANDIDATE_SINGLE_TAB_EDITOR_LAYOUT_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Actual single-tab header Appearance popover changes layout without leaving active designer. Existing document/prefs unchanged on ordinary toggle, and inline draft checked for retained or normally saved text. No broader clipboard/history/zoom or publication claim.",
+  "observations": [
+    {
+      "layout": "top",
+      "samePage": true,
+      "modelUnchanged": true,
+      "sqliteUnchanged": true,
+      "dockPrefsEqual": true,
+      "width": 1366
+    },
+    {
+      "layout": "side",
+      "samePage": true,
+      "modelUnchanged": true,
+      "sqliteUnchanged": true,
+      "dockPrefsEqual": true,
+      "width": 1136
+    }
+  ],
+  "draftStillPresent": false,
+  "normalBlurSavedText": true,
+  "draftBeforeSwitch": false,
+  "originalPageNodeSurvivedBlur": false,
+  "pageNodeSurvivedLayout": true,
+  "browser": "156.0.8078.129",
+  "photos": {
+    "top-single-tab-editor.png": "8c24894442fb5e7a81c0c50880ac03f7be194f1284928c8e19033b4041caa0df",
+    "side-single-tab-editor.png": "e45ee9d9ef19aa71b696da662489779d05e8a37592e1c53ece8d31971eeb7b2e",
+    "top-single-tab-text.png": "870ca999590935a1aada2445f1b760a91fe8fe11598fd471f826c5b4f78cae59"
+  },
+  "sourceHashes": {
+    "server/Frontend/src/PortfolioApp.tsx": "946af69ca98f4c800e1896995aeb87cb314afc4c563111196bb31ca19a6b4c35",
+    "server/Frontend/src/main-menu-layout.tsx": "935637ca11df1f69005e97facd3568933dd29422151fec5ddfe7540d8bfa6393"
+  },
+  "build": "TypeScript noEmit PASS; isolated dotnet Build verified 27.63s, 0 warnings/0 errors",
+  "finding": "After clicking header Appearance while editing, existing inline text blur committed the draft and recreated page DOM before layout choice. The layout toggle preserved refreshed DOM and document/object IDs. Screenshot also shows top edge of Appearance popover and header clipped after browser/editor scroll: visual positioning remains to verify/fix; no final visual acceptance.",
+  "bundleSHA256": "658d9033e7087f6ea51170db557b0df32e28794e03804aa8b3f6c6fa8703c00c",
+  "moduleSHA256": "d8a45dd26669333cded7d0acccc68deda21ab0f923c2f9bfab9dfaea33d5090a",
+  "utc": "2026-12-22T07:35:01.202Z"
+}
