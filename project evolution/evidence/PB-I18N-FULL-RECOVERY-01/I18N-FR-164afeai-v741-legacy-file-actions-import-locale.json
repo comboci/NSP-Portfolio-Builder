@@ -1,0 +1,38 @@
+{
+  "task": "I18N-FR-164",
+  "relatedTasks": [
+    "I18N-FR-006",
+    "I18N-FR-049",
+    "I18N-FR-160"
+  ],
+  "checkpoint": "afeai",
+  "status": "IN_PROGRESS",
+  "scenarioOutcome": "STOCK_LEGACY_FILE_ACTIONS_EN_VISIBLE_LOCALIZATION_GAP_ZIP_VALIDATION_PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "scope": "Actual official V741 embedded navigate API enters legacy file-actions, a valid direct route not exposed as a sidebar item. Both locale headings matched, but in EN the visible helper and Import ZIP button remain FA. The ZIP button actually invokes the ZIP-only file chooser. Benign non-ZIP bytes receive HTTP400 through the actual validator; a product modal, not a native prompt, uses Persian title/body framing and action in both locales. Two validation-only POSTs, no SQLite changes.",
+  "observations": [
+    {
+      "language": "en",
+      "visibleZipLabel": "ورود پروژه ZIP",
+      "visibleInstruction": "عملیات پروژه را از منوی زیر انتخاب کنید.",
+      "notification": "ورود ZIP تأیید نشد\nورود ZIP تأیید نشد\n\nZIP server HTTP 400؛ Central Directory corrupt.\n\nتأیید",
+      "accept": ".zip,application/zip",
+      "httpStatus": 400
+    },
+    {
+      "language": "fa",
+      "visibleZipLabel": "ورود پروژه ZIP",
+      "visibleInstruction": "عملیات پروژه را از منوی زیر انتخاب کنید.",
+      "notification": "ورود ZIP تأیید نشد\nورود ZIP تأیید نشد\n\nZIP server HTTP 400؛ Central Directory corrupt.\n\nتأیید",
+      "accept": ".zip,application/zip",
+      "httpStatus": 400
+    }
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "en-legacy-file-actual-labels.png": "3e87042fd98cda9583d010285460f563446e2a1e853303cb68204851842f3d75",
+    "en-legacy-import-rejected.png": "fb2fe53146a2d3c66c43dcd876e4924ea94397faf9e7c0da140899dc3cb0c038",
+    "fa-legacy-file-actual-labels.png": "61e51543575f0859850ea4be1c8621146054e52bc43a59017e7eb0fd3d63bf57",
+    "fa-legacy-import-rejected.png": "c9ec9ce11d9c3ed70226195a4ac3de6d73f1590897aa1aeabc9298a7c7210467"
+  }
+}
