@@ -1074,6 +1074,39 @@
       "fix_commit_sha": "93f97cc1c20e6f07b0ceeefb367d714045da2737",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F031",
+      "related_tasks": [
+        "DQA-020",
+        "DQA-150",
+        "DQA-152",
+        "DQA-205"
+      ],
+      "version": "V769",
+      "source_sha": "dd2c50aae7ec338337c8ea272808fffa0657ae95",
+      "file_line": [
+        "server/Editor/parts/scripts/nsp-editor.js:281-283"
+      ],
+      "expected": "Original built-in suggested duplicate name and generated suffix follow locale; user-authored names remain literal.",
+      "observed": "Actual Duplicate prompt initial Hotel Names ـ کپی in English and Persian.",
+      "root_cause": "Duplicate handler concatenated canonical source name and hardcoded Persian suffix; localized prompt title does not localize generated field value.",
+      "reproduction": "Fresh Component Editor > original Hotel Names > Duplicate; read prefilled value in both locales and cancel.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F031-v770-copy-prompt/before-component-prompt-proof.json",
+      "repair_description": "Reuse existing reportName for original built-ins and locale recoveryText for generated suffix, without changing source component or authored name.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F031-v770-copy-prompt/after-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V770",
+        "sha": "03ff35767c2432c5a352736cf21e2520292aa7b3",
+        "result": "Actual V769 component Duplicate prompt suggestion was Hotel Names ـ کپی in EN and FA. V770 uses existing provenance-aware built-in display title and localized generated suffix, preserving authored text. Actual EN/FA original default and authored mixed-name suggestion, Escape and blank submission cases leave exact SQLite; valid authored name creation retains source. Build 0 warnings/errors and 144 Node pass. Other prompt categories remain open."
+      },
+      "regression": "Build 0 warnings/errors; 134 general + 10 native Node tests pass.",
+      "fix_commit_sha": "03ff35767c2432c5a352736cf21e2520292aa7b3",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
