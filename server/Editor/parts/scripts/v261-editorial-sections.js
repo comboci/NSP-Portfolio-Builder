@@ -117,7 +117,8 @@
   }
   const all=rows();
   return '<div id="'+viewerId+'" class="nsp-es-panel" data-pb-catalog-source-sha256="'+htmlEsc(docSourceHash)+'">'+
-   '<div class="nsp-es-top"><div><h2 data-pb-catalog-intro="title">سکشن‌های کاتالوگ NSP</h2><p data-pb-catalog-intro="guide">ردیف، ترتیب مفهومی سکشن است؛ شمارهٔ صفحه نیست. جلد زونکن از صفحه اول کاتالوگ مستقل است.</p></div>'+
+   '<div class="nsp-es-top"><div><h2 data-pb-catalog-intro="title">سکشن‌های کاتالوگ NSP</h2><p data-pb-catalog-intro="guide">ردیف، ترتیب مفهومی سکشن است؛ شمارهٔ صفحه نیست. جلد زونکن از صفحه اول کاتالوگ مستقل است.</p>'+
+   '<p class="muted" data-pb-catalog-intro="manual-session">جزئیاتی که دستی بارگذاری می‌کنید فقط تا زمان بارگذاری مجدد این صفحه باقی می‌مانند. فایل اصلی را نگه دارید یا پیش از بارگذاری مجدد خروجی بگیرید. ترتیب سکشن‌ها جداگانه ذخیره می‌شود.</p></div>'+
    '<div class="nsp-es-actions"><button class="btn" data-nsp-es-action="import">بارگذاری SECTIONS_STRUCTURE.json</button>'+
    '<button class="btn primary" data-nsp-es-action="export" '+(!doc?'disabled title="پس از بارگذاری فایل اصلی فعال می‌شود"':"")+'>خروجی SECTIONS_STRUCTURE.json</button></div></div>'+
    '<input id="nsp-es-file" type="file" accept=".json,application/json" hidden>'+

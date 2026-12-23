@@ -11,6 +11,34 @@
 [data-pb-runtime-host]>.v223-page-context{position:fixed;z-index:1150;min-width:min(210px,90vw);max-width:min(380px,90vw);max-height:55dvh;overflow:auto;padding:7px;background:#fff;border:1px solid #b6d1c5;border-radius:9px;box-shadow:0 11px 28px #0c322729}
 [data-pb-runtime-host]>.v223-page-context>button{text-align:start}
 
+/* Thumbnail menu: layout must work on the direct shadow-host popup, not only inside the legacy editor. */
+[data-pb-runtime-host]>.v235-page-context{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-content:start;gap:3px;
+ inline-size:min(286px,calc(100vw - 16px));min-inline-size:0;max-inline-size:calc(100vw - 16px);
+ block-size:max-content;min-block-size:0;max-block-size:calc(100dvh - 16px);padding:8px;
+}
+[data-pb-runtime-host]>.v235-page-context .v223-page-context-title{min-inline-size:0;padding:5px 7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;border-block-end:1px solid #dbe7e4}
+[data-pb-runtime-host]>.v235-page-context button{min-inline-size:0;border:0;border-radius:5px;background:transparent;padding:6px 8px;color:inherit;font:inherit;line-height:1.35;cursor:pointer}
+[data-pb-runtime-host]>.v235-page-context>button{inline-size:100%;text-align:start;font-size:12px}
+[data-pb-runtime-host]>.v235-page-context button:not(:disabled):hover,
+[data-pb-runtime-host]>.v235-page-context button:focus-visible{background:#e8f4ea}
+[data-pb-runtime-host]>.v235-page-context button:focus-visible{outline:2px solid #087b80;outline-offset:-2px}
+[data-pb-runtime-host]>.v235-page-context button:disabled{opacity:.45;cursor:default}
+[data-pb-runtime-host]>.v235-page-context .v244-page-menu-heading{padding:4px 3px 1px;font-size:11px;font-weight:600}
+[data-pb-runtime-host]>.v235-page-context .v244-page-menu-rule{border-block-start:1px solid #dbe7e4}
+[data-pb-runtime-host]>.v235-page-context .v283-orientation,
+[data-pb-runtime-host]>.v235-page-context .v283-paper,
+[data-pb-runtime-host]>.v235-page-context .v283-page-shortcuts{display:grid;grid-template-columns:repeat(var(--pb-page-menu-columns),minmax(0,1fr));gap:4px}
+[data-pb-runtime-host]>.v235-page-context .v283-orientation{--pb-page-menu-columns:2}
+[data-pb-runtime-host]>.v235-page-context .v283-paper{--pb-page-menu-columns:3}
+[data-pb-runtime-host]>.v235-page-context .v283-page-shortcuts{--pb-page-menu-columns:4}
+[data-pb-runtime-host]>.v235-page-context :is(.v283-option-row,.v283-page-shortcuts)>button{
+ display:flex;align-items:center;justify-content:center;gap:4px;text-align:center;border:1px solid #c7d9d6;padding:5px 2px;font-size:11px;overflow-wrap:anywhere;
+}
+[data-pb-runtime-host]>.v235-page-context .v283-page-shortcuts>button{flex-direction:column}
+[data-pb-runtime-host]>.v235-page-context .v283-page-shortcuts>button.danger{color:#b83d49;border-color:#e4c9cb}
+[data-pb-runtime-host]>.v235-page-context .v244-page-option[aria-checked=true]{border-color:#087b80;background:#e4f3f3}
+
 /* This legacy popup is attached directly to the shadow host, not inside a scoped editor surface. */
 [data-pb-runtime-host]>.v222-context{position:fixed;z-index:1140;display:grid;grid-auto-rows:max-content;align-content:start;gap:2px;inline-size:max-content;block-size:max-content;min-inline-size:min(218px,calc(100vw - 12px));max-inline-size:min(360px,calc(100vw - 12px));max-block-size:calc(100dvh - 12px);overflow:auto;padding:6px;border:1px solid #b6d1c5;border-radius:9px;background:#fff;box-shadow:0 10px 24px #0c322729}
 [data-pb-runtime-host]>.v222-context>b{padding:6px 8px;border-block-end:1px solid #e0e9e3;overflow-wrap:anywhere}
@@ -63,8 +91,8 @@
 /* Designer chrome lives inside the module shadow root. Keep print and paper geometry independent. */
 @media screen {
  .pb-app .pb-sidebar{background:#f8fbfd!important;border-inline-end:1px solid #d5e1e9;scrollbar-width:thin}
- .pb-menu-head{display:flex;align-items:center;justify-content:space-between;padding:0 15px;height:58px;background:#163447;color:#fff}
- .pb-menu-head .ant-btn{color:#d8f6f4;width:30px;height:30px}
+ .pb-menu-head{position:relative;display:flex;align-items:center;padding-block:0;padding-inline:57px 15px;height:58px;background:#163447;color:#fff}
+ .pb-menu-head .ant-btn{position:absolute;inset-inline-start:15px;color:#d8f6f4;width:30px;min-width:30px;height:30px}
  .pb-menu-head .ant-btn[aria-pressed=false] svg{transform:rotate(-40deg)}
  .pb-menu-head .ant-btn:hover{color:white!important;background:#275369!important}
  .pb-sidebar .ant-menu{background:transparent;border:0!important;padding-block:6px;color:#294559}
@@ -83,7 +111,24 @@
  .pb-imperative .v85-pages-bar{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;white-space:nowrap;margin-bottom:6px}
  .pb-imperative .v85-pages-bar>span:first-child{font-size:13px;font-weight:700;color:#25475c}
  .pb-imperative .v85-pages-bar button,.pb-imperative .v16-tool-title button,.pb-imperative .v17-dock-tab-group button{flex-shrink:0;cursor:pointer}
- .pb-imperative .v85-pages-bar .v283-dock-pin{width:28px;height:28px;padding:3px;margin-inline-start:auto;border-radius:6px}
+ .pb-imperative .v85-pages-bar .v283-dock-pin{margin-inline-start:auto}
+ .pb-imperative :is(.v85-pages-bar,.v16-tool-title,.v17-dock-tab-group)>button[type=button]:is(.v283-dock-pin,.v16-pin-button,[data-v219-close],[data-v137-action="new-page"]){
+  box-sizing:border-box;flex:0 0 28px;width:28px;min-width:28px;height:28px;min-height:28px;padding:3px;
+  border:1px solid transparent;border-radius:5px;color:#36576a;background:transparent;
+  transition:background-color .12s,border-color .12s,color .12s;
+ }
+ .pb-imperative :is(.v85-pages-bar,.v16-tool-title,.v17-dock-tab-group)>button[type=button]:is(.v283-dock-pin,.v16-pin-button)[aria-pressed=true]{
+  background:#d3eee9;color:#006f71;border-color:#94c8c0;
+ }
+ .pb-imperative :is(.v85-pages-bar,.v16-tool-title,.v17-dock-tab-group)>button[type=button]:is(.v283-dock-pin,.v16-pin-button,[data-v219-close],[data-v137-action="new-page"]):not(:disabled):is(:hover,:focus-visible){
+  color:#25475c;background:#e4f3f3;border-color:#7caeb0;
+ }
+ .pb-imperative :is(.v85-pages-bar,.v16-tool-title,.v17-dock-tab-group)>button[type=button]:is(.v283-dock-pin,.v16-pin-button,[data-v219-close],[data-v137-action="new-page"]):focus-visible{
+  outline:2px solid #087b80;outline-offset:1px;
+ }
+ .pb-imperative :is(.v85-pages-bar,.v16-tool-title,.v17-dock-tab-group)>button[type=button]:is(.v283-dock-pin,.v16-pin-button,[data-v219-close],[data-v137-action="new-page"]):not(:disabled):active{
+  background:#cbe9e6;border-color:#66a2a3;
+ }
  .pb-imperative .v283-dock-pin[aria-pressed=true],.pb-imperative .v16-pin-button[aria-pressed=true]{color:#006f71;background:#d3eee9}
  .pb-imperative .v16-auto-tabs{padding:0;gap:6px;align-items:center}
  .pb-imperative [data-v16-tone=properties]{--v17-panel-soft:#e0f5eb;--v17-panel-active:#c6ebda;--v17-panel-ink:#17573f;--v17-panel-accent:#218461}
@@ -248,3 +293,105 @@
 button[data-pb-password-visibility]{display:inline-grid;place-items:center;min-inline-size:24px;min-block-size:24px;border:0;border-radius:4px;padding:0;background:transparent;font:inherit;}
 button[data-pb-password-visibility]:focus-visible{outline:2px solid currentColor;outline-offset:1px;}
 button[data-pb-password-visibility]:disabled{cursor:default;}
+
+/* Main application navigation, separate from the Designer toolbar. */
+.pb-top-menu{display:block;min-width:0;width:100%;background:#fff;border-bottom:1px solid #d5e1e9;padding-inline:12px}
+.pb-top-menu .ant-menu-horizontal{min-width:0;width:100%;line-height:44px;border-bottom:0;background:transparent}
+.pb-top-menu .ant-menu-item,.pb-top-menu .ant-menu-submenu-title{font-weight:600}
+.pb-menu-appearance{background:#fff;border:1px solid #dfe6ef;border-radius:8px;margin-block:8px 16px;padding:12px 16px;display:grid;gap:8px}
+.pb-menu-appearance h3,.pb-menu-appearance p{margin:0}
+.pb-menu-appearance .ant-radio-group{display:flex;flex-wrap:wrap;gap:8px 16px}
+@container portfolio (max-width:767px){.pb-top-menu{display:none}}
+
+
+/* Pages uses the same native dock registry; the old column disappears only
+   after its one authored sidebar and thumbnail stack have moved successfully. */
+@media screen{
+ .pb-imperative .v85-portfolio-layout.v16-pages-integrated{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+ .pb-imperative [data-v16-tone=pages]{--v17-panel-soft:#dff5f4;--v17-panel-active:#c4ede9;--v17-panel-ink:#125e60;--v17-panel-accent:#178783}
+ .pb-imperative [data-v16-panel=pages]>.v16-panel-body{padding:0;display:flex;flex-direction:column;overflow:hidden!important}
+ .pb-imperative [data-v16-panel=pages] .v85-sidebar{position:relative;top:auto;min-height:0;max-height:none;width:100%;height:100%;flex:1;overflow:hidden;border:0;border-radius:0;padding:8px}
+ .pb-imperative [data-v16-panel=pages] .v85-page-stack{min-height:0;flex:1;overflow:auto;flex-direction:column}
+ .pb-imperative [data-pb-dock-panel-header] .v16-page-add{box-sizing:border-box;flex:0 0 28px;width:28px;min-width:28px;height:28px;min-height:28px;padding:3px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--v17-panel-ink,#36576a);font-size:18px;line-height:1}
+ .pb-imperative [data-pb-dock-panel-header] .v16-page-add:hover,.pb-imperative [data-pb-dock-panel-header] .v16-page-add:focus-visible{background:var(--v17-panel-active,#e4f3f3);border-color:var(--v17-panel-accent,#7caeb0)}
+}
+
+/* Only Pages navigator chrome follows interface direction; thumbnail documents
+   retain their own page geometry and writing direction. */
+.pb-imperative .v85-sidebar:lang(en) :is(.v85-sidebar-head,.v85-thumb-meta){direction:ltr;text-align:start}
+.pb-imperative .v85-sidebar:lang(fa) :is(.v85-sidebar-head,.v85-thumb-meta){direction:rtl;text-align:start}
+.pb-imperative .v85-thumb-meta b>span{unicode-bidi:isolate}
+
+/* A pinned tab is navigation, not the panel's header. Keep the active
+   frame's colored full-width header independent of horizontal tab overflow. */
+@media screen {
+ .pb-imperative .v218-two-sided>.v16-dock-root .v16-dock-well>.v16-tool-window.v16-is-pinned>[data-pb-dock-panel-header].v16-tool-title{
+  display:flex!important;flex:0 0 40px!important;min-height:40px!important;max-width:100%;width:100%;box-sizing:border-box;
+ }
+ .pb-imperative .v16-tool-window>[data-pb-dock-panel-header].v16-tool-title{
+  gap:4px;min-height:40px;padding:4px 8px;background:var(--v17-panel-soft,#f3f6f9);color:var(--v17-panel-ink,#152638);border-bottom:2px solid var(--v17-panel-accent,#87aca8)
+ }
+ .pb-imperative .v16-tool-title[data-pb-dock-panel-header]>strong{text-align:start;flex:1;min-width:0}
+ .pb-imperative .v16-tool-title[data-pb-dock-panel-header]:lang(en){direction:ltr}
+ .pb-imperative .v16-tool-title[data-pb-dock-panel-header]:lang(fa){direction:rtl}
+ /* Preserve closing inactive tabs; the active tab has its single Close in the frame header. */
+ .pb-imperative .v17-dock-tab-group[data-active=true]>[data-v219-close]{display:none!important}
+ .pb-imperative .v16-dock-tabs{grid-auto-columns:minmax(90px,1fr)}
+ .pb-imperative .v16-dock-tabs>.v17-dock-tab-group:not([hidden]){min-width:90px}
+}
+
+/* The same dock grid is usable before the portfolio contains a page. */
+@media screen{
+ .pb-imperative .v16-empty-dock-grid>.v88-empty-pages{grid-column:2;grid-row:1;min-width:0;direction:rtl}
+ .pb-imperative .v16-empty-dock-grid>.v88-empty-pages:lang(en){direction:ltr}
+ .pb-imperative .v16-empty-dock-grid .v88-empty-pages>[data-v16-empty-restore][hidden]{display:none!important}
+ @media(max-width:900px){.pb-imperative .v16-empty-dock-grid>.v88-empty-pages{grid-column:1;grid-row:2}}
+}
+
+/* The native page popup is command data while the common Ant menu owns it. */
+[data-pb-runtime-host]>.v235-page-context[data-pb-page-menu-source]{display:none!important}
+.pb-context-menu:is([data-pb-page-context-menu],[data-pb-blank-context-menu]){width:min(264px,calc(100vw - 16px));max-height:calc(100dvh - 16px);height:max-content;overflow:auto;overscroll-behavior:contain}
+.pb-context-menu-title{font-weight:600;padding:8px 12px;border-block-end:1px solid #dfe6ef;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pb-context-menu:is([data-pb-page-context-menu],[data-pb-blank-context-menu]) .ant-menu{border-inline-end:0!important}
+.pb-context-menu:is([data-pb-page-context-menu],[data-pb-blank-context-menu]) :is(.ant-menu-item,.ant-menu-submenu-title){height:32px;line-height:32px;margin-block:2px}
+.pb-context-icon-spacer{display:inline-block;width:14px}
+.pb-context-menu:is([data-pb-page-context-menu],[data-pb-blank-context-menu]) :is([data-pb-page-checked=true],[data-pb-blank-checked=true]){font-weight:600}
+
+/* History is application chrome; its reading direction follows the UI, not the document. */
+.pb-runtime-body[dir=ltr] [data-v91-history]{direction:ltr;text-align:start}
+.pb-runtime-body[dir=rtl] [data-v91-history]{direction:rtl;text-align:start}
+.pb-runtime-body [data-v91-history] .v91-history-step{text-align:start}
+
+/* Property chrome follows the UI locale; the color code is a technical LTR value.
+   Leave canvas geometry, document text and the SV color plane untouched. */
+@media screen{
+ .pb-runtime-body[dir=ltr] [data-v16-panel=properties] :is(.v13-inspector,.object-inspector){direction:ltr;text-align:start}
+ .pb-runtime-body[dir=rtl] [data-v16-panel=properties] :is(.v13-inspector,.object-inspector){direction:rtl;text-align:start}
+ .pb-runtime-body[dir] [data-v16-panel=properties] .object-inspector :is(.v18-property-label,label,summary,h4,.v18-color-toggle){text-align:start}
+ .pb-runtime-body[dir] [data-v16-panel=properties] .v18-color-hex-row .pb-ant-island input{direction:ltr;text-align:left;unicode-bidi:isolate}
+}
+
+/* Dock frames use physical positioning. Their content, including Layers, reads
+   in the UI language rather than inheriting the structural frame direction. */
+@media screen{
+ .pb-runtime-body[dir=ltr] [data-v16-panel]>.v16-panel-body{direction:ltr;text-align:start}
+ .pb-runtime-body[dir=rtl] [data-v16-panel]>.v16-panel-body{direction:rtl;text-align:start}
+ .pb-runtime-body[dir] [data-v16-panel=layers] :is(.v18-root-layer .btn,.v20-layer-select,.v20-object-select,.v20-layer-hint){text-align:start}
+}
+
+/* The legacy NSP toolbox rules intentionally forced LTR even in Persian.
+   A dock's physical side is independent of the reading order of its commands. */
+@media screen{
+ .pb-runtime-body[dir] [data-v16-panel=toolbox] .v220-toolbox-slot :is(.nsp-group,.nsp-group>summary,.v18-insert-tools){direction:inherit;text-align:start}
+ .pb-runtime-body[dir] [data-v16-panel=toolbox] .v220-toolbox-slot .nsp-group button.btn{direction:inherit!important;text-align:start!important}
+ .pb-runtime-body[dir] [data-v16-panel=toolbox] .v220-toolbox-slot .nsp-group :is(.v221-tool-text,button.btn bdi){text-align:start}
+}
+
+/* The zoom strip stays LTR for its numeric value; the opened command menu
+   follows the application locale independently of that technical strip. */
+@media screen{
+ .pb-runtime-body[dir=ltr] .v284-toolbar .v284-zoom-menu>.v284-menu-body{direction:ltr}
+ .pb-runtime-body[dir=rtl] .v284-toolbar .v284-zoom-menu>.v284-menu-body{direction:rtl}
+ .pb-runtime-body[dir] .v284-toolbar .v284-zoom-menu>.v284-menu-body button{text-align:start}
+ .pb-runtime-body[dir] .v284-toolbar .v284-menu-body .v284-action-label{text-align:start}
+}

@@ -65,12 +65,14 @@ const words={
  fa:{heading:'NSP Portfolio — فهرست پروژه‌ها',access:'سطح دسترسی: مشاهدهٔ فهرست. امکان ویرایش یا دریافت فایل پروژه و تصاویر وجود ندارد.',project:'پروژه',portfolio:'پورتفولیوها',page:'صفحه‌ها',loading:'در حال دریافت فهرست…',error:'فهرست پروژه‌ها در دسترس نیست.',account:'حساب کاربری',count:n=>new Intl.NumberFormat('fa-IR').format(n)+' پروژه'}
 };
 let lang='en',state='loading',count=0;
+const countCells=[],numberFormat={en:new Intl.NumberFormat('en-US'),fa:new Intl.NumberFormat('fa-IR')};
 function read(){try{return localStorage.getItem(key)==='fa'?'fa':'en';}catch{return 'en';}}
 function render(){
  const lex=words[lang],next=lang==='en'?'fa':'en',switcher=el('language');
  document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';document.title=lex.heading;
  for(const id of ['heading','access','project','portfolio','page'])el(id).textContent=lex[id];
  el('status').textContent=state==='loaded'?lex.count(count):lex[state];
+ for(const [cell,value] of countCells)cell.textContent=Number.isSafeInteger(value)&&value>=0?numberFormat[lang].format(value):String(value??'');
  const account=document.querySelector('a[data-nsp-local-account]');if(account)account.textContent=lex.account;
  switcher.lang=next;switcher.textContent=next==='fa'?'فارسی':'English';
 }
@@ -87,7 +89,7 @@ try{
   for(const [i,value] of [row.name,row.portfolios,row.pages].entries()){
    const td=document.createElement('td');
    if(i===0){const name=document.createElement('bdi');name.textContent=String(value??'');td.append(name);}
-   else td.textContent=String(value??'');
+   else countCells.push([td,value]);
    tr.append(td);
   }
   body.append(tr);

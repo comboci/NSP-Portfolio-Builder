@@ -307,14 +307,15 @@
    if(title==='Data')out+='<p class="muted" data-nsp-map-status aria-live="polite">'+bound.status+'</p>';
    for(const [k,label] of fields){
     const def=schema[k],v=s[k];
-    const attr=' data-v13-property="map.'+k+'" '+(off?'disabled':'');
-    out+='<label>'+(o.type==='worldResume'?label.replace('Province','Country'):label)+'</label>';
-    if(k==='hotelContext')out+='<select'+attr+'><option value="">— Not Connected —</option>'+contexts(scope).map(c=>'<option value="'+esc(c.id)+'" '+(v===c.id?'selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select>';
+    const caption=o.type==='worldResume'?label.replace('Province','Country'):label;
+    const attr=' data-v13-property="map.'+k+'" aria-label="'+esc(caption)+'" data-pb-map-label="'+esc(caption)+'" '+(off?'disabled':'');
+    out+='<label>'+caption+'</label>';
+    if(k==='hotelContext')out+='<select'+attr+'><option value="">— Not Connected —</option>'+contexts(scope).map(c=>'<option value="'+esc(c.id)+'" '+(root.V13?.nsp?.systemControlName?.(c)?'data-pb-system-map-control-name ':'')+(v===c.id?'selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select>';
     else if(Array.isArray(def)&&typeof def[0]==='string')out+='<select'+attr+'>'+def.map(x=>'<option value="'+x+'" '+(v===x?'selected':'')+'>'+({fa:'Persian',en:'English'}[x]||x)+'</option>').join('')+'</select>';
     else if(typeof def==='boolean')out+='<input type="checkbox"'+attr+' '+(v?'checked':'')+'>';
     else out+='<input type="'+(Array.isArray(def)?'number':def.startsWith('#')?'color':'text')+'"'+attr+' value="'+esc(v)+'"'+(Array.isArray(def)?' min="'+def[1]+'" max="'+def[2]+'" step="any"':'')+'>';
    }
-   if(title==='Markers')out+='<label>Cluster Markers</label><input type="checkbox" data-v13-property="map.clusterMarkers" '+(s.clusterMarkers?'checked ':'')+(off?'disabled':'')+'><label>Cluster Radius</label><input type="number" min="4" max="100" data-v13-property="map.clusterRadius" value="'+s.clusterRadius+'" '+(off?'disabled':'')+'>';
+   if(title==='Markers')out+='<label>Cluster Markers</label><input type="checkbox" data-v13-property="map.clusterMarkers" aria-label="Cluster Markers" '+(s.clusterMarkers?'checked ':'')+(off?'disabled':'')+'><label>Cluster Radius</label><input type="number" min="4" max="100" data-v13-property="map.clusterRadius" aria-label="Cluster Radius" value="'+s.clusterRadius+'" '+(off?'disabled':'')+'>';
    if(title==='Data')out+='<button type="button" class="btn" data-nsp-map-refresh="'+esc(s.hotelContext)+'" '+(off||!canRefresh(s,scope,bound)?'disabled':'')+'>Refresh</button><p class="muted" data-nsp-map-last-loaded>Last Loaded: '+esc(bound.loadedAt||'—')+'</p><p class="muted">City markers indicate city totals, not hotel coordinates.</p>'+'<p class="muted" data-nsp-map-project-count '+(bound.records.length&&!bound.records.some(r=>r.hotelId)?'':'hidden')+'>این منبع شناسهٔ هتل ندارد؛ برای شمارش از Count Mode: Projects استفاده کنید.</p>';
    out+='</fieldset></details>';
   }

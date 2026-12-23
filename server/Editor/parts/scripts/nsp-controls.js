@@ -44,12 +44,18 @@ function editEntry(p,c,e,patch){return change(p,'nspDataControls',a=>{const entr
  }});}
 function controlScope(p){return {owner:state,workspace:state.activeWorkspaceId,p};}
 function sameControlScope(s){return state===s.owner&&state.activeWorkspaceId===s.workspace&&N.pfc()===s.p;}
-const confirmDataRemoval=(message)=>V.ui?.confirmAsync?V.ui.confirmAsync(message):V.ui?.reactQuery?Promise.resolve(false):Promise.resolve(confirm(message));
+const confirmDataRemoval=(message,presentation)=>V.ui?.confirmAsync?V.ui.confirmAsync(message,{presentation}):V.ui?.reactQuery?Promise.resolve(false):Promise.resolve(confirm(message));
 async function removeControl(p,id,confirmed=false){
  if(!p)return false;const c=collections(p).find(x=>x.id===id);if(!c)return false;
  if(dep(p,c)){alert('کنترل وابستگی دارد؛ ابتدا اتصال را جدا کنید.');return false;}
  const scope=controlScope(p);
- if(!confirmed&&!await confirmDataRemoval('کنترل حذف شود؟'))return false;
+ if(!confirmed){
+  const hotelContext=c.type==='hotelContext'&&V.ui?.confirmAsync;
+  const fa='زمینهٔ هتل حذف شود؟ این عملیات قابل بازگشت نیست.';
+  const en='Delete this Hotel Context? This cannot be undone.';
+  if(!await (hotelContext?V.ui.confirmAsync(fa,{presentation:'delete-hotel-context',localizedMessage:{en,fa},dataControlFocusId:id}):
+    confirmDataRemoval('کنترل حذف شود؟','delete-data-control')))return false;
+ }
  if(!sameControlScope(scope)||collections(p).find(x=>x.id===id)!==c)return false;
  return change(p,'nspDataControls',a=>{const i=a.findIndex(x=>x.id===id);if(i<0)return false;
   if(dep(p,a[i])){alert('کنترل اکنون وابستگی دارد؛ حذف نشد.');return false;}
@@ -59,7 +65,7 @@ async function removeControl(p,id,confirmed=false){
 async function removeEntry(p,c,e,confirmed=false){
  if(dep(p,c,e)){alert('این مورد در صفحه‌ها یا هتل‌ها استفاده شده است. ابتدا اتصال را جدا کنید.');return false;}
  const scope=controlScope(p);
- if(!confirmed&&!await confirmDataRemoval('این ورودی حذف شود؟'))return false;
+ if(!confirmed&&!await confirmDataRemoval('این ورودی حذف شود؟','delete-data-entry'))return false;
  const current=collections(p).find(x=>x.id===c.id);
  if(!sameControlScope(scope)||current!==c||current?.entries.find(x=>x.id===e.id)!==e)return false;
  return change(p,'nspDataControls',a=>{const row=a.find(x=>x.id===c.id),i=row?.entries.findIndex(x=>x.id===e.id);if(i==null||i<0)return false;
@@ -81,7 +87,7 @@ function mountControl(host,p,c){
  host.append(btn('+ افزودن',async()=>{if(!await addEntry(p,c,{id:id.value.trim(),name:title.value.trim()||id.value.trim()}))alert('نام نمایشی معتبر لازم است.');},{'data-nsp-add-entry':''}));
  for(const e of c.entries){const d=make('details',{open:'','data-nsp-entry':e.id},[make('summary',{text:e.name+' · '+e.id})]);
   for(const [k,t] of [['name','نام نمایشی'],...(c.type==='systems'?[['nameFa','نام فارسی'],['nameEn','نام انگلیسی']]:[])])field(d,t,input(e[k],v=>editEntry(p,c,e,{[k]:v}),{'data-nsp-entry-field':k}));
-  field(d,'تصویر کتابخانه',assetInput(e.assetId,v=>editEntry(p,c,e,{assetId:v}),{'data-nsp-entry-field':'assetId'}));d.append(btn('حذف ورودی',()=>removeEntry(p,c,e)));host.append(d);
+  field(d,'تصویر کتابخانه',assetInput(e.assetId,v=>editEntry(p,c,e,{assetId:v}),{'data-nsp-entry-field':'assetId','aria-label':'تصویر کتابخانه'}));d.append(btn('حذف ورودی',()=>removeEntry(p,c,e)));host.append(d);
  }
  host.append(btn('حذف کنترل',()=>removeControl(p,c.id)));
 }

@@ -1,5 +1,8 @@
 // NSP:compose parts/fragments/workspace-model.js
-let state=v13NormalizeProject(initialProjectData());let tab='dashboard';let selected=state.pages[0]?.id;
+let state=v13NormalizeProject(initialProjectData());
+// Only this newly created root may receive first-use name provenance.
+const pbBootstrappedProjectRoot=state;
+let tab='dashboard';let selected=state.pages[0]?.id;
 window.V13.lastSavedAt=state.savedAt||null;
 function v13SyncPages(){const p=state.portfolios?.find(x=>x.id===state.activePortfolioId);if(p&&Array.isArray(state.pages))p.pages=state.pages;}
 function v13UpdateSaveStatus(){let el=document.getElementById('v13-save-status');if(!el){el=document.createElement('div');el.id='v13-save-status';el.className='no-print';el.setAttribute('role','status');el.style.cssText='font-size:12px;flex-basis:100%;color:#d1e0e6';document.querySelector('header')?.appendChild(el)}const v=window.V13;let label=v.saveBlocked?'وضعیت ذخیره نیاز به بررسی دارد؛ پیش از بارگذاری مجدد از داده‌ها نسخه بگیرید.':v.saveError?'ذخیره انجام نشد؛ فایل پروژه را دریافت کنید.':v.persistencePending?'در حال ثبت تغییرات در پایگاه داده…':(v.dirty||window.V13.editor?.hasDrafts?.())?'تغییرات ذخیره‌نشده':'';if(v.startupNotice)label+=(label?' — ':'')+v.startupNotice;el.textContent=label;el.hidden=!label;el.style.color=v.saveBlocked||v.saveError?'#ffd2c9':'#d1e0e6';}
@@ -223,7 +226,7 @@ function workResearchIndex(){
     for(const ref of sec.references||[]){
       let f=firms.get(ref.company_id);
       if(!f){f={id:ref.company_id,name:ref.company,sections:[],docs:new Map()};firms.set(ref.company_id,f)}
-      if(!f.sections.some(x=>x.id===sec.id))f.sections.push({id:sec.id,title:sec.title_fa});
+      if(!f.sections.some(x=>x.id===sec.id))f.sections.push({id:sec.id,title:sec.title_fa,titleEn:sec.title_en||""});
       for(const doc of ref.documents||[]){if(/^https:\/\//i.test(doc.url||''))f.docs.set(doc.source_id,doc.url)}
     }
   }
@@ -291,8 +294,12 @@ async function workScanLocalFileList(fileList){
 }
 function workLocalScanCompleted(count){
  if(tab==='library')render();
- document.dispatchEvent(new CustomEvent('nsp-work-local-scanned',{detail:{count}}));
- alert(count+' فایل PDF معتبر از پوشهٔ انتخاب‌شده به منابع تحقیق متصل شد. فایل‌ها کپی یا آپلود نشدند.');
+ // In the hosted editor, document listeners live on its shadow root.
+ // Bubble from the real module body so the already-open download dialog receives the update.
+ document.body.dispatchEvent(new CustomEvent('nsp-work-local-scanned',{bubbles:true,detail:{count}}));
+ const message=count+' فایل PDF معتبر از پوشهٔ انتخاب‌شده به منابع تحقیق متصل شد. فایل‌ها کپی یا آپلود نشدند.';
+ if(typeof window.V13.ui?.success==='function')window.V13.ui.success(message);
+ else alert(message);
 }
 async function workConnectLocalFolder(){
  const input=document.createElement('input');input.type='file';input.multiple=true;input.accept='.pdf,application/pdf';
@@ -327,7 +334,7 @@ function workDownloadOpen(){
  const dialog=document.createElement('dialog');
  dialog.className='work-download-modal no-print';
  dialog.setAttribute('aria-label','دریافت منابع PDF پژوهشی');
- const results=new Map(),errors=new Map();
+ const results=new Map(),errors=new Map(),renderedLocalRows=new Set();
  const safe=value=>esc(String(value==null?'':value));
  const renderRows=()=>list.map((x,i)=>{
   const url=safe(x.url);
@@ -360,7 +367,7 @@ function workDownloadOpen(){
  const summary=dialog.querySelector('[data-work-download-summary]');
  const start=dialog.querySelector('[data-work-download-start]');
  const stop=dialog.querySelector('[data-work-download-stop]');
- const stateAt=i=>workLocalFileHandles.has(list[i]?.url)?'local':(results.get(i)||(list[i]?.direct?'pending':'page'));
+ const stateAt=i=>workLocalFileHandles.has(list[i]?.url)?'local':(results.get(i)?.kind||(list[i]?.direct?'pending':'page'));
  const updateSummary=()=>{
   const c={local:0,sent:0,handed:0,blocked:0,failed:0,stopped:0,pending:0,page:0,checking:0};
   list.forEach((x,i)=>{const k=stateAt(i);if(Object.prototype.hasOwnProperty.call(c,k))c[k]++;});
@@ -369,8 +376,11 @@ function workDownloadOpen(){
    (c.checking?' | در حال دریافت: '+c.checking:'')+(c.stopped?' | متوقف: '+c.stopped:'')+
    (c.handed?' | بازشده در مرورگر: '+c.handed:'');
  };
- const setStatus=(i,message,progress,kind)=>{
-  if(kind)results.set(i,kind);
+ const renderStatus=(i)=>{
+  const x=list[i],source=workLocalFileHandles.get(x?.url),previous=results.get(i);
+  const message=source?'PDF معتبر در پوشه انتخاب‌شده ('+(source.name||workResourceFilename(x))+')':
+   previous?.message||(x?.direct?'آمادهٔ بررسی و دریافت':'این نشانی صفحهٔ ناشر / لینک غیرمستقیم است، نه PDF تأییدشده');
+  const progress=source?100:previous?previous.progress:0;
   const row=dialog.querySelector('[data-work-download-row="'+i+'"]');
   if(row){
    row.dataset.workDownloadState=stateAt(i);
@@ -383,20 +393,22 @@ function workDownloadOpen(){
    const verify=row.querySelector('[data-work-verify]');
    if(verify)verify.disabled=stateAt(i)==='checking';
   }
+ };
+ const setStatus=(i,message,progress,kind)=>{
+  if(kind)results.set(i,{kind,message,progress});
+  renderStatus(i);
   updateSummary();
  };
  const updateLocalRows=()=>{
   for(let i=0;i<list.length;i++){
-   const x=list[i];
-   if(workLocalFileHandles.has(x.url)){
-    const source=workLocalFileHandles.get(x.url);
-    errors.delete(i);
-    setStatus(i,'PDF معتبر در پوشه انتخاب‌شده ('+(source?.name||workResourceFilename(x))+')',100,'local');
-   }
+   if(workLocalFileHandles.has(list[i].url)){
+    renderedLocalRows.add(i);
+    renderStatus(i);
+   }else if(renderedLocalRows.delete(i))renderStatus(i);
   }
   updateSummary();
  };
- const resetRows=()=>{results.clear();errors.clear();dialog.querySelector('tbody').innerHTML=renderRows();updateLocalRows();};
+ const resetRows=()=>{results.clear();errors.clear();renderedLocalRows.clear();dialog.querySelector('tbody').innerHTML=renderRows();updateLocalRows();};
  scope.addEventListener('change',()=>{if(workBatchBusy)return;list=workDownloadAllSources(scope.value==='all');resetRows();});
  stop.addEventListener('click',()=>{
   if(!workBatchBusy||!workBatchAbort)return;
@@ -543,7 +555,7 @@ function workDownloadOpen(){
    app:'NSP Portfolio Builder',createdAt:new Date().toISOString(),
    note:'local means a PDF was verified by scanning files selected from the folder; sent is only a browser handoff, not a confirmed disk save.',
    resources:list.map((x,i)=>({company:x.company,title:x.title,url:x.url,filename:workResourceFilename(x),
-    status:stateAt(i),error:errors.get(i)||null}))
+    status:stateAt(i),error:workLocalFileHandles.has(x.url)?null:errors.get(i)||null}))
   });
  });
  dialog.querySelector('[data-work-download-manifest]').addEventListener('click',()=>{
@@ -757,9 +769,9 @@ function library(){
     const sources=[...f.docs].map(([id,url])=>`<li>${resourceLink(url,id,(/\.pdf(?:[?#]|$)/i.test(url)?"PDF":"صفحه رسمی"))}</li>`).join("");
     const catalogExtra=researchItems.map(x=>'<tr><td><strong>'+esc(x.title)+'</strong></td><td>'+esc(x.date)+'</td><td>'+esc(x.kind)+'</td><td>'+resourceLink(x.url,'دریافت آنلاین')+(x.sourcePage&&x.sourcePage!==x.url?' · '+resourceLink(x.sourcePage,'صفحه ناشر'):'')+'</td><td>'+(workLocalFileHandles.has(x.url)?'<button type="button" class="btn" data-work-local-download="'+esc(x.url)+'">دریافت داخلی</button>':'<span class="muted">موجود نیست</span>')+'</td></tr>').join('');
     const catalogTable=catalogExtra?'<div class="work-catalog-scroll"><table class="work-catalog-grid"><thead><tr><th>نام کاتالوگ</th><th>سال</th><th>نوع</th><th>دانلود آنلاین</th><th>دانلود داخلی</th></tr></thead><tbody>'+catalogExtra+'</tbody></table></div>':'<p class="muted">منبع تکمیلی هنوز بررسی نشده؛ منابع تحقیق اصلی را باز کنید.</p>';
-    return `<details class="work-firm" data-work-firm="${esc((f.name+" "+f.sections.map(s=>s.title).join(" ")).toLocaleLowerCase())}"><summary><b dir="ltr">${esc(f.name)}</b><span data-pb-work-firm-counts="${f.sections.length},${f.docs.size},${researchItems.length}">${f.sections.length} سکشن · ${f.docs.size} منبع ثبت‌شده ${researchItems.length?"· "+researchItems.length+" منبع تکمیلی":""}</span></summary><div class="work-firm-inner"><p><strong>سکشن‌های مرتبط:</strong> ${f.sections.map(s=>esc(s.title)).join(" · ")}</p><details class="work-primary-sources"><summary data-pb-work-primary-count="${f.docs.size}">منابع اصلی تحقیق Work (${f.docs.size} لینک)</summary><ul class="work-links">${sources}</ul></details><h4>کاتالوگ‌ها و منابع تکمیلی</h4>${catalogTable}</div></details>`;
+    return `<details class="work-firm" data-work-firm="${esc((f.name+" "+f.sections.map(s=>s.title).join(" ")).toLocaleLowerCase())}"><summary><b dir="ltr">${esc(f.name)}</b><span data-pb-work-firm-counts="${f.sections.length},${f.docs.size},${researchItems.length}">${f.sections.length.toLocaleString("fa-IR")} سکشن · ${f.docs.size.toLocaleString("fa-IR")} منبع ثبت‌شده ${researchItems.length?"· "+researchItems.length.toLocaleString("fa-IR")+" منبع تکمیلی":""}</span></summary><div class="work-firm-inner"><p><strong>سکشن‌های مرتبط:</strong> ${f.sections.map(s=>`<span data-pb-work-seed-section="${esc(s.id)}" data-pb-work-section-copy="title" data-pb-work-section-title-en="${esc(s.titleEn)}">${esc(s.title)}</span>`).join(" · ")}</p><details class="work-primary-sources"><summary data-pb-work-primary-count="${f.docs.size}">منابع اصلی تحقیق Work (${f.docs.size.toLocaleString("fa-IR")} لینک)</summary><ul class="work-links">${sources}</ul></details><h4>کاتالوگ‌ها و منابع تکمیلی</h4>${catalogTable}</div></details>`;
   }).join("");
-  const sectionCards=research.sections.map(s=>`<details class="work-firm" data-pb-work-seed-section="${esc(s.id)}"><summary><b data-pb-work-section-copy="title" data-pb-work-section-title-en="${esc(s.title_en||"")}">${esc(s.title_fa)}</b><span data-pb-work-section-copy="count" data-pb-work-section-priority="${esc(s.priority)}" data-pb-work-section-n="${(s.references||[]).length}">${esc(s.priority)} · ${(s.references||[]).length} شرکت</span></summary><div class="work-firm-inner"><p data-pb-work-section-copy="goal">${esc(s.goal_fa)}</p><p><strong data-pb-work-section-copy="layout-label">ایده چیدمان تحقیق:</strong> <span data-pb-work-section-copy="layout">${esc(s.page_template_fa)}</span></p><p class="muted"><strong data-pb-work-section-copy="required-label">اطلاعات موردنیاز NSP:</strong> <span data-pb-work-section-copy="required">${esc(s.required_nsp_information_fa)}</span></p>${(s.references||[]).map(r=>`<div class="work-section-source"><b dir="ltr">${esc(r.company)}</b> ${(r.documents||[]).map(d=>resourceLink(d.url,d.source_id)).join(" · ")}</div>`).join("")}</div></details>`).join("");
+  const sectionCards=research.sections.map(s=>`<details class="work-firm" data-pb-work-seed-section="${esc(s.id)}"><summary><b data-pb-work-section-copy="title" data-pb-work-section-title-en="${esc(s.title_en||"")}">${esc(s.title_fa)}</b><span data-pb-work-section-copy="count" data-pb-work-section-priority="${esc(s.priority)}" data-pb-work-section-n="${(s.references||[]).length}">${esc(s.priority)} · ${(s.references||[]).length.toLocaleString("fa-IR")} شرکت</span></summary><div class="work-firm-inner"><p data-pb-work-section-copy="goal">${esc(s.goal_fa)}</p><p><strong data-pb-work-section-copy="layout-label">ایده چیدمان تحقیق:</strong> <span data-pb-work-section-copy="layout">${esc(s.page_template_fa)}</span></p><p class="muted"><strong data-pb-work-section-copy="required-label">اطلاعات موردنیاز NSP:</strong> <span data-pb-work-section-copy="required">${esc(s.required_nsp_information_fa)}</span></p>${(s.references||[]).map(r=>`<div class="work-section-source"><b dir="ltr">${esc(r.company)}</b> ${(r.documents||[]).map(d=>resourceLink(d.url,d.source_id)).join(" · ")}</div>`).join("")}</div></details>`).join("");
   const ideas=workResearchCatalogAll.map(x=>`<article class="work-idea"><div class="work-idea-header"><strong dir="ltr">${esc(firms.find(f=>f.id===x.company_id)?.name||x.company_id)}</strong><span>${x.status==="reviewed"?"بازبینی بصری انجام‌شده":x.status==="partial"?"بررسی مقدماتی":"نیازمند بازبینی تصویری"}</span></div><h3>${esc(x.title)}</h3><p class="muted">${esc(x.kind)} · ${esc(x.date)} · ${esc(x.page)}</p><p>${esc(x.idea)}</p><p><strong>الگوی اختصاصی پیشنهادی NSP:</strong> ${esc(x.suggested)}</p><p>${resourceLink(x.url,/\.pdf(?:[?#]|$)/i.test(x.url)?"بازکردن PDF رسمی":"صفحه دانلود ناشر")}${x.sourcePage?" · "+resourceLink(x.sourcePage,"صفحه مرجع"):""}</p></article>`).join("");
   const tab=(id,title)=>`<button type="button" class="btn ${workResearchMode===id?"primary":""}" onclick="workResearchSwitch('${id}')">${esc(title)}</button>`;
   return `<section class="work-research"><style>
@@ -771,12 +783,12 @@ function library(){
   .work-research .work-firm[hidden]{display:none!important}.work-research .work-firm>summary{cursor:pointer;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
   .work-research .work-firm>summary span{color:#61798c;font-size:12px}.work-research .work-firm-inner{border-top:1px solid #e5edf3;padding:12px 16px;line-height:1.9}
   .work-research .work-two-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-  .work-research .work-links{padding-right:22px;line-height:2}.work-research .work-links li{overflow-wrap:anywhere;margin-bottom:5px}
+  .work-research .work-links{padding-inline-start:22px;line-height:2}.work-research .work-links li{overflow-wrap:anywhere;margin-bottom:5px}
   .work-research .work-primary-sources{margin:8px 0 15px;padding:10px 14px;border:1px solid #dce8ea;border-radius:7px;background:#f7fafb}
   .work-research .work-primary-sources>summary{cursor:pointer;font-weight:600}
   .work-research .work-catalog-scroll{max-width:100%;overflow-x:auto;border:1px solid #dde7eb;border-radius:7px}
-  .work-research .work-catalog-grid{width:100%;min-width:680px;border-collapse:collapse;text-align:right;font-size:12px}
-  .work-research .work-catalog-grid th,.work-research .work-catalog-grid td{padding:9px 11px;text-align:right;border-bottom:1px solid #e1ebee;vertical-align:middle}
+  .work-research .work-catalog-grid{width:100%;min-width:680px;border-collapse:collapse;text-align:start;font-size:12px}
+  .work-research .work-catalog-grid th,.work-research .work-catalog-grid td{padding:9px 11px;text-align:start;border-bottom:1px solid #e1ebee;vertical-align:middle}
   .work-research .work-catalog-grid th{font-weight:700;background:#eef5f6;white-space:nowrap}
   .work-research .work-catalog-grid tr:nth-child(even){background:#fbfdfe}
   .work-research .work-catalog-grid .btn{font-size:11px;padding:5px 8px;white-space:nowrap}
@@ -790,7 +802,7 @@ function library(){
   .work-research input[type=search]{width:min(100%,500px);padding:10px 12px;border:1px solid #b8cbd6;border-radius:8px;margin-bottom:8px}
   @media(max-width:750px){.work-research .work-two-cols,.work-research .work-ideas{grid-template-columns:1fr}}
   </style><h2>کتابخانهٔ پژوهش</h2><p class="work-note">همان دادهٔ پژوهشی داخل فایل HTML؛ تمام سکشن‌ها و شرکت‌های مرجع بدون حذف منابع اصلی. منابع زیر صرفاً برای تحلیل و طراحی تمپلیت اختصاصی NSP هستند؛ PDF شرکت‌ها در مخزن کپی نشده‌اند. <a href="https://github.com/comboci/NSP-Portfolio-Builder/blob/main/project%20evolution/research-catalogs/reference-index.pdf" target="_blank" rel="noopener noreferrer">بازکردن PDF فهرست منابع</a></p>
-  <div class="work-stats"><span data-pb-work-count="sections" data-pb-work-n="${research.sections.length}">${research.sections.length} سکشن</span><span data-pb-work-count="firms" data-pb-work-n="${firms.length}">${firms.length} شرکت مرجع</span><span data-pb-work-count="links" data-pb-work-n="${totalSources}">${totalSources} لینک منحصربه‌فرد</span><span data-pb-work-count="selected" data-pb-work-n="${workResearchCatalogAll.length}">${workResearchCatalogAll.length} مورد منتخب برای مطالعه</span></div>
+  <div class="work-stats"><span data-pb-work-count="sections" data-pb-work-n="${research.sections.length}">${research.sections.length.toLocaleString("fa-IR")} سکشن</span><span data-pb-work-count="firms" data-pb-work-n="${firms.length}">${firms.length.toLocaleString("fa-IR")} شرکت مرجع</span><span data-pb-work-count="links" data-pb-work-n="${totalSources}">${totalSources.toLocaleString("fa-IR")} لینک منحصربه‌فرد</span><span data-pb-work-count="selected" data-pb-work-n="${workResearchCatalogAll.length}">${workResearchCatalogAll.length.toLocaleString("fa-IR")} مورد منتخب برای مطالعه</span></div>
   <nav class="work-tabs" aria-label="نمای کتابخانه تحقیق">${tab("companies","شرکت‌ها و کاتالوگ‌ها")}${tab("sections","سکشن‌ها و منابع تحقیق")}${tab("inspiration","ایده‌های طراحی صفحات")}</nav>
   <div class="toolbar"><button type="button" class="btn primary" onclick="workDownloadOpen()">بررسی لینک‌ها و دانلود گروهی PDF</button><span class="muted" data-pb-work-ui-note>بدون انتخاب پوشه؛ دریافت PDF با نوار پیشرفت، گزارش خطا و امکان تلاش دوباره. ذخیرهٔ نهایی تابع تنظیمات مرورگر است.</span></div>
   ${workResearchMode==="companies"?`<label>جست‌وجوی شرکت یا سکشن <input type="search" placeholder="نام شرکت یا موضوع" oninput="workResearchFilter(this.value)"></label><div>${companyCards}</div>`:workResearchMode==="sections"?`<div>${sectionCards}</div>`:`<div id="work-feature-content">${workFeatureBrowser()}</div>`}
@@ -966,7 +978,7 @@ async function vGeReflowStyleInPortfolio(id){
    if(!current()||V.saveBlocked||V.saveError){stopped=true;break;}
    const p=portfolio.pages.find(x=>x.id===task.pageId),o=p?.visualObjects?.find(x=>x.id===task.objectId);
    if(!o||o.styleId!==id||!vGeFlowStyleStale(o)){skipped++;continue;}
-   const ok=await V.textFlow.schedule({type:'page',portfolioId:portfolio.id,id:p.id},o.id,{guard:current});
+   const ok=await V.textFlow.schedule({type:'page',portfolioId:portfolio.id,id:p.id},o.id,{resume:true,guard:current});
    if(!ok){stopped=true;break;}
    completed++;
   }
@@ -1178,6 +1190,8 @@ function pbSetCopiedNamedRecord(kind,clone,source,trustSourceName){
  clone.pbDefaultName={id:clone.id,kind,v:2,base,ordinal,copies};
 }
 function pbEnglishDefaultName(kind,id,raw,marker){
+ if(kind==='project'&&typeof id==='string'&&id&&marker?.id===id&&marker.kind===kind&&
+    marker.v===3&&marker.seed==='empty-workspace-root'&&raw==='پورتفولیوی NSP')return 'NSP Portfolio';
  if(kind==='portfolio'&&id==='portfolio-original'&&marker?.id===id&&marker.kind===kind&&
     marker.v===3&&marker.seed==='initial-workspace'&&raw==='پورتفولیوی اصلی')return 'Main Portfolio';
  if(kind==='project'||kind==='portfolio'){
@@ -1207,6 +1221,25 @@ async function pbPromptForDefaultName(label,kind,occupied){
  }
  const answer=await hosted(label,suggestion);
  return typeof answer?.value==='string'?{value:answer.value,usedDefault:answer.usedDefault===true,ordinal}:null;
+}
+const pbTextNameLabels=Object.freeze({newText:['متن جدید','New text'],clipboardText:['متن کلیپ‌بورد','Clipboard text']});
+function pbGeneratedTextNameEn(o){
+  const marker=o?.pbGeneratedTextName;
+  if(o?.type!=='text'||marker?.v!==1||marker.id!==o.id||!Object.hasOwn(pbTextNameLabels,marker.kind))return '';
+  const [stored,en]=pbTextNameLabels[marker.kind];return o.name===stored?en:'';
+}
+const pbBuiltinNameLabels=Object.freeze({shape:['مستطیل جدید','New rectangle'],line:['خط جدید','New line']});
+function pbGeneratedBuiltinNameEn(o){
+  const marker=o?.pbGeneratedBuiltinName;
+  if(marker?.v!==1||marker.id!==o.id||marker.kind!==o.type||!Object.hasOwn(pbBuiltinNameLabels,marker.kind))return '';
+  const [stored,en]=pbBuiltinNameLabels[marker.kind];return o.name===stored?en:'';
+}
+// Rebind only source-proven system object names, never a matching authored string.
+function pbRebindGeneratedObjectNames(source,target,newId){
+ if(pbGeneratedTextNameEn(source))target.pbGeneratedTextName={...source.pbGeneratedTextName,id:newId};
+ else delete target.pbGeneratedTextName;
+ if(pbGeneratedBuiltinNameEn(source))target.pbGeneratedBuiltinName={...source.pbGeneratedBuiltinName,id:newId};
+ else delete target.pbGeneratedBuiltinName;
 }
 function pbDefaultNameAttr(kind,id,raw,marker){
  const label=pbEnglishDefaultName(kind,id,raw,marker);
@@ -1478,7 +1511,8 @@ function v100CloneScene(source,preserveFlow=false,reuse=null){
   }else if(o.groupOwnerId===oldOwner&&o.groupOrigin===scope)o.groupOwnerId=newOwner;
  }
  for(const o of Array.isArray(clone.visualObjects)?clone.visualObjects:[]){
-  const oldId=o.id;pointers(o,true);o.id=objectIds.get(oldId);
+  const oldId=o.id;pointers(o,true);const nextId=objectIds.get(oldId);
+  pbRebindGeneratedObjectNames(o,o,nextId);o.id=nextId;
   if(o.ownerId===oldOwner&&o.origin===scope)o.ownerId=newOwner;
   if(typeof o.layerKey==='string')o.layerKey=token(o.layerKey,layerIds);
   if(typeof o.groupKey==='string')o.groupKey=token(o.groupKey,groupIds);
@@ -1549,7 +1583,8 @@ async function v77DeletePortfolio(id,pid){
  if(!v329CanMutate()||!v76ValidateCanSwitch())return false;
  const owner=state,data=v77Data(id),list=data?.portfolios,src=list?.find(x=>x.id===pid);if(!src)return false;
  // A project may have zero portfolios.
- if(!confirm('پورتفولیو «'+src.name+'» و صفحات آن حذف شوند؟'))return;
+ const displayName=window.V13?.ui?.recoveryText?.(src.name,pbEnglishDefaultName('portfolio',src.id,src.name,src.pbDefaultName)??src.name)??src.name;
+ if(!confirm('پورتفولیو «'+displayName+'» و صفحات آن حذف شوند؟'))return;
  const old=list.slice(),oldActive=data.activePortfolioId,oldPages=data.pages,oldSelected=selected;
  data.portfolios=list.filter(x=>x.id!==pid);
  if(oldActive===pid){data.activePortfolioId=data.portfolios[0]?.id||null;data.pages=data.portfolios[0]?.pages||[];
@@ -2120,10 +2155,24 @@ async function v111ExportPortfolio(projectId,portfolioId){
    '_V'+window.V13.appVersion+'.json');
  }catch(error){alert('خروجی پورتفولیو انجام نشد: '+String(error.message||error));}
 }
-function v129ConfirmFullBackup(){
- if(confirm('این گزینه یک پشتیبان کامل از تمام پروژه‌ها و تصاویر خصوصی می‌سازد.\n'+
+let v129FullBackupConfirmPending=false;
+async function v129ConfirmFullBackup(){
+ if(v129FullBackupConfirmPending)return false;
+ const owner=state,workspace=state.activeWorkspaceId,ui=window.V13.ui;
+ const fa='این گزینه یک پشتیبان کامل از تمام پروژه‌ها و تصاویر خصوصی می‌سازد.\n'+
   'برای اشتراک یک پورتفولیو از «خروجی پورتفولیو» استفاده کنید.\n'+
-  'پشتیبان کامل ایجاد شود؟'))download();
+  'پشتیبان کامل ایجاد شود؟';
+ const en='This action creates a full backup of all projects and private images.\n'+
+  'To share a single portfolio, use Export Portfolio instead.\n'+
+  'Create the full backup?';
+ v129FullBackupConfirmPending=true;
+ try{
+  const accepted=ui?.confirmAsync
+   ? await ui.confirmAsync(fa,{intent:'normal',localizedMessage:{en,fa}})
+   : confirm(fa);
+  if(!accepted||state!==owner||state.activeWorkspaceId!==workspace)return false;
+  return await download();
+ }finally{v129FullBackupConfirmPending=false;}
 }
 function canApplyBackupImport(owner){
  if(state!==owner)throw Error('پروژه در زمان خواندن فایل تغییر کرده است.');

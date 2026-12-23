@@ -14,7 +14,7 @@ export class PortfolioRuntime {
  readonly id=crypto.randomUUID?.()||'portfolio-'+Date.now();
  engine!:Engine;
  navigationBlocked=false;
- interaction:null|{kind:'prompt'|'confirm';title:string;initial:string;intent?:'normal';localizedMessage?:Readonly<{en:string;fa:string}>;trackDefault:boolean;finish:(value:string|boolean|null|{value:string;usedDefault:boolean})=>void}=null;
+ interaction:null|{kind:'prompt'|'confirm';title:string;initial:string;intent?:'normal';presentation?:'delete-component-draft'|'delete-hotel-context'|'delete-layer'|'reset-image-library'|'delete-selected-images'|'delete-data-entry'|'delete-data-control'|'delete-page-number';localizedMessage?:Readonly<{en:string;fa:string}>;trackDefault:boolean;finish:(value:string|boolean|null|{value:string;usedDefault:boolean})=>void}=null;
  lastActionRect:DOMRect|null=null;
  private interactionSerial=0;
  lastPointer={x:8,y:8};
@@ -29,12 +29,18 @@ export class PortfolioRuntime {
  private eventWrappers=new Map<EventTarget,Map<EventListenerOrEventListenerObject,Map<string,EventListener>>>();
  private rawStyles=new Map<HTMLStyleElement,string>();private scopedStyles=new WeakMap<HTMLStyleElement,string>();
  private notifications:NonNullable<PortfolioServices['notifications']>;
+ private startupNotifications:Array<{kind:'error'|'info'|'success';text:string}>=[];
  private renderLocalizedSuccess?:(source:string)=>void;
  private prefix:URL;
  constructor(readonly shadow:ShadowRoot,readonly services:PortfolioServices){
   this.prefix=new URL(services.baseUrl,location.href);
   if(this.prefix.origin!==location.origin||!this.prefix.pathname.endsWith('/'))throw Error('Portfolio requires a same-origin backend base ending in /.');
-  this.notifications=services.notifications||{error:text=>window.alert(text),info:text=>window.alert(text)};
+  // Engine startup precedes the React/Ant Design message provider. Queue those
+  // messages until the provider mounts rather than opening native alerts.
+  this.notifications=services.notifications||{
+   error:text=>this.startupNotifications.push({kind:'error',text}),
+   info:text=>this.startupNotifications.push({kind:'info',text}),
+   success:text=>this.startupNotifications.push({kind:'success',text})};
   this.body.className='pb-runtime-body';this.body.dataset.pbRuntimeHost='';this.body.dir='rtl';this.body.tabIndex=-1;
   this.source.className='pb-source pb-engine-source pb-imperative';this.head.className='pb-source';
   this.reactHost.dataset.pbReactRoot='';this.portals.dataset.pbReactRoot='';this.portals.className='pb-portals';
@@ -112,6 +118,14 @@ export class PortfolioRuntime {
  }
  setNotifications(value:typeof this.notifications,renderLocalizedSuccess?:(source:string)=>void){
   this.notifications=value;this.renderLocalizedSuccess=renderLocalizedSuccess;
+  // Called after the React notification provider commits; never emit messages
+  // during render. A disposed runtime must not publish old startup messages.
+  if(this.disposed){this.startupNotifications=[];return;}
+  const queued=this.startupNotifications.splice(0);
+  for(const entry of queued){
+   if(entry.kind==='success'){if(value.success)value.success(entry.text);else value.info(entry.text);}
+   else value[entry.kind](entry.text);
+  }
  }
  private rebaseCss(css:string){return css.replace(/url\(\s*(['"]?)([^'"\)]+)\1\s*\)/g,(_match,quote:string,url:string)=>/^#|^(?:data|blob|https?):/i.test(url)?'url('+quote+url+quote+')':'url("'+new URL(url,this.prefix).href+'")');}
  private print(){
@@ -143,7 +157,7 @@ export class PortfolioRuntime {
   try{window.print();}catch(error){cleanup();throw error;}
  }
  notify(error:unknown){this.notifications.error(t(error instanceof Error?error.message:String(error)));}
- requestInteraction(kind:'prompt'|'confirm',title:string,initial='',intent?:'normal',trackDefault=false,localizedMessage?:Readonly<{en:string;fa:string}>,templateParentId?:string|null,portfolioExportFocusKey?:string):Promise<any>{
+ requestInteraction(kind:'prompt'|'confirm',title:string,initial='',intent?:'normal',trackDefault=false,localizedMessage?:Readonly<{en:string;fa:string}>,templateParentId?:string|null,portfolioExportFocusKey?:string,presentation?:'delete-component-draft'|'delete-hotel-context'|'delete-layer'|'reset-image-library'|'delete-selected-images'|'delete-data-entry'|'delete-data-control'|'delete-page-number',dataControlFocusId?:string):Promise<any>{
   // A checked print can prompt once from its own frozen preview. No other
   // operation or pre-existing dialog gets the nested-confirmation exception.
   const printWarning=kind==='confirm'&&/^\d+ هشدار پیش‌بررسی چاپ شناسایی شد\. با این وضعیت چاپ ادامه پیدا کند؟$/.test(title)&&
@@ -160,9 +174,12 @@ export class PortfolioRuntime {
   // Only the workspace reset confirmation opts into the prompt focus-return
   // path. Other confirmations and their popup focus policies are unchanged.
   const workspaceReset=kind==='confirm'&&original?.hasAttribute('data-pb-workspace-demo-reset');
-  const trigger=kind==='prompt'||workspaceReset?activeButton:null;
+  const componentDraftDelete=kind==='confirm'&&presentation==='delete-component-draft';
+  const layerDelete=kind==='confirm'&&presentation==='delete-layer';
+  const dataDelete=kind==='confirm'&&(presentation==='delete-data-entry'||presentation==='delete-data-control'||presentation==='delete-page-number');
+  const trigger=kind==='prompt'||workspaceReset||componentDraftDelete||layerDelete||dataDelete?activeButton:null;
   this.engine.storage.uiBusy=true;
-  return new Promise(resolve=>{this.interaction={kind,title:String(title),initial:String(initial),intent,localizedMessage,trackDefault,finish:value=>{
+  return new Promise(resolve=>{this.interaction={kind,title:String(title),initial:String(initial),intent,presentation,localizedMessage,trackDefault,finish:value=>{
    this.interaction=null;this.engine.storage.uiBusy=false;
    const valid=this.engine.workspace===owner&&this.engine.storage.workspaceRevision===revision&&!this.engine.storage.persistencePending&&JSON.stringify(owner)===stamp;
    if(!valid){this.notify('داده یا مالکیت هنگام باز بودن پنجره تغییر کرد؛ عملیات اجرا نشد.');value=kind==='prompt'?null:false;}
@@ -192,7 +209,27 @@ export class PortfolioRuntime {
        !node.matches(':disabled,[aria-disabled=true]')&&!node.closest('[inert],[hidden]'));
      target?.focus({preventScroll:true});
     }));
-   }else if(trigger&&(value===null||workspaceReset&&value===false))requestAnimationFrame(()=>{
+   }else if(kind==='confirm'&&presentation==='delete-hotel-context'&&dataControlFocusId&&valid&&value===false){
+    // The originating tray menu is transient; return to its surviving control.
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+     if(this.disposed||serial!==this.interactionSerial||this.interaction||route!==this.engine.route||this.engine.workspace!==owner)return;
+     if(this.shadow.activeElement||document.activeElement!==document.body&&document.activeElement!==this.shadow.host)return;
+     const controls=[...this.shadow.querySelectorAll<HTMLElement>('[data-nsp-tray] [data-nsp-control]')];
+     const control=controls.find(node=>node.dataset.nspControl===dataControlFocusId&&node.getClientRects().length);
+     const target=control&&(this.visibleFocusTarget(control)||control);
+     if(target?.isConnected&&target.getClientRects().length&&!target.matches(':disabled,[aria-disabled=true]')&&!target.closest('[inert],[hidden]'))
+      target.focus({preventScroll:true});
+    }));
+   }else if(kind==='confirm'&&(presentation==='reset-image-library'||presentation==='delete-selected-images')&&valid&&value===false){
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+     if(this.disposed||serial!==this.interactionSerial||this.interaction||route!==this.engine.route||this.engine.workspace!==owner)return;
+     if(this.shadow.activeElement||document.activeElement!==document.body&&document.activeElement!==this.shadow.host)return;
+     const action=presentation==='reset-image-library'?'reset':'delete';
+     const original=this.shadow.querySelector<HTMLElement>('[data-v222-explorer] [data-v222-action="'+action+'"]');
+     const target=original&&(this.visibleFocusTarget(original)||original);
+     if(target?.isConnected&&target.getClientRects().length&&!target.matches(':disabled,[aria-disabled=true]')&&!target.closest('[inert],[hidden]'))target.focus({preventScroll:true});
+    }));
+   }else if(trigger&&(value===null||(workspaceReset||componentDraftDelete||layerDelete||dataDelete&&valid)&&value===false))requestAnimationFrame(()=>{
     if(this.disposed||serial!==this.interactionSerial||this.interaction||route!==this.engine.route)return;
     // Modal focus is retargeted to the outer shadow host. Restore only after
     // teardown and only if no intervening user or host action owns focus.
@@ -329,7 +366,7 @@ export class PortfolioRuntime {
    MutationObserver:class extends MutationObserver{constructor(callback:MutationCallback){super(callback);observers.push(this);}},
    ResizeObserver:class extends ResizeObserver{constructor(callback:ResizeObserverCallback){super(callback);observers.push(this);}},
    bind:(bindings:Record<string,any>)=>{runtime.bindings=bindings;runtime.bindActions(globals);},changed:runtime.changed,
-   ui:{reactQuery:true,printHardError:(count:number,kind:string|undefined,detail:string)=>runtime.notifications.error(printHardErrorText(count,kind,detail)),restoreEditorKeyboardFocus:()=>runtime.restoreEditorKeyboardFocus(),info:(text:string)=>runtime.notifications.info(t(text)),recoveryText:(fa:string,en:string)=>isEnglish()?en:fa,alert:globals.alert,success:notifySuccess,confirm:globals.confirm,prompt:globals.prompt,promptAsync:(title:string,value?:string,options?:{localizedMessage?:Readonly<{en:string;fa:string}>})=>runtime.requestInteraction('prompt',title,value,undefined,false,options?.localizedMessage),promptDefaultName:(title:string,value:string,templateParentId?:string|null)=>runtime.requestInteraction('prompt',title,value,undefined,true,undefined,templateParentId),projectFormText,templateWorkflowText,confirmAsync:(title:string,options?:{intent?:'normal';localizedMessage?:Readonly<{en:string;fa:string}>;portfolioExportFocusKey?:string})=>runtime.requestInteraction('confirm',title,'',options?.intent,false,options?.localizedMessage,undefined,options?.portfolioExportFocusKey)},window:win,document:doc,location,
+   ui:{reactQuery:true,printHardError:(count:number,kind:string|undefined,detail:string)=>runtime.notifications.error(printHardErrorText(count,kind,detail)),restoreEditorKeyboardFocus:()=>runtime.restoreEditorKeyboardFocus(),info:(text:string)=>runtime.notifications.info(t(text)),recoveryText:(fa:string,en:string)=>isEnglish()?en:fa,alert:globals.alert,success:notifySuccess,confirm:globals.confirm,prompt:globals.prompt,promptAsync:(title:string,value?:string,options?:{localizedMessage?:Readonly<{en:string;fa:string}>})=>runtime.requestInteraction('prompt',title,value,undefined,false,options?.localizedMessage),promptDefaultName:(title:string,value:string,templateParentId?:string|null)=>runtime.requestInteraction('prompt',title,value,undefined,true,undefined,templateParentId),projectFormText,templateWorkflowText,confirmAsync:(title:string,options?:{intent?:'normal';presentation?:'delete-component-draft'|'delete-hotel-context'|'delete-layer'|'reset-image-library'|'delete-selected-images'|'delete-data-entry'|'delete-data-control'|'delete-page-number';localizedMessage?:Readonly<{en:string;fa:string}>;portfolioExportFocusKey?:string;dataControlFocusId?:string})=>runtime.requestInteraction('confirm',title,'',options?.intent,false,options?.localizedMessage,undefined,options?.portfolioExportFocusKey,options?.presentation,options?.dataControlFocusId)},window:win,document:doc,location,
    canNavigate:(_destination:string)=>{if(runtime.navigationBlocked||runtime.interaction){runtime.notify('ابتدا ویرایش یا پنجرهٔ باز را ذخیره یا با انصراف صریح ببندید.');return false;}return true;},
   };
   for(const key of ['setTimeout','clearTimeout','setInterval','clearInterval','requestAnimationFrame','cancelAnimationFrame','MutationObserver','ResizeObserver','localStorage','sessionStorage'])own[key]=(environment as any)[key];
@@ -396,5 +433,5 @@ export class PortfolioRuntime {
  }
  get screen(){return this.shadow.getElementById('app') as HTMLElement;}
  get auxiliary(){return [...this.body.children].filter((el):el is HTMLElement=>el instanceof HTMLElement&&[this.head,this.source,this.reactHost,this.portals,this.printHost].every(host=>host!==el)) as HTMLElement[];}
- dispose(){if(this.disposed)return;this.disposed=true;const clean=(fn:()=>void)=>{try{fn();}catch{console.error('Portfolio module cleanup step failed.');}};clean(()=>this.engine?.dispose());for(const request of this.requests)clean(()=>request.abort());this.requests.clear();this.cleanups.reverse().forEach(clean);this.cleanups=[];this.objectUrls.forEach(u=>clean(()=>URL.revokeObjectURL(u)));this.objectUrls.clear();this.listeners.clear();this.eventWrappers.clear();this.rawStyles.clear();if(this.shadow.fullscreenElement===this.body)void document.exitFullscreen().catch(()=>{});this.body.remove();}
+ dispose(){if(this.disposed)return;this.disposed=true;this.startupNotifications=[];const clean=(fn:()=>void)=>{try{fn();}catch{console.error('Portfolio module cleanup step failed.');}};clean(()=>this.engine?.dispose());for(const request of this.requests)clean(()=>request.abort());this.requests.clear();this.cleanups.reverse().forEach(clean);this.cleanups=[];this.objectUrls.forEach(u=>clean(()=>URL.revokeObjectURL(u)));this.objectUrls.clear();this.listeners.clear();this.eventWrappers.clear();this.rawStyles.clear();if(this.shadow.fullscreenElement===this.body)void document.exitFullscreen().catch(()=>{});this.body.remove();}
 }

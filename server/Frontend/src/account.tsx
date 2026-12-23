@@ -31,14 +31,19 @@ function Account({en}:{en:boolean}){
  },[en,form]);
  const [signoutOpen,setSignoutOpen]=useState(false);
  const signoutTrigger=useRef<HTMLButtonElement|null>(null),returnSignoutFocus=useRef(false);
+ const signoutCancel=useRef<HTMLButtonElement>(null);
  useLayoutEffect(()=>{
   if(!signoutOpen)return;
   // rc-dialog checks focus in the outer document, where shadow focus is
   // reported as the host. Cycle only this account modal's real tab stops.
   const cycle=(event:KeyboardEvent)=>{
-   if(event.key!=='Tab'||event.altKey||event.ctrlKey||event.metaKey||event.defaultPrevented)return;
+   if(event.altKey||event.ctrlKey||event.metaKey||event.defaultPrevented)return;
    const dialog=portals.querySelector<HTMLElement>('[role="dialog"]');
    if(!dialog?.getClientRects().length)return;
+   // The opener can still own focus as the new modal enters. Escape is
+   // cancellation only, never logout; scope it to this open account dialog.
+   if(event.key==='Escape'){event.preventDefault();event.stopPropagation();dismissSignout();return;}
+   if(event.key!=='Tab')return;
    const stops=[...dialog.querySelectorAll<HTMLElement>('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]')].filter(el=>
     el.tabIndex>=0&&el.getClientRects().length>0&&!el.matches(':disabled,[aria-disabled="true"]')&&
     !el.closest('[hidden],[inert],[aria-hidden="true"]')&&getComputedStyle(el).visibility==='visible');
@@ -49,7 +54,7 @@ function Account({en}:{en:boolean}){
   };
   window.addEventListener('keydown',cycle,true);
   return ()=>window.removeEventListener('keydown',cycle,true);
- },[signoutOpen]);
+ },[signoutOpen,busy]);
 
  function dismissSignout(){
   if(busy)return;
@@ -86,9 +91,12 @@ function Account({en}:{en:boolean}){
    signoutTrigger.current=event.currentTarget instanceof HTMLButtonElement?event.currentTarget:null;returnSignoutFocus.current=false;setSignoutOpen(true);
   }}>{t('خروج')}</Button>
   <Modal open={signoutOpen} title={t('از حساب کاربری خارج شوید؟')} getContainer={()=>portals}
-   maskClosable={false} focusTriggerAfterClose={false} afterOpenChange={restoreSignoutFocus}
-   onCancel={dismissSignout} onOk={()=>{setSignoutOpen(false);void logout();}}
-   okText={t('خروج')} cancelText={t('انصراف')} okButtonProps={{danger:true}}/></Space>}
+   maskClosable={false} closable={{'aria-label':en?'Close':'بستن'}} transitionName="" maskTransitionName=""
+   focusTriggerAfterClose={false} afterOpenChange={open=>{if(open)signoutCancel.current?.focus({preventScroll:true});else restoreSignoutFocus(false);}}
+   onCancel={dismissSignout} footer={[
+    <Button key="cancel" ref={signoutCancel} autoFocus onClick={dismissSignout}>{t('انصراف')}</Button>,
+    <Button key="signout" type="primary" danger disabled={busy} onClick={()=>{setSignoutOpen(false);void logout();}}>{t('خروج')}</Button>
+   ]}/></Space>}
  </main>;
 }
 const styleCache=createCache();

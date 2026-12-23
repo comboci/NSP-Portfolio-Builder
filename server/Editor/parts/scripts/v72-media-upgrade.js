@@ -91,12 +91,16 @@ M.references=function(id){let count=0;const seen=new WeakSet();function visit(x)
  };
  M.bulkRemove=async function(ids){
   if(busy||!v329CanMutate())return false;
-  const targets=new Set(ids),items=list(),allowed=items.filter(a=>targets.has(a.id)&&M.references(a.id)===0);
+  const owner=state,targets=new Set(ids),items=list(),allowed=items.filter(a=>targets.has(a.id)&&M.references(a.id)===0);
   const blocked=items.filter(a=>targets.has(a.id)&&M.references(a.id)>0);
   if(!allowed.length){alert('تصاویر انتخاب‌شده در پروژه استفاده شده‌اند و قابل حذف نیستند.');return false;}
-  if(!confirm(allowed.length+' تصویر از کتابخانهٔ این پروژه حذف شود؟'+(blocked.length?' '+blocked.length+' تصویر استفاده‌شده باقی می‌ماند.':'')))return false;
-  const owner=state,before=clone(items),idsToDelete=new Set(allowed.map(a=>a.id)),albumBefore=albumRows(owner);busy=true;
+  const count=new Intl.NumberFormat('fa'),fa=count.format(allowed.length)+' تصویر از کتابخانهٔ این پروژه حذف شود؟'+(blocked.length?' '+count.format(blocked.length)+' تصویر استفاده‌شده باقی می‌ماند.':''),
+   en='Delete '+allowed.length+(allowed.length===1?' image':' images')+' from this project’s private library?'+(blocked.length?' '+blocked.length+(blocked.length===1?' image in use will be kept.':' images in use will be kept.'):'');
+  busy=true;
   try{
+   const accepted=V.ui?.confirmAsync?await V.ui.confirmAsync(fa,{presentation:'delete-selected-images',localizedMessage:{fa,en}}):V.ui?.reactQuery?false:confirm(fa);
+   if(!accepted||state!==owner||list()!==items||!v329CanMutate()||allowed.some(a=>M.references(a.id)>0))return false;
+   const before=clone(items),idsToDelete=new Set(allowed.map(a=>a.id)),albumBefore=albumRows(owner);
    owner.imageLibrary=items.filter(a=>!idsToDelete.has(a.id));putMemberships(owner,albumBefore,idsToDelete);
    const ok=await changed(owner,before,{after:()=>window.v77ClearImageSelection?.(),albumBefore,removed:idsToDelete});
    if(ok&&blocked.length)alert(blocked.length+' تصویر استفاده‌شده حذف نشد.');
@@ -113,13 +117,15 @@ M.references=function(id){let count=0;const seen=new WeakSet();function visit(x)
   const protectedCount=privateBefore.filter(asset=>priv.has(asset.id)).length-allowed.length;
   const publicCount=publicBefore.filter(asset=>pub.has(asset.id)&&!asset.catalogArchived).length;
   if(!publicCount)return false;
-  const summary=publicCount+' تصویر عمومی فقط از فهرست پنهان می‌شود و اصل آن حفظ می‌شود. '+allowed.length+' تصویر خصوصی حذف می‌شود.'+
-     (protectedCount?' '+protectedCount+' تصویر خصوصیِ در حال استفاده باقی می‌ماند.':'');
-  if(!confirm(summary+' ادامه می‌دهید؟'))return false;
-  if(state!==owner||list()!==privateBefore||publicList()!==publicBefore||!v329CanMutate())return false;
-  const removeIds=new Set(allowed.map(asset=>asset.id));
+  const count=new Intl.NumberFormat('fa'),fa=count.format(publicCount)+' تصویر عمومی فقط از فهرست پنهان می‌شود و اصل آن حفظ می‌شود. '+count.format(allowed.length)+' تصویر خصوصی حذف می‌شود.'+
+     (protectedCount?' '+count.format(protectedCount)+' تصویر خصوصیِ در حال استفاده باقی می‌ماند.':'')+' ادامه می‌دهید؟',
+   en=publicCount+(publicCount===1?' public image will be hidden from the list; its original will be preserved. ':' public images will be hidden from the list; their originals will be preserved. ')+allowed.length+(allowed.length===1?' private image will be deleted.':' private images will be deleted.')+
+     (protectedCount?' '+protectedCount+(protectedCount===1?' private image in use will be kept.':' private images in use will be kept.'):'')+' Continue?';
   busy=true;
   try{
+   const accepted=V.ui?.confirmAsync?await V.ui.confirmAsync(fa,{presentation:'delete-selected-images',localizedMessage:{fa,en}}):V.ui?.reactQuery?false:confirm(fa);
+   if(!accepted||state!==owner||list()!==privateBefore||publicList()!==publicBefore||!v329CanMutate()||allowed.some(asset=>M.references(asset.id)>0))return false;
+   const removeIds=new Set(allowed.map(asset=>asset.id));
    owner.globalImageLibrary=publicBefore.map(asset=>pub.has(asset.id)&&!asset.catalogArchived?{...asset,catalogArchived:true}:asset);
    if(removeIds.size){owner.imageLibrary=privateBefore.filter(asset=>!removeIds.has(asset.id));putMemberships(owner,albumBefore,removeIds);}
    const entry=historyEntry(privateBefore,captureMemberships(albumBefore,removeIds));
@@ -472,7 +478,7 @@ function ge08Form(part,off){
   '<label>آلفا <input type="number" min="0" max="1" step="any" value="'+s.opacity+'" data-ge08-opacity '+onlyKnown+'></label>'+
   '<button class="btn" type="button" data-ge08-action="delete-stop" '+(g.stops.length<=2?'disabled':onlyKnown)+' aria-label="حذف ایستگاه '+(i+1)+'">−</button></div>';
  return '<details class="ge08-panel no-print" data-ge08-panel><summary>Image Editor · رنگ / Gradient و Crop دقیق</summary>'+
-  '<label>پیش‌تنظیم <select data-ge08-field="preset" '+d+'><option value="">دستی</option><option value="neutral">خنثی</option><option value="mono">تک‌رنگ</option><option value="warm">گرم</option><option value="crisp">واضح</option></select></label>'+
+  '<label>پیش‌تنظیم <select aria-label="پیش‌تنظیم" data-ge08-field="preset" '+d+'><option value="">دستی</option><option value="neutral">خنثی</option><option value="mono">تک‌رنگ</option><option value="warm">گرم</option><option value="crisp">واضح</option></select></label>'+
   number('hueRotate','چرخش فام (°)',e.hueRotate||0,-180,180)+
   '<div class="ge08-crop">'+[['cropX','Crop X %',0,99],['cropY','Crop Y %',0,99],['cropW','عرض Crop %',1,100],['cropH','ارتفاع Crop %',1,100]]
    .map(([k,n,lo,hi])=>number(k,n,e[k],lo,hi)).join('')+'</div>'+
@@ -489,8 +495,9 @@ function ge08Read(panel,part){
  const current=settings(part),value=key=>panel.querySelector('[data-ge08-field="'+key+'"]')?.valueAsNumber;
  const e={...current};
  const x=value('cropX'),y=value('cropY'),w=value('cropW'),h=value('cropH'),hue=value('hueRotate');
- if(![x,y,w,h,hue].every(Number.isFinite)||x<0||x>99||y<0||y>99||w<1||h<1||x+w>100||y+h>100||hue< -180||hue>180)
-  throw Error('محدودهٔ Crop باید داخل ۱۰۰٪ تصویر و فام بین ۱۸۰- و ۱۸۰ باشد.');
+ if(![x,y,w,h].every(Number.isFinite)||x<0||x>99||y<0||y>99||w<1||h<1||x+w>100||y+h>100)
+  throw Error('محدودهٔ برش باید کاملاً داخل تصویر باشد.');
+ if(!Number.isFinite(hue)||hue< -180||hue>180)throw Error('زاویهٔ فام باید بین منفی ۱۸۰ و مثبت ۱۸۰ درجه باشد.');
  const preset=ge08Tones[panel.querySelector('[data-ge08-field="preset"]')?.value];
  if(preset)Object.assign(e,preset);
  Object.assign(e,{cropX:x,cropY:y,cropW:w,cropH:h,hueRotate:preset?preset.hueRotate:hue});
@@ -513,6 +520,17 @@ function ge08Compare(part,pending){
   '<figure><div>'+before+'</div><figcaption>اصل (Fit، بدون افکت)</figcaption></figure>'+
   '<figure><div>'+after+'</div><figcaption>پیشنهاد در کادر</figcaption></figure></div>'+
   '<form method="dialog"><button class="btn">بستن</button></form>';
+ // Fit each comparison frame to the same document aspect ratio. The
+ // ordinary editor frame still uses its actual dimensions; these are previews.
+ const width=Math.max(1,Number(part.w)||220),height=Math.max(1,Number(part.h)||150),ratio=width/height;
+ if(Number.isFinite(ratio)&&ratio>0){
+  for(const preview of dialog.querySelectorAll('.ge08-compare > figure > div')){
+   preview.style.width='min(100%, '+(320*ratio)+'px, '+(45*ratio)+'vh)';
+   preview.style.height='auto';preview.style.aspectRatio=width+' / '+height;preview.style.marginInline='auto';
+   const vector=preview.querySelector('svg[role="img"][viewBox]');
+   if(vector)vector.setAttribute('preserveAspectRatio','xMidYMid meet');
+  }
+ }
  document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});
  try{dialog.showModal();}catch(error){dialog.remove();throw error;}
 }
@@ -528,9 +546,18 @@ document.addEventListener('click',event=>{
    if(action==='delete-stop'){if(stops.children.length>2)button.closest('[data-ge08-stop]').remove();}
    else if(stops.children.length<8){
     const row=stops.lastElementChild.cloneNode(true);
+    // A live translated row can be cloned. Restore only generated label
+    // text before insertion so the existing locale bridge tracks its source.
+    for(const [field,caption] of [['color','رنگ '],['position','موقعیت % '],['opacity','آلفا ']]){
+     const label=row.querySelector('[data-ge08-'+field+']')?.closest('label');
+     if(label?.firstChild?.nodeType===3)label.firstChild.data=caption;
+    }
     row.querySelector('[data-ge08-position]').value='100';stops.append(row);
    }
-   stops.querySelectorAll('button').forEach(b=>b.disabled=stops.children.length<=2);
+   Array.from(stops.children).forEach((row,index)=>{
+    const remove=row.querySelector('[data-ge08-action="delete-stop"]');
+    if(remove){remove.disabled=stops.children.length<=2;remove.setAttribute('aria-label','حذف ایستگاه '+(index+1));}
+   });
    panel.querySelector('[data-ge08-action="add-stop"]').disabled=stops.children.length>=8;
    return;
   }

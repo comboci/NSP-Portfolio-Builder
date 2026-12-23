@@ -21,8 +21,8 @@
   return clip?.owner===state&&(portfolioId===undefined||clip.portfolioId===portfolioId)?clip.page:null;
  };
  const pageMenuText={
-  fa:{rename:'تغییر نام صفحه…',template:'انتخاب قالب از کتابخانه…',clipboardCopy:'کپی برای چسباندن در محل دیگر',orientation:'حالت کاغذ',portrait:'عمودی',landscape:'افقی',paper:'اندازه کاغذ',actions:'عملیات صفحه',copyLabel:'کپی صفحه در زیر صفحهٔ اصلی',copy:'کپی',cutLabel:'برش صفحه',cut:'برش',pasteLabel:'چسباندن صفحه بعد از این صفحه',paste:'چسباندن',deleteLabel:'حذف صفحه',delete:'حذف'},
-  en:{rename:'Rename page…',template:'Choose template from library…',clipboardCopy:'Copy to paste elsewhere',orientation:'Paper orientation',portrait:'Portrait',landscape:'Landscape',paper:'Paper size',actions:'Page actions',copyLabel:'Copy page below original',copy:'Copy',cutLabel:'Cut page',cut:'Cut',pasteLabel:'Paste page after this page',paste:'Paste',deleteLabel:'Delete page',delete:'Delete'}
+  fa:{rename:'تغییر نام صفحه…',template:'انتخاب قالب از کتابخانه…',clipboardCopy:'کپی برای چسباندن در محل دیگر',writingDirection:'جهت نوشتار صفحه',ltr:'چپ به راست',rtl:'راست به چپ',orientation:'حالت کاغذ',portrait:'عمودی',landscape:'افقی',paper:'اندازه کاغذ',actions:'عملیات صفحه',copyLabel:'کپی صفحه در زیر صفحهٔ اصلی',copy:'کپی',cutLabel:'برش صفحه',cut:'برش',pasteLabel:'چسباندن صفحه بعد از این صفحه',paste:'چسباندن',deleteLabel:'حذف صفحه',delete:'حذف'},
+  en:{rename:'Rename page…',template:'Choose template from library…',clipboardCopy:'Copy to paste elsewhere',writingDirection:'Page direction',ltr:'Left to right',rtl:'Right to left',orientation:'Paper orientation',portrait:'Portrait',landscape:'Landscape',paper:'Paper size',actions:'Page actions',copyLabel:'Copy page below original',copy:'Copy',cutLabel:'Cut page',cut:'Cut',pasteLabel:'Paste page after this page',paste:'Paste',deleteLabel:'Delete page',delete:'Delete'}
  };
  document.addEventListener('contextmenu',e=>{
   const card=e.target.closest?.('.v85-page-item[data-v85-page]');
@@ -31,10 +31,10 @@
   const pageId=card.dataset.v85Page,current=state.pages.find(p=>p.id===pageId);
   v235MenuScope={owner:state,portfolioId:state.activePortfolioId,page:current};
   const style=current.locked&&current.snapshot?.v13?(current.snapshot.style||{}):(current.pageStyleOverrides||{});
-  const orientation=style.orientation==='landscape'?'landscape':'portrait',paper=V.pageSize(style).paper;
+  const orientation=style.orientation==='landscape'?'landscape':'portrait',paper=V.pageSize(style).paper,writingDirection=style.writingDirection==='ltr'?'ltr':'rtl';
   const disabled=current.locked||current.contentLocked?'disabled':'';
   menu=document.createElement('div');menu.className='v223-page-context v235-page-context no-print';
-  menu.setAttribute('role','menu');
+  menu.setAttribute('role','menu');menu.dataset.v236X=String(e.clientX);menu.dataset.v236Y=String(e.clientY);
   const lang=(document.body.getAttribute('lang')||'').toLowerCase().startsWith('en')?'en':'fa';
   const labels=pageMenuText[lang];
   menu.lang=lang;menu.dir=lang==='en'?'ltr':'rtl';
@@ -49,7 +49,9 @@
    pageAction('rename',labels.rename,disabled)+
    pageAction('template',labels.template)+
    pageAction('clipboard-copy',labels.clipboardCopy)+
-   '<div class="v244-page-menu-heading">'+html(labels.orientation)+'</div><div class="v283-option-row v283-orientation" role="group" aria-label="'+html(labels.orientation)+'">'+
+   '<div class="v244-page-menu-heading">'+html(labels.writingDirection)+'</div><div class="v283-option-row v283-orientation" role="group" aria-label="'+html(labels.writingDirection)+'">'+
+   [['ltr',labels.ltr],['rtl',labels.rtl]].map(([v,label])=>option('writing-direction',v,label,writingDirection===v)).join('')+
+   '</div><div class="v244-page-menu-heading">'+html(labels.orientation)+'</div><div class="v283-option-row v283-orientation" role="group" aria-label="'+html(labels.orientation)+'">'+
    [['portrait',labels.portrait],['landscape',labels.landscape]].map(([v,label])=>option('orientation',v,label,orientation===v)).join('')+
    '</div><div class="v244-page-menu-heading">'+html(labels.paper)+'</div><div class="v283-option-row v283-paper" role="group" aria-label="'+html(labels.paper)+'">'+
    ['A4','A5','A3'].map(v=>option('paper',v,v,paper===v)).join('')+'</div>'+
@@ -68,12 +70,13 @@
   menuItems()[0]?.focus({preventScroll:true});
  });
  document.addEventListener('pointerdown',e=>{
-  if(menu&&!menu.contains(e.target))close();
+  if(menu&&!menu.contains(e.target)&&!e.target.closest?.('[data-pb-page-context-menu]'))close();
  },true);
  async function v244ApplyPageFormat(id,action,value){
-  const field=action==='paper'?'paperSize':action==='orientation'?'orientation':null;
+  const field=action==='paper'?'paperSize':action==='orientation'?'orientation':action==='writing-direction'?'writingDirection':null;
   if(!field||(field==='paperSize'&&!['A3','A4','A5'].includes(value))||
-     (field==='orientation'&&!['portrait','landscape'].includes(value)))return false;
+     (field==='orientation'&&!['portrait','landscape'].includes(value))||
+     (field==='writingDirection'&&!['ltr','rtl'].includes(value)))return false;
   const page=state.pages?.find(p=>p.id===id);
   if(!page)return false;
   if(page.locked||page.contentLocked){alert('ابتدا قفل این صفحه را باز کنید.');return false;}
@@ -85,7 +88,7 @@
  document.addEventListener('click',async e=>{
   const btn=e.target.closest?.('[data-v235-page-action]');
   if(!btn){
-   if(menu&&!e.target.closest?.('.v223-page-context'))close();
+   if(menu&&!e.target.closest?.('.v223-page-context,[data-pb-page-context-menu]'))close();
    return;
   }
   e.preventDefault();e.stopPropagation();
@@ -96,7 +99,7 @@
   if(!source||!scope||scope.owner!==state||scope.portfolioId!==state.activePortfolioId||scope.page!==source||
      tab!=='visual'||V.pageEditScope!=='project')return;
   if(action==='rename'){await V.editor.renamePage(id);return;}
-  if(action==='orientation'||action==='paper'){await v244ApplyPageFormat(id,action,btn.dataset.v244Value);return;}
+  if(action==='orientation'||action==='paper'||action==='writing-direction'){await v244ApplyPageFormat(id,action,btn.dataset.v244Value);return;}
   if(action==='template'){V.templateChooser?.open(id);return;}
   if(action==='copy'){await V.duplicatePageAfter(id);return;}
   if(action==='clipboard-copy'||action==='cut'){
@@ -128,7 +131,7 @@
     if(!from||!to||toPages!==owner.pages||!toPages.includes(source)||original!==clip.source||
        JSON.stringify(original)!==JSON.stringify(clip.page)||original.locked||original.contentLocked||
        V.textFlow?.hasRecovery?.(original)||fromPages.some(p=>p.flowGenerated?.sourcePageId===original.id))
-     return alert('صفحه یا پورتفولیوی مبدأ تغییر کرده است؛ انتقال انجام نشد. دوباره Cut را انتخاب کنید.');
+     return alert('صفحه یا پورتفولیوی مبدأ تغییر کرده است؛ انتقال انجام نشد. دوباره «برش» را انتخاب کنید.');
     if(from===to&&original===source)return alert('برای انتقال، صفحهٔ مقصد دیگری را انتخاب کنید.');
     const remaining=fromPages.filter(p=>p!==original),next=from===to?remaining:toPages.slice();
     const position=next.indexOf(source);if(position<0)return;
@@ -186,7 +189,7 @@
   if(itemRect.top<menuRect.top)menu.scrollTop+=itemRect.top-menuRect.top;
   else if(itemRect.bottom>menuRect.bottom)menu.scrollTop+=itemRect.bottom-menuRect.bottom;
  }
- document.addEventListener('scroll',e=>{if(menu&&!menu.contains(e.target))close();},true);
+ document.addEventListener('scroll',e=>{if(menu&&!menu.contains(e.target)&&!e.target.closest?.('[data-pb-page-context-menu]'))close();},true);
  const sheet=document.createElement('style');sheet.id='v223-page-context-style';
  sheet.textContent=`
  .v223-page-context{position:fixed;z-index:2147482000;background:#fff;border:1px solid #b6d1c5;

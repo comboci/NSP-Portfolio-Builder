@@ -30,22 +30,22 @@
  const overrideKeys=['visible','color','fontSize','fontWeight','background'];
  function cleanOverrides(items,slots,useLayout){
   if(items==null)return [];
-  if(!Array.isArray(items)||items.length>128||useLayout!==false&&items.length)throw Error('Override برای جایگاه‌های ثابت معتبر است.');
+  if(!Array.isArray(items)||items.length>128||useLayout!==false&&items.length)throw Error('تنظیم اختصاصی نمونه فقط برای جایگاه‌های ثابت معتبر است.');
   const available=new Map(slots.map(s=>[s.id,s])),seen=new Set(),out=[];
   for(const item of items){
    const slot=available.get(item?.slotId),values=item?.values;
-   if(!slot||seen.has(item.slotId)||!values||typeof values!=='object'||Array.isArray(values))throw Error('جایگاه Override معتبر نیست.');
+   if(!slot||seen.has(item.slotId)||!values||typeof values!=='object'||Array.isArray(values))throw Error('جایگاهِ تنظیم اختصاصی نمونه معتبر نیست.');
    seen.add(item.slotId);const valid={};
    for(const [key,value] of Object.entries(values)){
-    if(!overrideKeys.includes(key))throw Error('ویژگی Override پشتیبانی نمی‌شود.');
+    if(!overrideKeys.includes(key))throw Error('این ویژگی برای تنظیم اختصاصی نمونه پشتیبانی نمی‌شود.');
     if(key==='visible'){
      if(typeof value!=='boolean')throw Error('نمایش جایگاه باید درست/نادرست باشد.');
     }else if(key==='fontSize'){
-     if(slot.type!=='text'||!Number.isFinite(value)||value<6||value>300)throw Error('اندازهٔ متن Override معتبر نیست.');
+     if(slot.type!=='text'||!Number.isFinite(value)||value<6||value>300)throw Error('اندازهٔ متنِ تنظیم اختصاصی نمونه معتبر نیست.');
     }else if(key==='fontWeight'){
-     if(slot.type!=='text'||!['normal','bold'].includes(value))throw Error('ضخامت متن Override معتبر نیست.');
+     if(slot.type!=='text'||!['normal','bold'].includes(value))throw Error('ضخامت متنِ تنظیم اختصاصی نمونه معتبر نیست.');
     }else if(typeof value!=='string'||!/^#[0-9a-f]{6}$/i.test(value)||key==='color'&&slot.type!=='text'){
-     throw Error('رنگ Override معتبر نیست.');
+     throw Error('رنگِ تنظیم اختصاصی نمونه معتبر نیست.');
     }
     valid[key]=value;
    }
@@ -123,7 +123,7 @@
  }
  function describeDiff(diff,english=false){
   const describe=x=>x.role||x.id||'—',comma=english?', ':'، ';
-  const frameLabelsFa={width:'عرض',height:'ارتفاع'};
+  const frameLabelsFa={width:'عرض',height:'ارتفاع',name:'نام'};
   const frame=diff.frame.map(x=>!english&&Object.hasOwn(frameLabelsFa,x)?frameLabelsFa[x]:x);
   const lines=['v'+diff.beforeVersion+' → v'+diff.afterVersion,
    (english?'Frame changes: ':'تغییر کادر: ')+(frame.join(comma)||'—'),
@@ -132,8 +132,9 @@
   for(const row of diff.changed)lines.push(describe(row.after)+': '+[...row.geometry,...row.fields,row.orderChanged?(english?'Order':'ترتیب'):''].filter(Boolean).join(comma));
   return lines.join('\n');
  }
- function showDetails(title,body,english=false){
+ function showDetails(title,body,english=false,revisionCompareId){
   const dialog=document.createElement('dialog');dialog.className='nsp-g05-dialog no-print';dialog.dir=english?'ltr':'rtl';
+  if(revisionCompareId)dialog.dataset.pbRevisionCompareId=revisionCompareId;
   const h=document.createElement('h3');h.textContent=title;
   const report=document.createElement('pre');report.textContent=body;
   const close=document.createElement('button');close.className='btn';close.textContent=english?'Close':'بستن';close.onclick=()=>dialog.close();
@@ -146,7 +147,7 @@
   const b=document.querySelector('[data-nsp-def-row="'+CSS.escape(id)+'"] [data-nsp-compare-version]');
   const older=prior.find(v=>String(v.nspVersion)===b?.value)||prior[0];
   const english=document.body.lang==='en';
-  showDetails((english?'Compare revisions: ':'مقایسهٔ نسخه‌های ')+reportName(d,english),describeDiff(revisions.compare(older,d),english),english);return true;
+  showDetails((english?'Compare revisions: ':'مقایسهٔ نسخه‌های ')+reportName(d,english),describeDiff(revisions.compare(older,d),english),english,d.id);return true;
  }
  function instanceTools(o){
   const tools=document.createElement('details');tools.className='nsp-g05-tools';
@@ -164,28 +165,37 @@
    tools.append(s,compare,apply);
   }
   if(o.nspUseLayout===false){
-   const s=document.createElement('select');s.dataset.nspOverrideSlot='';s.setAttribute('aria-label','جایگاه برای Override');
+   const s=document.createElement('select');s.dataset.nspOverrideSlot='';s.setAttribute('aria-label','جایگاه تنظیم اختصاصی نمونه');
    for(const slot of o.nspSlots||[])s.add(new Option(slot.nspField||slot.name||slot.id,slot.id));
-   const k=document.createElement('select');k.dataset.nspOverrideKey='';k.setAttribute('aria-label','ویژگی Override');
+   const k=document.createElement('select');k.dataset.nspOverrideKey='';k.setAttribute('aria-label','ویژگی تنظیم اختصاصی نمونه');
    for(const [id,label] of Object.entries({visible:'نمایش (true/false)',color:'رنگ متن (#RRGGBB)',fontSize:'اندازهٔ متن (۶–۳۰۰)',fontWeight:'ضخامت (normal/bold)',background:'رنگ پس‌زمینه (#RRGGBB)'}))k.add(new Option(label,id));
-   const val=document.createElement('input');val.dataset.nspOverrideValue='';val.setAttribute('aria-label','مقدار Override');val.placeholder='مقدار، مثال: #087b80';
-   const apply=document.createElement('button');apply.className='btn';apply.type='button';apply.textContent='ثبت Override جایگاه';apply.dataset.nspUpgradeAction='override';
-   const reset=document.createElement('button');reset.className='btn';reset.type='button';reset.textContent='پاک‌کردن Override جایگاه';reset.dataset.nspUpgradeAction='reset';
-   const count=document.createElement('small');count.textContent=(o.nspSlotOverrides||[]).length+' جایگاه دارای Override است.';
+   const val=document.createElement('input');val.dataset.nspOverrideValue='';val.setAttribute('aria-label','مقدار تنظیم اختصاصی نمونه');val.placeholder='مقدار، مثال: #087b80';
+   const apply=document.createElement('button');apply.className='btn';apply.type='button';apply.textContent='ثبت تنظیم اختصاصی جایگاه';apply.dataset.nspUpgradeAction='override';
+   const reset=document.createElement('button');reset.className='btn';reset.type='button';reset.textContent='پاک‌کردن تنظیم اختصاصی جایگاه';reset.dataset.nspUpgradeAction='reset';
+   const count=document.createElement('small');count.textContent=(o.nspSlotOverrides||[]).length+' جایگاه دارای تنظیم اختصاصی است.';
    tools.append(s,k,val,apply,reset,count);
   }
   return tools;
  }
- function instanceAction(event){
+ let instanceConfirmationPending=false;
+ async function instanceAction(event){
   const b=event.target.closest('[data-nsp-upgrade-action]');
-  if(!b||b.disabled||b.closest('fieldset')?.disabled)return;
+  if(!b||b.disabled||b.closest('fieldset')?.disabled||instanceConfirmationPending)return;
   const tools=b.closest('.nsp-g05-tools'),o=V.editor.nspSelected?.();
   if(!tools||o?.type!=='nspComponent')return;
   event.preventDefault();
   try{
-   const mode=b.dataset.nspUpgradeAction,stamp=instanceStamp(o);
+   const mode=b.dataset.nspUpgradeAction,stamp=instanceStamp(o),context=V.mediaContext.capture();
+   const confirmInstance=async(fa,en)=>{
+    if(instanceConfirmationPending)return false;instanceConfirmationPending=true;
+    try{
+     const accepted=V.ui?.confirmAsync?await V.ui.confirmAsync(fa,{localizedMessage:{fa,en}}):V.ui?.reactQuery?false:confirm(fa);
+     return accepted===true&&V.mediaContext.matches(context);
+    }finally{instanceConfirmationPending=false;}
+   };
    if(mode==='link'){
-    if(confirm('سیاست نسخه فقط برای همین نمونه تغییر کند؟'))V.editor.nspUpgradeSelected({mode,stamp,value:b.value});
+    const value=b.value;
+    if(await confirmInstance('سیاست نسخه فقط برای همین نمونه تغییر کند؟','Change the revision policy for this instance only?'))V.editor.nspUpgradeSelected({mode,stamp,value});
     return;
    }
    if(mode==='override'||mode==='reset'){
@@ -199,8 +209,11 @@
    const current={id:o.nspDefinitionId,nspBase:o.nspBase,nspVersion:o.nspVersion,name:o.name,
     width:o.nspDesignSize.w,height:o.nspDesignSize.h,objects:o.nspSlots};
    if(mode==='compare'){showDetails('مقایسهٔ همین نمونه با تعریف منتشرشده',describeDiff(revisions.compare(current,target)));return;}
-   if(mode==='apply'&&confirm('فقط همین نمونه به '+target.name+' v'+target.nspVersion+' تغییر می‌کند. شناسه، کادر، هتل‌ها و تنظیمات محلی حفظ می‌شوند. ادامه؟'))
-    V.editor.nspUpgradeSelected({mode:'upgrade',stamp,id:target.id,version:target.nspVersion});
+   if(mode==='apply'){
+    const id=target.id,version=target.nspVersion,name=target.name;
+    if(await confirmInstance('فقط همین نمونه به '+name+' v'+version+' تغییر می‌کند. شناسه، کادر، هتل‌ها و تنظیمات محلی حفظ می‌شوند. ادامه؟','Update only this instance to '+name+' v'+version+'? Its identity, frame, hotels and local settings will be preserved.'))
+     V.editor.nspUpgradeSelected({mode:'upgrade',stamp,id,version});
+   }
   }catch(e){alert(String(e.message||e));}
  }
  function view(){
@@ -309,7 +322,15 @@
  async function remove(id){
   const d=custom().find(o=>o.id===id);if(isBuiltin(id)||!d||!allowed())return false;
   if(used(id)){alert('حذف تعریف مورد استفاده مجاز نیست؛ می‌توانید آن را غیرفعال کنید.');return false;}
-  if(!confirm('این تعریف حذف شود؟')||!await write(existing().filter(o=>o!==d)))return false;
+  const scopedDraft=tab===pane&&d.nspStatus==='draft'&&V.ui?.confirmAsync;
+  if(scopedDraft){
+   const owner=state;
+   const fa='پیش‌نویس «'+d.name+'» حذف شود؟ این عملیات قابل بازگشت نیست.';
+   const en='Delete the draft “'+d.name+'”? This cannot be undone.';
+   if(!await V.ui.confirmAsync(fa,{presentation:'delete-component-draft',localizedMessage:{en,fa}})||
+      state!==owner||tab!==pane||!allowed()||custom().find(o=>o.id===id)!==d||d.nspStatus!=='draft'||used(id))return false;
+  }else if(!confirm('این تعریف حذف شود؟'))return false;
+  if(!await write(existing().filter(o=>o!==d)))return false;
   render();return true;
  }
  async function saveDraft(stay=false,asCopy=false){

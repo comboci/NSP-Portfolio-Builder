@@ -4,14 +4,17 @@
  // RR-027 — two independently dockable tool areas, persisted by editor profile.
  const V=window.V13=window.V13||{};
  const PREF_KEY='nsp-portfolio-builder-dock-profiles';
- const ids=['properties','layers','history','toolbox'],sides=['left','right'];
+ const baseIds=['properties','layers','history','toolbox'],allIds=[...baseIds,'pages'],sides=['left','right'];
+ let ids=baseIds;
  const contexts=['template','page','component'];
- const shortNames={properties:'ویژگی‌ها',layers:'لایه‌ها',history:'تاریخچه',toolbox:'جعبه‌ابزار'};
+ const shortNames={properties:'ویژگی‌ها',layers:'لایه‌ها',history:'تاریخچه',toolbox:'جعبه‌ابزار',pages:'صفحات'};
+ let legacyPagesPinned=true;
+ try{const legacy=JSON.parse(localStorage.getItem('nsp-portfolio-builder:v283:right-docks')||'null');if(typeof legacy?.pages==='boolean')legacyPagesPinned=legacy.pages;}catch(error){}
  const defaultPrefs=()=>({
-  pinned:{properties:false,layers:false,history:false,toolbox:false},
-  side:{properties:'left',layers:'left',history:'left',toolbox:'left'},
-  visible:{properties:true,layers:true,history:true,toolbox:true},
-  activeBySide:{left:'properties',right:'layers'}
+  pinned:{properties:false,layers:false,history:false,toolbox:false,pages:legacyPagesPinned},
+  side:{properties:'left',layers:'left',history:'left',toolbox:'left',pages:'right'},
+  visible:{properties:true,layers:true,history:true,toolbox:true,pages:true},
+  activeBySide:{left:'properties',right:'pages'}
  });
  const profiles=Object.fromEntries(contexts.map(c=>[c,defaultPrefs()]));
  let prefs=profiles.page,dock=null,dragId=null;
@@ -20,7 +23,7 @@
   for(const context of contexts){
    const incoming=saved?.profiles?.[context],target=profiles[context];
    if(!incoming||typeof incoming!=='object')continue;
-   for(const id of ids){
+   for(const id of allIds){
     if(typeof incoming.pinned?.[id]==='boolean')target.pinned[id]=incoming.pinned[id];
     if(incoming.side?.[id]==='left'||incoming.side?.[id]==='right')
      target.side[id]=incoming.side[id];
@@ -29,10 +32,10 @@
    if(typeof incoming.pinned?.settings==='boolean')
     target.pinned.properties=incoming.pinned.settings||target.pinned.properties;
    const legacyActive=incoming.active==='settings'?'properties':incoming.active;
-   if(ids.includes(legacyActive))target.activeBySide.left=legacyActive;
+   if(allIds.includes(legacyActive))target.activeBySide.left=legacyActive;
    for(const side of sides){
     const active=incoming.activeBySide?.[side];
-    if(ids.includes(active))target.activeBySide[side]=active;
+    if(allIds.includes(active))target.activeBySide[side]=active;
    }
   }
  }catch(error){}
@@ -92,13 +95,14 @@
   const active=document.activeElement;
   if(frame&&active&&frame.contains(active)&&active.matches('input,textarea,select'))active.blur();
  }
+ function pageMenuOpen(frame){return frame?.dataset.v16Panel==='pages'&&!!document.querySelector('.v235-page-context,.v223-page-context,[data-pb-page-context-menu]');}
  function belongsToFrame(frame,target){
-  return frame.contains(target)||target?.closest?.('[data-font-owner]')?.dataset.fontOwner===frame.id;
+  return frame.contains(target)||target?.closest?.('[data-font-owner]')?.dataset.fontOwner===frame.id||!!(pageMenuOpen(frame)&&target?.closest?.('.v235-page-context,.v223-page-context,[data-pb-page-context-menu]'));
  }
  function closeFlyout(force){
   if(!dock?.flyout)return;
   const frame=dock.frames[dock.flyout];
-  if(!force&&(belongsToFrame(frame,document.activeElement)||frame.matches(':hover')||!document.hasFocus()))return;
+  if(!force&&(pageMenuOpen(frame)||belongsToFrame(frame,document.activeElement)||frame.matches(':hover')||!document.hasFocus()))return;
   if(force)commitFocusBeforeHiding(frame);
   dock.flyout=null;clearTimer();syncDock();
  }
@@ -149,6 +153,7 @@
   prefs.visible[id]=false;
   if(dock.flyout===id)dock.flyout=null;
   savePrefs();syncDock();
+  if(id==='pages'&&dock.emptyRestore&&!dock.emptyRestore.hidden)dock.emptyRestore.focus({preventScroll:true});
  }
  function movePanel(id,side){
   if(!dock||!ids.includes(id)||!sides.includes(side)||prefs.side[id]===side)return;
@@ -200,9 +205,16 @@
    group.hidden=!isVisible||!isPinned;group.dataset.active=String(isPinned&&active);
    tab.hidden=!isVisible||!isPinned;tab.setAttribute('aria-selected',String(isPinned&&active));
    tab.tabIndex=isPinned&&active?0:-1;
-   heading.hidden=isPinned;pin.hidden=isPinned&&!active;
-   const pinHost=isPinned&&active?group:heading;
+   // Every active frame has one full-width header, including when pinned.
+   // Tab captions remain navigation; controls never get clipped by the tab rail.
+   heading.hidden=false;pin.hidden=false;
+   const pinHost=heading;
    if(pin.parentNode!==pinHost)pinHost.appendChild(pin);
+   const add=dock.adds[id];
+   if(add){const companion=add.nextElementSibling?.matches('.pb-ant-island')?add.nextElementSibling:null;
+    add.hidden=isPinned&&!active;
+    if(add.parentNode!==pinHost){pinHost.insertBefore(add,pin);if(companion)pinHost.insertBefore(companion,pin);}
+   }
    edge.hidden=!isVisible||isPinned;edge.setAttribute('aria-expanded',String(!isPinned&&active));
    pin.setAttribute('aria-pressed',String(isPinned));
    pin.title=isPinned?'برداشتن سنجاق و جمع‌شدن خودکار':'سنجاق‌کردن و بازماندن پنل';
@@ -214,6 +226,23 @@
     move.setAttribute('aria-label',move.title);
    }
   }
+  if(dock.emptyRestore)dock.emptyRestore.hidden=prefs.visible.pages!==false;
+  keepActiveTabVisible();
+ }
+ function keepActiveTabVisible(){
+  const owner=dock;if(!owner||owner.tabScrollFrame)return;
+  owner.tabScrollFrame=requestAnimationFrame(()=>{
+   owner.tabScrollFrame=0;
+   if(dock!==owner||!owner.grid.isConnected)return;
+   for(const side of sides){
+    const strip=owner.sides[side].tabsBar,group=owner.tabGroups[prefs.activeBySide[side]];
+    if(!group||group.parentNode!==strip||group.hidden||strip.clientWidth<=0)continue;
+    const bounds=strip.getBoundingClientRect(),tabBounds=group.getBoundingClientRect();
+    // Scroll the tab strip only, not the document or the Designer canvas.
+    if(tabBounds.left<bounds.left)strip.scrollLeft+=tabBounds.left-bounds.left;
+    else if(tabBounds.right>bounds.right)strip.scrollLeft+=tabBounds.right-bounds.right;
+   }
+  });
  }
  function createArea(side){
   const root=document.createElement('aside');
@@ -246,20 +275,31 @@
  function mountDock(){
   clearDrag();clearHoverTimer();clearTimer();
   dock?.motions.forEach(({animation})=>{animation.onfinish=null;animation.cancel();});
-  dock=null;
+  dock=null;ids=baseIds;
   const inspector=document.querySelector('[data-v13-editor] .v13-inspector');
-  const grid=inspector?.closest('.v13-editor-grid');
-  if(!inspector||!grid)return;
-  const children=Array.from(inspector.children);
-  const details=ids.map(id=>children.find(node=>node.tagName==='DETAILS'&&node.dataset.v16Pane===id));
+  let grid=inspector?.closest('.v13-editor-grid');
+  const empty=V.pageEditScope==='project'&&!grid?document.querySelector('.v85-portfolio-layout > .v17-page-workspace > .v88-empty-pages'):null;
+  const layout=(grid||empty)?.closest('.v85-portfolio-layout');
+  const pages=V.pageEditScope==='project'?layout?.querySelector(':scope > .v85-sidebar, :scope > .v283-pages-slot > .v85-sidebar'):null;
+  if(!grid&&!(empty&&pages))return;
+  const children=inspector?Array.from(inspector.children):[];
+  const details=inspector?baseIds.map(id=>children.find(node=>node.tagName==='DETAILS'&&node.dataset.v16Pane===id)):[];
   if(details.some(detail=>!detail))return;
   const extraNodes=children.filter(node=>!details.includes(node));
+  const oldPagesSlot=pages?.parentElement?.matches('.v283-pages-slot')?pages.parentElement:null;
+  if(empty){
+   // An empty portfolio still has Pages, but no page-bound inspector or canvas.
+   ids=['pages'];grid=document.createElement('div');
+   grid.className='v13-editor-grid v16-empty-dock-grid';
+   empty.before(grid);grid.append(empty);
+  }else if(pages)ids=allIds;
+  if(pages)details.push(pages);
   prefs=profiles[V.pageEditScope]||profiles.page;
   const left=createArea('left'),right=createArea('right');
   dock={grid,sides:{left,right},tabs:{},tabGroups:{},edges:{},frames:{},pins:{},
-   headings:{},moves:{},names:{},flyout:null,timer:null,hoverTimer:null,motions:new Map()};
+   headings:{},moves:{},names:{},adds:{},emptyRestore:null,flyout:null,timer:null,hoverTimer:null,motions:new Map()};
   for(const [index,detail] of details.entries()){
-   const id=ids[index],summary=detail.querySelector('summary');
+   const id=ids[index],summary=id==='pages'?null:detail.querySelector('summary');
    const name=summary?.textContent||shortNames[id];
    const tab=document.createElement('button');
    tab.type='button';tab.className='v16-tool-tab';tab.id='v16-tab-'+id;
@@ -268,7 +308,7 @@
    tab.setAttribute('aria-controls','v16-panel-'+id);
    tab.title='برای جابه‌جایی پنل بکشید — '+name;
    const group=document.createElement('div');
-   group.className='v17-dock-tab-group';group.dataset.v16Tone=id;
+   group.className='v17-dock-tab-group';group.dataset.v16Tone=id;group.dataset.pbDockPanelHeader=id;
    group.setAttribute('role','presentation');
    const pinnedMove=makeMoveButton(id);
    group.append(tab,pinnedMove);
@@ -281,18 +321,30 @@
    frame.className='v16-tool-window';frame.hidden=true;frame.id='v16-panel-'+id;
    frame.dataset.v16Panel=id;frame.dataset.v16Tone=id;
    frame.setAttribute('role','tabpanel');
-   const heading=document.createElement('div');heading.className='v16-tool-title';
+   const heading=document.createElement('div');heading.className='v16-tool-title';heading.dataset.pbDockPanelHeader=id;
    const title=document.createElement('strong');
    title.id='v221-dock-heading-'+id;title.textContent=shortNames[id];title.draggable=true;title.dataset.v218DragPane=id;
    title.title='برای جابه‌جایی پنل بکشید';
    const floatingMove=makeMoveButton(id);
    const pin=document.createElement('button');
-   pin.type='button';pin.className='v16-pin-button';pin.dataset.v16Pin=id;
+   pin.type='button';pin.className='v16-pin-button';pin.dataset.v16Pin=id;pin.dataset.pbDockHeaderAction='pin';
    pin.innerHTML=pinIcon;
    heading.append(title,floatingMove,pin);
    const body=document.createElement('div');
    body.className='v13-inspector v16-panel-body';
-   Array.from(detail.childNodes).forEach(node=>{if(node!==summary)body.appendChild(node);});
+   if(id==='pages'){
+    const bar=detail.querySelector('.v85-pages-bar'),add=bar?.querySelector('[data-v137-action="new-page"]');
+    if(add){add.dataset.pbDockHeaderAction='add';add.classList.add('v16-page-add');heading.insertBefore(add,pin);dock.adds[id]=add;}
+    bar?.remove();detail.classList.remove('v283-dock-panel');detail.removeAttribute('aria-hidden');body.appendChild(detail);
+   }else Array.from(detail.childNodes).forEach(node=>{if(node!==summary)body.appendChild(node);});
+   if(empty){
+    // The usual View menu does not exist until there is a page to edit.
+    const close=document.createElement('button');close.type='button';close.className='v219-close';
+    close.dataset.v219Close=id;close.dataset.pbDockHeaderAction='close';
+    close.setAttribute('aria-label','بستن پنل صفحات');close.textContent='×';
+    heading.append(close);
+    floatingMove.remove();pinnedMove.remove();
+   }
    frame.append(heading,body);
    dock.tabs[id]=tab;dock.tabGroups[id]=group;dock.edges[id]=edge;
    dock.frames[id]=frame;dock.pins[id]=pin;dock.headings[id]=heading;
@@ -309,9 +361,16 @@
    frame.addEventListener('focusin',clearTimer);
    frame.addEventListener('focusout',scheduleClose);
   }
-  const propertiesBody=dock.frames.properties.querySelector('.v16-panel-body');
-  extraNodes.forEach(node=>propertiesBody.appendChild(node));
-  inspector.replaceWith(left.root);
+  const propertiesBody=dock.frames.properties?.querySelector('.v16-panel-body');
+  if(propertiesBody)extraNodes.forEach(node=>propertiesBody.appendChild(node));
+  if(pages){oldPagesSlot?.remove();layout.classList.add('v16-pages-integrated');}
+  if(empty){
+   const restore=document.createElement('button');restore.type='button';restore.className='btn';
+   restore.dataset.v16EmptyRestore='pages';restore.textContent='نمایش صفحات';restore.hidden=true;
+   restore.addEventListener('click',()=>{openPanel('pages',true);dock?.pins.pages?.focus({preventScroll:true});});
+   empty.append(restore);dock.emptyRestore=restore;
+   grid.prepend(left.root);
+  }else inspector.replaceWith(left.root);
   grid.appendChild(right.root);
   grid.classList.add('v16-workspace','v218-two-sided');
   for(const side of sides){
@@ -382,7 +441,7 @@
    closeFlyout(true);
  });
  document.addEventListener('keydown',event=>{
-  if(event.key==='Escape'&&dock?.flyout){
+  if(event.key==='Escape'&&dock?.flyout&&!pageMenuOpen(dock.frames[dock.flyout])){
    const id=dock.flyout;closeFlyout(true);dock.edges[id].focus();event.preventDefault();
   }
  });
@@ -395,7 +454,7 @@
   move:function(id,side){movePanel(id==='settings'?'properties':id,side);},
   show:function(id){openPanel(id==='settings'?'properties':id,true);},
   hide:function(id){hidePanel(id==='settings'?'properties':id);},
-  visible:function(id){return prefs.visible[id]!==false;},
+  visible:function(id){return ids.includes(id)&&prefs.visible[id]!==false;},
   reset:function(){
    for(const id of ids){prefs.pinned[id]=true;prefs.side[id]='left';prefs.visible[id]=true;}
    prefs.activeBySide={left:'properties',right:'layers'};

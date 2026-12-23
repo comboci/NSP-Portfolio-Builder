@@ -11,7 +11,7 @@
  }catch(e){/* file:// or privacy mode: keep a session-only UI preference */}
  function store(){try{localStorage.setItem(KEY,JSON.stringify(preferences));}catch(e){}}
  function active(){return media.matches&&document.body.classList.contains('v285-docks');}
- function menuOpen(slot){return slot.dataset.kind==='pages'&&!!document.querySelector('.v235-page-context,.v223-page-context');}
+ function menuOpen(slot){return slot.dataset.kind==='pages'&&!!document.querySelector('.v235-page-context,.v223-page-context,[data-pb-page-context-menu]');}
  function setOpen(slot,value){
   const rail=slot.querySelector(':scope > .v283-edge-tab');
   const isOpen=!!value&&active()&&slot.dataset.pinned==='false';
@@ -34,7 +34,7 @@
   }
   if(layout){
    const panelWidth=matchMedia('(max-width:1080px)').matches?165:215;
-   if(active()&&!preferences.pages){
+   if(active()&&pagesSlot&&!preferences.pages){
     layout.style.setProperty('--v283-pages-width',pagesSlot?.dataset.open==='true'?(panelWidth+32)+'px':'32px');
     layout.style.setProperty('--v283-pages-gap','6px');
    }else{layout.style.removeProperty('--v283-pages-width');layout.style.removeProperty('--v283-pages-gap');}
@@ -122,14 +122,15 @@
  function mount(open={}){
   document.body.classList.toggle('v285-docks',!!document.getElementById('nav'));
   mountSlot(document.getElementById('nav'),'nav','منوها',open.nav);
-  mountSlot(document.querySelector('#app .v85-sidebar,.pb-imperative .v85-sidebar'),'pages','صفحات',open.pages);
+  const pages=document.querySelector('#app .v85-sidebar,.pb-imperative .v85-sidebar');
+  if(pages&&!pages.closest('[data-v16-panel="pages"]'))mountSlot(pages,'pages','صفحات',open.pages);
   mountedTab=tab;
   applyLayout();
  }
  document.addEventListener('pointerdown',e=>{
   if(!active())return;
   document.querySelectorAll('.v283-dock-slot[data-open="true"]').forEach(slot=>{
-   if(!slot.contains(e.target)&&!(menuOpen(slot)&&e.target.closest?.('.v235-page-context,.v223-page-context')))setOpen(slot,false);
+   if(!slot.contains(e.target)&&!(menuOpen(slot)&&e.target.closest?.('.v235-page-context,.v223-page-context,[data-pb-page-context-menu]')))setOpen(slot,false);
   });
  },true);
  // Close a temporary page panel once its external context menu has been dismissed.

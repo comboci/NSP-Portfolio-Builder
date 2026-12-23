@@ -72,7 +72,7 @@
   document.head.appendChild(css);
   const item=(txt,call)=>'<button type="button" onclick="'+call+'">'+txt+'</button>';
   const v28FileMenu=function(){return '<div class="v28-toolbar"><details class="v28-actions"><summary>فایل و خروجی ▾</summary><div class="v28-action-menu">'+item('باز کردن JSON',"document.getElementById('importFile').click()")+item('پشتیبان کامل (همه پروژه‌ها)','v129ConfirmFullBackup()')+item('پیش‌نمایش',"go('preview')")+item('چاپ / PDF','printAll()')+'</div></details></div>';};
-  fileActions=function(){return '<h2>فایل و خروجی</h2><div class="panel"><p>عملیات پروژه را از منوی زیر انتخاب کنید.</p>'+v28FileMenu()+'</div>';};
+  fileActions=function(){return '<h2>فایل و خروجی</h2><div class="panel"><p data-pb-file-actions-hint>عملیات پروژه را از منوی زیر انتخاب کنید.</p>'+v28FileMenu()+'</div>';};
   const style=document.createElement('style');style.textContent='html,body{height:100%;overflow:hidden}.shell{height:calc(100vh - 75px);min-height:0;overflow:hidden}nav{overflow-y:auto;overscroll-behavior:contain}main{height:100%;overflow-y:auto;overscroll-behavior:contain}.v28-table td:last-child{text-align:left;white-space:nowrap}.v20-layer-heading .btn.danger{padding:3px 6px;font-size:10px}nav .nav-subitem.active{background:#e4f3f3!important;color:#06656c!important}';document.head.appendChild(style);
 })();
 

@@ -2,7 +2,7 @@
 (function(){
  'use strict';
  const V=window.V13||{};
- const paneLabels={properties:'ویژگی‌ها',layers:'لایه‌ها',history:'تاریخچه',toolbox:'جعبه‌ابزار'};
+ const paneLabels={properties:'ویژگی‌ها',layers:'لایه‌ها',history:'تاریخچه',toolbox:'جعبه‌ابزار',pages:'صفحات'};
  function button(text,attrs={}){
   const node=document.createElement('button');node.type='button';node.textContent=text;
   for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
@@ -85,6 +85,7 @@
    const title=document.createElement('strong');title.textContent='پنل‌ها';
    viewBody.appendChild(title);
    for(const [id,label] of Object.entries(paneLabels)){
+    if(id==='pages'&&!editor.querySelector('[data-v16-panel="pages"]'))continue;
     const toggle=button(label,{'data-v219-toggle-pane':id,'class':'v219-pane-item'});
     viewBody.appendChild(toggle);
    }
@@ -117,9 +118,9 @@
     const group=grid.querySelector('.v17-dock-tab-group[data-v16-tone="'+id+'"]');
     const title=frame.querySelector('.v16-tool-title');
     if(group&&!group.querySelector('[data-v219-close]'))
-     group.appendChild(button('×',{'data-v219-close':id,'class':'v219-close','aria-label':'بستن پنل '+paneLabels[id]}));
+     group.appendChild(button('×',{'data-v219-close':id,'data-pb-dock-header-action':'close','class':'v219-close','aria-label':'بستن پنل '+paneLabels[id]}));
     if(title&&!title.querySelector('[data-v219-close]'))
-     title.appendChild(button('×',{'data-v219-close':id,'class':'v219-close','aria-label':'بستن پنل '+paneLabels[id]}));
+     title.appendChild(button('×',{'data-v219-close':id,'data-pb-dock-header-action':'close','class':'v219-close','aria-label':'بستن پنل '+paneLabels[id]}));
    });
   }
   bar.querySelectorAll('[data-v219-toggle-pane]').forEach(b=>{

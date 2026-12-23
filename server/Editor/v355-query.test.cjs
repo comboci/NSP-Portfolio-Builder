@@ -357,7 +357,7 @@ async function auditRestoreMigration(querySource,storageSource,assert){
   portfolios:[{nspDataProfiles:[first],nspDataControls:[auditContext('legacy','r1')]}],pages:[],
   projectWorkspaces:[{id:'inactive',data:{portfolios:[{nspDataProfiles:[second],nspDataControls:[auditContext('legacy','r2')]}]}}]};
  // Execute the authored detached planner, not an inline approximation.
- const start=storageSource.indexOf('function prepareWorkspaceReplacement(payload){'),restoreAt=storageSource.indexOf('async function restore(payload,confirmed=false){',start),end=storageSource.indexOf('reset=async function()',restoreAt);
+ const start=storageSource.indexOf('function prepareWorkspaceReplacement(payload){'),restoreAt=storageSource.indexOf('async function restore(payload,confirmed=false,isDraft=false){',start),end=storageSource.indexOf('reset=async function()',restoreAt);
  assert.ok(start>=0&&restoreAt>start&&end>restoreAt);
  // The extracted restore entry point closes over the production confirmation
  // adapter. Include its authored source rather than replacing the decision.

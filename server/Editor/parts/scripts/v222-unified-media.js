@@ -344,7 +344,9 @@
    let plan;
    try{plan=v278ResetPlan(owner,V.mediaContext?.references?.());}
    catch(e){alert('بررسی وابستگی تصاویر انجام نشد؛ کتابخانه تغییر نکرد.\n'+String(e?.message||e));return;}
-   if(!confirm('کتابخانه تصاویر عمومی و خصوصی پروژه فعلی و همه آلبوم‌های آنها ریست شوند؟\n'+plan.removed+' تصویر خصوصی بدون وابستگی حذف و '+plan.retained+' تصویر (تمام تصاویر عمومی و تصاویر خصوصی وابسته) به‌صورت مخفی نگهداری می‌شوند. فایل‌های اصلی روی دیسک و تصاویر خصوصی سایر پروژه‌ها حذف نمی‌شوند.'))return;
+   const message='کتابخانه تصاویر عمومی و خصوصی پروژه فعلی و همه آلبوم‌های آنها ریست شوند؟\n'+plan.removed+' تصویر خصوصی بدون وابستگی حذف و '+plan.retained+' تصویر (تمام تصاویر عمومی و تصاویر خصوصی وابسته) به‌صورت مخفی نگهداری می‌شوند. فایل‌های اصلی روی دیسک و تصاویر خصوصی سایر پروژه‌ها حذف نمی‌شوند.';
+   const accepted=V.ui?.confirmAsync?await V.ui.confirmAsync(message,{presentation:'reset-image-library'}):V.ui?.reactQuery?false:confirm(message);
+   if(!accepted||owner!==state||writing||V.persistencePending||V.saveError||V.saveBlocked||!v76ValidateCanSwitch())return;
    const old={imageLibrary:owner.imageLibrary,globalImageLibrary:owner.globalImageLibrary,imageAlbums:owner.imageAlbums,globalImageAlbums:owner.globalImageAlbums};
     writing=true;
     try{
@@ -359,8 +361,13 @@
     }finally{writing=false;}
  }
  async function removeSelected(){
-   const ids=[...selected].filter(id=>images().some(a=>a.id===id));if(!ids.length)return;
-   if(!confirm(ids.length+' تصویر انتخاب‌شده حذف شود؟ تصاویر در حال استفاده حفظ می‌شوند.'))return;
+   if(writing||V.persistencePending||V.saveError||V.saveBlocked||!v76ValidateCanSwitch())return;
+   const owner=state,ids=[...selected].filter(id=>images().some(a=>a.id===id));if(!ids.length)return;
+   const message=ids.length+' تصویر انتخاب‌شده حذف شود؟ تصاویر در حال استفاده حفظ می‌شوند.';
+   const accepted=V.ui?.confirmAsync?await V.ui.confirmAsync(message,{presentation:'delete-selected-images'}):V.ui?.reactQuery?false:confirm(message);
+   if(!accepted||state!==owner||writing||V.persistencePending||V.saveError||V.saveBlocked||!v76ValidateCanSwitch())return;
+   const current=[...selected].filter(id=>images().some(a=>a.id===id));
+   if(current.length!==ids.length||ids.some(id=>!current.includes(id)))return;
    const publicIds=ids.filter(id=>shared().some(x=>x.id===id));
    const privateIds=ids.filter(id=>local().some(x=>x.id===id));
    if(publicIds.length&&privateIds.length){

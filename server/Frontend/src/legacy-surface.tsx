@@ -1,8 +1,9 @@
-import {t,isEnglish,officeText,LanguageSettings,portfolioPageCount,systemChromeText,systemDataControlDisplay,bundledCatalogEnglish,diagnosticGeometryOrTextEn} from './language';
+import {t,isEnglish,officeText,LanguageSettings,portfolioPageCount,systemChromeText,systemDataControlDisplay,bundledCatalogEnglish,diagnosticGeometryOrTextEn,hotelPropertyCaption} from './language';
 import React,{useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {createPortal} from 'react-dom';
 import {Alert,AutoComplete,Button,Checkbox,Collapse,Form,Input,InputNumber,Menu,Modal,Radio,Select,Slider,Table,Tag,Typography} from 'antd';
-import {CloseCircleFilled,ExclamationCircleFilled,EyeInvisibleOutlined,EyeOutlined,InfoCircleFilled,RightOutlined} from '@ant-design/icons';
+import type {MenuProps} from 'antd';
+import {CloseCircleFilled,ExclamationCircleFilled,EyeInvisibleOutlined,EyeOutlined,InfoCircleFilled,RightOutlined,CopyOutlined,ScissorOutlined,FileOutlined,EditOutlined,DeleteOutlined,CheckOutlined,SwapOutlined,PlusSquareOutlined,SnippetsOutlined,LockOutlined,UnlockOutlined} from '@ant-design/icons';
 import type {PortfolioRuntime} from './runtime';
 import {storagePresentation} from './storage-presentation';
 
@@ -16,6 +17,12 @@ export const nodeKey=(node:Node)=>{
 const chooserLabel=(node:HTMLElement)=>isEnglish()&&node.closest('[data-v235-template-overlay][data-v235-template-page]')?node.dataset.pbChooserEn:undefined;
 const commandLabel=(node:HTMLElement)=>node.textContent?.trim()||node.getAttribute('aria-label')||node.title||'عملیات';
 const isHidden=(node:HTMLElement)=>node.hidden||node.style.display==='none'&&!node.hasAttribute('data-pb-original');
+const layerDestinationLabel=(option:HTMLOptionElement)=>{
+ if(!option.value)return t(option.text);
+ const name=option.dataset.pbLayerDestinationName??option.text,ordinal=option.dataset.pbLayerDestinationOrdinal,en=isEnglish();
+ const display=en&&option.hasAttribute('data-pb-layer-destination-default')?'Default layer':en&&ordinal?'Layer '+ordinal:name;
+ return display+(option.hasAttribute('data-pb-layer-destination-hidden')?(en?' (hidden)':' (پنهان)'):'');
+};
 
 // Work's authored catalog selectors carry layout and bidi meaning. Retain
 // only these application-owned class tokens inside the Work root.
@@ -63,6 +70,16 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   if(node instanceof HTMLInputElement&&node.type==='password')setCredentialMirror(previous=>({...previous,value}));
   const control=visibleText.current;if(control&&control.value!==value)control.value=value;
  },[node,epoch]);
+ // The picker updates the source field by property when choosing a family.
+ const fontPickerField=node instanceof HTMLInputElement&&node.hasAttribute('data-pb-font-family-entry');
+ const [fontPickerText,setFontPickerText]=useState(originalText);
+ useLayoutEffect(()=>{
+  if(!fontPickerField||!(node instanceof HTMLInputElement))return;
+  const sync=()=>setFontPickerText(node.value);
+  sync();
+  node.addEventListener('pb-font-family-selected',sync);
+  return()=>node.removeEventListener('pb-font-family-selected',sync);
+ },[node,fontPickerField]);
  // When a credential's identity changes, clear the actual mirrored input
  // synchronously as well as the engine's source value, before the next click.
  useLayoutEffect(()=>{
@@ -77,7 +94,8 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   runtime.bindFocus(node,control);
  };
  const disabled=(field.disabled||runtime.services.permissions?.canWrite?.()===false&&node.matches('button.danger,button.primary'));
- const title=t(node.hasAttribute('data-work-download-scope')?'منابع':node.getAttribute('aria-label')||node.title||node.closest('label')?.textContent?.trim()||'')||undefined;
+ const hotelCaption=node instanceof HTMLSelectElement?node.getAttribute('data-pb-hotel-caption'):null;
+ const title=node.matches('.v18-color-hex')?(isEnglish()?'Hex color code':'کد رنگ'):hotelCaption!==null?hotelPropertyCaption(hotelCaption):t(node.hasAttribute('data-work-download-scope')?'منابع':node.getAttribute('aria-label')||node.title||node.closest('label')?.textContent?.trim()||'')||undefined;
  const visibleId='pb-'+runtime.id+'-'+nodeKey(node);
  const input=(v:unknown)=>runtime.fire(node,'input',v);
  const textInput=(value:string)=>{input(value);mirroredText.current=originalText();};
@@ -92,6 +110,13 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   // presenting its textless legacy mirror as the generic "عملیات" command.
   const thumbnail=node.matches('[data-v222-view-image]')?node.querySelector(':scope > img[src]'):null;
   const previewImage=thumbnail instanceof HTMLImageElement?thumbnail:null;
+  const preflightIndex=node.dataset.pbV82PageNumber??'';
+  const {v82Severity:preflightSeverity,v82IssueKind:preflightKind,v82IssueMessage:preflightMessage}=node.dataset;
+  const englishPreflight=isEnglish()&&node.matches('button.v82-issue[data-v82-page]')&&node.closest('#v82-preflight-results')&&/^\d+$/.test(preflightIndex)&&preflightMessage&&(preflightSeverity==='error'||preflightSeverity==='warning')
+   ?(preflightSeverity==='error'?'Error':'Warning')+', page '+preflightIndex+' — '+(diagnosticGeometryOrTextEn(preflightKind,preflightMessage)??t(preflightMessage)):undefined;
+  const preflightLabel=englishPreflight??(!isEnglish()&&node.matches('button.v82-issue[data-v82-page]')&&/^\d+$/.test(preflightIndex)
+   ?commandLabel(node).replace(/^(خطا|هشدار)، صفحه \d+ — /,(_,severity:string)=>severity+'، صفحه '+new Intl.NumberFormat('fa').format(Number(preflightIndex))+' — ')
+   :undefined);
   const portfolioName=node.matches('.v223-pf-open')?node.querySelector<HTMLElement>('.v272-pf-name'):null;
   const portfolioCount=portfolioName?node.querySelector<HTMLElement>('[data-pb-portfolio-page-count]'):null;
   const portfolioLabel=portfolioName?[(isEnglish()?portfolioName.dataset.pbDefaultNameEn:undefined)??portfolioName.textContent,portfolioPageCount(portfolioCount?.dataset.pbPortfolioPageCount)].filter(Boolean).join(' '):null;
@@ -115,11 +140,12 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   const catalogCommand=catalogAction==='import'||catalogAction==='export'?t(commandLabel(node)):
    catalogAction==='expand'?(node.getAttribute('aria-expanded')==='true'?(isEnglish()?'Close details':'بستن جزئیات'):(isEnglish()?'Details':'جزئیات')):null;
   const catalogLabel=catalogAction==='up'?(isEnglish()?'Move up':'انتقال به بالا'):catalogAction==='down'?(isEnglish()?'Move down':'انتقال به پایین'):catalogCommand;
+  const zipAction=node.matches('button[data-v268-import-zip],dialog[data-pb-zip-transport-error] button[type=submit],dialog[data-nsp-delete-progress] button')?t(commandLabel(node)):null;
   const trayControl=node.hasAttribute('data-nsp-control');
   const trayAction=node.closest('[data-nsp-tray-menu]')&&node.getAttribute('role')==='menuitem';
   const diagnosticJump=isEnglish()&&node.closest('[data-ge09-center]')&&commandLabel(node)==='رفتن به عنصر'?'Go to object':null;
   const contextCommand=trayControl||node.matches('.v206-tree-title,.v206-tree-leaf,.v206-tree-all');
-  return <Button ref={ref} className={workClasses(node)||undefined} title={chooserLabel(node)??diagnosticJump??settingsQuery??catalogLabel??label} aria-label={chooserLabel(node)??diagnosticJump??settingsQuery??catalogLabel??label} aria-expanded={catalogAction==='expand'?node.getAttribute('aria-expanded')==='true':undefined} disabled={disabled} danger={node.classList.contains('danger')} type={node.classList.contains('primary')?'primary':'default'}
+  return <Button ref={ref} className={workClasses(node)||undefined} title={chooserLabel(node)??diagnosticJump??preflightLabel??settingsQuery??catalogLabel??label} aria-label={zipAction??chooserLabel(node)??diagnosticJump??preflightLabel??settingsQuery??catalogLabel??label} aria-expanded={catalogAction==='expand'?node.getAttribute('aria-expanded')==='true':undefined} disabled={disabled} danger={node.classList.contains('danger')} type={node.classList.contains('primary')?'primary':'default'}
    style={previewImage?{height:'auto',minHeight:32,padding:4}:undefined}
    id={visibleId} role={trayAction?'menuitem':undefined} aria-haspopup={trayControl?'menu':undefined}
    onKeyDown={event=>{
@@ -131,15 +157,15 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    }} onKeyUp={keyboard} onClick={event=>{event.stopPropagation();if(catalogAction==='up'||catalogAction==='down')moveCatalogFocus(event.currentTarget as HTMLButtonElement);runtime.fire(node,'click',undefined,event.nativeEvent);}}
    onContextMenu={contextCommand?event=>{
     event.stopPropagation();if(!runtime.fire(node,'contextmenu',undefined,event.nativeEvent))event.preventDefault();
-   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:chooserLabel(node)??diagnosticJump??portfolioLabel??settingsQuery??catalogCommand??(node.closest('[data-v355-office-settings],.toolbar,.v13-page-editbar:has(input[data-catalog-title]),.v223-project-buttons,.v223-projects-bar,.v258-pf-actions > button,.v223-pf-menu > button,.v222-print-actions,dialog.work-download-modal,.actions,.buttons,[role=menu],.panel button.primary,.panel button.danger')?t(commandLabel(node)):commandLabel(node))}</Button>;
+   }:undefined}>{previewImage?<img src={runtime.asset(previewImage.getAttribute('src')||'')} alt={previewImage.alt||''} loading="lazy" style={{display:'block',maxWidth:96,maxHeight:72,objectFit:'contain'}}/>:zipAction??chooserLabel(node)??diagnosticJump??preflightLabel??portfolioLabel??settingsQuery??catalogCommand??(node.closest('[data-v355-office-settings],.toolbar,.v13-page-editbar:has(input[data-catalog-title]),.v223-project-buttons,.v223-projects-bar,.v258-pf-actions > button,.v223-pf-menu > button,.v222-print-actions,dialog.work-download-modal,.actions,.buttons,[role=menu],.panel button.primary,.panel button.danger')?t(commandLabel(node)):commandLabel(node))}</Button>;
  }
  if(node instanceof HTMLSelectElement){
   return <Select ref={ref} id={visibleId} aria-label={title} disabled={node.disabled} showSearch optionFilterProp="label" mode={node.multiple?'multiple':undefined}
    value={node.multiple?[...node.selectedOptions].map(x=>x.value):node.value} style={{minWidth:100,width:'100%'}}
-   options={[...node.options].map(o=>({value:o.value,label:node.dataset.nspEntryField==='assetId'&&o.value===''?t('— بدون تصویر —'):node.hasAttribute('data-nsp-image-control')&&o.hasAttribute('data-pb-system-image-logo')?systemDataControlDisplay(o.text):isEnglish()&&node.hasAttribute('data-ge04-component-version')&&/^\d+$/.test(o.value)&&(o.dataset.pbRevisionState==='current'||o.dataset.pbRevisionState==='archived')?
-    'v'+o.value+(o.dataset.pbRevisionState==='archived'?' · Archived':' · Current'):isEnglish()&&node.hasAttribute('data-ge09-filter')&&Object.hasOwn(diagnosticsLabels,o.value)?diagnosticsLabels[o.value]:node.hasAttribute('data-ge09-scan-page')?(!o.value?t(o.text):isEnglish()?(o.dataset.ge09PageOptionEn??o.text):o.text):node.matches('[onchange*="v82SetPrintOption"],[onchange*="V13.media.adjust"],[onchange*="V13.media.fit"],[data-ge09-filter],[data-ge08-field="preset"],[data-nsp-page-number-visibility],[data-work-download-scope]')?t(o.text):o.text,disabled:o.disabled||o.hidden}))} onChange={commit}/>;
+   options={[...node.options].map(o=>({value:o.value,label:node.hasAttribute('data-v20-layer-destination')?layerDestinationLabel(o):node.dataset.nspEntryField==='assetId'&&o.value===''?t('— بدون تصویر —'):(node.hasAttribute('data-nsp-image-control')&&o.hasAttribute('data-pb-system-image-logo')||node.dataset.v13Property==='map.hotelContext'&&o.hasAttribute('data-pb-system-map-control-name'))?systemDataControlDisplay(o.text):isEnglish()&&node.hasAttribute('data-ge04-component-version')&&/^\d+$/.test(o.value)&&(o.dataset.pbRevisionState==='current'||o.dataset.pbRevisionState==='archived')?
+    'v'+o.value+(o.dataset.pbRevisionState==='archived'?' · Archived':' · Current'):isEnglish()&&node.hasAttribute('data-ge09-filter')&&Object.hasOwn(diagnosticsLabels,o.value)?diagnosticsLabels[o.value]:node.hasAttribute('data-ge09-scan-page')?(!o.value?t(o.text):isEnglish()?(o.dataset.ge09PageOptionEn??o.text):o.text):node.matches('[onchange*="v82SetPrintOption"],[onchange*="V13.media.adjust"],[onchange*="V13.media.fit"],[data-ge09-filter],[data-ge08-field="preset"],[data-nsp-page-number-visibility],[data-work-download-scope],[data-v18-style-property="writingDirection"]')?t(o.text):o.text,disabled:o.disabled||o.hidden}))} onChange={commit}/>;
  }
- if(node instanceof HTMLTextAreaElement)return <Input.TextArea ref={ref} defaultValue={originalText()} disabled={node.disabled} readOnly={node.readOnly} rows={node.rows||3} maxLength={node.maxLength>0?node.maxLength:undefined} placeholder={t(node.placeholder)} aria-label={title} onChange={e=>textInput(e.target.value)} onBlur={()=>runtime.fire(node,'change')} onKeyDown={keyboard} onKeyUp={keyboard}/>;
+ if(node instanceof HTMLTextAreaElement)return <Input.TextArea ref={ref} dir={node.matches('textarea[data-v13-property="pathData"]')?'ltr':undefined} defaultValue={originalText()} disabled={node.disabled} readOnly={node.readOnly} rows={node.rows||3} maxLength={node.maxLength>0?node.maxLength:undefined} placeholder={t(node.placeholder)} aria-label={title} onChange={e=>textInput(e.target.value)} onBlur={()=>runtime.fire(node,'change')} onKeyDown={keyboard} onKeyUp={keyboard}/>;
  if(!(node instanceof HTMLInputElement))return null;
  // A real, original file input must receive the trusted click; replacing it
  // with an Ant text input would lose FileList, accept and multiple semantics.
@@ -153,12 +179,31 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
  // The visual and hidden original radio groups must not share an HTML name:
  // checking the mirror otherwise unchecks the authoritative original (and vice versa).
  if(node.type==='radio')return <Radio ref={ref} name={node.name?'pb-visible-'+runtime.id+'-'+node.name:undefined} value={node.value} checked={node.checked} disabled={node.disabled} aria-label={title} onChange={()=>runtime.fire(node,'click')}/>;
- if(node.type==='range')return <Slider min={Number(node.min)||0} max={Number(node.max)||100} step={node.step==='any'?0.1:Number(node.step)||1} value={Number(node.value)} disabled={node.disabled} onChange={input} onChangeComplete={()=>runtime.fire(node,'change')}/>;
- if(node.type==='number')return <InputNumber ref={ref} {...common} value={node.value===''?null:Number(node.value)} min={node.min?Number(node.min):undefined} max={node.max?Number(node.max):undefined} step={node.step==='any'?0.1:Number(node.step)||1} style={{width:'100%'}} onChange={input} onBlur={()=>runtime.fire(node,'change')}/>;
+ if(node.type==='range')return <Slider ariaLabelForHandle={node.matches('.v18-color-hue')?(isEnglish()?'Hue':'طیف رنگ'):title} min={Number(node.min)||0} max={Number(node.max)||100} step={node.step==='any'?0.1:Number(node.step)||1} value={Number(node.value)} disabled={node.disabled} onChange={input} onChangeComplete={()=>runtime.fire(node,'change')}/>;
+ // rc-input-number's current StepHandler hardcodes its two accessible
+ // names and offers no locale prop. Localize only this Ant number control,
+ // through its public ref, not the document or any editable content.
+ const numberRef=(visible:any)=>{
+  ref(visible);
+  const own=visible?.nativeElement??visible;
+  if(!(own instanceof HTMLElement))return;
+  const root=own.closest('.ant-input-number')??own.querySelector('.ant-input-number');
+  if(!root)return;
+  for(const [suffix,caption] of [['up',isEnglish()?'Increase Value':'افزایش مقدار'],['down',isEnglish()?'Decrease Value':'کاهش مقدار']]){
+   const handler=root.querySelector<HTMLElement>('.ant-input-number-handler-'+suffix+'[role="button"]');
+   if(!handler)continue;
+   handler.setAttribute('aria-label',caption);
+   // The named parent button conveys the action; its arrow is decorative.
+   for(const icon of handler.querySelectorAll('[role="img"]'))icon.setAttribute('aria-hidden','true');
+  }
+ };
+ if(node.type==='number')return <InputNumber ref={numberRef} {...common} value={node.value===''?null:Number(node.value)} min={node.min?Number(node.min):undefined} max={node.max?Number(node.max):undefined} step={node.step==='any'?0.1:Number(node.step)||1} style={{width:'100%'}} onChange={input} onBlur={()=>runtime.fire(node,'change')}/>;
  if(node.type==='password')return <Input.Password iconRender={visible=><LegacyPasswordVisibility visible={visible} disabled={node.disabled} aria-label={visible?(isEnglish()?'Hide password':'پنهان کردن رمز عبور'):(isEnglish()?'Show password':'نمایش رمز عبور')}/>} key={credentialMirror.reset} ref={ref} {...common} autoComplete={node.autocomplete} value={credentialMirror.value} maxLength={node.maxLength>0?node.maxLength:undefined} onChange={e=>{textInput(e.target.value);setCredentialMirror(previous=>({...previous,value:originalText()}));}} onBlur={()=>runtime.fire(node,'change')}/>;
  // Only the two Office settings inputs are reset by the explicit Reload button.
  if(officeReloadField)return <Input ref={ref} {...common} value={officeText} maxLength={node.maxLength>0?node.maxLength:undefined} autoComplete={node.autocomplete}
   onChange={e=>{textInput(e.target.value);setOfficeText(node.value);}} onBlur={()=>runtime.fire(node,'change')}/>;
+ if(fontPickerField)return <Input ref={ref} {...common} value={fontPickerText} maxLength={node.maxLength>0?node.maxLength:undefined} autoComplete={node.autocomplete}
+  onChange={e=>{textInput(e.target.value);setFontPickerText(node.value);}} onBlur={()=>runtime.fire(node,'change')} onPressEnter={()=>{runtime.fire(node,'change');node.form?.requestSubmit();}}/>;
  const list=node.getAttribute('list'),datalist=list?runtime.shadow.getElementById(list):null;
  if(datalist)return <AutoComplete value={node.value} options={[...datalist.querySelectorAll('option')].map(o=>({value:o.value,label:o.label||o.value}))} onChange={input} onSelect={commit} filterOption={(term,option)=>String(option?.label).toLocaleLowerCase().includes(term.toLocaleLowerCase())}><Input {...common} onBlur={()=>runtime.fire(node,'change')}/></AutoComplete>;
  return <Input ref={ref} {...common} type={['color','date','time','email','url','search'].includes(node.type)?node.type:'text'} defaultValue={originalText()} maxLength={node.maxLength>0?node.maxLength:undefined} autoComplete={node.autocomplete} onChange={e=>textInput(e.target.value)} onBlur={()=>runtime.fire(node,'change')} onPressEnter={()=>{runtime.fire(node,'change');if(node.form)node.form.requestSubmit();}}/>;
@@ -173,6 +218,15 @@ const libraryRoots='.v206-library,.v222-explorer,.v93-style-library,.v353-compon
 export function ImperativeSurface({node,runtime}:{node:HTMLElement;runtime:PortfolioRuntime}){
  const mount=useRef<HTMLDivElement>(null),[controls,setControls]=useState<{node:HTMLElement;mount:HTMLElement}[]>([]);
  const english=isEnglish();
+ // Compare frames contain the release-owned crop, mask and filter geometry.
+ // Keep the native figures intact and localize only their two fixed captions.
+ useLayoutEffect(()=>{
+  if(!node.matches('.ge08-compare'))return;
+  const captions=[...node.querySelectorAll<HTMLElement>(':scope > figure > figcaption')];
+  if(captions.length!==2)return;
+  const labels=english?[t('اصل (Fit، بدون افکت)'),t('پیشنهاد در کادر')]:['اصل تصویر (جای‌گیری کامل، بدون افکت)','پیشنهاد در کادر'];
+  captions.forEach((caption,i)=>{if(caption.textContent!==labels[i])caption.textContent=labels[i];});
+ },[node,english]);
  useLayoutEffect(()=>{
   if(!node.matches('.v105-mask-stage'))return;
   node.querySelector('svg[data-pb-mask-vertices]')?.setAttribute('aria-label',english?'Mask vertices':'رئوس ماسک');
@@ -263,6 +317,26 @@ function mirroredNodeKey(node:Node){
  }
  return nodeKey(node);
 }
+// Only the project-delete progress dialog owns these structured strings.
+// Preserve folder names, storage provider labels and unknown error details.
+function projectDeleteProgressText(value:string){
+ if(!isEnglish())return value==='پروژه از پایگاه داده حذف شد؛ فایل‌های Asset و بکاپ‌ها حفظ شدند.'?'پروژه از پایگاه داده حذف شد؛ فایل‌های منابع و نسخه‌های پشتیبان حفظ شدند.':value;
+ const digits=(text:string)=>text.replace(/[۰-۹٠-٩]/g,d=>String(d.charCodeAt(0)-(d<='٩'?0x660:0x6f0)));
+ const stage=/^مرحله ([0-9۰-۹٠-٩]+) از ۸ — (.+)$/u.exec(value);
+ if(stage){const label=stage[2];return 'Stage '+digits(stage[1])+' of 8 — '+(label.startsWith('ثبت در ')?'Save to '+label.slice('ثبت در '.length):t(label));}
+ const elapsed=/^زمان سپری‌شده: ([0-9۰-۹٠-٩٬,]+) ثانیه$/u.exec(value);
+ if(elapsed)return 'Elapsed time: '+digits(elapsed[1]).replace(/٬/g,',')+' s';
+ const scan=/^پوشه‌های بررسی‌شده: ([0-9۰-۹٠-٩٬,]+)\nدر حال بررسی: ([\s\S]+)$/u.exec(value);
+ if(scan)return 'Folders checked: '+digits(scan[1]).replace(/٬/g,',')+'\nChecking: '+scan[2];
+ return t(value);
+}
+// Keep authored filenames intact; only the system progress text is translated.
+function projectZipExportProgressText(value:string){
+ if(!isEnglish())return value;
+ const images=/^آماده‌سازی تصاویر: (\d+) از (\d+)(?: — ([\s\S]+))?$/.exec(value);
+ if(images)return 'Preparing images: '+images[1]+' of '+images[2]+(images[3]?' — '+images[3]:'');
+ return t(value);
+}
 export function Nodes({nodes,runtime}:{nodes:Node[];runtime:PortfolioRuntime}){return <>{nodes.map(node=><NodeView node={node} runtime={runtime} key={mirroredNodeKey(node)}/>)}</>;}
 export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):React.ReactNode{
  const imperative=nativeMarkers.get(node);if(imperative)return <ImperativeSurface node={imperative} runtime={runtime}/>;
@@ -340,9 +414,14 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
    const part=parent.dataset.pbCatalogIntro;
    if(part==='title')return isEnglish()?'NSP Catalog Sections':value;
    if(part==='guide')return isEnglish()?'The row number shows the conceptual section order, not a page number. The binder cover is separate from the first catalog page.':value;
+   if(part==='manual-session')return isEnglish()?'Manually imported details are kept only until this page is reloaded. Keep the original file or export a copy before reloading. The section order is saved separately.':value;
   }
   if(isEnglish()&&parent instanceof HTMLElement&&parent.matches('.v223-pf-tree :is(.v272-pf-name,.v225-page-link > span)[data-pb-default-name-en]'))return parent.dataset.pbDefaultNameEn??value;
   if(parent instanceof HTMLElement&&parent.matches('.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]'))return portfolioPageCount(parent.dataset.pbPortfolioPageCount)??value;
+  if(isEnglish()&&parent instanceof HTMLElement&&parent.matches('#v82-preflight-results > strong[data-v82-error-count][data-v82-warning-count]')){
+   const errors=Number(parent.dataset.v82ErrorCount),warnings=Number(parent.dataset.v82WarningCount);
+   if(Number.isSafeInteger(errors)&&Number.isSafeInteger(warnings))return 'Print preflight: '+errors+(errors===1?' error, ':' errors, ')+warnings+(warnings===1?' warning':' warnings');
+  }
   const printReport=parent?.closest<HTMLElement>('[data-ge10-print-report]');
   if(!isEnglish()&&parent instanceof HTMLElement&&printReport){
    const number=new Intl.NumberFormat('fa');
@@ -412,6 +491,26 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
    const [matches,total]=numeric(parent.dataset.ge09ResultCounts);
    if(total!==undefined)return matches+' matching · '+total+' total';
   }
+  if(parent?.matches('[data-pb-file-actions-hint],[data-pb-zip-progress-hint]'))return t(value.trim());
+  if(parent instanceof HTMLElement&&parent.matches('dialog[data-pb-zip-import-progress] [data-v418-zip-rename] [data-pb-zip-existing-name]')&&isEnglish()){
+   const name=parent.dataset.pbZipExistingName??'';
+   return 'A project named “'+name+'” already exists with a different ID. The existing project stays unchanged; the new name applies only to the imported file.';
+  }
+  if(parent?.matches('dialog[data-pb-zip-import-progress] [data-v418-zip-rename] #v418-zip-rename-error'))return t(value);
+  if(parent?.matches('dialog[data-pb-zip-import-progress] [data-v280-step]')){
+   const stage=/^مرحله (\d+) از ۷$/.exec(value);
+   if(stage)return isEnglish()?'Stage '+stage[1]+' of 7':'مرحله '+new Intl.NumberFormat('fa-IR').format(Number(stage[1]))+' از ۷';
+   if(value==='۷ از ۷ مرحله تکمیل شد'&&isEnglish())return 'All 7 stages complete';
+  }
+  if(parent?.matches('dialog[data-pb-zip-import-progress] [data-v280-detail]')&&isEnglish()){
+   if(value==='در حال نمایش لیست پروژه‌ها')return t(value);
+   const count=/^(\d+) از (\d+) مورد تکمیل‌شده(.*)$/s.exec(value);
+   if(count)return count[1]+' of '+count[2]+' items complete'+count[3];
+  }
+  if(parent?.matches('dialog[data-pb-zip-transport-error] > p')&&isEnglish()){
+   const http=/^(ZIP server HTTP \d{3})؛ (.*)$/s.exec(value);
+   if(http)return http[1]+': '+(http[2]==='فایل یا تنظیمات سرور را بررسی کنید.'?'Check the file or server settings.':http[2]);
+  }
   if(parent?.matches('dialog.work-download-modal :is([data-work-download-status],p,a)'))return t(value.trim());
   return node.parentElement?.matches('h1,h2,h3,h4,legend,label,summary,.hint,[data-v355-office-settings] p.muted,.toolbar button,.v223-project-buttons button')?t(value.trim()):value;
  }
@@ -443,7 +542,7 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  // inner transform. A React field-by-field mirror loses that clipping and
  // layout, even though the vector itself is valid. Keep its geometry, dock
  // and associated canvas in one native workspace; controls still use Ant.
- if((node.matches(libraryRoots)&&runtime.services.permissions?.canWrite?.()!==false)||previewPage||node.matches('.v85-portfolio-layout,[data-v13-editor],.v72-crop-stage,.v105-mask-stage,.ge08-editor,.print-zone,.paper,#v37-print-snapshot,[contenteditable],canvas,svg'))return <ImperativeSurface node={node} runtime={runtime}/>;
+ if((node.matches(libraryRoots)&&runtime.services.permissions?.canWrite?.()!==false)||previewPage||node.matches('.v85-portfolio-layout,[data-v13-editor],.v72-crop-stage,.v105-mask-stage,.ge08-editor,dialog.ge08-dialog > .ge08-compare,.print-zone,.paper,#v37-print-snapshot,[contenteditable],canvas,svg'))return <ImperativeSurface node={node} runtime={runtime}/>;
  if(node.matches('#v222-print-root .v222-print-header strong[data-pb-preview-count]')){
   const name=node.querySelector('[data-pb-preview-name]');
   const label=name?.hasAttribute('data-pb-preview-system-name')?t('صفحه طراحی'):name?.textContent;
@@ -521,6 +620,18 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
   const summary=node.textContent.trim(),hasFailures=/\| خطا: [1-9]\d*/.test(summary);
   return <Alert type={hasFailures?'error':'info'} role="status" showIcon message={t(summary)}/>;
  }
+ if(node.closest('dialog[data-pb-zip-export-progress]')){
+  if(node instanceof HTMLProgressElement)return <progress max={node.max} value={node.hasAttribute('value')?node.value:undefined} aria-label={t(node.getAttribute('aria-label')||'')}/>;
+  if(node.tagName==='P'&&node.getAttribute('role')==='status')return <Typography.Paragraph role="status" aria-live="polite" style={{overflowWrap:'anywhere'}}>{projectZipExportProgressText(node.textContent?.trim()||'')}</Typography.Paragraph>;
+ }
+ if(node.closest('dialog[data-nsp-delete-progress]')){
+  if(node instanceof HTMLProgressElement)return <progress max={node.max} value={node.hasAttribute('value')?node.value:undefined} aria-label={t(node.getAttribute('aria-label')||'')}/>;
+  if(node.tagName==='P')return <Typography.Paragraph role={node.getAttribute('role')||undefined} aria-live={node.id==='v348-delete-stage'?'polite':undefined} style={{whiteSpace:'pre-wrap'}}>{projectDeleteProgressText(node.textContent?.trim()||'')}</Typography.Paragraph>;
+ }
+ if(node instanceof HTMLProgressElement&&node.matches('dialog[data-pb-zip-import-progress] progress'))
+  return <progress max={node.max} value={node.hasAttribute('value')?node.value:undefined} aria-label={t(node.getAttribute('aria-label')||'')}/>;
+ if(node.matches('dialog[data-pb-zip-import-progress] [data-v280-label]'))
+  return <Typography.Paragraph role="status" aria-live="polite">{t(node.textContent?.trim()||'')}</Typography.Paragraph>;
  if(node.getAttribute('role')==='status'&&node.textContent?.trim()){
   const tone=/خطا|نامعتبر|Failed|Error|نشد/i.test(node.textContent)?'error':'info';
   const Icon=tone==='error'?CloseCircleFilled:InfoCircleFilled;
@@ -537,10 +648,10 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
  return <section {...events} draggable={node.draggable} dir={node.matches('.nsp-es-panel')?(isEnglish()?'ltr':'rtl'):undefined} role={node.matches('.nsp-es-row')?'listitem':undefined} data-pb-editorial-row={node.dataset.nspEsRow} className={retainedPresentation(toolbar?'pb-actions':grid?'pb-grid':'pb-section',node)}>{children}</section>;
 }
 
-export function LegacyScreen({runtime}:{runtime:PortfolioRuntime}){
+export function LegacyScreen({runtime,appearance}:{runtime:PortfolioRuntime;appearance?:React.ReactNode}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
  const content=<Nodes nodes={[...(runtime.screen?.childNodes||[])]} runtime={runtime}/>;
- return runtime.engine.route==='settings'?<div className="pb-settings"><LanguageSettings/>{content}</div>:content;
+ return runtime.engine.route==='settings'?<div className="pb-settings"><LanguageSettings/>{appearance}{content}</div>:content;
 }
 
 // Ant 5 sentinel handling reads the outer document. In this one shadow-hosted
@@ -676,6 +787,35 @@ export function PrintHelp({printOnly=false}:{printOnly?:boolean}){
  const fa='برای چاپ یا ذخیره PDF، ابتدا از دکمه چاپ / PDF داخل Portfolio Builder استفاده کنید تا پیش‌بررسی کامل شود.';
  return <p data-pb-print-help={printOnly?undefined:''} data-pb-unchecked-print-guard={printOnly?'':undefined}>{systemChromeText('print.unchecked-notice',{en,fa},en)}</p>;
 }
+// Compare is a read-only modal opened from a live image-editor draft.
+function ImageCompareFocus({runtime,source,children}:{runtime:PortfolioRuntime;source:Element;children:React.ReactNode}){
+ const frame=useRef<HTMLDivElement>(null);
+ useLayoutEffect(()=>{
+  const panel=frame.current;if(!panel)return;
+  const route=runtime.engine.route,workspace=runtime.engine.workspace.activeWorkspaceId,portfolio=runtime.engine.workspace.activePortfolioId;
+  const page=()=>runtime.engine.storage.editor?.currentPage?.() as {projectId:string;portfolioId:string;pageId:string}|null|undefined;
+  const openedOn=page();
+  const valid=(el:HTMLElement)=>el.isConnected&&el.getClientRects().length>0&&!el.matches(':disabled,[aria-disabled="true"]')&&!el.closest('[hidden],[inert],[aria-hidden="true"]')&&getComputedStyle(el).visibility==='visible';
+  const owned=(el:HTMLElement)=>(runtime.originalFor(el)??el).matches('button[data-ge08-action="compare"]')&&valid(el);
+  const old=runtime.shadow.activeElement;
+  const candidates=[...runtime.shadow.querySelectorAll<HTMLElement>('button[data-ge08-action="compare"],button[data-pb-visible-control]')].filter(owned);
+  const opener=old instanceof HTMLElement&&owned(old)?old:candidates.length===1?candidates[0]:null;
+  if(!runtime.interaction&&!panel.contains(runtime.shadow.activeElement))
+   (panel.querySelector<HTMLElement>('button.ant-modal-close')||panel).focus({preventScroll:true});
+  return ()=>{
+   requestAnimationFrame(()=>{
+    if(!opener||!openedOn?.pageId||source instanceof HTMLDialogElement&&source.open&&source.isConnected||runtime.interaction||
+       runtime.engine.route!==route||runtime.engine.workspace.activeWorkspaceId!==workspace||runtime.engine.workspace.activePortfolioId!==portfolio)return;
+    const now=page(),active=runtime.shadow.activeElement;
+    if(now?.projectId!==openedOn.projectId||now.portfolioId!==openedOn.portfolioId||now.pageId!==openedOn.pageId||
+       active&&!panel.contains(active)||(document.activeElement!==document.body&&document.activeElement!==runtime.shadow.host))return;
+    if(runtime.auxiliary.some(node=>node!==source&&(node instanceof HTMLDialogElement?node.open:node.matches('[role=dialog],.v13-modal-overlay,.v13-review-overlay,.v13-dialog-backdrop'))))return;
+    if(owned(opener))opener.focus({preventScroll:true});
+   });
+  };
+ },[runtime,source]);
+ return <div ref={frame} tabIndex={-1} data-pb-image-compare-focus>{children}</div>;
+}
 export function LegacyDialogs({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
  const dialogs=runtime.auxiliary.filter(node=>node instanceof HTMLDialogElement?node.open:node.matches('[role=dialog],.v13-modal-overlay,.v13-review-overlay,.v13-dialog-backdrop'));
@@ -710,12 +850,30 @@ export function LegacyDialogs({runtime}:{runtime:PortfolioRuntime}){
    });
   };
  },[runtime,printSource]);
+ const revisionSource=top?.dataset.pbRevisionCompareId?top:null;
+ useLayoutEffect(()=>{
+  if(!revisionSource)return;
+  const route=runtime.engine.route,workspace=runtime.engine.workspace.activeWorkspaceId;
+  const id=revisionSource.dataset.pbRevisionCompareId!;
+  return ()=>{
+   requestAnimationFrame(()=>{
+    if(!runtime.body.isConnected||runtime.engine.route!==route||runtime.engine.workspace.activeWorkspaceId!==workspace||runtime.interaction)return;
+    if(runtime.auxiliary.some(node=>node instanceof HTMLDialogElement?node.open:node.matches('[role=dialog],.v13-modal-overlay,.v13-review-overlay,.v13-dialog-backdrop')))return;
+    const owner=runtime.shadow.host.ownerDocument,active=runtime.shadow.activeElement;
+    if(active&&!active.closest('.pb-component-revision-compare'))return;
+    if(owner.activeElement!==owner.body&&owner.activeElement!==runtime.shadow.host)return;
+    const target=runtime.shadow.querySelector<HTMLButtonElement>('[data-nsp-def-row="'+CSS.escape(id)+'"] button[data-nsp-def-action=compare]');
+    if(target&&target.getClientRects().length&&!target.disabled&&!target.closest('[hidden],[inert]'))target.focus({preventScroll:true});
+   });
+  };
+ },[runtime,revisionSource]);
  if(!top)return null;
  const close=()=>{
   if(top instanceof HTMLDialogElement){const cancel=new Event('cancel',{cancelable:true});if(top.dispatchEvent(cancel))top.close('cancel');}
   else{const button=[...top.querySelectorAll<HTMLElement>('button')].find(x=>/انصراف|بستن|لغو|Cancel|Close/.test(commandLabel(x)));if(button)runtime.fire(button,'click');}
  };
  const printPreview=top.id==='v222-print-root';
+ const imageCompare=top.matches('dialog.ge08-dialog');
  const templateChooser=top.matches('[data-v235-template-overlay][data-v235-template-page]');
  const focusTemplateAfterAnt=(opened:boolean)=>{
   // rc-dialog moves focus just before this notification; target the visible
@@ -730,30 +888,46 @@ export function LegacyDialogs({runtime}:{runtime:PortfolioRuntime}){
  // shadow host, not an actively edited Name field. Do not animate this form
  // into an editable state followed by a second automatic focus move.
  const pageNumber=top instanceof HTMLDialogElement&&top.getAttribute('aria-label')==='Portfolio Page Number';
+ const fontPicker=top.matches('dialog[data-font-dialog]');
  // Crop and component reports already expose their leading heading as the Ant title.
  // Keep the legacy source and event targets; omit only its duplicate visual heading.
  const heading=top.querySelector('h2,h3');
  const isCropDialog=top.matches('dialog.v72-crop');
  const isCustomMask=top.matches('dialog.v105-mask-dialog');
- const repeatedBodyHeading=(isCropDialog||top.matches('dialog.nsp-g05-dialog'))&&heading===top.firstElementChild&&heading?.matches('h3')?heading:null;
- return <Modal open centered closable={{'aria-label':isEnglish()?'Close':'بستن'}} transitionName={pageNumber||templateChooser?'':undefined} focusTriggerAfterClose={!templateChooser&&!pageNumber&&!printPreview} afterOpenChange={templateChooser?focusTemplateAfterAnt:undefined} modalRender={templateChooser?node=><TemplateChooserFocus runtime={runtime} source={top}>{node}</TemplateChooserFocus>:pageNumber?node=><PageNumberFocus runtime={runtime} source={top}>{node}</PageNumberFocus>:printPreview?node=><PrintPreviewFocus runtime={runtime} source={top}>{node}</PrintPreviewFocus>:undefined} width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={isCustomMask?t('ماسک چندضلعی دلخواه'):isCropDialog&&repeatedBodyHeading?systemChromeText('media.crop.dialog.title',{en:'Crop',fa:'برش تصویر'},'Crop'):templateChooser?(isEnglish()?'Choose page template':'انتخاب قالب صفحه'):t(printPreview?'پیش‌نمایش چاپ':heading?.textContent||'جزئیات')} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':'pb-dialog'}>{printPreview&&<PrintHelp/>}<Nodes nodes={[...top.childNodes].filter(node=>node!==repeatedBodyHeading)} runtime={runtime}/></Modal>;
+ const zipExportProgress=top.matches('dialog[data-pb-zip-export-progress]');
+ const projectDeleteProgress=top.matches('dialog[data-nsp-delete-progress]');
+ const repeatedBodyHeading=(isCropDialog||imageCompare||zipExportProgress||projectDeleteProgress||top.matches('dialog.nsp-g05-dialog,dialog[data-pb-zip-transport-error],dialog[data-pb-zip-import-progress]'))&&heading===top.firstElementChild&&heading?.matches('h3')?heading:null;
+ return <Modal open centered closable={zipExportProgress||projectDeleteProgress?false:{'aria-label':isEnglish()?'Close':'بستن'}} keyboard={!zipExportProgress} transitionName={pageNumber||templateChooser||fontPicker||imageCompare?'':undefined} focusTriggerAfterClose={!templateChooser&&!pageNumber&&!printPreview&&!revisionSource&&!imageCompare} afterOpenChange={templateChooser?focusTemplateAfterAnt:undefined} modalRender={templateChooser?node=><TemplateChooserFocus runtime={runtime} source={top}>{node}</TemplateChooserFocus>:pageNumber?node=><PageNumberFocus runtime={runtime} source={top}>{node}</PageNumberFocus>:imageCompare?node=><ImageCompareFocus runtime={runtime} source={top}>{node}</ImageCompareFocus>:printPreview?node=><PrintPreviewFocus runtime={runtime} source={top}>{node}</PrintPreviewFocus>:undefined} width={printPreview?'min(1800px, 96vw)':'min(1000px, 96vw)'} getContainer={()=>runtime.portals} title={isCustomMask?t('ماسک چندضلعی دلخواه'):isCropDialog&&repeatedBodyHeading?systemChromeText('media.crop.dialog.title',{en:'Crop',fa:'برش تصویر'},'Crop'):templateChooser?(isEnglish()?'Choose page template':'انتخاب قالب صفحه'):t(printPreview?'پیش‌نمایش چاپ':heading?.textContent||'جزئیات')} footer={null} onCancel={close} maskClosable={false} destroyOnClose className={printPreview?'pb-dialog pb-print-preview-dialog':revisionSource?'pb-dialog pb-component-revision-compare':'pb-dialog'}>{printPreview&&<PrintHelp/>}<Nodes nodes={[...top.childNodes].filter(node=>node!==repeatedBodyHeading)} runtime={runtime}/></Modal>;
 }
 export function LegacyContextMenus({runtime}:{runtime:PortfolioRuntime}){
  useSyncExternalStore(runtime.subscribe,runtime.snapshot);
- const menu=runtime.auxiliary.find(node=>node.matches('#v137-menu,.v211-context-menu,[data-pb-template-menu-items]'));
+ const menu=runtime.auxiliary.find(node=>node.matches('#v137-menu,.v211-context-menu,[data-pb-template-menu-items],.v235-page-context'));
  const panel=useRef<HTMLDivElement>(null);
  const overflow=menu?.hasAttribute('data-pb-template-menu-items');
  const templateMenu=menu?.matches('.v211-context-menu,[data-pb-template-menu-items]');
+ const pageMenu=menu?.matches('.v235-page-context');
+ const blankMenu=menu?.hasAttribute('data-pb-blank-context');
+ const extendedMenu=pageMenu||blankMenu;
+ const objectMenu=!!menu?.matches('.v236-object-menu')&&!blankMenu;
+ const [pageOpenKeys,setPageOpenKeys]=useState<string[]>([]);
  const x=(overflow&&menu?Number.parseFloat(menu.style.left):Number(menu?.dataset.v236X))||runtime.lastPointer.x;
  const y=(overflow&&menu?Number.parseFloat(menu.style.top):Number(menu?.dataset.v236Y))||runtime.lastPointer.y;
  useLayoutEffect(()=>{
-  const el=panel.current;if(!el||!templateMenu)return;
-  const place=()=>{el.style.top=Math.max(8,Math.min(innerHeight-el.getBoundingClientRect().height-8,y))+'px';};
+  if((!extendedMenu&&!objectMenu)||!menu||!panel.current)return;
+  // Native source is retained for command scope, never a second visible popup.
+  if(pageMenu)menu.dataset.pbPageMenuSource='';menu.setAttribute('aria-hidden','true');setPageOpenKeys([]);
+  const visible=panel.current;
+  const frame=requestAnimationFrame(()=>visible.querySelector<HTMLElement>('.ant-menu-item:not(.ant-menu-item-disabled)')?.focus({preventScroll:true}));
+  return ()=>{cancelAnimationFrame(frame);menu.removeAttribute('data-pb-page-menu-source');menu.removeAttribute('aria-hidden');};
+ },[menu,pageMenu,extendedMenu,objectMenu]);
+ useLayoutEffect(()=>{
+  const el=panel.current;if(!el||(!templateMenu&&!extendedMenu&&!objectMenu))return;
+  const place=()=>{const rect=el.getBoundingClientRect();el.style.top=Math.max(8,Math.min(innerHeight-rect.height-8,y))+'px';if(extendedMenu||objectMenu)el.style.left=Math.max(8,Math.min(innerWidth-rect.width-8,x))+'px';};
   place();
   const observer=new ResizeObserver(place);observer.observe(el);
   window.addEventListener('resize',place);
   return ()=>{observer.disconnect();window.removeEventListener('resize',place);};
- },[menu,templateMenu,y]);
+ },[menu,templateMenu,extendedMenu,objectMenu,x,y]);
  if(!menu)return null;
  const buttons=[...menu.querySelectorAll<HTMLButtonElement>('button')].filter(button=>!button.hidden);
  const objectShortcuts:Readonly<Record<string,{en:string;fa:string;keys:string}>>={
@@ -769,6 +943,129 @@ export function LegacyContextMenus({runtime}:{runtime:PortfolioRuntime}){
    <kbd dir="ltr" aria-hidden="true" style={{fontSize:'0.83em',whiteSpace:'nowrap'}}>{shortcut.keys}</kbd>
   </span>;
  };
+
+ // Page commands use the very same Ant Menu presenter as object/template
+ // commands, with a domain adapter. A page copy for the clipboard is not a
+ // page duplicate, and none of these commands claims an object shortcut.
+ if(extendedMenu){
+  const en=isEnglish();
+  const commands=new Map<string,HTMLButtonElement>();
+  const commandOf=(button:HTMLButtonElement)=>blankMenu?button.dataset.v241BlankCommand:button.dataset.v235PageAction;
+  const pick=(action:string)=>buttons.find(button=>commandOf(button)===action);
+  const pageLabels:Record<string,{en:string;fa:string;icon:React.ReactNode}>={
+   rename:{en:'Rename',fa:'تغییر نام',icon:<EditOutlined aria-hidden="true"/>},
+   template:{en:'Choose template',fa:'انتخاب قالب',icon:<FileOutlined aria-hidden="true"/>},
+   'clipboard-copy':{en:'Copy',fa:'کپی',icon:<CopyOutlined aria-hidden="true"/>},
+   copy:{en:'Duplicate',fa:'تکثیر',icon:<PlusSquareOutlined aria-hidden="true"/>},
+   cut:{en:'Cut',fa:'برش',icon:<ScissorOutlined aria-hidden="true"/>},
+   paste:{en:'Paste',fa:'چسباندن',icon:<SnippetsOutlined aria-hidden="true"/>},
+   delete:{en:'Delete',fa:'حذف',icon:<DeleteOutlined aria-hidden="true"/>},
+   'paste-text':{en:'Paste text',fa:'چسباندن متن',icon:<SnippetsOutlined aria-hidden="true"/>},
+   'select-all':{en:'Select all',fa:'انتخاب همه',icon:<CheckOutlined aria-hidden="true"/>},
+   properties:{en:'Page properties',fa:'ویژگی‌های صفحه',icon:<FileOutlined aria-hidden="true"/>},
+   'add-text':{en:'Add text',fa:'افزودن متن',icon:<PlusSquareOutlined aria-hidden="true"/>}
+  };
+  type Item=NonNullable<MenuProps['items']>[number];
+  const make=(button:HTMLButtonElement):Item=>{
+   const action=commandOf(button)||'',value=blankMenu?button.dataset.v241BlankValue:button.dataset.v244Value;
+   const key=(blankMenu?'blank:':'page:')+action+(value?':'+value:'');commands.set(key,button);
+   const meta=pageLabels[action],checked=button.getAttribute('aria-checked')==='true';
+   const label=blankMenu&&action==='paste'?(en?'Paste object':'چسباندن آبجکت'):meta?(en?meta.en:meta.fa):commandLabel(button).replace(/^✓\s*/,'');
+   return {key,label:<span data-pb-page-command={pageMenu?action:undefined} data-pb-page-value={pageMenu?value:undefined} data-pb-page-checked={pageMenu&&checked||undefined} data-pb-blank-command={blankMenu?action:undefined} data-pb-blank-value={blankMenu?value:undefined} data-pb-blank-checked={blankMenu&&checked||undefined}>{label}{checked&&<span style={{position:'absolute',width:1,height:1,overflow:'hidden',clipPath:'inset(50%)',whiteSpace:'nowrap'}}>{en?' Selected':' انتخاب‌شده'}</span>}</span>,icon:meta?.icon||(checked?<CheckOutlined aria-hidden="true"/>:<span aria-hidden="true" className="pb-context-icon-spacer"/>),disabled:button.disabled,danger:action==='delete',title:button.getAttribute('aria-label')||undefined};
+  };
+  const items:NonNullable<MenuProps['items']>=[];
+  for(const action of blankMenu?['paste','paste-text','select-all','properties','add-text']:['rename','template','clipboard-copy','copy','cut','paste']){
+   const button=pick(action);if(button)items.push(make(button));
+  }
+  items.push({type:'divider'});
+  for(const [action,enLabel,faLabel] of [['writing-direction','Page direction','جهت نوشتار صفحه'],['orientation','Paper orientation','حالت کاغذ'],['paper','Paper size','اندازه کاغذ']]){
+   const options=buttons.filter(button=>commandOf(button)===action);
+   if(options.length)items.push({key:'group:'+action,label:<span data-pb-page-group={pageMenu?action:undefined} data-pb-blank-group={blankMenu?action:undefined}>{en?enLabel:faLabel}</span>,icon:action==='paper'?<FileOutlined aria-hidden="true"/>:<SwapOutlined aria-hidden="true"/>,children:options.map(make)});
+  }
+  const del=pick('delete');if(del)items.push({type:'divider'},make(del));
+  const activate=(key:string)=>{const original=commands.get(key);if(menu.isConnected&&original?.isConnected&&!original.disabled&&menu.contains(original))runtime.fire(original,'click');};
+  const closePage=()=>{const native=buttons.find(button=>!button.disabled);if(native?.isConnected)runtime.fire(native,'keydown',undefined,new KeyboardEvent('keydown',{key:'Escape',code:'Escape'}));};
+  const keydown=(event:React.KeyboardEvent<HTMLDivElement>)=>{
+   if(event.nativeEvent.isComposing||event.altKey||event.ctrlKey||event.metaKey)return;
+   const target=(event.target as HTMLElement).closest<HTMLElement>('.ant-menu-item,.ant-menu-submenu-title');
+   if(event.key==='Escape'){
+    event.preventDefault();event.stopPropagation();closePage();return;
+   }
+   if(!target||!panel.current)return;
+   if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();target.click();return;}
+   if(!['ArrowDown','ArrowUp','Home','End'].includes(event.key))return;
+   // rc-menu's outer document is not the shadow root. Use visible, enabled
+   // real menu rows only; focus never travels to the concealed native source.
+   const rows=[...panel.current.querySelectorAll<HTMLElement>('.ant-menu-item:not(.ant-menu-item-disabled),.ant-menu-submenu-title')].filter(node=>node.getClientRects().length&&getComputedStyle(node).visibility==='visible');
+   if(!rows.length)return;event.preventDefault();event.stopPropagation();
+   const i=rows.indexOf(target),next=rows[event.key==='Home'?0:event.key==='End'?rows.length-1:event.key==='ArrowDown'?(i+1)%rows.length:(i+rows.length-1)%rows.length];
+   next.focus({preventScroll:true});next.scrollIntoView({block:'nearest',inline:'nearest'});
+  };
+  const title=menu.querySelector(blankMenu?'.v241-context-title':'.v223-page-context-title')?.textContent;
+  return <div ref={panel} data-pb-visible-control="" data-pb-page-context-menu={pageMenu?"":undefined} data-pb-blank-context-menu={blankMenu?"":undefined} className="pb-context-menu" style={{left:Math.max(8,Math.min(innerWidth-272,x)),top:Math.max(8,Math.min(innerHeight-80,y))}} onKeyDownCapture={keydown}>
+   {title&&<div className="pb-context-menu-title">{title}</div>}
+   <Menu aria-label={blankMenu?(en?'Blank canvas actions':'عملیات فضای خالی'):(en?'Page actions':'عملیات صفحه')} mode="inline" inlineIndent={12} selectable={false} openKeys={pageOpenKeys} onOpenChange={setPageOpenKeys} items={items} onClick={({key})=>activate(key)}/>
+  </div>;
+ }
+
+ if(objectMenu){
+  const en=isEnglish();
+  const metadata:Readonly<Record<string,{en:string;fa:string;icon:React.ReactNode;group:number}>>={
+   'clipboard-copy':{en:'Copy',fa:'کپی',icon:<CopyOutlined aria-hidden="true"/>,group:0},
+   'clipboard-cut':{en:'Cut',fa:'برش',icon:<ScissorOutlined aria-hidden="true"/>,group:0},
+   'clipboard-paste':{en:'Paste',fa:'چسباندن',icon:<SnippetsOutlined aria-hidden="true"/>,group:0},
+   'paste-text':{en:'Paste text',fa:'چسباندن متن',icon:<SnippetsOutlined aria-hidden="true"/>,group:0},
+   'select-text':{en:'Select text',fa:'انتخاب متن',icon:<CheckOutlined aria-hidden="true"/>,group:0},
+   front:{en:'Bring to front',fa:'انتقال به بالاترین ترتیب',icon:<SwapOutlined aria-hidden="true"/>,group:1},
+   back:{en:'Send to back',fa:'انتقال به پایین‌ترین ترتیب',icon:<SwapOutlined aria-hidden="true"/>,group:1},
+   raise:{en:'Move forward',fa:'یک پله جلو',icon:<SwapOutlined aria-hidden="true"/>,group:1},
+   lower:{en:'Move backward',fa:'یک پله عقب',icon:<SwapOutlined aria-hidden="true"/>,group:1},
+   group:{en:'Group',fa:'گروه‌بندی',icon:<PlusSquareOutlined aria-hidden="true"/>,group:2},
+   ungroup:{en:'Ungroup',fa:'بازکردن گروه',icon:<SwapOutlined aria-hidden="true"/>,group:2},
+   'toggle-lock':{en:'Lock',fa:'قفل',icon:<LockOutlined aria-hidden="true"/>,group:2},
+   duplicate:{en:'Duplicate',fa:'تکثیر',icon:<PlusSquareOutlined aria-hidden="true"/>,group:3},
+   'new-component':{en:'Create component',fa:'ساخت کامپوننت',icon:<PlusSquareOutlined aria-hidden="true"/>,group:3},
+   'edit-component':{en:'Edit component',fa:'ویرایش کامپوننت',icon:<EditOutlined aria-hidden="true"/>,group:3},
+   'detach-component':{en:'Detach component',fa:'جداسازی کامپوننت',icon:<SwapOutlined aria-hidden="true"/>,group:3},
+   'duplicate-instance':{en:'Duplicate',fa:'تکثیر',icon:<PlusSquareOutlined aria-hidden="true"/>,group:3},
+   'delete-instance':{en:'Delete component',fa:'حذف کامپوننت',icon:<DeleteOutlined aria-hidden="true"/>,group:4},
+   'delete-object':{en:'Delete',fa:'حذف',icon:<DeleteOutlined aria-hidden="true"/>,group:4},
+  };
+  const items:NonNullable<MenuProps['items']>=[];
+  let previousGroup:number|undefined;
+  buttons.forEach((button,index)=>{
+   const action=button.dataset.v13Action||button.dataset.v137Action||(button.hasAttribute('data-v236-paste-text')?'paste-text':button.hasAttribute('data-v241-object-all')?'select-text':'');
+   const meta=metadata[action];
+   if(meta&&previousGroup!==undefined&&meta.group!==previousGroup)items.push({type:'divider'});
+   if(meta)previousGroup=meta.group;
+   const shortcut=objectShortcuts[action];
+   // Preserve the more specific destructive Region wording where supplied by the native source.
+   const regionDelete=action==='delete-object'&&commandLabel(button).includes('Region');
+   const caption=shortcut?label(button):action==='toggle-lock'&&button.dataset.pbContextUnlock==='true'?(en?'Unlock':'بازکردن قفل'):meta&&!regionDelete?(en?meta.en:meta.fa):t(commandLabel(button));
+   items.push({key:String(index),label:<span data-pb-object-command={action||undefined}>{caption}</span>,icon:action==='toggle-lock'&&button.dataset.pbContextUnlock==='true'?<UnlockOutlined aria-hidden="true"/>:meta?.icon,disabled:button.disabled,danger:/danger/.test(button.className),title:t(commandLabel(button))});
+  });
+  const keydown=(event:React.KeyboardEvent<HTMLDivElement>)=>{
+   if(event.nativeEvent.isComposing||event.altKey||event.ctrlKey||event.metaKey)return;
+   if(event.key==='Escape'){
+    event.preventDefault();event.stopPropagation();
+    const source=buttons.find(button=>!button.disabled);
+    if(source?.isConnected)runtime.fire(source,'keydown',undefined,new KeyboardEvent('keydown',{key:'Escape',code:'Escape'}));
+    const canvas=runtime.shadow.querySelector<HTMLElement>('.pb-content [data-v13-editor] .v13-canvas-scroll');
+    requestAnimationFrame(()=>{if(!menu.isConnected&&canvas?.isConnected&&canvas.getClientRects().length&&!canvas.closest('[hidden],[inert]')){
+     const active=runtime.shadow.activeElement;if(!active||active===runtime.body||!active.isConnected){if(!canvas.hasAttribute('tabindex'))canvas.tabIndex=-1;canvas.focus({preventScroll:true});}
+    }});return;
+   }
+   const target=(event.target as HTMLElement).closest<HTMLElement>('.ant-menu-item:not(.ant-menu-item-disabled)');
+   if(!target||!panel.current)return;
+   if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();target.click();return;}
+   if(!['ArrowDown','ArrowUp','Home','End'].includes(event.key))return;
+   const rows=[...panel.current.querySelectorAll<HTMLElement>('.ant-menu-item:not(.ant-menu-item-disabled)')].filter(node=>node.getClientRects().length&&getComputedStyle(node).visibility==='visible');
+   if(!rows.length)return;event.preventDefault();event.stopPropagation();
+   const i=rows.indexOf(target),next=rows[event.key==='Home'?0:event.key==='End'?rows.length-1:event.key==='ArrowDown'?(i+1)%rows.length:(i+rows.length-1)%rows.length];
+   next.focus({preventScroll:true});next.scrollIntoView({block:'nearest',inline:'nearest'});
+  };
+  return <div ref={panel} data-pb-visible-control="" data-pb-object-context-menu="" className="pb-context-menu" style={{left:Math.max(8,Math.min(innerWidth-272,x)),top:Math.max(8,Math.min(innerHeight-80,y))}} onKeyDownCapture={keydown}><Menu aria-label={en?'Object actions':'عملیات آبجکت'} selectable={false} items={items} onClick={({key})=>{const button=buttons[Number(key)];if(menu.isConnected&&button?.isConnected&&!button.disabled)runtime.fire(button,'click');}}/></div>;
+ }
 
  return <div ref={panel} data-pb-visible-control="" className="pb-context-menu" data-pb-template-overflow={overflow||undefined} style={{left:Math.max(8,Math.min(innerWidth-272,x)),top:Math.max(8,Math.min(innerHeight-80,y))}}><Menu selectable={false} items={buttons.map((button,index)=>({key:String(index),label:label(button),disabled:button.disabled,danger:/danger/.test(button.className)}))} onClick={({key})=>runtime.fire(buttons[Number(key)],'click')}/></div>;
 }

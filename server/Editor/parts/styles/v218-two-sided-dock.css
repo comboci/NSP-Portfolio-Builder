@@ -9,6 +9,9 @@
 .v218-two-sided>.v13-canvas-scroll{min-width:0;grid-column:2}
 .v218-two-sided>.v218-dock-left{grid-column:1;grid-row:1;grid-template-columns:var(--v16-rail-width,0px) var(--v16-pinned-width,0px)}
 .v218-two-sided>.v218-dock-right{grid-column:3;grid-row:1;grid-template-columns:var(--v16-pinned-width,0px) var(--v16-rail-width,0px)}
+/* Keep the auto-hide rail and the pinned well on the same row. The
+   right dock reverses their columns, but DOM order is rail then well. */
+.v218-two-sided>.v16-dock-root>:is(.v16-auto-tabs,.v16-dock-well){grid-row:1}
 .v218-dock-left .v16-auto-tabs{grid-column:1}
 .v218-dock-left .v16-dock-well{grid-column:2}
 .v218-dock-right .v16-auto-tabs{grid-column:2;padding:0 0 0 4px}

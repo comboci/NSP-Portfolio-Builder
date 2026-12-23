@@ -28,7 +28,7 @@
     var s = String(value || '');
     return /^(https:\/\/|data:image\/(png|jpeg|jpg|webp|gif);base64,)/i.test(s) ? s : '';
   };
-  var styleKeys = ['font','accent','background','textColor','margin','verticalMargin','orientation','paperSize','header','footer','coordinateSpace'];
+  var styleKeys = ['font','accent','background','textColor','margin','verticalMargin','orientation','paperSize','writingDirection','header','footer','coordinateSpace'];
   function pickStyle(source) {
     var result = {};
     styleKeys.forEach(function (key) { if (source && own.call(source, key)) result[key] = source[key]; });
@@ -36,7 +36,7 @@
   }
   function defaultStyle() {
     return {font:'Tahoma',accent:'#087b80',background:'#ffffff',textColor:'#152638',
-      margin:48,verticalMargin:48,orientation:'portrait',paperSize:'',header:'',footer:''};
+      margin:48,verticalMargin:48,orientation:'portrait',paperSize:'',writingDirection:'rtl',header:'',footer:''};
   }
   function cleanStyle(source) {
     var s = Object.assign(defaultStyle(), pickStyle(source));
@@ -48,6 +48,7 @@
     s.verticalMargin = clamp(number(s.verticalMargin, 48), 0, 200);
     s.orientation = s.orientation === 'landscape' ? 'landscape' : 'portrait';
     s.paperSize = ['A3','A4','A5'].includes(s.paperSize) ? s.paperSize : '';
+    s.writingDirection=s.writingDirection==='ltr'?'ltr':'rtl';
     return s;
   }
   V.pageSize = function (style) {
@@ -421,7 +422,7 @@
     var style = '--v13-width:'+width+'px;--v13-height:'+height+'px;--v13-paper-width:'+size.widthMm+'mm;--v13-paper-height:'+size.heightMm+'mm;--v13-print-scale:'+printScale+';';
     var surfaceStyle = 'width:'+width+'px;height:'+height+'px;background:'+s.background+';color:'+s.textColor+';font-family:'+fontCss(s.font)+';';
     var guide=opts.editor?V.printBinderGuide?.(size,width,height)||'':'';
-    return '<article class="v13-document v13-'+s.orientation+' v244-paper-'+size.paper.toLowerCase()+(opts.editor ? ' v13-editor-document' : '')+'" data-v13-page-id="'+html(p && p.id || '')+'" style="'+html(style)+'"><div class="v13-page-surface" data-v13-surface="1" style="'+html(surfaceStyle)+'">'+guide+V.renderObjects(resolved.objects,objectOptions)+'</div></article>';
+    return '<article class="v13-document v13-'+s.orientation+' v244-paper-'+size.paper.toLowerCase()+(opts.editor ? ' v13-editor-document' : '')+'" data-v13-page-id="'+html(p && p.id || '')+'" dir="'+s.writingDirection+'" data-pb-page-writing-direction="'+s.writingDirection+'" style="'+html(style)+'"><div class="v13-page-surface" data-v13-surface="1" style="'+html(surfaceStyle)+'">'+guide+V.renderObjects(resolved.objects,objectOptions)+'</div></article>';
   };
   paper = function (p, index) { return V.renderDocument(p,index); };
   preview = function () {
@@ -456,13 +457,29 @@
       recoveryButton.textContent = 'بازیابی چاپ بلاتکلیف';
       recoveryButton.dataset.checkedPrintRecovery = 'true';
       recoveryButton.style.cssText = 'position:fixed;bottom:16px;left:16px;z-index:2147483647;padding:12px;background:#243c53;color:white;border:0;border-radius:8px;cursor:pointer';
-      recoveryButton.onclick = function () {
-        if (!active) return;
-        if (window.matchMedia && window.matchMedia('print').matches) {
+      var recoveryConfirmPending = false;
+      recoveryButton.onclick = async function () {
+        if (!active || recoveryConfirmPending) return;
+        var printing = () => window.matchMedia && window.matchMedia('print').matches;
+        if (printing()) {
           alert('تا پایان پنجره چاپ، بازیابی مجاز نیست.');
           return;
         }
-        if (confirm('فقط اگر پنجره چاپ یا ذخیره PDF را کاملاً بسته‌اید، بازیابی را تأیید کنید. آیا پنجره چاپ بسته شده است؟')) cleanup();
+        var fa = 'فقط اگر پنجره چاپ یا ذخیره PDF را کاملاً بسته‌اید، بازیابی را تأیید کنید. آیا پنجره چاپ بسته شده است؟';
+        var en = 'Confirm recovery only after closing the print or Save PDF dialog completely. Is it closed?';
+        recoveryConfirmPending = true;
+        try {
+          var accepted = V.ui?.confirmAsync
+            ? await V.ui.confirmAsync(fa,{intent:'normal',localizedMessage:{en,fa}})
+            : confirm(fa);
+          // afterprint may already have cleaned up, or printing may have resumed.
+          if (!accepted || !active) return;
+          if (printing()) {
+            alert('تا پایان پنجره چاپ، بازیابی مجاز نیست.');
+            return;
+          }
+          cleanup();
+        } finally { recoveryConfirmPending = false; }
       };
       document.body.appendChild(recoveryButton);
     };

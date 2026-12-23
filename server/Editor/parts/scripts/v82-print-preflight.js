@@ -317,8 +317,8 @@
   const host=document.getElementById('v82-preflight-results');
   if(!host)return;
   const errors=issues.filter(i=>i.severity==='error').length,warnings=issues.length-errors;
-  host.innerHTML='<strong>پیش‌بررسی چاپ: '+errors+' خطا و '+warnings+' هشدار</strong>'+
-   (issues.length?'<ol>'+issues.map(i=>'<li><button type="button" class="v82-issue" data-v82-page="'+safeText(i.pageId)+'" data-v82-object="'+safeText(i.objectId)+'" data-v82-token="'+safeText(i.objectToken||'')+'">'+
+  host.innerHTML='<strong data-v82-error-count="'+errors+'" data-v82-warning-count="'+warnings+'">پیش‌بررسی چاپ: '+errors+' خطا و '+warnings+' هشدار</strong>'+
+   (issues.length?'<ol>'+issues.map(i=>'<li><button type="button" class="v82-issue" data-pb-v82-page-number="'+(i.index+1)+'" data-v82-page="'+safeText(i.pageId)+'" data-v82-object="'+safeText(i.objectId)+'" data-v82-token="'+safeText(i.objectToken||'')+'" data-v82-severity="'+safeText(i.severity)+'" data-v82-issue-kind="'+safeText(i.type)+'" data-v82-issue-message="'+safeText(i.message)+'">'+
    (i.severity==='error'?'خطا':'هشدار')+'، صفحه '+(i.index+1)+' — '+safeText(i.message)+'</button></li>').join('')+'</ol>':
    '<p>خطای قابل‌تشخیصی در این بررسی پیدا نشد. بررسی نتیجه چاپ در نرم‌افزار مقصد همچنان لازم است.</p>');
   host.querySelectorAll('button[data-v82-page]').forEach(button=>{

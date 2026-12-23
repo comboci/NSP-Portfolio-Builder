@@ -15,7 +15,7 @@ function show(e,html,token){
  menu.setAttribute('role','menu');
  Object.assign(menu.style,{position:'fixed',zIndex:'2147483640',direction:'rtl'});
  menu.dataset.v236X=String(e.clientX);menu.dataset.v236Y=String(e.clientY);
- if(token)menu.dataset.v241Token=token;
+ if(token)menu.dataset.v241Token=token;else menu.dataset.pbBlankContext='';
  menu.innerHTML=html;document.body.appendChild(menu);
  const box=menu.getBoundingClientRect();
  menu.style.left=Math.max(8,Math.min(window.innerWidth-box.width-8,e.clientX))+'px';
@@ -33,10 +33,21 @@ function onContext(e){
   const slot=paper?.closest('[data-v287-active]');
   if(slot&&slot.dataset.v287Active!=='true')return;
   blankSurface=paper;
-  show(e,'<div class="v241-context-title">صفحه · فضای خالی</div>'+
-   btn('data-v241-blank-paste','چسباندن آبجکت · Ctrl+V',V.editor?.canPasteObjects?.()?'':'disabled')+
-   btn('data-v236-paste-text','چسباندن متن از کلیپ‌بورد')+rule+
-   btn('data-v13-action="add" data-v13-type="text"','افزودن متن'));
+  const info=V.editor.blankPageContext?.(),disabled=info?.editable?'':'disabled';
+  const lang=(document.body.getAttribute('lang')||'').toLowerCase().startsWith('en')?'en':'fa';
+  const words=lang==='en'?{title:'Blank canvas',paste:'Paste object',pasteText:'Paste text',all:'Select all',properties:'Page properties',add:'Add text',writing:'Page direction',ltr:'Left to right',rtl:'Right to left',orientation:'Paper orientation',portrait:'Portrait',landscape:'Landscape',paper:'Paper size'}:{title:'صفحه · فضای خالی',paste:'چسباندن آبجکت',pasteText:'چسباندن متن',all:'انتخاب همه',properties:'ویژگی‌های صفحه',add:'افزودن متن',writing:'جهت نوشتار صفحه',ltr:'چپ به راست',rtl:'راست به چپ',orientation:'حالت کاغذ',portrait:'عمودی',landscape:'افقی',paper:'اندازه کاغذ'};
+  const option=(action,value,label,active)=>btn('data-v241-blank-command="'+action+'" data-v241-blank-value="'+value+'" role="menuitemradio" aria-checked="'+active+'"',esc(label),disabled);
+  const group=(label,items)=>'<div class="v241-context-title">'+esc(label)+'</div>'+items.join('');
+  const formats=info?.pageId?rule+
+   group(words.writing,[option('writing-direction','ltr',words.ltr,info.writingDirection==='ltr'),option('writing-direction','rtl',words.rtl,info.writingDirection==='rtl')])+
+   group(words.orientation,[option('orientation','portrait',words.portrait,info.orientation==='portrait'),option('orientation','landscape',words.landscape,info.orientation==='landscape')])+
+   group(words.paper,['A4','A5','A3'].map(value=>option('paper',value,value,info.paperSize===value))):'';
+  show(e,'<div class="v241-context-title">'+esc(words.title)+'</div>'+
+   btn('data-v241-blank-paste data-v241-blank-command="paste"',esc(words.paste),info?.editable&&V.editor?.canPasteObjects?.()?'':'disabled')+
+   btn('data-v236-paste-text data-v241-blank-command="paste-text"',esc(words.pasteText),disabled)+
+   btn('data-v241-blank-command="select-all"',esc(words.all),info?.canSelectAll?'':'disabled')+rule+
+   btn('data-v241-blank-command="properties"',esc(words.properties))+
+   btn('data-v13-action="add" data-v13-type="text" data-v241-blank-command="add-text"',esc(words.add),disabled)+formats);
   return;
  }
  const token=node.dataset.v13ObjectToken,obj=V.editor?.selectContextObject?.(token,true);
@@ -53,9 +64,9 @@ function onContext(e){
   btn('data-v137-action="detach-component"','قطع ارتباط کامپوننت')+
   btn('data-v137-action="duplicate-instance"','تکثیر نمونه')+
   btn('class="danger" data-v137-action="delete-instance"','حذف نمونه'):
-  btn('data-v137-action="new-component"','تبدیل انتخاب به کامپوننت')+
-  btn('class="danger" data-v13-action="delete-object"',region?'حذف Region و محتوا':'حذف آبجکت');
- show(e,common+extra,token);
+  btn('data-v137-action="new-component"','تبدیل انتخاب به کامپوننت',V.editor?.customSelection?.()?'':'disabled')+
+  btn('class="danger" data-v13-action="delete-object"',region?'حذف Region و محتوا':'حذف آبجکت',V.editor?.canDeleteContextSelection?.()?'':'disabled');
+ show(e,common+(V.editor?.contextArrangeCommands?.()||'')+extra,token);
 }
 window.addEventListener('contextmenu',onContext,true);
 // In the React module, the outer Window sees a retargeted shadow host.
@@ -90,6 +101,18 @@ window.addEventListener('click',async e=>{
   return;
  }
  if(opened&&!current()){e.preventDefault();e.stopImmediatePropagation();opened.remove();return;}
+ const blank=e.target.closest?.('[data-v241-blank-command]');
+ if(opened&&blank&&['select-all','properties','writing-direction','orientation','paper'].includes(blank.dataset.v241BlankCommand)){
+  e.preventDefault();e.stopImmediatePropagation();
+  const info=V.editor.blankPageContext?.(),command=blank.dataset.v241BlankCommand,value=blank.dataset.v241BlankValue;
+  if(blank.disabled||!blankSurface?.isConnected||!current()||!info){close();return;}
+  close();
+  if(command==='select-all'){V.editor.selectAllCanvasObjects?.();return;}
+  if(command==='properties'){V.editor.showPageProperties?.();return;}
+  const field=command==='writing-direction'?'writingDirection':command==='orientation'?'orientation':'paperSize';
+  if(info.pageId&&info.editable)await V.editor.changePageFormat?.(info.pageId,field,value);
+  return;
+ }
  const all=e.target.closest?.('[data-v241-inline-all]'),paste=e.target.closest?.('[data-v241-inline-paste]'),
        objectAll=e.target.closest?.('[data-v241-object-all]');
  if(!all&&!paste&&!objectAll)return;
@@ -109,9 +132,13 @@ window.addEventListener('click',async e=>{
 },true);
 window.addEventListener('pointerdown',e=>{
  const menu=document.getElementById('v137-menu');
- if(menu&&!menu.contains(e.target)){close();inlineInput=null;}
+ if(menu&&!menu.contains(e.target)&&!e.target.closest?.('[data-pb-blank-context-menu]')){close();inlineInput=null;}
 },true);
 window.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&document.getElementById('v137-menu')){close();inlineInput=null;}
+ if(e.key==='Escape'&&document.getElementById('v137-menu')){
+  const blank=document.getElementById('v137-menu')?.hasAttribute('data-pb-blank-context'),surface=blankSurface;
+  close();inlineInput=null;
+  if(blank&&surface?.isConnected){const canvas=surface.closest('.v13-canvas-scroll');if(canvas){canvas.tabIndex=-1;canvas.focus({preventScroll:true});}}
+ }
 },true);
 })();

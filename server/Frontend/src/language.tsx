@@ -2,6 +2,7 @@ import {workResearchSectionEnglish} from './work-research-section-en';
 import {editorEnglish,editorPersian} from './editor-messages';
 import {useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {Button,Dropdown} from 'antd';
+import {storageDiagnosticText} from './storage-presentation';
 const words:Record<string,string>={
  "پشتیبان نام‌دار از وضعیت تأییدشدهٔ پایگاه داده ساخته شد.": "Named backup created from the verified database state.",
  "حداقل عرض": "Minimum width",
@@ -44,6 +45,7 @@ const words:Record<string,string>={
  "بستن پنل لایه‌ها": "Close Layers panel",
  "بستن پنل تاریخچه": "Close History panel",
  "بستن پنل جعبه‌ابزار": "Close Toolbox panel",
+ "بستن پنل صفحات": "Close Pages panel",
  "چپ (px)": "Left (px)",
  "بالا (px)": "Top (px)",
  "عرض (px)": "Width (px)",
@@ -284,6 +286,7 @@ const words:Record<string,string>={
  "ورود ثبت شد؛ رابط باید بازخوانی شود.": "Import saved. Reload the interface.",
  "ورود ثبت شد، نمایش کامل نشد: ": "Import saved but display failed: ",
  "ورود پروژه انجام نشد: ": "Project import failed: ",
+ "ورود پروژه انجام نشد: محتوای JSON معتبر نیست.": "Project import failed: The file is not valid JSON.",
  "ذخیره پروژه انجام نشد: ": "Project save failed: ",
  "اتصال و فیلتر مرتبط در Office پشتیبانی نمی‌شود؛ تعریف ذخیره‌شده حفظ شده است.": "Office does not support related filters. Saved definition preserved.",
  "ساختار سیستم‌های اجراشده معتبر نیست.": "Invalid installed systems structure.",
@@ -406,9 +409,6 @@ const words:Record<string,string>={
  "در این آلبوم تصویری وجود ندارد.": "This album has no images.",
  "تصویری مطابق جست‌وجو نیست.": "No images match your search.",
  "این پوشه تصویری ندارد. از ⋮ پوشه گزینهٔ «افزودن تصویر» را انتخاب کنید.": "This folder is empty. Choose Add image from the folder’s ⋮ menu.",
- "نام پوشه باید بین ۱ و ۸۰ کاراکتر باشد.": "Use 1–80 characters for the folder name.",
- "پوشه‌ای با این نام وجود دارد.": "A folder with this name already exists.",
- "پوشهٔ مبدأ یا مقصد دیگر در محدودهٔ جاری وجود ندارد.": "The source or destination folder is no longer available.",
  "تصاویر افزوده شدند، اما ثبت عضویت پوشه تأیید نشد: ": "Images were added, but folder membership could not be confirmed: ",
  "همهٔ تصاویر": "All images",
  "افزودن عکس و مدیریت پوشه از منوی ⋮ کنار پوشه یا کلیک راست انجام می‌شود.": "Use the folder’s ⋮ menu or context menu to add images and manage folders.",
@@ -621,6 +621,9 @@ const words:Record<string,string>={
  "حاشیه افقی": "Horizontal margin",
  "حاشیه عمودی": "Vertical margin",
  "جهت صفحه": "Orientation",
+ "جهت نوشتار صفحه": "Page direction",
+ "بازگشت جهت نوشتار صفحه به پیش‌فرض": "Reset page direction to default",
+ "جهت پیش‌فرض متن جدید؛ مختصات و جهت متن‌های موجود تغییر نمی‌کند.": "Default direction for new text; existing text direction and coordinates stay unchanged.",
  "عمودی": "Portrait",
  "افقی": "Landscape",
  "اندازه کاغذ": "Paper size",
@@ -726,10 +729,6 @@ const words:Record<string,string>={
  "نام گونهٔ جدید:": "New variant name:",
  "نام کامپوننت تازه:": "New component name:",
  "نام قالب جدید:": "New template name:",
- "نام قالب را وارد کنید.": "Enter a template name.",
- "عناصر قالب قبلی جایگزین شوند؟ آبجکت‌های مستقلی که اضافه کرده‌اید حفظ می‌شوند.": "Replace the previous template objects? Your independent objects will be kept.",
- "گروه معتبر نیست.": "Select a valid group.",
- "صفحه یا قالب انتخاب نشده است.": "Select both a page and a template.",
  "نام گروه:": "Group name:",
  "هیچ قالبی با جست‌وجو مطابقت ندارد.": "No templates match your search.",
  "در این گروه هنوز قالبی نیست.": "No templates in this group.",
@@ -759,6 +758,11 @@ const words:Record<string,string>={
  "اعمال": "Apply",
  "حذف Gradient": "Remove gradient",
  "حفاظت صفحات ادامه": "Protect continuation pages",
+ "این صفحه رابطه یا نشانگر ادامه دارد. بازیابی فقط رابطه را جدا می‌کند؛ هیچ متن یا تصویری حذف نمی‌شود.": "This page has a continuation link or marker. Recovery only detaches the link; no text or image is deleted.",
+ "والد Region تودرتو فقط با فرمان صریح تغییر می‌کند؛ عضو عادی هنگام خروج از کادر ممکن است مستقل شود.": "A nested region's parent changes only through an explicit command. An ordinary member may become independent when moved outside the region.",
+ "متن کامل بدون ادامهٔ متصل است. برای جلوگیری از تکرار ناخواسته، تقسیم تازه فقط با فرمان صریح بالا انجام می‌شود.": "The full text has no linked continuation. To prevent unintended duplication, split it again only using the explicit command above.",
+ "فونت متن": "Text font",
+ "اندازهٔ فونت؛ انتخاب از فهرست یا ورود عدد": "Font size: choose from the list or enter a number",
  "حفظ مستقل صفحات مرتبط / بازیابی صفحه یتیم": "Detach linked pages / recover orphan page",
  "تبدیل (Transform)": "Transform",
  "چرخش (درجه؛ ۳۶۰- تا ۳۶۰)": "Rotation (−360° to 360°)",
@@ -891,6 +895,7 @@ const words:Record<string,string>={
  "منبع رسمی": "Official source",
  "صفحه ناشر": "Publisher page",
  "آمادهٔ بررسی و دریافت": "Ready to check and download",
+ "PDF موجود در پوشه محلی تأیید شد": "PDF verified in the local folder",
  "این نشانی صفحهٔ ناشر / لینک غیرمستقیم است، نه PDF تأییدشده": "Publisher page or indirect link, not a verified PDF",
  "بازکردن در مرورگر": "Open in browser",
  "بررسی لینک‌ها و دانلود گروهی PDF": "Check links and download PDFs in bulk",
@@ -1026,6 +1031,9 @@ const words:Record<string,string>={
  "کد رنگ": "Color code",
  "فایل و خروجی ▾": "File and export ▾",
  "فایل و خروجی": "File and export",
+ "عملیات پروژه را از منوی زیر انتخاب کنید.": "Choose a project action from the menu below.",
+ "ورود ZIP تأیید نشد": "ZIP import failed",
+ "خروجی ZIP تأیید نشد": "ZIP export failed",
  "افزودن به پروژه": "Add to project",
  "حذف پوشه": "Delete folder",
  "عملیات پوشه": "Folder actions",
@@ -1034,9 +1042,7 @@ const words:Record<string,string>={
  "پوشه جدید": "New folder",
  "افزودن تصویر": "Add image",
  "تغییر نام پوشه": "Rename folder",
- "برای اشتراک تصویر ابتدا یک پروژه دیگر بسازید.": "Create another project before sharing this image.",
  "شماره پروژه نامعتبر است.": "Invalid project number.",
- "پروژه مقصد قبلاً مالک مستقل این تصویر است.": "The destination project already has its own copy of this image.",
  "افزودن تصاویر انتخاب‌شده به این پوشه": "Add selected images to this folder",
  "انتقال تصاویر انتخاب‌شده به این پوشه": "Move selected images to this folder",
  "آلبوم مقصد": "Destination album",
@@ -1068,6 +1074,18 @@ const words:Record<string,string>={
  "شناسه‌های سکشن تکراری یا ناشناخته‌اند.": "Duplicate or unknown section IDs.",
  "پس از بارگذاری فایل اصلی فعال می‌شود": "Available after loading the original file",
  "در حال ورود پروژه ZIP": "Importing project ZIP",
+ "مراحل تکمیل‌شده ورود پروژه": "Completed import stages",
+ "پیشرفت مرحله جاری": "Current stage progress",
+ "ارسال فایل ZIP به سرور": "Uploading the ZIP to the server",
+ "دریافت نتیجه استخراج و CRC سرور": "Receiving the server extraction and CRC results",
+ "آماده‌سازی تصاویر": "Preparing images",
+ "اعتبارسنجی پروژه و وابستگی‌ها": "Validating the project and its dependencies",
+ "آماده‌سازی و تأیید جایگزینی": "Preparing and confirming replacement",
+ "کنترل Revision پیش از ثبت": "Checking the revision before saving",
+ "ثبت تراکنشی پایگاه داده و بازگشت به فهرست": "Saving in a transaction and returning to the project list",
+ "پروژه با موفقیت اضافه شد.": "Project added.",
+ "در حال نمایش لیست پروژه‌ها": "Opening the project list",
+ "لطفاً تا ثبت نهایی پروژه پنجره برنامه را نبندید.": "Keep this window open until the project is saved.",
  "ردیف‌های اضافه": "Extra rows",
  "تعداد ستون": "Column count",
  "فاصلهٔ عکس‌ها (px)": "Image spacing (px)",
@@ -1115,6 +1133,9 @@ const words:Record<string,string>={
  "واضح": "Sharp",
  "قبل / بعد بدون ذخیره": "Before / after without saving",
  "اعمال غیرمخرب": "Apply non-destructively",
+ "محدودهٔ برش باید کاملاً داخل تصویر باشد.": "The crop area must fit entirely inside the image.",
+ "زاویهٔ فام باید بین منفی ۱۸۰ و مثبت ۱۸۰ درجه باشد.": "Hue rotation must be between −180° and +180°.",
+ "ویرایش ذخیره نشد؛ وضعیت پروژه را بررسی کنید.": "The edit was not saved. Check the project status.",
  "حذف فقط ماسک": "Remove mask only",
  "مقایسهٔ تصویر، بدون ذخیره": "Compare image without saving",
  "افزودن تصاویر": "Add images",
@@ -1209,6 +1230,10 @@ const words:Record<string,string>={
  "حذف نمونه": "Delete instance",
  "حذف Region و محتوا": "Delete Region and contents",
  "نام جدید پروژهٔ ورودی": "New name for imported project",
+ "ورود با نام جدید": "Import with new name",
+ "انصراف ورود ZIP": "Cancel ZIP import",
+ "نام معتبر و غیرخالی وارد کنید (حداکثر ۱۶۰ نویسه).": "Enter a valid, non-empty name (up to 160 characters).",
+ "این نام قبلاً استفاده شده است؛ نام دیگری برای فایل ورودی بنویسید.": "This name is already in use. Enter a different name for the imported file.",
  "انتقال ویرایشگر به صفحه‌ای که اکنون در دید است": "Move editor to the page in view",
  "پنل‌ها": "Panels",
  "کتابخانه پژوهش": "Research library",
@@ -1220,7 +1245,28 @@ const words:Record<string,string>={
  "مقادیر «از پیش‌فرض» با منبع به‌روز می‌شوند. تغییر هر گزینه فقط همان ویژگی را اختصاصی می‌کند.": "Inherited values follow the defaults. Editing a setting overrides only that property.",
  "این منبع شناسهٔ هتل ندارد؛ برای شمارش از Count Mode: Projects استفاده کنید.": "This source has no hotel IDs. Select Projects under Count Mode."
 };
+// These shared editor messages previously had a second, different translation
+// in the chrome dictionary. Keep exactly the existing chrome key allowlist,
+// but use the canonical editorEnglish wording already used by t().
+const sharedEditorControlKeys=[
+ "گروه معتبر نیست.",
+ "نام قالب را وارد کنید.",
+ "صفحه یا قالب انتخاب نشده است.",
+ "عناصر قالب قبلی جایگزین شوند؟ آبجکت‌های مستقلی که اضافه کرده‌اید حفظ می‌شوند.",
+ "برای اشتراک تصویر ابتدا یک پروژه دیگر بسازید.",
+ "پروژه مقصد قبلاً مالک مستقل این تصویر است.",
+ "نام پوشه باید بین ۱ و ۸۰ کاراکتر باشد.",
+ "پوشه‌ای با این نام وجود دارد.",
+ "پوشهٔ مبدأ یا مقصد دیگر در محدودهٔ جاری وجود ندارد.",
+] as const;
+const englishControlDictionary:Record<string,string>={...words,
+ ...Object.fromEntries(sharedEditorControlKeys.map(key=>[key,editorEnglish[key]]))
+};
+
 const officePersian:Record<string,string>={
+ "Display Name": "نام نمایشی",
+ "Legal Name": "نام حقوقی",
+ "Website": "وب‌سایت",
  "Resize Data Context panel": "تغییر اندازه پنل داده‌ها",
  "Data Contexts": "منابع داده",
  "NSPOffice Connection": "اتصال به آفیس",
@@ -1312,6 +1358,7 @@ const officeDiagnosticLabels:Readonly<Record<string,string>>={
  'Office connection is not configured.':'اتصال به آفیس تنظیم نشده است.',
  'An Office login was recently rejected. Retry shortly.':'ورود قبلی به آفیس رد شد. کمی صبر کنید و دوباره تلاش کنید.',
  'Unsupported NSPOffice query schema.':'ساختار کوئری NSPOffice پشتیبانی نمی‌شود.',
+ 'Missing mandatory Office query field.':'فیلد الزامی کوئری آفیس موجود نیست.',
  'Invalid Office filter options.':'گزینه‌های فیلتر آفیس معتبر نیستند.',
  'Invalid Office capabilities.':'اطلاعات ویژگی‌های آفیس معتبر نیست.',
  'schema: invalid or incompatible Office response':'ساختار: پاسخ آفیس نامعتبر یا ناسازگار است',
@@ -1327,6 +1374,8 @@ function officePart(part:string):string{
  if(part.startsWith(unavailable))return 'ورود و نشست آفیس تأیید شد، اما API کوئری در دسترس نیست: '+part.slice(unavailable.length).split('; ').map(officePart).join('؛ ');
  const transport=/^Office request failed(?: \(HTTP (\d{3})\))?\.?$/.exec(part);
  if(transport)return 'درخواست آفیس ناموفق بود'+(transport[1]?' (HTTP '+transport[1]+')':'.');
+ const probeHttp=/^(schema|read query): HTTP (\d{3})$/.exec(part);
+ if(probeHttp)return (probeHttp[1]==='schema'?'ساختار':'کوئری خواندن')+': HTTP '+probeHttp[2];
  const match=/^(projects|persons|companies|Projects|Persons\/Companies): (.*)$/.exec(part);
  if(match){
   const entity:Record<string,string>={projects:'پروژه‌ها',persons:'اشخاص',companies:'شرکت‌ها',Projects:'پروژه‌ها','Persons/Companies':'اشخاص و شرکت‌ها'};
@@ -1429,8 +1478,26 @@ const svgImportReasons:Readonly<Record<string,string>>={
  'هیچ شکل برداری پشتیبانی‌شده در فایل وجود ندارد.':'The file contains no supported vector shapes.',
 };
 const svgUnsupportedPrefix='SVG شامل قابلیت‌های پشتیبانی‌نشده است: ';
+// Explicit inspector captions are system-owned; option labels, IDs and document content are not.
+export function hotelPropertyCaption(value:string,en=isEnglish()){
+ if(value==='Hotel Context')return en?'Hotel Context':'زمینه هتل';
+ if(value==='Bullet')return en?'Bullet':'نشانهٔ فهرست';
+ if(value==='نمایش ستاره')return en?'Star display':value;
+ return t(value);
+}
 export function t(value:string){
  if(typeof value!=='string')return value;
+ // The import rollback and deferred storage alert wrap a structured receipt.
+ // Localize only the exact known presentation prefix, never arbitrary project
+ // data or the raw receipt used by the storage journal.
+ const rejectedImport='ورود پروژه انجام نشد: ورود ثبت نشد؛ وضعیت قبلی بازگردانده شد. ';
+ const unconfirmedSave='ذخیره تأیید نشد؛ حتی با موفقیت ذخیره‌های دیگر، این تغییر هنوز ثبت نشده است. در صورت تعارض نسخه، داده فعلی را به صورت JSON ذخیره و دوباره بارگذاری کنید.\n';
+ if(value.startsWith(rejectedImport)){
+  return (english?'Project import failed: the import was not saved; the previous state was restored. ':rejectedImport)+storageDiagnosticText(value.slice(rejectedImport.length),english);
+ }
+ if(value.startsWith(unconfirmedSave)){
+  return (english?'Save unconfirmed. Other successful saves do not confirm this change. If the revision conflicts, export your current data as JSON and reload.\n':unconfirmedSave)+storageDiagnosticText(value.slice(unconfirmedSave.length),english);
+ }
  const portfolioImportFailure='ورود یا نمایش پورتفولیو کامل نشد؛ وضعیت ذخیره و مقصد را بررسی کنید.\n';
  if(english&&value.startsWith(portfolioImportFailure)){
   const detail=value.slice(portfolioImportFailure.length);
@@ -1487,6 +1554,10 @@ export function t(value:string){
   return 'Delete component “'+name+'”'+(archived?' and '+archived+(archived==='1'?' archived version':' archived versions'):'')+'? Export the project before deleting archived versions.';
  }
 
+ const localPdfScan=/^(\d+) فایل PDF معتبر از پوشهٔ انتخاب‌شده به منابع تحقیق متصل شد\. فایل‌ها کپی یا آپلود نشدند\.$/.exec(value);
+ if(localPdfScan)return localPdfScan[1]+(localPdfScan[1]==='1'?' valid PDF was':' valid PDFs were')+' linked from the selected folder to research materials. Files were not copied or uploaded.';
+ const localPdfRow=/^PDF معتبر در پوشه انتخاب‌شده \(([\s\S]*)\)$/.exec(value);
+ if(localPdfRow)return 'Verified PDF in selected folder ('+localPdfRow[1]+')';
  const workDownloads=/^PDF تأییدشده در پوشه: (\d+) \| تحویل مرورگر \(تأییدنشده\): (\d+) \| محدودیت CORS: (\d+) \| خطا: (\d+) \| بررسی‌نشده: (\d+) \| صفحات ناشر: (\d+)(?: \| در حال دریافت: (\d+))?(?: \| متوقف: (\d+))?(?: \| بازشده در مرورگر: (\d+))?$/.exec(value);
  if(workDownloads){
   const labels=['Verified in folder','Handed to browser (unverified)','Blocked by CORS','Errors','Pending','Publisher pages','Downloading','Stopped','Opened in browser'];
@@ -1510,7 +1581,7 @@ export function t(value:string){
  if(op)return 'Operator '+op[1]+' is unavailable for '+op[2]+'.';
 
  const integer=/^عدد صحیح وارد کنید برای (.+)\.$/.exec(value);
- if(integer)return 'Enter an integer for '+(Object.hasOwn(words,integer[1])?words[integer[1]]:integer[1])+'.';
+ if(integer)return 'Enter an integer for '+(Object.hasOwn(englishControlDictionary,integer[1])?englishControlDictionary[integer[1]]:integer[1])+'.';
  const length=/^بین ۱ تا ۳۰۰ نویسه وارد کنید\. (.+)\.$/.exec(value);
  if(length)return 'Enter 1–300 characters for '+length[1]+'.';
  const missing=/^فیلد شرط در Office موجود نیست: (.+)؛ شرط ذخیره‌شده حذف نشده است\.$/.exec(value);
@@ -1541,6 +1612,7 @@ const pickerEnglish:Readonly<Record<string,string>>={
 };
 const messagePrefixes=Object.keys(words).filter(k=>k.endsWith(': '));
 const prompts=[
+ ['پروژه «','» و صفحات آن از پایگاه داده حذف شوند؟ بکاپ‌ها و فایل‌های Asset مشترک حفظ می‌شوند.','Delete project “','” and its pages from the database? Shared asset files and backups will be kept.'],
  ['استایل «','» حذف شود؟','Delete style “','”?'],
  ['پروژه «','» و تمام پورتفولیوها، تصاویر و صفحات آن حذف شوند؟ این عمل قابل بازگشت نیست. ابتدا خروجی JSON بگیرید.','Delete project “','” and all its portfolios, images and pages? This cannot be undone. Export JSON first.'],
  ['پروژه «','» در برنامه وجود دارد. نسخه فایل جایگزین شود؟ تغییرات و منابع خصوصی پروژه فعلی جایگزین خواهند شد.','Project “','” already exists. Replace it with the file version? This will overwrite current changes and private resources.'],
@@ -1914,7 +1986,8 @@ function translateTools(host:HTMLElement,en:boolean){
  };
  const chromeControls=[toolbarFields,'.v16-dock-tabs','.v16-pin-button','.v16-dock-tabs button','[data-v92-action]','.v284-toolbar summary','.v284-toolbar button','.v284-toolbar .v284-summary-label','.v284-toolbar .v284-action-label','.v284-menu-body label','.v284-menu-body strong','.v284-menu-body button span','[data-v220-toolbox-slot] [data-v13-action]','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title button','.v85-pages-bar button'].join(',');
  const defaultNameLabels='.v85-thumb-meta b > span[data-pb-default-name-en],.v223-pf-tree .v272-pf-name[data-pb-default-name-en],.v223-pf-tree .v225-page-link > span[data-pb-default-name-en],.v206-library [data-pb-template-group-name-en]';
- const pageUI=[defaultNameLabels,'.v283-pinbar > span','.v284-toolbar','.v284-toolbar [role="group"]','.v85-sidebar','.v85-sidebar-head > strong','.v85-sidebar-head > small','.v85-pages-bar > span','[data-v85-move]','[data-v85-page]','[data-v244-format]','.v283-dock-pin','.v283-edge-tab','.v287-current-page > span','.v288-edit-visible'].join(',');
+ const thumbnailError='[data-v134-thumb-frame][data-v134-thumb-state="error"] > [data-v134-thumb-inner]';
+ const pageUI=[defaultNameLabels,thumbnailError,'.v283-pinbar > span','.v284-toolbar','.v284-toolbar [role="group"]','.v85-sidebar','.v85-sidebar-head > strong','.v85-sidebar-head > small','.v85-pages-bar > span','[data-v85-move]','[data-v85-page]','[data-v244-format]','.v283-dock-pin','.v283-edge-tab','.v287-current-page > span','.v288-edit-visible'].join(',');
  const paletteSwatch='.v18-color-presets > button.v18-color-swatch[data-v18-color]';
  const paletteNames:Readonly<Record<string,string>>={
   '#ffffff':'White','#152638':'Navy','#000000':'Black','#647683':'Gray',
@@ -1958,6 +2031,7 @@ function translateTools(host:HTMLElement,en:boolean){
   '.object-property-pair','.object-property-pair > span',
   '[data-v18-reset-style]','.v20-orientation span','.nsp-map-section p.muted','[data-nsp-map-refresh]','label > span:first-child','h4','.nsp-map-section > summary','.nsp-property > button','button[data-v13-action]',
   'button[data-v137-action]','[data-nsp-control-properties] button','[data-nsp-control-properties] p.muted',
+  '[data-nsp-control-properties] select[data-nsp-entry-field="assetId"]',
   '[data-v13-property]','[data-nsp-hprop]','[data-nsp-website-capture-policy]',
   'select[data-v13-property^="map."]:not([data-v13-property="map.hotelContext"]) option[value]',
   'select[data-v13-property="map.hotelContext"] option[value=""]',
@@ -1976,8 +2050,9 @@ function translateTools(host:HTMLElement,en:boolean){
  ]);
  const tools=pageUI+','+designerA11y+','+propertyUI+','+chromeControls+','+tray+',[data-v16-panel] label,[data-v16-panel] legend,[data-v16-panel] summary,[data-v16-panel] select:is([data-v13-property="pageNumberDigits"],[data-v13-property="pageNumberShape"],[data-v13-property="pageNumberPosition"],[data-v13-property="textAlign"],[data-v13-property="verticalAlign"],[data-v13-property="direction"]) option[value],[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-nsp-tray-menu] bdi,[data-number-properties] input,[data-number-properties] select,[data-number-properties] label > span,[data-number-properties] select option[value],[data-number-properties] button,[data-number-properties] p,[data-number-properties] h3,[data-v220-toolbox-slot] button,[data-v220-toolbox-slot] button span,[data-v220-toolbox-slot] summary,.nsp-tool-item,.nsp-tool-item span,.nsp-tool-item bdi,.v18-field-caption span,.v18-field-caption label';
  const templateSearch='.v206-library[aria-label],.v206-library .v206-sidebar[aria-label],.v206-library .v206-gallery[aria-label],.v206-library .v206-searchrow label,.v206-library input[data-v137-search],.v206-library [data-pb-template-instructions],.v206-library [data-pb-template-group-chrome],.v206-library [data-pb-template-visible-count],.v206-library [data-pb-template-empty-state],[data-pb-template-menu-items] > button,.v206-library [data-pb-template-menu-trigger],.v206-library :is(.v206-sidebar-heading,.v210-drag-grip,.v206-tree-leaf)[title],.v206-library .v206-template-card[title],.v206-library .v206-card-symbol[title],.v206-library .v206-thumb[title],.v206-library .v206-blank-tip,.v206-library .v206-card-foot > button,dialog[data-pb-template-preview] > form > button,.v13-page-editbar label:has(input[data-catalog-title]),.v13-page-editbar:has(input[data-catalog-title]) > button,.v222-explorer [data-pb-image-library-chrome],.v222-context [data-pb-image-library-chrome],.v222-lightbox [data-pb-image-library-chrome]';
- const imageEditor=':is(.v105-image-edit,.v113-image-filters,[data-ge08-panel]) :is(label,legend,button,summary,p,option,[data-ge08-status]),:is(.v72-crop,.ge08-dialog) :is(h3,p,button,figcaption)';
+ const imageEditor=':is(.v105-image-tiles,.v105-image-edit,.v113-image-filters,[data-ge08-panel]) :is(label,legend,button,summary,p,option,[data-ge08-status]),:is(.v72-crop,.ge08-dialog) :is(h3,p,button,figcaption)';
  const imageEditorFa:Readonly<Record<string,string>>={
+  'Image Tiles':'شبکه تصاویر','ویرایش عکس/Tile شماره':'ویرایش شمارهٔ کاشی تصویر',
   'Image Editor · رنگ / Gradient و Crop دقیق':'ویرایشگر تصویر · رنگ، گرادیان و برش دقیق',
   'Crop X %':'موقعیت افقی برش (%)','Crop Y %':'موقعیت عمودی برش (%)','عرض Crop %':'عرض برش (%)','ارتفاع Crop %':'ارتفاع برش (%)',
   'لایهٔ Gradient':'لایهٔ گرادیان','Crop':'برش تصویر','انتخاب ناحیه Crop':'انتخاب ناحیهٔ برش','حذف برش Crop':'حذف برش تصویر',
@@ -2008,8 +2083,9 @@ function translateTools(host:HTMLElement,en:boolean){
  const componentCardTooltip='.v353-components-library button[data-v137-action=insert-component]';
  const componentHelp='.v353-components-library [data-pb-component-help]';
  const componentHelpEnglish:Readonly<Record<string,string>>={guide:'To create a component, select objects on the page and choose Convert Selection to Component from the selection menu. To insert a saved component, click its name.',empty:'No personal components yet.'};
- const componentActions='.v353-components-library button:is([data-v137-action="copy-library-component"],[data-v137-action="insert-nsp-library"],[data-v137-action="edit-component"],[data-v137-action="component-dependencies"],[data-v137-action="delete-component"],[data-nsp-def-action="edit"],[data-nsp-def-action="duplicate"]),[data-nsp-component-editor] button:is([data-nsp-def-action="new"],[data-nsp-def-action="edit"],[data-nsp-def-action="duplicate"],[data-nsp-def-action="saveas"],[data-nsp-def-action="variant"],[data-nsp-def-action="delete"])';
- const componentActionEnglish:Readonly<Record<string,string>>={'copy-library-component':'Copy','insert-nsp-library':'Insert on Page','edit-component':'Edit','component-dependencies':'Dependency','delete-component':'Delete',edit:'Edit',duplicate:'Duplicate',new:'＋ New',saveas:'Save as',variant:'Create variant',delete:'Delete'};
+ const componentCompare='section[data-nsp-component-editor] select[data-nsp-compare-version]';
+ const componentActions='.v353-components-library button:is([data-v137-action="copy-library-component"],[data-v137-action="insert-nsp-library"],[data-v137-action="edit-component"],[data-v137-action="component-dependencies"],[data-v137-action="delete-component"],[data-nsp-def-action="edit"],[data-nsp-def-action="duplicate"]),[data-nsp-component-editor] button:is([data-nsp-def-action="new"],[data-nsp-def-action="edit"],[data-nsp-def-action="duplicate"],[data-nsp-def-action="saveas"],[data-nsp-def-action="variant"],[data-nsp-def-action="compare"],[data-nsp-def-action="delete"])';
+ const componentActionEnglish:Readonly<Record<string,string>>={'copy-library-component':'Copy','insert-nsp-library':'Insert on Page','edit-component':'Edit','component-dependencies':'Dependency','delete-component':'Delete',edit:'Edit',duplicate:'Duplicate',new:'＋ New',saveas:'Save as',variant:'Create variant',compare:'Compare revisions',delete:'Delete'};
  const componentStatuses='.v353-components-library [data-pb-component-status],[data-nsp-component-editor] [data-pb-component-status]';
  const componentStatusEnglish:Readonly<Record<string,string>>={published:'Published',draft:'Draft',default:'Default','modified-default':'Modified default','version-label':'Version','status-label':'Status'};
  const componentsCount='.v353-components-library h3[data-pb-component-count][data-pb-count]';
@@ -2018,14 +2094,14 @@ function translateTools(host:HTMLElement,en:boolean){
  const portfolioPageHeadings='.v223-pf-tree .v225-page-grid > thead th[scope=col]';
  const portfolioPageControls='.v223-pf-tree .v225-no-pages,.v223-pf-tree .v232-page-row,.v223-pf-tree .v232-open-page,.v223-pf-tree [data-pb-page-template-status]';
  const portfolioCounts='.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]';
- const dictionary=en?words:faControls;
+ const dictionary=en?englishControlDictionary:faControls;
  // Allow only application chrome; catalog excerpts and review content stay untouched.
  const workChrome='.work-research .work-tabs,.work-research .work-tabs button,.work-research .toolbar button,.work-research label:has(>input[type=search]),.work-research input[type=search],.work-research .work-catalog-grid th,.work-research .work-catalog-grid td:nth-child(4) a,.work-research .work-catalog-grid td:last-child > :is(button[data-work-local-download],span.muted),.work-research [data-work-firm] > .work-firm-inner > :is(h4,p.muted),.work-research [data-work-firm] > .work-firm-inner > p > strong,.work-research :is([data-pb-work-count],[data-pb-work-primary-count],[data-pb-work-source-kind],[data-pb-work-section-copy],[data-pb-work-feature-ui],[data-pb-work-firm-counts],[data-pb-work-ui-note],.work-note,.work-note > a)';
- const historyChrome='[data-v91-history] :is([data-pb-history-label],[data-pb-history-action],[data-pb-history-scope],[data-pb-history-applied])';
+ const historyChrome='[data-v91-history] :is([data-pb-history-label],[data-pb-history-action],[data-pb-history-scope],[data-pb-history-applied],.v91-history-index)';
  const layerEye='[data-v20-layer-header] [data-pb-layer-caption]';
  const layerChrome='[data-v13-layer-list] :is([data-pb-layer-root],[data-pb-layer-count],span[data-pb-layer-system-default],span[data-pb-layer-generated-en],.v20-layer-tools button span,.v20-layer-hint,.v20-layer-heading button.danger)';
  const layerObjectControl='[data-v20-object-row] [data-pb-layer-object-name]';
- const selectors=en?[contextGapLabel,controlType,systemControlName,tools,workChrome,historyChrome,layerChrome,layerEye,layerObjectControl,templateSearch,imageEditor,imageLibraryPicker,imageCount,styleLibraryGuide,styleLibraryUses,styleLibraryField,styleWeightOptions,styleLibraryActions,styleEmpty,styleNameExample,fontPicker,componentLifecycle,nspEditorLabel,componentCardTooltip,componentHelp,componentActions,componentStatuses,'.v353-components-library [data-library-copy-status]',componentsCount,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'button[data-v268-import-zip]', '.v275-leave-dialog :is([data-v275-leave-message][data-pb-leave-name-en],p.muted)', '.v88-empty-pages > p,.v88-empty-pages > button[data-v13-action=project-pages-back]','.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):contextGapLabel+','+controlType+','+systemControlName+','+tools+','+imageCount+','+imageEditor+','+styleLibraryUses+','+builtinComponentName+','+nspEditorBase;
+ const selectors=en?[contextGapLabel,controlType,systemControlName,tools,workChrome,historyChrome,layerChrome,layerEye,layerObjectControl,templateSearch,imageEditor,imageLibraryPicker,imageCount,styleLibraryGuide,styleLibraryUses,styleLibraryField,styleWeightOptions,styleLibraryActions,styleEmpty,styleNameExample,fontPicker,componentLifecycle,nspEditorLabel,componentCardTooltip,componentHelp,componentCompare,componentActions,componentStatuses,'.v353-components-library [data-library-copy-status]',componentsCount,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'button[data-v268-import-zip]', '.v275-leave-dialog :is([data-v275-leave-message][data-pb-leave-name-en],p.muted)', '.v88-empty-pages > p,.v88-empty-pages > button[data-v13-action=project-pages-back],.v88-empty-pages > button[data-v16-empty-restore]','.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):contextGapLabel+','+controlType+','+systemControlName+','+tools+','+imageCount+','+imageEditor+','+styleLibraryUses+','+builtinComponentName+','+nspEditorBase+','+historyChrome+',[data-v13-layer-list] [data-pb-layer-count]';
  // Treat every authored editing subtree as content, including empty and
  // plaintext-only contenteditable. Inherited editing can start at the host.
  const protectedContent='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable],.pb-source';
@@ -2068,6 +2144,10 @@ function translateTools(host:HTMLElement,en:boolean){
   pin:'Pin',dot:'Dot',circle:'Circle',inside:'Inside',beside:'Beside',city:'City',province:'Province',country:'Country',hotels:'Hotels',projects:'Projects',
  };
  function uiText(el:Element,label:string){
+  const hotelCaption=el.getAttribute('data-pb-hotel-caption');
+  if(hotelCaption!==null&&el.matches('select[data-nsp-hprop]'))return hotelPropertyCaption(hotelCaption,en);
+
+  if(el.matches(thumbnailError)&&el.childElementCount===0&&(label==='پیش‌نمایش در دسترس نیست'||label==='Preview unavailable'))return en?'Preview unavailable':'پیش‌نمایش در دسترس نیست';
   if(el.matches(systemControlName))return systemDataControlDisplay(label,en);
   if(!en&&el.matches(controlType)){
    const kind=/^Type: (Hotel Context|Hotel Logos|System Logos)$/.exec(label);
@@ -2149,7 +2229,7 @@ function translateTools(host:HTMLElement,en:boolean){
   }
   if(!en&&el.matches('[data-nsp-control-properties] [data-nsp-record-gaps] summary')){
    const counts=/^Records with missing fields: (\d+) \/ (\d+)$/.exec(label);
-   if(counts)return 'رکوردهای دارای فیلد ناقص: '+counts[1]+' / '+counts[2];
+   if(counts){const fmt=new Intl.NumberFormat('fa-IR',{useGrouping:false});return 'رکوردهای دارای فیلد ناقص: '+fmt.format(Number(counts[1]))+' / '+fmt.format(Number(counts[2]));}
   }
 
   if(en&&el.matches('.nsp-map-section select:is([data-v13-property="map.legendStyle"],[data-v13-property="map.legendPosition"],[data-v13-property="map.markerStyle"],[data-v13-property="map.countPosition"],[data-v13-property="map.groupBy"],[data-v13-property="map.countMode"]) option,.nsp-map-section select:is([data-v13-property="map.legendStyle"],[data-v13-property="map.legendPosition"],[data-v13-property="map.markerStyle"],[data-v13-property="map.countPosition"],[data-v13-property="map.groupBy"],[data-v13-property="map.countMode"]) + .pb-ant-island .ant-select-selection-item')&&
@@ -2220,7 +2300,19 @@ function translateTools(host:HTMLElement,en:boolean){
    if(label==='گام Baseline در همین کادر (۰ خاموش)')return 'گام خط پایه در همین کادر (۰ یعنی خاموش)';
    if(label==='Tracking فقط روی دنباله‌های لاتین است و اتصال حروف فارسی تغییر نمی‌کند.')return 'فاصله‌گذاری فقط برای دنباله‌های لاتین است و اتصال حروف فارسی تغییر نمی‌کند.';
   }
+  if(el.matches('.v18-color-toggle')&&el.closest('[data-v16-panel=properties]')){
+   const website=el.closest<HTMLElement>('[data-v18-for^="property:website."]')?.dataset.v18For;
+   const value=/(#[a-fA-F0-9]{6})$/.exec(label)?.[1];
+   if(value&&website==='property:website.fontColor')return (en?'Choose font color; ':'انتخاب رنگ قلم؛ ')+value;
+   if(value&&website==='property:website.iconColor')return (en?'Choose icon color; ':'انتخاب رنگ نماد؛ ')+value;
+   const mapLabel=el.closest('[data-v18-for^="property:map."]')?.querySelector('[data-pb-map-label]')?.getAttribute('data-pb-map-label');
+   if(value&&mapLabel)return (en?'Choose ':'انتخاب ')+lookup(mapLabel)+(en?'; ':'؛ ')+value;
+  }
   if(en&&el.closest('[data-v16-panel=properties]')){
+   if(el.matches('p[data-pb-linked-style-name]')){
+    const name=el.getAttribute('data-pb-linked-style-name')??'';
+    return 'Font, size, weight and color come from the shared style “'+name+'”. Detach the style before making manual changes.';
+   }
    if(el.matches('.object-inspector .v18-color-current')&&label==='شفاف')return 'Transparent';
    if(el.matches('.ant-select-selection-item')){
     const original=el.closest('.pb-ant-island')?.previousElementSibling;
@@ -2279,6 +2371,7 @@ function translateTools(host:HTMLElement,en:boolean){
    const item=el.getAttribute('data-pb-component-help')??'';
    if(Object.hasOwn(componentHelpEnglish,item))return componentHelpEnglish[item];
   }
+  if(en&&el.matches(componentCompare)&&label==='نسخهٔ قدیمی برای مقایسه')return 'Older revision to compare';
   if(en&&el.matches(componentActions)){
    const action=el.getAttribute('data-v137-action')??el.getAttribute('data-nsp-def-action')??'';
    if(Object.hasOwn(componentActionEnglish,action))return componentActionEnglish[action];
@@ -2332,25 +2425,41 @@ function translateTools(host:HTMLElement,en:boolean){
    if(deleting&&Number.isSafeInteger(n))return (en?'Delete selected':'حذف انتخاب‌شده')+' ('+imageCountFormat.format(n)+')';
    if(Number.isSafeInteger(n))return imageCountFormat.format(n)+(en?(n===1?' image':' images'):' تصویر')+(selected?(en?' selected':' انتخاب‌شده'):'');
   }
-  if(en&&el instanceof HTMLElement&&el.matches(historyChrome)){
+  if(el instanceof HTMLElement&&el.matches(historyChrome)){
    const {pbHistoryScope:scope,pbHistoryApplied:applied,pbHistoryRedo:redo,pbHistoryAction:action,pbHistoryItems:items,pbHistoryName:name}=el.dataset;
+   const numberFormat=new Intl.NumberFormat(en?'en':'fa-IR',{useGrouping:false});
+   if(el.matches('.v91-history-index')&&/^\d+$/.test(label))return numberFormat.format(Number(label));
+   if(!en){
+    if(el.hasAttribute('data-pb-history-label')&&label==='تغییر جهت صفحه (Portrait / Landscape)')return 'تغییر حالت کاغذ (عمودی / افقی)';
+    if(applied!==undefined&&redo!==undefined&&/^\d+$/.test(applied)&&/^\d+$/.test(redo))return numberFormat.format(Number(applied))+' مرحله انجام‌شده · '+numberFormat.format(Number(redo))+' مرحله قابل انجام دوباره';
+    return label;
+   }
    if(scope==='page'||scope==='template')return 'History for this '+scope+' is kept for this session only. The last 100 edits are recorded; zoom and pan are not.';
    if(applied!==undefined&&redo!==undefined&&/^\d+$/.test(applied)&&/^\d+$/.test(redo))return applied+(applied==='1'?' step applied':' steps applied')+' · '+redo+' available to redo';
    const verbs:Readonly<Record<string,string>>={add:'Add',remove:'Delete',edit:'Edit'};
    if(action&&Object.hasOwn(verbs,action)&&items&&/^\d+$/.test(items))
-    return verbs[action]+' '+(items==='1'?(action==='add'&&el.dataset.pbHistoryGeneratedText==='1'?'text':name||'object'):items+' objects');
-   const labels:Readonly<Record<string,string>>={'آغاز تاریخچه':'Start of history','تغییر لایه‌ها':'Change layers','تغییر ترتیب عناصر':'Reorder objects','تغییر جهت صفحه (Portrait / Landscape)':'Change paper orientation','تغییر اندازه کاغذ':'Change paper size','تغییر پس‌زمینه صفحه':'Change page background','تغییر تنظیمات صفحه':'Change page settings','تغییر عنوان صفحه':'Rename page','تغییر خطوط راهنمای صفحه':'Change page guides','ویرایش ویژگی‌ها یا ارث‌بری':'Edit properties or inheritance'};
+    return verbs[action]+' '+(items==='1'?(action==='add'&&el.dataset.pbHistoryGeneratedText==='1'?'text':
+      action==='add'&&el.dataset.pbHistoryGeneratedBuiltin==='shape'?'rectangle':
+      action==='add'&&el.dataset.pbHistoryGeneratedBuiltin==='line'?'line':name||'object'):items+' objects');
+   const labels:Readonly<Record<string,string>>={'آغاز تاریخچه':'Start of history','چسباندن با حفظ هندسه':'Paste preserving geometry','تغییر لایه‌ها':'Change layers','تغییر ترتیب عناصر':'Reorder objects','تغییر جهت صفحه (Portrait / Landscape)':'Change paper orientation','تغییر اندازه کاغذ':'Change paper size','تغییر جهت نوشتار صفحه':'Change page direction','تغییر پس‌زمینه صفحه':'Change page background','تغییر تنظیمات صفحه':'Change page settings','تغییر عنوان صفحه':'Rename page','تغییر خطوط راهنمای صفحه':'Change page guides','ویرایش ویژگی‌ها یا ارث‌بری':'Edit properties or inheritance'};
    if(Object.hasOwn(labels,label))return labels[label];
    const fallback=/^تغییر (آینده )?(\d+)$/.exec(label);
    if(fallback)return (fallback[1]?'Future change ':'Change ')+fallback[2];
    return label;
+  }
+  if(!en&&el instanceof HTMLElement&&el.matches(layerChrome)){
+   const {pbLayerCount:count,pbLayerSelection:selection}=el.dataset;
+   if(count!==undefined&&/^\d+$/.test(count)&&selection!==undefined&&/^\d+$/.test(selection)){
+    const digits=new Intl.NumberFormat('fa');
+    return digits.format(Number(count))+' لایه'+(selection==='0'?'':' · '+digits.format(Number(selection))+' انتخاب');
+   }
   }
   if(en&&el instanceof HTMLElement&&el.matches(layerChrome)){
    if(el.matches('span[data-pb-layer-system-default]'))return 'Default layer';
    if(el.matches('span[data-pb-layer-generated-en]'))return el.dataset.pbLayerGeneratedEn??label;
    const {pbLayerRoot:scope,pbLayerOwner:owner,pbLayerCount:count,pbLayerSelection:selection}=el.dataset;
    const scopes:Readonly<Record<string,string>>={page:'Page',template:'Template',component:'Component'};
-   if(scope&&Object.hasOwn(scopes,scope))return scopes[scope]+' · '+(owner||'Unnamed');
+   if(scope&&Object.hasOwn(scopes,scope))return scopes[scope]+' · '+(el.dataset.pbLayerOwnerEn||owner||'Unnamed');
    if(count!==undefined&&/^\d+$/.test(count)&&selection!==undefined&&/^\d+$/.test(selection))
     return count+(count==='1'?' layer':' layers')+(selection==='0'?'':' · '+selection+' selected');
    if(label==='لایهٔ جدید')return 'New layer';
@@ -2374,8 +2483,9 @@ function translateTools(host:HTMLElement,en:boolean){
   }
   if(!en&&el.matches('[data-nsp-map-last-loaded]'))return label.replace(/^Last Loaded: /,'آخرین بارگذاری: ');
   if(el.matches('[data-v244-format]'))return label.replace(/ · (Landscape \/ افقی|Portrait \/ عمودی)$/,(_,pair:string)=>' · '+pair.split(' / ')[en?0:1]);
-  if(en&&el.matches('.v85-sidebar-head > strong'))return label.replace(/^صفحات «(.+)»$/, 'Pages “$1”');
+  if(en&&el.matches('.v85-sidebar-head > strong'))return el.getAttribute('data-pb-pages-heading-en')??label.replace(/^صفحات «(.+)»$/, 'Pages “$1”');
   if(en&&el.matches('.v85-sidebar-head > small'))return label.replace(/^(\d+) صفحه · جابه‌جایی با کشیدن یا فلش‌ها$/,(_,n:string)=>n+(n==='1'?' page':' pages')+' · Drag or use arrows to reorder');
+  if(en&&el.matches('[data-v85-page]')&&el.hasAttribute('data-pb-v85-row-label-en'))return el.getAttribute('data-pb-v85-row-label-en')??label;
   if(en&&el.matches('[data-v85-page],.v288-edit-visible'))return label.replace(/^ویرایش صفحه (\d+)(?:، (.*))?$/,(_,n:string,name?:string)=>'Edit page '+n+(name?', '+name:''));
   if(en&&el.matches('.v287-current-page > span'))return label.replace(/^نمایش: (\d+) از (\d+)(?: \| ویرایش: (\d+))?$/,(_,n:string,total:string,active?:string)=>'Viewing '+n+' of '+total+(active?' | Editing '+active:''));
   if(el.matches('[data-nsp-control-properties] p.muted')){
@@ -2386,9 +2496,21 @@ function translateTools(host:HTMLElement,en:boolean){
      const time=new Date(value);
      if(!Number.isNaN(time.getTime()))return lookup(status[1])+': '+(en?syncTimeEn:syncTimeFa).format(time)+(en?' (Tehran)':' (تهران)');
     }
-    if(!en)return lookup(status[1])+': '+(status[1]==='Status'?lookup(value):value);
+    if(!en){
+     const display=status[1]==='Record Count'&&/^\d+$/.test(value)?new Intl.NumberFormat('fa-IR',{useGrouping:false}).format(Number(value)):status[1]==='Status'?lookup(value):value;
+     return lookup(status[1])+': '+display;
+    }
    }
-   if(!en&&/^Office request failed(?: \(HTTP \d{3}\))?\.?$/.test(label))return officeText(label);
+   if(!en){
+    const progress=/^Images: (\d+) \/ (\d+)(?: · Failed: (\d+))?$/.exec(label);
+    if(progress){
+     const fmt=new Intl.NumberFormat('fa-IR',{useGrouping:false});
+     return 'تصاویر: '+fmt.format(Number(progress[1]))+' / '+fmt.format(Number(progress[2]))+
+      (progress[3]===undefined?'':' · ناموفق: '+fmt.format(Number(progress[3])));
+    }
+   }
+   // Reuse known Office diagnostics at this system-owned status boundary.
+   if(!en&&(Object.hasOwn(officeDiagnosticLabels,label)||/^Office request failed(?: \(HTTP \d{3}\))?\.?$/.test(label)))return officeText(label);
   }
   return lookup(label);
  }
@@ -2400,7 +2522,7 @@ function translateTools(host:HTMLElement,en:boolean){
   if(definition&&!definition.matches('[data-nsp-insert="nsp-hotel-text"],[data-nsp-insert="nsp-hotel-view"],[data-nsp-insert="nsp-hotel-grid"]'))return;
   if(ownsContent(el)||el.closest('[data-pb-locale-autonym]'))return;
   if(!el.matches(tray)&&!(el.matches(systemControlName)&&!el.closest(protectedContent))&&el.closest(skip))return;
-  if(el.matches(contextGapLabel)||el.matches(controlType)||el.matches(systemControlName)||el.matches(designerA11y)||el.matches(imageEditor)||el.matches(imageLibraryPicker)||el.matches(styleNameExample)||el.matches(fontPicker)||el.matches(styleLibraryActions)||el.matches(workChrome)||el.matches(layerEye)||el.matches(layerObjectControl)||el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches(portfolioCardChrome)||el.matches(portfolioPageControls)||el.matches(componentCardTooltip)||el.matches('button[data-v268-import-zip]')||el.matches(pageUI)||el.matches(propertyUI)||el.matches(chromeControls)||el.matches(tray)||el.matches('[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-number-properties] input,[data-number-properties] select,.nsp-tool-item')){
+  if(el.matches(contextGapLabel)||el.matches(controlType)||el.matches(systemControlName)||el.matches(designerA11y)||el.matches(imageEditor)||el.matches(imageLibraryPicker)||el.matches(styleNameExample)||el.matches(fontPicker)||el.matches(styleLibraryActions)||el.matches(workChrome)||el.matches(layerEye)||el.matches(layerObjectControl)||el.matches(templateSearch)||el.matches(portfolioCommands)||el.matches(portfolioCardChrome)||el.matches(portfolioPageControls)||el.matches(componentCardTooltip)||el.matches(componentCompare)||el.matches('button[data-v268-import-zip]')||el.matches(pageUI)||el.matches(propertyUI)||el.matches(chromeControls)||el.matches(tray)||el.matches('[data-nsp-tray-menu],[data-nsp-tray-menu] button,[data-number-properties] input,[data-number-properties] select,.nsp-tool-item')){
    const attrs=el.matches('.v18-color-sv')?['aria-label','title','aria-valuetext']:el.matches('.work-research input[type=search],.work-feature-review textarea[data-pb-work-feature-ui]')||el.matches('input[data-v96-align-gap]')||el.matches(styleNameExample)||el.matches('.v206-library input[data-v137-search],.v222-explorer input[data-v222-search],.v222-picker input[data-v222-pick-search],dialog[data-font-dialog] input[name=family]')?['aria-label','title','placeholder']:['aria-label','title'];
    for(const attr of attrs){
     const value=el.getAttribute(attr);
@@ -2409,7 +2531,7 @@ function translateTools(host:HTMLElement,en:boolean){
     const translated=swatch&&paletteNames[swatch]
      ?paletteNames[swatch]+(attr==='title'?' · '+swatch.toUpperCase():' '+swatch)
      :en&&el instanceof HTMLElement&&el.matches(layerObjectControl)
-     ?(el.dataset.v13Action==='rename-object'?'Rename':el.getAttribute('aria-pressed')==='true'?'Unlock':'Lock')+(attr==='title'?' object':' '+(el.dataset.pbLayerObjectName||'object'))
+     ?(el.dataset.v13Action==='rename-object'?'Rename':el.getAttribute('aria-pressed')==='true'?'Unlock':'Lock')+(attr==='title'?' object':' '+(el.dataset.pbObjectNameEn||el.dataset.pbLayerObjectName||'object'))
      :en&&el instanceof HTMLElement&&el.matches(layerEye)
      ?(el.getAttribute('aria-pressed')==='true'?'Hide ':'Show ')+(attr==='title'?'layer':el.hasAttribute('data-pb-layer-system-default')?'default layer':el.dataset.pbLayerGeneratedEn??el.dataset.pbLayerCaption??'layer')
      :en&&attr==='aria-label'&&el instanceof HTMLElement&&el.hasAttribute('data-pb-portfolio-more')
@@ -2448,6 +2570,17 @@ function translateTools(host:HTMLElement,en:boolean){
  ] as const;
  function translateRotationHandle(el:Element){
   for(const [attr,fa,english] of rotationLabels){
+   const current=el.getAttribute(attr),desired=en?english:fa;
+   if((current===fa||current===english)&&current!==desired)el.setAttribute(attr,desired);
+  }
+ }
+ // Localize only the renderer's generated non-printing tile controls.
+ const tileAdd='.v13-editor-document .v13-object.v13-editable.v13-is-selected[data-v13-object-id] > button.v72-tile-plus.no-print[data-v72-add]:is([data-v72-add="cols"],[data-v72-add="rows"])';
+ function translateTileAdd(el:Element){
+  const kind=el.getAttribute('data-v72-add');
+  const labels=kind==='cols'?[['aria-label','افزودن عکس به سمت راست','Add image to the right'],['title','افزودن عکس به راست','Add image to the right']]:
+   kind==='rows'?[['aria-label','افزودن ردیف پایین','Add row below'],['title','افزودن ردیف پایین','Add row below']]:[];
+  for(const [attr,fa,english] of labels){
    const current=el.getAttribute(attr),desired=en?english:fa;
    if((current===fa||current===english)&&current!==desired)el.setAttribute(attr,desired);
   }
@@ -2531,7 +2664,75 @@ function translateTools(host:HTMLElement,en:boolean){
   const desired=en?english:fa;
   if(desired&&(current===fa||current===english)&&current!==desired)el.textContent=desired;
  }
+ // This warning is generated only for the editor. Preserve the canonical issue
+ // attribute used by diagnostics and never translate the underlying artwork.
+ const canvasHotelWarning='[data-v13-canvas-host] [data-v13-object-token] .nsp-layout-warning[data-pb-hotel-warning]';
+ const hotelWarnings:Readonly<Record<string,string>>={
+  'یک سیستم انتخاب‌شده در System Logos تعریف نشده است.':'A selected system is not defined in System Logos.',
+  'کادر Hotel Names برای نمایش متن کافی نیست.':'The Hotel Names frame is too small to display the text.',
+  'تمام متن Hotel Names در کادر جا نمی‌شود؛ ارتفاع یا عرض را افزایش دهید.':'Not all Hotel Names text fits in the frame; increase its height or width.',
+  'اندازهٔ واقعی Hotel Names قابل تأیید نیست؛ کادر و فونت را بررسی کنید.':'The actual Hotel Names text size could not be verified; check the frame and font.',
+  'بخشی از Hotel Names در کادر جا نمی‌شود؛ کادر را بزرگ یا متن را تنظیم کنید.':'Part of the Hotel Names text does not fit; enlarge the frame or adjust the text.',
+  'متن یکی از فیلدهای کارت هتل در کادر نهایی با حداقل اندازهٔ فونت جا نمی‌شود یا قابل اندازه‌گیری نیست؛ کادر را بزرگ کنید.':'A hotel card field does not fit at the minimum font size or cannot be measured; enlarge the frame.',
+  'فضای نمایش یک فیلد هتل کافی نیست؛ داده حذف نشده است.':'There is not enough space for a hotel field; no data was deleted.',
+  'فضای نمایش سیستم‌های هتل کافی نیست.':'There is not enough space to display the hotel systems.',
+  'همهٔ سیستم‌های اجراشده در کارت جا نمی‌شوند؛ اندازه یا چیدمان را تغییر دهید.':'Not all installed systems fit on the card; change its size or layout.',
+  'آیکون یک سیستم موجود نیست یا در کادر جا نمی‌شود.':'A system icon is missing or does not fit in the frame.',
+  'کادر Hotel Grid برای کارت‌ها کافی نیست.':'The Hotel Grid frame is too small for the cards.',
+  'همهٔ هتل‌های انتخاب‌شده در Grid جا نمی‌شوند یا سقف رکورد کم است.':'Not all selected hotels fit in the grid, or the record limit is too low.',
+  'تعریف منتشرشده در دسترس نیست؛ نسخهٔ سنجاق‌شده نمایش داده شد.':'The published definition is unavailable; the pinned revision is displayed.',
+  'Override با نسخهٔ جاری سازگار نیست؛ نسخهٔ سنجاق‌شده نمایش داده شد.':'An override is incompatible with the current revision; the pinned revision is displayed.'
+ };
+ function translateCanvasHotelWarning(el:Element){
+  const raw=el.getAttribute('data-pb-hotel-warning');
+  if(raw===null)return;
+  let desired=raw;
+  if(en)for(const [fa,english] of Object.entries(hotelWarnings))desired=desired.split(fa).join(english);
+  if(el.textContent!==desired)el.textContent=desired;
+ }
+ // Translate only authored UI controls of the NSP instance toolbar. Revision
+ // names, slot names, option IDs and entered override values are user data.
+ const instanceChrome='.nsp-g05-tools :is(button[data-nsp-upgrade-action],select[data-nsp-upgrade-target],select[data-nsp-override-slot],select[data-nsp-override-key],select[data-nsp-override-key] option,input[data-nsp-override-value],small)';
+ const instancePairs=[
+  ['مقایسه با انتخاب','Compare with selected revision'],['ارتقای همین نمونه','Upgrade this instance'],
+  ['ثبت تنظیم اختصاصی جایگاه','Apply slot override'],['پاک‌کردن تنظیم اختصاصی جایگاه','Clear slot override'],
+  ['نسخهٔ منتشرشده برای ارتقای انتخاب','Published revision for upgrade'],
+  ['جایگاه تنظیم اختصاصی نمونه','Slot to override'],['ویژگی تنظیم اختصاصی نمونه','Override property'],
+  ['مقدار تنظیم اختصاصی نمونه','Override value'],['مقدار، مثال: #087b80','Value, e.g. #087b80'],
+  ['نمایش (true/false)','Visibility (true/false)'],['رنگ متن (#RRGGBB)','Text color (#RRGGBB)'],
+  ['اندازهٔ متن (۶–۳۰۰)','Text size (6–300)'],['ضخامت (normal/bold)','Weight (normal/bold)'],
+  ['رنگ پس‌زمینه (#RRGGBB)','Background color (#RRGGBB)']
+ ] as const;
+ function translateInstanceChrome(el:Element){
+  if(el.closest(protectedContent))return;
+  const pair=(current:string|null)=>{
+   const found=instancePairs.find(([fa,english])=>current===fa||current===english);
+   return found?(en?found[1]:found[0]):null;
+  };
+  if(el.matches('button[data-nsp-upgrade-action],select[data-nsp-override-key] option')){
+   const current=el.textContent,desired=pair(current);
+   if(desired&&current!==desired)el.textContent=desired;
+  }
+  if(el.matches('select[data-nsp-upgrade-target],select[data-nsp-override-slot],select[data-nsp-override-key],input[data-nsp-override-value]')){
+   for(const attr of ['aria-label','placeholder']){
+    const current=el.getAttribute(attr),desired=pair(current);
+    if(desired&&current!==desired)el.setAttribute(attr,desired);
+   }
+  }
+  if(el.matches('small')){
+   const current=el.textContent||'',fa=/^([0-9۰-۹]+) جایگاه دارای تنظیم اختصاصی است\.$/.exec(current),english=/^(\d+) (?:slot has|slots have) overrides\.$/.exec(current);
+   const raw=fa?.[1]??english?.[1];if(!raw)return;
+   const n=Number(raw.replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-0x6f0)));
+   if(!Number.isSafeInteger(n))return;
+   const desired=en?n+(n===1?' slot has':' slots have')+' overrides.':new Intl.NumberFormat('fa-IR',{useGrouping:false}).format(n)+' جایگاه دارای تنظیم اختصاصی است.';
+   if(desired!==current)el.textContent=desired;
+  }
+ }
  function update(el:Element){
+  if(el.matches(instanceChrome))translateInstanceChrome(el);
+  el.querySelectorAll(instanceChrome).forEach(translateInstanceChrome);
+  if(el.matches(canvasHotelWarning))translateCanvasHotelWarning(el);
+  el.querySelectorAll(canvasHotelWarning).forEach(translateCanvasHotelWarning);
   if(el.matches(canvasMapBadge))translateCanvasMapBadge(el);
   el.querySelectorAll(canvasMapBadge).forEach(translateCanvasMapBadge);
   if(el.matches(inlineTextChrome))translateInlineTextChrome(el);
@@ -2544,6 +2745,8 @@ function translateTools(host:HTMLElement,en:boolean){
   el.querySelectorAll(canvasTextEditor).forEach(translateCanvasTextEditor);
   if(el.matches(rotationHandle))translateRotationHandle(el);
   el.querySelectorAll(rotationHandle).forEach(translateRotationHandle);
+  if(el.matches(tileAdd))translateTileAdd(el);
+  el.querySelectorAll(tileAdd).forEach(translateTileAdd);
   if(el.closest(skip)&&!el.closest("[data-nsp-tray]"))return;
   if(el.matches(selectors))translate(el);
   el.querySelectorAll(selectors).forEach(translate);
@@ -2551,10 +2754,13 @@ function translateTools(host:HTMLElement,en:boolean){
  update(host);
  const observer=new MutationObserver(records=>{
   for(const rec of records){
+   if(rec.target instanceof Element&&rec.target.matches(instanceChrome))translateInstanceChrome(rec.target);
+   if(rec.type==='characterData'&&rec.target.parentElement?.matches(instanceChrome))translateInstanceChrome(rec.target.parentElement);
    if(rec.target instanceof Element&&rec.target.matches(inlineTextChrome))translateInlineTextChrome(rec.target);
    if(rec.type==='characterData'&&rec.target.parentElement?.matches(inlineTextChrome))translateInlineTextChrome(rec.target.parentElement);
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(canvasGuide))translateCanvasGuide(rec.target);
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(rotationHandle))translateRotationHandle(rec.target);
+   if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(tileAdd))translateTileAdd(rec.target);
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(canvasTextEditor))translateCanvasTextEditor(rec.target);
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(canvasPageRegion))translateCanvasPageRegion(rec.target);
    if(rec.target instanceof Element&&rec.target.matches(selectors))translate(rec.target);

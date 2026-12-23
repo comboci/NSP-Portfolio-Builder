@@ -375,20 +375,37 @@
     render();
    });
  }
- function schedule(c,objectId,options={}){
+ const resumeConfirmPending=new Set();
+ async function schedule(c,objectId,options={}){
   // Geometry/layout edits never start pagination. Only the explicit flow action does.
-  if(options.resume!==true)return Promise.resolve(false);
-  if(!c||!objectId||c.type!=='page'||c.portfolioId==='@template')return Promise.resolve(false);
+  if(options.resume!==true)return false;
+  if(!c||!objectId||c.type!=='page'||c.portfolioId==='@template')return false;
   const context={type:c.type,id:c.id,portfolioId:c.portfolioId||state.activePortfolioId};
+  const key=contextKey(context,objectId);
+  if(resumeConfirmPending.has(key))return false;
   const req=capture(context,objectId);
   if(typeof options.guard==='function')req.guard=options.guard;
   if(req.portfolio?.id!==state.activePortfolioId||!unlocked(req.page,req.object)||
-     Object.hasOwn(req.object,'flowContinuationId')||V.saveBlocked||V.saveError)return Promise.resolve(false);
+     Object.hasOwn(req.object,'flowContinuationId')||V.saveBlocked||V.saveError)return false;
   if(needsResume(context,objectId)){
-   if(options.resume!==true||!confirm('متن کامل مبدأ باقی است ولی ادامهٔ متصل ندارد. بازآرایی تازه ممکن است محتوای صفحات مستقل موجود را تکرار کند. هیچ صفحهٔ مستقلی حذف نمی‌شود. تقسیم تازه انجام شود؟'))return Promise.resolve(false);
-   req.resume=true;
+   const fa='متن کامل مبدأ باقی است ولی ادامهٔ متصل ندارد. بازآرایی تازه ممکن است محتوای صفحات مستقل موجود را تکرار کند. هیچ صفحهٔ مستقلی حذف نمی‌شود. تقسیم تازه انجام شود؟';
+   const en='Source retains full text without linked continuations. Reflow may duplicate existing independent content. No independent page will be deleted. Split again?';
+   const editorContext=typeof req.guard==='function'?null:V.mediaContext?.capture?.();
+   resumeConfirmPending.add(key);
+   try{
+    const accepted=V.ui?.confirmAsync
+      ? await V.ui.confirmAsync(fa,{intent:'normal',localizedMessage:{en,fa}})
+      : confirm(fa);
+    if(!accepted)return false;
+    const live=capture(context,objectId);
+    if(live.owner!==req.owner||live.portfolio!==req.portfolio||live.page!==req.page||
+       live.stamp!==req.stamp||live.portfolio?.id!==state.activePortfolioId||
+       !unlocked(live.page,live.object)||Object.hasOwn(live.object,'flowContinuationId')||
+       V.saveBlocked||V.saveError||(req.guard&&!req.guard())||
+       (editorContext&&!V.mediaContext?.matches?.(editorContext))||!needsResume(context,objectId))return false;
+    req.resume=true;
+   }finally{resumeConfirmPending.delete(key);}
   }
-  const key=contextKey(context,objectId);
   requests.set(key,req);
   chain=chain.catch(()=>false).then(()=>reflow(context,objectId,req)).finally(()=>{
    if(requests.get(key)===req)requests.delete(key);

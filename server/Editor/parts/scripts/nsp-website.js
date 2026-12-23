@@ -40,7 +40,7 @@
  }
  function panel(o,off){const s=clean(o.websiteOptions);let out='<fieldset class="nsp-property"><legend>Our Website</legend><p class="muted" role="note" data-nsp-website-capture-policy>این شیء فقط عنوان و پیوند را در PDF قرار می‌دهد. بازکردن خودکار، عکس‌برداری و به‌روزرسانی محتوای وب پشتیبانی نمی‌شود.</p>';
   for(const [k,label] of [['url','Website URL'],['displayText','Display Text'],['showGlobe','Show Globe Icon'],['showWWW','Show WWW'],['iconPosition','Globe Icon Position'],['fontFamily','Font Family'],['fontSize','Font Size'],['fontColor','Font Color'],['iconColor','Icon Color'],['iconSize','Icon Size'],['spacing','Icon/Text Spacing'],['alignment','Text Alignment'],['opacity','Opacity']]){
-   const attr=' data-v13-property="website.'+k+'" '+(off?'disabled':'');out+='<label>'+label+'</label>';
+   const attr=' data-v13-property="website.'+k+'" aria-label="'+esc(label)+'" '+(off?'disabled':'');out+='<label>'+label+'</label>';
    const choices=k==='iconPosition'?['left','right','top','bottom']:k==='alignment'?['left','center','right']:null;
    if(choices)out+='<select'+attr+'>'+choices.map(v=>'<option '+(s[k]===v?'selected ':'')+'value="'+v+'">'+v+'</option>').join('')+'</select>';
    else if(typeof s[k]==='boolean')out+='<input type="checkbox"'+attr+' '+(s[k]?'checked':'')+'>';

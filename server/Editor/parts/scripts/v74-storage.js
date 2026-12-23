@@ -3,7 +3,7 @@
 'use strict';
 const V=window.V13;
 const recoveryText=(fa,en)=>V.ui?.recoveryText?.(fa,en)??fa;
-const recoveryPrompt=(message,defaultValue='')=>V.ui?.promptAsync?V.ui.promptAsync(message,defaultValue):prompt(message,defaultValue);
+const recoveryPrompt=(message,defaultValue='',localizedMessage)=>V.ui?.promptAsync?V.ui.promptAsync(message,defaultValue,localizedMessage?{localizedMessage}:undefined):prompt(message,defaultValue);
 const recoveryConfirm=(message,localizedMessage)=>V.ui?.confirmAsync?V.ui.confirmAsync(message,localizedMessage?{localizedMessage}:undefined):confirm(message);
 const transport=window.NspServerStorage.create(KEY);
 const storageLabel=V.storageLabel;
@@ -407,17 +407,23 @@ V.retryStorage=async function(){
 function hasUnsavedTemplateDraft(){
  return !!V.editor?.hasDrafts?.();
 }
-V.exportDraft=function(){
+function v74DraftExportJSON(){
+ return JSON.stringify({app:'NSP Portfolio Builder',appVersion:V.appVersion,schemaVersion:2,
+  exportKind:'UNSAVED_DRAFT_NOT_RECOVERY',savedRevision:null,state:JSON.parse(backupPayload()),
+  catalogDraft:V.editor?.exportCatalogDraft?.()||null});
+}
+function v74DownloadDraftJSON(encoded){
  try{
-  const data={app:'NSP Portfolio Builder',appVersion:V.appVersion,schemaVersion:2,
-   exportKind:'UNSAVED_DRAFT_NOT_RECOVERY',savedRevision:null,state:JSON.parse(backupPayload()),
-   catalogDraft:V.editor?.exportCatalogDraft?.()||null};
-  const url=URL.createObjectURL(v290BackupJSONBlob(JSON.stringify(data)));
+  const url=URL.createObjectURL(v290BackupJSONBlob(encoded));
   const link=document.createElement('a');link.href=url;
   link.download='NSP_Unsaved_Draft_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
   link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   alert('این فایل پیش‌نویس ذخیره‌نشده است؛ بکاپ Recovery تأییدشده نیست.');return true;
  }catch(e){alert('خروجی پیش‌نویس انجام نشد: '+String(e));return false;}
+}
+V.exportDraft=function(){
+ try{return v74DownloadDraftJSON(v74DraftExportJSON());}
+ catch(e){alert('خروجی پیش‌نویس انجام نشد: '+String(e));return false;}
 };
 // Raw recovery preserves even an existing empty textual payload.
 function createBrowserBackup(name,rawOnly=false){return transport.createBackup(name,browserRevision,rawOnly);}
@@ -468,14 +474,15 @@ function normalizeRestoreWorkspace(payload){
  candidate.globalTemplates=Object.fromEntries(v78GlobalFields.map(field=>[field,v13Copy(candidate[field]||[])]));
  return candidate;
 }
-function v290RestoreSummary(candidate,current,text=recoveryText){
+function v290RestoreSummary(candidate,current,text=recoveryText,isDraft=false){
  const projectMap=workspace=>new Map([[workspace.activeWorkspaceId,workspace.activeWorkspaceName||workspace.title||'پروژه فعال'],
   ...(workspace.projectWorkspaces||[]).map(p=>[p.id,p.name||p.id])]);
  const after=projectMap(candidate),before=current?projectMap(current):new Map();
  const rows=[];
- for(const [id,title] of before)rows.push(after.has(id)?text('جایگزینی: ','Replace: ')+title+' ← '+after.get(id):text('در نسخه پشتیبان نیست و کنار گذاشته می‌شود: ','Not in the backup and will be removed: ')+title);
- for(const [id,title] of after)if(!before.has(id))rows.push((current?text('افزوده از پشتیبان: ','Added from backup: '):text('در نسخه پشتیبان: ','In the backup: '))+title);
- return [text('کل Workspace شامل همه پروژه‌ها و کتابخانه مشترک جایگزین می‌شود.','The entire workspace, including all projects and the shared library, will be replaced.'),
+ for(const [id,title] of before)rows.push(after.has(id)?text('جایگزینی: ','Replace: ')+title+' ← '+after.get(id):(isDraft?text('در پیش‌نویس نیست و کنار گذاشته می‌شود: ','Not in the draft and will be removed: '):text('در نسخه پشتیبان نیست و کنار گذاشته می‌شود: ','Not in the backup and will be removed: '))+title);
+ for(const [id,title] of after)if(!before.has(id))rows.push((current?(isDraft?text('افزوده از پیش‌نویس: ','Added from draft: '):text('افزوده از پشتیبان: ','Added from backup: ')):text('در نسخه پشتیبان: ','In the backup: '))+title);
+ return [text('کل فضای کاری شامل همه پروژه‌ها و کتابخانه مشترک جایگزین می‌شود.','The entire workspace, including all projects and the shared library, will be replaced.'),
+  ...(isDraft?[text('این فایل پیش‌نویس ذخیره‌نشده است؛ پشتیبان بازیابی تأییدشده نیست.','This file is an unsaved draft, not a verified recovery backup.')]:[]),
   ...(!current?[text('وضعیت فعلی قابل خواندن نیست؛ فهرست پروژه‌های فعلی قابل مقایسه نیست.','The current workspace cannot be read, so the current projects cannot be compared.')]:[]),
   ...rows,text('برای افزودن تنها یک پروژه، انصراف دهید و از «ورود پروژه» استفاده کنید.','To add only one project, cancel and use Import Project.'),text('جایگزینی انجام شود؟','Replace the workspace?')].join('\n');
 }
@@ -505,7 +512,7 @@ function prepareWorkspaceReplacement(payload){
  }
  return {candidate,migration,nextPayload:JSON.stringify(candidate)};
 }
-async function restore(payload,confirmed=false){
+async function restore(payload,confirmed=false,isDraft=false){
  const {candidate,migration,nextPayload}=prepareWorkspaceReplacement(payload);
  if(!ready||V.saveBlocked||V.saveError||V.persistencePending)throw Error('ابتدا ذخیره و تعارض قبلی را تعیین تکلیف کنید؛ بازیابی شروع نشد.');
  if(hasUnsavedTemplateDraft())throw Error('پیش از Restore، پیش‌نویس قالب/صفحه را ذخیره کنید یا از آن خروجی JSON مستقل بگیرید.');
@@ -515,8 +522,8 @@ async function restore(payload,confirmed=false){
   // any technical migration detail stay unchanged as the interface switches.
   const detail=migration.message?'\n'+migration.message:'';
   const localizedMessage={
-   en:v290RestoreSummary(candidate,owner,(_fa,en)=>en)+detail,
-   fa:v290RestoreSummary(candidate,owner,(fa)=>fa)+detail
+   en:v290RestoreSummary(candidate,owner,(_fa,en)=>en,isDraft)+detail,
+   fa:v290RestoreSummary(candidate,owner,(fa)=>fa,isDraft)+detail
   };
   if(!await recoveryConfirm(recoveryText(localizedMessage.fa,localizedMessage.en),localizedMessage))return;
  }
@@ -571,19 +578,39 @@ async function restore(payload,confirmed=false){
  if(restoreFailure)throw restoreFailure;
  return committed;
 }
-reset=async function(){if(!await recoveryConfirm('تمام داده‌های فعلی برنامه بازنشانی شوند؟ نسخهٔ قبلی پیش از تغییر پشتیبان‌گیری می‌شود.'))return;try{await restore(JSON.stringify(v13NormalizeProject(initialProjectData())),true);}catch(e){alert(String(e));}};
+let v74DemoResetPending=false;
+reset=async function(){
+ if(v74DemoResetPending)return false;
+ const message={fa:'تمام داده‌های فعلی برنامه بازنشانی شوند؟ نسخهٔ قبلی پیش از تغییر پشتیبان‌گیری می‌شود.',
+  en:'Reset all current workspace data? A backup will be created before the reset.'};
+ const owner=state,stamp=JSON.stringify(owner),expectedRevision=browserRevision,expectedWrite=revision;
+ v74DemoResetPending=true;
+ try{
+  if(!await recoveryConfirm(recoveryText(message.fa,message.en),message))return false;
+  if(state!==owner||JSON.stringify(owner)!==stamp||browserRevision!==expectedRevision||revision!==expectedWrite||!ready||
+     V.saveBlocked||V.saveError||V.persistencePending||hasUnsavedTemplateDraft())return false;
+  return await restore(JSON.stringify(v13NormalizeProject(initialProjectData())),true);
+ }catch(e){alert(String(e));return false;}
+ finally{v74DemoResetPending=false;}
+};
 V.restoreBackup=async function(){
  try{
   // Listing and export are read-only even during a storage error.
   if(!db)throw Error('پایگاه سرور در دسترس نیست.');
   const rows=await request('backups','getAll');
   if(!rows.length)return alert(recoveryText('پشتیبانی موجود نیست.','No backups are available.'));
-  const answer=await recoveryPrompt(recoveryText('شمارهٔ نسخهٔ پشتیبان را وارد کنید:', 'Enter the backup number:')+'\n'+rows.map((row,i)=>(i+1)+' — '+row.name+' — '+row.createdAt+
-   ' — '+(row.workspaceRevision==null?'Revision نامشخص':'Revision '+row.workspaceRevision)+(row.rawOnly?' — RAW ONLY':'')).join('\n'));
+  const backupChoiceText=(fa)=>{
+   const revisionLabel=row=>row.workspaceRevision==null?(fa?'نسخهٔ فضای کاری نامشخص':'Revision unknown'):
+    (fa?'نسخهٔ فضای کاری '+String(row.workspaceRevision).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]):'Revision '+row.workspaceRevision);
+   return (fa?'شمارهٔ نسخهٔ پشتیبان را وارد کنید:':'Enter the backup number:')+'\n'+rows.map((row,i)=>(i+1)+' — '+row.name+' — '+row.createdAt+
+    ' — '+revisionLabel(row)+(row.rawOnly?(fa?' — فقط دادهٔ خام':' — RAW ONLY'):'')).join('\n');
+  };
+  const backupChoice={fa:backupChoiceText(true),en:backupChoiceText(false)};
+  const answer=await recoveryPrompt(recoveryText(backupChoice.fa,backupChoice.en),'',backupChoice);
   let row=rows[Number(answer)-1];
   if(!row)return;
   row=await request('backups','get',row.id);
-  const action=await recoveryPrompt(recoveryText('۱: دریافت دادهٔ خام (بدون تغییر Workspace)\n۲: بازیابی Workspace (با تأیید و کنترل ذخیره)','1: Download raw data (no workspace changes)\n2: Restore the workspace (confirmation and save checks required)'),recoveryText('۱','1'));
+  const action=await recoveryPrompt(recoveryText('۱: دریافت دادهٔ خام (بدون تغییر فضای کاری)\n۲: بازیابی فضای کاری (با تأیید و کنترل ذخیره)','1: Download raw data (no workspace changes)\n2: Restore the workspace (confirmation and save checks required)'),recoveryText('۱','1'));
   const choice=String(action??'').trim();
   if(choice==='1'||choice==='۱'){vGeDownloadRawStorage(row.payload);return;}
   if(choice!=='2'&&choice!=='۲')return;
@@ -594,7 +621,10 @@ V.restoreBackup=async function(){
 importData=async function(event){
  const input=event.target,file=input.files[0];input.value='';if(!file)return;
  try{
-  const data=await v111ReadBackup(file);
+  const data=await v111ReadBackup(file).catch(error=>{
+   if(error instanceof SyntaxError)throw Error(recoveryText('محتوای JSON معتبر نیست.','The file is not valid JSON.'));
+   throw error;
+  });
   const candidate=normalizeRestoreWorkspace(JSON.stringify(data.state));
   const draft=data.exportKind==='UNSAVED_DRAFT_NOT_RECOVERY'?data.catalogDraft:null;
   if(draft){
@@ -611,7 +641,7 @@ importData=async function(event){
    }else if(!draft.definitionId&&draft.page.visualObjects.some(o=>o.type==='custom'||o.type==='nspComponent'||o.nspBinding))
     throw Error('پیش‌نویس قالب عمومی دارای وابستگی خصوصی پروژه است.');
   }
-   const restored=await restore(JSON.stringify(candidate));
+   const restored=await restore(JSON.stringify(candidate),false,data.exportKind==='UNSAVED_DRAFT_NOT_RECOVERY');
    if(restored&&draft&&!V.saveBlocked){
     try{V.editor.openCatalogDraft(draft.page,draft.definitionId,true);}
     catch(error){
@@ -626,22 +656,57 @@ function backupPayload(){v78SyncGlobal();v13SyncPages();return JSON.stringify(st
 const settingsBefore=settingsView;settingsView=function(){return settingsBefore()+'<div class="panel"><h3>Backup / Restore</h3><div class="toolbar"><button class="btn" onclick="download()">پشتیبان قابل‌انتقال (JSON و تصاویر)</button><button class="btn" onclick="document.getElementById(\'importFile\').click()">بازیابی کل فضای کاری از JSON</button><button class="btn" onclick="V13.createBackup()">پشتیبان نام‌گذاری‌شده</button><button class="btn" onclick="V13.exportDraft()">خروجی پیش‌نویس JSON (برای بازیابی نیست)</button><button class="btn" onclick="V13.restoreBackup()">بازیابی پشتیبان</button></div></div>';};
 // A stale tab must export its unsaved edits before loading the newer database state.
 V.canRecoverBrowserConflict=()=>ready&&V.saveBlocked&&!pending&&['WRITE_CONFLICT','WRITE_UNCERTAIN'].includes(recoveryCode);
-V.recoverBrowserConflict=function(){
+let v74ConflictRecoveryPending=false,v74PlaceholderExportPending=false;
+V.recoverBrowserConflict=async function(){
+ if(v74ConflictRecoveryPending)return false;
  if(!V.canRecoverBrowserConflict())return alert('در حال حاضر تعارض ذخیرهٔ قابل بازیابی گزارش نشده است.');
- if(!confirm(recoveryText('پیش از بازخوانی، از تغییرات این پنجره خروجی JSON بگیرید. ادامه می‌دهید؟','Export a JSON copy of your changes in this tab before reloading. Continue?')))return;
- if(V.exportDraft()!==true)return;
- if(confirm(recoveryText('آیا فایل JSON حاوی تغییرات ذخیره‌نشده را دریافت و نگهداری کرده‌اید؟ تأیید باعث بازخوانی نسخه جدید پایگاه سرور می‌شود.','Have you saved the JSON file containing unsaved changes? Confirming reloads the latest server workspace.'))){
-  window.location.reload();
- }
+ const owner=state,expectedRevision=browserRevision,expectedWrite=revision,expectedRecovery=recoveryCode;
+ const current=()=>state===owner&&browserRevision===expectedRevision&&revision===expectedWrite&&
+  recoveryCode===expectedRecovery&&V.canRecoverBrowserConflict();
+ const first={fa:'پیش از بازخوانی، از تغییرات این پنجره خروجی JSON بگیرید. ادامه می‌دهید؟',
+  en:'Export a JSON copy of your changes in this tab before reloading. Continue?'};
+ const second={fa:'آیا فایل JSON حاوی تغییرات ذخیره‌نشده را دریافت و نگهداری کرده‌اید؟ تأیید باعث بازخوانی نسخه جدید پایگاه سرور می‌شود.',
+  en:'Have you saved the JSON file containing unsaved changes? Confirming reloads the latest server workspace.'};
+ v74ConflictRecoveryPending=true;
+ try{
+  if(!await recoveryConfirm(recoveryText(first.fa,first.en),first)||!current())return false;
+  const exported=v74DraftExportJSON();
+  if(!current()||!v74DownloadDraftJSON(exported))return false;
+  if(!await recoveryConfirm(recoveryText(second.fa,second.en),second)||!current())return false;
+  // The user must possess the exact draft that would otherwise be lost.
+  if(v74DraftExportJSON()!==exported){
+   alert(recoveryText('پیش‌نویس بعد از خروجی تغییر کرده است؛ دوباره خروجی بگیرید.','The draft changed after export. Export it again before reloading.'));
+   return false;
+  }
+  if(!current())return false;
+  window.location.reload();return true;
+ }catch(error){
+  alert(recoveryText('بازیابی کامل نشد: ','Recovery did not complete: ')+String(error?.message||error));
+  return false;
+ }finally{v74ConflictRecoveryPending=false;}
 };
-const exportUnverifiedDownload=download;download=function(...args){if(V.recoveryMissingAssets?.length&&!confirm(recoveryText('این فایل JSON حاوی تصویر جایگزین است، نه محتوای اصل تصاویر مفقود. نسخهٔ کامل بکاپ محسوب نمی‌شود. خروجی موقت برای بررسی گرفته شود؟','This JSON contains placeholders rather than the original missing images. It is not a complete backup. Export a temporary copy for review?')))return false;return exportUnverifiedDownload.apply(this,args);};
+const exportUnverifiedDownload=download;
+download=async function(...args){
+ if(!V.recoveryMissingAssets?.length)return exportUnverifiedDownload.apply(this,args);
+ if(v74PlaceholderExportPending)return false;
+ const owner=state,workspace=state.activeWorkspaceId,expectedRevision=browserRevision,expectedWrite=revision,missing=JSON.stringify(V.recoveryMissingAssets);
+ const message={fa:'این فایل JSON حاوی تصویر جایگزین است، نه محتوای اصل تصاویر مفقود. نسخهٔ کامل بکاپ محسوب نمی‌شود. خروجی موقت برای بررسی گرفته شود؟',
+  en:'This JSON contains placeholders rather than the original missing images. It is not a complete backup. Export a temporary copy for review?'};
+ v74PlaceholderExportPending=true;
+ try{
+  if(!await recoveryConfirm(recoveryText(message.fa,message.en),message)||state!==owner||
+     state.activeWorkspaceId!==workspace||browserRevision!==expectedRevision||revision!==expectedWrite||
+     JSON.stringify(V.recoveryMissingAssets)!==missing)return false;
+  return await exportUnverifiedDownload.apply(this,args);
+ }finally{v74PlaceholderExportPending=false;}
+};
 window.addEventListener('beforeunload',e=>{if(pending||lastError||V.saveBlocked||V.diskOperationActive||V.editor?.hasDrafts?.()){e.preventDefault();e.returnValue='';}});
 // TASK-042: browser storage recovery stays locked and never merges storage sources.
 function showBrowserStorageRecovery(error,readRevision=false){
  v136RecordIncident('startup','startup',error,'failed');
  ready=false;V.saveBlocked=true;
  const problem=String(error?.message||error);
- V.startupNotice='پایگاه داده سرور بارگذاری نشده و هیچ منبع جانشینی خودکار انتخاب نشد.';
+ V.startupNotice=recoveryText('پایگاه داده سرور بارگذاری نشده و هیچ منبع جانشینی خودکار انتخاب نشد.','The server database was not loaded; no automatic fallback source was selected.');
  lastError='BROWSER_STORAGE_UNAVAILABLE: '+problem;
  cover.replaceChildren();cover.style.cssText+=';padding:20px;overflow:auto';
  cover.dir=recoveryText('rtl','ltr');
@@ -652,11 +717,14 @@ function showBrowserStorageRecovery(error,readRevision=false){
  function paragraph(msg,host=panel){const p=document.createElement('p');p.textContent=msg;p.style.cssText='white-space:pre-wrap;line-height:1.8;font-size:13px';host.appendChild(p);return p;}
  function button(label,fn,host=panel){const b=document.createElement('button');b.type='button';b.className='btn';b.style.cssText='margin:4px;white-space:normal';b.textContent=label;b.onclick=fn;host.appendChild(b);return b;}
  paragraph(recoveryText('وضعیت جاری پایگاه داده سرور قابل بارگذاری نیست. ویرایش و ذخیره عادی قفل است. مشاهده و دریافت پشتیبان تغییری ایجاد نمی‌کند؛ بازیابی فقط با تأیید صریح و کنترل نسخه انجام می‌شود.','The current server workspace could not be loaded. Editing and normal saving are locked. Viewing or downloading a backup makes no changes. Restoring requires explicit confirmation and a revision check.'));
- paragraph(recoveryText('خطا: ','Error: ')+problem);
+ const fallbackDetail='پاسخ شناخته‌شدهٔ اعتبارسنجی دریافت نشد؛ وضعیت درخواست و آمادگی سرور را بررسی کنید.';
+ const displayProblem=error?.code==='SERVER_REJECTED'&&problem.endsWith(fallbackDetail)?
+  problem.slice(0,-fallbackDetail.length)+recoveryText(fallbackDetail,'No recognized validation response was received; check the request status and server readiness.'):problem;
+ paragraph(recoveryText('خطا: ','Error: ')+displayProblem);
  if(db){
-  button(recoveryText('دریافت دادهٔ خام فعلی پایگاه داده سرور (نه Recovery)','Download current raw server data (not for recovery)'),async()=>{
+  button(recoveryText('دریافت دادهٔ خام فعلی پایگاه داده سرور (نه برای بازیابی)','Download current raw server data (not for recovery)'),async()=>{
    try{vGeDownloadRawStorage(await request('projects','get',KEY));}
-   catch(error){alert('دریافت دادهٔ خام انجام نشد؛ '+String(error?.message||error));}
+   catch(error){alert(recoveryText('دریافت دادهٔ خام انجام نشد؛ ','Raw data download did not complete. ')+String(error?.message||error));}
   });
   const checkpoints=document.createElement('div');panel.appendChild(checkpoints);
   let recoveryWriteActive=false;
@@ -670,21 +738,21 @@ function showBrowserStorageRecovery(error,readRevision=false){
      let candidate;
      try{if(row.rawOnly)throw Error('RAW_ONLY');normalizeRestoreWorkspace(row.payload);candidate=row;}catch(_){
       const line=document.createElement('div');checkpoints.appendChild(line);
-      paragraph(String(row.name||'پشتیبان')+recoveryText(' — دادهٔ خام؛ Restore نامعتبر',' — Raw data; cannot be restored'),line);
-      button(recoveryText('خروجی خام (نه Recovery)','Download raw data (not for recovery)'),async()=>{
+      paragraph(String(row.name||recoveryText('پشتیبان','Backup'))+recoveryText(' — دادهٔ خام؛ قابل بازیابی نیست',' — Raw data; cannot be restored'),line);
+      button(recoveryText('خروجی دادهٔ خام (نه برای بازیابی)','Download raw data (not for recovery)'),async()=>{
        try{vGeDownloadRawStorage(row.payload);}
        catch(error){alert(String(error?.message||error));}
       },line);continue;
      }
      valid++;
      const line=document.createElement('div');checkpoints.appendChild(line);
-     paragraph(String(candidate.name||'پشتیبان')+' — '+String(candidate.createdAt||''),line);
-      button(recoveryText('خروجی خام (نه Recovery)','Download raw data (not for recovery)'),()=>{try{vGeDownloadRawStorage(candidate.payload);}catch(error){alert(String(error?.message||error));}},line);
+     paragraph(String(candidate.name||recoveryText('پشتیبان','Backup'))+' — '+String(candidate.createdAt||''),line);
+      button(recoveryText('خروجی دادهٔ خام (نه برای بازیابی)','Download raw data (not for recovery)'),()=>{try{vGeDownloadRawStorage(candidate.payload);}catch(error){alert(String(error?.message||error));}},line);
       button(recoveryText('خروجی JSON بکاپ','Download backup JSON'),async()=>{
       try{await v237SaveBackupJSON({app:'NSP Portfolio Builder',schemaVersion:2,state:normalizeRestoreWorkspace(candidate.payload)},'NSP_Recovery_Backup.json');}
       catch(e){alert(String(e?.message||e));}
      },line);
-      if(readRevision)button(recoveryText('بازیابی این Workspace','Restore this workspace'),async e=>{
+      if(readRevision)button(recoveryText('بازیابی این فضای کاری','Restore this workspace'),async e=>{
        if(recoveryWriteActive)return;
        const restoreButton=e.currentTarget;
        let replaced=false;
@@ -695,7 +763,7 @@ function showBrowserStorageRecovery(error,readRevision=false){
         if(!confirm(summary))return;
         recoveryWriteActive=true;restoreButton.disabled=true;
         const assertRevision=()=>{if(browserRevision!==expectedRevision)
-         throw Error('نسخهٔ Workspace تغییر کرد؛ برای تطبیق دوباره بارگذاری کنید.');};
+         throw Error(recoveryText('نسخهٔ فضای کاری تغییر کرد؛ برای تطبیق دوباره بارگذاری کنید.','The workspace revision changed. Reload before reconciling.'));};
         assertRevision();
         await V.requireNoPendingDiskOperation?.();
         assertRevision();
@@ -704,19 +772,19 @@ function showBrowserStorageRecovery(error,readRevision=false){
         await browserCompareAndWrite(prepared.nextPayload);replaced=true;
         window.location.reload();
        }catch(error){
-        if(replaced){alert('Workspace در پایگاه جایگزین شد؛ بازخوانی خودکار انجام نشد. صفحه را Reload کنید.');return;}
-        alert('نتیجه جایگزینی تأیید نشد: '+String(error?.message||error));restoreButton.disabled=false;recoveryWriteActive=false;
+        if(replaced){alert(recoveryText('فضای کاری در پایگاه جایگزین شد؛ بازخوانی خودکار انجام نشد. صفحه را دوباره بارگذاری کنید.','The workspace was replaced in the database, but automatic reload did not complete. Reload the page.'));return;}
+        alert(recoveryText('نتیجه جایگزینی تأیید نشد: ','Workspace replacement was not confirmed: ')+String(error?.message||error));restoreButton.disabled=false;recoveryWriteActive=false;
        }
       },line);
     }
     if(!valid)paragraph(recoveryText('بکاپ سالم برای بازیابی پیدا نشد.','No valid backup was found for recovery.'),checkpoints);
-   }catch(e){paragraph('خواندن پشتیبان‌ها ممکن نبود: '+String(e?.message||e),checkpoints);}
+   }catch(e){paragraph(recoveryText('خواندن پشتیبان‌ها ممکن نبود: ','Backups could not be read: ')+String(e?.message||e),checkpoints);}
    finally{trigger.disabled=false;}
   });
  }
 
- button('خروجی گزارش خطای بدون اطلاعات خصوصی (نه بکاپ)',()=>V.exportStorageDiagnostics());
- button('تلاش مجدد: بارگذاری صفحه',()=>window.location.reload()).classList.add('primary');
+ button(recoveryText('خروجی گزارش خطای بدون اطلاعات خصوصی (نه بکاپ)','Export error report without private data (not a backup)'),()=>V.exportStorageDiagnostics());
+ button(recoveryText('تلاش مجدد: بارگذاری صفحه','Retry: reload the page'),()=>window.location.reload()).classList.add('primary');
  cover.appendChild(panel);
  document.querySelector('.shell')?.setAttribute('inert','');
  document.querySelector('header')?.setAttribute('inert','');
@@ -725,18 +793,18 @@ function showBrowserStorageRecovery(error,readRevision=false){
  // V336-STARTUP-01: a validated snapshot must not enter the corrupt-storage replacement screen
  // because editor reset, route restoration, dashboard fallback or status rendering throws.
  function showBrowserStartupUiFailure(error){
-  const message='STARTUP_UI_FAILED: دادهٔ پایگاه داده سرور خوانده و اعتبارسنجی شد، اما رابط آماده نشد؛ هیچ بازیابی خودکار یا جایگزینی داده انجام نشد.';
+  const message='STARTUP_UI_FAILED: '+recoveryText('دادهٔ پایگاه داده سرور خوانده و اعتبارسنجی شد، اما رابط آماده نشد؛ هیچ بازیابی خودکار یا جایگزینی داده انجام نشد.','The server database was read and validated, but the interface did not start. No automatic recovery or data replacement was performed.');
   V.startupNotice=message;
   V.blockMutationRecovery(message);
   console.warn('[NSP] Startup UI failed after storage validation.',error);
   try{
-   cover.replaceChildren();
+   cover.replaceChildren();cover.dir=recoveryText('rtl','ltr');
    const panel=document.createElement('section');
    const note=document.createElement('p');note.textContent=message;panel.appendChild(note);
-   const raw=document.createElement('button');raw.type='button';raw.className='btn';raw.textContent='دریافت RAW فعلی (بدون تغییر)';
+   const raw=document.createElement('button');raw.type='button';raw.className='btn';raw.textContent=recoveryText('دریافت RAW فعلی (بدون تغییر)','Download current raw data (no changes)');
    raw.onclick=async()=>{try{vGeDownloadRawStorage(await request('projects','get',KEY));}catch(e){alert(String(e?.message||e));}};
    panel.appendChild(raw);
-   const reload=document.createElement('button');reload.type='button';reload.className='btn';reload.textContent='بازخوانی برنامه';
+   const reload=document.createElement('button');reload.type='button';reload.className='btn';reload.textContent=recoveryText('بازخوانی برنامه','Reload application');
    reload.onclick=()=>window.location.reload();panel.appendChild(reload);
    cover.appendChild(panel);document.body.appendChild(cover);
   }catch(uiError){console.warn('[NSP] Startup UI recovery panel failed.',uiError);}
@@ -757,6 +825,11 @@ function showBrowserStorageRecovery(error,readRevision=false){
     vGeLegacyFullSaveRequired=raw.activeWorkspaceId==null||raw.activePortfolioId!==state.activePortfolioId;
    }else if(browserRevision!==0)throw Error('دادهٔ Workspace با وجود Revision قبلی موجود نیست؛ پروژهٔ تازه ایجاد نشد.');
   }catch(error){showBrowserStorageRecovery(error,readRevision);return;}
+  // Bind display provenance only once the storage boundary confirms this
+  // is the original generated root of a never-saved workspace.
+  if(!snapshot.exists&&browserRevision===0&&state===pbBootstrappedProjectRoot&&
+     state.activeWorkspaceId&&state.activeWorkspaceName==='پورتفولیوی NSP'&&state.title===state.activeWorkspaceName)
+   state.pbDefaultName={id:state.activeWorkspaceId,kind:'project',v:3,seed:'empty-workspace-root'};
   V.saveBlocked=false;recoveryCode='';V.startupNotice=vGeLegacyFullSaveRequired?'شناسه یا پورتفولیوی فعال نسخهٔ قدیمی هنوز با وضعیت نرمال‌شده یکسان نیست؛ ابتدا ذخیرهٔ کامل پروژه را انجام دهید.':'';
   ready=true;
   try{

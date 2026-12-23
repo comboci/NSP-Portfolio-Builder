@@ -25,12 +25,26 @@ function validateHotels(p){
 }
 function addHotel(p,h){if(!p||!idOk(h?.id))return false;return N.change(p,'nspHotels',a=>{if(a.length>=600||a.some(x=>x.id===h.id))return false;a.push(cleanHotel(h));});}
 function editHotel(p,id,x){return N.change(p,'nspHotels',a=>{const i=a.findIndex(y=>y.id===id);if(i<0)return false;a[i]=cleanHotel({...a[i],...(typeof x==='function'?x(a[i]):x),id});});}
-function removeHotel(p,id){
+let hotelConfirmationPending=false;
+async function confirmHotelRecord(p,id,fa,en){
+ if(hotelConfirmationPending||!p||N.pfc()!==p)return null;
+ const owner=state,workspace=state.activeWorkspaceId,pageId=V.editor.currentPage()?.pageId;
+ const record=p.nspHotels?.find(x=>x.id===id);if(!record)return null;
+ const stamp=JSON.stringify(record),valid=()=>state===owner&&state.activeWorkspaceId===workspace&&N.pfc()===p&&V.editor.currentPage()?.pageId===pageId&&JSON.stringify(p.nspHotels?.find(x=>x.id===id))===stamp;
+ hotelConfirmationPending=true;
+ try{
+  const accepted=V.ui?.confirmAsync?await V.ui.confirmAsync(fa,{localizedMessage:{fa,en}}):V.ui?.reactQuery?false:confirm(fa);
+  return accepted===true&&valid()?{stamp,valid}:null;
+ }finally{hotelConfirmationPending=false;}
+}
+async function removeHotel(p,id){
  const used=()=>N.pageObjects(p).some(o=>o.hotelIds?.includes(id))||V.editor.nspHistoryUses?.(p,o=>o.hotelIds?.includes(id));
  if(used()){alert('این رکورد در یک صفحه استفاده می‌شود. ابتدا آن را از کامپوننت جدا کنید.');return;}
- if(confirm('رکورد حذف شود؟'))void N.change(p,'nspHotels',a=>{
+ const approved=await confirmHotelRecord(p,id,'رکورد حذف شود؟','Delete this hotel record?');if(!approved)return;
+ return N.change(p,'nspHotels',a=>{
+  if(!approved.valid())return false;
   if(used()){alert('رکورد اکنون در یک صفحه استفاده می‌شود؛ حذف نشد.');return false;}
-  const i=a.findIndex(x=>x.id===id);if(i<0)return false;a.splice(i,1);
+  const i=a.findIndex(x=>x.id===id);if(i<0||JSON.stringify(a[i])!==approved.stamp)return false;a.splice(i,1);
  });
 }
 function mountTray(p,row,u){if(!(p.nspHotels||[]).length)return;const b=N.trayButton('دادهٔ محلی قدیمی هتل‌ها','hotels',()=>N.selectDataTarget(p,{section:'hotels'}),{'data-nsp-hotels':'','aria-pressed':u.section==='hotels'});b.oncontextmenu=e=>e.preventDefault();row.append(b);}
@@ -46,9 +60,13 @@ function mountSection(inspector,p,u){
   const missing=unresolvedSystems(x,p);
   if(missing.length){
    const warning=make('p',{class:'note',role:'status',text:'سامانه‌های ثبت‌شده ولی تعریف‌نشده: '+missing.join('، ')});box.append(warning);
-   for(const id of missing)box.append(btn('قطع پیوند سامانهٔ تعریف‌نشده: '+id,()=>{
-    if(confirm('فقط ارجاع این رکورد به سامانهٔ بی‌تعریف حذف شود؟'))
-     void editHotel(p,x.id,row=>({systems:row.systems.filter(value=>value!==id)}));
+   for(const id of missing)box.append(btn('قطع پیوند سامانهٔ تعریف‌نشده: '+id,async()=>{
+    const approved=await confirmHotelRecord(p,x.id,'فقط ارجاع این رکورد به سامانهٔ بی‌تعریف حذف شود؟','Remove only this record’s reference to the missing system?');if(!approved)return;
+    return N.change(p,'nspHotels',rows=>{
+     if(!approved.valid())return false;
+     const index=rows.findIndex(row=>row.id===x.id);if(index<0||JSON.stringify(rows[index])!==approved.stamp||!unresolvedSystems(rows[index],p).includes(id))return false;
+     rows[index]=cleanHotel({...rows[index],systems:rows[index].systems.filter(value=>value!==id)});
+    });
    }));
   }
   for(const s of systems(p)){const ck=make('input',{type:'checkbox','data-nsp-hotel-system':s.id});ck.checked=x.systems.includes(s.id);
@@ -284,7 +302,7 @@ function content(o,opts){
  // Empty controls stay selectable in the designer; no sample hotel data is printed.
  const empty=!records({...o,nspOptions:options(o.nspOptions)},p).length&&(o.hotelContextId||(o.hotelIds||[]).length||!options(o.nspOptions).manualText.trim());
  const placeholder=opts.editor&&empty?'<div data-nsp-hotel-text-placeholder="1" aria-hidden="true" style="position:absolute;inset:5px;border:1px dashed #9aaeb4;display:grid;place-content:center;color:#647683;font:14px Calibri,sans-serif">'+esc({hotelText:'Hotel Names',hotelView:'Hotel View',hotelGrid:'Hotel Grid'}[o.nspBase]||o.name)+' · '+(o.hotelContextId?'No Data':'Not Connected')+'</div>':'';
- const warning=issue&&opts.editor?'<div class="nsp-layout-warning" style="position:absolute;inset:auto 0 0;background:#fff0da;color:#753900;font:12px Tahoma;z-index:10;padding:3px;text-align:right">'+esc(issue)+'</div>':'';
+ const warning=issue&&opts.editor?'<div class="nsp-layout-warning no-print" data-pb-hotel-warning="'+esc(issue)+'" style="position:absolute;inset:auto 0 0;background:#fff0da;color:#753900;font:12px Tahoma;z-index:10;padding:3px;text-align:start">'+esc(issue)+'</div>':'';
  return '<div class="nsp-component-content" aria-label="'+esc(o.name)+'"'+(issue?' data-nsp-layout-issue="'+esc(issue)+'"':'')+' style="position:absolute;inset:0;overflow:hidden;pointer-events:none">'+V.renderObjects(draw,{...opts,nspScope:p,editor:false,editableOrigin:null,selectedId:null,selectedIds:new Set(),showHandles:false})+placeholder+warning+'</div>';
 }
 function slot(id,k,type,x,y,w,h,t=''){return primitive(id,type,x,y,w,h,{name:k,nspField:k,text:t});}
@@ -317,10 +335,11 @@ function validateInstances(s){
 function panel(o,off){
  const p=N.scopeFor(o),v=options(o.nspOptions);if(!p)return '';
  const f=make('fieldset',{class:'nsp-property','data-nsp-hotel-props':'',...(off?{disabled:''}:{})},[make('legend',{text:o.name+' · v'+o.nspVersion})]);
- const pick=(t,k,a,x=v[k])=>field(f,t,selector(a,x,null,{'data-nsp-hprop':k}));
+ // Use the explicit field caption, not the enclosing label's option text, for names.
+ const pick=(t,k,a,x=v[k])=>field(f,t,selector(a,x,null,{'data-nsp-hprop':k,'aria-label':t,'data-pb-hotel-caption':t}));
  const inp=(t,k,x=v[k],type='number')=>field(f,t,input(x,null,{type,'data-nsp-hprop':k,step:'any'}));
  const check=(t,k,on,attr='data-nsp-hprop')=>field(f,t,make('input',{type:'checkbox',[attr]:k,...(on?{checked:''}:{})}));
- field(f,'Hotel Context',selector([['','— دادهٔ محلی / بدون اتصال —'],...N.collections(p).filter(c=>c.type==='hotelContext').map(c=>[c.id,c.name])],o.hotelContextId||'',null,{'data-nsp-hprop':'hotelContextId'}));
+ field(f,'Hotel Context',selector([['','— دادهٔ محلی / بدون اتصال —'],...N.collections(p).filter(c=>c.type==='hotelContext').map(c=>[c.id,c.name])],o.hotelContextId||'',null,{'data-nsp-hprop':'hotelContextId','aria-label':'Hotel Context','data-pb-hotel-caption':'Hotel Context'}));
  inp('فیلتر نام، شهر یا سال','contextFilter',v.contextFilter,'text');
  pick('مرتب‌سازی','sort',[['selected','ترتیب پایدار'],['name','نام'],['year','سال']]);
  if(supportsHotelPagination(o.nspBase)){check('صفحه‌بندی خودکار','paginate',v.paginate);f.append(btn('تولید / بازآرایی صفحات',()=>{void N.generateHotelPages?.(p,V.editor.currentPage()?.pageId,o.id);},{'data-nsp-generate-pages':o.id}),btn('مستقل‌سازی صفحات ادامه',()=>{void N.detachHotelPages?.(p,V.editor.currentPage()?.pageId,o.id);},{'data-nsp-detach-pages':o.id}));}

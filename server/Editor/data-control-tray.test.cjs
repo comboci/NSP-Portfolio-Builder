@@ -11,21 +11,26 @@ const start=script.indexOf(' for(const c of collections(p)){',script.indexOf('fu
 const end=script.indexOf('\n N.mountTray?.(p,row,u);',start);
 assert.ok(start>=0&&end>start,'control button bindings must be in tray patch');
 const bindings=script.slice(start,end);
+// Include the production name-provenance predicate in the isolated binding VM.
+const nameLabels=script.match(/\blabels=(\{[^\n]*?\});/);
+const systemNameRule=script.match(/^const systemControlName=[^\n]+;$/m);
+assert.ok(nameLabels&&systemNameRule,'production data-control name predicate must exist');
+const nameSource='const labels='+nameLabels[1]+';\n'+systemNameRule[0];
 
-function setup(){
+function setup(systemName=false,name="System Logos"){
  const calls=[],selected=[],row={buttons:[],append(button){this.buttons.push(button);}};
  const p={id:'portfolio-1'},u={control:null};
  const live={getAttribute:k=>k==='data-nsp-control'?'control-1':null};
  const editor={querySelectorAll:()=>[live]};
  const sandbox={
   p,u,row,editor,
-  collections:()=>[{id:'control-1',type:'systems',name:'System Logos'}],
+  collections:()=>[{id:'control-1',type:'systems',name,systemName}],
   trayButton:(name,kind,onclick,attrs)=>({name,kind,onclick,attrs}),
   selectDataTarget:(_,target)=>selected.push(target.control),
   openTrayMenu:(_,owner,anchor,control)=>calls.push({owner,anchor,control}),
   document:{querySelector:()=>editor}
  };
- vm.runInNewContext(bindings,sandbox);
+ vm.runInNewContext(nameSource+"\n"+bindings,sandbox);
  assert.equal(row.buttons.length,1);
  return {button:row.buttons[0],selected,calls,live,p};
 }
@@ -50,6 +55,11 @@ test('right click suppresses native menu and opens scoped actions without changi
  assert.equal(x.calls[0].anchor,x.button);
  assert.equal(x.calls[0].control.id,'control-1');
 });
+test('only proven system data-control names get a localization marker',()=>{
+ assert.equal(Object.hasOwn(setup(true).button.attrs,'data-pb-system-control-name'),true);
+ assert.equal(Object.hasOwn(setup(false).button.attrs,'data-pb-system-control-name'),false);
+ assert.equal(Object.hasOwn(setup(true,'User label').button.attrs,'data-pb-system-control-name'),false);
+});
 test('the custom menu contains actions, not a redundant Properties item',()=>{
  const open=script.slice(script.indexOf('function openTrayMenu('),script.indexOf('function patch(){'));
  assert.match(open,/action\('Delete','delete'/);
@@ -69,7 +79,7 @@ test('ordinary selection, insertion and pointer gestures never force the Propert
   return engine.slice(a,b);
  }
  const sections=[
-  between('function add(c,type,extra,drop){','const toolboxDragType='),
+  between('function add(c,type,extra,drop,generatedNameKind){','const toolboxDragType='),
   between('function beginInline(c,token){',"document.addEventListener('pointerdown',event=>"),
   between('function finishMarquee(', '// G03:'),
   between('function geFinishTransform(', 'function geKeyRotate('),

@@ -121,7 +121,7 @@
     dialog.dataset.fontOwner = control.closest('[data-v16-panel]')?.id || '';
     dialog.setAttribute('aria-labelledby', 'nsp-font-title');
     dialog.innerHTML = '<form><h3 id="nsp-font-title">انتخاب فونت سیستم</h3>' +
-      '<label>نام خانوادهٔ فونت<input name="family" dir="auto" autocomplete="off" maxlength="120" placeholder="مثلاً Vazirmatn"></label>' +
+      '<label>نام خانوادهٔ فونت<input name="family" data-pb-font-family-entry dir="auto" autocomplete="off" maxlength="120" placeholder="مثلاً Vazirmatn"></label>' +
       '<select size="6" aria-label="فهرست خانواده‌های فونت"></select>' +
       '<p data-font-sample dir="auto">فناوری هتلداری · نمونه‌کارها ۱۲۳ · NSP</p>' +
       '<p role="status" class="muted"></p>' +
@@ -171,6 +171,7 @@
     function selectFamily() {
       if (!list.value) return;
       input.value = list.value;
+      input.dispatchEvent(new Event('pb-font-family-selected'));
       sample.style.fontFamily = service.cssFamily(list.value);
       preview?.show(list.value);
     }

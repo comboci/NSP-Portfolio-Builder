@@ -25,7 +25,7 @@ function showServerZipError(title,error){
  // server-provided strings as plain text, never markup.
  const dialog=document.createElement('dialog');
  if(typeof dialog.showModal!=='function'){alert(title+': '+message);return;}
- dialog.dir='rtl';dialog.className='v280-zip-progress no-print';
+ dialog.dir='rtl';dialog.className='v280-zip-progress no-print';dialog.dataset.pbZipTransportError='';
  dialog.setAttribute('aria-label',title);
  const heading=document.createElement('h3');heading.textContent=title;
  const detail=document.createElement('p');detail.textContent=message;
@@ -121,10 +121,10 @@ async function v345ExportProjectZip(projectId){
  const owner=state,revision=V.workspaceRevision;
  busy=true;let dialog=null;
  try{
-  dialog=document.createElement('dialog');dialog.dir='rtl';dialog.className='v280-zip-progress no-print';
+  dialog=document.createElement('dialog');dialog.dir='rtl';dialog.className='v280-zip-progress no-print';dialog.dataset.pbZipExportProgress='';
   const title=document.createElement('h3');title.textContent='خروجی پروژه ZIP';
   const status=document.createElement('p');status.setAttribute('role','status');
-  const bar=document.createElement('progress');bar.max=3;bar.value=0;
+  const bar=document.createElement('progress');bar.max=3;bar.value=0;bar.setAttribute('aria-label','مراحل تکمیل‌شده خروجی پروژه');
   dialog.append(title,status,bar);dialog.addEventListener('cancel',e=>e.preventDefault());
   document.body.appendChild(dialog);dialog.showModal();
   status.textContent='آماده‌سازی پروژه و تصاویر';await v348YieldPaint();
@@ -142,6 +142,15 @@ async function v345ExportProjectZip(projectId){
   });
   const unchanged=()=>state===owner&&V.workspaceRevision===revision&&!V.persistencePending&&!V.saveError&&!V.saveBlocked;
   if(!unchanged())fail('پروژه هنگام تهیه خروجی تغییر کرده است.');
+  if(packed.svgFallbackCount){
+   dialog.close();
+   const fa='اصل '+packed.svgFallbackCount+' تصویر SVG برای این خروجی در دسترس نیست. فایل ZIP از تصویرهای تخت‌شده استفاده می‌کند. برای حفظ فایل‌های اصلی، ZIP ورودی را نگه دارید. با این خروجی ادامه می‌دهید؟';
+   const en='Original SVG files are unavailable for '+packed.svgFallbackCount+' image references. This ZIP will use raster copies instead. Keep the input ZIP to preserve the originals. Continue exporting?';
+   const confirmed=typeof V.ui?.confirmAsync==='function'?await V.ui.confirmAsync(fa,{intent:'normal',localizedMessage:{fa,en}}):confirm(fa);
+   if(!confirmed)return false;
+   if(!unchanged())fail('پروژه هنگام تهیه خروجی تغییر کرده است.');
+   dialog.showModal();
+  }
   if(packed.payload?.manifest?.imageCount!==packed.files.size)fail('تعداد تصاویر نامعتبر است.');
   const folder=safeFolder(raw.project.name),form=new FormData();
   form.append('folder',folder);form.append('project',new Blob([packed.json],{type:'application/json'}),'project.json');

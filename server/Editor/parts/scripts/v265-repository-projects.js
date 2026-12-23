@@ -107,6 +107,10 @@ async function restoreManagedPageImages(payload){
   p.image='/api/v1/assets/'+sha;
  }
 }
+function zipOriginalKey(source){
+ if(!source||typeof source.path!=='string'||!/^[0-9a-f]{64}$/.test(source.sourceHash??'')||!/^[0-9a-f]{64}$/.test(source.runtimeHash??''))return null;
+ return JSON.stringify([source.path,source.sourceHash,source.runtimeHash]);
+}
 async function hydrate(raw,readFile,convert=decodeImage,progress=null){
  const payload=JSON.parse(JSON.stringify(raw)),cache=new Map(),originals=new Map();
  const assets=arrays(payload);let total=0,done=0;
@@ -129,7 +133,7 @@ async function hydrate(raw,readFile,convert=decodeImage,progress=null){
   // repositorySource: source metadata, not image data; persist after refresh.
   a.repositorySource={path:prefix+name,sourceHash,runtimeHash};
   a.src=src;a.width=width;a.height=height;a.size=dataBytes(src).bytes.length;delete a.path;delete a.thumbnail;
-  if(!originals.has(src))originals.set(src,{name,blob});
+  const originalKey=zipOriginalKey(a.repositorySource);if(originalKey&&!originals.has(originalKey))originals.set(originalKey,{name,blob});
  }
  await restoreManagedPageImages(payload);
  // Limit the expanded transport too, including repeated Base64 image data.
@@ -148,18 +152,20 @@ function dataBytes(src){
 async function digest(bytes){return globalThis.NspSha256.hex(bytes);}
 async function pack(raw,sourceMap=originalImages,hash=digest,readOriginal=null,progress=null){
  const payload=JSON.parse(JSON.stringify(raw)),files=new Map(),srcCache=new Map();
- const assets=arrays(payload);let total=0,done=0;
+ const assets=arrays(payload);let total=0,done=0,svgFallbackCount=0;
  for(const a of assets){
   if(progress)await progress(5,done++,assets.length,a.name||a.id);
-  let file=srcCache.get(a.src);
+  const source=a.repositorySource,originalKey=zipOriginalKey(source);
+  let entries=srcCache.get(a.src);if(!entries){entries=new Map();srcCache.set(a.src,entries)}
+  let file=entries.get(originalKey);
   if(!file){
-   const original=sourceMap.get(a.src);
-   if(original){
-    const name=imageName(prefix+original.name),bytes=new Uint8Array(await original.blob.arrayBuffer());
-    file={name,bytes};
-   }else{
-    const {bytes,ext}=dataBytes(a.src);
-    const source=a.repositorySource;
+   const {bytes,ext}=dataBytes(a.src);
+   const original=originalKey?sourceMap.get(originalKey):null;
+   if(original&&original.blob.size>0&&original.blob.size<=maxAsset&&await digest(bytes)===source.runtimeHash){
+    const name=imageName(prefix+original.name),originalBytes=new Uint8Array(await original.blob.arrayBuffer());
+    if(prefix+name===source.path&&await digest(originalBytes)===source.sourceHash)file={name,bytes:originalBytes};
+   }
+   if(!file){
     // Retain prior external originals only if both byte fingerprints match.
     // A missing or changed original falls back to a new content-named raster.
     if(readOriginal&&source&&typeof source.sourceHash==='string'&&typeof source.runtimeHash==='string'){
@@ -181,8 +187,9 @@ async function pack(raw,sourceMap=originalImages,hash=digest,readOriginal=null,p
    const existing=files.get(file.name);
    if(existing&&!sameBytes(existing,file.bytes))fail('تعارض نام تصویر؛ ذخیره متوقف شد.');
    if(!existing){total+=file.bytes.length;if(total>maxTotal)fail('حجم مجموع تصاویر بیش از حد مجاز است.');files.set(file.name,file.bytes)}
-   srcCache.set(a.src,file);
+   entries.set(originalKey,file);
   }
+  if(typeof source?.path==='string'&&/\.svg$/i.test(source.path)&&!/\.svg$/i.test(file.name))svgFallbackCount++;
   a.path=prefix+file.name;a.size=file.bytes.length;delete a.src;delete a.thumbnail;delete a.hash;delete a.repoImagePath;delete a.repositorySource;
  }
  const vectorRequirements=new Set(payload.manifest?.requiredCapabilities||[]);
@@ -192,7 +199,7 @@ async function pack(raw,sourceMap=originalImages,hash=digest,readOriginal=null,p
  const json=JSON.stringify(payload,null,2)+'\n';
  if(/data:image\//i.test(json))fail('پروژه دارای تصویر تعبیه‌شده خارج از کتابخانه است؛ ابتدا آن را به المان تصویری تبدیل کنید.');
  if(progress)await progress(5,assets.length,assets.length);
- return {payload,json,files};
+ return {payload,json,files,svgFallbackCount};
 }
 function projectPayload(projectId){
  const project=v76ListProjects().find(p=>p.id===projectId);
@@ -333,7 +340,12 @@ async function v277CommitOpen(plan,diskOperation=null,nativeZip=false){
 }
 async function openProjectFile(file,owner){
  await vPb03AssertClear();
- const raw=await v111ReadBackup(file);
+ const raw=await v111ReadBackup(file).catch(error=>{
+  // A browser parser message may contain raw file content and is not localized.
+  // Keep the diagnostic cause, but present the stable, user-safe syntax error.
+  if(error instanceof SyntaxError)throw Error('محتوای JSON معتبر نیست.',{cause:error});
+  throw error;
+ });
  if(hasExternal(raw))fail('این فایل قدیمی به تصاویر بیرونی وابسته است؛ فایل مستقل نسخه ۲۶۸ یا جدیدتر را انتخاب کنید.');
  const {payload}=await hydrate(raw,()=>fail('تصویر باید داخل JSON باشد.'));
  const plan=v277PrepareOpen(payload,owner);
@@ -521,8 +533,8 @@ function v348DeleteNotice(progress,kind,message){
 const v280ImportStages=['ارسال فایل ZIP به سرور','دریافت نتیجه استخراج و CRC سرور','آماده‌سازی تصاویر','اعتبارسنجی پروژه و وابستگی‌ها','آماده‌سازی و تأیید جایگزینی','کنترل Revision پیش از ثبت','ثبت تراکنشی پایگاه داده و بازگشت به فهرست'];
 function v280ProgressDialog(fileName){
  const dialog=document.createElement('dialog');
- dialog.className='v280-zip-progress no-print';dialog.dir='rtl';dialog.setAttribute('aria-labelledby','v280-zip-title');
- dialog.innerHTML='<h3 id="v280-zip-title">در حال ورود پروژه ZIP</h3><p class="v280-zip-file" data-v280-file></p><div class="v280-zip-step" data-v280-step></div><progress max="7" value="0" aria-label="مراحل تکمیل‌شده ورود پروژه" data-v280-overall></progress><p data-v280-label role="status" aria-live="polite"></p><progress aria-label="پیشرفت مرحله جاری" data-v280-current></progress><p class="muted" data-v280-detail></p><p class="muted">لطفاً تا ثبت نهایی پروژه پنجره برنامه را نبندید.</p>';
+ dialog.className='v280-zip-progress no-print';dialog.dir='rtl';dialog.dataset.pbZipImportProgress='';dialog.setAttribute('aria-labelledby','v280-zip-title');
+ dialog.innerHTML='<h3 id="v280-zip-title">در حال ورود پروژه ZIP</h3><p class="v280-zip-file" data-v280-file></p><div class="v280-zip-step" data-v280-step></div><progress max="7" value="0" aria-label="مراحل تکمیل‌شده ورود پروژه" data-v280-overall></progress><p data-v280-label role="status" aria-live="polite"></p><progress aria-label="پیشرفت مرحله جاری" data-v280-current></progress><p class="muted" data-v280-detail></p><p class="muted" data-pb-zip-progress-hint>لطفاً تا ثبت نهایی پروژه پنجره برنامه را نبندید.</p>';
  const node=k=>dialog.querySelector('[data-v280-'+k+']');
  node('file').textContent=String(fileName||'project.zip');
  const overall=node('overall'),current=node('current'),step=node('step'),label=node('label'),detail=node('detail');
@@ -566,6 +578,7 @@ function v280ProgressDialog(fileName){
   const msg=document.createElement('p'),error=document.createElement('p'),submit=document.createElement('button'),cancel=document.createElement('button');
   const previous=document.activeElement;
   form.dataset.v418ZipRename='';form.noValidate=true;
+  msg.dataset.pbZipExistingName=String(existing);
   msg.textContent='پروژه‌ای با نام «'+existing+'» و شناسه‌ای متفاوت وجود دارد. پروژهٔ موجود بدون تغییر می‌ماند؛ نام تازه فقط برای فایل ورودی است.';
   legend.textContent='نام جدید پروژهٔ ورودی';input.type='text';input.maxLength=160;input.autocomplete='off';input.title='نام جدید پروژهٔ ورودی';
   error.id='v418-zip-rename-error';error.setAttribute('aria-live','polite');input.setAttribute('aria-describedby',error.id);

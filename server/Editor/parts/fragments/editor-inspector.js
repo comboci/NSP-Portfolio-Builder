@@ -255,9 +255,12 @@
       created.push(v100CloneScene(seed));
       pending=pending.filter(o=>!data.has(o.id));
     }
-    if(!confirm(created.length+' صفحهٔ مستقل برای کپی سرریز ایجاد شود؟ اصل صفحه بدون تغییر می‌ماند؛ محتوا ممکن است در هر دو صفحه چاپ شود.'))return false;
+    const count=created.length,fa=count+' صفحهٔ مستقل برای کپی سرریز ایجاد شود؟ اصل صفحه بدون تغییر می‌ماند؛ محتوا ممکن است در هر دو صفحه چاپ شود.',
+      en='Create '+count+' separate overflow continuation '+(count===1?'page':'pages')+'? The original page remains unchanged; content may print on both the original and continuation pages.';
     ge06Busy.add(owner);
     try{
+      const accepted=V.ui?.confirmAsync?await V.ui.confirmAsync(fa,{localizedMessage:{fa,en}}):V.ui?.reactQuery?false:confirm(fa);
+      if(!accepted||!belongs()||V.saveBlocked||V.saveError||V.persistencePending)return false;
       if(!await v117EnsurePagePersisted(c)||!belongs())return false;
       const before=owner.pages,at=before.indexOf(page);
       if(at<0)return false;
@@ -416,7 +419,7 @@
        '<option value="" '+(!linked?'selected':'')+'>بدون استایل (ویژگی‌های مستقل)</option>'+
        available.map(st=>'<option value="'+html(st.id)+'" '+(linked?.id===st.id?'selected':'')+'>'+html(st.name)+'</option>').join('')+'</select>';
       if(o.styleId&&!linked)out+='<p class="muted">استایل پیدا نشد؛ ظاهر مستقل عنصر محفوظ است.</p>';
-      if(linked)out+='<p class="muted">فونت، اندازه، ضخامت و رنگ از استایل مشترک «'+html(linked.name)+'» می‌آیند. برای تغییر دستی ابتدا استایل را جدا کنید.</p>';
+      if(linked)out+='<p class="muted" data-pb-linked-style-name="'+html(linked.name)+'">فونت، اندازه، ضخامت و رنگ از استایل مشترک «'+html(linked.name)+'» می‌آیند. برای تغییر دستی ابتدا استایل را جدا کنید.</p>';
       const styleDisabled=linked?'disabled':disabled;
       const doc=documentFor(c);
       const effectiveFont=linked?.fontFamily||o.fontFamily||doc.style.font||'Tahoma';
@@ -457,7 +460,7 @@
       out+='<div class="v89-block-tools"><button type="button" class="btn" data-v13-action="block-add-child" data-v13-type="text" '+disabled+'>+ متن</button><button type="button" class="btn" data-v13-action="block-add-child" data-v13-type="image" '+disabled+'>+ تصویر</button><button type="button" class="btn" data-v13-action="block-add-child" data-v13-type="shape" '+disabled+'>+ مستطیل</button><button type="button" class="btn" data-v13-action="block-add-child" data-v13-type="block" '+disabled+'>+ Region فرزند</button></div>';
     }else if(o.type==='line'){
       out+=input('رنگ خط','strokeColor',o.strokeColor||(o.background&&o.background!=='transparent'?o.background:'#000000'),'color');
-      out+='<div class="v13-number-grid"><div>'+labelFor('نوع خط','strokeStyle')+'<select id="object-prop-strokeStyle" data-v13-property="strokeStyle" '+disabled+'>'+[['solid','پیوسته'],['dashed','خط‌چین'],['dotted','نقطه‌چین']].map(a=>'<option value="'+a[0]+'" '+((o.strokeStyle||'solid')===a[0]?'selected':'')+'>'+a[1]+'</option>').join('')+'</select></div><div>'+labelFor('ضخامت (px)','strokeWidth')+'<input type="number" min="1" max="50" step="1" id="object-prop-strokeWidth" data-v13-property="strokeWidth" value="'+Number(o.strokeWidth||Math.min(50,o.h)||1)+'" '+disabled+'></div></div>';
+      out+='<div class="v13-number-grid"><div>'+labelFor('نوع خط','strokeStyle')+'<select id="object-prop-strokeStyle" data-v13-property="strokeStyle" aria-label="نوع خط" '+disabled+'>'+[['solid','پیوسته'],['dashed','خط‌چین'],['dotted','نقطه‌چین']].map(a=>'<option value="'+a[0]+'" '+((o.strokeStyle||'solid')===a[0]?'selected':'')+'>'+a[1]+'</option>').join('')+'</select></div><div>'+labelFor('ضخامت (px)','strokeWidth')+'<input type="number" min="1" max="50" step="1" id="object-prop-strokeWidth" data-v13-property="strokeWidth" aria-label="ضخامت (px)" value="'+Number(o.strokeWidth||Math.min(50,o.h)||1)+'" '+disabled+'></div></div>';
     }else if(o.type==='ourWebsite'){
       out+=window.NspWebsite.panel(o,off);
     }else if(o.type==='iranResume'||o.type==='worldResume'){
@@ -468,7 +471,7 @@
       else {
       out+=input('رنگ سطح','background',o.background||'#f7931e','color')+input('رنگ خط','strokeColor',o.strokeColor||'#000000','color')+input('ضخامت خط','strokeWidth',o.strokeWidth||0,'number');
       out+='<label><input type="checkbox" data-v13-property="pathFill" '+(o.pathFill?'checked':'')+' '+disabled+'> سطح رنگی</label><label><input type="checkbox" data-v13-property="pathStroke" '+(o.pathStroke?'checked':'')+' '+disabled+'> خط دور</label>';
-      out+='<label>مسیر برداری (SVG path)</label><textarea dir="ltr" rows="5" data-v13-property="pathData" '+disabled+'>'+html(o.pathData||'')+'</textarea><p class="muted">مسیر واردشده از Illustrator مستقل است؛ رنگ، اندازه و جایگاه را می‌توانید تغییر دهید.</p>';
+      out+='<label for="object-prop-pathData">مسیر برداری (SVG path)</label><textarea id="object-prop-pathData" aria-label="مسیر برداری (SVG path)" dir="ltr" rows="5" data-v13-property="pathData" '+disabled+'>'+html(o.pathData||'')+'</textarea><p class="muted">مسیر واردشده از Illustrator مستقل است؛ رنگ، اندازه و جایگاه را می‌توانید تغییر دهید.</p>';
       }
     }else if(o.type==='nspComponent'){out+=V.nsp?.propPanel?.(o,off)||'';}else if(o.type==='custom'){
       const active=(state.customComponents||[]).find(d=>d.id===o.componentId&&!d.nspBase),effective=vGeCommonScene(o).def;
@@ -483,7 +486,7 @@
     }else out+=input('رنگ شکل','background',o.background||'#e4f3f3','color');
     if(o.type==='text'||o.type==='image')out+=input('رنگ پس‌زمینهٔ عنصر','background',o.background&&o.background!=='transparent'?o.background:'#ffffff','color')+'<label class="v13-check"><input type="checkbox" data-v13-object-transparent '+(!o.background||o.background==='transparent'?'checked':'')+' '+disabled+'> پس‌زمینهٔ شفاف</label>'+(o.type==='image'?'<p class="muted">رنگ پس‌زمینه در قسمت‌های شفاف تصویر و فضای خالی کادر دیده می‌شود.</p>':'');
     if(['image','shape','circle'].includes(o.type)){
-      const field=(title,k,val,min,max)=>labelFor(title,k)+'<input type="number" id="object-prop-'+k+'" data-v13-property="'+k+'" data-v103-effect-number min="'+min+'" max="'+max+'" step="1" value="'+html(val)+'" '+disabled+'>';
+      const field=(title,k,val,min,max)=>labelFor(title,k)+'<input type="number" id="object-prop-'+k+'" data-v13-property="'+k+'" data-v103-effect-number aria-label="'+html(title)+'" min="'+min+'" max="'+max+'" step="1" value="'+html(val)+'" '+disabled+'>';
       const pct=Number.isFinite(Number(o.opacity))?Math.round(Math.min(1,Math.max(0,Number(o.opacity)))*100):100;
       out+='<fieldset class="v103-object-effects"><legend>ظاهر و افکت‌ها</legend>';
       out+=field('شفافیت (%)','opacity',pct,0,100);
@@ -537,6 +540,10 @@
     out+=row('orientation','جهت صفحه','<div class="v20-segmented v20-orientation" role="group" aria-label="جهت صفحه">'+[['portrait','عمودی'],['landscape','افقی']].map(a=>'<label class="v20-segment"><input type="radio" id="v18-style-orientation-'+a[0]+'" name="v20-orientation" data-v18-style-property="orientation" value="'+a[0]+'" '+((doc.style.orientation||'portrait')===a[0]?'checked':'')+' '+disabled+'><span><i class="v20-page-shape '+a[0]+'" aria-hidden="true"></i>'+a[1]+'</span></label>').join('')+'</div>');
     if(c.type==='page'){
       const chosenPaper=V.pageSize(doc.style).paper;
+      if(!catalogContext(c)){
+       out+=row('writingDirection','جهت نوشتار صفحه','<select'+attr('writingDirection')+'>'+[['ltr','چپ به راست'],['rtl','راست به چپ']].map(([value,title])=>'<option value="'+value+'" '+(doc.style.writingDirection===value?'selected':'')+'>'+title+'</option>').join('')+'</select>');
+       out+='<p class="muted v18-field-note">جهت پیش‌فرض متن جدید؛ مختصات و جهت متن‌های موجود تغییر نمی‌کند.</p>';
+      }
       out+=row('paperSize','اندازه کاغذ','<select'+attr('paperSize')+'>'+['A4','A5','A3'].map(p=>'<option value="'+p+'" '+(chosenPaper===p?'selected':'')+'>'+p+'</option>').join('')+'</select>');
       out+='<p class="muted">'+(off?'طراحی این صفحه قفل است. قفل را از نوار بالای صفحه باز کنید.':'تغییرات این صفحه خودکار ذخیره می‌شوند.')+'</p>';
     }else out+='<p class="muted v18-field-note">تغییرات '+label(c.type)+' را با دکمهٔ ذخیره ثبت کنید.</p>';

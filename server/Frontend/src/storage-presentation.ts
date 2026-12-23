@@ -31,6 +31,8 @@ export function storageDiagnosticText(value:string,english:boolean){
  // Localize known receipt states without modifying the receipt or the text
  // kept in the underlying diagnostics. Preserve explicit protocol identifiers.
  return value.split('\n').map(line=>{
+  if(line==='ثبت پروژه جایگزین رد شد؛ بازپخش همان Scope روی پروژه قبلی مجاز نیست.')
+   return english?'Project replacement was rejected. The same save scope cannot be replayed against the previous project.':'ثبت پروژه جایگزین رد شد؛ اجرای مجدد همان دامنهٔ ذخیره روی پروژه قبلی مجاز نیست.';
   const codes=Array.from(line.matchAll(/(?:^|:\s+| · )([A-Z_]{5,48})(?=:| · |$)/g),m=>m[1]);
   const code=codes.find(c=>Object.hasOwn(storageDiagnostics,c));
   if(!code)return line;

@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const V=window.V13=window.V13||{},own=Object.prototype.hasOwnProperty;
-  const styleKeys=['font','accent','background','textColor','margin','verticalMargin','orientation','paperSize','header','footer','coordinateSpace'];
+  const styleKeys=['font','accent','background','textColor','margin','verticalMargin','orientation','paperSize','writingDirection','header','footer','coordinateSpace'];
   const {dictionary,key,layerKey,ownLayers,arrange,finishScene}=V.graphicsCore.scene;
   function accepted(property,value){
     if(!styleKeys.includes(property))return false;
@@ -11,6 +11,7 @@
     if(property==='margin'||property==='verticalMargin')return Number.isFinite(value);
     if(property==='orientation')return ['portrait','landscape'].includes(value);
     if(property==='paperSize')return ['A3','A4','A5'].includes(value);
+    if(property==='writingDirection')return ['ltr','rtl'].includes(value);
     return typeof value==='string';
   }
   function getStyles(record){return Object.fromEntries(Object.entries(dictionary(record?.pageStyleOverrides)||{}).filter(([k,v])=>accepted(k,v)));}
