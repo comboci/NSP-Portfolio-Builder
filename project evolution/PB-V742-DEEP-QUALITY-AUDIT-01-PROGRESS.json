@@ -4,27 +4,27 @@
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
   "current_source_commit": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
-  "last_verified_main": "769cf9eb10bac7d55abe3b50f51bbe115529bc4f",
+  "last_verified_main": "46e4cabf5a6e404f86c7686b677d5ae5bd4d0597",
   "counts": {
     "registered_mothers": 20,
-    "registered_microtasks": 205,
-    "examined": 162,
+    "registered_microtasks": 206,
+    "examined": 163,
     "PENDING": 43,
-    "IN_PROGRESS": 80,
+    "IN_PROGRESS": 79,
     "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 80,
+    "VERIFIED": 82,
     "BLOCKED": 2,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
-    "product_findings": 31,
-    "product_fixed": 31,
-    "product_verified": 31,
-    "test_harness_fixes": 40,
+    "product_findings": 32,
+    "product_fixed": 32,
+    "product_verified": 32,
+    "test_harness_fixes": 42,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
-    "follow_up_microtasks": 5
+    "follow_up_microtasks": 6
   },
   "parent_status_snapshot": {
     "mission": "PB-I18N-FULL-RECOVERY-01",
@@ -44,7 +44,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA159/160 scoped dialog transaction behavior; DQA161 next",
+  "current_task": "DQA149/206 verified; fifth corrective source CI due; continuing print/performance scopes",
   "CI": {
     "last_verified_run": 51425816087,
     "last_verified_sha": "0407ac03efe001a48d7831143a4a04576eec0185",
@@ -57,8 +57,8 @@
     "note": "CI57 exact published V766 green; V767 Build + 144 Node and targeted browser regression pass. Four further corrective source commits before next policy checkpoint; final CI remains open."
   },
   "disk": {
-    "free_bytes": 719740928
+    "free_bytes": 704409600
   },
-  "notes": "Scoped stale confirm and double activation verified; full tasks open",
-  "last_checkpoint_utc": "2026-12-23T23:41:33.210327+00:00"
+  "notes": "V770 actual Website caption overflow correctly blocked print but English notification had Persian detail. V771 anchored typed websiteOverflow presentation mapping (caption/globe/both), no safety-check changes. Actual EN and FA hard error localized, zero print calls and SQLite unchanged on refusal; correction through visible website properties (font14/icon16/spacing6) yielded actual A4 1-page PDFs in both locales with pixel-identical output, extracted mixed text, exact synthetic URL annotation and rect, SQLite unchanged. All 13 website properties also repeated V771. OS print dialog NOT_RUN. Initial harness did not catch short-lived toast and shadowed page-ID variable; corrected separately. 144 Node and Build pass. Other overflow part combinations, print page types and graphics diagnostics remain open.",
+  "last_checkpoint_utc": "2026-12-23T23:49:56.990930+00:00"
 }

@@ -1,0 +1,149 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+FINAL WEBSITE OPTIONS {'url': 'https://example.invalid/demo', 'displayText': 'NSP QA وب\u200cسایت آزمایشی', 'showGlobe': True, 'showWWW': True, 'iconPosition': 'left', 'fontFamily': 'Tahoma', 'fontSize': 24, 'fontColor': '#336699', 'iconColor': '#aa5522', 'iconSize': 30, 'spacing': 12, 'alignment': 'center', 'opacity': 0.7}
+PRINT BLOCKED AX - complementary:
+  - strong: Main menu
+  - button "Auto-hide menu" [pressed]:
+    - img "pushpin"
+  - menu:
+    - menuitem "Dashboard"
+    - menuitem "File" [expanded]
+    - menu:
+      - menuitem "Template designer"
+      - menuitem "Projects"
+    - menuitem "Actions" [expanded]
+    - menu:
+      - menuitem "Image library"
+      - menuitem "Central style library"
+      - menuitem "My components"
+      - menuitem "Work research library"
+      - menuitem "Settings and data"
+      - menuitem "Component editor"
+      - menuitem "Graphics diagnostics"
+      - menuitem "Queries"
+    - menuitem "Catalog structure" [expanded]
+    - menu:
+      - menuitem "Sections"
+- banner:
+  - strong: Portfolio Builder
+  - text: V770 Saved loopback-dev
+  - button "Language · EN ▾"
+  - button "Appearance"
+- main:
+  - toolbar "Design tools":
+    - group: Rulers and guides
+    - group: Align
+    - group: Group and lock
+    - group: Arrange
+    - group: Transform
+    - group: Edit
+    - group
+    - group "Canvas view and navigation":
+      - button "Zoom out": −
+      - status "Canvas zoom": 100%
+      - button "Zoom in": +
+      - group
+    - button "Undo (Ctrl+Z)"
+    - button "Redo (Ctrl+Y)" [disabled]
+    - text: Viewing 1 of 1
+  - complementary "Left dock panels":
+    - button "Layers"
+    - button "History"
+    - button "Toolbox"
+    - tablist "Pinned panels":
+      - tab "Properties" [selected]
+    - tabpanel "Properties":
+      - strong: Properties
+      - button "Unpin and auto-hide — Properties" [pressed]
+      - button "Close Properties panel": ×
+      - strong: Object · Our Website
+      - tablist "Object properties":
+        - tab "General"
+        - tab "Specific" [selected]
+      - tabpanel "Specific":
+        - group "Our Website":
+          - text: Our Website
+          - note: Only the title and link are included in the PDF. Automatic opening, screenshots and web updates are unsupported.
+          - text: Website URL
+          - textbox "Website URL":
+            - /placeholder: ""
+            - text: https://example.invalid/demo
+          - text: Display Text
+          - textbox "Display Text":
+            - /placeholder: ""
+            - text: NSP QA وب‌سایت آزمایشی
+          - text: Show Globe Icon
+          - checkbox "Show Globe Icon" [checked]
+          - text: Show WWW
+          - checkbox "Show WWW" [checked]
+          - text: Globe Icon Position
+          - combobox "Globe Icon Position"
+          - text: Left Font Family
+          - textbox "Font Family":
+            - /placeholder: ""
+            - text: Tahoma
+          - text: Font Size
+          - button "Increase Value"
+          - button "Decrease Value"
+          - spinbutton "Font Size": "24.0"
+          - text: Font Color
+          - 'button "Choose font color; #336699"': "Choose color #336699"
+          - text: Icon Color
+          - 'button "Choose icon color; #aa5522"': "Choose color #AA5522"
+          - text: Icon Size
+          - button "Increase Value"
+          - button "Decrease Value"
+          - spinbutton "Icon Size": "30.0"
+          - text: Icon/Text Spacing
+          - button "Increase Value"
+          - button "Decrease Value"
+          - spinbutton "Icon/Text Spacing": "12.0"
+          - text: Text Alignment
+          - combobox "Text Alignment"
+          - text: Center Opacity
+          - button "Increase Value"
+          - button "Decrease Value"
+          - spinbutton "Opacity": "0.7"
+      - button "Delete"
+  - region "1 — Page 1":
+    - article:
+      - text: NSP QA وب‌سایت آزمایشی
+      - 'button "Rotate selection; Shift: 15° steps"': ↻
+      - text: mm
+  - complementary "Right dock panels":
+    - tablist "Pinned panels":
+      - tab "Pages" [selected]
+    - tabpanel "Pages":
+      - strong: Pages
+      - button "Add page": +
+      - button "Unpin and auto-hide — Pages" [pressed]
+      - button "Close Pages panel": ×
+      - complementary "Portfolio pages":
+        - strong: Pages “Main Portfolio”
+        - text: 1 page · Drag or use arrows to reorder
+        - button "Edit page 1, Page 1":
+          - text: 1. Page 1
+          - button "Move page up" [disabled]: ↑
+          - button "Move page down" [disabled]: ↓
+          - text: A4 · Portrait
+  - complementary "Data Contexts":
+    - separator "Resize Data Context panel"
+    - button "Collapse bottom panel" [expanded] [pressed]
+  - status: "SQLite: Saved"
+- dialog "Print preview":
+  - button "Close":
+    - img "close"
+  - text: Print preview
+  - paragraph: For printing or saving a PDF, use Print / PDF in Portfolio Builder so that preflight can finish.
+  - strong: Print preview · پورتفولیوی اصلی (1 page)
+  - button "Print / PDF"
+  - button "Preflight"
+  - button "Close ×"
+  - region "Preview pages. Scroll horizontally if needed.":
+    - article:
+      - link "NSP QA وب‌سایت آزمایشی":
+        - /url: https://example.invalid/demo
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release770-dqa161-website-pdf/test.py", line 137, in <module>
+    assert p.evaluate('window.__pbTestPrintInvocations')==inv+1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

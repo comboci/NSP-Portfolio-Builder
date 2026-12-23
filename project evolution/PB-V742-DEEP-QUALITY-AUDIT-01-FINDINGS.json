@@ -1107,6 +1107,43 @@
       "fix_commit_sha": "03ff35767c2432c5a352736cf21e2520292aa7b3",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F032",
+      "related_tasks": [
+        "DQA-020",
+        "DQA-149",
+        "DQA-155",
+        "DQA-161",
+        "DQA-169",
+        "DQA-170",
+        "DQA-206"
+      ],
+      "version": "V770",
+      "source_sha": "58af6c65fef87a5365fe7c9bdb5fa85c9ee9fb58",
+      "file_line": [
+        "server/Frontend/src/language.tsx:3094-3125",
+        "server/Editor/parts/scripts/v82-print-preflight.js:297-304"
+      ],
+      "expected": "Overflow hard refusal preserves print integrity and uses selected locale, stable object ID retained.",
+      "observed": "Actual EN message Printing stopped followed by untranslated Persian dynamic website caption overflow detail.",
+      "root_cause": "Typed diagnosticGeometryOrTextEn lacked websiteOverflow mapping; generic dictionary cannot translate dynamic ID-containing messages.",
+      "reproduction": "Fresh synthetic Website title with deliberately oversized display, open Print preview, click Print/PDF, observe correct refusal but mixed EN/FA detail.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F032-v771-website-print/before-run.log",
+      "repair_description": "Add kind-specific exact structure mapping for known caption/globe/both parts, no preflight behavior changed.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F032-v771-website-print/after-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V771",
+        "sha": "46e4cabf5a6e404f86c7686b677d5ae5bd4d0597",
+        "result": "V770 actual Website caption overflow correctly blocked print but English notification had Persian detail. V771 anchored typed websiteOverflow presentation mapping (caption/globe/both), no safety-check changes. Actual EN and FA hard error localized, zero print calls and SQLite unchanged on refusal; correction through visible website properties (font14/icon16/spacing6) yielded actual A4 1-page PDFs in both locales with pixel-identical output, extracted mixed text, exact synthetic URL annotation and rect, SQLite unchanged. All 13 website properties also repeated V771. OS print dialog NOT_RUN. Initial harness did not catch short-lived toast and shadowed page-ID variable; corrected separately. 144 Node and Build pass. Other overflow part combinations, print page types and graphics diagnostics remain open."
+      },
+      "regression": "Build 0 warnings/errors; 134 general + 10 native Node tests pass, actual PDF after correction.",
+      "fix_commit_sha": "46e4cabf5a6e404f86c7686b677d5ae5bd4d0597",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
