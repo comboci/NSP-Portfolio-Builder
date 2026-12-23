@@ -1,0 +1,108 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release747-cross-write-auth/test.py", line 68, in <module>
+    expect(p).to_have_url(origin+'/account',timeout=20000)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 21822, in to_have_url
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 198, in to_have_url
+    await self._expect_impl(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 128, in _expect_impl
+    _record_soft_or_raise(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 60, in _record_soft_or_raise
+    raise error
+AssertionError: Page URL expected to be 'http://127.0.0.1:19262/account'
+Actual value: http://127.0.0.1:19262/
+Call log:
+  - Expect "to_have_url" with timeout 20000ms
+    40 × locator resolved to <html lang="en" dir="ltr">…</html>
+       - unexpected value "http://127.0.0.1:19262/"
+
+Aria snapshot:
+- complementary:
+  - strong: منوی اصلی
+  - button "جمع‌شدن خودکار منو" [pressed]:
+    - img "pushpin"
+  - menu:
+    - menuitem "داشبورد"
+    - menuitem "فایل" [expanded]
+    - menu:
+      - menuitem "طراحی قالب‌ها"
+      - menuitem "پروژه‌ها"
+    - menuitem "عملیات" [expanded]
+    - menu:
+      - menuitem "کتابخانه تصاویر"
+      - menuitem "کتابخانه استایل مرکزی"
+      - menuitem "کامپوننت‌های من"
+      - menuitem "کتابخانه پژوهش"
+      - menuitem "تنظیمات و داده‌ها"
+      - menuitem "ویرایشگر کامپوننت"
+      - menuitem "عیب‌یابی گرافیک"
+      - menuitem "کوئری‌ها"
+    - menuitem "ساختار کاتالوگ" [expanded]
+    - menu:
+      - menuitem "سکشن‌ها"
+- banner:
+  - strong: Portfolio Builder
+  - text: V747 ذخیره‌شده admin
+  - button "زبان · فارسی ▾"
+  - button "ظاهر"
+  - button "حساب کاربری"
+- main:
+  - toolbar "ابزارهای طراحی":
+    - text: "نمایش: 1 از 1"
+    - group
+    - group "نمایش و جابه‌جایی بوم":
+      - button "کوچک‌نمایی": −
+      - status "مقیاس بوم": 100%
+      - button "بزرگ‌نمایی": +
+      - group
+    - group: خط‌کش و راهنما
+    - group: تراز
+    - group: گروه و قفل
+    - group: ترتیب
+    - group: تبدیل
+    - group: ویرایش
+    - button "واگرد (Ctrl+Z)"
+    - button "انجام دوباره (Ctrl+Y)" [disabled]
+  - complementary "پنل‌های سمت چپ":
+    - button "ویژگی‌ها"
+    - button "لایه‌ها"
+    - button "تاریخچه"
+    - button "جعبه‌ابزار"
+  - region "1 — صفحه 1":
+    - article:
+      - button "چرخش انتخاب؛ Shift گام ۱۵ درجه": ↻
+      - text: mm
+  - complementary "پنل‌های سمت راست":
+    - tablist "پنل‌های سنجاق‌شده":
+      - tab "صفحات" [selected]
+    - tabpanel "صفحات":
+      - strong: صفحات
+      - button "افزودن صفحه": +
+      - button "برداشتن سنجاق و جمع‌شدن خودکار — صفحات" [pressed]
+      - button "بستن پنل صفحات": ×
+      - complementary "فهرست صفحات پورتفولیو":
+        - strong: صفحات «پورتفولیوی اصلی»
+        - text: 1 صفحه · جابه‌جایی با کشیدن یا فلش‌ها
+        - button "ویرایش صفحه 1، صفحه 1":
+          - text: 1. صفحه 1
+          - button "جابه‌جایی صفحه به بالا" [disabled]: ↑
+          - button "جابه‌جایی صفحه به پایین" [disabled]: ↓
+          - text: A4 · عمودی
+  - complementary "منابع داده":
+    - separator "تغییر اندازه پنل داده‌ها"
+    - button "جمع کردن نوار پایین" [expanded] [pressed]
+  - status: "SQLite: ذخیره‌شده"
+- dialog "ذخیره تغییرات صفحه":
+  - button "بستن":
+    - img "close"
+  - text: ذخیره تغییرات صفحه
+  - heading "ذخیره تغییرات صفحه" [level=3]
+  - paragraph: در «صفحه 1» تغییر ایجاد کرده‌اید. آیا می‌خواهید تغییرات را ذخیره کنید؟
+  - paragraph: بازگشت بدون ذخیره، این صفحه و صفحات ادامه خودکار آن را به آخرین وضعیت تأییدشده بازمی‌گرداند.
+  - button "ذخیره و بازگشت"
+  - button "بازگشت بدون ذخیره"
+  - button "ادامه ویرایش"

@@ -301,6 +301,43 @@
       "fix_commit_sha": "3070c5014fdfa539ea9c4dbdb48034d8abbc08b0",
       "category": "TEST_HARNESS",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F008",
+      "related_tasks": [
+        "DQA-171",
+        "DQA-172",
+        "DQA-173",
+        "DQA-093",
+        "DQA-110",
+        "DQA-188"
+      ],
+      "version": "V746",
+      "source_sha": "c257d585475dccaec4004d33b8be70184766417e",
+      "file_line": [
+        "server/Frontend/src/runtime.ts:290",
+        "server/Frontend/src/account.tsx:74",
+        "server/PortfolioSecurityPolicy.cs:40-52"
+      ],
+      "expected": "Fresh authorized session in Firefox and WebKit can login and save; server rejects invalid Origin/CSRF and full URL referrer not leaked.",
+      "observed": "Real V746 Firefox153 and WebKit26.5 both initial Workspace PUT and valid local-account login POST sent Origin:null, HTTP403; Chromium exact origin/200.",
+      "reproduction": "Fresh isolated SQLite and browser, no Playwright routing, initial workspace startup and protected login using only synthetic disposable credentials. Capture request metadata and server body.",
+      "root_cause": "Referrer-Policy no-referrer in Fetch on unsafe methods (runtime explicit; account inherited global) results in serialized null Origin for Firefox/WebKit. Exact Origin security gate rightly rejects it.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F008-v747-cross-browser-origin/v746-write-origin-proof.json; project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F008-v747-cross-browser-origin/v746-auth-auth-origin-proof.json",
+      "repair_description": "Client only: same-origin unsafe fetches request origin-only referrer policy, preventing null Origin without revealing path; reads/external no-referrer, account POST same-origin origin-only, server exact-origin/anti-CSRF rules unchanged. No operational DB or auth policy modified.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F008-v747-cross-browser-origin/v747-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V747",
+        "sha": "030ce9aa7f72fb7cf79e67d1f4b18ce599415c5d",
+        "result": "19 actual browser writes HTTP200, each exact Origin and only origin referrer, 12 actual HTTP gate negatives pass; all fresh SQLite integrity and save/reopen/logout/relogin same object verified."
+      },
+      "regression": "Isolated Release Build 0 MSBuild warning/error; 144 Node tests; actual Firefox/WebKit/Chromium; all 1083 tracked non-Evolution file hashes exact candidate. Other full cross-browser scenarios including WebKit exit modal follow-up still open.",
+      "fix_commit_sha": "030ce9aa7f72fb7cf79e67d1f4b18ce599415c5d",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

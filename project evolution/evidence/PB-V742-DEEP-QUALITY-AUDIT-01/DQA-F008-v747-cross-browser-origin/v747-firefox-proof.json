@@ -1,0 +1,168 @@
+{
+  "browser": "firefox",
+  "browserVersion": "153.0",
+  "version": "V747",
+  "freshSqlite": true,
+  "pageId": "c71b1dfb-e06a-4ab6-ad2b-6d3331e5f8d4",
+  "objectId": "2dd2c6d0-7d32-4a6a-a65a-70de900f4d06",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200,
+      "origin": "http://127.0.0.1:19262",
+      "fetchSite": "same-origin",
+      "referrer": "http://127.0.0.1:19262/",
+      "writeMarker": "1",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/session",
+      "status": 200,
+      "origin": null,
+      "fetchSite": "same-origin",
+      "referrer": null,
+      "writeMarker": null,
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/workspace",
+      "status": 200,
+      "origin": null,
+      "fetchSite": "same-origin",
+      "referrer": null,
+      "writeMarker": null,
+      "body": null
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/workspace",
+      "status": 200,
+      "origin": "http://127.0.0.1:19262",
+      "fetchSite": "same-origin",
+      "referrer": "http://127.0.0.1:19262/",
+      "writeMarker": "1",
+      "body": null
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/workspace",
+      "status": 200,
+      "origin": "http://127.0.0.1:19262",
+      "fetchSite": "same-origin",
+      "referrer": "http://127.0.0.1:19262/",
+      "writeMarker": "1",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/office-connection",
+      "status": 200,
+      "origin": null,
+      "fetchSite": "same-origin",
+      "referrer": null,
+      "writeMarker": null,
+      "body": null
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/pages",
+      "status": 200,
+      "origin": "http://127.0.0.1:19262",
+      "fetchSite": "same-origin",
+      "referrer": "http://127.0.0.1:19262/",
+      "writeMarker": "1",
+      "body": null
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/pages",
+      "status": 200,
+      "origin": "http://127.0.0.1:19262",
+      "fetchSite": "same-origin",
+      "referrer": "http://127.0.0.1:19262/",
+      "writeMarker": "1",
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "status": 200,
+      "origin": "http://127.0.0.1:19262",
+      "fetchSite": "same-origin",
+      "referrer": "http://127.0.0.1:19262/",
+      "writeMarker": "1",
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200,
+      "origin": "http://127.0.0.1:19262",
+      "fetchSite": "same-origin",
+      "referrer": "http://127.0.0.1:19262/",
+      "writeMarker": "1",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/session",
+      "status": 200,
+      "origin": null,
+      "fetchSite": "same-origin",
+      "referrer": null,
+      "writeMarker": null,
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/workspace",
+      "status": 200,
+      "origin": null,
+      "fetchSite": "same-origin",
+      "referrer": null,
+      "writeMarker": null,
+      "body": null
+    }
+  ],
+  "negativeGateTests": [
+    {
+      "headers": {
+        "Origin": "null",
+        "X-NSP-Write": "1"
+      },
+      "status": 403,
+      "body": "Cross-origin writes are blocked."
+    },
+    {
+      "headers": {
+        "Origin": "http://127.0.0.1:19263",
+        "X-NSP-Write": "1"
+      },
+      "status": 403,
+      "body": "Cross-origin writes are blocked."
+    },
+    {
+      "headers": {
+        "Origin": "http://127.0.0.1:19262"
+      },
+      "status": 400,
+      "body": "Missing anti-CSRF header."
+    },
+    {
+      "headers": {
+        "Origin": "http://127.0.0.1:19262",
+        "X-NSP-Write": "1",
+        "Sec-Fetch-Site": "cross-site"
+      },
+      "status": 403,
+      "body": "Cross-origin writes are blocked."
+    }
+  ],
+  "sqliteUnchangedAfterLogoutRelogin": true,
+  "integrity": true,
+  "pageErrors": [],
+  "nativeDialogs": []
+}

@@ -1,0 +1,41 @@
+{
+  "version": "V747",
+  "sourceSha": "030ce9aa7f72fb7cf79e67d1f4b18ce599415c5d",
+  "sourceTree": "4cc6df20fb8f39c21d6156f12535c6390e55d3fa",
+  "nonEvolutionTrackedFilesExactlyMatched": 1083,
+  "buildSeconds": 85.1,
+  "msbuildWarnings": 0,
+  "msbuildErrors": 0,
+  "buildLogSha256": "1fffe55377ead9966ca74035f81ef85304242ce630ab4f92e7464145fd439102",
+  "latestNodeSuite": {
+    "pass": 144,
+    "fail": 0
+  },
+  "baseline": "V746 real browser-origin header captured without routing: Firefox and WebKit Origin null/403 on startup and login, Chromium exact/200.",
+  "candidate": [
+    {
+      "browser": "firefox",
+      "version": "153.0",
+      "write200": 7,
+      "securityNegative": 4,
+      "freshSqlite": true
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "write200": 6,
+      "securityNegative": 4,
+      "freshSqlite": true
+    },
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.129",
+      "write200": 6,
+      "securityNegative": 4,
+      "freshSqlite": true
+    }
+  ],
+  "totalWrite200": 19,
+  "totalSecurityNegatives": 12,
+  "scope": "Actual protected synthetic accounts, fresh independent SQLite per engine; actual page creation and shape persisted, exact Origin on writes, no path or query referrer, reads no referrer, null/foreign/missing marker/cross-site rejected by unchanged server policy, FA logout/relogin and durable object. Firefox exercised editor exit confirmation; WebKit/Chromium used explicit reload after successful persisted page, then actual account path. WebKit editor-to-account save confirmation separately timed out and is follow-up DQA-201; not counted as fixed or confirmed product cause. Whole cross-engine coverage still open."
+}
