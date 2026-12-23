@@ -2033,11 +2033,13 @@
       "evidence": [
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-105-v744-autosave-browser-close/dqa102-history-branch-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-105-v744-autosave-browser-close/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-105-v744-autosave-browser-close/visual.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-105-v744-autosave-browser-close/visual.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-089-v748-history500/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-089-v748-history500/history500-proof.json"
       ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "Actual V744 subtests passed; full matrix remains open, including 500-operation history and unsent draft recovery. No additional product finding claimed."
+      "notes": "V748 500-operation text-edit, Undo/Redo branch matrix passed; broader individual acceptance remains open."
     },
     {
       "id": "DQA-088",
@@ -2054,17 +2056,19 @@
       "evidence": [
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-105-v744-autosave-browser-close/dqa102-history-branch-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-105-v744-autosave-browser-close/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-105-v744-autosave-browser-close/visual.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-105-v744-autosave-browser-close/visual.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-089-v748-history500/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-089-v748-history500/history500-proof.json"
       ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "Actual V744 subtests passed; full matrix remains open, including 500-operation history and unsent draft recovery. No additional product finding claimed."
+      "notes": "V748 500-operation text-edit, Undo/Redo branch matrix passed; broader individual acceptance remains open."
     },
     {
       "id": "DQA-089",
       "mother": "M09",
       "title": "تست ۵۰۰ عملیات متوالی History",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001",
@@ -2077,11 +2081,13 @@
       "evidence": [
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-105-v744-autosave-browser-close/dqa102-history-branch-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-105-v744-autosave-browser-close/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-105-v744-autosave-browser-close/visual.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-105-v744-autosave-browser-close/visual.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-089-v748-history500/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-089-v748-history500/history500-proof.json"
       ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "Actual V744 subtests passed; full matrix remains open, including 500-operation history and unsent draft recovery. No additional product finding claimed."
+      "verification_sha": "d0c7e4749569b5f4dccf8528ccac1edcafe0ee18",
+      "notes": "500 actual sequential operations completed, invariant every operation; four locale changes; fresh SQLite integrity and protected page preserved."
     },
     {
       "id": "DQA-090",
@@ -2573,14 +2579,16 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F008-v747-cross-browser-origin/release-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F008-v747-cross-browser-origin/v747-firefox-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F008-v747-cross-browser-origin/v747-webkit-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F008-v747-cross-browser-origin/v747-chromium-proof.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F008-v747-cross-browser-origin/v747-chromium-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-089-v748-history500/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-089-v748-history500/history500-proof.json"
       ],
       "finding_ids": [
         "DQA-F005",
         "DQA-F008"
       ],
       "verification_sha": null,
-      "notes": "V747 fresh login/save cross-browser defect verified; entire individual task acceptance still open."
+      "notes": "V748 500-operation text-edit, Undo/Redo branch matrix passed; broader individual acceptance remains open."
     },
     {
       "id": "DQA-111",
@@ -4252,6 +4260,25 @@
       ],
       "verification_sha": "d0c7e4749569b5f4dccf8528ccac1edcafe0ee18",
       "notes": "Exact rapid timing defect reproduced and 15 fresh actual browser cases verified."
+    },
+    {
+      "id": "DQA-202",
+      "mother": "M09",
+      "title": "History oldest-entry eviction and abandoned redo boundary",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-089"
+      ],
+      "batch": 42,
+      "acceptance_criteria": "Fresh object scope, 101 separately committed edits, cap at 100; 100 Undo reach S1, additional Undo no write, 100 Redo reach S101; Undo twice, fresh edit N clears previous redo without writes on rejected redo; Undo N returns S99; unrelated page and SQLite intact.",
+      "parent_scope_overlap": "I18N-FR-156..157,188..190",
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-089-v748-history500/summary.json"
+      ],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "Mixed 500-operation run does not establish simultaneous 100-entry limit; separate deterministic actual browser follow-up registered. Not a confirmed product defect."
     }
   ]
 }
