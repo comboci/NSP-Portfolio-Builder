@@ -691,15 +691,19 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F021-v760-zip-choice/choice-zip-import-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F021-v760-zip-choice/ambiguous-name-restore-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F021-v760-zip-choice/exact-id-confirm-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F021-v760-zip-choice/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F021-v760-zip-choice/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F022-v761-flow/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F022-v761-flow/final-flow-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F022-v761-flow/visual-index.json"
       ],
       "finding_ids": [
         "DQA-F016",
         "DQA-F020",
-        "DQA-F021"
+        "DQA-F021",
+        "DQA-F022"
       ],
       "verification_sha": null,
-      "notes": "F021 full ambiguity and revision diagnostics localized; broader dynamic strings remain."
+      "notes": "F022 actual inline overflow warning and inspector guidance EN/FA corrected; broader dynamic strings remain."
     },
     {
       "id": "DQA-016",
@@ -1887,7 +1891,7 @@
       "id": "DQA-069",
       "mother": "M07",
       "title": "بررسی Header و Footer",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1895,16 +1899,22 @@
       "batch": 14,
       "acceptance_criteria": "تنظیم و تکرار صحیح صفحات و PDF",
       "parent_scope_overlap": "I18N-FR-041..060,121..140,191..200",
-      "evidence": [],
-      "finding_ids": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F022-v761-flow/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F022-v761-flow/final-flow-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F022-v761-flow/visual-index.json"
+      ],
+      "finding_ids": [
+        "DQA-F022"
+      ],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Static header/footer text objects repeated exactly over six continuation pages with source intact, preview/Undo/Redo; dedicated header/footer feature not demonstrated."
     },
     {
       "id": "DQA-070",
       "mother": "M07",
       "title": "بررسی Overflow و Continuation Pages",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1912,10 +1922,16 @@
       "batch": 14,
       "acceptance_criteria": "فلو واقعی متن، مرزها، undo و داده محفوظ",
       "parent_scope_overlap": "I18N-FR-041..060,121..140,191..200",
-      "evidence": [],
-      "finding_ids": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F022-v761-flow/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F022-v761-flow/final-flow-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F022-v761-flow/visual-index.json"
+      ],
+      "finding_ids": [
+        "DQA-F022"
+      ],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual explicit overflow and continuation flow in Chromium V761: six pages, exact full text and concatenation, static text repeat, live EN/FA draft and SQL exact, Undo/Redo and FA preview. No JS or native dialog."
     },
     {
       "id": "DQA-071",
@@ -4120,11 +4136,16 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/mixed-pdf-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/font-and-text-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F022-v761-flow/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F022-v761-flow/final-flow-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F022-v761-flow/visual-index.json"
       ],
-      "finding_ids": [],
+      "finding_ids": [
+        "DQA-F022"
+      ],
       "verification_sha": "5df5036f0395d650d191e2331f84f44cedc59a25",
-      "notes": "Actual three mixed Persian/English/numeric text pages with explicit LTR vs RTL page directions, correct extracted words and embedded script fonts, exact cross-locale raster and DB."
+      "notes": "Actual three mixed Persian/English/numeric text pages with explicit LTR vs RTL page directions, correct extracted words and embedded script fonts, exact cross-locale raster and DB.; Mixed FA/EN inline draft and continuation pages exact across live locale switching; broader PDF matrix remains."
     },
     {
       "id": "DQA-168",

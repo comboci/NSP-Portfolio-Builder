@@ -776,6 +776,41 @@
       "fix_commit_sha": "00144fda545f8e3c30332b0e9cccebc9cdd3b795",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F022",
+      "related_tasks": [
+        "DQA-015",
+        "DQA-069",
+        "DQA-070",
+        "DQA-167"
+      ],
+      "version": "V760",
+      "source_sha": "12636cc1363347bc6f08eba5b27c00200f669de4",
+      "file_line": [
+        "server/Editor/parts/fragments/editor-inspector.js",
+        "server/Editor/parts/scripts/editor-engine.js:3010-3030",
+        "server/Frontend/src/language.tsx:2661"
+      ],
+      "expected": "Clear localized overflow status and guidance about explicit continuation flow; no loss on locale switch.",
+      "observed": "V760 English inline warning retained Persian and inspector implied auto continuation after editing, despite real creation requiring explicit reflow.",
+      "root_cause": "Hardcoded Persian status in inline toolbar and misleading inspector guidance.",
+      "reproduction": "Real Chromium fresh SQLite; edit long text, save, one page remains; select explicit reflow, six pages created.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F022-v761-flow/before-overflow-before-save.png.json",
+      "repair_description": "Bilingual runtime overflow text and live inline translation, accurate inspector explanation. No change to reflow or persisted data.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F022-v761-flow/final-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V761",
+        "sha": "ceb745fb32b8ebf6cc68f20a071e21d6066fe56c",
+        "result": "Six pages with exact complete text, all chunks, static header/footer, exact Undo/Redo; EN/FA warning with live draft and database unchanged; FA preview. No JS errors or unexpected dialogs."
+      },
+      "regression": "Exact final build 0 warnings/errors, 134 general+10 native Node tests passed. Official CI due.",
+      "fix_commit_sha": "ceb745fb32b8ebf6cc68f20a071e21d6066fe56c",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
