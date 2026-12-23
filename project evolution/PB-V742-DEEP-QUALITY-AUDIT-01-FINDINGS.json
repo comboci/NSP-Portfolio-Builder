@@ -740,6 +740,42 @@
       "fix_commit_sha": "1643bebb9fd516f2a0c87aa70f4deeee4d73cd13",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F021",
+      "related_tasks": [
+        "DQA-015",
+        "DQA-095",
+        "DQA-096",
+        "DQA-100",
+        "DQA-110",
+        "DQA-155"
+      ],
+      "version": "V759",
+      "source_sha": "1643bebb9fd516f2a0c87aa70f4deeee4d73cd13",
+      "file_line": [
+        "server/Editor/parts/scripts/v265-repository-projects.js:230-268,357-390",
+        "server/Frontend/src/language.tsx:292-295"
+      ],
+      "expected": "Documented RR-361 single name conflict for unused incoming ZIP ID offers explicit independent new name; multi-match remains protected and message fully localized.",
+      "observed": "V759 single name conflict blocked before name choice; two projects with same display name safe exact-ID restore rejection generated mixed-language detail.",
+      "root_cause": "Prior V418 helpers remained but active ZIP import path no longer invoked them; multi-match diagnostic collapsed ID and name cases and lacked a full translation.",
+      "reproduction": "Real V759 fresh ZIP import with duplicate name initially refused; real two same-name independent projects exported via exact A ID, import transport parsed then ambiguity rejection without SQLite mutation.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F021-v760-zip-choice/before-same-name-restore-rejected.png.json",
+      "repair_description": "Reinstate explicit independent incoming name only for unused ID + one name conflict, use existing async UI with validation and owner/revision/snapshot revalidation. Multi-match and existing ID guard unchanged, split name vs ID diagnostics and localize.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F021-v760-zip-choice/choice-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V760",
+        "sha": "00144fda545f8e3c30332b0e9cccebc9cdd3b795",
+        "result": "Real Chromium EN/FA Cancel, invalid duplicate name unchanged, valid incoming unique name import exact page/object ID and model, prior target rows retained; multi-match localization and no-write, same ID confirm and cancel no-write. No native dialogs/errors."
+      },
+      "regression": "Build 93.11s, 0 warnings/errors, 134 general+10 native-fixture Node tests pass. No deployment.",
+      "fix_commit_sha": "00144fda545f8e3c30332b0e9cccebc9cdd3b795",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
