@@ -1504,6 +1504,21 @@ export function t(value:string){
  if(value.startsWith(unconfirmedSave)){
   return (english?'Save unconfirmed. Other successful saves do not confirm this change. If the revision conflicts, export your current data as JSON and reload.\n':unconfirmedSave)+storageDiagnosticText(value.slice(unconfirmedSave.length),english);
  }
+ // Scene-order import diagnostics are composed from a fixed validator label
+ // and a fixed reason. Translate the whole known diagnostic before generic
+ // prefix handling; leave unknown diagnostics and authored data untouched.
+ const sceneOrderError=/^(ورود پروژه انجام نشد: )?(صفحه|قالب صفحه)؛ (ترتیب|ترتیب ثابت) (شناسهٔ ترکیبی معتبر ندارد\.|مبدأ معتبر ندارد\.|شناسه معتبر ندارد\.|باید فهرست باشد\.|شناسهٔ تکراری دارد\.)$/.exec(value);
+ if(english&&sceneOrderError){
+  const [,prefix,scope,order,reason]=sceneOrderError;
+  const reasons:Readonly<Record<string,string>>={
+   'شناسهٔ ترکیبی معتبر ندارد.':'contains an invalid composite identifier.',
+   'مبدأ معتبر ندارد.':'contains an invalid origin.',
+   'شناسه معتبر ندارد.':'contains an invalid identifier.',
+   'باید فهرست باشد.':'must be a list.',
+   'شناسهٔ تکراری دارد.':'contains a duplicate identifier.',
+  };
+  return (prefix?'Project import failed: ':'')+(scope==='صفحه'?'Page':'Page template')+' '+(order==='ترتیب ثابت'?'frozen order':'order')+' '+reasons[reason];
+ }
  const portfolioImportFailure='ورود یا نمایش پورتفولیو کامل نشد؛ وضعیت ذخیره و مقصد را بررسی کنید.\n';
  if(english&&value.startsWith(portfolioImportFailure)){
   const detail=value.slice(portfolioImportFailure.length);
