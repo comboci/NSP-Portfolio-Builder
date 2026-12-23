@@ -51,6 +51,11 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
  const originalText=()=>node instanceof HTMLInputElement||node instanceof HTMLTextAreaElement?node.value:'';
  const visibleText=useRef<HTMLInputElement|HTMLTextAreaElement|null>(null);
  const mirroredText=useRef(originalText());
+ const defaultControlName=node instanceof HTMLInputElement?node.getAttribute('data-pb-default-control-name'):null;
+ const [controlNameDraft,setControlNameDraft]=useState(originalText);
+ useLayoutEffect(()=>{
+  if(defaultControlName!==null)setControlNameDraft(originalText());
+ },[node,epoch,defaultControlName]);
  const [credentialMirror,setCredentialMirror]=useState({value:originalText(),reset:0});
  const officeReloadField=node instanceof HTMLInputElement&&node.hasAttribute('data-pb-office-reload-value');
  const [officeText,setOfficeText]=useState(originalText);
@@ -216,6 +221,25 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   onChange={e=>{textInput(e.target.value);setOfficeText(node.value);}} onBlur={()=>runtime.fire(node,'change')}/>;
  if(fontPickerField)return <Input ref={ref} {...common} value={fontPickerText} maxLength={node.maxLength>0?node.maxLength:undefined} autoComplete={node.autocomplete}
   onChange={e=>{textInput(e.target.value);setFontPickerText(node.value);}} onBlur={()=>runtime.fire(node,'change')} onPressEnter={()=>{runtime.fire(node,'change');node.form?.requestSubmit();}}/>;
+ // Only a provenance-marked system name is displayed through a locale alias.
+ // Keep the canonical value in the legacy field; a genuine rename owns the
+ // draft and removes system provenance through the existing change handler.
+ if(defaultControlName!==null){
+  const display=systemDataControlDisplay(defaultControlName);
+  const changeName=(value:string)=>{
+   const raw=value===display?defaultControlName:value;
+   setControlNameDraft(raw);textInput(raw);
+  };
+  const finishName=()=>{
+   if(!node.value.trim()||node.value.trim()===defaultControlName){
+    setControlNameDraft(defaultControlName);
+    if(node.value!==defaultControlName)textInput(defaultControlName);
+    return;
+   }
+   runtime.fire(node,'change');
+  };
+  return <Input ref={ref} {...common} value={controlNameDraft===defaultControlName?display:controlNameDraft} maxLength={node.maxLength>0?node.maxLength:undefined} onChange={e=>changeName(e.target.value)} onBlur={finishName} onPressEnter={finishName}/>;
+ }
  const list=node.getAttribute('list'),datalist=list?runtime.shadow.getElementById(list):null;
  if(datalist)return <AutoComplete value={node.value} options={[...datalist.querySelectorAll('option')].map(o=>({value:o.value,label:o.label||o.value}))} onChange={input} onSelect={commit} filterOption={(term,option)=>String(option?.label).toLocaleLowerCase().includes(term.toLocaleLowerCase())}><Input {...common} onBlur={()=>runtime.fire(node,'change')}/></AutoComplete>;
  return <Input ref={ref} {...common} type={['color','date','time','email','url','search'].includes(node.type)?node.type:'text'} defaultValue={originalText()} maxLength={node.maxLength>0?node.maxLength:undefined} autoComplete={node.autocomplete} onChange={e=>textInput(e.target.value)} onBlur={()=>runtime.fire(node,'change')} onPressEnter={()=>{runtime.fire(node,'change');if(node.form)node.form.requestSubmit();}}/>;
