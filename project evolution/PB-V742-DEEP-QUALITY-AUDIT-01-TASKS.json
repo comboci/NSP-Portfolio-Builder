@@ -1678,7 +1678,7 @@
       "id": "DQA-061",
       "mother": "M07",
       "title": "ایجاد صفحه",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1686,16 +1686,21 @@
       "batch": 13,
       "acceptance_criteria": "ایجاد واقعی، شناسه و ترتیب و SQL",
       "parent_scope_overlap": "I18N-FR-041..060,121..140,191..200",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/page-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/sqlite-final-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/visual-index.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "a005a872ae5c88d042c8be777b334d5945e0280a",
+      "notes": "Actual add two unique pages, correct saved order, SQL row IDs."
     },
     {
       "id": "DQA-062",
       "mother": "M07",
       "title": "حذف صفحه",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1703,16 +1708,21 @@
       "batch": 13,
       "acceptance_criteria": "تأیید، لغو، دامنه حذف و حفظ سایر صفحات",
       "parent_scope_overlap": "I18N-FR-041..060,121..140,191..200",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/page-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/sqlite-final-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/visual-index.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "a005a872ae5c88d042c8be777b334d5945e0280a",
+      "notes": "Actual FA cancel exact hash; explicit confirm deletes only target page row, both other pages exact and integrity."
     },
     {
       "id": "DQA-063",
       "mother": "M07",
       "title": "Duplicate صفحه",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1720,16 +1730,21 @@
       "batch": 13,
       "acceptance_criteria": "شناسه مستقل، محتوای صحیح و رابطه‌ها محفوظ",
       "parent_scope_overlap": "I18N-FR-041..060,121..140,191..200",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/page-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/sqlite-final-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Direct Duplicate with new stable page/object IDs and identical shape geometry/fill; richer dependency/relationship variants remain."
     },
     {
       "id": "DQA-064",
       "mother": "M07",
       "title": "تغییر ترتیب صفحات",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1737,16 +1752,21 @@
       "batch": 13,
       "acceptance_criteria": "ترتیب واقعی UI و persisted و خروجی",
       "parent_scope_overlap": "I18N-FR-041..060,121..140,191..200",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/page-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/sqlite-final-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual up/down reorder exact saved order; print output sequence pending."
     },
     {
       "id": "DQA-065",
       "mother": "M07",
       "title": "تغییر اندازه کاغذ",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1754,16 +1774,21 @@
       "batch": 13,
       "acceptance_criteria": "اندازه‌های معتبر، هندسه و PDF",
       "parent_scope_overlap": "I18N-FR-041..060,121..140,191..200",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/page-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/sqlite-final-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "A3/A4 actual menus, geometry unchanged; A5 and PDF sizes pending."
     },
     {
       "id": "DQA-066",
       "mother": "M07",
       "title": "تغییر Orientation",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1771,16 +1796,21 @@
       "batch": 14,
       "acceptance_criteria": "حالت‌ها و عدم تغییر صفحه دیگر",
       "parent_scope_overlap": "I18N-FR-041..060,121..140,191..200",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/page-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/sqlite-final-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/visual-index.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "a005a872ae5c88d042c8be777b334d5945e0280a",
+      "notes": "Landscape/portrait independently set via real menus, both languages, source pages exact."
     },
     {
       "id": "DQA-067",
       "mother": "M07",
       "title": "تغییر Writing Direction",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1788,10 +1818,15 @@
       "batch": 14,
       "acceptance_criteria": "استقلال از UI و حفظ محتوا",
       "parent_scope_overlap": "I18N-FR-041..060,121..140,191..200",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/page-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/sqlite-final-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/visual-index.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "a005a872ae5c88d042c8be777b334d5945e0280a",
+      "notes": "Page writing direction separate from UI locale, actual LTR/RTL, same object data and other pages."
     },
     {
       "id": "DQA-068",
