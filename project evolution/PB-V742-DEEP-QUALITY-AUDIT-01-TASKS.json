@@ -2209,7 +2209,7 @@
       "id": "DQA-082",
       "mother": "M09",
       "title": "حذف Layer",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2217,10 +2217,14 @@
       "batch": 17,
       "acceptance_criteria": "وابستگی‌ها، تأیید و حفظ عناصر نامرتبط",
       "parent_scope_overlap": "I18N-FR-156..157,188..190",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-082-v766-delete-layer/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-082-v766-delete-layer/delete-layer-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-082-v766-delete-layer/visual-index.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "b0dae215ff9bf3c21f87d8e8d2d72e46af28d3be",
+      "notes": "Actual V766 fresh synthetic two layers with one shape each. EN delete confirmation shows layer and member count, Cancel leaves SQLite exact; FA confirm deletes target layer and member only, peer object/layer exact. Undo restores initial, Redo restores deletion, reload SQLite exact. First harness click was blocked by open toolbox flyout overlay; rerun closes it through actual UI and succeeds. No product defect established by that attempt."
     },
     {
       "id": "DQA-083",
