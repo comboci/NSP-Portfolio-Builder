@@ -3577,7 +3577,7 @@
       "id": "DQA-131",
       "mother": "M14",
       "title": "ایجاد Folder",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3585,10 +3585,14 @@
       "batch": 27,
       "acceptance_criteria": "شناسه و والد صحیح و persistence",
       "parent_scope_overlap": "I18N-FR-071..080",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-131-v767-folder/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-131-v767-folder/folder-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-131-v767-folder/visual-index.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
+      "notes": "Actual V767 public image-library root folder in English and nested child in Persian; distinct persistent IDs, exact parent link, empty asset memberships, both names preserved on live locale change and reload with identical SQLite hash; integrity ok, no native/JS errors. One harness-only selector correction. No product change; scoped folder-creation criterion met"
     },
     {
       "id": "DQA-132",
