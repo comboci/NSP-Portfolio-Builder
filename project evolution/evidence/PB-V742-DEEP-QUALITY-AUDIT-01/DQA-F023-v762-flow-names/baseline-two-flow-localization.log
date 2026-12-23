@@ -1,0 +1,210 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release761-dqa070-two-flow/test.py", line 163, in <module>
+    a_page=links(a['id'])[0]['id'];select_page(a_page);manual=add_text('QA MANUAL CONTINUATION NOTE');assert any(o['id']==manual['id'] for o in page_at(a_page)['visualObjects']);p.locator('[data-pb-storage-state=saved]').wait_for();p.screenshot(path=str(out/'manual-note.png'))
+                                   ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release761-dqa070-two-flow/test.py", line 149, in select_page
+    thumb=p.locator(f'.v85-page-item[data-v85-page="{pid}"]:visible');expect(thumb).to_be_visible();thumb.click();expect(canvas.locator(f'article[data-v13-page-id="{pid}"]:visible')).to_be_visible();p.mouse.move(1050,600);p.wait_for_timeout(650)
+                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 23332, in to_be_visible
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 852, in to_be_visible
+    await self._expect_impl(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 128, in _expect_impl
+    _record_soft_or_raise(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 60, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be visible
+Actual value: None
+Error: element(s) not found
+Call log:
+  - Expect "to_be_visible" with timeout 5000ms
+  - waiting for locator("[data-v13-canvas-host]").locator("article[data-v13-page-id=\"5f79865e-cb13-4fba-a582-6138bae767dd\"]:visible")
+
+Aria snapshot:
+- complementary:
+  - strong: Main menu
+  - button "Auto-hide menu" [pressed]:
+    - img "pushpin"
+  - menu:
+    - menuitem "Dashboard"
+    - menuitem "File" [expanded]
+    - menu:
+      - menuitem "Template designer"
+      - menuitem "Projects"
+    - menuitem "Actions" [expanded]
+    - menu:
+      - menuitem "Image library"
+      - menuitem "Central style library"
+      - menuitem "My components"
+      - menuitem "Work research library"
+      - menuitem "Settings and data"
+      - menuitem "Component editor"
+      - menuitem "Graphics diagnostics"
+      - menuitem "Queries"
+    - menuitem "Catalog structure" [expanded]
+    - menu:
+      - menuitem "Sections"
+- banner:
+  - strong: Portfolio Builder
+  - text: V761 Saved loopback-dev
+  - button "Language · EN ▾"
+  - button "Appearance"
+- main:
+  - toolbar "Design tools":
+    - group: Rulers and guides
+    - group: Align
+    - group: Group and lock
+    - group: Arrange
+    - group: Transform
+    - group: Edit
+    - group
+    - group "Canvas view and navigation":
+      - button "Zoom out": −
+      - status "Canvas zoom": 100%
+      - button "Zoom in": +
+      - group
+    - button "Undo (Ctrl+Z)"
+    - button "Redo (Ctrl+Y)" [disabled]
+    - text: Viewing 1 of 9
+  - complementary "Left dock panels":
+    - button "Layers"
+    - button "History"
+    - button "Toolbox"
+    - tablist "Pinned panels":
+      - tab "Properties" [selected]
+    - tabpanel "Properties":
+      - strong: Properties
+      - button "Unpin and auto-hide — Properties" [pressed]
+      - button "Close Properties panel": ×
+      - strong: Text · New text
+      - tablist "Object properties":
+        - tab "General"
+        - tab "Specific" [selected]
+      - tabpanel "Specific":
+        - group: Paragraph style · Typography
+        - group: Element gradient
+        - button "Split / reflow text across pages"
+        - paragraph: The full text stays in the source after saving. To create continuation pages, use Split / reflow text across pages.
+        - button "Keep continuation pages independent"
+        - text: Central text style
+        - combobox
+        - text: No style (independent properties) Canvas text
+        - paragraph: Double-click the text on the canvas to edit it.
+        - text: Font
+        - combobox "Text font"
+        - text: From page (Tahoma)
+        - button "System fonts…"
+        - text: Size (px)
+        - button "Increase Value"
+        - button "Decrease Value"
+        - 'spinbutton "Font size: choose from the list or enter a number"': "20"
+        - text: Text color source
+        - combobox
+        - text: Page text color Text color
+        - 'button "Choose text color; #152638"': "Choose color #152638"
+        - text: Horizontal alignment
+        - group "Horizontal alignment":
+          - radio "Right" [checked]
+          - text: Right
+          - radio "Center"
+          - text: Center
+          - radio "Left"
+          - text: Left
+          - radio "Justify"
+          - text: Justify
+        - text: Text direction
+        - group "Text direction":
+          - radio "Right to left" [checked]
+          - text: Right to left
+          - radio "Left to right"
+          - text: Left to right
+        - text: Vertical alignment
+        - group "Vertical alignment":
+          - radio "Top" [checked]
+          - text: Top
+          - radio "Middle"
+          - text: Middle
+          - radio "Bottom"
+          - text: Bottom
+        - text: Element background
+        - button "Choose object background color; Transparent": Choose color Transparent
+        - checkbox "Transparent background" [checked]
+        - text: Transparent background
+      - button "Delete"
+  - region "1 — Page 1":
+    - article:
+      - text: 01 QA ALPHA متن 02 QA ALPHA متن 01 QA BETA متن 02 QA BETA متن
+      - 'button "Rotate selection; Shift: 15° steps"': ↻
+      - text: mm
+  - region "2 — صفحه 1 — ادامه 2"
+  - region "3 — صفحه 1 — ادامه 3"
+  - region "4 — صفحه 1 — ادامه 4"
+  - region "5 — صفحه 1 — ادامه 5"
+  - region "6 — صفحه 1 — ادامه 2"
+  - region "7 — صفحه 1 — ادامه 3"
+  - region "8 — صفحه 1 — ادامه 4"
+  - region "9 — صفحه 1 — ادامه 5"
+  - complementary "Right dock panels":
+    - tablist "Pinned panels":
+      - tab "Pages" [selected]
+    - tabpanel "Pages":
+      - strong: Pages
+      - button "Add page": +
+      - button "Unpin and auto-hide — Pages" [pressed]
+      - button "Close Pages panel": ×
+      - complementary "Portfolio pages":
+        - strong: Pages “Main Portfolio”
+        - text: 9 pages · Drag or use arrows to reorder
+        - button "Edit page 1, Page 1":
+          - text: 1. Page 1
+          - button "Move page up" [disabled]: ↑
+          - button "Move page down": ↓
+          - text: A4 · Portrait
+        - button "Edit page 2, صفحه 1 — ادامه 2":
+          - text: 2. صفحه 1 — ادامه 2
+          - button "Move page up": ↑
+          - button "Move page down": ↓
+          - text: A4 · Portrait
+        - button "Edit page 3, صفحه 1 — ادامه 3":
+          - text: 3. صفحه 1 — ادامه 3
+          - button "Move page up": ↑
+          - button "Move page down": ↓
+          - text: A4 · Portrait
+        - button "Edit page 4, صفحه 1 — ادامه 4":
+          - text: 4. صفحه 1 — ادامه 4
+          - button "Move page up": ↑
+          - button "Move page down": ↓
+          - text: A4 · Portrait
+        - button "Edit page 5, صفحه 1 — ادامه 5":
+          - text: 5. صفحه 1 — ادامه 5
+          - button "Move page up": ↑
+          - button "Move page down": ↓
+          - text: A4 · Portrait
+        - button "Edit page 6, صفحه 1 — ادامه 2":
+          - text: 6. صفحه 1 — ادامه 2
+          - button "Move page up": ↑
+          - button "Move page down": ↓
+          - text: A4 · Portrait
+        - button "Edit page 7, صفحه 1 — ادامه 3":
+          - text: 7. صفحه 1 — ادامه 3
+          - button "Move page up": ↑
+          - button "Move page down": ↓
+          - text: A4 · Portrait
+        - button "Edit page 8, صفحه 1 — ادامه 4":
+          - text: 8. صفحه 1 — ادامه 4
+          - button "Move page up": ↑
+          - button "Move page down": ↓
+          - text: A4 · Portrait
+        - button "Edit page 9, صفحه 1 — ادامه 5":
+          - text: 9. صفحه 1 — ادامه 5
+          - button "Move page up": ↑
+          - button "Move page down" [disabled]: ↓
+          - text: A4 · Portrait
+  - complementary "Data Contexts":
+    - separator "Resize Data Context panel"
+    - button "Collapse bottom panel" [expanded] [pressed]
+  - status: "SQLite: Saved"

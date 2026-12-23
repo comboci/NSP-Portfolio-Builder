@@ -811,6 +811,39 @@
       "fix_commit_sha": "ceb745fb32b8ebf6cc68f20a071e21d6066fe56c",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F023",
+      "related_tasks": [
+        "DQA-015",
+        "DQA-090",
+        "DQA-070"
+      ],
+      "version": "V761",
+      "source_sha": "737c3ab6958f9cb4df00debc7441fc710bc054d0",
+      "file_line": [
+        "server/Editor/parts/scripts/v228-flow-engine.js:338",
+        "server/Editor/parts/scripts/app-bootstrap.js:1192"
+      ],
+      "expected": "New generated continuation labels in chosen locale; user-authored name base untouched.",
+      "observed": "V761 actual English sidebar and region labels contained صفحه 1 — ادامه 2 on newly generated pages.",
+      "root_cause": "Hardcoded Persian suffix and copied page provenance removed by clone; no valid continuation-name marker.",
+      "reproduction": "On synthetic new project, explicitly reflow overflowing text; examine English sidebar and accessibility regions.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F023-v762-flow-names/baseline-two-flow-localization.log",
+      "repair_description": "Generate validated v4 marker with page identity, exact raw base and ordinal; only recognized source default provenance translates base; translate system suffix on display, preserve authored base.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F023-v762-flow-names/test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V762",
+        "sha": "cd7b6da707b3740bdc3d6ba705b7218ea70a0f8d",
+        "result": "Two actual five-page independent fixtures with default vs authored source title; English/Farsi labels, raw titles and IDs, locale SQL and reload exact, no JS/native dialogs."
+      },
+      "regression": "Build 0 warnings/errors, 134 general+10 native Node tests pass. No deployment.",
+      "fix_commit_sha": "cd7b6da707b3740bdc3d6ba705b7218ea70a0f8d",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
