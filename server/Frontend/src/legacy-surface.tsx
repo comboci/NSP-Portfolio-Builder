@@ -197,7 +197,19 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    for(const icon of handler.querySelectorAll('[role="img"]'))icon.setAttribute('aria-hidden','true');
   }
  };
- if(node.type==='number')return <InputNumber ref={numberRef} {...common} value={node.value===''?null:Number(node.value)} min={node.min?Number(node.min):undefined} max={node.max?Number(node.max):undefined} step={node.step==='any'?0.1:Number(node.step)||1} style={{width:'100%'}} onChange={input} onBlur={()=>runtime.fire(node,'change')}/>;
+ if(node.type==='number'){
+  // rc-input-number owns stepping and Enter on its outer element. Forwarding
+  // from the inner input stopped propagation before that owner saw the key.
+  // Keep numeric commands inside the control; forward other keys only after
+  // its internal handler, preserving the existing editor/modal boundary.
+  const numberKeyboard=(event:React.KeyboardEvent)=>{
+   if(['ArrowUp','ArrowDown','Up','Down','Enter'].includes(event.key)){event.stopPropagation();return;}
+   keyboard(event);
+  };
+  return <span style={{display:'block',width:'100%',minWidth:0}} onKeyDown={numberKeyboard} onKeyUp={numberKeyboard}>
+   <InputNumber ref={numberRef} {...common} onKeyDown={undefined} onKeyUp={undefined} value={node.value===''?null:Number(node.value)} min={node.min?Number(node.min):undefined} max={node.max?Number(node.max):undefined} step={node.step==='any'?0.1:Number(node.step)||1} style={{width:'100%'}} onChange={input} onPressEnter={()=>runtime.fire(node,'change')} onBlur={()=>runtime.fire(node,'change')}/>
+  </span>;
+ }
  if(node.type==='password')return <Input.Password iconRender={visible=><LegacyPasswordVisibility visible={visible} disabled={node.disabled} aria-label={visible?(isEnglish()?'Hide password':'پنهان کردن رمز عبور'):(isEnglish()?'Show password':'نمایش رمز عبور')}/>} key={credentialMirror.reset} ref={ref} {...common} autoComplete={node.autocomplete} value={credentialMirror.value} maxLength={node.maxLength>0?node.maxLength:undefined} onChange={e=>{textInput(e.target.value);setCredentialMirror(previous=>({...previous,value:originalText()}));}} onBlur={()=>runtime.fire(node,'change')}/>;
  // Only the two Office settings inputs are reset by the explicit Reload button.
  if(officeReloadField)return <Input ref={ref} {...common} value={officeText} maxLength={node.maxLength>0?node.maxLength:undefined} autoComplete={node.autocomplete}
