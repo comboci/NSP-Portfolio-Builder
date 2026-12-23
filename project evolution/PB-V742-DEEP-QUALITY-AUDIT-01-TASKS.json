@@ -2470,7 +2470,7 @@
       "id": "DQA-100",
       "mother": "M10",
       "title": "بررسی Isolation پروژه‌ها و Portfolioها",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2478,10 +2478,18 @@
       "batch": 20,
       "acceptance_criteria": "عدم دسترسی یا تغییر اشتباه بین پروژه‌ها",
       "parent_scope_overlap": "I18N-FR-041..060,161..170",
-      "evidence": [],
-      "finding_ids": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F019-v758-print-ownership/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F019-v758-print-ownership/fixed-print-ownership-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F019-v758-print-ownership/diagnostic-diagnostic-jump-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F019-v758-print-ownership/settings-print-settings-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F019-v758-print-ownership/visual-index.json"
+      ],
+      "finding_ids": [
+        "DQA-F019"
+      ],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. V758 actual A/B print ownership, repeat and locale change, exact DB and model; explicit warning jump selects correct object. Other coverage is not closed."
     },
     {
       "id": "DQA-101",
@@ -3811,13 +3819,19 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-161-v756-template-print/template-print-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F018-v757-print-settings/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F018-v757-print-settings/print-settings-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F018-v757-print-settings/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F018-v757-print-settings/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F019-v758-print-ownership/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F019-v758-print-ownership/fixed-print-ownership-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F019-v758-print-ownership/diagnostic-diagnostic-jump-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F019-v758-print-ownership/settings-print-settings-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F019-v758-print-ownership/visual-index.json"
       ],
       "finding_ids": [
-        "DQA-F018"
+        "DQA-F018",
+        "DQA-F019"
       ],
       "verification_sha": null,
-      "notes": "V756 standalone saved/reopened template preview and actual PDF in EN/FA identical, in addition to original Resume3, mixed sizes, blank page. Other page types / project list alternate preview still open. V757 project-list print settings and actual bleed PDF verified; remaining breadth not closed."
+      "notes": "V756 standalone saved/reopened template preview and actual PDF in EN/FA identical, in addition to original Resume3, mixed sizes, blank page. Other page types / project list alternate preview still open. V757 project-list print settings and actual bleed PDF verified; remaining breadth not closed. V758 actual A/B print ownership, repeat and locale change, exact DB and model; explicit warning jump selects correct object. Other coverage is not closed."
     },
     {
       "id": "DQA-162",
@@ -4065,16 +4079,22 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-168-v756-resume3-and-crud/resume-source-vector-and-print-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F018-v757-print-settings/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F018-v757-print-settings/print-settings-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F018-v757-print-settings/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F018-v757-print-settings/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F019-v758-print-ownership/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F019-v758-print-ownership/fixed-print-ownership-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F019-v758-print-ownership/diagnostic-diagnostic-jump-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F019-v758-print-ownership/settings-print-settings-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F019-v758-print-ownership/visual-index.json"
       ],
       "finding_ids": [
         "DQA-F003",
         "DQA-F014",
         "DQA-F017",
-        "DQA-F018"
+        "DQA-F018",
+        "DQA-F019"
       ],
       "verification_sha": null,
-      "notes": "V756 original real 43-page EN/FA exact and SQL unchanged; prior four-way embedded fixture and standalone verified. Complete DQA-169 broad dependency before closure. V757 project-list print settings and actual bleed PDF verified; remaining breadth not closed."
+      "notes": "V756 original real 43-page EN/FA exact and SQL unchanged; prior four-way embedded fixture and standalone verified. Complete DQA-169 broad dependency before closure. V757 project-list print settings and actual bleed PDF verified; remaining breadth not closed. V758 actual A/B print ownership, repeat and locale change, exact DB and model; explicit warning jump selects correct object. Other coverage is not closed."
     },
     {
       "id": "DQA-171",

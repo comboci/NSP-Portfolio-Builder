@@ -670,6 +670,40 @@
       "fix_commit_sha": "e12807dec560bcf5e2a527cc0060e7d1272a94bd",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F019",
+      "related_tasks": [
+        "DQA-100",
+        "DQA-161",
+        "DQA-170"
+      ],
+      "version": "V757",
+      "source_sha": "e12807dec560bcf5e2a527cc0060e7d1272a94bd",
+      "file_line": [
+        "server/Editor/parts/scripts/portfolio-export.js:9-22",
+        "server/Editor/parts/scripts/page-renderer.js:428-430",
+        "server/Editor/parts/scripts/v82-print-preflight.js:355-375,550-565"
+      ],
+      "expected": "Print and repeat print use the explicitly chosen portfolio, regardless of currently active portfolio; no implicit selection/content changes.",
+      "observed": "Actual isolated V757 first print A, visible preview B and second PDF B with B active; database and page content otherwise exact.",
+      "reproduction": "Create distinct named marker in A and B, activate B, Projects A overflow Print/PDF, capture initial PDF, preview and repeat PDF; compare selected IDs & marker.",
+      "root_cause": "Initial export captured chosen portfolio; legacy print route preview/preflight/repeat print resolved state.pages of active portfolio instead.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F019-v758-print-ownership/before-print-ownership-proof.json; project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F019-v758-print-ownership/visual-index.json",
+      "repair_description": "Route-owned explicitly selected scope, validated by owner/workspace/active/identity; reset on exit, refuse stale scope; preview and print/preflight share scope; explicitly chosen diagnostic jump opens scoped page/object.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F019-v758-print-ownership/fixed-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V758",
+        "sha": "3bf962a98a18903a4bd7ce7a976a9bd686f633e8",
+        "result": "Five actual correctly targeted invoked PDF runs including A/B/A and EN/FA, SQLite and full pages exact; active B retained while printing. Separate warning jump opens intended A and exact object; both page models unchanged. V757 print options and actual bleed regression passes."
+      },
+      "regression": "Build 110.74s, zero warning/error, 144 Node PASS and real V758 settings regression. Physical printing, other workflow breadth NOT_RUN.",
+      "fix_commit_sha": "3bf962a98a18903a4bd7ce7a976a9bd686f633e8",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

@@ -1,0 +1,9 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+first print 'QA-ONLY-A\n'
+visible preview 'QA-ONLY-B' active 796b070e-22ca-42c3-bf5a-9e78adc3db34
+repeat print 'QA-ONLY-B\n'
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release757-print-ownership/test.py", line 117, in <module>
+    assert markA in content and markB not in content and markA in repeated and markB not in repeated,outproof
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'version': 'V757', 'selectedPortfolioId': 'portfolio-original', 'activeBefore': '796b070e-22ca-42c3-bf5a-9e78adc3db34', 'activeAfter': '796b070e-22ca-42c3-bf5a-9e78adc3db34', 'initialPdf': 'QA-ONLY-A\n', 'visiblePreview': 'QA-ONLY-B', 'repeatedPdf': 'QA-ONLY-B\n', 'pagesExact': True, 'sqliteExact': True, 'pageErrors': [], 'nativeDialogs': []}

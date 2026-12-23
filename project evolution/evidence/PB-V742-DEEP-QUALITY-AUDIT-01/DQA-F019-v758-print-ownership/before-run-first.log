@@ -1,0 +1,11 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release757-print-ownership/test.py", line 75, in <module>
+    first=catalog()['activePortfolioId'];ao=add_text(markA);save_return()
+                                            ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release757-print-ownership/test.py", line 70, in add_text
+    return wait(lambda:next((obj for pf in catalog()['portfolios'] for pg in pf['pages'] if pg['id']==pid for obj in pg['visualObjects'] if obj.get('text')==marker),None))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release757-print-ownership/test.py", line 60, in wait
+    raise AssertionError('wait failed')
+AssertionError: wait failed
