@@ -3435,7 +3435,7 @@
       "id": "DQA-125",
       "mother": "M13",
       "title": "Invalid Response",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3443,10 +3443,14 @@
       "batch": 25,
       "acceptance_criteria": "schema/JSON نامعتبر و no corruption",
       "parent_scope_overlap": "I18N-FR-113..120,170",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-125-v767-response-quality/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-125-v767-response-quality/failure-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-125-v767-response-quality/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual V767 normal preview of synthetic Office data with duplicate record identity: valid preview 40 exact rows, inconsistent mock result rejected with understandable status and no stale rows, ordinary preview recovered 40 exact rows. SQLite unchanged and healthy, no JS/native errors. This covers invalid data quality only; other malformed schema/JSON cases not tested, DQA125 IN_PROGRESS. No production Office or product modification"
     },
     {
       "id": "DQA-126",
