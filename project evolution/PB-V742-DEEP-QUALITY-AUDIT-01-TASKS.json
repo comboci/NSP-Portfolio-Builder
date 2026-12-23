@@ -1,0 +1,3797 @@
+{
+  "mission": "PB-V742-DEEP-QUALITY-AUDIT-01",
+  "parent": "PB-I18N-FULL-RECOVERY-01",
+  "baseline": "V742",
+  "source_commit": "be120492782fcf7c2a2e700f9fd7568a94f753df",
+  "evidence_commit": "a8d7741ba47489bc422d3fa0498907532169c821",
+  "registered_utc": "2026-12-23T06:23:46.754089+00:00",
+  "status_values": [
+    "PENDING",
+    "IN_PROGRESS",
+    "REPRODUCED",
+    "FIXED",
+    "VERIFIED",
+    "BLOCKED",
+    "REGRESSION_FAILED",
+    "NOT_APPLICABLE"
+  ],
+  "policy": "200 tasks are additive, not a coverage ceiling. Evidence shared across missions only once per finding/test and evaluated separately against task acceptance. No candidate evidence promoted without exact-version rerun.",
+  "mothers": [
+    {
+      "id": "M01",
+      "title": "ممیزی معماری و سورس",
+      "priority": "HIGH",
+      "task_ids": [
+        "DQA-001",
+        "DQA-002",
+        "DQA-003",
+        "DQA-004",
+        "DQA-005",
+        "DQA-006",
+        "DQA-007",
+        "DQA-008",
+        "DQA-009",
+        "DQA-010"
+      ]
+    },
+    {
+      "id": "M02",
+      "title": "ممیزی کامل زبان",
+      "priority": "HIGH",
+      "task_ids": [
+        "DQA-011",
+        "DQA-012",
+        "DQA-013",
+        "DQA-014",
+        "DQA-015",
+        "DQA-016",
+        "DQA-017",
+        "DQA-018",
+        "DQA-019",
+        "DQA-020"
+      ]
+    },
+    {
+      "id": "M03",
+      "title": "معماری RTL و LTR",
+      "priority": "HIGH",
+      "task_ids": [
+        "DQA-021",
+        "DQA-022",
+        "DQA-023",
+        "DQA-024",
+        "DQA-025",
+        "DQA-026",
+        "DQA-027",
+        "DQA-028",
+        "DQA-029",
+        "DQA-030"
+      ]
+    },
+    {
+      "id": "M04",
+      "title": "Toolbox",
+      "priority": "HIGH",
+      "task_ids": [
+        "DQA-031",
+        "DQA-032",
+        "DQA-033",
+        "DQA-034",
+        "DQA-035",
+        "DQA-036",
+        "DQA-037",
+        "DQA-038",
+        "DQA-039",
+        "DQA-040"
+      ]
+    },
+    {
+      "id": "M05",
+      "title": "Docking و مدیریت پنل‌ها",
+      "priority": "HIGH",
+      "task_ids": [
+        "DQA-041",
+        "DQA-042",
+        "DQA-043",
+        "DQA-044",
+        "DQA-045",
+        "DQA-046",
+        "DQA-047",
+        "DQA-048",
+        "DQA-049",
+        "DQA-050"
+      ]
+    },
+    {
+      "id": "M06",
+      "title": "Properties و Inspector",
+      "priority": "HIGH",
+      "task_ids": [
+        "DQA-051",
+        "DQA-052",
+        "DQA-053",
+        "DQA-054",
+        "DQA-055",
+        "DQA-056",
+        "DQA-057",
+        "DQA-058",
+        "DQA-059",
+        "DQA-060"
+      ]
+    },
+    {
+      "id": "M07",
+      "title": "Page Designer",
+      "priority": "HIGH",
+      "task_ids": [
+        "DQA-061",
+        "DQA-062",
+        "DQA-063",
+        "DQA-064",
+        "DQA-065",
+        "DQA-066",
+        "DQA-067",
+        "DQA-068",
+        "DQA-069",
+        "DQA-070"
+      ]
+    },
+    {
+      "id": "M08",
+      "title": "Object Engine",
+      "priority": "HIGH",
+      "task_ids": [
+        "DQA-071",
+        "DQA-072",
+        "DQA-073",
+        "DQA-074",
+        "DQA-075",
+        "DQA-076",
+        "DQA-077",
+        "DQA-078",
+        "DQA-079",
+        "DQA-080"
+      ]
+    },
+    {
+      "id": "M09",
+      "title": "Layers و History",
+      "priority": "HIGH",
+      "task_ids": [
+        "DQA-081",
+        "DQA-082",
+        "DQA-083",
+        "DQA-084",
+        "DQA-085",
+        "DQA-086",
+        "DQA-087",
+        "DQA-088",
+        "DQA-089",
+        "DQA-090"
+      ]
+    },
+    {
+      "id": "M10",
+      "title": "Project و Portfolio",
+      "priority": "HIGH",
+      "task_ids": [
+        "DQA-091",
+        "DQA-092",
+        "DQA-093",
+        "DQA-094",
+        "DQA-095",
+        "DQA-096",
+        "DQA-097",
+        "DQA-098",
+        "DQA-099",
+        "DQA-100"
+      ]
+    },
+    {
+      "id": "M11",
+      "title": "Storage و Data Integrity",
+      "priority": "CRITICAL",
+      "task_ids": [
+        "DQA-101",
+        "DQA-102",
+        "DQA-103",
+        "DQA-104",
+        "DQA-105",
+        "DQA-106",
+        "DQA-107",
+        "DQA-108",
+        "DQA-109",
+        "DQA-110"
+      ]
+    },
+    {
+      "id": "M12",
+      "title": "Query Builder",
+      "priority": "HIGH",
+      "task_ids": [
+        "DQA-111",
+        "DQA-112",
+        "DQA-113",
+        "DQA-114",
+        "DQA-115",
+        "DQA-116",
+        "DQA-117",
+        "DQA-118",
+        "DQA-119",
+        "DQA-120"
+      ]
+    },
+    {
+      "id": "M13",
+      "title": "اتصال به NSP Office",
+      "priority": "HIGH",
+      "task_ids": [
+        "DQA-121",
+        "DQA-122",
+        "DQA-123",
+        "DQA-124",
+        "DQA-125",
+        "DQA-126",
+        "DQA-127",
+        "DQA-128",
+        "DQA-129",
+        "DQA-130"
+      ]
+    },
+    {
+      "id": "M14",
+      "title": "Library و Media",
+      "priority": "HIGH",
+      "task_ids": [
+        "DQA-131",
+        "DQA-132",
+        "DQA-133",
+        "DQA-134",
+        "DQA-135",
+        "DQA-136",
+        "DQA-137",
+        "DQA-138",
+        "DQA-139",
+        "DQA-140"
+      ]
+    },
+    {
+      "id": "M15",
+      "title": "کامپوننت‌ها و کنترل‌های داده",
+      "priority": "HIGH",
+      "task_ids": [
+        "DQA-141",
+        "DQA-142",
+        "DQA-143",
+        "DQA-144",
+        "DQA-145",
+        "DQA-146",
+        "DQA-147",
+        "DQA-148",
+        "DQA-149",
+        "DQA-150"
+      ]
+    },
+    {
+      "id": "M16",
+      "title": "Dialog، Accessibility و تعامل",
+      "priority": "HIGH",
+      "task_ids": [
+        "DQA-151",
+        "DQA-152",
+        "DQA-153",
+        "DQA-154",
+        "DQA-155",
+        "DQA-156",
+        "DQA-157",
+        "DQA-158",
+        "DQA-159",
+        "DQA-160"
+      ]
+    },
+    {
+      "id": "M17",
+      "title": "Preview، Print و PDF",
+      "priority": "HIGH",
+      "task_ids": [
+        "DQA-161",
+        "DQA-162",
+        "DQA-163",
+        "DQA-164",
+        "DQA-165",
+        "DQA-166",
+        "DQA-167",
+        "DQA-168",
+        "DQA-169",
+        "DQA-170"
+      ]
+    },
+    {
+      "id": "M18",
+      "title": "Responsive و Cross-Browser",
+      "priority": "HIGH",
+      "task_ids": [
+        "DQA-171",
+        "DQA-172",
+        "DQA-173",
+        "DQA-174",
+        "DQA-175",
+        "DQA-176",
+        "DQA-177",
+        "DQA-178",
+        "DQA-179",
+        "DQA-180"
+      ]
+    },
+    {
+      "id": "M19",
+      "title": "Performance، امنیت و منابع",
+      "priority": "HIGH",
+      "task_ids": [
+        "DQA-181",
+        "DQA-182",
+        "DQA-183",
+        "DQA-184",
+        "DQA-185",
+        "DQA-186",
+        "DQA-187",
+        "DQA-188",
+        "DQA-189",
+        "DQA-190"
+      ]
+    },
+    {
+      "id": "M20",
+      "title": "بازسازی روش تست و پذیرش نهایی",
+      "priority": "HIGH",
+      "task_ids": [
+        "DQA-191",
+        "DQA-192",
+        "DQA-193",
+        "DQA-194",
+        "DQA-195",
+        "DQA-196",
+        "DQA-197",
+        "DQA-198",
+        "DQA-199",
+        "DQA-200"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "DQA-001",
+      "mother": "M01",
+      "title": "استخراج ساختار کامل Repository",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [],
+      "batch": 1,
+      "acceptance_criteria": "فهرست نسخه‌دار همه فایل‌های فعال، منابع، تست‌ها و مرزهای پوشش",
+      "parent_scope_overlap": "I18N-FR-001..030",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-002",
+      "mother": "M01",
+      "title": "تهیه Dependency Graph",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001",
+        "DQA-003"
+      ],
+      "batch": 1,
+      "acceptance_criteria": "گراف واقعی import/compose/call از نقاط ورود؛ وابستگی‌های حل‌نشده مشخص",
+      "parent_scope_overlap": "I18N-FR-001..030",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-003",
+      "mother": "M01",
+      "title": "شناسایی Entry Pointها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 1,
+      "acceptance_criteria": "تمام نقاط ورود سرور، React، Legacy و صفحات مستقل با شاهد سورس و اجرا",
+      "parent_scope_overlap": "I18N-FR-001..030",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-004",
+      "mother": "M01",
+      "title": "بررسی مسیر اجرای React",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 1,
+      "acceptance_criteria": "ردیابی mount، providers، route و lifecycle با شاهد",
+      "parent_scope_overlap": "I18N-FR-001..030",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-005",
+      "mother": "M01",
+      "title": "بررسی مسیر اجرای Legacy",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 1,
+      "acceptance_criteria": "ردیابی assembler، runtime، bridge و teardown با شاهد",
+      "parent_scope_overlap": "I18N-FR-001..030",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-006",
+      "mother": "M01",
+      "title": "شناسایی کنترلرهای تکراری",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 2,
+      "acceptance_criteria": "فهرست کنترلرهای فعال و مالکیت؛ تکرار واقعی از کد تاریخی جدا",
+      "parent_scope_overlap": "I18N-FR-001..030",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-007",
+      "mother": "M01",
+      "title": "بررسی تعارض مالکیت DOM",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 2,
+      "acceptance_criteria": "تست mount/unmount، portal، observer با تداخل بازتولیدپذیر",
+      "parent_scope_overlap": "I18N-FR-001..030",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-008",
+      "mother": "M01",
+      "title": "شناسایی کدهای بلااستفاده",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001",
+        "DQA-002",
+        "DQA-003"
+      ],
+      "batch": 2,
+      "acceptance_criteria": "اثبات عدم مصرف در مسیرهای فعال؛ حذف فقط با بررسی رگرسیون",
+      "parent_scope_overlap": "I18N-FR-001..030",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-009",
+      "mother": "M01",
+      "title": "بررسی ترتیب Initialization",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 2,
+      "acceptance_criteria": "ترتیب initialization، failure/reentry و جلوگیری از mount مضاعف",
+      "parent_scope_overlap": "I18N-FR-001..030",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-010",
+      "mother": "M01",
+      "title": "ثبت و اصلاح تعارض‌های تأییدشده معماری",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001",
+        "DQA-004",
+        "DQA-005",
+        "DQA-006",
+        "DQA-007",
+        "DQA-009"
+      ],
+      "batch": 2,
+      "acceptance_criteria": "هر تعارض با Root Cause و تست اختصاصی و رگرسیون اصلاح شود",
+      "parent_scope_overlap": "I18N-FR-001..030",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-011",
+      "mother": "M02",
+      "title": "استخراج تمام UI Text Sinkها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 3,
+      "acceptance_criteria": "مکان و خط همه sinkهای UI فعال با طبقه‌بندی UI/user/technical",
+      "parent_scope_overlap": "I18N-FR-011..180",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-012",
+      "mother": "M02",
+      "title": "بررسی Dictionary فارسی",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 3,
+      "acceptance_criteria": "کلیدهای لازم و مصرف واقعی و fallback بررسی شود",
+      "parent_scope_overlap": "I18N-FR-011..180",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-013",
+      "mother": "M02",
+      "title": "بررسی Dictionary انگلیسی",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 3,
+      "acceptance_criteria": "کلیدهای لازم و مصرف واقعی و fallback بررسی شود",
+      "parent_scope_overlap": "I18N-FR-011..180",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-014",
+      "mother": "M02",
+      "title": "شناسایی متن‌های Hardcoded",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 3,
+      "acceptance_criteria": "تمام یافته‌های فعال طبقه‌بندی، بازتولید و اصلاح شوند",
+      "parent_scope_overlap": "I18N-FR-011..180",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-015",
+      "mother": "M02",
+      "title": "بررسی ترجمه پیام‌های پویا",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 3,
+      "acceptance_criteria": "پارامتر، شمارنده و وضعیت‌ها در EN/FA بدون تغییر داده",
+      "parent_scope_overlap": "I18N-FR-011..180",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-016",
+      "mother": "M02",
+      "title": "بررسی Tooltipها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 4,
+      "acceptance_criteria": "همه tooltipهای فعال با متن واقعی و تعامل",
+      "parent_scope_overlap": "I18N-FR-011..180",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-017",
+      "mother": "M02",
+      "title": "بررسی Placeholderها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 4,
+      "acceptance_criteria": "همه placeholderهای UI بدون دست‌زدن به ورودی یا سند کاربر",
+      "parent_scope_overlap": "I18N-FR-011..180",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-018",
+      "mother": "M02",
+      "title": "بررسی ARIA Labelها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 4,
+      "acceptance_criteria": "نام‌های دسترس‌پذیر در دو زبان با AX واقعی",
+      "parent_scope_overlap": "I18N-FR-011..180",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-019",
+      "mother": "M02",
+      "title": "بررسی پیام‌های خطای Backend",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 4,
+      "acceptance_criteria": "خطاهای مصنوعی با کد تشخیصی حفظ‌شده و پیام محلی",
+      "parent_scope_overlap": "I18N-FR-011..180",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-020",
+      "mother": "M02",
+      "title": "مقایسه کامل DOM واقعی در دو زبان",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001",
+        "DQA-011",
+        "DQA-014"
+      ],
+      "batch": 4,
+      "acceptance_criteria": "DOM/AX قابل مشاهده همه مسیرها، فرم‌ها و استثناهای مستند",
+      "parent_scope_overlap": "I18N-FR-011..180",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-021",
+      "mother": "M03",
+      "title": "بررسی جهت Root",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 5,
+      "acceptance_criteria": "computed direction صحیح Root در اولین paint و switch",
+      "parent_scope_overlap": "I18N-FR-031..040",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-022",
+      "mother": "M03",
+      "title": "بررسی جهت Shadow DOM",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 5,
+      "acceptance_criteria": "جهت و layout واقعی shadow root و مرزهای مستقل سند",
+      "parent_scope_overlap": "I18N-FR-031..040",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-023",
+      "mother": "M03",
+      "title": "بررسی جهت Portalها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 5,
+      "acceptance_criteria": "modal/menu/tooltip واقعی در portal و هر دو زبان",
+      "parent_scope_overlap": "I18N-FR-031..040",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-024",
+      "mother": "M03",
+      "title": "بررسی React و Ant Design",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 5,
+      "acceptance_criteria": "ConfigProvider و عناصر واقعی در دو زبان",
+      "parent_scope_overlap": "I18N-FR-031..040",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-025",
+      "mother": "M03",
+      "title": "بررسی Legacy HTML",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 5,
+      "acceptance_criteria": "HTML تولیدی فعال و کنترل‌های واقعی، جهت و استثناهای مستند",
+      "parent_scope_overlap": "I18N-FR-031..040",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-026",
+      "mother": "M03",
+      "title": "بررسی ترتیب آیکون‌ها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 6,
+      "acceptance_criteria": "اندازه‌گیری موقعیت آیکون و متن در EN/FA",
+      "parent_scope_overlap": "I18N-FR-031..040",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-027",
+      "mother": "M03",
+      "title": "بررسی جهت Inputها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 6,
+      "acceptance_criteria": "جهت label و input با استثناهای فنی، مقدار کاربر محفوظ",
+      "parent_scope_overlap": "I18N-FR-031..040",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-028",
+      "mother": "M03",
+      "title": "بررسی جهت جدول‌ها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 6,
+      "acceptance_criteria": "ابتدا/انتها و ترتیب ستون‌ها و کنترل‌ها در هر دو زبان",
+      "parent_scope_overlap": "I18N-FR-031..040",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-029",
+      "mother": "M03",
+      "title": "بررسی اعداد و متن ترکیبی",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 6,
+      "acceptance_criteria": "نمایش شمارنده و متن دو جهته؛ ID و داده تغییر نکند",
+      "parent_scope_overlap": "I18N-FR-031..040",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-030",
+      "mother": "M03",
+      "title": "تغییر مکرر زبان بدون Reload",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 6,
+      "acceptance_criteria": "چندین switch حین کار؛ no reload و no lost state",
+      "parent_scope_overlap": "I18N-FR-031..040",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-031",
+      "mother": "M04",
+      "title": "استخراج تمام فرمان‌های Toolbox",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 7,
+      "acceptance_criteria": "registry واقعی فرمان‌ها، دسته، context، handler و مجوز‌ها",
+      "parent_scope_overlap": "I18N-FR-121..130,141..150",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-032",
+      "mother": "M04",
+      "title": "تست عملکرد تک‌تک فرمان‌ها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 7,
+      "acceptance_criteria": "هر فرمان واقعی اجرا یا منع صحیح با شاهد",
+      "parent_scope_overlap": "I18N-FR-121..130,141..150",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-033",
+      "mother": "M04",
+      "title": "تست جهت نمایش تمام فرمان‌ها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001",
+        "DQA-031"
+      ],
+      "batch": 7,
+      "acceptance_criteria": "computed direction و ترتیب آیکون/عنوان در تمام فرمان‌ها",
+      "parent_scope_overlap": "I18N-FR-121..130,141..150",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-034",
+      "mother": "M04",
+      "title": "بررسی Tooltip و آیکون",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 7,
+      "acceptance_criteria": "نام و آیکون قابل مشاهده و معتبر در دو زبان",
+      "parent_scope_overlap": "I18N-FR-121..130,141..150",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-035",
+      "mother": "M04",
+      "title": "بررسی دسته‌بندی ابزارها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 7,
+      "acceptance_criteria": "گروه‌های کامل، ترتیب و نبود فرمان تکراری/inert",
+      "parent_scope_overlap": "I18N-FR-121..130,141..150",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-036",
+      "mother": "M04",
+      "title": "تست Drag and Drop",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 8,
+      "acceptance_criteria": "درج واقعی، مختصات و جلوگیری از مقصد نامعتبر",
+      "parent_scope_overlap": "I18N-FR-121..130,141..150",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-037",
+      "mother": "M04",
+      "title": "تست ابزارهای Once",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 8,
+      "acceptance_criteria": "رفتار تکرار، محدودیت صفحه و ذخیره مطابق قرارداد",
+      "parent_scope_overlap": "I18N-FR-121..130,141..150",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-038",
+      "mother": "M04",
+      "title": "تست تغییر زبان هنگام انتخاب ابزار",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 8,
+      "acceptance_criteria": "انتخاب و حالت active بدون reset",
+      "parent_scope_overlap": "I18N-FR-121..130,141..150",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-039",
+      "mother": "M04",
+      "title": "بررسی وضعیت Disabled",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 8,
+      "acceptance_criteria": "شرط‌های صحیح عدم امکان و توضیح قابل فهم",
+      "parent_scope_overlap": "I18N-FR-121..130,141..150",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-040",
+      "mother": "M04",
+      "title": "تست Toolbox در تمام Contextها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 8,
+      "acceptance_criteria": "صفحه، قالب، component و دیگر contextهای واقعی",
+      "parent_scope_overlap": "I18N-FR-121..130,141..150",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-041",
+      "mother": "M05",
+      "title": "بررسی Toolbox Dock",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 9,
+      "acceptance_criteria": "رفتار و هندسه واقعی در هر سمت و زبان",
+      "parent_scope_overlap": "I18N-FR-201..240,271..280,305",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-042",
+      "mother": "M05",
+      "title": "بررسی Properties Dock",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 9,
+      "acceptance_criteria": "رفتار و هندسه واقعی در هر سمت و زبان",
+      "parent_scope_overlap": "I18N-FR-201..240,271..280,305",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-043",
+      "mother": "M05",
+      "title": "بررسی Layers Dock",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 9,
+      "acceptance_criteria": "رفتار و هندسه واقعی در هر سمت و زبان",
+      "parent_scope_overlap": "I18N-FR-201..240,271..280,305",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-044",
+      "mother": "M05",
+      "title": "بررسی History Dock",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 9,
+      "acceptance_criteria": "رفتار و هندسه واقعی در هر سمت و زبان",
+      "parent_scope_overlap": "I18N-FR-201..240,271..280,305",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-045",
+      "mother": "M05",
+      "title": "بررسی Pages Dock",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 9,
+      "acceptance_criteria": "پنل مشترک و عدم ستون اضافه؛ رفتار در هر سمت",
+      "parent_scope_overlap": "I18N-FR-201..240,271..280,305",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-046",
+      "mother": "M05",
+      "title": "تست تمام حالت‌های Pin و Unpin",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 10,
+      "acceptance_criteria": "حالات معتبر برای ۵ پنل، بدون overlap یا reset",
+      "parent_scope_overlap": "I18N-FR-201..240,271..280,305",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-047",
+      "mother": "M05",
+      "title": "تست انتقال پنل‌ها بین چپ و راست",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 10,
+      "acceptance_criteria": "drag واقعی و مقصد و هندسه دقیق هر پنل",
+      "parent_scope_overlap": "I18N-FR-201..240,271..280,305",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-048",
+      "mother": "M05",
+      "title": "تست Flyout و Auto Hide",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 10,
+      "acceptance_criteria": "پدیداری، بسته‌شدن، hover، focus و عدم پوشاندن نادرست",
+      "parent_scope_overlap": "I18N-FR-201..240,271..280,305",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-049",
+      "mother": "M05",
+      "title": "تست ترکیب‌های پنل‌ها در هر دو زبان",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001",
+        "DQA-041",
+        "DQA-042",
+        "DQA-043",
+        "DQA-044",
+        "DQA-045"
+      ],
+      "batch": 10,
+      "acceptance_criteria": "تولید ماتریس خودکار همه حالت‌های معتبر، نامعتبر مستند؛ نه فقط ۲۴ نمونه",
+      "parent_scope_overlap": "I18N-FR-201..240,271..280,305",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-050",
+      "mother": "M05",
+      "title": "بررسی Persistence و Migration تنظیمات قدیمی",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 10,
+      "acceptance_criteria": "refresh و تغییر زبان با داده قدیمی/نامعتبر؛ حفظ ترجیح",
+      "parent_scope_overlap": "I18N-FR-201..240,271..280,305",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-051",
+      "mother": "M06",
+      "title": "بررسی Properties تمام انواع Object",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 11,
+      "acceptance_criteria": "تمام فرم‌های واقعی و دسته‌های آبجکت، دو زبان و وضعیت جلویی",
+      "parent_scope_overlap": "I18N-FR-131..150,218",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-052",
+      "mother": "M06",
+      "title": "بررسی Numeric Inputها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 11,
+      "acceptance_criteria": "حدود و رقم و keyboard، ذخیره دقیق و خطای ورودی نامعتبر",
+      "parent_scope_overlap": "I18N-FR-131..150,218",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-053",
+      "mother": "M06",
+      "title": "بررسی Color Picker",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 11,
+      "acceptance_criteria": "عملیات واقعی رنگ، ورودی نامعتبر، RTL/LTR، undo",
+      "parent_scope_overlap": "I18N-FR-131..150,218",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-054",
+      "mother": "M06",
+      "title": "بررسی Font Picker",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 11,
+      "acceptance_criteria": "انتخاب و جستجو و فونت مفقود، عدم تغییر متن سند",
+      "parent_scope_overlap": "I18N-FR-131..150,218",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-055",
+      "mother": "M06",
+      "title": "بررسی Dropdownها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 11,
+      "acceptance_criteria": "تمام گزینه‌های واقعی، انتخاب و بسته‌شدن/keyboard",
+      "parent_scope_overlap": "I18N-FR-131..150,218",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-056",
+      "mother": "M06",
+      "title": "بررسی تغییر هم‌زمان چند Object",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 12,
+      "acceptance_criteria": "اعمال فقط انتخاب منظور شده، مقدار ترکیبی و undo",
+      "parent_scope_overlap": "I18N-FR-131..150,218",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-057",
+      "mother": "M06",
+      "title": "بررسی Synchronization با Canvas",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 12,
+      "acceptance_criteria": "تغییر Properties و Canvas در هر دو جهت یکسان",
+      "parent_scope_overlap": "I18N-FR-131..150,218",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-058",
+      "mother": "M06",
+      "title": "بررسی مقادیر نامعتبر",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 12,
+      "acceptance_criteria": "اعتبارسنجی، پیام و عدم تغییر داده",
+      "parent_scope_overlap": "I18N-FR-131..150,218",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-059",
+      "mother": "M06",
+      "title": "بررسی Focus و Keyboard",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 12,
+      "acceptance_criteria": "focus واقعی و گردش Tab/Escape، بدون از دست رفتن فرم",
+      "parent_scope_overlap": "I18N-FR-131..150,218",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-060",
+      "mother": "M06",
+      "title": "بررسی ذخیره و بازخوانی تمام Propertyها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 12,
+      "acceptance_criteria": "persist/reopen تمام انواع و مقدار‌ها مطابق مدل",
+      "parent_scope_overlap": "I18N-FR-131..150,218",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-061",
+      "mother": "M07",
+      "title": "ایجاد صفحه",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 13,
+      "acceptance_criteria": "ایجاد واقعی، شناسه و ترتیب و SQL",
+      "parent_scope_overlap": "I18N-FR-041..060,121..140,191..200",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-062",
+      "mother": "M07",
+      "title": "حذف صفحه",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 13,
+      "acceptance_criteria": "تأیید، لغو، دامنه حذف و حفظ سایر صفحات",
+      "parent_scope_overlap": "I18N-FR-041..060,121..140,191..200",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-063",
+      "mother": "M07",
+      "title": "Duplicate صفحه",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 13,
+      "acceptance_criteria": "شناسه مستقل، محتوای صحیح و رابطه‌ها محفوظ",
+      "parent_scope_overlap": "I18N-FR-041..060,121..140,191..200",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-064",
+      "mother": "M07",
+      "title": "تغییر ترتیب صفحات",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 13,
+      "acceptance_criteria": "ترتیب واقعی UI و persisted و خروجی",
+      "parent_scope_overlap": "I18N-FR-041..060,121..140,191..200",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-065",
+      "mother": "M07",
+      "title": "تغییر اندازه کاغذ",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 13,
+      "acceptance_criteria": "اندازه‌های معتبر، هندسه و PDF",
+      "parent_scope_overlap": "I18N-FR-041..060,121..140,191..200",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-066",
+      "mother": "M07",
+      "title": "تغییر Orientation",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 14,
+      "acceptance_criteria": "حالت‌ها و عدم تغییر صفحه دیگر",
+      "parent_scope_overlap": "I18N-FR-041..060,121..140,191..200",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-067",
+      "mother": "M07",
+      "title": "تغییر Writing Direction",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 14,
+      "acceptance_criteria": "استقلال از UI و حفظ محتوا",
+      "parent_scope_overlap": "I18N-FR-041..060,121..140,191..200",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-068",
+      "mother": "M07",
+      "title": "بررسی Page Number",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 14,
+      "acceptance_criteria": "تعریف و تخصیص، حذف/پایداری/خروجی",
+      "parent_scope_overlap": "I18N-FR-041..060,121..140,191..200",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-069",
+      "mother": "M07",
+      "title": "بررسی Header و Footer",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 14,
+      "acceptance_criteria": "تنظیم و تکرار صحیح صفحات و PDF",
+      "parent_scope_overlap": "I18N-FR-041..060,121..140,191..200",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-070",
+      "mother": "M07",
+      "title": "بررسی Overflow و Continuation Pages",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 14,
+      "acceptance_criteria": "فلو واقعی متن، مرزها، undo و داده محفوظ",
+      "parent_scope_overlap": "I18N-FR-041..060,121..140,191..200",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-071",
+      "mother": "M08",
+      "title": "Text Object",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 15,
+      "acceptance_criteria": "درج و ویرایش واقعی متن/سبک/ذخیره/بازخوانی",
+      "parent_scope_overlap": "I18N-FR-131..150,181..200",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-072",
+      "mother": "M08",
+      "title": "Image Object",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 15,
+      "acceptance_criteria": "درج، crop/mask، ارجاع و ذخیره/بازخوانی",
+      "parent_scope_overlap": "I18N-FR-131..150,181..200",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-073",
+      "mother": "M08",
+      "title": "Shape Object",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 15,
+      "acceptance_criteria": "درج، fill/stroke و تغییر هندسه و undo",
+      "parent_scope_overlap": "I18N-FR-131..150,181..200",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-074",
+      "mother": "M08",
+      "title": "Line Object",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 15,
+      "acceptance_criteria": "درج، stroke و طول/چرخش و undo",
+      "parent_scope_overlap": "I18N-FR-131..150,181..200",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-075",
+      "mother": "M08",
+      "title": "Vector Path",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 15,
+      "acceptance_criteria": "درج/ویرایش SVG معتبر و هندسه/ذخیره",
+      "parent_scope_overlap": "I18N-FR-131..150,181..200",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-076",
+      "mother": "M08",
+      "title": "Region Block",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 16,
+      "acceptance_criteria": "ساخت و child، parent policy و جلوگیری از حذف ناخواسته",
+      "parent_scope_overlap": "I18N-FR-131..150,181..200",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-077",
+      "mother": "M08",
+      "title": "Group و Ungroup",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 16,
+      "acceptance_criteria": "عضویت و هندسه، lock و undo",
+      "parent_scope_overlap": "I18N-FR-131..150,181..200",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-078",
+      "mother": "M08",
+      "title": "Resize و Rotate",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 16,
+      "acceptance_criteria": "مقادیر و مختصات در zoom و حفظ رابطه‌ها",
+      "parent_scope_overlap": "I18N-FR-131..150,181..200",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-079",
+      "mother": "M08",
+      "title": "Alignment و Distribution",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 16,
+      "acceptance_criteria": "تمام فرمان‌ها و bounds و فواصل و undo",
+      "parent_scope_overlap": "I18N-FR-131..150,181..200",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-080",
+      "mother": "M08",
+      "title": "Copy، Paste، Duplicate و Delete",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 16,
+      "acceptance_criteria": "شناسه مستقل و مالکیت و مقصد و undo",
+      "parent_scope_overlap": "I18N-FR-131..150,181..200",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-081",
+      "mother": "M09",
+      "title": "ایجاد Layer",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 17,
+      "acceptance_criteria": "شناسه، مالکیت، نام و persistence",
+      "parent_scope_overlap": "I18N-FR-156..157,188..190",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-082",
+      "mother": "M09",
+      "title": "حذف Layer",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 17,
+      "acceptance_criteria": "وابستگی‌ها، تأیید و حفظ عناصر نامرتبط",
+      "parent_scope_overlap": "I18N-FR-156..157,188..190",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-083",
+      "mother": "M09",
+      "title": "تغییر ترتیب Layer",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 17,
+      "acceptance_criteria": "ترتیب واقعی بوم و persisted",
+      "parent_scope_overlap": "I18N-FR-156..157,188..190",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-084",
+      "mother": "M09",
+      "title": "Hide و Show",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 17,
+      "acceptance_criteria": "نمایش واقعی و اثر خروجی مطابق قرارداد",
+      "parent_scope_overlap": "I18N-FR-156..157,188..190",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-085",
+      "mother": "M09",
+      "title": "Lock و Unlock",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 17,
+      "acceptance_criteria": "ممانعت از تغییر غیرمجاز و persistence",
+      "parent_scope_overlap": "I18N-FR-156..157,188..190",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-086",
+      "mother": "M09",
+      "title": "انتقال Object میان Layerها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 18,
+      "acceptance_criteria": "فقط عناصر هدف، ترتیب و مالکیت صحیح",
+      "parent_scope_overlap": "I18N-FR-156..157,188..190",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-087",
+      "mother": "M09",
+      "title": "Undo",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 18,
+      "acceptance_criteria": "بازگردانی دقیق snapshots در سناریوهای ترکیبی",
+      "parent_scope_overlap": "I18N-FR-156..157,188..190",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-088",
+      "mother": "M09",
+      "title": "Redo",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 18,
+      "acceptance_criteria": "بازگردانی عملیات؛ invalidation شاخه قدیمی",
+      "parent_scope_overlap": "I18N-FR-156..157,188..190",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-089",
+      "mother": "M09",
+      "title": "تست ۵۰۰ عملیات متوالی History",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001",
+        "DQA-087",
+        "DQA-088"
+      ],
+      "batch": 18,
+      "acceptance_criteria": "۵۰۰ عملیات واقعی معنادار با invariant و trace، نه کلیک خام",
+      "parent_scope_overlap": "I18N-FR-156..157,188..190",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-090",
+      "mother": "M09",
+      "title": "حفاظت از نام‌های واردشده توسط کاربر",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 18,
+      "acceptance_criteria": "نام همسان با پیش‌فرض نیز بدون provenance تغییر نکند",
+      "parent_scope_overlap": "I18N-FR-156..157,188..190",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-091",
+      "mother": "M10",
+      "title": "New Project",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 19,
+      "acceptance_criteria": "ایجاد واقعی از UI، شناسه و داده",
+      "parent_scope_overlap": "I18N-FR-041..060,161..170",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-092",
+      "mother": "M10",
+      "title": "Open Project",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 19,
+      "acceptance_criteria": "بازخوانی مورد صحیح و state سالم",
+      "parent_scope_overlap": "I18N-FR-041..060,161..170",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-093",
+      "mother": "M10",
+      "title": "Save Project",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 19,
+      "acceptance_criteria": "ذخیره واقعی با تأیید SQLite و revision",
+      "parent_scope_overlap": "I18N-FR-041..060,161..170",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-094",
+      "mother": "M10",
+      "title": "Save As",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 19,
+      "acceptance_criteria": "کپی مستقل، مالکیت و داده منبع محفوظ",
+      "parent_scope_overlap": "I18N-FR-041..060,161..170",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-095",
+      "mother": "M10",
+      "title": "Rename",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 19,
+      "acceptance_criteria": "نام دقیق و scope صحیح و no collision",
+      "parent_scope_overlap": "I18N-FR-041..060,161..170",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-096",
+      "mother": "M10",
+      "title": "Import",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 20,
+      "acceptance_criteria": "ورودی معتبر و نامعتبر/قدیمی، بدون corruption",
+      "parent_scope_overlap": "I18N-FR-041..060,161..170",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-097",
+      "mother": "M10",
+      "title": "Export",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 20,
+      "acceptance_criteria": "فایل معتبر، scope و باینری/داده دقیق",
+      "parent_scope_overlap": "I18N-FR-041..060,161..170",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-098",
+      "mother": "M10",
+      "title": "جابه‌جایی سریع بین پروژه‌ها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 20,
+      "acceptance_criteria": "بدون stale data و با حفظ تغییرات طبق قرارداد",
+      "parent_scope_overlap": "I18N-FR-041..060,161..170",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-099",
+      "mother": "M10",
+      "title": "تست پروژه‌های بزرگ",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 20,
+      "acceptance_criteria": "fixture حجیم، عملیات واقعی، زمان/منابع/درستی",
+      "parent_scope_overlap": "I18N-FR-041..060,161..170",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-100",
+      "mother": "M10",
+      "title": "بررسی Isolation پروژه‌ها و Portfolioها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 20,
+      "acceptance_criteria": "عدم دسترسی یا تغییر اشتباه بین پروژه‌ها",
+      "parent_scope_overlap": "I18N-FR-041..060,161..170",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-101",
+      "mother": "M11",
+      "title": "تست Atomic Save",
+      "status": "PENDING",
+      "priority": "CRITICAL",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 21,
+      "acceptance_criteria": "fault injection، commit کامل یا rollback با SQL",
+      "parent_scope_overlap": "I18N-FR-051..060,112,119,169",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-102",
+      "mother": "M11",
+      "title": "تست Auto Save",
+      "status": "PENDING",
+      "priority": "CRITICAL",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 21,
+      "acceptance_criteria": "ذخیره خودکار واقعی و میزان پایداری",
+      "parent_scope_overlap": "I18N-FR-051..060,112,119,169",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-103",
+      "mother": "M11",
+      "title": "تست هم‌زمانی Save",
+      "status": "PENDING",
+      "priority": "CRITICAL",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 21,
+      "acceptance_criteria": "چند تب/درخواست، CAS و تعارض بدون فقدان داده",
+      "parent_scope_overlap": "I18N-FR-051..060,112,119,169",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-104",
+      "mother": "M11",
+      "title": "تست قطع ارتباط هنگام ذخیره",
+      "status": "PENDING",
+      "priority": "CRITICAL",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 21,
+      "acceptance_criteria": "خطا و recovery/عدم تکرار مخرب با درخواست واقعی",
+      "parent_scope_overlap": "I18N-FR-051..060,112,119,169",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-105",
+      "mother": "M11",
+      "title": "تست بسته‌شدن مرورگر هنگام ذخیره",
+      "status": "PENDING",
+      "priority": "CRITICAL",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 21,
+      "acceptance_criteria": "crash/reopen در محیط ایزوله، receipt و داده",
+      "parent_scope_overlap": "I18N-FR-051..060,112,119,169",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-106",
+      "mother": "M11",
+      "title": "تست خرابی Payload",
+      "status": "PENDING",
+      "priority": "CRITICAL",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 22,
+      "acceptance_criteria": "malformed/invalid و rollback/بدون تغییر",
+      "parent_scope_overlap": "I18N-FR-051..060,112,119,169",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-107",
+      "mother": "M11",
+      "title": "تست Backup",
+      "status": "PENDING",
+      "priority": "CRITICAL",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 22,
+      "acceptance_criteria": "نسخه، hash، scope و صحت باینری/JSON",
+      "parent_scope_overlap": "I18N-FR-051..060,112,119,169",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-108",
+      "mother": "M11",
+      "title": "تست Restore",
+      "status": "PENDING",
+      "priority": "CRITICAL",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 22,
+      "acceptance_criteria": "تأیید، لغو و خرابی، atomic و پروژه‌های غیرفعال",
+      "parent_scope_overlap": "I18N-FR-051..060,112,119,169",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-109",
+      "mother": "M11",
+      "title": "تست Migration دیتابیس",
+      "status": "PENDING",
+      "priority": "CRITICAL",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 22,
+      "acceptance_criteria": "fixture نسخه قدیم و ارتقا با integrity و روابط",
+      "parent_scope_overlap": "I18N-FR-051..060,112,119,169",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-110",
+      "mother": "M11",
+      "title": "بررسی جلوگیری از Data Loss و Cross-Project Corruption",
+      "status": "PENDING",
+      "priority": "CRITICAL",
+      "dependencies": [
+        "DQA-001",
+        "DQA-101",
+        "DQA-103",
+        "DQA-108",
+        "DQA-109"
+      ],
+      "batch": 22,
+      "acceptance_criteria": "assert همه invariantها و صفر فقدان/تغییر متقاطع",
+      "parent_scope_overlap": "I18N-FR-051..060,112,119,169",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-111",
+      "mother": "M12",
+      "title": "ایجاد Query",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 23,
+      "acceptance_criteria": "ساخت و ویرایش واقعی و persistence",
+      "parent_scope_overlap": "I18N-FR-115..120,261",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-112",
+      "mother": "M12",
+      "title": "انتخاب Data Source",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 23,
+      "acceptance_criteria": "منبع مجاز و اتصال mock، منع نامعتبر",
+      "parent_scope_overlap": "I18N-FR-115..120,261",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-113",
+      "mother": "M12",
+      "title": "انتخاب ستون‌ها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 23,
+      "acceptance_criteria": "فیلدهای شناسه ثابت و projection دقیق",
+      "parent_scope_overlap": "I18N-FR-115..120,261",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-114",
+      "mother": "M12",
+      "title": "بررسی DataGrid",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 23,
+      "acceptance_criteria": "نمایش ستون، paging و داده واقعی mock",
+      "parent_scope_overlap": "I18N-FR-115..120,261",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-115",
+      "mother": "M12",
+      "title": "Filter",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 23,
+      "acceptance_criteria": "AND/OR/operators/null و payload/نتیجه دقیق",
+      "parent_scope_overlap": "I18N-FR-115..120,261",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-116",
+      "mother": "M12",
+      "title": "Sort چندستونه",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 24,
+      "acceptance_criteria": "فرمان UI چندستونه و ترتیب واقعی backend، در نبود قابلیت ثبت finding",
+      "parent_scope_overlap": "I18N-FR-115..120,261",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-117",
+      "mother": "M12",
+      "title": "Ascending و Descending",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 24,
+      "acceptance_criteria": "تفاوت ترتیب و persisted metadata",
+      "parent_scope_overlap": "I18N-FR-115..120,261",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-118",
+      "mother": "M12",
+      "title": "تست داده خالی و Null",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 24,
+      "acceptance_criteria": "empty/null بدون crash و منطق مطابق قرارداد",
+      "parent_scope_overlap": "I18N-FR-115..120,261",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-119",
+      "mother": "M12",
+      "title": "تست Query بزرگ و Timeout",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 24,
+      "acceptance_criteria": "فشار mock، timeout و recovery و no stale data",
+      "parent_scope_overlap": "I18N-FR-115..120,261",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-120",
+      "mother": "M12",
+      "title": "اتصال Query به اجزای صفحه و Persist تعریف",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 24,
+      "acceptance_criteria": "مراجع صحیح، بازخوانی و عدم تغییر غیرمجاز",
+      "parent_scope_overlap": "I18N-FR-115..120,261",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-121",
+      "mother": "M13",
+      "title": "تنظیم Connection",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 25,
+      "acceptance_criteria": "فقط تنظیم تست، validation و حفظ اطلاعات حساس",
+      "parent_scope_overlap": "I18N-FR-113..120,170",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-122",
+      "mother": "M13",
+      "title": "Authentication",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 25,
+      "acceptance_criteria": "قرارداد mock معتبر و نامعتبر، عدم افشا",
+      "parent_scope_overlap": "I18N-FR-113..120,170",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-123",
+      "mother": "M13",
+      "title": "Session Expiration",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 25,
+      "acceptance_criteria": "انقضا، reauth و جلوگیری از تکرار اشتباه",
+      "parent_scope_overlap": "I18N-FR-113..120,170",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-124",
+      "mother": "M13",
+      "title": "Connection Failure",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 25,
+      "acceptance_criteria": "قطع mock و نتیجه و پیام قابل فهم",
+      "parent_scope_overlap": "I18N-FR-113..120,170",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-125",
+      "mother": "M13",
+      "title": "Invalid Response",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 25,
+      "acceptance_criteria": "schema/JSON نامعتبر و no corruption",
+      "parent_scope_overlap": "I18N-FR-113..120,170",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-126",
+      "mother": "M13",
+      "title": "Slow Response",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 26,
+      "acceptance_criteria": "تأخیر کنترل شده و timeout/cancel",
+      "parent_scope_overlap": "I18N-FR-113..120,170",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-127",
+      "mother": "M13",
+      "title": "Retry Policy",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 26,
+      "acceptance_criteria": "تعداد و شرایط retry و no duplicate mutation",
+      "parent_scope_overlap": "I18N-FR-113..120,170",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-128",
+      "mother": "M13",
+      "title": "Mapping داده‌ها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 26,
+      "acceptance_criteria": "فیلدها و IDهای دقیق و عدم ترجمه داده Office",
+      "parent_scope_overlap": "I18N-FR-113..120,170",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-129",
+      "mother": "M13",
+      "title": "Permission Error",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 26,
+      "acceptance_criteria": "خطای دسترسی mock و پاک شدن stale data",
+      "parent_scope_overlap": "I18N-FR-113..120,170",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-130",
+      "mother": "M13",
+      "title": "شبیه‌سازی کامل گردش داده Office به Portfolio",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001",
+        "DQA-121",
+        "DQA-122",
+        "DQA-128"
+      ],
+      "batch": 26,
+      "acceptance_criteria": "قرارداد مستقل end-to-end با Query و component و ذخیره",
+      "parent_scope_overlap": "I18N-FR-113..120,170",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-131",
+      "mother": "M14",
+      "title": "ایجاد Folder",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 27,
+      "acceptance_criteria": "شناسه و والد صحیح و persistence",
+      "parent_scope_overlap": "I18N-FR-071..080",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-132",
+      "mother": "M14",
+      "title": "Rename Folder",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 27,
+      "acceptance_criteria": "نام دقیق و جلوگیری از collision",
+      "parent_scope_overlap": "I18N-FR-071..080",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-133",
+      "mother": "M14",
+      "title": "انتقال تصویر",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 27,
+      "acceptance_criteria": "scope و رابطه‌ها و عدم شکست ارجاع",
+      "parent_scope_overlap": "I18N-FR-071..080",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-134",
+      "mother": "M14",
+      "title": "حذف تصویر",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 27,
+      "acceptance_criteria": "تأیید و guard وابستگی و عدم حذف داده مشترک",
+      "parent_scope_overlap": "I18N-FR-071..080",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-135",
+      "mother": "M14",
+      "title": "Upload گروهی",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 27,
+      "acceptance_criteria": "چند فایل معتبر و نامعتبر و گزارش هرکدام",
+      "parent_scope_overlap": "I18N-FR-071..080",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-136",
+      "mother": "M14",
+      "title": "تصاویر بزرگ",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 28,
+      "acceptance_criteria": "اندازه و عملکرد با محدودیت منابع و باینری",
+      "parent_scope_overlap": "I18N-FR-071..080",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-137",
+      "mother": "M14",
+      "title": "تصاویر خراب",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 28,
+      "acceptance_criteria": "روند رد/diagnostic بدون corruption",
+      "parent_scope_overlap": "I18N-FR-071..080",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-138",
+      "mother": "M14",
+      "title": "Thumbnail و Preview",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 28,
+      "acceptance_criteria": "نمایش واقعی، cache و عدم تغییر اصل",
+      "parent_scope_overlap": "I18N-FR-071..080",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-139",
+      "mother": "M14",
+      "title": "جلوگیری از Broken Reference",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 28,
+      "acceptance_criteria": "حفظ وابستگی و guard در حذف/انتقال",
+      "parent_scope_overlap": "I18N-FR-071..080",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-140",
+      "mother": "M14",
+      "title": "تست ساختار پیچیده Library و پایداری نمایش",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 28,
+      "acceptance_criteria": "چند سطح و حجم، search و selection/persistence",
+      "parent_scope_overlap": "I18N-FR-071..080",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-141",
+      "mother": "M15",
+      "title": "Hotel Names",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 29,
+      "acceptance_criteria": "درج و داده mock، config و خروجی و persistence",
+      "parent_scope_overlap": "I18N-FR-091..110,141..150",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-142",
+      "mother": "M15",
+      "title": "Hotel View",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 29,
+      "acceptance_criteria": "درج و داده mock، config و خروجی و persistence",
+      "parent_scope_overlap": "I18N-FR-091..110,141..150",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-143",
+      "mother": "M15",
+      "title": "Hotel Grid",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 29,
+      "acceptance_criteria": "درج و داده mock، config و خروجی و persistence",
+      "parent_scope_overlap": "I18N-FR-091..110,141..150",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-144",
+      "mother": "M15",
+      "title": "Hotel Context",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 29,
+      "acceptance_criteria": "اتصال واقعی mock و Live/Static و حفظ داده",
+      "parent_scope_overlap": "I18N-FR-091..110,141..150",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-145",
+      "mother": "M15",
+      "title": "Hotel Logos",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 29,
+      "acceptance_criteria": "binding و variant و حذف/اصلاح/پایداری",
+      "parent_scope_overlap": "I18N-FR-091..110,141..150",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-146",
+      "mother": "M15",
+      "title": "System Logos",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 30,
+      "acceptance_criteria": "binding و variant و حذف/اصلاح/پایداری",
+      "parent_scope_overlap": "I18N-FR-091..110,141..150",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-147",
+      "mother": "M15",
+      "title": "Iran Resume",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 30,
+      "acceptance_criteria": "map داده و region/legend و حفظ هندسه",
+      "parent_scope_overlap": "I18N-FR-091..110,141..150",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-148",
+      "mother": "M15",
+      "title": "World Resume",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 30,
+      "acceptance_criteria": "map داده و country/legend و حفظ هندسه",
+      "parent_scope_overlap": "I18N-FR-091..110,141..150",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-149",
+      "mother": "M15",
+      "title": "Our Website",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 30,
+      "acceptance_criteria": "URL و label و icon، print و حفظ داده",
+      "parent_scope_overlap": "I18N-FR-091..110,141..150",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-150",
+      "mother": "M15",
+      "title": "Component Editor و وابستگی‌های بین اجزا",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 30,
+      "acceptance_criteria": "تعریف/نسخه/publish/insert/وابستگی و no corruption",
+      "parent_scope_overlap": "I18N-FR-091..110,141..150",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-151",
+      "mother": "M16",
+      "title": "بررسی تمام Confirmها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 31,
+      "acceptance_criteria": "فهرست و actual تأیید/لغو و target validation",
+      "parent_scope_overlap": "I18N-FR-181..200,241..270",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-152",
+      "mother": "M16",
+      "title": "بررسی تمام Promptها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 31,
+      "acceptance_criteria": "ورودی و cancel/empty/invalid و state محفوظ",
+      "parent_scope_overlap": "I18N-FR-181..200,241..270",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-153",
+      "mother": "M16",
+      "title": "بررسی Modalها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 31,
+      "acceptance_criteria": "تمام دسته‌ها، lifecycle و عدم dialog خام",
+      "parent_scope_overlap": "I18N-FR-181..200,241..270",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-154",
+      "mother": "M16",
+      "title": "بررسی Context Menuها",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 31,
+      "acceptance_criteria": "تمام contextها، command/keyboard/placement",
+      "parent_scope_overlap": "I18N-FR-181..200,241..270",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-155",
+      "mother": "M16",
+      "title": "بررسی Toast و Notification",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 31,
+      "acceptance_criteria": "پیام‌های واقعی error/success/loading هر دو زبان",
+      "parent_scope_overlap": "I18N-FR-181..200,241..270",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-156",
+      "mother": "M16",
+      "title": "تست Escape",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 32,
+      "acceptance_criteria": "dismiss امن و حفظ state در همه dialogها",
+      "parent_scope_overlap": "I18N-FR-181..200,241..270",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-157",
+      "mother": "M16",
+      "title": "تست Tab Navigation",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 32,
+      "acceptance_criteria": "گردش focus در منوها، پنل‌ها و فرم‌ها",
+      "parent_scope_overlap": "I18N-FR-181..200,241..270",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-158",
+      "mother": "M16",
+      "title": "بررسی Focus Trap و Focus Return",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 32,
+      "acceptance_criteria": "نام و focus اولیه/بازگشت واقعی",
+      "parent_scope_overlap": "I18N-FR-181..200,241..270",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-159",
+      "mother": "M16",
+      "title": "تست تغییر Context هنگام بازبودن Dialog",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 32,
+      "acceptance_criteria": "عدم mutation هدف قدیمی، revalidation",
+      "parent_scope_overlap": "I18N-FR-181..200,241..270",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-160",
+      "mother": "M16",
+      "title": "بررسی عملیات تکراری، Double Click و Race Condition",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 32,
+      "acceptance_criteria": "عدم اجرای تکراری و ممانعت stale/ownership",
+      "parent_scope_overlap": "I18N-FR-181..200,241..270",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-161",
+      "mother": "M17",
+      "title": "تست Preview تمام انواع صفحه",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 33,
+      "acceptance_criteria": "خروجی واقعی هر نوع و محتوای یکسان",
+      "parent_scope_overlap": "I18N-FR-154..155,177,306",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-162",
+      "mother": "M17",
+      "title": "بررسی صفحه خالی",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 33,
+      "acceptance_criteria": "حالت پیش‌بررسی و PDF/منع دقیق و قابل فهم",
+      "parent_scope_overlap": "I18N-FR-154..155,177,306",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-163",
+      "mother": "M17",
+      "title": "بررسی مقیاس چاپ",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 33,
+      "acceptance_criteria": "ابعاد واقعی PDF و scale settings",
+      "parent_scope_overlap": "I18N-FR-154..155,177,306",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-164",
+      "mother": "M17",
+      "title": "بررسی Font Rendering",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 33,
+      "acceptance_criteria": "فونت‌های معتبر/ناموجود و تطابق output",
+      "parent_scope_overlap": "I18N-FR-154..155,177,306",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-165",
+      "mother": "M17",
+      "title": "بررسی متن فارسی",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 33,
+      "acceptance_criteria": "رستر و خوانایی و محتوای فارسی",
+      "parent_scope_overlap": "I18N-FR-154..155,177,306",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-166",
+      "mother": "M17",
+      "title": "بررسی متن انگلیسی",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 34,
+      "acceptance_criteria": "رستر و خوانایی و محتوای انگلیسی",
+      "parent_scope_overlap": "I18N-FR-154..155,177,306",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-167",
+      "mother": "M17",
+      "title": "بررسی متن ترکیبی",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 34,
+      "acceptance_criteria": "محتوا و جهت و font در متن دو زبانه",
+      "parent_scope_overlap": "I18N-FR-154..155,177,306",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-168",
+      "mother": "M17",
+      "title": "بررسی تصاویر و Vector",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 34,
+      "acceptance_criteria": "داده باینری و rendering و clip بدون تغییر",
+      "parent_scope_overlap": "I18N-FR-154..155,177,306",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-169",
+      "mother": "M17",
+      "title": "مقایسه Pixel و Geometry خروجی PDF",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001",
+        "DQA-161",
+        "DQA-168"
+      ],
+      "batch": 34,
+      "acceptance_criteria": "PDF واقعی و raster/hash/diff و bounds",
+      "parent_scope_overlap": "I18N-FR-154..155,177,306",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-170",
+      "mother": "M17",
+      "title": "بررسی ثبات خروجی PDF هنگام تغییر زبان UI",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001",
+        "DQA-169"
+      ],
+      "batch": 34,
+      "acceptance_criteria": "مقایسه خروجی واقعی و بدون تغییر ناخواسته سند",
+      "parent_scope_overlap": "I18N-FR-154..155,177,306",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-171",
+      "mother": "M18",
+      "title": "Chromium Desktop",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 35,
+      "acceptance_criteria": "اجرای واقعی سناریوهای پذیرش؛ ثبت نسخه",
+      "parent_scope_overlap": "I18N-FR-040,130,168,199,307",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-172",
+      "mother": "M18",
+      "title": "Firefox Desktop",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 35,
+      "acceptance_criteria": "اجرای واقعی سناریوها، اگر unavailable BLOCKED",
+      "parent_scope_overlap": "I18N-FR-040,130,168,199,307",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-173",
+      "mother": "M18",
+      "title": "WebKit",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 35,
+      "acceptance_criteria": "اجرای واقعی سناریوها، اگر unavailable BLOCKED",
+      "parent_scope_overlap": "I18N-FR-040,130,168,199,307",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-174",
+      "mother": "M18",
+      "title": "رزولوشن ۱۹۲۰×۱۰۸۰",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 35,
+      "acceptance_criteria": "مسیرهای اصلی و screenshot و هندسه",
+      "parent_scope_overlap": "I18N-FR-040,130,168,199,307",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-175",
+      "mother": "M18",
+      "title": "رزولوشن ۱۳۶۶×۷۶۸",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 35,
+      "acceptance_criteria": "مسیرهای اصلی و screenshot و هندسه",
+      "parent_scope_overlap": "I18N-FR-040,130,168,199,307",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-176",
+      "mother": "M18",
+      "title": "رزولوشن ۲۵۶۰×۱۴۴۰",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 36,
+      "acceptance_criteria": "مسیرهای اصلی و screenshot و هندسه",
+      "parent_scope_overlap": "I18N-FR-040,130,168,199,307",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-177",
+      "mother": "M18",
+      "title": "رزولوشن 4K",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 36,
+      "acceptance_criteria": "مسیرهای اصلی و screenshot و هندسه",
+      "parent_scope_overlap": "I18N-FR-040,130,168,199,307",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-178",
+      "mother": "M18",
+      "title": "Tablet و Mobile",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 36,
+      "acceptance_criteria": "viewport واقعی، overflow و فرمان‌ها",
+      "parent_scope_overlap": "I18N-FR-040,130,168,199,307",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-179",
+      "mother": "M18",
+      "title": "Browser Zoom از ۵۰ تا ۲۰۰ درصد",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 36,
+      "acceptance_criteria": "zoom واقعی مرورگر نه فقط zoom سند یا CSS",
+      "parent_scope_overlap": "I18N-FR-040,130,168,199,307",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-180",
+      "mother": "M18",
+      "title": "بررسی Overflow، Clipping و تغییر اندازه پیوسته",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 36,
+      "acceptance_criteria": "viewport/resize مسلسل و عدم فقدان فرمان",
+      "parent_scope_overlap": "I18N-FR-040,130,168,199,307",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-181",
+      "mother": "M19",
+      "title": "اندازه‌گیری Startup Time",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 37,
+      "acceptance_criteria": "زمان actual سرد/گرم و شرایط تکرارپذیر",
+      "parent_scope_overlap": "I18N-FR-009,114,169,268,308",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-182",
+      "mother": "M19",
+      "title": "اندازه‌گیری زمان Open Project",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 37,
+      "acceptance_criteria": "پروژه‌های اندازه متفاوت، زمان و validity",
+      "parent_scope_overlap": "I18N-FR-009,114,169,268,308",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-183",
+      "mother": "M19",
+      "title": "اندازه‌گیری Save Latency",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 37,
+      "acceptance_criteria": "زمان واقعی و اندازه payload/revision",
+      "parent_scope_overlap": "I18N-FR-009,114,169,268,308",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-184",
+      "mother": "M19",
+      "title": "تست طولانی‌مدت RAM",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 37,
+      "acceptance_criteria": "soak با نمونه‌برداری و محدودیت مشخص",
+      "parent_scope_overlap": "I18N-FR-009,114,169,268,308",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-185",
+      "mother": "M19",
+      "title": "بررسی Event Listener Leak",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 37,
+      "acceptance_criteria": "اندازه‌گیری و lifecycle، no leak",
+      "parent_scope_overlap": "I18N-FR-009,114,169,268,308",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-186",
+      "mother": "M19",
+      "title": "بررسی DOM Node Leak",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 38,
+      "acceptance_criteria": "تعداد واقعی در چرخه‌ها و teardown",
+      "parent_scope_overlap": "I18N-FR-009,114,169,268,308",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-187",
+      "mother": "M19",
+      "title": "بررسی مصرف Disk و Temporary Files",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 38,
+      "acceptance_criteria": "قبل/بعد Build، فقط تمپ ایزوله و حفاظت داده",
+      "parent_scope_overlap": "I18N-FR-009,114,169,268,308",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-188",
+      "mother": "M19",
+      "title": "تست سطح دسترسی کاربران و API",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 38,
+      "acceptance_criteria": "نقش‌های مجاز/غیرمجاز با fixture و عدم bypass",
+      "parent_scope_overlap": "I18N-FR-009,114,169,268,308",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-189",
+      "mother": "M19",
+      "title": "بررسی ورودی‌های نامعتبر و XSS در داده‌های آزمایشی",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 38,
+      "acceptance_criteria": "ورودی آزمون محلی، عدم اجرای داده و no harm",
+      "parent_scope_overlap": "I18N-FR-009,114,169,268,308",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-190",
+      "mother": "M19",
+      "title": "بررسی افشای اطلاعات حساس در Log و Error",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 38,
+      "acceptance_criteria": "logهای مصنوعی و redaction؛ عدم ذخیره اسرار",
+      "parent_scope_overlap": "I18N-FR-009,114,169,268,308",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-191",
+      "mother": "M20",
+      "title": "شناسایی تست‌های وابسته به امضای متنی سورس",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 39,
+      "acceptance_criteria": "فهرست دقیق، ضعف و معیار یا رفتار واقعی",
+      "parent_scope_overlap": "I18N-FR-171..180,310",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-192",
+      "mother": "M20",
+      "title": "تبدیل تست‌های شکننده به Behavioral Test",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001",
+        "DQA-191"
+      ],
+      "batch": 39,
+      "acceptance_criteria": "تست رفتار با حفظ assert اصلی و پوشش رگرسیون",
+      "parent_scope_overlap": "I18N-FR-171..180,310",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-193",
+      "mother": "M20",
+      "title": "افزودن Integration Test",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 39,
+      "acceptance_criteria": "برقراری مسیر واقعی سرور/API/SQLite mock",
+      "parent_scope_overlap": "I18N-FR-171..180,310",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-194",
+      "mother": "M20",
+      "title": "افزودن E2E Test",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 39,
+      "acceptance_criteria": "سناریوی کاربر از پروژه تا خروجی و persistence",
+      "parent_scope_overlap": "I18N-FR-171..180,310",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-195",
+      "mother": "M20",
+      "title": "افزودن Visual Regression Test",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 39,
+      "acceptance_criteria": "تصاویر واقعی نسخه و تفاوت سنجش‌پذیر",
+      "parent_scope_overlap": "I18N-FR-171..180,310",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-196",
+      "mother": "M20",
+      "title": "اجرای Randomized User Simulation",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001",
+        "DQA-110"
+      ],
+      "batch": 40,
+      "acceptance_criteria": "حداقل ۱۰۰۰ توالی seedدار و invariant پس از عملیات",
+      "parent_scope_overlap": "I18N-FR-171..180,310",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-197",
+      "mother": "M20",
+      "title": "اجرای Long-Running Stress Test",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001"
+      ],
+      "batch": 40,
+      "acceptance_criteria": "مدت ثبت شده و منابع/پایداری/داده",
+      "parent_scope_overlap": "I18N-FR-171..180,310",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-198",
+      "mother": "M20",
+      "title": "اجرای Full Regression",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001",
+        "DQA-193",
+        "DQA-194",
+        "DQA-195"
+      ],
+      "batch": 40,
+      "acceptance_criteria": "تمام گیت‌های مربوط روی SHA نهایی؛ گزارش موارد اجرا نشده",
+      "parent_scope_overlap": "I18N-FR-171..180,310",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-199",
+      "mother": "M20",
+      "title": "اجرای CI روی main",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001",
+        "DQA-198"
+      ],
+      "batch": 40,
+      "acceptance_criteria": "CI رسمی موجود روی SHA دقیق؛ failure اصلاح و بازآزمایی",
+      "parent_scope_overlap": "I18N-FR-171..180,310",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    },
+    {
+      "id": "DQA-200",
+      "mother": "M20",
+      "title": "ممیزی مستقل نهایی و گزارش Release Readiness",
+      "status": "PENDING",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-001",
+        "DQA-198",
+        "DQA-199"
+      ],
+      "batch": 40,
+      "acceptance_criteria": "صفر Critical/High بازِ تأییدشده و شاهد کامل گیت‌ها",
+      "parent_scope_overlap": "I18N-FR-171..180,310",
+      "evidence": [],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+    }
+  ]
+}
