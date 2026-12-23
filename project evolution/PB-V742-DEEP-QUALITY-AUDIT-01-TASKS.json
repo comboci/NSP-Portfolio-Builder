@@ -3754,7 +3754,7 @@
       "id": "DQA-139",
       "mother": "M14",
       "title": "جلوگیری از Broken Reference",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3774,13 +3774,16 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-096-v760-linked-zip/export-linked-export-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-096-v760-linked-zip/import-linked-import-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-096-v760-linked-zip/visual-index.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F029-v768-archive-badge/summary.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F029-v768-archive-badge/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-139-v768-linked-reference/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-139-v768-linked-reference/private-reference-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-139-v768-linked-reference/visual-index.json"
       ],
       "finding_ids": [
         "DQA-F029"
       ],
-      "verification_sha": null,
-      "notes": "V760 linked PNG ZIP import resolves remapped public asset ID and renders original dimensions/bytes; other reference paths remain."
+      "verification_sha": "c62fbffb1e8032f8d6e6b5a4642db9b86549c9d8",
+      "notes": "Actual V768 health response confirms SQLite isolated runtime. Normal linked media workflow: public asset archived without changing two page models or binary; private copy unaffected; existing object rebound to private image through real picker; linked private removal refused in EN and FA with localized warning, exact persisted bytes, ID and page models, no JS/native errors. Test reused earlier harness with historical scope label Patch57, actual executed build V768 verified independently. Scoped broken-reference prevention acceptance met; other broad reference scenarios not implied"
     },
     {
       "id": "DQA-140",
