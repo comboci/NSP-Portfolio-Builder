@@ -2132,7 +2132,7 @@
       "id": "DQA-101",
       "mother": "M11",
       "title": "تست Atomic Save",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "CRITICAL",
       "dependencies": [
         "DQA-001"
@@ -2140,10 +2140,14 @@
       "batch": 21,
       "acceptance_criteria": "fault injection، commit کامل یا rollback با SQL",
       "parent_scope_overlap": "I18N-FR-051..060,112,119,169",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v744-atomic-invalid/dqa101-dqa101-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v744-atomic-invalid/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v744-atomic-invalid/visual.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual V744 tests: synthetic DB index abort after workspace row update, exact all-table rollback, recovery; 10 malformed requests rejected, all data unchanged. Full edge-case matrix still open."
     },
     {
       "id": "DQA-102",
@@ -2227,7 +2231,7 @@
       "id": "DQA-106",
       "mother": "M11",
       "title": "تست خرابی Payload",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "CRITICAL",
       "dependencies": [
         "DQA-001"
@@ -2235,10 +2239,14 @@
       "batch": 22,
       "acceptance_criteria": "malformed/invalid و rollback/بدون تغییر",
       "parent_scope_overlap": "I18N-FR-051..060,112,119,169",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v744-atomic-invalid/dqa106-dqa106-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v744-atomic-invalid/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v744-atomic-invalid/visual.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual V744 tests: synthetic DB index abort after workspace row update, exact all-table rollback, recovery; 10 malformed requests rejected, all data unchanged. Full edge-case matrix still open."
     },
     {
       "id": "DQA-107",
@@ -2311,13 +2319,17 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/v743-dqa104-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/v744-dqa104-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/release-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/visual.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/visual.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v744-atomic-invalid/dqa101-dqa101-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v744-atomic-invalid/dqa106-dqa106-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v744-atomic-invalid/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v744-atomic-invalid/visual.json"
       ],
       "finding_ids": [
         "DQA-F005"
       ],
       "verification_sha": null,
-      "notes": "Actual partial V743 concurrent/fault evidence and V744 network faults; full acceptance remains open. No untested scenario counted."
+      "notes": "Actual V744 tests: synthetic DB index abort after workspace row update, exact all-table rollback, recovery; 10 malformed requests rejected, all data unchanged. Full edge-case matrix still open."
     },
     {
       "id": "DQA-111",
