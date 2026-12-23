@@ -2008,7 +2008,7 @@
       "id": "DQA-074",
       "mother": "M08",
       "title": "Line Object",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2016,10 +2016,14 @@
       "batch": 15,
       "acceptance_criteria": "درج، stroke و طول/چرخش و undo",
       "parent_scope_overlap": "I18N-FR-131..150,181..200",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-074-v761-line/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-074-v761-line/line-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-074-v761-line/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual V761 Chromium line creation; solid/dashed/dotted, EN/FA thickness and color, computed stroke and persisted SQLite, geometry and locale unchanged, reload exact. No errors."
     },
     {
       "id": "DQA-075",
@@ -4860,11 +4864,13 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-196-v749-random-500/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-196-v749-random-500/random-sequences-delta-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-autosave-20/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-autosave-20/random-sequences-proof.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-autosave-20/random-sequences-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-196-v749-random-600/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-196-v749-random-600/random-sequences-delta-proof.json"
       ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "20 additional current V760 narrow autosave/history sequences checked; independent of historical V749 sequence count. Broad current-version final matrix remains open."
+      "notes": "600 historical V749 narrow history/locale sequences, 3331 complete operations, exact seed 749599. Broad current V761 final gate remains open."
     },
     {
       "id": "DQA-197",
