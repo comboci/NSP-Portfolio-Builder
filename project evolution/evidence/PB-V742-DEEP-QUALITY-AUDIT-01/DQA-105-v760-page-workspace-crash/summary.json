@@ -1,0 +1,178 @@
+{
+  "sourceSha": "00144fda545f8e3c30332b0e9cccebc9cdd3b795",
+  "auditedMain": "9db47c6d9983011d38b39ed652656436df003341",
+  "version": "V760",
+  "page": {
+    "task": "DQA-105 page save crash scope",
+    "version": "V760",
+    "sourceSha": "00144fda545f8e3c30332b0e9cccebc9cdd3b795",
+    "rows": [
+      {
+        "locale": "en",
+        "scenario": "before_dispatch",
+        "beforeRevision": 4,
+        "afterRevision": 4,
+        "calls": [
+          {
+            "upstream_status": null,
+            "receipt": null
+          }
+        ],
+        "abruptBrowserClose": true,
+        "sqliteExactAfterReopen": true
+      },
+      {
+        "locale": "en",
+        "scenario": "after_real_commit",
+        "beforeRevision": 4,
+        "afterRevision": 5,
+        "calls": [
+          {
+            "upstream_status": 200,
+            "receipt": {
+              "revision": 5
+            }
+          }
+        ],
+        "abruptBrowserClose": true,
+        "sqliteExactAfterReopen": true
+      },
+      {
+        "locale": "fa",
+        "scenario": "before_dispatch",
+        "beforeRevision": 5,
+        "afterRevision": 5,
+        "calls": [
+          {
+            "upstream_status": null,
+            "receipt": null
+          }
+        ],
+        "abruptBrowserClose": true,
+        "sqliteExactAfterReopen": true
+      },
+      {
+        "locale": "fa",
+        "scenario": "after_real_commit",
+        "beforeRevision": 5,
+        "afterRevision": 6,
+        "calls": [
+          {
+            "upstream_status": 200,
+            "receipt": {
+              "revision": 6
+            }
+          }
+        ],
+        "abruptBrowserClose": true,
+        "sqliteExactAfterReopen": true
+      }
+    ],
+    "sqliteIntegrity": "ok",
+    "nativeDialogs": [],
+    "pageErrors": []
+  },
+  "workspace": {
+    "task": "DQA-105 partial",
+    "version": "V760",
+    "sourceSha": "00144fda545f8e3c30332b0e9cccebc9cdd3b795",
+    "scope": "Abrupt browser process close while pending real project save before dispatch and after server commit before receipt; committed state protected. Unacknowledged pre-dispatch user draft not promised durable; recovery of unsaved drafts is separate and not tested.",
+    "observations": [
+      {
+        "locale": "en",
+        "scenario": "pre_dispatch_browser_close",
+        "calls": [
+          {
+            "method": "PUT",
+            "upstream_status": null,
+            "response": null
+          }
+        ],
+        "beforeRevision": 1,
+        "afterRevision": 1,
+        "beforeProjectCount": 1,
+        "afterProjectCount": 1,
+        "abruptBrowserClose": true,
+        "reopenExact": true,
+        "sqliteIntegrity": "ok",
+        "sqliteBeforeDigest": "bcce8db400d4c1b760914a2bad8c014d00a01b4a922b137b37d3089182b7bc3c",
+        "sqliteAfterDigest": "bcce8db400d4c1b760914a2bad8c014d00a01b4a922b137b37d3089182b7bc3c"
+      },
+      {
+        "locale": "en",
+        "scenario": "post_commit_browser_close",
+        "calls": [
+          {
+            "method": "PUT",
+            "upstream_status": 200,
+            "response": {
+              "revision": 2
+            }
+          }
+        ],
+        "beforeRevision": 1,
+        "afterRevision": 2,
+        "beforeProjectCount": 1,
+        "afterProjectCount": 2,
+        "abruptBrowserClose": true,
+        "reopenExact": true,
+        "sqliteIntegrity": "ok",
+        "sqliteBeforeDigest": "bcce8db400d4c1b760914a2bad8c014d00a01b4a922b137b37d3089182b7bc3c",
+        "sqliteAfterDigest": "f8f4de92925fb2d7e9b04fafbf0a77496d05d565af8023960e2f7c43d2501e04"
+      },
+      {
+        "locale": "fa",
+        "scenario": "pre_dispatch_browser_close",
+        "calls": [
+          {
+            "method": "PUT",
+            "upstream_status": null,
+            "response": null
+          }
+        ],
+        "beforeRevision": 2,
+        "afterRevision": 2,
+        "beforeProjectCount": 2,
+        "afterProjectCount": 2,
+        "abruptBrowserClose": true,
+        "reopenExact": true,
+        "sqliteIntegrity": "ok",
+        "sqliteBeforeDigest": "f8f4de92925fb2d7e9b04fafbf0a77496d05d565af8023960e2f7c43d2501e04",
+        "sqliteAfterDigest": "f8f4de92925fb2d7e9b04fafbf0a77496d05d565af8023960e2f7c43d2501e04"
+      },
+      {
+        "locale": "fa",
+        "scenario": "post_commit_browser_close",
+        "calls": [
+          {
+            "method": "PUT",
+            "upstream_status": 200,
+            "response": {
+              "revision": 3
+            }
+          }
+        ],
+        "beforeRevision": 2,
+        "afterRevision": 3,
+        "beforeProjectCount": 2,
+        "afterProjectCount": 3,
+        "abruptBrowserClose": true,
+        "reopenExact": true,
+        "sqliteIntegrity": "ok",
+        "sqliteBeforeDigest": "f8f4de92925fb2d7e9b04fafbf0a77496d05d565af8023960e2f7c43d2501e04",
+        "sqliteAfterDigest": "323ac8a119f1d2bf4f8702ed3bf8ec676c26381fead550ab71783ff95690be18"
+      }
+    ],
+    "photos": {
+      "en-post_commit_browser_close-reopened.png": "5274ba4ac65bd1bdee490605d09c68720656fdb64445da00e9dfcb3e78288cb5",
+      "fa-pre_dispatch_browser_close-pending.png": "5fb2aaaf5df3d89654d7da738ef0f3a5dcc6a6120a212d97c4163d2aa0ad4430",
+      "en-pre_dispatch_browser_close-reopened.png": "92671f9a5237c40e9229a6c9d8e83cb7d67d6f10bf2d65ef49511ee2c85dbd15",
+      "fa-pre_dispatch_browser_close-reopened.png": "23a7c82a8df77bcd4a49b6b6d894d23f586198d561bc761e34771ba0ee4c614d",
+      "fa-post_commit_browser_close-reopened.png": "25f762783204db3196e60156c22b9e733b62338280e454eeca95de8627573748",
+      "fa-post_commit_browser_close-pending.png": "d464ff8e5a2401b700691f51b11f4820dc6bba7385aec064ea03d5de7f7f03f2",
+      "en-pre_dispatch_browser_close-pending.png": "9bb82f5f19b7512f916314f6a5f26fb64cc7f79a59bca9cfebd743d55c5bb19a",
+      "en-post_commit_browser_close-pending.png": "6e04fd958df8633762bebad0271a4857cf8150f5ef762bc85f8e3d4ac25c5ffc"
+    }
+  },
+  "scope": "Eight real isolated Chromium abrupt browser process-close scenarios while page or workspace PUT pending, before request dispatch and after actual server commit but before browser receipt, EN/FA. Exact persisted SQLite revision/model/project rows and after-reopen state. No duplicate writes, no committed-data loss. Unsent drafts are not promised durable and separate recovery/Autosave acceptance remains. Playwright interception callback cancellation messages are expected when deliberately destroying its unresolved route, not product JS exceptions; both scripts exited 0."
+}

@@ -1,0 +1,61 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+PASS {'locale': 'en', 'scenario': 'pre_dispatch_browser_close', 'calls': [{'method': 'PUT', 'upstream_status': None, 'response': None}], 'beforeRevision': 1, 'afterRevision': 1, 'beforeProjectCount': 1, 'afterProjectCount': 1, 'abruptBrowserClose': True, 'reopenExact': True, 'sqliteIntegrity': 'ok', 'sqliteBeforeDigest': 'bcce8db400d4c1b760914a2bad8c014d00a01b4a922b137b37d3089182b7bc3c', 'sqliteAfterDigest': 'bcce8db400d4c1b760914a2bad8c014d00a01b4a922b137b37d3089182b7bc3c'}
+Task was destroyed but it is pending!
+task: <Task pending name='Task-47' coro=<Page._on_route() running at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_page.py:308> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[Connection.dispatch.<locals>._done_callback() at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py:539]>
+PASS {'locale': 'en', 'scenario': 'post_commit_browser_close', 'calls': [{'method': 'PUT', 'upstream_status': 200, 'response': {'revision': 2}}], 'beforeRevision': 1, 'afterRevision': 2, 'beforeProjectCount': 1, 'afterProjectCount': 2, 'abruptBrowserClose': True, 'reopenExact': True, 'sqliteIntegrity': 'ok', 'sqliteBeforeDigest': 'bcce8db400d4c1b760914a2bad8c014d00a01b4a922b137b37d3089182b7bc3c', 'sqliteAfterDigest': 'f8f4de92925fb2d7e9b04fafbf0a77496d05d565af8023960e2f7c43d2501e04'}
+PASS {'locale': 'fa', 'scenario': 'pre_dispatch_browser_close', 'calls': [{'method': 'PUT', 'upstream_status': None, 'response': None}], 'beforeRevision': 2, 'afterRevision': 2, 'beforeProjectCount': 2, 'afterProjectCount': 2, 'abruptBrowserClose': True, 'reopenExact': True, 'sqliteIntegrity': 'ok', 'sqliteBeforeDigest': 'f8f4de92925fb2d7e9b04fafbf0a77496d05d565af8023960e2f7c43d2501e04', 'sqliteAfterDigest': 'f8f4de92925fb2d7e9b04fafbf0a77496d05d565af8023960e2f7c43d2501e04'}
+PASS {'locale': 'fa', 'scenario': 'post_commit_browser_close', 'calls': [{'method': 'PUT', 'upstream_status': 200, 'response': {'revision': 3}}], 'beforeRevision': 2, 'afterRevision': 3, 'beforeProjectCount': 2, 'afterProjectCount': 3, 'abruptBrowserClose': True, 'reopenExact': True, 'sqliteIntegrity': 'ok', 'sqliteBeforeDigest': 'f8f4de92925fb2d7e9b04fafbf0a77496d05d565af8023960e2f7c43d2501e04', 'sqliteAfterDigest': '323ac8a119f1d2bf4f8702ed3bf8ec676c26381fead550ab71783ff95690be18'}
+Exception in callback Connection.dispatch.<locals>._done_callback(<Task cancell..._page.py:294>>) at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py:539
+handle: <Handle Connection.dispatch.<locals>._done_callback(<Task cancell..._page.py:294>>) at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py:539>
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 540, in _done_callback
+    exc = future.exception()
+          ^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_page.py", line 308, in _on_route
+    handled = await route_handler.handle(route)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_helper.py", line 442, in handle
+    return await self._handle_internal(route)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_helper.py", line 484, in _handle_internal
+    return await handled_future
+           ^^^^^^^^^^^^^^^^^^^^
+asyncio.exceptions.CancelledError
+Exception in callback Connection.dispatch.<locals>._done_callback(<Task cancell..._page.py:294>>) at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py:539
+handle: <Handle Connection.dispatch.<locals>._done_callback(<Task cancell..._page.py:294>>) at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py:539>
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 540, in _done_callback
+    exc = future.exception()
+          ^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_page.py", line 308, in _on_route
+    handled = await route_handler.handle(route)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_helper.py", line 442, in handle
+    return await self._handle_internal(route)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_helper.py", line 484, in _handle_internal
+    return await handled_future
+           ^^^^^^^^^^^^^^^^^^^^
+asyncio.exceptions.CancelledError
+Exception in callback Connection.dispatch.<locals>._done_callback(<Task cancell..._page.py:294>>) at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py:539
+handle: <Handle Connection.dispatch.<locals>._done_callback(<Task cancell..._page.py:294>>) at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py:539>
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 540, in _done_callback
+    exc = future.exception()
+          ^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_page.py", line 308, in _on_route
+    handled = await route_handler.handle(route)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_helper.py", line 442, in handle
+    return await self._handle_internal(route)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_helper.py", line 484, in _handle_internal
+    return await handled_future
+           ^^^^^^^^^^^^^^^^^^^^
+asyncio.exceptions.CancelledError

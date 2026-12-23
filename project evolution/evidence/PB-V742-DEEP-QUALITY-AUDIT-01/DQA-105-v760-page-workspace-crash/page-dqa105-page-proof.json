@@ -1,0 +1,70 @@
+{
+  "task": "DQA-105 page save crash scope",
+  "version": "V760",
+  "sourceSha": "00144fda545f8e3c30332b0e9cccebc9cdd3b795",
+  "rows": [
+    {
+      "locale": "en",
+      "scenario": "before_dispatch",
+      "beforeRevision": 4,
+      "afterRevision": 4,
+      "calls": [
+        {
+          "upstream_status": null,
+          "receipt": null
+        }
+      ],
+      "abruptBrowserClose": true,
+      "sqliteExactAfterReopen": true
+    },
+    {
+      "locale": "en",
+      "scenario": "after_real_commit",
+      "beforeRevision": 4,
+      "afterRevision": 5,
+      "calls": [
+        {
+          "upstream_status": 200,
+          "receipt": {
+            "revision": 5
+          }
+        }
+      ],
+      "abruptBrowserClose": true,
+      "sqliteExactAfterReopen": true
+    },
+    {
+      "locale": "fa",
+      "scenario": "before_dispatch",
+      "beforeRevision": 5,
+      "afterRevision": 5,
+      "calls": [
+        {
+          "upstream_status": null,
+          "receipt": null
+        }
+      ],
+      "abruptBrowserClose": true,
+      "sqliteExactAfterReopen": true
+    },
+    {
+      "locale": "fa",
+      "scenario": "after_real_commit",
+      "beforeRevision": 5,
+      "afterRevision": 6,
+      "calls": [
+        {
+          "upstream_status": 200,
+          "receipt": {
+            "revision": 6
+          }
+        }
+      ],
+      "abruptBrowserClose": true,
+      "sqliteExactAfterReopen": true
+    }
+  ],
+  "sqliteIntegrity": "ok",
+  "nativeDialogs": [],
+  "pageErrors": []
+}
