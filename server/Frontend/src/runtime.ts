@@ -41,9 +41,9 @@ export class PortfolioRuntime {
    error:text=>this.startupNotifications.push({kind:'error',text}),
    info:text=>this.startupNotifications.push({kind:'info',text}),
    success:text=>this.startupNotifications.push({kind:'success',text})};
-  this.body.className='pb-runtime-body';this.body.dataset.pbRuntimeHost='';this.body.dir='rtl';this.body.tabIndex=-1;
+  this.body.className='pb-runtime-body';this.body.dataset.pbRuntimeHost='';this.body.dir=isEnglish()?'ltr':'rtl';this.body.lang=isEnglish()?'en':'fa';this.body.tabIndex=-1;
   this.source.className='pb-source pb-engine-source pb-imperative';this.head.className='pb-source';
-  this.reactHost.dataset.pbReactRoot='';this.portals.dataset.pbReactRoot='';this.portals.className='pb-portals';
+  this.reactHost.dataset.pbReactRoot='';this.portals.dataset.pbReactRoot='';this.portals.className='pb-portals';this.portals.dir=this.body.dir;this.portals.lang=this.body.lang;
   this.printHost.className='pb-print-host';this.body.append(this.head,this.source,this.reactHost,this.portals,this.printHost);shadow.append(this.body);
   const template=document.createElement('template');template.innerHTML=markup; // Release-owned static skeleton only.
   this.source.append(template.content.cloneNode(true));

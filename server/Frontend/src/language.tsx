@@ -1934,10 +1934,12 @@ export function LanguageSettings(){
   </select>
  </label>;
 }
-export function useLanguage(host:HTMLElement,portals:HTMLElement){
+export function useLanguage(host:HTMLElement,portals:HTMLElement,standalone=false){
  const en=useSyncExternalStore(subscribe,()=>english);
  useLayoutEffect(()=>{
   for(const node of [host,portals]){node.dir=en?'ltr':'rtl';node.lang=en?'en':'fa';}
+  // Do not alter the embedding application's document locale.
+  if(standalone){host.ownerDocument.documentElement.dir=en?'ltr':'rtl';host.ownerDocument.documentElement.lang=en?'en':'fa';}
   const shortcut=(e:KeyboardEvent)=>{
    if(host.classList.contains('pb-runtime-body')&&!e.composedPath().includes(host)&&!e.composedPath().includes(portals)&&e.target!==document.body)return;
    if(!e.defaultPrevented&&!e.isComposing&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&e.altKey&&e.shiftKey&&e.code==='KeyL'){
@@ -1948,7 +1950,7 @@ export function useLanguage(host:HTMLElement,portals:HTMLElement){
   root.addEventListener('keydown',shortcut as EventListener,true);
   const dispose=translateTools(host,en);
   return ()=>{dispose?.();root.removeEventListener('keydown',shortcut as EventListener,true);};
- },[host,portals,en]);
+ },[host,portals,en,standalone]);
  return en;
 }
 

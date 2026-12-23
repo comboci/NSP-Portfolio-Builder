@@ -1,6 +1,9 @@
 import {t,isEnglish} from './language';
 import {mountPortfolio} from './index';
 
+// Apply the saved UI locale before the asynchronous session request or runtime mount.
+document.documentElement.dir=isEnglish()?'ltr':'rtl';
+document.documentElement.lang=isEnglish()?'en':'fa';
 const container=document.getElementById('portfolio-root');
 if(!(container instanceof HTMLElement))throw Error('Missing Portfolio mount container.');
 const mode=document.querySelector<HTMLMetaElement>('meta[name=nsp-persistence-mode]')?.content;
