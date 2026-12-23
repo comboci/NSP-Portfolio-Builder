@@ -1189,6 +1189,26 @@ function pbSetCopiedNamedRecord(kind,clone,source,trustSourceName){
  clone.name=raw+pbNamedCopySuffix;
  clone.pbDefaultName={id:clone.id,kind,v:2,base,ordinal,copies};
 }
+// Explicit provenance for a newly generated continuation; the persisted
+// project/page title stays canonical and authored base names are not translated.
+const pbFlowPageSuffix=' — ادامه ';
+function pbSetFlowPageName(page,source,ordinal){
+ const base=String(source.title||'صفحه'),sourceMarker=source.pbDefaultName;
+ const validBase=[1,2].includes(sourceMarker?.v)&&pbEnglishDefaultName('page',source.id,base,sourceMarker);
+ page.title=base+pbFlowPageSuffix+ordinal;
+ page.pbDefaultName={id:page.id,kind:'page',v:4,base,ordinal,
+  ...(validBase?{baseId:source.id,baseMarker:v13Copy(sourceMarker)}:{})};
+}
+function pbEnglishFlowPageName(id,raw,marker){
+ if(typeof id!=='string'||!id||marker?.id!==id||marker.kind!=='page'||marker.v!==4||
+    typeof marker.base!=='string'||!marker.base||!Number.isSafeInteger(marker.ordinal)||marker.ordinal<2||
+    raw!==marker.base+pbFlowPageSuffix+marker.ordinal)return null;
+ const stored=marker.baseMarker;
+ const base=[1,2].includes(stored?.v)
+  ?pbEnglishDefaultName('page',marker.baseId,marker.base,stored)??marker.base
+  :marker.base;
+ return base+' — Continuation '+marker.ordinal;
+}
 function pbEnglishDefaultName(kind,id,raw,marker){
  if(kind==='project'&&typeof id==='string'&&id&&marker?.id===id&&marker.kind===kind&&
     marker.v===3&&marker.seed==='empty-workspace-root'&&raw==='پورتفولیوی NSP')return 'NSP Portfolio';
@@ -1199,6 +1219,8 @@ function pbEnglishDefaultName(kind,id,raw,marker){
   if(copy)return (copy.ordinal===null?copy.base:pbDefaultNameLabels[kind].en+' '+copy.ordinal)+' (Copy)'.repeat(copy.copies);
  }
  if(kind==='page'){
+  const flow=pbEnglishFlowPageName(id,raw,marker);
+  if(flow)return flow;
   const copy=pbPageCopyName(id,raw,marker);
   if(copy)return (copy.ordinal===null?copy.base:'Page '+copy.ordinal)+' — Copy'.repeat(copy.copies);
  }

@@ -335,7 +335,7 @@
     if(existing)target=page.visualObjects.find(o=>o.flowContinuationId===flowId);
     else{
      target=page.visualObjects[prototypeIndex];
-     page.title=String(source.title||'صفحه')+' — ادامه '+(i+1);
+     pbSetFlowPageName(page,source,i+1);
     }
     if(!target||target.type!=='text')throw Error('کادر متن ادامه وجود ندارد.');
     // Existing automatic continuations are verified above. Match the frame
