@@ -2529,7 +2529,7 @@
       "id": "DQA-094",
       "mother": "M10",
       "title": "Save As",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2537,10 +2537,14 @@
       "batch": 19,
       "acceptance_criteria": "کپی مستقل، مالکیت و داده منبع محفوظ",
       "parent_scope_overlap": "I18N-FR-041..060,161..170",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-094-v767-project-copy/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-094-v767-project-copy/copy-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-094-v767-project-copy/visual-index.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
+      "notes": "Actual V767 existing project Copy is Save As equivalent, not a literal Save As control. New project and portfolio IDs, intentionally workspace-local page object IDs retained, exact initial payload; edit clone only in FA, source unchanged and reload exact with scoped SQLite composite identity. First harness assumed non-null PagePayload after copy; actual compacted rows had null PagePayload and exact authoritative workspace model, corrected read-only fallback. No JS/native errors."
     },
     {
       "id": "DQA-095",
