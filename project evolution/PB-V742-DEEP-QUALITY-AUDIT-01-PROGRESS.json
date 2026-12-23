@@ -3,23 +3,23 @@
   "status": "OPEN",
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
-  "current_source_commit": "17875fd79db42eae7a15c196cdd750e9875483f1",
-  "last_verified_main": "17875fd79db42eae7a15c196cdd750e9875483f1",
+  "current_source_commit": "b0dae215ff9bf3c21f87d8e8d2d72e46af28d3be",
+  "last_verified_main": "b0dae215ff9bf3c21f87d8e8d2d72e46af28d3be",
   "counts": {
     "registered_mothers": 20,
     "registered_microtasks": 203,
     "examined": 127,
     "PENDING": 76,
-    "IN_PROGRESS": 79,
+    "IN_PROGRESS": 78,
     "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 46,
+    "VERIFIED": 47,
     "BLOCKED": 2,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
-    "product_findings": 26,
-    "product_fixed": 26,
-    "product_verified": 26,
+    "product_findings": 27,
+    "product_fixed": 27,
+    "product_verified": 27,
     "test_harness_fixes": 25,
     "tests_passed": 144,
     "tests_failed": 0,
@@ -44,7 +44,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "F026 and DQA080 verified; DQA203 keyboard focus follow-up active then DQA081",
+  "current_task": "F027 and DQA203 verified; CI gate due; DQA081 next",
   "CI": {
     "last_verified_run": 51408111804,
     "last_verified_sha": "91cd820352dc1f58f0aeccdb334a56f16bbebbbc",
@@ -52,13 +52,13 @@
     "result": "success",
     "jobs": 3,
     "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51408111804",
-    "corrective_source_commits_since_gate": 4,
+    "corrective_source_commits_since_gate": 5,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
-    "note": "CI56 successful V761; V765 Build and 144 Node pass locally. Official CI after fifth corrective source commit or applicable phase gate."
+    "note": "CI56 successful V761; V766 Build and 144 Node pass locally. Fifth correction gate now due; dispatch official CI on exact published evidence HEAD."
   },
   "disk": {
-    "free_bytes": 1793822720
+    "free_bytes": 1628946432
   },
-  "notes": "V765 actual EN/FA smart duplicate of system-generated rectangle, repeated duplication, real context Copy/Paste at target, provenance bound to new IDs, authored name identical to default remains literal and does not acquire provenance. Actual Properties Delete, Undo/Redo and SQLite reload exact, original objects unchanged, locale independent of SQLite. Build and 144 Node tests pass. Keyboard focus interactions observed separately on V764: one fast Ctrl+C blank paste disabled, one Delete following toolbar action did not mutate. Causes not established; new follow-up DQA-203, not reported as product fix. Core DQA080 operations verified via actual menus.",
-  "last_checkpoint_utc": "2026-12-23T19:50:14.447405+00:00"
+  "notes": "V765 actual toolbar Smart Duplicate in both languages left focus on outer BODY and Delete did not remove selected copy; canvas click then Delete succeeds. V766 uses existing guarded focus restore after successful duplication. Two actual toolbar scenarios now focus canvas DIV and immediate Delete succeeds without extra click; two canvas Ctrl+C/blank Paste/Delete scenarios pass; text input Delete does not delete object; source preserved and SQLite integrity ok. 144 Node tests and Build pass. Earlier intermittent fast key copy not reproduced after actual canvas focus in EN/FA; no claim of fixing separate cause.",
+  "last_checkpoint_utc": "2026-12-23T20:00:33.295507+00:00"
 }

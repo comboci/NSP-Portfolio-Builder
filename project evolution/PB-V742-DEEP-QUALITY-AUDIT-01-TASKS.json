@@ -4937,11 +4937,13 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-196-v749-random-600/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-196-v749-random-600/random-sequences-delta-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-196-v749-random-700/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-196-v749-random-700/random-sequences-delta-proof.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-196-v749-random-700/random-sequences-delta-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-196-v749-random-800/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-196-v749-random-800/random-sequences-delta-proof.json"
       ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "700 unique historical V749 narrow history/locale sequences, 3869 completed operations. Current V763 broad gate separately remains open."
+      "notes": "800 unique historical V749 narrow history/locale sequences, 4413 completed operations. Current V766 broad gate separately remains open."
     },
     {
       "id": "DQA-197",
@@ -5074,7 +5076,7 @@
       "id": "DQA-203",
       "mother": "M16",
       "title": "Keyboard copy/delete focus after canvas selection or toolbar action",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-080",
@@ -5086,11 +5088,17 @@
       "evidence": [
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F026-v765-smart-duplicate/before-v764-copy-attempt2.log",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F026-v765-smart-duplicate/before-v764-direct-duplicate.log",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F026-v765-smart-duplicate/summary.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F026-v765-smart-duplicate/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F027-v766-keyboard-focus/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F027-v766-keyboard-focus/after-toolbar-toolbar-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F027-v766-keyboard-focus/after-keyboard-keyboard-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F027-v766-keyboard-focus/visual-index.json"
       ],
-      "finding_ids": [],
-      "verification_sha": null,
-      "notes": "V764 intermittent clipboard disabled after fast keyboard copy, Delete immediately following toolbar duplicate did not change data. Context menu copy and Properties Delete on V765 verified; specific keyboard focus cases require explicit audit. Not yet a confirmed product defect."
+      "finding_ids": [
+        "DQA-F027"
+      ],
+      "verification_sha": "b0dae215ff9bf3c21f87d8e8d2d72e46af28d3be",
+      "notes": "V765 actual toolbar Smart Duplicate in both languages left focus on outer BODY and Delete did not remove selected copy; canvas click then Delete succeeds. V766 uses existing guarded focus restore after successful duplication. Two actual toolbar scenarios now focus canvas DIV and immediate Delete succeeds without extra click; two canvas Ctrl+C/blank Paste/Delete scenarios pass; text input Delete does not delete object; source preserved and SQLite integrity ok. 144 Node tests and Build pass. Earlier intermittent fast key copy not reproduced after actual canvas focus in EN/FA; no claim of fixing separate cause."
     }
   ]
 }

@@ -941,6 +941,38 @@
       "fix_commit_sha": "17875fd79db42eae7a15c196cdd750e9875483f1",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F027",
+      "related_tasks": [
+        "DQA-203",
+        "DQA-080"
+      ],
+      "version": "V765",
+      "source_sha": "17875fd79db42eae7a15c196cdd750e9875483f1",
+      "file_line": [
+        "server/Editor/parts/scripts/editor-engine.js:261-266",
+        "server/Frontend/src/runtime.ts:102-118"
+      ],
+      "expected": "After successful Smart Duplicate selected copy retains usable editor keyboard focus; Delete works without clicking again. Text/dialog/host focus safety preserved.",
+      "observed": "Two actual V765 toolbar scenarios EN/FA focused outer BODY; keyboard Delete did not mutate selected duplicate, canvas click restores keyboard operation.",
+      "root_cause": "Smart Duplicate triggers full editor render and replaces toolbar/selected surface; no call to existing guarded editor focus restoration, so focus leaves the embedded ShadowRoot.",
+      "reproduction": "Actual toolbar Duplicate followed by Delete in EN and FA; measure document/shadow activeElement and synthetic SQLite.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F027-v766-keyboard-focus/before-toolbar-toolbar-proof.json",
+      "repair_description": "Invoke existing guarded restoreEditorKeyboardFocus only after successful Smart Duplicate commit. It checks route/workspace/interaction/host focus and unique visible canvas.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F027-v766-keyboard-focus/after-toolbar-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V766",
+        "sha": "b0dae215ff9bf3c21f87d8e8d2d72e46af28d3be",
+        "result": "V765 actual toolbar Smart Duplicate in both languages left focus on outer BODY and Delete did not remove selected copy; canvas click then Delete succeeds. V766 uses existing guarded focus restore after successful duplication. Two actual toolbar scenarios now focus canvas DIV and immediate Delete succeeds without extra click; two canvas Ctrl+C/blank Paste/Delete scenarios pass; text input Delete does not delete object; source preserved and SQLite integrity ok. 144 Node tests and Build pass. Earlier intermittent fast key copy not reproduced after actual canvas focus in EN/FA; no claim of fixing separate cause."
+      },
+      "regression": "Build 0 warnings/errors; 134 general+10 native Node tests pass.",
+      "fix_commit_sha": "b0dae215ff9bf3c21f87d8e8d2d72e46af28d3be",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
