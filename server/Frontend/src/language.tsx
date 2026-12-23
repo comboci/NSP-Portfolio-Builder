@@ -950,7 +950,8 @@ const words:Record<string,string>={
  "انتخاب رنگ پس‌زمینهٔ عنصر": "Choose object background color",
  "انتخاب رنگ متن": "Choose text color",
  "برای ویرایش متن، روی نوشتهٔ بوم دوبار کلیک کنید.": "Double-click the text on the canvas to edit it.",
- "پس از ثبت ویرایش، متن بلند به صفحات ادامه تقسیم می‌شود. متن کامل در مبدأ محفوظ است.": "After editing, long text flows onto continuation pages. The full text is kept in the original object.",
+ "متن کامل پس از ثبت در مبدأ محفوظ است. برای ساخت صفحات ادامه، فرمان تقسیم / بازآرایی متن بین صفحات را اجرا کنید.": "The full text stays in the source after saving. To create continuation pages, use Split / reflow text across pages.",
+ "متن در کادر جا نمی‌شود. پس از ثبت، برای ساخت صفحات ادامه فرمان تقسیم / بازآرایی متن را اجرا کنید.": "Text does not fit the frame. After saving, use Split / reflow text to create continuation pages.",
  "Tracking فقط روی دنباله‌های لاتین است و اتصال حروف فارسی تغییر نمی‌کند.": "Tracking only affects Latin text. Persian letter joining is unchanged.",
  "گام Baseline در همین کادر (۰ خاموش)": "Baseline step in this text box (0 = off)",
  "فاصلهٔ حروف لاتین (px)": "Latin letter spacing (px)",
@@ -2679,7 +2680,8 @@ function translateTools(host:HTMLElement,en:boolean){
    const value=el.textContent;
    const messages=[
     ['ابتدا بخشی از متن را انتخاب کنید.','Select part of the text first.'],
-    ['استایل ثبت موقت شد؛ Ctrl+Enter برای اعمال.','Style staged. Press Ctrl+Enter to apply.']
+    ['استایل ثبت موقت شد؛ Ctrl+Enter برای اعمال.','Style staged. Press Ctrl+Enter to apply.'],
+    ['متن در کادر جا نمی‌شود. پس از ثبت، برای ساخت صفحات ادامه فرمان تقسیم / بازآرایی متن را اجرا کنید.','Text does not fit the frame. After saving, use Split / reflow text to create continuation pages.']
    ] as const;
    for(const [fa,english] of messages){
     const desired=pair(value,fa,english,fa);

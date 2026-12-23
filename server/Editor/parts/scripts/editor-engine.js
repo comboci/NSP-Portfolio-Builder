@@ -3005,7 +3005,7 @@
   }
 
   // Overflow is advisory while the native textarea owns caret and IME.
-  // Existing Text Flow still commits the full manuscript and paginates on save.
+  // Save keeps the full manuscript; the explicit reflow command paginates it.
   function v233CheckInlineOverflow(edit,delay=180){
     if(!edit||edit.context?.type!=='page'||edit.composing||!V.textFlow?.split)return;
     if(edit.flowTimer)clearTimeout(edit.flowTimer);
@@ -3018,7 +3018,10 @@
         ge07Synchronize(edit);
         const doc=documentFor(edit.context),frame=doc.objects.find(o=>objectToken(o)===edit.token)||current;
         const parts=V.textFlow.split(edit.input.value,{...frame,geTextRuns:edit.runs||[],geFlowRuns:undefined},doc.style);
-        if(parts.length>1&&edit.status)edit.status.textContent='متن در کادر جا نمی‌شود؛ پس از ثبت، به صفحهٔ ادامه تقسیم می‌شود.';
+        if(parts.length>1&&edit.status){
+          const fa='متن در کادر جا نمی‌شود. پس از ثبت، برای ساخت صفحات ادامه فرمان تقسیم / بازآرایی متن را اجرا کنید.',en='Text does not fit the frame. After saving, use Split / reflow text to create continuation pages.';
+          edit.status.textContent=V.ui?.recoveryText?.(fa,en)??fa;
+        }
       }catch(error){
         if(edit.status)edit.status.textContent='متن هنوز در ویرایشگر محفوظ است: '+String(error.message||error);
       }

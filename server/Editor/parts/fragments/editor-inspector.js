@@ -409,7 +409,7 @@
     out+='</section>'+propertyTabPanel('specific')+ge07ParagraphPanel(c,o,off)+gePaintPanel(c,o,off);
     if(o.type==='text'){
       out+='<button type="button" class="btn v228-flow-button" data-v13-action="reflow-text" '+disabled+'>تقسیم / بازآرایی متن بین صفحات</button>'+
-        '<p class="muted">پس از ثبت ویرایش، متن بلند به صفحات ادامه تقسیم می‌شود. متن کامل در مبدأ محفوظ است.</p>';
+        '<p class="muted">متن کامل پس از ثبت در مبدأ محفوظ است. برای ساخت صفحات ادامه، فرمان تقسیم / بازآرایی متن بین صفحات را اجرا کنید.</p>';
       if(V.textFlow?.needsResume?.(c,o.id))out+='<p class="muted">متن کامل بدون ادامهٔ متصل است. برای جلوگیری از تکرار ناخواسته، تقسیم تازه فقط با فرمان صریح بالا انجام می‌شود.</p>';
       if(V.textFlow?.hasContinuations?.(c,o.id)){
         out+='<button type="button" class="btn" data-v13-action="detach-text-flow" '+disabled+'>حفظ صفحات ادامه به‌صورت مستقل</button>';
