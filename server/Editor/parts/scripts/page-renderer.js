@@ -426,7 +426,7 @@
   };
   paper = function (p, index) { return V.renderDocument(p,index); };
   preview = function () {
-    return '<h2 class="no-print">پیش‌نمایش کل سند — Version '+V.appVersion+'</h2><div class="toolbar no-print"><button class="btn primary" onclick="printAll()">چاپ / ذخیره PDF</button></div><p class="muted no-print">چیدمان، اندازه و عناصر صفحه از همان موتور طراح نمایش داده می‌شوند. برای خروجی PDF، مقیاس چاپ را روی ۱۰۰٪ بگذارید و سربرگ و پابرگ مرورگر را خاموش کنید.</p><div class="v13-preview-list print-zone">'+(state.pages || []).map(function (p,i) { return paper(p,i+1); }).join('')+'</div>';
+    return '<h2 class="no-print" data-pb-print-document-version="'+V.appVersion+'">پیش‌نمایش کل سند — نسخه '+V.appVersion+'</h2><div class="toolbar no-print"><button class="btn primary" onclick="printAll()">چاپ / ذخیره PDF</button></div><p class="muted no-print" data-pb-print-document-guide>چیدمان، اندازه و عناصر صفحه از همان موتور طراح نمایش داده می‌شوند. برای خروجی PDF، مقیاس چاپ را روی ۱۰۰٪ بگذارید و سربرگ و پابرگ مرورگر را خاموش کنید.</p><div class="v13-preview-list print-zone" data-pb-print-document-preview>'+(state.pages || []).map(function (p,i) { return paper(p,i+1); }).join('')+'</div>';
   };
   printAll = function (printSnapshot,pages=state.pages) {
     if (V.printPending) return false;

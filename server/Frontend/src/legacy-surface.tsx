@@ -163,7 +163,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   return <Select ref={ref} id={visibleId} aria-label={title} disabled={node.disabled} showSearch optionFilterProp="label" mode={node.multiple?'multiple':undefined}
    value={node.multiple?[...node.selectedOptions].map(x=>x.value):node.value} style={{minWidth:100,width:'100%'}}
    options={[...node.options].map(o=>({value:o.value,label:node.hasAttribute('data-v20-layer-destination')?layerDestinationLabel(o):node.dataset.nspEntryField==='assetId'&&o.value===''?t('— بدون تصویر —'):(node.hasAttribute('data-nsp-image-control')&&o.hasAttribute('data-pb-system-image-logo')||node.dataset.v13Property==='map.hotelContext'&&o.hasAttribute('data-pb-system-map-control-name'))?systemDataControlDisplay(o.text):isEnglish()&&node.hasAttribute('data-ge04-component-version')&&/^\d+$/.test(o.value)&&(o.dataset.pbRevisionState==='current'||o.dataset.pbRevisionState==='archived')?
-    'v'+o.value+(o.dataset.pbRevisionState==='archived'?' · Archived':' · Current'):isEnglish()&&node.hasAttribute('data-ge09-filter')&&Object.hasOwn(diagnosticsLabels,o.value)?diagnosticsLabels[o.value]:node.hasAttribute('data-ge09-scan-page')?(!o.value?t(o.text):isEnglish()?(o.dataset.ge09PageOptionEn??o.text):o.text):node.matches('[onchange*="v82SetPrintOption"],[onchange*="V13.media.adjust"],[onchange*="V13.media.fit"],[data-ge09-filter],[data-ge08-field="preset"],[data-nsp-page-number-visibility],[data-work-download-scope],[data-v18-style-property="writingDirection"]')?t(o.text):o.text,disabled:o.disabled||o.hidden}))} onChange={commit}/>;
+    'v'+o.value+(o.dataset.pbRevisionState==='archived'?' · Archived':' · Current'):isEnglish()&&node.hasAttribute('data-ge09-filter')&&Object.hasOwn(diagnosticsLabels,o.value)?diagnosticsLabels[o.value]:node.hasAttribute('data-ge09-scan-page')?(!o.value?t(o.text):isEnglish()?(o.dataset.ge09PageOptionEn??o.text):o.text):node.matches('[data-pb-print-option],[onchange*="V13.media.adjust"],[onchange*="V13.media.fit"],[data-ge09-filter],[data-ge08-field="preset"],[data-nsp-page-number-visibility],[data-work-download-scope],[data-v18-style-property="writingDirection"]')?t(o.text):o.text,disabled:o.disabled||o.hidden}))} onChange={commit}/>;
  }
  if(node instanceof HTMLTextAreaElement)return <Input.TextArea ref={ref} dir={node.matches('textarea[data-v13-property="pathData"]')?'ltr':undefined} defaultValue={originalText()} disabled={node.disabled} readOnly={node.readOnly} rows={node.rows||3} maxLength={node.maxLength>0?node.maxLength:undefined} placeholder={t(node.placeholder)} aria-label={title} onChange={e=>textInput(e.target.value)} onBlur={()=>runtime.fire(node,'change')} onKeyDown={keyboard} onKeyUp={keyboard}/>;
  if(!(node instanceof HTMLInputElement))return null;
@@ -173,7 +173,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
  const common={id:visibleId,disabled:node.disabled,readOnly:node.readOnly,placeholder:t(node.placeholder),'aria-label':title,onKeyDown:keyboard,onKeyUp:keyboard,onClick:(event:React.MouseEvent)=>{event.stopPropagation();runtime.fire(node,'click',undefined,event.nativeEvent);}};
  // The canvas inspector consumes the map checkbox's authoritative DOM change.
  // React's delegated checkbox change may be retargeted away in the embedded editor.
- if(node.type==='checkbox'&&node.dataset.v13Property?.startsWith('map.'))
+ if(node.type==='checkbox'&&(node.dataset.v13Property?.startsWith('map.')||node.dataset.pbPrintOption==='bleedEnabled'))
   return <Checkbox ref={ref} checked={node.checked} disabled={node.disabled} aria-label={title} onClick={event=>{event.stopPropagation();runtime.fire(node,'change',!node.checked);}}/>;
  if(node.type==='checkbox')return <Checkbox ref={ref} checked={node.checked} disabled={node.disabled} aria-label={title} onChange={()=>runtime.fire(node,'click')}/>;
  // The visual and hidden original radio groups must not share an HTML name:
@@ -430,10 +430,19 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
   }
   if(isEnglish()&&parent instanceof HTMLElement&&parent.matches('.v223-pf-tree :is(.v272-pf-name,.v225-page-link > span)[data-pb-default-name-en]'))return parent.dataset.pbDefaultNameEn??value;
   if(parent instanceof HTMLElement&&parent.matches('.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]'))return portfolioPageCount(parent.dataset.pbPortfolioPageCount)??value;
-  if(isEnglish()&&parent instanceof HTMLElement&&parent.matches('#v82-preflight-results > strong[data-v82-error-count][data-v82-warning-count]')){
+  if(parent instanceof HTMLElement&&parent.matches('#v82-preflight-results > strong[data-v82-error-count][data-v82-warning-count]')){
    const errors=Number(parent.dataset.v82ErrorCount),warnings=Number(parent.dataset.v82WarningCount);
-   if(Number.isSafeInteger(errors)&&Number.isSafeInteger(warnings))return 'Print preflight: '+errors+(errors===1?' error, ':' errors, ')+warnings+(warnings===1?' warning':' warnings');
+   if(Number.isSafeInteger(errors)&&Number.isSafeInteger(warnings)){
+    if(isEnglish())return 'Print preflight: '+errors+(errors===1?' error, ':' errors, ')+warnings+(warnings===1?' warning':' warnings');
+    const format=new Intl.NumberFormat('fa');
+    return 'پیش‌بررسی چاپ: '+format.format(errors)+' خطا و '+format.format(warnings)+' هشدار';
+   }
   }
+  if(parent instanceof HTMLElement&&parent.hasAttribute('data-pb-print-document-version')){
+   const version=parent.dataset.pbPrintDocumentVersion??'';
+   if(/^\d+$/.test(version))return isEnglish()?'Preview entire document — Version '+version:'پیش‌نمایش کل سند — نسخه '+new Intl.NumberFormat('fa',{useGrouping:false}).format(Number(version));
+  }
+  if(parent?.matches('.v82-preflight p,[data-pb-print-document-guide]'))return t(value.trim());
   const printReport=parent?.closest<HTMLElement>('[data-ge10-print-report]');
   if(!isEnglish()&&parent instanceof HTMLElement&&printReport){
    const number=new Intl.NumberFormat('fa');
@@ -615,6 +624,14 @@ export function NodeView({node,runtime}:{node:Node;runtime:PortfolioRuntime}):Re
    return <div role="status" aria-atomic="true"><Alert type="error" role="presentation" showIcon message={isEnglish()?'Could not load the file: '+message:label}/></div>;
   }
   return <div role="status" aria-atomic="true"><Typography.Paragraph className={retainedPresentation('pb-section',node)}>{t(label)}</Typography.Paragraph></div>;
+ }
+ if(node.id==='v82-preflight-results'&&node.textContent?.trim()){
+  const summary=node.querySelector<HTMLElement>(':scope > strong[data-v82-error-count][data-v82-warning-count]');
+  const errors=summary?Number(summary.dataset.v82ErrorCount):NaN,warnings=summary?Number(summary.dataset.v82WarningCount):NaN;
+  const failure=node.textContent.startsWith('پیش‌بررسی کامل نشد:');
+  const tone=failure||errors>0?'error':warnings>0?'warning':errors===0&&warnings===0?'success':'info';
+  const message=summary?children:failure&&isEnglish()?'Preflight could not finish: '+node.textContent.slice('پیش‌بررسی کامل نشد:'.length).trim():t(node.textContent.trim());
+  return <Alert type={tone} role="status" showIcon message={message}/>;
  }
  if(node.hasAttribute('data-ge10-print-report')){
   const errors=Number(node.dataset.ge10Errors),warnings=Number(node.dataset.ge10Warnings);

@@ -353,7 +353,11 @@
  }
  let reportToken=0;
  window.v82RunPreflight=async function(){
-  const token=++reportToken,root=document.querySelector('#app .print-zone'),pages=state.pages||[];
+  // React reparents the actual print surface outside the legacy #app node.
+  // Select only the route-owned document preview within this scoped runtime,
+  // never the frozen output snapshot or another mounted preview.
+  const token=++reportToken,roots=document.querySelectorAll('[data-pb-print-document-preview]'),
+   root=tab==='preview'&&roots.length===1?roots[0]:null,pages=state.pages||[];
   const report=document.getElementById('v82-preflight-results');
   if(report)report.textContent='در حال بررسی فونت‌ها و طرح چاپ…';
   const context=printContext();
@@ -375,19 +379,19 @@
  const oldPreview=preview;
  preview=function(){
   const config=options();
-  const select=(key,values,chosen)=>'<select onchange="v82SetPrintOption(\''+key+'\',this.value)">'+
+  const select=(key,values,chosen,caption)=>'<select data-pb-print-option="'+key+'" aria-label="'+caption+'" onchange="window.v82SetPrintOption(\''+key+'\',this.value)">'+
    values.map(([value,title])=>'<option value="'+value+'" '+(value===chosen?'selected':'')+'>'+title+'</option>').join('')+'</select>';
-  const number=(key,value,max)=>'<input type="number" min="0" max="'+max+'" step="1" value="'+value+'" onchange="v82SetPrintOption(\''+key+'\',this.value)">';
+  const number=(key,value,max,caption)=>'<input data-pb-print-option="'+key+'" aria-label="'+caption+'" type="number" min="0" max="'+max+'" step="1" value="'+value+'" onchange="window.v82SetPrintOption(\''+key+'\',this.value)">';
   const setup='<section class="panel no-print v82-preflight"><h3>پیش‌بررسی چاپ حرفه‌ای و PDF مرورگر</h3>'+
-   '<div class="toolbar"><label>اندازه کاغذ <select onchange="v82SetPrintOption(\'paper\',this.value)">'+
+   '<div class="toolbar"><label>اندازه کاغذ <select data-pb-print-option="paper" aria-label="اندازه کاغذ" onchange="window.v82SetPrintOption(\'paper\',this.value)">'+
    ['A4','A5','A3'].map(x=>'<option value="'+x+'" '+(config.paper===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label>'+
-   '<label>حاشیهٔ امن چاپ (میلی‌متر) <input type="number" min="0" max="30" step="1" value="'+config.safeMarginMm+'" onchange="v82SetPrintOption(\'safeMarginMm\',this.value)"></label>'+
-   '<label>هدف کیفیت تصویر '+select('qualityDpi',[[150,'150 DPI'],[200,'200 DPI'],[300,'300 DPI']],config.qualityDpi)+'</label>'+
-   '<label>جهت فیزیکی پانچ (داخل خط برش) '+select('binderSide',[['none','خاموش'],['left','چپ'],['right','راست'],['top','بالا'],['bottom','پایین']],config.binderSide)+'</label>'+
-   '<label>فاصلهٔ پانچ (میلی‌متر) '+number('binderClearanceMm',config.binderClearanceMm,50)+'</label>'+
-   '<label><input type="checkbox" '+(config.bleedEnabled?'checked':'')+' onchange="v82SetPrintOption(\'bleedEnabled\',this.checked)"> بزرگ‌تر کردن برگه با امتداد رنگ تخت</label>'+
-   '<label>اضافه‌برش از هر لبه (میلی‌متر) '+number('bleedMm',config.bleedMm,20)+'</label>'+
-   '<button type="button" class="btn primary" onclick="v82RunPreflight()">بررسی خطاهای چاپ</button></div>'+
+   '<label>حاشیهٔ امن چاپ (میلی‌متر) <input data-pb-print-option="safeMarginMm" aria-label="حاشیهٔ امن چاپ (میلی‌متر)" type="number" min="0" max="30" step="1" value="'+config.safeMarginMm+'" onchange="window.v82SetPrintOption(\'safeMarginMm\',this.value)"></label>'+
+   '<label>هدف کیفیت تصویر '+select('qualityDpi',[[150,'150 DPI'],[200,'200 DPI'],[300,'300 DPI']],config.qualityDpi,'هدف کیفیت تصویر')+'</label>'+
+   '<label>جهت فیزیکی پانچ (داخل خط برش) '+select('binderSide',[['none','خاموش'],['left','چپ'],['right','راست'],['top','بالا'],['bottom','پایین']],config.binderSide,'جهت فیزیکی پانچ (داخل خط برش)')+'</label>'+
+   '<label>فاصلهٔ پانچ (میلی‌متر) '+number('binderClearanceMm',config.binderClearanceMm,50,'فاصلهٔ پانچ (میلی‌متر)')+'</label>'+
+   '<label><input data-pb-print-option="bleedEnabled" aria-label="بزرگ‌تر کردن برگه با امتداد رنگ تخت" type="checkbox" '+(config.bleedEnabled?'checked':'')+' onchange="window.v82SetPrintOption(\'bleedEnabled\',this.checked)"> بزرگ‌تر کردن برگه با امتداد رنگ تخت</label>'+
+   '<label>اضافه‌برش از هر لبه (میلی‌متر) '+number('bleedMm',config.bleedMm,20,'اضافه‌برش از هر لبه (میلی‌متر)')+'</label>'+
+   '<button type="button" class="btn primary" onclick="window.v82RunPreflight()">بررسی خطاهای چاپ</button></div>'+
    '<p class="muted">پانچ فقط هشدار داخل کادر برش است و پس‌زمینه را سفید نمی‌کند. اضافه‌برش اختیاری فقط رنگ تخت را امتداد می‌دهد و اندازهٔ برگه را بزرگ‌تر می‌کند. چاپ روی ۱۰۰٪ و بدون سربرگ/پابرگ؛ خروجی مرورگر PDF/X و TrimBox/BleedBox تأییدشده نیست.</p>'+
    '<div id="v82-preflight-results" role="status"></div></section>';
   return setup+oldPreview();
