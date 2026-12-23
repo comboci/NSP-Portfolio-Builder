@@ -4,7 +4,7 @@
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
   "current_source_commit": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
-  "last_verified_main": "20e9d1a6f73fd1d75afe40cbf6218d45b8eb373e",
+  "last_verified_main": "dcb7abf015197c443942edef04d3eb73ad225e1e",
   "counts": {
     "registered_mothers": 20,
     "registered_microtasks": 203,
@@ -44,7 +44,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA101 normal-save regression recorded; next storage gate",
+  "current_task": "DQA110 scoped persistence regression recorded; DQA112 source next",
   "CI": {
     "last_verified_run": 51425816087,
     "last_verified_sha": "0407ac03efe001a48d7831143a4a04576eec0185",
@@ -57,8 +57,8 @@
     "note": "CI57 exact published V766 green; V767 Build + 144 Node and targeted browser regression pass. Four further corrective source commits before next policy checkpoint; final CI remains open."
   },
   "disk": {
-    "free_bytes": 1316577280
+    "free_bytes": 1309511680
   },
-  "notes": "V767 supplementary regression: 1260 consistent read-only transaction snapshots during regular EN and FA browser saves, revision sequence 2 to 5 to 7, no inconsistent JSON or duplicate object IDs observed; reload exact, SQLite integrity ok. Historical V745 full atomic rollback verification retained with original SHA; fault rollback on this exact candidate not rerun and no new full acceptance claimed",
-  "last_checkpoint_utc": "2026-12-23T21:55:46.866088+00:00"
+  "notes": "Actual V767 repeated persistence: 9 isolated edits in two projects and three portfolios, 3 complete reloads with exact database hashes, 3 individual reopens with exact page models and text. All unrelated pages preserved after each edit, SQLite integrity and FK valid; no JS or native issues. Scoped data loss prevention regression succeeds; broad data integrity gate, including destructive interruption and full mixed flows, remains IN_PROGRESS. No product or harness correction in this checkpoint",
+  "last_checkpoint_utc": "2026-12-23T21:59:48.830556+00:00"
 }

@@ -3088,7 +3088,10 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-beforeunload-draft/draft-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-beforeunload-draft/visual-index.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-autosave-20/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-autosave-20/random-sequences-proof.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-autosave-20/random-sequences-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-110-v767-persistence/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-110-v767-persistence/isolation-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-110-v767-persistence/visual-index.json"
       ],
       "finding_ids": [
         "DQA-F005",
@@ -3097,7 +3100,7 @@
         "DQA-F021"
       ],
       "verification_sha": null,
-      "notes": "V760 actual 20 autosave/history sequences with protected independent page and exact models, SQLite integrity; broader data safety remains."
+      "notes": "V760 actual 20 autosave/history sequences with protected independent page and exact models, SQLite integrity; broader data safety remains. Actual V767 repeated persistence: 9 isolated edits in two projects and three portfolios, 3 complete reloads with exact database hashes, 3 individual reopens with exact page models and text. All unrelated pages preserved after each edit, SQLite integrity and FK valid; no JS or native issues. Scoped data loss prevention regression succeeds; broad data integrity gate, including destructive interruption and full mixed flows, remains IN_PROGRESS. No product or harness correction in this checkpoint"
     },
     {
       "id": "DQA-111",
