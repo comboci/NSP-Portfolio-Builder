@@ -71,7 +71,7 @@ function Account({en}:{en:boolean}){
   if(trigger?.isConnected&&!trigger.disabled&&(!active||portals.contains(active)))trigger.focus({preventScroll:true});
  }
 
- async function post(path:string,values:unknown){return fetch(new URL('./api/v1/auth/'+path,base),{method:'POST',credentials:'same-origin',mode:'same-origin',redirect:'error',headers:{'Content-Type':'application/json','X-NSP-Write':'1'},body:JSON.stringify(values)});}
+ async function post(path:string,values:unknown){return fetch(new URL('./api/v1/auth/'+path,base),{method:'POST',credentials:'same-origin',mode:'same-origin',redirect:'error',referrerPolicy:'origin',headers:{'Content-Type':'application/json','X-NSP-Write':'1'},body:JSON.stringify(values)});}
  async function submit(values:Record<string,string>){
   if(busy)return;setBusy(true);setError('');
   try{

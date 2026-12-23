@@ -287,7 +287,12 @@ export class PortfolioRuntime {
   const done=()=>{this.requests.delete(controller);signal?.removeEventListener('abort',abort);};
   try{
    const headers=new Headers(init.headers);if(external){headers.delete('Authorization');headers.delete('Cookie');headers.delete('X-NSP-Write');}
-   const options:RequestInit={...init,headers,credentials:external?'omit':'same-origin',mode:external?'cors':'same-origin',redirect:external?'follow':'error',referrerPolicy:'no-referrer',signal:controller.signal};
+   // Firefox/WebKit serialize Origin as null on unsafe requests with no-referrer.
+   // Same-origin writes retain the browser-generated exact Origin; disclose only
+   // the origin (no path), never a referrer on external/read requests. The server
+   // still rejects null, foreign origins and missing anti-CSRF markers.
+   const writing=!['GET','HEAD','OPTIONS'].includes(method);
+   const options:RequestInit={...init,headers,credentials:external?'omit':'same-origin',mode:external?'cors':'same-origin',redirect:external?'follow':'error',referrerPolicy:!external&&writing?'origin':'no-referrer',signal:controller.signal};
    const response=await (external?fetch:(this.services.api?.fetch||fetch))(url,options);
    if(!response.body){done();return response;}
    const reader=response.body.getReader();
