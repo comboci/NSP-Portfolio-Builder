@@ -2722,19 +2722,20 @@
       "evidence": [
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/query-lifecycle-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F010-v749-query-sort/summary.json"
       ],
       "finding_ids": [
         "DQA-F010"
       ],
       "verification_sha": null,
-      "notes": "Multi-column global sort not present in UI or scalar Office request contract. No page-local approximation or NSPOffice changes. Requires compatible upstream multi-sort capability; DQA-F010."
+      "notes": "Global multi-column sort still BLOCKED by scalar upstream API. V749 fixes distinct supported single-field direction only; not claimed as multi-column."
     },
     {
       "id": "DQA-117",
       "mother": "M12",
       "title": "Ascending و Descending",
-      "status": "REPRODUCED",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2745,13 +2746,16 @@
       "evidence": [
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/query-lifecycle-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F010-v749-query-sort/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F010-v749-query-sort/query-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F010-v749-query-sort/visual-index.json"
       ],
       "finding_ids": [
         "DQA-F010"
       ],
-      "verification_sha": null,
-      "notes": "Missing user sort selection and direction. Actual rendered table 0 sort controls, default id ascending; contract supports single sort/direction. DQA-F010, candidate pending."
+      "verification_sha": "aed966d28b80f815133e8ec367252cece456cf79",
+      "notes": "Schema-supported single sort and direction verified on V749 using actual browser, mock result and persisted metadata; DQA-116 multi-column separately BLOCKED."
     },
     {
       "id": "DQA-118",

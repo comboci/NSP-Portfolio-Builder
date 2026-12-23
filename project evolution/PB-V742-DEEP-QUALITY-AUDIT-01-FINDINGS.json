@@ -387,22 +387,25 @@
         "server/Frontend/src/contracts.ts:6",
         "server/OfficeQuerySource.cs:8,255,278"
       ],
-      "expected": "User can choose supported sort field and ascending/descending; multi-column global order only if supported end-to-end.",
+      "expected": "User can select the supported single sort field and ascending/descending; separate DQA-116 tracks unsupported multi-column capability.",
       "observed": "Fresh real Chromium four previews confirmed id asc, 0 visible sort controls; code has no editor for stored sort/direction. Upstream contract scalar sort and descending.",
       "reproduction": "Open fresh Query, preview without condition and stars in both locales, inspect results and request; edit saved query and preview again.",
       "root_cause": "UI validates and retains scalar sort metadata but lacks controls to change it. Multi-column missing in upstream contract, not a UI-only fix.",
       "severity": "HIGH",
       "priority": "HIGH",
       "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/query-lifecycle-proof.json; project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/visual-index.json",
-      "repair_description": "Pending schema-validated single-field and direction control; truthful separate multi-column blocked scope.",
+      "repair_description": "Added schema-filtered field picker and direction picker with EN/FA labels. Existing updatePart and change preserve metadata and clear prior preview without changing contract or data. Multi-column explicitly remains blocked.",
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/test.py",
       "retest": {
-        "status": "NOT_RUN"
+        "status": "VERIFIED",
+        "version": "V749",
+        "sha": "aed966d28b80f815133e8ec367252cece456cf79",
+        "result": "Seven actual previews across EN/FA and ASC/DESC, exact ordered IDs, persisted single sort/direction, same query ID on edit, cancel/delete integrity, no native or JS errors."
       },
-      "regression": "Pending",
-      "fix_commit_sha": null,
+      "regression": "Release build 65.26s 0 errors/warnings, 144 Node PASS, 1083 source files matched exactly. Hosted CI not yet due (third correction since V746).",
+      "fix_commit_sha": "aed966d28b80f815133e8ec367252cece456cf79",
       "category": "PRODUCT_BUG",
-      "status": "REPRODUCED"
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
