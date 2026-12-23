@@ -3376,7 +3376,7 @@
       "id": "DQA-122",
       "mother": "M13",
       "title": "Authentication",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3384,10 +3384,14 @@
       "batch": 25,
       "acceptance_criteria": "قرارداد mock معتبر و نامعتبر، عدم افشا",
       "parent_scope_overlap": "I18N-FR-113..120,170",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-122-v767-auth/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-122-v767-auth/auth-aggregate.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-122-v767-auth/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "V767 ordinary synthetic authentication rejection shown in UI, password field cleared and SQLite unchanged. Immediate repeat rejected; source confirms protective retry behavior. Prior separate valid synthetic connection accepted. Recovery after allowed interval not executed, no full gate claim; DQA122 IN_PROGRESS. One simulator-only correction for fault mode, no product correction. No real account or authorization bypass attempted"
     },
     {
       "id": "DQA-123",

@@ -4,13 +4,13 @@
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
   "current_source_commit": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
-  "last_verified_main": "6cb780d4956d8101aff7fe6585b61b706f3f16eb",
+  "last_verified_main": "00e26565822b17bb3dc3fc8c648a0cf82eb4e405",
   "counts": {
     "registered_mothers": 20,
     "registered_microtasks": 203,
-    "examined": 136,
-    "PENDING": 67,
-    "IN_PROGRESS": 67,
+    "examined": 137,
+    "PENDING": 66,
+    "IN_PROGRESS": 68,
     "REPRODUCED": 0,
     "FIXED": 0,
     "VERIFIED": 67,
@@ -20,7 +20,7 @@
     "product_findings": 28,
     "product_fixed": 28,
     "product_verified": 28,
-    "test_harness_fixes": 32,
+    "test_harness_fixes": 33,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
@@ -44,7 +44,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA121 verified; DQA122 routine mock authentication review next",
+  "current_task": "DQA122 scoped observation; DQA124 independent service outage next",
   "CI": {
     "last_verified_run": 51425816087,
     "last_verified_sha": "0407ac03efe001a48d7831143a4a04576eec0185",
@@ -57,8 +57,8 @@
     "note": "CI57 exact published V766 green; V767 Build + 144 Node and targeted browser regression pass. Four further corrective source commits before next policy checkpoint; final CI remains open."
   },
   "disk": {
-    "free_bytes": 1277616128
+    "free_bytes": 1267539968
   },
-  "notes": "Actual V767 normal settings path: missing required input validation without request or SQLite mutation; test-only and save both HTTP 200 and all three synthetic Office entity checks OK, test-only leaves SQLite unchanged, reload retains normalized local URL/user and masked empty password field, EN/FA real UI; integrity ok, no JS/native errors. No production Office. One harness correction to use visible React controls instead of inactive legacy wrapper. Scope covers ordinary settings acceptance, not authentication attack or session expiry",
-  "last_checkpoint_utc": "2026-12-23T22:11:39.788682+00:00"
+  "notes": "V767 ordinary synthetic authentication rejection shown in UI, password field cleared and SQLite unchanged. Immediate repeat rejected; source confirms protective retry behavior. Prior separate valid synthetic connection accepted. Recovery after allowed interval not executed, no full gate claim; DQA122 IN_PROGRESS. One simulator-only correction for fault mode, no product correction. No real account or authorization bypass attempted",
+  "last_checkpoint_utc": "2026-12-23T22:15:05.991637+00:00"
 }
