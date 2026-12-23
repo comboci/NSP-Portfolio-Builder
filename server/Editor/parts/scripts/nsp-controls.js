@@ -100,7 +100,7 @@ function imagePanel(o,off){
   for(const option of logo.options)if(ct.some(c=>c.id===option.value&&N.systemControlName(c)))option.setAttribute('data-pb-system-image-logo','');
   field(f,'Logo',logo);
   field(f,'Variant',selector((ct.find(c=>c.id===b.controlId)?.entries||[]).map(x=>[x.id,x.name]),b.variantId,null,{'data-nsp-image-variant':''}));}
- else if(!ct.length)f.append(make('small',{text:'ابتدا یک Logo و نسخهٔ لوگو به سینی اضافه کنید.'}));return f.outerHTML;
+ else if(!ct.length)f.append(make('small',{'data-pb-image-logo-hint':'',text:'ابتدا یک Logo و نسخهٔ لوگو به سینی اضافه کنید.'}));return f.outerHTML;
 }
 document.addEventListener('change',e=>{const el=e.target;if(!el.matches('[data-nsp-image-source],[data-nsp-image-control],[data-nsp-image-variant]'))return;
  const p=N.pfc(),o=V.editor.nspSelected?.();if(!p||o?.type!=='image')return;const k=o.nspBinding,c=collections(p).filter(x=>x.type==='logo'&&x.entries.length),first=c[0];

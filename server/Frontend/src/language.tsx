@@ -2005,7 +2005,7 @@ function translateTools(host:HTMLElement,en:boolean){
  };
  const propertyUI=[
   paletteSwatch,paletteControl,
-  '.object-property-tabs[aria-label],strong[data-v18-inspector-target] [data-pb-inspector-kind],[data-v219-close=properties]',
+  '.object-property-tabs[aria-label],strong[data-v18-inspector-target] :is([data-pb-inspector-kind],[data-pb-inspector-name-en]),.object-inspector .v18-property-label > span,[data-v219-close=properties]',
   '[data-nsp-control-properties] select[data-nsp-context-profile] option[value=""],[data-nsp-control-properties] [data-nsp-record-gaps] summary,[data-nsp-control-properties] [data-nsp-record-gaps] ul[aria-label]',
   '.nsp-map-section select:is([data-v13-property="map.legendStyle"],[data-v13-property="map.legendPosition"],[data-v13-property="map.markerStyle"],[data-v13-property="map.countPosition"],[data-v13-property="map.groupBy"],[data-v13-property="map.countMode"]) + .pb-ant-island .ant-select-selection-item',
   'select:is([data-v13-property="website.iconPosition"],[data-v13-property="website.alignment"]) + .pb-ant-island .ant-select-selection-item',
@@ -2020,6 +2020,7 @@ function translateTools(host:HTMLElement,en:boolean){
   '[data-ge-paint] label','[data-ge-paint] select option[value]',
   '[data-ge-paint] [data-ge-paint-action]',
   '[data-ge-paint] select + .pb-ant-island .ant-select-selection-item',
+  '.object-inspector [data-pb-image-logo-hint]',
   '.object-inspector select[data-nsp-image-source] option[value]',
   '.object-inspector select[data-nsp-image-source] + .pb-ant-island .ant-select-selection-item',
   '.ge07-paragraph label','.ge07-paragraph select option','.v20-segment > span','.v20-segmented[aria-label]',
@@ -2163,6 +2164,8 @@ function translateTools(host:HTMLElement,en:boolean){
   }
 
   if(el.matches('.object-property-tabs[aria-label],[data-v219-close=properties]'))return en?t(label):label;
+  if(en&&el.matches('[data-pb-image-logo-hint]')&&label==='ابتدا یک Logo و نسخهٔ لوگو به سینی اضافه کنید.')return 'First add a Logo and a logo variant to the data tray.';
+  if(en&&el.matches('[data-pb-inspector-name-en]'))return el.getAttribute('data-pb-inspector-name-en')||label;
   if(en&&el.matches('[data-pb-inspector-kind]')){
    const types:Readonly<Record<string,string>>={'متن':'Text','تصویر':'Image','شماره صفحه':'Page number','خط':'Line','مستطیل':'Rectangle','دایره':'Circle','بلوک':'Block','مسیر برداری':'Vector path','عنصر':'Object'};
    if(Object.hasOwn(types,label))return types[label];
