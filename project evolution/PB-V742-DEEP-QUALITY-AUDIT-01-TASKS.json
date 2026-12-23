@@ -3992,7 +3992,7 @@
       "id": "DQA-148",
       "mother": "M15",
       "title": "World Resume",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -4000,10 +4000,14 @@
       "batch": 30,
       "acceptance_criteria": "map داده و country/legend و حفظ هندسه",
       "parent_scope_overlap": "I18N-FR-091..110,141..150",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-148-v769-world-map/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-148-v769-world-map/mock-map-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-148-v769-world-map/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual V769 new synthetic SQLite and isolated simulation of 5 newly loaded source records via still-supported legacy profile interface, including duplicate hotel and unmapped country. Country-grouped distinct hotels Iran2 Turkey1; distinct projects Iran3 Turkey1. UI locale switch exact page/SQL, actual English document labels independent. First harness attempt pointer intercepted by hover flyout; move pointer away and retry success; no product fix. Other groupings and properties remain open."
     },
     {
       "id": "DQA-149",
