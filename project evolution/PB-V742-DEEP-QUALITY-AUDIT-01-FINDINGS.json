@@ -442,6 +442,65 @@
       "fix_commit_sha": "04f5ac572823d97d29212fd791d31959d7318583",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F012",
+      "related_tasks": [
+        "DQA-052",
+        "DQA-058"
+      ],
+      "version": "V750",
+      "source_sha": "04f5ac572823d97d29212fd791d31959d7318583",
+      "file_line": [
+        "server/Editor/parts/scripts/editor-engine.js:2401-2413",
+        "server/Frontend/src/runtime.ts:427",
+        "server/Frontend/src/legacy-surface.tsx:200"
+      ],
+      "expected": "Empty/incomplete numeric draft preserves last committed value; explicit zero allowed.",
+      "observed": "Actual opacity 42% -> clear field -> immediate persisted 0; object hidden; SQLite and page changed even prior to blur.",
+      "root_cause": "Number(empty string) converts blank to zero in writeObjectProperty; numeric effect input live mutation persists it.",
+      "reproduction": "Fresh real shape, opacity 42%, actual keyboard action/clear then blur, observe visible/native/SQLite plus actual event trace.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/diagnosis-number-diagnosis.json; project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/boundary-partial-proof.json; project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/visual-index.json",
+      "repair_description": "Guard blank/null before numeric conversion in single object property write; explicit zero valid; verify blur/typing and existing clamp.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/diagnosis-test.py",
+      "retest": {
+        "status": "NOT_RUN"
+      },
+      "regression": "Pending",
+      "fix_commit_sha": null,
+      "category": "PRODUCT_BUG",
+      "status": "REPRODUCED"
+    },
+    {
+      "id": "DQA-F013",
+      "related_tasks": [
+        "DQA-052",
+        "DQA-059"
+      ],
+      "version": "V750",
+      "source_sha": "04f5ac572823d97d29212fd791d31959d7318583",
+      "file_line": [
+        "server/Frontend/src/legacy-surface.tsx:103-108,200",
+        "rc-input-number/es/InputNumber.js:391-413,487"
+      ],
+      "expected": "ArrowUp/Down steps accessible numeric input and updates actual target without triggering editor movement.",
+      "observed": "Actual ArrowUp at 42 remained 42 in visible and hidden input, SQLite 0.42 after blur; duplicate original keyboard events but no input event.",
+      "root_cause": "Generic bridge stops propagation from inner input before rc-input-number outer wrapper can handle step and Enter.",
+      "reproduction": "Fresh real shape, opacity 42%, actual keyboard action/clear then blur, observe visible/native/SQLite plus actual event trace.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/diagnosis-number-diagnosis.json; project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/boundary-partial-proof.json; project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/visual-index.json",
+      "repair_description": "Pending focused ownership of native Ant number keyboard bubble without letting editor shortcuts affect canvas.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/diagnosis-test.py",
+      "retest": {
+        "status": "NOT_RUN"
+      },
+      "regression": "Pending",
+      "fix_commit_sha": null,
+      "category": "PRODUCT_BUG",
+      "status": "REPRODUCED"
     }
   ],
   "required_fields": [

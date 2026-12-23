@@ -923,7 +923,7 @@
       "id": "DQA-027",
       "mother": "M03",
       "title": "بررسی جهت Inputها",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -931,10 +931,15 @@
       "batch": 6,
       "acceptance_criteria": "جهت label و input با استثناهای فنی، مقدار کاربر محفوظ",
       "parent_scope_overlap": "I18N-FR-031..040",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/shape-color-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/diagnosis-number-diagnosis.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Shape inspector labels and numeric inputs EN/FA, technical color values, other types pending."
     },
     {
       "id": "DQA-028",
@@ -1430,7 +1435,11 @@
       "evidence": [
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/inspector-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/release-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/visual-evidence.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/visual-evidence.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/shape-color-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/diagnosis-number-diagnosis.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/visual-index.json"
       ],
       "finding_ids": [
         "DQA-F001",
@@ -1438,13 +1447,13 @@
         "DQA-F004"
       ],
       "verification_sha": null,
-      "notes": "Verified specific V743 findings only; full task acceptance remains open."
+      "notes": "Shape specific inspector 10 labels per locale, previous text/image samples; all object types pending."
     },
     {
       "id": "DQA-052",
       "mother": "M06",
       "title": "بررسی Numeric Inputها",
-      "status": "PENDING",
+      "status": "REPRODUCED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1452,16 +1461,24 @@
       "batch": 11,
       "acceptance_criteria": "حدود و رقم و keyboard، ذخیره دقیق و خطای ورودی نامعتبر",
       "parent_scope_overlap": "I18N-FR-131..150,218",
-      "evidence": [],
-      "finding_ids": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/shape-color-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/diagnosis-number-diagnosis.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/visual-index.json"
+      ],
+      "finding_ids": [
+        "DQA-F012",
+        "DQA-F013"
+      ],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual ten numeric edits and upper/lower clamp passed; blank opacity becomes 0 and ArrowUp no step. DQA-F012/F013."
     },
     {
       "id": "DQA-053",
       "mother": "M06",
       "title": "بررسی Color Picker",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1469,10 +1486,15 @@
       "batch": 11,
       "acceptance_criteria": "عملیات واقعی رنگ، ورودی نامعتبر، RTL/LTR، undo",
       "parent_scope_overlap": "I18N-FR-131..150,218",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/shape-color-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/diagnosis-number-diagnosis.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual EN/FA color hex valid/invalid, hue and 24 swatches verified; full undo pending."
     },
     {
       "id": "DQA-054",
@@ -1529,7 +1551,7 @@
       "id": "DQA-057",
       "mother": "M06",
       "title": "بررسی Synchronization با Canvas",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1537,16 +1559,21 @@
       "batch": 12,
       "acceptance_criteria": "تغییر Properties و Canvas در هر دو جهت یکسان",
       "parent_scope_overlap": "I18N-FR-131..150,218",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/shape-color-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/diagnosis-number-diagnosis.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual shape opacity/shadow/color persisted and canvas computed both languages; other objects pending."
     },
     {
       "id": "DQA-058",
       "mother": "M06",
       "title": "بررسی مقادیر نامعتبر",
-      "status": "PENDING",
+      "status": "REPRODUCED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1554,16 +1581,23 @@
       "batch": 12,
       "acceptance_criteria": "اعتبارسنجی، پیام و عدم تغییر داده",
       "parent_scope_overlap": "I18N-FR-131..150,218",
-      "evidence": [],
-      "finding_ids": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/shape-color-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/diagnosis-number-diagnosis.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/visual-index.json"
+      ],
+      "finding_ids": [
+        "DQA-F012"
+      ],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Clearing numeric field mutates prior opacity to zero. DQA-F012."
     },
     {
       "id": "DQA-059",
       "mother": "M06",
       "title": "بررسی Focus و Keyboard",
-      "status": "IN_PROGRESS",
+      "status": "REPRODUCED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1578,13 +1612,18 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-059-v745-unselected-text-double-click/v744-matrix-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-059-v745-unselected-text-double-click/v745-matrix-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-059-v745-unselected-text-double-click/release-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-059-v745-unselected-text-double-click/visual.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-059-v745-unselected-text-double-click/visual.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/shape-color-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/diagnosis-number-diagnosis.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/visual-index.json"
       ],
       "finding_ids": [
-        "DQA-F006"
+        "DQA-F006",
+        "DQA-F013"
       ],
       "verification_sha": null,
-      "notes": "Verified specific native dblclick regression and negatives in V745; full task acceptance remains open."
+      "notes": "ArrowUp on actual spinbutton does not change value, generic bridge blocks internal step. DQA-F013."
     },
     {
       "id": "DQA-060",
@@ -1826,7 +1865,7 @@
       "id": "DQA-073",
       "mother": "M08",
       "title": "Shape Object",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1834,10 +1873,15 @@
       "batch": 15,
       "acceptance_criteria": "درج، fill/stroke و تغییر هندسه و undo",
       "parent_scope_overlap": "I18N-FR-131..150,181..200",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/shape-color-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/diagnosis-number-diagnosis.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual shape insertion, fill, numeric effect; geometry/stroke/undo remaining."
     },
     {
       "id": "DQA-074",
