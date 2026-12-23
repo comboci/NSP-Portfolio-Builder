@@ -267,6 +267,40 @@
       "fix_commit_sha": "c257d585475dccaec4004d33b8be70184766417e",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-H002",
+      "related_tasks": [
+        "DQA-191",
+        "DQA-192",
+        "DQA-199"
+      ],
+      "version": "V746",
+      "source_sha": "935914e9a650b56ed216fe24d53fd66dd515793f",
+      "file_line": [
+        "server/tests/v354-ui-shell.cjs:69",
+        "server/Frontend/src/main-menu.tsx:21-41",
+        "server/Frontend/src/PortfolioApp.tsx:230-254"
+      ],
+      "expected": "Smoke asserts actual shared registry preserves effective engine routes, stable IDs, localization independence, and guarded navigation wiring.",
+      "observed": "Official CI #52 compile-and-publish failed at outdated regex /engine.menu.map/ although app uses mainMenuItems(buildMainMenuRegistry(engine.menu)).",
+      "reproduction": "Official workflow exact SHA; HTTP smoke test step; error log excerpt indexed.",
+      "root_cause": "Source assertion tied to historical implementation location rather than shared registry behavioral contract.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-191-ci52-shell-test-harness/ci52-failure-excerpt.log",
+      "repair_description": "Execute TypeScript registry using locked frontend tooling and real JSX/icon constructors; test all grouped fixture routes, ordering, unique stable IDs, translation independence, input immutability, omitted routes and unknown group fallback; assert all three app menu modes share items and guarded navigate wiring; preserve preexisting HTTP, exact asset, fail-closed and ZIP checks.",
+      "reproduction_test": "server/tests/v354-ui-shell.cjs",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V746",
+        "sha": "3070c5014fdfa539ea9c4dbdb48034d8abbc08b0",
+        "result": "Actual isolated no-SQL HTTP smoke and ZIP scripts both PASS; hosted rerun pending."
+      },
+      "regression": "No product source/version changes. All existing transport/asset assertions preserved. Actual browser route regression remains separate.",
+      "fix_commit_sha": "3070c5014fdfa539ea9c4dbdb48034d8abbc08b0",
+      "category": "TEST_HARNESS",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

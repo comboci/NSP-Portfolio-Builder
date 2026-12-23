@@ -1,0 +1,114 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+pin en properties {}
+right en properties {'physicalSide': 'right'}
+left en properties {'physicalSide': 'left'}
+unpin en properties {}
+escape en properties {}
+close en properties {}
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release746-dqa-dock-transitions/test.py", line 102, in <module>
+    show(id,lang);mark('show',lang,id)
+    ^^^^^^^^^^^^^
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release746-dqa-dock-transitions/test.py", line 89, in show
+    expect(t).to_be_visible();t.click();assert pref()['visible'][id]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 23332, in to_be_visible
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 852, in to_be_visible
+    await self._expect_impl(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 128, in _expect_impl
+    _record_soft_or_raise(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 60, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be visible
+Actual value: hidden
+Call log:
+  - Expect "to_be_visible" with timeout 5000ms
+  - waiting for locator("[data-v219-toggle-pane=properties]")
+    13 × locator resolved to <button type="button" aria-pressed="false" class="v219-pane-item" data-v219-visible="false" data-v219-toggle-pane="properties">Properties</button>
+       - unexpected value "hidden"
+
+Aria snapshot:
+- complementary:
+  - strong: Main menu
+  - button "Auto-hide menu" [pressed]:
+    - img "pushpin"
+  - menu:
+    - menuitem "Dashboard"
+    - menuitem "File" [expanded]
+    - menu:
+      - menuitem "Template designer"
+      - menuitem "Projects"
+    - menuitem "Actions" [expanded]
+    - menu:
+      - menuitem "Image library"
+      - menuitem "Central style library"
+      - menuitem "My components"
+      - menuitem "Work research library"
+      - menuitem "Settings and data"
+      - menuitem "Component editor"
+      - menuitem "Graphics diagnostics"
+      - menuitem "Queries"
+    - menuitem "Catalog structure" [expanded]
+    - menu:
+      - menuitem "Sections"
+- banner:
+  - strong: Portfolio Builder
+  - text: V746 Saved loopback-dev
+  - button "Language · EN ▾"
+  - button "Appearance"
+- main:
+  - toolbar "Design tools":
+    - group: Rulers and guides
+    - group: Align
+    - group: Group and lock
+    - group: Arrange
+    - group: Transform
+    - group: Edit
+    - group:
+      - button "Save and return"
+      - button "Back"
+      - button "Full screen"
+      - button "Preview all pages as PDF"
+      - checkbox "Show object names" [checked]
+      - text: Show object names
+      - group: Menus ⌄
+    - group "Canvas view and navigation":
+      - button "Zoom out": −
+      - status "Canvas zoom": 100%
+      - button "Zoom in": +
+      - group
+    - button "Undo (Ctrl+Z)"
+    - button "Redo (Ctrl+Y)" [disabled]
+    - text: Viewing 1 of 1
+  - complementary "Left dock panels":
+    - button "Layers"
+    - button "History"
+    - button "Toolbox"
+  - region "1 — Page 1":
+    - article:
+      - 'button "Rotate selection; Shift: 15° steps"': ↻
+      - text: mm
+  - complementary "Right dock panels":
+    - tablist "Pinned panels":
+      - tab "Pages" [selected]
+    - tabpanel "Pages":
+      - strong: Pages
+      - button "Add page": +
+      - button "Unpin and auto-hide — Pages" [pressed]
+      - button "Close Pages panel": ×
+      - complementary "Portfolio pages":
+        - strong: Pages “Main Portfolio”
+        - text: 1 page · Drag or use arrows to reorder
+        - button "Edit page 1, Page 1":
+          - text: 1. Page 1
+          - button "Move page up" [disabled]: ↑
+          - button "Move page down" [disabled]: ↓
+          - text: A4 · Portrait
+  - complementary "Data Contexts":
+    - separator "Resize Data Context panel"
+    - button "Collapse bottom panel" [expanded] [pressed]
+  - status: "SQLite: Saved"
