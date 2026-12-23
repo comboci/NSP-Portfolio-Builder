@@ -2111,7 +2111,7 @@
       "id": "DQA-078",
       "mother": "M08",
       "title": "Resize و Rotate",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2119,10 +2119,15 @@
       "batch": 16,
       "acceptance_criteria": "مقادیر و مختصات در zoom و حفظ رابطه‌ها",
       "parent_scope_overlap": "I18N-FR-131..150,181..200",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-078-v763-transform/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-078-v763-transform/numeric-transform-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-078-v763-transform/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-078-v763-transform/pointer-pointer-proof.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual V763 Chromium numeric resize to 180x120 and angle 30 degrees, rendered CSS rotation, live locale switch and reload with exact SQLite; no JS errors or native dialogs. Actual east resize handle dragged by pointer, width 220 within 2 design units, x/y/height unchanged, locale SQLite exact. Initial pointer attempt made no mutation; second moved to 222.5 with snapping enabled; third used the supported Alt snap bypass and obtained exactly 220. Observed English resize-handle title remains Persian (follow-up candidate fix separately)."
     },
     {
       "id": "DQA-079",
