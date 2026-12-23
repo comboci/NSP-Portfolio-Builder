@@ -3355,7 +3355,7 @@
       "id": "DQA-121",
       "mother": "M13",
       "title": "تنظیم Connection",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3363,10 +3363,14 @@
       "batch": 25,
       "acceptance_criteria": "فقط تنظیم تست، validation و حفظ اطلاعات حساس",
       "parent_scope_overlap": "I18N-FR-113..120,170",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-121-v767-connection/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-121-v767-connection/connection-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-121-v767-connection/visual-index.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
+      "notes": "Actual V767 normal settings path: missing required input validation without request or SQLite mutation; test-only and save both HTTP 200 and all three synthetic Office entity checks OK, test-only leaves SQLite unchanged, reload retains normalized local URL/user and masked empty password field, EN/FA real UI; integrity ok, no JS/native errors. No production Office. One harness correction to use visible React controls instead of inactive legacy wrapper. Scope covers ordinary settings acceptance, not authentication attack or session expiry"
     },
     {
       "id": "DQA-122",

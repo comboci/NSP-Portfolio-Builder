@@ -1,0 +1,61 @@
+{
+  "sourceSha": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
+  "auditedMain": "6cb780d4956d8101aff7fe6585b61b706f3f16eb",
+  "version": "V767",
+  "result": {
+    "version": "V767",
+    "records": [
+      {
+        "action": "missing required input",
+        "sqliteExact": true,
+        "observedTestResponses": [],
+        "passwordFieldEmpty": true
+      },
+      {
+        "action": "test-only",
+        "httpStatus": 200,
+        "saved": false,
+        "checks": [
+          {
+            "entity": "projects",
+            "ok": true
+          },
+          {
+            "entity": "persons",
+            "ok": true
+          },
+          {
+            "entity": "companies",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "action": "save",
+        "httpStatus": 200,
+        "saved": true,
+        "checks": [
+          {
+            "entity": "projects",
+            "ok": true
+          },
+          {
+            "entity": "persons",
+            "ok": true
+          },
+          {
+            "entity": "companies",
+            "ok": true
+          }
+        ]
+      }
+    ],
+    "reloadExact": true,
+    "passwordFieldEmpty": true,
+    "sqliteIntegrity": "ok",
+    "pageErrors": [],
+    "nativeDialogs": [],
+    "scope": "Ordinary missing input validation then test-only and save synthetic mock connection; no production Office."
+  },
+  "scope": "Actual V767 normal settings path: missing required input validation without request or SQLite mutation; test-only and save both HTTP 200 and all three synthetic Office entity checks OK, test-only leaves SQLite unchanged, reload retains normalized local URL/user and masked empty password field, EN/FA real UI; integrity ok, no JS/native errors. No production Office. One harness correction to use visible React controls instead of inactive legacy wrapper. Scope covers ordinary settings acceptance, not authentication attack or session expiry"
+}

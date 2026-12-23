@@ -1,0 +1,102 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release767-dqa121-connection/test.py", line 24, in <module>
+    host=p.locator('[data-v355-office-settings]:visible');expect(host).to_be_visible()
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 23332, in to_be_visible
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 852, in to_be_visible
+    await self._expect_impl(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 128, in _expect_impl
+    _record_soft_or_raise(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 60, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be visible
+Actual value: None
+Error: element(s) not found
+Call log:
+  - Expect "to_be_visible" with timeout 5000ms
+  - waiting for locator("[data-v355-office-settings]:visible")
+
+Aria snapshot:
+- complementary:
+  - strong: Main menu
+  - button "Auto-hide menu" [pressed]:
+    - img "pushpin"
+  - menu:
+    - menuitem "Dashboard"
+    - menuitem "File" [expanded]
+    - menu:
+      - menuitem "Template designer"
+      - menuitem "Projects"
+    - menuitem "Actions" [expanded]
+    - menu:
+      - menuitem "Image library"
+      - menuitem "Central style library"
+      - menuitem "My components"
+      - menuitem "Work research library"
+      - menuitem "Settings and data"
+      - menuitem "Component editor"
+      - menuitem "Graphics diagnostics"
+      - menuitem "Queries"
+    - menuitem "Catalog structure" [expanded]
+    - menu:
+      - menuitem "Sections"
+- banner:
+  - strong: Portfolio Builder
+  - text: V767 Saved loopback-dev
+  - button "Language · EN ▾"
+  - button "Appearance"
+- main:
+  - text: Interface language
+  - combobox "Interface language":
+    - option "English" [selected]
+    - option "فارسی"
+  - region "Appearance":
+    - heading "Appearance" [level=3]
+    - text: Main Menu Layout
+    - radio "Side Menu" [checked]
+    - text: Side Menu
+    - radio "Top Menu"
+    - text: Top Menu
+    - paragraph: Choose a side navigation or a horizontal menu to free the sidebar space. This preference does not change your document.
+  - heading "Settings and backup" [level=2]
+  - text: "Document title :"
+  - textbox "Document title":
+    - /placeholder: ""
+    - text: پورتفولیوی NSP
+  - button "Download project JSON"
+  - button "Reset workspace to demo data"
+  - paragraph: Project changes are saved in the server database. To transfer the project, export a ZIP or JSON file.
+  - button "About icons"
+  - heading "Backup / Restore" [level=3]
+  - button "Portable backup (JSON + images)"
+  - button "Restore workspace from JSON"
+  - button "Named backup"
+  - button "Export JSON draft (not for recovery)"
+  - button "Restore backup"
+  - heading "NSPOffice Connection" [level=3]
+  - paragraph: Office application URL (for example http://localhost:8085 or http://localhost:8085/NSPOffice). Use a dedicated read-only Office account.
+  - text: "Server URL :"
+  - textbox "Server URL":
+    - /placeholder: http://localhost:8085
+    - text: http://127.0.0.1:19029/
+  - text: "User Name :"
+  - textbox "User Name":
+    - /placeholder: ""
+    - text: qa-portfolio
+  - text: "Password :"
+  - textbox "Password":
+    - /placeholder: Saved securely — leave blank to retain
+  - button "Show password"
+  - button "Test Connection"
+  - button "Save"
+  - button "Reload Settings"
+  - alert: Configured · Not tested
+  - heading "Queries" [level=3]
+  - paragraph: Define shared queries.
+  - button "Open Queries"
+  - status: "SQLite: Saved"

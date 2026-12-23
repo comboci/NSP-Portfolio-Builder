@@ -1,0 +1,55 @@
+{
+  "version": "V767",
+  "records": [
+    {
+      "action": "missing required input",
+      "sqliteExact": true,
+      "observedTestResponses": [],
+      "passwordFieldEmpty": true
+    },
+    {
+      "action": "test-only",
+      "httpStatus": 200,
+      "saved": false,
+      "checks": [
+        {
+          "entity": "projects",
+          "ok": true
+        },
+        {
+          "entity": "persons",
+          "ok": true
+        },
+        {
+          "entity": "companies",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "save",
+      "httpStatus": 200,
+      "saved": true,
+      "checks": [
+        {
+          "entity": "projects",
+          "ok": true
+        },
+        {
+          "entity": "persons",
+          "ok": true
+        },
+        {
+          "entity": "companies",
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "reloadExact": true,
+  "passwordFieldEmpty": true,
+  "sqliteIntegrity": "ok",
+  "pageErrors": [],
+  "nativeDialogs": [],
+  "scope": "Ordinary missing input validation then test-only and save synthetic mock connection; no production Office."
+}
