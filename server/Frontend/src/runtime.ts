@@ -147,7 +147,11 @@ export class PortfolioRuntime {
   // The print isolation styles allow only this exact direct-child snapshot.
   // An extra wrapper is hidden by the guarded body print rules.
   host.classList.add('pb-standalone-print');
-  sheet.textContent='.pb-standalone-print{display:none}@media print{'+css+'\nbody>*{display:none!important}body>#v37-print-snapshot.pb-standalone-print{display:block!important} }';
+  // The native print formatter positions physical sheets relative to the
+  // root writing direction, even when each page has its own direction.
+  // Neutralize the UI direction only in this transient print stylesheet;
+  // descendant page/object directions remain owned by the document renderer.
+  sheet.textContent='.pb-standalone-print{display:none}@media print{'+css+'\nhtml,body,#v37-print-snapshot.pb-standalone-print{direction:ltr!important}body>*{display:none!important}body>#v37-print-snapshot.pb-standalone-print{display:block!important} }';
   document.head.append(sheet);document.body.append(host);
   const previouslyActive=document.body.classList.contains('v37-print-active');document.body.classList.add('v37-print-active');
   let active=true;
