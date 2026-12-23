@@ -2618,6 +2618,20 @@ function translateTools(host:HTMLElement,en:boolean){
    if((current===fa||current===english)&&current!==desired)el.setAttribute(attr,desired);
   }
  }
+ // Non-printing frame handles are generated editor chrome, not document text.
+ const resizeHandle='.v13-editor-document .v13-object.v13-editable.v13-is-selected[data-v13-object-id] > span.v13-resize-handle[data-v13-resize][data-resize="1"]';
+ const resizeHandleLabels:Readonly<Record<string,readonly [string,string]>>={
+  nw:['بالا چپ','top left'],n:['بالا','top'],ne:['بالا راست','top right'],e:['راست','right'],
+  se:['پایین راست','bottom right'],s:['پایین','bottom'],sw:['پایین چپ','bottom left'],w:['چپ','left']
+ };
+ function translateResizeHandle(el:Element){
+  const direction=el.getAttribute('data-v13-resize')??'';
+  if(!Object.hasOwn(resizeHandleLabels,direction))return;
+  const [fa,english]=resizeHandleLabels[direction];
+  const source='تغییر اندازه از '+fa,translated='Resize from '+english;
+  const current=el.getAttribute('title'),desired=en?translated:source;
+  if((current===source||current===translated)&&current!==desired)el.setAttribute('title',desired);
+ }
  // Localize only the renderer's generated non-printing tile controls.
  const tileAdd='.v13-editor-document .v13-object.v13-editable.v13-is-selected[data-v13-object-id] > button.v72-tile-plus.no-print[data-v72-add]:is([data-v72-add="cols"],[data-v72-add="rows"])';
  function translateTileAdd(el:Element){
@@ -2798,6 +2812,8 @@ function translateTools(host:HTMLElement,en:boolean){
   el.querySelectorAll(canvasTextEditor).forEach(translateCanvasTextEditor);
   if(el.matches(rotationHandle))translateRotationHandle(el);
   el.querySelectorAll(rotationHandle).forEach(translateRotationHandle);
+  if(el.matches(resizeHandle))translateResizeHandle(el);
+  el.querySelectorAll(resizeHandle).forEach(translateResizeHandle);
   if(el.matches(tileAdd))translateTileAdd(el);
   el.querySelectorAll(tileAdd).forEach(translateTileAdd);
   if(el.closest(skip)&&!el.closest("[data-nsp-tray]"))return;
@@ -2813,6 +2829,7 @@ function translateTools(host:HTMLElement,en:boolean){
    if(rec.type==='characterData'&&rec.target.parentElement?.matches(inlineTextChrome))translateInlineTextChrome(rec.target.parentElement);
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(canvasGuide))translateCanvasGuide(rec.target);
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(rotationHandle))translateRotationHandle(rec.target);
+   if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(resizeHandle))translateResizeHandle(rec.target);
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(tileAdd))translateTileAdd(rec.target);
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(canvasTextEditor))translateCanvasTextEditor(rec.target);
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(canvasPageRegion))translateCanvasPageRegion(rec.target);
