@@ -4,16 +4,16 @@
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
   "current_source_commit": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
-  "last_verified_main": "6993973e504f16e20920d38aa03d971ca716f038",
+  "last_verified_main": "f422741f76f7ec4a8a3b78e88340d8b76dbdab41",
   "counts": {
     "registered_mothers": 20,
     "registered_microtasks": 203,
     "examined": 139,
     "PENDING": 64,
-    "IN_PROGRESS": 69,
+    "IN_PROGRESS": 68,
     "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 68,
+    "VERIFIED": 69,
     "BLOCKED": 2,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
@@ -44,7 +44,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA126 slow and cancel verified; timeout next",
+  "current_task": "DQA126 verified; DQA127 ordinary retry policy next",
   "CI": {
     "last_verified_run": 51425816087,
     "last_verified_sha": "0407ac03efe001a48d7831143a4a04576eec0185",
@@ -57,8 +57,8 @@
     "note": "CI57 exact published V766 green; V767 Build + 144 Node and targeted browser regression pass. Four further corrective source commits before next policy checkpoint; final CI remains open."
   },
   "disk": {
-    "free_bytes": 1248710656
+    "free_bytes": 1245892608
   },
-  "notes": "Actual V767 4 second synthetic Office delay showed genuine loading state and then 40 exact records, elapsed 5.563s; normal subsequent preview 40. Separate saved read-only query canceled during 5 second delay, modal closed promptly, no late dialog after response window, SQLite hash unchanged, subsequent reopen 40 exact IDs; no JS/native errors, integrity ok. Historical timeout earlier candidate; current timeout test independently pending, DQA126 stays IN_PROGRESS until completion",
-  "last_checkpoint_utc": "2026-12-23T22:21:24.589080+00:00"
+  "notes": "Actual V767 controlled 23s local Office response delay: normal product timeout after 20.237s HTTP504, no stale rows and unchanged SQLite; after restoring normal simulator, same 40 records recovered. Combined with same-source slow response and cancel checkpoint f422741f, DQA126 controlled delay/timeout/cancel acceptance met; no real Office, no product fix",
+  "last_checkpoint_utc": "2026-12-23T22:22:11.657518+00:00"
 }
