@@ -1,0 +1,38 @@
+{
+  "task": "I18N-FR-290",
+  "relatedTasks": [
+    "I18N-FR-287",
+    "I18N-FR-289"
+  ],
+  "scenarioOutcome": "PASS",
+  "baselineProduct": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "candidateOverlayTree": "52201c845640d89441a9a97495763c343152ce4b",
+  "scope": "Actual isolated protected synthetic account login, Top preference persists after reload, Cancel logout preserves, explicit logout redirects to login, second independent authorized profile remains Side, same-account FA relogin restores Top and locale. SQL exact, no real credentials or external connection. Different account identity not tested.",
+  "actualAuthResponses": [
+    {
+      "context": "A",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "context": "B",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "context": "A",
+      "path": "/api/v1/auth/logout",
+      "status": 200
+    },
+    {
+      "context": "A",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    }
+  ],
+  "browser": "156.0.8078.129",
+  "photos": {
+    "en-auth-profile-top.png": "e8b577575c85758f04513e9e7985d4d7c84bc623286969d87a39cef9357ceede",
+    "fa-auth-profile-restored-top.png": "238c7978fbec7bb856d85b1c0217ae223dbbb7811eacc93d7dd9bb368cf09389"
+  }
+}

@@ -1,7 +1,139 @@
 {
   "mission": "PB-V742-DEEP-QUALITY-AUDIT-01",
   "schema_version": 1,
-  "findings": [],
+  "findings": [
+    {
+      "id": "DQA-F001",
+      "related_tasks": [
+        "DQA-014",
+        "DQA-051"
+      ],
+      "version": "V742",
+      "source_sha": "be120492782fcf7c2a2e700f9fd7568a94f753df",
+      "file_line": [
+        "server/Editor/parts/fragments/editor-inspector.js:379,428,435-437,455",
+        "server/Frontend/src/language.tsx:2008"
+      ],
+      "expected": "All system property captions follow UI language.",
+      "observed": "English inspector left five system captions in Persian.",
+      "reproduction": "Select Text or Image, open frontmost Properties > Specific, switch EN/FA.",
+      "root_cause": "Property label spans existed but were outside the translation selector.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/visual-evidence.json (V742 screenshots)",
+      "repair_description": "Include only .object-inspector .v18-property-label > span in scoped translation.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/inspector-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V743",
+        "sha": "34954527154506f1d3527a3fcc6fa9f4eda76",
+        "result": "All five labels in both locales, exact SQLite and document invariants."
+      },
+      "regression": "134/134 node tests; scoped inspector EN/FA no mutation.",
+      "fix_commit_sha": "145e44bdf6020787910cc1756f73d87e7fb70dd7",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F002",
+      "related_tasks": [
+        "DQA-051",
+        "DQA-090"
+      ],
+      "version": "V742",
+      "source_sha": "be120492782fcf7c2a2e700f9fd7568a94f753df",
+      "file_line": [
+        "server/Editor/parts/fragments/editor-inspector.js:608-615",
+        "server/Frontend/src/language.tsx:2164"
+      ],
+      "expected": "System-generated inspector name translated; authored names exactly preserved.",
+      "observed": "English title mixed Text with متن جدید.",
+      "reproduction": "Insert default Text and select; rename to a custom value then explicitly to متن جدید, toggle EN/FA.",
+      "root_cause": "Inspector translated type but ignored existing provenance functions for generated names.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/visual-evidence.json (V742 screenshots)",
+      "repair_description": "Use existing provenance to mark a generated suffix only; authored names are independently escaped.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/inspector-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V743",
+        "sha": "34954527154506f1d3527a3fcc6fa9f4eda76",
+        "result": "Generated title Text · New text in EN, Persian in FA; authored identical-name preserved without provenance; exact non-name object fields and SQLite."
+      },
+      "regression": "134/134 node tests and real authored-name regression.",
+      "fix_commit_sha": "145e44bdf6020787910cc1756f73d87e7fb70dd7",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F003",
+      "related_tasks": [
+        "DQA-014",
+        "DQA-072",
+        "DQA-170"
+      ],
+      "version": "V742",
+      "source_sha": "be120492782fcf7c2a2e700f9fd7568a94f753df",
+      "file_line": [
+        "server/Editor/parts/scripts/v72-media-upgrade.js:601-619",
+        "server/Editor/parts/scripts/page-renderer.js:395",
+        "server/Frontend/src/language.tsx:2658"
+      ],
+      "expected": "Editor-only empty image hint follows locale without altering print or document.",
+      "observed": "English canvas displayed Persian empty image hint.",
+      "reproduction": "Insert image without asset; toggle EN/FA; open Preview and Print Preflight.",
+      "root_cause": "Shared image markup hardcoded Persian; no editor/print context propagated.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/visual-evidence.json (V742 screenshots)",
+      "repair_description": "Propagate explicit editorChrome through wrapper/tiles, mark only editor placeholders and localize scoped canvas display.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/empty-image-print-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V743",
+        "sha": "34954527154506f1d3527a3fcc6fa9f4eda76",
+        "result": "EN editor No image selected, FA correct; print preview remains original, one preflight error and zero print calls in both locales."
+      },
+      "regression": "Actual valid text PDFs in EN/FA × Side/Top pixel-identical and SQLite unchanged; no claim of valid populated image PDF coverage.",
+      "fix_commit_sha": "34954527154506f1d3527a3fcc6fa9f4eda76",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F004",
+      "related_tasks": [
+        "DQA-014",
+        "DQA-051",
+        "DQA-145"
+      ],
+      "version": "V742",
+      "source_sha": "be120492782fcf7c2a2e700f9fd7568a94f753df",
+      "file_line": [
+        "server/Editor/parts/scripts/nsp-controls.js:103",
+        "server/Frontend/src/language.tsx:2020,2164"
+      ],
+      "expected": "Logo prerequisite hint localized, values unchanged.",
+      "observed": "English image properties showed Persian Logo setup hint.",
+      "reproduction": "Select image with no existing Logo collection, Properties Specific, switch EN/FA.",
+      "root_cause": "Unmarked small hint outside translation sinks.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/visual-evidence.json (V742 screenshots)",
+      "repair_description": "Add dedicated system hint marker and scoped bilingual translation.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/inspector-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V743",
+        "sha": "34954527154506f1d3527a3fcc6fa9f4eda76",
+        "result": "Exact native visible EN/FA text; SQLite unchanged."
+      },
+      "regression": "134/134 node tests, same real fixture; actual Logo creation coverage remains open.",
+      "fix_commit_sha": "145e44bdf6020787910cc1756f73d87e7fb70dd7",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
+    }
+  ],
   "required_fields": [
     "id",
     "related_tasks",

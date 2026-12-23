@@ -381,7 +381,7 @@
       "id": "DQA-002",
       "mother": "M01",
       "title": "تهیه Dependency Graph",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001",
@@ -390,16 +390,21 @@
       "batch": 1,
       "acceptance_criteria": "گراف واقعی import/compose/call از نقاط ورود؛ وابستگی‌های حل‌نشده مشخص",
       "parent_scope_overlap": "I18N-FR-001..030",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/dependency-graph.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/csharp-dependency-graph.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/build-graph.cjs",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/roslyn-graph.cs"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Static source graph: 176 nodes, 226 edges, 146 legacy includes, 6836 grouped JS/TS call sites, 1690 definitions; 24 C# files, 1799 invocation groups, zero parse errors. Dynamic dispatch/native/server DI graph not fully proven."
     },
     {
       "id": "DQA-003",
       "mother": "M01",
       "title": "شناسایی Entry Pointها",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -407,10 +412,13 @@
       "batch": 1,
       "acceptance_criteria": "تمام نقاط ورود سرور، React، Legacy و صفحات مستقل با شاهد سورس و اجرا",
       "parent_scope_overlap": "I18N-FR-001..030",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/entrypoint-inventory.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/auth-preference-proof.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "38 static route declarations, 5 auth middleware paths, 6 groups. Native/reader/external-hosted module current runtime still unverified."
     },
     {
       "id": "DQA-004",
@@ -593,7 +601,7 @@
       "id": "DQA-014",
       "mother": "M02",
       "title": "شناسایی متن‌های Hardcoded",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -601,10 +609,18 @@
       "batch": 3,
       "acceptance_criteria": "تمام یافته‌های فعال طبقه‌بندی، بازتولید و اصلاح شوند",
       "parent_scope_overlap": "I18N-FR-011..180",
-      "evidence": [],
-      "finding_ids": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/inspector-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/release-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/visual-evidence.json"
+      ],
+      "finding_ids": [
+        "DQA-F001",
+        "DQA-F003",
+        "DQA-F004"
+      ],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Verified specific V743 findings only; full task acceptance remains open."
     },
     {
       "id": "DQA-015",
@@ -1230,7 +1246,7 @@
       "id": "DQA-051",
       "mother": "M06",
       "title": "بررسی Properties تمام انواع Object",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1238,10 +1254,18 @@
       "batch": 11,
       "acceptance_criteria": "تمام فرم‌های واقعی و دسته‌های آبجکت، دو زبان و وضعیت جلویی",
       "parent_scope_overlap": "I18N-FR-131..150,218",
-      "evidence": [],
-      "finding_ids": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/inspector-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/release-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/visual-evidence.json"
+      ],
+      "finding_ids": [
+        "DQA-F001",
+        "DQA-F002",
+        "DQA-F004"
+      ],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Verified specific V743 findings only; full task acceptance remains open."
     },
     {
       "id": "DQA-052",
@@ -1587,7 +1611,7 @@
       "id": "DQA-072",
       "mother": "M08",
       "title": "Image Object",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1595,10 +1619,18 @@
       "batch": 15,
       "acceptance_criteria": "درج، crop/mask، ارجاع و ذخیره/بازخوانی",
       "parent_scope_overlap": "I18N-FR-131..150,181..200",
-      "evidence": [],
-      "finding_ids": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/inspector-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/release-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/visual-evidence.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/empty-image-print-block-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/pdf-layout.json"
+      ],
+      "finding_ids": [
+        "DQA-F003"
+      ],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Verified specific V743 findings only; full task acceptance remains open."
     },
     {
       "id": "DQA-073",
@@ -1895,7 +1927,7 @@
       "id": "DQA-090",
       "mother": "M09",
       "title": "حفاظت از نام‌های واردشده توسط کاربر",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1903,10 +1935,16 @@
       "batch": 18,
       "acceptance_criteria": "نام همسان با پیش‌فرض نیز بدون provenance تغییر نکند",
       "parent_scope_overlap": "I18N-FR-156..157,188..190",
-      "evidence": [],
-      "finding_ids": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/inspector-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/release-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/visual-evidence.json"
+      ],
+      "finding_ids": [
+        "DQA-F002"
+      ],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Verified specific V743 findings only; full task acceptance remains open."
     },
     {
       "id": "DQA-091",
@@ -2837,7 +2875,7 @@
       "id": "DQA-145",
       "mother": "M15",
       "title": "Hotel Logos",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2845,10 +2883,16 @@
       "batch": 29,
       "acceptance_criteria": "binding و variant و حذف/اصلاح/پایداری",
       "parent_scope_overlap": "I18N-FR-091..110,141..150",
-      "evidence": [],
-      "finding_ids": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/inspector-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/release-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/visual-evidence.json"
+      ],
+      "finding_ids": [
+        "DQA-F004"
+      ],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Verified specific V743 findings only; full task acceptance remains open."
     },
     {
       "id": "DQA-146",
@@ -3264,7 +3308,7 @@
       "id": "DQA-170",
       "mother": "M17",
       "title": "بررسی ثبات خروجی PDF هنگام تغییر زبان UI",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001",
@@ -3273,10 +3317,18 @@
       "batch": 34,
       "acceptance_criteria": "مقایسه خروجی واقعی و بدون تغییر ناخواسته سند",
       "parent_scope_overlap": "I18N-FR-154..155,177,306",
-      "evidence": [],
-      "finding_ids": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/inspector-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/release-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/visual-evidence.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/empty-image-print-block-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/pdf-layout.json"
+      ],
+      "finding_ids": [
+        "DQA-F003"
+      ],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Verified specific V743 findings only; full task acceptance remains open."
     },
     {
       "id": "DQA-171",
