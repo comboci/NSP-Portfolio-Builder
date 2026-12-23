@@ -2188,7 +2188,7 @@
       "id": "DQA-081",
       "mother": "M09",
       "title": "ایجاد Layer",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2196,10 +2196,14 @@
       "batch": 17,
       "acceptance_criteria": "شناسه، مالکیت، نام و persistence",
       "parent_scope_overlap": "I18N-FR-156..157,188..190",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-081-v766-new-layers/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-081-v766-new-layers/layer-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-081-v766-new-layers/visual-index.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "b0dae215ff9bf3c21f87d8e8d2d72e46af28d3be",
+      "notes": "Actual V766 fresh synthetic page, create two distinct layers through visible Add controls, active selection, correct generated EN/FA names, actual shape assigned new active layer and page ownership, locale switching and reload exact SQLite; no JS/native errors."
     },
     {
       "id": "DQA-082",
@@ -5001,13 +5005,15 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-050-v746-preference-migration/ci53.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-199-v751-ci54/github-ci54-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-199-v756-ci55/github-ci55-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/CI-56-v761/ci-proof.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/CI-56-v761/ci-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/CI57-v766/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/CI57-v766/ci57-proof.json"
       ],
       "finding_ids": [
         "DQA-H002"
       ],
       "verification_sha": null,
-      "notes": "Official CI56 exact 91cd820 all 3 jobs success after 5 corrective source commits. Final broad release CI still pending."
+      "notes": "Official CI56 exact 91cd820 all 3 jobs success after 5 corrective source commits. Final broad release CI still pending.; Gate CI57 on exact V766 main 0407ac03efe001a48d7831143a4a04576eec0185 complete success all 3 jobs; final release gate still open."
     },
     {
       "id": "DQA-200",

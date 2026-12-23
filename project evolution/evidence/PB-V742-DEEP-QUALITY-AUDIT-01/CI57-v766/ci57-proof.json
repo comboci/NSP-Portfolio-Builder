@@ -1,0 +1,265 @@
+{
+  "exactCommit": "0407ac03efe001a48d7831143a4a04576eec0185",
+  "version": "V766",
+  "checkedAt": "2026-12-23T20:09:40.930Z",
+  "workflow": {
+    "workflow_runs": [
+      {
+        "id": 51425816087,
+        "name": "Portfolio Server .NET 10 Build",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 57,
+        "jobs_url": "https://api.github.com/repos/comboci/NSP-Portfolio-Builder/actions/runs/51425816087/jobs",
+        "logs_url": "https://api.github.com/repos/comboci/NSP-Portfolio-Builder/actions/runs/51425816087/logs",
+        "workflow_id": 438012814
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "name": "sql-runtime",
+      "id": 158905753804,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-dotnet@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Start isolated SQL Server 2022",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Apply migrations in dedicated CI database",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build and verify live SQL, page isolation, assets, delete and ZIP",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify legacy SQL identity collision rejection",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Production HTTP-only authorization smoke",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop isolated SQL",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-dotnet@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "native-build-qualification",
+      "id": 158905754154,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-dotnet@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Native fixture staging and failure-classification regression",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Isolated cold publish, cold/warm build, source changes and stale artifact rejection",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-dotnet@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "compile-and-publish",
+      "id": 158905754156,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-dotnet@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Browser source and workspace contract tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Native SDK policy evaluation (no build)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Parse deployment PowerShell (no script execution)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Authorization and readiness policy tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build (warnings as errors)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Publish for IIS",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check deployment outputs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "HTTP smoke test (no SQL configured)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Create verified HTTP deployment package",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-dotnet@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

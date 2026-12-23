@@ -4,16 +4,16 @@
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
   "current_source_commit": "b0dae215ff9bf3c21f87d8e8d2d72e46af28d3be",
-  "last_verified_main": "b0dae215ff9bf3c21f87d8e8d2d72e46af28d3be",
+  "last_verified_main": "0407ac03efe001a48d7831143a4a04576eec0185",
   "counts": {
     "registered_mothers": 20,
     "registered_microtasks": 203,
-    "examined": 127,
-    "PENDING": 76,
+    "examined": 128,
+    "PENDING": 75,
     "IN_PROGRESS": 78,
     "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 47,
+    "VERIFIED": 48,
     "BLOCKED": 2,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
@@ -44,21 +44,21 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "F027 and DQA203 verified; CI gate due; DQA081 next",
+  "current_task": "DQA081 and CI57 verified; DQA082 next",
   "CI": {
-    "last_verified_run": 51408111804,
-    "last_verified_sha": "91cd820352dc1f58f0aeccdb334a56f16bbebbbc",
-    "last_verified_version": "V761",
+    "last_verified_run": 51425816087,
+    "last_verified_sha": "0407ac03efe001a48d7831143a4a04576eec0185",
+    "last_verified_version": "V766",
     "result": "success",
     "jobs": 3,
-    "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51408111804",
-    "corrective_source_commits_since_gate": 5,
+    "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51425816087",
+    "corrective_source_commits_since_gate": 0,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
-    "note": "CI56 successful V761; V766 Build and 144 Node pass locally. Fifth correction gate now due; dispatch official CI on exact published evidence HEAD."
+    "note": "CI57 on exact published V766 evidence SHA 0407ac03 completed success all 3 jobs. Final mission release CI still open."
   },
   "disk": {
-    "free_bytes": 1628946432
+    "free_bytes": 1623289856
   },
-  "notes": "V765 actual toolbar Smart Duplicate in both languages left focus on outer BODY and Delete did not remove selected copy; canvas click then Delete succeeds. V766 uses existing guarded focus restore after successful duplication. Two actual toolbar scenarios now focus canvas DIV and immediate Delete succeeds without extra click; two canvas Ctrl+C/blank Paste/Delete scenarios pass; text input Delete does not delete object; source preserved and SQLite integrity ok. 144 Node tests and Build pass. Earlier intermittent fast key copy not reproduced after actual canvas focus in EN/FA; no claim of fixing separate cause.",
-  "last_checkpoint_utc": "2026-12-23T20:00:33.295507+00:00"
+  "notes": "Actual V766 fresh synthetic page, create two distinct layers through visible Add controls, active selection, correct generated EN/FA names, actual shape assigned new active layer and page ownership, locale switching and reload exact SQLite; no JS/native errors.",
+  "last_checkpoint_utc": "2026-12-23T20:10:00.458379+00:00"
 }
