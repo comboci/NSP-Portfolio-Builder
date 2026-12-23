@@ -2606,7 +2606,7 @@
       "id": "DQA-111",
       "mother": "M12",
       "title": "ایجاد Query",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2614,16 +2614,20 @@
       "batch": 23,
       "acceptance_criteria": "ساخت و ویرایش واقعی و persistence",
       "parent_scope_overlap": "I18N-FR-115..120,261",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/query-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/visual-index.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "d0c7e4749569b5f4dccf8528ccac1edcafe0ee18",
+      "notes": "Fresh browser create/edit/save exact persisted same query ID, distinct revision, deletion and cancel; SQLite integrity."
     },
     {
       "id": "DQA-112",
       "mother": "M12",
       "title": "انتخاب Data Source",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2631,16 +2635,20 @@
       "batch": 23,
       "acceptance_criteria": "منبع مجاز و اتصال mock، منع نامعتبر",
       "parent_scope_overlap": "I18N-FR-115..120,261",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/query-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Contract-compatible mock projects source verified, invalid and other choices remain."
     },
     {
       "id": "DQA-113",
       "mother": "M12",
       "title": "انتخاب ستون‌ها",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2648,16 +2656,20 @@
       "batch": 23,
       "acceptance_criteria": "فیلدهای شناسه ثابت و projection دقیق",
       "parent_scope_overlap": "I18N-FR-115..120,261",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/query-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Stable fixed project projection preserved, complete alternate fields not tested."
     },
     {
       "id": "DQA-114",
       "mother": "M12",
       "title": "بررسی DataGrid",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2665,16 +2677,20 @@
       "batch": 23,
       "acceptance_criteria": "نمایش ستون، paging و داده واقعی mock",
       "parent_scope_overlap": "I18N-FR-115..120,261",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/query-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual preview results exact; large pagination remaining."
     },
     {
       "id": "DQA-115",
       "mother": "M12",
       "title": "Filter",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2682,16 +2698,20 @@
       "batch": 23,
       "acceptance_criteria": "AND/OR/operators/null و payload/نتیجه دقیق",
       "parent_scope_overlap": "I18N-FR-115..120,261",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/query-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Eligibility and three/five star AND exact; additional operators and groups remain."
     },
     {
       "id": "DQA-116",
       "mother": "M12",
       "title": "Sort چندستونه",
-      "status": "PENDING",
+      "status": "BLOCKED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2699,16 +2719,22 @@
       "batch": 24,
       "acceptance_criteria": "فرمان UI چندستونه و ترتیب واقعی backend، در نبود قابلیت ثبت finding",
       "parent_scope_overlap": "I18N-FR-115..120,261",
-      "evidence": [],
-      "finding_ids": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/query-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/visual-index.json"
+      ],
+      "finding_ids": [
+        "DQA-F010"
+      ],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Multi-column global sort not present in UI or scalar Office request contract. No page-local approximation or NSPOffice changes. Requires compatible upstream multi-sort capability; DQA-F010."
     },
     {
       "id": "DQA-117",
       "mother": "M12",
       "title": "Ascending و Descending",
-      "status": "PENDING",
+      "status": "REPRODUCED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2716,10 +2742,16 @@
       "batch": 24,
       "acceptance_criteria": "تفاوت ترتیب و persisted metadata",
       "parent_scope_overlap": "I18N-FR-115..120,261",
-      "evidence": [],
-      "finding_ids": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/query-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/visual-index.json"
+      ],
+      "finding_ids": [
+        "DQA-F010"
+      ],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Missing user sort selection and direction. Actual rendered table 0 sort controls, default id ascending; contract supports single sort/direction. DQA-F010, candidate pending."
     },
     {
       "id": "DQA-118",

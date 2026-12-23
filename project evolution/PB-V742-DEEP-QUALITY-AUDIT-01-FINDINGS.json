@@ -373,6 +373,36 @@
       "fix_commit_sha": "d0c7e4749569b5f4dccf8528ccac1edcafe0ee18",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F010",
+      "related_tasks": [
+        "DQA-116",
+        "DQA-117"
+      ],
+      "version": "V748",
+      "source_sha": "d0c7e4749569b5f4dccf8528ccac1edcafe0ee18",
+      "file_line": [
+        "server/Frontend/src/QueryBuilder.tsx:16,211,335-350",
+        "server/Frontend/src/contracts.ts:6",
+        "server/OfficeQuerySource.cs:8,255,278"
+      ],
+      "expected": "User can choose supported sort field and ascending/descending; multi-column global order only if supported end-to-end.",
+      "observed": "Fresh real Chromium four previews confirmed id asc, 0 visible sort controls; code has no editor for stored sort/direction. Upstream contract scalar sort and descending.",
+      "reproduction": "Open fresh Query, preview without condition and stars in both locales, inspect results and request; edit saved query and preview again.",
+      "root_cause": "UI validates and retains scalar sort metadata but lacks controls to change it. Multi-column missing in upstream contract, not a UI-only fix.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/query-lifecycle-proof.json; project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/visual-index.json",
+      "repair_description": "Pending schema-validated single-field and direction control; truthful separate multi-column blocked scope.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/test.py",
+      "retest": {
+        "status": "NOT_RUN"
+      },
+      "regression": "Pending",
+      "fix_commit_sha": null,
+      "category": "PRODUCT_BUG",
+      "status": "REPRODUCED"
     }
   ],
   "required_fields": [
