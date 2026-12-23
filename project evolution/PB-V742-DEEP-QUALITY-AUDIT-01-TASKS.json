@@ -2195,11 +2195,16 @@
       "acceptance_criteria": "چند تب/درخواست، CAS و تعارض بدون فقدان داده",
       "parent_scope_overlap": "I18N-FR-051..060,112,119,169",
       "evidence": [
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/v743-dqa103-proof.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/v743-dqa103-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/dqa107-safety-backup-restore-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/dqa107-fa-safety-backup-restore-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/dqa107-offline-offline-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/visual.json"
       ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "Actual partial V743 concurrent/fault evidence and V744 network faults; full acceptance remains open. No untested scenario counted."
+      "notes": "Actual V744 EN/FA safe restoration, offline backup/restore with tamper refusal, additive receipt upgrade; full asset/unsupported schema/concurrency matrices remain open."
     },
     {
       "id": "DQA-104",
@@ -2272,7 +2277,7 @@
       "id": "DQA-107",
       "mother": "M11",
       "title": "تست Backup",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "CRITICAL",
       "dependencies": [
         "DQA-001"
@@ -2280,16 +2285,22 @@
       "batch": 22,
       "acceptance_criteria": "نسخه، hash، scope و صحت باینری/JSON",
       "parent_scope_overlap": "I18N-FR-051..060,112,119,169",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/dqa107-safety-backup-restore-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/dqa107-fa-safety-backup-restore-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/dqa107-offline-offline-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/visual.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual V744 EN/FA safe restoration, offline backup/restore with tamper refusal, additive receipt upgrade; full asset/unsupported schema/concurrency matrices remain open."
     },
     {
       "id": "DQA-108",
       "mother": "M11",
       "title": "تست Restore",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "CRITICAL",
       "dependencies": [
         "DQA-001"
@@ -2297,16 +2308,22 @@
       "batch": 22,
       "acceptance_criteria": "تأیید، لغو و خرابی، atomic و پروژه‌های غیرفعال",
       "parent_scope_overlap": "I18N-FR-051..060,112,119,169",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/dqa107-safety-backup-restore-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/dqa107-fa-safety-backup-restore-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/dqa107-offline-offline-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/visual.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual V744 EN/FA safe restoration, offline backup/restore with tamper refusal, additive receipt upgrade; full asset/unsupported schema/concurrency matrices remain open."
     },
     {
       "id": "DQA-109",
       "mother": "M11",
       "title": "تست Migration دیتابیس",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "CRITICAL",
       "dependencies": [
         "DQA-001"
@@ -2314,10 +2331,14 @@
       "batch": 22,
       "acceptance_criteria": "fixture نسخه قدیم و ارتقا با integrity و روابط",
       "parent_scope_overlap": "I18N-FR-051..060,112,119,169",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/dqa109-dqa109-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/visual.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual V744 EN/FA safe restoration, offline backup/restore with tamper refusal, additive receipt upgrade; full asset/unsupported schema/concurrency matrices remain open."
     },
     {
       "id": "DQA-110",
@@ -2347,13 +2368,18 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-105-v744-autosave-browser-close/dqa102-history-branch-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-105-v744-autosave-browser-close/dqa105-dqa105-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-105-v744-autosave-browser-close/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-105-v744-autosave-browser-close/visual.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-105-v744-autosave-browser-close/visual.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/dqa107-safety-backup-restore-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/dqa107-fa-safety-backup-restore-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/dqa107-offline-offline-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/visual.json"
       ],
       "finding_ids": [
         "DQA-F005"
       ],
       "verification_sha": null,
-      "notes": "Actual V744 subtests passed; full matrix remains open, including 500-operation history and unsent draft recovery. No additional product finding claimed."
+      "notes": "Actual V744 EN/FA safe restoration, offline backup/restore with tamper refusal, additive receipt upgrade; full asset/unsupported schema/concurrency matrices remain open."
     },
     {
       "id": "DQA-111",

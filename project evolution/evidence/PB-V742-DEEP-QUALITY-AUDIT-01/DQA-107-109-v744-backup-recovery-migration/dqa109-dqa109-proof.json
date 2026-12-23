@@ -1,0 +1,19 @@
+{
+  "task": "DQA-109 partial",
+  "version": "V744",
+  "sourceSha": "a1fc71701521ab7d338f9ab3e33c5ed0c01eb015",
+  "scope": "Existing synthetic schema3 from offline recovery with no receipt table. Actual application API adds receipt transactionally, exact replay is idempotent and changed request conflicts. No cross-version unsupported schema migration claim.",
+  "beforeRevision": 7,
+  "newRevision": 8,
+  "schemaBefore": 3,
+  "schemaAfter": 3,
+  "receiptTableBefore": false,
+  "receiptTableAfter": true,
+  "exactReplayStatus": 200,
+  "conflictingReuseStatus": 409,
+  "samePageAndPortfolioAndAssetAndBackupRows": true,
+  "sqliteIntegrity": "ok",
+  "photos": {
+    "schema3-additive-receipt.png": "7026b97d41b2b047c7195ecd57d3505ab7ca123fc66ffdc2967e7f42198c5f1d"
+  }
+}
