@@ -48,14 +48,17 @@
    // Filter by album membership before deduplication to keep private copies visible in their albums.
    return uniqueImages(images().filter(a=>imageIds.has(a.id)));
  }
- function children(parent='',level=0,mode='library',id=chosenFolder){
+ // A folder badge counts active direct memberships, not retained archival
+ // references. Keep public/private IDs independent; one lookup per tree render.
+ function children(parent='',level=0,mode='library',id=chosenFolder,activeIds=null){
    if(level>30)return '';
+   activeIds??={public:new Set(shared().filter(a=>!a.catalogArchived).map(a=>a.id)),private:new Set(local().filter(a=>!a.catalogArchived).map(a=>a.id))};
    return folders().filter(a=>(a.parentId||'')===parent).map(a=>{
-     const inner=children(a.id,level+1,mode,id),attr=mode==='picker'?'data-v222-pick-folder':'data-v222-folder';
+     const inner=children(a.id,level+1,mode,id,activeIds),attr=mode==='picker'?'data-v222-pick-folder':'data-v222-folder';
      return '<div class="v222-tree-branch">'+
        '<div class="v222-tree-row" data-v222-folder-row="'+H(a.id)+'">'+
        '<button type="button" class="v222-folder '+(id===a.id?'is-current':'')+'" '+attr+'="'+H(a.id)+'"><span>📁</span>'+
-       '<span class="v222-folder-name">'+H(a.name)+'</span><small>'+((a.imageIds||[]).length)+'</small></button>'+
+       '<span class="v222-folder-name">'+H(a.name)+'</span><small>'+(new Set((a.imageIds||[]).filter(imageId=>activeIds[a.scope].has(imageId))).size)+'</small></button>'+
        (mode==='library'?'<button type="button" class="v222-more" data-v222-more="'+H(a.id)+'" data-pb-image-library-chrome data-pb-v222-folder-label="'+H(a.name)+'" aria-label="عملیات پوشه '+H(a.name)+'" title="عملیات پوشه">⋮</button>':'')+
        '</div>'+(inner?'<div class="v222-tree-children">'+inner+'</div>':'')+'</div>';
    }).join('');
