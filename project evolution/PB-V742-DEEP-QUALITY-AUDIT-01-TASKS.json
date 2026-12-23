@@ -2777,11 +2777,14 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v745-atomic-payload/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v745-atomic-payload/visual.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v745-atomic-payload/101-page-dqa101-page-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v745-atomic-payload/101-workspace-dqa101-proof.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v745-atomic-payload/101-workspace-dqa101-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-v767-atomic-save/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-v767-atomic-save/save-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-v767-atomic-save/visual-index.json"
       ],
       "finding_ids": [],
       "verification_sha": "8f8b9d9522d45d8ab61d8f449c77f54409a587e8",
-      "notes": "Actual V745 real workspace and page scoped tests satisfy acceptance: atomic rollback with SQL and successful retry, or malformed/invalid payload reject without mutation."
+      "notes": "Actual V745 real workspace and page scoped tests satisfy acceptance: atomic rollback with SQL and successful retry, or malformed/invalid payload reject without mutation. V767 supplementary regression: 1260 consistent read-only transaction snapshots during regular EN and FA browser saves, revision sequence 2 to 5 to 7, no inconsistent JSON or duplicate object IDs observed; reload exact, SQLite integrity ok. Historical V745 full atomic rollback verification retained with original SHA; fault rollback on this exact candidate not rerun and no new full acceptance claimed"
     },
     {
       "id": "DQA-102",
