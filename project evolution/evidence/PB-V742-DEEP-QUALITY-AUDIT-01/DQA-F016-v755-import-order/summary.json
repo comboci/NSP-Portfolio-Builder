@@ -1,0 +1,29 @@
+{
+  "sourceSha": "07c2926a3f6534c173023553ac06548813bfd9c0",
+  "fixSha": "d1d09c46c565d9325ac48a08236209a8169ee86a",
+  "version": "V755",
+  "baseline": "Actual V754 malformed synthetic ZIP passed transport decode HTTP200 but rejected by composite identity validator, displayed mixed-language toast \"Project import failed: صفحه؛ ترتیب شناسهٔ ترکیبی معتبر ندارد.\" and no SQLite project/assets written. Fixture error intentional/recreated.",
+  "verified": {
+    "version": "V755",
+    "records": [
+      {
+        "locale": "en",
+        "notice": "Project import failed: Page order contains an invalid composite identifier.",
+        "sqliteExact": true,
+        "httpZipDecode": 200
+      },
+      {
+        "locale": "fa",
+        "notice": "ورود پروژه انجام نشد: صفحه؛ ترتیب شناسهٔ ترکیبی معتبر ندارد.",
+        "sqliteExact": true,
+        "httpZipDecode": 200
+      }
+    ],
+    "validProjectImported": true,
+    "sqliteUnchangedOnRejection": true,
+    "sqliteIntegrity": "ok",
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "scope": "Actual real Chromium EN/FA localized complete exact toast on malformed ZIP; unchanged DB and valid corrected synthetic ZIP import, integrity ok. No validation disabled. Build 89.01s 0 warnings/errors, 144 Node, 1083 source hashes exact. Other import messages and workflows remain."
+}

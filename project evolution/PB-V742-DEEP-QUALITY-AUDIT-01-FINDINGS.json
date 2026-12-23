@@ -569,6 +569,39 @@
       "fix_commit_sha": "07c2926a3f6534c173023553ac06548813bfd9c0",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F016",
+      "related_tasks": [
+        "DQA-015",
+        "DQA-096",
+        "DQA-155"
+      ],
+      "version": "V754",
+      "source_sha": "07c2926a3f6534c173023553ac06548813bfd9c0",
+      "file_line": [
+        "server/Editor/parts/fragments/workspace-model.js:36-45,215-221",
+        "server/Frontend/src/language.tsx:1597 (prior generic prefix)"
+      ],
+      "expected": "A system-owned ZIP validation message is fully localized in English or Persian, rejection still prevents mutation.",
+      "observed": "Primary ZIP transport HTTP200 followed by intended validation rejection, but English toast contains Persian scene-order detail.",
+      "root_cause": "Generic message prefix translates only import failure prefix, leaves known composed validator label and reason untranslated.",
+      "reproduction": "Import deliberately malformed synthetic layerOrder ZIP from actual project UI in EN; toast screenshot retained.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F016-v755-import-order/malformed-import-en.png.json",
+      "repair_description": "Exact anchored map of known page/template order/frozen-order labels and fixed validator reasons before generic prefix handling; no arbitrary strings or user data replacement.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F016-v755-import-order/test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V755",
+        "sha": "d1d09c46c565d9325ac48a08236209a8169ee86a",
+        "result": "Actual malformed ZIP EN/FA exact complete locale toast, unchanged SQLite, valid corrected ZIP accepted and DB integrity ok."
+      },
+      "regression": "Build 89.01s 0 warnings/errors, Node144 pass, 1083 source exact. Broader error variants continue.",
+      "fix_commit_sha": "d1d09c46c565d9325ac48a08236209a8169ee86a",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
