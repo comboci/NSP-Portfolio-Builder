@@ -634,6 +634,42 @@
       "fix_commit_sha": "6ce6258264ce43b4aae9027a1e80bce7dedd6fde",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F018",
+      "related_tasks": [
+        "DQA-014",
+        "DQA-161",
+        "DQA-163",
+        "DQA-170"
+      ],
+      "version": "V756",
+      "source_sha": "6ce6258264ce43b4aae9027a1e80bce7dedd6fde",
+      "file_line": [
+        "server/Editor/parts/scripts/v82-print-preflight.js:355-392",
+        "server/Editor/parts/scripts/page-renderer.js:429",
+        "server/Frontend/src/legacy-surface.tsx:163-178,433-435,620-650",
+        "server/Frontend/src/PortfolioApp.tsx:255"
+      ],
+      "expected": "Project-list Print/PDF route displays correct localized controls and status, functional preflight and saved print settings; print guide does not shrink workspace.",
+      "observed": "V756 actual route English showed untranslated fields and guide, zero errors red, main layout squeezed; explicit action and settings used unbound lexical identifier; candidate repro confirmed Unknown command and stale legacy #app root after React reparenting.",
+      "reproduction": "Fresh loopback SQLite; create page with shape; save and return; Projects portfolio overflow Print/PDF; click Check print errors and change print settings, inspect status and database.",
+      "root_cause": "Legacy UI strings missing, generic text heuristic misclassified success, helper was flex sibling. Inline actions used window-only methods as lexical names and selector relied on removed onchange; actual preview moved out of legacy #app.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F018-v757-print-settings/visual-index.json; project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F018-v757-print-settings/before-run.log; project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F018-v757-print-settings/run-first.log; project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F018-v757-print-settings/run-second.log",
+      "repair_description": "Use scoped window commands, stable option/preview markers, explicit captions and change semantics, localized text and structured status, move help inside content; unique current route preview scope.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F018-v757-print-settings/test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V757",
+        "sha": "e12807dec560bcf5e2a527cc0060e7d1272a94bd",
+        "result": "English explicit preflight success; actual safe margin, quality, binder and bleed settings persisted; FA/EN 216×303mm PDF raster identical, SQLite exact when switching/printing and page unchanged."
+      },
+      "regression": "Isolated build 61.01s, 0 warning/error, 144 Node PASS, actual bilingual browser output; physical printer/native browser dialog not run.",
+      "fix_commit_sha": "e12807dec560bcf5e2a527cc0060e7d1272a94bd",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
