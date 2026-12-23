@@ -1,0 +1,51 @@
+{
+  "version": "V767",
+  "observations": [
+    {
+      "scenario": "service unavailable",
+      "completedMockDataResponses": [
+        200,
+        503,
+        200
+      ],
+      "uiStatuses": [
+        200,
+        502,
+        200
+      ],
+      "sqliteExact": true,
+      "scope": "Three ordinary UI previews, three completed simulator data responses."
+    },
+    {
+      "scenario": "inconsistent data",
+      "completedMockDataResponses": [
+        200,
+        200,
+        200
+      ],
+      "uiStatuses": [
+        200,
+        502,
+        200
+      ],
+      "sqliteExact": true,
+      "scope": "Three ordinary UI previews, three completed simulator data responses."
+    },
+    {
+      "scenario": "timeout",
+      "completedMockDataResponses": [
+        200,
+        200
+      ],
+      "uiStatuses": [
+        200,
+        504,
+        200
+      ],
+      "sqliteExact": true,
+      "scope": "Three ordinary UI previews; timeout request did not produce completed mock response record."
+    }
+  ],
+  "noMutationObserved": true,
+  "scope": "Read-only aggregation of already executed normal local mock previews; no security retry or account test. Timeout evidence counts completed responses only; no claim about all internal retry branches."
+}

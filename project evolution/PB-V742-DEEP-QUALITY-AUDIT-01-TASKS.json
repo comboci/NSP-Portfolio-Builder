@@ -3484,7 +3484,7 @@
       "id": "DQA-127",
       "mother": "M13",
       "title": "Retry Policy",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3492,10 +3492,14 @@
       "batch": 26,
       "acceptance_criteria": "تعداد و شرایط retry و no duplicate mutation",
       "parent_scope_overlap": "I18N-FR-113..120,170",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-127-v767-retry-review/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-127-v767-retry-review/retry-review.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-127-v767-retry-review/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Reviewed actual V767 normal user preview logs from DQA124/125/126: three UI requests per scenario, service unavailable and inconsistent data each three completed mock data responses, timeout two completed responses because outstanding response not completed. SQLite exact in all cases. This is evidence of manual normal recovery with no mutation; incomplete internal retry coverage, DQA127 IN_PROGRESS. No duplicate test-count claim, no product change, no new auth or security test"
     },
     {
       "id": "DQA-128",

@@ -4,13 +4,13 @@
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
   "current_source_commit": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
-  "last_verified_main": "f422741f76f7ec4a8a3b78e88340d8b76dbdab41",
+  "last_verified_main": "452dd3f0ddd652c9c59d90da122d146eb80370f7",
   "counts": {
     "registered_mothers": 20,
     "registered_microtasks": 203,
-    "examined": 139,
-    "PENDING": 64,
-    "IN_PROGRESS": 68,
+    "examined": 140,
+    "PENDING": 63,
+    "IN_PROGRESS": 69,
     "REPRODUCED": 0,
     "FIXED": 0,
     "VERIFIED": 69,
@@ -44,7 +44,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA126 verified; DQA127 ordinary retry policy next",
+  "current_task": "DQA127 scoped retry review recorded; DQA128 mapping next",
   "CI": {
     "last_verified_run": 51425816087,
     "last_verified_sha": "0407ac03efe001a48d7831143a4a04576eec0185",
@@ -57,8 +57,8 @@
     "note": "CI57 exact published V766 green; V767 Build + 144 Node and targeted browser regression pass. Four further corrective source commits before next policy checkpoint; final CI remains open."
   },
   "disk": {
-    "free_bytes": 1245892608
+    "free_bytes": 1241530368
   },
-  "notes": "Actual V767 controlled 23s local Office response delay: normal product timeout after 20.237s HTTP504, no stale rows and unchanged SQLite; after restoring normal simulator, same 40 records recovered. Combined with same-source slow response and cancel checkpoint f422741f, DQA126 controlled delay/timeout/cancel acceptance met; no real Office, no product fix",
-  "last_checkpoint_utc": "2026-12-23T22:22:11.657518+00:00"
+  "notes": "Reviewed actual V767 normal user preview logs from DQA124/125/126: three UI requests per scenario, service unavailable and inconsistent data each three completed mock data responses, timeout two completed responses because outstanding response not completed. SQLite exact in all cases. This is evidence of manual normal recovery with no mutation; incomplete internal retry coverage, DQA127 IN_PROGRESS. No duplicate test-count claim, no product change, no new auth or security test",
+  "last_checkpoint_utc": "2026-12-23T22:28:51.455240+00:00"
 }

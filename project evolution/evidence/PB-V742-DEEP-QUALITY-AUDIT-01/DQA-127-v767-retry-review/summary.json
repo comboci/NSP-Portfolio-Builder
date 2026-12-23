@@ -1,0 +1,57 @@
+{
+  "sourceSha": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
+  "auditedMain": "452dd3f0ddd652c9c59d90da122d146eb80370f7",
+  "version": "V767",
+  "result": {
+    "version": "V767",
+    "observations": [
+      {
+        "scenario": "service unavailable",
+        "completedMockDataResponses": [
+          200,
+          503,
+          200
+        ],
+        "uiStatuses": [
+          200,
+          502,
+          200
+        ],
+        "sqliteExact": true,
+        "scope": "Three ordinary UI previews, three completed simulator data responses."
+      },
+      {
+        "scenario": "inconsistent data",
+        "completedMockDataResponses": [
+          200,
+          200,
+          200
+        ],
+        "uiStatuses": [
+          200,
+          502,
+          200
+        ],
+        "sqliteExact": true,
+        "scope": "Three ordinary UI previews, three completed simulator data responses."
+      },
+      {
+        "scenario": "timeout",
+        "completedMockDataResponses": [
+          200,
+          200
+        ],
+        "uiStatuses": [
+          200,
+          504,
+          200
+        ],
+        "sqliteExact": true,
+        "scope": "Three ordinary UI previews; timeout request did not produce completed mock response record."
+      }
+    ],
+    "noMutationObserved": true,
+    "scope": "Read-only aggregation of already executed normal local mock previews; no security retry or account test. Timeout evidence counts completed responses only; no claim about all internal retry branches."
+  },
+  "scope": "Reviewed actual V767 normal user preview logs from DQA124/125/126: three UI requests per scenario, service unavailable and inconsistent data each three completed mock data responses, timeout two completed responses because outstanding response not completed. SQLite exact in all cases. This is evidence of manual normal recovery with no mutation; incomplete internal retry coverage, DQA127 IN_PROGRESS. No duplicate test-count claim, no product change, no new auth or security test"
+}
