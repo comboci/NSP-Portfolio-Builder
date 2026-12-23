@@ -4279,13 +4279,16 @@
       "acceptance_criteria": "عدم mutation هدف قدیمی، revalidation",
       "parent_scope_overlap": "I18N-FR-181..200,241..270",
       "evidence": [
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F009-v748-page-exit/release-proof.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F009-v748-page-exit/release-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-159-v770-stale-confirm/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-159-v770-stale-confirm/stale-json-confirm-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-159-v770-stale-confirm/visual-index.json"
       ],
       "finding_ids": [
         "DQA-F009"
       ],
       "verification_sha": null,
-      "notes": "Page-exit three-way decision regression verified; full task acceptance remains open."
+      "notes": "Page-exit three-way decision regression verified; full task acceptance remains open. Actual V770 fresh isolated SQLite and two browser contexts; second commits new synthetic project while first replacement modal open. Stale confirm rejected with localized Persian WRITE_CONFLICT, exact prior page + all three projects preserved, integrity ok. Initial harness lacked fixture file; copied known synthetic fixture, no product issue. Other stale-context scenarios open."
     },
     {
       "id": "DQA-160",
@@ -4304,14 +4307,17 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-059-v745-unselected-text-double-click/v745-matrix-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-059-v745-unselected-text-double-click/release-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-059-v745-unselected-text-double-click/visual.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F009-v748-page-exit/release-proof.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F009-v748-page-exit/release-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-160-v770-doubleclick/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-160-v770-doubleclick/doubleclick-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-160-v770-doubleclick/visual-index.json"
       ],
       "finding_ids": [
         "DQA-F006",
         "DQA-F009"
       ],
       "verification_sha": null,
-      "notes": "Page-exit three-way decision regression verified; full task acceptance remains open."
+      "notes": "Page-exit three-way decision regression verified; full task acceptance remains open. Actual V770 double activation overflow command shows one confirmation; Escape preserves source and DB; double-click Confirm creates exactly one continuation page, prior pages exact, SQLite integrity, zero native/JS errors. Other reentrancy cases open."
     },
     {
       "id": "DQA-161",

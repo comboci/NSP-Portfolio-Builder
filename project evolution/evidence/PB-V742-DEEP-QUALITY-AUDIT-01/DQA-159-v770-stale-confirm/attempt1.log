@@ -1,0 +1,12 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release770-dqa159-stale-confirm/test.py", line 7, in <module>
+    fixture=out/'fixture-unmarked-legacy.json';expected=json.loads(fixture.read_text());name=expected['project']['name'];original=expected['project']['data']['portfolios'][0]['pages'][0];pg=original['id']
+                                                                   ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release770-dqa159-stale-confirm/fixture-unmarked-legacy.json'
