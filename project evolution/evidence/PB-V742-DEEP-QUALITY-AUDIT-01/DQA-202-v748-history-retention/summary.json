@@ -1,0 +1,10 @@
+{
+  "task": "DQA-202",
+  "version": "V748",
+  "sourceSha": "d0c7e4749569b5f4dccf8528ccac1edcafe0ee18",
+  "sourceTree": "dba991e45e258c5b5770a7a85038bfda60cbb42c",
+  "browser": "156.0.8078.129",
+  "actualChecks": 307,
+  "scope": "101 distinct committed text edits; cap100; 100 Undo to S1 and underflow no DB write; 100 Redo to S101; branch Undo twice/new N/abandoned Redo no DB write/Undo N to S99. Exact persisted page, stable object ID, unrelated project page, final SQLite integrity; actual UI and keyboard, no direct engine invocation. No product code changes. This is not full structural history coverage or DQA196 1000 sequences.",
+  "noWriteChecks": "Both rejected keyboard actions asserted logical DB digest and observed PUT count unchanged after settlement; source runner and trace retained."
+}
