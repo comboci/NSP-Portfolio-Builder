@@ -1,0 +1,7 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+PASTE 348976a3-9d86-4431-9fe7-a8aad342182e 299.5 250
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release764-dqa080-copy/test.py", line 93, in <module>
+    duplicated=snap(lambda d:len(d['visualObjects'])==3);did=next(x['id'] for x in duplicated['visualObjects'] if x['id'] not in [cid,sid]);assert o(sid)==original and o(cid)==clone and all(o(did)[k]==clone[k] for k in ['w','h','type','name'])
+                                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -286,7 +286,8 @@
         "DQA-157",
         "DQA-158",
         "DQA-159",
-        "DQA-160"
+        "DQA-160",
+        "DQA-203"
       ]
     },
     {
@@ -2164,7 +2165,7 @@
       "id": "DQA-080",
       "mother": "M08",
       "title": "Copy، Paste، Duplicate و Delete",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2172,10 +2173,16 @@
       "batch": 16,
       "acceptance_criteria": "شناسه مستقل و مالکیت و مقصد و undo",
       "parent_scope_overlap": "I18N-FR-131..150,181..200",
-      "evidence": [],
-      "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F026-v765-smart-duplicate/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F026-v765-smart-duplicate/duplicate-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F026-v765-smart-duplicate/visual-index.json"
+      ],
+      "finding_ids": [
+        "DQA-F026"
+      ],
+      "verification_sha": "17875fd79db42eae7a15c196cdd750e9875483f1",
+      "notes": "V765 actual EN/FA smart duplicate of system-generated rectangle, repeated duplication, real context Copy/Paste at target, provenance bound to new IDs, authored name identical to default remains literal and does not acquire provenance. Actual Properties Delete, Undo/Redo and SQLite reload exact, original objects unchanged, locale independent of SQLite. Build and 144 Node tests pass. Keyboard focus interactions observed separately on V764: one fast Ctrl+C blank paste disabled, one Delete following toolbar action did not mutate. Causes not established; new follow-up DQA-203, not reported as product fix. Core DQA080 operations verified via actual menus."
     },
     {
       "id": "DQA-081",
@@ -2382,15 +2389,17 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-075-v762-vector/en-vector.png.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F024-v763-vector-name/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F024-v763-vector-name/name-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F024-v763-vector-name/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F024-v763-vector-name/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F026-v765-smart-duplicate/summary.json"
       ],
       "finding_ids": [
         "DQA-F002",
         "DQA-F023",
-        "DQA-F024"
+        "DQA-F024",
+        "DQA-F026"
       ],
       "verification_sha": null,
-      "notes": "F023 independently authored source title preserved exactly while system suffix localized; broader data naming remains.; F024 fresh vector default name shown in Persian in English inspector; separate fix pending.; F024 V763 fresh vector name and authored rename verified; further names remain."
+      "notes": "F023 independently authored source title preserved exactly while system suffix localized; broader data naming remains.; F024 fresh vector default name shown in Persian in English inspector; separate fix pending.; F024 V763 fresh vector name and authored rename verified; further names remain.; F026 generated smart duplicate names and authored literal names verified V765."
     },
     {
       "id": "DQA-091",
@@ -5060,6 +5069,28 @@
       "finding_ids": [],
       "verification_sha": "d0c7e4749569b5f4dccf8528ccac1edcafe0ee18",
       "notes": "307 actual checks completed; forced retained cap, exact oldest/newest, no-write rejected Undo/Redo, branch invalidation, final SQLite integrity."
+    },
+    {
+      "id": "DQA-203",
+      "mother": "M16",
+      "title": "Keyboard copy/delete focus after canvas selection or toolbar action",
+      "status": "IN_PROGRESS",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-080",
+        "DQA-159"
+      ],
+      "batch": 43,
+      "acceptance_criteria": "Actual EN/FA copy from selected canvas object with Ctrl+C, blank context paste, Delete after toolbar duplicate and after canvas focus; distinguish intentional editable/toolbar focus policy from defect, reproduce repeatably, preserve source and SQLite; do not claim PASS for untested variants.",
+      "parent_scope_overlap": "I18N-FR-185..190, DQA-160",
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F026-v765-smart-duplicate/before-v764-copy-attempt2.log",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F026-v765-smart-duplicate/before-v764-direct-duplicate.log",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F026-v765-smart-duplicate/summary.json"
+      ],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "V764 intermittent clipboard disabled after fast keyboard copy, Delete immediately following toolbar duplicate did not change data. Context menu copy and Properties Delete on V765 verified; specific keyboard focus cases require explicit audit. Not yet a confirmed product defect."
     }
   ]
 }

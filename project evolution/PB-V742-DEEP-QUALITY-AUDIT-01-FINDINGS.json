@@ -909,6 +909,38 @@
       "fix_commit_sha": "4c54c3b00a6a48146247e1d314ecd28e20d23875",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F026",
+      "related_tasks": [
+        "DQA-080",
+        "DQA-090"
+      ],
+      "version": "V764",
+      "source_sha": "4c54c3b00a6a48146247e1d314ecd28e20d23875",
+      "file_line": [
+        "server/Editor/parts/scripts/editor-engine.js:219-259",
+        "server/Editor/parts/scripts/app-bootstrap.js:1248-1282"
+      ],
+      "expected": "Smart duplicate generated names display in UI locale and new object has valid independent provenance, without rewriting authored names.",
+      "observed": "V764 actual smart duplicate inspector English displays Rectangle · مستطیل جدید — کپی; new marker id equals source object id.",
+      "root_cause": "Smart Duplicate copied original marker but assigned a new object ID and suffix; existing validation requires exact name and ID, so marker invalid and label untranslated.",
+      "reproduction": "Select fresh shape and click actual Smart Duplicate in English, inspect Properties heading and SQLite object marker.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F026-v765-smart-duplicate/before-v764-duplicate-proof.json",
+      "repair_description": "ID-bound exact generated-name suffix count with bounded validation; remove stale copied markers and rebind valid system-generated duplicate provenance only. Existing authored names and stored suffix behavior retained.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F026-v765-smart-duplicate/test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V765",
+        "sha": "17875fd79db42eae7a15c196cdd750e9875483f1",
+        "result": "V765 actual EN/FA smart duplicate of system-generated rectangle, repeated duplication, real context Copy/Paste at target, provenance bound to new IDs, authored name identical to default remains literal and does not acquire provenance. Actual Properties Delete, Undo/Redo and SQLite reload exact, original objects unchanged, locale independent of SQLite. Build and 144 Node tests pass. Keyboard focus interactions observed separately on V764: one fast Ctrl+C blank paste disabled, one Delete following toolbar action did not mutate. Causes not established; new follow-up DQA-203, not reported as product fix. Core DQA080 operations verified via actual menus."
+      },
+      "regression": "Build 0 warnings/errors; 134 general+10 native Node tests pass.",
+      "fix_commit_sha": "17875fd79db42eae7a15c196cdd750e9875483f1",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
