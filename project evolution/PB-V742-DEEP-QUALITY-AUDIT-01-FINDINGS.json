@@ -507,6 +507,38 @@
       "fix_commit_sha": "a005a872ae5c88d042c8be777b334d5945e0280a",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F014",
+      "related_tasks": [
+        "DQA-169",
+        "DQA-170"
+      ],
+      "version": "V752",
+      "source_sha": "a005a872ae5c88d042c8be777b334d5945e0280a",
+      "file_line": [
+        "server/Frontend/src/runtime.ts:132-155",
+        "server/Editor/parts/styles/page-geometry.css:39-43"
+      ],
+      "expected": "Identical physical page positions and output raster after UI locale switch with unchanged document.",
+      "observed": "PDF physical sizes and order correct, but raster changed 702/901/861 pixels and extracted word x shifted roughly 0.2–0.3pt. No SQL change.",
+      "root_cause": "Standalone native print clone escapes shadow into host body; document root direction follows UI and influences Chromium physical sheet layout rounding. Snapshot-only LTR fixed screen rect x but not print raster; print-media html/body/snapshot direction neutralization resolved all 3.",
+      "reproduction": "Create actual pages A3 landscape/A4 portrait/A5 portrait with unique markers, reorder A5 first, invoke native print snapshot both EN/FA, rasterize real PDF with Poppler and compare.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/baseline-pdf-difference.json",
+      "repair_description": "Set LTR physical print direction only in transient standalone print stylesheet, leave descendant page and object writing direction and screen current locale unchanged.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/before-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V753",
+        "sha": "5df5036f0395d650d191e2331f84f44cedc59a25",
+        "result": "Actual three mixed size pages, native print and zero raster differences, correct order, SQLite unchanged, no JS errors/native dialogs."
+      },
+      "regression": "Build 89.23s 0 errors/warnings, 144 Node passed, 1083 source files exact; no physical printer, cross-browser or comprehensive print acceptance claimed.",
+      "fix_commit_sha": "5df5036f0395d650d191e2331f84f44cedc59a25",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

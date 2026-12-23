@@ -1744,7 +1744,7 @@
       "id": "DQA-064",
       "mother": "M07",
       "title": "تغییر ترتیب صفحات",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1756,17 +1756,21 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/page-lifecycle-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/sqlite-final-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/mixed-pdf-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/baseline-pdf-difference.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/visual-index.json"
       ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "Actual up/down reorder exact saved order; print output sequence pending."
+      "verification_sha": "5df5036f0395d650d191e2331f84f44cedc59a25",
+      "notes": "Actual UI reorder, persisted SQL and PDF marker sequence all match A5,A3,A4."
     },
     {
       "id": "DQA-065",
       "mother": "M07",
       "title": "تغییر اندازه کاغذ",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1778,11 +1782,15 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/page-lifecycle-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/sqlite-final-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-061-067-v752-pages/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/mixed-pdf-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/baseline-pdf-difference.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/visual-index.json"
       ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "A3/A4 actual menus, geometry unchanged; A5 and PDF sizes pending."
+      "verification_sha": "5df5036f0395d650d191e2331f84f44cedc59a25",
+      "notes": "Actual A3/A4/A5 menu, independent orientation, physical PDF sizes within 1mm measurement criterion and unchanged persisted geometry."
     },
     {
       "id": "DQA-066",
@@ -3880,7 +3888,7 @@
       "id": "DQA-169",
       "mother": "M17",
       "title": "مقایسه Pixel و Geometry خروجی PDF",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001",
@@ -3890,10 +3898,17 @@
       "batch": 34,
       "acceptance_criteria": "PDF واقعی و raster/hash/diff و bounds",
       "parent_scope_overlap": "I18N-FR-154..155,177,306",
-      "evidence": [],
-      "finding_ids": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/mixed-pdf-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/baseline-pdf-difference.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/visual-index.json"
+      ],
+      "finding_ids": [
+        "DQA-F014"
+      ],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual mixed-size 3-page PDF raster compared: 702/901/861 changed pixels before, zero on V753; broader image/vector/text permutations remain."
     },
     {
       "id": "DQA-170",
@@ -3913,13 +3928,18 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/release-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/visual-evidence.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/empty-image-print-block-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/pdf-layout.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/pdf-layout.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/mixed-pdf-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/baseline-pdf-difference.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/visual-index.json"
       ],
       "finding_ids": [
-        "DQA-F003"
+        "DQA-F003",
+        "DQA-F014"
       ],
       "verification_sha": null,
-      "notes": "Verified specific V743 findings only; full task acceptance remains open."
+      "notes": "F014 root direction leak verified repaired on standalone Chromium V753 mixed-size shape/text fixture; SQL and physical PDF exact across locale. Broader print scenarios remain."
     },
     {
       "id": "DQA-171",
