@@ -864,16 +864,18 @@
       "severity": "MEDIUM",
       "priority": "HIGH",
       "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-075-v762-vector/en-vector.png.json",
-      "repair_description": "Pending verification of narrow addition to system-proven name map; existing user name guard retained.",
-      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-075-v762-vector/vector-test.py",
+      "repair_description": "Add vectorPath to existing proven builtin-name map; unchanged fresh creation ID marker and authored rename invalidation.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F024-v763-vector-name/test.py",
       "retest": {
-        "status": "NOT_RUN",
-        "version": "V763"
+        "status": "VERIFIED",
+        "version": "V763",
+        "sha": "8785503ca2f6c126742a3ab35e31d2dab3fd3170",
+        "result": "Actual Chromium inspector EN/FA, Layers fresh default name, actual Properties rename keeps user text and removes marker, SQLite exact during locale changes; no page errors or native dialogs."
       },
-      "regression": "Pending candidate test.",
-      "fix_commit_sha": null,
+      "regression": "Build 0 warnings/errors, 134 general+10 native Node tests pass.",
+      "fix_commit_sha": "8785503ca2f6c126742a3ab35e31d2dab3fd3170",
       "category": "PRODUCT_BUG",
-      "status": "REPRODUCED"
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
