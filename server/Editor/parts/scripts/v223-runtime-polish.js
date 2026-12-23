@@ -2,8 +2,8 @@
 (function v223RuntimePolish(){
  'use strict';
  const V=window.V13;
- let menu=null,menuOrigin=null;
- const close=()=>{menu?.remove();menu=null;menuOrigin=null;};
+ let menu=null,menuOrigin=null,menuScrollOrigins=null;
+ const close=()=>{menu?.remove();menu=null;menuOrigin=null;menuScrollOrigins=null;};
  const menuItems=()=>[...menu.querySelectorAll('button:not(:disabled)')];
  const html=esc;
  window.v223ExportProject=async function(projectId){
@@ -62,6 +62,11 @@
    shortcut('paste',labels.pasteLabel,labels.paste,'<rect x="7" y="3" width="10" height="4" rx="1"/><path d="M7 5H5a2 2 0 0 0-2 2v13h18V7a2 2 0 0 0-2-2h-2M12 10v7M9 14l3 3 3-3"/>',canPaste?'':'disabled')+
    shortcut('delete',labels.deleteLabel,labels.delete,'<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>','class="danger"')+'</div>';
   menuOrigin=card;
+  // A scroll notification may arrive after the pointer has already opened
+  // this menu at the new page-list position. Snapshot the actual ancestor
+  // offsets so only subsequent movement invalidates that anchor.
+  menuScrollOrigins=new Map();
+  for(let node=card;node;node=node.parentElement)menuScrollOrigins.set(node,[node.scrollLeft,node.scrollTop]);
   document.body.appendChild(menu);
   const rect=menu.getBoundingClientRect();
   menu.style.left=Math.max(8,Math.min(innerWidth-rect.width-8,e.clientX))+'px';
@@ -189,7 +194,12 @@
   if(itemRect.top<menuRect.top)menu.scrollTop+=itemRect.top-menuRect.top;
   else if(itemRect.bottom>menuRect.bottom)menu.scrollTop+=itemRect.bottom-menuRect.bottom;
  }
- document.addEventListener('scroll',e=>{if(menu&&!menu.contains(e.target)&&!e.target.closest?.('[data-pb-page-context-menu]'))close();},true);
+ document.addEventListener('scroll',e=>{
+  if(!menu||menu.contains(e.target)||e.target.closest?.('[data-pb-page-context-menu]'))return;
+  const openedAt=menuOrigin?.isConnected&&menuScrollOrigins?.get(e.target);
+  if(openedAt&&e.target.scrollLeft===openedAt[0]&&e.target.scrollTop===openedAt[1])return;
+  close();
+ },true);
  const sheet=document.createElement('style');sheet.id='v223-page-context-style';
  sheet.textContent=`
  .v223-page-context{position:fixed;z-index:2147482000;background:#fff;border:1px solid #b6d1c5;
