@@ -406,6 +406,39 @@
       "fix_commit_sha": "aed966d28b80f815133e8ec367252cece456cf79",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F011",
+      "related_tasks": [
+        "DQA-021",
+        "DQA-022",
+        "DQA-023"
+      ],
+      "version": "V749",
+      "source_sha": "aed966d28b80f815133e8ec367252cece456cf79",
+      "file_line": [
+        "server/Frontend/src/runtime.ts:44-47",
+        "server/Frontend/src/portfolio.css:1",
+        "server/Frontend/src/language.tsx:1937",
+        "server/Frontend/src/index.tsx:27",
+        "server/Frontend/src/standalone.tsx:4"
+      ],
+      "expected": "Initial runtime and portals use selected locale; standalone document metadata tracks live locale and refresh. Embedded host document locale must remain unaffected.",
+      "observed": "Actual browser: English initial runtime dir rtl, lang empty, portal metadata empty; English host computed rtl. Internal body and portal settled correctly, but Persian standalone document root still en/ltr, including refresh. Exact SQLite; no visible flash claimed.",
+      "reproduction": "Fresh Chromium standalone EN, capture native append metadata and computed direction; live FA, reload FA, live EN.",
+      "root_cause": "Runtime initializes hardcoded rtl; host CSS hardcodes rtl; useLanguage updates only runtime/portals but standalone html never receives selected locale.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v749-root-direction/direction-proof.json; project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v749-root-direction/visual-index.json",
+      "repair_description": "Candidate initializes runtime and portals before attach; standalone document locale before session fetch and live update, removes host forced RTL while embedded host remains independent.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v749-root-direction/test.py",
+      "retest": {
+        "status": "NOT_RUN"
+      },
+      "regression": "Pending",
+      "fix_commit_sha": null,
+      "category": "PRODUCT_BUG",
+      "status": "REPRODUCED"
     }
   ],
   "required_fields": [
