@@ -381,7 +381,7 @@
       "id": "DQA-002",
       "mother": "M01",
       "title": "تهیه Dependency Graph",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001",
@@ -394,11 +394,17 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/dependency-graph.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/csharp-dependency-graph.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/build-graph.cjs",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/roslyn-graph.cs"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/roslyn-graph.cs",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/embedded-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/visual.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/dependency-graph.json.gz.b64",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/native-graph.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/native-inline-ast.json"
       ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "Static source graph: 176 nodes, 226 edges, 146 legacy includes, 6836 grouped JS/TS call sites, 1690 definitions; 24 C# files, 1799 invocation groups, zero parse errors. Dynamic dispatch/native/server DI graph not fully proven."
+      "verification_sha": "8f8b9d9522d45d8ab61d8f449c77f54409a587e8",
+      "notes": "Verified specific acceptance: exact source static graph with unresolved explicit; or actual React/Legacy standalone and embedded mount, route, locale and teardown. Dynamic dispatch and older native runtime remain separate."
     },
     {
       "id": "DQA-003",
@@ -414,17 +420,23 @@
       "parent_scope_overlap": "I18N-FR-001..030",
       "evidence": [
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/entrypoint-inventory.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/auth-preference-proof.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/auth-preference-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/embedded-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/visual.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/dependency-graph.json.gz.b64",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/native-graph.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/native-inline-ast.json"
       ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "38 static route declarations, 5 auth middleware paths, 6 groups. Native/reader/external-hosted module current runtime still unverified."
+      "notes": "Embedded actual V745 manager host verified. Reader/native execution and complete portal/observer/initialization scenarios still open."
     },
     {
       "id": "DQA-004",
       "mother": "M01",
       "title": "بررسی مسیر اجرای React",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -432,16 +444,20 @@
       "batch": 1,
       "acceptance_criteria": "ردیابی mount، providers، route و lifecycle با شاهد",
       "parent_scope_overlap": "I18N-FR-001..030",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/embedded-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/visual.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "8f8b9d9522d45d8ab61d8f449c77f54409a587e8",
+      "notes": "Verified specific acceptance: exact source static graph with unresolved explicit; or actual React/Legacy standalone and embedded mount, route, locale and teardown. Dynamic dispatch and older native runtime remain separate."
     },
     {
       "id": "DQA-005",
       "mother": "M01",
       "title": "بررسی مسیر اجرای Legacy",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -449,10 +465,17 @@
       "batch": 1,
       "acceptance_criteria": "ردیابی assembler، runtime، bridge و teardown با شاهد",
       "parent_scope_overlap": "I18N-FR-001..030",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/embedded-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/visual.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/dependency-graph.json.gz.b64",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/native-graph.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/native-inline-ast.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "8f8b9d9522d45d8ab61d8f449c77f54409a587e8",
+      "notes": "Verified specific acceptance: exact source static graph with unresolved explicit; or actual React/Legacy standalone and embedded mount, route, locale and teardown. Dynamic dispatch and older native runtime remain separate."
     },
     {
       "id": "DQA-006",
@@ -487,13 +510,16 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-059-v745-unselected-text-double-click/v744-matrix-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-059-v745-unselected-text-double-click/v745-matrix-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-059-v745-unselected-text-double-click/release-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-059-v745-unselected-text-double-click/visual.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-059-v745-unselected-text-double-click/visual.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/embedded-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/visual.json"
       ],
       "finding_ids": [
         "DQA-F006"
       ],
       "verification_sha": null,
-      "notes": "Verified specific native dblclick regression and negatives in V745; full task acceptance remains open."
+      "notes": "Embedded actual V745 manager host verified. Reader/native execution and complete portal/observer/initialization scenarios still open."
     },
     {
       "id": "DQA-008",
@@ -518,7 +544,7 @@
       "id": "DQA-009",
       "mother": "M01",
       "title": "بررسی ترتیب Initialization",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -526,10 +552,14 @@
       "batch": 2,
       "acceptance_criteria": "ترتیب initialization، failure/reentry و جلوگیری از mount مضاعف",
       "parent_scope_overlap": "I18N-FR-001..030",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/embedded-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-002-005-v745-architecture/visual.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Embedded actual V745 manager host verified. Reader/native execution and complete portal/observer/initialization scenarios still open."
     },
     {
       "id": "DQA-010",

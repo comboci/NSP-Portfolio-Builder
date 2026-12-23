@@ -1,0 +1,54 @@
+{
+  "version": "V745",
+  "sourceSha": "8f8b9d9522d45d8ab61d8f449c77f54409a587e8",
+  "verification": [
+    "DQA-002 static graph",
+    "DQA-004 React runtime",
+    "DQA-005 Legacy runtime bridge"
+  ],
+  "staticGraph": {
+    "sourceNodes": 176,
+    "edges": 226,
+    "legacyIncludes": 146,
+    "callSiteGroups": 6842,
+    "namedDefinitions": 1692,
+    "parseErrors": 0
+  },
+  "nativeGraph": {
+    "nodes": 10,
+    "edges": 74,
+    "rustDefinitions": 99,
+    "rustQualifiedCalls": 168,
+    "nativeLiteralInvokes": 15,
+    "unresolvedLiteralInvokes": []
+  },
+  "nativeInlineAst": {
+    "count": 20,
+    "errors": 0,
+    "calls": 7260,
+    "functions": 1640
+  },
+  "csharpGraph": "Earlier exact syntax graph under DQA-v743-inspector-and-architecture/csharp-dependency-graph.json, 24 source SHA256 all rechecked identical on V745 active tree; 1799 invocation groups/76 type definitions/no parse errors. Dynamic dispatch, semantic binding and dependency injection explicitly not proven.",
+  "reactTrace": [
+    "server/Frontend/src/standalone.tsx:9-16 actual session and mount",
+    "server/Frontend/src/index.tsx:16-29 mount and shared providers / 37-54 public lifecycle",
+    "server/Frontend/src/runtime.ts:300-393 virtual environment startup, observer and bind",
+    "server/Frontend/src/runtime.ts:396-436 real legacy action bridge, focus, event forwarding and disposal"
+  ],
+  "legacyTrace": [
+    "server/Frontend/build/engine-plugin.mjs:89-111 assembles adapted source and one boot",
+    "server/Frontend/src/runtime.ts:387 boot(environment), scoped observer and event cleanup",
+    "server/Frontend/src/runtime.ts:436 dispose, timers/observers/requests and root removal"
+  ],
+  "hostFixtureBundleSha256": {
+    "index-BgIBSdha.js": "830ba52a52109d8b93b6c826e804f204f327dbdd9fbf73e1f3015661e2a4a65f"
+  },
+  "hostFixtureNote": "Raw ESM intentionally externalizes React/Ant Design peers. First raw module import without peer resolver failed, as expected by distributed peer contract. Vite synthetic same-origin harness bundles exact shipped module with installed locked peers, successful standalone and actual host module navigation/lifecycle/locale. No app defect counted for initial harness integration.",
+  "unknowns": "Full dynamic call graph resolution/semantic Rust execution, Reader actual login, native Windows track V138 and all entrypoint routes remain DQA003/006/007/008/009. Native AST only, Rust lexical imports and calls explicitly unresolved dynamic; no native runtime claim.",
+  "graphEncoding": {
+    "file": "dependency-graph.json.gz.b64",
+    "codec": "base64(gzip(UTF8 JSON)); deterministic mtime=0",
+    "uncompressed_sha256": "c5a0279d5ec1e253e9a1cea447bd5d549a18a1cf71db83e1e363477c20be4782",
+    "uncompressed_bytes": 2413727
+  }
+}

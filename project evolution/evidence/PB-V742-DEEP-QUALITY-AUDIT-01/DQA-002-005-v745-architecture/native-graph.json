@@ -1,0 +1,2064 @@
+{
+  "sourceTree": "4d45754c7acc7b6749166c93068fa72687f1ed72",
+  "scope": "Rust lexical module/use/qualified call inventory and literal native JS Tauri dispatch. Dynamic calls and Rust semantic resolution not asserted; old native V138 track separate from server V745.",
+  "nodes": [
+    {
+      "path": "native-ui/index.html",
+      "sha256": "d72282ab14c852ea4782aa88e5781d42f561d0ba2721dfadb009ac4f5ab9c484",
+      "bytes": 650376
+    },
+    {
+      "path": "src-tauri/Cargo.toml",
+      "sha256": "c05dee488946c6513dbf9aa8bf6dbcdb9609ca2c035a733e3b0ef9af0f7b1847",
+      "bytes": 356
+    },
+    {
+      "path": "src-tauri/build.rs",
+      "sha256": "6aeeab41bc35efde4e3c2b644a6248f7fc06d24ae30b75c0d33491cbb0c1fa31",
+      "bytes": 40
+    },
+    {
+      "path": "src-tauri/src/backup_store.rs",
+      "sha256": "7721f9ae50fc2726d8bd1698f383f87c4cfacb17747a22bb7bdb521170377aa4",
+      "bytes": 4531
+    },
+    {
+      "path": "src-tauri/src/image_ownership.rs",
+      "sha256": "1392ed56a2b09ac1eda038c1d10dbf80c0e82f9c13988a2bf20154ef5750038e",
+      "bytes": 18178
+    },
+    {
+      "path": "src-tauri/src/main.rs",
+      "sha256": "8f12998f421372c5e2a16a51fc050886a455211d6bfb055f50ce9f7b98e37b84",
+      "bytes": 22830
+    },
+    {
+      "path": "src-tauri/src/media_store.rs",
+      "sha256": "1614ba97731e804223ae637985cabd19c75b74ed0ed15a22e856d26c8a8fa9d2",
+      "bytes": 16158
+    },
+    {
+      "path": "src-tauri/src/project_store.rs",
+      "sha256": "544378b24c737e3bda127e70b9a17253afd76712af06fe1fa080b4cea47c289e",
+      "bytes": 29627
+    },
+    {
+      "path": "src-tauri/src/scene_store.rs",
+      "sha256": "aa3d663234248e8b3bf00665a64def0e46d675a2d83829ea88f751db5b5b2e3d",
+      "bytes": 17580
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "sha256": "5fc0095c9aab1b5343299d66904adb8d627caaf02df40b63aae1855a35685a98",
+      "bytes": 1221
+    }
+  ],
+  "edges": [
+    {
+      "from": "native-ui/index.html",
+      "to": "save_project",
+      "kind": "tauri_js_literal_invoke",
+      "line": 5945,
+      "resolved": true
+    },
+    {
+      "from": "native-ui/index.html",
+      "to": "save_page",
+      "kind": "tauri_js_literal_invoke",
+      "line": 5952,
+      "resolved": true
+    },
+    {
+      "from": "native-ui/index.html",
+      "to": "rename_public_image",
+      "kind": "tauri_js_literal_invoke",
+      "line": 5986,
+      "resolved": true
+    },
+    {
+      "from": "native-ui/index.html",
+      "to": "create_backup",
+      "kind": "tauri_js_literal_invoke",
+      "line": 6082,
+      "resolved": true
+    },
+    {
+      "from": "native-ui/index.html",
+      "to": "create_backup",
+      "kind": "tauri_js_literal_invoke",
+      "line": 6096,
+      "resolved": true
+    },
+    {
+      "from": "native-ui/index.html",
+      "to": "list_named_backups",
+      "kind": "tauri_js_literal_invoke",
+      "line": 6102,
+      "resolved": true
+    },
+    {
+      "from": "native-ui/index.html",
+      "to": "read_named_backup",
+      "kind": "tauri_js_literal_invoke",
+      "line": 6102,
+      "resolved": true
+    },
+    {
+      "from": "native-ui/index.html",
+      "to": "list_backups",
+      "kind": "tauri_js_literal_invoke",
+      "line": 6107,
+      "resolved": true
+    },
+    {
+      "from": "native-ui/index.html",
+      "to": "backup_retention_status",
+      "kind": "tauri_js_literal_invoke",
+      "line": 6133,
+      "resolved": true
+    },
+    {
+      "from": "native-ui/index.html",
+      "to": "inspect_backup",
+      "kind": "tauri_js_literal_invoke",
+      "line": 6144,
+      "resolved": true
+    },
+    {
+      "from": "native-ui/index.html",
+      "to": "list_named_backups",
+      "kind": "tauri_js_literal_invoke",
+      "line": 6153,
+      "resolved": true
+    },
+    {
+      "from": "native-ui/index.html",
+      "to": "inspect_backup",
+      "kind": "tauri_js_literal_invoke",
+      "line": 6158,
+      "resolved": true
+    },
+    {
+      "from": "native-ui/index.html",
+      "to": "inspect_backup",
+      "kind": "tauri_js_literal_invoke",
+      "line": 6169,
+      "resolved": true
+    },
+    {
+      "from": "native-ui/index.html",
+      "to": "read_backup",
+      "kind": "tauri_js_literal_invoke",
+      "line": 6173,
+      "resolved": true
+    },
+    {
+      "from": "native-ui/index.html",
+      "to": "load_project_state",
+      "kind": "tauri_js_literal_invoke",
+      "line": 6190,
+      "resolved": true
+    },
+    {
+      "from": "src-tauri/Cargo.toml",
+      "to": "tauri",
+      "kind": "dependencies",
+      "constraint": "2"
+    },
+    {
+      "from": "src-tauri/Cargo.toml",
+      "to": "rusqlite",
+      "kind": "dependencies",
+      "constraint": {
+        "version": "0.32",
+        "features": [
+          "bundled"
+        ]
+      }
+    },
+    {
+      "from": "src-tauri/Cargo.toml",
+      "to": "serde_json",
+      "kind": "dependencies",
+      "constraint": "1"
+    },
+    {
+      "from": "src-tauri/Cargo.toml",
+      "to": "base64",
+      "kind": "dependencies",
+      "constraint": "0.22"
+    },
+    {
+      "from": "src-tauri/Cargo.toml",
+      "to": "sha2",
+      "kind": "dependencies",
+      "constraint": "0.10"
+    },
+    {
+      "from": "src-tauri/Cargo.toml",
+      "to": "tauri-build",
+      "kind": "build-dependencies",
+      "constraint": "2"
+    },
+    {
+      "from": "src-tauri/src/backup_store.rs",
+      "to": "crate::{image_ownership, media_store}",
+      "kind": "rust_use_lexical",
+      "line": 4,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/src/backup_store.rs",
+      "to": "rusqlite::{Connection, OptionalExtension, Transaction}",
+      "kind": "rust_use_lexical",
+      "line": 5,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/src/backup_store.rs",
+      "to": "serde_json::{json, Value}",
+      "kind": "rust_use_lexical",
+      "line": 6,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/src/backup_store.rs",
+      "to": "std::{collections::HashSet, path::Path}",
+      "kind": "rust_use_lexical",
+      "line": 7,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/src/image_ownership.rs",
+      "to": "rusqlite::{params, Connection, OptionalExtension, Transaction}",
+      "kind": "rust_use_lexical",
+      "line": 3,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/src/image_ownership.rs",
+      "to": "serde_json::Value",
+      "kind": "rust_use_lexical",
+      "line": 4,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/src/image_ownership.rs",
+      "to": "std::collections::{HashMap, HashSet}",
+      "kind": "rust_use_lexical",
+      "line": 5,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "src-tauri/src/media_store.rs",
+      "kind": "rust_mod",
+      "line": 6,
+      "resolved": true
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "src-tauri/src/project_store.rs",
+      "kind": "rust_mod",
+      "line": 8,
+      "resolved": true
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "src-tauri/src/image_ownership.rs",
+      "kind": "rust_mod",
+      "line": 9,
+      "resolved": true
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "src-tauri/src/scene_store.rs",
+      "kind": "rust_mod",
+      "line": 10,
+      "resolved": true
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "src-tauri/src/backup_store.rs",
+      "kind": "rust_mod",
+      "line": 11,
+      "resolved": true
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "rusqlite::{params, Connection, OptionalExtension, Transaction}",
+      "kind": "rust_use_lexical",
+      "line": 2,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "serde_json::{json, Value}",
+      "kind": "rust_use_lexical",
+      "line": 3,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "std::{path::PathBuf, sync::Mutex}",
+      "kind": "rust_use_lexical",
+      "line": 4,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "tauri::{Manager, State}",
+      "kind": "rust_use_lexical",
+      "line": 5,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "load_project",
+      "kind": "tauri_command_definition",
+      "line": 16
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "load_project_state",
+      "kind": "tauri_command_definition",
+      "line": 35
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "rename_public_image",
+      "kind": "tauri_command_definition",
+      "line": 101
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "save_project",
+      "kind": "tauri_command_definition",
+      "line": 114
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "save_page",
+      "kind": "tauri_command_definition",
+      "line": 217
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "list_backups",
+      "kind": "tauri_command_definition",
+      "line": 328
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "backup_retention_status",
+      "kind": "tauri_command_definition",
+      "line": 341
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "inspect_backup",
+      "kind": "tauri_command_definition",
+      "line": 347
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "read_backup",
+      "kind": "tauri_command_definition",
+      "line": 355
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "create_backup",
+      "kind": "tauri_command_definition",
+      "line": 362
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "list_named_backups",
+      "kind": "tauri_command_definition",
+      "line": 399
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "read_named_backup",
+      "kind": "tauri_command_definition",
+      "line": 407
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "load_project",
+      "kind": "tauri_handler_registration",
+      "line": 490
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "load_project_state",
+      "kind": "tauri_handler_registration",
+      "line": 490
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "save_project",
+      "kind": "tauri_handler_registration",
+      "line": 490
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "save_page",
+      "kind": "tauri_handler_registration",
+      "line": 490
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "rename_public_image",
+      "kind": "tauri_handler_registration",
+      "line": 490
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "list_backups",
+      "kind": "tauri_handler_registration",
+      "line": 490
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "read_backup",
+      "kind": "tauri_handler_registration",
+      "line": 490
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "create_backup",
+      "kind": "tauri_handler_registration",
+      "line": 490
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "list_named_backups",
+      "kind": "tauri_handler_registration",
+      "line": 490
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "read_named_backup",
+      "kind": "tauri_handler_registration",
+      "line": 490
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "backup_retention_status",
+      "kind": "tauri_handler_registration",
+      "line": 490
+    },
+    {
+      "from": "src-tauri/src/main.rs",
+      "to": "inspect_backup",
+      "kind": "tauri_handler_registration",
+      "line": 490
+    },
+    {
+      "from": "src-tauri/src/media_store.rs",
+      "to": "base64::{engine::general_purpose::STANDARD, Engine}",
+      "kind": "rust_use_lexical",
+      "line": 1,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/src/media_store.rs",
+      "to": "rusqlite::{params, Connection, OptionalExtension, Transaction}",
+      "kind": "rust_use_lexical",
+      "line": 2,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/src/media_store.rs",
+      "to": "serde_json::Value",
+      "kind": "rust_use_lexical",
+      "line": 3,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/src/media_store.rs",
+      "to": "sha2::{Digest, Sha256}",
+      "kind": "rust_use_lexical",
+      "line": 4,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/src/media_store.rs",
+      "to": "std::{collections::{HashMap, HashSet}, fs, io::Write, path::Path}",
+      "kind": "rust_use_lexical",
+      "line": 5,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/src/project_store.rs",
+      "to": "rusqlite::{params, Connection, OptionalExtension, Transaction}",
+      "kind": "rust_use_lexical",
+      "line": 4,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/src/project_store.rs",
+      "to": "serde_json::{json, Value}",
+      "kind": "rust_use_lexical",
+      "line": 5,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/src/project_store.rs",
+      "to": "std::collections::{HashMap, HashSet}",
+      "kind": "rust_use_lexical",
+      "line": 6,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/src/scene_store.rs",
+      "to": "rusqlite::{params, OptionalExtension, Transaction}",
+      "kind": "rust_use_lexical",
+      "line": 3,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/src/scene_store.rs",
+      "to": "serde_json::{json, Value}",
+      "kind": "rust_use_lexical",
+      "line": 4,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/src/scene_store.rs",
+      "to": "sha2::{Digest, Sha256}",
+      "kind": "rust_use_lexical",
+      "line": 5,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/src/scene_store.rs",
+      "to": "std::collections::{BTreeMap, HashMap, HashSet}",
+      "kind": "rust_use_lexical",
+      "line": 6,
+      "resolved": "unbound"
+    },
+    {
+      "from": "src-tauri/tauri.conf.json",
+      "to": "../native-ui",
+      "kind": "tauri_frontendDist"
+    }
+  ],
+  "definitions": [
+    {
+      "file": "src-tauri/build.rs",
+      "name": "main",
+      "line": 1
+    },
+    {
+      "file": "src-tauri/src/backup_store.rs",
+      "name": "error",
+      "line": 9
+    },
+    {
+      "file": "src-tauri/src/backup_store.rs",
+      "name": "apply_automatic_retention",
+      "line": 11
+    },
+    {
+      "file": "src-tauri/src/backup_store.rs",
+      "name": "retention_status",
+      "line": 37
+    },
+    {
+      "file": "src-tauri/src/backup_store.rs",
+      "name": "inspect_backup",
+      "line": 60
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "name": "err",
+      "line": 8
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "name": "hash_of",
+      "line": 9
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "name": "project_id",
+      "line": 17
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "name": "collect_asset_ids",
+      "line": 22
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "name": "difference",
+      "line": 63
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "name": "apply_delete",
+      "line": 81
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "name": "apply_insert",
+      "line": 93
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "name": "public_catalog",
+      "line": 106
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "name": "collect_usage",
+      "line": 123
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "name": "collect_project",
+      "line": 157
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "name": "collect_hashes",
+      "line": 189
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "name": "persist_page_usage",
+      "line": 212
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "name": "persist_ownership",
+      "line": 277
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "name": "index_backup_refs",
+      "line": 339
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "name": "prune_automatic_backup_refs",
+      "line": 368
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "name": "rename_public_metadata",
+      "line": 379
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "name": "read_public_catalog",
+      "line": 405
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "name": "error",
+      "line": 14
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "name": "load_project",
+      "line": 17
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "name": "load_project_state",
+      "line": 36
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "name": "require_workspace_revision",
+      "line": 69
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "name": "advance_workspace_revision",
+      "line": 83
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "name": "rename_public_image",
+      "line": 102
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "name": "save_project",
+      "line": 115
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "name": "save_page",
+      "line": 218
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "name": "index_refs",
+      "line": 298
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "name": "add_ref",
+      "line": 319
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "name": "list_backups",
+      "line": 329
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "name": "backup_retention_status",
+      "line": 342
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "name": "inspect_backup",
+      "line": 348
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "name": "read_backup",
+      "line": 356
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "name": "create_backup",
+      "line": 363
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "name": "list_named_backups",
+      "line": 400
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "name": "read_named_backup",
+      "line": 408
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "name": "migrate_payload_table",
+      "line": 417
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "name": "main",
+      "line": 439
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "name": "error",
+      "line": 8
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "name": "extension",
+      "line": 10
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "name": "signature_ok",
+      "line": 20
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "name": "store_file",
+      "line": 30
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "name": "validate_hash",
+      "line": 59
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "name": "compact_value",
+      "line": 68
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "name": "fetch_image",
+      "line": 101
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "name": "hydrate_value_inner",
+      "line": 123
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "name": "hydrate_payload",
+      "line": 153
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "name": "unavailable_image",
+      "line": 160
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "name": "workspace_image",
+      "line": 169
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "name": "hydrate_workspace_inner",
+      "line": 203
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "name": "hydrate_workspace_payload",
+      "line": 236
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "name": "collect_snapshot_hashes",
+      "line": 249
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "name": "verify_snapshot_integrity",
+      "line": 277
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "name": "persist_image_links",
+      "line": 292
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "name": "entity",
+      "line": 311
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "name": "link",
+      "line": 316
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "name": "project_links",
+      "line": 325
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "name": "err",
+      "line": 8
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "name": "identity",
+      "line": 9
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "name": "style_catalog",
+      "line": 17
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "name": "persist_shared_styles",
+      "line": 28
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "name": "load_shared_styles",
+      "line": 80
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "name": "migrate_style_library",
+      "line": 88
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "name": "delete_missing",
+      "line": 111
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "name": "known_style_ids",
+      "line": 137
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "name": "collect_text_styles",
+      "line": 143
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "name": "note_style_reference_issue",
+      "line": 186
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "name": "bindings_for_owner",
+      "line": 198
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "name": "reconcile_style_ref_table",
+      "line": 229
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "name": "reconcile_style_bindings",
+      "line": 278
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "name": "delete_obsolete_styles",
+      "line": 328
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "name": "backfill_style_bindings",
+      "line": 341
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "name": "persist_project",
+      "line": 345
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "name": "persist_workspace",
+      "line": 426
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "name": "finalize_shared_styles",
+      "line": 496
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "name": "persist_page_dependencies",
+      "line": 510
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "name": "load_pages",
+      "line": 566
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "name": "load_portfolios",
+      "line": 572
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "name": "load_workspace",
+      "line": 584
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "name": "err",
+      "line": 8
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "name": "origin",
+      "line": 21
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "name": "digest",
+      "line": 32
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "name": "sources",
+      "line": 57
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "name": "id",
+      "line": 115
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "name": "triple",
+      "line": 118
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "name": "invalid",
+      "line": 121
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "name": "layer",
+      "line": 129
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "name": "group",
+      "line": 147
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "name": "template_link",
+      "line": 157
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "name": "asset_hash",
+      "line": 174
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "name": "build_graph",
+      "line": 191
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "name": "note_issue",
+      "line": 303
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "name": "rebuild",
+      "line": 315
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "name": "persist_scene_projections",
+      "line": 419
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "name": "backfill_scene_projections",
+      "line": 426
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "name": "persist_page_scene_projection",
+      "line": 434
+    }
+  ],
+  "qualifiedCalls": [
+    {
+      "file": "src-tauri/build.rs",
+      "target": "tauri_build::build",
+      "line": 2,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/backup_store.rs",
+      "target": "image_ownership::prune_automatic_backup_refs",
+      "line": 33,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/backup_store.rs",
+      "target": "media_store::verify_snapshot_integrity",
+      "line": 77,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "target": "Value::Object",
+      "line": 24,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "target": "Value::Array",
+      "line": 42,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "target": "rusqlite::params_from_iter",
+      "line": 89,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "target": "rusqlite::params_from_iter",
+      "line": 101,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "target": "HashSet::new",
+      "line": 128,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "target": "HashMap::new",
+      "line": 161,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "target": "Value::String",
+      "line": 191,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "target": "Value::Object",
+      "line": 198,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "target": "Value::Array",
+      "line": 205,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "target": "HashMap::new",
+      "line": 215,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "target": "HashMap::new",
+      "line": 225,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "target": "HashSet::new",
+      "line": 233,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "target": "Vec::new",
+      "line": 235,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "target": "Expected::default",
+      "line": 281,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "target": "HashMap::new",
+      "line": 301,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "target": "HashSet::new",
+      "line": 348,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "target": "serde_json::from_str",
+      "line": 391,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "target": "Value::String",
+      "line": 396,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/image_ownership.rs",
+      "target": "serde_json::from_str",
+      "line": 409,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "project_store::load_workspace",
+      "line": 19,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "serde_json::from_str",
+      "line": 25,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "Value::Array",
+      "line": 27,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "image_ownership::read_public_catalog",
+      "line": 27,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "media_store::hydrate_payload",
+      "line": 28,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "project_store::load_workspace",
+      "line": 45,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "serde_json::from_str",
+      "line": 54,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "Value::Array",
+      "line": 56,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "image_ownership::read_public_catalog",
+      "line": 56,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "media_store::hydrate_workspace_payload",
+      "line": 57,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "Vec::new",
+      "line": 62,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "image_ownership::rename_public_metadata",
+      "line": 108,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "serde_json::from_str",
+      "line": 119,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "media_store::compact_value",
+      "line": 128,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "serde_json::to_string",
+      "line": 129,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "project_store::load_workspace",
+      "line": 134,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "serde_json::from_str",
+      "line": 136,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "Value::Array",
+      "line": 138,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "image_ownership::read_public_catalog",
+      "line": 138,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "serde_json::from_str",
+      "line": 149,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "image_ownership::index_backup_refs",
+      "line": 150,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "media_store::persist_image_links",
+      "line": 197,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "media_store::project_links",
+      "line": 198,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "project_store::persist_workspace",
+      "line": 199,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "image_ownership::persist_ownership",
+      "line": 200,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "scene_store::persist_scene_projections",
+      "line": 203,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "project_store::finalize_shared_styles",
+      "line": 205,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "backup_store::apply_automatic_retention",
+      "line": 208,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "serde_json::from_str",
+      "line": 226,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "media_store::compact_value",
+      "line": 256,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "project_store::persist_page_dependencies",
+      "line": 283,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "image_ownership::persist_page_usage",
+      "line": 286,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "scene_store::persist_page_scene_projection",
+      "line": 290,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "Vec::new",
+      "line": 302,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "Value::Object",
+      "line": 313,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "Value::Array",
+      "line": 314,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "backup_store::retention_status",
+      "line": 344,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "backup_store::inspect_backup",
+      "line": 352,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "media_store::hydrate_payload",
+      "line": 359,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "project_store::load_workspace",
+      "line": 372,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "serde_json::from_str",
+      "line": 374,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "Value::Array",
+      "line": 376,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "image_ownership::read_public_catalog",
+      "line": 376,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "media_store::verify_snapshot_integrity",
+      "line": 386,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "serde_json::from_str",
+      "line": 387,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "image_ownership::index_backup_refs",
+      "line": 394,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "media_store::hydrate_payload",
+      "line": 411,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "serde_json::from_str",
+      "line": 429,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "media_store::compact_value",
+      "line": 430,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "serde_json::to_string",
+      "line": 431,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "tauri::Builder::default",
+      "line": 440,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "std::fs::create_dir_all",
+      "line": 443,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "Connection::open",
+      "line": 444,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "std::io::Error::other",
+      "line": 453,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "project_store::migrate_style_library",
+      "line": 461,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "std::io::Error::other",
+      "line": 462,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "project_store::backfill_style_bindings",
+      "line": 468,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "std::io::Error::other",
+      "line": 469,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "scene_store::backfill_scene_projections",
+      "line": 473,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "std::io::Error::other",
+      "line": 474,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "target": "Mutex::new",
+      "line": 487,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "Sha256::digest",
+      "line": 38,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "fs::read",
+      "line": 43,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "fs::File::create",
+      "line": 46,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "fs::rename",
+      "line": 50,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "Value::String",
+      "line": 70,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "Value::Array",
+      "line": 82,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "Value::Object",
+      "line": 83,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "Value::String",
+      "line": 85,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "serde_json::from_str",
+      "line": 87,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "serde_json::to_string",
+      "line": 89,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "fs::read",
+      "line": 113,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "Sha256::digest",
+      "line": 115,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "Value::String",
+      "line": 128,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "Value::Array",
+      "line": 132,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "Value::Object",
+      "line": 133,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "Value::String",
+      "line": 135,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "serde_json::from_str",
+      "line": 137,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "serde_json::to_string",
+      "line": 139,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "serde_json::from_str",
+      "line": 154,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "HashMap::new",
+      "line": 155,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "serde_json::to_string",
+      "line": 156,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "fs::read",
+      "line": 190,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "Sha256::digest",
+      "line": 195,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "Value::String",
+      "line": 208,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "Value::Array",
+      "line": 213,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "Value::Object",
+      "line": 216,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "Value::String",
+      "line": 218,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "serde_json::from_str",
+      "line": 220,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "serde_json::to_string",
+      "line": 222,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "serde_json::from_str",
+      "line": 239,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "HashSet::new",
+      "line": 240,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "HashMap::new",
+      "line": 241,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "serde_json::to_string",
+      "line": 244,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "Value::String",
+      "line": 251,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "Value::Array",
+      "line": 257,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "Value::Object",
+      "line": 260,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "serde_json::from_str",
+      "line": 264,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "serde_json::from_str",
+      "line": 280,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "HashSet::new",
+      "line": 281,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/media_store.rs",
+      "target": "HashMap::new",
+      "line": 286,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "HashSet::new",
+      "line": 32,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "HashSet::new",
+      "line": 33,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "Vec::new",
+      "line": 34,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "serde_json::from_str",
+      "line": 84,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "serde_json::from_str",
+      "line": 96,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "rusqlite::params_from_iter",
+      "line": 129,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "Value::Object",
+      "line": 149,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "Value::String",
+      "line": 157,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "Value::String",
+      "line": 164,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "Value::Array",
+      "line": 177,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "Vec::new",
+      "line": 203,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "Vec::new",
+      "line": 204,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "rusqlite::params_from_iter",
+      "line": 251,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "rusqlite::types::Value::Text",
+      "line": 269,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "rusqlite::types::Value::Text",
+      "line": 272,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "rusqlite::params_from_iter",
+      "line": 273,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "StyleBindings::new",
+      "line": 299,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "StyleBindings::new",
+      "line": 300,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "serde_json::from_str",
+      "line": 302,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "serde_json::from_str",
+      "line": 310,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "SeenKeys::default",
+      "line": 427,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "HashSet::new",
+      "line": 500,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "StyleBindings::new",
+      "line": 543,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "serde_json::from_str",
+      "line": 570,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "Vec::new",
+      "line": 576,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "serde_json::from_str",
+      "line": 578,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "Value::Array",
+      "line": 579,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "serde_json::from_str",
+      "line": 592,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "Value::Array",
+      "line": 593,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "Value::Array",
+      "line": 598,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "serde_json::from_str",
+      "line": 598,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "Vec::new",
+      "line": 601,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "serde_json::from_str",
+      "line": 603,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "Value::Array",
+      "line": 610,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "Value::String",
+      "line": 618,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "Value::String",
+      "line": 619,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "Value::Array",
+      "line": 621,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/project_store.rs",
+      "target": "serde_json::to_string",
+      "line": 622,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "target": "Sha256::new",
+      "line": 35,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "target": "std::collections::BTreeSet::new",
+      "line": 39,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "target": "Vec::new",
+      "line": 58,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "target": "Graph::default",
+      "line": 194,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "target": "HashMap::new",
+      "line": 219,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "target": "HashSet::new",
+      "line": 227,
+      "resolution": "lexical_candidate"
+    },
+    {
+      "file": "src-tauri/src/scene_store.rs",
+      "target": "serde_json::from_str",
+      "line": 323,
+      "resolution": "lexical_candidate"
+    }
+  ],
+  "metrics": {
+    "nodes": 10,
+    "edges": 74,
+    "rustDefinitions": 99,
+    "rustQualifiedCalls": 168,
+    "nativeLiteralInvokes": 15,
+    "unresolvedLiteralInvokes": []
+  }
+}
