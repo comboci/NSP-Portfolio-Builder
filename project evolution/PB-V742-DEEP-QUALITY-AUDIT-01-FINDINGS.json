@@ -1007,6 +1007,38 @@
       "fix_commit_sha": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F029",
+      "related_tasks": [
+        "DQA-134",
+        "DQA-139",
+        "DQA-140"
+      ],
+      "version": "V767",
+      "source_sha": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
+      "file_line": [
+        "server/Editor/parts/scripts/v222-unified-media.js:52-61"
+      ],
+      "expected": "Folder badge counts direct active image memberships only. Archived references are retained.",
+      "observed": "Actual V767 folder badge 2 while 1 active image after confirmed archival.",
+      "root_cause": "Raw imageIds length included archived memberships that are hidden in gallery.",
+      "reproduction": "Normal synthetic two-image folder, cancel then confirm one image removal and observe badge and gallery.",
+      "severity": "MEDIUM",
+      "priority": "MEDIUM",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F029-v768-archive-badge/before-delete-proof.json",
+      "repair_description": "Calculate active per-scope ID sets once per tree render; unique direct active memberships; preserve all stored references.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F029-v768-archive-badge/after-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V768",
+        "sha": "c62fbffb1e8032f8d6e6b5a4642db9b86549c9d8",
+        "result": "Actual V767 public synthetic image deletion archived one image but folder badge still counted two retained memberships while only one active image visible. V768 counts unique active direct memberships per public/private scope, preserving archived record and associations; cancel, confirmed deletion, protected image unchanged, EN/FA badge1/visible1, SQLite reload exact, integrity ok, no JS/native errors. One harness correction for intentional archival semantics. Build 0 errors/warnings and 144 Node tests pass."
+      },
+      "regression": "Build 0 warnings/errors; 134 general + 10 native Node tests pass.",
+      "fix_commit_sha": "c62fbffb1e8032f8d6e6b5a4642db9b86549c9d8",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

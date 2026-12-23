@@ -3647,7 +3647,7 @@
       "id": "DQA-134",
       "mother": "M14",
       "title": "حذف تصویر",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3655,10 +3655,16 @@
       "batch": 27,
       "acceptance_criteria": "تأیید و guard وابستگی و عدم حذف داده مشترک",
       "parent_scope_overlap": "I18N-FR-071..080",
-      "evidence": [],
-      "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F029-v768-archive-badge/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F029-v768-archive-badge/after-delete-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F029-v768-archive-badge/visual-index.json"
+      ],
+      "finding_ids": [
+        "DQA-F029"
+      ],
+      "verification_sha": "c62fbffb1e8032f8d6e6b5a4642db9b86549c9d8",
+      "notes": "Actual V767 public synthetic image deletion archived one image but folder badge still counted two retained memberships while only one active image visible. V768 counts unique active direct memberships per public/private scope, preserving archived record and associations; cancel, confirmed deletion, protected image unchanged, EN/FA badge1/visible1, SQLite reload exact, integrity ok, no JS/native errors. One harness correction for intentional archival semantics. Build 0 errors/warnings and 144 Node tests pass."
     },
     {
       "id": "DQA-135",
@@ -3751,9 +3757,12 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-096-v760-linked-zip/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-096-v760-linked-zip/export-linked-export-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-096-v760-linked-zip/import-linked-import-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-096-v760-linked-zip/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-096-v760-linked-zip/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F029-v768-archive-badge/summary.json"
       ],
-      "finding_ids": [],
+      "finding_ids": [
+        "DQA-F029"
+      ],
       "verification_sha": null,
       "notes": "V760 linked PNG ZIP import resolves remapped public asset ID and renders original dimensions/bytes; other reference paths remain."
     },
@@ -3769,8 +3778,12 @@
       "batch": 28,
       "acceptance_criteria": "چند سطح و حجم، search و selection/persistence",
       "parent_scope_overlap": "I18N-FR-071..080",
-      "evidence": [],
-      "finding_ids": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F029-v768-archive-badge/summary.json"
+      ],
+      "finding_ids": [
+        "DQA-F029"
+      ],
       "verification_sha": null,
       "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
     },
