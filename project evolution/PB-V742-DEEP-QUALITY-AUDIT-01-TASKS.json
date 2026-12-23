@@ -3837,7 +3837,7 @@
       "id": "DQA-142",
       "mother": "M15",
       "title": "Hotel View",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3845,16 +3845,20 @@
       "batch": 29,
       "acceptance_criteria": "درج و داده mock، config و خروجی و persistence",
       "parent_scope_overlap": "I18N-FR-091..110,141..150",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-142-v768-hotel-view/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-142-v768-hotel-view/view-properties-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-142-v768-hotel-view/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual fresh Query 12 synthetic records; Hotel View filter 02→05→09→02, 16 property edits through visible UI, exact stored snapshot and SQLite across locales; photo visual effect and exhausted property coverage not established."
     },
     {
       "id": "DQA-143",
       "mother": "M15",
       "title": "Hotel Grid",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3862,10 +3866,14 @@
       "batch": 29,
       "acceptance_criteria": "درج و داده mock، config و خروجی و persistence",
       "parent_scope_overlap": "I18N-FR-091..110,141..150",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-143-v768-hotel-grid/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-143-v768-hotel-grid/grid-properties-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-143-v768-hotel-grid/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual fresh Query 12 records; Grid count 4→5→2→5, filter and clear, two columns RTL, gap/radius/border verified through UI and persisted options; exact snapshot and SQLite across locales. Geometry and remaining properties not established."
     },
     {
       "id": "DQA-144",
