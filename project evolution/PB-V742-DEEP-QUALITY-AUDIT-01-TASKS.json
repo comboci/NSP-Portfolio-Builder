@@ -2251,7 +2251,7 @@
       "id": "DQA-084",
       "mother": "M09",
       "title": "Hide و Show",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2259,10 +2259,14 @@
       "batch": 17,
       "acceptance_criteria": "نمایش واقعی و اثر خروجی مطابق قرارداد",
       "parent_scope_overlap": "I18N-FR-156..157,188..190",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-084-v766-visibility/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-084-v766-visibility/visibility-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-084-v766-visibility/visual-index.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "b0dae215ff9bf3c21f87d8e8d2d72e46af28d3be",
+      "notes": "Actual V766 fresh two layers and a shape each. Hide layer makes its object absent from visible canvas but independent visible flag remains true; other layer/object exact. Show layer returns object; independent object hide followed by layer hide/show keeps object hidden; peer stays visible and exact. EN/FA and reload SQLite exact, no JS/native errors."
     },
     {
       "id": "DQA-085",
