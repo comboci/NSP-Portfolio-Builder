@@ -463,15 +463,18 @@
       "severity": "HIGH",
       "priority": "HIGH",
       "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/diagnosis-number-diagnosis.json; project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/boundary-partial-proof.json; project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/visual-index.json",
-      "repair_description": "Guard blank/null before numeric conversion in single object property write; explicit zero valid; verify blur/typing and existing clamp.",
+      "repair_description": "Reject null or whitespace-only draft before numeric conversion in single object property mutations; explicit 0 and existing finite/clamp behavior retained.",
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/diagnosis-test.py",
       "retest": {
-        "status": "NOT_RUN"
+        "status": "VERIFIED",
+        "version": "V751",
+        "sha": "f06817e88518fd7e620cad7c31bdc8f9327acd6c",
+        "result": "Both EN/FA 42% opacity remains exact while clearing and after blur, visible restored to 42; explicit zero works. Ten real numeric/color cases pass, SQLite integrity."
       },
-      "regression": "Pending",
-      "fix_commit_sha": null,
+      "regression": "Build 80.04s zero warning/error, 144 Node pass, 1083 tracked source hashes matched. Official fifth corrective CI due.",
+      "fix_commit_sha": "f06817e88518fd7e620cad7c31bdc8f9327acd6c",
       "category": "PRODUCT_BUG",
-      "status": "REPRODUCED"
+      "status": "VERIFIED"
     },
     {
       "id": "DQA-F013",
