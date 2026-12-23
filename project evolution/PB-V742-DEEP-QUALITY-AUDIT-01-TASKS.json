@@ -2068,7 +2068,7 @@
       "id": "DQA-076",
       "mother": "M08",
       "title": "Region Block",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2076,16 +2076,21 @@
       "batch": 16,
       "acceptance_criteria": "ساخت و child، parent policy و جلوگیری از حذف ناخواسته",
       "parent_scope_overlap": "I18N-FR-131..150,181..200",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-076-v763-region/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-076-v763-region/geometry-region-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-076-v763-region/guard-region-guard-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-076-v763-region/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual V763 Region parent/child and nested hierarchy, frame and proportional geometry, locked grandchild blocks root move without SQL change, localized feedback, unlock exact nested move, locale and reload persistence."
     },
     {
       "id": "DQA-077",
       "mother": "M08",
       "title": "Group و Ungroup",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2093,10 +2098,14 @@
       "batch": 16,
       "acceptance_criteria": "عضویت و هندسه، lock و undo",
       "parent_scope_overlap": "I18N-FR-131..150,181..200",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-077-v763-group/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-077-v763-group/group-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-077-v763-group/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual V763 two same-layer objects group/ungroup by keyboard with exact geometry and IDs, EN/FA, reload, undo/redo SQLite; no errors."
     },
     {
       "id": "DQA-078",
@@ -4898,11 +4907,13 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-autosave-20/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-autosave-20/random-sequences-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-196-v749-random-600/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-196-v749-random-600/random-sequences-delta-proof.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-196-v749-random-600/random-sequences-delta-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-196-v749-random-700/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-196-v749-random-700/random-sequences-delta-proof.json"
       ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "600 historical V749 narrow history/locale sequences, 3331 complete operations, exact seed 749599. Broad current V761 final gate remains open."
+      "notes": "700 unique historical V749 narrow history/locale sequences, 3869 completed operations. Current V763 broad gate separately remains open."
     },
     {
       "id": "DQA-197",
