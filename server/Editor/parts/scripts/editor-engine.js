@@ -249,6 +249,7 @@
       ['origin','ownerId','layerKey','layerVisible','renderVisible','groupKey','templateSourceId'].forEach(k=>delete clone[k]);
       clone.id=blocks.get(o.id)||uid();clone.x=round(o.x+dx);clone.y=round(o.y+dy);
       clone.name=o.type==='image'?nextImageName(c):o.type==='block'?nextBlockName(c):(String(o.name||'عنصر')+' — کپی');
+      pbMarkSmartDuplicateName(o,clone);
       if(clone.blockId&&blocks.has(clone.blockId))clone.blockId=blocks.get(clone.blockId);
       const layer=doc.layers.find(item=>layerToken(item)===o.layerKey);
       if(layer)Object.assign(clone,layerValues(layer));

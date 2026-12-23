@@ -1248,13 +1248,30 @@ const pbTextNameLabels=Object.freeze({newText:['متن جدید','New text'],cli
 function pbGeneratedTextNameEn(o){
   const marker=o?.pbGeneratedTextName;
   if(o?.type!=='text'||marker?.v!==1||marker.id!==o.id||!Object.hasOwn(pbTextNameLabels,marker.kind))return '';
-  const [stored,en]=pbTextNameLabels[marker.kind];return o.name===stored?en:'';
+  const [stored,en]=pbTextNameLabels[marker.kind];return pbGeneratedNameWithCopies(o,marker,stored,en);
 }
 const pbBuiltinNameLabels=Object.freeze({shape:['مستطیل جدید','New rectangle'],line:['خط جدید','New line'],vectorPath:['مسیر برداری جدید','New vector path']});
 function pbGeneratedBuiltinNameEn(o){
   const marker=o?.pbGeneratedBuiltinName;
   if(marker?.v!==1||marker.id!==o.id||marker.kind!==o.type||!Object.hasOwn(pbBuiltinNameLabels,marker.kind))return '';
-  const [stored,en]=pbBuiltinNameLabels[marker.kind];return o.name===stored?en:'';
+  const [stored,en]=pbBuiltinNameLabels[marker.kind];return pbGeneratedNameWithCopies(o,marker,stored,en);
+}
+// A smart duplicate preserves the stored name and appends a system-owned suffix.
+// Translate only an exact name with ID-bound creation/duplication provenance.
+function pbGeneratedNameWithCopies(o,marker,stored,en){
+  const count=Object.hasOwn(marker,'copyCount')?marker.copyCount:0;
+  if(!Number.isSafeInteger(count)||count<0||count>1000)return '';
+  return o.name===stored+' — کپی'.repeat(count)?en+' — Copy'.repeat(count):'';
+}
+function pbMarkSmartDuplicateName(source,target){
+  // A clone must not retain the original object's ID-bound marker.
+  delete target.pbGeneratedTextName;delete target.pbGeneratedBuiltinName;
+  if(target.name!==source.name+' — کپی')return;
+  const field=pbGeneratedTextNameEn(source)?'pbGeneratedTextName':pbGeneratedBuiltinNameEn(source)?'pbGeneratedBuiltinName':null;
+  if(!field)return;
+  const count=(source[field].copyCount??0)+1;
+  if(count>1000)return;
+  target[field]={...source[field],id:target.id,copyCount:count};
 }
 // Rebind only source-proven system object names, never a matching authored string.
 function pbRebindGeneratedObjectNames(source,target,newId){
