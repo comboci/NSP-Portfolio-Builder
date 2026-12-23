@@ -2385,11 +2385,14 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-105-v744-autosave-browser-close/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-105-v744-autosave-browser-close/visual.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-089-v748-history500/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-089-v748-history500/history500-proof.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-089-v748-history500/history500-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-089-v766-history500-timeout/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-089-v766-history500-timeout/history500-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-089-v766-history500-timeout/run.log"
       ],
       "finding_ids": [],
       "verification_sha": "d0c7e4749569b5f4dccf8528ccac1edcafe0ee18",
-      "notes": "500 actual sequential operations completed, invariant every operation; four locale changes; fresh SQLite integrity and protected page preserved."
+      "notes": "500 actual sequential operations completed, invariant every operation; four locale changes; fresh SQLite integrity and protected page preserved.; Historical V748 500-operation proof remains valid for that source. V766 replay completed 94 exact operations; action 95 was dispatched but Playwright timed out waiting for scheduled navigations (12s); next SQLite invariant not reached, no PASS for this replay. Root cause not established. Retry in isolated V766 with same seed and assertions, keyboard activation of the same toolbar controls, 30s locator timeout. Not a confirmed product defect or confirmed harness correction."
     },
     {
       "id": "DQA-090",
