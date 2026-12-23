@@ -4,23 +4,23 @@
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
   "current_source_commit": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
-  "last_verified_main": "928eb946478b69ecb7f0fc18ab9ded96a2cec1c9",
+  "last_verified_main": "05f63a6fb741b52c732df9c4b3b029671941eaca",
   "counts": {
     "registered_mothers": 20,
     "registered_microtasks": 203,
     "examined": 135,
     "PENDING": 68,
-    "IN_PROGRESS": 68,
+    "IN_PROGRESS": 67,
     "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 65,
+    "VERIFIED": 66,
     "BLOCKED": 2,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
     "product_findings": 28,
     "product_fixed": 28,
     "product_verified": 28,
-    "test_harness_fixes": 26,
+    "test_harness_fixes": 27,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
@@ -44,7 +44,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA099 verified; DQA100 project isolation next",
+  "current_task": "DQA100 verified; DQA101 atomic save next",
   "CI": {
     "last_verified_run": 51425816087,
     "last_verified_sha": "0407ac03efe001a48d7831143a4a04576eec0185",
@@ -57,8 +57,8 @@
     "note": "CI57 exact published V766 green; V767 Build + 144 Node and targeted browser regression pass. Four further corrective source commits before next policy checkpoint; final CI remains open."
   },
   "disk": {
-    "free_bytes": 1329070080
+    "free_bytes": 1322299392
   },
-  "notes": "Actual V767 authorized SHA-matched Resume3 ZIP imported via product UI and real SQLite: 4 source pages, 302 objects, 5 original image hashes exact; 40 eligible synthetic Office records. EN and FA each generated 43 PDF pages, zero raster differences at 60dpi, source fields and SQLite unchanged across locale; database integrity and foreign keys checked. Full run 62.657 seconds; browser heap 44.3MB before and 60.5MB after. One print warning per locale accepted; broader large-project scale and repeated memory profiling remain open. Private artwork/PDF omitted; UI header screenshots only",
-  "last_checkpoint_utc": "2026-12-23T21:48:49.085232+00:00"
+  "notes": "Actual V767 two independent projects with three portfolios, three isolated text edits and three reopens; after each edit other persisted page models byte-equivalent in decoded JSON, all exact after reopen, SQLite integrity and foreign keys valid, no JS/native errors. First attempt used persisted Persian default name as English visible label; test selector corrected to stable existing UI metadata, one test-harness correction only, no product fix. Concurrent writes and crash cases are separate open DQA gates",
+  "last_checkpoint_utc": "2026-12-23T21:53:40.279793+00:00"
 }

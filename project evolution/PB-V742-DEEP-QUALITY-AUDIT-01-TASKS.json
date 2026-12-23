@@ -2710,7 +2710,7 @@
       "id": "DQA-100",
       "mother": "M10",
       "title": "بررسی Isolation پروژه‌ها و Portfolioها",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2745,15 +2745,18 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-096-v760-linked-zip/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-096-v760-linked-zip/export-linked-export-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-096-v760-linked-zip/import-linked-import-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-096-v760-linked-zip/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-096-v760-linked-zip/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-100-v767-isolation/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-100-v767-isolation/isolation-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-100-v767-isolation/visual-index.json"
       ],
       "finding_ids": [
         "DQA-F019",
         "DQA-F020",
         "DQA-F021"
       ],
-      "verification_sha": null,
-      "notes": "V760 linked ZIP export from A while B active, no B marker in archive and both SQLite page models unchanged; import into fresh target with old project rows retained."
+      "verification_sha": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
+      "notes": "Actual V767 two independent projects with three portfolios, three isolated text edits and three reopens; after each edit other persisted page models byte-equivalent in decoded JSON, all exact after reopen, SQLite integrity and foreign keys valid, no JS/native errors. First attempt used persisted Persian default name as English visible label; test selector corrected to stable existing UI metadata, one test-harness correction only, no product fix. Concurrent writes and crash cases are separate open DQA gates"
     },
     {
       "id": "DQA-101",
