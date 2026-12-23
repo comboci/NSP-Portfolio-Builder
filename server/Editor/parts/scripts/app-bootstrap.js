@@ -1250,7 +1250,7 @@ function pbGeneratedTextNameEn(o){
   if(o?.type!=='text'||marker?.v!==1||marker.id!==o.id||!Object.hasOwn(pbTextNameLabels,marker.kind))return '';
   const [stored,en]=pbTextNameLabels[marker.kind];return o.name===stored?en:'';
 }
-const pbBuiltinNameLabels=Object.freeze({shape:['مستطیل جدید','New rectangle'],line:['خط جدید','New line']});
+const pbBuiltinNameLabels=Object.freeze({shape:['مستطیل جدید','New rectangle'],line:['خط جدید','New line'],vectorPath:['مسیر برداری جدید','New vector path']});
 function pbGeneratedBuiltinNameEn(o){
   const marker=o?.pbGeneratedBuiltinName;
   if(marker?.v!==1||marker.id!==o.id||marker.kind!==o.type||!Object.hasOwn(pbBuiltinNameLabels,marker.kind))return '';
