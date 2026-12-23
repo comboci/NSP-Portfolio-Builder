@@ -1,0 +1,89 @@
+{
+  "task": "DQA-104 scoped page network fault",
+  "version": "V745",
+  "sourceSha": "8f8b9d9522d45d8ab61d8f449c77f54409a587e8",
+  "rows": [
+    {
+      "locale": "en",
+      "scenario": "before_dispatch",
+      "beforeRevision": 4,
+      "afterRevision": 4,
+      "calls": [
+        {
+          "upstream_status": null,
+          "receipt": null
+        }
+      ],
+      "sqliteExactAfterReload": true,
+      "alerts": [
+        "Saving is blocked. Back up your work before leaving.\nThe save receipt was not confirmed. Verify the latest revision before trying again. · WRITE_UNCERTAIN",
+        "Save unconfirmed. Other successful saves do not confirm this change. If the revision conflicts, export your current data as JSON and reload. The save receipt was not confirmed. Verify the latest revision before trying again. · WRITE_UNCERTAIN"
+      ]
+    },
+    {
+      "locale": "en",
+      "scenario": "after_real_commit",
+      "beforeRevision": 4,
+      "afterRevision": 5,
+      "calls": [
+        {
+          "upstream_status": 200,
+          "receipt": {
+            "revision": 5
+          }
+        }
+      ],
+      "sqliteExactAfterReload": true,
+      "alerts": [
+        "Saving is blocked. Back up your work before leaving.\nThe save receipt was not confirmed. Verify the latest revision before trying again. · WRITE_UNCERTAIN",
+        "Save unconfirmed. Other successful saves do not confirm this change. If the revision conflicts, export your current data as JSON and reload. The save receipt was not confirmed. Verify the latest revision before trying again. · WRITE_UNCERTAIN"
+      ]
+    },
+    {
+      "locale": "fa",
+      "scenario": "before_dispatch",
+      "beforeRevision": 5,
+      "afterRevision": 5,
+      "calls": [
+        {
+          "upstream_status": null,
+          "receipt": null
+        }
+      ],
+      "sqliteExactAfterReload": true,
+      "alerts": [
+        "ذخیره مسدود است؛ دادهٔ فعلی را پیش از خروج حفاظت کنید.\nتأیید ذخیره دریافت نشد. پیش از تلاش دوباره، آخرین نسخه را بررسی کنید. · WRITE_UNCERTAIN",
+        "ذخیره تأیید نشد؛ حتی با موفقیت ذخیره‌های دیگر، این تغییر هنوز ثبت نشده است. در صورت تعارض نسخه، داده فعلی را به صورت JSON ذخیره و دوباره بارگذاری کنید. تأیید ذخیره دریافت نشد. پیش از تلاش دوباره، آخرین نسخه را بررسی کنید. · WRITE_UNCERTAIN"
+      ]
+    },
+    {
+      "locale": "fa",
+      "scenario": "after_real_commit",
+      "beforeRevision": 5,
+      "afterRevision": 6,
+      "calls": [
+        {
+          "upstream_status": 200,
+          "receipt": {
+            "revision": 6
+          }
+        }
+      ],
+      "sqliteExactAfterReload": true,
+      "alerts": [
+        "ذخیره مسدود است؛ دادهٔ فعلی را پیش از خروج حفاظت کنید.\nتأیید ذخیره دریافت نشد. پیش از تلاش دوباره، آخرین نسخه را بررسی کنید. · WRITE_UNCERTAIN",
+        "ذخیره تأیید نشد؛ حتی با موفقیت ذخیره‌های دیگر، این تغییر هنوز ثبت نشده است. در صورت تعارض نسخه، داده فعلی را به صورت JSON ذخیره و دوباره بارگذاری کنید. تأیید ذخیره دریافت نشد. پیش از تلاش دوباره، آخرین نسخه را بررسی کنید. · WRITE_UNCERTAIN"
+      ]
+    }
+  ],
+  "photos": {
+    "en-before_dispatch-reloaded.png": "a3472b2567cc63530314f9f4d9c576daa5b85a6cbbc1049c8b58e9f1bfdef854",
+    "fa-before_dispatch-blocked.png": "66939f178e9ce843371ba4d5ba533b3e4267d1c470df273b27acae79ecc0271a",
+    "en-after_real_commit-reloaded.png": "2bb70cf5a28834332772837760635b776d8de50461c3f333e8e78806a574d77b",
+    "en-before_dispatch-blocked.png": "296e73b36f5e13fcbc3aad425a2e4e89681fcaa725adf662ec98708240dee1fa",
+    "fa-after_real_commit-blocked.png": "6d867c2c36e1bcceb2eba938447e386f86e204d7a3eadb99d45434d47f310042",
+    "fa-after_real_commit-reloaded.png": "0039175c3fb98a4d7a02284499beb82fb76fe2826fc76c8f765841163275b453",
+    "en-after_real_commit-blocked.png": "1bc12bfaf509b8c81856d284387f12f89bfc4761d9d278a9066ff25a8da82209",
+    "fa-before_dispatch-reloaded.png": "cd9c88744eb6a3404f3705ecc28ea58d1c960e06c7e44f8f8ec79dbf2106ed75"
+  }
+}
