@@ -233,6 +233,40 @@
       "fix_commit_sha": "8f8b9d9522d45d8ab61d8f449c77f54409a587e8",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F007",
+      "related_tasks": [
+        "DQA-042",
+        "DQA-043",
+        "DQA-048",
+        "DQA-049",
+        "DQA-157"
+      ],
+      "version": "V745",
+      "source_sha": "8f8b9d9522d45d8ab61d8f449c77f54409a587e8",
+      "file_line": [
+        "server/Editor/parts/scripts/v16-docking-controller.js:380-396"
+      ],
+      "expected": "Closed panel must stay closed until explicit show; keyboard next/previous/Home/End navigates visible pinned or auto-hide panel controls on the same side.",
+      "observed": "After closing Layers, ArrowDown on Properties reopened Layers and persisted visible=true in all four real EN/FA pinned/auto combinations.",
+      "reproduction": "Synthetic saved layout Properties/Layers/History on left in either pin mode. Open Layers via tab or rail, click its actual Close, verify visible=false, focus Properties control and press ArrowDown. Repeat both locales.",
+      "root_cause": "Key handler builds available ids only from side and pinned state; hidden id is included and openPanel(id,true) re-enables it.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-049-v746-closed-dock-keyboard/v745-keyboard-proof.json",
+      "repair_description": "Filter visible panels using same visible!==false convention as syncDock. Preserve explicit Show path, pin and auto behavior, no CSS or document data change.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-049-v746-closed-dock-keyboard/v746-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V746",
+        "sha": "c257d585475dccaec4004d33b8be70184766417e",
+        "result": "4/4 real ArrowDown cases skipped closed Layers and opened History; 4/4 Home/End reach only visible controls; SQLite exact; no JS/native dialogs."
+      },
+      "regression": "Isolated build successful, zero MSBuild warnings/errors; 144 Node tests passed; all 1083 tracked non-Evolution files match exact candidate tree. Full browser regression and official CI still pending.",
+      "fix_commit_sha": "c257d585475dccaec4004d33b8be70184766417e",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
