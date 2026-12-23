@@ -2399,6 +2399,8 @@
     const values={};
     if(k==='pathData'&&o.svgData)values.svgData=undefined;
     if(['x','y','w','h','rotation','fontSize','strokeWidth','opacity','shadowX','shadowY','shadowBlur','shadowStrength','borderWidth','cornerRadius'].includes(k)){
+      // An empty numeric edit is an incomplete draft, not an explicit zero.
+      if(value==null||typeof value==='string'&&!value.trim())return false;
       value=Number(value);if(!Number.isFinite(value))return;
       const cap=(v,a,b)=>Math.max(a,Math.min(b,v));
       if(k==='rotation'&&(value< -360||value>360)){alert('زاویه باید بین ۳۶۰- و ۳۶۰ درجه باشد.');return;}
