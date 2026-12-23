@@ -3733,7 +3733,7 @@
       "id": "DQA-138",
       "mother": "M14",
       "title": "Thumbnail و Preview",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3741,10 +3741,14 @@
       "batch": 28,
       "acceptance_criteria": "نمایش واقعی، cache و عدم تغییر اصل",
       "parent_scope_overlap": "I18N-FR-071..080",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-138-v768-media-preview/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-138-v768-media-preview/preview-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-138-v768-media-preview/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual V768 four synthetic media thumbnails decode; eight full previews (four each EN/FA) decode and Escape closes; original SHA-256 hashes present, SQLite exact after each preview and reload, no native/JS errors. Repeated rendering verified; actual cache-hit behavior not independently instrumented, DQA138 stays IN_PROGRESS. No product fix"
     },
     {
       "id": "DQA-139",
