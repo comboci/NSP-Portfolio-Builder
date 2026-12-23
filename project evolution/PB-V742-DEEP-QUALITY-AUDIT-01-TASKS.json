@@ -3614,7 +3614,7 @@
       "id": "DQA-154",
       "mother": "M16",
       "title": "بررسی Context Menuها",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3622,10 +3622,15 @@
       "batch": 31,
       "acceptance_criteria": "تمام contextها، command/keyboard/placement",
       "parent_scope_overlap": "I18N-FR-181..200,241..270",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/mixed-pdf-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/font-and-text-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual page-menu intermittently absent on partially scrolled page selection; 3 earlier timeouts, real screenshot and successful explicit scroll_into_view then native right click. Investigate rapid/scroll lifecycle separately; no root cause claimed."
     },
     {
       "id": "DQA-155",
@@ -3752,7 +3757,7 @@
       "id": "DQA-161",
       "mother": "M17",
       "title": "تست Preview تمام انواع صفحه",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3760,10 +3765,15 @@
       "batch": 33,
       "acceptance_criteria": "خروجی واقعی هر نوع و محتوای یکسان",
       "parent_scope_overlap": "I18N-FR-154..155,177,306",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/mixed-pdf-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/font-and-text-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Three actual mixed-size page previews and actual PDF across both UI locales; other page types remain."
     },
     {
       "id": "DQA-162",
@@ -3786,7 +3796,7 @@
       "id": "DQA-163",
       "mother": "M17",
       "title": "بررسی مقیاس چاپ",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3794,16 +3804,21 @@
       "batch": 33,
       "acceptance_criteria": "ابعاد واقعی PDF و scale settings",
       "parent_scope_overlap": "I18N-FR-154..155,177,306",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/mixed-pdf-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/font-and-text-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual PDF dimensions A3/A4/A5 verified at default physical scale; alternate scale settings remain."
     },
     {
       "id": "DQA-164",
       "mother": "M17",
       "title": "بررسی Font Rendering",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3811,16 +3826,21 @@
       "batch": 33,
       "acceptance_criteria": "فونت‌های معتبر/ناموجود و تطابق output",
       "parent_scope_overlap": "I18N-FR-154..155,177,306",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/mixed-pdf-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/font-and-text-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual embedded LiberationSerif + NotoSansArabic, exact extracted words and pixel matches; unavailable font and full font combinations remain."
     },
     {
       "id": "DQA-165",
       "mother": "M17",
       "title": "بررسی متن فارسی",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3828,16 +3848,21 @@
       "batch": 33,
       "acceptance_criteria": "رستر و خوانایی و محتوای فارسی",
       "parent_scope_overlap": "I18N-FR-154..155,177,306",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/mixed-pdf-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/font-and-text-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual Persian words and numerals extracted and legible in three mixed-script pages; standalone long Persian and broader typography remain."
     },
     {
       "id": "DQA-166",
       "mother": "M17",
       "title": "بررسی متن انگلیسی",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3845,16 +3870,21 @@
       "batch": 34,
       "acceptance_criteria": "رستر و خوانایی و محتوای انگلیسی",
       "parent_scope_overlap": "I18N-FR-154..155,177,306",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/mixed-pdf-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/font-and-text-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/visual-index.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "5df5036f0395d650d191e2331f84f44cedc59a25",
+      "notes": "Actual V753 English-only PDF prior evidence plus mixed-script Latin markers and English digits; readable raster and per-page content exact after locale switch."
     },
     {
       "id": "DQA-167",
       "mother": "M17",
       "title": "بررسی متن ترکیبی",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3862,10 +3892,15 @@
       "batch": 34,
       "acceptance_criteria": "محتوا و جهت و font در متن دو زبانه",
       "parent_scope_overlap": "I18N-FR-154..155,177,306",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/mixed-pdf-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/font-and-text-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/visual-index.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "5df5036f0395d650d191e2331f84f44cedc59a25",
+      "notes": "Actual three mixed Persian/English/numeric text pages with explicit LTR vs RTL page directions, correct extracted words and embedded script fonts, exact cross-locale raster and DB."
     },
     {
       "id": "DQA-168",
@@ -3902,13 +3937,17 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/mixed-pdf-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/baseline-pdf-difference.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/mixed-pdf-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/font-and-text-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/visual-index.json"
       ],
       "finding_ids": [
         "DQA-F014"
       ],
       "verification_sha": null,
-      "notes": "Actual mixed-size 3-page PDF raster compared: 702/901/861 changed pixels before, zero on V753; broader image/vector/text permutations remain."
+      "notes": "Three additional mixed-script sheets pixel-exact; image/vector and broader combinations remain."
     },
     {
       "id": "DQA-170",
@@ -3932,14 +3971,18 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/mixed-pdf-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/baseline-pdf-difference.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F014-v753-mixed-pdf/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/mixed-pdf-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/font-and-text-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/visual-index.json"
       ],
       "finding_ids": [
         "DQA-F003",
         "DQA-F014"
       ],
       "verification_sha": null,
-      "notes": "F014 root direction leak verified repaired on standalone Chromium V753 mixed-size shape/text fixture; SQL and physical PDF exact across locale. Broader print scenarios remain."
+      "notes": "F014 mixed Persian/English pages with explicit page direction contrast confirmed no geometry difference, no SQL mutation; full PDF scope remains."
     },
     {
       "id": "DQA-171",
