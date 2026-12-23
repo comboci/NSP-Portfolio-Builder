@@ -66,7 +66,47 @@ async function asset(url,type,exact){
   assert.equal((groups.match(/\['v353components','کامپوننت‌های من'\]/g)||[]).length,1);
   assert.ok(groups.indexOf("['v353components','کامپوننت‌های من']")>groups.indexOf("['عملیات',["));
   const app=read('server/Frontend/src/PortfolioApp.tsx');
-  assert.match(app,/engine\.menu\.map/);assert.match(app,/onClick=\{\(\{key\}\)=>void navigate\(key\)\}/);
+  // The actual shared menu registry now owns the mapping. Execute its TypeScript
+  // implementation, rather than looking for the obsolete map expression in JSX.
+  const registryPath=path.join(root,'server','Frontend','src','main-menu.tsx');
+  const frontendRequire=require('node:module').createRequire(registryPath);
+  const ts=frontendRequire('typescript');
+  const compiled=ts.transpileModule(fs.readFileSync(registryPath,'utf8'),{
+    compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}
+  }).outputText;
+  let locale='en';
+  const moduleExports={};
+  // Isolate only the locale presentation function; real registry and JSX/icon
+  // constructors execute. No test fixture calls or modifies product storage.
+  const localRequire=name=>name==='./language'?{t:key=>locale+':'+key}:frontendRequire(name);
+  new Function('require','exports',compiled)(localRequire,moduleExports);
+  const {buildMainMenuRegistry,mainMenuItems}=moduleExports;
+  // Actual base grouped routes in the legacy source plus later runtime routes.
+  const effective=JSON.parse(JSON.stringify(require('node:vm').runInNewContext('['+groups+']')));
+  effective[1][1].push(['nsp-component-editor','ویرایشگر کامپوننت'],['graphics-diagnostics','عیب‌یابی گرافیک'],['v355-data-profiles','کوئری‌ها']);
+  effective.push(['ساختار کاتالوگ',[['editorial-sections','سکشن‌ها']]]);
+  const inputBefore=JSON.stringify(effective);
+  const registry=buildMainMenuRegistry(effective);
+  assert.deepEqual(registry.map(e=>e.id),['dashboard','group-file','group-actions','group-catalog-structure']);
+  const flatten=items=>items.flatMap(item=>item.children?flatten(item.children):[item.key]);
+  const expected=['dashboard',...effective.flatMap(([,children])=>children.map(([id])=>id))];
+  for(const lang of ['en','fa']){
+    locale=lang;
+    const items=mainMenuItems(registry);
+    assert.deepEqual(flatten(items),expected,'all source routes preserved exactly once and in order');
+    assert.equal(new Set(flatten(items)).size,expected.length);
+    assert.ok(items.every(item=>item.icon&&item.label.startsWith(lang+':')));
+    assert.ok(items.slice(1).every(item=>item.children.every(child=>child.icon&&child.label.startsWith(lang+':'))));
+  }
+  assert.equal(JSON.stringify(effective),inputBefore,'translation and registry never mutate the supplied engine data');
+  const reduced=buildMainMenuRegistry([['فایل',[['v76projects','پروژه‌ها']]],['گروه آزمایشی',[['test-route','عنوان']]]]);
+  assert.deepEqual(flatten(mainMenuItems(reduced)),['dashboard','v76projects','test-route'],'registry does not invent omitted/unauthorized engine routes');
+  assert.equal(reduced[2].id,'group-legacy-'+encodeURIComponent('گروه آزمایشی'));
+  // Static wiring is a separate assertion: all three rendered menus use the same
+  // items and the guarded navigate handler. Full real clicks remain browser tests.
+  assert.match(app,/const items=mainMenuItems\(buildMainMenuRegistry\(engine\.menu\)\)/);
+  assert.equal((app.match(/<Menu (?:mode="inline"|mode="horizontal")[^>]*items=\{items\}[^>]*onClick=\{\(\{key\}\)=>void navigate\(key\)\}/g)||[]).length,3);
+  assert.match(app,/const navigate=async\(destination:string\)=>\{if\(await runtime\.navigate\(destination\)\)/);
   const pageModel=read('server/Editor/parts/scripts/v137-page-first-model.js');
   assert.match(pageModel,/if\(tab==='v353components'\)\{/);
   assert.match(pageModel,/function componentsPage\(\)/);
