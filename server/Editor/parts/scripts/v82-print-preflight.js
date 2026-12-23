@@ -38,6 +38,34 @@
  }
  const renderScopedPrintPage=(page,index,ctx)=>V.renderDocument(page,index,{nspScope:ctx.scope||noPrintPortfolio});
  V.capturePrintContext=printContext;V.printContextCurrent=contextCurrent;V.renderScopedPrintPage=renderScopedPrintPage;
+ // The Projects command may print a nonactive portfolio. Keep that exact
+ // route-owned scope (not a persisted selection) for preview and repeat print.
+ let routeTarget=null;
+ const routeTargetCurrent=target=>!!target&&target.owner===state&&target.workspaceId===state.activeWorkspaceId&&
+  target.activePortfolioId===state.activePortfolioId&&findPrintPortfolio(target.scope.id)===target.scope;
+ V.beginPrintRoute=scope=>{
+  if(!scope||findPrintPortfolio(scope.id)!==scope)return null;
+  const target={owner:state,workspaceId:state.activeWorkspaceId,activePortfolioId:state.activePortfolioId,scope,preparing:true,previous:routeTarget};
+  routeTarget=target;return target;
+ };
+ V.endPrintRoute=(target,entered)=>{
+  if(routeTarget!==target)return false;
+  if(!entered||tab!=='preview'||!routeTargetCurrent(target)){
+   routeTarget=tab==='preview'&&routeTargetCurrent(target.previous)?target.previous:null;return false;
+  }
+  target.preparing=false;target.previous=null;return true;
+ };
+ V.captureRoutePrintContext=()=>{
+  if(tab!=='preview')return null;
+  if(routeTarget&&!routeTargetCurrent(routeTarget))return null;
+  const scope=routeTarget?.scope||findPrintPortfolio(state.activePortfolioId);
+  return scope?printContext(scope):null;
+ };
+ const renderBeforePrintRoute=render;
+ render=function(){
+  if(tab!=='preview'&&routeTarget&&!routeTarget.preparing)routeTarget=null;
+  return renderBeforePrintRoute.apply(this,arguments);
+ };
  V.printBinderGuide=(size,width,height)=>{
   const {binder}=V.graphicsCore.printPolicy.plan(size,options());
   if(!binder)return '';
@@ -322,13 +350,17 @@
    (i.severity==='error'?'خطا':'هشدار')+'، صفحه '+(i.index+1)+' — '+safeText(i.message)+'</button></li>').join('')+'</ol>':
    '<p>خطای قابل‌تشخیصی در این بررسی پیدا نشد. بررسی نتیجه چاپ در نرم‌افزار مقصد همچنان لازم است.</p>');
   host.querySelectorAll('button[data-v82-page]').forEach(button=>{
-   button.addEventListener('click',()=>{
+   button.addEventListener('click',async()=>{
     const pageId=button.dataset.v82Page,objectId=button.dataset.v82Object,token=button.dataset.v82Token;
-    if(!contextCurrent(context)||!context.scope||context.scope.id!==state.activePortfolioId||
-       context.sourcePages!==state.pages||!state.pages.some(p=>String(p.id)===pageId))return;
-    // go('visual') resets the page editor to list; enter the page directly.
-    V.pageEditScope='project';
-    if(!visualOpenPage(pageId))return;
+    if(!contextCurrent(context)||!context.scope||!context.sourcePages.some(p=>String(p.id)===pageId))return;
+    if(context.scope.id!==state.activePortfolioId){
+     // An explicit diagnostic jump may select the target, but merely printing never does.
+     if(!await v77EditPortfolio(context.workspaceId,context.scopeId,pageId)||state!==context.owner||
+        state.activeWorkspaceId!==context.workspaceId||state.activePortfolioId!==context.scopeId)return;
+    }else{
+     if(context.sourcePages!==state.pages)return;
+     V.pageEditScope='project';if(!visualOpenPage(pageId))return;
+    }
     if((token||objectId)&&!V.editor?.focusPreflightObject?.(pageId,token,objectId))
       alert('صفحه باز شد، اما عنصر گزارش‌شده دیگر در طرح پیدا نشد.');
    });
@@ -357,10 +389,10 @@
   // Select only the route-owned document preview within this scoped runtime,
   // never the frozen output snapshot or another mounted preview.
   const token=++reportToken,roots=document.querySelectorAll('[data-pb-print-document-preview]'),
-   root=tab==='preview'&&roots.length===1?roots[0]:null,pages=state.pages||[];
+   root=tab==='preview'&&roots.length===1?roots[0]:null;
   const report=document.getElementById('v82-preflight-results');
   if(report)report.textContent='در حال بررسی فونت‌ها و طرح چاپ…';
-  const context=printContext();
+  const context=V.captureRoutePrintContext(),pages=context?.sourcePages||[];
   if(!root?.isConnected||!contextCurrent(context)){if(report)report.textContent='ابتدا ذخیرهٔ پروژه و پیش‌نمایش را تأیید کنید.';return [];}
   const current=()=>token===reportToken&&report===document.getElementById('v82-preflight-results')&&root.isConnected&&contextCurrent(context);
   try{
@@ -552,9 +584,9 @@
    if(!stillCurrent()||state!==initialOwner||state.activeWorkspaceId!==initialWorkspace||
       state.activePortfolioId!==initialPortfolio)return false;
    if(!snapshot){
-    const context=printContext();
+    const context=V.captureRoutePrintContext();
     if(!contextCurrent(context))throw Error('ذخیرهٔ پروژه هنوز تأیید نشده است.');
-    const activePages=state.pages||[];
+    const activePages=context.sourcePages||[];
     if(pages!==undefined&&pages!==activePages)
      throw Error('برای چاپ مجموعهٔ دیگری از پیش‌نمایش ثابت همان پورتفولیو استفاده کنید.');
     pages=v13Copy(activePages);

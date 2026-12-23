@@ -426,7 +426,11 @@
   };
   paper = function (p, index) { return V.renderDocument(p,index); };
   preview = function () {
-    return '<h2 class="no-print" data-pb-print-document-version="'+V.appVersion+'">پیش‌نمایش کل سند — نسخه '+V.appVersion+'</h2><div class="toolbar no-print"><button class="btn primary" onclick="printAll()">چاپ / ذخیره PDF</button></div><p class="muted no-print" data-pb-print-document-guide>چیدمان، اندازه و عناصر صفحه از همان موتور طراح نمایش داده می‌شوند. برای خروجی PDF، مقیاس چاپ را روی ۱۰۰٪ بگذارید و سربرگ و پابرگ مرورگر را خاموش کنید.</p><div class="v13-preview-list print-zone" data-pb-print-document-preview>'+(state.pages || []).map(function (p,i) { return paper(p,i+1); }).join('')+'</div>';
+    const context=V.captureRoutePrintContext?.(),pages=context?.sourcePages||[];
+    const scopeName=context?.scope?.name;
+    return '<h2 class="no-print" data-pb-print-document-version="'+V.appVersion+'">پیش‌نمایش کل سند — نسخه '+V.appVersion+'</h2>'+
+      (scopeName?'<p class="no-print" data-pb-print-target-name>'+html(scopeName)+'</p>':'')+
+      '<div class="toolbar no-print"><button class="btn primary" onclick="printAll()" '+(context?'':'disabled')+'>چاپ / ذخیره PDF</button></div><p class="muted no-print" data-pb-print-document-guide>چیدمان، اندازه و عناصر صفحه از همان موتور طراح نمایش داده می‌شوند. برای خروجی PDF، مقیاس چاپ را روی ۱۰۰٪ بگذارید و سربرگ و پابرگ مرورگر را خاموش کنید.</p><div class="v13-preview-list print-zone" data-pb-print-document-preview>'+pages.map(function (p,i) { return V.renderScopedPrintPage(p,i+1,context); }).join('')+'</div>';
   };
   printAll = function (printSnapshot,pages=state.pages) {
     if (V.printPending) return false;
