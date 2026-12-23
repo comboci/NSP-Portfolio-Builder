@@ -2342,7 +2342,7 @@
       "id": "DQA-088",
       "mother": "M09",
       "title": "Redo",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2357,11 +2357,14 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-089-v748-history500/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-089-v748-history500/history500-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-202-v748-history-retention/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-202-v748-history-retention/boundary-proof.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-202-v748-history-retention/boundary-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-088-v766-redo/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-088-v766-redo/redo-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-088-v766-redo/visual-index.json"
       ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "V748 text history soak and retention boundary verified; broader independent task acceptance still open."
+      "verification_sha": "b0dae215ff9bf3c21f87d8e8d2d72e46af28d3be",
+      "notes": "Actual V766 fresh five mixed operations: create layer, add shape, create second layer, add shape, drag object to second layer. After five Undo commands, five individual Redo commands replay every expected SQLite page payload exactly with live locale change after two commands; reload restores final state, integrity ok; no JS/native errors."
     },
     {
       "id": "DQA-089",
