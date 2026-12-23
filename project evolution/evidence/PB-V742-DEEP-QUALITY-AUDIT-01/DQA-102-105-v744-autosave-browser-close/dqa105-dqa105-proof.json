@@ -1,0 +1,54 @@
+{
+  "task": "DQA-105 partial",
+  "version": "V744",
+  "sourceSha": "a1fc71701521ab7d338f9ab3e33c5ed0c01eb015",
+  "scope": "Abrupt browser process close while pending real project save before dispatch and after server commit before receipt; committed state protected. Unacknowledged pre-dispatch user draft not promised durable; recovery of unsaved drafts is separate and not tested.",
+  "observations": [
+    {
+      "scenario": "pre_dispatch_browser_close",
+      "calls": [
+        {
+          "method": "PUT",
+          "upstream_status": null,
+          "response": null
+        }
+      ],
+      "beforeRevision": 1,
+      "afterRevision": 1,
+      "beforeProjectCount": 1,
+      "afterProjectCount": 1,
+      "abruptBrowserClose": true,
+      "reopenExact": true,
+      "sqliteIntegrity": "ok",
+      "sqliteBeforeDigest": "6c7fb447a53f8f79433cf4430cd056d6f67e529995bf8f9d97fc7a6903b84119",
+      "sqliteAfterDigest": "6c7fb447a53f8f79433cf4430cd056d6f67e529995bf8f9d97fc7a6903b84119"
+    },
+    {
+      "scenario": "post_commit_browser_close",
+      "calls": [
+        {
+          "method": "PUT",
+          "upstream_status": 200,
+          "response": {
+            "revision": 2
+          }
+        }
+      ],
+      "beforeRevision": 1,
+      "afterRevision": 2,
+      "beforeProjectCount": 1,
+      "afterProjectCount": 2,
+      "abruptBrowserClose": true,
+      "reopenExact": true,
+      "sqliteIntegrity": "ok",
+      "sqliteBeforeDigest": "6c7fb447a53f8f79433cf4430cd056d6f67e529995bf8f9d97fc7a6903b84119",
+      "sqliteAfterDigest": "1d2e580b90f452b14ec94d625928b1dddacf4589c20e40aa4e4679b7e0bdf2da"
+    }
+  ],
+  "photos": {
+    "post_commit_browser_close-reopened.png": "bf7a5ac880f5b1f543bb73538c2f5f9f8d1c6eff5ae7a6b7a873fc0bb91de52d",
+    "pre_dispatch_browser_close-pending.png": "c611eda22b7657e5e9895e325d158f7df4f7f186a36fcc06305fcfdab9e50837",
+    "post_commit_browser_close-pending.png": "86e5d03f3d77676ab1c632799db9f33f7cc990bd9c8a3d581f34d1ace57e4000",
+    "pre_dispatch_browser_close-reopened.png": "b20eb0f6b7c9cdaafc91cb0f42f25d5f975fa523c95aa4afa7274cad3dd544ab"
+  }
+}
