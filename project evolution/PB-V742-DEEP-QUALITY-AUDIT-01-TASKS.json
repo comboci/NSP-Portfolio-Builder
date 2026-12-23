@@ -3971,7 +3971,7 @@
       "id": "DQA-147",
       "mother": "M15",
       "title": "Iran Resume",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3979,10 +3979,14 @@
       "batch": 30,
       "acceptance_criteria": "map داده و region/legend و حفظ هندسه",
       "parent_scope_overlap": "I18N-FR-091..110,141..150",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-147-v769-iran-map/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-147-v769-iran-map/mock-map-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-147-v769-iran-map/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual V769 fresh saved Query 12 synthetic projects, no hotel IDs so hotel count intentionally empty; province Tehran8 and East Azerbaijan4, national Iran12. City Tabriz4; 8 Tehran locations explicitly unmapped in both languages because bundled names 112931 and 6683528 collide in IR-TEHRAN, no authoritative cityGeonamesId/coordinates. Existing docs/map-sources/README.md requires no ambiguous-name guesses. Initial harness expected 8 markers; corrected expectation based on exact source evidence, no product fix. Other map options and unambiguous hotel identities remain open."
     },
     {
       "id": "DQA-148",
