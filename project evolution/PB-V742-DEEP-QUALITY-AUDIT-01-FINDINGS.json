@@ -876,6 +876,39 @@
       "fix_commit_sha": "8785503ca2f6c126742a3ab35e31d2dab3fd3170",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F025",
+      "related_tasks": [
+        "DQA-016",
+        "DQA-078",
+        "DQA-020"
+      ],
+      "version": "V763",
+      "source_sha": "8785503ca2f6c126742a3ab35e31d2dab3fd3170",
+      "file_line": [
+        "server/Editor/parts/scripts/page-renderer.js:398-405",
+        "server/Frontend/src/language.tsx:2149-2151,2618-2634,2812-2832"
+      ],
+      "expected": "Generated resize handle titles use the UI locale, document content preserved.",
+      "observed": "Actual EN selected shape east resize handle title was Persian; captured Shadow DOM hit target.",
+      "root_cause": "Generic localization intentionally skips document canvas; renderer-generated resize handles lacked a dedicated non-printing UI chrome exception.",
+      "reproduction": "Open fresh synthetic portfolio, insert shape, select it in English and inspect the actual visible east handle title.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F025-v764-resize-labels/before-v763-rendered-dom.log",
+      "repair_description": "Localize only known exact generated title values on selected editable frame handles, for eight directions, with initial/update/mutation paths. No document or geometry changes.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F025-v764-resize-labels/test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V764",
+        "sha": "4c54c3b00a6a48146247e1d314ecd28e20d23875",
+        "result": "All eight actual generated resize handle title attributes localized in EN, after pointer resize rerender, FA, and EN again. Pointer resize from 180 to 220 with Alt, x/y/height and locale SQLite unchanged; no JS/native dialog errors. Screenshots show actual canvas; tooltip attribute proof separate. Build and 144 Node tests passed."
+      },
+      "regression": "Build 0 warnings/errors; 134 general+10 native Node tests pass.",
+      "fix_commit_sha": "4c54c3b00a6a48146247e1d314ecd28e20d23875",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

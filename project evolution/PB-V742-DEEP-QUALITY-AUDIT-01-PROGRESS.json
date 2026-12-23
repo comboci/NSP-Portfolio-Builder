@@ -3,8 +3,8 @@
   "status": "OPEN",
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
-  "current_source_commit": "8785503ca2f6c126742a3ab35e31d2dab3fd3170",
-  "last_verified_main": "7e7bb0f83af774a47e067b8aee11a14a13fc407d",
+  "current_source_commit": "4c54c3b00a6a48146247e1d314ecd28e20d23875",
+  "last_verified_main": "4c54c3b00a6a48146247e1d314ecd28e20d23875",
   "counts": {
     "registered_mothers": 20,
     "registered_microtasks": 202,
@@ -17,9 +17,9 @@
     "BLOCKED": 2,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
-    "product_findings": 24,
-    "product_fixed": 24,
-    "product_verified": 24,
+    "product_findings": 25,
+    "product_fixed": 25,
+    "product_verified": 25,
     "test_harness_fixes": 24,
     "tests_passed": 144,
     "tests_failed": 0,
@@ -44,7 +44,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA078 verified; English resize title correction candidate V764; DQA079 next",
+  "current_task": "F025 verified; next DQA079 Align/Distribute",
   "CI": {
     "last_verified_run": 51408111804,
     "last_verified_sha": "91cd820352dc1f58f0aeccdb334a56f16bbebbbc",
@@ -52,13 +52,13 @@
     "result": "success",
     "jobs": 3,
     "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51408111804",
-    "corrective_source_commits_since_gate": 2,
+    "corrective_source_commits_since_gate": 3,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
-    "note": "CI56 successful V761; V763 Build and 144 Node pass locally. Official CI after fifth corrective source commit or applicable phase gate."
+    "note": "CI56 successful V761; V764 Build and 144 Node pass locally. Official CI after fifth corrective source commit or applicable phase gate."
   },
   "disk": {
-    "free_bytes": 2232389632
+    "free_bytes": 1968140288
   },
-  "notes": "Actual V763 Chromium numeric resize to 180x120 and angle 30 degrees, rendered CSS rotation, live locale switch and reload with exact SQLite; no JS errors or native dialogs. Actual east resize handle dragged by pointer, width 220 within 2 design units, x/y/height unchanged, locale SQLite exact. Initial pointer attempt made no mutation; second moved to 222.5 with snapping enabled; third used the supported Alt snap bypass and obtained exactly 220. Observed English resize-handle title remains Persian (follow-up candidate fix separately).",
-  "last_checkpoint_utc": "2026-12-23T19:27:44.683614+00:00"
+  "notes": "All eight actual generated resize handle title attributes localized in EN, after pointer resize rerender, FA, and EN again. Pointer resize from 180 to 220 with Alt, x/y/height and locale SQLite unchanged; no JS/native dialog errors. Screenshots show actual canvas; tooltip attribute proof separate. Build and 144 Node tests passed.",
+  "last_checkpoint_utc": "2026-12-23T19:35:01.560383+00:00"
 }
