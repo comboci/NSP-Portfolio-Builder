@@ -1352,7 +1352,7 @@
       "id": "DQA-050",
       "mother": "M05",
       "title": "بررسی Persistence و Migration تنظیمات قدیمی",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1365,11 +1365,13 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-041-050-v745-docking-matrix/browser-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-041-050-v745-docking-matrix/model.json.gz.b64",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-041-050-v746-dock-user-transitions/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-041-050-v746-dock-user-transitions/browser-proof.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-041-050-v746-dock-user-transitions/browser-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-050-v746-preference-migration/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-050-v746-preference-migration/browser-proof.json"
       ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "V745 pairwise and V746 user-driven populated-project dock transitions; other contexts, migration, broad combinations remain open."
+      "verification_sha": "c257d585475dccaec4004d33b8be70184766417e",
+      "notes": "V746 seven actual saved preference fixtures and live EN/FA roundtrip, reload and persistence verified; canonical v4 preserves other profiles and SQLite exact. Context-specific docking scenarios remain separate."
     },
     {
       "id": "DQA-051",
@@ -4148,13 +4150,14 @@
       "parent_scope_overlap": "I18N-FR-171..180,310",
       "evidence": [
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-191-ci52-shell-test-harness/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-191-ci52-shell-test-harness/ci52-failure-excerpt.log"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-191-ci52-shell-test-harness/ci52-failure-excerpt.log",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-050-v746-preference-migration/ci53.json"
       ],
       "finding_ids": [
         "DQA-H002"
       ],
       "verification_sha": null,
-      "notes": "Actual CI failure diagnosed, test-only fix local HTTP+ZIP pass. Entire source-signature inventory and final mission CI remain open."
+      "notes": "Intermediate official CI #53 successful on exact b59fc23; final whole mission CI remains in progress/not yet run."
     },
     {
       "id": "DQA-200",

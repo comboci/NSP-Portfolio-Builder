@@ -1,0 +1,562 @@
+{
+  "sourceSha": "8f8b9d9522d45d8ab61d8f449c77f54409a587e8",
+  "scope": "Pairwise initial layouts from synthetic saved preference fixture; live language and menu changes, tab and flyout clicks, separate real user operations; not exhaustive reachability.",
+  "cases": [
+    {
+      "name": "absent",
+      "legacy": null,
+      "raw": null,
+      "expected": {
+        "properties": {
+          "side": "left",
+          "pin": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "layers": {
+          "side": "left",
+          "pin": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "history": {
+          "side": "left",
+          "pin": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "toolbox": {
+          "side": "left",
+          "pin": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "pages": {
+          "side": "right",
+          "pin": true,
+          "edgeVisible": false,
+          "tabVisible": true
+        }
+      },
+      "actual": {
+        "properties": {
+          "id": "properties",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "layers": {
+          "id": "layers",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "history": {
+          "id": "history",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "toolbox": {
+          "id": "toolbox",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "pages": {
+          "id": "pages",
+          "side": "right",
+          "pin": true,
+          "visible": true,
+          "edgeVisible": false,
+          "tabVisible": true
+        }
+      },
+      "sqliteExact": true
+    },
+    {
+      "name": "malformed",
+      "legacy": "{",
+      "raw": "not-json",
+      "expected": {
+        "properties": {
+          "side": "left",
+          "pin": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "layers": {
+          "side": "left",
+          "pin": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "history": {
+          "side": "left",
+          "pin": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "toolbox": {
+          "side": "left",
+          "pin": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "pages": {
+          "side": "right",
+          "pin": true,
+          "edgeVisible": false,
+          "tabVisible": true
+        }
+      },
+      "actual": {
+        "properties": {
+          "id": "properties",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "layers": {
+          "id": "layers",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "history": {
+          "id": "history",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "toolbox": {
+          "id": "toolbox",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "pages": {
+          "id": "pages",
+          "side": "right",
+          "pin": true,
+          "visible": true,
+          "edgeVisible": false,
+          "tabVisible": true
+        }
+      },
+      "sqliteExact": true
+    },
+    {
+      "name": "legacy-pages-unpinned",
+      "legacy": "{\"pages\":false}",
+      "raw": null,
+      "expected": {
+        "pages": {
+          "side": "right",
+          "pin": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        }
+      },
+      "actual": {
+        "properties": {
+          "id": "properties",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "layers": {
+          "id": "layers",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "history": {
+          "id": "history",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "toolbox": {
+          "id": "toolbox",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "pages": {
+          "id": "pages",
+          "side": "right",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        }
+      },
+      "sqliteExact": true
+    },
+    {
+      "name": "legacy-settings-alias",
+      "legacy": "{\"pages\":false}",
+      "raw": "{\"profiles\": {\"page\": {\"pinned\": {\"settings\": true}, \"active\": \"settings\"}}}",
+      "expected": {
+        "properties": {
+          "pin": true,
+          "visible": true,
+          "side": "left",
+          "tabVisible": true
+        },
+        "pages": {
+          "pin": false,
+          "edgeVisible": true
+        }
+      },
+      "actual": {
+        "properties": {
+          "id": "properties",
+          "side": "left",
+          "pin": true,
+          "visible": true,
+          "edgeVisible": false,
+          "tabVisible": true
+        },
+        "layers": {
+          "id": "layers",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "history": {
+          "id": "history",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "toolbox": {
+          "id": "toolbox",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "pages": {
+          "id": "pages",
+          "side": "right",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        }
+      },
+      "sqliteExact": true
+    },
+    {
+      "name": "new-profile-override",
+      "legacy": "{\"pages\":false}",
+      "raw": "{\"profiles\": {\"page\": {\"pinned\": {\"pages\": true, \"toolbox\": true}, \"side\": {\"pages\": \"left\", \"toolbox\": \"right\"}, \"visible\": {\"layers\": false}, \"activeBySide\": {\"right\": \"toolbox\", \"left\": \"pages\"}}}}",
+      "expected": {
+        "pages": {
+          "pin": true,
+          "visible": true,
+          "side": "left"
+        },
+        "toolbox": {
+          "pin": true,
+          "visible": true,
+          "side": "right"
+        },
+        "layers": {
+          "visible": false,
+          "edgeVisible": false,
+          "tabVisible": false
+        }
+      },
+      "actual": {
+        "pages": {
+          "id": "pages",
+          "side": "left",
+          "pin": true,
+          "visible": true,
+          "edgeVisible": false,
+          "tabVisible": true
+        },
+        "properties": {
+          "id": "properties",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "layers": {
+          "id": "layers",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": false,
+          "tabVisible": false
+        },
+        "history": {
+          "id": "history",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "toolbox": {
+          "id": "toolbox",
+          "side": "right",
+          "pin": true,
+          "visible": true,
+          "edgeVisible": false,
+          "tabVisible": true
+        }
+      },
+      "sqliteExact": true
+    },
+    {
+      "name": "invalid-values",
+      "legacy": "{\"pages\":\"false\"}",
+      "raw": "{\"profiles\": {\"page\": {\"pinned\": {\"properties\": \"true\", \"pages\": null}, \"side\": {\"properties\": \"middle\", \"pages\": 123}, \"visible\": {\"properties\": \"false\"}, \"activeBySide\": {\"left\": \"unknown\", \"right\": \"invalid\"}}}}",
+      "expected": {
+        "properties": {
+          "side": "left",
+          "pin": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "layers": {
+          "side": "left",
+          "pin": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "history": {
+          "side": "left",
+          "pin": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "toolbox": {
+          "side": "left",
+          "pin": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "pages": {
+          "side": "right",
+          "pin": true,
+          "edgeVisible": false,
+          "tabVisible": true
+        }
+      },
+      "actual": {
+        "properties": {
+          "id": "properties",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "layers": {
+          "id": "layers",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "history": {
+          "id": "history",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "toolbox": {
+          "id": "toolbox",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "pages": {
+          "id": "pages",
+          "side": "right",
+          "pin": true,
+          "visible": true,
+          "edgeVisible": false,
+          "tabVisible": true
+        }
+      },
+      "sqliteExact": true
+    },
+    {
+      "name": "real-migration-persist-and-reload",
+      "stored": {
+        "version": 4,
+        "profiles": {
+          "template": {
+            "pinned": {
+              "properties": false,
+              "layers": false,
+              "history": false,
+              "toolbox": false,
+              "pages": false
+            },
+            "side": {
+              "properties": "left",
+              "layers": "left",
+              "history": "left",
+              "toolbox": "right",
+              "pages": "right"
+            },
+            "visible": {
+              "properties": true,
+              "layers": true,
+              "history": true,
+              "toolbox": true,
+              "pages": true
+            },
+            "activeBySide": {
+              "left": "properties",
+              "right": "pages"
+            }
+          },
+          "page": {
+            "pinned": {
+              "properties": true,
+              "layers": false,
+              "history": false,
+              "toolbox": true,
+              "pages": false
+            },
+            "side": {
+              "properties": "left",
+              "layers": "left",
+              "history": "left",
+              "toolbox": "left",
+              "pages": "right"
+            },
+            "visible": {
+              "properties": true,
+              "layers": true,
+              "history": true,
+              "toolbox": true,
+              "pages": true
+            },
+            "activeBySide": {
+              "left": "toolbox",
+              "right": "pages"
+            }
+          },
+          "component": {
+            "pinned": {
+              "properties": false,
+              "layers": false,
+              "history": false,
+              "toolbox": false,
+              "pages": false
+            },
+            "side": {
+              "properties": "left",
+              "layers": "left",
+              "history": "left",
+              "toolbox": "left",
+              "pages": "right"
+            },
+            "visible": {
+              "properties": true,
+              "layers": false,
+              "history": true,
+              "toolbox": true,
+              "pages": true
+            },
+            "activeBySide": {
+              "left": "properties",
+              "right": "pages"
+            }
+          }
+        }
+      },
+      "actual": {
+        "properties": {
+          "id": "properties",
+          "side": "left",
+          "pin": true,
+          "visible": false,
+          "edgeVisible": false,
+          "tabVisible": true
+        },
+        "toolbox": {
+          "id": "toolbox",
+          "side": "left",
+          "pin": true,
+          "visible": true,
+          "edgeVisible": false,
+          "tabVisible": true
+        },
+        "layers": {
+          "id": "layers",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "history": {
+          "id": "history",
+          "side": "left",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        },
+        "pages": {
+          "id": "pages",
+          "side": "right",
+          "pin": false,
+          "visible": false,
+          "edgeVisible": true,
+          "tabVisible": false
+        }
+      },
+      "sqliteExact": true
+    }
+  ],
+  "transitions": [],
+  "pageErrors": [],
+  "nativeDialogs": []
+}
