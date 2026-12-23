@@ -430,15 +430,18 @@
       "severity": "HIGH",
       "priority": "HIGH",
       "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v749-root-direction/direction-proof.json; project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v749-root-direction/visual-index.json",
-      "repair_description": "Candidate initializes runtime and portals before attach; standalone document locale before session fetch and live update, removes host forced RTL while embedded host remains independent.",
+      "repair_description": "Initialize body and portals with language metadata before attach; standalone root before session and live, remove fixed host RTL, embedded language preserved.",
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v749-root-direction/test.py",
       "retest": {
-        "status": "NOT_RUN"
+        "status": "VERIFIED",
+        "version": "V750",
+        "sha": "04f5ac572823d97d29212fd791d31959d7318583",
+        "result": "18/18 actual three-engine root scenarios, embedded external host unchanged, exact SQLite, no native/JS."
       },
-      "regression": "Pending",
-      "fix_commit_sha": null,
+      "regression": "144/144 real route entries across 3 engines, EN/FA, side/top; build 96.24s 0 errors/warnings, 144 Node PASS, 1083 exact matched tracked source files; fourth corrective commit since V746 CI.",
+      "fix_commit_sha": "04f5ac572823d97d29212fd791d31959d7318583",
       "category": "PRODUCT_BUG",
-      "status": "REPRODUCED"
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

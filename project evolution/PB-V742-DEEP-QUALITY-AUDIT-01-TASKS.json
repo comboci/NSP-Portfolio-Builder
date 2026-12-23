@@ -785,7 +785,7 @@
       "id": "DQA-021",
       "mother": "M03",
       "title": "بررسی جهت Root",
-      "status": "REPRODUCED",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -795,19 +795,24 @@
       "parent_scope_overlap": "I18N-FR-031..040",
       "evidence": [
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v749-root-direction/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v749-root-direction/direction-proof.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v749-root-direction/direction-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v750-root-direction/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v750-root-direction/chromium-direction-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v750-root-direction/firefox-direction-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v750-root-direction/webkit-direction-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v750-root-direction/visual-index.json"
       ],
       "finding_ids": [
         "DQA-F011"
       ],
-      "verification_sha": null,
-      "notes": "Root/initial host/portal locale metadata mismatch reproduced in actual V749 browser; DQA-F011. Settled runtime/portal direction matches selected locale; no claim actual visual flash."
+      "verification_sha": "04f5ac572823d97d29212fd791d31959d7318583",
+      "notes": "Actual initial runtime root metadata and computed direction with standalone EN/FA/reload/live, three engines; no document change."
     },
     {
       "id": "DQA-022",
       "mother": "M03",
       "title": "بررسی جهت Shadow DOM",
-      "status": "REPRODUCED",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -817,19 +822,24 @@
       "parent_scope_overlap": "I18N-FR-031..040",
       "evidence": [
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v749-root-direction/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v749-root-direction/direction-proof.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v749-root-direction/direction-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v750-root-direction/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v750-root-direction/chromium-direction-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v750-root-direction/firefox-direction-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v750-root-direction/webkit-direction-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v750-root-direction/visual-index.json"
       ],
       "finding_ids": [
         "DQA-F011"
       ],
-      "verification_sha": null,
-      "notes": "Root/initial host/portal locale metadata mismatch reproduced in actual V749 browser; DQA-F011. Settled runtime/portal direction matches selected locale; no claim actual visual flash."
+      "verification_sha": "04f5ac572823d97d29212fd791d31959d7318583",
+      "notes": "Shadow root application and host computed direction consistent in standalone and isolated embedded shell remains de/ltr; actual 144 route entries."
     },
     {
       "id": "DQA-023",
       "mother": "M03",
       "title": "بررسی جهت Portalها",
-      "status": "REPRODUCED",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -839,19 +849,24 @@
       "parent_scope_overlap": "I18N-FR-031..040",
       "evidence": [
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v749-root-direction/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v749-root-direction/direction-proof.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v749-root-direction/direction-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v750-root-direction/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v750-root-direction/chromium-direction-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v750-root-direction/firefox-direction-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v750-root-direction/webkit-direction-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v750-root-direction/visual-index.json"
       ],
       "finding_ids": [
         "DQA-F011"
       ],
       "verification_sha": null,
-      "notes": "Root/initial host/portal locale metadata mismatch reproduced in actual V749 browser; DQA-F011. Settled runtime/portal direction matches selected locale; no claim actual visual flash."
+      "notes": "Portal root metadata initialized and live correct; actual menus/modal route navigation passed, complete tooltips/dialog categories remain."
     },
     {
       "id": "DQA-024",
       "mother": "M03",
       "title": "بررسی React و Ant Design",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -859,10 +874,16 @@
       "batch": 5,
       "acceptance_criteria": "ConfigProvider و عناصر واقعی در دو زبان",
       "parent_scope_overlap": "I18N-FR-031..040",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v750-root-direction/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v750-root-direction/chromium-direction-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v750-root-direction/firefox-direction-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v750-root-direction/webkit-direction-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F011-v750-root-direction/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual React app and both Ant menu modes in 144 route entries, additional individual controls remain."
     },
     {
       "id": "DQA-025",
