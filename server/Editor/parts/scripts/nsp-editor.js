@@ -280,7 +280,11 @@
  }
  async function duplicate(id){
   const d=lookup(id);if(!allowed()||!d)return false;
-  const name=prompt('نام نسخهٔ تکثیرشده:',d.name+' ـ کپی');if(name===null)return false;
+  // The suggestion is system-owned presentation, not a rewrite of the source.
+  // Translate only original built-ins and the generated suffix; keep custom names literal.
+  const english=V.ui?.recoveryText?.('fa','en')==='en';
+  const suggestedName=reportName(d,english)+(english?' — Copy':' ـ کپی');
+  const name=prompt('نام نسخهٔ تکثیرشده:',suggestedName);if(name===null)return false;
   try{
    const fresh={id:uid(),nspBase:d.nspBase,nspVersion:1,nspStatus:'draft'};
    const next=revisions.withRevision(shape(fresh,d.width,d.height,d.objects,name),null);
