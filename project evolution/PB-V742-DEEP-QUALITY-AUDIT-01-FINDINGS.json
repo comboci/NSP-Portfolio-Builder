@@ -844,6 +844,36 @@
       "fix_commit_sha": "cd7b6da707b3740bdc3d6ba705b7218ea70a0f8d",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F024",
+      "related_tasks": [
+        "DQA-075",
+        "DQA-090"
+      ],
+      "version": "V762",
+      "source_sha": "4e12cb0cd588fcc6e42aad7295bd2fd1cd2e6c5e",
+      "file_line": [
+        "server/Editor/parts/scripts/app-bootstrap.js:1253",
+        "server/Editor/parts/scripts/editor-engine.js:2082,2112"
+      ],
+      "expected": "Fresh generated vector object name displayed in selected UI language; authored names unchanged.",
+      "observed": "Actual EN screenshot shows Vector path · مسیر برداری جدید in Properties inspector.",
+      "root_cause": "Vector default is hardcoded Persian and missing from proven builtin-name map, so existing fresh-object provenance mechanism cannot identify it.",
+      "reproduction": "Fresh vector inserted through toolbox, inspector Specific in English.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-075-v762-vector/en-vector.png.json",
+      "repair_description": "Pending verification of narrow addition to system-proven name map; existing user name guard retained.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-075-v762-vector/vector-test.py",
+      "retest": {
+        "status": "NOT_RUN",
+        "version": "V763"
+      },
+      "regression": "Pending candidate test.",
+      "fix_commit_sha": null,
+      "category": "PRODUCT_BUG",
+      "status": "REPRODUCED"
     }
   ],
   "required_fields": [
