@@ -704,6 +704,42 @@
       "fix_commit_sha": "3bf962a98a18903a4bd7ce7a976a9bd686f633e8",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F020",
+      "related_tasks": [
+        "DQA-015",
+        "DQA-096",
+        "DQA-097",
+        "DQA-100",
+        "DQA-110",
+        "DQA-155"
+      ],
+      "version": "V758",
+      "source_sha": "3bf962a98a18903a4bd7ce7a976a9bd686f633e8",
+      "file_line": [
+        "server/Editor/parts/scripts/v265-repository-projects.js:230-252,398",
+        "server/Frontend/src/language.tsx:292-295"
+      ],
+      "expected": "Fully localized message for distinct-ID same-name project conflict; no replacement without identity.",
+      "observed": "Valid transport accepted HTTP200, project correctly not replaced, but English interface showed Persian message detail.",
+      "root_cause": "Known validator reason not included in exact UI translation dictionary; generic prefix translated only the first part.",
+      "reproduction": "Export fresh project via real UI then import in independent fresh SQLite with same default project name but different ID.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F020-v759-zip-name/after-response.png.json",
+      "repair_description": "Two exact complete fixed diagnostic catalog mappings; preserve identity guard, persistence, IDs and user names.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F020-v759-zip-name/test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V759",
+        "sha": "1643bebb9fd516f2a0c87aa70f4deeee4d73cd13",
+        "result": "Actual EN/FA rejection with complete localized message, digest unchanged; rename synthetic target and import same archive successfully preserving exact object and page IDs/model. No page errors or native dialogs."
+      },
+      "regression": "Build 0 warnings/errors, 134 general + 10 native-fixture Node tests pass. Source tree verified against expected index.",
+      "fix_commit_sha": "1643bebb9fd516f2a0c87aa70f4deeee4d73cd13",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
