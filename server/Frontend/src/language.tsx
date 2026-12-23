@@ -3111,6 +3111,13 @@ export function diagnosticGeometryOrTextEn(kind:string|undefined,value:string):s
    const warning=/^عنصر «(.*)» وارد حاشیهٔ امن (\d+(?:\.\d+)?) میلی‌متری شده است\.$/.exec(value);
    if(warning)return 'Object “'+warning[1]+'” extends into the '+warning[2]+' mm safe margin.';
   }
+  if(kind==='websiteOverflow'){
+   const issue=/^وب‌سایت «(.*)»: (نماد کره|عنوان|نماد کره و عنوان) از کادر چاپ بیرون است؛ کادر را بزرگ‌تر کنید\.$/.exec(value);
+   if(issue){
+    const part=issue[2]==='نماد کره'?'the globe icon':issue[2]==='عنوان'?'the caption':'the globe icon and caption';
+    return 'Website “'+issue[1]+'”: '+part+(issue[2]==='نماد کره و عنوان'?' extend':' extends')+' beyond the print frame. Enlarge the frame.';
+   }
+  }
   if(kind==='textOverflowX'||kind==='textOverflowY'){
    const overflow=/^متن عنصر «(.*)» از (عرض|ارتفاع) کادر محلی عبور کرده است\.$/.exec(value);
    const horizontal=kind==='textOverflowX';
