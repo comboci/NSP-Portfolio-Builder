@@ -1,0 +1,188 @@
+{
+  "sourceSha": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
+  "auditedMain": "9e329751bf0483b5628c52299989447ebf4c37ac",
+  "version": "V767",
+  "result": {
+    "version": "V767",
+    "records": [
+      {
+        "expectedIds": [
+          1001,
+          1004,
+          1008,
+          1011,
+          1014,
+          1018,
+          1021,
+          1024,
+          1028,
+          1031,
+          1034,
+          1038
+        ],
+        "actualIds": [
+          1001,
+          1004,
+          1008,
+          1011,
+          1014,
+          1018,
+          1021,
+          1024,
+          1028,
+          1031,
+          1034,
+          1038
+        ],
+        "status": 200,
+        "request": {
+          "entity": "projects",
+          "profileId": "query-preview-c54fc21b-693b-4517-a48c-057c08998461",
+          "revision": "draft",
+          "filter": {
+            "logic": "and",
+            "children": [
+              {
+                "field": "useInPortfolio",
+                "operator": "eq",
+                "value": true
+              },
+              {
+                "field": "city",
+                "operator": "contains",
+                "value": "مشهد"
+              },
+              {
+                "logic": "or",
+                "children": [
+                  {
+                    "field": "hotelStars",
+                    "operator": "eq",
+                    "value": 3
+                  },
+                  {
+                    "field": "hotelStars",
+                    "operator": "eq",
+                    "value": 5
+                  }
+                ]
+              }
+            ]
+          },
+          "sort": "id",
+          "descending": false,
+          "fields": [
+            "id",
+            "projectCode",
+            "projectName",
+            "propertyName",
+            "portfolioExportName",
+            "description",
+            "country",
+            "province",
+            "city",
+            "hotelStars",
+            "portfolioYear",
+            "executedSystems"
+          ],
+          "page": 1,
+          "connectionId": "54ec81d9766387c8a1bbf2ab9627bcf56cc0442698fc44671c9890b06560b35f"
+        },
+        "elapsed": 0.6717749280069256,
+        "sqliteExact": true
+      },
+      {
+        "expectedIds": [
+          1001,
+          1004,
+          1008,
+          1011,
+          1014,
+          1018,
+          1021,
+          1024,
+          1028,
+          1031,
+          1034,
+          1038
+        ],
+        "actualIds": [
+          1001,
+          1004,
+          1008,
+          1011,
+          1014,
+          1018,
+          1021,
+          1024,
+          1028,
+          1031,
+          1034,
+          1038
+        ],
+        "status": 200,
+        "request": {
+          "entity": "projects",
+          "profileId": "query-preview-6b6878b3-7f47-4ad8-b3cb-98e4b5901a6d",
+          "revision": "draft",
+          "filter": {
+            "logic": "and",
+            "children": [
+              {
+                "field": "useInPortfolio",
+                "operator": "eq",
+                "value": true
+              },
+              {
+                "field": "city",
+                "operator": "contains",
+                "value": "مشهد"
+              },
+              {
+                "logic": "or",
+                "children": [
+                  {
+                    "field": "hotelStars",
+                    "operator": "eq",
+                    "value": 3
+                  },
+                  {
+                    "field": "hotelStars",
+                    "operator": "eq",
+                    "value": 5
+                  }
+                ]
+              }
+            ]
+          },
+          "sort": "id",
+          "descending": false,
+          "fields": [
+            "id",
+            "projectCode",
+            "projectName",
+            "propertyName",
+            "portfolioExportName",
+            "description",
+            "country",
+            "province",
+            "city",
+            "hotelStars",
+            "portfolioYear",
+            "executedSystems"
+          ],
+          "page": 1,
+          "connectionId": "54ec81d9766387c8a1bbf2ab9627bcf56cc0442698fc44671c9890b06560b35f"
+        },
+        "elapsed": 1.0051016680081375,
+        "sqliteExact": true
+      }
+    ],
+    "sqliteExact": true,
+    "sqliteIntegrity": "ok",
+    "pageErrors": [],
+    "nativeDialogs": [],
+    "scope": "Normal nested AND/OR condition group and live locale; same exact query and rows."
+  },
+  "scope": "Actual V767 root AND with city Contains Mashhad and real newly constructed nested OR 3/5-star condition group: 12 exact matching synthetic records in each locale; two HTTP 200 responses, exact payload and eligibility after live language switch, SQLite unchanged, no JS/native errors. Two distinct test-harness corrections (search virtual city options and correct Add group with condition action). Remaining untested operator variants keep DQA115 IN_PROGRESS; no product changes"
+}

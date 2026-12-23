@@ -4,7 +4,7 @@
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
   "current_source_commit": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
-  "last_verified_main": "109bd80d4234fae5b915cb98a71806cc89fa7a22",
+  "last_verified_main": "9e329751bf0483b5628c52299989447ebf4c37ac",
   "counts": {
     "registered_mothers": 20,
     "registered_microtasks": 203,
@@ -20,7 +20,7 @@
     "product_findings": 28,
     "product_fixed": 28,
     "product_verified": 28,
-    "test_harness_fixes": 29,
+    "test_harness_fixes": 31,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
@@ -44,7 +44,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA115 AND/OR verified; nested group next",
+  "current_task": "DQA115 nested group verified; DQA121 connection next",
   "CI": {
     "last_verified_run": 51425816087,
     "last_verified_sha": "0407ac03efe001a48d7831143a4a04576eec0185",
@@ -57,8 +57,8 @@
     "note": "CI57 exact published V766 green; V767 Build + 144 Node and targeted browser regression pass. Four further corrective source commits before next policy checkpoint; final CI remains open."
   },
   "disk": {
-    "free_bytes": 1292173312
+    "free_bytes": 1284526080
   },
-  "notes": "V767 ordinary query filtering: union 3 or 5 stars returned exact 24 eligible records in EN and FA, contradictory AND returned zero; 3 HTTP 200 responses, exact stable filter payload under live locale switch and required Office eligibility preserved, SQLite unchanged, no browser errors. Nested UI groups and additional operator variants pending; task remains IN_PROGRESS",
-  "last_checkpoint_utc": "2026-12-23T22:05:34.749513+00:00"
+  "notes": "Actual V767 root AND with city Contains Mashhad and real newly constructed nested OR 3/5-star condition group: 12 exact matching synthetic records in each locale; two HTTP 200 responses, exact payload and eligibility after live language switch, SQLite unchanged, no JS/native errors. Two distinct test-harness corrections (search virtual city options and correct Add group with condition action). Remaining untested operator variants keep DQA115 IN_PROGRESS; no product changes",
+  "last_checkpoint_utc": "2026-12-23T22:09:04.106475+00:00"
 }

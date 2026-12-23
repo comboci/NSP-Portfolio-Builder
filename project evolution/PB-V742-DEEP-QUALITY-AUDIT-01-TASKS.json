@@ -3218,11 +3218,14 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/visual-index.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-115-v767-query-filters/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-115-v767-query-filters/filter-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-115-v767-query-filters/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-115-v767-query-filters/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-115-v767-query-nested/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-115-v767-query-nested/nested-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-115-v767-query-nested/visual-index.json"
       ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "AND eligibility, star equality, contains, null/not-null exact; other operators/OR/groups pending. V767 ordinary query filtering: union 3 or 5 stars returned exact 24 eligible records in EN and FA, contradictory AND returned zero; 3 HTTP 200 responses, exact stable filter payload under live locale switch and required Office eligibility preserved, SQLite unchanged, no browser errors. Nested UI groups and additional operator variants pending; task remains IN_PROGRESS"
+      "notes": "AND eligibility, star equality, contains, null/not-null exact; other operators/OR/groups pending. V767 ordinary query filtering: union 3 or 5 stars returned exact 24 eligible records in EN and FA, contradictory AND returned zero; 3 HTTP 200 responses, exact stable filter payload under live locale switch and required Office eligibility preserved, SQLite unchanged, no browser errors. Nested UI groups and additional operator variants pending; task remains IN_PROGRESS Actual V767 root AND with city Contains Mashhad and real newly constructed nested OR 3/5-star condition group: 12 exact matching synthetic records in each locale; two HTTP 200 responses, exact payload and eligibility after live language switch, SQLite unchanged, no JS/native errors. Two distinct test-harness corrections (search virtual city options and correct Add group with condition action). Remaining untested operator variants keep DQA115 IN_PROGRESS; no product changes"
     },
     {
       "id": "DQA-116",
