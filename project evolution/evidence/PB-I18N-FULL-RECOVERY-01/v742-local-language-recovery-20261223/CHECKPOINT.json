@@ -1,0 +1,550 @@
+{
+  "mission": "PB-I18N-FULL-RECOVERY-01",
+  "status": "IN_PROGRESS",
+  "release": "742.0.0",
+  "sourceParent": "dc1f052e97661c6ae34e027ee96da7fc45241c6d",
+  "applicationBase": "afc86f26fa433bce85e39eaf3afc703af156950c",
+  "productTreeBeforeEvidence": "e0e956a42d9fb65f2c2e1af3e1c98f5b4c56b80b",
+  "recordedUtc": "2026-12-23T06:09:08.393053+00:00",
+  "intent": "Incremental release of cumulative verified local source fixes, not parent acceptance. No production changes, no deployment, no claim of unexecuted tests.",
+  "localEvidenceArchiveV100SHA256": "71a4750c2b120ca9788bf9ccc8b666bf27fac4567a6d32c283be948104555d34",
+  "nodeSuite": {
+    "firstRun": {
+      "tests": 133,
+      "pass": 129,
+      "fail": 4
+    },
+    "baselineFourTargeted": {
+      "tests": 4,
+      "pass": 2,
+      "fail": 2
+    },
+    "afterHarnessRepair": {
+      "tests": 134,
+      "pass": 134,
+      "fail": 0
+    },
+    "note": "Two baseline failures from missing production predicate in the isolated VM; two stale source signature extraction ranges changed by feature work; include real predicate and additional provenance test, preserve assertions."
+  },
+  "realBuild": {
+    "result": "PASS",
+    "secondBuildSeconds": 6.01,
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "records": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-release742-dock-direction/direction-proof.json",
+      "tasks": [
+        "I18N-FR-037",
+        "I18N-FR-038",
+        "I18N-FR-218",
+        "I18N-FR-166"
+      ],
+      "scope": "V742 actual browser: five panel bodies, 38 toolbox commands, visual icon order both locales, exact SQLite.",
+      "observations": 12,
+      "sha256": "8fabce28701e2a7a273d53721f5a49b9f366cbb40cf650e5bb75af600dae3b4f"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-release742-zoom-direction/zoom-direction-proof.json",
+      "tasks": [
+        "I18N-FR-037",
+        "I18N-FR-038",
+        "I18N-FR-123",
+        "I18N-FR-307"
+      ],
+      "scope": "V742 actual browser: locale-aware zoom menu at desktop and mobile, three option directions and containment; no command execution in this specific run.",
+      "observations": 4,
+      "sha256": "a58ad29fd82fb345412dac1c1690ec89bbc0c5fefbfeb081944d3df493e71803"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-release742-route-direction/route-scan-proof.json",
+      "tasks": [
+        "I18N-FR-037",
+        "I18N-FR-038",
+        "I18N-FR-160",
+        "I18N-FR-164",
+        "I18N-FR-165"
+      ],
+      "scope": "V742 actual browser: 12 menu routes x 2, no native dialog or page error, exact SQLite; not full form coverage.",
+      "observations": 24,
+      "sha256": "2833a07e46a465a14889a177ce39b014fa5728f879586ce5aa15845899345686"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-fr152-company-counts-patch89/research-count-proof.json",
+      "tasks": [
+        "I18N-FR-152",
+        "I18N-FR-164",
+        "I18N-FR-165"
+      ],
+      "scope": "Pre-version candidate local patch89: all 35 companies x2, 18 section counts x2, stable ids and counts, exact SQLite.",
+      "observations": 70,
+      "sha256": "fa17b361729b1ff7f50dbe88c4c8d705eb5fd222ef573dc6295cb7d5539d2bc0"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-fr157-layer-owner-provenance-patch89/owner-provenance-proof.json",
+      "tasks": [
+        "I18N-FR-055",
+        "I18N-FR-057",
+        "I18N-FR-157"
+      ],
+      "scope": "Pre-version local patch89: generated and authored identical Persian titles, only generated name localizes, exact SQLite.",
+      "observations": 4,
+      "sha256": "b5a5c025971b6c18596349e7f1c72fbcc82625f36c37371bccc995d43910e24f"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-fr305-five-panel-patch89/dock-matrix.json",
+      "tasks": [
+        "I18N-FR-209",
+        "I18N-FR-219",
+        "I18N-FR-279",
+        "I18N-FR-305"
+      ],
+      "scope": "Pre-version local patch89: 24 dock combinations across menu layout/locale; zero pixel alignment delta, no overlap, unchanged page and SQLite.",
+      "observations": 24,
+      "sha256": "c84033cb34d78729076ea47afdc52b1786a4b8a40df8de0a137f0868acbced51"
+    }
+  ],
+  "fileHashes": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/build-release742-final.log",
+      "sha256": "4e06ed351634774e95ceae2a37ccffdbdd4dbe43d9c77ecea602a1bf71813b7e"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/main-v741-targeted-baseline.log",
+      "sha256": "356dcffbe7677ee6f59ffaef00869929c377d7c9ab5c43ee8186af74f1634656"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/release742-node-tests.log",
+      "sha256": "be50f169a3f27c9679a3952b154d4623d82b0f737a7768aeea3ec839166f19b2"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/release742-node-targeted-repair.log",
+      "sha256": "6352cc57ab11e0b26746b7c88e4e510d1cdd19e48f919c0c7142425184aa9d12"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/build-release742.log",
+      "sha256": "a93b0cd3605a826da2f9eeba2ccb4e1a86f5a7f3c3e7c6e3e8919dfa8285ae6b"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/release742-node-tests-repaired.log",
+      "sha256": "8c2f741560e0cc3fa8e135f43d622047d1c180479dfa85a6d07ac4d46ef5b6be"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-fr305-five-panel-patch89/mock.py",
+      "sha256": "7ca0f336508058bb309eebc8240fa87a093010c17115efb2767ca3e90a045039"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-fr305-five-panel-patch89/run.sh",
+      "sha256": "17f657707fc4a1f9b420215da4ab5b963142090e7a5452d22a8ec9a93aa124b5"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-fr305-five-panel-patch89/test.py",
+      "sha256": "fd5f1c229f9bba613bad925832a0aebe002d63f5775b5e29d4deac45306e6e71"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-fr305-five-panel-patch89/run.log",
+      "sha256": "21b2c0af7fbaa3be045dc858d9d301e8141d7f982dec7faf277b0a5fddfc87f2"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-fr305-five-panel-patch89/dock-matrix.json",
+      "sha256": "c84033cb34d78729076ea47afdc52b1786a4b8a40df8de0a137f0868acbced51"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-release742-route-direction/mock.py",
+      "sha256": "5a27ce9a51144faeeb15e01442b952ec92cbd2bafbbf27b21d20da36b457bd95"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-release742-route-direction/run.sh",
+      "sha256": "948fecac95c00ad14c60c43708406982cfc0e3e6454c15b4ffbad9cbd200a599"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-release742-route-direction/route-scan-proof.json",
+      "sha256": "2833a07e46a465a14889a177ce39b014fa5728f879586ce5aa15845899345686"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-release742-route-direction/test.py",
+      "sha256": "fae3fd8bc463098b1c1f4da16c065f7761f936bcbd2a436bcb0460ee8ab0cac7"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-release742-route-direction/run.log",
+      "sha256": "85c25e350481b0b26ae9fa4567e1c620214925ee05bfd2a08be540fc52927b0d"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-release742-zoom-direction/zoom-direction-proof.json",
+      "sha256": "a58ad29fd82fb345412dac1c1690ec89bbc0c5fefbfeb081944d3df493e71803"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-release742-zoom-direction/mock.py",
+      "sha256": "5a27ce9a51144faeeb15e01442b952ec92cbd2bafbbf27b21d20da36b457bd95"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-release742-zoom-direction/run.sh",
+      "sha256": "09b349611471d2bb7fe722047d522aa1835beb3dd434fc8124a24847b4b0f449"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-release742-zoom-direction/test.py",
+      "sha256": "74216b77a8117b8d762ab18be8c0e9ad98e89ba3b5a0be909fdcddd6b356b203"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-release742-zoom-direction/run.log",
+      "sha256": "deed54ec248207175a79fb4256bd80ec0e2ad97c99c86db9a66cb57ffd5c77a6"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-fr152-company-counts-patch89/mock.py",
+      "sha256": "5a27ce9a51144faeeb15e01442b952ec92cbd2bafbbf27b21d20da36b457bd95"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-fr152-company-counts-patch89/run.sh",
+      "sha256": "f193467db2dfa6dab86f4a0ae4d9f38f1703062a51fd497ebe364c1d72984777"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-fr152-company-counts-patch89/test.py",
+      "sha256": "c6f3c39b93253b268fbb75a2ffa933a48e5015346ec8a711861400ffaa02fa50"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-fr152-company-counts-patch89/run.log",
+      "sha256": "e112aa0165f6e94745fefe388455da9c48347e27bfc6a528060f77b14587e8b4"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-fr152-company-counts-patch89/research-count-proof.json",
+      "sha256": "fa17b361729b1ff7f50dbe88c4c8d705eb5fd222ef573dc6295cb7d5539d2bc0"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-fr157-layer-owner-provenance-patch89/mock.py",
+      "sha256": "5a27ce9a51144faeeb15e01442b952ec92cbd2bafbbf27b21d20da36b457bd95"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-fr157-layer-owner-provenance-patch89/owner-provenance-proof.json",
+      "sha256": "b5a5c025971b6c18596349e7f1c72fbcc82625f36c37371bccc995d43910e24f"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-fr157-layer-owner-provenance-patch89/run.sh",
+      "sha256": "782556969903c1e5372f1a36de022099b70578e41b434a9beaca1cba9e60e0d1"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-fr157-layer-owner-provenance-patch89/test.py",
+      "sha256": "e48ad1574b2cf3224ef8e7c427ea040fb1b6f86d17876e3e36a64a381e5548ab"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-fr157-layer-owner-provenance-patch89/run.log",
+      "sha256": "7459f6469a51d56716e23521f83651b447f8dbaba904da61a659cedb023d0ca6"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-release742-dock-direction/mock.py",
+      "sha256": "5a27ce9a51144faeeb15e01442b952ec92cbd2bafbbf27b21d20da36b457bd95"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-release742-dock-direction/direction-proof.json",
+      "sha256": "8fabce28701e2a7a273d53721f5a49b9f366cbb40cf650e5bb75af600dae3b4f"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-release742-dock-direction/run.sh",
+      "sha256": "d7af03f8065d80ad88963f21f309f191ac56e04d2bdc465d116842021deed85d"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-release742-dock-direction/test.py",
+      "sha256": "04840fe6a5322cb31f953deb706fe0425cf1e96fb1ff54508fdf690a8b20c915"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/pb-release742-dock-direction/run.log",
+      "sha256": "53bd340686cd4265ebc0e06930c048fa84992ba97c21ee47caf0316e50e18341"
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/VISUAL-EVIDENCE.json",
+      "sha256": "c4c3da0e84b2c2cfb7460c27f913c905ca46e99e2e95aefbe57a7c5fd4906d89"
+    }
+  ],
+  "limitations": "Browser samples are synthetic and selected; full localization, forms, dock permutations, real Firefox zoom, CI and final release gates remain open. No completed-task status changes.",
+  "normalizedFailureLogs": [
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/release742-node-tests.log",
+      "originalSha256": "406d5deb535ea32090910796df1ab36c5e269e587cc9d829d9aa554b48bd85d2",
+      "normalization": "Trailing whitespace removed; absolute internal checkout path replaced with placeholder; original content retained locally."
+    },
+    {
+      "path": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/main-v741-targeted-baseline.log",
+      "originalSha256": "2a66cd12bc4e90970a9954fc63060b9739a989e40fba2324a6b9113428628e5e",
+      "normalization": "Trailing whitespace removed; absolute internal checkout path replaced with placeholder; original content retained locally."
+    }
+  ],
+  "publishedSourceCommit": "be120492782fcf7c2a2e700f9fd7568a94f753df",
+  "visualEvidence": {
+    "encodingManifest": "project evolution/evidence/PB-I18N-FULL-RECOVERY-01/v742-local-language-recovery-20261223/VISUAL-EVIDENCE.json",
+    "allRawScreenshotHashes": [
+      {
+        "relativePath": "pb-fr305-five-panel-patch89/toolbox-side-fa.png",
+        "rawSha256": "ade3b6e538f67b74c671d3867f3d3dfcb02a6841cefa155177e7fde80e5e1d3d",
+        "bytes": 125137
+      },
+      {
+        "relativePath": "pb-fr305-five-panel-patch89/toolbox-top-fa.png",
+        "rawSha256": "02f89a3db1aede8e7075ee491818d11484674fd92a472585bfbfb36d4f0cea79",
+        "bytes": 119941
+      },
+      {
+        "relativePath": "pb-fr305-five-panel-patch89/layers-side-fa.png",
+        "rawSha256": "846e22fe2b5501afe6ada484f30cd445e61a9b2b6ef1e09380c2f5925901df80",
+        "bytes": 93973
+      },
+      {
+        "relativePath": "pb-fr305-five-panel-patch89/pages-side-fa.png",
+        "rawSha256": "63665dfcd8443faa88a5c3f20d716d0918f84c57cd873600d87fe8e656f8616c",
+        "bytes": 104083
+      },
+      {
+        "relativePath": "pb-fr305-five-panel-patch89/pages-top-fa.png",
+        "rawSha256": "9e4fe3ee2cf420d01cb5dc514d78d2d4e9323dbdc2e6f8aeb9610b587baa6f5e",
+        "bytes": 99071
+      },
+      {
+        "relativePath": "pb-fr305-five-panel-patch89/layers-top-fa.png",
+        "rawSha256": "fb8f24cc2f669252dec73bcb1e470bbd730bf1f4ad52dd46ac9a140f93d63a1c",
+        "bytes": 89418
+      },
+      {
+        "relativePath": "pb-release742-route-direction/en-02-v76projects.png",
+        "rawSha256": "252cfaec0bc0ed17e40cf68878d131040fd6aaf051378fc9214c59d09417c118",
+        "bytes": 70891
+      },
+      {
+        "relativePath": "pb-release742-route-direction/en-03-library.png",
+        "rawSha256": "8b2a7e5b70dfefd898483f0551c2a986664c553a3a9825b52dc92103f4f11361",
+        "bytes": 73049
+      },
+      {
+        "relativePath": "pb-release742-route-direction/fa-15-library.png",
+        "rawSha256": "dfef19742c59fc739be751c487b99ac51286ab0e0578a151bd544b13ea4d36d5",
+        "bytes": 68576
+      },
+      {
+        "relativePath": "pb-release742-route-direction/en-10-profiles.png",
+        "rawSha256": "73a39c82b637aa87bc0dbe2ecc66a3875a87bea1c6e73044bee259fb28969410",
+        "bytes": 55334
+      },
+      {
+        "relativePath": "pb-release742-route-direction/fa-18-library.png",
+        "rawSha256": "256490703348bca193e4cca0a77131c3b481fa1739377263678dbd4254f3934e",
+        "bytes": 98589
+      },
+      {
+        "relativePath": "pb-release742-route-direction/en-08-editor.png",
+        "rawSha256": "bc7d29a747863ef6b17d57afcca3e4f59c622de349aeb7ced7edda673d6afebd",
+        "bytes": 96083
+      },
+      {
+        "relativePath": "pb-release742-route-direction/fa-22-profiles.png",
+        "rawSha256": "71a0e94d424c5ea5d245ec3dc472d220be8232b7d84f7468c397883e2571f3ce",
+        "bytes": 53678
+      },
+      {
+        "relativePath": "pb-release742-route-direction/fa-21-diagnostics.png",
+        "rawSha256": "842b30bbdb107c7b695a9f6577aded6cc7028ea533e799b88524ac4ab3a24b8b",
+        "bytes": 60689
+      },
+      {
+        "relativePath": "pb-release742-route-direction/fa-19-settings.png",
+        "rawSha256": "4e68617084c9465ac38ddd5053e2cb55e0d5029fe40bc62d5c9e2a8e30ec2467",
+        "bytes": 81460
+      },
+      {
+        "relativePath": "pb-release742-route-direction/en-06-library.png",
+        "rawSha256": "09c92373361db483f89225a07b3c20775ad6ecd4f3116cd73481b13c795fbf12",
+        "bytes": 106961
+      },
+      {
+        "relativePath": "pb-release742-route-direction/fa-14-v76projects.png",
+        "rawSha256": "9d98d282f19eb0b7a0a8e900544d215124d9dfedf1271d168187f38f735b51d7",
+        "bytes": 65685
+      },
+      {
+        "relativePath": "pb-release742-route-direction/fa-17-v353components.png",
+        "rawSha256": "65e56616fcf596051a11e4bb079e39c51627303ab2b7136a937d2053d1a0baee",
+        "bytes": 65817
+      },
+      {
+        "relativePath": "pb-release742-route-direction/fa-13-v137library.png",
+        "rawSha256": "d00cf6d8591c1d25c3b035192d339c4e568638f0d618afaf6ec870b9759837fa",
+        "bytes": 113797
+      },
+      {
+        "relativePath": "pb-release742-route-direction/en-11-sections.png",
+        "rawSha256": "4d90aa56e1415fa227694d3c53fad2ee6d5fc2986c678ad5da082c7297def7bc",
+        "bytes": 139421
+      },
+      {
+        "relativePath": "pb-release742-route-direction/en-07-settings.png",
+        "rawSha256": "157d51e1196c954c760edb4433d8928764ab253902eab4bf6a7267a32642910f",
+        "bytes": 87908
+      },
+      {
+        "relativePath": "pb-release742-route-direction/fa-12-dashboard.png",
+        "rawSha256": "b215aec121602c0e9552a15ac2599643b27b7b8ae29a6b2a2115bbfb5fea04d2",
+        "bytes": 58835
+      },
+      {
+        "relativePath": "pb-release742-route-direction/en-05-v353components.png",
+        "rawSha256": "2434a3d5955be75be3a04aae3a5450d2e478536c2fb0cb6e64a0cd5e3202adc7",
+        "bytes": 74108
+      },
+      {
+        "relativePath": "pb-release742-route-direction/fa-23-sections.png",
+        "rawSha256": "c48e2a103ae20e9ffd85d764875b3c32992c9a546b5515e3427e3c91e02717c1",
+        "bytes": 122665
+      },
+      {
+        "relativePath": "pb-release742-route-direction/en-00-dashboard.png",
+        "rawSha256": "a8107962271abf3990939cdaa917d3912efbab4bd020a205c72c29ae34598edd",
+        "bytes": 65628
+      },
+      {
+        "relativePath": "pb-release742-route-direction/en-01-v137library.png",
+        "rawSha256": "cf287f28d7228c546f3c7638d6444f58799573b4a414f56a709f86ab96770559",
+        "bytes": 120048
+      },
+      {
+        "relativePath": "pb-release742-route-direction/en-04-v93styles.png",
+        "rawSha256": "520b9cfd9f61bfc8f6900727d9eb0c00fe0ce39b69a7e1c7477f46fa4deedba5",
+        "bytes": 66702
+      },
+      {
+        "relativePath": "pb-release742-route-direction/fa-20-editor.png",
+        "rawSha256": "a47abd2ee65de03d927b27f6c262204ff9874175ad287bd016cd5446e974524c",
+        "bytes": 88484
+      },
+      {
+        "relativePath": "pb-release742-route-direction/en-09-diagnostics.png",
+        "rawSha256": "8ca2dadd6463c30f231c7e6c61d63c9a333e2f7b734309bc9170eae66e2a5aa8",
+        "bytes": 67115
+      },
+      {
+        "relativePath": "pb-release742-route-direction/fa-16-v93styles.png",
+        "rawSha256": "a89a75ddacfecaf2c80bbd9f416cb303f1eceee063b5056ad2f94b04d2e8896a",
+        "bytes": 63023
+      },
+      {
+        "relativePath": "pb-release742-zoom-direction/fa-390-zoom.png",
+        "rawSha256": "290046b154798d32b67133434a8473e686635dc036a0e143620a38cd2e4e5938",
+        "bytes": 37584
+      },
+      {
+        "relativePath": "pb-release742-zoom-direction/en-1920-zoom.png",
+        "rawSha256": "4c387b7e1b9de28a3e3ea04c566cbff6d6c7578b37dcd02ae79cb7dd6af4f9c6",
+        "bytes": 99238
+      },
+      {
+        "relativePath": "pb-release742-zoom-direction/fa-1920-zoom.png",
+        "rawSha256": "4027822129293342e2a196559f7744e5905aac52a55da617a2984c16a21fcd8f",
+        "bytes": 97009
+      },
+      {
+        "relativePath": "pb-release742-zoom-direction/en-390-zoom.png",
+        "rawSha256": "c9a19acebdccedf0957a54ef40bacabf217f5e3f335aac99217e001c38007dc0",
+        "bytes": 37392
+      },
+      {
+        "relativePath": "pb-fr152-company-counts-patch89/en-section-counts.png",
+        "rawSha256": "c51b4c73534a2c93974d84a84381ad91b39d79211fe8e753ecebabee1f0b900f",
+        "bytes": 112123
+      },
+      {
+        "relativePath": "pb-fr152-company-counts-patch89/fa-section-counts.png",
+        "rawSha256": "017ac1735f7662f6a8de143e95586c1b0f5d11567c50ea7e38b047e10b490e44",
+        "bytes": 102340
+      },
+      {
+        "relativePath": "pb-fr152-company-counts-patch89/fa-honeywell-related.png",
+        "rawSha256": "76004acafd97a22c296915935263022fca6b7846d5faf51a45609fe60468d1e2",
+        "bytes": 101866
+      },
+      {
+        "relativePath": "pb-fr152-company-counts-patch89/en-honeywell-related.png",
+        "rawSha256": "172711abe0785c607de1aced0964e72ecc5106f21ae23a0f6c5d782e8ab3cc9e",
+        "bytes": 108400
+      },
+      {
+        "relativePath": "pb-fr157-layer-owner-provenance-patch89/en-generated.png",
+        "rawSha256": "4bf628ec4a3c3421d808dffa248b3f5f4ca45c71125c8bd80949d1709f0e8f16",
+        "bytes": 116701
+      },
+      {
+        "relativePath": "pb-fr157-layer-owner-provenance-patch89/en-authored.png",
+        "rawSha256": "cb8c8376c9145d63ecbd0688cb4a9b4289870cca906d1b2808a7c24c0303429e",
+        "bytes": 113184
+      },
+      {
+        "relativePath": "pb-fr157-layer-owner-provenance-patch89/fa-authored.png",
+        "rawSha256": "1bb4f714fa0345eb5ebd2cc02b5c8a6d803260118e774a89a08528ded44dd4d3",
+        "bytes": 108272
+      },
+      {
+        "relativePath": "pb-fr157-layer-owner-provenance-patch89/fa-generated.png",
+        "rawSha256": "70d282ef0cc127eeaa8de03cefd188c81b1e805a37e1dd27ba3aef7d22891785",
+        "bytes": 110890
+      },
+      {
+        "relativePath": "pb-release742-dock-direction/en-properties.png",
+        "rawSha256": "d81c38a76256eaa0ff6ea31c80ae941de30ac913967dbf7bed81dbdb7ad6948d",
+        "bytes": 124129
+      },
+      {
+        "relativePath": "pb-release742-dock-direction/en-toolbox.png",
+        "rawSha256": "abe2e8f3e095b3f26bf3fa92e26ffbb62047702b38d143a1583acdc90c9f50d6",
+        "bytes": 120566
+      },
+      {
+        "relativePath": "pb-release742-dock-direction/fa-toolbox.png",
+        "rawSha256": "ccdb6dcaf9062138306bc334481e977cdbea1513b0066e36874829772f52ec00",
+        "bytes": 112357
+      },
+      {
+        "relativePath": "pb-release742-dock-direction/fa-properties-general.png",
+        "rawSha256": "ccd526ad673fa9455c3c22ac71fde78e4fa1f6fe200accda335ec8faf50d87ca",
+        "bytes": 114669
+      },
+      {
+        "relativePath": "pb-release742-dock-direction/en-pages.png",
+        "rawSha256": "adb36504b15a188603e6e4a177a7d20b90e3b33d4661648b775b4f8b7f69c9b7",
+        "bytes": 100040
+      },
+      {
+        "relativePath": "pb-release742-dock-direction/fa-history.png",
+        "rawSha256": "e7692e2657949971af97ebb4fc12ee54e9c39bd9c32080191d06fb395fd0d954",
+        "bytes": 96154
+      },
+      {
+        "relativePath": "pb-release742-dock-direction/en-layers.png",
+        "rawSha256": "97e19cac3cf25a2a196a252ac438a4f01911f8eb24d68384db8e4fba9e6c1740",
+        "bytes": 108229
+      },
+      {
+        "relativePath": "pb-release742-dock-direction/en-properties-general.png",
+        "rawSha256": "75d5c2c8b159987e77ed322d161277c30a3aa1b2adcbe49ca7603431a1cd87dd",
+        "bytes": 124579
+      },
+      {
+        "relativePath": "pb-release742-dock-direction/fa-layers.png",
+        "rawSha256": "94c415f199b5c3033d459a8425e49b8c3f413182f4b417b120f3a0e81a83fb9f",
+        "bytes": 100742
+      },
+      {
+        "relativePath": "pb-release742-dock-direction/en-history.png",
+        "rawSha256": "adb36504b15a188603e6e4a177a7d20b90e3b33d4661648b775b4f8b7f69c9b7",
+        "bytes": 100040
+      },
+      {
+        "relativePath": "pb-release742-dock-direction/fa-pages.png",
+        "rawSha256": "e7692e2657949971af97ebb4fc12ee54e9c39bd9c32080191d06fb395fd0d954",
+        "bytes": 96154
+      },
+      {
+        "relativePath": "pb-release742-dock-direction/fa-properties.png",
+        "rawSha256": "2f616f1ec164a463d8097d7fb1589a43c9f1ca28c2dcae6ac5895badb3d53bc5",
+        "bytes": 115665
+      }
+    ],
+    "embeddedSelectedCount": 5,
+    "fullOriginalEvidenceBundleSHA256": "930f3bb486a63ffbab60462e8287f397ca5277a9a8caeeeabf8173c2af75c446",
+    "note": "All original PNGs are preserved in the local verified Git bundle available to the owner; selected images embedded losslessly in this repository. Others are not yet direct PNG blobs on GitHub."
+  }
+}

@@ -1,0 +1,50 @@
+✖ left click selects the data control without opening an actions menu (2.27727ms)
+✖ right click suppresses native menu and opens scoped actions without changing selection (0.648367ms)
+✔ ordinary selection, insertion and pointer gestures never force the Properties dock open (5.392762ms)
+✔ PB-AUD-08 Restore atomically migrates the detached active/inactive backup before writing (13.120822ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 178.141028
+
+✖ failing tests:
+
+test at server/Editor/data-control-tray.test.cjs:32:1
+✖ left click selects the data control without opening an actions menu (2.27727ms)
+  evalmachine.<anonymous>:5
+    },{'data-nsp-control':c.id,'aria-pressed':u.control===c.id,...(systemControlName(c)?{'data-pb-system-control-name':''}:{})});
+                                                                   ^
+
+  ReferenceError: systemControlName is not defined
+      at evalmachine.<anonymous>:5:66
+      at Script.runInContext (node:vm:150:12)
+      at Script.runInNewContext (node:vm:155:17)
+      at Object.runInNewContext (node:vm:311:38)
+      at setup (<baseline-checkout>/server/Editor/data-control-tray.test.cjs:28:5)
+      at TestContext.<anonymous> (<baseline-checkout>/server/Editor/data-control-tray.test.cjs:33:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at server/Editor/data-control-tray.test.cjs:38:1
+✖ right click suppresses native menu and opens scoped actions without changing selection (0.648367ms)
+  evalmachine.<anonymous>:5
+    },{'data-nsp-control':c.id,'aria-pressed':u.control===c.id,...(systemControlName(c)?{'data-pb-system-control-name':''}:{})});
+                                                                   ^
+
+  ReferenceError: systemControlName is not defined
+      at evalmachine.<anonymous>:5:66
+      at Script.runInContext (node:vm:150:12)
+      at Script.runInNewContext (node:vm:155:17)
+      at Object.runInNewContext (node:vm:311:38)
+      at setup (<baseline-checkout>/server/Editor/data-control-tray.test.cjs:28:5)
+      at TestContext.<anonymous> (<baseline-checkout>/server/Editor/data-control-tray.test.cjs:39:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
