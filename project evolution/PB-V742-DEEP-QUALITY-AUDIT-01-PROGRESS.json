@@ -4,16 +4,16 @@
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
   "current_source_commit": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
-  "last_verified_main": "00e26565822b17bb3dc3fc8c648a0cf82eb4e405",
+  "last_verified_main": "fcaff767f2c343189d8f6981445af184462a0fb3",
   "counts": {
     "registered_mothers": 20,
     "registered_microtasks": 203,
-    "examined": 137,
-    "PENDING": 66,
+    "examined": 138,
+    "PENDING": 65,
     "IN_PROGRESS": 68,
     "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 67,
+    "VERIFIED": 68,
     "BLOCKED": 2,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
@@ -44,7 +44,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA122 scoped observation; DQA124 independent service outage next",
+  "current_task": "DQA124 verified; DQA125 response quality next",
   "CI": {
     "last_verified_run": 51425816087,
     "last_verified_sha": "0407ac03efe001a48d7831143a4a04576eec0185",
@@ -57,8 +57,8 @@
     "note": "CI57 exact published V766 green; V767 Build + 144 Node and targeted browser regression pass. Four further corrective source commits before next policy checkpoint; final CI remains open."
   },
   "disk": {
-    "free_bytes": 1267539968
+    "free_bytes": 1260773376
   },
-  "notes": "V767 ordinary synthetic authentication rejection shown in UI, password field cleared and SQLite unchanged. Immediate repeat rejected; source confirms protective retry behavior. Prior separate valid synthetic connection accepted. Recovery after allowed interval not executed, no full gate claim; DQA122 IN_PROGRESS. One simulator-only correction for fault mode, no product correction. No real account or authorization bypass attempted",
-  "last_checkpoint_utc": "2026-12-23T22:15:05.991637+00:00"
+  "notes": "Actual V767 two independent normal preview scenarios: local mock service unavailable response and real isolated mock process stopped/restarted. Both started with 40 exact eligible rows, failed with understandable UI status and no stale rows, then recovered 40 exact rows via ordinary preview. SQLite unchanged and integrity ok, no JS/native errors; no production Office and no auth bypass. DQA124 scoped connection failure acceptance met",
+  "last_checkpoint_utc": "2026-12-23T22:16:45.107401+00:00"
 }

@@ -3414,7 +3414,7 @@
       "id": "DQA-124",
       "mother": "M13",
       "title": "Connection Failure",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3422,10 +3422,14 @@
       "batch": 25,
       "acceptance_criteria": "قطع mock و نتیجه و پیام قابل فهم",
       "parent_scope_overlap": "I18N-FR-113..120,170",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-124-v767-disconnect/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-124-v767-disconnect/failure-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-124-v767-disconnect/visual-index.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
+      "notes": "Actual V767 two independent normal preview scenarios: local mock service unavailable response and real isolated mock process stopped/restarted. Both started with 40 exact eligible rows, failed with understandable UI status and no stale rows, then recovered 40 exact rows via ordinary preview. SQLite unchanged and integrity ok, no JS/native errors; no production Office and no auth bypass. DQA124 scoped connection failure acceptance met"
     },
     {
       "id": "DQA-125",
