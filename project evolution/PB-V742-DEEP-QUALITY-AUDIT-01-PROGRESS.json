@@ -4,7 +4,7 @@
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
   "current_source_commit": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
-  "last_verified_main": "68e845f63b1819ddfb3066208453f7503d8daec8",
+  "last_verified_main": "f49b9c84a8beb36aa45d03f1a1ad2164afbd207a",
   "counts": {
     "registered_mothers": 20,
     "registered_microtasks": 203,
@@ -20,7 +20,7 @@
     "product_findings": 28,
     "product_fixed": 28,
     "product_verified": 28,
-    "test_harness_fixes": 27,
+    "test_harness_fixes": 29,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
@@ -44,7 +44,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA112 scoped project source verified; DQA113 projection next",
+  "current_task": "DQA113 fixed projection verified; DQA115 filters next",
   "CI": {
     "last_verified_run": 51425816087,
     "last_verified_sha": "0407ac03efe001a48d7831143a4a04576eec0185",
@@ -57,8 +57,8 @@
     "note": "CI57 exact published V766 green; V767 Build + 144 Node and targeted browser regression pass. Four further corrective source commits before next policy checkpoint; final CI remains open."
   },
   "disk": {
-    "free_bytes": 1305210880
+    "free_bytes": 1297317888
   },
-  "notes": "Actual V767 fresh Query Builder in EN and FA uses one projects source, two ordinary preview HTTP 200 responses with all 40 eligible synthetic Office IDs exactly, SQLite unchanged and healthy. Source review QueryBuilder.tsx newQuery and parts rendering shows only projects for fresh query, no independent data-source selector. Alternate source/invalid cases not exercised; DQA112 remains IN_PROGRESS, no assertion that UI must offer unsupported alternatives",
-  "last_checkpoint_utc": "2026-12-23T22:01:17.697401+00:00"
+  "notes": "Actual V767 fixed project projection in EN/FA: 12 exact stable query field IDs, 10 grid columns and 40 rows per locale, 800 cell comparisons against API and non-null synthetic source values; SQLite exact and healthy. Independent arbitrary column selection and alternate entity projection not available/tested, broader task remains IN_PROGRESS. Two harness-only corrections: numeric ID serialized as string and response body read before subsequent DOM waits. No product fix in this checkpoint",
+  "last_checkpoint_utc": "2026-12-23T22:03:41.504609+00:00"
 }
