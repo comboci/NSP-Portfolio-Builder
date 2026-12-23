@@ -609,6 +609,15 @@
     const title=inspectorTargetName(c),delimiter=title.indexOf(' · ');
     // Localize a name only when the stored object carries valid system provenance.
     // The independently escaped name of an authored object remains untouched.
+    const layer=selectedLayer(c);
+    if(layer){
+      // Keep the authored name separate from the localized inspector kind.
+      const r=record(c),source=Array.isArray(r.layers)?r.layers.find(item=>item?.id===layer.id):null;
+      const hint=source?.pbGeneratedLayerName;
+      const generated=hint?.v===1&&hint.id===layer.id&&Number.isSafeInteger(hint.ordinal)&&hint.ordinal>0&&layer.name==='لایهٔ '+hint.ordinal?'Layer '+hint.ordinal:
+        ownLayer(c,layer)&&layer.id==='default'&&!source?'Default layer':'';
+      return '<span data-pb-inspector-kind>لایه</span> · '+(generated?'<span data-pb-inspector-name-en="'+html(generated)+'">'+html(layer.name)+'</span>':html(layer.name));
+    }
     const o=currentObject(c),generated=o&&(pbGeneratedTextNameEn(o)||pbGeneratedBuiltinNameEn(o));
     if(o&&!selectedLayer(c)&&selectedTokens(c).length<=1&&delimiter>=0){
       const suffix=title.slice(delimiter+3);

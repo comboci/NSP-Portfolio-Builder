@@ -939,6 +939,8 @@ const words:Record<string,string>={
  "Smart Guides و Grid": "Smart Guides and Grid",
  "گام شبکه (mm)": "Grid spacing (mm)",
  "نام لایه": "Layer name",
+ "نمایش لایه": "Show layer",
+ "عناصر جدید به این لایه افزوده می‌شوند. پنهان‌کردن لایه، وضعیت نمایش مستقل عناصرش را تغییر نمی‌دهد.": "New objects are added to this layer. Hiding the layer does not change the individual visibility of its objects.",
  "ذخیره و بازگشت": "Save and return",
  "واگرد تغییر صفحه": "Undo page change",
  "انجام مجدد": "Redo",
@@ -2208,7 +2210,7 @@ function translateTools(host:HTMLElement,en:boolean){
   if(en&&el.matches('[data-pb-image-logo-hint]')&&label==='ابتدا یک Logo و نسخهٔ لوگو به سینی اضافه کنید.')return 'First add a Logo and a logo variant to the data tray.';
   if(en&&el.matches('[data-pb-inspector-name-en]'))return el.getAttribute('data-pb-inspector-name-en')||label;
   if(en&&el.matches('[data-pb-inspector-kind]')){
-   const types:Readonly<Record<string,string>>={'متن':'Text','تصویر':'Image','شماره صفحه':'Page number','خط':'Line','مستطیل':'Rectangle','دایره':'Circle','بلوک':'Block','مسیر برداری':'Vector path','عنصر':'Object'};
+   const types:Readonly<Record<string,string>>={'متن':'Text','تصویر':'Image','شماره صفحه':'Page number','خط':'Line','مستطیل':'Rectangle','دایره':'Circle','بلوک':'Block','مسیر برداری':'Vector path','عنصر':'Object','لایه':'Layer'};
    if(Object.hasOwn(types,label))return types[label];
   }
   if(en&&el instanceof HTMLElement&&el.matches(workChrome)){
