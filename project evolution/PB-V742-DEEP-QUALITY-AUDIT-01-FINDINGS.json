@@ -495,15 +495,18 @@
       "severity": "HIGH",
       "priority": "HIGH",
       "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/diagnosis-number-diagnosis.json; project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/boundary-partial-proof.json; project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/visual-index.json",
-      "repair_description": "Pending focused ownership of native Ant number keyboard bubble without letting editor shortcuts affect canvas.",
+      "repair_description": "Allow real rc-input-number wrapper to handle arrows and Enter before numeric boundary intercept; prevent editor shortcut propagation for numeric commands, forward other keys after internal ownership; Enter explicit commit.",
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F012-F013-v750-inspector/diagnosis-test.py",
       "retest": {
-        "status": "NOT_RUN"
+        "status": "VERIFIED",
+        "version": "V752",
+        "sha": "a005a872ae5c88d042c8be777b334d5945e0280a",
+        "result": "20 actual numeric/color cases in EN/FA, arrows .43/.42 and x 61/60, Enter .37, no unintended movements, blanks preserved, clamps and undo exact."
       },
-      "regression": "Pending",
-      "fix_commit_sha": null,
+      "regression": "9 inspector observations for text/image including authored provenance, shape 2 locales label/numeric/color regression, build70.13s zero warnings/errors,144 Node,1083 source exact. V751 CI #54 pending.",
+      "fix_commit_sha": "a005a872ae5c88d042c8be777b334d5945e0280a",
       "category": "PRODUCT_BUG",
-      "status": "REPRODUCED"
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
