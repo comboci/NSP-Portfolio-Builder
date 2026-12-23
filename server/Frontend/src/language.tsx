@@ -2,7 +2,7 @@ import {workResearchSectionEnglish} from './work-research-section-en';
 import {editorEnglish,editorPersian} from './editor-messages';
 import {useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {Button,Dropdown} from 'antd';
-import {storageDiagnosticText} from './storage-presentation';
+import {storageDiagnosticText,storageMutationMessage} from './storage-presentation';
 const words:Record<string,string>={
  "پشتیبان نام‌دار از وضعیت تأییدشدهٔ پایگاه داده ساخته شد.": "Named backup created from the verified database state.",
  "حداقل عرض": "Minimum width",
@@ -1487,6 +1487,8 @@ export function hotelPropertyCaption(value:string,en=isEnglish()){
 }
 export function t(value:string){
  if(typeof value!=='string')return value;
+ const mutationMessage=storageMutationMessage(value,english);
+ if(mutationMessage!==undefined)return mutationMessage;
  // The import rollback and deferred storage alert wrap a structured receipt.
  // Localize only the exact known presentation prefix, never arbitrary project
  // data or the raw receipt used by the storage journal.

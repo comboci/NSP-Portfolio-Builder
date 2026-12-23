@@ -27,10 +27,23 @@ const storageDiagnostics:Readonly<Record<string,readonly [string,string]>>={
  BROWSER_STORAGE_UNAVAILABLE:['فضای کاری سرور قابل بارگیری نیست؛ حالت بازیابی فعال است.','The server workspace could not be loaded. Recovery mode is active.'],
  SERVER_REJECTED:['سرور درخواست ذخیره‌سازی را نپذیرفت.','The server rejected the storage request.'],
 };
+// These are legacy optimistic-mutation envelopes, not arbitrary document text.
+const mutationEnvelopes:Readonly<Record<string,string>>={
+ 'ثبت یا مالکیت نامطمئن است؛ پیش از بازخوانی داده را حفاظت کنید.':'The save or its ownership is uncertain. Back up your work before reloading.',
+ 'نتیجهٔ ثبت قطعی نیست؛ بازگردانی حدسی انجام نشد.':'The save outcome is uncertain; no speculative rollback was performed.',
+ 'عملیات ثبت نشد؛ فقط تغییر همان عملیات بازگردانده شد.':'The operation was not saved; only its own change was rolled back.',
+ 'ثبت انجام شد؛ مالکیت یا تأیید رابط نامطمئن است. داده را حفاظت و بازخوانی کنید.':'The save was committed, but ownership or the UI acknowledgement is uncertain. Back up your work and reload.',
+ 'بازگردانی کامل نشد؛ داده را حفاظت کنید.':'Rollback was incomplete. Back up your work.',
+};
+export function storageMutationMessage(value:string,english:boolean):string|undefined{
+ const first=value.split('\n',1)[0];
+ return Object.hasOwn(mutationEnvelopes,first)?storageDiagnosticText(value,english):undefined;
+}
 export function storageDiagnosticText(value:string,english:boolean){
  // Localize known receipt states without modifying the receipt or the text
  // kept in the underlying diagnostics. Preserve explicit protocol identifiers.
  return value.split('\n').map(line=>{
+  if(Object.hasOwn(mutationEnvelopes,line))return english?mutationEnvelopes[line]:line;
   if(line==='ثبت پروژه جایگزین رد شد؛ بازپخش همان Scope روی پروژه قبلی مجاز نیست.')
    return english?'Project replacement was rejected. The same save scope cannot be replayed against the previous project.':'ثبت پروژه جایگزین رد شد؛ اجرای مجدد همان دامنهٔ ذخیره روی پروژه قبلی مجاز نیست.';
   const codes=Array.from(line.matchAll(/(?:^|:\s+| · )([A-Z_]{5,48})(?=:| · |$)/g),m=>m[1]);
