@@ -338,6 +338,41 @@
       "fix_commit_sha": "030ce9aa7f72fb7cf79e67d1f4b18ce599415c5d",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F009",
+      "related_tasks": [
+        "DQA-201",
+        "DQA-151",
+        "DQA-159",
+        "DQA-160",
+        "DQA-173"
+      ],
+      "version": "V747",
+      "source_sha": "030ce9aa7f72fb7cf79e67d1f4b18ce599415c5d",
+      "file_line": [
+        "server/Frontend/src/legacy-surface.tsx:900",
+        "server/Editor/parts/scripts/editor-engine.js:1637"
+      ],
+      "expected": "Immediate valid pointer interaction with the page exit choice is processed once, with save/discard/cancel and persisted page safety preserved.",
+      "observed": "3/3 rapid actual WebKit FA clicks: visible projected dialog remained open, native-source click/submit/close all absent; page already persisted and SQLite intact. Slower instrumented clicks worked.",
+      "reproduction": "Fresh protected independent SQLite and browser, add page and shape, await actual SQLite persistence, exercise four rejected security gates, switch FA, Account, press actual Save and return without screenshot delay.",
+      "root_cause": "Opening motion makes dialog ancestor temporarily pointer-events:none; slower instrumented clicks deliver native events, immediate clicks are lost. Targeted no-motion for three-way page exit removes a timing window; no global event changes.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F009-v748-page-exit/v747-webkit-fa-fast-1-proof.json; project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F009-v748-page-exit/v747-webkit-trace.log",
+      "repair_description": "Only page-exit modal opts out of entry/mask motion; save/discard/cancel source handler, metadata and permissions unchanged.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F009-v748-page-exit/v748-test-fast.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V748",
+        "sha": "d0c7e4749569b5f4dccf8528ccac1edcafe0ee18",
+        "result": "15/15 actual fresh browser cases: 3 exact quick WebKit FA, 6 normal-motion saves EN/FA×3, 6 cancel/discard FA×3. Each source close choice and exact SQLite object state, integrity and no runtime/native exceptions confirmed."
+      },
+      "regression": "Isolated Release Build success, 144 Node tests, 1083 source hashes matched; no hosted CI yet (second corrective source commit since prior gate).",
+      "fix_commit_sha": "d0c7e4749569b5f4dccf8528ccac1edcafe0ee18",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
