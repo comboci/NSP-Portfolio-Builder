@@ -199,6 +199,40 @@
       "category": "TEST_HARNESS",
       "status": "VERIFIED",
       "note": "Harness source recorded in evidence commit; no product fix SHA."
+    },
+    {
+      "id": "DQA-F006",
+      "related_tasks": [
+        "DQA-007",
+        "DQA-059",
+        "DQA-071",
+        "DQA-160"
+      ],
+      "version": "V744",
+      "source_sha": "a1fc71701521ab7d338f9ab3e33c5ed0c01eb015",
+      "file_line": [
+        "server/Editor/parts/scripts/editor-engine.js:3120-3131,3157-3165,3295-3309",
+        "server/Frontend/src/runtime.ts:326"
+      ],
+      "expected": "Real double click on an unselected editable text object enters inline text editor, without changing its content until confirmed.",
+      "observed": "6/6 unselected EN/FA timing cases only selected object, 6/6 already-selected cases opened editor. Native dblclick was retargeted to page surface; time between pointerdowns 1029–2357ms under isolated runtime, exceeding 650ms fast gesture threshold.",
+      "reproduction": "Existing synthetic page and authored text opened in second real browser. Blank click deselect, actual mouse double-click same text coordinate with 40/120/240ms delays; repeat EN/FA.",
+      "root_cause": "Full render on first selection and pointer capture retarget native dblclick to canvas surface while quick-second-click timer expires. The handler previously ignored native canvas-surface event entirely. First candidate opened the textarea without retaining focus; final repair also restores focus guarded by the same live edit and current host/control ownership.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-059-v745-unselected-text-double-click/v744-matrix-proof.json and project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-059-v745-unselected-text-double-click/visual.json",
+      "repair_description": "Narrow native trusted dblclick recovery on exact canvas surface using current stationary last-click context/token, actual hit-tested selected text, and exclusion of modifiers, resize/transform handles, blank surface and multiple selections. Existing inline ownership/lock guard unchanged; only the recovered native gesture gets guarded microtask/frame focus restoration for the live connected input. No document persistence changes.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-059-v745-unselected-text-double-click/v745-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V745",
+        "sha": "8f8b9d9522d45d8ab61d8f449c77f54409a587e8",
+        "result": "12/12 real double-click matrix opened inline and retained actual textarea focus, cancel preserved exact SQLite, single click and blank double click negative, actual inline commit HTTP200 exactly one revision."
+      },
+      "regression": "Build 0 warnings/errors, all 144 current automated node tests, positive and negative real browser tests. Broader UI/performance/Firefox open.",
+      "fix_commit_sha": "8f8b9d9522d45d8ab61d8f449c77f54409a587e8",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
