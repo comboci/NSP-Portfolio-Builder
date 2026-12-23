@@ -4,16 +4,16 @@
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
   "current_source_commit": "b0dae215ff9bf3c21f87d8e8d2d72e46af28d3be",
-  "last_verified_main": "3ade7cf4f193138add1160c17ef7c75bd8a34149",
+  "last_verified_main": "d4299bb3a61117a2b0f2ab942cc1fd1f5ced50c6",
   "counts": {
     "registered_mothers": 20,
     "registered_microtasks": 203,
     "examined": 133,
     "PENDING": 70,
-    "IN_PROGRESS": 78,
+    "IN_PROGRESS": 77,
     "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 53,
+    "VERIFIED": 54,
     "BLOCKED": 2,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
@@ -44,7 +44,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA086 verified; DQA087 Undo next",
+  "current_task": "DQA087 verified; DQA088 Redo next",
   "CI": {
     "last_verified_run": 51425816087,
     "last_verified_sha": "0407ac03efe001a48d7831143a4a04576eec0185",
@@ -57,8 +57,8 @@
     "note": "CI57 on exact published V766 evidence SHA 0407ac03 completed success all 3 jobs. Final mission release CI still open."
   },
   "disk": {
-    "free_bytes": 1594716160
+    "free_bytes": 1589252096
   },
-  "notes": "Actual V766 fresh two layers one shape each; drag object row onto different layer header; target layer ID changed, object ID, geometry, ownership, peer and layer definitions unchanged. EN/FA, Undo/Redo, reload SQLite exact. No JS/native errors.",
-  "last_checkpoint_utc": "2026-12-23T20:29:36.701965+00:00"
+  "notes": "Actual V766 fresh five mixed operations: create layer, add shape, create second layer, add shape, drag object to second layer. Five individual Undo commands replay every prior SQLite page payload exactly with live locale change after two commands; reload restores baseline, integrity ok; no JS/native errors.",
+  "last_checkpoint_utc": "2026-12-23T20:32:09.232510+00:00"
 }
