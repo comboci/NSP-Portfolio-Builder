@@ -4,27 +4,27 @@
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
   "current_source_commit": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
-  "last_verified_main": "d98fef6cac1a19b3f5658dee36cf32ae37513d10",
+  "last_verified_main": "93f97cc1c20e6f07b0ceeefb367d714045da2737",
   "counts": {
     "registered_mothers": 20,
-    "registered_microtasks": 203,
-    "examined": 151,
-    "PENDING": 52,
-    "IN_PROGRESS": 71,
+    "registered_microtasks": 204,
+    "examined": 153,
+    "PENDING": 51,
+    "IN_PROGRESS": 72,
     "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 78,
+    "VERIFIED": 79,
     "BLOCKED": 2,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
-    "product_findings": 29,
-    "product_fixed": 29,
-    "product_verified": 29,
+    "product_findings": 30,
+    "product_fixed": 30,
+    "product_verified": 30,
     "test_harness_fixes": 36,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
-    "follow_up_microtasks": 3
+    "follow_up_microtasks": 4
   },
   "parent_status_snapshot": {
     "mission": "PB-I18N-FULL-RECOVERY-01",
@@ -44,7 +44,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA144 verified; DQA145 Hotel Logos next",
+  "current_task": "DQA204 verified; DQA145 actual image binding next",
   "CI": {
     "last_verified_run": 51425816087,
     "last_verified_sha": "0407ac03efe001a48d7831143a4a04576eec0185",
@@ -57,8 +57,8 @@
     "note": "CI57 exact published V766 green; V767 Build + 144 Node and targeted browser regression pass. Four further corrective source commits before next policy checkpoint; final CI remains open."
   },
   "disk": {
-    "free_bytes": 978407424
+    "free_bytes": 812355584
   },
-  "notes": "Actual V768 fresh saved Query and 12 synthetic records. Static initial load; locale change did not query or mutate SQLite; enabling Live triggered exactly one additional query and refreshed the persisted snapshot; return to Static and reopen preserved exact saved snapshot, no extra query. Initial harness captured old snapshot before asynchronous completion; wait for new loadedAt and Loaded status corrected synchronization, not a product fix. Broader image and failure scenarios remain separate.",
-  "last_checkpoint_utc": "2026-12-23T23:11:58.770243+00:00"
+  "notes": "Actual V768 focus/blur without edit removed systemName and changed SQLite. V769 provenance marker and localized Ant input render default alias independently of canonical raw value; no-op change guard at legacy owner. Actual 3 controls × EN/FA/EN = 9 unchanged focus/blur cases; true rename to literal System Logos retains custom name and correct ID/entries in both languages; untouched raw values, no JS/native errors and SQLite integrity ok. 144 Node tests and Build pass. Broader logo binding/variant/delete remains open.",
+  "last_checkpoint_utc": "2026-12-23T23:17:38.891561+00:00"
 }

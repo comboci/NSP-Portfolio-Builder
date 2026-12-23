@@ -1039,6 +1039,41 @@
       "fix_commit_sha": "c62fbffb1e8032f8d6e6b5a4642db9b86549c9d8",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F030",
+      "related_tasks": [
+        "DQA-020",
+        "DQA-144",
+        "DQA-145",
+        "DQA-146",
+        "DQA-204"
+      ],
+      "version": "V768",
+      "source_sha": "cb3451e7819952ec4dbad227d4fbf4822f850083",
+      "file_line": [
+        "server/Editor/parts/scripts/nsp-controls.js:80-81",
+        "server/Frontend/src/legacy-surface.tsx:221-224"
+      ],
+      "expected": "System-owned canonical name displays localized alias; no-op focus/blur never saves or removes provenance; genuine rename stays authored.",
+      "observed": "Actual Name field focus and Tab without typing removed systemName, persisted a workspace change and left English Hotel Logos visible in FA.",
+      "root_cause": "Generic Ant mirror dispatched change on blur; legacy mountControl deleted systemName for any valid name even unchanged. Editable field lacked the provenanced display alias.",
+      "reproduction": "Create fresh synthetic Hotel Logos control, focus Name and press Tab without edit, then switch to FA and inspect SQLite.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F030-v769-default-names/before-default-name-repro.json",
+      "repair_description": "Mark only provenanced default name, present alias via Ant input, preserve raw name, prevent no-op save in legacy handler, retain actual rename semantics.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F030-v769-default-names/after-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V769",
+        "sha": "93f97cc1c20e6f07b0ceeefb367d714045da2737",
+        "result": "Actual V768 focus/blur without edit removed systemName and changed SQLite. V769 provenance marker and localized Ant input render default alias independently of canonical raw value; no-op change guard at legacy owner. Actual 3 controls × EN/FA/EN = 9 unchanged focus/blur cases; true rename to literal System Logos retains custom name and correct ID/entries in both languages; untouched raw values, no JS/native errors and SQLite integrity ok. 144 Node tests and Build pass. Broader logo binding/variant/delete remains open."
+      },
+      "regression": "Build 0 warnings/errors; 134 general + 10 native Node tests pass.",
+      "fix_commit_sha": "93f97cc1c20e6f07b0ceeefb367d714045da2737",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
