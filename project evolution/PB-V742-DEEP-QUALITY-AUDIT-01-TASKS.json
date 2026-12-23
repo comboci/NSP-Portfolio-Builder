@@ -2143,7 +2143,7 @@
       "id": "DQA-079",
       "mother": "M08",
       "title": "Alignment و Distribution",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2151,10 +2151,14 @@
       "batch": 16,
       "acceptance_criteria": "تمام فرمان‌ها و bounds و فواصل و undo",
       "parent_scope_overlap": "I18N-FR-131..150,181..200",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-079-v764-align/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-079-v764-align/align-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-079-v764-align/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual V764 Chromium 3 synthetic editable shapes. Horizontal equal distribution under Selection reference has two gaps of 110; top alignment all y100; sizes, IDs, order preserved; locale, Undo/Redo and reload exact SQLite. First harness attempt selected hidden original Ant select and timed out before command, rerun verifies default selection reference via read-only value and clicks real commands. No product defect demonstrated by initial harness failure."
     },
     {
       "id": "DQA-080",
