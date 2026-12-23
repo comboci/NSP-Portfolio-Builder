@@ -539,6 +539,36 @@
       "fix_commit_sha": "5df5036f0395d650d191e2331f84f44cedc59a25",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F015",
+      "related_tasks": [
+        "DQA-154"
+      ],
+      "version": "V753",
+      "source_sha": "5df5036f0395d650d191e2331f84f44cedc59a25",
+      "file_line": [
+        "server/Editor/parts/scripts/v223-runtime-polish.js:28-69,192"
+      ],
+      "expected": "Page context menu remains open after an already completed scroll and closes on subsequent genuine movement, outside click or Escape.",
+      "observed": "5/24 actual right-click menus disappeared immediately after deferred list scroll event. Separate offsets run: 4/8 failures had unchanged stack scroll offsets between contextmenu and delayed scroll.",
+      "root_cause": "Unconditional outside scroll dismissal treats delayed notification of scrolling before menu creation as new movement.",
+      "reproduction": "Create six pages, alternate first/last via native Playwright right click and resulting real auto-scroll, trace actual context and mutations in both languages. Verify offsets.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F015-v754-page-menu-scroll/before-page-menu-proof.json; project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F015-v754-page-menu-scroll/stale-scroll-proof.json",
+      "repair_description": "Capture scroll positions of origin ancestors on open. Ignore unchanged-offset notification only with connected origin and captured ancestor; genuine post-open movement or unrelated scroll still closes. Clear map when menu closes.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F015-v754-page-menu-scroll/before-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V754",
+        "sha": "07c2926a3f6534c173023553ac06548813bfd9c0",
+        "result": "24 actual menu opens successful, 4 actual wheel movement dismissals, Escape, SQL exact, zero JS/native."
+      },
+      "regression": "Build 0 warnings/errors, 144 Node passed, exact 1083 source files; other context-menu categories remain open.",
+      "fix_commit_sha": "07c2926a3f6534c173023553ac06548813bfd9c0",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
