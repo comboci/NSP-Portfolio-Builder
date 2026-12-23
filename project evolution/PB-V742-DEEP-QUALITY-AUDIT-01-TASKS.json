@@ -3879,7 +3879,7 @@
       "id": "DQA-144",
       "mother": "M15",
       "title": "Hotel Context",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3890,11 +3890,14 @@
       "evidence": [
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-120-130-v749-query-connected/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-120-130-v749-query-connected/query-lifecycle-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-120-130-v749-query-connected/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-120-130-v749-query-connected/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-144-v768-hotel-context/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-144-v768-hotel-context/context-mode-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-144-v768-hotel-context/visual-index.json"
       ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "Real Hotel Context query source and persisted snapshot verified; every mode/options pending."
+      "verification_sha": "c62fbffb1e8032f8d6e6b5a4642db9b86549c9d8",
+      "notes": "Real Hotel Context query source and persisted snapshot verified; every mode/options pending. Actual V768 fresh saved Query and 12 synthetic records. Static initial load; locale change did not query or mutate SQLite; enabling Live triggered exactly one additional query and refreshed the persisted snapshot; return to Static and reopen preserved exact saved snapshot, no extra query. Initial harness captured old snapshot before asynchronous completion; wait for new loadedAt and Loaded status corrected synchronization, not a product fix. Broader image and failure scenarios remain separate."
     },
     {
       "id": "DQA-145",
