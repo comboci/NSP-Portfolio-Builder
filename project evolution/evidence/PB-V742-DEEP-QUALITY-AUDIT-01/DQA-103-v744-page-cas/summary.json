@@ -1,0 +1,16 @@
+{
+  "version": "V744",
+  "sourceSha": "a1fc71701521ab7d338f9ab3e33c5ed0c01eb015",
+  "task": "DQA-103",
+  "outcome": "VERIFIED",
+  "acceptance": "Multi-tab/requests, CAS conflict without data loss",
+  "actual_workspace_case": "V744 EN and FA two-session stale import vs new project, conflict and exact SQL data on cancel/reload; backup/restore evidence previous checkpoint.",
+  "actual_page_case": "EN first browser real page text save HTTP200, FA second real Properties name save HTTP409; same page ID, exact database after stale rejection, reload shows first text.",
+  "limits": "The separate inline double-click investigation remains open under DQA059; initial interaction failures did not send a stale request, so not counted as successful page CAS. Raw alert list includes hidden color validation placeholders; actual screenshot has only visible conflict alerts, no color error. No product bug confirmed from hidden labels. This closes DQA103 scoped acceptance, not full storage integrity gate DQA110.",
+  "original_log_sha256_before_trailing_whitespace_normalization": {
+    "run.first.log": "a441bf081146fa4250c6df8d4dd344890ce038dc895e96ba438d3102544fcc18",
+    "run.third.log": "2fe8d9099f9aae66bd7f727ffa8ad44f08c4561592f735f88170dcab7d5b2260",
+    "run.second.log": "860c5f422cffcd8247249b13cc7fdb8905cdd9a187993c510ca3084bb7b06363",
+    "run.fourth.log": "b33f52cabe7d57b86e3011e8129873fccd69c0bbaa3b8906f29d3b6838732806"
+  }
+}

@@ -1,0 +1,103 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+NO EDITOR {'rect': {'x': 438.5, 'y': 243.921875, 'width': 220, 'height': 75, 'top': 243.921875, 'right': 658.5, 'bottom': 318.921875, 'left': 438.5}, 'html': '<div class="v13-object visual-object v13-editable v13-is-selected is-selected" data-v13-object-token="[&quot;page&quot;,&quot;5af1352b-9ddd-4839-aa5e-5fb834880500&quot;,&quot;4b989742-5d23-45cb-ab4b-8db9d5ea417b&quot;]" data-v13-object-id="4b989742-5d23-45cb-ab4b-8db9d5ea417b" data-v13-origin="page" data-v13-owner-id="5af1352b-9ddd-4839-aa5e-5fb834880500" data-visual-id="4b989742-5d23-45cb-ab4b-8db9d5ea417b" style="left:60px;top:80.92592592592592px;width:220px;height:75px;color:#152638;background:transparent;font-family:&quot;Tahoma&quot;;font-size:20px;font-weight:400;font-style:normal;text-align:right;direction:rtl;line-height:1.5;opacity:1;transform-origin:50% 50%;transform:rotate(0deg) scale(1,1);display:flex;flex-direction:column;justify-content:flex-start;"><div class="v13-object-tex', 'hit': '<div class="v13-object visual-object v13-editable v13-is-selected is-selected" data-v13-object-token="[&quot;page&quot;,&quot;5af1352b-9ddd-4839-aa5e-5fb834880500&quot;,&quot;4b989742-5d23-45cb-ab4b-8db9d5ea417b&quot;]" data-v13-object-id="4b989742-5d23-45cb-ab4b-8db9d5ea417b" data-v13-origin="page" data-v13-owner-id="5af1352b-9ddd-4839-aa5e-5fb834880500" data-visual-id="4b989742-5d23-45cb-ab4b-8db9d5ea417b" style="left:60px;top:80.92592592592592px;width:220px;height:75px;color:#152638;background:transparent;font-family:&quot;Tahoma&quot;;font-size:20px;font-weight:400;font-style:normal;text-align:right;direction:rtl;line-height:1.5;opacity:1;transform-origin:50% 50%;transform:rotate(0deg) scale(1,1);display:flex;flex-direction:column;justify-content:flex-start;"><div class="v13-object-tex'}
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release744-dqa103-page/test.py", line 47, in <module>
+    edit(p,oid,'QA baseline text');expect(p.locator('[data-pb-storage-state=saved]')).to_be_visible()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release744-dqa103-page/test.py", line 28, in edit
+    expect(e).to_be_focused();e.fill(value);e.press('Control+Enter')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 23391, in to_be_focused
+    self._sync(self._impl_obj.to_be_focused(timeout=to_milliseconds(timeout)))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 873, in to_be_focused
+    await self._expect_impl(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 128, in _expect_impl
+    _record_soft_or_raise(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 60, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be focused
+Actual value: None
+Error: element(s) not found
+Call log:
+  - Expect "to_be_focused" with timeout 5000ms
+  - waiting for locator("textarea[data-v18-inline-editor]:visible")
+
+Aria snapshot:
+- complementary:
+  - strong: Main menu
+  - button "Auto-hide menu" [pressed]:
+    - img "pushpin"
+  - menu:
+    - menuitem "Dashboard"
+    - menuitem "File" [expanded]
+    - menu:
+      - menuitem "Template designer"
+      - menuitem "Projects"
+    - menuitem "Actions" [expanded]
+    - menu:
+      - menuitem "Image library"
+      - menuitem "Central style library"
+      - menuitem "My components"
+      - menuitem "Work research library"
+      - menuitem "Settings and data"
+      - menuitem "Component editor"
+      - menuitem "Graphics diagnostics"
+      - menuitem "Queries"
+    - menuitem "Catalog structure" [expanded]
+    - menu:
+      - menuitem "Sections"
+- banner:
+  - strong: Portfolio Builder
+  - text: V744 Saved loopback-dev
+  - button "Language · EN ▾"
+  - button "Appearance"
+- main:
+  - toolbar "Design tools":
+    - group: Rulers and guides
+    - group: Align
+    - group: Group and lock
+    - group: Arrange
+    - group: Transform
+    - group: Edit
+    - group
+    - group "Canvas view and navigation":
+      - button "Zoom out": −
+      - status "Canvas zoom": 100%
+      - button "Zoom in": +
+      - group
+    - button "Undo (Ctrl+Z)"
+    - button "Redo (Ctrl+Y)" [disabled]
+    - text: Viewing 1 of 1
+  - complementary "Left dock panels":
+    - button "Properties"
+    - button "Layers"
+    - button "History"
+    - button "Toolbox"
+  - region "1 — Page 1":
+    - article:
+      - text: متن نمونه
+      - 'button "Rotate selection; Shift: 15° steps"': ↻
+      - text: mm
+  - complementary "Right dock panels":
+    - tablist "Pinned panels":
+      - tab "Pages" [selected]
+    - tabpanel "Pages":
+      - strong: Pages
+      - button "Add page": +
+      - button "Unpin and auto-hide — Pages" [pressed]
+      - button "Close Pages panel": ×
+      - complementary "Portfolio pages":
+        - strong: Pages “Main Portfolio”
+        - text: 1 page · Drag or use arrows to reorder
+        - button "Edit page 1, Page 1":
+          - text: 1. Page 1
+          - button "Move page up" [disabled]: ↑
+          - button "Move page down" [disabled]: ↓
+          - text: A4 · Portrait
+  - complementary "Data Contexts":
+    - separator "Resize Data Context panel"
+    - button "Collapse bottom panel" [expanded] [pressed]
+  - status: "SQLite: Saved"

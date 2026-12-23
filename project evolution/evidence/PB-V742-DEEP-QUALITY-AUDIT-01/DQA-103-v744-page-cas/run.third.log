@@ -1,0 +1,120 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release744-dqa103-page/test.py", line 54, in <module>
+    with q.expect_response(lambda r:r.request.method=='PUT' and r.url.endswith('/api/v1/pages')) as bad:edit(q,oid,'QA stale second متن دوم')
+                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release744-dqa103-page/test.py", line 25, in edit
+    p.bring_to_front();obj.dblclick(position={'x':170,'y':15});e=p.locator('textarea[data-v18-inline-editor]:visible');expect(e).to_be_focused();e.fill(value);e.press('Control+Enter')
+                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 23391, in to_be_focused
+    self._sync(self._impl_obj.to_be_focused(timeout=to_milliseconds(timeout)))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 873, in to_be_focused
+    await self._expect_impl(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 128, in _expect_impl
+    _record_soft_or_raise(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 60, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be focused
+Actual value: None
+Error: element(s) not found
+Call log:
+  - Expect "to_be_focused" with timeout 5000ms
+  - waiting for locator("textarea[data-v18-inline-editor]:visible")
+
+Aria snapshot:
+- complementary:
+  - strong: منوی اصلی
+  - button "جمع‌شدن خودکار منو" [pressed]:
+    - img "pushpin"
+  - menu:
+    - menuitem "داشبورد"
+    - menuitem "فایل" [expanded]
+    - menu:
+      - menuitem "طراحی قالب‌ها"
+      - menuitem "پروژه‌ها"
+    - menuitem "عملیات" [expanded]
+    - menu:
+      - menuitem "کتابخانه تصاویر"
+      - menuitem "کتابخانه استایل مرکزی"
+      - menuitem "کامپوننت‌های من"
+      - menuitem "کتابخانه پژوهش"
+      - menuitem "تنظیمات و داده‌ها"
+      - menuitem "ویرایشگر کامپوننت"
+      - menuitem "عیب‌یابی گرافیک"
+      - menuitem "کوئری‌ها"
+    - menuitem "ساختار کاتالوگ" [expanded]
+    - menu:
+      - menuitem "سکشن‌ها"
+- banner:
+  - strong: Portfolio Builder
+  - text: V744 ذخیره‌شده loopback-dev
+  - button "زبان · فارسی ▾"
+  - button "ظاهر"
+- main:
+  - toolbar "ابزارهای طراحی":
+    - group
+    - group "نمایش و جابه‌جایی بوم":
+      - button "کوچک‌نمایی": −
+      - status "مقیاس بوم": 100%
+      - button "بزرگ‌نمایی": +
+      - group
+    - group: خط‌کش و راهنما
+    - group: تراز
+    - group: گروه و قفل
+    - group: ترتیب
+    - group: تبدیل
+    - group: ویرایش
+    - button "واگرد (Ctrl+Z)" [disabled]
+    - button "انجام دوباره (Ctrl+Y)" [disabled]
+    - text: "نمایش: 1 از 1"
+  - complementary "پنل‌های سمت چپ":
+    - button "ویژگی‌ها"
+    - button "لایه‌ها"
+    - button "تاریخچه"
+    - button "جعبه‌ابزار"
+  - region "بوم طراحی صفحه":
+    - region "1 — صفحه 1":
+      - article:
+        - text: QA baseline text
+        - button "چرخش انتخاب؛ Shift گام ۱۵ درجه": ↻
+        - text: mm
+  - complementary "پنل‌های سمت راست":
+    - tablist "پنل‌های سنجاق‌شده":
+      - tab "صفحات" [selected]
+    - tabpanel "صفحات":
+      - strong: صفحات
+      - button "افزودن صفحه": +
+      - button "برداشتن سنجاق و جمع‌شدن خودکار — صفحات" [pressed]
+      - button "بستن پنل صفحات": ×
+      - complementary "فهرست صفحات پورتفولیو":
+        - strong: صفحات «پورتفولیوی اصلی»
+        - text: 1 صفحه · جابه‌جایی با کشیدن یا فلش‌ها
+        - button "ویرایش صفحه 1، صفحه 1":
+          - text: 1. صفحه 1
+          - button "جابه‌جایی صفحه به بالا" [disabled]: ↑
+          - button "جابه‌جایی صفحه به پایین" [disabled]: ↓
+          - text: A4 · عمودی
+  - complementary "منابع داده":
+    - separator "تغییر اندازه پنل داده‌ها"
+    - button "جمع کردن نوار پایین" [expanded] [pressed]
+  - status: "SQLite: ذخیره‌شده"
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release744-dqa103-page/test.py", line 26, in <module>
+    with sync_playwright() as pw:
+         ^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_context_manager.py", line 90, in __exit__
+    self._connection.stop_sync()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 353, in stop_sync
+    self._loop.run_until_complete(self._transport.wait_until_stopped())
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py", line 667, in run_until_complete
+    self._check_running()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py", line 626, in _check_running
+    raise RuntimeError('This event loop is already running')
+RuntimeError: This event loop is already running
+sys:1: RuntimeWarning: coroutine 'PipeTransport.wait_until_stopped' was never awaited

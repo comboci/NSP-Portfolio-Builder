@@ -1402,7 +1402,7 @@
       "id": "DQA-059",
       "mother": "M06",
       "title": "بررسی Focus و Keyboard",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1410,10 +1410,14 @@
       "batch": 12,
       "acceptance_criteria": "focus واقعی و گردش Tab/Escape، بدون از دست رفتن فرم",
       "parent_scope_overlap": "I18N-FR-131..150,218",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-v744-page-cas/dqa103-page-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-v744-page-cas/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-v744-page-cas/visual.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Observed inline double-click failure in second session; diagnostic retries preserved; root and reproduction pending. Property command used for independent successful DQA103 CAS."
     },
     {
       "id": "DQA-060",
@@ -2186,7 +2190,7 @@
       "id": "DQA-103",
       "mother": "M11",
       "title": "تست هم‌زمانی Save",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "priority": "CRITICAL",
       "dependencies": [
         "DQA-001"
@@ -2200,11 +2204,14 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/dqa107-fa-safety-backup-restore-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/dqa107-offline-offline-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/visual.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/visual.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-v744-page-cas/dqa103-page-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-v744-page-cas/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-v744-page-cas/visual.json"
       ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "Actual V744 EN/FA safe restoration, offline backup/restore with tamper refusal, additive receipt upgrade; full asset/unsupported schema/concurrency matrices remain open."
+      "verification_sha": "a1fc71701521ab7d338f9ab3e33c5ed0c01eb015",
+      "notes": "Actual V744 workspace and scoped page multi-session conflicts, CAS and exact SQLite/reload verified. Separate inline interaction diagnosis remains DQA059."
     },
     {
       "id": "DQA-104",
@@ -2373,13 +2380,16 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/dqa107-fa-safety-backup-restore-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/dqa107-offline-offline-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/visual.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-107-109-v744-backup-recovery-migration/visual.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-v744-page-cas/dqa103-page-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-v744-page-cas/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-v744-page-cas/visual.json"
       ],
       "finding_ids": [
         "DQA-F005"
       ],
       "verification_sha": null,
-      "notes": "Actual V744 EN/FA safe restoration, offline backup/restore with tamper refusal, additive receipt upgrade; full asset/unsupported schema/concurrency matrices remain open."
+      "notes": "Scoped page and workspace CAS proven; broad system-wide zero data loss gate remains open."
     },
     {
       "id": "DQA-111",
