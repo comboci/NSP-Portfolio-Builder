@@ -4,7 +4,7 @@
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
   "current_source_commit": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
-  "last_verified_main": "d560b2b961e2725ae11e4bbd7f0045082051a806",
+  "last_verified_main": "6993973e504f16e20920d38aa03d971ca716f038",
   "counts": {
     "registered_mothers": 20,
     "registered_microtasks": 203,
@@ -44,7 +44,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA125 scoped response quality; DQA126 slow response next",
+  "current_task": "DQA126 slow and cancel verified; timeout next",
   "CI": {
     "last_verified_run": 51425816087,
     "last_verified_sha": "0407ac03efe001a48d7831143a4a04576eec0185",
@@ -57,8 +57,8 @@
     "note": "CI57 exact published V766 green; V767 Build + 144 Node and targeted browser regression pass. Four further corrective source commits before next policy checkpoint; final CI remains open."
   },
   "disk": {
-    "free_bytes": 1256083456
+    "free_bytes": 1248710656
   },
-  "notes": "Actual V767 normal preview of synthetic Office data with duplicate record identity: valid preview 40 exact rows, inconsistent mock result rejected with understandable status and no stale rows, ordinary preview recovered 40 exact rows. SQLite unchanged and healthy, no JS/native errors. This covers invalid data quality only; other malformed schema/JSON cases not tested, DQA125 IN_PROGRESS. No production Office or product modification",
-  "last_checkpoint_utc": "2026-12-23T22:18:41.652989+00:00"
+  "notes": "Actual V767 4 second synthetic Office delay showed genuine loading state and then 40 exact records, elapsed 5.563s; normal subsequent preview 40. Separate saved read-only query canceled during 5 second delay, modal closed promptly, no late dialog after response window, SQLite hash unchanged, subsequent reopen 40 exact IDs; no JS/native errors, integrity ok. Historical timeout earlier candidate; current timeout test independently pending, DQA126 stays IN_PROGRESS until completion",
+  "last_checkpoint_utc": "2026-12-23T22:21:24.589080+00:00"
 }

@@ -3468,11 +3468,14 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/boundary-query-lifecycle-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/empty-query-lifecycle-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-126-v767-slow-cancel/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-126-v767-slow-cancel/cancel-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-126-v767-slow-cancel/visual-index.json"
       ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "23s mock delay caused 20.586s actual timeout/recovery, additional cancel path pending."
+      "notes": "23s mock delay caused 20.586s actual timeout/recovery, additional cancel path pending. Actual V767 4 second synthetic Office delay showed genuine loading state and then 40 exact records, elapsed 5.563s; normal subsequent preview 40. Separate saved read-only query canceled during 5 second delay, modal closed promptly, no late dialog after response window, SQLite hash unchanged, subsequent reopen 40 exact IDs; no JS/native errors, integrity ok. Historical timeout earlier candidate; current timeout test independently pending, DQA126 stays IN_PROGRESS until completion"
     },
     {
       "id": "DQA-127",
