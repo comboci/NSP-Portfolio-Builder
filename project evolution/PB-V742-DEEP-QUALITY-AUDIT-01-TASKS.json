@@ -2689,7 +2689,7 @@
       "id": "DQA-099",
       "mother": "M10",
       "title": "تست پروژه‌های بزرگ",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2697,10 +2697,14 @@
       "batch": 20,
       "acceptance_criteria": "fixture حجیم، عملیات واقعی، زمان/منابع/درستی",
       "parent_scope_overlap": "I18N-FR-041..060,161..170",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-099-v767-resume3/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-099-v767-resume3/resume3-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-099-v767-resume3/visual-index.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
+      "notes": "Actual V767 authorized SHA-matched Resume3 ZIP imported via product UI and real SQLite: 4 source pages, 302 objects, 5 original image hashes exact; 40 eligible synthetic Office records. EN and FA each generated 43 PDF pages, zero raster differences at 60dpi, source fields and SQLite unchanged across locale; database integrity and foreign keys checked. Full run 62.657 seconds; browser heap 44.3MB before and 60.5MB after. One print warning per locale accepted; broader large-project scale and repeated memory profiling remain open. Private artwork/PDF omitted; UI header screenshots only"
     },
     {
       "id": "DQA-100",
