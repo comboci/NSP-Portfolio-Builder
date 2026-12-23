@@ -132,6 +132,73 @@
       "fix_commit_sha": "145e44bdf6020787910cc1756f73d87e7fb70dd7",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F005",
+      "related_tasks": [
+        "DQA-014",
+        "DQA-019",
+        "DQA-104",
+        "DQA-110"
+      ],
+      "version": "V743",
+      "source_sha": "34954527154506f1d3527a3fcc6fa9f4ef4eda76",
+      "file_line": [
+        "server/Editor/parts/scripts/app-bootstrap.js:1396,1401",
+        "server/Frontend/src/storage-presentation.ts:30",
+        "server/Frontend/src/language.tsx:1490"
+      ],
+      "expected": "All uncertain save instructions are localized, while actual storage state, technical code and recovery behavior remain intact.",
+      "observed": "For both real intercepted PUT scenarios, EN alert contained Persian recovery instruction and alert headline; data safety passed.",
+      "reproduction": "In actual isolated browser create a project; intercept PUT before dispatch or forward to real server then abort receipt. Observe blocked save, alerts, then deliberate reload.",
+      "root_cause": "Shared presentation only recognized individual diagnostic codes; optimistic mutation legacy envelopes not recognized by either storageDiagnosticText or t.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/v743-dqa104-proof.json and project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/visual.json",
+      "repair_description": "Map exact source-owned optimistic mutation first-line envelopes in the shared storage presentation and route t() through that narrowly recognized message; no storage logic modified.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/v744-dqa104-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V744",
+        "sha": "a1fc71701521ab7d338f9ab3e33c5ed0c01eb015",
+        "result": "4 real browser cases EN/FA x pre-dispatch and post-commit lost receipt: all system messages localized, code remains, actual zero/one commit as expected, reload exact, SQLite integrity OK."
+      },
+      "regression": "Build 0 warnings/errors; 144/144 current Node suite. V744 actual four network cases. Full data matrix remains open.",
+      "fix_commit_sha": "a1fc71701521ab7d338f9ab3e33c5ed0c01eb015",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-H001",
+      "related_tasks": [
+        "DQA-104",
+        "DQA-191"
+      ],
+      "version": "V743",
+      "source_sha": "34954527154506f1d3527a3fcc6fa9f4ef4eda76",
+      "file_line": [
+        "Isolated test harness pb-release743-dqa104/test.py:55 (first attempt)"
+      ],
+      "expected": "Test observes actual user-visible error in portal and recovery state.",
+      "observed": "First harness body.inner_text predicate timed out before verifying status; actual error in alert portal.",
+      "reproduction": "Run first browser interception harness; wait for body text.",
+      "root_cause": "Body text selection is not a robust witness of alert portal state; use actual recovery selector and alert locator.",
+      "severity": "LOW",
+      "priority": "MEDIUM",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/v743-dqa104-harness-first-failure.log",
+      "repair_description": "Wait for recovery state, read rendered alert roles, assert actual uncertainty code and retained data. No product code changed for harness correction.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/v743-dqa104-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V743",
+        "sha": "34954527154506f1d3527a3fcc6fa9f4ef4eda76",
+        "result": "Both actual fault scenarios performed, assertions on alerts, exact SQL digests, revision and project counts."
+      },
+      "regression": "V744 four actual cases reran the strengthened witness.",
+      "fix_commit_sha": null,
+      "category": "TEST_HARNESS",
+      "status": "VERIFIED",
+      "note": "Harness source recorded in evidence commit; no product fix SHA."
     }
   ],
   "required_fields": [

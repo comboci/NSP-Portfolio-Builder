@@ -612,15 +612,20 @@
       "evidence": [
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/inspector-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/release-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/visual-evidence.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-v743-inspector-and-architecture/visual-evidence.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/v743-dqa104-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/v744-dqa104-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/release-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/visual.json"
       ],
       "finding_ids": [
         "DQA-F001",
         "DQA-F003",
-        "DQA-F004"
+        "DQA-F004",
+        "DQA-F005"
       ],
       "verification_sha": null,
-      "notes": "Verified specific V743 findings only; full task acceptance remains open."
+      "notes": "Actual partial V743 concurrent/fault evidence and V744 network faults; full acceptance remains open. No untested scenario counted."
     },
     {
       "id": "DQA-015",
@@ -694,7 +699,7 @@
       "id": "DQA-019",
       "mother": "M02",
       "title": "بررسی پیام‌های خطای Backend",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -702,10 +707,17 @@
       "batch": 4,
       "acceptance_criteria": "خطاهای مصنوعی با کد تشخیصی حفظ‌شده و پیام محلی",
       "parent_scope_overlap": "I18N-FR-011..180",
-      "evidence": [],
-      "finding_ids": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/v743-dqa104-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/v744-dqa104-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/release-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/visual.json"
+      ],
+      "finding_ids": [
+        "DQA-F005"
+      ],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual partial V743 concurrent/fault evidence and V744 network faults; full acceptance remains open. No untested scenario counted."
     },
     {
       "id": "DQA-020",
@@ -2154,7 +2166,7 @@
       "id": "DQA-103",
       "mother": "M11",
       "title": "تست هم‌زمانی Save",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "CRITICAL",
       "dependencies": [
         "DQA-001"
@@ -2162,16 +2174,18 @@
       "batch": 21,
       "acceptance_criteria": "چند تب/درخواست، CAS و تعارض بدون فقدان داده",
       "parent_scope_overlap": "I18N-FR-051..060,112,119,169",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/v743-dqa103-proof.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual partial V743 concurrent/fault evidence and V744 network faults; full acceptance remains open. No untested scenario counted."
     },
     {
       "id": "DQA-104",
       "mother": "M11",
       "title": "تست قطع ارتباط هنگام ذخیره",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "CRITICAL",
       "dependencies": [
         "DQA-001"
@@ -2179,10 +2193,18 @@
       "batch": 21,
       "acceptance_criteria": "خطا و recovery/عدم تکرار مخرب با درخواست واقعی",
       "parent_scope_overlap": "I18N-FR-051..060,112,119,169",
-      "evidence": [],
-      "finding_ids": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/v743-dqa104-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/v744-dqa104-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/release-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/visual.json"
+      ],
+      "finding_ids": [
+        "DQA-F005",
+        "DQA-H001"
+      ],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual partial V743 concurrent/fault evidence and V744 network faults; full acceptance remains open. No untested scenario counted."
     },
     {
       "id": "DQA-105",
@@ -2273,7 +2295,7 @@
       "id": "DQA-110",
       "mother": "M11",
       "title": "بررسی جلوگیری از Data Loss و Cross-Project Corruption",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "CRITICAL",
       "dependencies": [
         "DQA-001",
@@ -2285,10 +2307,17 @@
       "batch": 22,
       "acceptance_criteria": "assert همه invariantها و صفر فقدان/تغییر متقاطع",
       "parent_scope_overlap": "I18N-FR-051..060,112,119,169",
-      "evidence": [],
-      "finding_ids": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/v743-dqa104-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/v744-dqa104-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/release-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/visual.json"
+      ],
+      "finding_ids": [
+        "DQA-F005"
+      ],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual partial V743 concurrent/fault evidence and V744 network faults; full acceptance remains open. No untested scenario counted."
     },
     {
       "id": "DQA-111",
@@ -3674,7 +3703,7 @@
       "id": "DQA-191",
       "mother": "M20",
       "title": "شناسایی تست‌های وابسته به امضای متنی سورس",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3682,10 +3711,17 @@
       "batch": 39,
       "acceptance_criteria": "فهرست دقیق، ضعف و معیار یا رفتار واقعی",
       "parent_scope_overlap": "I18N-FR-171..180,310",
-      "evidence": [],
-      "finding_ids": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/v743-dqa104-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/v744-dqa104-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/release-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/visual.json"
+      ],
+      "finding_ids": [
+        "DQA-H001"
+      ],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual partial V743 concurrent/fault evidence and V744 network faults; full acceptance remains open. No untested scenario counted."
     },
     {
       "id": "DQA-192",

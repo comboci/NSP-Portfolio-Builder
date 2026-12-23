@@ -1,0 +1,63 @@
+{
+  "version": "V743",
+  "sourceSha": "34954527154506f1d3527a3fcc6fa9f4ef4eda76",
+  "observations": [
+    {
+      "scenario": "pre_commit_abort",
+      "calls": [
+        {
+          "method": "PUT",
+          "upstream_status": null,
+          "response": null
+        }
+      ],
+      "beforeRevision": 1,
+      "afterRevision": 1,
+      "beforeProjectCount": 1,
+      "afterProjectCount": 1,
+      "alerts": [
+        "Saving is blocked. Back up your work before leaving.\n\u062b\u0628\u062a \u06cc\u0627 \u0645\u0627\u0644\u06a9\u06cc\u062a \u0646\u0627\u0645\u0637\u0645\u0626\u0646 \u0627\u0633\u062a\u061b \u067e\u06cc\u0634 \u0627\u0632 \u0628\u0627\u0632\u062e\u0648\u0627\u0646\u06cc \u062f\u0627\u062f\u0647 \u0631\u0627 \u062d\u0641\u0627\u0638\u062a \u06a9\u0646\u06cc\u062f. The save receipt was not confirmed. Verify the latest revision before trying again. \u00b7 WRITE_UNCERTAIN",
+        "\u0646\u062a\u06cc\u062c\u0647\u0654 \u062b\u0628\u062a \u0642\u0637\u0639\u06cc \u0646\u06cc\u0633\u062a\u061b \u0628\u0627\u0632\u06af\u0631\u062f\u0627\u0646\u06cc \u062d\u062f\u0633\u06cc \u0627\u0646\u062c\u0627\u0645 \u0646\u0634\u062f. WRITE_UNCERTAIN: No definitive server acknowledgement. Export the draft and reload before any further write."
+      ],
+      "reloadExact": true,
+      "sqliteIntegrity": "ok",
+      "sqliteBeforeDigest": "0c6bc6e67ffdde8f04f1053370a9e28879c50dfbf064d34a4da6af1673cec504",
+      "sqliteAfterDigest": "0c6bc6e67ffdde8f04f1053370a9e28879c50dfbf064d34a4da6af1673cec504"
+    },
+    {
+      "scenario": "post_commit_lost_response",
+      "calls": [
+        {
+          "method": "PUT",
+          "upstream_status": 200,
+          "response": {
+            "revision": 2
+          }
+        }
+      ],
+      "beforeRevision": 1,
+      "afterRevision": 2,
+      "beforeProjectCount": 1,
+      "afterProjectCount": 2,
+      "alerts": [
+        "Saving is blocked. Back up your work before leaving.\n\u062b\u0628\u062a \u06cc\u0627 \u0645\u0627\u0644\u06a9\u06cc\u062a \u0646\u0627\u0645\u0637\u0645\u0626\u0646 \u0627\u0633\u062a\u061b \u067e\u06cc\u0634 \u0627\u0632 \u0628\u0627\u0632\u062e\u0648\u0627\u0646\u06cc \u062f\u0627\u062f\u0647 \u0631\u0627 \u062d\u0641\u0627\u0638\u062a \u06a9\u0646\u06cc\u062f. The save receipt was not confirmed. Verify the latest revision before trying again. \u00b7 WRITE_UNCERTAIN",
+        "\u0646\u062a\u06cc\u062c\u0647\u0654 \u062b\u0628\u062a \u0642\u0637\u0639\u06cc \u0646\u06cc\u0633\u062a\u061b \u0628\u0627\u0632\u06af\u0631\u062f\u0627\u0646\u06cc \u062d\u062f\u0633\u06cc \u0627\u0646\u062c\u0627\u0645 \u0646\u0634\u062f. WRITE_UNCERTAIN: No definitive server acknowledgement. Export the draft and reload before any further write."
+      ],
+      "reloadExact": true,
+      "sqliteIntegrity": "ok",
+      "sqliteBeforeDigest": "0c6bc6e67ffdde8f04f1053370a9e28879c50dfbf064d34a4da6af1673cec504",
+      "sqliteAfterDigest": "96d6a3a7d457fb64223af6de1b9af21863c098f5ecf608e79836e58e5a8c2607"
+    }
+  ],
+  "browser": "156.0.8078.129",
+  "nativeDialogs": [
+    "beforeunload",
+    "beforeunload"
+  ],
+  "photos": {
+    "pre_commit_abort-reconciled.png": "29b1167f16db4bfc5b0e2ed286a2aee3fa74b385092f51e8f43416d100713579",
+    "post_commit_lost_response-uncertain.png": "b8fabd6c6f9de1aec9ed48b0a0cdb077746b3e90da89502cc894abc7edf670aa",
+    "post_commit_lost_response-reconciled.png": "8c24db1881ffa860073d5efee8986921903286af38cebb6f2d5712d79da501d6",
+    "pre_commit_abort-uncertain.png": "681408a19283cd53ab1b419d459088195965bf04bb70858ccaa87182104ead50"
+  }
+}
