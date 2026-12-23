@@ -291,6 +291,8 @@ const words:Record<string,string>={
  "ورود ثبت شد، نمایش کامل نشد: ": "Import saved but display failed: ",
  "ورود پروژه انجام نشد: ": "Project import failed: ",
  "ورود پروژه انجام نشد: محتوای JSON معتبر نیست.": "Project import failed: The file is not valid JSON.",
+ "ورود پروژه انجام نشد: نام پروژه یکسان ولی شناسه متفاوت است؛ پروژه موجود جایگزین نشد.": "Project import failed: A project with the same name but a different ID already exists. The existing project was not replaced.",
+ "ورود پروژه انجام نشد: نام پروژه یکسان ولی شناسه متفاوت است. برای حفاظت از پروژه موجود، ابتدا نام آن را تغییر دهید.": "Project import failed: A project with the same name but a different ID already exists. Rename the existing project first to protect it.",
  "ذخیره پروژه انجام نشد: ": "Project save failed: ",
  "اتصال و فیلتر مرتبط در Office پشتیبانی نمی‌شود؛ تعریف ذخیره‌شده حفظ شده است.": "Office does not support related filters. Saved definition preserved.",
  "ساختار سیستم‌های اجراشده معتبر نیست.": "Invalid installed systems structure.",
