@@ -2272,7 +2272,7 @@
       "id": "DQA-085",
       "mother": "M09",
       "title": "Lock و Unlock",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2280,10 +2280,14 @@
       "batch": 17,
       "acceptance_criteria": "ممانعت از تغییر غیرمجاز و persistence",
       "parent_scope_overlap": "I18N-FR-156..157,188..190",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-085-v766-lock/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-085-v766-lock/lock-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-085-v766-lock/visual-index.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "b0dae215ff9bf3c21f87d8e8d2d72e46af28d3be",
+      "notes": "Actual V766 fresh two layers one shape each; individually lock first shape, rename disabled and row not draggable, locked-member layer deletion refused before confirmation and SQLite exact. Peer unchanged; EN/FA preserves lock; unlock enables rename/drag; Undo/Redo and reload SQLite exact. No JS/native errors."
     },
     {
       "id": "DQA-086",
