@@ -2613,7 +2613,7 @@
       "id": "DQA-102",
       "mother": "M11",
       "title": "تست Auto Save",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "priority": "CRITICAL",
       "dependencies": [
         "DQA-001"
@@ -2630,11 +2630,14 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-105-v760-page-workspace-crash/workspace-dqa105-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-beforeunload-draft/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-beforeunload-draft/draft-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-beforeunload-draft/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-beforeunload-draft/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-autosave-20/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-autosave-20/random-sequences-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-autosave-20/visual-index.json"
       ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "V760 actual EN/FA native beforeunload cancel preserves unsent inline draft and identical SQLite; explicit save exactly one revision. Broader autosave stability ongoing."
+      "verification_sha": "00144fda545f8e3c30332b0e9cccebc9cdd3b795",
+      "notes": "Verified scoped autosave/stability criterion on actual V760: 20 independent sequences/106 operations, every saved model/protected independent page exact, SQLite integrity. EN/FA actual native beforeunload draft cancel and subsequent single revision verified separately. Full broad/stress gate remains DQA-196/197."
     },
     {
       "id": "DQA-103",
@@ -2906,7 +2909,9 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-105-v760-page-workspace-crash/workspace-dqa105-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-beforeunload-draft/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-beforeunload-draft/draft-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-beforeunload-draft/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-beforeunload-draft/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-autosave-20/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-autosave-20/random-sequences-proof.json"
       ],
       "finding_ids": [
         "DQA-F005",
@@ -2915,7 +2920,7 @@
         "DQA-F021"
       ],
       "verification_sha": null,
-      "notes": "V760 native cancel beforeunload retains draft and persisted state; commit once. Critical broad data integrity still open."
+      "notes": "V760 actual 20 autosave/history sequences with protected independent page and exact models, SQLite integrity; broader data safety remains."
     },
     {
       "id": "DQA-111",
@@ -4826,11 +4831,13 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-196-v749-random-407/random-sequences-delta-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-196-v749-random-407/visual-index.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-196-v749-random-500/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-196-v749-random-500/random-sequences-delta-proof.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-196-v749-random-500/random-sequences-delta-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-autosave-20/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-102-v760-autosave-20/random-sequences-proof.json"
       ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "500 unique historical V749 history/locale sequences, 2759 completed operations. Live worker continued from exact completed checkpoint. Broad final V760 matrix remains open."
+      "notes": "20 additional current V760 narrow autosave/history sequences checked; independent of historical V749 sequence count. Broad current-version final matrix remains open."
     },
     {
       "id": "DQA-197",
