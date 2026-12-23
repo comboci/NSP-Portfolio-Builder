@@ -1,0 +1,20 @@
+#!/bin/bash
+set -euo pipefail
+export base="$(cd "$(dirname "$0")/.." && pwd)"
+export PB_LOOPBACK_ORIGIN=http://127.0.0.1:18868
+export TMPDIR="$base/pb-release771-dqa181-server-startup/work"
+root="$(mktemp -d "$TMPDIR/pb-recovery-smoke.XXXXXX")"
+mkdir -p "$root/home" "$root/data"
+printf %s PB-I18N-FULL-RECOVERY-01 >"$root/.pb-disposable"
+mkdir -p "$root/runtime"; chmod 700 "$root/runtime"; export XDG_RUNTIME_DIR="$root/runtime" HOME="$root/home" DOTNET_CLI_HOME="$root/home" ASPNETCORE_ENVIRONMENT=Development Portfolio__DatabaseProvider=SQLite Portfolio__DataRoot="$root/data" Portfolio__AllowAnonymousLoopback=true
+export PB_TEST_SQLITE="$root/data/database/Portfolio.db"
+export ConnectionStrings__PortfolioSqlite="Data Source=$PB_TEST_SQLITE;Mode=ReadWriteCreate"
+export dll="$base/bin771/NSP.Portfolio.Server.dll"
+export PB_FIXTURE="$base/pb-v741-settings-portable-restore-mixed/fixture-synthetic-portable-V741.json"
+unshare -Urn bash -euo pipefail -c '
+python -c "import socket,struct,fcntl;s=socket.socket();cfg=fcntl.ioctl(s,0x8913,struct.pack(\"16sh14x\",b\"lo\",0));flags=struct.unpack_from(\"h\",cfg,16)[0];fcntl.ioctl(s,0x8914,struct.pack(\"16sh14x\",b\"lo\",flags|1))"
+test "$(wc -l </proc/net/route)" = 1
+cd "$(dirname "$dll")"
+"$base/vendors/dotnet/dotnet" "$dll" --initialize-sqlite
+python "$base/pb-release771-dqa181-server-startup/test.py"
+'

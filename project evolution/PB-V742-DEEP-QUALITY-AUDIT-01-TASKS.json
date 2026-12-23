@@ -4929,7 +4929,7 @@
       "id": "DQA-181",
       "mother": "M19",
       "title": "اندازه‌گیری Startup Time",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -4937,10 +4937,14 @@
       "batch": 37,
       "acceptance_criteria": "زمان actual سرد/گرم و شرایط تکرارپذیر",
       "parent_scope_overlap": "I18N-FR-009,114,169,268,308",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-181-v771-startup/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-181-v771-startup/startup-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-181-v771-startup/visual-index.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "46e4cabf5a6e404f86c7686b677d5ae5bd4d0597",
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Measured actual V771 5 fresh Chromium processes with new context (median 1046.101ms ready) and 5 warm reloads (484.153ms); 5 fresh server process launches after SQLite initialization median1082.756ms HTTP200 health. Exact data across trials. OS disk cache not flushed; synthetic isolated environment, not a production or deployment benchmark, no claim of speed improvement."
     },
     {
       "id": "DQA-182",

@@ -1,0 +1,259 @@
+{
+  "sourceSha": "46e4cabf5a6e404f86c7686b677d5ae5bd4d0597",
+  "auditedMain": "36c429e04c5df9512af41eed9d545648a983807e",
+  "version": "V771",
+  "result": {
+    "task": "DQA-181",
+    "version": "V771",
+    "scope": "Five fresh Chromium processes with new browser contexts and five paired warm reloads on one already-started isolated server. No OS cache flush; no production performance extrapolation. Ready means visible V771, menu, and SQLite saved indicator. Loopback network namespace only.",
+    "records": [
+      {
+        "trial": 1,
+        "phase": "fresh-browser-context",
+        "browserLaunchMs": 879.053,
+        "readyMs": 1985.903,
+        "navigation": {
+          "type": "navigate",
+          "domContentLoaded": 1055.0999999940395,
+          "responseEnd": 58.20000000298023,
+          "transferSize": 802
+        },
+        "sqliteExact": true
+      },
+      {
+        "trial": 1,
+        "phase": "warm-reload",
+        "browserLaunchMs": null,
+        "readyMs": 877.607,
+        "navigation": {
+          "type": "reload",
+          "domContentLoaded": 82.5,
+          "responseEnd": 23.400000005960464,
+          "transferSize": 802
+        },
+        "sqliteExact": true
+      },
+      {
+        "trial": 2,
+        "phase": "fresh-browser-context",
+        "browserLaunchMs": 72.559,
+        "readyMs": 1046.101,
+        "navigation": {
+          "type": "navigate",
+          "domContentLoaded": 493.09999999403954,
+          "responseEnd": 11.200000002980232,
+          "transferSize": 802
+        },
+        "sqliteExact": true
+      },
+      {
+        "trial": 2,
+        "phase": "warm-reload",
+        "browserLaunchMs": null,
+        "readyMs": 477.438,
+        "navigation": {
+          "type": "reload",
+          "domContentLoaded": 42.29999999701977,
+          "responseEnd": 4.899999991059303,
+          "transferSize": 802
+        },
+        "sqliteExact": true
+      },
+      {
+        "trial": 3,
+        "phase": "fresh-browser-context",
+        "browserLaunchMs": 52.478,
+        "readyMs": 884.524,
+        "navigation": {
+          "type": "navigate",
+          "domContentLoaded": 409.8999999910593,
+          "responseEnd": 5.0999999940395355,
+          "transferSize": 802
+        },
+        "sqliteExact": true
+      },
+      {
+        "trial": 3,
+        "phase": "warm-reload",
+        "browserLaunchMs": null,
+        "readyMs": 484.153,
+        "navigation": {
+          "type": "reload",
+          "domContentLoaded": 38.6000000089407,
+          "responseEnd": 6,
+          "transferSize": 802
+        },
+        "sqliteExact": true
+      },
+      {
+        "trial": 4,
+        "phase": "fresh-browser-context",
+        "browserLaunchMs": 62.798,
+        "readyMs": 1182.819,
+        "navigation": {
+          "type": "navigate",
+          "domContentLoaded": 481.90000000596046,
+          "responseEnd": 10.5,
+          "transferSize": 802
+        },
+        "sqliteExact": true
+      },
+      {
+        "trial": 4,
+        "phase": "warm-reload",
+        "browserLaunchMs": null,
+        "readyMs": 565.031,
+        "navigation": {
+          "type": "reload",
+          "domContentLoaded": 37.400000005960464,
+          "responseEnd": 8.900000005960464,
+          "transferSize": 802
+        },
+        "sqliteExact": true
+      },
+      {
+        "trial": 5,
+        "phase": "fresh-browser-context",
+        "browserLaunchMs": 63.778,
+        "readyMs": 1043.817,
+        "navigation": {
+          "type": "navigate",
+          "domContentLoaded": 422,
+          "responseEnd": 7.5999999940395355,
+          "transferSize": 802
+        },
+        "sqliteExact": true
+      },
+      {
+        "trial": 5,
+        "phase": "warm-reload",
+        "browserLaunchMs": null,
+        "readyMs": 431.172,
+        "navigation": {
+          "type": "reload",
+          "domContentLoaded": 56.29999999701977,
+          "responseEnd": 6.0999999940395355,
+          "transferSize": 802
+        },
+        "sqliteExact": true
+      }
+    ],
+    "summary": {
+      "fresh-browser-context": {
+        "n": 5,
+        "medianMs": 1046.101,
+        "minMs": 884.524,
+        "maxMs": 1985.903
+      },
+      "warm-reload": {
+        "n": 5,
+        "medianMs": 484.153,
+        "minMs": 431.172,
+        "maxMs": 877.607
+      }
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "browserVersion": "156.0.8078.129",
+    "sqliteExact": true,
+    "photos": {
+      "fresh-browser-context.png": "39cdff3c1af3a7fc33b5ab8fc72b73e6e2d7a772056455a7d55c74faa91b502f",
+      "warm-reload.png": "f778e62c07bca0cfa4983437e0d1d1987520ef4ccf013c6b23ed7f5845d4a0f9"
+    }
+  },
+  "serverResult": {
+    "version": "V771",
+    "task": "DQA-181",
+    "scope": "Five fresh server process launches on previously initialized synthetic SQLite file, measured process spawn until first ordinary HTTP200 health. Poll resolution about 25ms; OS disk cache not flushed; no production extrapolation.",
+    "records": [
+      {
+        "trial": 1,
+        "readyMs": 1473.233,
+        "health": {
+          "status": "ready",
+          "service": "NSP.Portfolio.Server",
+          "schema": 3,
+          "databaseProvider": "SQLite",
+          "version": "771.0.0",
+          "browserVersion": 771,
+          "protocol": "http",
+          "releaseId": null,
+          "commit": null
+        },
+        "processRss": "VmRSS:\t  117476 kB"
+      },
+      {
+        "trial": 2,
+        "readyMs": 989.18,
+        "health": {
+          "status": "ready",
+          "service": "NSP.Portfolio.Server",
+          "schema": 3,
+          "databaseProvider": "SQLite",
+          "version": "771.0.0",
+          "browserVersion": 771,
+          "protocol": "http",
+          "releaseId": null,
+          "commit": null
+        },
+        "processRss": "VmRSS:\t  120668 kB"
+      },
+      {
+        "trial": 3,
+        "readyMs": 1398.595,
+        "health": {
+          "status": "ready",
+          "service": "NSP.Portfolio.Server",
+          "schema": 3,
+          "databaseProvider": "SQLite",
+          "version": "771.0.0",
+          "browserVersion": 771,
+          "protocol": "http",
+          "releaseId": null,
+          "commit": null
+        },
+        "processRss": "VmRSS:\t  124644 kB"
+      },
+      {
+        "trial": 4,
+        "readyMs": 1082.756,
+        "health": {
+          "status": "ready",
+          "service": "NSP.Portfolio.Server",
+          "schema": 3,
+          "databaseProvider": "SQLite",
+          "version": "771.0.0",
+          "browserVersion": 771,
+          "protocol": "http",
+          "releaseId": null,
+          "commit": null
+        },
+        "processRss": "VmRSS:\t  123600 kB"
+      },
+      {
+        "trial": 5,
+        "readyMs": 998.024,
+        "health": {
+          "status": "ready",
+          "service": "NSP.Portfolio.Server",
+          "schema": 3,
+          "databaseProvider": "SQLite",
+          "version": "771.0.0",
+          "browserVersion": 771,
+          "protocol": "http",
+          "releaseId": null,
+          "commit": null
+        },
+        "processRss": "VmRSS:\t  126968 kB"
+      }
+    ],
+    "summary": {
+      "n": 5,
+      "medianMs": 1082.756,
+      "minMs": 989.18,
+      "maxMs": 1473.233
+    },
+    "sqliteExact": true,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "scope": "Measured actual V771 5 fresh Chromium processes with new context (median 1046.101ms ready) and 5 warm reloads (484.153ms); 5 fresh server process launches after SQLite initialization median1082.756ms HTTP200 health. Exact data across trials. OS disk cache not flushed; synthetic isolated environment, not a production or deployment benchmark, no claim of speed improvement."
+}
