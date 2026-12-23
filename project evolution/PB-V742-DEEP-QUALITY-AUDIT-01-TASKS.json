@@ -2293,7 +2293,7 @@
       "id": "DQA-086",
       "mother": "M09",
       "title": "انتقال Object میان Layerها",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2301,10 +2301,14 @@
       "batch": 18,
       "acceptance_criteria": "فقط عناصر هدف، ترتیب و مالکیت صحیح",
       "parent_scope_overlap": "I18N-FR-156..157,188..190",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-086-v766-move-layer/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-086-v766-move-layer/move-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-086-v766-move-layer/visual-index.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "b0dae215ff9bf3c21f87d8e8d2d72e46af28d3be",
+      "notes": "Actual V766 fresh two layers one shape each; drag object row onto different layer header; target layer ID changed, object ID, geometry, ownership, peer and layer definitions unchanged. EN/FA, Undo/Redo, reload SQLite exact. No JS/native errors."
     },
     {
       "id": "DQA-087",
