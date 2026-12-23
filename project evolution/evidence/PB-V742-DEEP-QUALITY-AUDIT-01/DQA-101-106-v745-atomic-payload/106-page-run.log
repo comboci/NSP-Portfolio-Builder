@@ -1,0 +1,12 @@
+{"case": "malformed_json", "expected": 400, "status": 400, "body": "{\"error\":\"INVALID_JSON\",\"message\":\"Expected depth to be zero at the end of the JSON payload. There is an open JSON object or array that should be closed. LineNumber: 0 | BytePositionInLine: 1.\"}", "allTablesExact": true}
+{"case": "non_object", "expected": 400, "status": 400, "body": "{\"error\":\"INVALID_PAGE\",\"message\":\"Expected object: page\"}", "allTablesExact": true}
+{"case": "empty_payload", "expected": 400, "status": 400, "body": "{\"error\":\"INVALID_PAGE\",\"message\":\"Invalid page write.\"}", "allTablesExact": true}
+{"case": "mismatched_page_identity", "expected": 400, "status": 400, "body": "{\"error\":\"INVALID_PAGE\",\"message\":\"Page identity mismatch.\"}", "allTablesExact": true}
+{"case": "wrong_project", "expected": 400, "status": 400, "body": "{\"error\":\"INVALID_PAGE\",\"message\":\"Page not found in the specified project/portfolio.\"}", "allTablesExact": true}
+{"case": "wrong_portfolio", "expected": 400, "status": 400, "body": "{\"error\":\"INVALID_PAGE\",\"message\":\"Page not found in the specified project/portfolio.\"}", "allTablesExact": true}
+{"case": "invalid_scoped_id", "expected": 400, "status": 400, "body": "{\"error\":\"INVALID_PAGE\",\"message\":\"Invalid scoped identity.\"}", "allTablesExact": true}
+{"case": "invalid_revision", "expected": 400, "status": 400, "body": "{\"error\":\"INVALID_PAGE\",\"message\":\"Invalid page write.\"}", "allTablesExact": true}
+{"case": "stale_revision", "expected": 409, "status": 409, "body": "{\"error\":\"WRITE_CONFLICT\",\"message\":\"WRITE_CONFLICT: workspace revision changed.\"}", "allTablesExact": true}
+{"case": "duplicate_page_property", "expected": 400, "status": 400, "body": "{\"error\":\"INVALID_PAGE\",\"message\":\"Duplicate property in page.\"}", "allTablesExact": true}
+{"case": "duplicate_object_id", "expected": 400, "status": 400, "body": "{\"error\":\"INVALID_PAGE\",\"message\":\"Duplicate visual object identity.\"}", "allTablesExact": true}
+{"case": "wrong_objects_collection", "expected": 400, "status": 400, "body": "{\"error\":\"INVALID_PAGE\",\"message\":\"Invalid collection: visualObjects\"}", "allTablesExact": true}

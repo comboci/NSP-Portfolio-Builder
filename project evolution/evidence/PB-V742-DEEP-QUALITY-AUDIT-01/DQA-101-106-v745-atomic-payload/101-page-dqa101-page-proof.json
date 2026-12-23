@@ -1,0 +1,23 @@
+{
+  "task": "DQA-101 page-scoped atomic rollback",
+  "version": "V745",
+  "sourceSha": "8f8b9d9522d45d8ab61d8f449c77f54409a587e8",
+  "fault": "SQLite trigger rejects workspace revision update after page row update in SavePageAsync transaction; synthetic only.",
+  "API": [
+    503,
+    200
+  ],
+  "revision": [
+    4,
+    4,
+    5
+  ],
+  "allTableDataUnchangedOnFailure": true,
+  "exactOriginalPageAfterFailure": true,
+  "integrity": "ok",
+  "foreignKeyViolations": 0,
+  "photos": {
+    "page-transaction-recovered.png": "666e721a7ed165de6f7ba7642bff413f2d9d53847c6bfa500a25553a39816726",
+    "page-transaction-fault.png": "0d2953b2f511c1dbbb040958dba55abe5e27cb8333c3e6f025808cc96ef1abaa"
+  }
+}

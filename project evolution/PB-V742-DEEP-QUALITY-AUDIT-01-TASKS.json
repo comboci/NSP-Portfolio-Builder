@@ -2168,7 +2168,7 @@
       "id": "DQA-101",
       "mother": "M11",
       "title": "تست Atomic Save",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "priority": "CRITICAL",
       "dependencies": [
         "DQA-001"
@@ -2179,11 +2179,15 @@
       "evidence": [
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v744-atomic-invalid/dqa101-dqa101-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v744-atomic-invalid/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v744-atomic-invalid/visual.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v744-atomic-invalid/visual.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v745-atomic-payload/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v745-atomic-payload/visual.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v745-atomic-payload/101-page-dqa101-page-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v745-atomic-payload/101-workspace-dqa101-proof.json"
       ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "Actual V744 tests: synthetic DB index abort after workspace row update, exact all-table rollback, recovery; 10 malformed requests rejected, all data unchanged. Full edge-case matrix still open."
+      "verification_sha": "8f8b9d9522d45d8ab61d8f449c77f54409a587e8",
+      "notes": "Actual V745 real workspace and page scoped tests satisfy acceptance: atomic rollback with SQL and successful retry, or malformed/invalid payload reject without mutation."
     },
     {
       "id": "DQA-102",
@@ -2287,7 +2291,7 @@
       "id": "DQA-106",
       "mother": "M11",
       "title": "تست خرابی Payload",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "priority": "CRITICAL",
       "dependencies": [
         "DQA-001"
@@ -2298,11 +2302,15 @@
       "evidence": [
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v744-atomic-invalid/dqa106-dqa106-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v744-atomic-invalid/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v744-atomic-invalid/visual.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v744-atomic-invalid/visual.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v745-atomic-payload/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v745-atomic-payload/visual.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v745-atomic-payload/106-page-dqa106-page-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v745-atomic-payload/106-workspace-dqa106-proof.json"
       ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "Actual V744 tests: synthetic DB index abort after workspace row update, exact all-table rollback, recovery; 10 malformed requests rejected, all data unchanged. Full edge-case matrix still open."
+      "verification_sha": "8f8b9d9522d45d8ab61d8f449c77f54409a587e8",
+      "notes": "Actual V745 real workspace and page scoped tests satisfy acceptance: atomic rollback with SQL and successful retry, or malformed/invalid payload reject without mutation."
     },
     {
       "id": "DQA-107",
@@ -2411,13 +2419,19 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-104-v745-workspace-page-network-fault/page-dqa104-page-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-104-v745-workspace-page-network-fault/workspace-dqa104-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-104-v745-workspace-page-network-fault/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-104-v745-workspace-page-network-fault/visual.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-104-v745-workspace-page-network-fault/visual.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v745-atomic-payload/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v745-atomic-payload/visual.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v745-atomic-payload/101-page-dqa101-page-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v745-atomic-payload/101-workspace-dqa101-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v745-atomic-payload/106-page-dqa106-page-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-101-106-v745-atomic-payload/106-workspace-dqa106-proof.json"
       ],
       "finding_ids": [
         "DQA-F005"
       ],
       "verification_sha": null,
-      "notes": "Eight V745 recovery subtests verified; broader zero data loss release gate remains open."
+      "notes": "Scoped atomic and payload protection verified; broad zero data loss release gate remains open."
     },
     {
       "id": "DQA-111",

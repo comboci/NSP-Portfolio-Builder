@@ -1,0 +1,85 @@
+{
+  "task": "DQA-106 partial",
+  "version": "V745",
+  "sourceSha": "8f8b9d9522d45d8ab61d8f449c77f54409a587e8",
+  "cases": [
+    {
+      "case": "malformed_envelope",
+      "expected": 400,
+      "status": 400,
+      "body": "{\"error\":\"INVALID_JSON\",\"message\":\"Workspace request or payload JSON is invalid.\",\"lineNumber\":0,\"bytePositionInLine\":3}",
+      "unchanged": true
+    },
+    {
+      "case": "non_json_content_type",
+      "expected": 415,
+      "status": 415,
+      "body": "{\"error\":\"INVALID_WORKSPACE\",\"message\":\"Workspace request requires application/json.\"}",
+      "unchanged": true
+    },
+    {
+      "case": "null_envelope",
+      "expected": 400,
+      "status": 400,
+      "body": "{\"error\":\"INVALID_WORKSPACE\",\"message\":\"Workspace write request is required.\"}",
+      "unchanged": true
+    },
+    {
+      "case": "invalid_payload",
+      "expected": 400,
+      "status": 400,
+      "body": "{\"error\":\"INVALID_JSON\",\"message\":\"Workspace request or payload JSON is invalid.\",\"lineNumber\":0,\"bytePositionInLine\":1}",
+      "unchanged": true
+    },
+    {
+      "case": "wrong_revision",
+      "expected": 400,
+      "status": 400,
+      "body": "{\"error\":\"INVALID_WORKSPACE\",\"message\":\"Expected revision is invalid.\"}",
+      "unchanged": true
+    },
+    {
+      "case": "non_object_payload",
+      "expected": 400,
+      "status": 400,
+      "body": "{\"error\":\"INVALID_WORKSPACE\",\"message\":\"Expected object: project data\"}",
+      "unchanged": true
+    },
+    {
+      "case": "duplicate_root_property",
+      "expected": 400,
+      "status": 400,
+      "body": "{\"error\":\"INVALID_WORKSPACE\",\"message\":\"Duplicate property in project data.\"}",
+      "unchanged": true
+    },
+    {
+      "case": "control_character_id",
+      "expected": 400,
+      "status": 400,
+      "body": "{\"error\":\"INVALID_WORKSPACE\",\"message\":\"Invalid scoped identity.\"}",
+      "unchanged": true
+    },
+    {
+      "case": "wrong_portfolios_type",
+      "expected": 400,
+      "status": 400,
+      "body": "{\"error\":\"INVALID_WORKSPACE\",\"message\":\"Invalid collection: portfolios\"}",
+      "unchanged": true
+    },
+    {
+      "case": "duplicate_portfolio_id",
+      "expected": 400,
+      "status": 400,
+      "body": "{\"error\":\"INVALID_WORKSPACE\",\"message\":\"Duplicate portfolio identity.\"}",
+      "unchanged": true
+    }
+  ],
+  "sqliteExact": true,
+  "sqliteIntegrity": "ok",
+  "foreignKeyViolations": 0,
+  "baselineRevision": 1,
+  "digest": "6e93c57b8f4d6016731b6d61e22a9b9efd688c17f703dcd290e5ae2256494594",
+  "photos": {
+    "workspace-after-malformed.png": "3f906ec36e350ada3be058ca65773be8dfe05c9e81fb4b2a032d8e1e798e58b8"
+  }
+}

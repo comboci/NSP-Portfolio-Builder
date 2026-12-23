@@ -1,0 +1,24 @@
+{
+  "version": "V745",
+  "sourceSha": "8f8b9d9522d45d8ab61d8f449c77f54409a587e8",
+  "verification": [
+    "DQA-101",
+    "DQA-106"
+  ],
+  "actual_rollback": {
+    "workspace": "raise abort on PB_Project after workspace update; API503; exact database; retry200 increment one",
+    "page": "raise abort on workspace revision after PB_Page update; API503; exact database and page; retry200 increment one",
+    "integrity": "ok; 0 foreign key violations"
+  },
+  "actual_malformed": {
+    "workspace": 10,
+    "page": 12,
+    "expected_statuses": [
+      400,
+      409,
+      415
+    ],
+    "no_mutations": true
+  },
+  "scope": "Actual browser product paths plus actual API against independent synthetic SQLite. Both acceptance criteria fault injection / invalid payload exercised in both real save scopes. Additional binary asset lifecycle and broad cross-project data gate remain open."
+}
