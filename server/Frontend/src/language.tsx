@@ -2661,6 +2661,12 @@ function translateTools(host:HTMLElement,en:boolean){
  }
  // The renderer marks only its own editor-only status spans. The map SVG,
  // document label language, imported labels and print output remain untouched.
+ const canvasImageEmpty='[data-v13-canvas-host] [data-v13-object-token] .v13-image-placeholder[data-pb-editor-image-empty]';
+ function translateCanvasImageEmpty(el:Element){
+  const fa='تصویر انتخاب نشده',english='No image selected',current=el.textContent;
+  const desired=en?english:fa;
+  if((current===fa||current===english)&&current!==desired)el.textContent=desired;
+ }
  const canvasMapBadge='[data-v13-canvas-host] [data-v13-object-token] span.no-print[data-pb-map-badge-en][data-pb-map-badge-fa]';
  function translateCanvasMapBadge(el:Element){
   const fa=el.getAttribute('data-pb-map-badge-fa'),english=el.getAttribute('data-pb-map-badge-en'),current=el.textContent;
@@ -2736,6 +2742,8 @@ function translateTools(host:HTMLElement,en:boolean){
   el.querySelectorAll(instanceChrome).forEach(translateInstanceChrome);
   if(el.matches(canvasHotelWarning))translateCanvasHotelWarning(el);
   el.querySelectorAll(canvasHotelWarning).forEach(translateCanvasHotelWarning);
+  if(el.matches(canvasImageEmpty))translateCanvasImageEmpty(el);
+  el.querySelectorAll(canvasImageEmpty).forEach(translateCanvasImageEmpty);
   if(el.matches(canvasMapBadge))translateCanvasMapBadge(el);
   el.querySelectorAll(canvasMapBadge).forEach(translateCanvasMapBadge);
   if(el.matches(inlineTextChrome))translateInlineTextChrome(el);

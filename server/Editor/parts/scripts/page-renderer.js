@@ -392,7 +392,7 @@
       var v98AxisHandles=Math.abs(number(o.rotation,0)%360)<0.00001&&o.flipH!==true&&o.flipV!==true;
       if (type === 'image') {
         styles+='overflow:hidden;';
-        content=V.media?V.media.markup(V.nsp?.resolveImage(o,opts.nspScope)||o):'';if(selected&&editable&&!o.locked&&opts.showHandles&&selectedTokens.size<=1&&v98AxisHandles)content+=V.media?.controls?.(o)||'';
+        content=V.media?V.media.markup(V.nsp?.resolveImage(o,opts.nspScope)||o,opts.editor===true):'';if(selected&&editable&&!o.locked&&opts.showHandles&&selectedTokens.size<=1&&v98AxisHandles)content+=V.media?.controls?.(o)||'';
       }
       if (selected && !o.locked && opts.showHandles && selectedTokens.size<=1) {
         [['nw','بالا چپ'],['n','بالا'],['ne','بالا راست'],['e','راست'],['se','پایین راست'],['s','پایین'],['sw','پایین چپ'],['w','چپ']].forEach(function (handle) {
