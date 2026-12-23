@@ -602,6 +602,38 @@
       "fix_commit_sha": "d1d09c46c565d9325ac48a08236209a8169ee86a",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F017",
+      "related_tasks": [
+        "DQA-168",
+        "DQA-169",
+        "DQA-170"
+      ],
+      "version": "V754",
+      "source_sha": "07c2926a3f6534c173023553ac06548813bfd9c0",
+      "file_line": [
+        "server/Frontend/src/runtime.ts:132-155"
+      ],
+      "expected": "Physical PDF sheet and object placement independent of language or direction of embedding host.",
+      "observed": "Simulated host generated actual PDF with image X shifted 0.24pt on RTL host; vector/text raster difference, DB identical. Same locale under LTR host identical.",
+      "root_cause": "Print direction neutralization applied only after supplied host callback early return, so callback stylesheet omitted physical root isolation.",
+      "reproduction": "Import legitimate synthetic two-page image/vector ZIP via app UI, mount fixture host, invoke supplied print callback in EN/FA, print into independently LTR/RTL browser surface using real snapshot/styles; compare actual PDF.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F017-v756-embedded-pdf/before-embedded-pdf-proof.json; project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F017-v756-embedded-pdf/before-embedded-geometry-proof.json",
+      "repair_description": "Move physical direction CSS into shared rebased CSS before both print paths, scope to print media with snapshot present via :has; no screen dir or authored descendant modifications.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F017-v756-embedded-pdf/before-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V756",
+        "sha": "6ce6258264ce43b4aae9027a1e80bce7dedd6fde",
+        "result": "All four actual embedded fixture PDFs have exact geometry and raster, image and vector retained, no SQL changes, same actual standalone mixed-script regression."
+      },
+      "regression": "Build 69.79s 0 warnings/errors, 144 Node, 1083 source exact; no actual Office host/printer or broad clipping coverage.",
+      "fix_commit_sha": "6ce6258264ce43b4aae9027a1e80bce7dedd6fde",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

@@ -3930,7 +3930,7 @@
       "id": "DQA-168",
       "mother": "M17",
       "title": "بررسی تصاویر و Vector",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3938,10 +3938,18 @@
       "batch": 34,
       "acceptance_criteria": "داده باینری و rendering و clip بدون تغییر",
       "parent_scope_overlap": "I18N-FR-154..155,177,306",
-      "evidence": [],
-      "finding_ids": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F017-v756-embedded-pdf/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F017-v756-embedded-pdf/verified-embedded-pdf-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F017-v756-embedded-pdf/verified-embedded-geometry-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F017-v756-embedded-pdf/standalone-mixed-pdf-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F017-v756-embedded-pdf/visual-index.json"
+      ],
+      "finding_ids": [
+        "DQA-F017"
+      ],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "Actual image SHA preserved and embedded raster + vector stroke in synthetic host PDF; 4 locale/host combinations pixel and geometry exact. Additional clipping/image/vector permutations remain."
     },
     {
       "id": "DQA-169",
@@ -3965,13 +3973,19 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/mixed-pdf-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/font-and-text-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F017-v756-embedded-pdf/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F017-v756-embedded-pdf/verified-embedded-pdf-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F017-v756-embedded-pdf/verified-embedded-geometry-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F017-v756-embedded-pdf/standalone-mixed-pdf-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F017-v756-embedded-pdf/visual-index.json"
       ],
       "finding_ids": [
-        "DQA-F014"
+        "DQA-F014",
+        "DQA-F017"
       ],
       "verification_sha": null,
-      "notes": "Three additional mixed-script sheets pixel-exact; image/vector and broader combinations remain."
+      "notes": "F017 repaired: embedded 2-sheet image/vector actual PDF geometry and raster identical in four combos; V756 standalone 3 mixed-script sheets regression exact. Further coverage remains."
     },
     {
       "id": "DQA-170",
@@ -3999,14 +4013,20 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/mixed-pdf-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/font-and-text-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-164-170-v753-mixed-script/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F017-v756-embedded-pdf/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F017-v756-embedded-pdf/verified-embedded-pdf-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F017-v756-embedded-pdf/verified-embedded-geometry-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F017-v756-embedded-pdf/standalone-mixed-pdf-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F017-v756-embedded-pdf/visual-index.json"
       ],
       "finding_ids": [
         "DQA-F003",
-        "DQA-F014"
+        "DQA-F014",
+        "DQA-F017"
       ],
       "verification_sha": null,
-      "notes": "F014 mixed Persian/English pages with explicit page direction contrast confirmed no geometry difference, no SQL mutation; full PDF scope remains."
+      "notes": "F017 shared print media CSS fixes simulated embedded host direction; tested both UI locales and independent host dir, CSS scoped to snapshot, SQL unchanged. Standalone same product regression passed; actual Office and broad document coverage remain."
     },
     {
       "id": "DQA-171",
