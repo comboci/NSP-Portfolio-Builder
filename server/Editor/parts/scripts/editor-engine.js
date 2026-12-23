@@ -3119,11 +3119,46 @@
   },true);
   document.addEventListener('dblclick',event=>{
     if(event.target.closest('[data-v18-inline-editor]'))return;
-    const node=event.target.closest('[data-v13-canvas-host] [data-v13-object-token]');
-    if(!node||!E.current)return;
-    const c=E.current,token=node.dataset.v13ObjectToken,o=resolvedObject(c,token);
+    let node=event.target.closest('[data-v13-canvas-host] [data-v13-object-token]'),recoveredTextHit=false;
+    if(!E.current)return;
+    const c=E.current;
+    // The first selection can rebuild the canvas before a native double-click.
+    // Pointer capture then retargets the browser's real dblclick to the surface,
+    // and a slow render can exhaust the separate quick-second-click timer.
+    // Recover only the last stationary, selected text hit on this exact surface:
+    // never turn a blank-paper, handle, drag or unrelated double-click into editing.
+    if(!node&&event.isTrusted&&event.detail===2&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey&&
+       event.target.matches('[data-v13-canvas-host] [data-v13-surface]')){
+      const last=E.lastCanvasClick,hit=document.elementFromPoint?.(event.clientX,event.clientY);
+      const candidate=hit?.closest('[data-v13-object-token]');
+      if(last&&candidate&&candidate.closest('[data-v13-surface]')===event.target&&
+         !hit.closest('[data-v13-resize],[data-ge03-mode],[data-v18-inline-editor]')&&
+         last.context===key(c)&&candidate.dataset.v13ObjectToken===last.token&&
+         Math.hypot(event.clientX-last.x,event.clientY-last.y)<12&&
+         selectedTokens(c).length===1&&selectedTokens(c)[0]===last.token&&resolvedObject(c,last.token)?.type==='text')
+        {node=candidate;recoveredTextHit=true;}
+    }
+    if(!node)return;
+    const token=node.dataset.v13ObjectToken,o=resolvedObject(c,token);
     if(!o)return;
-    if(o.type==='text'){beginInline(c,token);event.preventDefault();return;}
+    if(o.type==='text'){
+      event.preventDefault();beginInline(c,token);
+      if(recoveredTextHit&&E.inline?.token===token){
+        // Native surface dblclick can still clear the newly inserted textarea's
+        // focus as the gesture completes. Restore it only while this very edit
+        // is live and no other application control has acquired focus.
+        const edit=E.inline,input=edit.input;
+        const restore=()=>{
+          if(E.inline!==edit||!input.isConnected||!input.ownerDocument.hasFocus())return;
+          const root=input.getRootNode(),active=root.activeElement,outer=input.ownerDocument.activeElement;
+          if(active===input||active&&active!==document.body&&!active.matches?.('[data-v13-surface],.v13-canvas-scroll'))return;
+          if(root.host&&outer&&outer!==root.host&&outer!==input.ownerDocument.body)return;
+          input.focus({preventScroll:true});
+        };
+        queueMicrotask(restore);requestAnimationFrame(restore);
+      }
+      return;
+    }
     if(o.type==='image'&&!locked(c)&&!objectLocked(c,o)&&ownObject(c,o)){
       setSelection(c,[token],token);
       render();
