@@ -973,6 +973,40 @@
       "fix_commit_sha": "b0dae215ff9bf3c21f87d8e8d2d72e46af28d3be",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F028",
+      "related_tasks": [
+        "DQA-090",
+        "DQA-020",
+        "DQA-052"
+      ],
+      "version": "V766",
+      "source_sha": "b0dae215ff9bf3c21f87d8e8d2d72e46af28d3be",
+      "file_line": [
+        "server/Editor/parts/fragments/editor-inspector.js:598-620",
+        "server/Editor/parts/scripts/editor-engine.js:1166-1169",
+        "server/Frontend/src/language.tsx:941,2210"
+      ],
+      "expected": "Layer inspector EN labels and generated titles localized; authored name literal, data unchanged.",
+      "observed": "Actual V766 EN properties accessibility snapshot shows Persian layer kind, visibility and guidance; authored collision remains exact.",
+      "root_cause": "Inspector renderer only marks object kinds and names; layer path emits raw compound title, and dictionary lacks visibility/help phrases.",
+      "reproduction": "Select generated layer and rename to custom then literal equal to generated peer default; inspect visible and accessibility text EN/FA.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F028-v767-layer-inspector/before-run.log",
+      "repair_description": "Split layer heading into localized kind and separately escaped authored name or proven generated alias; add exact system translations for visibility and help.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F028-v767-layer-inspector/after-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V767",
+        "sha": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
+        "result": "Actual V766 authored layer name identical to peer generated default remains literal and lacks provenance; peer untouched, locale and reload SQLite exact. Actual V766 English Properties still had Persian kind, visibility checkbox and help. V767 separates layer-kind from name and aliases only verified generated marker, localizes checkbox/help; actual EN/FA generated and authored heading, collision preservation, SQLite reload/integrity, no JS/native errors. Build and 144 Node pass. First pointer attempt intercepted by Properties flyout, keyboard retry verified; not a confirmed separate defect. Editable raw stored layer name remains literal."
+      },
+      "regression": "Build 0 warnings/errors; 134 general + 10 native Node tests pass.",
+      "fix_commit_sha": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

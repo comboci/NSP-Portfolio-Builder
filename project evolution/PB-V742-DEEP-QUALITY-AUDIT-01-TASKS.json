@@ -812,9 +812,12 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-171-173-v748-route-matrix/visual-index.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F025-v764-resize-labels/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F025-v764-resize-labels/pointer-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F025-v764-resize-labels/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F025-v764-resize-labels/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F028-v767-layer-inspector/summary.json"
       ],
-      "finding_ids": [],
+      "finding_ids": [
+        "DQA-F028"
+      ],
       "verification_sha": null,
       "notes": "144 route-entry cases across actual engines, both languages and menus verified; full forms and acceptance behavior remain open.; F025 V764 all eight generated resize handle titles verified in actual EN/FA/EN and rerender, pointer geometry and SQLite stable."
     },
@@ -1515,11 +1518,13 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F013-v752-keyboard/keyboard-numeric-boundary-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F013-v752-keyboard/inspector-inspector-direction-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F013-v752-keyboard/shape-color-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F013-v752-keyboard/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F013-v752-keyboard/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F028-v767-layer-inspector/summary.json"
       ],
       "finding_ids": [
         "DQA-F012",
-        "DQA-F013"
+        "DQA-F013",
+        "DQA-F028"
       ],
       "verification_sha": null,
       "notes": "Blank, clamp, zero, ArrowUp/Down and Enter now verified shape-specific and x general; other numeric contexts remain."
@@ -2401,7 +2406,7 @@
       "id": "DQA-090",
       "mother": "M09",
       "title": "حفاظت از نام‌های واردشده توسط کاربر",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2426,16 +2431,20 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F024-v763-vector-name/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F024-v763-vector-name/name-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F024-v763-vector-name/visual-index.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F026-v765-smart-duplicate/summary.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F026-v765-smart-duplicate/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F028-v767-layer-inspector/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F028-v767-layer-inspector/after-authored-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F028-v767-layer-inspector/visual-index.json"
       ],
       "finding_ids": [
         "DQA-F002",
         "DQA-F023",
         "DQA-F024",
-        "DQA-F026"
+        "DQA-F026",
+        "DQA-F028"
       ],
-      "verification_sha": null,
-      "notes": "F023 independently authored source title preserved exactly while system suffix localized; broader data naming remains.; F024 fresh vector default name shown in Persian in English inspector; separate fix pending.; F024 V763 fresh vector name and authored rename verified; further names remain.; F026 generated smart duplicate names and authored literal names verified V765."
+      "verification_sha": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
+      "notes": "Actual V766 authored layer name identical to peer generated default remains literal and lacks provenance; peer untouched, locale and reload SQLite exact. Actual V766 English Properties still had Persian kind, visibility checkbox and help. V767 separates layer-kind from name and aliases only verified generated marker, localizes checkbox/help; actual EN/FA generated and authored heading, collision preservation, SQLite reload/integrity, no JS/native errors. Build and 144 Node pass. First pointer attempt intercepted by Properties flyout, keyboard retry verified; not a confirmed separate defect. Editable raw stored layer name remains literal."
     },
     {
       "id": "DQA-091",
