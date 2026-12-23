@@ -236,7 +236,8 @@ function v277ResolveImportProject(payload,projects){
   fail('شناسه‌های پورتفولیو در فایل یکتا و معتبر نیستند.');
  const sameName=projects.filter(p=>normalizeName(p.name)===normalizeName(name));
  const matches=projects.filter(p=>id&&p.id===id);
- if(matches.length>1||sameName.length>1)fail('چند پروژه هم‌نام یا هم‌شناسه وجود دارد.');
+ if(matches.length>1)fail('چند پروژه با شناسه یکسان وجود دارد؛ ورود متوقف شد.');
+ if(sameName.length>1)fail('چند پروژه هم‌نام وجود دارد؛ ابتدا نام پروژه‌های موجود را از هم متمایز کنید.');
  if(id){
   const exact=matches[0];
   if(sameName.some(p=>p!==exact))fail('نام پروژه یکسان ولی شناسه متفاوت است؛ پروژه موجود جایگزین نشد.');
@@ -373,6 +374,25 @@ async function openRepositoryZip(file,owner){
   const bytes=Uint8Array.from(atob(encoded),char=>char.charCodeAt(0));
   return new Blob([bytes],{type:fileMime(name)});
  });
+ // Restore the explicit incoming-name choice for a new ID with one name
+ // conflict. Keep all existing-ID and ambiguous multi-match guards intact.
+ const conflict=v418DistinctZipNameConflict(payload,v76ListProjects());
+ const chooseName=window.V13?.ui?.promptAsync;
+ if(conflict&&typeof chooseName==='function'){
+  const revision=window.V13.workspaceRevision,ownerPayload=JSON.stringify(owner);
+  while(true){
+   const next=await chooseName('نام جدید پروژهٔ ورودی','',{localizedMessage:{
+    fa:'پروژه‌ای همنام با شناسه متفاوت وجود دارد. نام جدید فقط برای فایل ورودی است؛ پروژه موجود تغییر نمی‌کند.',
+    en:'A project with the same name but a different ID already exists. Enter a new name for the incoming file only; the existing project will not change.'}});
+   if(next==null)return false;
+   if(!canApplyBackupImport(owner)||window.V13.workspaceRevision!==revision||JSON.stringify(owner)!==ownerPayload)
+    fail('پروژه در زمان ورود تغییر کرده است؛ دوباره اقدام کنید.');
+   const result=v418CheckDistinctZipName(next,v76ListProjects());
+   if(!result.name){alert(result.error);continue;}
+   payload.project.name=result.name;delete payload.project.data.pbDefaultName;
+   break;
+  }
+ }
  const plan=v277PrepareOpen(payload,owner);
  if(!plan)return false;
  if(plan.duplicate){
