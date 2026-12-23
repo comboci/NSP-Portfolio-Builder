@@ -381,7 +381,8 @@
     const button=event.target.closest('[data-v16-tab],[data-v16-edge]');
     if(!button)return;
     const pinned=button.hasAttribute('data-v16-tab');
-    const available=ids.filter(id=>prefs.side[id]===side&&prefs.pinned[id]===pinned);
+    // Closed panes stay closed until an explicit Show command. Navigate only the visible rail/tab set.
+    const available=ids.filter(id=>prefs.visible[id]!==false&&prefs.side[id]===side&&prefs.pinned[id]===pinned);
     if(!available.length)return;
     const current=button.dataset.v16Tab||button.dataset.v16Edge;
     let index=available.indexOf(current);
