@@ -2669,7 +2669,7 @@
       "id": "DQA-114",
       "mother": "M12",
       "title": "بررسی DataGrid",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2680,11 +2680,15 @@
       "evidence": [
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/query-lifecycle-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/boundary-query-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/empty-query-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/visual-index.json"
       ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "Actual preview results exact; large pagination remaining."
+      "verification_sha": "aed966d28b80f815133e8ec367252cece456cf79",
+      "notes": "Actual DataGrid columns/screenshots and 115 eligible results over 50/50/15 pages, previous and last disable. Exact mock IDs."
     },
     {
       "id": "DQA-115",
@@ -2701,11 +2705,15 @@
       "evidence": [
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/query-lifecycle-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-111-117-v748-query-lifecycle/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/boundary-query-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/empty-query-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/visual-index.json"
       ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "Eligibility and three/five star AND exact; additional operators and groups remain."
+      "notes": "AND eligibility, star equality, contains, null/not-null exact; other operators/OR/groups pending."
     },
     {
       "id": "DQA-116",
@@ -2761,7 +2769,7 @@
       "id": "DQA-118",
       "mother": "M12",
       "title": "تست داده خالی و Null",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2769,16 +2777,21 @@
       "batch": 24,
       "acceptance_criteria": "empty/null بدون crash و منطق مطابق قرارداد",
       "parent_scope_overlap": "I18N-FR-115..120,261",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/boundary-query-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/empty-query-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/visual-index.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "aed966d28b80f815133e8ec367252cece456cf79",
+      "notes": "Actual null/isNotNull, two no-match EN/FA results, payload and exact rows, integrity."
     },
     {
       "id": "DQA-119",
       "mother": "M12",
       "title": "تست Query بزرگ و Timeout",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2786,10 +2799,15 @@
       "batch": 24,
       "acceptance_criteria": "فشار mock، timeout و recovery و no stale data",
       "parent_scope_overlap": "I18N-FR-115..120,261",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/boundary-query-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/empty-query-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "115 rows and real 504 timeout/recovery exact, no stale data. Larger pressure remains."
     },
     {
       "id": "DQA-120",
@@ -2897,7 +2915,7 @@
       "id": "DQA-126",
       "mother": "M13",
       "title": "Slow Response",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -2905,10 +2923,15 @@
       "batch": 26,
       "acceptance_criteria": "تأخیر کنترل شده و timeout/cancel",
       "parent_scope_overlap": "I18N-FR-113..120,170",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/boundary-query-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/empty-query-lifecycle-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-114-119-v749-query-boundaries/visual-index.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "23s mock delay caused 20.586s actual timeout/recovery, additional cancel path pending."
     },
     {
       "id": "DQA-127",
