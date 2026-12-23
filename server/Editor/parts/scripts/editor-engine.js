@@ -261,7 +261,9 @@
       objects(c,true).push(clone);clones.push(ownToken(c,clone));
     });
     record(c,true).objectOrder=localObjectOrder(c,doc).concat(clones);
-    setSelection(c,clones,clones[clones.length-1]);const saved=commit(c,before,true);return saved;
+    setSelection(c,clones,clones[clones.length-1]);const saved=commit(c,before,true);
+    if(saved)V.ui?.restoreEditorKeyboardFocus?.();
+    return saved;
   }
   document.addEventListener('input',event=>{
     if(!E.current)return;
