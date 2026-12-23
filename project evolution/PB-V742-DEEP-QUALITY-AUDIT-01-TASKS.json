@@ -3712,7 +3712,7 @@
       "id": "DQA-137",
       "mother": "M14",
       "title": "تصاویر خراب",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -3720,10 +3720,14 @@
       "batch": 28,
       "acceptance_criteria": "روند رد/diagnostic بدون corruption",
       "parent_scope_overlap": "I18N-FR-071..080",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-137-v768-invalid-image/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-137-v768-invalid-image/invalid-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-137-v768-invalid-image/visual-index.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "c62fbffb1e8032f8d6e6b5a4642db9b86549c9d8",
+      "notes": "Actual V768 ordinary unreadable synthetic image upload via browser chooser showed application diagnostic, no asset membership and unchanged SQLite hash, integrity ok; no JS or native dialog. Scoped corrupted-image rejection/diagnostic acceptance met. No crafted executable content, no product correction"
     },
     {
       "id": "DQA-138",
