@@ -2436,7 +2436,7 @@
           return false;
         }
       }
-      if(k==='fontSize')value=cap(value,6,200);
+      if(k==='fontSize'&&(value<6||value>200))return false;
       if(k==='strokeWidth'&&(value<(o.type==='vectorPath' ? 0.01 : 1)||value>50))return false;
       if(k==='opacity')value=cap(value,0,100)/100;
       if(k==='shadowX'||k==='shadowY')value=cap(value,-100,100);

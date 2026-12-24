@@ -441,7 +441,7 @@
     }else if(o.type==='pageNumber'){
       out+='<p class="muted">شمارهٔ صفحه از ترتیب واقعی صفحات همین پورتفولیو محاسبه می‌شود و در پیش‌نمایش و PDF یکسان است.</p>';
       out+='<label class="v13-check"><input type="checkbox" data-v13-property="showOnFirstPage" '+(o.showOnFirstPage===true?'checked':'')+' '+disabled+'> Show on First Page — نمایش در صفحه اول</label>';
-      out+=input('اندازه فونت (px)','fontSize',o.fontSize||18,'number');
+      out+=input('اندازه فونت (px)','fontSize',o.fontSize||18,'number','min="6" max="200" step="1"');
       out+=input('رنگ شماره صفحه','color',o.color||'#152638','color');
       const numberPick=(label,k,choices,value)=>'<label>'+label+'</label><select data-v13-property="'+k+'" '+disabled+'>'+choices.map(([v,t])=>'<option value="'+v+'" '+(value===v?'selected':'')+'>'+t+'</option>').join('')+'</select>';
       out+=numberPick('Number Format','pageNumberDigits',[['en','English — 123'],['fa','Persian — ۱۲۳']],o.pageNumberDigits||'en');
