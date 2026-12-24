@@ -113,7 +113,7 @@
   }, true);
 
   function open(control) {
-    if (!control || control.matches(':disabled') || document.querySelector('dialog[data-font-dialog]')) return;
+    if (!(control instanceof HTMLSelectElement || control instanceof HTMLInputElement) || control.matches(':disabled') || document.querySelector('dialog[data-font-dialog]')) return;
     const preview = beginPreview(control);
     const dialog = document.createElement('dialog');
     dialog.className = 'v13-dialog no-print';
@@ -227,7 +227,12 @@
   }
   document.addEventListener('click', event => {
     const trigger = event.target.closest?.('[data-nsp-font-picker]');
-    if (trigger && !trigger.matches(':disabled')) open(trigger.previousElementSibling);
+    if (!trigger || trigger.matches(':disabled')) return;
+    // React inserts its visible control mirror immediately after the original
+    // input/select. The font workflow must still update that actual source.
+    let control = trigger.previousElementSibling;
+    if (control?.matches('.pb-ant-island')) control = control.previousElementSibling;
+    open(control);
   });
   window.NspFontPicker = Object.freeze({button});
 })();
