@@ -174,6 +174,8 @@
  function syncDock(){
   if(!dock||!dock.grid.isConnected)return;
   const panelWidth=innerWidth<1080?230:280;
+  const focusedSwitchSide=sides.find(side=>dock.sides[side].tabsBar.contains(document.activeElement));
+  const formerlyFocused=document.activeElement;
   for(const side of sides){
    const area=dock.sides[side],available=ids.filter(id=>prefs.side[id]===side&&prefs.visible[id]!==false);
    const pinned=available.filter(id=>prefs.pinned[id]),auto=available.filter(id=>!prefs.pinned[id]);
@@ -185,6 +187,11 @@
    area.root.classList.toggle('v16-no-pinned',!pinned.length);
    area.root.style.display=available.length?'grid':'none';
    area.rail.hidden=!auto.length;area.well.hidden=!pinned.length;
+   // A single pinned pane already has a draggable, accessible full-width header.
+   // Offer tab navigation only when there is a second pinned pane to navigate to.
+   const showTabs=pinned.length>1;
+   area.tabsBar.hidden=!showTabs;
+   area.root.classList.toggle('v16-has-pinned-tabs',showTabs);
     area.well.style.setProperty('--v223-pinned-count',String(Math.max(1,pinned.length)));
   }
   for(const id of ids){
@@ -201,12 +208,14 @@
    frame.classList.toggle('v16-is-pinned',isPinned);
    frame.classList.toggle('v16-is-flyout',!isPinned);
    showFrame(frame,active,!isPinned&&wasFlyout);
-   frame.setAttribute('aria-labelledby',isPinned?tab.id:edge.id);
-   group.hidden=!isVisible||!isPinned;group.dataset.active=String(isPinned&&active);
-   tab.hidden=!isVisible||!isPinned;tab.setAttribute('aria-selected',String(isPinned&&active));
-   tab.tabIndex=isPinned&&active?0:-1;
-   // Every active frame has one full-width header, including when pinned.
-   // Tab captions remain navigation; controls never get clipped by the tab rail.
+   // The active pane's header owns its sole visible title and controls.
+   // The strip offers only alternate pinned panes, never a duplicate active caption.
+   const navigable=isVisible&&isPinned&&!active&&!area.tabsBar.hidden;
+   frame.setAttribute('aria-labelledby',heading.querySelector('strong').id);
+   group.hidden=!navigable;group.dataset.active='false';
+   tab.hidden=!navigable;tab.tabIndex=navigable?0:-1;
+   tab.setAttribute('aria-expanded','false');
+   // The full-width active header remains independent of switcher overflow.
    heading.hidden=false;pin.hidden=false;
    const pinHost=heading;
    if(pin.parentNode!==pinHost)pinHost.appendChild(pin);
@@ -227,22 +236,10 @@
    }
   }
   if(dock.emptyRestore)dock.emptyRestore.hidden=prefs.visible.pages!==false;
-  keepActiveTabVisible();
- }
- function keepActiveTabVisible(){
-  const owner=dock;if(!owner||owner.tabScrollFrame)return;
-  owner.tabScrollFrame=requestAnimationFrame(()=>{
-   owner.tabScrollFrame=0;
-   if(dock!==owner||!owner.grid.isConnected)return;
-   for(const side of sides){
-    const strip=owner.sides[side].tabsBar,group=owner.tabGroups[prefs.activeBySide[side]];
-    if(!group||group.parentNode!==strip||group.hidden||strip.clientWidth<=0)continue;
-    const bounds=strip.getBoundingClientRect(),tabBounds=group.getBoundingClientRect();
-    // Scroll the tab strip only, not the document or the Designer canvas.
-    if(tabBounds.left<bounds.left)strip.scrollLeft+=tabBounds.left-bounds.left;
-    else if(tabBounds.right>bounds.right)strip.scrollLeft+=tabBounds.right-bounds.right;
-   }
-  });
+  // Switching from an alternate button removes that button from the visible strip.
+  // Transfer focus only when that original control actually became hidden.
+  if(focusedSwitchSide&&formerlyFocused?.closest('[hidden]'))
+   dock.pins[prefs.activeBySide[focusedSwitchSide]]?.focus({preventScroll:true});
  }
  function createArea(side){
   const root=document.createElement('aside');
@@ -253,7 +250,7 @@
   rail.className='v16-auto-tabs';rail.setAttribute('aria-label','پنل‌های جمع‌شونده');
   const well=document.createElement('div');well.className='v16-dock-well';
   const tabsBar=document.createElement('div');tabsBar.className='v16-dock-tabs';
-  tabsBar.setAttribute('role','tablist');
+  tabsBar.setAttribute('role','group');
   tabsBar.setAttribute('aria-label','پنل‌های سنجاق‌شده');
   well.appendChild(tabsBar);root.append(rail,well);
   return {root,rail,well,tabsBar};
@@ -304,7 +301,7 @@
    const tab=document.createElement('button');
    tab.type='button';tab.className='v16-tool-tab';tab.id='v16-tab-'+id;
    tab.dataset.v16Tab=id;tab.dataset.v218DragPane=id;tab.draggable=true;
-   tab.textContent=shortNames[id];tab.setAttribute('role','tab');
+   tab.textContent=shortNames[id];
    tab.setAttribute('aria-controls','v16-panel-'+id);
    tab.title='برای جابه‌جایی پنل بکشید — '+name;
    const group=document.createElement('div');
@@ -320,7 +317,7 @@
    const frame=document.createElement('section');
    frame.className='v16-tool-window';frame.hidden=true;frame.id='v16-panel-'+id;
    frame.dataset.v16Panel=id;frame.dataset.v16Tone=id;
-   frame.setAttribute('role','tabpanel');
+   frame.setAttribute('role','region');
    const heading=document.createElement('div');heading.className='v16-tool-title';heading.dataset.pbDockPanelHeader=id;
    const title=document.createElement('strong');
    title.id='v221-dock-heading-'+id;title.textContent=shortNames[id];title.draggable=true;title.dataset.v218DragPane=id;
@@ -394,7 +391,7 @@
     else return;
     event.preventDefault();
     const id=available[index];openPanel(id,true);
-    (pinned?dock.tabs[id]:dock.edges[id]).focus();
+    (pinned?dock.pins[id]:dock.edges[id]).focus({preventScroll:true});
    });
   }
   for(const side of sides){
