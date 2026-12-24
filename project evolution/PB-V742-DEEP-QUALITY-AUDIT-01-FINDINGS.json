@@ -2456,6 +2456,41 @@
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F070-v808-batch-history/after-test.py",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F071",
+      "related_tasks": [
+        "DQA-015",
+        "DQA-018",
+        "DQA-079",
+        "DQA-087",
+        "DQA-088",
+        "DQA-246"
+      ],
+      "version": "V807",
+      "source_sha": "20eb593106f0032c7fc16937b3e198fa19552f9e",
+      "file_line": [
+        "server/Editor/parts/scripts/editor-engine.js:480",
+        "server/Frontend/src/language.tsx:2534"
+      ],
+      "expected": "Both languages present localized alignment/distribution action and count.",
+      "observed": "Actual EN History raw Persian titles and FA Latin counts.",
+      "root_cause": "Unstructured composed history count lacked locale-aware presentation.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F071-v809-align-history/before-align-history-align-history-proof.json",
+      "repair_description": "Structured actions and actual moved-object count, shared localized counted action formatter.",
+      "fix_commit_sha": "001b60e6e4a11479c77604ccce8b1d51050879d0",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V809",
+        "sha": "001b60e6e4a11479c77604ccce8b1d51050879d0",
+        "result": "Exact V807 two actual alignment/distribution history fixtures displayed Persian command and Latin counts in EN/FA; successful real page alignment of two objects, distribution of three or one objects actually moved as counted. V808 did not change this sink. V809 uses structured session-only actions and shared locale-aware count formatter including English singular/plural. Six actual primary EN→FA→EN rows, five independent rows including two exact Undo/Redo cycles, seven related rows. Total 18 scenario rows successful; document page exact across language, Undo/Redo exact. Build0 Node134/native10/audit0. Initial baseline fixture failed due wrong Align selector, Ant dropdown interaction, collapsed nested menu and three wide objects not fitting horizontal distribution. Corrected real interaction to vertical distribution and independent narrow-shape test; no product defect claimed in those attempts. CI66 exact V805 success; V809 fourth correction after gate."
+      },
+      "regression": "Exact V807 two actual alignment/distribution history fixtures displayed Persian command and Latin counts in EN/FA; successful real page alignment of two objects, distribution of three or one objects actually moved as counted. V808 did not change this sink. V809 uses structured session-only actions and shared locale-aware count formatter including English singular/plural. Six actual primary EN→FA→EN rows, five independent rows including two exact Undo/Redo cycles, seven related rows. Total 18 scenario rows successful; document page exact across language, Undo/Redo exact. Build0 Node134/native10/audit0. Initial baseline fixture failed due wrong Align selector, Ant dropdown interaction, collapsed nested menu and three wide objects not fitting horizontal distribution. Corrected real interaction to vertical distribution and independent narrow-shape test; no product defect claimed in those attempts. CI66 exact V805 success; V809 fourth correction after gate.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F071-v809-align-history/after-align-history-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

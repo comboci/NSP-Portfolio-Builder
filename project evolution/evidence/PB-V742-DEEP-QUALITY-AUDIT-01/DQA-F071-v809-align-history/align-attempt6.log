@@ -1,0 +1,12 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+HARNESS observed real Save page changes dialog
+ALIGN BUTTONS 1 ['Rulers and guides⌄', 'Align⌄', 'Group and lock⌄', 'Arrange⌄', 'Transform⌄', 'Edit⌄', '⌄', '⌄']
+REFERENCE ['Entire design page']
+ALIGN BUTTONS 1 ['Rulers and guides⌄', 'Align⌄', 'Group and lock⌄', 'Arrange⌄', 'Transform⌄', 'Edit⌄', '⌄', '⌄']
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261224/rerun-v807-align-history/test.py", line 204, in <module>
+    distributed=check(lambda w:page_at(pageB) if page_at(pageB)!=aligned else None)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261224/rerun-v807-align-history/test.py", line 50, in check
+    raise AssertionError((x.get('activePortfolioId'),[(k.get('name'),len(k.get('pages',[]))) for k in x.get('portfolios',[])]))
+AssertionError: ('66fc500a-5ac7-4f15-9d2b-73a78d06f3e9', [('QA Timeline portfolio شاخه', 1)])
