@@ -1798,6 +1798,40 @@
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F051-v791-vector-stroke/after-test.py",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F052",
+      "related_tasks": [
+        "DQA-052",
+        "DQA-058",
+        "DQA-068",
+        "DQA-227"
+      ],
+      "version": "V791",
+      "source_sha": "c264bfe5104d3be4c6394c9d4427258227c6bb9d",
+      "file_line": [
+        "server/Editor/parts/fragments/editor-inspector.js:444",
+        "server/Editor/parts/scripts/editor-engine.js:2439"
+      ],
+      "expected": "Reject invalid generic page-number font size without changing stored template; valid range6..200.",
+      "observed": "201 saved as200, 5 saved as6 in both locales.",
+      "root_cause": "Generic template pageNumber fontSize lacked bounds; bridge did not validate draft, writer capped value.",
+      "reproduction": "Create template, insert Page Number, Specific font size201 or5, Enter/Tab and save.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F052-v792-template-number-font/before-template-number-font-proof.json",
+      "repair_description": "Explicit min6/max200 generic pageNumber inputs and reject invalid generic fontSize; keep dedicated number control independent.",
+      "fix_commit_sha": "27b6280926d6eaf0522f7ed71510c38efddd245b",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V792",
+        "sha": "27b6280926d6eaf0522f7ed71510c38efddd245b",
+        "result": "Exact V791 template pageNumber fontSize missing bounds in generic inspector: 201→200 and 5→6 persisted in four actual EN/FA independent templates. V792 adds bounds min6 max200 step1 to existing generic template inspector and rejects invalid generic fontSize in writeObjectProperty instead of cap. Dedicated page-number control remains unchanged (6..300); actual 250/300 stored and assigned independently in both locales. Actual four template invalid values with Enter+Tab (8) unchanged DB and visible restoration, save preserves 18, valid 6/200 Undo/Redo then save; protected independent templates. Text size eight invalid with exact revision and valid in both languages, group font size both locales and protected third object, SQLite healthy. Build0 errors/warnings, Node 144, audit0."
+      },
+      "regression": "Actual template, single text and group font sizes EN/FA; Build + 144 Node.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F052-v792-template-number-font/after-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

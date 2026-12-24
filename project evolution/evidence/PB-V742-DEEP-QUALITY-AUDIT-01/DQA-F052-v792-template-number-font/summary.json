@@ -1,0 +1,307 @@
+{
+  "sourceSHA": "27b6280926d6eaf0522f7ed71510c38efddd245b",
+  "baselineSHA": "c264bfe5104d3be4c6394c9d4427258227c6bb9d",
+  "version": "V792",
+  "result": "Exact V791 template pageNumber fontSize missing bounds in generic inspector: 201→200 and 5→6 persisted in four actual EN/FA independent templates. V792 adds bounds min6 max200 step1 to existing generic template inspector and rejects invalid generic fontSize in writeObjectProperty instead of cap. Dedicated page-number control remains unchanged (6..300); actual 250/300 stored and assigned independently in both locales. Actual four template invalid values with Enter+Tab (8) unchanged DB and visible restoration, save preserves 18, valid 6/200 Undo/Redo then save; protected independent templates. Text size eight invalid with exact revision and valid in both languages, group font size both locales and protected third object, SQLite healthy. Build0 errors/warnings, Node 144, audit0.",
+  "before": {
+    "version": "V791",
+    "records": [
+      {
+        "locale": "en",
+        "invalid": "201",
+        "initial": 18.0,
+        "visibleDraft": "201",
+        "visibleResult": "200",
+        "persistedFontSize": 200,
+        "unchanged": false,
+        "protectedTemplatesExact": true
+      },
+      {
+        "locale": "en",
+        "invalid": "5",
+        "initial": 18.0,
+        "visibleDraft": "5",
+        "visibleResult": "6",
+        "persistedFontSize": 6,
+        "unchanged": false,
+        "protectedTemplatesExact": true
+      },
+      {
+        "locale": "fa",
+        "invalid": "201",
+        "initial": 18.0,
+        "visibleDraft": "201",
+        "visibleResult": "200",
+        "persistedFontSize": 200,
+        "unchanged": false,
+        "protectedTemplatesExact": true
+      },
+      {
+        "locale": "fa",
+        "invalid": "5",
+        "initial": 18.0,
+        "visibleDraft": "5",
+        "visibleResult": "6",
+        "persistedFontSize": 6,
+        "unchanged": false,
+        "protectedTemplatesExact": true
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "template": {
+    "version": "V792",
+    "records": [
+      {
+        "locale": "en",
+        "invalid": "201",
+        "initial": 18.0,
+        "visibleResult": "18",
+        "persistedFontSize": 18,
+        "unchanged": true,
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "en",
+        "invalid": "5",
+        "initial": 18.0,
+        "visibleResult": "18",
+        "persistedFontSize": 18,
+        "unchanged": true,
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "en",
+        "explicit": "6",
+        "initial": 18.0,
+        "visibleResult": "6",
+        "persistedFontSize": 6,
+        "unchanged": false,
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "undoRedoExact": true
+          }
+        ]
+      },
+      {
+        "locale": "fa",
+        "invalid": "201",
+        "initial": 18.0,
+        "visibleResult": "18",
+        "persistedFontSize": 18,
+        "unchanged": true,
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "fa",
+        "invalid": "5",
+        "initial": 18.0,
+        "visibleResult": "18",
+        "persistedFontSize": 18,
+        "unchanged": true,
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "fa",
+        "explicit": "200",
+        "initial": 18.0,
+        "visibleResult": "200",
+        "persistedFontSize": 200,
+        "unchanged": false,
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "undoRedoExact": true
+          }
+        ]
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "text": {
+    "version": "V792",
+    "records": [
+      {
+        "locale": "en",
+        "invalid": "201",
+        "mode": "enter",
+        "visibleRestored": true,
+        "pageRevision": 9,
+        "unchanged": true
+      },
+      {
+        "locale": "en",
+        "invalid": "201",
+        "mode": "tab",
+        "visibleRestored": true,
+        "pageRevision": 9,
+        "unchanged": true
+      },
+      {
+        "locale": "en",
+        "invalid": "5",
+        "mode": "enter",
+        "visibleRestored": true,
+        "pageRevision": 9,
+        "unchanged": true
+      },
+      {
+        "locale": "en",
+        "invalid": "5",
+        "mode": "tab",
+        "visibleRestored": true,
+        "pageRevision": 9,
+        "unchanged": true
+      },
+      {
+        "locale": "en",
+        "explicit": 24,
+        "undoRedoExact": true,
+        "protectedExact": true
+      },
+      {
+        "locale": "fa",
+        "invalid": "201",
+        "mode": "enter",
+        "visibleRestored": true,
+        "pageRevision": 13,
+        "unchanged": true
+      },
+      {
+        "locale": "fa",
+        "invalid": "201",
+        "mode": "tab",
+        "visibleRestored": true,
+        "pageRevision": 13,
+        "unchanged": true
+      },
+      {
+        "locale": "fa",
+        "invalid": "5",
+        "mode": "enter",
+        "visibleRestored": true,
+        "pageRevision": 13,
+        "unchanged": true
+      },
+      {
+        "locale": "fa",
+        "invalid": "5",
+        "mode": "tab",
+        "visibleRestored": true,
+        "pageRevision": 13,
+        "unchanged": true
+      },
+      {
+        "locale": "fa",
+        "explicit": 24,
+        "undoRedoExact": true,
+        "protectedExact": true
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "group": {
+    "version": "V792",
+    "records": [
+      {
+        "locale": "fa",
+        "blankExact": true,
+        "outOfBoundsAtomic": true,
+        "validRecovery": 25,
+        "undoExact": true,
+        "sameValueNoHistory": true,
+        "localizedToast": true,
+        "unselectedExact": true
+      },
+      {
+        "locale": "en",
+        "blankExact": true,
+        "outOfBoundsAtomic": true,
+        "validRecovery": 35,
+        "undoExact": true,
+        "sameValueNoHistory": true,
+        "localizedToast": true,
+        "unselectedExact": true
+      }
+    ],
+    "selected": [
+      "6d5ecd32-a4fe-4934-bf64-608c31b76712",
+      "63ea64d9-1725-4985-b337-7c37d23a3e41"
+    ],
+    "unselected": "84dfa99e-dad5-442e-9107-be60d47aa7a3",
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "dedicated": {
+    "version": "V792",
+    "records": [
+      {
+        "locale": "fa",
+        "validFontSize": 250,
+        "persistedExact": true,
+        "assignedExact": true,
+        "id": "68583b7c-ce3a-48ee-b43b-17c8afec183d"
+      },
+      {
+        "locale": "en",
+        "validFontSize": 300,
+        "persistedExact": true,
+        "assignedExact": true,
+        "id": "348c73e4-0c12-4606-b845-364a05858baf"
+      }
+    ],
+    "nativeDialogs": []
+  }
+}
