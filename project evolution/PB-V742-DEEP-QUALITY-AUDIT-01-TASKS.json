@@ -969,7 +969,7 @@
       "id": "DQA-025",
       "mother": "M03",
       "title": "بررسی Legacy HTML",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -977,10 +977,12 @@
       "batch": 5,
       "acceptance_criteria": "HTML تولیدی فعال و کنترل‌های واقعی، جهت و استثناهای مستند",
       "parent_scope_overlap": "I18N-FR-031..040",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-025-v779-legacy-main-routes/summary.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Exact V779 real Chromium 12 main routes × two locales × Side/Top navigation, 48 cases and 1572 visible control observations. Correct selected route, localized destination, exact SQLite, zero page errors/native dialogs. All 76 direction exceptions were explicit LTR brand labels or technical Office credential input values in FA; actual Persian settings screenshot demonstrates right-to-left labels and ordering. Source inventory identifies fixed RTL definitions without direct calls; nested forms/dialogs not fully exercised so DQA-025 remains in progress. This is not blanket localization or functional coverage."
     },
     {
       "id": "DQA-026",
