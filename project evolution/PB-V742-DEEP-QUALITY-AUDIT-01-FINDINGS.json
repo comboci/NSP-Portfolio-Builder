@@ -2205,6 +2205,42 @@
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F063-v801-layout-repeat/after-test.py",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F064",
+      "related_tasks": [
+        "DQA-014",
+        "DQA-019",
+        "DQA-075",
+        "DQA-189",
+        "DQA-239"
+      ],
+      "version": "V801",
+      "source_sha": "0e00be83a2b7b02579fb3fa2f96c9ca11307bba1",
+      "file_line": [
+        "server/Frontend/src/language.tsx:1498",
+        "server/Frontend/src/language.tsx:1593",
+        "server/Editor/parts/scripts/nsp-svg-import.js:8"
+      ],
+      "expected": "All system-owned parser error labels localized in EN/FA while safe rejection retained and actual diagnostic values intact.",
+      "observed": "Nine actual EN invalid SVG file imports retained Persian reason under translated envelope. Rejection, data integrity and outside-request guards worked.",
+      "root_cause": "SVG-specific envelope mapped only four exact parser reasons and unsupported feature prefix; other existing editorEnglish translations and dynamic prefixes omitted.",
+      "reproduction": "Select Vector Path, Import SVG through real file picker; use invalid paint, number, transform or geometry in English and inspect alert.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F064-v802-svg-error-locale/before-svg-safety-proof.json",
+      "repair_description": "Use known exact editorEnglish mappings and anchored known dynamic reason prefixes only, preserve diagnostic suffix, leave parser untouched.",
+      "fix_commit_sha": "86d8049b55f325547754b22f5b5c0f9553285ea5",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V802",
+        "sha": "86d8049b55f325547754b22f5b5c0f9553285ea5",
+        "result": "Exact V801 34 actual outcomes: 30 invalid SVG imports across EN/FA (script, onload, foreignObject, remote image/paint, unsafe declaration, malformed and eight geometry/style/parser reasons) safely rejected with zero canary execution, external requests or page/SQLite changes; 4 valid controls import/undo exact. Nine English scenarios leaked Persian system parser reasons. V802 maps exact known reasons from existing dictionaries and explicit anchored dynamic prefixes, preserves actual diagnostic suffix and parser validation; no security policy changes. 34 actual repeat outcomes, all 30 invalid messages correct envelope (EN contains no Persian), valid structure and IDs exact; 3 additional EN/FA live locale/reopen vector markup geometry and SQLite invariants verified. Build0, Node144, language0. DQA-189 broader XSS surface remains IN_PROGRESS."
+      },
+      "regression": "Exact V801 34 actual outcomes: 30 invalid SVG imports across EN/FA (script, onload, foreignObject, remote image/paint, unsafe declaration, malformed and eight geometry/style/parser reasons) safely rejected with zero canary execution, external requests or page/SQLite changes; 4 valid controls import/undo exact. Nine English scenarios leaked Persian system parser reasons. V802 maps exact known reasons from existing dictionaries and explicit anchored dynamic prefixes, preserves actual diagnostic suffix and parser validation; no security policy changes. 34 actual repeat outcomes, all 30 invalid messages correct envelope (EN contains no Persian), valid structure and IDs exact; 3 additional EN/FA live locale/reopen vector markup geometry and SQLite invariants verified. Build0, Node144, language0. DQA-189 broader XSS surface remains IN_PROGRESS.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F064-v802-svg-error-locale/after-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

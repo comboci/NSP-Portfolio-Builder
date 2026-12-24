@@ -681,7 +681,8 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/visual.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F018-v757-print-settings/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F018-v757-print-settings/print-settings-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F018-v757-print-settings/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F018-v757-print-settings/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F064-v802-svg-error-locale/summary.json"
       ],
       "finding_ids": [
         "DQA-F001",
@@ -691,7 +692,7 @@
         "DQA-F018"
       ],
       "verification_sha": null,
-      "notes": "Actual partial V743 concurrent/fault evidence and V744 network faults; full acceptance remains open. No untested scenario counted. V757 project-list print settings and actual bleed PDF verified; remaining breadth not closed."
+      "notes": "Actual partial V743 concurrent/fault evidence and V744 network faults; full acceptance remains open. No untested scenario counted. V757 project-list print settings and actual bleed PDF verified; remaining breadth not closed. Exact V801 34 actual outcomes: 30 invalid SVG imports across EN/FA (script, onload, foreignObject, remote image/paint, unsafe declaration, malformed and eight geometry/style/parser reasons) safely rejected with zero canary execution, external requests or page/SQLite changes; 4 valid controls import/undo exact. Nine English scenarios leaked Persian system parser reasons. V802 maps exact known reasons from existing dictionaries and explicit anchored dynamic prefixes, preserves actual diagnostic suffix and parser validation; no security policy changes. 34 actual repeat outcomes, all 30 invalid messages correct envelope (EN contains no Persian), valid structure and IDs exact; 3 additional EN/FA live locale/reopen vector markup geometry and SQLite invariants verified. Build0, Node144, language0. DQA-189 broader XSS surface remains IN_PROGRESS."
     },
     {
       "id": "DQA-015",
@@ -811,13 +812,14 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/v743-dqa104-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/v744-dqa104-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/release-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/visual.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-103-104-v744-storage-faults/visual.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F064-v802-svg-error-locale/summary.json"
       ],
       "finding_ids": [
         "DQA-F005"
       ],
       "verification_sha": null,
-      "notes": "Actual partial V743 concurrent/fault evidence and V744 network faults; full acceptance remains open. No untested scenario counted."
+      "notes": "Actual partial V743 concurrent/fault evidence and V744 network faults; full acceptance remains open. No untested scenario counted. Exact V801 34 actual outcomes: 30 invalid SVG imports across EN/FA (script, onload, foreignObject, remote image/paint, unsafe declaration, malformed and eight geometry/style/parser reasons) safely rejected with zero canary execution, external requests or page/SQLite changes; 4 valid controls import/undo exact. Nine English scenarios leaked Persian system parser reasons. V802 maps exact known reasons from existing dictionaries and explicit anchored dynamic prefixes, preserves actual diagnostic suffix and parser validation; no security policy changes. 34 actual repeat outcomes, all 30 invalid messages correct envelope (EN contains no Persian), valid structure and IDs exact; 3 additional EN/FA live locale/reopen vector markup geometry and SQLite invariants verified. Build0, Node144, language0. DQA-189 broader XSS surface remains IN_PROGRESS."
     },
     {
       "id": "DQA-020",
@@ -2350,13 +2352,14 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F024-v763-vector-name/name-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F024-v763-vector-name/visual-index.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-056-v783-image-vector/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F051-v791-vector-stroke/summary.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F051-v791-vector-stroke/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F064-v802-svg-error-locale/summary.json"
       ],
       "finding_ids": [
         "DQA-F024"
       ],
       "verification_sha": null,
-      "notes": "Real V762 vector path edit, style and valid SVG import (two groups, exact colors), EN/FA layout and persistence, no JS/native. Fresh default-name localization F024 separately reproduced.; F024 V763 vector fresh name localization, EN/FA inspector and Layers, actual authored rename preserved. Exact V783 actual local image upload in isolated scope, bind 3 image objects to synthetic PNG (100 original bytes SHA256 c938438663fa5a3e205efddf54bcf0ab1d8cf0eea0b72e7025321ec34a2e16ff). EN/FA/EN opacity 42/80/100 and contain/fill/cover; six exact independent Undo/Redo checks, asset bytes, object IDs, geometry, protected project and SQLite unchanged. First test selected already default cover and incorrectly expected history entry; retained as harness-only. Additional real 3 Vector Path objects EN/FA/EN stroke widths 4/8/12 and stroke enabled/disabled/enabled; six exact Undo/Redo checks, actual SVG path d and rendered stroke state exact for all three after changes, geometry/paths unchanged, independent project and SQLite integrity protected; no JS/native. DQA056 specialized block/page number and other combinations remain open. Exact V790 vectorPath strokeWidth missing bounds in single inspector: 51→50, 0→0.01, four real EN/FA records and revision changed. V791 adds actual vector bounds min0.01 max50 step1 and rejects invalid stroke widths in writeObjectProperty instead of cap. Actual EN/FA eight invalid typed values Enter/Tab, restored prior display and no revision, valid 0.01 and 12.5 on stroke-enabled vector with exact Undo/Redo, protected page, SQLite integrity; line typed invalid/valid regression, 3 vector group widths/pathStroke states, group width both locales, no JS/native. Build 0 errors/warnings, Node 144, audit0. Fifth corrective commit after CI61 exact V786; CI on exact V791 required next."
+      "notes": "Real V762 vector path edit, style and valid SVG import (two groups, exact colors), EN/FA layout and persistence, no JS/native. Fresh default-name localization F024 separately reproduced.; F024 V763 vector fresh name localization, EN/FA inspector and Layers, actual authored rename preserved. Exact V783 actual local image upload in isolated scope, bind 3 image objects to synthetic PNG (100 original bytes SHA256 c938438663fa5a3e205efddf54bcf0ab1d8cf0eea0b72e7025321ec34a2e16ff). EN/FA/EN opacity 42/80/100 and contain/fill/cover; six exact independent Undo/Redo checks, asset bytes, object IDs, geometry, protected project and SQLite unchanged. First test selected already default cover and incorrectly expected history entry; retained as harness-only. Additional real 3 Vector Path objects EN/FA/EN stroke widths 4/8/12 and stroke enabled/disabled/enabled; six exact Undo/Redo checks, actual SVG path d and rendered stroke state exact for all three after changes, geometry/paths unchanged, independent project and SQLite integrity protected; no JS/native. DQA056 specialized block/page number and other combinations remain open. Exact V790 vectorPath strokeWidth missing bounds in single inspector: 51→50, 0→0.01, four real EN/FA records and revision changed. V791 adds actual vector bounds min0.01 max50 step1 and rejects invalid stroke widths in writeObjectProperty instead of cap. Actual EN/FA eight invalid typed values Enter/Tab, restored prior display and no revision, valid 0.01 and 12.5 on stroke-enabled vector with exact Undo/Redo, protected page, SQLite integrity; line typed invalid/valid regression, 3 vector group widths/pathStroke states, group width both locales, no JS/native. Build 0 errors/warnings, Node 144, audit0. Fifth corrective commit after CI61 exact V786; CI on exact V791 required next. Exact V801 34 actual outcomes: 30 invalid SVG imports across EN/FA (script, onload, foreignObject, remote image/paint, unsafe declaration, malformed and eight geometry/style/parser reasons) safely rejected with zero canary execution, external requests or page/SQLite changes; 4 valid controls import/undo exact. Nine English scenarios leaked Persian system parser reasons. V802 maps exact known reasons from existing dictionaries and explicit anchored dynamic prefixes, preserves actual diagnostic suffix and parser validation; no security policy changes. 34 actual repeat outcomes, all 30 invalid messages correct envelope (EN contains no Persian), valid structure and IDs exact; 3 additional EN/FA live locale/reopen vector markup geometry and SQLite invariants verified. Build0, Node144, language0. DQA-189 broader XSS surface remains IN_PROGRESS."
     },
     {
       "id": "DQA-076",
@@ -5429,11 +5432,12 @@
       "evidence": [
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-189-v758-literal-markup/summary.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-189-v758-literal-markup/xss-proof.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-189-v758-literal-markup/visual-index.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-189-v758-literal-markup/visual-index.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F064-v802-svg-error-locale/summary.json"
       ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "V758 actual synthetic authored portfolio name and object text containing inert markup, display and SQL exact EN/FA/print, no script execution or parsed probe elements; more input/SVG/API paths remain."
+      "notes": "V758 actual synthetic authored portfolio name and object text containing inert markup, display and SQL exact EN/FA/print, no script execution or parsed probe elements; more input/SVG/API paths remain. Exact V801 34 actual outcomes: 30 invalid SVG imports across EN/FA (script, onload, foreignObject, remote image/paint, unsafe declaration, malformed and eight geometry/style/parser reasons) safely rejected with zero canary execution, external requests or page/SQLite changes; 4 valid controls import/undo exact. Nine English scenarios leaked Persian system parser reasons. V802 maps exact known reasons from existing dictionaries and explicit anchored dynamic prefixes, preserves actual diagnostic suffix and parser validation; no security policy changes. 34 actual repeat outcomes, all 30 invalid messages correct envelope (EN contains no Persian), valid structure and IDs exact; 3 additional EN/FA live locale/reopen vector markup geometry and SQLite invariants verified. Build0, Node144, language0. DQA-189 broader XSS surface remains IN_PROGRESS."
     },
     {
       "id": "DQA-190",
@@ -6664,6 +6668,30 @@
       ],
       "verification_sha": "0e00be83a2b7b02579fb3fa2f96c9ca11307bba1",
       "notes": "V800 inherited F061 one-command marker consumption; EN/FA actual two-click Apply after staged gap7 / invalid columns0 wrote one PUT each, revision+1, gap4→7, columns2. V801 keeps marker until explicit valid numeric edit. Both trusted clicks and a third repeat rejected with zero writes, revision/payload/SQLite stable. Explicit correction writes once and exact Undo/Redo. 6 primary + 78 related browser regressions (alignment16/grid46/member16), Build0, Node144, language0. First fixture click listener at outer document did not observe ShadowRoot; corrected capture on real root and repeated actual baseline; no duplicate counting. Baseline reset explicitly corrects prior invalid drafts under new semantics."
+    },
+    {
+      "id": "DQA-239",
+      "mother": "M02",
+      "title": "ترجمه خطاهای اعتبارسنجی SVG و حفظ حفاظت ورودی",
+      "status": "VERIFIED",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-014",
+        "DQA-019",
+        "DQA-075",
+        "DQA-189"
+      ],
+      "batch": 49,
+      "acceptance_criteria": "Actual invalid imported SVG EN/FA localized parser reason; preserve user token, no JS/external fetch/storage mutation; valid control and live locale/reopen exact",
+      "parent_scope_overlap": "I18N-FR-015,027,136,175,189",
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F064-v802-svg-error-locale/summary.json"
+      ],
+      "finding_ids": [
+        "DQA-F064"
+      ],
+      "verification_sha": "86d8049b55f325547754b22f5b5c0f9553285ea5",
+      "notes": "Exact V801 34 actual outcomes: 30 invalid SVG imports across EN/FA (script, onload, foreignObject, remote image/paint, unsafe declaration, malformed and eight geometry/style/parser reasons) safely rejected with zero canary execution, external requests or page/SQLite changes; 4 valid controls import/undo exact. Nine English scenarios leaked Persian system parser reasons. V802 maps exact known reasons from existing dictionaries and explicit anchored dynamic prefixes, preserves actual diagnostic suffix and parser validation; no security policy changes. 34 actual repeat outcomes, all 30 invalid messages correct envelope (EN contains no Persian), valid structure and IDs exact; 3 additional EN/FA live locale/reopen vector markup geometry and SQLite invariants verified. Build0, Node144, language0. DQA-189 broader XSS surface remains IN_PROGRESS."
     }
   ]
 }
