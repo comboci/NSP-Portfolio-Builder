@@ -1,0 +1,84 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+FONT MODAL en - dialog "Choose a system font":
+  - button "Close":
+    - img "close"
+  - text: Choose a system font
+  - heading "Choose a system font" [level=3]
+  - text: Font family name
+  - textbox "Font family name":
+    - /placeholder: e.g. Vazirmatn
+  - combobox "Font families"
+  - paragraph: Hospitality technology · Portfolio 123 · NSP
+  - alert: The browser did not provide the full list. Type an installed font name or import your Windows font list.
+  - button "Import a Windows font list on the local network"
+  - button "Apply font"
+  - button "Refresh font list"
+  - button "Cancel"
+IMPORT AX en - dialog "Choose a system font":
+  - button "Close":
+    - img "close"
+  - text: Choose a system font
+  - heading "Choose a system font" [level=3]
+  - text: Font family name
+  - textbox "Font family name":
+    - /placeholder: e.g. Vazirmatn
+  - combobox "Font families"
+  - paragraph: Hospitality technology · Portfolio 123 · NSP
+  - alert: The browser did not provide the full list. Type an installed font name or import your Windows font list.
+  - button "Import a Windows font list on the local network" [expanded]
+  - paragraph: Run the command in Windows PowerShell on that computer. It copies the font names; paste the list here.
+  - textbox "PowerShell command to copy font names":
+    - /placeholder: ""
+    - text: Add-Type -AssemblyName PresentationCore; [System.Windows.Media.Fonts]::SystemFontFamilies.Source | Sort-Object -Unique | Set-Clipboard
+  - textbox "Font names, one family per line":
+    - /placeholder: ""
+  - button "Import names"
+  - button "Apply font"
+  - button "Refresh font list"
+  - button "Cancel"
+AFTER IMPORT en - dialog "Choose a system font":
+  - button "Close":
+    - img "close"
+  - text: Choose a system font
+  - heading "Choose a system font" [level=3]
+  - text: Font family name
+  - textbox "Font family name":
+    - /placeholder: e.g. Vazirmatn
+  - combobox "Font families"
+  - paragraph: Hospitality technology · Portfolio 123 · NSP
+  - alert: 2 names were imported from the Windows list.
+  - button "Import a Windows font list on the local network"
+  - paragraph: Run the command in Windows PowerShell on that computer. It copies the font names; paste the list here.
+  - textbox "PowerShell command to copy font names":
+    - /placeholder: ""
+    - text: Add-Type -AssemblyName PresentationCore; [System.Windows.Media.Fonts]::SystemFontFamilies.Source | Sort-Object -Unique | Set-Clipboard
+  - textbox "Font names, one family per line":
+    - /placeholder: ""
+    - text: QA Synthetic Typeface 779 QA Synthetic Typeface 779 QA Synthetic Typeface B779
+  - button "Import names"
+  - button "Apply font"
+  - button "Refresh font list"
+  - button "Cancel"
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release779-font-import/test.py", line 158, in <module>
+    native=modal.locator('select').first;expect(native.locator('option[value="QA Synthetic Typeface 779"]')).to_have_count(1);combo=modal.get_by_role('combobox').first;combo.press('ArrowDown');expect(modal.locator('.ant-select-dropdown:visible').get_by_text('QA Synthetic Typeface 779',exact=True)).to_be_visible()
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 22365, in to_have_count
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 465, in to_have_count
+    await self._expect_impl(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 128, in _expect_impl
+    _record_soft_or_raise(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 60, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to have count '1'
+Actual value: 0 
+Call log:
+  - Expect "to_have_count" with timeout 5000ms
+  - waiting for get_by_role("dialog").last.locator("select").first.locator("option[value=\"QA Synthetic Typeface 779\"]")
+    13 × locator resolved to 0 elements
+       - unexpected value "0"
+

@@ -1,0 +1,126 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+FONT MODAL en - dialog "Choose a system font":
+  - button "Close":
+    - img "close"
+  - text: Choose a system font
+  - heading "Choose a system font" [level=3]
+  - text: Font family name
+  - textbox "Font family name":
+    - /placeholder: e.g. Vazirmatn
+  - combobox "Font families"
+  - paragraph: Hospitality technology · Portfolio 123 · NSP
+  - alert: The browser did not provide the full list. Type an installed font name or import your Windows font list.
+  - button "Import a Windows font list on the local network"
+  - button "Apply font"
+  - button "Refresh font list"
+  - button "Cancel"
+IMPORT AX en - dialog "Choose a system font":
+  - button "Close":
+    - img "close"
+  - text: Choose a system font
+  - heading "Choose a system font" [level=3]
+  - text: Font family name
+  - textbox "Font family name":
+    - /placeholder: e.g. Vazirmatn
+  - combobox "Font families"
+  - paragraph: Hospitality technology · Portfolio 123 · NSP
+  - alert: The browser did not provide the full list. Type an installed font name or import your Windows font list.
+  - button "Import a Windows font list on the local network" [expanded]
+  - paragraph: Run the command in Windows PowerShell on that computer. It copies the font names; paste the list here.
+  - textbox "PowerShell command to copy font names":
+    - /placeholder: ""
+    - text: Add-Type -AssemblyName PresentationCore; [System.Windows.Media.Fonts]::SystemFontFamilies.Source | Sort-Object -Unique | Set-Clipboard
+  - textbox "Font names, one family per line":
+    - /placeholder: ""
+  - button "Import names"
+  - button "Apply font"
+  - button "Refresh font list"
+  - button "Cancel"
+AFTER IMPORT en - dialog "Choose a system font":
+  - button "Close":
+    - img "close"
+  - text: Choose a system font
+  - heading "Choose a system font" [level=3]
+  - text: Font family name
+  - textbox "Font family name":
+    - /placeholder: e.g. Vazirmatn
+  - combobox "Font families"
+  - paragraph: Hospitality technology · Portfolio 123 · NSP
+  - alert: 2 names were imported from the Windows list.
+  - button "Import a Windows font list on the local network"
+  - paragraph: Run the command in Windows PowerShell on that computer. It copies the font names; paste the list here.
+  - textbox "PowerShell command to copy font names":
+    - /placeholder: ""
+    - text: Add-Type -AssemblyName PresentationCore; [System.Windows.Media.Fonts]::SystemFontFamilies.Source | Sort-Object -Unique | Set-Clipboard
+  - textbox "Font names, one family per line":
+    - /placeholder: ""
+    - text: QA Synthetic Typeface 779 QA Synthetic Typeface 779 QA Synthetic Typeface B779
+  - button "Import names"
+  - button "Apply font"
+  - button "Refresh font list"
+  - button "Cancel"
+IMPORTED LIST - listbox:
+  - option "QA Synthetic Typeface 779" [selected]
+- text: QA Synthetic Typeface 779
+FONT MODAL fa - dialog "انتخاب فونت سیستم":
+  - button "بستن":
+    - img "close"
+  - text: انتخاب فونت سیستم
+  - heading "انتخاب فونت سیستم" [level=3]
+  - text: نام خانوادهٔ فونت
+  - textbox "نام خانوادهٔ فونت":
+    - /placeholder: مثلاً Vazirmatn
+  - combobox "فهرست خانواده‌های فونت"
+  - paragraph: فناوری هتلداری · نمونه‌کارها ۱۲۳ · NSP
+  - alert: مرورگر فهرست کامل را در اختیار نگذاشت. نام فونت نصب‌شده را وارد کنید یا فهرست ویندوز را بخوانید.
+  - button "خواندن فهرست ویندوز در شبکهٔ داخلی"
+  - button "اعمال فونت"
+  - button "بازخوانی فهرست"
+  - button "انصراف"
+IMPORT AX fa - dialog "انتخاب فونت سیستم":
+  - button "بستن":
+    - img "close"
+  - text: انتخاب فونت سیستم
+  - heading "انتخاب فونت سیستم" [level=3]
+  - text: نام خانوادهٔ فونت
+  - textbox "نام خانوادهٔ فونت":
+    - /placeholder: مثلاً Vazirmatn
+  - combobox "فهرست خانواده‌های فونت"
+  - paragraph: فناوری هتلداری · نمونه‌کارها ۱۲۳ · NSP
+  - alert: مرورگر فهرست کامل را در اختیار نگذاشت. نام فونت نصب‌شده را وارد کنید یا فهرست ویندوز را بخوانید.
+  - button "خواندن فهرست ویندوز در شبکهٔ داخلی" [expanded]
+  - paragraph: این دستور را در Windows PowerShell روی همان کامپیوتر اجرا کنید. نام فونت‌ها کپی می‌شود. فهرست را اینجا بچسبانید.
+  - textbox "دستور PowerShell برای کپی نام فونت‌ها":
+    - /placeholder: ""
+    - text: Add-Type -AssemblyName PresentationCore; [System.Windows.Media.Fonts]::SystemFontFamilies.Source | Sort-Object -Unique | Set-Clipboard
+  - textbox "نام فونت‌ها، هر خانواده در یک سطر":
+    - /placeholder: ""
+  - button "خواندن نام‌ها"
+  - button "اعمال فونت"
+  - button "بازخوانی فهرست"
+  - button "انصراف"
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release779-font-import/test.py", line 151, in <module>
+    expect(area).to_be_visible();area.fill('QA Synthetic Typeface 779\nQA Synthetic Typeface 779\nQA Synthetic Typeface B779')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 23332, in to_be_visible
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 852, in to_be_visible
+    await self._expect_impl(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 128, in _expect_impl
+    _record_soft_or_raise(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 60, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be visible
+Actual value: None
+Error: strict mode violation: get_by_role("dialog").last.get_by_role("textbox", name=re.compile(r"Font families|نام فونت|font family.*line", re.IGNORECASE)) resolved to 2 elements:
+    1) <input readonly type="text" placeholder="" autocomplete="" data-pb-visible-control="" aria-label="دستور PowerShell برای کپی نام فونت‌ها" id="pb-28afaeeb-9169-4470-b9e0-89e840cb0b51-node-383" class="ant-input ant-input-rtl css-aixxtf ant-input-outlined" value="Add-Type -AssemblyName PresentationCore; [System.Windows.Media.Fonts]::SystemFontFamilies.Source | Sort-Object -Unique | Set-Clipboard"/> aka get_by_role("textbox", name="دستور PowerShell")
+    2) <textarea rows="3" placeholder="" data-pb-visible-control="" aria-label="نام فونت‌ها، هر خانواده در یک سطر" class="ant-input css-aixxtf ant-input-outlined"></textarea> aka get_by_role("textbox", name="نام فونت‌ها، هر خانواده در یک سطر")
+ 
+Call log:
+  - Expect "to_be_visible" with timeout 5000ms
+  - waiting for get_by_role("dialog").last.get_by_role("textbox", name=re.compile(r"Font families|نام فونت|font family.*line", re.IGNORECASE))
+
