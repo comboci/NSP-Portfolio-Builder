@@ -301,7 +301,8 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
     // input instance; leave all nonnumeric/editor state mounted.
     restoreGroupNumberFocus.current=enter;
     groupNumberGeneration.current+=1;setGroupNumberReset(groupNumberGeneration.current);
-    runtime.notify(isEnglish()?'Enter a number within the allowed range.':'عددی در محدوده مجاز وارد کنید.');
+    // Preserve the canonical system message for the live Ant notification.
+    runtime.notify('عددی در محدوده مجاز وارد کنید.');
     return;
    }
    if(paragraphNumber)delete node.dataset.pbParagraphInvalid;

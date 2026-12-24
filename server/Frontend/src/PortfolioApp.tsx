@@ -195,7 +195,8 @@ export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
  const customNotifications=runtime.services.notifications;
  useEffect(()=>{
   runtime.setNotifications(customNotifications||{error:text=>void message.error(text),info:text=>void message.info(text),success:text=>void message.success(text)},
-   customNotifications?undefined:source=>void message.success(<LiveLocalizedMessage source={source}/>));
+   customNotifications?undefined:source=>void message.success(<LiveLocalizedMessage source={source}/>),
+   customNotifications?undefined:source=>void message.error(<LiveLocalizedMessage source={source}/>));
  },[runtime,customNotifications,message]);
  const [navPinned,setNavPinned]=useState(()=>{
   try{return localStorage.getItem('nsp-portfolio:menu-pinned')!=='false';}catch{return true;}

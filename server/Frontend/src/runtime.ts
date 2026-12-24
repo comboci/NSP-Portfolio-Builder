@@ -31,6 +31,7 @@ export class PortfolioRuntime {
  private notifications:NonNullable<PortfolioServices['notifications']>;
  private startupNotifications:Array<{kind:'error'|'info'|'success';text:string}>=[];
  private renderLocalizedSuccess?:(source:string)=>void;
+ private renderLocalizedError?:(source:string)=>void;
  private prefix:URL;
  constructor(readonly shadow:ShadowRoot,readonly services:PortfolioServices){
   this.prefix=new URL(services.baseUrl,location.href);
@@ -121,8 +122,8 @@ export class PortfolioRuntime {
   queueMicrotask(restore);
   requestAnimationFrame(()=>{restore();if(preferred)requestAnimationFrame(restore);});
  }
- setNotifications(value:typeof this.notifications,renderLocalizedSuccess?:(source:string)=>void){
-  this.notifications=value;this.renderLocalizedSuccess=renderLocalizedSuccess;
+ setNotifications(value:typeof this.notifications,renderLocalizedSuccess?:(source:string)=>void,renderLocalizedError?:(source:string)=>void){
+  this.notifications=value;this.renderLocalizedSuccess=renderLocalizedSuccess;this.renderLocalizedError=renderLocalizedError;
   // Called after the React notification provider commits; never emit messages
   // during render. A disposed runtime must not publish old startup messages.
   if(this.disposed){this.startupNotifications=[];return;}
@@ -166,7 +167,11 @@ export class PortfolioRuntime {
   window.addEventListener('afterprint',cleanup,{once:true});this.cleanups.push(cleanup);
   try{window.print();}catch(error){cleanup();throw error;}
  }
- notify(error:unknown){this.notifications.error(t(error instanceof Error?error.message:String(error)));}
+ notify(error:unknown){
+  const source=error instanceof Error?error.message:String(error);
+  if(this.renderLocalizedError){this.renderLocalizedError(source);return;}
+  this.notifications.error(t(source));
+ }
  requestInteraction(kind:'prompt'|'confirm',title:string,initial='',intent?:'normal',trackDefault=false,localizedMessage?:Readonly<{en:string;fa:string}>,templateParentId?:string|null,portfolioExportFocusKey?:string,presentation?:'delete-component-draft'|'delete-hotel-context'|'delete-layer'|'reset-image-library'|'delete-selected-images'|'delete-data-entry'|'delete-data-control'|'delete-page-number',dataControlFocusId?:string):Promise<any>{
   // A checked print can prompt once from its own frozen preview. No other
   // operation or pre-existing dialog gets the nested-confirmation exception.
