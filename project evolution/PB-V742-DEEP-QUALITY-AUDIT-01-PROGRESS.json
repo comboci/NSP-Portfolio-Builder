@@ -20,7 +20,7 @@
     "product_findings": 77,
     "product_fixed": 77,
     "product_verified": 77,
-    "test_harness_fixes": 93,
+    "test_harness_fixes": 95,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-190 redacted diagnostic JSON and sensitive log boundaries",
+  "current_task": "DQA-189/190 XSS-safe display and log boundaries",
   "CI": {
     "last_verified_run": 51569640514,
     "last_verified_sha": "ee3defd570b4bd2e284b2db28616f58c53e01b33",
@@ -61,9 +61,9 @@
     "status": "success"
   },
   "disk": {
-    "free_bytes": 7676710912
+    "free_bytes": 7668871168
   },
-  "notes": "Exact V815 fresh isolated SQLite/authenticated Chromium/API. Six manager-origin/anti-CSRF negatives: absent or wrong marker 400, foreign/null origin, cross-site metadata and other port 403, each business database unchanged. Three forwarded-IP header variants denied 403 even with authenticated local session. Synthetic account fixture role changed from Reader to manager and back while session active: next real API identifies current role, manager read permitted, downgraded write denied 403, reload only Reader summary. Disabling synthetic account denies API; reenabling does not resurrect old cookie, manager remains unaffected, business data unchanged. 13 recorded actual outcomes including prior positive control, 12 new cases; no product fixes. Account changes direct SQL only synthetic fault fixtures, not a claimed product management UI. Windows integrated groups remain untested; no production mutation.",
-  "last_checkpoint_utc": "2026-12-24T13:04:44.888169+00:00",
+  "notes": "Exact V815 actual isolated Chromium startup recovery diagnostic paths EN HTTP503, FA HTTP400 unknown validation prose. Synthetic token/password/path and private authored text absent from rendered error and downloaded redacted diagnostic JSON; injected canaries absent from browser console; allowlisted fields only. Genuine read restored on removal of fault and explicit reload, exact persisted page and SQLite unchanged. Four actual outcomes, two genuine expected beforeunload prompts only, no unhandled page errors. Two selector corrections retained, plus initial harness setup typo no product defect. No sensitive source data or production use.",
+  "last_checkpoint_utc": "2026-12-24T13:08:29.169596+00:00",
   "current_version": "V815"
 }
