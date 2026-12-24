@@ -1,5 +1,6 @@
 // Source text is the lookup key. Keep IDs, values and persisted content unchanged.
 export const editorEnglish:Record<string,string> = {
+  "حجم تصویر باید بیشتر از صفر و حداکثر ۲۴ مگابایت دودویی باشد.": "Image size must be greater than zero and at most 24 MiB.",
   "عددی در محدوده مجاز وارد کنید.": "Enter a number within the allowed range.",
   "ابتدا Hotel Context را انتخاب کنید.": "Select Hotel Context first.",
   "این صفحه به جریان دیگری تعلق دارد؛ از یک صفحهٔ مبدأ مستقل استفاده کنید.": "This page belongs to another flow. Use an independent source page.",

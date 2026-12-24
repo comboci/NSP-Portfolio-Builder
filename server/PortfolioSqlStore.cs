@@ -20,6 +20,13 @@ public sealed class RevisionConflictException(string message) : Exception(messag
 
 public sealed class PortfolioRelationalStore(PortfolioDatabase database,PortfolioAssets assets) : IPortfolioWorkspaceStore
 {
+    // The logical stored JSON limit is unchanged. Transport contains base64
+    // image bytes before pure compaction, and one supported 24 MiB image
+    // cannot fit the 16-million-character logical limit. Kestrel still bounds
+    // the whole HTTP body to 64 MiB; this separate internal cap also bounds
+    // calls made directly to the store.
+    private const int MaxCompactPayloadChars=16_000_000;
+    private const int MaxInlineTransportChars=60_000_000;
     public bool Configured => database.Configured;
 
     public async Task<bool> IsReadyAsync(CancellationToken ct)
@@ -84,7 +91,7 @@ public sealed class PortfolioRelationalStore(PortfolioDatabase database,Portfoli
     public async Task<long> SavePageAsync(PageWrite input,string actor,CancellationToken ct)
     {
         WorkspaceJson.ValidateId(input.ProjectId);WorkspaceJson.ValidateId(input.PortfolioId);WorkspaceJson.ValidateId(input.PageId);
-        if(input.ExpectedRevision<1||input.ExpectedRevision>=9_007_199_254_740_991L||string.IsNullOrWhiteSpace(input.Payload)||input.Payload.Length>16_000_000)
+        if(input.ExpectedRevision<1||input.ExpectedRevision>=9_007_199_254_740_991L||string.IsNullOrWhiteSpace(input.Payload)||input.Payload.Length>MaxInlineTransportChars)
             throw new ArgumentException("Invalid page write.");
         string title;
         CompactWorkspace compact;
@@ -96,6 +103,7 @@ public sealed class PortfolioRelationalStore(PortfolioDatabase database,Portfoli
             title=Title(Text(page,"title"),"Page");
             compact=assets.PrepareInline(input.Payload,page,ct);
         }
+        if(compact.Payload.Length>MaxCompactPayloadChars)throw new ArgumentException("Page after image compaction exceeds 16 million UTF-16 characters.");
         await using var db=await database.OpenAsync(ct);
         await using var tx=await database.BeginAsync(db,ct);
         long current;
@@ -146,8 +154,8 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
             throw new ArgumentException("Expected revision is invalid.");
         if (update.DiskOperation is { } receipt && (receipt.Length is <1 or >150 || receipt.Any(char.IsControl) || string.IsNullOrWhiteSpace(receipt)))
             throw new ArgumentException("Disk operation receipt is invalid.");
-        if (string.IsNullOrWhiteSpace(update.Payload) || update.Payload.Length > 16_000_000)
-            throw new ArgumentException("Workspace must be nonempty and <=16 million UTF-16 characters.");
+        if (string.IsNullOrWhiteSpace(update.Payload) || update.Payload.Length > MaxInlineTransportChars)
+            throw new ArgumentException("Workspace transport must be nonempty and <=60 million UTF-16 characters.");
 
         // Do all shape and ownership checks BEFORE opening a write transaction.
         if(deleteProjectId is not null)WorkspaceJson.ValidateId(deleteProjectId);
@@ -175,6 +183,7 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
             // until the locked CAS, deletion/restore and relational checks pass.
             compact=assets.PrepareInline(update.Payload,root,ct);
         }
+        if(compact.Payload.Length>MaxCompactPayloadChars)throw new ArgumentException("Workspace after image compaction exceeds 16 million UTF-16 characters.");
         await using var db=await database.OpenAsync(ct);
         await using var tx=await database.BeginAsync(db,ct);
         string? sqliteReceiptHash = null;
