@@ -1,0 +1,94 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+COMPONENT BASE 900 480 6
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release775-component-region/test.py", line 66, in <module>
+    textTool=panel.locator('[data-v13-action="add"][data-v13-type="text"]:visible');expect(textTool).to_be_enabled();textTool.click()
+                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 23209, in to_be_enabled
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 807, in to_be_enabled
+    await self._expect_impl(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 128, in _expect_impl
+    _record_soft_or_raise(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 60, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be enabled
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_enabled" with timeout 5000ms
+  - waiting for locator("[data-v16-panel=toolbox]:visible").locator("[data-v13-action=\"add\"][data-v13-type=\"text\"]:visible")
+
+Aria snapshot:
+- complementary:
+  - strong: Main menu
+  - button "Auto-hide menu" [pressed]:
+    - img "pushpin"
+  - menu:
+    - menuitem "Dashboard"
+    - menuitem "File" [expanded]
+    - menu:
+      - menuitem "Template designer"
+      - menuitem "Projects"
+    - menuitem "Actions" [expanded]
+    - menu:
+      - menuitem "Image library"
+      - menuitem "Central style library"
+      - menuitem "My components"
+      - menuitem "Work research library"
+      - menuitem "Settings and data"
+      - menuitem "Component editor"
+      - menuitem "Graphics diagnostics"
+      - menuitem "Queries"
+    - menuitem "Catalog structure" [expanded]
+    - menu:
+      - menuitem "Sections"
+- banner:
+  - strong: Portfolio Builder
+  - text: V775 Saved loopback-dev
+  - button "Language · EN ▾"
+  - button "Appearance"
+- main:
+  - text: "Component name :"
+  - textbox "Component name":
+    - /placeholder: ""
+    - text: QA Component region
+  - button "Save and return"
+  - button "Save"
+  - button "Back"
+  - heading "Hotel Grid · Design frame" [level=5]
+  - text: "Width :"
+  - button "Increase Value"
+  - button "Decrease Value"
+  - spinbutton "Width": "900.0"
+  - text: "Height :"
+  - button "Increase Value"
+  - button "Decrease Value"
+  - spinbutton "Height": "480.0"
+  - button "Save with a new name"
+  - text: You can hide slots. When you save, layer visibility is applied to its elements. Use General tools to add fixed elements.
+  - toolbar "Design tools":
+    - group: Rulers and guides
+    - group: Align
+    - group: Group and lock
+    - group: Arrange
+    - group: Transform
+    - group: Edit
+    - group
+    - group "Canvas view and navigation":
+      - button "Zoom out": −
+      - status "Canvas zoom": 100%
+      - button "Zoom in": +
+      - group
+    - button "Undo (Ctrl+Z)"
+    - button "Redo (Ctrl+Y)" [disabled]
+  - complementary "Left dock panels":
+    - button "Properties"
+    - button "Layers"
+    - button "History"
+    - button "Toolbox"
+  - article: No image selected نام هتل ★★★★★ ▾ شهر ▾ سال اجرا ▾ سیستم‌ها Block 1 mm
+  - status: "SQLite: Saved"
