@@ -2436,6 +2436,11 @@
       if(k==='shadowBlur'||k==='shadowStrength')value=cap(value,0,100);
       if(k==='borderWidth')value=cap(value,0,30);
       if(k==='cornerRadius')value=cap(value,0,200);
+      // An untouched effect control displays zero for an absent optional
+      // value. Its mirrored blur must not materialize a redundant property,
+      // make a history entry or dirty the document.
+      if(['shadowX','shadowY','shadowBlur','shadowStrength','borderWidth','cornerRadius'].includes(k)
+         && (o[k]??0)===value)return true;
     }
     if(k==='colorSource'&&value==='custom'&&o.colorSource==='template')values.color=doc.style.textColor||'#152638';
     values[k]=value;if(k==='color')values.colorSource='custom';
