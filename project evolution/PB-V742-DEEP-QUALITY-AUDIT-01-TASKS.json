@@ -1051,7 +1051,7 @@
       "id": "DQA-029",
       "mother": "M03",
       "title": "بررسی اعداد و متن ترکیبی",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1059,10 +1059,12 @@
       "batch": 6,
       "acceptance_criteria": "نمایش شمارنده و متن دو جهته؛ ID و داده تغییر نکند",
       "parent_scope_overlap": "I18N-FR-031..040",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-029-190-v779-mixed-redaction/summary.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual exact V779 Chromium from a fresh synthetic portfolio to EN/FA preview and PDF with authored mixed Persian/English text and Persian/Latin digits, A5 portrait, A3 landscape, A4 portrait, independent page writing direction and order. Zero pixel difference on all three rendered pages, exact SQLite and IDs, no page errors/native dialogs. UI numeric counters still require broader verification. The PDF script was run with actual application snapshot; headless print interception is disclosed, no OS dialog claimed."
     },
     {
       "id": "DQA-030",
@@ -5279,7 +5281,7 @@
       "id": "DQA-190",
       "mother": "M19",
       "title": "بررسی افشای اطلاعات حساس در Log و Error",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -5287,10 +5289,12 @@
       "batch": 38,
       "acceptance_criteria": "logهای مصنوعی و redaction؛ عدم ذخیره اسرار",
       "parent_scope_overlap": "I18N-FR-009,114,169,268,308",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-029-190-v779-mixed-redaction/summary.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual V779 UI and API against Office simulator: 503, 401 and JSON contract-invalid 200 bodies with synthetic password, token and internal error canaries. Product returns controlled 502, visible alert, no stale rows, none of four canaries present in response, alert or server log, subsequent valid preview returned 40 rows, SQLite exact and integrity ok. No raw tokens or credentials retained in evidence. Other error paths and at-rest protection remain open."
     },
     {
       "id": "DQA-191",
@@ -5349,7 +5353,7 @@
       "id": "DQA-193",
       "mother": "M20",
       "title": "افزودن Integration Test",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -5357,16 +5361,18 @@
       "batch": 39,
       "acceptance_criteria": "برقراری مسیر واقعی سرور/API/SQLite mock",
       "parent_scope_overlap": "I18N-FR-171..180,310",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-029-190-v779-mixed-redaction/summary.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual isolated SQLite plus real Office mock HTTP and UI; controlled failures, recovery and real query preview. Integration regression path recorded; aggregate suite coverage remains open."
     },
     {
       "id": "DQA-194",
       "mother": "M20",
       "title": "افزودن E2E Test",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -5374,16 +5380,18 @@
       "batch": 39,
       "acceptance_criteria": "سناریوی کاربر از پروژه تا خروجی و persistence",
       "parent_scope_overlap": "I18N-FR-171..180,310",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-029-190-v779-mixed-redaction/summary.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual exact V779 Chromium from a fresh synthetic portfolio to EN/FA preview and PDF with authored mixed Persian/English text and Persian/Latin digits, A5 portrait, A3 landscape, A4 portrait, independent page writing direction and order. Zero pixel difference on all three rendered pages, exact SQLite and IDs, no page errors/native dialogs. UI numeric counters still require broader verification. The PDF script was run with actual application snapshot; headless print interception is disclosed, no OS dialog claimed."
     },
     {
       "id": "DQA-195",
       "mother": "M20",
       "title": "افزودن Visual Regression Test",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -5391,10 +5399,12 @@
       "batch": 39,
       "acceptance_criteria": "تصاویر واقعی نسخه و تفاوت سنجش‌پذیر",
       "parent_scope_overlap": "I18N-FR-171..180,310",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-029-190-v779-mixed-redaction/summary.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual exact V779 Chromium from a fresh synthetic portfolio to EN/FA preview and PDF with authored mixed Persian/English text and Persian/Latin digits, A5 portrait, A3 landscape, A4 portrait, independent page writing direction and order. Zero pixel difference on all three rendered pages, exact SQLite and IDs, no page errors/native dialogs. UI numeric counters still require broader verification. The PDF script was run with actual application snapshot; headless print interception is disclosed, no OS dialog claimed."
     },
     {
       "id": "DQA-196",
