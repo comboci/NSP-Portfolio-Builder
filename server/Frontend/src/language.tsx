@@ -842,7 +842,7 @@ const words:Record<string,string>={
  "منبع": "Source",
  "وضعیت لینک و دانلود": "Link and download status",
  "پیشرفت": "Progress",
- "اقدام / Retry": "Action / Retry",
+ "اقدام / تلاش مجدد": "Action / Retry",
  "نوع سیستم / Honeywell": "System type / Honeywell",
  "ساختار": "Structure",
  "کاهش زمان کارکرد HVAC": "HVAC runtime reduction",

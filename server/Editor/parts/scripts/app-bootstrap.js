@@ -360,7 +360,7 @@ function workDownloadOpen(){
   '<button type="button" class="btn" data-work-download-report>دریافت گزارش</button>'+
   '<button type="button" class="btn" data-work-download-manifest>خروجی فهرست برای دانلودر ویندوز</button>'+
   '<span data-work-download-summary role="status"></span></div>'+
-  '<div class="work-download-tablebox"><table><thead><tr><th>شرکت / سند</th><th>منبع</th><th>وضعیت لینک و دانلود</th><th>پیشرفت</th><th>اقدام / Retry</th></tr></thead><tbody>'+renderRows()+'</tbody></table></div>'+
+  '<div class="work-download-tablebox"><table><thead><tr><th>شرکت / سند</th><th>منبع</th><th>وضعیت لینک و دانلود</th><th>پیشرفت</th><th>اقدام / تلاش مجدد</th></tr></thead><tbody>'+renderRows()+'</tbody></table></div>'+
   '<p class="work-download-hint">آبی: PDF به مرورگر تحویل شد، ذخیره روی هارد تأیید نشده. سبز: فایل PDF را واقعاً از پوشه انتخاب‌شده بررسی کردیم. زرد: دسترسی مرورگر به‌دلیل CORS/شبکه مسدود است؛ این الزاماً خرابی لینک نیست. قرمز: خطای واقعی دریافت یا اعتبارسنجی. خاکستری: صفحه ناشر/لینک غیرمستقیم. باز کردن لینک در تب جدید فایل را خودکار در پوشه ذخیره نمی‌کند. برای دانلود مستقیم در ویندوز از ابزار محلی و برای تأیید از دکمه «بررسی پوشه PDFهای محلی» استفاده کنید.</p></div>';
  document.body.appendChild(dialog);workBatchDialog=dialog;
  const scope=dialog.querySelector('[data-work-download-scope]');
