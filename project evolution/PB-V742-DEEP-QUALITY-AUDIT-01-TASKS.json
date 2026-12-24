@@ -1224,7 +1224,7 @@
       "id": "DQA-036",
       "mother": "M04",
       "title": "تست Drag and Drop",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1233,11 +1233,12 @@
       "acceptance_criteria": "درج واقعی، مختصات و جلوگیری از مقصد نامعتبر",
       "parent_scope_overlap": "I18N-FR-121..130,141..150",
       "evidence": [
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-032-038-v773-toolbox-actions/summary.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-032-038-v773-toolbox-actions/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-036-038-v781-toolbox/summary.json"
       ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual V773 Chromium project-page Toolbox 14 checks: FA line/image/Text Once/Image Once, EN shape/vector/Text Once/Image Once creation, block insertion, shape drag to measured coordinates, four exact Once undo-redo cycles, locale and reopen preserve records, protected other project exact; zero JS/native dialogs. Remaining all commands/context, invalid drag target, Once repeated-page semantics, active tool switching not yet fully verified."
+      "verification_sha": "a36d3081c8fae4f13d04537a05b308d63f246ab4",
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual V773 Chromium project-page Toolbox 14 checks: FA line/image/Text Once/Image Once, EN shape/vector/Text Once/Image Once creation, block insertion, shape drag to measured coordinates, four exact Once undo-redo cycles, locale and reopen preserve records, protected other project exact; zero JS/native dialogs. Remaining all commands/context, invalid drag target, Once repeated-page semantics, active tool switching not yet fully verified. Exact V781 real Chromium toolbox shape drag to sidebar rejected in both EN/FA with unchanged page, and valid canvas drops produced exactly one shape per operation at identical x170/y155.9259 on both locales. Unique IDs, actual reopen and protected page exact, SQLite integrity and no JS/native. This satisfies valid and invalid target and coordinate parity for tested toolbox drag flow; final full application regression remains open."
     },
     {
       "id": "DQA-037",
@@ -1265,7 +1266,7 @@
       "id": "DQA-038",
       "mother": "M04",
       "title": "تست تغییر زبان هنگام انتخاب ابزار",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1274,11 +1275,12 @@
       "acceptance_criteria": "انتخاب و حالت active بدون reset",
       "parent_scope_overlap": "I18N-FR-121..130,141..150",
       "evidence": [
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-032-038-v773-toolbox-actions/summary.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-032-038-v773-toolbox-actions/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-036-038-v781-toolbox/summary.json"
       ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual V773 Chromium project-page Toolbox 14 checks: FA line/image/Text Once/Image Once, EN shape/vector/Text Once/Image Once creation, block insertion, shape drag to measured coordinates, four exact Once undo-redo cycles, locale and reopen preserve records, protected other project exact; zero JS/native dialogs. Remaining all commands/context, invalid drag target, Once repeated-page semantics, active tool switching not yet fully verified."
+      "verification_sha": "a36d3081c8fae4f13d04537a05b308d63f246ab4",
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual V773 Chromium project-page Toolbox 14 checks: FA line/image/Text Once/Image Once, EN shape/vector/Text Once/Image Once creation, block insertion, shape drag to measured coordinates, four exact Once undo-redo cycles, locale and reopen preserve records, protected other project exact; zero JS/native dialogs. Remaining all commands/context, invalid drag target, Once repeated-page semantics, active tool switching not yet fully verified. Exact V781 real Chromium: select shape, text, line from Toolbox in EN/FA, each command creates exactly one object and selects its ID. Switch interface language immediately, same selection remains, no duplicate insertion or model change; reopen and protected independent page exact, integrity ok, no JS/native. Source tool buttons are immediate insertion/drag commands, not a persistent drawing-mode selector. This proves actual active-object/selection preservation and no reset across locale changes; other toolbox contexts and final release gate remain open."
     },
     {
       "id": "DQA-039",

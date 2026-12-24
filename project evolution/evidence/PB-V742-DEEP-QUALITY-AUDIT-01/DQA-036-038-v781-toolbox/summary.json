@@ -1,0 +1,77 @@
+{
+  "version": "V781",
+  "sourceSha": "a36d3081c8fae4f13d04537a05b308d63f246ab4",
+  "dragScope": "Exact V781 real Chromium toolbox shape drag to sidebar rejected in both EN/FA with unchanged page, and valid canvas drops produced exactly one shape per operation at identical x170/y155.9259 on both locales. Unique IDs, actual reopen and protected page exact, SQLite integrity and no JS/native. This satisfies valid and invalid target and coordinate parity for tested toolbox drag flow; final full application regression remains open.",
+  "activeScope": "Exact V781 real Chromium: select shape, text, line from Toolbox in EN/FA, each command creates exactly one object and selects its ID. Switch interface language immediately, same selection remains, no duplicate insertion or model change; reopen and protected independent page exact, integrity ok, no JS/native. Source tool buttons are immediate insertion/drag commands, not a persistent drawing-mode selector. This proves actual active-object/selection preservation and no reset across locale changes; other toolbox contexts and final release gate remain open.",
+  "drag": {
+    "version": "V781",
+    "records": [
+      {
+        "locale": "en",
+        "target": "sidebar",
+        "accepted": false,
+        "pageExact": true
+      },
+      {
+        "locale": "en",
+        "target": "canvas",
+        "accepted": true,
+        "id": "cfa71176-a417-4414-ad84-23e7d0cdab8d",
+        "x": 170,
+        "y": 155.92592592592592
+      },
+      {
+        "locale": "fa",
+        "target": "sidebar",
+        "accepted": false,
+        "pageExact": true
+      },
+      {
+        "locale": "fa",
+        "target": "canvas",
+        "accepted": true,
+        "id": "590908a9-69b8-4c2d-b6d0-e32c5e52f7a2",
+        "x": 170,
+        "y": 155.92592592592592
+      }
+    ],
+    "reopenExact": true,
+    "protectedExact": true,
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "active": {
+    "version": "V781",
+    "records": [
+      {
+        "tool": "shape",
+        "insertLocale": "en",
+        "afterSwitch": "fa",
+        "selectedId": "04f6f042-6f3a-42a0-8462-74b300132c8a",
+        "pageExact": true,
+        "uniqueInsert": true
+      },
+      {
+        "tool": "text",
+        "insertLocale": "fa",
+        "afterSwitch": "en",
+        "selectedId": "13c3c8d7-4b56-440a-b423-eac10e0893b9",
+        "pageExact": true,
+        "uniqueInsert": true
+      },
+      {
+        "tool": "line",
+        "insertLocale": "en",
+        "afterSwitch": "fa",
+        "selectedId": "0d540d5c-94f0-4385-85a1-99b870931eaf",
+        "pageExact": true,
+        "uniqueInsert": true
+      }
+    ],
+    "reopenExact": true,
+    "protectedExact": true,
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "ciStatusAtCheckpoint": "2 success; native qualification in progress"
+}
