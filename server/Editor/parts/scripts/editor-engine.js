@@ -9,6 +9,9 @@
   const fonts = ['Tahoma','Arial','Segoe UI','Vazirmatn','IRANSans','IRANSansX','Yekan Bakh','Vazir','Shabnam','Sahel','Samim','Tanha','Estedad','B Nazanin','B Mitra','B Titr','B Yekan','IranNastaliq','Noto Sans Arabic','Noto Naskh Arabic','Amiri','Calibri','Times New Roman','Verdana','Source Sans Pro','Source Sans Pro Semibold'];
   let catalogDraft=null;
   const catalogContext=c=>c?.portfolioId==='@template';
+  // NSP hotel component slots intentionally have no page-local Once semantics.
+  const nspDefinitionContext=c=>catalogContext(c)&&catalogDraft?.page?.id===c.id&&!!catalogDraft.page.nspEditorDraft;
+  const supportsOnce=c=>c?.type==='page'&&!nspDefinitionContext(c);
   const catalogChanged=()=>!!catalogDraft&&JSON.stringify(catalogDraft.page)!==catalogDraft.original;
   const key = c => JSON.stringify([state.activeWorkspaceId,c.type,c.type==='page'?(c.portfolioId||state.activePortfolioId):null,c.id]);
   const label = type => ({template:'قالب صفحه', component:'کامپوننت', page:'صفحه'}[type] || type);
@@ -1601,7 +1604,7 @@
   }
   function editor(c) {
     E.current=c;v275TrackSession(c);const r=record(c),h=history(c),off=locked(c),disabled=off?'disabled':'';
-    return '<section class="v13-editor" data-v13-editor><div class="toolbar v13-tools">'+[['text','متن'],['line','خط'],['image','تصویر'],['pageNumber','شماره صفحه'],['vectorPath','مسیر برداری']].map(a=>'<button type="button" class="btn" data-v13-action="add" data-v13-type="'+a[0]+'" '+disabled+'>+ '+a[1]+'</button>').join('')+(c.type==='page'?'<button type="button" class="btn v80-once-tool" data-v13-action="add-once" data-v13-type="text" '+disabled+ ' title="افزودن متن یک‌بار مصرف" aria-label="افزودن متن یک‌بار مصرف"><span class="v209-once-icon" data-v209-icon="text-size" aria-hidden="true"></span><span class="v209-once-count" aria-hidden="true">1</span></button><button type="button" class="btn v80-once-tool" data-v13-action="add-once" data-v13-type="image" '+disabled+' title="افزودن تصویر یک‌بار مصرف" aria-label="افزودن تصویر یک‌بار مصرف"><span class="v209-once-icon" data-v209-icon="file-media" aria-hidden="true"></span><span class="v209-once-count" aria-hidden="true">1</span></button>':'')+'<button type="button" class="btn" data-v13-action="add" data-v13-type="block" '+disabled+'>+ Region Block</button>'+v83GuideToolbar(c)+selectionTools(c)+v231ClipboardButtons(c)+v96Tools(c)+'<button class="btn" type="button" data-v13-action="undo" title="Ctrl+Z" '+(off||!h.past.length?'disabled':'')+'>واگرد تغییر صفحه</button><button class="btn" type="button" data-v13-action="redo" title="Ctrl+Y / Ctrl+Shift+Z" '+(off||!h.future.length?'disabled':'')+'>انجام مجدد</button><span class="v107-storage-feedback muted no-print" data-v107-storage role="status" aria-live="polite">'+html(v107StorageText(c))+'</span><button type="button" class="btn no-print" data-v107-retry onclick="window.V13.retryStorage?.()" '+(V.canRetryStorage?.()?'':'disabled')+'>تلاش مجدد ثبت پایگاه داده</button><button type="button" class="btn no-print" data-v107-recover onclick="window.V13.recoverBrowserConflict?.()" '+(V.canRecoverBrowserConflict?.()?'':'hidden')+'>خروجی پیش‌نویس و بازخوانی</button></div>'+v227TextToolbar(c)+'<div class="v13-editor-grid"><aside class="panel v13-inspector"><details open data-v16-pane="properties"><summary>ویژگی‌ها</summary>'+contextPropertyPanel(c)+v83GuidePanel(c)+'</details><details open data-v16-pane="layers"><summary>لایه‌ها</summary><div data-v13-layer-list>'+layerList(c)+'</div></details><details open data-v16-pane="history"><summary>تاریخچه</summary><div data-v91-history>'+historyPanel(c)+'</div></details><details open data-v16-pane="toolbox"><summary>جعبه‌ابزار</summary><div class="v220-toolbox-slot" data-v220-toolbox-slot></div></details></aside><div class="v13-canvas-scroll"><div data-v13-canvas-host>'+V.editorCanvas(c)+'</div></div></div>'+'</section>';
+    return '<section class="v13-editor" data-v13-editor><div class="toolbar v13-tools">'+[['text','متن'],['line','خط'],['image','تصویر'],['pageNumber','شماره صفحه'],['vectorPath','مسیر برداری']].map(a=>'<button type="button" class="btn" data-v13-action="add" data-v13-type="'+a[0]+'" '+disabled+'>+ '+a[1]+'</button>').join('')+(supportsOnce(c)?'<button type="button" class="btn v80-once-tool" data-v13-action="add-once" data-v13-type="text" '+disabled+ ' title="افزودن متن یک‌بار مصرف" aria-label="افزودن متن یک‌بار مصرف"><span class="v209-once-icon" data-v209-icon="text-size" aria-hidden="true"></span><span class="v209-once-count" aria-hidden="true">1</span></button><button type="button" class="btn v80-once-tool" data-v13-action="add-once" data-v13-type="image" '+disabled+' title="افزودن تصویر یک‌بار مصرف" aria-label="افزودن تصویر یک‌بار مصرف"><span class="v209-once-icon" data-v209-icon="file-media" aria-hidden="true"></span><span class="v209-once-count" aria-hidden="true">1</span></button>':'')+'<button type="button" class="btn" data-v13-action="add" data-v13-type="block" '+disabled+'>+ Region Block</button>'+v83GuideToolbar(c)+selectionTools(c)+v231ClipboardButtons(c)+v96Tools(c)+'<button class="btn" type="button" data-v13-action="undo" title="Ctrl+Z" '+(off||!h.past.length?'disabled':'')+'>واگرد تغییر صفحه</button><button class="btn" type="button" data-v13-action="redo" title="Ctrl+Y / Ctrl+Shift+Z" '+(off||!h.future.length?'disabled':'')+'>انجام مجدد</button><span class="v107-storage-feedback muted no-print" data-v107-storage role="status" aria-live="polite">'+html(v107StorageText(c))+'</span><button type="button" class="btn no-print" data-v107-retry onclick="window.V13.retryStorage?.()" '+(V.canRetryStorage?.()?'':'disabled')+'>تلاش مجدد ثبت پایگاه داده</button><button type="button" class="btn no-print" data-v107-recover onclick="window.V13.recoverBrowserConflict?.()" '+(V.canRecoverBrowserConflict?.()?'':'hidden')+'>خروجی پیش‌نویس و بازخوانی</button></div>'+v227TextToolbar(c)+'<div class="v13-editor-grid"><aside class="panel v13-inspector"><details open data-v16-pane="properties"><summary>ویژگی‌ها</summary>'+contextPropertyPanel(c)+v83GuidePanel(c)+'</details><details open data-v16-pane="layers"><summary>لایه‌ها</summary><div data-v13-layer-list>'+layerList(c)+'</div></details><details open data-v16-pane="history"><summary>تاریخچه</summary><div data-v91-history>'+historyPanel(c)+'</div></details><details open data-v16-pane="toolbox"><summary>جعبه‌ابزار</summary><div class="v220-toolbox-slot" data-v220-toolbox-slot></div></details></aside><div class="v13-canvas-scroll"><div data-v13-canvas-host>'+V.editorCanvas(c)+'</div></div></div>'+'</section>';
   }
   visualOpenPage=function(id){
     if(!(state.pages||[]).some(p=>p.id===id)||!finishInlineForDurableAction())return false;
@@ -2067,7 +2070,7 @@
     }
     const durableCustom=type==='custom'&&c.type==='page'&&!catalogContext(c);
     if(durableCustom&&!v329CanMutate())return false;
-    if(extra?.once===true&&(c.type!=='page'||!['text','image'].includes(type)))return false;
+    if(extra?.once===true&&(!supportsOnce(c)||!['text','image'].includes(type)))return false;
     const current=currentObject(c);let parent=type!=='pageNumber'&&!drop&&current?.type==='block'&&ownObject(c,current)?current:null;
     if(parent&&objectLocked(c,parent))return false;
     const before=objectSnapshot(c),doc=documentFor(c),size={w:type==='block'?280:type==='pageNumber'?62:type==='circle'?110:220,h:type==='block'?210:type==='pageNumber'?32:type==='line'?1:type==='circle'?110:type==='image'?150:75};
@@ -2540,6 +2543,9 @@
     }
     const source=copy(v231Clipboard.objects);
     if(!source.length)return false;
+    if(nspDefinitionContext(c)&&source.some(o=>o.once===true)){
+      alert(document.body.lang==='en'?'Once objects belong to pages and cannot be pasted into an NSP component definition.':'عنصر یک‌بار مصرف متعلق به صفحه است و در تعریف کامپوننت NSP قابل چسباندن نیست.');return false;
+    }
     if((c.portfolioId||state.activePortfolioId)!==v231Clipboard.portfolioId&&source.some(o=>o.nspBinding||o.type==='nspComponent')){
       alert('این عنصر به دادهٔ پورتفولیو مبدأ وابسته است؛ در پورتفولیو مقصد عنصر تازه ایجاد کنید.');return false;
     }
@@ -3453,7 +3459,7 @@
     if(action==='toggle-layer-visible'){const layer=resolveLayer(c,id);if(layer)layerProperty(c,id,'visible',layer.visible===false,null,false);return;}
     if(action==='toggle-object-visible'){toggleObjectVisible(c,id);return;}
     if(action==='add'){add(c,b.dataset.v13Type);return;}
-    if(action==='add-once'){if(c.type==='page'&&['text','image'].includes(b.dataset.v13Type))add(c,b.dataset.v13Type,{once:true});return;}
+    if(action==='add-once'){if(supportsOnce(c)&&['text','image'].includes(b.dataset.v13Type))add(c,b.dataset.v13Type,{once:true});return;}
     if(action==='choose-object-image'){chooseObjectImage(c);return;}
     if(action==='clear-object-image'){
       const o=currentObject(c);

@@ -345,7 +345,10 @@
   const def={id:asCopy?uid():c.targetId,nspBase:c.base,nspStatus:(c.creating||asCopy)?'published':c.status,nspVersion:(c.creating||asCopy)?1:c.version+1};
   try{
    const previous=(c.creating||asCopy)?null:lookup(c.sourceId);
-   const next=revisions.withRevision(shape(def,c.width,c.height,V.resolvePage(pg).objects,name),previous);
+   const resolved=V.resolvePage(pg).objects;
+   // Refuse a recovered/foreign draft with page-only Once objects instead of silently stripping the flag.
+   if(resolved.some(o=>o.once===true))throw Error(document.body.lang==='en'?'Once objects belong to pages. Remove them from this NSP component definition before saving.':'عنصر یک‌بار مصرف متعلق به صفحه است؛ پیش از ذخیره آن را از تعریف کامپوننت NSP حذف کنید.');
+   const next=revisions.withRevision(shape(def,c.width,c.height,resolved,name),previous);
    if(!await write(existing().filter(o=>o.id!==def.id).concat(next)))return false;
    return await v329AfterCommit(owner,async()=>{
     if(current()!==pg||pg.nspEditorDraft!==c)return false;
