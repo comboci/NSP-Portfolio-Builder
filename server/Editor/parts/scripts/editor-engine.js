@@ -2320,7 +2320,17 @@
     if(best)d.ge04Hits.push({axis:best.k,value:best.value,kind:best.kind});
     return best?.candidate||null;
   }
+  // Enter commits a mirrored numeric control; replacing its inspector may
+  // synchronously emit Blur/change from that same control. Treat it as one
+  // transaction and ignore stale/reentrant events, not a second edit.
+  let commonPropertyCommitActive=false;
   function applyCommonProperty(c,control){
+    if(commonPropertyCommitActive||!control.isConnected)return;
+    commonPropertyCommitActive=true;
+    try{return applyCommonPropertyCore(c,control);}
+    finally{commonPropertyCommitActive=false;}
+  }
+  function applyCommonPropertyCore(c,control){
     const list=selectedObjects(c),k=control.dataset.v13MultiProperty;
     if(list.length<2||selectionBlocked(c,list)||list.some(o=>!ownObject(c,o)))return;
     const field=commonPropertyFields(c,list).find(f=>f.key===k);
@@ -2332,6 +2342,7 @@
       value=control.valueAsNumber;
     }else if(field.type==='boolean')value=value==='true';
     if(field.type==='color'&&!/^#[0-9a-f]{6}$/i.test(value))return;
+    if(list.every(o=>field.value(o)===value))return;
     const before=objectSnapshot(c),doc=documentFor(c);
     // Parent transforms can move or scale descendants. Process parents first, then
     // resolve selected descendants against their new bounds before changing them.
@@ -2358,7 +2369,7 @@
     before.__v96Title='ویرایش گروهی · '+field.title;
     const saved=commit(c,before,false);
     const panel=control.closest('.object-inspector');
-    if(panel?.isConnected)panel.outerHTML=multiPropertyPanel(c);
+    if(panel?.isConnected&&E.current&&key(E.current)===key(c))panel.outerHTML=multiPropertyPanel(c);
     if(saved&&c.type==='page'&&!catalogContext(c)&&
       ['w','h','fontFamily','fontSize','fontWeight','fontStyle','styleId','textAlign','verticalAlign','direction','wordSpacing','latinTracking','baselineStep'].includes(k))
       list.filter(o=>o.type==='text').forEach(o=>V.textFlow?.schedule?.(c,o.id));
