@@ -20,7 +20,7 @@
     "product_findings": 77,
     "product_fixed": 77,
     "product_verified": 77,
-    "test_harness_fixes": 95,
+    "test_harness_fixes": 96,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-189/190 broader user-input display and server redaction",
+  "current_task": "DQA-196/197 mixed seed simulation batch two with retained heap/DOM metrics",
   "CI": {
     "last_verified_run": 51569640514,
     "last_verified_sha": "ee3defd570b4bd2e284b2db28616f58c53e01b33",
@@ -61,9 +61,9 @@
     "status": "success"
   },
   "disk": {
-    "free_bytes": 7662022656
+    "free_bytes": 7652548608
   },
-  "notes": "Exact V815 actual isolated Chromium product input and rendering: Manager creates synthetic mixed-language project name with inert markup-like text; exact SQLite name and literal rendered display, no element parse, script execution or canary requests. Authenticated Reader sees same exact name as text in EN/FA with no mutation. Public image file chooser uploads valid PNG with markup-like filename, literal EN/FA display and exact stored name, no parsed element or canary; original file download SHA exact, reload same. Seven recorded rows including one repeated positive control; six new actual scenarios, SQLite integrity healthy. No product fix, no unexpected native dialog/unhandled page error. No third-party target or external communication.",
-  "last_checkpoint_utc": "2026-12-24T13:14:30.739362+00:00",
+  "notes": "Exact V815 independent Chromium mixed simulation batch: 100 unique seeds 815000–815099, 542 verified actual operations. Each seed inserts random Text/Image/Line/Block (including Once), optional locale change, Undo/Redo/Undo and optional panel switch with exact persisted page state and independent protected project page checked after each action. Initial 11 completed seeds preserved; next seed pointer click on covered Toolbox failed under open Properties flyout. Harness explicitly dismisses/activates correct visible tool and resumes from 815011 through 815099 with no duplicate counting; corrected second process integrity_check ok, no unhandled page errors/native dialogs. CDP DOM counters sampled raw (not retained after GC; no leak conclusion). Broader M20 acceptance remains open and 1000 newer seed target not complete. No product fix, one harness correction.",
+  "last_checkpoint_utc": "2026-12-24T13:24:54.727110+00:00",
   "current_version": "V815"
 }
