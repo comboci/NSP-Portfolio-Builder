@@ -1,0 +1,19 @@
+{
+  "version": "V816",
+  "sourceSHA": "4d04105ff958b0295e01e45a4528ef49ce6be859",
+  "previousSHA": "b8d9de25e1f80d280ac3ed28e7d4aeb60af71f95",
+  "baselineSHA": "f922d911a9d18ee91121bc8e3695cde477cfa3c2",
+  "result": "Exact V815 browser showed Data Tray overlapping sidebar (38 of 270 real pointer actionability trials across EN/FA, default and max tray, three desktop sizes). Legacy fixed inset spans full viewport and intercepts sidebar. V816 shares actual React Sider width for pinned/compact/peek and zeros for top/mobile, uses physical locale-aware inset within React scope only. Same 270 pointer trials pass, 18 actual layout/hover/mobile transitions pass, 18 populated tray selections/context-menu dismissals pass across EN/FA and three resolutions. Actual formerly blocked Sections route clicked successfully; protected independent page and persisted current page retained, SQLite integrity passes. Build 0 errors/warnings; 134 Node + 10 native tests, language audit 0. No document/PDF/storage source changes; PDF behavior on V816 not yet independently exercised. V815 numerical 1000 unique seeds/9456 operations remains exact-V815 witness, not V816 full regression. DQA197 one-hour continuous separate run started on V816; broad DQA110/196/198/200 remain open.",
+  "before_trials": 270,
+  "before_failed": 38,
+  "after_trials": 270,
+  "after_failed": 0,
+  "layout_passed": 18,
+  "populated_passed": 18,
+  "actualSectionNavigation": true,
+  "CI": {
+    "last_verified": 51585883298,
+    "version": "V815",
+    "status": "V816_NOT_RUN_AT_CHECKPOINT"
+  }
+}

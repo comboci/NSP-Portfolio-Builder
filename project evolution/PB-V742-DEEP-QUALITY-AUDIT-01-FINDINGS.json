@@ -2702,6 +2702,47 @@
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F077-v815-large-media-atomic/media-large-atomic-test.py",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F078",
+      "related_tasks": [
+        "DQA-030",
+        "DQA-033",
+        "DQA-041",
+        "DQA-042",
+        "DQA-045",
+        "DQA-046",
+        "DQA-049",
+        "DQA-110",
+        "DQA-154",
+        "DQA-180",
+        "DQA-253"
+      ],
+      "version": "V815",
+      "source_sha": "f922d911a9d18ee91121bc8e3695cde477cfa3c2",
+      "file_line": [
+        "server/Editor/parts/styles/nsp-tray.css:18",
+        "server/Frontend/src/PortfolioApp.tsx:221-240",
+        "server/Frontend/src/portfolio.css:239-245"
+      ],
+      "expected": "Fixed tray occupies workspace, never intercepts sidebar commands.",
+      "observed": "Actual 38 of 270 pointer trials intercepted by tray; both locales, default and max tray.",
+      "root_cause": "Legacy fixed viewport-wide inset ignorning actual React Sider width and location.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F078-v816-tray-navigation-overlap/before-tray-sidebar-overlap.json",
+      "repair_description": "Shared actual Sider width via CSS property, physical language-aware inset, reset for Top and mobile.",
+      "fix_commit_sha": "4d04105ff958b0295e01e45a4528ef49ce6be859",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V816",
+        "sha": "4d04105ff958b0295e01e45a4528ef49ce6be859",
+        "result": "Exact V815 browser showed Data Tray overlapping sidebar (38 of 270 real pointer actionability trials across EN/FA, default and max tray, three desktop sizes). Legacy fixed inset spans full viewport and intercepts sidebar. V816 shares actual React Sider width for pinned/compact/peek and zeros for top/mobile, uses physical locale-aware inset within React scope only. Same 270 pointer trials pass, 18 actual layout/hover/mobile transitions pass, 18 populated tray selections/context-menu dismissals pass across EN/FA and three resolutions. Actual formerly blocked Sections route clicked successfully; protected independent page and persisted current page retained, SQLite integrity passes. Build 0 errors/warnings; 134 Node + 10 native tests, language audit 0. No document/PDF/storage source changes; PDF behavior on V816 not yet independently exercised. V815 numerical 1000 unique seeds/9456 operations remains exact-V815 witness, not V816 full regression. DQA197 one-hour continuous separate run started on V816; broad DQA110/196/198/200 remain open."
+      },
+      "regression": "Exact V815 browser showed Data Tray overlapping sidebar (38 of 270 real pointer actionability trials across EN/FA, default and max tray, three desktop sizes). Legacy fixed inset spans full viewport and intercepts sidebar. V816 shares actual React Sider width for pinned/compact/peek and zeros for top/mobile, uses physical locale-aware inset within React scope only. Same 270 pointer trials pass, 18 actual layout/hover/mobile transitions pass, 18 populated tray selections/context-menu dismissals pass across EN/FA and three resolutions. Actual formerly blocked Sections route clicked successfully; protected independent page and persisted current page retained, SQLite integrity passes. Build 0 errors/warnings; 134 Node + 10 native tests, language audit 0. No document/PDF/storage source changes; PDF behavior on V816 not yet independently exercised. V815 numerical 1000 unique seeds/9456 operations remains exact-V815 witness, not V816 full regression. DQA197 one-hour continuous separate run started on V816; broad DQA110/196/198/200 remain open.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F078-v816-tray-navigation-overlap/before-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
