@@ -1,0 +1,542 @@
+{
+  "sourceSHA": "0e00be83a2b7b02579fb3fa2f96c9ca11307bba1",
+  "baselineSHA": "3e7bb8d35f3ff7071d25e8ec4c18ea3bd9918684",
+  "version": "V801",
+  "result": "V800 inherited F061 one-command marker consumption; EN/FA actual two-click Apply after staged gap7 / invalid columns0 wrote one PUT each, revision+1, gap4→7, columns2. V801 keeps marker until explicit valid numeric edit. Both trusted clicks and a third repeat rejected with zero writes, revision/payload/SQLite stable. Explicit correction writes once and exact Undo/Redo. 6 primary + 78 related browser regressions (alignment16/grid46/member16), Build0, Node144, language0. First fixture click listener at outer document did not observe ShadowRoot; corrected capture on real root and repeated actual baseline; no duplicate counting. Baseline reset explicitly corrects prior invalid drafts under new semantics.",
+  "before": {
+    "version": "V800",
+    "rows": [
+      {
+        "lang": "en",
+        "kind": "invalidDoubleClick",
+        "pageExact": false,
+        "sqliteExact": false,
+        "revisionBefore": {
+          "PageRevision": 5
+        },
+        "revisionAfter": {
+          "PageRevision": 6
+        },
+        "writes": [
+          {
+            "method": "PUT",
+            "url": "http://127.0.0.1:19244/api/v1/pages"
+          }
+        ],
+        "clicks": [
+          {
+            "trusted": true,
+            "detail": 1,
+            "at": 11743.700000000186,
+            "path": [
+              {
+                "tag": "BUTTON",
+                "action": "apply",
+                "cls": "btn",
+                "text": "Apply all"
+              },
+              {
+                "tag": "DETAILS",
+                "action": null,
+                "cls": "ge06-panel no-print",
+                "text": null
+              },
+              {
+                "tag": "SECTION",
+                "action": null,
+                "cls": "object-property-grid",
+                "text": null
+              },
+              {
+                "tag": "DIV",
+                "action": null,
+                "cls": "object-inspector",
+                "text": null
+              },
+              {
+                "tag": "DIV",
+                "action": null,
+                "cls": "v13-inspector v16-panel-body",
+                "text": null
+              }
+            ]
+          },
+          {
+            "trusted": true,
+            "detail": 2,
+            "at": 12906.600000000093,
+            "path": [
+              {
+                "tag": "BUTTON",
+                "action": "apply",
+                "cls": "btn",
+                "text": "اعمال یکجا"
+              },
+              {
+                "tag": "DETAILS",
+                "action": null,
+                "cls": "ge06-panel no-print",
+                "text": null
+              },
+              {
+                "tag": "SECTION",
+                "action": null,
+                "cls": "object-property-grid",
+                "text": null
+              },
+              {
+                "tag": "DIV",
+                "action": null,
+                "cls": "object-inspector",
+                "text": null
+              },
+              {
+                "tag": "DIV",
+                "action": null,
+                "cls": "v13-inspector v16-panel-body",
+                "text": null
+              }
+            ]
+          }
+        ],
+        "config": {
+          "mode": "grid",
+          "padding": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "gap": 7,
+          "rowGap": 8,
+          "columnGap": 8,
+          "columns": 2,
+          "align": "start",
+          "justify": "start"
+        }
+      },
+      {
+        "lang": "en",
+        "kind": "positiveExplicitCorrection",
+        "config": {
+          "mode": "grid",
+          "padding": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "gap": 7,
+          "rowGap": 8,
+          "columnGap": 8,
+          "columns": 3,
+          "align": "start",
+          "justify": "start"
+        }
+      },
+      {
+        "lang": "fa",
+        "kind": "invalidDoubleClick",
+        "pageExact": false,
+        "sqliteExact": false,
+        "revisionBefore": {
+          "PageRevision": 8
+        },
+        "revisionAfter": {
+          "PageRevision": 9
+        },
+        "writes": [
+          {
+            "method": "PUT",
+            "url": "http://127.0.0.1:19244/api/v1/pages"
+          }
+        ],
+        "clicks": [
+          {
+            "trusted": true,
+            "detail": 1,
+            "at": 17801.700000000186,
+            "path": [
+              {
+                "tag": "BUTTON",
+                "action": "apply",
+                "cls": "btn",
+                "text": "اعمال یکجا"
+              },
+              {
+                "tag": "DETAILS",
+                "action": null,
+                "cls": "ge06-panel no-print",
+                "text": null
+              },
+              {
+                "tag": "SECTION",
+                "action": null,
+                "cls": "object-property-grid",
+                "text": null
+              },
+              {
+                "tag": "DIV",
+                "action": null,
+                "cls": "object-inspector",
+                "text": null
+              },
+              {
+                "tag": "DIV",
+                "action": null,
+                "cls": "v13-inspector v16-panel-body",
+                "text": null
+              }
+            ]
+          },
+          {
+            "trusted": true,
+            "detail": 2,
+            "at": 18538.80000000028,
+            "path": [
+              {
+                "tag": "BUTTON",
+                "action": "apply",
+                "cls": "btn",
+                "text": "اعمال یکجا"
+              },
+              {
+                "tag": "DETAILS",
+                "action": null,
+                "cls": "ge06-panel no-print",
+                "text": null
+              },
+              {
+                "tag": "SECTION",
+                "action": null,
+                "cls": "object-property-grid",
+                "text": null
+              },
+              {
+                "tag": "DIV",
+                "action": null,
+                "cls": "object-inspector",
+                "text": null
+              },
+              {
+                "tag": "DIV",
+                "action": null,
+                "cls": "v13-inspector v16-panel-body",
+                "text": null
+              }
+            ]
+          }
+        ],
+        "config": {
+          "mode": "grid",
+          "padding": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "gap": 7,
+          "rowGap": 8,
+          "columnGap": 8,
+          "columns": 2,
+          "align": "start",
+          "justify": "start"
+        }
+      },
+      {
+        "lang": "fa",
+        "kind": "positiveExplicitCorrection",
+        "config": {
+          "mode": "grid",
+          "padding": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "gap": 7,
+          "rowGap": 8,
+          "columnGap": 8,
+          "columns": 3,
+          "align": "start",
+          "justify": "start"
+        }
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "after": {
+    "version": "V801",
+    "rows": [
+      {
+        "lang": "en",
+        "kind": "invalidDoubleClick",
+        "pageExact": true,
+        "sqliteExact": true,
+        "revisionBefore": {
+          "PageRevision": 5
+        },
+        "revisionAfter": {
+          "PageRevision": 5
+        },
+        "writes": [],
+        "clicks": [
+          {
+            "trusted": true,
+            "detail": 1,
+            "at": 12298.200000000186,
+            "path": [
+              {
+                "tag": "BUTTON",
+                "action": "apply",
+                "cls": "btn",
+                "text": "Apply all"
+              },
+              {
+                "tag": "DETAILS",
+                "action": null,
+                "cls": "ge06-panel no-print",
+                "text": null
+              },
+              {
+                "tag": "SECTION",
+                "action": null,
+                "cls": "object-property-grid",
+                "text": null
+              },
+              {
+                "tag": "DIV",
+                "action": null,
+                "cls": "object-inspector",
+                "text": null
+              },
+              {
+                "tag": "DIV",
+                "action": null,
+                "cls": "v13-inspector v16-panel-body",
+                "text": null
+              }
+            ]
+          },
+          {
+            "trusted": true,
+            "detail": 2,
+            "at": 12400.899999999907,
+            "path": [
+              {
+                "tag": "BUTTON",
+                "action": "apply",
+                "cls": "btn",
+                "text": "Apply all"
+              },
+              {
+                "tag": "DETAILS",
+                "action": null,
+                "cls": "ge06-panel no-print",
+                "text": null
+              },
+              {
+                "tag": "SECTION",
+                "action": null,
+                "cls": "object-property-grid",
+                "text": null
+              },
+              {
+                "tag": "DIV",
+                "action": null,
+                "cls": "object-inspector",
+                "text": null
+              },
+              {
+                "tag": "DIV",
+                "action": null,
+                "cls": "v13-inspector v16-panel-body",
+                "text": null
+              }
+            ]
+          }
+        ],
+        "config": {
+          "mode": "grid",
+          "padding": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "gap": 4,
+          "rowGap": 8,
+          "columnGap": 8,
+          "columns": 2,
+          "align": "start",
+          "justify": "start"
+        }
+      },
+      {
+        "lang": "en",
+        "kind": "repeatWithoutCorrection",
+        "pageExact": true,
+        "sqliteExact": true
+      },
+      {
+        "lang": "en",
+        "kind": "positiveExplicitCorrection",
+        "config": {
+          "mode": "grid",
+          "padding": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "gap": 7,
+          "rowGap": 8,
+          "columnGap": 8,
+          "columns": 3,
+          "align": "start",
+          "justify": "start"
+        },
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "kind": "invalidDoubleClick",
+        "pageExact": true,
+        "sqliteExact": true,
+        "revisionBefore": {
+          "PageRevision": 9
+        },
+        "revisionAfter": {
+          "PageRevision": 9
+        },
+        "writes": [],
+        "clicks": [
+          {
+            "trusted": true,
+            "detail": 1,
+            "at": 19138.899999999907,
+            "path": [
+              {
+                "tag": "BUTTON",
+                "action": "apply",
+                "cls": "btn",
+                "text": "اعمال یکجا"
+              },
+              {
+                "tag": "DETAILS",
+                "action": null,
+                "cls": "ge06-panel no-print",
+                "text": null
+              },
+              {
+                "tag": "SECTION",
+                "action": null,
+                "cls": "object-property-grid",
+                "text": null
+              },
+              {
+                "tag": "DIV",
+                "action": null,
+                "cls": "object-inspector",
+                "text": null
+              },
+              {
+                "tag": "DIV",
+                "action": null,
+                "cls": "v13-inspector v16-panel-body",
+                "text": null
+              }
+            ]
+          },
+          {
+            "trusted": true,
+            "detail": 2,
+            "at": 19224.799999999814,
+            "path": [
+              {
+                "tag": "BUTTON",
+                "action": "apply",
+                "cls": "btn",
+                "text": "اعمال یکجا"
+              },
+              {
+                "tag": "DETAILS",
+                "action": null,
+                "cls": "ge06-panel no-print",
+                "text": null
+              },
+              {
+                "tag": "SECTION",
+                "action": null,
+                "cls": "object-property-grid",
+                "text": null
+              },
+              {
+                "tag": "DIV",
+                "action": null,
+                "cls": "object-inspector",
+                "text": null
+              },
+              {
+                "tag": "DIV",
+                "action": null,
+                "cls": "v13-inspector v16-panel-body",
+                "text": null
+              }
+            ]
+          }
+        ],
+        "config": {
+          "mode": "grid",
+          "padding": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "gap": 4,
+          "rowGap": 8,
+          "columnGap": 8,
+          "columns": 2,
+          "align": "start",
+          "justify": "start"
+        }
+      },
+      {
+        "lang": "fa",
+        "kind": "repeatWithoutCorrection",
+        "pageExact": true,
+        "sqliteExact": true
+      },
+      {
+        "lang": "fa",
+        "kind": "positiveExplicitCorrection",
+        "config": {
+          "mode": "grid",
+          "padding": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "gap": 7,
+          "rowGap": 8,
+          "columnGap": 8,
+          "columns": 3,
+          "align": "start",
+          "justify": "start"
+        },
+        "undoRedoExact": true
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "shared_regressions": {
+    "alignment-gap": 16,
+    "autolayout-columns": 46,
+    "autolayout-member-limits": 16
+  },
+  "overall_browser_outcomes": 84
+}

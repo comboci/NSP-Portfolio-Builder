@@ -2137,6 +2137,74 @@
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F061-v799-autolayout-numerics/after-test.py",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F062",
+      "related_tasks": [
+        "DQA-079",
+        "DQA-052",
+        "DQA-058",
+        "DQA-237"
+      ],
+      "version": "V799",
+      "source_sha": "bb76bfa2de6c35ab5f38f1b3147eb2d19a3addf9",
+      "file_line": [
+        "server/Frontend/src/legacy-surface.tsx:254",
+        "server/Editor/parts/scripts/editor-engine.js:391"
+      ],
+      "expected": "Invalid raw gap blocks distribution without mutation; valid blank/zero preserved.",
+      "observed": "Negative -1 clamped to 0 and silently moved three shapes in EN and FA.",
+      "root_cause": "Ant numeric clamping preceded native bounded gap validator.",
+      "reproduction": "Select three shapes, enter -1 or 501 in Align/Distribute spacing, click horizontal distribution.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F062-v800-alignment-gap/before-alignment-gap-proof.json",
+      "repair_description": "Raw bounded draft; distinguish blank automatic, zero and invalid; reject distribution before geometry.",
+      "fix_commit_sha": "3e7bb8d35f3ff7071d25e8ec4c18ea3bd9918684",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V800",
+        "sha": "3e7bb8d35f3ff7071d25e8ec4c18ea3bd9918684",
+        "result": "V799 accepted negative spacing as clamped zero in EN/FA and updated 3 shapes and SQLite; 501 stayed unchanged due to geometry rather than explicit range feedback; blank automatic is valid. V800 raw bounded numeric draft plus rejection marker on distribute command; invalid blur/Enter and 501 rejected with localized messages and exact payload/SQLite; zero/blank/fixed spacing valid. 16 primary + 216 shared real regressions, Build0, Node144, language0. Separate preexisting repeated Auto Layout apply defect exposed on V800, tracked F063 and repaired V801 before either commit was published."
+      },
+      "regression": "V799 accepted negative spacing as clamped zero in EN/FA and updated 3 shapes and SQLite; 501 stayed unchanged due to geometry rather than explicit range feedback; blank automatic is valid. V800 raw bounded numeric draft plus rejection marker on distribute command; invalid blur/Enter and 501 rejected with localized messages and exact payload/SQLite; zero/blank/fixed spacing valid. 16 primary + 216 shared real regressions, Build0, Node144, language0. Separate preexisting repeated Auto Layout apply defect exposed on V800, tracked F063 and repaired V801 before either commit was published.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F062-v800-alignment-gap/after-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F063",
+      "related_tasks": [
+        "DQA-138",
+        "DQA-160",
+        "DQA-058",
+        "DQA-238"
+      ],
+      "version": "V800",
+      "source_sha": "3e7bb8d35f3ff7071d25e8ec4c18ea3bd9918684",
+      "file_line": [
+        "server/Editor/parts/fragments/editor-inspector.js:290",
+        "server/Frontend/src/legacy-surface.tsx:289"
+      ],
+      "expected": "Invalid draft remains rejected until actual valid edit.",
+      "observed": "Two genuine clicks cause one unintended PUT and revision increment in EN/FA; gap saved 7 instead of 4.",
+      "root_cause": "First rejected command deleted marker while sibling draft remained staged.",
+      "reproduction": "Saved columns2/gap4; stage gap7, invalid columns0, double-click Apply.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F063-v801-layout-repeat/before-autolayout-columns-proof.json",
+      "repair_description": "Retain rejection marker through repeated command; valid numeric input explicitly clears old rejection.",
+      "fix_commit_sha": "0e00be83a2b7b02579fb3fa2f96c9ca11307bba1",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V801",
+        "sha": "0e00be83a2b7b02579fb3fa2f96c9ca11307bba1",
+        "result": "V800 inherited F061 one-command marker consumption; EN/FA actual two-click Apply after staged gap7 / invalid columns0 wrote one PUT each, revision+1, gap4→7, columns2. V801 keeps marker until explicit valid numeric edit. Both trusted clicks and a third repeat rejected with zero writes, revision/payload/SQLite stable. Explicit correction writes once and exact Undo/Redo. 6 primary + 78 related browser regressions (alignment16/grid46/member16), Build0, Node144, language0. First fixture click listener at outer document did not observe ShadowRoot; corrected capture on real root and repeated actual baseline; no duplicate counting. Baseline reset explicitly corrects prior invalid drafts under new semantics."
+      },
+      "regression": "V800 inherited F061 one-command marker consumption; EN/FA actual two-click Apply after staged gap7 / invalid columns0 wrote one PUT each, revision+1, gap4→7, columns2. V801 keeps marker until explicit valid numeric edit. Both trusted clicks and a third repeat rejected with zero writes, revision/payload/SQLite stable. Explicit correction writes once and exact Undo/Redo. 6 primary + 78 related browser regressions (alignment16/grid46/member16), Build0, Node144, language0. First fixture click listener at outer document did not observe ShadowRoot; corrected capture on real root and repeated actual baseline; no duplicate counting. Baseline reset explicitly corrects prior invalid drafts under new semantics.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F063-v801-layout-repeat/after-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

@@ -1,0 +1,57 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+ALIGN GAP {'lang': 'en', 'raw': '-1', 'entered': '-1', 'pageExact': False, 'sqliteExact': False, 'beforeXs': [70, 200, 350], 'afterXs': [70, 130, 190], 'warning': ['Spacing (mm; leave blank for automatic distribution) ']}
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261224/rerun-v799-alignment-gap/test.py", line 133, in <module>
+    reset();before=page_at();h=dbhash();d=open_align();f=gap(d);f.fill(raw);entered=f.input_value();dist(d).click();p.locator('[data-pb-storage-state=saved]').wait_for();p.wait_for_timeout(200)
+    ^^^^^^^
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261224/rerun-v799-alignment-gap/test.py", line 128, in reset
+    for oid,x in zip(ids,[70,200,350]):set_num(oid,'x',x)
+                                       ^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261224/rerun-v799-alignment-gap/test.py", line 103, in set_num
+    choose_layer(oid);p.mouse.move(1100,550);p.keyboard.press('Escape');d=props();f=field(d,key);expect(f).to_be_visible();f.fill(str(value));f.press('Enter');f.press('Tab');p.locator('[data-pb-storage-state=saved]').wait_for()
+    ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261224/rerun-v799-alignment-gap/test.py", line 91, in choose_layer
+    expect(row).to_have_count(1);row.click(modifiers=['Control'] if add else [])
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 17876, in click
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_locator.py", line 165, in click
+    return await self._frame._click(self._selector, strict=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 593, in _click
+    await self._channel.send("click", self._timeout, locals_to_params(locals()))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator("[data-v16-panel=layers]").locator("[data-v13-action=select-object][data-v13-id*=\"584e8080-6e31-4dab-b722-49af2106a11e\"]:visible")
+    - locator resolved to <button type="button" class="v20-object-select" data-v13-action="select-object" data-v13-id="["page","82ff487e-3a9c-40cb-89f8-6d71d8fe44df","584e8080-6e31-4dab-b722-49af2106a11e"]">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="v284-menu-body">…</div> from <div role="toolbar" data-v18-ready="true" data-v284-mounted="1" data-v284-layout="ltr" data-v219-installed="1" aria-label="Design tools" class="toolbar v13-tools v284-toolbar">…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="v284-menu-body">…</div> from <div role="toolbar" data-v18-ready="true" data-v284-mounted="1" data-v284-layout="ltr" data-v219-installed="1" aria-label="Design tools" class="toolbar v13-tools v284-toolbar">…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    19 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div class="v284-menu-body">…</div> from <div role="toolbar" data-v18-ready="true" data-v284-mounted="1" data-v284-layout="ltr" data-v219-installed="1" aria-label="Design tools" class="toolbar v13-tools v284-toolbar">…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
