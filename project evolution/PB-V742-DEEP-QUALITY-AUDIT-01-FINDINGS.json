@@ -1319,6 +1319,40 @@
       "fix_commit_sha": "28023300448cf87076bedb999b36aaa0ff26cfc5",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F038",
+      "related_tasks": [
+        "DQA-030",
+        "DQA-051",
+        "DQA-090",
+        "DQA-212"
+      ],
+      "version": "V777",
+      "source_sha": "28023300448cf87076bedb999b36aaa0ff26cfc5",
+      "file_line": [
+        "server/Editor/parts/fragments/editor-inspector.js:381-387",
+        "server/Frontend/src/legacy-surface.tsx:55-93,270-280"
+      ],
+      "expected": "Proven generated names displayed in interface language in editable inspector without mutating canonical name; authored names preserved.",
+      "observed": "English heading New text, editable name Persian.",
+      "root_cause": "Inspector input emitted raw stored name without existing ID-bound system alias metadata.",
+      "reproduction": "Create fresh text, inspect General in EN/FA/EN and read SQLite marker.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F038-v778-object-name/pb-release777-object-name-object-name-proof.json",
+      "repair_description": "Emit provenance-validated alias metadata; controlled marked input derives display and uses existing canonical edit path.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F038-v778-object-name/pb-release777-object-name-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V778",
+        "sha": "94735c214bde44802746c04b1f2c1f893f047c60",
+        "result": "Actual fresh V777 text object id-bound generated name marker, correct EN heading but visible editable name Persian. V778 renders an English alias only from existing verified provenance and retains raw native stored name. Controlled marked input derives display from raw draft, avoids direct DOM writes during focus/selection so replacing name does not append alias. Actual EN/FA/EN focus blur and locale changes keep original document exact; explicit authored rename then same Persian spelling clears marker and preserves authored value in both languages; independent project and SQLite integrity exact. Initial unpublished V778 attempt direct DOM alias update caused appended name on replacement; proof preserved and controlled candidate retested. Real Font Picker draft 4 live locale switches + color source EN/FA dropdown and reopen pass. Build 0 warnings/errors, Node 134+10 pass, language audit 0. Other object contexts not claimed fully covered."
+      },
+      "regression": "Unpublished candidate failure preserved; second candidate real exact rename, locale and related browser regressions; Build + 144 tests + language audit.",
+      "fix_commit_sha": "94735c214bde44802746c04b1f2c1f893f047c60",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

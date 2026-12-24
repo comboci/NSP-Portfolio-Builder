@@ -1,0 +1,8 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release778-object-name/test.py", line 148, in <module>
+    a=check(lambda w:page_at(pageB) if page_at(pageB)['visualObjects'][0]['name']=='QA authored نام شخصی' else None)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release778-object-name/test.py", line 50, in check
+    raise AssertionError((x.get('activePortfolioId'),[(k.get('name'),len(k.get('pages',[]))) for k in x.get('portfolios',[])]))
+AssertionError: ('e2726d84-ce31-4ca4-9a4c-10888291b613', [('QA Timeline portfolio شاخه', 1)])
