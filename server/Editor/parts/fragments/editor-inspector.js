@@ -471,7 +471,7 @@
       out+='<button type="button" class="btn" data-nsp-import-svg '+disabled+'>Import SVG</button>';
       if(o.svgData)out+='<p class="muted" data-pb-svg-import-status><span>SVG برداری · ViewBox:</span> '+html(o.svgData.viewBox.join(' '))+' · <span>رنگ و گروه‌های فایل حفظ شده‌اند.</span></p>';
       else {
-      out+=input('رنگ سطح','background',o.background||'#f7931e','color')+input('رنگ خط','strokeColor',o.strokeColor||'#000000','color')+input('ضخامت خط','strokeWidth',o.strokeWidth||0,'number');
+      out+=input('رنگ سطح','background',o.background||'#f7931e','color')+input('رنگ خط','strokeColor',o.strokeColor||'#000000','color')+input('ضخامت خط','strokeWidth',o.strokeWidth||0,'number','min="0.01" max="50" step="1"');
       out+='<label><input type="checkbox" data-v13-property="pathFill" '+(o.pathFill?'checked':'')+' '+disabled+'> سطح رنگی</label><label><input type="checkbox" data-v13-property="pathStroke" '+(o.pathStroke?'checked':'')+' '+disabled+'> خط دور</label>';
       out+='<label for="object-prop-pathData">مسیر برداری (SVG path)</label><textarea id="object-prop-pathData" aria-label="مسیر برداری (SVG path)" dir="ltr" rows="5" data-v13-property="pathData" '+disabled+'>'+html(o.pathData||'')+'</textarea><p class="muted">مسیر واردشده از Illustrator مستقل است؛ رنگ، اندازه و جایگاه را می‌توانید تغییر دهید.</p>';
       }
