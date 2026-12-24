@@ -99,22 +99,27 @@ export class PortfolioRuntime {
   },{capture:true});
 
  }
- private restoreEditorKeyboardFocus(){
+ private restoreEditorKeyboardFocus(preferred?:string,stillCurrent?:()=>boolean){
   const route=this.engine.route,workspace=this.engine.workspace,serial=this.interactionSerial;
   const restore=()=>{
    if(this.disposed||this.interaction||serial!==this.interactionSerial||route!==this.engine.route||workspace!==this.engine.workspace)return;
+   if(stillCurrent&&!stillCurrent())return;
    if(document.activeElement!==document.body&&document.activeElement!==this.shadow.host||this.shadow.activeElement)return;
    if(this.auxiliary.some(el=>el instanceof HTMLDialogElement?el.open:el.matches('.v13-dialog-backdrop,[role=dialog]')))return;
    const canvases=[...this.shadow.querySelectorAll<HTMLElement>('.pb-content [data-v13-editor] .v13-canvas-scroll')].filter(el=>el.getClientRects().length&&!el.closest('[inert],[hidden]'));
    if(canvases.length!==1)return;
    const canvas=canvases[0];
+   if(preferred){
+    const handles=[...canvas.querySelectorAll<HTMLElement>(preferred)].filter(el=>el.getClientRects().length&&!el.closest('[inert],[hidden]'));
+    if(handles.length===1){handles[0].focus({preventScroll:true});return;}
+   }
    if(!canvas.hasAttribute('tabindex'))canvas.tabIndex=-1;
    if(!canvas.hasAttribute('aria-label'))canvas.setAttribute('aria-label',t('بوم طراحی صفحه'));
    if(!canvas.hasAttribute('role'))canvas.setAttribute('role','region');
    canvas.focus({preventScroll:true});
   };
   queueMicrotask(restore);
-  requestAnimationFrame(restore);
+  requestAnimationFrame(()=>{restore();if(preferred)requestAnimationFrame(restore);});
  }
  setNotifications(value:typeof this.notifications,renderLocalizedSuccess?:(source:string)=>void){
   this.notifications=value;this.renderLocalizedSuccess=renderLocalizedSuccess;
@@ -376,7 +381,7 @@ export class PortfolioRuntime {
    MutationObserver:class extends MutationObserver{constructor(callback:MutationCallback){super(callback);observers.push(this);}},
    ResizeObserver:class extends ResizeObserver{constructor(callback:ResizeObserverCallback){super(callback);observers.push(this);}},
    bind:(bindings:Record<string,any>)=>{runtime.bindings=bindings;runtime.bindActions(globals);},changed:runtime.changed,
-   ui:{reactQuery:true,printHardError:(count:number,kind:string|undefined,detail:string)=>runtime.notifications.error(printHardErrorText(count,kind,detail)),restoreEditorKeyboardFocus:()=>runtime.restoreEditorKeyboardFocus(),info:(text:string)=>runtime.notifications.info(t(text)),recoveryText:(fa:string,en:string)=>isEnglish()?en:fa,alert:globals.alert,success:notifySuccess,confirm:globals.confirm,prompt:globals.prompt,promptAsync:(title:string,value?:string,options?:{localizedMessage?:Readonly<{en:string;fa:string}>})=>runtime.requestInteraction('prompt',title,value,undefined,false,options?.localizedMessage),promptDefaultName:(title:string,value:string,templateParentId?:string|null)=>runtime.requestInteraction('prompt',title,value,undefined,true,undefined,templateParentId),projectFormText,templateWorkflowText,confirmAsync:(title:string,options?:{intent?:'normal';presentation?:'delete-component-draft'|'delete-hotel-context'|'delete-layer'|'reset-image-library'|'delete-selected-images'|'delete-data-entry'|'delete-data-control'|'delete-page-number';localizedMessage?:Readonly<{en:string;fa:string}>;portfolioExportFocusKey?:string;dataControlFocusId?:string})=>runtime.requestInteraction('confirm',title,'',options?.intent,false,options?.localizedMessage,undefined,options?.portfolioExportFocusKey,options?.presentation,options?.dataControlFocusId)},window:win,document:doc,location,
+   ui:{reactQuery:true,printHardError:(count:number,kind:string|undefined,detail:string)=>runtime.notifications.error(printHardErrorText(count,kind,detail)),restoreEditorKeyboardFocus:(preferred?:string,stillCurrent?:()=>boolean)=>runtime.restoreEditorKeyboardFocus(preferred,stillCurrent),info:(text:string)=>runtime.notifications.info(t(text)),recoveryText:(fa:string,en:string)=>isEnglish()?en:fa,alert:globals.alert,success:notifySuccess,confirm:globals.confirm,prompt:globals.prompt,promptAsync:(title:string,value?:string,options?:{localizedMessage?:Readonly<{en:string;fa:string}>})=>runtime.requestInteraction('prompt',title,value,undefined,false,options?.localizedMessage),promptDefaultName:(title:string,value:string,templateParentId?:string|null)=>runtime.requestInteraction('prompt',title,value,undefined,true,undefined,templateParentId),projectFormText,templateWorkflowText,confirmAsync:(title:string,options?:{intent?:'normal';presentation?:'delete-component-draft'|'delete-hotel-context'|'delete-layer'|'reset-image-library'|'delete-selected-images'|'delete-data-entry'|'delete-data-control'|'delete-page-number';localizedMessage?:Readonly<{en:string;fa:string}>;portfolioExportFocusKey?:string;dataControlFocusId?:string})=>runtime.requestInteraction('confirm',title,'',options?.intent,false,options?.localizedMessage,undefined,options?.portfolioExportFocusKey,options?.presentation,options?.dataControlFocusId)},window:win,document:doc,location,
    canNavigate:(_destination:string)=>{if(runtime.navigationBlocked||runtime.interaction){runtime.notify('ابتدا ویرایش یا پنجرهٔ باز را ذخیره یا با انصراف صریح ببندید.');return false;}return true;},
   };
   for(const key of ['setTimeout','clearTimeout','setInterval','clearInterval','requestAnimationFrame','cancelAnimationFrame','MutationObserver','ResizeObserver','localStorage','sessionStorage'])own[key]=(environment as any)[key];

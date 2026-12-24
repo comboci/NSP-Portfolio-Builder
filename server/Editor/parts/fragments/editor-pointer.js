@@ -321,10 +321,17 @@
     }else return;
     event.preventDefault();event.stopPropagation();
     if(!geValidTransforms(c,doc,changes))return;
+    const owner=state,project=state.activeWorkspaceId,portfolio=state.activePortfolioId,epoch=E.epoch,context=key(c),selection=selectedTokens(c).slice().sort().join('|');
     const before=objectSnapshot(c);before.__v96Title=title;
     if(!changes.every(([o,g])=>writeObjectValues(c,o,g))){restoreObjects(c,before);return;}
     const saved=commit(c,before,true);
     if(saved&&mode==='group-resize'&&c.type==='page'&&!catalogContext(c))
       changes.filter(([o])=>o.type==='text').forEach(([o])=>V.textFlow?.schedule?.(c,o.id));
-    document.querySelector('[data-v13-canvas-host] '+selector)?.focus({preventScroll:true});
+    // The React host may reattach the canvas after the legacy render.
+    // Retry only for the same project, page and selection; never redirect
+    // focus if the user moved to a different control or context.
+    const stillCurrent=()=>state===owner&&state.activeWorkspaceId===project&&state.activePortfolioId===portfolio&&E.epoch===epoch&&
+      E.current&&key(E.current)===context&&selectedTokens(E.current).slice().sort().join('|')===selection;
+    if(V.ui?.restoreEditorKeyboardFocus)V.ui.restoreEditorKeyboardFocus('[data-ge03-tools] '+selector,stillCurrent);
+    else if(stillCurrent())document.querySelector('[data-v13-canvas-host] '+selector)?.focus({preventScroll:true});
   }
