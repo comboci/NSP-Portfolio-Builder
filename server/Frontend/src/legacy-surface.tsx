@@ -98,6 +98,16 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   visibleText.current=control instanceof HTMLInputElement||control instanceof HTMLTextAreaElement?control:null;
   runtime.bindFocus(node,control);
  };
+ // Chromium's ShadowRoot radio registry can retain removed named inputs.
+ // Release the visible mirror while it is still attached; restore the name
+ // during a repeated effect setup so a surviving control keeps normal grouping.
+ const mirrorRadioName=node instanceof HTMLInputElement&&node.type==='radio'&&node.name?'pb-visible-'+runtime.id+'-'+node.name:undefined;
+ useLayoutEffect(()=>{
+  const input=visibleText.current;
+  if(!(input instanceof HTMLInputElement)||input.type!=='radio'||!mirrorRadioName)return;
+  if(input.name!==mirrorRadioName)input.name=mirrorRadioName;
+  return()=>{if(input.name===mirrorRadioName)input.removeAttribute('name');};
+ },[node,mirrorRadioName]);
  const disabled=(field.disabled||runtime.services.permissions?.canWrite?.()===false&&node.matches('button.danger,button.primary'));
  const hotelCaption=node instanceof HTMLSelectElement?node.getAttribute('data-pb-hotel-caption'):null;
  const title=node.matches('.v18-color-hex')?(isEnglish()?'Hex color code':'کد رنگ'):hotelCaption!==null?hotelPropertyCaption(hotelCaption):t(node.hasAttribute('data-work-download-scope')?'منابع':node.getAttribute('aria-label')||node.title||node.closest('label')?.textContent?.trim()||'')||undefined;
@@ -183,7 +193,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
  if(node.type==='checkbox')return <Checkbox ref={ref} checked={node.checked} disabled={node.disabled} aria-label={title} onChange={()=>runtime.fire(node,'click')}/>;
  // The visual and hidden original radio groups must not share an HTML name:
  // checking the mirror otherwise unchecks the authoritative original (and vice versa).
- if(node.type==='radio')return <Radio ref={ref} name={node.name?'pb-visible-'+runtime.id+'-'+node.name:undefined} value={node.value} checked={node.checked} disabled={node.disabled} aria-label={title} onChange={()=>runtime.fire(node,'click')}/>;
+ if(node.type==='radio')return <Radio ref={ref} name={mirrorRadioName} value={node.value} checked={node.checked} disabled={node.disabled} aria-label={title} onChange={()=>runtime.fire(node,'click')}/>;
  if(node.type==='range')return <Slider ariaLabelForHandle={node.matches('.v18-color-hue')?(isEnglish()?'Hue':'طیف رنگ'):title} min={Number(node.min)||0} max={Number(node.max)||100} step={node.step==='any'?0.1:Number(node.step)||1} value={Number(node.value)} disabled={node.disabled} onChange={input} onChangeComplete={()=>runtime.fire(node,'change')}/>;
  // rc-input-number's current StepHandler hardcodes its two accessible
  // names and offers no locale prop. Localize only this Ant number control,
@@ -272,6 +282,15 @@ export function ImperativeSurface({node,runtime}:{node:HTMLElement;runtime:Portf
   const target=mount.current;if(!target)return;
   const marker=document.createComment('portfolio imperative surface');nativeMarkers.set(marker,node);
   const parent=node.parentNode;parent?.insertBefore(marker,node);
+  // A normal migration back to a connected source marker preserves the
+  // authored group. A destroyed marker denotes disposal: unregister native
+  // radios before moving/removing the old subtree from this ShadowRoot.
+  const releaseRadioGroups=(root:ParentNode)=>root.querySelectorAll<HTMLInputElement>('input[type=radio][name]').forEach(input=>input.removeAttribute('name'));
+  const removeSlot=(slot:HTMLElement)=>{releaseRadioGroups(slot);slot.remove();};
+  const restoreOrDiscard=()=>{
+   if(!marker.isConnected)releaseRadioGroups(node);
+   if(marker.parentNode)marker.replaceWith(node);else node.remove();
+  };
   // Chromium can clear the current canvas offset while the same editor is reparented.
   const route=runtime.engine.route;
   const editor=route==='visual'&&node.isConnected&&runtime.source.contains(node)&&runtime.reactHost.contains(target)
@@ -290,7 +309,7 @@ export function ImperativeSurface({node,runtime}:{node:HTMLElement;runtime:Portf
     if(records.some(r=>r.addedNodes.length))runtime.changed();
    });
    changes.observe(node,{childList:true,subtree:true});
-   return ()=>{changes.disconnect();if(marker.parentNode)marker.replaceWith(node);else node.remove();};
+   return ()=>{changes.disconnect();restoreOrDiscard();};
   }
   const slots=new Map<HTMLElement,HTMLElement>();let scheduled=false;
   function enhance(){
@@ -310,7 +329,7 @@ export function ImperativeSurface({node,runtime}:{node:HTMLElement;runtime:Portf
      original.setAttribute('data-pb-original','');original.style.display='none';
     }
    }
-   for(const [original,slot] of slots)if(!node.contains(original)){slot.remove();slots.delete(original);}
+   for(const [original,slot] of slots)if(!node.contains(original)){removeSlot(slot);slots.delete(original);}
    setControls([...slots].map(([original,slot])=>({node:original,mount:slot})));
   }
   const observer=new MutationObserver(records=>{
@@ -319,7 +338,14 @@ export function ImperativeSurface({node,runtime}:{node:HTMLElement;runtime:Portf
   });
   enhance();observer.observe(node,{subtree:true,childList:true,attributes:true,characterData:true});
   const layout=requestAnimationFrame(()=>runtime.layout());
-  return()=>{cancelAnimationFrame(layout);observer.disconnect();for(const [original,slot] of slots){original.style.removeProperty('display');original.removeAttribute('data-pb-original');slot.remove();}if(marker.parentNode){marker.replaceWith(node);}else node.remove();};
+  return()=>{cancelAnimationFrame(layout);observer.disconnect();
+   // Portal containers are explicitly removed before React's child layout
+   // effects. Clear their radio names while connected, not in the later child
+   // cleanup. Keep native names only when returning to a surviving marker.
+   if(!marker.isConnected)releaseRadioGroups(node);
+   for(const [original,slot] of slots){original.style.removeProperty('display');original.removeAttribute('data-pb-original');removeSlot(slot);}
+   restoreOrDiscard();
+  };
  },[node,runtime]);
  return <div ref={mount} className={'pb-imperative '+runtime.body.className} data-native-route={runtime.engine.route}>{controls.map(x=>createPortal(<LegacyControl node={x.node} runtime={runtime}/>,x.mount,nodeKey(x.node)))}</div>;
 }

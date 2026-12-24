@@ -267,8 +267,15 @@
   const m=mounted;if(!m||!m.scroll.isConnected)return null;
   return {scope:m.scope,owner:m.owner,active:m.active,top:m.scroll.scrollTop,left:m.scroll.scrollLeft,slots:m.slots,pages:m.pages,sidebarTop:m.sidebar?.scrollTop||0,sidebarManualUntil:m.sidebarManualUntil};
  }
+ function disposeMounted(){
+  if(frame)cancelAnimationFrame(frame);frame=0;
+  mounted?.listeners.abort();mounted=null;
+ }
+ V.v288DisposeContinuous=disposeMounted;
  function mount(old){
-  if(frame)cancelAnimationFrame(frame);frame=0;mounted=null;
+  // A render retires the previous stack/listeners before React removes the
+  // old imperative surface. Do not retain its model through event closures.
+  disposeMounted();
   if(!eligible())return;
   const c=V.mediaContext.current(),editor=document.querySelector('[data-v13-editor]'),
     scroll=editor?.querySelector('.v13-canvas-scroll'),host=scroll?.querySelector('[data-v13-canvas-host]');
@@ -306,13 +313,14 @@
    stack.appendChild(slot);return slot;
   });
   const sidebar=scroll.closest('.v85-portfolio-layout')?.querySelector('.v85-page-stack');
-  const m={scroll,stack,slots,pages,active,visible:null,scope:scope(),owner:state,sidebar,
+  const m={scroll,stack,slots,pages,active,visible:null,scope:scope(),owner:state,sidebar,listeners:new AbortController(),
    sidebarManualUntil:same?old.sidebarManualUntil||0:0,
    slotById:new Map(slots.map(slot=>[slot.dataset.v287Page,slot])),
    indexById:new Map(pages.map((page,i)=>[page.id,i])),
    rowById:new Map([...sidebar?.querySelectorAll('[data-v85-page]')||[]].map(row=>[row.dataset.v85Page,row])),
    hydrated:new Set(slots.filter(slot=>slot.dataset.v287Ready==='true'))};
   mounted=m;
+  const signal=m.listeners.signal;
   if(preserve){scroll.scrollLeft=transition.left;scroll.scrollTop=transition.top;}
   else if(same&&old.active===active){scroll.scrollLeft=old.left;scroll.scrollTop=old.top;}
   else scrollTo(m,active,true);
@@ -324,10 +332,10 @@
     row.classList.toggle('v288-editing',row.dataset.v85Page===active);
    }
    const manual=()=>{m.sidebarManualUntil=Date.now()+1000;};
-   sidebar.addEventListener('wheel',manual,{passive:true});
-   sidebar.addEventListener('touchstart',manual,{passive:true});
-   sidebar.addEventListener('pointerdown',manual,{passive:true});
-   sidebar.addEventListener('keydown',manual);
+   sidebar.addEventListener('wheel',manual,{passive:true,signal});
+   sidebar.addEventListener('touchstart',manual,{passive:true,signal});
+   sidebar.addEventListener('pointerdown',manual,{passive:true,signal});
+   sidebar.addEventListener('keydown',manual,{signal});
   }
   const bar=editor.querySelector('.v13-tools');
   if(bar){
@@ -335,26 +343,26 @@
    const indicator=document.createElement('span');indicator.setAttribute('aria-live','off');
    const button=document.createElement('button');button.type='button';button.className='v288-edit-visible';button.hidden=true;
    button.title='انتقال ویرایشگر به صفحه‌ای که اکنون در دید است';
-   button.addEventListener('click',event=>{event.stopPropagation();activate(m,choose(m));});
+   button.addEventListener('click',event=>{event.stopPropagation();activate(m,choose(m));},{signal});
    wrap.append(indicator,button);bar.appendChild(wrap);m.indicator=indicator;m.editButton=button;
   }
   syncVisible(m,true);
   const view=viewport(m);
   m.slots.filter(slot=>slot.dataset.v287Active==='false'&&distanceTo(slot,view)===0).slice(0,2).forEach(slot=>paint(m,slot));
   // Scroll ONLY updates view state and lazy previews, never the editing context.
-  scroll.addEventListener('scroll',()=>scheduleFrame(m),{passive:true});
-  scroll.addEventListener('wheel',()=>{historyReveal=null;},{passive:true});
-  scroll.addEventListener('touchstart',()=>{historyReveal=null;},{passive:true});
-  scroll.addEventListener('pointerdown',()=>{historyReveal=null;},{passive:true});
+  scroll.addEventListener('scroll',()=>scheduleFrame(m),{passive:true,signal});
+  scroll.addEventListener('wheel',()=>{historyReveal=null;},{passive:true,signal});
+  scroll.addEventListener('touchstart',()=>{historyReveal=null;},{passive:true,signal});
+  scroll.addEventListener('pointerdown',()=>{historyReveal=null;},{passive:true,signal});
   stack.addEventListener('click',event=>{
    const slot=event.target.closest?.('.v287-page-slot[data-v287-active="false"]');if(!slot)return;
    event.preventDefault();event.stopPropagation();activate(m,slot.dataset.v287Page);
-  });
+  },{signal});
   stack.addEventListener('keydown',event=>{
    const slot=event.target.closest?.('.v287-page-slot[data-v287-active="false"]');
    if(!slot||!['Enter',' '].includes(event.key))return;
    event.preventDefault();event.stopPropagation();activate(m,slot.dataset.v287Page);
-  });
+  },{signal});
   scheduleFrame(m);
  }
  V.v287CanvasRefreshed=function(c,only=null){
