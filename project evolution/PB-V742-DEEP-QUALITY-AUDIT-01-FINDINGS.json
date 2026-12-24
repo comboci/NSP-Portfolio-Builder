@@ -1667,6 +1667,60 @@
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F047-v787-single-effect-range/after-test.py",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F048",
+      "related_tasks": [
+        "DQA-052",
+        "DQA-058",
+        "DQA-223"
+      ],
+      "version": "V787",
+      "source_sha": "33112dcc2447acc83b388a5956684ed7b0f2b9ab",
+      "file_line": [
+        "server/Editor/parts/scripts/editor-engine.js:2428-2442"
+      ],
+      "expected": "Reject explicit impossible geometry; exact page data and revision.",
+      "observed": "Width550→535 and -10→1 silently changed size.",
+      "root_cause": "Single geometry inspector writer clamps before validating transform.",
+      "reproduction": "One shape width220, type550 EN or -10 FA, Enter/Tab.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F048-v788-single-geometry/before-single-width-proof.json",
+      "repair_description": "Reject explicit X/Y/W/H out of permitted bounds instead of clamping; maintain atomic group and pointer constraints.",
+      "fix_commit_sha": "35784fab4faf9f0665611c61a937d5b0414b4c5d",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V788",
+        "sha": "35784fab4faf9f0665611c61a937d5b0414b4c5d",
+        "result": "Exact V787 single width550 silently clamped535, -10→1, revisions changed. V788 reject impossible explicit geometry x/y/w/h in writer rather than silently clamp, keep pointer movement independent and group rollback. Actual 8 width invalid both languages Enter/Tab, restored visible220, no revision change, 2 explicit260 Undo/Redo, 6 x/y/h invalid+valid controls, protected data, group width rejection/recovery and SQLite integral. Build 0 errors/warnings, Node144, audit0. Separate F049 aspect lock companion field stale in V787 baseline and V788 candidate; resizing260 updates persisted h88.636 but inspector still75, blur before rotation reverts width220. Not a V788 regression; F049 reproduced and open."
+      },
+      "regression": "Actual width, single x/y/h, group width, Build 144 Node. Separate preexisting F049 remains open.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F048-v788-single-geometry/after-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F049",
+      "related_tasks": [
+        "DQA-057",
+        "DQA-224"
+      ],
+      "version": "V787",
+      "source_sha": "33112dcc2447acc83b388a5956684ed7b0f2b9ab",
+      "file_line": [
+        "server/Editor/parts/scripts/editor-engine.js:2460-2495,3580"
+      ],
+      "expected": "Proportional resize updates both displayed dimensions; subsequent unrelated rotation preserves size.",
+      "observed": "Persisted width260/height88.636, raw height75; blur before rotation restores width220/height75. Also V788 candidate.",
+      "root_cause": "Single inspector change handler updates only initiating input and leaves dependent dimensions stale.",
+      "reproduction": "Lock aspect ratio, width220→260, Tab, enter rotation10.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F048-v788-single-geometry/aspect-baseline-before-rotation.json",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F048-v788-single-geometry/aspect-baseline-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "REPRODUCED"
     }
   ],
   "required_fields": [

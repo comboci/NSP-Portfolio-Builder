@@ -3,28 +3,28 @@
   "status": "OPEN",
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
-  "current_source_commit": "33112dcc2447acc83b388a5956684ed7b0f2b9ab",
-  "last_verified_main": "33112dcc2447acc83b388a5956684ed7b0f2b9ab",
+  "current_source_commit": "35784fab4faf9f0665611c61a937d5b0414b4c5d",
+  "last_verified_main": "35784fab4faf9f0665611c61a937d5b0414b4c5d",
   "counts": {
     "registered_mothers": 20,
-    "registered_microtasks": 222,
-    "examined": 220,
+    "registered_microtasks": 224,
+    "examined": 222,
     "PENDING": 2,
     "IN_PROGRESS": 107,
-    "REPRODUCED": 0,
+    "REPRODUCED": 1,
     "FIXED": 0,
-    "VERIFIED": 110,
+    "VERIFIED": 111,
     "BLOCKED": 3,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
-    "product_findings": 47,
-    "product_fixed": 47,
-    "product_verified": 47,
+    "product_findings": 49,
+    "product_fixed": 48,
+    "product_verified": 48,
     "test_harness_fixes": 62,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
-    "follow_up_microtasks": 22,
+    "follow_up_microtasks": 24,
     "source_quality_fixes": 1
   },
   "parent_status_snapshot": {
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-222 verified; continue other inspector controls",
+  "current_task": "DQA-223 verified; DQA-224 reproduced, correct inspector dependent geometry",
   "CI": {
     "last_verified_run": 51512423109,
     "last_verified_sha": "8f7282c672ff5b4cba73732302e36d688bccd1b8",
@@ -53,14 +53,14 @@
     "result": "success",
     "jobs": 3,
     "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51512423109",
-    "corrective_source_commits_since_gate": 1,
+    "corrective_source_commits_since_gate": 2,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
-    "note": "CI61 success on V786, one corrective source commit V787 since gate. Final release CI open."
+    "note": "CI61 success on V786, two corrective source commits V787/V788 since gate. Final release CI open."
   },
   "disk": {
-    "free_bytes": 330014720
+    "free_bytes": 452329472
   },
-  "notes": "Exact V786 single opacity 150/-10 silently clamped to100/0 and changed page revision (10→13 and 15→16). V787 extends validated typed draft to single numeric effects only, commits once on Enter/blur, immediate valid steps preserved. Actual 8 invalid combinations both languages and Enter/Tab, exact page revision and data during/after draft, visible 42 restored; 4 explicit 0/100 controls Undo/Redo, immediate arrow step 43→42, protected project and SQLite integrity. F045 shadow focus/blur six fields, positive12/zero Undo; F046 group invalid/valid regression both locales passed. No JS/native; Build0 errors/warnings, Node144, audit0. CI61 success exact V786; one corrective source commit now, final release CI open.",
-  "last_checkpoint_utc": "2026-12-24T05:01:29.227069+00:00",
-  "current_version": "V787"
+  "notes": "Exact V787 single width550 silently clamped535, -10→1, revisions changed. V788 reject impossible explicit geometry x/y/w/h in writer rather than silently clamp, keep pointer movement independent and group rollback. Actual 8 width invalid both languages Enter/Tab, restored visible220, no revision change, 2 explicit260 Undo/Redo, 6 x/y/h invalid+valid controls, protected data, group width rejection/recovery and SQLite integral. Build 0 errors/warnings, Node144, audit0. Separate F049 aspect lock companion field stale in V787 baseline and V788 candidate; resizing260 updates persisted h88.636 but inspector still75, blur before rotation reverts width220. Not a V788 regression; F049 reproduced and open. Historical V772 same SHA 1000 unique seeds, 5499 actual operations, two segments, zero JS/native and SQLite integrity; continuation final assertion incorrectly expected 1000 local rather than910, independently verified. Not broad current candidate release gate.",
+  "last_checkpoint_utc": "2026-12-24T05:17:06.545188+00:00",
+  "current_version": "V788"
 }

@@ -1,0 +1,30 @@
+{
+  "version": "V772",
+  "sourceSHA": "036b8944dace02108d8fcb1b68de18c3530b0a4e",
+  "scope": "Narrow history-focused randomized model. Two runtime segments, not continuous and not final main candidate. No claim broad final release acceptance.",
+  "seeds": 1000,
+  "range": [
+    771000,
+    771999
+  ],
+  "operations": 5499,
+  "segments": [
+    {
+      "path": "pb-release772-random-soak",
+      "sha256": "2910dd7ee29396600f92f2d3509bf218d6f4b9a36914c6404e5f7fc8cb78f307",
+      "sequences": 90,
+      "operations": 491,
+      "sqliteIntegrity": "ok"
+    },
+    {
+      "path": "pb-release772-random-soak-continuation",
+      "sha256": "0b18e86b5b9fc77741f341b5af6599d7948c162594d3a24829c6c597f6011666",
+      "sequences": 910,
+      "operations": 5008,
+      "sqliteIntegrity": "ok"
+    }
+  ],
+  "noPageErrors": true,
+  "noNativeDialogs": true,
+  "harnessFinalAssertion": "Continuation incorrectly asserted 1000 local sequences, despite its intentionally configured 910. All 910 sequence assertions and 5008 operation records completed before this test-harness-only assertion. Manual read-only SQLite integrity actually checked both segments after stop."
+}
