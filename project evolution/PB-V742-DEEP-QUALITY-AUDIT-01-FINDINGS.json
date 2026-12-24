@@ -1570,6 +1570,61 @@
       "fix_commit_sha": "b8c691435f549c2527fb43a05f8dcdcad743abae",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F045",
+      "related_tasks": [
+        "DQA-058",
+        "DQA-059",
+        "DQA-220"
+      ],
+      "version": "V784",
+      "source_sha": "b8c691435f549c2527fb43a05f8dcdcad743abae",
+      "file_line": [
+        "server/Editor/parts/scripts/editor-engine.js:2435-2444",
+        "server/Frontend/src/legacy-surface.tsx:243"
+      ],
+      "expected": "Untouched default fields do not change document or history.",
+      "observed": "Focus/blur materializes optional shadowX=0 on third shape.",
+      "root_cause": "Ant blur forwards unchanged display default into the single-object property writer.",
+      "reproduction": "Three shapes opacity20/42/70, Tab then select two; exact JSON diff before switch.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F045-v785-effect-focus/before-before-switch.json",
+      "repair_description": "Return success for identical normalized optional numeric effect defaults without writing.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F045-v785-effect-focus/focus-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V785",
+        "sha": "f5097dca28cb85a3459ad770e2f7c0e4fb4860e7",
+        "result": "Exact V784 reproduced twice: untouched shadowX default displayed zero, selection after Tab from opacity materialized shadowX:0 on third object (before locale switch); no change from locale itself. V785 normalized no-op optional numeric effect defaults, actual six fields focus/blur in EN/FA leaves exact SQLite, valid shadowX12 then explicit zero and Undo restore exact, protected project exact. Group opacity setup selection and locale unchanged, zero JS/native. Build and 144 Node pass; F046 independent group opacity out-of-range values 150 and -10 silently clamp to 100 and 0, not PASS."
+      },
+      "regression": "EN/FA six fields focus, shadowX12/0 and Undo, group selection and locale exact; Build and 144 Node.",
+      "fix_commit_sha": "f5097dca28cb85a3459ad770e2f7c0e4fb4860e7",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F046",
+      "related_tasks": [
+        "DQA-058",
+        "DQA-221"
+      ],
+      "version": "V785",
+      "source_sha": "f5097dca28cb85a3459ad770e2f7c0e4fb4860e7",
+      "file_line": [
+        "server/Frontend/src/legacy-surface.tsx:243"
+      ],
+      "expected": "Out-of-range group numeric draft rejected with localized message, no data change.",
+      "observed": "150 opacity becomes 100, -10 becomes 0, both selected objects modified.",
+      "root_cause": "Ant InputNumber flush clamps before forwarding change, raw draft does not reach group validation.",
+      "reproduction": "Two mixed-opacity shapes, type 150 in FA and -10 in EN, Enter/Tab.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F045-v785-effect-focus/after-opacity-bounds-proof.json",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F045-v785-effect-focus/after-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "REPRODUCED"
     }
   ],
   "required_fields": [

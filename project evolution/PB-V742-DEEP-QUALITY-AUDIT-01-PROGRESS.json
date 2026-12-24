@@ -3,28 +3,28 @@
   "status": "OPEN",
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
-  "current_source_commit": "b8c691435f549c2527fb43a05f8dcdcad743abae",
-  "last_verified_main": "b8c691435f549c2527fb43a05f8dcdcad743abae",
+  "current_source_commit": "f5097dca28cb85a3459ad770e2f7c0e4fb4860e7",
+  "last_verified_main": "f5097dca28cb85a3459ad770e2f7c0e4fb4860e7",
   "counts": {
     "registered_mothers": 20,
-    "registered_microtasks": 219,
-    "examined": 217,
+    "registered_microtasks": 221,
+    "examined": 219,
     "PENDING": 2,
     "IN_PROGRESS": 107,
-    "REPRODUCED": 0,
+    "REPRODUCED": 1,
     "FIXED": 0,
-    "VERIFIED": 107,
+    "VERIFIED": 108,
     "BLOCKED": 3,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
-    "product_findings": 44,
-    "product_fixed": 44,
-    "product_verified": 44,
+    "product_findings": 46,
+    "product_fixed": 45,
+    "product_verified": 45,
     "test_harness_fixes": 62,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
-    "follow_up_microtasks": 19,
+    "follow_up_microtasks": 21,
     "source_quality_fixes": 1
   },
   "parent_status_snapshot": {
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA058 Y verified; continue opacity validation",
+  "current_task": "DQA-220 verified; DQA-221 reproduced, repair raw invalid numeric group drafts",
   "CI": {
     "last_verified_run": 51499271148,
     "last_verified_sha": "a36d3081c8fae4f13d04537a05b308d63f246ab4",
@@ -53,14 +53,14 @@
     "result": "success",
     "jobs": 3,
     "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51499271148",
-    "corrective_source_commits_since_gate": 3,
+    "corrective_source_commits_since_gate": 4,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
-    "note": "CI60 verified exact V781; V782/V783/V784 three corrective source commits since gate, final exact release CI open."
+    "note": "CI60 verified exact V781; V782 through V785 four corrective source commits since gate, final exact release CI open."
   },
   "disk": {
-    "free_bytes": 551350272
+    "free_bytes": 535224320
   },
-  "notes": "Exact V784 DQA058 actual vertical position group edit: two selected shapes of mixed y position, third independent shape; EN and FA blank unchanged, y 800 inside raw max842 but outside available page bounds; localized atomic rejection, valid recoveries 210 and 260, same-value no extra history, Undo/Redo, third and protected page exact; zero JS/native and SQLite integrity. Y scope verified; broader DQA058 remains IN_PROGRESS.",
-  "last_checkpoint_utc": "2026-12-24T04:28:52.179188+00:00",
-  "current_version": "V784"
+  "notes": "Exact V784 reproduced twice: untouched shadowX default displayed zero, selection after Tab from opacity materialized shadowX:0 on third object (before locale switch); no change from locale itself. V785 normalized no-op optional numeric effect defaults, actual six fields focus/blur in EN/FA leaves exact SQLite, valid shadowX12 then explicit zero and Undo restore exact, protected project exact. Group opacity setup selection and locale unchanged, zero JS/native. Build and 144 Node pass; F046 independent group opacity out-of-range values 150 and -10 silently clamp to 100 and 0, not PASS.",
+  "last_checkpoint_utc": "2026-12-24T04:36:20.638913+00:00",
+  "current_version": "V785"
 }

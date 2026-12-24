@@ -1,0 +1,95 @@
+{
+  "sourceSHA": "f5097dca28cb85a3459ad770e2f7c0e4fb4860e7",
+  "baselineSHA": "b8c691435f549c2527fb43a05f8dcdcad743abae",
+  "version": "V785",
+  "result": "Exact V784 reproduced twice: untouched shadowX default displayed zero, selection after Tab from opacity materialized shadowX:0 on third object (before locale switch); no change from locale itself. V785 normalized no-op optional numeric effect defaults, actual six fields focus/blur in EN/FA leaves exact SQLite, valid shadowX12 then explicit zero and Undo restore exact, protected project exact. Group opacity setup selection and locale unchanged, zero JS/native. Build and 144 Node pass; F046 independent group opacity out-of-range values 150 and -10 silently clamp to 100 and 0, not PASS.",
+  "focus": {
+    "version": "V785",
+    "records": [
+      {
+        "locale": "en",
+        "untouchedFields": [
+          "shadowX",
+          "shadowY",
+          "shadowBlur",
+          "shadowStrength",
+          "borderWidth",
+          "cornerRadius"
+        ],
+        "focusBlurExact": true,
+        "positive": 12,
+        "explicitZero": 0,
+        "undoExact": true,
+        "protectedExact": true
+      },
+      {
+        "locale": "fa",
+        "untouchedFields": [
+          "shadowX",
+          "shadowY",
+          "shadowBlur",
+          "shadowStrength",
+          "borderWidth",
+          "cornerRadius"
+        ],
+        "focusBlurExact": true,
+        "positive": 12,
+        "explicitZero": 0,
+        "undoExact": true,
+        "protectedExact": true
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "opacity": {
+    "version": "V785",
+    "records": [
+      {
+        "locale": "fa",
+        "blankExact": true,
+        "raw": "150",
+        "hidden": {
+          "value": "15",
+          "max": "100",
+          "min": "0",
+          "valid": true
+        },
+        "invalidInputUnchanged": false,
+        "invalidCommittedValues": [
+          1,
+          1
+        ],
+        "explicit": 0,
+        "undoRedoExact": true,
+        "unselectedExact": true
+      },
+      {
+        "locale": "en",
+        "blankExact": true,
+        "raw": "-10",
+        "hidden": {
+          "value": "",
+          "max": "100",
+          "min": "0",
+          "valid": true
+        },
+        "invalidInputUnchanged": false,
+        "invalidCommittedValues": [
+          0,
+          0
+        ],
+        "explicit": 100,
+        "undoRedoExact": true,
+        "unselectedExact": true
+      }
+    ],
+    "selected": [
+      "296faf89-c467-437d-9f64-0479c69d8626",
+      "e78989ee-5c16-493f-95fd-44feccf9befb"
+    ],
+    "unselected": "3629744f-8192-48ad-9831-9d2891e64864",
+    "pageErrors": [],
+    "nativeDialogs": []
+  }
+}
