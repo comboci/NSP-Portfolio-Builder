@@ -136,7 +136,7 @@
     if(!list||page.flowGenerated||V.textFlow?.hasRecovery?.(page)||locked(c)||catalogContext(c)||V.saveBlocked||V.saveError||
        !list.some(o=>o.type==='block'&&o.geAutoLayout?.reactive))return [];
     const old=before?.objects||[],previous=ge13Graph(old),current=ge13Graph(list);
-    if(!previous.unique||!current.unique)throw Error('شناسهٔ تکراری در Auto Layout.');
+    if(!previous.unique||!current.unique)throw Error('شناسهٔ تکراری در چیدمان خودکار.');
     const watched=o=>[o.x,o.y,o.w,o.h,o.text,o.flowFullText,o.blockId,o.groupId,o.rotation,o.flipH,o.flipV,o.transformPivot,
       o.aspectRatioLocked,o.styleId,o.fontFamily,o.fontSize,o.fontWeight,o.fontStyle,o.lineHeight,o.direction,o.textAlign,
       o.geTextRuns,o.geTypography,o.borderWidth,o.geLayoutLimits,o.geAutoLayout];
@@ -292,7 +292,7 @@
         // Do not consume the rejection on the first click: a double-click
         // would otherwise commit other staged fields using the restored value.
         // The numeric editor clears this marker only after a valid edit.
-        if(result)result.textContent=V.ui?.recoveryText?.('تنظیم Auto Layout معتبر نیست.','Invalid Auto Layout setting.')||'تنظیم Auto Layout معتبر نیست.';
+        if(result)result.textContent=V.ui?.recoveryText?.('تنظیم چیدمان خودکار معتبر نیست.','Invalid Auto Layout setting.')||'تنظیم چیدمان خودکار معتبر نیست.';
         return;
       }
       const fields=ge06Read(panel);
@@ -320,8 +320,8 @@
         .forEach(([o])=>V.textFlow?.schedule?.(c,o.id));
     }catch(error){
       const message=String(error.message||error),english={
-        'تنظیم Auto Layout معتبر نیست.':'Invalid Auto Layout setting.',
-        'مقدار قید Auto Layout معتبر نیست.':'Invalid Auto Layout constraint.',
+        'تنظیم چیدمان خودکار معتبر نیست.':'Invalid Auto Layout setting.',
+        'مقدار قید چیدمان خودکار معتبر نیست.':'Invalid Auto Layout constraint.',
         'حداقل نمی‌تواند از حداکثر بزرگ‌تر باشد.':'Minimum exceeds maximum.'
       }[message];
       if(result?.isConnected)result.textContent=english?(V.ui?.recoveryText?.(message,english)||message):message;

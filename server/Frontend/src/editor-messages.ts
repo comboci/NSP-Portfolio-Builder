@@ -257,7 +257,7 @@ export const editorEnglish:Record<string,string> = {
   "حداکثر ۱۰۰ کادر متن در یک طرح اندازه‌گیری می‌شود؛ Region را تقسیم کنید.": "Split the Region. Only 100 text frames can be measured per layout.",
   "عضو تکراری در طرح Region.": "Duplicate Region member.",
   "چرخهٔ Region.": "Region cycle.",
-  "شناسهٔ تکراری در Auto Layout.": "Duplicate Auto Layout ID.",
+  "شناسهٔ تکراری در چیدمان خودکار.": "Duplicate Auto Layout ID.",
   "چرخه یا والد نامعتبر Region": "Region cycle or invalid parent.",
   "والد نامعتبر Region": "Invalid Region parent.",
   "Region قفل است.": "Region locked.",
@@ -269,9 +269,9 @@ export const editorEnglish:Record<string,string> = {
   "حداقل یک عضو حتی در صفحهٔ ادامه جا نمی‌شود؛ هیچ صفحه‌ای ایجاد نشد.": "A member cannot fit even on a continuation page. No pages created.",
   "دامنهٔ صفحات ثبت‌شده تغییر کرده است.": "Saved page scope changed.",
   "حالت پیوند هتل معتبر نیست.": "Invalid hotel link mode.",
-  "مقدار قید Auto Layout معتبر نیست.": "Invalid Auto Layout constraint.",
+  "مقدار قید چیدمان خودکار معتبر نیست.": "Invalid Auto Layout constraint.",
   "حداقل نمی‌تواند از حداکثر بزرگ‌تر باشد.": "Minimum exceeds maximum.",
-  "تنظیم Auto Layout معتبر نیست.": "Invalid Auto Layout setting.",
+  "تنظیم چیدمان خودکار معتبر نیست.": "Invalid Auto Layout setting.",
   "فاصله یا گام استایل متن معتبر نیست.": "Invalid text style spacing or step.",
   "SVG فقط برای Vector Path مجاز است.": "SVG requires Vector Path.",
   "چرخش فام معتبر نیست.": "Invalid hue rotation.",
@@ -575,6 +575,10 @@ export const editorEnglish:Record<string,string> = {
   "INVALID_PAGE: مالکیت صفحه تأیید نشد.": "INVALID_PAGE: Page ownership unconfirmed."
 };
 export const editorPersian:Record<string,string> = {
+  "Minimum exceeds maximum.": "حداقل نمی‌تواند از حداکثر بزرگ‌تر باشد.",
+  "Duplicate Auto Layout ID.": "شناسهٔ تکراری در چیدمان خودکار.",
+  "Invalid Auto Layout constraint.": "مقدار قید چیدمان خودکار معتبر نیست.",
+  "Invalid Auto Layout setting.": "تنظیم چیدمان خودکار معتبر نیست.",
   "Office request cancelled; previous data retained.": "درخواست آفیس لغو شد. داده قبلی حفظ شد.",
   "Image decoding cancelled or timed out.": "رمزگشایی تصویر لغو شد یا زمان آن تمام شد.",
   "Image reading failed.": "خواندن تصویر ناموفق بود.",

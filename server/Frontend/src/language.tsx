@@ -2374,6 +2374,13 @@ function translateTools(host:HTMLElement,en:boolean){
     'حاشیهٔ پایین':['Bottom padding','حاشیهٔ پایین'],'حاشیهٔ چپ':['Left padding','حاشیهٔ چپ'],
    };
    if(Object.hasOwn(fixed,label))return fixed[label][en?0:1];
+   // A result may have been created directly in either locale by the legacy
+   // command while these nodes survive live language switching. Re-map only
+   // this system-owned status surface via the bidirectional message catalog.
+   if(el.matches('[data-ge06-result]')){
+    if(en&&Object.hasOwn(editorEnglish,label))return editorEnglish[label];
+    if(!en&&Object.hasOwn(editorPersian,label))return editorPersian[label];
+   }
    if(en&&el.matches('[data-ge06-result]')){
     const counts=/^(\d+) عضو · (\d+) سرریز · (\d+) عضو قفل، چرخیده یا گروهی$/.exec(label);
     if(counts)return `${counts[1]} ${counts[1]==='1'?'member':'members'} · ${counts[2]} overflow · ${counts[3]} locked, rotated or grouped`;

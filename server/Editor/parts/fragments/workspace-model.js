@@ -57,7 +57,7 @@ function vGe06LayoutLimits(value){
  const raw=v13Record(value,'قیود Auto Layout'),out={};
  for(const [name,v] of Object.entries(raw)){
   if(!['minW','maxW','minH','maxH'].includes(name)||typeof v!=='number'||!Number.isFinite(v)||v<1||v>100000)
-   throw Error('مقدار قید Auto Layout معتبر نیست.');
+   throw Error('مقدار قید چیدمان خودکار معتبر نیست.');
   out[name]=v;
  }
  if((out.minW||1)>(out.maxW||100000)||(out.minH||1)>(out.maxH||100000))
@@ -72,7 +72,7 @@ function vGe06LayoutConfig(value){
     !['row','column','grid'].includes(v.mode)||!['start','center','end','stretch'].includes(v.align)||
     !['start','center','end'].includes(v.justify)||!Number.isInteger(v.columns)||v.columns<1||v.columns>40||
     ![p.top,p.right,p.bottom,p.left,v.gap,v.rowGap,v.columnGap].every(x=>typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=100000))
-  throw Error('تنظیم Auto Layout معتبر نیست.');
+  throw Error('تنظیم چیدمان خودکار معتبر نیست.');
  return {mode:v.mode,padding:{top:p.top,right:p.right,bottom:p.bottom,left:p.left},gap:v.gap,rowGap:v.rowGap,
   columnGap:v.columnGap,columns:v.columns,align:v.align,justify:v.justify,...(v.reactive===true?{reactive:true}:{}),...(v.includeRegions===true?{includeRegions:true}:{}),
    ...(v.fitTextHeight===true?{fitTextHeight:true}:{})};
