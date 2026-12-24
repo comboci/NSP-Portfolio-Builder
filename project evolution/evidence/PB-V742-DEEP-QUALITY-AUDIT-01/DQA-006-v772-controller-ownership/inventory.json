@@ -1,0 +1,5032 @@
+{
+  "scope": "Actual active legacy template include and explicit composition, static AST inventory. V/V13 alias normalization and repeat assignments are candidates, not proof of conflict or dead code. React bridge/engine-plugin layers require manual ownership correlation. No test execution by this script.",
+  "entries": [
+    {
+      "path": "server/Editor/parts/scripts/system-fonts.js",
+      "kind": "include",
+      "sha256": "80073d1afea8bf216e358333cafeb2b17a8a589f952c942fc3b71c0344044681",
+      "writes": [],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/system-font-picker.js",
+      "kind": "include",
+      "sha256": "eeba9330a0fb357a4091ac2116ac94eee082d6de0f4e62b2d8edfe0ccdf55ca9",
+      "writes": [],
+      "events": [
+        {
+          "line": 48,
+          "target": "window.removeEventListener",
+          "operation": "remove",
+          "event": "resize"
+        },
+        {
+          "line": 49,
+          "target": "document.removeEventListener",
+          "operation": "remove",
+          "event": "scroll"
+        },
+        {
+          "line": 50,
+          "target": "document.removeEventListener",
+          "operation": "remove",
+          "event": "pointerdown"
+        },
+        {
+          "line": 88,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "resize"
+        },
+        {
+          "line": 89,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "scroll"
+        },
+        {
+          "line": 90,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "pointerdown"
+        },
+        {
+          "line": 100,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "pointerdown"
+        },
+        {
+          "line": 105,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 108,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 220,
+          "target": "dialog.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 228,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        }
+      ],
+      "observers": [
+        {
+          "line": 71,
+          "name": "MutationObserver"
+        }
+      ],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-illustrator-primitives.js",
+      "kind": "include",
+      "sha256": "cf3e4305874f7d5a471b45331a435a243355f6982f84d63c4c89ddb705ece6ca",
+      "writes": [],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "Portfolio Instruction/feature.js",
+      "kind": "external",
+      "sha256": "2ea9908ac37399ee0f57570b7c6344fd64f777381a402ccc2eaa9671449794d7",
+      "writes": [],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/sha256-http.js",
+      "kind": "include",
+      "sha256": "2396f23611b3ba83208b50af79afb2d9f1a30ec28557f11662c095791d05affb",
+      "writes": [],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-resume-map.js",
+      "kind": "include",
+      "sha256": "56b093c04eca36fa9002f5dc140f3ba15421e1eba029deb70d7fdf3b4346d23e",
+      "writes": [],
+      "events": [
+        {
+          "line": 12,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "toggle"
+        },
+        {
+          "line": 13,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 210,
+          "target": "retry.addEventListener",
+          "operation": "add",
+          "event": "click"
+        }
+      ],
+      "observers": [
+        {
+          "line": 80,
+          "name": "AbortController"
+        },
+        {
+          "line": 182,
+          "name": "MutationObserver"
+        }
+      ],
+      "timers": [
+        {
+          "line": 80,
+          "name": "setTimeout"
+        },
+        {
+          "line": 90,
+          "name": "clearTimeout"
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-website.js",
+      "kind": "include",
+      "sha256": "0ef45b73327bfb78d4c4c15541a79cef3406cb609c0c6b392305af388c55a3e5",
+      "writes": [],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-svg-import.js",
+      "kind": "include",
+      "sha256": "8af8ef0e2840bc3fcd5f693ecdfb3bd32337077066b8f18f7bfeb2911c77e9e3",
+      "writes": [],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-text-overflow.js",
+      "kind": "include",
+      "sha256": "09caed1a51b2e1f07c428ee79693fa7d3208d053bc82605c54f6b93ac30acb9c",
+      "writes": [],
+      "events": [
+        {
+          "line": 11,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dynamic"
+        },
+        {
+          "line": 12,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "resize"
+        },
+        {
+          "line": 12,
+          "target": "document.fonts?.addEventListener",
+          "operation": "add",
+          "event": "loadingdone"
+        }
+      ],
+      "observers": [
+        {
+          "line": 10,
+          "name": "MutationObserver"
+        }
+      ],
+      "timers": [
+        {
+          "line": 4,
+          "name": "requestAnimationFrame"
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/parts/scripts/app-bootstrap.js",
+      "kind": "include",
+      "sha256": "97aa85ea1a9b3f2373afc063b05a7db908ee799adeffcd07375114f267173ade",
+      "writes": [
+        {
+          "line": 6,
+          "target": "V13.lastSavedAt",
+          "rhsKind": "BinaryExpression"
+        },
+        {
+          "line": 12,
+          "target": "V13.normalizeProject",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 12,
+          "target": "V13.resetEditorContext",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 12,
+          "target": "V13.refreshStatus",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 820,
+          "target": "V13.saveBlocked",
+          "rhsKind": "FalseKeyword"
+        },
+        {
+          "line": 820,
+          "target": "V13.startupNotice",
+          "rhsKind": "StringLiteral"
+        },
+        {
+          "line": 1672,
+          "target": "V13.pageEditScope",
+          "rhsKind": "StringLiteral"
+        },
+        {
+          "line": 2511,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 2519,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 307,
+          "target": "input.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 308,
+          "target": "input.addEventListener",
+          "operation": "add",
+          "event": "cancel"
+        },
+        {
+          "line": 310,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 412,
+          "target": "scope.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 413,
+          "target": "stop.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 420,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "nsp-work-local-scanned"
+        },
+        {
+          "line": 432,
+          "target": "signal.addEventListener",
+          "operation": "add",
+          "event": "abort"
+        },
+        {
+          "line": 472,
+          "target": "signal.removeEventListener",
+          "operation": "remove",
+          "event": "abort"
+        },
+        {
+          "line": 478,
+          "target": "signal?.removeEventListener",
+          "operation": "remove",
+          "event": "abort"
+        },
+        {
+          "line": 480,
+          "target": "signal?.addEventListener",
+          "operation": "add",
+          "event": "abort"
+        },
+        {
+          "line": 531,
+          "target": "dialog.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 545,
+          "target": "start.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 546,
+          "target": "dialog.querySelector('[data-work-download-local-scan]').addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 553,
+          "target": "dialog.querySelector('[data-work-download-report]').addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 561,
+          "target": "dialog.querySelector('[data-work-download-manifest]').addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 569,
+          "target": "dialog.querySelector('[data-work-download-close]').addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 571,
+          "target": "document.removeEventListener",
+          "operation": "remove",
+          "event": "nsp-work-local-scanned"
+        },
+        {
+          "line": 574,
+          "target": "dialog.addEventListener",
+          "operation": "add",
+          "event": "cancel"
+        },
+        {
+          "line": 574,
+          "target": "document.removeEventListener",
+          "operation": "remove",
+          "event": "nsp-work-local-scanned"
+        },
+        {
+          "line": 839,
+          "target": "canvas.addEventListener",
+          "operation": "add",
+          "event": "pointermove"
+        },
+        {
+          "line": 839,
+          "target": "canvas.addEventListener",
+          "operation": "add",
+          "event": "pointerup"
+        },
+        {
+          "line": 839,
+          "target": "canvas.addEventListener",
+          "operation": "add",
+          "event": "pointercancel"
+        },
+        {
+          "line": 841,
+          "target": "canvas?.removeEventListener",
+          "operation": "remove",
+          "event": "pointermove"
+        },
+        {
+          "line": 1070,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 1081,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "change"
+        }
+      ],
+      "observers": [
+        {
+          "line": 430,
+          "name": "AbortController"
+        },
+        {
+          "line": 518,
+          "name": "AbortController"
+        },
+        {
+          "line": 2228,
+          "name": "AbortController"
+        }
+      ],
+      "timers": [
+        {
+          "line": 321,
+          "name": "setTimeout"
+        },
+        {
+          "line": 434,
+          "name": "setTimeout"
+        },
+        {
+          "line": 471,
+          "name": "clearTimeout"
+        },
+        {
+          "line": 478,
+          "name": "clearTimeout"
+        },
+        {
+          "line": 479,
+          "name": "setTimeout"
+        },
+        {
+          "line": 495,
+          "name": "setTimeout"
+        },
+        {
+          "line": 551,
+          "name": "setTimeout"
+        },
+        {
+          "line": 736,
+          "name": "setTimeout"
+        },
+        {
+          "line": 1648,
+          "name": "requestAnimationFrame"
+        },
+        {
+          "line": 1648,
+          "name": "requestAnimationFrame"
+        },
+        {
+          "line": 1799,
+          "name": "setTimeout"
+        },
+        {
+          "line": 2228,
+          "name": "setTimeout"
+        },
+        {
+          "line": 2246,
+          "name": "clearTimeout"
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/parts/fragments/workspace-model.js",
+      "kind": "scoped-fragment",
+      "owner": "parts/scripts/app-bootstrap.js",
+      "sha256": "da011a5e8a6a76b3078a187506cdc0e6f1e768ca3525dc665efa37ff7dd35c49",
+      "writes": [
+        {
+          "line": 293,
+          "target": "V13.componentDependencies",
+          "rhsKind": "CallExpression"
+        }
+      ],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-graphics-core-affine.js",
+      "kind": "include",
+      "sha256": "3ad0d6ee0361ac7a34ef8d559eb0b7eb58dc30d1d8bfcbc25580ad3271422505",
+      "writes": [
+        {
+          "line": 63,
+          "target": "V13.graphicsCore",
+          "rhsKind": "BinaryExpression"
+        },
+        {
+          "line": 64,
+          "target": "V13.graphicsCore.affine",
+          "rhsKind": "CallExpression"
+        }
+      ],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-graphics-core-scene.js",
+      "kind": "include",
+      "sha256": "e91eea88bc251308f9e5d8e6f6c59a2fdface17a84e44c88180c85d770184baa",
+      "writes": [
+        {
+          "line": 94,
+          "target": "V13.graphicsCore.scene",
+          "rhsKind": "CallExpression"
+        }
+      ],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-graphics-core-selection-geometry.js",
+      "kind": "include",
+      "sha256": "287c1e885a6f91c02d4f56d557ce27c5dc29e0515de1fa362427708972927924",
+      "writes": [],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-graphics-core-smart-guides.js",
+      "kind": "include",
+      "sha256": "2211fd85a09f528f415460c4dd43609562405373e8547f3dca929c14486154d4",
+      "writes": [],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-graphics-core-component-revisions.js",
+      "kind": "include",
+      "sha256": "eff680eaf864306fac0492e20bbfff24a32f9b8a8bba91ef6d40ad46db62d21f",
+      "writes": [],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-graphics-core-auto-layout.js",
+      "kind": "include",
+      "sha256": "e5da150bb138657fe2c19897ae71f050295fcef8d397233b83214137313f55de",
+      "writes": [],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-graphics-core-rich-text.js",
+      "kind": "include",
+      "sha256": "e93b2050138bd988ee69dd5b380737411aae7cc66b4832e520057245b562826b",
+      "writes": [
+        {
+          "line": 155,
+          "target": "V13.graphicsCore.richText",
+          "rhsKind": "CallExpression"
+        }
+      ],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-graphics-core-image-treatment.js",
+      "kind": "include",
+      "sha256": "712685e925d7bbdeea7625728a802c2995ca3c959bbe414bd1aacafd54a6cb84",
+      "writes": [
+        {
+          "line": 61,
+          "target": "V13.graphicsCore.imageTreatment",
+          "rhsKind": "CallExpression"
+        }
+      ],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-graphics-core-diagnostics.js",
+      "kind": "include",
+      "sha256": "36699dbe8e71fe91f351414ca2efa66e604268a9f6b544cbd68a6cfddfa8d7d6",
+      "writes": [
+        {
+          "line": 56,
+          "target": "V13.graphicsCore.diagnostics",
+          "rhsKind": "CallExpression"
+        }
+      ],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-graphics-core-print-policy.js",
+      "kind": "include",
+      "sha256": "11f9d440aba909c6e53df66698756d1f1c6152a2f0209fba80ab49d837342c9e",
+      "writes": [
+        {
+          "line": 94,
+          "target": "V13.graphicsCore",
+          "rhsKind": "BinaryExpression"
+        },
+        {
+          "line": 95,
+          "target": "V13.graphicsCore.printPolicy",
+          "rhsKind": "CallExpression"
+        }
+      ],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-graphics-core-print-sampling.js",
+      "kind": "include",
+      "sha256": "e5ef14216fd7d0313c24875467ed526c864a6a0f5bf33c1e3284e6c142d9528e",
+      "writes": [
+        {
+          "line": 22,
+          "target": "V13.graphicsCore.printSampling",
+          "rhsKind": "CallExpression"
+        }
+      ],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/page-renderer.js",
+      "kind": "include",
+      "sha256": "cb0d94951eb6d3983bdfaca35abf0f71a9e85a7b56f32c7bee5aeabb4c5935e8",
+      "writes": [
+        {
+          "line": 54,
+          "target": "V13.pageSize",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 78,
+          "target": "V13.v287MeasurePage",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 84,
+          "target": "V13.pageOwner",
+          "rhsKind": "ArrowFunction"
+        },
+        {
+          "line": 88,
+          "target": "V13.resolvePage",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 295,
+          "target": "V13.textTypography",
+          "rhsKind": "ObjectLiteralExpression"
+        },
+        {
+          "line": 297,
+          "target": "V13.renderObjects",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 411,
+          "target": "V13.renderDocument",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 439,
+          "target": "V13.printPending",
+          "rhsKind": "TrueKeyword"
+        },
+        {
+          "line": 451,
+          "target": "V13.printPending",
+          "rhsKind": "FalseKeyword"
+        }
+      ],
+      "events": [
+        {
+          "line": 446,
+          "target": "window.removeEventListener",
+          "operation": "remove",
+          "event": "afterprint"
+        },
+        {
+          "line": 454,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "afterprint"
+        }
+      ],
+      "observers": [],
+      "timers": [
+        {
+          "line": 231,
+          "name": "setTimeout"
+        },
+        {
+          "line": 231,
+          "name": "clearTimeout"
+        },
+        {
+          "line": 444,
+          "name": "clearTimeout"
+        },
+        {
+          "line": 491,
+          "name": "setTimeout"
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/parts/scripts/v72-media-bridge.js",
+      "kind": "include",
+      "sha256": "b18b514e6adcf2dc3fc4e926857f102410fa273e06b9cb4349417520d9954295",
+      "writes": [
+        {
+          "line": 3,
+          "target": "V13.media",
+          "rhsKind": "ObjectLiteralExpression"
+        }
+      ],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/v72-media-upgrade.js",
+      "kind": "include",
+      "sha256": "77a87ad0d65ae9bef0f72bdf1df401f91092715a231535f5b25257ca7ad09075",
+      "writes": [],
+      "events": [
+        {
+          "line": 458,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "pointerdown"
+        },
+        {
+          "line": 459,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 534,
+          "target": "dialog.addEventListener",
+          "operation": "add",
+          "event": "close"
+        },
+        {
+          "line": 537,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 637,
+          "target": "document.removeEventListener",
+          "operation": "remove",
+          "event": "keydown"
+        },
+        {
+          "line": 672,
+          "target": "overlay.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 689,
+          "target": "overlay.addEventListener",
+          "operation": "add",
+          "event": "input"
+        },
+        {
+          "line": 694,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 774,
+          "target": "stage.addEventListener",
+          "operation": "add",
+          "event": "pointerdown"
+        },
+        {
+          "line": 782,
+          "target": "stage.addEventListener",
+          "operation": "add",
+          "event": "pointermove"
+        },
+        {
+          "line": 783,
+          "target": "stage.addEventListener",
+          "operation": "add",
+          "event": "pointerup"
+        },
+        {
+          "line": 783,
+          "target": "stage.addEventListener",
+          "operation": "add",
+          "event": "pointercancel"
+        }
+      ],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/page-scene.js",
+      "kind": "include",
+      "sha256": "4f591b26d56d47211aadf8da853332f613f51747af28f8393b7af458bdf268a7",
+      "writes": [
+        {
+          "line": 41,
+          "target": "V13.resolvePage",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 51,
+          "target": "V13.pageScene",
+          "rhsKind": "ObjectLiteralExpression"
+        }
+      ],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/editor-engine.js",
+      "kind": "include",
+      "sha256": "9c30270f5b877db0875af68c9696026aa17d50589a705529d6f01a6d5c109ffc",
+      "writes": [
+        {
+          "line": 1099,
+          "target": "V13.editorCanvas",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 1795,
+          "target": "V13.preparePortfolioNumberMutation",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 1816,
+          "target": "V13.movePortfolioPage",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 1832,
+          "target": "V13.duplicatePageAfter",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 1880,
+          "target": "V13.deletePortfolioPage",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 1970,
+          "target": "V13.v287CanActivate",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 1975,
+          "target": "V13.v287ActivatePage",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 1993,
+          "target": "V13.pageEditScope",
+          "rhsKind": "ConditionalExpression"
+        },
+        {
+          "line": 2002,
+          "target": "V13.pageEditScope",
+          "rhsKind": "StringLiteral"
+        },
+        {
+          "line": 2783,
+          "target": "V13.gePageTxn",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 2912,
+          "target": "V13.inlineTextState",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 3053,
+          "target": "V13.inlineTextState",
+          "rhsKind": "StringLiteral"
+        },
+        {
+          "line": 3577,
+          "target": "V13.mediaContext",
+          "rhsKind": "ObjectLiteralExpression"
+        },
+        {
+          "line": 3628,
+          "target": "V13.clearEditorHistory",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 3629,
+          "target": "V13.editor",
+          "rhsKind": "CallExpression"
+        },
+        {
+          "line": 3630,
+          "target": "V13.editor.nspSelected",
+          "rhsKind": "ArrowFunction"
+        },
+        {
+          "line": 3631,
+          "target": "V13.editor.pageNumberVisibility",
+          "rhsKind": "ArrowFunction"
+        },
+        {
+          "line": 3655,
+          "target": "V13.editor.setPageNumberVisibility",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 3670,
+          "target": "V13.editor.openPageNumber",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 3893,
+          "target": "V13.editor.nspDataTarget",
+          "rhsKind": "ArrowFunction"
+        },
+        {
+          "line": 3894,
+          "target": "V13.editor.nspSelectDataTarget",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 3903,
+          "target": "V13.editor.beginFontPreview",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 3939,
+          "target": "V13.editor.nspHistoryUses",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 3950,
+          "target": "V13.editor.nspInsert",
+          "rhsKind": "ArrowFunction"
+        },
+        {
+          "line": 3951,
+          "target": "V13.editor.nspPatch",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4023,
+          "target": "V13.editor.nspUpgradeSelected",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4037,
+          "target": "V13.editor.nspRefresh",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4043,
+          "target": "V13.editor.nspBindImage",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4051,
+          "target": "V13.editor.openCatalogDraft",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4057,
+          "target": "V13.editor.catalogDefinitionId",
+          "rhsKind": "ArrowFunction"
+        },
+        {
+          "line": 4058,
+          "target": "V13.editor.exportCatalogDraft",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4062,
+          "target": "V13.editor.catalogDraft",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4063,
+          "target": "V13.editor.ackSavedCatalogDraft",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4064,
+          "target": "V13.editor.printRecord",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4065,
+          "target": "V13.editor.selectAllTextForToken",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4074,
+          "target": "V13.editor.copyLibraryComponent",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4086,
+          "target": "V13.editor.blankPageContext",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4091,
+          "target": "V13.editor.selectAllCanvasObjects",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4095,
+          "target": "V13.editor.showPageProperties",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4099,
+          "target": "V13.editor.canPasteObjects",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4100,
+          "target": "V13.editor.pasteObjectsAt",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4107,
+          "target": "V13.editor.insertClipboardText",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4118,
+          "target": "V13.editor.saveAndBack",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4127,
+          "target": "V13.editor.historyState",
+          "rhsKind": "ArrowFunction"
+        },
+        {
+          "line": 4130,
+          "target": "V13.editor.beginTemplatePageHistory",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4146,
+          "target": "V13.editor.toggleFullscreen",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 4147,
+          "target": "V13.editor.renamePage",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4171,
+          "target": "V13.editor.changePageFormat",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4187,
+          "target": "V13.editor.closeCatalogDraft",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4190,
+          "target": "V13.editor.focusPreflightObject",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 4192,
+          "target": "V13.editor.customSelection",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4202,
+          "target": "V13.editor.replaceWithComponent",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4230,
+          "target": "V13.editor.insertCustom",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4248,
+          "target": "V13.editor.detachCustom",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4323,
+          "target": "V13.editor.componentContextActions",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4328,
+          "target": "V13.editor.runComponentAction",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4331,
+          "target": "V13.editor.canCutContextSelection",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4333,
+          "target": "V13.editor.canDeleteContextSelection",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4335,
+          "target": "V13.editor.contextArrangeCommands",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4352,
+          "target": "V13.editor.selectContextObject",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4360,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 4364,
+          "target": "go",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 268,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "input"
+        },
+        {
+          "line": 273,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 278,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 476,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "input"
+        },
+        {
+          "line": 481,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 491,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 896,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "pointerdown"
+        },
+        {
+          "line": 914,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "pointermove"
+        },
+        {
+          "line": 937,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "pointerup"
+        },
+        {
+          "line": 938,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "pointercancel"
+        },
+        {
+          "line": 939,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "lostpointercapture"
+        },
+        {
+          "line": 940,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 943,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 951,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 983,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 1292,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dragstart"
+        },
+        {
+          "line": 1303,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dragover"
+        },
+        {
+          "line": 1307,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "drop"
+        },
+        {
+          "line": 1315,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dragend"
+        },
+        {
+          "line": 1316,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "input"
+        },
+        {
+          "line": 1317,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 1593,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "fullscreenchange"
+        },
+        {
+          "line": 1647,
+          "target": "dialog.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 1648,
+          "target": "dialog.addEventListener",
+          "operation": "add",
+          "event": "close"
+        },
+        {
+          "line": 1847,
+          "target": "dialog.addEventListener",
+          "operation": "add",
+          "event": "cancel"
+        },
+        {
+          "line": 1848,
+          "target": "dialog.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 1909,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 1935,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 1940,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dragstart"
+        },
+        {
+          "line": 1947,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dragover"
+        },
+        {
+          "line": 1953,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "drop"
+        },
+        {
+          "line": 1966,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dragend"
+        },
+        {
+          "line": 2013,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 2021,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 2163,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dragstart"
+        },
+        {
+          "line": 2169,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dragover"
+        },
+        {
+          "line": 2174,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "drop"
+        },
+        {
+          "line": 2855,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 2861,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 2883,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 2939,
+          "target": "ink.addEventListener",
+          "operation": "add",
+          "event": "input"
+        },
+        {
+          "line": 2945,
+          "target": "b.addEventListener",
+          "operation": "add",
+          "event": "pointerdown"
+        },
+        {
+          "line": 2946,
+          "target": "b.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 3051,
+          "target": "input.addEventListener",
+          "operation": "add",
+          "event": "compositionstart"
+        },
+        {
+          "line": 3057,
+          "target": "input.addEventListener",
+          "operation": "add",
+          "event": "compositionend"
+        },
+        {
+          "line": 3065,
+          "target": "input.addEventListener",
+          "operation": "add",
+          "event": "input"
+        },
+        {
+          "line": 3074,
+          "target": "input.addEventListener",
+          "operation": "add",
+          "event": "copy"
+        },
+        {
+          "line": 3088,
+          "target": "input.addEventListener",
+          "operation": "add",
+          "event": "paste"
+        },
+        {
+          "line": 3111,
+          "target": "input.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 3118,
+          "target": "input.addEventListener",
+          "operation": "add",
+          "event": "blur"
+        },
+        {
+          "line": 3121,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "pointerdown"
+        },
+        {
+          "line": 3128,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dblclick"
+        },
+        {
+          "line": 3372,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "pointerdown"
+        },
+        {
+          "line": 3373,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "pointermove"
+        },
+        {
+          "line": 3374,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "pointerup"
+        },
+        {
+          "line": 3375,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "pointercancel"
+        },
+        {
+          "line": 3376,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "lostpointercapture"
+        },
+        {
+          "line": 3377,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 3385,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 3394,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 3476,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "paste"
+        },
+        {
+          "line": 3485,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 3501,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 3504,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 3511,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 3521,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "input"
+        },
+        {
+          "line": 3529,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "focusout"
+        },
+        {
+          "line": 3532,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 3574,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "cancel"
+        },
+        {
+          "line": 3635,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 3823,
+          "target": "form.addEventListener",
+          "operation": "add",
+          "event": "submit"
+        },
+        {
+          "line": 3851,
+          "target": "form.addEventListener",
+          "operation": "add",
+          "event": "input"
+        },
+        {
+          "line": 3851,
+          "target": "form.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 3876,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 3972,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        }
+      ],
+      "observers": [],
+      "timers": [
+        {
+          "line": 1839,
+          "name": "clearTimeout"
+        },
+        {
+          "line": 1850,
+          "name": "requestAnimationFrame"
+        },
+        {
+          "line": 1850,
+          "name": "requestAnimationFrame"
+        },
+        {
+          "line": 1923,
+          "name": "clearTimeout"
+        },
+        {
+          "line": 1926,
+          "name": "clearTimeout"
+        },
+        {
+          "line": 1928,
+          "name": "setTimeout"
+        },
+        {
+          "line": 2972,
+          "name": "clearTimeout"
+        },
+        {
+          "line": 3014,
+          "name": "clearTimeout"
+        },
+        {
+          "line": 3015,
+          "name": "setTimeout"
+        },
+        {
+          "line": 3054,
+          "name": "clearTimeout"
+        },
+        {
+          "line": 3109,
+          "name": "setTimeout"
+        },
+        {
+          "line": 3166,
+          "name": "requestAnimationFrame"
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/parts/fragments/editor-inspector.js",
+      "kind": "scoped-fragment",
+      "owner": "parts/scripts/editor-engine.js",
+      "sha256": "be4049ceebebcc7e1bd791e6e4b1b6050a34db1b21f72ea8ad7ee60923a39a78",
+      "writes": [
+        {
+          "line": 47,
+          "target": "V13.geLayout",
+          "rhsKind": "ObjectLiteralExpression"
+        },
+        {
+          "line": 189,
+          "target": "V13.geLayout.lastIssue",
+          "rhsKind": "ObjectLiteralExpression"
+        },
+        {
+          "line": 192,
+          "target": "V13.geLayout.lastIssue",
+          "rhsKind": "NullKeyword"
+        },
+        {
+          "line": 199,
+          "target": "V13.geLayout.applyStylePage",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 278,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 325,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 365,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 369,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 584,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "input"
+        },
+        {
+          "line": 588,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 592,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        }
+      ],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/fragments/editor-pointer.js",
+      "kind": "scoped-fragment",
+      "owner": "parts/scripts/editor-engine.js",
+      "sha256": "9302732d398fd283215485d10ca8600bc9aed97b22fde161e835b1f69bcd8da1",
+      "writes": [],
+      "events": [
+        {
+          "line": 156,
+          "target": "d.surface.addEventListener",
+          "operation": "add",
+          "event": "lostpointercapture"
+        },
+        {
+          "line": 163,
+          "target": "d.surface.removeEventListener",
+          "operation": "remove",
+          "event": "lostpointercapture"
+        }
+      ],
+      "observers": [],
+      "timers": [
+        {
+          "line": 162,
+          "name": "cancelAnimationFrame"
+        },
+        {
+          "line": 196,
+          "name": "requestAnimationFrame"
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/parts/scripts/navigation-icons.js",
+      "kind": "include",
+      "sha256": "c0b6af2a88ae5e4d60499be547abe5ee23a9fe9892e75dd44cfe561459430e1c",
+      "writes": [
+        {
+          "line": 29,
+          "target": "V13.finishInitialization",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/v13-review-dialog.js",
+      "kind": "include",
+      "sha256": "62163eb765ef4b7c01e8022e6e4dbb6bf9c26e752fb54c7f1aa43c3aabe97f92",
+      "writes": [
+        {
+          "line": 5,
+          "target": "V13.ui",
+          "rhsKind": "BinaryExpression"
+        },
+        {
+          "line": 6,
+          "target": "V13.ui.dialog",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 32,
+          "target": "document.removeEventListener",
+          "operation": "remove",
+          "event": "keydown"
+        },
+        {
+          "line": 49,
+          "target": "overlay.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 54,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        }
+      ],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/v16-docking-controller.js",
+      "kind": "include",
+      "sha256": "2a9511ca48e4f809e9f705553fbb8bac8fd32782b438523015b877bd08df2635",
+      "writes": [
+        {
+          "line": 451,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 452,
+          "target": "V13.dock",
+          "rhsKind": "ObjectLiteralExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 265,
+          "target": "button.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 352,
+          "target": "tab.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 353,
+          "target": "edge.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 354,
+          "target": "pin.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 355,
+          "target": "edge.addEventListener",
+          "operation": "add",
+          "event": "pointerenter"
+        },
+        {
+          "line": 358,
+          "target": "edge.addEventListener",
+          "operation": "add",
+          "event": "pointerleave"
+        },
+        {
+          "line": 359,
+          "target": "frame.addEventListener",
+          "operation": "add",
+          "event": "pointerenter"
+        },
+        {
+          "line": 360,
+          "target": "frame.addEventListener",
+          "operation": "add",
+          "event": "pointerleave"
+        },
+        {
+          "line": 361,
+          "target": "frame.addEventListener",
+          "operation": "add",
+          "event": "focusin"
+        },
+        {
+          "line": 362,
+          "target": "frame.addEventListener",
+          "operation": "add",
+          "event": "focusout"
+        },
+        {
+          "line": 370,
+          "target": "restore.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 378,
+          "target": "area.root.addEventListener",
+          "operation": "add",
+          "event": "pointerenter"
+        },
+        {
+          "line": 379,
+          "target": "area.root.addEventListener",
+          "operation": "add",
+          "event": "pointerleave"
+        },
+        {
+          "line": 380,
+          "target": "area.root.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 410,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dragstart"
+        },
+        {
+          "line": 420,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dragover"
+        },
+        {
+          "line": 429,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "drop"
+        },
+        {
+          "line": 437,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dragend"
+        },
+        {
+          "line": 438,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "pointerdown"
+        },
+        {
+          "line": 444,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 449,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "resize"
+        }
+      ],
+      "observers": [],
+      "timers": [
+        {
+          "line": 49,
+          "name": "clearTimeout"
+        },
+        {
+          "line": 52,
+          "name": "clearTimeout"
+        },
+        {
+          "line": 58,
+          "name": "setTimeout"
+        },
+        {
+          "line": 112,
+          "name": "setTimeout"
+        },
+        {
+          "line": 234,
+          "name": "requestAnimationFrame"
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/parts/scripts/v18-colors-controller.js",
+      "kind": "include",
+      "sha256": "bc4002c52e5d91ec611fb859b1e1ee1cda764669548c6769b03d4bd845b339b0",
+      "writes": [
+        {
+          "line": 202,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 203,
+          "target": "V13.colors",
+          "rhsKind": "ObjectLiteralExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 128,
+          "target": "button.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 131,
+          "target": "w.toggle.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 136,
+          "target": "root.querySelector('.v18-color-apply').addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 137,
+          "target": "w.hex.addEventListener",
+          "operation": "add",
+          "event": "input"
+        },
+        {
+          "line": 142,
+          "target": "w.hex.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 146,
+          "target": "w.hex.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 149,
+          "target": "w.hue.addEventListener",
+          "operation": "add",
+          "event": "input"
+        },
+        {
+          "line": 150,
+          "target": "w.hue.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 157,
+          "target": "w.pad.addEventListener",
+          "operation": "add",
+          "event": "pointerdown"
+        },
+        {
+          "line": 161,
+          "target": "w.pad.addEventListener",
+          "operation": "add",
+          "event": "pointermove"
+        },
+        {
+          "line": 167,
+          "target": "w.pad.addEventListener",
+          "operation": "add",
+          "event": "pointerup"
+        },
+        {
+          "line": 167,
+          "target": "w.pad.addEventListener",
+          "operation": "add",
+          "event": "pointercancel"
+        },
+        {
+          "line": 167,
+          "target": "w.pad.addEventListener",
+          "operation": "add",
+          "event": "lostpointercapture"
+        },
+        {
+          "line": 168,
+          "target": "w.pad.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 178,
+          "target": "root.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 198,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "pointerdown"
+        }
+      ],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/v18-toolbar-controller.js",
+      "kind": "include",
+      "sha256": "f2a8f03205cc6fa898d7584dd1c3dc012227e9f907931c68e8b876845d077cd6",
+      "writes": [
+        {
+          "line": 13,
+          "target": "V13.icons",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 57,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 64,
+          "target": "V13.toolbar",
+          "rhsKind": "ObjectLiteralExpression"
+        }
+      ],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/v82-print-preflight.js",
+      "kind": "include",
+      "sha256": "10bd128fb4b4b92fe87c9672f0d124337875e0907839bc337c0026f7799afeef",
+      "writes": [
+        {
+          "line": 40,
+          "target": "V13.capturePrintContext",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 40,
+          "target": "V13.printContextCurrent",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 40,
+          "target": "V13.renderScopedPrintPage",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 46,
+          "target": "V13.beginPrintRoute",
+          "rhsKind": "ArrowFunction"
+        },
+        {
+          "line": 51,
+          "target": "V13.endPrintRoute",
+          "rhsKind": "ArrowFunction"
+        },
+        {
+          "line": 58,
+          "target": "V13.captureRoutePrintContext",
+          "rhsKind": "ArrowFunction"
+        },
+        {
+          "line": 65,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 69,
+          "target": "V13.printBinderGuide",
+          "rhsKind": "ArrowFunction"
+        },
+        {
+          "line": 126,
+          "target": "V13.pageSize",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 362,
+          "target": "V13.pageEditScope",
+          "rhsKind": "StringLiteral"
+        },
+        {
+          "line": 459,
+          "target": "V13.createPrintSnapshot",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 503,
+          "target": "V13.waitForPrintAssets",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 504,
+          "target": "V13.graphicsDiagnostics",
+          "rhsKind": "CallExpression"
+        },
+        {
+          "line": 536,
+          "target": "V13.inspectPrintPreview",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 546,
+          "target": "V13.printCheckPending",
+          "rhsKind": "TrueKeyword"
+        },
+        {
+          "line": 570,
+          "target": "V13.printCheckPending",
+          "rhsKind": "FalseKeyword"
+        },
+        {
+          "line": 580,
+          "target": "V13.printCheckPending",
+          "rhsKind": "TrueKeyword"
+        },
+        {
+          "line": 632,
+          "target": "V13.printCheckPending",
+          "rhsKind": "FalseKeyword"
+        }
+      ],
+      "events": [
+        {
+          "line": 353,
+          "target": "button.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 474,
+          "target": "img.addEventListener",
+          "operation": "add",
+          "event": "load"
+        },
+        {
+          "line": 475,
+          "target": "img.addEventListener",
+          "operation": "add",
+          "event": "error"
+        }
+      ],
+      "observers": [
+        {
+          "line": 462,
+          "name": "AbortController"
+        }
+      ],
+      "timers": [
+        {
+          "line": 499,
+          "name": "setTimeout"
+        },
+        {
+          "line": 501,
+          "name": "clearTimeout"
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/parts/scripts/v84-editor-scope.js",
+      "kind": "include",
+      "sha256": "07efd307f9dda9dbd0d486c92b8b29f5992607358b23f575ed35802f0e46aa40",
+      "writes": [
+        {
+          "line": 2,
+          "target": "V13.pageEditScope",
+          "rhsKind": "StringLiteral"
+        },
+        {
+          "line": 8,
+          "target": "V13.pageEditScope",
+          "rhsKind": "StringLiteral"
+        }
+      ],
+      "events": [
+        {
+          "line": 3,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        }
+      ],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/finish-initialization.js",
+      "kind": "include",
+      "sha256": "a7053aa7257718a6a58aa4f71462199829836294988c1eb05776e0057430b12f",
+      "writes": [],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/portfolio-export.js",
+      "kind": "include",
+      "sha256": "ee0fa78e42649eecbcd7674e53be4456176e235da73771dbe04dc588eb47fc3f",
+      "writes": [],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/workspace-client.js",
+      "kind": "external",
+      "sha256": "f344aeb3c323c6e6c045cd6ad38f9f7696a2313ea227232970b0ce12e1cf94f2",
+      "writes": [],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/storage-bridge.js",
+      "kind": "include",
+      "sha256": "41eb8881554989720483efe04b71d022a0168647875b2fb1db36704efc93fa5a",
+      "writes": [],
+      "events": [
+        {
+          "line": 61,
+          "target": "dialog.addEventListener",
+          "operation": "add",
+          "event": "close"
+        },
+        {
+          "line": 84,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "DOMContentLoaded"
+        }
+      ],
+      "observers": [
+        {
+          "line": 24,
+          "name": "AbortController"
+        }
+      ],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/v74-storage.js",
+      "kind": "include",
+      "sha256": "02ede2f52a4211f4609a654baa72ab2ff248045bec5b285428a52e5b7d4d9097",
+      "writes": [
+        {
+          "line": 13,
+          "target": "V13.canRetireFailedStartupRead",
+          "rhsKind": "ArrowFunction"
+        },
+        {
+          "line": 64,
+          "target": "V13.exportStorageDiagnostics",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 86,
+          "target": "V13.startupNotice",
+          "rhsKind": "StringLiteral"
+        },
+        {
+          "line": 96,
+          "target": "V13.lastSavedAt",
+          "rhsKind": "CallExpression"
+        },
+        {
+          "line": 102,
+          "target": "V13.saveBlocked",
+          "rhsKind": "TrueKeyword"
+        },
+        {
+          "line": 105,
+          "target": "V13.dirty",
+          "rhsKind": "TrueKeyword"
+        },
+        {
+          "line": 137,
+          "target": "V13.startupReady",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 139,
+          "target": "V13.persistenceState",
+          "rhsKind": "ConditionalExpression"
+        },
+        {
+          "line": 140,
+          "target": "V13.persistencePending",
+          "rhsKind": "BinaryExpression"
+        },
+        {
+          "line": 140,
+          "target": "V13.dirty",
+          "rhsKind": "BinaryExpression"
+        },
+        {
+          "line": 141,
+          "target": "V13.saveError",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 141,
+          "target": "V13.saveError",
+          "rhsKind": "StringLiteral"
+        },
+        {
+          "line": 151,
+          "target": "V13.workspaceRevision",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 203,
+          "target": "V13.saveBlocked",
+          "rhsKind": "TrueKeyword"
+        },
+        {
+          "line": 204,
+          "target": "V13.dirty",
+          "rhsKind": "TrueKeyword"
+        },
+        {
+          "line": 216,
+          "target": "V13.saveError",
+          "rhsKind": "ConditionalExpression"
+        },
+        {
+          "line": 219,
+          "target": "V13.persistWorkspaceMutation",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 249,
+          "target": "V13.blockMutationRecovery",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 250,
+          "target": "V13.saveBlocked",
+          "rhsKind": "TrueKeyword"
+        },
+        {
+          "line": 250,
+          "target": "V13.dirty",
+          "rhsKind": "TrueKeyword"
+        },
+        {
+          "line": 253,
+          "target": "V13.flushStorage",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 259,
+          "target": "V13.diskWorkspaceReceipt",
+          "rhsKind": "ArrowFunction"
+        },
+        {
+          "line": 311,
+          "target": "V13.queuePageSave",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 313,
+          "target": "V13.saveError",
+          "rhsKind": "ConditionalExpression"
+        },
+        {
+          "line": 325,
+          "target": "V13.persistPageMutation",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 339,
+          "target": "V13.savePage",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 347,
+          "target": "V13.saveProject",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 353,
+          "target": "V13.canRetryStorage",
+          "rhsKind": "ArrowFunction"
+        },
+        {
+          "line": 354,
+          "target": "V13.retryStorage",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 424,
+          "target": "V13.exportDraft",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 430,
+          "target": "V13.createBackup",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 441,
+          "target": "V13.saveBlocked",
+          "rhsKind": "TrueKeyword"
+        },
+        {
+          "line": 550,
+          "target": "V13.saveBlocked",
+          "rhsKind": "FalseKeyword"
+        },
+        {
+          "line": 550,
+          "target": "V13.startupNotice",
+          "rhsKind": "BinaryExpression"
+        },
+        {
+          "line": 550,
+          "target": "V13.recoveryMissingAssets",
+          "rhsKind": "ArrayLiteralExpression"
+        },
+        {
+          "line": 596,
+          "target": "V13.restoreBackup",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 658,
+          "target": "V13.canRecoverBrowserConflict",
+          "rhsKind": "ArrowFunction"
+        },
+        {
+          "line": 660,
+          "target": "V13.recoverBrowserConflict",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 707,
+          "target": "V13.saveBlocked",
+          "rhsKind": "TrueKeyword"
+        },
+        {
+          "line": 709,
+          "target": "V13.startupNotice",
+          "rhsKind": "CallExpression"
+        },
+        {
+          "line": 797,
+          "target": "V13.startupNotice",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 833,
+          "target": "V13.saveBlocked",
+          "rhsKind": "FalseKeyword"
+        },
+        {
+          "line": 833,
+          "target": "V13.startupNotice",
+          "rhsKind": "ConditionalExpression"
+        },
+        {
+          "line": 841,
+          "target": "V13.startupNotice",
+          "rhsKind": "CallExpression"
+        },
+        {
+          "line": 842,
+          "target": "V13.startupNotice",
+          "rhsKind": "CallExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 703,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "beforeunload"
+        }
+      ],
+      "observers": [],
+      "timers": [
+        {
+          "line": 420,
+          "name": "setTimeout"
+        },
+        {
+          "line": 494,
+          "name": "setTimeout"
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/parts/scripts/v92-design-view-controls.js",
+      "kind": "include",
+      "sha256": "b868b64cc9438c9eb56bf4954f2f255fa1e72e2f1cf68f300c123f7451530975",
+      "writes": [
+        {
+          "line": 173,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 105,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 118,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "wheel"
+        },
+        {
+          "line": 128,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "scroll"
+        },
+        {
+          "line": 134,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "pointerdown"
+        },
+        {
+          "line": 144,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "pointermove"
+        },
+        {
+          "line": 158,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "pointerup"
+        },
+        {
+          "line": 159,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "pointercancel"
+        },
+        {
+          "line": 160,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "auxclick"
+        },
+        {
+          "line": 164,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 168,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        }
+      ],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/v134-thumbnail-virtualization.js",
+      "kind": "include",
+      "sha256": "937886f8cc1b45d57c97434badf5caa9154817b557d28ac51a0592794b9551df",
+      "writes": [
+        {
+          "line": 94,
+          "target": "V13.thumbnails",
+          "rhsKind": "ObjectLiteralExpression"
+        },
+        {
+          "line": 127,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 61,
+          "target": "stack.removeEventListener",
+          "operation": "remove",
+          "event": "scroll"
+        },
+        {
+          "line": 62,
+          "target": "window.removeEventListener",
+          "operation": "remove",
+          "event": "resize"
+        },
+        {
+          "line": 89,
+          "target": "stack.addEventListener",
+          "operation": "add",
+          "event": "scroll"
+        },
+        {
+          "line": 90,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "resize"
+        }
+      ],
+      "observers": [
+        {
+          "line": 10,
+          "name": "MutationObserver"
+        },
+        {
+          "line": 78,
+          "name": "IntersectionObserver"
+        }
+      ],
+      "timers": [
+        {
+          "line": 58,
+          "name": "clearTimeout"
+        },
+        {
+          "line": 97,
+          "name": "clearTimeout"
+        },
+        {
+          "line": 101,
+          "name": "setTimeout"
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/parts/scripts/v137-page-first-model.js",
+      "kind": "include",
+      "sha256": "98dca4efacac201d6b6e465ed4715ed9c425bff5b773a131bdba25b391412680",
+      "writes": [
+        {
+          "line": 170,
+          "target": "V13.saveCatalogDraft",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 248,
+          "target": "V13.templateChooser",
+          "rhsKind": "ObjectLiteralExpression"
+        },
+        {
+          "line": 969,
+          "target": "go",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 997,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 1261,
+          "target": "V13.editor.openCatalogDraft",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 1266,
+          "target": "V13.editor.closeCatalogDraft",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 1412,
+          "target": "V13.pageEditScope",
+          "rhsKind": "StringLiteral"
+        },
+        {
+          "line": 1460,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 263,
+          "target": "document.removeEventListener",
+          "operation": "remove",
+          "event": "keydown"
+        },
+        {
+          "line": 291,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 292,
+          "target": "root.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 314,
+          "target": "root.addEventListener",
+          "operation": "add",
+          "event": "input"
+        },
+        {
+          "line": 422,
+          "target": "dialog.addEventListener",
+          "operation": "add",
+          "event": "close"
+        },
+        {
+          "line": 540,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dragstart"
+        },
+        {
+          "line": 557,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dragover"
+        },
+        {
+          "line": 567,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "drop"
+        },
+        {
+          "line": 575,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dragend"
+        },
+        {
+          "line": 798,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 805,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 1007,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 1061,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dragstart"
+        },
+        {
+          "line": 1067,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dragover"
+        },
+        {
+          "line": 1072,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "drop"
+        },
+        {
+          "line": 1080,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 1085,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "contextmenu"
+        },
+        {
+          "line": 1112,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "pointerdown"
+        },
+        {
+          "line": 1116,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 1119,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "scroll"
+        },
+        {
+          "line": 1123,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 1143,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 1165,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 1189,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 1192,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "resize"
+        },
+        {
+          "line": 1193,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "scroll"
+        },
+        {
+          "line": 1202,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "contextmenu"
+        },
+        {
+          "line": 1241,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 1248,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 1251,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "resize"
+        },
+        {
+          "line": 1252,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "scroll"
+        },
+        {
+          "line": 1464,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "popstate"
+        },
+        {
+          "line": 1465,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "pagehide"
+        }
+      ],
+      "observers": [],
+      "timers": [
+        {
+          "line": 762,
+          "name": "setTimeout"
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/parts/scripts/v208-toolbar-menu-exclusivity.js",
+      "kind": "include",
+      "sha256": "59ee6a24fde9b30037152b56a11b5d16ab16abe61c436d11e3cb99c11e5c0091",
+      "writes": [],
+      "events": [
+        {
+          "line": 5,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 14,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        }
+      ],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/v219-designer-ui-controller.js",
+      "kind": "include",
+      "sha256": "ada15ecf1b00a5919c517c64458b37cebdad5bbc8d2cffcaae91b045c142be16",
+      "writes": [
+        {
+          "line": 54,
+          "target": "V13.v284AddRulerTicks",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 146,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 133,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        }
+      ],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/v220-media-explorer.js",
+      "kind": "include",
+      "sha256": "ab9e3e57bfae0bef10b5d5f8095c1d0d44cda7eeaf9e9f339d38afe5416676ef",
+      "writes": [
+        {
+          "line": 168,
+          "target": "V13.media.closePicker",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 172,
+          "target": "V13.media.openPicker",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 223,
+          "target": "V13.media.importIntoFolder",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 137,
+          "target": "document.removeEventListener",
+          "operation": "remove",
+          "event": "keydown"
+        },
+        {
+          "line": 138,
+          "target": "overlay.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 139,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 141,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 156,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 162,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "input"
+        },
+        {
+          "line": 169,
+          "target": "document.removeEventListener",
+          "operation": "remove",
+          "event": "keydown"
+        },
+        {
+          "line": 202,
+          "target": "overlay.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 219,
+          "target": "overlay.addEventListener",
+          "operation": "add",
+          "event": "input"
+        },
+        {
+          "line": 221,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        }
+      ],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/v222-unified-media.js",
+      "kind": "include",
+      "sha256": "f213c579c963b07b525c10d1ad39d672f0c9b9a9c05532bb7cf480525b4a459d",
+      "writes": [
+        {
+          "line": 260,
+          "target": "V13.media.importUnified",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 288,
+          "target": "V13.media.place",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 473,
+          "target": "V13.media.closePicker",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 477,
+          "target": "V13.media.openPicker",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 160,
+          "target": "menu.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 394,
+          "target": "document.removeEventListener",
+          "operation": "remove",
+          "event": "keydown"
+        },
+        {
+          "line": 398,
+          "target": "layer.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 399,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 401,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 444,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "contextmenu"
+        },
+        {
+          "line": 449,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 450,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 456,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "input"
+        },
+        {
+          "line": 474,
+          "target": "document.removeEventListener",
+          "operation": "remove",
+          "event": "keydown"
+        },
+        {
+          "line": 509,
+          "target": "overlay.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 525,
+          "target": "overlay.addEventListener",
+          "operation": "add",
+          "event": "input"
+        },
+        {
+          "line": 530,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        }
+      ],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/v222-navigation-print.js",
+      "kind": "include",
+      "sha256": "2bf25440992adcba9f8684bf4d80c51b604f693e39083ed8b8b3d33fa4c505cc",
+      "writes": [
+        {
+          "line": 6,
+          "target": "V13.rulersVisible",
+          "rhsKind": "BinaryExpression"
+        },
+        {
+          "line": 7,
+          "target": "V13.rulersVisible",
+          "rhsKind": "TrueKeyword"
+        },
+        {
+          "line": 18,
+          "target": "go",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 39,
+          "target": "V13.rulersVisible",
+          "rhsKind": "PrefixUnaryExpression"
+        },
+        {
+          "line": 145,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 37,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 119,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 131,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "focusin"
+        },
+        {
+          "line": 135,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        }
+      ],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/v223-runtime-polish.js",
+      "kind": "include",
+      "sha256": "34c98eed6d91e310c77e44ebd0cd4a5825f6f424ba63b31014600fcd482d137c",
+      "writes": [
+        {
+          "line": 18,
+          "target": "V13.clearPageClipboard",
+          "rhsKind": "ArrowFunction"
+        },
+        {
+          "line": 19,
+          "target": "V13.pageClipboardReferences",
+          "rhsKind": "ArrowFunction"
+        }
+      ],
+      "events": [
+        {
+          "line": 27,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "contextmenu"
+        },
+        {
+          "line": 74,
+          "target": "menu.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 77,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "pointerdown"
+        },
+        {
+          "line": 93,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 197,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "scroll"
+        }
+      ],
+      "observers": [],
+      "timers": [
+        {
+          "line": 163,
+          "name": "requestAnimationFrame"
+        },
+        {
+          "line": 163,
+          "name": "requestAnimationFrame"
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/parts/scripts/v224-template-nav.js",
+      "kind": "include",
+      "sha256": "29ae52808cdc508d9a6c15fc03ab876748de6fa9633a8b964a6de152c28df2b7",
+      "writes": [
+        {
+          "line": 6,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/v225-project-runtime-review.js",
+      "kind": "include",
+      "sha256": "3e1df09d1f868e8552b792f521ed79bcc752762a37735af832cb81263309f8ba",
+      "writes": [],
+      "events": [
+        {
+          "line": 12,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "pointerdown"
+        },
+        {
+          "line": 13,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 14,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 72,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 84,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "focusin"
+        },
+        {
+          "line": 87,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "afterprint"
+        },
+        {
+          "line": 88,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        }
+      ],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/v228-flow-engine.js",
+      "kind": "include",
+      "sha256": "4abe546c78749c6fa1f36a9b69fdfd3a954a5f27df94c9f1e4acf23cba5a3265",
+      "writes": [
+        {
+          "line": 423,
+          "target": "V13.textFlow",
+          "rhsKind": "ObjectLiteralExpression"
+        }
+      ],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/v232-project-page-open.js",
+      "kind": "include",
+      "sha256": "fbdab95952e82b873591299660f6fd89ee85b35df27100f5ca054146797174be",
+      "writes": [],
+      "events": [
+        {
+          "line": 15,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dblclick"
+        },
+        {
+          "line": 21,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 27,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        }
+      ],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/v241-context-ui.js",
+      "kind": "include",
+      "sha256": "6102db69954369e8346821da9b531f966783f9c8b683dc875e70d956f03f4527",
+      "writes": [],
+      "events": [
+        {
+          "line": 71,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "contextmenu"
+        },
+        {
+          "line": 75,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "contextmenu"
+        },
+        {
+          "line": 82,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "pointerdown"
+        },
+        {
+          "line": 89,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 133,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "pointerdown"
+        },
+        {
+          "line": 137,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        }
+      ],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/v261-editorial-sections.js",
+      "kind": "include",
+      "sha256": "d7683cd8ed4be7b55f84c87a27a900bebf0f702368bfef8188bbab15c3d05091",
+      "writes": [],
+      "events": [
+        {
+          "line": 188,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 199,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 205,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dragstart"
+        },
+        {
+          "line": 212,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dragover"
+        },
+        {
+          "line": 219,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "drop"
+        },
+        {
+          "line": 231,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dragend"
+        }
+      ],
+      "observers": [],
+      "timers": [
+        {
+          "line": 116,
+          "name": "setTimeout"
+        },
+        {
+          "line": 182,
+          "name": "setTimeout"
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/parts/scripts/v265-repository-projects.js",
+      "kind": "include",
+      "sha256": "1d0c1f9515cf40c455039c516ff2568bd3f2425e9402d66ed38790abc70545e9",
+      "writes": [
+        {
+          "line": 473,
+          "target": "V13.guardWorkspaceWrite",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 478,
+          "target": "V13.requireNoPendingDiskOperation",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 653,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 412,
+          "target": "input.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 421,
+          "target": "input.addEventListener",
+          "operation": "add",
+          "event": "cancel"
+        },
+        {
+          "line": 519,
+          "target": "close.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 520,
+          "target": "dialog.addEventListener",
+          "operation": "add",
+          "event": "cancel"
+        },
+        {
+          "line": 521,
+          "target": "dialog.addEventListener",
+          "operation": "add",
+          "event": "close"
+        },
+        {
+          "line": 563,
+          "target": "dialog.addEventListener",
+          "operation": "add",
+          "event": "cancel"
+        },
+        {
+          "line": 610,
+          "target": "dialog.removeEventListener",
+          "operation": "remove",
+          "event": "cancel"
+        },
+        {
+          "line": 611,
+          "target": "dialog.removeEventListener",
+          "operation": "remove",
+          "event": "close"
+        },
+        {
+          "line": 616,
+          "target": "dialog.addEventListener",
+          "operation": "add",
+          "event": "cancel"
+        },
+        {
+          "line": 616,
+          "target": "dialog.addEventListener",
+          "operation": "add",
+          "event": "close"
+        },
+        {
+          "line": 617,
+          "target": "cancel.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 618,
+          "target": "input.addEventListener",
+          "operation": "add",
+          "event": "input"
+        },
+        {
+          "line": 624,
+          "target": "submit.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 625,
+          "target": "form.addEventListener",
+          "operation": "add",
+          "event": "submit"
+        },
+        {
+          "line": 626,
+          "target": "input.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 648,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        }
+      ],
+      "observers": [],
+      "timers": [
+        {
+          "line": 453,
+          "name": "setTimeout"
+        },
+        {
+          "line": 491,
+          "name": "clearTimeout"
+        },
+        {
+          "line": 492,
+          "name": "cancelAnimationFrame"
+        },
+        {
+          "line": 493,
+          "name": "cancelAnimationFrame"
+        },
+        {
+          "line": 496,
+          "name": "setTimeout"
+        },
+        {
+          "line": 498,
+          "name": "requestAnimationFrame"
+        },
+        {
+          "line": 498,
+          "name": "requestAnimationFrame"
+        },
+        {
+          "line": 521,
+          "name": "clearInterval"
+        },
+        {
+          "line": 524,
+          "name": "setInterval"
+        },
+        {
+          "line": 537,
+          "name": "clearInterval"
+        },
+        {
+          "line": 562,
+          "name": "setTimeout"
+        },
+        {
+          "line": 585,
+          "name": "setTimeout"
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/repository-bridge.js",
+      "kind": "scoped-fragment",
+      "owner": "parts/scripts/v265-repository-projects.js",
+      "sha256": "c805600bd24f3d39d38aea2664d1c85b598e9052b714f55d55c6031b6d1c733d",
+      "writes": [
+        {
+          "line": 172,
+          "target": "V13.deleteManagedProject",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 36,
+          "target": "dialog.addEventListener",
+          "operation": "add",
+          "event": "close"
+        },
+        {
+          "line": 102,
+          "target": "input.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 113,
+          "target": "input.addEventListener",
+          "operation": "add",
+          "event": "cancel"
+        },
+        {
+          "line": 128,
+          "target": "dialog.addEventListener",
+          "operation": "add",
+          "event": "cancel"
+        }
+      ],
+      "observers": [],
+      "timers": [
+        {
+          "line": 166,
+          "name": "setTimeout"
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/parts/scripts/v283-right-dock-runtime.js",
+      "kind": "include",
+      "sha256": "bb3605f9ca141940c8e0e1aca71bf50641988c520cd5c836531cb657bc9cbfa1",
+      "writes": [
+        {
+          "line": 150,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 75,
+          "target": "rail.addEventListener",
+          "operation": "add",
+          "event": "pointerenter"
+        },
+        {
+          "line": 76,
+          "target": "rail.addEventListener",
+          "operation": "add",
+          "event": "focus"
+        },
+        {
+          "line": 77,
+          "target": "rail.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 78,
+          "target": "slot.addEventListener",
+          "operation": "add",
+          "event": "pointerenter"
+        },
+        {
+          "line": 79,
+          "target": "slot.addEventListener",
+          "operation": "add",
+          "event": "pointerleave"
+        },
+        {
+          "line": 83,
+          "target": "slot.addEventListener",
+          "operation": "add",
+          "event": "focusout"
+        },
+        {
+          "line": 84,
+          "target": "slot.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 100,
+          "target": "pin.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 130,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "pointerdown"
+        },
+        {
+          "line": 137,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 140,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 147,
+          "target": "media.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 148,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "resize"
+        }
+      ],
+      "observers": [],
+      "timers": [
+        {
+          "line": 75,
+          "name": "clearTimeout"
+        },
+        {
+          "line": 78,
+          "name": "clearTimeout"
+        },
+        {
+          "line": 79,
+          "name": "clearTimeout"
+        },
+        {
+          "line": 79,
+          "name": "setTimeout"
+        },
+        {
+          "line": 83,
+          "name": "setTimeout"
+        },
+        {
+          "line": 137,
+          "name": "setTimeout"
+        },
+        {
+          "line": 141,
+          "name": "setTimeout"
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/parts/scripts/v284-single-toolbar-runtime.js",
+      "kind": "include",
+      "sha256": "ba07584e49a388fd06e5060974e6054034ad6079bc961900b5346b35d36dc337",
+      "writes": [
+        {
+          "line": 178,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 28,
+          "target": "d.addEventListener",
+          "operation": "add",
+          "event": "toggle"
+        },
+        {
+          "line": 106,
+          "target": "originalView.addEventListener",
+          "operation": "add",
+          "event": "pointerenter"
+        },
+        {
+          "line": 164,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 170,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        }
+      ],
+      "observers": [
+        {
+          "line": 74,
+          "name": "MutationObserver"
+        }
+      ],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/v288-continuous-canvas.js",
+      "kind": "include",
+      "sha256": "160bf219535bf51535af789348a1fe5f233a44dbea16d9b9c5032cc7f0f06983",
+      "writes": [
+        {
+          "line": 134,
+          "target": "V13.v287ScrollToActive",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 135,
+          "target": "V13.v288VisiblePageId",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 136,
+          "target": "V13.v288VisiblePaper",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 137,
+          "target": "V13.v288ScrollToPage",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 163,
+          "target": "V13.v397BeginHotelRefreshView",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 170,
+          "target": "V13.v397CompleteHotelRefreshView",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 251,
+          "target": "V13.v288GuardOffscreenObjectDelete",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 274,
+          "target": "V13.v288DisposeContinuous",
+          "rhsKind": "Identifier"
+        },
+        {
+          "line": 368,
+          "target": "V13.v287CanvasRefreshed",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 379,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 162,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "dynamic"
+        },
+        {
+          "line": 252,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 253,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "paste"
+        },
+        {
+          "line": 254,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 255,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "input"
+        },
+        {
+          "line": 256,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 335,
+          "target": "sidebar.addEventListener",
+          "operation": "add",
+          "event": "wheel"
+        },
+        {
+          "line": 336,
+          "target": "sidebar.addEventListener",
+          "operation": "add",
+          "event": "touchstart"
+        },
+        {
+          "line": 337,
+          "target": "sidebar.addEventListener",
+          "operation": "add",
+          "event": "pointerdown"
+        },
+        {
+          "line": 338,
+          "target": "sidebar.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 346,
+          "target": "button.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 353,
+          "target": "scroll.addEventListener",
+          "operation": "add",
+          "event": "scroll"
+        },
+        {
+          "line": 354,
+          "target": "scroll.addEventListener",
+          "operation": "add",
+          "event": "wheel"
+        },
+        {
+          "line": 355,
+          "target": "scroll.addEventListener",
+          "operation": "add",
+          "event": "touchstart"
+        },
+        {
+          "line": 356,
+          "target": "scroll.addEventListener",
+          "operation": "add",
+          "event": "pointerdown"
+        },
+        {
+          "line": 357,
+          "target": "stack.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 361,
+          "target": "stack.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 377,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "resize"
+        }
+      ],
+      "observers": [
+        {
+          "line": 316,
+          "name": "AbortController"
+        }
+      ],
+      "timers": [
+        {
+          "line": 98,
+          "name": "requestAnimationFrame"
+        },
+        {
+          "line": 146,
+          "name": "requestAnimationFrame"
+        },
+        {
+          "line": 191,
+          "name": "requestAnimationFrame"
+        },
+        {
+          "line": 271,
+          "name": "cancelAnimationFrame"
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-tray.js",
+      "kind": "include",
+      "sha256": "965b0bfe48ddb9d2f09bc54b2ac762021092550c8a5d285bb4c0e1696e0f35d4",
+      "writes": [
+        {
+          "line": 4,
+          "target": "V13.nsp",
+          "rhsKind": "ObjectLiteralExpression"
+        },
+        {
+          "line": 247,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 23,
+          "target": "el.addEventListener",
+          "operation": "add",
+          "event": "toggle"
+        },
+        {
+          "line": 97,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "pointerdown"
+        },
+        {
+          "line": 98,
+          "target": "document.removeEventListener",
+          "operation": "remove",
+          "event": "pointerdown"
+        },
+        {
+          "line": 99,
+          "target": "menu.addEventListener",
+          "operation": "add",
+          "event": "keydown"
+        },
+        {
+          "line": 126,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "resize"
+        },
+        {
+          "line": 243,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dragover"
+        },
+        {
+          "line": 244,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "drop"
+        }
+      ],
+      "observers": [],
+      "timers": [
+        {
+          "line": 87,
+          "name": "requestAnimationFrame"
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-controls.js",
+      "kind": "include",
+      "sha256": "2201652d7775610f14ddae8eface3da1c0ecd3950317f0050e5b29955a3d529f",
+      "writes": [],
+      "events": [
+        {
+          "line": 107,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "change"
+        }
+      ],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-hotel-context-ui.js",
+      "kind": "include",
+      "sha256": "7b71ecaf23f28a96f73cf2ad04362987d8b37e801cf773db0f3bb99a3b2b0505",
+      "writes": [
+        {
+          "line": 286,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 36,
+          "target": "signal.removeEventListener",
+          "operation": "remove",
+          "event": "abort"
+        },
+        {
+          "line": 50,
+          "target": "signal.addEventListener",
+          "operation": "add",
+          "event": "abort"
+        },
+        {
+          "line": 236,
+          "target": "details.addEventListener",
+          "operation": "add",
+          "event": "toggle"
+        }
+      ],
+      "observers": [
+        {
+          "line": 10,
+          "name": "AbortController"
+        },
+        {
+          "line": 185,
+          "name": "AbortController"
+        }
+      ],
+      "timers": [
+        {
+          "line": 36,
+          "name": "clearTimeout"
+        },
+        {
+          "line": 50,
+          "name": "setTimeout"
+        },
+        {
+          "line": 113,
+          "name": "clearTimeout"
+        },
+        {
+          "line": 121,
+          "name": "setTimeout"
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-hotels.js",
+      "kind": "include",
+      "sha256": "7639372f6d3616044b888ce1139a1bedffa798e410975ec2fc95302c4602e623",
+      "writes": [],
+      "events": [
+        {
+          "line": 153,
+          "target": "document.fonts?.addEventListener",
+          "operation": "add",
+          "event": "loading"
+        },
+        {
+          "line": 154,
+          "target": "document.fonts?.addEventListener",
+          "operation": "add",
+          "event": "loadingdone"
+        },
+        {
+          "line": 155,
+          "target": "document.fonts?.addEventListener",
+          "operation": "add",
+          "event": "loadingerror"
+        },
+        {
+          "line": 226,
+          "target": "document.fonts?.addEventListener",
+          "operation": "add",
+          "event": "loading"
+        },
+        {
+          "line": 227,
+          "target": "document.fonts?.addEventListener",
+          "operation": "add",
+          "event": "loadingdone"
+        },
+        {
+          "line": 228,
+          "target": "document.fonts?.addEventListener",
+          "operation": "add",
+          "event": "loadingerror"
+        },
+        {
+          "line": 379,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 392,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        }
+      ],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-view.js",
+      "kind": "include",
+      "sha256": "8058bb3ee6c60165d8f27937713b4fe5fa89725602caee9ab8340966f24e9008",
+      "writes": [],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-hotel-pagination.js",
+      "kind": "include",
+      "sha256": "61eff90f4377de23be1d55def959bb1f542161acfbe75ea0b1298886df5114da",
+      "writes": [],
+      "events": [
+        {
+          "line": 104,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        }
+      ],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-editor.js",
+      "kind": "include",
+      "sha256": "f725ac9097fd13f9fd9f61bcb2d2174bc8deb696cb85ccecad28bcb6168e417a",
+      "writes": [
+        {
+          "line": 359,
+          "target": "V13.saveCatalogDraft",
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "line": 375,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 141,
+          "target": "dialog.addEventListener",
+          "operation": "add",
+          "event": "close"
+        },
+        {
+          "line": 385,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "input"
+        },
+        {
+          "line": 386,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "change"
+        },
+        {
+          "line": 387,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 405,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 406,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "dblclick"
+        }
+      ],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-slots.js",
+      "kind": "include",
+      "sha256": "e4bc668e7d293123cb9241fce2885d17aab4a9225a73f719b067f47617a517ca",
+      "writes": [],
+      "events": [],
+      "observers": [],
+      "timers": []
+    },
+    {
+      "path": "server/Editor/parts/scripts/nsp-graphics-diagnostics-center.js",
+      "kind": "include",
+      "sha256": "24d48c7e0191264bad6afb4045edc1131524fc8ebf1521e977ed4b9185cf85fd",
+      "writes": [
+        {
+          "line": 106,
+          "target": "V13.pageEditScope",
+          "rhsKind": "StringLiteral"
+        },
+        {
+          "line": 240,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 223,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 236,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "input"
+        }
+      ],
+      "observers": [],
+      "timers": [
+        {
+          "line": 67,
+          "name": "setTimeout"
+        },
+        {
+          "line": 206,
+          "name": "setTimeout"
+        }
+      ]
+    },
+    {
+      "path": "server/Editor/parts/scripts/v355-data-query.js",
+      "kind": "include",
+      "sha256": "d9f00e465d4662acf680d27bb9d980eded9c2b6036dc537692cac1d9d3228271",
+      "writes": [
+        {
+          "line": 829,
+          "target": "render",
+          "rhsKind": "FunctionExpression"
+        }
+      ],
+      "events": [
+        {
+          "line": 293,
+          "target": "controller.signal.addEventListener",
+          "operation": "add",
+          "event": "abort"
+        },
+        {
+          "line": 296,
+          "target": "signal?.addEventListener",
+          "operation": "add",
+          "event": "abort"
+        },
+        {
+          "line": 311,
+          "target": "signal?.removeEventListener",
+          "operation": "remove",
+          "event": "abort"
+        },
+        {
+          "line": 312,
+          "target": "controller.signal.removeEventListener",
+          "operation": "remove",
+          "event": "abort"
+        },
+        {
+          "line": 360,
+          "target": "window.removeEventListener",
+          "operation": "remove",
+          "event": "pagehide"
+        },
+        {
+          "line": 364,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "pagehide"
+        },
+        {
+          "line": 365,
+          "target": "input.addEventListener",
+          "operation": "add",
+          "event": "input"
+        },
+        {
+          "line": 366,
+          "target": "password.addEventListener",
+          "operation": "add",
+          "event": "input"
+        },
+        {
+          "line": 565,
+          "target": "header.addEventListener",
+          "operation": "add",
+          "event": "input"
+        },
+        {
+          "line": 827,
+          "target": "document.addEventListener",
+          "operation": "add",
+          "event": "click"
+        },
+        {
+          "line": 828,
+          "target": "window.addEventListener",
+          "operation": "add",
+          "event": "focus"
+        }
+      ],
+      "observers": [
+        {
+          "line": 255,
+          "name": "AbortController"
+        },
+        {
+          "line": 289,
+          "name": "AbortController"
+        },
+        {
+          "line": 358,
+          "name": "MutationObserver"
+        },
+        {
+          "line": 449,
+          "name": "AbortController"
+        }
+      ],
+      "timers": [
+        {
+          "line": 297,
+          "name": "setTimeout"
+        },
+        {
+          "line": 311,
+          "name": "clearTimeout"
+        }
+      ]
+    }
+  ],
+  "overlaps": [
+    {
+      "target": "render",
+      "sites": [
+        {
+          "file": "server/Editor/parts/scripts/app-bootstrap.js",
+          "line": 2511,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/app-bootstrap.js",
+          "line": 2519,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/editor-engine.js",
+          "line": 4360,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v16-docking-controller.js",
+          "line": 451,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v18-colors-controller.js",
+          "line": 202,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v18-toolbar-controller.js",
+          "line": 57,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v82-print-preflight.js",
+          "line": 65,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v92-design-view-controls.js",
+          "line": 173,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v134-thumbnail-virtualization.js",
+          "line": 127,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v137-page-first-model.js",
+          "line": 997,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v137-page-first-model.js",
+          "line": 1460,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v219-designer-ui-controller.js",
+          "line": 146,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v222-navigation-print.js",
+          "line": 145,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v224-template-nav.js",
+          "line": 6,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v265-repository-projects.js",
+          "line": 653,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v283-right-dock-runtime.js",
+          "line": 150,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v284-single-toolbar-runtime.js",
+          "line": 178,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v288-continuous-canvas.js",
+          "line": 379,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/nsp-tray.js",
+          "line": 247,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/nsp-hotel-context-ui.js",
+          "line": 286,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/nsp-editor.js",
+          "line": 375,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/nsp-graphics-diagnostics-center.js",
+          "line": 240,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v355-data-query.js",
+          "line": 829,
+          "rhsKind": "FunctionExpression"
+        }
+      ]
+    },
+    {
+      "target": "V13.saveBlocked",
+      "sites": [
+        {
+          "file": "server/Editor/parts/scripts/app-bootstrap.js",
+          "line": 820,
+          "rhsKind": "FalseKeyword"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v74-storage.js",
+          "line": 102,
+          "rhsKind": "TrueKeyword"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v74-storage.js",
+          "line": 203,
+          "rhsKind": "TrueKeyword"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v74-storage.js",
+          "line": 250,
+          "rhsKind": "TrueKeyword"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v74-storage.js",
+          "line": 441,
+          "rhsKind": "TrueKeyword"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v74-storage.js",
+          "line": 550,
+          "rhsKind": "FalseKeyword"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v74-storage.js",
+          "line": 707,
+          "rhsKind": "TrueKeyword"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v74-storage.js",
+          "line": 833,
+          "rhsKind": "FalseKeyword"
+        }
+      ]
+    },
+    {
+      "target": "V13.startupNotice",
+      "sites": [
+        {
+          "file": "server/Editor/parts/scripts/app-bootstrap.js",
+          "line": 820,
+          "rhsKind": "StringLiteral"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v74-storage.js",
+          "line": 86,
+          "rhsKind": "StringLiteral"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v74-storage.js",
+          "line": 550,
+          "rhsKind": "BinaryExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v74-storage.js",
+          "line": 709,
+          "rhsKind": "CallExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v74-storage.js",
+          "line": 797,
+          "rhsKind": "Identifier"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v74-storage.js",
+          "line": 833,
+          "rhsKind": "ConditionalExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v74-storage.js",
+          "line": 841,
+          "rhsKind": "CallExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v74-storage.js",
+          "line": 842,
+          "rhsKind": "CallExpression"
+        }
+      ]
+    },
+    {
+      "target": "V13.pageEditScope",
+      "sites": [
+        {
+          "file": "server/Editor/parts/scripts/app-bootstrap.js",
+          "line": 1672,
+          "rhsKind": "StringLiteral"
+        },
+        {
+          "file": "server/Editor/parts/scripts/editor-engine.js",
+          "line": 1993,
+          "rhsKind": "ConditionalExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/editor-engine.js",
+          "line": 2002,
+          "rhsKind": "StringLiteral"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v82-print-preflight.js",
+          "line": 362,
+          "rhsKind": "StringLiteral"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v84-editor-scope.js",
+          "line": 2,
+          "rhsKind": "StringLiteral"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v84-editor-scope.js",
+          "line": 8,
+          "rhsKind": "StringLiteral"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v137-page-first-model.js",
+          "line": 1412,
+          "rhsKind": "StringLiteral"
+        },
+        {
+          "file": "server/Editor/parts/scripts/nsp-graphics-diagnostics-center.js",
+          "line": 106,
+          "rhsKind": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "target": "go",
+      "sites": [
+        {
+          "file": "server/Editor/parts/scripts/editor-engine.js",
+          "line": 4364,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v137-page-first-model.js",
+          "line": 969,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v222-navigation-print.js",
+          "line": 18,
+          "rhsKind": "FunctionExpression"
+        }
+      ]
+    },
+    {
+      "target": "V13.lastSavedAt",
+      "sites": [
+        {
+          "file": "server/Editor/parts/scripts/app-bootstrap.js",
+          "line": 6,
+          "rhsKind": "BinaryExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v74-storage.js",
+          "line": 96,
+          "rhsKind": "CallExpression"
+        }
+      ]
+    },
+    {
+      "target": "V13.graphicsCore",
+      "sites": [
+        {
+          "file": "server/Editor/parts/scripts/nsp-graphics-core-affine.js",
+          "line": 63,
+          "rhsKind": "BinaryExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/nsp-graphics-core-print-policy.js",
+          "line": 94,
+          "rhsKind": "BinaryExpression"
+        }
+      ]
+    },
+    {
+      "target": "V13.pageSize",
+      "sites": [
+        {
+          "file": "server/Editor/parts/scripts/page-renderer.js",
+          "line": 54,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v82-print-preflight.js",
+          "line": 126,
+          "rhsKind": "FunctionExpression"
+        }
+      ]
+    },
+    {
+      "target": "V13.resolvePage",
+      "sites": [
+        {
+          "file": "server/Editor/parts/scripts/page-renderer.js",
+          "line": 88,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/page-scene.js",
+          "line": 41,
+          "rhsKind": "FunctionExpression"
+        }
+      ]
+    },
+    {
+      "target": "V13.editor.openCatalogDraft",
+      "sites": [
+        {
+          "file": "server/Editor/parts/scripts/editor-engine.js",
+          "line": 4051,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v137-page-first-model.js",
+          "line": 1261,
+          "rhsKind": "FunctionExpression"
+        }
+      ]
+    },
+    {
+      "target": "V13.editor.closeCatalogDraft",
+      "sites": [
+        {
+          "file": "server/Editor/parts/scripts/editor-engine.js",
+          "line": 4187,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v137-page-first-model.js",
+          "line": 1266,
+          "rhsKind": "FunctionExpression"
+        }
+      ]
+    },
+    {
+      "target": "V13.saveCatalogDraft",
+      "sites": [
+        {
+          "file": "server/Editor/parts/scripts/v137-page-first-model.js",
+          "line": 170,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/nsp-editor.js",
+          "line": 359,
+          "rhsKind": "FunctionExpression"
+        }
+      ]
+    },
+    {
+      "target": "V13.media.closePicker",
+      "sites": [
+        {
+          "file": "server/Editor/parts/scripts/v220-media-explorer.js",
+          "line": 168,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v222-unified-media.js",
+          "line": 473,
+          "rhsKind": "FunctionExpression"
+        }
+      ]
+    },
+    {
+      "target": "V13.media.openPicker",
+      "sites": [
+        {
+          "file": "server/Editor/parts/scripts/v220-media-explorer.js",
+          "line": 172,
+          "rhsKind": "FunctionExpression"
+        },
+        {
+          "file": "server/Editor/parts/scripts/v222-unified-media.js",
+          "line": 477,
+          "rhsKind": "FunctionExpression"
+        }
+      ]
+    }
+  ],
+  "unreferencedInEditorTemplate": [],
+  "totals": {
+    "files": 71,
+    "writes": 225,
+    "eventCallSites": 385,
+    "observerAndAbortSites": 19,
+    "timerSites": 84,
+    "crossFileWriteTargets": 14
+  }
+}

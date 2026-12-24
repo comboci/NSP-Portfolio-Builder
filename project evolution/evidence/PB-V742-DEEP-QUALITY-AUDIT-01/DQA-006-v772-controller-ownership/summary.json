@@ -1,0 +1,75 @@
+{
+  "version": "V772",
+  "sourceSha": "036b8944dace02108d8fcb1b68de18c3530b0a4e",
+  "auditedMain": "d0684bc9b34a5051aaba78dfedc8bcd6758b7126",
+  "inventoryTotals": {
+    "files": 71,
+    "writes": 225,
+    "eventCallSites": 385,
+    "observerAndAbortSites": 19,
+    "timerSites": 84,
+    "crossFileWriteTargets": 14
+  },
+  "sourceFileSha256ExactIndex": true,
+  "overlapOwnership": {
+    "render": {
+      "kind": "intentional wrapper-chain; lifecycle hotspot",
+      "owner": "app-bootstrap base render; editor-engine draft/persistence guard; v16 dock, v18 controls/colors, v82 print, v92 design view, v134 thumbnails, v137 library/history, v219 designer, v222 navigation/print, v224 template, v265 ZIP, v283 nav fallback, v284 toolbar, v288 continuous stack, nsp-tray, hotel-context, nsp-editor, diagnostics, v355 queries; engine-plugin outer env.changed bridge. 23 assignment sites, 21 files. F033 actual mount teardown failure fixed V772; not every wrapper independently runtime-verified."
+    },
+    "go": {
+      "kind": "intentional navigation guards",
+      "owner": "editor-engine async draft guard; v137 maps retired aliases; v222 navigation/print guard; engine-plugin final env.canNavigate permission check."
+    },
+    "V13.saveBlocked": {
+      "kind": "shared state writes, not competing controllers",
+      "owner": "v74-storage owns write/recovery fail-closed; app-bootstrap reset explicitly clears after confirmation."
+    },
+    "V13.startupNotice": {
+      "kind": "shared state writes, not duplicate",
+      "owner": "v74-storage init/migration/recovery; app-bootstrap reset clears state."
+    },
+    "V13.lastSavedAt": {
+      "kind": "initialization plus authoritative receipt",
+      "owner": "app-bootstrap initial stored timestamp; v74-storage updates on successful persistence."
+    },
+    "V13.pageEditScope": {
+      "kind": "shared context transition state; guard audit remains",
+      "owner": "app-bootstrap/engine select project/template/component, v84 reset to global, print-preflight/graphics diagnostics/history navigation set project. Context isolation runtime checks separate DQA-007/010."
+    },
+    "V13.graphicsCore": {
+      "kind": "same namespace initialization",
+      "owner": "affine and print-policy initialize via V.graphicsCore||{}, distinct modules."
+    },
+    "V13.pageSize": {
+      "kind": "intentional wrapper",
+      "owner": "base renderer; v82 print default only when no explicit paperSize; prior source/real V753 PDF locale regression separate."
+    },
+    "V13.resolvePage": {
+      "kind": "intentional wrapper",
+      "owner": "page-renderer base; page-scene wraps existing resolver for layers/order/shared Page Number."
+    },
+    "V13.editor.openCatalogDraft": {
+      "kind": "intentional wrapper",
+      "owner": "editor-engine opens catalog; v137 records template route identity and delegates to original."
+    },
+    "V13.editor.closeCatalogDraft": {
+      "kind": "intentional wrapper",
+      "owner": "editor-engine closes catalog; v137 resets template route identity and delegates."
+    },
+    "V13.saveCatalogDraft": {
+      "kind": "context-specific dispatch",
+      "owner": "v137 base; nsp-editor active component save or saveLegacy fallback."
+    },
+    "V13.media.openPicker": {
+      "kind": "earlier implementation overwritten on normal path; not proof of entire module dead",
+      "owner": "v220 earlier image chooser; v222 unified chooser is later unconditional assignment. v220 still loaded and other library handlers may be active. Do not remove without reachability and runtime proof."
+    },
+    "V13.media.closePicker": {
+      "kind": "chained cleanup",
+      "owner": "v222 closes current picker then oldClose delegated to v220 and predecessors."
+    }
+  },
+  "dockingSeparateControllers": "v16 all five panels and context profiles; v283 legacy navigation/pages wrapper explicitly skips pages already inside data-v16-panel=pages at line126; no duplicate active Pages in unified profile. Actual older complete docking matrix and V772 continuous regression are scoped, not blanket proof. v284 designer toolbar separately owns physical arrangement. React shell menu/Legacy visual are separate layers.",
+  "historicalCoverage": "All files in parts/scripts explicitly included in current template; zero file-level excluded scripts. Dynamic reachability for superseded function definitions and event listeners not proven; no code removed.",
+  "scope": "DQA-006 static controller ownership inventory completed. DQA-008 dead function reachability and DQA-010 runtime conflict verification remain in progress; no product bug counted solely by matching syntax."
+}
