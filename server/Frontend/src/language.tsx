@@ -1502,7 +1502,12 @@ const svgImportReasons:Readonly<Record<string,string>>={
  'پیچیدگی SVG از سقف پشتیبانی عبور کرده است.':'The SVG exceeds the supported complexity.',
  'هیچ شکل برداری پشتیبانی‌شده در فایل وجود ندارد.':'The file contains no supported vector shapes.',
 };
-const svgUnsupportedPrefix='SVG شامل قابلیت‌های پشتیبانی‌نشده است: ';
+const svgReasonPrefixes:ReadonlyArray<readonly [string,string]>=[
+ ['SVG شامل قابلیت‌های پشتیبانی‌نشده است: ','The SVG contains unsupported features: '],
+ ['عدد SVG پشتیبانی نمی‌شود: ','Unsupported SVG number: '],
+ ['رنگ یا paint SVG پشتیبانی نمی‌شود: ','Unsupported SVG color or paint: '],
+ ['ویژگی SVG پشتیبانی نمی‌شود: ','Unsupported SVG attribute: '],
+];
 // Explicit inspector captions are system-owned; option labels, IDs and document content are not.
 export function hotelPropertyCaption(value:string,en=isEnglish()){
  if(value==='Hotel Context')return en?'Hotel Context':'زمینه هتل';
@@ -1593,8 +1598,10 @@ export function t(value:string){
  if(value.startsWith(svgImportErrorPrefix)){
   const reason=value.slice(svgImportErrorPrefix.length);
   if(!english)return 'ورود فایل SVG انجام نشد: '+reason;
+  const prefix=svgReasonPrefixes.find(([source])=>reason.startsWith(source));
   const detail=Object.hasOwn(svgImportReasons,reason)?svgImportReasons[reason]:
-    reason.startsWith(svgUnsupportedPrefix)?'The SVG contains unsupported features: '+reason.slice(svgUnsupportedPrefix.length):reason;
+    Object.hasOwn(editorEnglish,reason)?editorEnglish[reason as keyof typeof editorEnglish]:
+    prefix?prefix[1]+reason.slice(prefix[0].length):reason;
   return 'Could not import SVG: '+detail;
  }
  const deleteImages=/^(\d+) تصویر انتخاب‌شده حذف شود\؟ تصاویر در حال استفاده حفظ می‌شوند\.$/.exec(value);
