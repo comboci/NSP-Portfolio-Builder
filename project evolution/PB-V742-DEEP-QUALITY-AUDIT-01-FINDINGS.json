@@ -2279,6 +2279,43 @@
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F065-v803-svg-write-integrity/after-api-test.py",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F066",
+      "related_tasks": [
+        "DQA-073",
+        "DQA-101",
+        "DQA-106",
+        "DQA-110",
+        "DQA-139",
+        "DQA-189",
+        "DQA-241"
+      ],
+      "version": "V803",
+      "source_sha": "c3131b371cd3883d44caa5c3c43e3a50d1b20a9d",
+      "file_line": [
+        "server/StructuredSvgWritePolicy.cs",
+        "server/StructuredImageWritePolicy.cs"
+      ],
+      "expected": "Malformed known imageEdit/tile metadata rejected before persistence; page, revision and SQLite preserved, healthy reopen.",
+      "observed": "Nine authorized synthetic invalid writes committed and a fresh Chromium workspace entered Recovery.",
+      "root_cause": "Server scene write validation lacked structured image metadata validation prior to storage.",
+      "reproduction": "Actual valid synthetic image tile/image object, send malformed metadata on authorized scoped API; fresh browser enters Recovery.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F066-v804-image-write-integrity/before-tiles-api-tiles-api-proof.json",
+      "repair_description": "Validate imageEdit and tilesJson with type, finite values, shape/mask and bounded grid/stash/nested cells before transaction while preserving valid image metadata.",
+      "fix_commit_sha": "1a2256e36570fc158a2c1272ff926a562d298d43",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V804",
+        "sha": "1a2256e36570fc158a2c1272ff926a562d298d43",
+        "result": "Exact V803 synthetic authorized page writes accepted nine malformed Image Tiles or imageEdit metadata payloads, HTTP200 with revision+1 and actual Recovery on fresh Chromium; valid state restored in isolated DB. V804 validates known imageEdit JSON, finite numbers, hue, mask/shape and tile grid/count/cell/stash/nested SVG before commit via known visual-scene traversal; retains valid metadata and authorization. 32 invalid page/workspace writes rejected HTTP400 with exact prior page, revision and SQLite; two exact healthy reopens. Three actual image-grid UI outcomes EN/FA edit/resizing preserving cell mask and identity and exact reopen; 36 related SVG/catalog/backup/group outcomes. Total 73 final outcomes, build0, Node134/native10/audit0. CI65 dispatched on exact source, result pending. No production changes. Broader image/library and metadata contracts remain open."
+      },
+      "regression": "Exact V803 synthetic authorized page writes accepted nine malformed Image Tiles or imageEdit metadata payloads, HTTP200 with revision+1 and actual Recovery on fresh Chromium; valid state restored in isolated DB. V804 validates known imageEdit JSON, finite numbers, hue, mask/shape and tile grid/count/cell/stash/nested SVG before commit via known visual-scene traversal; retains valid metadata and authorization. 32 invalid page/workspace writes rejected HTTP400 with exact prior page, revision and SQLite; two exact healthy reopens. Three actual image-grid UI outcomes EN/FA edit/resizing preserving cell mask and identity and exact reopen; 36 related SVG/catalog/backup/group outcomes. Total 73 final outcomes, build0, Node134/native10/audit0. CI65 dispatched on exact source, result pending. No production changes. Broader image/library and metadata contracts remain open.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F066-v804-image-write-integrity/after-image-ui-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

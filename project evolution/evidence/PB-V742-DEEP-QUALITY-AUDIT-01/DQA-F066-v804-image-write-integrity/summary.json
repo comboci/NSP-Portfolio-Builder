@@ -1,0 +1,22 @@
+{
+  "sourceSHA": "1a2256e36570fc158a2c1272ff926a562d298d43",
+  "baselineSHA": "c3131b371cd3883d44caa5c3c43e3a50d1b20a9d",
+  "version": "V804",
+  "result": "Exact V803 synthetic authorized page writes accepted nine malformed Image Tiles or imageEdit metadata payloads, HTTP200 with revision+1 and actual Recovery on fresh Chromium; valid state restored in isolated DB. V804 validates known imageEdit JSON, finite numbers, hue, mask/shape and tile grid/count/cell/stash/nested SVG before commit via known visual-scene traversal; retains valid metadata and authorization. 32 invalid page/workspace writes rejected HTTP400 with exact prior page, revision and SQLite; two exact healthy reopens. Three actual image-grid UI outcomes EN/FA edit/resizing preserving cell mask and identity and exact reopen; 36 related SVG/catalog/backup/group outcomes. Total 73 final outcomes, build0, Node134/native10/audit0. CI65 dispatched on exact source, result pending. No production changes. Broader image/library and metadata contracts remain open.",
+  "baseline_http200_recovery": 9,
+  "final_requests_rejected": 32,
+  "final_image_ui": 3,
+  "final_related_regressions": {
+    "svg-api": 25,
+    "svg-catalog": 5,
+    "svg-advanced": 2,
+    "svg-backup": 2,
+    "group": 2
+  },
+  "final_outcomes": 73,
+  "CI": {
+    "run_id": 51567775043,
+    "status": "queued",
+    "sha": "1a2256e36570fc158a2c1272ff926a562d298d43"
+  }
+}
