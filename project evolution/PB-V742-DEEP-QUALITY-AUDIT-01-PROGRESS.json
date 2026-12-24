@@ -3,28 +3,28 @@
   "status": "OPEN",
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
-  "current_source_commit": "5e23d76ca57fe84103b3e19a288a69a697c09705",
-  "last_verified_main": "5e23d76ca57fe84103b3e19a288a69a697c09705",
+  "current_source_commit": "c264bfe5104d3be4c6394c9d4427258227c6bb9d",
+  "last_verified_main": "c264bfe5104d3be4c6394c9d4427258227c6bb9d",
   "counts": {
     "registered_mothers": 20,
-    "registered_microtasks": 225,
-    "examined": 223,
+    "registered_microtasks": 226,
+    "examined": 224,
     "PENDING": 2,
     "IN_PROGRESS": 107,
     "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 113,
+    "VERIFIED": 114,
     "BLOCKED": 3,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
-    "product_findings": 50,
-    "product_fixed": 50,
-    "product_verified": 50,
+    "product_findings": 51,
+    "product_fixed": 51,
+    "product_verified": 51,
     "test_harness_fixes": 65,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
-    "follow_up_microtasks": 25,
+    "follow_up_microtasks": 26,
     "source_quality_fixes": 1
   },
   "parent_status_snapshot": {
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-225 verified; continue inspector and cross-control coverage",
+  "current_task": "DQA-226 verified; exact V791 CI62 in progress; continue inspector coverage",
   "CI": {
     "last_verified_run": 51512423109,
     "last_verified_sha": "8f7282c672ff5b4cba73732302e36d688bccd1b8",
@@ -53,14 +53,19 @@
     "result": "success",
     "jobs": 3,
     "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51512423109",
-    "corrective_source_commits_since_gate": 4,
+    "corrective_source_commits_since_gate": 5,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
-    "note": "CI61 success on V786, four corrective source commits through V790. Final release CI open."
+    "note": "CI61 success on V786, five corrective source commits through V791; exact V791 official CI62 requested and in progress, all three jobs pending completion. Final release CI remains open.",
+    "pending_run": 51521027255,
+    "pending_sha": "c264bfe5104d3be4c6394c9d4427258227c6bb9d",
+    "pending_version": "V791",
+    "pending_result": "in_progress",
+    "pending_url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51521027255"
   },
   "disk": {
-    "free_bytes": 530272256
+    "free_bytes": 507506688
   },
-  "notes": "Exact V789 rotation ±361 silently clamps to ±360 and changes revision; keyboard step only writes on blur. V790 bounded single inspector numeric drafts are validated on Enter/blur (data-v13-property controls with explicit min/max); actual EN/FA 8 rotation + 8 line stroke-width invalid combinations no mutation or revision change; display restored, each locale valid rotation/line width, exact Undo/Redo, protected page, SQLite integrity, group width and single shadow regression, no JS/native. Build 0 errors/warnings, Node 144, audit0. V789 baseline and first unpushed V790 candidate both delayed keyboard step writes until blur; this is pre-existing, not a candidate regression. Final candidate keeps single-effect behavior and commits bounded single rotation and line step immediately, with baseline and final comparison and no second line revision on blur. Two test-harness-only corrections: baseline V789 selector initially expected V790, and boundary at existing value 1 incorrectly attempted Undo of a no-op; corrected to require no revision or Undo only on actual change. CI61 last success exact V786; four corrective source commits through V790.",
-  "last_checkpoint_utc": "2026-12-24T05:39:51.130905+00:00",
-  "current_version": "V790"
+  "notes": "Exact V790 vectorPath strokeWidth missing bounds in single inspector: 51→50, 0→0.01, four real EN/FA records and revision changed. V791 adds actual vector bounds min0.01 max50 step1 and rejects invalid stroke widths in writeObjectProperty instead of cap. Actual EN/FA eight invalid typed values Enter/Tab, restored prior display and no revision, valid 0.01 and 12.5 on stroke-enabled vector with exact Undo/Redo, protected page, SQLite integrity; line typed invalid/valid regression, 3 vector group widths/pathStroke states, group width both locales, no JS/native. Build 0 errors/warnings, Node 144, audit0. Fifth corrective commit after CI61 exact V786; CI on exact V791 required next. Historical V772 corrected completed rows 5496 incl 1000 resets; 4496 within-sequence actions; raw 5499.",
+  "last_checkpoint_utc": "2026-12-24T05:49:50.458342+00:00",
+  "current_version": "V791"
 }

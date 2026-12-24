@@ -1,0 +1,49 @@
+{
+  "sourceSHA": "036b8944dace02108d8fcb1b68de18c3530b0a4e",
+  "version": "V772",
+  "scope": "Historical narrow simulation, not current broad release gate",
+  "completedUniqueSeeds": 1000,
+  "rawRows": 5499,
+  "completedSequenceRows": 5496,
+  "resetRows": 1000,
+  "withinSequenceActionsExcludingReset": 4496,
+  "segments": [
+    {
+      "proof": "segment-1-proof.json.gz",
+      "compressedSHA256": "5a4441913a3e670736346aa712dfb147391e960161c990968da052e03ac644d6",
+      "completedSeeds": 90,
+      "rawRows": 491,
+      "completedRows": 488,
+      "resetRows": 90,
+      "interruptedRows": [
+        {
+          "seed": 771090,
+          "step": 0,
+          "action": "reset"
+        },
+        {
+          "seed": 771090,
+          "step": 1,
+          "action": "edit"
+        },
+        {
+          "seed": 771090,
+          "step": 2,
+          "action": "undo"
+        }
+      ],
+      "decompressedSHA256": "2910dd7ee29396600f92f2d3509bf218d6f4b9a36914c6404e5f7fc8cb78f307"
+    },
+    {
+      "proof": "segment-2-proof.json.gz",
+      "compressedSHA256": "2fee928dd48f45301325120d7f75b76280f6c64aa113f0543649d70531be6b9e",
+      "completedSeeds": 910,
+      "rawRows": 5008,
+      "completedRows": 5008,
+      "resetRows": 910,
+      "interruptedRows": [],
+      "decompressedSHA256": "0b18e86b5b9fc77741f341b5af6599d7948c162594d3a24829c6c597f6011666"
+    }
+  ],
+  "correction": "Three raw rows from interrupted seed 771090 were replayed in segment 2; retain all raw evidence, exclude those rows from completed-sequence count. Supersedes only aggregate operation count, not the verified unique seed milestone."
+}

@@ -1764,6 +1764,40 @@
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F050-v790-bounded-single-controls/rotation-test.py",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F051",
+      "related_tasks": [
+        "DQA-052",
+        "DQA-058",
+        "DQA-075",
+        "DQA-226"
+      ],
+      "version": "V790",
+      "source_sha": "5e23d76ca57fe84103b3e19a288a69a697c09705",
+      "file_line": [
+        "server/Editor/parts/fragments/editor-inspector.js:474",
+        "server/Editor/parts/scripts/editor-engine.js:2440"
+      ],
+      "expected": "Reject explicit out-of-range vector stroke width without altered value or revision; accept 0.01 to 50.",
+      "observed": "51 saved as50, 0 saved as0.01 in both locales.",
+      "root_cause": "Single vector stroke field lacked min/max, so Ant legacy bridge could not validate typed draft; writer capped invalid stroke width.",
+      "reproduction": "Insert vectorPath; Specific strokeWidth 51 or 0, Enter/Tab.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F051-v791-vector-stroke/before-vector-stroke-proof.json",
+      "repair_description": "Explicit vector stroke bounds on the single inspector and reject out-of-range stroke property in writer, preserve pixel fractions and group path.",
+      "fix_commit_sha": "c264bfe5104d3be4c6394c9d4427258227c6bb9d",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V791",
+        "sha": "c264bfe5104d3be4c6394c9d4427258227c6bb9d",
+        "result": "Exact V790 vectorPath strokeWidth missing bounds in single inspector: 51→50, 0→0.01, four real EN/FA records and revision changed. V791 adds actual vector bounds min0.01 max50 step1 and rejects invalid stroke widths in writeObjectProperty instead of cap. Actual EN/FA eight invalid typed values Enter/Tab, restored prior display and no revision, valid 0.01 and 12.5 on stroke-enabled vector with exact Undo/Redo, protected page, SQLite integrity; line typed invalid/valid regression, 3 vector group widths/pathStroke states, group width both locales, no JS/native. Build 0 errors/warnings, Node 144, audit0. Fifth corrective commit after CI61 exact V786; CI on exact V791 required next."
+      },
+      "regression": "Actual vector/line, 3 vector group width+pathStroke, both locale group width; Build + 144 Node.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F051-v791-vector-stroke/after-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
