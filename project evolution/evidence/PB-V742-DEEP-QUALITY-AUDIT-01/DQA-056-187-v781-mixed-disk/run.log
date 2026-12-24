@@ -1,0 +1,135 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+MIXED AX en - tabpanel "Properties":
+  - strong: Properties
+  - button "Unpin and auto-hide — Properties" [pressed]
+  - button "Close Properties panel": ×
+  - strong: 3 objects selected
+  - text: Element name
+  - textbox "Element name":
+    - /placeholder: Mixed values
+  - group "Position (px)":
+    - text: Position
+    - button "Increase Value"
+    - button "Decrease Value"
+    - spinbutton "Left (px)": "60.0"
+    - button "Increase Value"
+    - button "Decrease Value"
+    - spinbutton "Top (px)"
+  - group "Size (px)":
+    - text: Size
+    - button "Increase Value"
+    - button "Decrease Value"
+    - spinbutton "Width (px)": "220.0"
+    - button "Increase Value"
+    - button "Decrease Value"
+    - spinbutton "Height (px)"
+  - text: Lock aspect ratio
+  - combobox "Lock aspect ratio"
+  - text: No Rotation (degrees)
+  - button "Increase Value"
+  - button "Decrease Value"
+  - spinbutton "Rotation (degrees)": "0.0"
+  - text: Flip horizontally
+  - combobox "Flip horizontally"
+  - text: No Flip vertically
+  - combobox "Flip vertically"
+  - text: No Rotation origin
+  - combobox "Rotation origin"
+  - text: Center
+  - button "Delete selection"
+MIXED AX fa - tabpanel "ویژگی‌ها":
+  - strong: ویژگی‌ها
+  - button "برداشتن سنجاق و جمع‌شدن خودکار — ویژگی‌ها" [pressed]
+  - button "بستن پنل ویژگی‌ها": ×
+  - strong: 3 عنصر انتخاب‌شده
+  - text: نام عنصر
+  - textbox "نام عنصر":
+    - /placeholder: مقادیر متفاوت
+  - group "مکان (px)":
+    - text: مکان
+    - button "افزایش مقدار"
+    - button "کاهش مقدار"
+    - spinbutton "چپ (px)": "60.0"
+    - button "افزایش مقدار"
+    - button "کاهش مقدار"
+    - spinbutton "بالا (px)"
+  - group "اندازه (px)":
+    - text: اندازه
+    - button "افزایش مقدار"
+    - button "کاهش مقدار"
+    - spinbutton "عرض (px)": "200.0"
+    - button "افزایش مقدار"
+    - button "کاهش مقدار"
+    - spinbutton "ارتفاع (px)"
+  - text: قفل تناسب
+  - combobox "قفل تناسب"
+  - text: خیر چرخش (درجه)
+  - button "افزایش مقدار"
+  - button "کاهش مقدار"
+  - spinbutton "چرخش (درجه)": "0.0"
+  - text: قرینهٔ افقی
+  - combobox "قرینهٔ افقی"
+  - text: خیر قرینهٔ عمودی
+  - combobox "قرینهٔ عمودی"
+  - text: خیر مبدأ چرخش
+  - combobox "مبدأ چرخش"
+  - text: مرکز
+  - button "حذف انتخاب"
+MIXED AX en - tabpanel "Properties":
+  - strong: Properties
+  - button "Unpin and auto-hide — Properties" [pressed]
+  - button "Close Properties panel": ×
+  - strong: 3 objects selected
+  - text: Element name
+  - textbox "Element name":
+    - /placeholder: Mixed values
+  - group "Position (px)":
+    - text: Position
+    - button "Increase Value"
+    - button "Decrease Value"
+    - spinbutton "Left (px)": "60.0"
+    - button "Increase Value"
+    - button "Decrease Value"
+    - spinbutton "Top (px)"
+  - group "Size (px)":
+    - text: Size
+    - button "Increase Value"
+    - button "Decrease Value"
+    - spinbutton "Width (px)": "230.0"
+    - button "Increase Value"
+    - button "Decrease Value"
+    - spinbutton "Height (px)"
+  - text: Lock aspect ratio
+  - combobox "Lock aspect ratio"
+  - text: No Rotation (degrees)
+  - button "Increase Value"
+  - button "Decrease Value"
+  - spinbutton "Rotation (degrees)": "0.0"
+  - text: Flip horizontally
+  - combobox "Flip horizontally"
+  - text: No Flip vertically
+  - combobox "Flip vertically"
+  - text: No Rotation origin
+  - combobox "Rotation origin"
+  - text: Center
+  - button "Delete selection"
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release781-dqa056-mixed-group/test.py", line 179, in <module>
+    final=page_at(pageB);p.reload(wait_until='domcontentloaded',timeout=60000);expect(p.get_by_text('V781',exact=True).first).to_be_visible(timeout=30000);expect(p.locator('[data-pb-storage-state=saved]')).to_be_visible(timeout=30000)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 9921, in reload
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_page.py", line 568, in reload
+    await self._channel.send(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.reload: Timeout 60000ms exceeded.
+Call log:
+  - waiting for navigation until "domcontentloaded"
+
