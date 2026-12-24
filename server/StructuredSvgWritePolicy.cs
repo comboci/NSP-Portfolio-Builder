@@ -70,6 +70,7 @@ internal static class StructuredSvgWritePolicy
     {
         if(visualObject.ValueKind!=JsonValueKind.Object)return;
         Validate(visualObject);
+        StructuredImageWritePolicy.Validate(visualObject);
         if(visualObject.TryGetProperty("geCommonPin",out var pin))ValidatePin(pin);
     }
     private static void ValidatePin(JsonElement pin)
