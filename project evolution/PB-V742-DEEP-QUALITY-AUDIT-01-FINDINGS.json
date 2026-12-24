@@ -2241,6 +2241,44 @@
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F064-v802-svg-error-locale/after-test.py",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F065",
+      "related_tasks": [
+        "DQA-101",
+        "DQA-106",
+        "DQA-107",
+        "DQA-108",
+        "DQA-110",
+        "DQA-189",
+        "DQA-240"
+      ],
+      "version": "V802",
+      "source_sha": "86d8049b55f325547754b22f5b5c0f9553285ea5",
+      "file_line": [
+        "server/WorkspaceWritePolicy.cs:49",
+        "server/PortfolioSqlStore.cs:84",
+        "server/Editor/parts/scripts/nsp-svg-import.js:25"
+      ],
+      "expected": "Server rejects structurally invalid SVG before commit; preserved SQLite/revision and healthy reload.",
+      "observed": "Authorized isolated page PUT accepted three invalid SVG structures causing real workspace Recovery; intermediate page-only candidate accepted same invalid nodes in template and component (two further actual Recovery cases). No script execution.",
+      "root_cause": "Server ownership policy validated visual IDs only, did not validate client structured SVG schema before persistence.",
+      "reproduction": "Real valid Vector Path import; authorized scoped API send invalid structured tag, event attribute or viewBox; fresh Chromium startup Recovery. Repeat invalid structured SVG under valid template/component via full workspace endpoint.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F065-v803-svg-write-integrity/before-page-svg-safety-proof.json",
+      "repair_description": "Add strict bounded structured SVG v1 write policy using known tag, attrs, numeric/paint/path/transform grammar and limits; validate incoming page and workspace scene/catalog/pinned/archive payloads and named backups; preserve existing authorization/prior deletion semantics.",
+      "fix_commit_sha": "c3131b371cd3883d44caa5c3c43e3a50d1b20a9d",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V803",
+        "sha": "c3131b371cd3883d44caa5c3c43e3a50d1b20a9d",
+        "result": "Exact V802 three authorized synthetic page writes with unknown structured SVG node, event attribute or invalid viewBox accepted HTTP200, revision+1, altered SQLite and fresh workspace entered Recovery. No script execution; restored exact valid page via authorized isolated API. Page-policy-only V803 candidate reproduced same root on two actual valid seeded template/component catalogs; HTTP200 and Recovery, restored. Final V803 pre-transaction SVG v1 contract at scoped and workspace writes, named backup validation, known templates/component/archives/pins and page definitions; no generic metadata scan or prior ownership policy changes. 24 page/workspace scope invalid cases and 5 catalog/pin rejects HTTP400, no SQLite or revision changes; 4 valid catalog controls reopen Saved, valid full/scoped API controls; one successful page reopen. 43 related outcomes (34 import/locale/security, 3 live locale, 2 advanced valid all primitive tags and transforms, 2 backup/restore, 2 unrelated project group); total final 73 recorded outcomes, Build0 Node144 audit0. First template/component baseline on unpublished page-only candidate distinguished, not double counted. Fixture corrections: missing CSRF correctly rejected, navigation abort replaced with fresh browser, full workspace storage compact representation read canonically, pinned workspace fixture alias corrected; no test-only product claim. Production untouched; other non-SVG visual schema validation remains open."
+      },
+      "regression": "Exact V802 three authorized synthetic page writes with unknown structured SVG node, event attribute or invalid viewBox accepted HTTP200, revision+1, altered SQLite and fresh workspace entered Recovery. No script execution; restored exact valid page via authorized isolated API. Page-policy-only V803 candidate reproduced same root on two actual valid seeded template/component catalogs; HTTP200 and Recovery, restored. Final V803 pre-transaction SVG v1 contract at scoped and workspace writes, named backup validation, known templates/component/archives/pins and page definitions; no generic metadata scan or prior ownership policy changes. 24 page/workspace scope invalid cases and 5 catalog/pin rejects HTTP400, no SQLite or revision changes; 4 valid catalog controls reopen Saved, valid full/scoped API controls; one successful page reopen. 43 related outcomes (34 import/locale/security, 3 live locale, 2 advanced valid all primitive tags and transforms, 2 backup/restore, 2 unrelated project group); total final 73 recorded outcomes, Build0 Node144 audit0. First template/component baseline on unpublished page-only candidate distinguished, not double counted. Fixture corrections: missing CSRF correctly rejected, navigation abort replaced with fresh browser, full workspace storage compact representation read canonically, pinned workspace fixture alias corrected; no test-only product claim. Production untouched; other non-SVG visual schema validation remains open.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F065-v803-svg-write-integrity/after-api-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

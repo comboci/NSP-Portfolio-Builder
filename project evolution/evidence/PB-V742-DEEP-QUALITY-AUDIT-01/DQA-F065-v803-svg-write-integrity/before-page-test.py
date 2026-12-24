@@ -1,0 +1,178 @@
+import os,json,sqlite3,hashlib,time,re
+from pathlib import Path
+from playwright.sync_api import sync_playwright,expect
+base=Path(os.environ['base']);out=Path(__file__).parent
+origin=os.environ['PB_LOOPBACK_ORIGIN'].rstrip('/');db=Path(os.environ['PB_TEST_SQLITE']).resolve()
+assert origin=='http://127.0.0.1:19248' and db.is_relative_to(Path(os.environ["HOME"]).parent.resolve())
+names=['properties','layers','history','toolbox','pages']
+key='nsp-portfolio-builder-dock-profiles'
+def dbhash():
+ with sqlite3.connect(db.as_uri()+'?mode=ro',uri=True) as q:return hashlib.sha256('\n'.join(q.iterdump()).encode()).hexdigest()
+rows=[];errors=[];natives=[]
+def save():
+ (out/'svg-safety-proof.json').write_text(json.dumps({'version':'V802','rows':rows,'pageErrors':errors,'nativeDialogs':natives},ensure_ascii=False,indent=2))
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=str(base/'vendors/chromium/usr/lib/chromium/chromium-headless-shell'),args=['--disable-background-networking'])
+ c=b.new_context(viewport={'width':1920,'height':1080},reduced_motion='no-preference')
+ c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin+'/') else r.abort())
+ p=c.new_page();p.set_default_timeout(10000);p.on('pageerror',lambda e:errors.append(str(e)));p.on('dialog',lambda a:(natives.append(a.type),a.dismiss()))
+ def nav(first=False):
+  p.goto(origin+'/');expect(p.get_by_text('V802',exact=True).first).to_be_visible(timeout=15000)
+  host=p.locator('[data-pb-runtime-host]')
+  if host.get_attribute('dir')!='ltr':p.keyboard.press('Alt+Shift+L')
+  # If previously top, restore side via public Appearance.
+  if p.locator('.pb-app').get_attribute('data-pb-main-menu-layout')=='top':layout('en','side')
+  root=p.locator('.pb-sidebar ul.ant-menu-root:visible');root.wait_for()
+  p.locator('[data-pb-storage-state=saved]').wait_for()
+  closed=root.locator('.ant-menu-submenu-title[aria-expanded=false]:visible')
+  for _ in range(closed.count()):
+   if closed.count():closed.first.click()
+  root.locator('[role="menuitem"][data-menu-id$="-v76projects"]:visible').click()
+  p.locator('.pb-project-link').first.click()
+  p.get_by_role('button',name='Open',exact=True).first.click()
+  if first:p.get_by_role('button',name='Add page',exact=True).first.click()
+  expect(p.locator('[data-v13-canvas-host] article:visible').first).to_be_visible(timeout=30000)
+  expect(p.locator('[data-v16-panel]')).to_have_count(5)
+ def layout(locale,val):
+  if p.locator('.pb-app').get_attribute('data-pb-main-menu-layout')==val:return
+  p.get_by_role('button',name='Appearance' if locale=='en' else 'ظاهر',exact=True).click()
+  dlg=p.locator('.ant-modal:visible');expect(dlg).to_be_visible()
+  dlg.locator(f'input[value={val}]').check();expect(p.locator('.pb-app')).to_have_attribute('data-pb-main-menu-layout',val)
+  dlg.locator(f'input[value={val}]').press('Escape');expect(dlg).not_to_be_visible()
+
+ def prefFixture(side,pinned):
+  pref={'pinned':{i:i in pinned for i in names},'side':{i:side for i in names},'visible':{i:True for i in names},'activeBySide':{side:next((i for i in names if i in pinned),'properties'),'right' if side=='left' else 'left':'pages'}}
+  p.evaluate("""([key,pref])=>{const s=JSON.parse(localStorage.getItem(key)||'{"version":4,"profiles":{}}');s.profiles.page=pref;localStorage.setItem(key,JSON.stringify(s));}""",[key,pref])
+ def pref():
+  return p.evaluate("()=>JSON.parse(localStorage.getItem('nsp-portfolio-builder-dock-profiles')).profiles.page")
+ def switch(lang):
+  host=p.locator('[data-pb-runtime-host]')
+  if host.get_attribute('lang')!=lang:p.keyboard.press('Alt+Shift+L');expect(host).to_have_attribute('lang',lang)
+ def frames():
+  return p.locator('[data-v16-panel]').evaluate_all("""els=>els.map(e=>{let b=e.getBoundingClientRect();return {id:e.dataset.v16Panel,hidden:e.hidden,aria:e.getAttribute('aria-hidden'),inert:e.inert,pin:e.classList.contains('v16-is-pinned'),side:e.closest('[data-v218-side]').dataset.v218Side,x:b.x,y:b.y,w:b.width,h:b.height}})""")
+ def active():
+  return {x['id']:x for x in frames() if x['aria']=='false' and not x['inert'] and not x['hidden']}
+ def canvasRect():
+  return p.locator('[data-v13-canvas-host] article:visible').first.bounding_box()
+ def stable(a,b,tol=1.5):
+  return all(abs(a[k]-b[k])<=tol for k in ['x','y','width','height'])
+ def state(expected):
+  end=time.monotonic()+3
+  while time.monotonic()<end:
+   x=active()
+   if set(x)==set(expected):return x
+   p.wait_for_timeout(40)
+  raise AssertionError(('visible',list(active()),expected,frames()))
+ def edge(id):return p.locator(f'[data-v16-edge={id}]:visible')
+ def panel(id):return p.locator(f'[data-v16-panel={id}]')
+ def tab(id):return p.locator(f'[data-v16-tab={id}]:visible')
+ def hover(id,expected):
+  edge(id).hover()
+  return state(expected)
+ def leave(expected):
+  c=canvasRect();p.mouse.move(c['x']+c['width']/2,c['y']+c['height']/2);return state(expected)
+ def record(kind,side,lang,**data):
+  rows.append({'kind':kind,'side':side,'lang':lang,**data,'sqliteExact':dbhash()==frozen});save();assert rows[-1]['sqliteExact']
+
+
+ nav(True)
+ pid=p.locator('[data-v13-canvas-host] article:visible').first.get_attribute('data-v13-page-id')
+ def page_at():
+  with sqlite3.connect(db.as_uri()+'?mode=ro',uri=True) as q:
+   row=q.execute('SELECT PagePayload FROM PB_Page WHERE Id=?',(pid,)).fetchone();assert row and row[0];return json.loads(row[0])
+ def choose_layer(oid,add=False):
+  for opened in p.locator('details.v284-dropdown[open]:visible').all():
+   opened.locator(':scope > summary').click()
+  layers=panel('layers')
+  if 'layers' not in active():p.locator('[data-v16-tab=layers]:visible,[data-v16-edge=layers]:visible').first.click()
+  expect(layers).to_have_attribute('aria-hidden','false')
+  pin=layers.locator('[data-v16-pin=layers]')
+  if pin.get_attribute('aria-pressed')!='true':pin.click()
+  expect(pin).to_have_attribute('aria-pressed','true')
+  row=layers.locator(f'[data-v13-action=select-object][data-v13-id*="{oid}"]:visible')
+  expect(row).to_have_count(1);row.click(modifiers=['Control'] if add else [])
+ def props():
+  pane=panel('properties')
+  if 'properties' not in active():p.locator('[data-v16-tab=properties]:visible,[data-v16-edge=properties]:visible').first.click()
+  pin=pane.locator('[data-v16-pin=properties]')
+  if pin.get_attribute('aria-pressed')!='true':pin.click()
+  tab=pane.get_by_role('tab',name=re.compile(r'^(General|عمومی)$'))
+  if tab.get_attribute('aria-selected')!='true':tab.click()
+  return pane
+ def field(d,k):
+  return d.locator(f'input[data-v13-property="{k}"]:visible').or_(d.locator(f'input[data-v13-property="{k}"] + .pb-ant-island input[role=spinbutton]:visible')).first
+ def set_num(oid,key,value):
+  choose_layer(oid);p.mouse.move(1100,550);p.keyboard.press('Escape');d=props();f=field(d,key);expect(f).to_be_visible();f.fill(str(value));f.press('Enter');f.press('Tab');p.locator('[data-pb-storage-state=saved]').wait_for()
+  assert next(o for o in page_at()['visualObjects'] if o['id']==oid)[key]==value,(key,value,page_at())
+ ids=[]
+ for x in [200]:
+  if not panel('toolbox').is_visible():p.locator('[data-v16-tab=toolbox]:visible,[data-v16-edge=toolbox]:visible').first.click()
+  p.locator('[data-v13-type=vectorPath][data-v13-action=add]:visible').first.click();p.locator('[data-pb-storage-state=saved]').wait_for()
+  oid=next(o['id'] for o in page_at()['visualObjects'] if o['id'] not in ids);ids.append(oid)
+  for key,val in [('w',60),('h',40),('x',x),('y',100)]:set_num(oid,key,val)
+
+
+
+ requests=[]
+ p.on('request',lambda r:requests.append(r.url) if not r.url.startswith(origin+'/') else None)
+ valid='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80"><g transform="translate(2 3)"><rect x="1" y="2" width="30" height="20" fill="#087b80"/><path d="M5 5 L20 5 L20 20 Z" fill="#f7931e"/></g></svg>'
+ bad={
+  'script':'<script>window.__qaSvgCanary=1</script>',
+  'handler':'<rect width="20" height="20" onload="window.__qaSvgCanary=2"/>',
+  'foreign':'<foreignObject width="20" height="20"><div xmlns="http://www.w3.org/1999/xhtml">QA SVG CANARY</div></foreignObject>',
+  'href':'<image href="https://invalid.example/qa-svg-canary.png" width="20" height="20"/>',
+  'paint':'<rect width="20" height="20" fill="url(https://invalid.example/qa-svg-canary.svg)"/>',
+  'declaration':None,
+  'malformed':None
+ }
+ def importer():
+  choose_layer(ids[0]);d=props();specific=d.get_by_role('tab',name=re.compile(r'^(Specific|اختصاصی)$'))
+  if specific.get_attribute('aria-selected')!='true':specific.click()
+  btn=d.locator('[data-nsp-import-svg]:visible');expect(btn).to_be_visible();return btn
+ def load_svg(svg,name):
+  btn=importer()
+  with p.expect_file_chooser() as fc:btn.click()
+  fc.value.set_files({'name':name+'.svg','mimeType':'image/svg+xml','buffer':svg.encode()})
+ def warning_for():
+  return p.get_by_text(re.compile('Import SVG|وارد.*SVG|SVG.*پشتیبانی|SVG.*معتبر|declaration|unsupported|invalid|failed',re.I)).all_text_contents()
+
+
+ load_svg(valid,'api-valid');p.locator('[data-pb-svg-import-status]:visible').wait_for(timeout=10000);p.locator('[data-pb-storage-state=saved]').wait_for()
+ def owner_rev():
+  with sqlite3.connect(db.as_uri()+'?mode=ro',uri=True) as q:
+   project,portfolio=q.execute('select ProjectId,PortfolioId from PB_Page where Id=?',(pid,)).fetchone()
+   revision=q.execute('select Revision from PB_Workspace where Id=1').fetchone()[0]
+   return project,portfolio,revision
+ def put(page):
+  project,portfolio,revision=owner_rev();body={'projectId':project,'portfolioId':portfolio,'pageId':pid,'expectedRevision':revision,'payload':json.dumps(page,ensure_ascii=False)}
+  response=p.request.put(origin+'/api/v1/pages',data=body,headers={'Origin':origin,'Referer':origin+'/','X-NSP-Write':'1'})
+  return response.status,response.text()
+ good=page_at()
+ # A legitimate product-shaped payload is the positive control for authorized isolated API access.
+ positive=put(good);assert positive[0]==200,positive;assert page_at()==good
+ nav()
+ for label in ['unknownNode','eventAttribute','invalidViewBox']:
+  before=page_at();h=dbhash();rev=owner_rev()[2]
+  draft=json.loads(json.dumps(before));svg=draft['visualObjects'][0]['svgData']
+  if label=='unknownNode':svg['nodes'].append({'tag':'script','attrs':{},'children':[]})
+  elif label=='eventAttribute':svg['nodes'][0]['attrs']['onload']='qa-inert-canary'
+  else:svg['viewBox']=[0,0,-1,80]
+  status,body=put(draft)
+  exact=page_at()==before;unchanged=h==dbhash();readback=owner_rev()[2]
+  rows.append({'kind':label,'http':status,'response':body,'pageExact':exact,'sqliteExact':unchanged,'revisionBefore':rev,'revisionAfter':readback});save();print('SVG API',rows[-1],flush=True)
+  if status==200:
+   # Read-only actual reopen to find consequence; never execute synthetic content.
+   p2=c.new_page();probeErrors=[];p2.on('pageerror',lambda e:probeErrors.append(str(e)))
+   try:p2.goto(origin+'/',wait_until='domcontentloaded',timeout=15000)
+   except Exception as e:probeErrors.append(str(e))
+   p2.wait_for_timeout(1800);p2.screenshot(path=str(out/f'{label}-reopen.png'))
+   alertTexts=p2.locator('[role=alert]:visible').all_text_contents()
+   visible=p2.locator('[data-pb-storage-state]').all_text_contents()
+   body=p2.locator('body').inner_text()[:2500]
+   rows[-1].update(reopenAlerts=alertTexts,reopenStatus=visible,reopenErrors=probeErrors,reopenBody=body,canary=p2.evaluate('()=>window.__qaSvgCanary||0'))
+   save();print('REOPEN',label,alertTexts,visible,probeErrors,body[:300],flush=True);p2.close()
+   # Isolated fixture repair through actual API using current revision, not SQL mutation.
+   restored=put(before);assert restored[0]==200 and page_at()==before,restored
+ assert not p.evaluate('()=>window.__qaSvgCanary||0')
+ with sqlite3.connect(db.as_uri()+'?mode=ro',uri=True) as q:assert q.execute('pragma integrity_check').fetchone()==('ok',)
+ print('OBSERVED SVG API',len(rows),'pageErrors',errors,flush=True);b.close()
