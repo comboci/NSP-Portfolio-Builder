@@ -253,7 +253,8 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   const singleEffect=node.hasAttribute('data-v103-effect-number');
   const paragraphNumber=node.hasAttribute('data-ge07-paragraph')&&(node.min!==''||node.max!=='');
   const rootStyleNumber=node.hasAttribute('data-v18-style-property')&&['margin','verticalMargin'].includes(node.dataset.v18StyleProperty||'');
-  const singleBounded=(node.hasAttribute('data-v13-property')||paragraphNumber||rootStyleNumber)&&(node.min!==''||node.max!=='');
+  const gradientNumber=node.dataset.gePaintField==='angle';
+  const singleBounded=(node.hasAttribute('data-v13-property')||paragraphNumber||rootStyleNumber||gradientNumber)&&(node.min!==''||node.max!=='');
   const grouped=node.hasAttribute('data-v13-multi-property')||singleEffect||singleBounded;
 
   const groupInput=(raw:string)=>{if(groupNumberGeneration.current===groupNumberReset)groupNumberDraft.current={node,raw,dirty:true};};
@@ -263,7 +264,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    groupNumberDraft.current={node,raw:null,dirty:false};setGroupNumberView(null);
    if(!node.isConnected||draft.node!==node||!draft.dirty||draft.raw===null)return;
    const blank=draft.raw.trim()==='';
-   if(blank&&!paragraphNumber&&!rootStyleNumber)return;
+   if(blank&&!paragraphNumber&&!rootStyleNumber&&!gradientNumber)return;
    // The visible numeric draft may come from a Persian/Arabic keyboard or
    // clipboard. Normalize digits and the explicit Unicode decimal/group marks
    // before validation, but never silently concatenate malformed comma groups.
@@ -275,6 +276,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
     // pending Apply after an invalid field, instead of silently clamping
     // that field or committing the other drafts in the same click.
     if(paragraphNumber)node.dataset.pbParagraphInvalid='true';
+    if(gradientNumber)node.dataset.pbGradientInvalid='true';
     // rc-input-number can retain its clamped internal display on blur when
     // the controlled original is still null (mixed values). Reset this one
     // input instance; leave all nonnumeric/editor state mounted.
@@ -284,6 +286,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
     return;
    }
    if(paragraphNumber)delete node.dataset.pbParagraphInvalid;
+   if(gradientNumber)delete node.dataset.pbGradientInvalid;
    runtime.fire(node,'input',numeric);runtime.fire(node,'change');
   };
   return <span style={{display:'block',width:'100%',minWidth:0}} onKeyDown={numberKeyboard} onKeyUp={numberKeyboard}>

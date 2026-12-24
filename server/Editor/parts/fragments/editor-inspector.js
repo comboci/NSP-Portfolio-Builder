@@ -330,6 +330,12 @@
     const before=objectSnapshot(c),raw=objects(c,true).find(x=>x.id===o.id),read=k=>panel.querySelector('[data-ge-paint-field="'+k+'"]');
     if(!raw)return;
     try{
+      if(button.dataset.gePaintAction==='apply'&&read('angle')?.hasAttribute('data-pb-gradient-invalid')){
+        // The visible numeric editor already rejected the draft and restored
+        // the prior angle. Do not apply any other staged gradient values.
+        delete read('angle').dataset.pbGradientInvalid;
+        return;
+      }
       if(button.dataset.gePaintAction==='clear')delete raw.gePaint;
       else raw.gePaint=window.NSPIllustrator.graphicGradient({kind:read('kind').value,a:read('a').value,b:read('b').value,
        angle:read('angle').valueAsNumber,channel:read('channel')?.value||(o.type==='line'?'stroke':'fill')});
