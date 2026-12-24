@@ -3,28 +3,28 @@
   "status": "OPEN",
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
-  "current_source_commit": "55dd3f412db2eaf5c14ecebdd6eac0e078079490",
-  "last_verified_main": "55dd3f412db2eaf5c14ecebdd6eac0e078079490",
+  "current_source_commit": "28023300448cf87076bedb999b36aaa0ff26cfc5",
+  "last_verified_main": "28023300448cf87076bedb999b36aaa0ff26cfc5",
   "counts": {
     "registered_mothers": 20,
-    "registered_microtasks": 210,
-    "examined": 195,
-    "PENDING": 15,
-    "IN_PROGRESS": 104,
+    "registered_microtasks": 211,
+    "examined": 198,
+    "PENDING": 13,
+    "IN_PROGRESS": 106,
     "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 89,
+    "VERIFIED": 90,
     "BLOCKED": 2,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
-    "product_findings": 36,
-    "product_fixed": 36,
-    "product_verified": 36,
-    "test_harness_fixes": 44,
+    "product_findings": 37,
+    "product_fixed": 37,
+    "product_verified": 37,
+    "test_harness_fixes": 45,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
-    "follow_up_microtasks": 10,
+    "follow_up_microtasks": 11,
     "source_quality_fixes": 1
   },
   "parent_status_snapshot": {
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "Official CI gate on exact main evidence SHA; continue independent audit",
+  "current_task": "Font missing/unverified, style library font picker, broader Properties tests; CI V776 pending",
   "CI": {
     "last_verified_run": 51467426695,
     "last_verified_sha": "36c429e04c5df9512af41eed9d545648a983807e",
@@ -53,14 +53,22 @@
     "result": "success",
     "jobs": 3,
     "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51467426695",
-    "corrective_source_commits_since_gate": 5,
+    "corrective_source_commits_since_gate": 6,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
-    "note": "CI58 exact V771 main successful after fifth correction; final mission gate remains open."
+    "note": "CI58 exact V771 main successful after fifth correction; final mission gate remains open.",
+    "pending_gate": {
+      "run_id": 51484018377,
+      "run_number": 59,
+      "audited_main": "1d3eb9bf3e9dee1aa816c70b20d480862944dd55",
+      "version": "V776",
+      "status": "IN_PROGRESS",
+      "covered_corrective_commits": 5
+    }
   },
   "disk": {
-    "free_bytes": 772722688
+    "free_bytes": 1057320960
   },
-  "notes": "V775 actual fresh synthetic JSON import with contentLocked page, reopen after storage saved and reload; 6 page-level NSP special tools incorrectly enabled; 12 actual clicks in two locales no-op, exact page and SQLite. General options disabled, portfolio data controls and Component Editor independently allowed. Root: regenerated NSP tools lacked page lock affordance while editor add/nspInsert enforced lock. V776 scope identifies actual current page locked/contentLocked, disables page mutations and drag, preserves independent controls, adds owned aria-description. Candidate A tests caught stale EN description after switch to FA; candidate B scoped language marker updates both locales. Actual B 12 disabled tool clicks, localized descriptions, drag false, no changes, all 3 data controls and component navigation enabled. Separate actual unlocked 12 insertions of 6 special types in EN/FA, unique objects, protected portfolio and reopened page exact. Build zero warnings/errors, 144 Node, audit 0, SQLite integrity, no native/JS errors. Prior project expand attempts required reload after import; exact product expansion worked after saved reload, no definitive additional bug claim. Broader read-only/permission modes still open.",
-  "last_checkpoint_utc": "2026-12-24T01:35:24.981793+00:00",
-  "current_version": "V776"
+  "notes": "Actual V776 selected text object inspector System fonts clicked, 0 visible dialogs and JS undefined trim error. DOM previous sibling is SPAN.pb-ant-island inserted after canonical native SELECT; original page and other project exact. V777 skips only adjacent known React mirror then validates native select/input before opening, leaves actual control owner and original apply logic. Actual V777 EN and FA font picker opens, Arial preview cancellation exact, empty input rejected without mutation, chosen Arial and Tahoma save, text/id/x/y/w/h unchanged, reopen exact and protected other project preserved. No JS or native dialogs, SQLite integrity, Build zero warnings/errors, Node144, audit0. Initial V777 test attempt dock interception after cancel corrected pin/keyboard; harness issue separate, not false PASS. Missing/unverified font diagnostics and all other font picker contexts still open; native font enumeration permission not bypassed.",
+  "last_checkpoint_utc": "2026-12-24T01:45:37.410582+00:00",
+  "current_version": "V777"
 }

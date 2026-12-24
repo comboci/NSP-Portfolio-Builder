@@ -1285,6 +1285,40 @@
       "fix_commit_sha": "55dd3f412db2eaf5c14ecebdd6eac0e078079490",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F037",
+      "related_tasks": [
+        "DQA-054",
+        "DQA-051",
+        "DQA-060",
+        "DQA-211"
+      ],
+      "version": "V776",
+      "source_sha": "55dd3f412db2eaf5c14ecebdd6eac0e078079490",
+      "file_line": [
+        "server/Editor/parts/scripts/system-font-picker.js:116,144,229",
+        "server/Frontend/src/legacy-surface.tsx:328"
+      ],
+      "expected": "System fonts opens with the original font control in React inspector.",
+      "observed": "No visible dialog, undefined trim JS error.",
+      "root_cause": "React inserts visible mirror adjacent to native SELECT; previousElementSibling points to SPAN instead of value-bearing control.",
+      "reproduction": "Open synthetic project, select real text, click Properties System fonts; read DOM sibling and pageerror.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F037-v777-font-picker/pb-release776-font-diagnostic-font-diagnostic-proof.json",
+      "repair_description": "Skip exactly known adjacent mirror and require HTMLSelectElement or HTMLInputElement.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F037-v777-font-picker/pb-release776-font-diagnostic-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V777",
+        "sha": "28023300448cf87076bedb999b36aaa0ff26cfc5",
+        "result": "Actual V776 selected text object inspector System fonts clicked, 0 visible dialogs and JS undefined trim error. DOM previous sibling is SPAN.pb-ant-island inserted after canonical native SELECT; original page and other project exact. V777 skips only adjacent known React mirror then validates native select/input before opening, leaves actual control owner and original apply logic. Actual V777 EN and FA font picker opens, Arial preview cancellation exact, empty input rejected without mutation, chosen Arial and Tahoma save, text/id/x/y/w/h unchanged, reopen exact and protected other project preserved. No JS or native dialogs, SQLite integrity, Build zero warnings/errors, Node144, audit0. Initial V777 test attempt dock interception after cancel corrected pin/keyboard; harness issue separate, not false PASS. Missing/unverified font diagnostics and all other font picker contexts still open; native font enumeration permission not bypassed."
+      },
+      "regression": "Both locale preview/cancel, empty rejection, Arial/Tahoma persisted, text/geometry unchanged, reopen/other project exact; 144 Node, Build, audit.",
+      "fix_commit_sha": "28023300448cf87076bedb999b36aaa0ff26cfc5",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
