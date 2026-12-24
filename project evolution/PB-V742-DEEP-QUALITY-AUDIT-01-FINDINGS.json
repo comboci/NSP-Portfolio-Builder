@@ -2316,6 +2316,63 @@
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F066-v804-image-write-integrity/after-image-ui-test.py",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F067",
+      "related_tasks": [
+        "DQA-018",
+        "DQA-026",
+        "DQA-059",
+        "DQA-078",
+        "DQA-157",
+        "DQA-242"
+      ],
+      "version": "V804",
+      "source_sha": "1a2256e36570fc158a2c1272ff926a562d298d43",
+      "file_line": [
+        "server/Editor/parts/fragments/editor-pointer.js:126",
+        "server/Frontend/src/language.tsx:2691"
+      ],
+      "expected": "Both languages use correct corner labels and titles",
+      "observed": "Persian title/label in EN and technical corner IDs in FA.",
+      "root_cause": "Group handle generated within protected canvas lacked exact chrome translation path.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F067-v805-group-handle-locale/before-group-a11y-proof.json",
+      "repair_description": "Localize only exact known non-printing handle attributes and physical corners.",
+      "fix_commit_sha": "ee3defd570b4bd2e284b2db28616f58c53e01b33",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V805",
+        "sha": "ee3defd570b4bd2e284b2db28616f58c53e01b33",
+        "result": "Exact V804 generated group handle ARIA and title Persian in EN (eight English handles in EN→FA→EN), FA corners technical IDs. V805 localizes exact nonprinting generated attributes only; 12 handle cases over 3 states, content exact. Two actual keyboard resize/toolbar Undo results and two explicit-focus keyboard Undo results, 5 related group/image cases. Existing post-rebuild focus loss separately reproduced on V804 and V805; explicit refocus makes Ctrl+Z work and no document data loss. No claim focus fixed. Build0, Node134/native10/audit0. CI65 compile-and-publish failed CS0103 due missing two linked source files in DeploymentPolicy project, other two jobs successful. Independent harness-only commit links validators and adds 5 real policy assertions; local 210 pass. CI66 exact V805 dispatched, result pending."
+      },
+      "regression": "Exact V804 generated group handle ARIA and title Persian in EN (eight English handles in EN→FA→EN), FA corners technical IDs. V805 localizes exact nonprinting generated attributes only; 12 handle cases over 3 states, content exact. Two actual keyboard resize/toolbar Undo results and two explicit-focus keyboard Undo results, 5 related group/image cases. Existing post-rebuild focus loss separately reproduced on V804 and V805; explicit refocus makes Ctrl+Z work and no document data loss. No claim focus fixed. Build0, Node134/native10/audit0. CI65 compile-and-publish failed CS0103 due missing two linked source files in DeploymentPolicy project, other two jobs successful. Independent harness-only commit links validators and adds 5 real policy assertions; local 210 pass. CI66 exact V805 dispatched, result pending.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F067-v805-group-handle-locale/after-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F068",
+      "related_tasks": [
+        "DQA-243",
+        "DQA-059",
+        "DQA-078",
+        "DQA-157"
+      ],
+      "version": "V804",
+      "source_sha": "1a2256e36570fc158a2c1272ff926a562d298d43",
+      "file_line": [
+        "server/Editor/parts/fragments/editor-pointer.js:332"
+      ],
+      "expected": "Keyboard resize/rotate keeps same handle focused after render; Undo shortcut remains usable.",
+      "observed": "Real ArrowRight resizes selected objects; focus lost to outer body on V804/V805; subsequent global Ctrl+Z timed out. Manually focusing actual handle restores Undo.",
+      "root_cause": "Immediate focus attempted before React reattaches replacement canvas; robust ownership-aware restore pending investigation.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F067-v805-group-handle-locale/initial-focus-loss.log",
+      "category": "PRODUCT_BUG",
+      "status": "REPRODUCED"
     }
   ],
   "required_fields": [

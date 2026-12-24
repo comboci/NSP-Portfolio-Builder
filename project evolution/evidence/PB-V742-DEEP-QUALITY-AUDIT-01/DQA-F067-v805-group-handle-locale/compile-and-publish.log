@@ -1,0 +1,1103 @@
+﻿2026-12-24T10:41:06.5193583Z Current runner version: '2.338.2'
+2026-12-24T10:41:06.5218699Z ##[group]Runner Image Provisioner
+2026-12-24T10:41:06.5219529Z Hosted Compute Agent
+2026-12-24T10:41:06.5220105Z Version: 20261207.648
+2026-12-24T10:41:06.5220752Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T10:41:06.5221434Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T10:41:06.5222057Z Worker ID: {7a39b887-83c5-49d4-96b8-bbc1c6196303}
+2026-12-24T10:41:06.5222712Z Region: eastus
+2026-12-24T10:41:06.5223195Z Cloud: Azure
+2026-12-24T10:41:06.5223657Z ##[endgroup]
+2026-12-24T10:41:06.5225110Z ##[group]Operating System
+2026-12-24T10:41:06.5225723Z Microsoft Windows Server 2025
+2026-12-24T10:41:06.5226405Z 10.0.26100
+2026-12-24T10:41:06.5226897Z Datacenter
+2026-12-24T10:41:06.5227378Z ##[endgroup]
+2026-12-24T10:41:06.5227885Z ##[group]Runner Image
+2026-12-24T10:41:06.5228418Z Image: windows-2025-vs2026
+2026-12-24T10:41:06.5228959Z Version: 20261213.340.1
+2026-12-24T10:41:06.5230378Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+2026-12-24T10:41:06.5232503Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+2026-12-24T10:41:06.5233470Z ##[endgroup]
+2026-12-24T10:41:06.5234570Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T10:41:06.5236393Z Contents: read
+2026-12-24T10:41:06.5237002Z Metadata: read
+2026-12-24T10:41:06.5237515Z ##[endgroup]
+2026-12-24T10:41:06.5240332Z Secret source: Actions
+2026-12-24T10:41:06.5241846Z Cache mode: write
+2026-12-24T10:41:06.5242900Z Prepare workflow directory
+2026-12-24T10:41:06.5586327Z Prepare all required actions
+2026-12-24T10:41:06.5656975Z Getting action download info
+2026-12-24T10:41:06.8492293Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-24T10:41:06.9880931Z Download action repository 'actions/setup-dotnet@v4' (SHA:67a3573c9a986a3f9c594539f4ab511d57bb3ce9)
+2026-12-24T10:41:07.2382828Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-24T10:41:07.4325351Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-24T10:41:07.8643138Z Complete job name: compile-and-publish
+2026-12-24T10:41:08.1047532Z ##[group]Run actions/checkout@v4
+2026-12-24T10:41:08.1048978Z with:
+2026-12-24T10:41:08.1049808Z   repository: comboci/NSP-Portfolio-Builder
+2026-12-24T10:41:08.1058911Z   token: ***
+2026-12-24T10:41:08.1059702Z   ssh-strict: true
+2026-12-24T10:41:08.1060464Z   ssh-user: git
+2026-12-24T10:41:08.1061602Z   persist-credentials: true
+2026-12-24T10:41:08.1062860Z   clean: true
+2026-12-24T10:41:08.1063821Z   sparse-checkout-cone-mode: true
+2026-12-24T10:41:08.1064739Z   fetch-depth: 1
+2026-12-24T10:41:08.1065471Z   fetch-tags: false
+2026-12-24T10:41:08.1066235Z   show-progress: true
+2026-12-24T10:41:08.1067371Z   lfs: false
+2026-12-24T10:41:08.1068100Z   submodules: false
+2026-12-24T10:41:08.1069046Z   set-safe-directory: true
+2026-12-24T10:41:08.1069933Z   allow-unsafe-pr-checkout: false
+2026-12-24T10:41:08.1071348Z ##[endgroup]
+2026-12-24T10:41:08.2777482Z Syncing repository: comboci/NSP-Portfolio-Builder
+2026-12-24T10:41:08.2780035Z ##[group]Getting Git version info
+2026-12-24T10:41:08.2781334Z Working directory is 'D:\a\NSP-Portfolio-Builder\NSP-Portfolio-Builder'
+2026-12-24T10:41:08.4045072Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-24T10:41:09.0621220Z git version 2.56.1.windows.2
+2026-12-24T10:41:09.0675366Z ##[endgroup]
+2026-12-24T10:41:09.0696386Z Temporarily overriding HOME='D:\a\_temp\8cfea833-dbb7-4350-b278-98c7c6236d74' before making global git config changes
+2026-12-24T10:41:09.0697228Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T10:41:09.0707291Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\NSP-Portfolio-Builder\NSP-Portfolio-Builder
+2026-12-24T10:41:09.1663690Z Deleting the contents of 'D:\a\NSP-Portfolio-Builder\NSP-Portfolio-Builder'
+2026-12-24T10:41:09.1670952Z ##[group]Initializing the repository
+2026-12-24T10:41:09.1679241Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\NSP-Portfolio-Builder\NSP-Portfolio-Builder
+2026-12-24T10:41:09.3381919Z Initialized empty Git repository in D:/a/NSP-Portfolio-Builder/NSP-Portfolio-Builder/.git/
+2026-12-24T10:41:09.3441903Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/comboci/NSP-Portfolio-Builder
+2026-12-24T10:41:09.4485864Z ##[endgroup]
+2026-12-24T10:41:09.4486407Z ##[group]Disabling automatic garbage collection
+2026-12-24T10:41:09.4498522Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-24T10:41:09.4880557Z ##[endgroup]
+2026-12-24T10:41:09.4881351Z ##[group]Setting up auth
+2026-12-24T10:41:09.4894285Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T10:41:09.5306050Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-24T10:41:11.1319056Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T10:41:11.1684019Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-24T10:41:11.7030018Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T10:41:11.7393142Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-24T10:41:12.2756878Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-24T10:41:12.3146428Z ##[endgroup]
+2026-12-24T10:41:12.3147979Z ##[group]Fetching the repository
+2026-12-24T10:41:12.3163110Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1a2256e36570fc158a2c1272ff926a562d298d43:refs/remotes/origin/main
+2026-12-24T10:41:28.9378510Z From https://github.com/comboci/NSP-Portfolio-Builder
+2026-12-24T10:41:28.9421559Z  * [new ref]         1a2256e36570fc158a2c1272ff926a562d298d43 -> origin/main
+2026-12-24T10:41:28.9423207Z ##[endgroup]
+2026-12-24T10:41:28.9423823Z ##[group]Determining the checkout info
+2026-12-24T10:41:28.9426098Z ##[endgroup]
+2026-12-24T10:41:28.9438015Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-24T10:41:28.9980574Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-24T10:41:29.0391041Z ##[group]Checking out the ref
+2026-12-24T10:41:29.0399380Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B main refs/remotes/origin/main
+2026-12-24T10:41:30.1195727Z Updating files:  10% (1190/11504)
+2026-12-24T10:41:30.1459421Z Updating files:  11% (1266/11504)
+2026-12-24T10:41:30.1723605Z Updating files:  12% (1381/11504)
+2026-12-24T10:41:30.2000498Z Updating files:  13% (1496/11504)
+2026-12-24T10:41:30.2365361Z Updating files:  14% (1611/11504)
+2026-12-24T10:41:30.2690023Z Updating files:  15% (1726/11504)
+2026-12-24T10:41:30.2970843Z Updating files:  16% (1841/11504)
+2026-12-24T10:41:30.3251501Z Updating files:  17% (1956/11504)
+2026-12-24T10:41:30.3697365Z Updating files:  18% (2071/11504)
+2026-12-24T10:41:30.3964942Z Updating files:  19% (2186/11504)
+2026-12-24T10:41:30.4244724Z Updating files:  20% (2301/11504)
+2026-12-24T10:41:30.4517787Z Updating files:  21% (2416/11504)
+2026-12-24T10:41:30.5055787Z Updating files:  22% (2531/11504)
+2026-12-24T10:41:30.7545633Z Updating files:  23% (2646/11504)
+2026-12-24T10:41:30.8503557Z Updating files:  24% (2761/11504)
+2026-12-24T10:41:30.9440399Z Updating files:  25% (2876/11504)
+2026-12-24T10:41:31.0336978Z Updating files:  26% (2992/11504)
+2026-12-24T10:41:31.1033149Z Updating files:  27% (3107/11504)
+2026-12-24T10:41:31.1237706Z Updating files:  27% (3190/11504)
+2026-12-24T10:41:31.2164917Z Updating files:  28% (3222/11504)
+2026-12-24T10:41:31.3122012Z Updating files:  29% (3337/11504)
+2026-12-24T10:41:31.3969650Z Updating files:  30% (3452/11504)
+2026-12-24T10:41:31.4866428Z Updating files:  31% (3567/11504)
+2026-12-24T10:41:31.5790191Z Updating files:  32% (3682/11504)
+2026-12-24T10:41:31.6771161Z Updating files:  33% (3797/11504)
+2026-12-24T10:41:31.7661439Z Updating files:  34% (3912/11504)
+2026-12-24T10:41:31.8268781Z Updating files:  35% (4027/11504)
+2026-12-24T10:41:31.9086546Z Updating files:  36% (4142/11504)
+2026-12-24T10:41:31.9620701Z Updating files:  37% (4257/11504)
+2026-12-24T10:41:32.1057998Z Updating files:  38% (4372/11504)
+2026-12-24T10:41:32.1136150Z Updating files:  39% (4487/11504)
+2026-12-24T10:41:32.1777024Z Updating files:  39% (4494/11504)
+2026-12-24T10:41:32.2299538Z Updating files:  40% (4602/11504)
+2026-12-24T10:41:32.2657252Z Updating files:  41% (4717/11504)
+2026-12-24T10:41:32.2990924Z Updating files:  42% (4832/11504)
+2026-12-24T10:41:32.3327858Z Updating files:  43% (4947/11504)
+2026-12-24T10:41:32.3630810Z Updating files:  44% (5062/11504)
+2026-12-24T10:41:32.3980011Z Updating files:  45% (5177/11504)
+2026-12-24T10:41:32.4436184Z Updating files:  46% (5292/11504)
+2026-12-24T10:41:32.5623596Z Updating files:  47% (5407/11504)
+2026-12-24T10:41:32.7292101Z Updating files:  48% (5522/11504)
+2026-12-24T10:41:32.7835628Z Updating files:  49% (5637/11504)
+2026-12-24T10:41:32.8215383Z Updating files:  50% (5752/11504)
+2026-12-24T10:41:32.8601079Z Updating files:  51% (5868/11504)
+2026-12-24T10:41:32.8923348Z Updating files:  52% (5983/11504)
+2026-12-24T10:41:32.9328243Z Updating files:  53% (6098/11504)
+2026-12-24T10:41:32.9628947Z Updating files:  54% (6213/11504)
+2026-12-24T10:41:32.9945537Z Updating files:  55% (6328/11504)
+2026-12-24T10:41:33.0302700Z Updating files:  56% (6443/11504)
+2026-12-24T10:41:33.0648128Z Updating files:  57% (6558/11504)
+2026-12-24T10:41:33.1012426Z Updating files:  58% (6673/11504)
+2026-12-24T10:41:33.1136159Z Updating files:  59% (6788/11504)
+2026-12-24T10:41:33.1419752Z Updating files:  59% (6825/11504)
+2026-12-24T10:41:33.2066834Z Updating files:  60% (6903/11504)
+2026-12-24T10:41:33.2693115Z Updating files:  61% (7018/11504)
+2026-12-24T10:41:33.4476342Z Updating files:  62% (7133/11504)
+2026-12-24T10:41:33.5457888Z Updating files:  63% (7248/11504)
+2026-12-24T10:41:33.6317510Z Updating files:  64% (7363/11504)
+2026-12-24T10:41:33.7456426Z Updating files:  65% (7478/11504)
+2026-12-24T10:41:33.8225854Z Updating files:  66% (7593/11504)
+2026-12-24T10:41:33.9007658Z Updating files:  67% (7708/11504)
+2026-12-24T10:41:33.9665113Z Updating files:  68% (7823/11504)
+2026-12-24T10:41:34.0313134Z Updating files:  69% (7938/11504)
+2026-12-24T10:41:34.0928892Z Updating files:  70% (8053/11504)
+2026-12-24T10:41:34.1139006Z Updating files:  71% (8168/11504)
+2026-12-24T10:41:34.1407677Z Updating files:  71% (8222/11504)
+2026-12-24T10:41:34.2142876Z Updating files:  72% (8283/11504)
+2026-12-24T10:41:34.2610371Z Updating files:  73% (8398/11504)
+2026-12-24T10:41:34.3138158Z Updating files:  74% (8513/11504)
+2026-12-24T10:41:34.3797970Z Updating files:  75% (8628/11504)
+2026-12-24T10:41:34.4337046Z Updating files:  76% (8744/11504)
+2026-12-24T10:41:34.4872173Z Updating files:  77% (8859/11504)
+2026-12-24T10:41:34.5320429Z Updating files:  78% (8974/11504)
+2026-12-24T10:41:34.5710359Z Updating files:  79% (9089/11504)
+2026-12-24T10:41:34.6159644Z Updating files:  80% (9204/11504)
+2026-12-24T10:41:34.6505891Z Updating files:  81% (9319/11504)
+2026-12-24T10:41:34.7143532Z Updating files:  82% (9434/11504)
+2026-12-24T10:41:34.7628240Z Updating files:  83% (9549/11504)
+2026-12-24T10:41:34.9602360Z Updating files:  84% (9664/11504)
+2026-12-24T10:41:35.0166699Z Updating files:  85% (9779/11504)
+2026-12-24T10:41:35.0722672Z Updating files:  86% (9894/11504)
+2026-12-24T10:41:35.1189250Z Updating files:  87% (10009/11504)
+2026-12-24T10:41:35.1371273Z Updating files:  87% (10094/11504)
+2026-12-24T10:41:35.1888695Z Updating files:  88% (10124/11504)
+2026-12-24T10:41:35.2442074Z Updating files:  89% (10239/11504)
+2026-12-24T10:41:35.3022092Z Updating files:  90% (10354/11504)
+2026-12-24T10:41:35.3710807Z Updating files:  91% (10469/11504)
+2026-12-24T10:41:35.4416195Z Updating files:  92% (10584/11504)
+2026-12-24T10:41:35.5045297Z Updating files:  93% (10699/11504)
+2026-12-24T10:41:35.5690841Z Updating files:  94% (10814/11504)
+2026-12-24T10:41:35.6155968Z Updating files:  95% (10929/11504)
+2026-12-24T10:41:35.6514795Z Updating files:  96% (11044/11504)
+2026-12-24T10:41:35.7015598Z Updating files:  97% (11159/11504)
+2026-12-24T10:41:35.7554011Z Updating files:  98% (11274/11504)
+2026-12-24T10:41:35.8111981Z Updating files:  99% (11389/11504)
+2026-12-24T10:41:35.8112637Z Updating files: 100% (11504/11504)
+2026-12-24T10:41:35.8113825Z Updating files: 100% (11504/11504), done.
+2026-12-24T10:41:35.8616105Z Switched to a new branch 'main'
+2026-12-24T10:41:35.8622213Z branch 'main' set up to track 'origin/main'.
+2026-12-24T10:41:35.9254658Z ##[endgroup]
+2026-12-24T10:41:35.9714206Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-24T10:41:36.0082363Z 1a2256e36570fc158a2c1272ff926a562d298d43
+2026-12-24T10:41:36.0655478Z ##[group]Run actions/setup-dotnet@v4
+2026-12-24T10:41:36.0655822Z with:
+2026-12-24T10:41:36.0656011Z   dotnet-version: 10.0.x
+2026-12-24T10:41:36.0656246Z   cache: false
+2026-12-24T10:41:36.0656418Z ##[endgroup]
+2026-12-24T10:41:36.2812980Z (node:3172) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-24T10:41:36.2814285Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-24T10:41:36.4042165Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -Sta -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command & 'D:\a\_actions\actions\setup-dotnet\v4\externals\install-dotnet.ps1' -SkipNonVersionedFiles -Runtime dotnet -Channel LTS
+2026-12-24T10:41:37.8240718Z dotnet-install: .NET Core Runtime with version '10.0.16' is already installed.
+2026-12-24T10:41:37.9814477Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -Sta -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command & 'D:\a\_actions\actions\setup-dotnet\v4\externals\install-dotnet.ps1' -SkipNonVersionedFiles -Channel 10.0
+2026-12-24T10:41:38.8074193Z dotnet-install: .NET Core SDK with version '10.0.405' is already installed.
+2026-12-24T10:41:38.9204097Z ##[group]Run actions/setup-node@v4
+2026-12-24T10:41:38.9204407Z with:
+2026-12-24T10:41:38.9204587Z   node-version: 22
+2026-12-24T10:41:38.9204792Z   always-auth: false
+2026-12-24T10:41:38.9204983Z   check-latest: false
+2026-12-24T10:41:38.9207449Z   token: ***
+2026-12-24T10:41:38.9207617Z env:
+2026-12-24T10:41:38.9207797Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-24T10:41:38.9208037Z ##[endgroup]
+2026-12-24T10:41:39.1063770Z Found in cache @ C:\hostedtoolcache\windows\node\22.24.0\x64
+2026-12-24T10:41:39.1070860Z (node:6732) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-24T10:41:39.1071625Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-24T10:41:39.1074439Z ##[group]Environment details
+2026-12-24T10:41:44.0108859Z node: v22.24.0
+2026-12-24T10:41:44.0109214Z npm: 10.9.9
+2026-12-24T10:41:44.0109477Z yarn: 1.22.22
+2026-12-24T10:41:44.0110375Z ##[endgroup]
+2026-12-24T10:41:44.0465837Z ##[group]Run node scripts/static-check.cjs --browser
+2026-12-24T10:41:44.0466331Z [36;1mnode scripts/static-check.cjs --browser[0m
+2026-12-24T10:41:44.0466900Z [36;1mnode scripts/verify-graphics-core-parity.cjs[0m
+2026-12-24T10:41:44.0470201Z [36;1mnode --test server/Editor/release-activation.test.cjs server/Editor/website-print.test.cjs server/Editor/page-number-shapes.test.cjs server/Editor/hotel-card-visual-options.test.cjs server/Editor/office-system-logos.test.cjs server/Editor/hotel-card-capacity.test.cjs server/Editor/v355-query.test.cjs server/Editor/assemble-editor.test.cjs server/Editor/workspace-client.test.cjs server/Editor/mig003-client.test.cjs server/Editor/sha256-http.test.cjs server/Editor/navigation-history.test.cjs server/Editor/system-fonts.test.cjs server/Editor/data-control-tray.test.cjs server/Editor/frontend-performance.test.cjs server/Editor/editor-architecture.test.cjs server/Editor/save-performance.test.cjs server/Editor/office-integration.test.cjs server/Editor/ui-graphics-print.test.cjs scripts/verify-publish-artifacts.test.cjs scripts/build-evidence.test.cjs[0m
+2026-12-24T10:41:44.3024546Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-24T10:41:44.3024941Z env:
+2026-12-24T10:41:44.3025303Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-24T10:41:44.3025666Z ##[endgroup]
+2026-12-24T10:41:45.3089930Z {"target":"browser","version":"804","scriptCount":67,"result":"PASS_SOURCE_ONLY"}
+2026-12-24T10:41:45.4257905Z affine 3ad0d6ee0361ac7a34ef8d559eb0b7eb58dc30d1d8bfcbc25580ad3271422505
+2026-12-24T10:41:45.4259451Z scene e91eea88bc251308f9e5d8e6f6c59a2fdface17a84e44c88180c85d770184baa
+2026-12-24T10:41:45.4260730Z selection-geometry 287c1e885a6f91c02d4f56d557ce27c5dc29e0515de1fa362427708972927924
+2026-12-24T10:41:45.4261796Z smart-guides 2211fd85a09f528f415460c4dd43609562405373e8547f3dca929c14486154d4
+2026-12-24T10:41:45.4262489Z component-revisions eff680eaf864306fac0492e20bbfff24a32f9b8a8bba91ef6d40ad46db62d21f
+2026-12-24T10:41:45.4263174Z auto-layout e5da150bb138657fe2c19897ae71f050295fcef8d397233b83214137313f55de
+2026-12-24T10:41:45.4263788Z rich-text e93b2050138bd988ee69dd5b380737411aae7cc66b4832e520057245b562826b
+2026-12-24T10:41:45.4266171Z image-treatment 712685e925d7bbdeea7625728a802c2995ca3c959bbe414bd1aacafd54a6cb84
+2026-12-24T10:41:45.4272098Z diagnostics 36699dbe8e71fe91f351414ca2efa66e604268a9f6b544cbd68a6cfddfa8d7d6
+2026-12-24T10:41:45.4278267Z print-policy 11f9d440aba909c6e53df66698756d1f1c6152a2f0209fba80ab49d837342c9e
+2026-12-24T10:41:45.4281637Z print-sampling e5ef14216fd7d0313c24875467ed526c864a6a0f5bf33c1e3284e6c142d9528e
+2026-12-24T10:41:46.9830462Z TAP version 13
+2026-12-24T10:41:47.9187468Z # Subtest: current generic GWD SQLite descriptor; rejects changed backend, version or initialization contract
+2026-12-24T10:41:47.9241344Z ok 1 - current generic GWD SQLite descriptor; rejects changed backend, version or initialization contract
+2026-12-24T10:41:47.9242597Z   ---
+2026-12-24T10:41:47.9243446Z   duration_ms: 14.6503
+2026-12-24T10:41:47.9255820Z   type: 'test'
+2026-12-24T10:41:47.9256441Z   ...
+2026-12-24T10:41:47.9258934Z # Subtest: exact receipt and critical file hashes, mutable GWD metadata not treated as source bytes
+2026-12-24T10:41:47.9261065Z ok 2 - exact receipt and critical file hashes, mutable GWD metadata not treated as source bytes
+2026-12-24T10:41:47.9262391Z   ---
+2026-12-24T10:41:47.9267439Z   duration_ms: 544.4112
+2026-12-24T10:41:47.9268093Z   type: 'test'
+2026-12-24T10:41:47.9268629Z   ...
+2026-12-24T10:41:47.9269634Z # Subtest: reject malformed, missing, duplicate, traversal and wrong-version evidence
+2026-12-24T10:41:47.9272388Z ok 3 - reject malformed, missing, duplicate, traversal and wrong-version evidence
+2026-12-24T10:41:47.9302572Z   ---
+2026-12-24T10:41:47.9303147Z   duration_ms: 83.5391
+2026-12-24T10:41:47.9303752Z   type: 'test'
+2026-12-24T10:41:47.9309168Z   ...
+2026-12-24T10:41:47.9318067Z # Subtest: same-length timestamp-preserved corruption or missing linked artifact rejected
+2026-12-24T10:41:47.9319751Z ok 4 - same-length timestamp-preserved corruption or missing linked artifact rejected
+2026-12-24T10:41:47.9321833Z   ---
+2026-12-24T10:41:47.9324248Z   duration_ms: 63.4181
+2026-12-24T10:41:47.9324848Z   type: 'test'
+2026-12-24T10:41:47.9325368Z   ...
+2026-12-24T10:41:47.9326511Z # Subtest: independently sealed but stale immutable content cannot match build; publish deps may differ
+2026-12-24T10:41:47.9328249Z ok 5 - independently sealed but stale immutable content cannot match build; publish deps may differ
+2026-12-24T10:41:47.9329337Z   ---
+2026-12-24T10:41:47.9333336Z   duration_ms: 93.5957
+2026-12-24T10:41:47.9334704Z   type: 'test'
+2026-12-24T10:41:47.9342881Z   ...
+2026-12-24T10:41:47.9343742Z # Subtest: symlink artifact rejected, even with correct bytes
+2026-12-24T10:41:47.9344754Z ok 6 - symlink artifact rejected, even with correct bytes
+2026-12-24T10:41:47.9345455Z   ---
+2026-12-24T10:41:47.9346277Z   duration_ms: 57.132
+2026-12-24T10:41:47.9346898Z   type: 'test'
+2026-12-24T10:41:47.9347374Z   ...
+2026-12-24T10:41:47.9348261Z # Subtest: unified receipt requires all five native shell and frontend entries
+2026-12-24T10:41:47.9349499Z ok 7 - unified receipt requires all five native shell and frontend entries
+2026-12-24T10:41:47.9351218Z   ---
+2026-12-24T10:41:47.9352476Z   duration_ms: 0.2953
+2026-12-24T10:41:47.9353093Z   type: 'test'
+2026-12-24T10:41:47.9353762Z   ...
+2026-12-24T10:41:50.1666189Z # Subtest: matching current linked bytes and built DLL are accepted, without startup
+2026-12-24T10:41:50.1668114Z ok 8 - matching current linked bytes and built DLL are accepted, without startup
+2026-12-24T10:41:50.1669078Z   ---
+2026-12-24T10:41:50.1685268Z   duration_ms: 641.5048
+2026-12-24T10:41:50.1686604Z   type: 'test'
+2026-12-24T10:41:50.1687424Z   ...
+2026-12-24T10:41:50.1689498Z # Subtest: same-length timestamp-preserved editor change and stale DLL fail
+2026-12-24T10:41:50.1705143Z ok 9 - same-length timestamp-preserved editor change and stale DLL fail
+2026-12-24T10:41:50.1705999Z   ---
+2026-12-24T10:41:50.1706489Z   duration_ms: 112.953
+2026-12-24T10:41:50.1706873Z   type: 'test'
+2026-12-24T10:41:50.1707185Z   ...
+2026-12-24T10:41:50.1708277Z # Subtest: missing file, wrong deps version, wrong TFM, leaked diagnostic roots fail
+2026-12-24T10:41:50.1709491Z ok 10 - missing file, wrong deps version, wrong TFM, leaked diagnostic roots fail
+2026-12-24T10:41:50.1710157Z   ---
+2026-12-24T10:41:50.1710485Z   duration_ms: 203.1253
+2026-12-24T10:41:50.1711338Z   type: 'test'
+2026-12-24T10:41:50.1711668Z   ...
+2026-12-24T10:41:50.1712349Z # Subtest: overlapping or relative output and linked entries are rejected
+2026-12-24T10:41:50.1713354Z ok 11 - overlapping or relative output and linked entries are rejected
+2026-12-24T10:41:50.1713937Z   ---
+2026-12-24T10:41:50.1714244Z   duration_ms: 292.2881
+2026-12-24T10:41:50.1714582Z   type: 'test'
+2026-12-24T10:41:50.1714880Z   ...
+2026-12-24T10:41:50.1715535Z # Subtest: stale or absent linked map payload cannot qualify a publish
+2026-12-24T10:41:50.1716476Z ok 12 - stale or absent linked map payload cannot qualify a publish
+2026-12-24T10:41:50.1717067Z   ---
+2026-12-24T10:41:50.1717368Z   duration_ms: 110.1754
+2026-12-24T10:41:50.1717724Z   type: 'test'
+2026-12-24T10:41:50.1718022Z   ...
+2026-12-24T10:41:50.1718669Z # Subtest: receipt tampering and missing direct dependency are rejected
+2026-12-24T10:41:50.1719655Z ok 13 - receipt tampering and missing direct dependency are rejected
+2026-12-24T10:41:50.1720267Z   ---
+2026-12-24T10:41:50.1720571Z   duration_ms: 132.4632
+2026-12-24T10:41:50.1720899Z   type: 'test'
+2026-12-24T10:41:50.1721181Z   ...
+2026-12-24T10:41:50.1721874Z # Subtest: stale extra editor file and accidentally included database rejected
+2026-12-24T10:41:50.1722897Z ok 14 - stale extra editor file and accidentally included database rejected
+2026-12-24T10:41:50.1723509Z   ---
+2026-12-24T10:41:50.1723794Z   duration_ms: 151.2719
+2026-12-24T10:41:50.1725454Z   type: 'test'
+2026-12-24T10:41:50.1725820Z   ...
+2026-12-24T10:41:50.1726755Z # Subtest: resealed dependency manifest cannot omit application dependency edges or target package entries
+2026-12-24T10:41:50.1728852Z ok 15 - resealed dependency manifest cannot omit application dependency edges or target package entries
+2026-12-24T10:41:50.1729653Z   ---
+2026-12-24T10:41:50.1729951Z   duration_ms: 166.4713
+2026-12-24T10:41:50.1730281Z   type: 'test'
+2026-12-24T10:41:50.1730558Z   ...
+2026-12-24T10:41:50.1731452Z # Subtest: same-length timestamp-preserved replacement of either direct dependency DLL is rejected
+2026-12-24T10:41:50.1733214Z ok 16 - same-length timestamp-preserved replacement of either direct dependency DLL is rejected
+2026-12-24T10:41:50.1734251Z   ---
+2026-12-24T10:41:50.1734778Z   duration_ms: 125.8173
+2026-12-24T10:41:50.1735381Z   type: 'test'
+2026-12-24T10:41:50.1735925Z   ...
+2026-12-24T10:41:50.1739496Z # Subtest: missing or changed direct dependency in the reference Build cannot qualify a Publish
+2026-12-24T10:41:50.1741186Z ok 17 - missing or changed direct dependency in the reference Build cannot qualify a Publish
+2026-12-24T10:41:50.1742004Z   ---
+2026-12-24T10:41:50.1742324Z   duration_ms: 135.6309
+2026-12-24T10:41:50.1742669Z   type: 'test'
+2026-12-24T10:41:50.1742958Z   ...
+2026-12-24T10:41:50.1743797Z # Subtest: valid transitive runtime payload and independently formatted deps manifest qualify
+2026-12-24T10:41:50.1745106Z ok 18 - valid transitive runtime payload and independently formatted deps manifest qualify
+2026-12-24T10:41:50.1745855Z   ---
+2026-12-24T10:41:50.1746173Z   duration_ms: 184.3527
+2026-12-24T10:41:50.1746526Z   type: 'test'
+2026-12-24T10:41:50.1746879Z   ...
+2026-12-24T10:41:50.1747681Z # Subtest: missing or altered transitive, native or satellite binaries fail qualification
+2026-12-24T10:41:50.1749313Z ok 19 - missing or altered transitive, native or satellite binaries fail qualification
+2026-12-24T10:41:50.1750037Z   ---
+2026-12-24T10:41:50.1750376Z   duration_ms: 248.0667
+2026-12-24T10:41:50.1750736Z   type: 'test'
+2026-12-24T10:41:50.1751302Z   ...
+2026-12-24T10:41:50.1752079Z # Subtest: resealing after removing or changing a transitive graph entry cannot qualify
+2026-12-24T10:41:50.1753286Z ok 20 - resealing after removing or changing a transitive graph entry cannot qualify
+2026-12-24T10:41:50.1753950Z   ---
+2026-12-24T10:41:50.1754230Z   duration_ms: 131.2247
+2026-12-24T10:41:50.1754547Z   type: 'test'
+2026-12-24T10:41:50.1754822Z   ...
+2026-12-24T10:41:50.1755362Z # Subtest: unsafe runtime asset paths are rejected even if both receipts are resealed
+2026-12-24T10:41:50.1756006Z ok 21 - unsafe runtime asset paths are rejected even if both receipts are resealed
+2026-12-24T10:41:50.1756383Z   ---
+2026-12-24T10:41:50.1756659Z   duration_ms: 144.9606
+2026-12-24T10:41:50.1757005Z   type: 'test'
+2026-12-24T10:41:50.1757281Z   ...
+2026-12-24T10:41:50.1757854Z # Subtest: extra stale binary not declared in the build is rejected
+2026-12-24T10:41:50.1758721Z ok 22 - extra stale binary not declared in the build is rejected
+2026-12-24T10:41:50.1759260Z   ---
+2026-12-24T10:41:50.1759541Z   duration_ms: 123.2316
+2026-12-24T10:41:50.1759876Z   type: 'test'
+2026-12-24T10:41:50.1760153Z   ...
+2026-12-24T10:41:50.1760855Z # Subtest: an unresolved transitive edge is rejected even when both manifests agree
+2026-12-24T10:41:50.1761946Z ok 23 - an unresolved transitive edge is rejected even when both manifests agree
+2026-12-24T10:41:50.1762617Z   ---
+2026-12-24T10:41:50.1762938Z   duration_ms: 97.8589
+2026-12-24T10:41:50.1763264Z   type: 'test'
+2026-12-24T10:41:50.1763553Z   ...
+2026-12-24T10:41:50.1764333Z # Subtest: missing or changed bytes for every required shell/frontend artifact are rejected
+2026-12-24T10:41:50.1765592Z ok 24 - missing or changed bytes for every required shell/frontend artifact are rejected
+2026-12-24T10:41:50.1766316Z   ---
+2026-12-24T10:41:50.1766630Z   duration_ms: 97.2555
+2026-12-24T10:41:50.1767303Z   type: 'test'
+2026-12-24T10:41:50.1767668Z   ...
+2026-12-24T10:41:50.1887257Z # Subtest: every checked-in module is referenced exactly once; no includes survive
+2026-12-24T10:41:50.1888817Z ok 25 - every checked-in module is referenced exactly once; no includes survive
+2026-12-24T10:41:50.1889443Z   ---
+2026-12-24T10:41:50.1889801Z   duration_ms: 230.1911
+2026-12-24T10:41:50.1890148Z   type: 'test'
+2026-12-24T10:41:50.1890434Z   ...
+2026-12-24T10:41:50.1891383Z # Subtest: assembly retains wrappers/order/whitespace and emits an exact map byte descriptor
+2026-12-24T10:41:50.1892678Z ok 26 - assembly retains wrappers/order/whitespace and emits an exact map byte descriptor
+2026-12-24T10:41:50.1893428Z   ---
+2026-12-24T10:41:50.1893652Z   duration_ms: 264.9479
+2026-12-24T10:41:50.1894061Z   type: 'test'
+2026-12-24T10:41:50.1894427Z   ...
+2026-12-24T10:41:50.1894984Z # Subtest: duplicate, invalid, missing or unresolved includes fail closed
+2026-12-24T10:41:50.1895721Z ok 27 - duplicate, invalid, missing or unresolved includes fail closed
+2026-12-24T10:41:50.1896125Z   ---
+2026-12-24T10:41:50.1896292Z   duration_ms: 15.3603
+2026-12-24T10:41:50.1896484Z   type: 'test'
+2026-12-24T10:41:50.1896780Z   ...
+2026-12-24T10:41:50.1897281Z # Subtest: scoped composition is exact, ordered and owner-bound
+2026-12-24T10:41:50.1898041Z ok 28 - scoped composition is exact, ordered and owner-bound
+2026-12-24T10:41:50.1898386Z   ---
+2026-12-24T10:41:50.1898559Z   duration_ms: 21.4135
+2026-12-24T10:41:50.1898843Z   type: 'test'
+2026-12-24T10:41:50.1899111Z   ...
+2026-12-24T10:41:50.1899629Z # Subtest: release version binds from manifest, never from authored historical UI version
+2026-12-24T10:41:50.1900638Z ok 29 - release version binds from manifest, never from authored historical UI version
+2026-12-24T10:41:50.1901297Z   ---
+2026-12-24T10:41:50.1901558Z   duration_ms: 10.4631
+2026-12-24T10:41:50.1901871Z   type: 'test'
+2026-12-24T10:41:50.1902145Z   ...
+2026-12-24T10:41:50.1924285Z # Subtest: left click selects the data control without opening an actions menu
+2026-12-24T10:41:50.1925744Z ok 30 - left click selects the data control without opening an actions menu
+2026-12-24T10:41:50.1926904Z   ---
+2026-12-24T10:41:50.1927233Z   duration_ms: 3.7594
+2026-12-24T10:41:50.1928346Z   type: 'test'
+2026-12-24T10:41:50.1928676Z   ...
+2026-12-24T10:41:50.1929831Z # Subtest: right click suppresses native menu and opens scoped actions without changing selection
+2026-12-24T10:41:50.1931714Z ok 31 - right click suppresses native menu and opens scoped actions without changing selection
+2026-12-24T10:41:50.1932506Z   ---
+2026-12-24T10:41:50.1932816Z   duration_ms: 1.791
+2026-12-24T10:41:50.1933148Z   type: 'test'
+2026-12-24T10:41:50.1933420Z   ...
+2026-12-24T10:41:50.1934092Z # Subtest: only proven system data-control names get a localization marker
+2026-12-24T10:41:50.1935114Z ok 32 - only proven system data-control names get a localization marker
+2026-12-24T10:41:50.1935750Z   ---
+2026-12-24T10:41:50.1936074Z   duration_ms: 3.2388
+2026-12-24T10:41:50.1936434Z   type: 'test'
+2026-12-24T10:41:50.1936724Z   ...
+2026-12-24T10:41:50.1937419Z # Subtest: the custom menu contains actions, not a redundant Properties item
+2026-12-24T10:41:50.1938490Z ok 33 - the custom menu contains actions, not a redundant Properties item
+2026-12-24T10:41:50.1939119Z   ---
+2026-12-24T10:41:50.1939418Z   duration_ms: 0.6313
+2026-12-24T10:41:50.1939774Z   type: 'test'
+2026-12-24T10:41:50.1940065Z   ...
+2026-12-24T10:41:50.1940958Z # Subtest: ordinary selection, insertion and pointer gestures never force the Properties dock open
+2026-12-24T10:41:50.1942374Z ok 34 - ordinary selection, insertion and pointer gestures never force the Properties dock open
+2026-12-24T10:41:50.1943170Z   ---
+2026-12-24T10:41:50.1943481Z   duration_ms: 5.5018
+2026-12-24T10:41:50.1944271Z   type: 'test'
+2026-12-24T10:41:50.1944582Z   ...
+2026-12-24T10:41:50.1945801Z # Subtest: Visible unpinned dock panels may open by hover; portfolio Page Number action is explicit
+2026-12-24T10:41:50.1947380Z ok 35 - Visible unpinned dock panels may open by hover; portfolio Page Number action is explicit
+2026-12-24T10:41:50.1947885Z   ---
+2026-12-24T10:41:50.1948520Z   duration_ms: 5.575
+2026-12-24T10:41:50.1948735Z   type: 'test'
+2026-12-24T10:41:50.1948925Z   ...
+2026-12-24T10:41:50.1949657Z # Subtest: Properties hover and implicit opens are rejected while explicit opens work
+2026-12-24T10:41:50.1950467Z ok 36 - Properties hover and implicit opens are rejected while explicit opens work
+2026-12-24T10:41:50.1951577Z   ---
+2026-12-24T10:41:50.1951897Z   duration_ms: 3.0039
+2026-12-24T10:41:50.1952248Z   type: 'test'
+2026-12-24T10:41:50.1952551Z   ...
+2026-12-24T10:41:50.1953266Z # Subtest: graphics acceptance no longer relies on selection opening Properties
+2026-12-24T10:41:50.1954375Z ok 37 - graphics acceptance no longer relies on selection opening Properties
+2026-12-24T10:41:50.1955240Z   ---
+2026-12-24T10:41:50.1955635Z   duration_ms: 1.6188
+2026-12-24T10:41:50.1956008Z   type: 'test'
+2026-12-24T10:41:50.1956313Z   ...
+2026-12-24T10:41:50.1957159Z # Subtest: explicit storage adapter owns no editor state and preserves exact transport contracts
+2026-12-24T10:41:50.1958453Z ok 38 - explicit storage adapter owns no editor state and preserves exact transport contracts
+2026-12-24T10:41:50.1959246Z   ---
+2026-12-24T10:41:50.1959533Z   duration_ms: 5.691
+2026-12-24T10:41:50.1959864Z   type: 'test'
+2026-12-24T10:41:50.1960143Z   ...
+2026-12-24T10:41:50.1961304Z # Subtest: authored queue write path acknowledges only the exact successful revision; page, dependency and delete routes remain separate
+2026-12-24T10:41:50.1963769Z ok 39 - authored queue write path acknowledges only the exact successful revision; page, dependency and delete routes remain separate
+2026-12-24T10:41:50.1966133Z   ---
+2026-12-24T10:41:50.1966510Z   duration_ms: 1.7355
+2026-12-24T10:41:50.1967184Z   type: 'test'
+2026-12-24T10:41:50.1967515Z   ...
+2026-12-24T10:41:50.1968610Z # Subtest: unknown write receipts cannot become definite rollback tickets in authored queue
+2026-12-24T10:41:50.1970159Z ok 40 - unknown write receipts cannot become definite rollback tickets in authored queue
+2026-12-24T10:41:50.1971275Z   ---
+2026-12-24T10:41:50.1971835Z   duration_ms: 3.4614
+2026-12-24T10:41:50.1972197Z   type: 'test'
+2026-12-24T10:41:50.1972491Z   ...
+2026-12-24T10:41:50.1973639Z # Subtest: My Components command waits for navigation and rejects stale workspace, page, or definition
+2026-12-24T10:41:50.1975091Z ok 41 - My Components command waits for navigation and rejects stale workspace, page, or definition
+2026-12-24T10:41:50.1975733Z   ---
+2026-12-24T10:41:50.1975928Z   duration_ms: 1.2202
+2026-12-24T10:41:50.1976135Z   type: 'test'
+2026-12-24T10:41:50.1976307Z   ...
+2026-12-24T10:41:50.1976952Z # Subtest: library route restores route state even when underlying rendering fails
+2026-12-24T10:41:50.1977863Z ok 42 - library route restores route state even when underlying rendering fails
+2026-12-24T10:41:50.1978491Z   ---
+2026-12-24T10:41:50.1978758Z   duration_ms: 0.4179
+2026-12-24T10:41:50.1978963Z   type: 'test'
+2026-12-24T10:41:50.1979123Z   ...
+2026-12-24T10:41:50.1979714Z # Subtest: server shell binds data only and all former behavior patches are authored
+2026-12-24T10:41:50.1980537Z ok 43 - server shell binds data only and all former behavior patches are authored
+2026-12-24T10:41:50.1981131Z   ---
+2026-12-24T10:41:50.1981381Z   duration_ms: 4.8544
+2026-12-24T10:41:50.1981651Z   type: 'test'
+2026-12-24T10:41:50.1981817Z   ...
+2026-12-24T10:41:50.1982754Z # Subtest: provider and product version bind explicitly without touching workspace data
+2026-12-24T10:41:50.1984379Z ok 44 - provider and product version bind explicitly without touching workspace data
+2026-12-24T10:41:50.1984972Z   ---
+2026-12-24T10:41:50.1985149Z   duration_ms: 6.3976
+2026-12-24T10:41:50.1985350Z   type: 'test'
+2026-12-24T10:41:50.1985953Z   ...
+2026-12-24T10:41:50.1987866Z # Subtest: lazy map startup, per-kind single flight, frozen data, exact SVG parity, detach and retry
+2026-12-24T10:41:50.1988960Z ok 45 - lazy map startup, per-kind single flight, frozen data, exact SVG parity, detach and retry
+2026-12-24T10:41:50.1990505Z   ---
+2026-12-24T10:41:50.1990790Z   duration_ms: 230.3074
+2026-12-24T10:41:50.1991143Z   type: 'test'
+2026-12-24T10:41:50.1991397Z   ...
+2026-12-24T10:41:50.1991950Z # Subtest: print readiness rejects missing map bytes and waits for fonts after map hydration
+2026-12-24T10:41:50.1992910Z ok 46 - print readiness rejects missing map bytes and waits for fonts after map hydration
+2026-12-24T10:41:50.1993410Z   ---
+2026-12-24T10:41:50.1993666Z   duration_ms: 1.2061
+2026-12-24T10:41:50.1993983Z   type: 'test'
+2026-12-24T10:41:50.1994256Z   ...
+2026-12-24T10:41:50.1994783Z # Subtest: 535px card retains both systems when allocated horizontal columns fit exactly
+2026-12-24T10:41:50.1995489Z ok 47 - 535px card retains both systems when allocated horizontal columns fit exactly
+2026-12-24T10:41:50.1996073Z   ---
+2026-12-24T10:41:50.1996249Z   duration_ms: 3.637
+2026-12-24T10:41:50.1996441Z   type: 'test'
+2026-12-24T10:41:50.1996754Z   ...
+2026-12-24T10:41:50.1997305Z # Subtest: a constrained row still reports genuine capacity loss
+2026-12-24T10:41:50.1997930Z ok 48 - a constrained row still reports genuine capacity loss
+2026-12-24T10:41:50.1998258Z   ---
+2026-12-24T10:41:50.1998542Z   duration_ms: 0.4753
+2026-12-24T10:41:50.1998839Z   type: 'test'
+2026-12-24T10:41:50.1999013Z   ...
+2026-12-24T10:41:50.1999555Z # Subtest: legacy cards retain city only, compact stars and automatic heading
+2026-12-24T10:41:50.2000332Z ok 49 - legacy cards retain city only, compact stars and automatic heading
+2026-12-24T10:41:50.2000672Z   ---
+2026-12-24T10:41:50.2000839Z   duration_ms: 3.7655
+2026-12-24T10:41:50.2001170Z   type: 'test'
+2026-12-24T10:41:50.2001425Z   ...
+2026-12-24T10:41:50.2001896Z # Subtest: opt-in design combines location, spaces stars and avoids the duplicate heading
+2026-12-24T10:41:50.2002828Z ok 50 - opt-in design combines location, spaces stars and avoids the duplicate heading
+2026-12-24T10:41:50.2003375Z   ---
+2026-12-24T10:41:50.2003635Z   duration_ms: 0.7889
+2026-12-24T10:41:50.2003833Z   type: 'test'
+2026-12-24T10:41:50.2004003Z   ...
+2026-12-24T10:41:50.2004636Z # Subtest: combined location avoids dangling punctuation and respects Persian direction
+2026-12-24T10:41:50.2005434Z ok 51 - combined location avoids dangling punctuation and respects Persian direction
+2026-12-24T10:41:50.2006379Z   ---
+2026-12-24T10:41:50.2006634Z   duration_ms: 2.0051
+2026-12-24T10:41:50.2006893Z   type: 'test'
+2026-12-24T10:41:50.2007067Z   ...
+2026-12-24T10:41:50.2007465Z # Subtest: rounding is opt-in and assigned per grid frame and main photo only
+2026-12-24T10:41:50.2008134Z ok 52 - rounding is opt-in and assigned per grid frame and main photo only
+2026-12-24T10:41:50.2008637Z   ---
+2026-12-24T10:41:50.2008808Z   duration_ms: 1.5881
+2026-12-24T10:41:50.2009008Z   type: 'test'
+2026-12-24T10:41:50.2009313Z   ...
+2026-12-24T10:41:50.2010373Z # Subtest: opt-in name fit uses whole words and legacy cache entries cannot mask it
+2026-12-24T10:41:50.2011587Z ok 53 - opt-in name fit uses whole words and legacy cache entries cannot mask it
+2026-12-24T10:41:50.2012260Z   ---
+2026-12-24T10:41:50.2012573Z   duration_ms: 3.233
+2026-12-24T10:41:50.2012914Z   type: 'test'
+2026-12-24T10:41:50.2013240Z   ...
+2026-12-24T10:41:50.2013832Z # Subtest: independent page write sends only exact page scope
+2026-12-24T10:41:50.2014681Z ok 54 - independent page write sends only exact page scope
+2026-12-24T10:41:50.2015219Z   ---
+2026-12-24T10:41:50.2015531Z   duration_ms: 4.6856
+2026-12-24T10:41:50.2015878Z   type: 'test'
+2026-12-24T10:41:50.2016194Z   ...
+2026-12-24T10:41:50.2016790Z # Subtest: delete request has explicit project identity and CAS
+2026-12-24T10:41:50.2017644Z ok 55 - delete request has explicit project identity and CAS
+2026-12-24T10:41:50.2018182Z   ---
+2026-12-24T10:41:50.2018763Z   duration_ms: 0.7142
+2026-12-24T10:41:50.2019163Z   type: 'test'
+2026-12-24T10:41:50.2019488Z   ...
+2026-12-24T10:41:50.2020190Z # Subtest: scoped conflict, uncertain write, invalid scope and no auto-retry
+2026-12-24T10:41:50.2021515Z ok 56 - scoped conflict, uncertain write, invalid scope and no auto-retry
+2026-12-24T10:41:50.2022156Z   ---
+2026-12-24T10:41:50.2022482Z   duration_ms: 1.616
+2026-12-24T10:41:50.2022820Z   type: 'test'
+2026-12-24T10:41:50.2023114Z   ...
+2026-12-24T10:41:50.2023864Z # Subtest: clean same URL, separate entries, Back/Forward and reload entry precedence
+2026-12-24T10:41:50.2025322Z ok 57 - clean same URL, separate entries, Back/Forward and reload entry precedence
+2026-12-24T10:41:50.2026033Z   ---
+2026-12-24T10:41:50.2026355Z   duration_ms: 11.2567
+2026-12-24T10:41:50.2026711Z   type: 'test'
+2026-12-24T10:41:50.2027029Z   ...
+2026-12-24T10:41:50.2027704Z # Subtest: exact page traversal, existing leave guard and cancel position
+2026-12-24T10:41:50.2028708Z ok 58 - exact page traversal, existing leave guard and cancel position
+2026-12-24T10:41:50.2029316Z   ---
+2026-12-24T10:41:50.2029631Z   duration_ms: 2.3452
+2026-12-24T10:41:50.2029986Z   type: 'test'
+2026-12-24T10:41:50.2030298Z   ...
+2026-12-24T10:41:50.2030905Z # Subtest: cross-portfolio restoration and deleted page fallback
+2026-12-24T10:41:50.2031796Z ok 59 - cross-portfolio restoration and deleted page fallback
+2026-12-24T10:41:50.2032340Z   ---
+2026-12-24T10:41:50.2032629Z   duration_ms: 2.1813
+2026-12-24T10:41:50.2032976Z   type: 'test'
+2026-12-24T10:41:50.2033285Z   ...
+2026-12-24T10:41:50.2034231Z # Subtest: old fragment migrates once; invalid target does not open another page
+2026-12-24T10:41:50.2035359Z ok 60 - old fragment migrates once; invalid target does not open another page
+2026-12-24T10:41:50.2036006Z   ---
+2026-12-24T10:41:50.2036301Z   duration_ms: 4.4189
+2026-12-24T10:41:50.2036634Z   type: 'test'
+2026-12-24T10:41:50.2036931Z   ...
+2026-12-24T10:41:50.2037713Z # Subtest: Office request deadline covers body, aborts transport and ignores late completion
+2026-12-24T10:41:50.2038457Z ok 61 - Office request deadline covers body, aborts transport and ignores late completion
+2026-12-24T10:41:50.2038966Z   ---
+2026-12-24T10:41:50.2039255Z   duration_ms: 4.0711
+2026-12-24T10:41:50.2039562Z   type: 'test'
+2026-12-24T10:41:50.2039840Z   ...
+2026-12-24T10:41:50.2040658Z # Subtest: explicit cancellation, bounded status/configuration requests and exact transport headers
+2026-12-24T10:41:50.2041740Z ok 62 - explicit cancellation, bounded status/configuration requests and exact transport headers
+2026-12-24T10:41:50.2042180Z   ---
+2026-12-24T10:41:50.2042351Z   duration_ms: 3.967
+2026-12-24T10:41:50.2042545Z   type: 'test'
+2026-12-24T10:41:50.2042712Z   ...
+2026-12-24T10:41:50.2043248Z # Subtest: first legacy profile discovery survives initial identity adoption; stale profile cache is discarded
+2026-12-24T10:41:50.2044544Z ok 63 - first legacy profile discovery survives initial identity adoption; stale profile cache is discarded
+2026-12-24T10:41:50.2045400Z   ---
+2026-12-24T10:41:50.2045711Z   duration_ms: 8.9448
+2026-12-24T10:41:50.2046417Z   type: 'test'
+2026-12-24T10:41:50.2046724Z   ...
+2026-12-24T10:41:50.2047629Z # Subtest: snapshot refresh is source-pinned, cancellable and cannot overwrite a newer local snapshot
+2026-12-24T10:41:50.2049008Z ok 64 - snapshot refresh is source-pinned, cancellable and cannot overwrite a newer local snapshot
+2026-12-24T10:41:50.2049753Z   ---
+2026-12-24T10:41:50.2050049Z   duration_ms: 4.1764
+2026-12-24T10:41:50.2050381Z   type: 'test'
+2026-12-24T10:41:50.2050662Z   ...
+2026-12-24T10:41:50.2051424Z # Subtest: image cache reuse requires exact source, query revision and project ownership
+2026-12-24T10:41:50.2052612Z ok 65 - image cache reuse requires exact source, query revision and project ownership
+2026-12-24T10:41:50.2053296Z   ---
+2026-12-24T10:41:50.2053595Z   duration_ms: 3.4944
+2026-12-24T10:41:50.2054196Z   type: 'test'
+2026-12-24T10:41:50.2054520Z   ...
+2026-12-24T10:41:50.2055371Z # Subtest: replacement portfolio with identical IDs does not inherit old jobs or allow late commits
+2026-12-24T10:41:50.2056927Z ok 66 - replacement portfolio with identical IDs does not inherit old jobs or allow late commits
+2026-12-24T10:41:50.2057687Z   ---
+2026-12-24T10:41:50.2057955Z   duration_ms: 1.1731
+2026-12-24T10:41:50.2058263Z   type: 'test'
+2026-12-24T10:41:50.2058535Z   ...
+2026-12-24T10:41:50.2059260Z # Subtest: Office labels and configured translations select unique logo, in Office order
+2026-12-24T10:41:50.2060415Z ok 67 - Office labels and configured translations select unique logo, in Office order
+2026-12-24T10:41:50.2061080Z   ---
+2026-12-24T10:41:50.2061363Z   duration_ms: 4.5036
+2026-12-24T10:41:50.2061684Z   type: 'test'
+2026-12-24T10:41:50.2061962Z   ...
+2026-12-24T10:41:50.2062672Z # Subtest: ambiguous Office label and unavailable asset never borrow the wrong logo
+2026-12-24T10:41:50.2063762Z ok 68 - ambiguous Office label and unavailable asset never borrow the wrong logo
+2026-12-24T10:41:50.2064392Z   ---
+2026-12-24T10:41:50.2064662Z   duration_ms: 1.245
+2026-12-24T10:41:50.2064988Z   type: 'test'
+2026-12-24T10:41:50.2065259Z   ...
+2026-12-24T10:41:50.2065970Z # Subtest: legacy local hotels still use stored stable system IDs, not matching labels
+2026-12-24T10:41:50.2067522Z ok 69 - legacy local hotels still use stored stable system IDs, not matching labels
+2026-12-24T10:41:50.2068420Z   ---
+2026-12-24T10:41:50.2068708Z   duration_ms: 2.3366
+2026-12-24T10:41:50.2069039Z   type: 'test'
+2026-12-24T10:41:50.2069320Z   ...
+2026-12-24T10:41:50.2070285Z # Subtest: legacy number choices remain first and new silhouettes share the same validation and picker contract
+2026-12-24T10:41:50.2071811Z ok 70 - legacy number choices remain first and new silhouettes share the same validation and picker contract
+2026-12-24T10:41:50.2072638Z   ---
+2026-12-24T10:41:50.2072925Z   duration_ms: 11.3681
+2026-12-24T10:41:50.2073359Z   type: 'test'
+2026-12-24T10:41:50.2073644Z   ...
+2026-12-24T10:41:50.2074367Z # Subtest: new page-number art stays separate from a real escaped text descendant
+2026-12-24T10:41:50.2075443Z ok 71 - new page-number art stays separate from a real escaped text descendant
+2026-12-24T10:41:50.2076088Z   ---
+2026-12-24T10:41:50.2076371Z   duration_ms: 1.6431
+2026-12-24T10:41:50.2076696Z   type: 'test'
+2026-12-24T10:41:50.2076967Z   ...
+2026-12-24T10:41:50.2077937Z # Subtest: PB-AUD-02 master deletion, rejected transaction, last page and reload preserve the portfolio number
+2026-12-24T10:41:50.2079419Z ok 72 - PB-AUD-02 master deletion, rejected transaction, last page and reload preserve the portfolio number
+2026-12-24T10:41:50.2080273Z   ---
+2026-12-24T10:41:50.2080546Z   duration_ms: 8.5565
+2026-12-24T10:41:50.2080855Z   type: 'test'
+2026-12-24T10:41:50.2081132Z   ...
+2026-12-24T10:41:50.2082143Z # Subtest: PB-AUD-02 independent number survives reorder, legacy duplicate, per-page visibility and explicit removal
+2026-12-24T10:41:50.2092477Z ok 73 - PB-AUD-02 independent number survives reorder, legacy duplicate, per-page visibility and explicit removal
+2026-12-24T10:41:50.2093588Z   ---
+2026-12-24T10:41:50.2116492Z   duration_ms: 2.4881
+2026-12-24T10:41:50.2117268Z   type: 'test'
+2026-12-24T10:41:50.2117791Z   ...
+2026-12-24T10:41:50.2118754Z # Subtest: PB-AUD-02 storage, portable export and page order exclude derived tokens
+2026-12-24T10:41:50.2119844Z ok 74 - PB-AUD-02 storage, portable export and page order exclude derived tokens
+2026-12-24T10:41:50.2120859Z   ---
+2026-12-24T10:41:50.2121189Z   duration_ms: 9.455
+2026-12-24T10:41:50.2122796Z   type: 'test'
+2026-12-24T10:41:50.2123121Z   ...
+2026-12-24T10:41:50.2124305Z # Subtest: INT-02 template replacement preserves legacy number and uses a full receipt only on promotion
+2026-12-24T10:41:50.2126148Z ok 75 - INT-02 template replacement preserves legacy number and uses a full receipt only on promotion
+2026-12-24T10:41:50.2127610Z   ---
+2026-12-24T10:41:50.2127930Z   duration_ms: 9.5195
+2026-12-24T10:41:50.2128467Z   type: 'test'
+2026-12-24T10:41:50.2128719Z   ...
+2026-12-24T10:41:50.2130126Z # Subtest: INT-03 structural page transaction and old-history undo preserve independent number and roll back failed promotion
+2026-12-24T10:41:50.2132227Z ok 76 - INT-03 structural page transaction and old-history undo preserve independent number and roll back failed promotion
+2026-12-24T10:41:50.2133515Z   ---
+2026-12-24T10:41:50.2134002Z   duration_ms: 8.6159
+2026-12-24T10:41:50.2134355Z   type: 'test'
+2026-12-24T10:41:50.2134631Z   ...
+2026-12-24T10:41:50.2135461Z # Subtest: INT-01 retained activation has a single intact parameter block and versioned ReleaseId
+2026-12-24T10:41:50.2136782Z ok 77 - INT-01 retained activation has a single intact parameter block and versioned ReleaseId
+2026-12-24T10:41:50.2137530Z   ---
+2026-12-24T10:41:50.2137815Z   duration_ms: 1.8613
+2026-12-24T10:41:50.2138399Z   type: 'test'
+2026-12-24T10:41:50.2138683Z   ...
+2026-12-24T10:41:50.2139860Z # Subtest: scoped merge prepares the exact page plan once and preserves the acknowledged workspace
+2026-12-24T10:41:50.2141504Z ok 78 - scoped merge prepares the exact page plan once and preserves the acknowledged workspace
+2026-12-24T10:41:50.2142679Z   ---
+2026-12-24T10:41:50.2142961Z   duration_ms: 7.202
+2026-12-24T10:41:50.2143499Z   type: 'test'
+2026-12-24T10:41:50.2143774Z   ...
+2026-12-24T10:41:50.2144934Z # Subtest: new component dependency requires one full save; missing asset or page is never sent
+2026-12-24T10:41:50.2146408Z ok 79 - new component dependency requires one full save; missing asset or page is never sent
+2026-12-24T10:41:50.2147119Z   ---
+2026-12-24T10:41:50.2147402Z   duration_ms: 2.5045
+2026-12-24T10:41:50.2147810Z   type: 'test'
+2026-12-24T10:41:50.2148133Z   ...
+2026-12-24T10:41:50.2149022Z # Subtest: delete identity belongs to its queued operation and cannot leak to adjacent full/page writes
+2026-12-24T10:41:50.2150402Z ok 80 - delete identity belongs to its queued operation and cannot leak to adjacent full/page writes
+2026-12-24T10:41:50.2151172Z   ---
+2026-12-24T10:41:50.2151452Z   duration_ms: 1.0487
+2026-12-24T10:41:50.2151775Z   type: 'test'
+2026-12-24T10:41:50.2152051Z   ...
+2026-12-24T10:41:50.2152910Z # Subtest: queue order, exact plan forwarding and uncertain predecessor prevent successor transport
+2026-12-24T10:41:50.2154243Z ok 81 - queue order, exact plan forwarding and uncertain predecessor prevent successor transport
+2026-12-24T10:41:50.2154965Z   ---
+2026-12-24T10:41:50.2155254Z   duration_ms: 4.2245
+2026-12-24T10:41:50.2155569Z   type: 'test'
+2026-12-24T10:41:50.2155842Z   ...
+2026-12-24T10:41:50.2156598Z # Subtest: generic retry refuses a rejected delete rather than replaying it as a full save
+2026-12-24T10:41:50.2157786Z ok 82 - generic retry refuses a rejected delete rather than replaying it as a full save
+2026-12-24T10:41:50.2158482Z   ---
+2026-12-24T10:41:50.2158785Z   duration_ms: 0.486
+2026-12-24T10:41:50.2159116Z   type: 'test'
+2026-12-24T10:41:50.2159455Z   ...
+2026-12-24T10:41:50.2160425Z # Subtest: generic retry refuses failed project copy and ZIP import but replays an ordinary workspace save
+2026-12-24T10:41:50.2162518Z ok 83 - generic retry refuses failed project copy and ZIP import but replays an ordinary workspace save
+2026-12-24T10:41:50.2163567Z   ---
+2026-12-24T10:41:50.2164091Z   duration_ms: 6.8413
+2026-12-24T10:41:50.2164442Z   type: 'test'
+2026-12-24T10:41:50.2164953Z   ...
+2026-12-24T10:41:50.2166028Z # Subtest: HTTP SHA-256 matches Node reference on padding boundaries, UTF8, random and large inputs
+2026-12-24T10:41:50.2167720Z ok 84 - HTTP SHA-256 matches Node reference on padding boundaries, UTF8, random and large inputs
+2026-12-24T10:41:50.2168680Z   ---
+2026-12-24T10:41:50.2168967Z   duration_ms: 68.8099
+2026-12-24T10:41:50.2169296Z   type: 'test'
+2026-12-24T10:41:50.2169786Z   ...
+2026-12-24T10:41:50.2173880Z # Subtest: discovery starts during the gesture, shares a pending request and refreshes installed families
+2026-12-24T10:41:50.2176179Z ok 85 - discovery starts during the gesture, shares a pending request and refreshes installed families
+2026-12-24T10:41:50.2177741Z   ---
+2026-12-24T10:41:50.2178068Z   duration_ms: 251.5551
+2026-12-24T10:41:50.2178674Z   type: 'test'
+2026-12-24T10:41:50.2178986Z   ...
+2026-12-24T10:41:50.2180208Z # Subtest: permission refusal allows manual entry and the next gesture can retry
+2026-12-24T10:41:50.2181786Z ok 86 - permission refusal allows manual entry and the next gesture can retry
+2026-12-24T10:41:50.2182690Z   ---
+2026-12-24T10:41:50.2183226Z   duration_ms: 2.8963
+2026-12-24T10:41:50.2183596Z   type: 'test'
+2026-12-24T10:41:50.2184702Z   ...
+2026-12-24T10:41:50.2185644Z # Subtest: HTTP and restricted browsers accept a single named family without persisting the inventory
+2026-12-24T10:41:50.2187269Z ok 87 - HTTP and restricted browsers accept a single named family without persisting the inventory
+2026-12-24T10:41:50.2188021Z   ---
+2026-12-24T10:41:50.2188319Z   duration_ms: 2.5425
+2026-12-24T10:41:50.2188636Z   type: 'test'
+2026-12-24T10:41:50.2188899Z   ...
+2026-12-24T10:41:50.2189650Z # Subtest: manual input rejects CSS, markup, lists and overlong names before a local lookup
+2026-12-24T10:41:50.2190788Z ok 88 - manual input rejects CSS, markup, lists and overlong names before a local lookup
+2026-12-24T10:41:50.2191436Z   ---
+2026-12-24T10:41:50.2191701Z   duration_ms: 1.8289
+2026-12-24T10:41:50.2192024Z   type: 'test'
+2026-12-24T10:41:50.2192285Z   ...
+2026-12-24T10:41:50.2192905Z # Subtest: guide drag commits only the active page and preserves grab offset
+2026-12-24T10:41:50.2193826Z ok 89 - guide drag commits only the active page and preserves grab offset
+2026-12-24T10:41:50.2194388Z   ---
+2026-12-24T10:41:50.2194655Z   duration_ms: 3.9915
+2026-12-24T10:41:50.2194974Z   type: 'test'
+2026-12-24T10:41:50.2195232Z   ...
+2026-12-24T10:41:50.2195894Z # Subtest: guide cancel, lost capture, Escape, stale page, scale or lock never save
+2026-12-24T10:41:50.2196964Z ok 90 - guide cancel, lost capture, Escape, stale page, scale or lock never save
+2026-12-24T10:41:50.2197550Z   ---
+2026-12-24T10:41:50.2197817Z   duration_ms: 1.9995
+2026-12-24T10:41:50.2198123Z   type: 'test'
+2026-12-24T10:41:50.2198392Z   ...
+2026-12-24T10:41:50.2199194Z # Subtest: pure page reorder obtains full receipt, undo/redo preserves unrelated edits and numbering
+2026-12-24T10:41:50.2200425Z ok 91 - pure page reorder obtains full receipt, undo/redo preserves unrelated edits and numbering
+2026-12-24T10:41:50.2201119Z   ---
+2026-12-24T10:41:50.2201374Z   duration_ms: 1.7723
+2026-12-24T10:41:50.2201693Z   type: 'test'
+2026-12-24T10:41:50.2201949Z   ...
+2026-12-24T10:41:50.2202556Z # Subtest: template drag is bound to the exact workspace and catalog record
+2026-12-24T10:41:50.2203753Z ok 92 - template drag is bound to the exact workspace and catalog record
+2026-12-24T10:41:50.2204297Z   ---
+2026-12-24T10:41:50.2204555Z   duration_ms: 0.6298
+2026-12-24T10:41:50.2204921Z   type: 'test'
+2026-12-24T10:41:50.2205193Z   ...
+2026-12-24T10:41:50.2206010Z # Subtest: print context rejects unsaved in-place page change, replaced draft and mismatched DOM order
+2026-12-24T10:41:50.2207310Z ok 93 - print context rejects unsaved in-place page change, replaced draft and mismatched DOM order
+2026-12-24T10:41:50.2208018Z   ---
+2026-12-24T10:41:50.2208295Z   duration_ms: 1.2751
+2026-12-24T10:41:50.2208592Z   type: 'test'
+2026-12-24T10:41:50.2208850Z   ...
+2026-12-24T10:41:50.2209733Z # Subtest: print readiness discovers images inserted by map hydration and refuses invalid or pending content
+2026-12-24T10:41:50.2211087Z ok 94 - print readiness discovers images inserted by map hydration and refuses invalid or pending content
+2026-12-24T10:41:50.2211832Z   ---
+2026-12-24T10:41:50.2212109Z   duration_ms: 1.8588
+2026-12-24T10:41:50.2212406Z   type: 'test'
+2026-12-24T10:41:50.2212672Z   ...
+2026-12-24T10:41:50.2213634Z # Subtest: font probe distinguishes exact bounded text and checks every SVG text run
+2026-12-24T10:41:50.2215023Z ok 95 - font probe distinguishes exact bounded text and checks every SVG text run
+2026-12-24T10:41:50.2216107Z   ---
+2026-12-24T10:41:50.2216399Z   duration_ms: 0.9666
+2026-12-24T10:41:50.2216706Z   type: 'test'
+2026-12-24T10:41:50.2216976Z   ...
+2026-12-24T10:41:50.2217586Z # Subtest: thumbnail scope and checked native print rules remain explicit
+2026-12-24T10:41:50.2218508Z ok 96 - thumbnail scope and checked native print rules remain explicit
+2026-12-24T10:41:50.2219057Z   ---
+2026-12-24T10:41:50.2219330Z   duration_ms: 1.0859
+2026-12-24T10:41:50.2219643Z   type: 'test'
+2026-12-24T10:41:50.2219926Z   ...
+2026-12-24T10:41:50.2220782Z # Subtest: thumbnail observers retire detached editor targets and reentry paints only the new owned stack
+2026-12-24T10:41:50.2222135Z ok 97 - thumbnail observers retire detached editor targets and reentry paints only the new owned stack
+2026-12-24T10:41:50.2223138Z   ---
+2026-12-24T10:41:50.2223510Z   duration_ms: 2.9775
+2026-12-24T10:41:50.2223825Z   type: 'test'
+2026-12-24T10:41:50.2224084Z   ...
+2026-12-24T10:41:50.2224693Z # Subtest: V355 query and hotel modules parse and the authoring copy matches
+2026-12-24T10:41:50.2225609Z ok 98 - V355 query and hotel modules parse and the authoring copy matches
+2026-12-24T10:41:50.2226165Z   ---
+2026-12-24T10:41:50.2226431Z   duration_ms: 7.7923
+2026-12-24T10:41:50.2226747Z   type: 'test'
+2026-12-24T10:41:50.2227010Z   ...
+2026-12-24T10:41:50.2227734Z # Subtest: query round trip uses the central workspace transaction and portable references
+2026-12-24T10:41:50.2228838Z ok 99 - query round trip uses the central workspace transaction and portable references
+2026-12-24T10:41:50.2229469Z   ---
+2026-12-24T10:41:50.2229731Z   duration_ms: 2.4377
+2026-12-24T10:41:50.2230036Z   type: 'test'
+2026-12-24T10:41:50.2230299Z   ...
+2026-12-24T10:41:50.2230681Z # Subtest: live refresh is explicit and stale responses retain prior data
+2026-12-24T10:41:50.2231216Z ok 100 - live refresh is explicit and stale responses retain prior data
+2026-12-24T10:41:50.2231549Z   ---
+2026-12-24T10:41:50.2231720Z   duration_ms: 0.3663
+2026-12-24T10:41:50.2231907Z   type: 'test'
+2026-12-24T10:41:50.2232071Z   ...
+2026-12-24T10:41:50.2232508Z # Subtest: source credentials are not in the project payload and writes carry the CSRF header
+2026-12-24T10:41:50.2233192Z ok 101 - source credentials are not in the project payload and writes carry the CSRF header
+2026-12-24T10:41:50.2233598Z   ---
+2026-12-24T10:41:50.2233762Z   duration_ms: 0.2208
+2026-12-24T10:41:50.2233951Z   type: 'test'
+2026-12-24T10:41:50.2234117Z   ...
+2026-12-24T10:41:50.2234521Z # Subtest: query UI has explicit Connect, a generated name and a saved query grid
+2026-12-24T10:41:50.2235118Z ok 102 - query UI has explicit Connect, a generated name and a saved query grid
+2026-12-24T10:41:50.2235467Z   ---
+2026-12-24T10:41:50.2235630Z   duration_ms: 0.218
+2026-12-24T10:41:50.2235821Z   type: 'test'
+2026-12-24T10:41:50.2235985Z   ...
+2026-12-24T10:41:50.2236456Z # Subtest: multi-source queries preserve filters and distinguish related and independent datasets
+2026-12-24T10:41:50.2237181Z ok 103 - multi-source queries preserve filters and distinguish related and independent datasets
+2026-12-24T10:41:50.2237591Z   ---
+2026-12-24T10:41:50.2237745Z   duration_ms: 4.7801
+2026-12-24T10:41:50.2237926Z   type: 'test'
+2026-12-24T10:41:50.2252652Z   ...
+2026-12-24T10:41:50.2253575Z # Subtest: connection probe distinguishes authentication, schema and bounded read execution
+2026-12-24T10:41:50.2254373Z ok 104 - connection probe distinguishes authentication, schema and bounded read execution
+2026-12-24T10:41:50.2254805Z   ---
+2026-12-24T10:41:50.2255100Z   duration_ms: 0.3838
+2026-12-24T10:41:50.2255358Z   type: 'test'
+2026-12-24T10:41:50.2255535Z   ...
+2026-12-24T10:41:50.2256018Z # Subtest: V357 migration preserves all legacy definitions, handles collisions and is idempotent
+2026-12-24T10:41:50.2256976Z ok 105 - V357 migration preserves all legacy definitions, handles collisions and is idempotent
+2026-12-24T10:41:50.2257417Z   ---
+2026-12-24T10:41:50.2257683Z   duration_ms: 3.3086
+2026-12-24T10:41:50.2257886Z   type: 'test'
+2026-12-24T10:41:50.2258049Z   ...
+2026-12-24T10:41:50.2258532Z # Subtest: V357 migration uses guarded startup persistence, portable export and import transactions
+2026-12-24T10:41:50.2259312Z ok 106 - V357 migration uses guarded startup persistence, portable export and import transactions
+2026-12-24T10:41:50.2259731Z   ---
+2026-12-24T10:41:50.2259899Z   duration_ms: 3.5538
+2026-12-24T10:41:50.2260088Z   type: 'test'
+2026-12-24T10:41:50.2260252Z   ...
+2026-12-24T10:41:50.2261174Z # Subtest: V357 number visibility is page-local, does not remove shared object identity, and respects print
+2026-12-24T10:41:50.2262120Z ok 107 - V357 number visibility is page-local, does not remove shared object identity, and respects print
+2026-12-24T10:41:50.2262574Z   ---
+2026-12-24T10:41:50.2262749Z   duration_ms: 10.5117
+2026-12-24T10:41:50.2262946Z   type: 'test'
+2026-12-24T10:41:50.2263401Z   ...
+2026-12-24T10:41:50.2265920Z # Subtest: V357 locked page snapshots exclude derived portfolio-number tokens and visibility control follows storage state
+2026-12-24T10:41:50.2267519Z ok 108 - V357 locked page snapshots exclude derived portfolio-number tokens and visibility control follows storage state
+2026-12-24T10:41:50.2268058Z   ---
+2026-12-24T10:41:50.2268233Z   duration_ms: 3.4552
+2026-12-24T10:41:50.2268430Z   type: 'test'
+2026-12-24T10:41:50.2268607Z   ...
+2026-12-24T10:41:50.2269209Z # Subtest: PB-AUD-01 locks the current interactive form while preserving the saved related query under deferred schema
+2026-12-24T10:41:50.2270098Z ok 109 - PB-AUD-01 locks the current interactive form while preserving the saved related query under deferred schema
+2026-12-24T10:41:50.2270570Z   ---
+2026-12-24T10:41:50.2270733Z   duration_ms: 9.4602
+2026-12-24T10:41:50.2270940Z   type: 'test'
+2026-12-24T10:41:50.2271108Z   ...
+2026-12-24T10:41:50.2271523Z # Subtest: PB-AUD-09 rejects changed-draft preview and invalidates completed output
+2026-12-24T10:41:50.2272150Z ok 110 - PB-AUD-09 rejects changed-draft preview and invalidates completed output
+2026-12-24T10:41:50.2272522Z   ---
+2026-12-24T10:41:50.2272690Z   duration_ms: 10.2442
+2026-12-24T10:41:50.2272884Z   type: 'test'
+2026-12-24T10:41:50.2273060Z   ...
+2026-12-24T10:41:50.2273432Z # Subtest: PB-AUD-01 releases replacement view after an in-flight request
+2026-12-24T10:41:50.2273985Z ok 111 - PB-AUD-01 releases replacement view after an in-flight request
+2026-12-24T10:41:50.2274309Z   ---
+2026-12-24T10:41:50.2274478Z   duration_ms: 2.7157
+2026-12-24T10:41:50.2274664Z   type: 'test'
+2026-12-24T10:41:50.2274835Z   ...
+2026-12-24T10:41:50.2275318Z # Subtest: PB-AUD-07 schema and preview are isolated by the verified Office generation
+2026-12-24T10:41:50.2276427Z ok 112 - PB-AUD-07 schema and preview are isolated by the verified Office generation
+2026-12-24T10:41:50.2277052Z   ---
+2026-12-24T10:41:50.2277321Z   duration_ms: 9.0153
+2026-12-24T10:41:50.2277632Z   type: 'test'
+2026-12-24T10:41:50.2277821Z   ...
+2026-12-24T10:41:50.2278303Z # Subtest: PB-AUD-03 unverified and different-source snapshots remain cached; no image carryover
+2026-12-24T10:41:50.2279029Z ok 113 - PB-AUD-03 unverified and different-source snapshots remain cached; no image carryover
+2026-12-24T10:41:50.2279432Z   ---
+2026-12-24T10:41:50.2279599Z   duration_ms: 0.7553
+2026-12-24T10:41:50.2279785Z   type: 'test'
+2026-12-24T10:41:50.2279997Z   ...
+2026-12-24T10:41:50.2280419Z # Subtest: PB-AUD-03 source generation, legacy image guard and server response contracts
+2026-12-24T10:41:50.2281442Z ok 114 - PB-AUD-03 source generation, legacy image guard and server response contracts
+2026-12-24T10:41:50.2281860Z   ---
+2026-12-24T10:41:50.2282027Z   duration_ms: 0.8294
+2026-12-24T10:41:50.2282215Z   type: 'test'
+2026-12-24T10:41:50.2282598Z   ...
+2026-12-24T10:41:50.2283133Z # Subtest: PB-AUD-04 distinct query IDs survive collisions and repeated imports reuse only their own alias
+2026-12-24T10:41:50.2283914Z ok 115 - PB-AUD-04 distinct query IDs survive collisions and repeated imports reuse only their own alias
+2026-12-24T10:41:50.2284441Z   ---
+2026-12-24T10:41:50.2284603Z   duration_ms: 3.0934
+2026-12-24T10:41:50.2284956Z   type: 'test'
+2026-12-24T10:41:50.2285157Z   ...
+2026-12-24T10:41:50.2285718Z # Subtest: PB-AUD-04 reserves future IDs, preserves stale snapshot provenance, and fails closed on ambiguous revisions
+2026-12-24T10:41:50.2286588Z ok 116 - PB-AUD-04 reserves future IDs, preserves stale snapshot provenance, and fails closed on ambiguous revisions
+2026-12-24T10:41:50.2287059Z   ---
+2026-12-24T10:41:50.2287219Z   duration_ms: 3.0583
+2026-12-24T10:41:50.2287409Z   type: 'test'
+2026-12-24T10:41:50.2287567Z   ...
+2026-12-24T10:41:50.2288110Z # Subtest: PB-AUD-04 portable export retains conflicts and import cannot bind missing dependencies to the destination
+2026-12-24T10:41:50.2288974Z ok 117 - PB-AUD-04 portable export retains conflicts and import cannot bind missing dependencies to the destination
+2026-12-24T10:41:50.2289447Z   ---
+2026-12-24T10:41:50.2289609Z   duration_ms: 1.5961
+2026-12-24T10:41:50.2289801Z   type: 'test'
+2026-12-24T10:41:50.2289965Z   ...
+2026-12-24T10:41:50.2290439Z # Subtest: PB-AUD-08 Restore atomically migrates the detached active/inactive backup before writing
+2026-12-24T10:41:50.2291168Z ok 118 - PB-AUD-08 Restore atomically migrates the detached active/inactive backup before writing
+2026-12-24T10:41:50.2291754Z   ---
+2026-12-24T10:41:50.2291938Z   duration_ms: 9.2981
+2026-12-24T10:41:50.2292137Z   type: 'test'
+2026-12-24T10:41:50.2292307Z   ...
+2026-12-24T10:41:50.2293315Z # Subtest: PB-AUD-05/06 request contains independent projections and related sort; full snapshot remains unprojected
+2026-12-24T10:41:50.2294543Z ok 119 - PB-AUD-05/06 request contains independent projections and related sort; full snapshot remains unprojected
+2026-12-24T10:41:50.2295173Z   ---
+2026-12-24T10:41:50.2295351Z   duration_ms: 2.1983
+2026-12-24T10:41:50.2295545Z   type: 'test'
+2026-12-24T10:41:50.2295713Z   ...
+2026-12-24T10:41:50.2296267Z # Subtest: PB-AUD-05 rejects unrestricted or incomplete preview DTOs rather than silently accepting old server output
+2026-12-24T10:41:50.2297139Z ok 120 - PB-AUD-05 rejects unrestricted or incomplete preview DTOs rather than silently accepting old server output
+2026-12-24T10:41:50.2297611Z   ---
+2026-12-24T10:41:50.2297780Z   duration_ms: 9.031
+2026-12-24T10:41:50.2297963Z   type: 'test'
+2026-12-24T10:41:50.2298128Z   ...
+2026-12-24T10:41:50.2298718Z # Subtest: PB-AUD-05/06 server contract projects selected fields, orders before projection and preserves upstream v1 contract
+2026-12-24T10:41:50.2299648Z ok 121 - PB-AUD-05/06 server contract projects selected fields, orders before projection and preserves upstream v1 contract
+2026-12-24T10:41:50.2300149Z   ---
+2026-12-24T10:41:50.2300311Z   duration_ms: 0.8264
+2026-12-24T10:41:50.2300494Z   type: 'test'
+2026-12-24T10:41:50.2300654Z   ...
+2026-12-24T10:41:50.2301013Z # Subtest: WWW is for an automatic address label, never a custom caption
+2026-12-24T10:41:50.2301920Z ok 122 - WWW is for an automatic address label, never a custom caption
+2026-12-24T10:41:50.2302249Z   ---
+2026-12-24T10:41:50.2302417Z   duration_ms: 4.9497
+2026-12-24T10:41:50.2302603Z   type: 'test'
+2026-12-24T10:41:50.2302769Z   ...
+2026-12-24T10:41:50.2303169Z # Subtest: website print checks local positive and negative clipping on both axes
+2026-12-24T10:41:50.2303945Z ok 123 - website print checks local positive and negative clipping on both axes
+2026-12-24T10:41:50.2304383Z   ---
+2026-12-24T10:41:50.2304548Z   duration_ms: 9.9713
+2026-12-24T10:41:50.2304734Z   type: 'test'
+2026-12-24T10:41:50.2304898Z   ...
+2026-12-24T10:41:50.2305137Z # Subtest: clean server start reads only API
+2026-12-24T10:41:50.2305630Z ok 124 - clean server start reads only API
+2026-12-24T10:41:50.2305884Z   ---
+2026-12-24T10:41:50.2306047Z   duration_ms: 3.1308
+2026-12-24T10:41:50.2306236Z   type: 'test'
+2026-12-24T10:41:50.2307081Z   ...
+2026-12-24T10:41:50.2307393Z # Subtest: existing snapshot and invalid snapshot rejection
+2026-12-24T10:41:50.2307836Z ok 125 - existing snapshot and invalid snapshot rejection
+2026-12-24T10:41:50.2308118Z   ---
+2026-12-24T10:41:50.2308277Z   duration_ms: 1.1151
+2026-12-24T10:41:50.2308458Z   type: 'test'
+2026-12-24T10:41:50.2308617Z   ...
+2026-12-24T10:41:50.2308971Z # Subtest: CAS uses exact payload, revision, receipt and anti-CSRF header
+2026-12-24T10:41:50.2309495Z ok 126 - CAS uses exact payload, revision, receipt and anti-CSRF header
+2026-12-24T10:41:50.2309811Z   ---
+2026-12-24T10:41:50.2309971Z   duration_ms: 10.4086
+2026-12-24T10:41:50.2310156Z   type: 'test'
+2026-12-24T10:41:50.2310320Z   ...
+2026-12-24T10:41:50.2310613Z # Subtest: conflict and explicit rejection never auto-retry
+2026-12-24T10:41:50.2311047Z ok 127 - conflict and explicit rejection never auto-retry
+2026-12-24T10:41:50.2311328Z   ---
+2026-12-24T10:41:50.2311485Z   duration_ms: 0.8503
+2026-12-24T10:41:50.2311672Z   type: 'test'
+2026-12-24T10:41:50.2311832Z   ...
+2026-12-24T10:41:50.2312272Z # Subtest: reauthenticated save retries the original request once with its original revision
+2026-12-24T10:41:50.2312964Z ok 128 - reauthenticated save retries the original request once with its original revision
+2026-12-24T10:41:50.2313354Z   ---
+2026-12-24T10:41:50.2313515Z   duration_ms: 0.5752
+2026-12-24T10:41:50.2313698Z   type: 'test'
+2026-12-24T10:41:50.2313858Z   ...
+2026-12-24T10:41:50.2314241Z # Subtest: a cancelled sign-in or second rejection does not replay another write
+2026-12-24T10:41:50.2314820Z ok 129 - a cancelled sign-in or second rejection does not replay another write
+2026-12-24T10:41:50.2315170Z   ---
+2026-12-24T10:41:50.2315332Z   duration_ms: 0.5657
+2026-12-24T10:41:50.2315513Z   type: 'test'
+2026-12-24T10:41:50.2315677Z   ...
+2026-12-24T10:41:50.2316072Z # Subtest: lost acknowledgement, 503, malformed ACK, wrong revision are uncertain
+2026-12-24T10:41:50.2316670Z ok 130 - lost acknowledgement, 503, malformed ACK, wrong revision are uncertain
+2026-12-24T10:41:50.2317020Z   ---
+2026-12-24T10:41:50.2317182Z   duration_ms: 0.9286
+2026-12-24T10:41:50.2317364Z   type: 'test'
+2026-12-24T10:41:50.2317520Z   ...
+2026-12-24T10:41:50.2317833Z # Subtest: SQL unavailable never creates a fresh local workspace
+2026-12-24T10:41:50.2318299Z ok 131 - SQL unavailable never creates a fresh local workspace
+2026-12-24T10:41:50.2318592Z   ---
+2026-12-24T10:41:50.2318753Z   duration_ms: 0.528
+2026-12-24T10:41:50.2318934Z   type: 'test'
+2026-12-24T10:41:50.2319090Z   ...
+2026-12-24T10:41:50.2319444Z # Subtest: backup metadata, lazy payload read and raw-only classification
+2026-12-24T10:41:50.2319982Z ok 132 - backup metadata, lazy payload read and raw-only classification
+2026-12-24T10:41:50.2320308Z   ---
+2026-12-24T10:41:50.2320467Z   duration_ms: 0.9354
+2026-12-24T10:41:50.2320647Z   type: 'test'
+2026-12-24T10:41:50.2320806Z   ...
+2026-12-24T10:41:50.2321113Z # Subtest: disk receipt accepts only exact revision transition
+2026-12-24T10:41:50.2321969Z ok 133 - disk receipt accepts only exact revision transition
+2026-12-24T10:41:50.2322270Z   ---
+2026-12-24T10:41:50.2322431Z   duration_ms: 1.0045
+2026-12-24T10:41:50.2322621Z   type: 'test'
+2026-12-24T10:41:50.2322783Z   ...
+2026-12-24T10:41:50.2323264Z # Subtest: explicit copy scope belongs only to that request and does not leak to a later workspace save
+2026-12-24T10:41:50.2324014Z ok 134 - explicit copy scope belongs only to that request and does not leak to a later workspace save
+2026-12-24T10:41:50.2324425Z   ---
+2026-12-24T10:41:50.2324585Z   duration_ms: 0.6534
+2026-12-24T10:41:50.2324769Z   type: 'test'
+2026-12-24T10:41:50.2324925Z   ...
+2026-12-24T10:41:50.2325072Z 1..134
+2026-12-24T10:41:50.2325235Z # tests 134
+2026-12-24T10:41:50.2325392Z # suites 0
+2026-12-24T10:41:50.2325683Z # pass 134
+2026-12-24T10:41:50.2325854Z # fail 0
+2026-12-24T10:41:50.2326015Z # cancelled 0
+2026-12-24T10:41:50.2326184Z # skipped 0
+2026-12-24T10:41:50.2326427Z # todo 0
+2026-12-24T10:41:50.2326622Z # duration_ms 3335.1415
+2026-12-24T10:41:50.3552054Z ##[group]Run node scripts/verify-native-build-policy.cjs --evaluate
+2026-12-24T10:41:50.3552613Z [36;1mnode scripts/verify-native-build-policy.cjs --evaluate[0m
+2026-12-24T10:41:50.3624749Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-24T10:41:50.3625085Z env:
+2026-12-24T10:41:50.3625271Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-24T10:41:50.3625514Z ##[endgroup]
+2026-12-24T10:41:50.7529707Z PASS static SDK, native compiler, embedded and linked content contracts
+2026-12-24T10:41:57.1722082Z PASS native SDK item evaluation; compile/publish and runtime NOT_RUN
+2026-12-24T10:41:57.3010340Z ##[group]Run Get-ChildItem -LiteralPath deployment -Filter '*.ps1' -File | ForEach-Object {
+2026-12-24T10:41:57.3011084Z [36;1mGet-ChildItem -LiteralPath deployment -Filter '*.ps1' -File | ForEach-Object {[0m
+2026-12-24T10:41:57.3011504Z [36;1m  $tokens = $null[0m
+2026-12-24T10:41:57.3011740Z [36;1m  $parseErrors = $null[0m
+2026-12-24T10:41:57.3012259Z [36;1m  [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$parseErrors)[0m
+2026-12-24T10:41:57.3013424Z [36;1m  if ($parseErrors.Count -gt 0) { throw ("PowerShell parse error in " + $_.Name + ": " + (($parseErrors | ForEach-Object Message) -join '; ')) }[0m
+2026-12-24T10:41:57.3014235Z [36;1m}[0m
+2026-12-24T10:41:57.3088606Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-24T10:41:57.3088938Z env:
+2026-12-24T10:41:57.3089116Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-24T10:41:57.3089353Z ##[endgroup]
+2026-12-24T10:41:57.9533223Z ##[group]Run dotnet run --project tests/DeploymentPolicy/DeploymentPolicy.csproj -c Release
+2026-12-24T10:41:57.9533959Z [36;1mdotnet run --project tests/DeploymentPolicy/DeploymentPolicy.csproj -c Release[0m
+2026-12-24T10:41:57.9604220Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-24T10:41:57.9604576Z env:
+2026-12-24T10:41:57.9604762Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-24T10:41:57.9605006Z ##[endgroup]
+2026-12-24T10:42:09.4261072Z ##[error]D:\a\NSP-Portfolio-Builder\NSP-Portfolio-Builder\server\WorkspaceWritePolicy.cs(58,28): error CS0103: The name 'StructuredSvgWritePolicy' does not exist in the current context [D:\a\NSP-Portfolio-Builder\NSP-Portfolio-Builder\tests\DeploymentPolicy\DeploymentPolicy.csproj]
+2026-12-24T10:42:09.4270699Z ##[error]D:\a\NSP-Portfolio-Builder\NSP-Portfolio-Builder\server\WorkspaceWritePolicy.cs(112,24): error CS0103: The name 'StructuredSvgWritePolicy' does not exist in the current context [D:\a\NSP-Portfolio-Builder\NSP-Portfolio-Builder\tests\DeploymentPolicy\DeploymentPolicy.csproj]
+2026-12-24T10:42:09.4274047Z ##[error]D:\a\NSP-Portfolio-Builder\NSP-Portfolio-Builder\server\WorkspaceWritePolicy.cs(123,93): error CS0103: The name 'StructuredSvgWritePolicy' does not exist in the current context [D:\a\NSP-Portfolio-Builder\NSP-Portfolio-Builder\tests\DeploymentPolicy\DeploymentPolicy.csproj]
+2026-12-24T10:42:09.4422744Z 
+2026-12-24T10:42:09.4426331Z The build failed. Fix the build errors and run again.
+2026-12-24T10:42:09.5742314Z ##[error]Process completed with exit code 1.
+2026-12-24T10:42:09.6043318Z Post job cleanup.
+2026-12-24T10:42:09.8540921Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-24T10:42:09.8970564Z git version 2.56.1.windows.2
+2026-12-24T10:42:09.9071730Z Temporarily overriding HOME='D:\a\_temp\1641a337-421f-430f-9a9b-a2d43419a354' before making global git config changes
+2026-12-24T10:42:09.9073125Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T10:42:09.9083982Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\NSP-Portfolio-Builder\NSP-Portfolio-Builder
+2026-12-24T10:42:09.9489303Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T10:42:09.9891780Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-24T10:42:10.5899411Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T10:42:10.6235448Z http.https://github.com/.extraheader
+2026-12-24T10:42:10.6292943Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-24T10:42:10.6664886Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-24T10:42:11.2231551Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T10:42:11.2598038Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-24T10:42:11.8230480Z Cleaning up orphan processes
+2026-12-24T10:42:11.9000185Z Terminate orphan process: pid (1124) (VBCSCompiler)
+2026-12-24T10:42:11.9073229Z Terminate orphan process: pid (1488) (conhost)
+2026-12-24T10:42:11.9155726Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-dotnet@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

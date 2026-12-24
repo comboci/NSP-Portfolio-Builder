@@ -3,28 +3,28 @@
   "status": "OPEN",
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
-  "current_source_commit": "1a2256e36570fc158a2c1272ff926a562d298d43",
-  "last_verified_main": "1a2256e36570fc158a2c1272ff926a562d298d43",
+  "current_source_commit": "ee3defd570b4bd2e284b2db28616f58c53e01b33",
+  "last_verified_main": "ee3defd570b4bd2e284b2db28616f58c53e01b33",
   "counts": {
     "registered_mothers": 20,
-    "registered_microtasks": 241,
-    "examined": 239,
+    "registered_microtasks": 243,
+    "examined": 241,
     "PENDING": 2,
     "IN_PROGRESS": 107,
-    "REPRODUCED": 0,
+    "REPRODUCED": 1,
     "FIXED": 0,
-    "VERIFIED": 129,
+    "VERIFIED": 130,
     "BLOCKED": 3,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
-    "product_findings": 66,
-    "product_fixed": 66,
-    "product_verified": 66,
-    "test_harness_fixes": 77,
+    "product_findings": 68,
+    "product_fixed": 67,
+    "product_verified": 67,
+    "test_harness_fixes": 78,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
-    "follow_up_microtasks": 41,
+    "follow_up_microtasks": 43,
     "source_quality_fixes": 1
   },
   "parent_status_snapshot": {
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-241 verified; continue actual data safety and UI coverage",
+  "current_task": "DQA-243/F068 reproduced, next fix focus",
   "CI": {
     "last_verified_run": 51556315910,
     "last_verified_sha": "bb76bfa2de6c35ab5f38f1b3147eb2d19a3addf9",
@@ -53,14 +53,14 @@
     "result": "success",
     "jobs": 3,
     "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51556315910",
-    "corrective_source_commits_since_gate": 5,
+    "corrective_source_commits_since_gate": 6,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
-    "note": "CI64 succeeded exact V799. CI65 dispatched on exact V804 source, run 51567775043; queued, result pending."
+    "note": "CI65 failed compile-and-publish; SQL/native passed. Harness-only fix e65ae077e, 210 local policy assertions. CI66 exact V805 source run 51569640514 in progress. Do not count as final success."
   },
   "disk": {
-    "free_bytes": 10398142464
+    "free_bytes": 10224590848
   },
-  "notes": "Exact V803 synthetic authorized page writes accepted nine malformed Image Tiles or imageEdit metadata payloads, HTTP200 with revision+1 and actual Recovery on fresh Chromium; valid state restored in isolated DB. V804 validates known imageEdit JSON, finite numbers, hue, mask/shape and tile grid/count/cell/stash/nested SVG before commit via known visual-scene traversal; retains valid metadata and authorization. 32 invalid page/workspace writes rejected HTTP400 with exact prior page, revision and SQLite; two exact healthy reopens. Three actual image-grid UI outcomes EN/FA edit/resizing preserving cell mask and identity and exact reopen; 36 related SVG/catalog/backup/group outcomes. Total 73 final outcomes, build0, Node134/native10/audit0. CI65 dispatched on exact source, result pending. No production changes. Broader image/library and metadata contracts remain open.",
-  "last_checkpoint_utc": "2026-12-24T10:41:41.689615+00:00",
-  "current_version": "V804"
+  "notes": "Exact V804 generated group handle ARIA and title Persian in EN (eight English handles in EN→FA→EN), FA corners technical IDs. V805 localizes exact nonprinting generated attributes only; 12 handle cases over 3 states, content exact. Two actual keyboard resize/toolbar Undo results and two explicit-focus keyboard Undo results, 5 related group/image cases. Existing post-rebuild focus loss separately reproduced on V804 and V805; explicit refocus makes Ctrl+Z work and no document data loss. No claim focus fixed. Build0, Node134/native10/audit0. CI65 compile-and-publish failed CS0103 due missing two linked source files in DeploymentPolicy project, other two jobs successful. Independent harness-only commit links validators and adds 5 real policy assertions; local 210 pass. CI66 exact V805 dispatched, result pending.",
+  "last_checkpoint_utc": "2026-12-24T10:53:21.283726+00:00",
+  "current_version": "V805"
 }
