@@ -1,0 +1,8 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release783-dqa058-invalid-group/test.py", line 195, in <module>
+    after=check(lambda w:page_at(pageB) if all(o['w']==valid for o in page_at(pageB)['visualObjects'] if o['id'] in chosen) else None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release783-dqa058-invalid-group/test.py", line 50, in check
+    raise AssertionError((x.get('activePortfolioId'),[(k.get('name'),len(k.get('pages',[]))) for k in x.get('portfolios',[])]))
+AssertionError: ('fa17a565-cae3-4965-bd0e-4c8b3219d3dd', [('QA Timeline portfolio شاخه', 1)])

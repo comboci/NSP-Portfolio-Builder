@@ -1537,6 +1537,39 @@
       "fix_commit_sha": "3a73990458c132a5b8fd5d27e5ed72e4fdaeb91b",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F044",
+      "related_tasks": [
+        "DQA-056",
+        "DQA-058",
+        "DQA-059",
+        "DQA-219"
+      ],
+      "version": "V783",
+      "source_sha": "3a73990458c132a5b8fd5d27e5ed72e4fdaeb91b",
+      "file_line": [
+        "server/Editor/parts/scripts/editor-engine.js:2328-2372"
+      ],
+      "expected": "Group property changes atomic and no uncaught exceptions on invalid or duplicate Enter/blur.",
+      "observed": "Two uncaught outerHTML errors during actual group width edit/recovery.",
+      "root_cause": "Synchronous blur/change reentry while replacing multi-property DOM.",
+      "reproduction": "Three shapes, select two, type 550, Enter/Tab, recover 210/260; capture page errors.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F044-v784-invalid-group/before-invalid-group-proof.json",
+      "repair_description": "Scope reentry guard, ignore disconnected control and identical no-op, recheck active context before replacement.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F044-v784-invalid-group/after-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V784",
+        "sha": "b8c691435f549c2527fb43a05f8dcdcad743abae",
+        "result": "Exact V783 actual multi-selected shape width input: blank preserves mixed selection, width 550 rejected atomically with localized message, valid recovery 210/260. Two uncaught outerHTML errors caused by blur/change reentry during replacement of active Properties DOM. V784 guard prevents nested commit and disconnected-control mutation, skips no-op same value, checks live panel/context before replacing. Actual EN/FA keyboard Enter/Tab, invalid rejection, recovery, same-value no extra history, Undo/Redo, third object and independent page exact, SQLite integrity; zero page errors/native dialogs. Build 0 errors/warnings, Node 134+10 and language audit 0. DQA058 broader invalid-property cases remain open."
+      },
+      "regression": "Actual EN/FA atomic rejection, recovery, history, independent objects and SQLite; Build and 144 Node.",
+      "fix_commit_sha": "b8c691435f549c2527fb43a05f8dcdcad743abae",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
