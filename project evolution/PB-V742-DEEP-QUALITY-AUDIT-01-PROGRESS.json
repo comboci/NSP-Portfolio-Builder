@@ -3,14 +3,14 @@
   "status": "OPEN",
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
-  "current_source_commit": "036b8944dace02108d8fcb1b68de18c3530b0a4e",
-  "last_verified_main": "d0684bc9b34a5051aaba78dfedc8bcd6758b7126",
+  "current_source_commit": "d1b26cae1a07c37311450e04651db822124f92f1",
+  "last_verified_main": "d1b26cae1a07c37311450e04651db822124f92f1",
   "counts": {
     "registered_mothers": 20,
     "registered_microtasks": 207,
-    "examined": 175,
-    "PENDING": 32,
-    "IN_PROGRESS": 87,
+    "examined": 185,
+    "PENDING": 22,
+    "IN_PROGRESS": 97,
     "REPRODUCED": 0,
     "FIXED": 0,
     "VERIFIED": 86,
@@ -24,7 +24,8 @@
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
-    "follow_up_microtasks": 7
+    "follow_up_microtasks": 7,
+    "source_quality_fixes": 1
   },
   "parent_status_snapshot": {
     "mission": "PB-I18N-FULL-RECOVERY-01",
@@ -44,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-006 controller ownership inventory; V772 live 1000 seed soak",
+  "current_task": "V773 bilingual toolbox context/action audit; V772 independent historical soak continues",
   "CI": {
     "last_verified_run": 51467426695,
     "last_verified_sha": "36c429e04c5df9512af41eed9d545648a983807e",
@@ -52,14 +53,14 @@
     "result": "success",
     "jobs": 3,
     "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51467426695",
-    "corrective_source_commits_since_gate": 1,
+    "corrective_source_commits_since_gate": 2,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
     "note": "CI58 exact V771 main successful after fifth correction; final mission gate remains open."
   },
   "disk": {
-    "free_bytes": 721551360
+    "free_bytes": 554446848
   },
-  "notes": "DQA-006 static controller ownership inventory completed. DQA-008 dead function reachability and DQA-010 runtime conflict verification remain in progress; no product bug counted solely by matching syntax.",
-  "last_checkpoint_utc": "2026-12-24T00:36:17.386321+00:00",
-  "current_version": "V772"
+  "notes": "Exact V772 audit exited1 for two duplicate preflight message keys, one conflicting English text in words and editorEnglish. V773 removes duplicate words entries, preserves exact chrome allowlist via sharedEditorControlKeys and canonical editorEnglish wording. Audit 1045 literal calls, 1833 EN/195 FA dictionary entries, 2→0 findings; 1877 source sink candidates incl 542 dynamic; not full rendered translation coverage. Actual EN and FA project list/preflight success with zero warnings/errors; print settings persisted margin15mm/DPI300/bleed3mm, two one-page PDF pixel-identical 216×303 mm within tolerance, same source page/SQLite across locales; 144 Node and build pass. Source-quality correction separate from product count; exact source main verified. First FA locator matched hidden legacy copy, corrected explicit visible selection; not product bug. Normal print success actually tested; transient refusal/progress message variants not independently observed. Actual project-page toolbox with text selected: 19 commands plus two header controls each EN/FA, three groups (General/NSP/Data Context), all visible command and header directions correct per locale, start-aligned textual buttons, translated titles/labels and icons visible. Outer dock container direction RTL even in EN is physical layout; actual button/label direction LTR. No actual text flow violation. Earlier harness asserted physical container dir; corrected to capture child direction; not product bug. All other contexts and operations still open.",
+  "last_checkpoint_utc": "2026-12-24T00:43:47.450068+00:00",
+  "current_version": "V773"
 }

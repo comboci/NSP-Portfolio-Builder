@@ -1,0 +1,27 @@
+{
+  "version": "V773",
+  "sourceSha": "d1b26cae1a07c37311450e04651db822124f92f1",
+  "auditedMain": "d1b26cae1a07c37311450e04651db822124f92f1",
+  "sourceQualityCorrection": "DQA-L10N-OWNERSHIP-01",
+  "beforeDuplicateKeys": 2,
+  "afterDuplicateKeys": 0,
+  "counts": {
+    "scope": "Static source UI sink candidates, NOT rendered localization coverage",
+    "literalCalls": 1045,
+    "english": 1833,
+    "persian": 195,
+    "dictionaryIssues": 0,
+    "sinkCounts": {
+      "dynamic-review": 542,
+      "translation-call": 144,
+      "literal-review": 375,
+      "conditional-branch-review": 46,
+      "markup-literal-review": 699,
+      "markup-template-review": 71
+    }
+  },
+  "sinkTotal": 1877,
+  "scope": "Exact V772 audit exited1 for two duplicate preflight message keys, one conflicting English text in words and editorEnglish. V773 removes duplicate words entries, preserves exact chrome allowlist via sharedEditorControlKeys and canonical editorEnglish wording. Audit 1045 literal calls, 1833 EN/195 FA dictionary entries, 2→0 findings; 1877 source sink candidates incl 542 dynamic; not full rendered translation coverage. Actual EN and FA project list/preflight success with zero warnings/errors; print settings persisted margin15mm/DPI300/bleed3mm, two one-page PDF pixel-identical 216×303 mm within tolerance, same source page/SQLite across locales; 144 Node and build pass. Source-quality correction separate from product count; exact source main verified. First FA locator matched hidden legacy copy, corrected explicit visible selection; not product bug. Normal print success actually tested; transient refusal/progress message variants not independently observed.",
+  "toolboxScope": "Actual project-page toolbox with text selected: 19 commands plus two header controls each EN/FA, three groups (General/NSP/Data Context), all visible command and header directions correct per locale, start-aligned textual buttons, translated titles/labels and icons visible. Outer dock container direction RTL even in EN is physical layout; actual button/label direction LTR. No actual text flow violation. Earlier harness asserted physical container dir; corrected to capture child direction; not product bug. All other contexts and operations still open.",
+  "remaining": "User/system/technical classification and dynamic render paths unresolved; all toolbox contexts and individual action scenarios still open."
+}
