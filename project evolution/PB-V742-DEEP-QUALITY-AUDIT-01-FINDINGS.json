@@ -1431,6 +1431,41 @@
       "fix_commit_sha": "76ad6b9c4d444102a6e578873bc80a920dd72139",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F041",
+      "related_tasks": [
+        "DQA-011",
+        "DQA-025",
+        "DQA-028",
+        "DQA-216"
+      ],
+      "version": "V780",
+      "source_sha": "76ad6b9c4d444102a6e578873bc80a920dd72139",
+      "file_line": [
+        "server/Editor/parts/styles/work-feature.css:34-35",
+        "server/Editor/parts/scripts/app-bootstrap.js:363",
+        "server/Frontend/src/language.tsx:845"
+      ],
+      "expected": "Research table alignment follows locale; Persian download action header fully translated; vendor source content unchanged.",
+      "observed": "All three quantitative EN headings right aligned; Persian source download header mixed Latin Retry.",
+      "root_cause": "Legacy physical text alignment and mixed authored system header.",
+      "reproduction": "Open Work Research, select catalog feature with quantitative table, switch EN/FA; open local download dialog only without initiating download.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F041-v781-work-tables/pb-release780-dqa028-component-work-component-work-proof.json",
+      "repair_description": "Logical CSS start alignment for work-feature table and localized FA header/EN dictionary mapping.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F041-v781-work-tables/pb-release781-dqa041-component-work-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V781",
+        "sha": "a36d3081c8fae4f13d04537a05b308d63f246ab4",
+        "result": "Real V780 Work Research quantitative evidence table English had hardcoded physical right alignment despite LTR; download dialog Persian header was mixed Action/Retry. V781 fixes only scoped Work table alignment to logical start and Persian header source/EN dictionary; authored vendor table content preserved. Real V781 EN/FA/EN, 3 built-in Component rows, populated 23 download dialog rows (opening only, no external IO), 5 quantitative rows, 9 cases correct column order and header alignment, exact SQLite, zero JS/native and external requests. Populated actual graphics diagnostic warning (missing synthetic font), all five cells physical order and logical alignment EN/FA, independent protected project and page exact. Two harness corrections (stripped onclick locator and diagnostic row selector initially found no cells) retained, not product defects. Build zero warning/error, Node134+10, audit 0. GitHub official CI #60 exact V781 source manually started, completion not yet verified."
+      },
+      "regression": "Three Component, 23 download and 5 quantitative rows, actual 9 cases, diagnostic real populated table; Build/144 tests. Official CI #60 running.",
+      "fix_commit_sha": "a36d3081c8fae4f13d04537a05b308d63f246ab4",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

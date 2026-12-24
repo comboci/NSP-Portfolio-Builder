@@ -1,0 +1,26 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+component en [{'dir': 'ltr', 'cls': 'nsp-def-grid', 'headers': [{'label': 'Name', 'x': 275, 'align': 'start'}, {'label': 'Base Type', 'x': 378.65625, 'align': 'start'}, {'label': 'Version', 'x': 482.3125, 'align': 'start'}, {'label': 'Status', 'x': 553.53125, 'align': 'start'}, {'label': 'Actions', 'x': 618.078125, 'align': 'start'}], 'count': 3, 'rows': ['Hotel Names\tHotel Names\t1\tDefault\tEditDuplicateSave asCreate variantDependenciesDeactivateDelete', 'Hotel View\tHotel View\t1\tDefault\tEditDuplicateSave asCreate variantDependenciesDeactivateDelete']}]
+component fa [{'dir': 'rtl', 'cls': 'nsp-def-grid', 'headers': [{'label': 'نام', 'x': 993.390625, 'align': 'start'}, {'label': 'نوع پایه', 'x': 895.78125, 'align': 'start'}, {'label': 'نسخه', 'x': 841.234375, 'align': 'start'}, {'label': 'وضعیت', 'x': 758.28125, 'align': 'start'}, {'label': 'عملیات', 'x': 45, 'align': 'start'}], 'count': 3, 'rows': ['نام هتل\u200cها\tنام هتل\u200cها\t1\tپیش\u200cفرض\tویرایشتکثیرذخیره با نام جدیدساخت گونهوابستگی\u200cهاغیرفعال\u200cکردنحذف', 'نمای هتل\tنمای هتل\t1\tپیش\u200cفرض\tویرایشتکثیرذخیره با نام جدیدساخت گونهوابستگی\u200cهاغیرفعال\u200cکردنحذف']}]
+component en [{'dir': 'ltr', 'cls': 'nsp-def-grid', 'headers': [{'label': 'Name', 'x': 275, 'align': 'start'}, {'label': 'Base Type', 'x': 378.65625, 'align': 'start'}, {'label': 'Version', 'x': 482.3125, 'align': 'start'}, {'label': 'Status', 'x': 553.53125, 'align': 'start'}, {'label': 'Actions', 'x': 618.078125, 'align': 'start'}], 'count': 3, 'rows': ['Hotel Names\tHotel Names\t1\tDefault\tEditDuplicateSave asCreate variantDependenciesDeactivateDelete', 'Hotel View\tHotel View\t1\tDefault\tEditDuplicateSave asCreate variantDependenciesDeactivateDelete']}]
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release780-dqa028-component-work/test.py", line 43, in <module>
+    p.locator('.work-research button[onclick="workDownloadOpen()"]:visible').click()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 17876, in click
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_locator.py", line 165, in click
+    return await self._frame._click(self._selector, strict=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 593, in _click
+    await self._channel.send("click", self._timeout, locals_to_params(locals()))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Locator.click: Timeout 12000ms exceeded.
+Call log:
+  - waiting for locator(".work-research button[onclick=\"workDownloadOpen()\"]:visible")
+
