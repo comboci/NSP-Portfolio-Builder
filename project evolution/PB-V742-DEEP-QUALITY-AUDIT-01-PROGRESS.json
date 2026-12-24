@@ -10,10 +10,10 @@
     "registered_microtasks": 254,
     "examined": 252,
     "PENDING": 2,
-    "IN_PROGRESS": 105,
+    "IN_PROGRESS": 102,
     "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 144,
+    "VERIFIED": 147,
     "BLOCKED": 3,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-185/186/207 matched-context resource attribution; DQA-198 full regression after acceptance",
+  "current_task": "DQA-110 critical cross-project invariants and DQA-198 full regression; DQA-196 current-candidate comprehensive simulation",
   "CI": {
     "last_verified_run": 51569640514,
     "last_verified_sha": "ee3defd570b4bd2e284b2db28616f58c53e01b33",
@@ -61,10 +61,10 @@
     "status": "not_run_current_source"
   },
   "disk": {
-    "free_bytes": 6146244608
+    "free_bytes": 6007250944
   },
-  "notes": "V817 exact published source, completed 3604.423s continuously open Chromium tab with ordinary GC, 233 unique completed seeds (819109..819341), 3545 operations, no reload/forced GC, no page errors/unexpected native dialogs, per-seed persisted document and protected page invariants, SQLite integrity ok. Distinct post-GC lane 24 seeds (820002..820025), 354 actual operations, 358.772s, 7 raw/retained checkpoints and SQLite integrity ok. Previous interrupted runs are separate evidence and not included in uninterrupted gate. Ordinary soak early/late medians: JS 34.84→49.17MB, embedder 13.99→44.43MB, renderer RSS 599992→651160 KiB, nodes 7328→6567, listeners 4654→7623, documents stable 2, backing storage stable. Post-GC after warmup: JS 23.74→24.54MB (max25.11), embedder 8.26→8.47MB, nodes 5312→5800, listeners 4249→4325, stable 2 docs. Samples are different panel/locale contexts; same FA Toolbox+Pages context seed820009→820017 shows nodes5332→5824 and listeners4249→4379 and JS24.29→25.11MB. This is a scoped measured soak and resource review, not proof of no leak; DQA-185/186/207 require controlled matched context and attribution. Final regression remains open. No source modification.",
-  "last_checkpoint_utc": "2026-12-24T23:15:50.788240+00:00",
+  "notes": "V817 scoped resource lifecycle revalidation after the completed one-hour and 24-seed controlled lanes. Pointer and locator separate fresh isolated sessions, 40 line insert/undo cycles each, 160 actual actions, unchanged target/protected page after each, no errors or native dialogs, SQLite ok. After cycle10 to40 and second post-idle GC, DOM 3823/3828 respectively, listeners 4120 both, detached root count37 stable; JS heap warm-up increments smaller. Repeated complex seed820011 16 iterations exactly 416 actions (not new unique seeds) plus context normalization EN/Toolbox+Pages, exact target/protected data, no reload, errors or unexpected dialogs, SQLite ok. Post-GC cycle4/8/12/16 DOM6378/listeners4417/documents2 stable. JS 24.37→24.75MB; native8.22→8.35MB. Heap shallow delta dominated by compiled V8 InstructionStream +894720 bytes, TrustedByteArray +285768, ProtectedFixedArray +107192, browser network diagnostic and timing entries; no accumulating live document/listener count in matched context. Actual 16 Editor→Projects→same Editor teardown/reopen cycles with both pages intact and SQLite ok; metrics {\"projects\": [{\"cycle\": 4, \"nodes\": 2518, \"listeners\": 1004, \"detached\": 26}, {\"cycle\": 8, \"nodes\": 2518, \"listeners\": 1004, \"detached\": 7}, {\"cycle\": 12, \"nodes\": 2518, \"listeners\": 1004, \"detached\": 26}, {\"cycle\": 16, \"nodes\": 2518, \"listeners\": 1004, \"detached\": 26}], \"editor\": [{\"cycle\": 0, \"nodes\": 2412, \"listeners\": 3915, \"detached\": 16}, {\"cycle\": 4, \"nodes\": 2402, \"listeners\": 3915, \"detached\": 16}, {\"cycle\": 8, \"nodes\": 2408, \"listeners\": 3915, \"detached\": 16}, {\"cycle\": 12, \"nodes\": 2408, \"listeners\": 3915, \"detached\": 16}, {\"cycle\": 16, \"nodes\": 2402, \"listeners\": 3915, \"detached\": 16}]}. Historical F033 product root/fix retained; no new confirmed product resource defect in these scoped scenarios. Coverage is bounded by these workflows, not unlimited-duration or every possible surface; broad final regression remains open. Initial light-DOM selector was harness-only and corrected to recurse open ShadowRoot. No source modification.",
+  "last_checkpoint_utc": "2026-12-24T23:35:54.707233+00:00",
   "current_version": "V817",
   "pause": {
     "at_utc": "2026-12-24T17:45:40.092687+00:00",
