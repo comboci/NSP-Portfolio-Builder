@@ -3,23 +3,23 @@
   "status": "OPEN",
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
-  "current_source_commit": "f5097dca28cb85a3459ad770e2f7c0e4fb4860e7",
-  "last_verified_main": "f5097dca28cb85a3459ad770e2f7c0e4fb4860e7",
+  "current_source_commit": "8f7282c672ff5b4cba73732302e36d688bccd1b8",
+  "last_verified_main": "8f7282c672ff5b4cba73732302e36d688bccd1b8",
   "counts": {
     "registered_mothers": 20,
     "registered_microtasks": 221,
     "examined": 219,
     "PENDING": 2,
     "IN_PROGRESS": 107,
-    "REPRODUCED": 1,
+    "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 108,
+    "VERIFIED": 109,
     "BLOCKED": 3,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
     "product_findings": 46,
-    "product_fixed": 45,
-    "product_verified": 45,
+    "product_fixed": 46,
+    "product_verified": 46,
     "test_harness_fixes": 62,
     "tests_passed": 144,
     "tests_failed": 0,
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-220 verified; DQA-221 reproduced, repair raw invalid numeric group drafts",
+  "current_task": "DQA-221 verified; continue other inspector invalid inputs while CI61 runs",
   "CI": {
     "last_verified_run": 51499271148,
     "last_verified_sha": "a36d3081c8fae4f13d04537a05b308d63f246ab4",
@@ -53,14 +53,16 @@
     "result": "success",
     "jobs": 3,
     "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51499271148",
-    "corrective_source_commits_since_gate": 4,
+    "corrective_source_commits_since_gate": 5,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
-    "note": "CI60 verified exact V781; V782 through V785 four corrective source commits since gate, final exact release CI open."
+    "note": "CI61 requested on exact V786 source, in progress; CI60 last completed exact V781. No duplicate, final release CI open.",
+    "pending_run": 51512423109,
+    "pending_sha": "8f7282c672ff5b4cba73732302e36d688bccd1b8"
   },
   "disk": {
-    "free_bytes": 535224320
+    "free_bytes": 351858688
   },
-  "notes": "Exact V784 reproduced twice: untouched shadowX default displayed zero, selection after Tab from opacity materialized shadowX:0 on third object (before locale switch); no change from locale itself. V785 normalized no-op optional numeric effect defaults, actual six fields focus/blur in EN/FA leaves exact SQLite, valid shadowX12 then explicit zero and Undo restore exact, protected project exact. Group opacity setup selection and locale unchanged, zero JS/native. Build and 144 Node pass; F046 independent group opacity out-of-range values 150 and -10 silently clamp to 100 and 0, not PASS.",
-  "last_checkpoint_utc": "2026-12-24T04:36:20.638913+00:00",
-  "current_version": "V785"
+  "notes": "Exact V785 group opacity 150/-10 silently clamped to100/0 and changed both selected objects. V786 initial candidates rejected storage mutation but Tab-only retained stale visible100. Final V786 isolates actual typed draft, disables group automatic blur clamping, generation-guards stale callbacks and resets only rejected input. Actual 8 cases (both locales, both invalid bounds, Enter/Tab) reject with localized toast, restore mixed blank, exact PageRevision and page payload, no unintended history. 4 explicit 0/100 positive controls with Undo/Redo, actual width550 geometry rejection and recovery210/260, group keyboard step ±0.1 and Undo, protected third/project and SQLite integrity. No JS/native. Build 0 errors/warnings, Node 144 PASS, audit zero. Fifth-commit official CI61 exact source in progress, not final-release acceptance.",
+  "last_checkpoint_utc": "2026-12-24T04:51:00.675466+00:00",
+  "current_version": "V786"
 }

@@ -1622,9 +1622,18 @@
       "severity": "HIGH",
       "priority": "HIGH",
       "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F045-v785-effect-focus/after-opacity-bounds-proof.json",
-      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F045-v785-effect-focus/after-test.py",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F046-v786-group-range/after-test.py",
       "category": "PRODUCT_BUG",
-      "status": "REPRODUCED"
+      "status": "VERIFIED",
+      "repair_description": "Isolate group typed draft from Ant automatic clamp; reject invalid raw values, guard stale generation, reset rejected display only, preserve valid commit and stepping.",
+      "fix_commit_sha": "8f7282c672ff5b4cba73732302e36d688bccd1b8",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V786",
+        "sha": "8f7282c672ff5b4cba73732302e36d688bccd1b8",
+        "result": "Exact V785 group opacity 150/-10 silently clamped to100/0 and changed both selected objects. V786 initial candidates rejected storage mutation but Tab-only retained stale visible100. Final V786 isolates actual typed draft, disables group automatic blur clamping, generation-guards stale callbacks and resets only rejected input. Actual 8 cases (both locales, both invalid bounds, Enter/Tab) reject with localized toast, restore mixed blank, exact PageRevision and page payload, no unintended history. 4 explicit 0/100 positive controls with Undo/Redo, actual width550 geometry rejection and recovery210/260, group keyboard step ±0.1 and Undo, protected third/project and SQLite integrity. No JS/native. Build 0 errors/warnings, Node 144 PASS, audit zero. Fifth-commit official CI61 exact source in progress, not final-release acceptance."
+      },
+      "regression": "12 actual cross controls, width and step both languages, protected project and SQLite, Build and 144 Node."
     }
   ],
   "required_fields": [

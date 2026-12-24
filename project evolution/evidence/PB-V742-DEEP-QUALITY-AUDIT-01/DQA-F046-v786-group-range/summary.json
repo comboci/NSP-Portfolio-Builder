@@ -1,0 +1,180 @@
+{
+  "sourceSHA": "8f7282c672ff5b4cba73732302e36d688bccd1b8",
+  "baselineSHA": "f5097dca28cb85a3459ad770e2f7c0e4fb4860e7",
+  "version": "V786",
+  "result": "Exact V785 group opacity 150/-10 silently clamped to100/0 and changed both selected objects. V786 initial candidates rejected storage mutation but Tab-only retained stale visible100. Final V786 isolates actual typed draft, disables group automatic blur clamping, generation-guards stale callbacks and resets only rejected input. Actual 8 cases (both locales, both invalid bounds, Enter/Tab) reject with localized toast, restore mixed blank, exact PageRevision and page payload, no unintended history. 4 explicit 0/100 positive controls with Undo/Redo, actual width550 geometry rejection and recovery210/260, group keyboard step ±0.1 and Undo, protected third/project and SQLite integrity. No JS/native. Build 0 errors/warnings, Node 144 PASS, audit zero. Fifth-commit official CI61 exact source in progress, not final-release acceptance.",
+  "cross": {
+    "version": "V786",
+    "records": [
+      {
+        "locale": "fa",
+        "invalid": "150",
+        "mode": "enter",
+        "visibleDraftVerified": true,
+        "pageRevision": 14,
+        "unchanged": true,
+        "localizedToast": true,
+        "mixedRestored": true
+      },
+      {
+        "locale": "fa",
+        "invalid": "150",
+        "mode": "tab",
+        "visibleDraftVerified": true,
+        "pageRevision": 14,
+        "unchanged": true,
+        "localizedToast": true,
+        "mixedRestored": true
+      },
+      {
+        "locale": "fa",
+        "invalid": "-10",
+        "mode": "enter",
+        "visibleDraftVerified": true,
+        "pageRevision": 14,
+        "unchanged": true,
+        "localizedToast": true,
+        "mixedRestored": true
+      },
+      {
+        "locale": "fa",
+        "invalid": "-10",
+        "mode": "tab",
+        "visibleDraftVerified": true,
+        "pageRevision": 14,
+        "unchanged": true,
+        "localizedToast": true,
+        "mixedRestored": true
+      },
+      {
+        "locale": "fa",
+        "explicit": 0,
+        "undoRedoExact": true,
+        "unselectedExact": true
+      },
+      {
+        "locale": "fa",
+        "explicit": 100,
+        "undoRedoExact": true,
+        "unselectedExact": true
+      },
+      {
+        "locale": "en",
+        "invalid": "150",
+        "mode": "enter",
+        "visibleDraftVerified": true,
+        "pageRevision": 22,
+        "unchanged": true,
+        "localizedToast": true,
+        "mixedRestored": true
+      },
+      {
+        "locale": "en",
+        "invalid": "150",
+        "mode": "tab",
+        "visibleDraftVerified": true,
+        "pageRevision": 22,
+        "unchanged": true,
+        "localizedToast": true,
+        "mixedRestored": true
+      },
+      {
+        "locale": "en",
+        "invalid": "-10",
+        "mode": "enter",
+        "visibleDraftVerified": true,
+        "pageRevision": 22,
+        "unchanged": true,
+        "localizedToast": true,
+        "mixedRestored": true
+      },
+      {
+        "locale": "en",
+        "invalid": "-10",
+        "mode": "tab",
+        "visibleDraftVerified": true,
+        "pageRevision": 22,
+        "unchanged": true,
+        "localizedToast": true,
+        "mixedRestored": true
+      },
+      {
+        "locale": "en",
+        "explicit": 0,
+        "undoRedoExact": true,
+        "unselectedExact": true
+      },
+      {
+        "locale": "en",
+        "explicit": 100,
+        "undoRedoExact": true,
+        "unselectedExact": true
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "width": {
+    "version": "V786",
+    "records": [
+      {
+        "locale": "fa",
+        "blankExact": true,
+        "outOfBoundsAtomic": true,
+        "validRecovery": 210,
+        "undoExact": true,
+        "sameValueNoHistory": true,
+        "localizedToast": true,
+        "unselectedExact": true
+      },
+      {
+        "locale": "en",
+        "blankExact": true,
+        "outOfBoundsAtomic": true,
+        "validRecovery": 260,
+        "undoExact": true,
+        "sameValueNoHistory": true,
+        "localizedToast": true,
+        "unselectedExact": true
+      }
+    ],
+    "selected": [
+      "697a814c-a5d6-4518-b807-74d5e43f21d0",
+      "252eca6b-c2c8-478f-bffb-75be86970cdf"
+    ],
+    "unselected": "7d3247e0-e3ef-4460-a28b-2fee9ff21e64",
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "step": {
+    "version": "V786",
+    "records": [
+      {
+        "locale": "fa",
+        "base": 210,
+        "up": 210.1,
+        "down": 210,
+        "undoExact": true,
+        "unselectedExact": true,
+        "protectedExact": true
+      },
+      {
+        "locale": "en",
+        "base": 260,
+        "up": 260.1,
+        "down": 260,
+        "undoExact": true,
+        "unselectedExact": true,
+        "protectedExact": true
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "ci": {
+    "run": 51512423109,
+    "number": 61,
+    "status": "in_progress",
+    "head_sha": "8f7282c672ff5b4cba73732302e36d688bccd1b8"
+  }
+}
