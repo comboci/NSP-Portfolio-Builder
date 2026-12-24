@@ -1,0 +1,116 @@
+{
+  "version": "V771",
+  "sourceSha": "46e4cabf5a6e404f86c7686b677d5ae5bd4d0597",
+  "auditedMain": "1c865ecefc526fb44c560abd394eec452d0c9a9a",
+  "beforeRemovalTrace": {
+    "native": 112,
+    "mirror": 112
+  },
+  "candidateARemovalTrace": {
+    "native": 0,
+    "mirror": 112
+  },
+  "nativeMinimalProof": [
+    {
+      "case": "remove",
+      "start": {
+        "documents": 1,
+        "nodes": 8,
+        "jsEventListeners": 0
+      },
+      "end": {
+        "documents": 1,
+        "nodes": 1208,
+        "jsEventListeners": 0
+      },
+      "activeShadowNodes": 2
+    },
+    {
+      "case": "move-same-shadow",
+      "start": {
+        "documents": 1,
+        "nodes": 8,
+        "jsEventListeners": 0
+      },
+      "end": {
+        "documents": 1,
+        "nodes": 1208,
+        "jsEventListeners": 0
+      },
+      "activeShadowNodes": 2
+    },
+    {
+      "case": "move-out-and-back",
+      "start": {
+        "documents": 1,
+        "nodes": 8,
+        "jsEventListeners": 0
+      },
+      "end": {
+        "documents": 1,
+        "nodes": 1208,
+        "jsEventListeners": 0
+      },
+      "activeShadowNodes": 2
+    },
+    {
+      "case": "move-same-shadow-clear-name",
+      "start": {
+        "documents": 1,
+        "nodes": 8,
+        "jsEventListeners": 0
+      },
+      "end": {
+        "documents": 1,
+        "nodes": 8,
+        "jsEventListeners": 0
+      },
+      "activeShadowNodes": 2
+    },
+    {
+      "case": "move-out-and-back-clear-name",
+      "start": {
+        "documents": 1,
+        "nodes": 8,
+        "jsEventListeners": 0
+      },
+      "end": {
+        "documents": 1,
+        "nodes": 8,
+        "jsEventListeners": 0
+      },
+      "activeShadowNodes": 2
+    },
+    {
+      "case": "remove-then-clear",
+      "start": {
+        "documents": 1,
+        "nodes": 8,
+        "jsEventListeners": 0
+      },
+      "end": {
+        "documents": 1,
+        "nodes": 1208,
+        "jsEventListeners": 0
+      },
+      "activeShadowNodes": 2
+    },
+    {
+      "case": "remove-then-type-change",
+      "start": {
+        "documents": 1,
+        "nodes": 8,
+        "jsEventListeners": 0
+      },
+      "end": {
+        "documents": 1,
+        "nodes": 1208,
+        "jsEventListeners": 0
+      },
+      "activeShadowNodes": 2
+    }
+  ],
+  "rootCause": "Native Chromium ShadowRoot registry retains detached named radio groups. In actual product, ImperativeSurface owns and explicitly removes portal slot containers before child layout cleanup; mounted visible mirror references original native control. Candidate A cleared native radio names but not 112 mirror names at disposal, so no retention improvement. Correctness needs unregistering mirror at explicit container removal, and native group before destroyed surface removal. Candidate B local/in build, not verified.",
+  "candidateA": "12 actual sequences same 123813 nodes and 23785 listeners after GC; 6 radio functional controls and 144 Node tests pass but resource acceptance FAILED; not pushed.",
+  "scope": "No raw heap dump pushed; exact hash and limited native paths recorded. No duplicate acceptance count for repetitions."
+}

@@ -1144,6 +1144,41 @@
       "fix_commit_sha": "46e4cabf5a6e404f86c7686b677d5ae5bd4d0597",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F033",
+      "related_tasks": [
+        "DQA-184",
+        "DQA-185",
+        "DQA-186",
+        "DQA-197",
+        "DQA-207"
+      ],
+      "version": "V771",
+      "source_sha": "46e4cabf5a6e404f86c7686b677d5ae5bd4d0597",
+      "file_line": [
+        "server/Frontend/src/legacy-surface.tsx:184-186",
+        "server/Frontend/src/legacy-surface.tsx:295-324"
+      ],
+      "expected": "Detached radio/control subtree resources are released; live native and visible mirrored radio checkout stays independent and correct.",
+      "observed": "Actual V771 post-GC nodes 12084→123813, listeners8999→23785 after12 seeds/67 ops. Native minimal browser isolation 8→1208 on 200 removals; clearing name before detach stays8.",
+      "root_cause": "Native Chromium ShadowRoot registry retains detached named radio groups. In actual product, ImperativeSurface owns and explicitly removes portal slot containers before child layout cleanup; mounted visible mirror references original native control. Candidate A cleared native radio names but not 112 mirror names at disposal, so no retention improvement. Correctness needs unregistering mirror at explicit container removal, and native group before destroyed surface removal. Candidate B local/in build, not verified.",
+      "reproduction": "Repeat actual text edit/undo/redo/language workflows on isolated V771; compare CDP counters after forced GC, inspect native radio group retainers. Trace 112 native and 112 mirror names being removed from connected subtree.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F033-radio-retention-root/summary.json",
+      "repair_description": "Candidate A did not release portal radio group before parent removes container. Candidate B moves release to explicit ownership disposal for portal containers; not yet verified.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F033-radio-retention-root/native-radio-test.py",
+      "retest": {
+        "status": "REPRODUCED",
+        "version": "V772 candidate A",
+        "sha": null,
+        "result": "12 actual sequences same 123813 nodes and 23785 listeners after GC; 6 radio functional controls and 144 Node tests pass but resource acceptance FAILED; not pushed."
+      },
+      "regression": "Candidate A actual UI 6 property changes and Node 144 plus Build pass; retention unchanged. Candidate B pending.",
+      "fix_commit_sha": null,
+      "category": "PRODUCT_BUG",
+      "status": "REPRODUCED"
     }
   ],
   "required_fields": [

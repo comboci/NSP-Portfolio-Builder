@@ -4,7 +4,7 @@
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
   "current_source_commit": "46e4cabf5a6e404f86c7686b677d5ae5bd4d0597",
-  "last_verified_main": "5ae650d0a66615966c655c0e4544ef246ac97b43",
+  "last_verified_main": "1c865ecefc526fb44c560abd394eec452d0c9a9a",
   "counts": {
     "registered_mothers": 20,
     "registered_microtasks": 207,
@@ -17,7 +17,7 @@
     "BLOCKED": 2,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
-    "product_findings": 32,
+    "product_findings": 33,
     "product_fixed": 32,
     "product_verified": 32,
     "test_harness_fixes": 42,
@@ -44,7 +44,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-207 reproduce resource retention; heap retainer diagnosis",
+  "current_task": "DQA-F033 candidate B real validation; candidate A failed resource gate",
   "CI": {
     "last_verified_run": 51467426695,
     "last_verified_sha": "36c429e04c5df9512af41eed9d545648a983807e",
@@ -57,8 +57,8 @@
     "note": "CI58 exact V771 main successful after fifth correction; final mission gate remains open."
   },
   "disk": {
-    "free_bytes": 675794944
+    "free_bytes": 491892736
   },
-  "notes": "12 exact repeated V771 history/edit/locale seeds, 67 real visible operations with independent synthetic SQLite; all page/other-project invariants, no raw dialogs or page errors; CDP two explicit GCs at 0/4/8/12 checkpoints. After GC, DOM nodes 12084 to 123813, listener counts 8999 to 23785. Significant reproducible retained resources; product vs harness attribution and root cause still under investigation. Repeat seeds not added to 1000 unique acceptance denominator. Not a PASS for no leak.",
-  "last_checkpoint_utc": "2026-12-24T00:10:49.905381+00:00"
+  "notes": "Native Chromium ShadowRoot registry retains detached named radio groups. In actual product, ImperativeSurface owns and explicitly removes portal slot containers before child layout cleanup; mounted visible mirror references original native control. Candidate A cleared native radio names but not 112 mirror names at disposal, so no retention improvement. Correctness needs unregistering mirror at explicit container removal, and native group before destroyed surface removal. Candidate B local/in build, not verified.",
+  "last_checkpoint_utc": "2026-12-24T00:20:07.921959+00:00"
 }
