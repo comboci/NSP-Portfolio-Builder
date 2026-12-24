@@ -1,0 +1,177 @@
+{
+  "version": "V815",
+  "rows": [
+    {
+      "case": "unauth-and-manager",
+      "anonymousStatus": 401,
+      "managerStatus": 200
+    },
+    {
+      "case": "manager-real-asset",
+      "hash": "0045e1b64ea17edc161b01d14d5113423c0e4f47a1c4f8f9f8bb9a6802b063e8",
+      "exactBothRoutes": true
+    },
+    {
+      "case": "reader-forbidden",
+      "method": "GET",
+      "path": "/api/v1/assets/0045e1b64ea17edc161b01d14d5113423c0e4f47a1c4f8f9f8bb9a6802b063e8",
+      "http": 403,
+      "dbExact": true
+    },
+    {
+      "case": "reader-forbidden",
+      "method": "GET",
+      "path": "/api/v1/projects/ea0e403b-619a-4ea2-8796-53a8e2cd044e/assets/0045e1b64ea17edc161b01d14d5113423c0e4f47a1c4f8f9f8bb9a6802b063e8",
+      "http": 403,
+      "dbExact": true
+    },
+    {
+      "case": "reader-forbidden",
+      "method": "HEAD",
+      "path": "/api/v1/assets/0045e1b64ea17edc161b01d14d5113423c0e4f47a1c4f8f9f8bb9a6802b063e8",
+      "http": 403,
+      "dbExact": true
+    },
+    {
+      "case": "reader-forbidden",
+      "method": "HEAD",
+      "path": "/api/v1/projects/ea0e403b-619a-4ea2-8796-53a8e2cd044e/assets/0045e1b64ea17edc161b01d14d5113423c0e4f47a1c4f8f9f8bb9a6802b063e8",
+      "http": 403,
+      "dbExact": true
+    },
+    {
+      "case": "reader-forbidden",
+      "method": "POST",
+      "path": "/api/v1/assets",
+      "http": 403,
+      "dbExact": true
+    },
+    {
+      "case": "reader-forbidden",
+      "method": "GET",
+      "path": "/api/v1/office-connection",
+      "http": 403,
+      "dbExact": true
+    },
+    {
+      "case": "reader-forbidden",
+      "method": "GET",
+      "path": "/api/v1/office-query/projects/schema",
+      "http": 403,
+      "dbExact": true
+    },
+    {
+      "case": "reader-forbidden",
+      "method": "POST",
+      "path": "/api/v1/office-query/preview",
+      "http": 403,
+      "dbExact": true
+    },
+    {
+      "case": "reader-forbidden",
+      "method": "POST",
+      "path": "/api/v1/office-query/snapshot",
+      "http": 403,
+      "dbExact": true
+    },
+    {
+      "case": "reader-forbidden",
+      "method": "POST",
+      "path": "/api/v1/transport/zip/import",
+      "http": 403,
+      "dbExact": true
+    },
+    {
+      "case": "reader-forbidden",
+      "method": "GET",
+      "path": "/api/v1/workspace",
+      "http": 403,
+      "dbExact": true
+    },
+    {
+      "case": "reader-forbidden",
+      "method": "GET",
+      "path": "/api/v1/backups",
+      "http": 403,
+      "dbExact": true
+    },
+    {
+      "case": "reader-forbidden",
+      "method": "GET",
+      "path": "/api/v1/backups/1",
+      "http": 403,
+      "dbExact": true
+    },
+    {
+      "case": "reader-forbidden",
+      "method": "GET",
+      "path": "/workspace-client.js",
+      "http": 403,
+      "dbExact": true
+    },
+    {
+      "case": "reader-forbidden",
+      "method": "GET",
+      "path": "/portfolio-ui/portfolio-app.js",
+      "http": 403,
+      "dbExact": true
+    },
+    {
+      "case": "reader-forbidden",
+      "method": "GET",
+      "path": "/portfolio-ui/portfolio-module.js",
+      "http": 403,
+      "dbExact": true
+    },
+    {
+      "case": "reader-forbidden",
+      "method": "PUT",
+      "path": "/api/v1/workspace",
+      "http": 403,
+      "dbExact": true
+    },
+    {
+      "case": "reader-forbidden",
+      "method": "PUT",
+      "path": "/api/v1/pages",
+      "http": 403,
+      "dbExact": true
+    },
+    {
+      "case": "reader-forbidden",
+      "method": "POST",
+      "path": "/api/v1/projects/delete",
+      "http": 403,
+      "dbExact": true
+    },
+    {
+      "case": "reader-forbidden",
+      "method": "POST",
+      "path": "/api/v1/backups",
+      "http": 403,
+      "dbExact": true
+    },
+    {
+      "case": "reader-forbidden",
+      "method": "POST",
+      "path": "/api/v1/backups/1/restore",
+      "http": 403,
+      "dbExact": true
+    },
+    {
+      "case": "password-rotation-all-prior-sessions",
+      "oldSecondSessionRejected": true,
+      "currentRoleReader": true,
+      "assetForbidden": true
+    },
+    {
+      "case": "logout-session-revocation",
+      "logout": 200,
+      "replayedCookieRejected": true,
+      "managerUnchanged": true,
+      "dbExact": true
+    }
+  ],
+  "pageErrors": [],
+  "nativeDialogs": []
+}
