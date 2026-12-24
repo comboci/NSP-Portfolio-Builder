@@ -3,28 +3,28 @@
   "status": "OPEN",
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
-  "current_source_commit": "6ee727cd7b3988613f1be23d1d0746af6dd16d0e",
-  "last_verified_main": "6ee727cd7b3988613f1be23d1d0746af6dd16d0e",
+  "current_source_commit": "76ad6b9c4d444102a6e578873bc80a920dd72139",
+  "last_verified_main": "76ad6b9c4d444102a6e578873bc80a920dd72139",
   "counts": {
     "registered_mothers": 20,
-    "registered_microtasks": 214,
-    "examined": 212,
+    "registered_microtasks": 215,
+    "examined": 213,
     "PENDING": 2,
     "IN_PROGRESS": 113,
     "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 96,
+    "VERIFIED": 97,
     "BLOCKED": 3,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
-    "product_findings": 39,
-    "product_fixed": 39,
-    "product_verified": 39,
-    "test_harness_fixes": 58,
+    "product_findings": 40,
+    "product_fixed": 40,
+    "product_verified": 40,
+    "test_harness_fixes": 60,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
-    "follow_up_microtasks": 14,
+    "follow_up_microtasks": 15,
     "source_quality_fixes": 1
   },
   "parent_status_snapshot": {
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-028 expanded project table and nested Legacy surfaces",
+  "current_task": "V780 remaining nested surfaces and exact final gates; historical V772 soak ongoing",
   "CI": {
     "last_verified_run": 51484018377,
     "last_verified_sha": "1d3eb9bf3e9dee1aa816c70b20d480862944dd55",
@@ -53,14 +53,14 @@
     "result": "success",
     "jobs": 3,
     "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51484018377",
-    "corrective_source_commits_since_gate": 3,
+    "corrective_source_commits_since_gate": 4,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
     "note": "Official GitHub workflow #59 manually dispatched from main after five corrective changes. Live run page linked full exact SHA 1d3eb9bf3e9dee1aa816c70b20d480862944dd55 (V776); connector confirms 3 jobs complete success. compile-and-publish, sql-runtime, native-build-qualification; no deployment. V777 correction followed dispatch and is not included; one corrective source commit since this gate. Final mission CI on final release still open."
   },
   "disk": {
-    "free_bytes": 902815744
+    "free_bytes": 729382912
   },
-  "notes": "Exact V779 real Chromium 12 main routes × two locales × Side/Top navigation, 48 cases and 1572 visible control observations. Correct selected route, localized destination, exact SQLite, zero page errors/native dialogs. All 76 direction exceptions were explicit LTR brand labels or technical Office credential input values in FA; actual Persian settings screenshot demonstrates right-to-left labels and ordering. Source inventory identifies fixed RTL definitions without direct calls; nested forms/dialogs not fully exercised so DQA-025 remains in progress. This is not blanket localization or functional coverage.",
-  "last_checkpoint_utc": "2026-12-24T02:56:33.762068+00:00",
-  "current_version": "V779"
+  "notes": "Real V779 nested page table inside expanded project/portfolio: all four English headers right-aligned and generated default creator and date shown in Persian. Root cause fixed physical CSS alignment, legacy HTML lacked locale-ready metadata and fresh page creator provenance. V780 logical text-align:start, data attributes scoped to page-table chrome, date presentation from unchanged epoch milliseconds, explicit creator-kind persisted for fresh page creation and clone/continuation. Unknown/historical creator provenance is not inferred from Persian text; custom name identical to system default preserved in both languages. V780 real Chromium two fresh pages (default and explicit custom same literal), EN/FA/EN correct logical alignment, date and creator display; exact SQLite across locale changes, zero JS/native. Actual five-page flow regression EN/FA and reload, all creator markers persisted and integrity ok. Build 0 warnings/errors, Node 134+10, language source audit 0. Two harness corrections (nested table selector, SQLite consolidated PagePayload location) were not product fixes. Additional actual 13-step page lifecycle passed: create, clone with explicit local-default creator and new object/page IDs, rename, reorder, size/orientation/direction, cancel/confirmed delete, original pages exact. Other table/form coverage remains open.",
+  "last_checkpoint_utc": "2026-12-24T03:10:01.683234+00:00",
+  "current_version": "V780"
 }

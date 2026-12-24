@@ -1390,6 +1390,47 @@
       "fix_commit_sha": "6ee727cd7b3988613f1be23d1d0746af6dd16d0e",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F040",
+      "related_tasks": [
+        "DQA-011",
+        "DQA-025",
+        "DQA-028",
+        "DQA-029",
+        "DQA-061",
+        "DQA-063",
+        "DQA-070",
+        "DQA-215"
+      ],
+      "version": "V779",
+      "source_sha": "6ee727cd7b3988613f1be23d1d0746af6dd16d0e",
+      "file_line": [
+        "server/Editor/parts/styles/v225-project-review-css.css:8",
+        "server/Editor/parts/scripts/app-bootstrap.js:1352-1365,1509-1513",
+        "server/Editor/parts/scripts/v137-page-first-model.js:77-80",
+        "server/Editor/parts/scripts/nsp-hotel-pagination.js:48",
+        "server/Frontend/src/language.tsx:2178,2575"
+      ],
+      "expected": "Page-table direction and alignment follow interface locale; only proven system creator labels and timestamps localized, custom creator text and underlying date/identity preserved.",
+      "observed": "English nested page table heading right aligned, Persian default creator and date remained visible.",
+      "root_cause": "Physical right text alignment and legacy metadata with no presentation marker or explicit fresh-page creator provenance.",
+      "reproduction": "Create fresh page, return to projects, expand project and portfolio, switch EN→FA→EN and inspect nested table direction, computed alignment, name and date.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F040-v780-page-metadata/pb-release779-dqa028-page-table-project-tables-proof.json",
+      "repair_description": "Logical CSS and page-table scoped data markers; separate date formatting from persisted timestamp; explicit generated creator kind for new pages and clone/flow reuse without guessing unmarked names.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F040-v780-page-metadata/pb-release780-dqa040-page-metadata-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V780",
+        "sha": "76ad6b9c4d444102a6e578873bc80a920dd72139",
+        "result": "Real V779 nested page table inside expanded project/portfolio: all four English headers right-aligned and generated default creator and date shown in Persian. Root cause fixed physical CSS alignment, legacy HTML lacked locale-ready metadata and fresh page creator provenance. V780 logical text-align:start, data attributes scoped to page-table chrome, date presentation from unchanged epoch milliseconds, explicit creator-kind persisted for fresh page creation and clone/continuation. Unknown/historical creator provenance is not inferred from Persian text; custom name identical to system default preserved in both languages. V780 real Chromium two fresh pages (default and explicit custom same literal), EN/FA/EN correct logical alignment, date and creator display; exact SQLite across locale changes, zero JS/native. Actual five-page flow regression EN/FA and reload, all creator markers persisted and integrity ok. Build 0 warnings/errors, Node 134+10, language source audit 0. Two harness corrections (nested table selector, SQLite consolidated PagePayload location) were not product fixes. Additional actual 13-step page lifecycle passed: create, clone with explicit local-default creator and new object/page IDs, rename, reorder, size/orientation/direction, cancel/confirmed delete, original pages exact. Other table/form coverage remains open."
+      },
+      "regression": "Actual two new pages with default/custom same text, EN/FA switches and five-page flow reload; build/144 tests. Additional 13-step lifecycle pass with creator provenance and exact source pages.",
+      "fix_commit_sha": "76ad6b9c4d444102a6e578873bc80a920dd72139",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
