@@ -1,0 +1,1823 @@
+{
+  "scope": "AST source inventory only; regex assertions can also check actual returned values, and new Function can evaluate real behavior but may depend on source boundaries. Lists are candidates, not an automatic failure or pass. No tests executed by this script.",
+  "files": [
+    {
+      "file": "scripts/build-evidence.test.cjs",
+      "sha256": "a77abec58c84db303e49c590b9d02ecf47b30ed10b19dedaf6e222395ab2a849",
+      "totalLines": 56,
+      "declarations": [
+        {
+          "line": 15,
+          "name": "current generic GWD SQLite descriptor; rejects changed backend, version or initialization contract"
+        },
+        {
+          "line": 20,
+          "name": "exact receipt and critical file hashes, mutable GWD metadata not treated as source bytes"
+        },
+        {
+          "line": 25,
+          "name": "reject malformed, missing, duplicate, traversal and wrong-version evidence"
+        },
+        {
+          "line": 30,
+          "name": "same-length timestamp-preserved corruption or missing linked artifact rejected"
+        },
+        {
+          "line": 35,
+          "name": "independently sealed but stale immutable content cannot match build; publish deps may differ"
+        },
+        {
+          "line": 40,
+          "name": "symlink artifact rejected, even with correct bytes"
+        },
+        {
+          "line": 45,
+          "name": "unified receipt requires all five native shell and frontend entries"
+        }
+      ],
+      "matches": [],
+      "evaluations": [],
+      "sourceSlicing": []
+    },
+    {
+      "file": "scripts/native-build-fixture.test.cjs",
+      "sha256": "7dd91b879d916f9690d8b1f2d37e9c2f3c037d28d8587cf1ca53d652ec52f345",
+      "totalLines": 90,
+      "declarations": [
+        {
+          "line": 18,
+          "name": "clean HEAD is recorded and two fresh isolated source copies exclude untracked artifacts"
+        },
+        {
+          "line": 24,
+          "name": "dirty tracked source and staged changes cannot qualify an arbitrary worktree as HEAD"
+        },
+        {
+          "line": 28,
+          "name": "tracked bin output is rejected rather than starting a falsely cold fixture"
+        },
+        {
+          "line": 32,
+          "name": "evidence destination must be new, absolute and outside the checkout"
+        },
+        {
+          "line": 37,
+          "name": "expected failures require both a positive process exit code and matching diagnostic"
+        },
+        {
+          "line": 47,
+          "name": "staging reads committed bytes even when assume-unchanged hides worktree edits"
+        },
+        {
+          "line": 55,
+          "name": "staging reads committed bytes even when skip-worktree hides worktree edits"
+        },
+        {
+          "line": 63,
+          "name": "evidence directory cannot alias the source checkout through an existing directory link"
+        },
+        {
+          "line": 68,
+          "name": "native staging copies only project-declared catalogue assets as exact tracked bytes"
+        },
+        {
+          "line": 83,
+          "name": "missing declared catalogue asset fails before writing either staged checkout"
+        }
+      ],
+      "matches": [],
+      "evaluations": [],
+      "sourceSlicing": []
+    },
+    {
+      "file": "scripts/verify-publish-artifacts.test.cjs",
+      "sha256": "99e82ff911f0f09356edff632779fba850ee8b212590c3834bebe19ce574ca94",
+      "totalLines": 195,
+      "declarations": [
+        {
+          "line": 43,
+          "name": "matching current linked bytes and built DLL are accepted, without startup"
+        },
+        {
+          "line": 46,
+          "name": "same-length timestamp-preserved editor change and stale DLL fail"
+        },
+        {
+          "line": 53,
+          "name": "missing file, wrong deps version, wrong TFM, leaked diagnostic roots fail"
+        },
+        {
+          "line": 61,
+          "name": "overlapping or relative output and linked entries are rejected"
+        },
+        {
+          "line": 70,
+          "name": "stale or absent linked map payload cannot qualify a publish"
+        },
+        {
+          "line": 76,
+          "name": "receipt tampering and missing direct dependency are rejected"
+        },
+        {
+          "line": 82,
+          "name": "stale extra editor file and accidentally included database rejected"
+        },
+        {
+          "line": 87,
+          "name": "resealed dependency manifest cannot omit application dependency edges or target package entries"
+        },
+        {
+          "line": 102,
+          "name": "same-length timestamp-preserved replacement of either direct dependency DLL is rejected"
+        },
+        {
+          "line": 110,
+          "name": "missing or changed direct dependency in the reference Build cannot qualify a Publish"
+        },
+        {
+          "line": 137,
+          "name": "valid transitive runtime payload and independently formatted deps manifest qualify"
+        },
+        {
+          "line": 141,
+          "name": "missing or altered transitive, native or satellite binaries fail qualification"
+        },
+        {
+          "line": 150,
+          "name": "resealing after removing or changing a transitive graph entry cannot qualify"
+        },
+        {
+          "line": 161,
+          "name": "unsafe runtime asset paths are rejected even if both receipts are resealed"
+        },
+        {
+          "line": 169,
+          "name": "extra stale binary not declared in the build is rejected"
+        },
+        {
+          "line": 175,
+          "name": "an unresolved transitive edge is rejected even when both manifests agree"
+        },
+        {
+          "line": 181,
+          "name": "missing or changed bytes for every required shell/frontend artifact are rejected"
+        }
+      ],
+      "matches": [],
+      "evaluations": [],
+      "sourceSlicing": []
+    },
+    {
+      "file": "server/Editor/assemble-editor.test.cjs",
+      "sha256": "458788b9705fe4690526ab57fcde68fac1c7a87c08aa1f96ad92c425e89e4078",
+      "totalLines": 84,
+      "declarations": [
+        {
+          "line": 14,
+          "name": "every checked-in module is referenced exactly once; no includes survive"
+        },
+        {
+          "line": 37,
+          "name": "assembly retains wrappers/order/whitespace and emits an exact map byte descriptor"
+        },
+        {
+          "line": 48,
+          "name": "duplicate, invalid, missing or unresolved includes fail closed"
+        },
+        {
+          "line": 57,
+          "name": "scoped composition is exact, ordered and owner-bound"
+        },
+        {
+          "line": 73,
+          "name": "release version binds from manifest, never from authored historical UI version"
+        }
+      ],
+      "matches": [],
+      "evaluations": [
+        {
+          "line": 24,
+          "expression": "new Function(body)"
+        }
+      ],
+      "sourceSlicing": []
+    },
+    {
+      "file": "server/Editor/data-control-tray.test.cjs",
+      "sha256": "d2f7c991b2edcfea194139faa9260a9de3f8705b1297a7288475f8b44b7c719d",
+      "totalLines": 159,
+      "declarations": [
+        {
+          "line": 37,
+          "name": "left click selects the data control without opening an actions menu"
+        },
+        {
+          "line": 43,
+          "name": "right click suppresses native menu and opens scoped actions without changing selection"
+        },
+        {
+          "line": 58,
+          "name": "only proven system data-control names get a localization marker"
+        },
+        {
+          "line": 63,
+          "name": "the custom menu contains actions, not a redundant Properties item"
+        },
+        {
+          "line": 74,
+          "name": "ordinary selection, insertion and pointer gestures never force the Properties dock open"
+        },
+        {
+          "line": 100,
+          "name": "Properties cannot open by hover and the portfolio Page Number action is explicit"
+        },
+        {
+          "line": 122,
+          "name": "Properties hover and implicit opens are rejected while explicit opens work"
+        },
+        {
+          "line": 146,
+          "name": "graphics acceptance no longer relies on selection opening Properties"
+        }
+      ],
+      "matches": [
+        {
+          "line": 65,
+          "operation": "assert.match",
+          "subject": "open"
+        },
+        {
+          "line": 66,
+          "operation": "assert.match",
+          "subject": "open"
+        },
+        {
+          "line": 67,
+          "operation": "assert.match",
+          "subject": "open"
+        },
+        {
+          "line": 68,
+          "operation": "assert.doesNotMatch",
+          "subject": "open"
+        },
+        {
+          "line": 69,
+          "operation": "assert.doesNotMatch",
+          "subject": "open"
+        },
+        {
+          "line": 70,
+          "operation": "assert.match",
+          "subject": "open"
+        },
+        {
+          "line": 71,
+          "operation": "assert.match",
+          "subject": "script"
+        },
+        {
+          "line": 91,
+          "operation": "assert.doesNotMatch",
+          "subject": "section"
+        },
+        {
+          "line": 92,
+          "operation": "assert.match",
+          "subject": "sections[0]"
+        },
+        {
+          "line": 93,
+          "operation": "assert.match",
+          "subject": "sections[4]"
+        },
+        {
+          "line": 94,
+          "operation": "assert.match",
+          "subject": "sections[5]"
+        },
+        {
+          "line": 95,
+          "operation": "assert.match",
+          "subject": "sections[7]"
+        },
+        {
+          "line": 96,
+          "operation": "assert.match",
+          "subject": "script"
+        },
+        {
+          "line": 102,
+          "operation": "assert.match",
+          "subject": "dock"
+        },
+        {
+          "line": 103,
+          "operation": "assert.match",
+          "subject": "script"
+        },
+        {
+          "line": 104,
+          "operation": "assert.match",
+          "subject": "script"
+        },
+        {
+          "line": 106,
+          "operation": "assert.match",
+          "subject": "engine"
+        },
+        {
+          "line": 107,
+          "operation": "assert.match",
+          "subject": "engine"
+        },
+        {
+          "line": 109,
+          "operation": "assert.match",
+          "subject": "action"
+        },
+        {
+          "line": 110,
+          "operation": "assert.match",
+          "subject": "action"
+        },
+        {
+          "line": 111,
+          "operation": "assert.match",
+          "subject": "action"
+        },
+        {
+          "line": 112,
+          "operation": "assert.match",
+          "subject": "action"
+        },
+        {
+          "line": 113,
+          "operation": "assert.match",
+          "subject": "action"
+        },
+        {
+          "line": 114,
+          "operation": "assert.match",
+          "subject": "action"
+        },
+        {
+          "line": 115,
+          "operation": "assert.doesNotMatch",
+          "subject": "action"
+        },
+        {
+          "line": 151,
+          "operation": "assert.match",
+          "subject": "legacy"
+        },
+        {
+          "line": 152,
+          "operation": "assert.match",
+          "subject": "drag"
+        },
+        {
+          "line": 153,
+          "operation": "assert.match",
+          "subject": "server"
+        },
+        {
+          "line": 154,
+          "operation": "assert.match",
+          "subject": "server"
+        },
+        {
+          "line": 155,
+          "operation": "assert.match",
+          "subject": "server"
+        },
+        {
+          "line": 156,
+          "operation": "assert.match",
+          "subject": "server"
+        },
+        {
+          "line": 157,
+          "operation": "assert.match",
+          "subject": "runner"
+        }
+      ],
+      "evaluations": [],
+      "sourceSlicing": [
+        {
+          "line": 13,
+          "expression": "script.slice(start,end)"
+        },
+        {
+          "line": 64,
+          "expression": "script.slice(script.indexOf('function openTrayMenu('),script.indexOf('function patch(){'))"
+        },
+        {
+          "line": 79,
+          "expression": "engine.slice(a,b)"
+        },
+        {
+          "line": 108,
+          "expression": "engine.slice(engine.indexOf('V.editor.openPageNumber=async function'),engine.indexOf(\"  document.addEventListener('click',event=>{\",engine.indexOf('V.editor.openPageNumber=async function')))"
+        },
+        {
+          "line": 124,
+          "expression": "dockSource.slice(dockSource.indexOf(' function scheduleHoverOpen('),dockSource.indexOf(' function showFrame('))"
+        },
+        {
+          "line": 125,
+          "expression": "dockSource.slice(dockSource.indexOf(' function openPanel('),dockSource.indexOf(' function togglePin('))"
+        }
+      ]
+    },
+    {
+      "file": "server/Editor/editor-architecture.test.cjs",
+      "sha256": "c8bd1251d4812f766b02aea69cbf1dbc09a1fb0b5ff206a2b7372a7b27e8fce0",
+      "totalLines": 149,
+      "declarations": [
+        {
+          "line": 40,
+          "name": "explicit storage adapter owns no editor state and preserves exact transport contracts"
+        },
+        {
+          "line": 63,
+          "name": "authored queue write path acknowledges only the exact successful revision; page, dependency and delete routes remain separate"
+        },
+        {
+          "line": 93,
+          "name": "unknown write receipts cannot become definite rollback tickets in authored queue"
+        },
+        {
+          "line": 99,
+          "name": "My Components command waits for navigation and rejects stale workspace, page, or definition"
+        },
+        {
+          "line": 113,
+          "name": "library route restores route state even when underlying rendering fails"
+        },
+        {
+          "line": 119,
+          "name": "server shell binds data only and all former behavior patches are authored"
+        },
+        {
+          "line": 135,
+          "name": "provider and product version bind explicitly without touching workspace data"
+        }
+      ],
+      "matches": [
+        {
+          "line": 121,
+          "operation": "assert.doesNotMatch",
+          "subject": "shell"
+        },
+        {
+          "line": 122,
+          "operation": "assert.match",
+          "subject": "shell"
+        },
+        {
+          "line": 123,
+          "operation": "assert.match",
+          "subject": "shell"
+        },
+        {
+          "line": 127,
+          "operation": "assert.doesNotMatch",
+          "subject": "storageSource"
+        },
+        {
+          "line": 128,
+          "operation": "assert.match",
+          "subject": "storageSource"
+        },
+        {
+          "line": 129,
+          "operation": "assert.doesNotMatch",
+          "subject": "readEditorPart(root,'parts/scripts/v265-repository-projects.js')"
+        },
+        {
+          "line": 130,
+          "operation": "assert.match",
+          "subject": "readEditorPart(root,'parts/scripts/v228-flow-engine.js')"
+        },
+        {
+          "line": 131,
+          "operation": "assert.match",
+          "subject": "readEditorPart(root,'parts/scripts/page-renderer.js')"
+        },
+        {
+          "line": 132,
+          "operation": "assert.match",
+          "subject": "librarySource"
+        },
+        {
+          "line": 132,
+          "operation": "assert.doesNotMatch",
+          "subject": "librarySource"
+        }
+      ],
+      "evaluations": [
+        {
+          "line": 18,
+          "expression": "new Function('globalThis','document',adapterSource)"
+        },
+        {
+          "line": 66,
+          "expression": "new Function('V','transport','window','lastPayload','browserRevision',\n  'let db=null;\\n'+section(storageSource,'const request=','let v290WriteGeneration=')+\n  '\\nreturn {write,readBrowserSnapshot,rev"
+        },
+        {
+          "line": 87,
+          "expression": "new Function('V','error',\n  \"let revision=0,completed=0,pending=0,lastError='',recoveryCode='',lastPayload='saved',queue=Promise.resolve();const failedWrites=new Map(),state={activeWorkspaceId:'projec"
+        },
+        {
+          "line": 102,
+          "expression": "new Function('mode',\n   \"let state={activeWorkspaceId:'p',activePortfolioId:'f',customComponents:[{id:'c'}]},tab='v353components',selected='page';let calls=0;\"+\n   \"const components=()=>state.customCo"
+        },
+        {
+          "line": 115,
+          "expression": "new Function(\"let tab='v353components';const beforeRender=()=>{throw Error('render failed');};\\n\"+source+\n  \"\\nreturn ()=>{try{renderLibraryRoute(null,[],tab,()=>{});}catch(error){return {tab,message:"
+        },
+        {
+          "line": 139,
+          "expression": "new Function('window','document','KEY',source)"
+        }
+      ],
+      "sourceSlicing": [
+        {
+          "line": 14,
+          "expression": "source.slice(start,end)"
+        },
+        {
+          "line": 55,
+          "expression": "f.trace.slice(1)"
+        }
+      ]
+    },
+    {
+      "file": "server/Editor/frontend-performance.test.cjs",
+      "sha256": "5f0cbfde8f4d8c11c800f1d9398faca820e6f3430352ee73c7fdcb11678e96e9",
+      "totalLines": 115,
+      "declarations": [
+        {
+          "line": 113,
+          "name": "lazy map startup, per-kind single flight, frozen data, exact SVG parity, detach and retry"
+        },
+        {
+          "line": 114,
+          "name": "print readiness rejects missing map bytes and waits for fonts after map hydration"
+        }
+      ],
+      "matches": [
+        {
+          "line": 66,
+          "operation": "assert.match",
+          "subject": "detached"
+        },
+        {
+          "line": 70,
+          "operation": "assert.match",
+          "subject": "n1.markup"
+        },
+        {
+          "line": 77,
+          "operation": "assert.match",
+          "subject": "captured"
+        }
+      ],
+      "evaluations": [
+        {
+          "line": 50,
+          "expression": "new Function('window','document','fetch','MutationObserver','TextDecoder','AbortController','setTimeout','clearTimeout',source)"
+        },
+        {
+          "line": 108,
+          "expression": "new Function('window','document','AbortController','setTimeout','clearTimeout',source.slice(start,end)+'\\nreturn waitForPrintAssets;')"
+        }
+      ],
+      "sourceSlicing": [
+        {
+          "line": 108,
+          "expression": "source.slice(start,end)"
+        }
+      ]
+    },
+    {
+      "file": "server/Editor/hotel-card-capacity.test.cjs",
+      "sha256": "f2e332d288d51dc460c26259b6454daa9eb0654e565fe22f564abd581239c788",
+      "totalLines": 18,
+      "declarations": [
+        {
+          "line": 5,
+          "name": "535px card retains both systems when allocated horizontal columns fit exactly"
+        },
+        {
+          "line": 13,
+          "name": "a constrained row still reports genuine capacity loss"
+        }
+      ],
+      "matches": [],
+      "evaluations": [],
+      "sourceSlicing": [
+        {
+          "line": 6,
+          "expression": "tools.systems().slice(0,2)"
+        }
+      ]
+    },
+    {
+      "file": "server/Editor/hotel-card-visual-options.test.cjs",
+      "sha256": "bedf9a7be3cafde897b55bd881af334a83331f1a8ff5c8d865272424e54cc06c",
+      "totalLines": 34,
+      "declarations": [
+        {
+          "line": 7,
+          "name": "legacy cards retain city only, compact stars and automatic heading"
+        },
+        {
+          "line": 8,
+          "name": "opt-in design combines location, spaces stars and avoids the duplicate heading"
+        },
+        {
+          "line": 9,
+          "name": "combined location avoids dangling punctuation and respects Persian direction"
+        },
+        {
+          "line": 10,
+          "name": "rounding is opt-in and assigned per grid frame and main photo only"
+        },
+        {
+          "line": 22,
+          "name": "opt-in name fit uses whole words and legacy cache entries cannot mask it"
+        }
+      ],
+      "matches": [],
+      "evaluations": [],
+      "sourceSlicing": [
+        {
+          "line": 24,
+          "expression": "src.slice(src.indexOf('const v331CardFitCache='),src.indexOf('// Shared projections'))"
+        }
+      ]
+    },
+    {
+      "file": "server/Editor/mig003-client.test.cjs",
+      "sha256": "a3aebfde242e0a3b915060ba3cf115f758c05b20ca81aff6da0005c7bdb0d3e5",
+      "totalLines": 30,
+      "declarations": [
+        {
+          "line": 6,
+          "name": "independent page write sends only exact page scope"
+        },
+        {
+          "line": 14,
+          "name": "delete request has explicit project identity and CAS"
+        },
+        {
+          "line": 22,
+          "name": "scoped conflict, uncertain write, invalid scope and no auto-retry"
+        }
+      ],
+      "matches": [],
+      "evaluations": [],
+      "sourceSlicing": []
+    },
+    {
+      "file": "server/Editor/navigation-history.test.cjs",
+      "sha256": "527171b299d7c41f44f825600182cd83b39c8363066e78f024aed551b7f87c0d",
+      "totalLines": 78,
+      "declarations": [
+        {
+          "line": 45,
+          "name": "clean same URL, separate entries, Back/Forward and reload entry precedence"
+        },
+        {
+          "line": 55,
+          "name": "exact page traversal, existing leave guard and cancel position"
+        },
+        {
+          "line": 64,
+          "name": "cross-portfolio restoration and deleted page fallback"
+        },
+        {
+          "line": 70,
+          "name": "old fragment migrates once; invalid target does not open another page"
+        }
+      ],
+      "matches": [],
+      "evaluations": [],
+      "sourceSlicing": [
+        {
+          "line": 11,
+          "expression": "source.slice(start,end)"
+        }
+      ]
+    },
+    {
+      "file": "server/Editor/office-integration.test.cjs",
+      "sha256": "74425c5e3378de8703299c018137672afd1c04b9015cdd2152c569846731441e",
+      "totalLines": 131,
+      "declarations": [
+        {
+          "line": 21,
+          "name": "Office request deadline covers body, aborts transport and ignores late completion"
+        },
+        {
+          "line": 33,
+          "name": "explicit cancellation, bounded status/configuration requests and exact transport headers"
+        },
+        {
+          "line": 84,
+          "name": "first legacy profile discovery survives initial identity adoption; stale profile cache is discarded"
+        },
+        {
+          "line": 98,
+          "name": "snapshot refresh is source-pinned, cancellable and cannot overwrite a newer local snapshot"
+        },
+        {
+          "line": 112,
+          "name": "image cache reuse requires exact source, query revision and project ownership"
+        },
+        {
+          "line": 123,
+          "name": "replacement portfolio with identical IDs does not inherit old jobs or allow late commits"
+        }
+      ],
+      "matches": [
+        {
+          "line": 88,
+          "operation": "assert.match",
+          "subject": "first.url"
+        },
+        {
+          "line": 93,
+          "operation": "assert.match",
+          "subject": "old.url"
+        }
+      ],
+      "evaluations": [
+        {
+          "line": 16,
+          "expression": "new Function('fetch','AbortController','setTimeout','clearTimeout',\n  section(query,' async function officeResource(',' function schemaValid(')+'\\nreturn {officeResource,api};')"
+        },
+        {
+          "line": 76,
+          "expression": "new Function('V','state','window','AbortController','tab',\n  section(hotel,\" 'use strict';\",\" function mount(\")+'\\n'+section(hotel,' N.officeConnectionChanged=()=>{',' N.mountHotelContext=')+\n  '\\nret"
+        }
+      ],
+      "sourceSlicing": [
+        {
+          "line": 10,
+          "expression": "source.slice(start,end)"
+        }
+      ]
+    },
+    {
+      "file": "server/Editor/office-system-logos.test.cjs",
+      "sha256": "77d9b91f94df3efa755691a740405a20638e182d0ef9f20a67a381ebd8108074",
+      "totalLines": 25,
+      "declarations": [
+        {
+          "line": 11,
+          "name": "Office labels and configured translations select unique logo, in Office order"
+        },
+        {
+          "line": 16,
+          "name": "ambiguous Office label and unavailable asset never borrow the wrong logo"
+        },
+        {
+          "line": 21,
+          "name": "legacy local hotels still use stored stable system IDs, not matching labels"
+        }
+      ],
+      "matches": [],
+      "evaluations": [],
+      "sourceSlicing": [
+        {
+          "line": 4,
+          "expression": "src.slice(src.indexOf('const systemLabelKey='),src.indexOf('const systemCaption='))"
+        }
+      ]
+    },
+    {
+      "file": "server/Editor/page-number-shapes.test.cjs",
+      "sha256": "dbf1baae204ccef179127719b2f16fb1dadd4d42f728b18799e15414ab24d51a",
+      "totalLines": 213,
+      "declarations": [
+        {
+          "line": 7,
+          "name": "legacy number choices remain first and new silhouettes share the same validation and picker contract"
+        },
+        {
+          "line": 19,
+          "name": "new page-number art stays separate from a real escaped text descendant"
+        },
+        {
+          "line": 127,
+          "name": "PB-AUD-02 master deletion, rejected transaction, last page and reload preserve the portfolio number"
+        },
+        {
+          "line": 128,
+          "name": "PB-AUD-02 independent number survives reorder, legacy duplicate, per-page visibility and explicit removal"
+        },
+        {
+          "line": 129,
+          "name": "PB-AUD-02 storage, portable export and page order exclude derived tokens"
+        },
+        {
+          "line": 211,
+          "name": "INT-02 template replacement preserves legacy number and uses a full receipt only on promotion"
+        },
+        {
+          "line": 212,
+          "name": "INT-03 structural page transaction and old-history undo preserve independent number and roll back failed promotion"
+        }
+      ],
+      "matches": [
+        {
+          "line": 14,
+          "operation": "assert.match",
+          "subject": "boot"
+        },
+        {
+          "line": 15,
+          "operation": "assert.match",
+          "subject": "editor"
+        },
+        {
+          "line": 16,
+          "operation": "assert.match",
+          "subject": "editor"
+        },
+        {
+          "line": 17,
+          "operation": "assert.match",
+          "subject": "render"
+        },
+        {
+          "line": 26,
+          "operation": "assert.match",
+          "subject": "styles"
+        },
+        {
+          "line": 27,
+          "operation": "assert.match",
+          "subject": "content"
+        },
+        {
+          "line": 28,
+          "operation": "assert.match",
+          "subject": "content"
+        },
+        {
+          "line": 31,
+          "operation": "assert.match",
+          "subject": "left"
+        },
+        {
+          "line": 32,
+          "operation": "assert.match",
+          "subject": "left"
+        },
+        {
+          "line": 33,
+          "operation": "assert.doesNotMatch",
+          "subject": "draw('resume-tab','bottom-right').content"
+        },
+        {
+          "line": 34,
+          "operation": "assert.match",
+          "subject": "draw('resume-tab','bottom-right','<123').content"
+        },
+        {
+          "line": 94,
+          "operation": "assert.match",
+          "subject": "boot"
+        },
+        {
+          "line": 95,
+          "operation": "assert.match",
+          "subject": "boot"
+        },
+        {
+          "line": 96,
+          "operation": "assert.match",
+          "subject": "boot"
+        },
+        {
+          "line": 110,
+          "operation": "assert.match",
+          "subject": "editor"
+        },
+        {
+          "line": 111,
+          "operation": "assert.match",
+          "subject": "editor"
+        }
+      ],
+      "evaluations": [
+        {
+          "line": 22,
+          "expression": "new Function('o','value','type','safeColor','html',`let styles='',content='';${section} return {styles,content};`)"
+        },
+        {
+          "line": 41,
+          "expression": "new Function('window',source)"
+        },
+        {
+          "line": 58,
+          "expression": "new Function('V','state','selected','finishInline','v329CanMutate','confirm','alert','v13SyncPages','v329PersistChange','v329AfterCommit','v13ResetEditorContext','render','v363ValidatePageNumberDefini"
+        },
+        {
+          "line": 98,
+          "expression": "new Function(boot.slice(start,end)+'\\nreturn v363DerivedNumberToken;')"
+        },
+        {
+          "line": 107,
+          "expression": "new Function('legacy','p','owner','creating','catalog','next','remove','numberId','page','had','old','prior','previousId','v329PersistChange',\n   'return (async()=>{'+segment.replace('      try{','')."
+        },
+        {
+          "line": 149,
+          "expression": "new Function('V','v363ValidatePageNumberDefinition','alert',editorSource.slice(a,b))"
+        },
+        {
+          "line": 153,
+          "expression": "new Function('V','state','geOwner','v329CanMutate','v275Fingerprint','ge11FreezeHistoryValue','copy','objectSnapshot','history','v13SyncPages','v329PersistChange','v329AfterCommit','clearSelection','r"
+        },
+        {
+          "line": 156,
+          "expression": "new Function('V','state','copy','instantiate','v329CanMutate','v329PersistChange','alert',\n  modelSource.slice(t,u)+'\\nreturn typeof persistTemplateToPage===\"function\"?persistTemplateToPage:null;')"
+        }
+      ],
+      "sourceSlicing": [
+        {
+          "line": 9,
+          "expression": "boot.slice(boot.indexOf('const v20PageNumberShapes='),boot.indexOf('function v20VisualFields('))"
+        },
+        {
+          "line": 21,
+          "expression": "src.slice(src.indexOf(\"if(type==='pageNumber'&&['capsule'\"),src.indexOf(\"else if(type==='pageNumber'&&['circle'\"))"
+        },
+        {
+          "line": 57,
+          "expression": "editorSource.slice(a,b)"
+        },
+        {
+          "line": 59,
+          "expression": "editorSource.slice(start,end)"
+        },
+        {
+          "line": 98,
+          "expression": "boot.slice(start,end)"
+        },
+        {
+          "line": 102,
+          "expression": "editor.slice(editor.indexOf('V.editor.openPageNumber=async function'))"
+        },
+        {
+          "line": 106,
+          "expression": "action.slice(writeStart,writeEnd)"
+        },
+        {
+          "line": 149,
+          "expression": "editorSource.slice(a,b)"
+        },
+        {
+          "line": 154,
+          "expression": "editorSource.slice(g,h)"
+        },
+        {
+          "line": 157,
+          "expression": "modelSource.slice(t,u)"
+        }
+      ]
+    },
+    {
+      "file": "server/Editor/release-activation.test.cjs",
+      "sha256": "7d5e8a5d19576d67dcc6182726fbf22aaa9afa63314492a804008f7103329a48",
+      "totalLines": 15,
+      "declarations": [
+        {
+          "line": 4,
+          "name": "INT-01 retained activation has a single intact parameter block and versioned ReleaseId"
+        }
+      ],
+      "matches": [],
+      "evaluations": [],
+      "sourceSlicing": []
+    },
+    {
+      "file": "server/Editor/save-performance.test.cjs",
+      "sha256": "a41c53142b21ce948fe3a227241b6b2b39ba6879e0b4848d8b0d08b90b087355",
+      "totalLines": 126,
+      "declarations": [
+        {
+          "line": 30,
+          "name": "scoped merge prepares the exact page plan once and preserves the acknowledged workspace"
+        },
+        {
+          "line": 46,
+          "name": "new component dependency requires one full save; missing asset or page is never sent"
+        },
+        {
+          "line": 57,
+          "name": "delete identity belongs to its queued operation and cannot leak to adjacent full/page writes"
+        },
+        {
+          "line": 77,
+          "name": "queue order, exact plan forwarding and uncertain predecessor prevent successor transport"
+        },
+        {
+          "line": 88,
+          "name": "generic retry refuses a rejected delete rather than replaying it as a full save"
+        },
+        {
+          "line": 92,
+          "name": "generic retry refuses failed project copy and ZIP import but replays an ordinary workspace save"
+        }
+      ],
+      "matches": [
+        {
+          "line": 89,
+          "operation": "assert.match",
+          "subject": "source"
+        },
+        {
+          "line": 90,
+          "operation": "assert.doesNotMatch",
+          "subject": "source"
+        },
+        {
+          "line": 117,
+          "operation": "assert.match",
+          "subject": "f.alerts.at(-1)"
+        }
+      ],
+      "evaluations": [
+        {
+          "line": 22,
+          "expression": "new Function('V','transport','window','lastPayload','browserRevision','JSON',\n  'portfolioComponentInstances','v111AssetIds','backupScenes','v13Copy','v13Text','v13Finite','v13Objects','vGeCommonHisto"
+        },
+        {
+          "line": 70,
+          "expression": "new Function('V','failure','calls',\n  \"let revision=0,completed=0,pending=0,lastError='',recoveryCode='',lastPayload='saved',queue=Promise.resolve();const failedWrites=new Map(),state={activeWorkspace"
+        },
+        {
+          "line": 98,
+          "expression": "new Function('V','calls','alerts','failedWritesBeforeSuccess',\n   \"let revision=0,completed=0,pending=0,lastError='',recoveryCode='',lastPayload='saved',ready=true,queue=Promise.resolve(),state={activ"
+        }
+      ],
+      "sourceSlicing": [
+        {
+          "line": 6,
+          "expression": "source.slice(start,end)"
+        }
+      ]
+    },
+    {
+      "file": "server/Editor/sha256-http.test.cjs",
+      "sha256": "1716e543944047722c02d79224a84584c12b201f407f3ac7ab332272d3cad129",
+      "totalLines": 12,
+      "declarations": [
+        {
+          "line": 6,
+          "name": "HTTP SHA-256 matches Node reference on padding boundaries, UTF8, random and large inputs"
+        }
+      ],
+      "matches": [],
+      "evaluations": [],
+      "sourceSlicing": []
+    },
+    {
+      "file": "server/Editor/system-fonts.test.cjs",
+      "sha256": "93201037aa9491571de7a5665b137b4c6d2d3170bab08a9c5991bc47b32b8778",
+      "totalLines": 90,
+      "declarations": [
+        {
+          "line": 15,
+          "name": "discovery starts during the gesture, shares a pending request and refreshes installed families"
+        },
+        {
+          "line": 39,
+          "name": "permission refusal allows manual entry and the next gesture can retry"
+        },
+        {
+          "line": 51,
+          "name": "HTTP and restricted browsers accept a single named family without persisting the inventory"
+        },
+        {
+          "line": 73,
+          "name": "manual input rejects CSS, markup, lists and overlong names before a local lookup"
+        }
+      ],
+      "matches": [],
+      "evaluations": [],
+      "sourceSlicing": []
+    },
+    {
+      "file": "server/Editor/ui-graphics-print.test.cjs",
+      "sha256": "d9c6da04865bf5d85b78b3eb380f7b42449c5545c66151108043de07c27c8bdb",
+      "totalLines": 190,
+      "declarations": [
+        {
+          "line": 27,
+          "name": "guide drag commits only the active page and preserves grab offset"
+        },
+        {
+          "line": 32,
+          "name": "guide cancel, lost capture, Escape, stale page, scale or lock never save"
+        },
+        {
+          "line": 53,
+          "name": "pure page reorder obtains full receipt, undo/redo preserves unrelated edits and numbering"
+        },
+        {
+          "line": 66,
+          "name": "template drag is bound to the exact workspace and catalog record"
+        },
+        {
+          "line": 78,
+          "name": "print context rejects unsaved in-place page change, replaced draft and mismatched DOM order"
+        },
+        {
+          "line": 91,
+          "name": "print readiness discovers images inserted by map hydration and refuses invalid or pending content"
+        },
+        {
+          "line": 106,
+          "name": "font probe distinguishes exact bounded text and checks every SVG text run"
+        },
+        {
+          "line": 118,
+          "name": "thumbnail scope and checked native print rules remain explicit"
+        },
+        {
+          "line": 129,
+          "name": "thumbnail observers retire detached editor targets and reentry paints only the new owned stack"
+        }
+      ],
+      "matches": [
+        {
+          "line": 121,
+          "operation": "assert.match",
+          "subject": "thumbs"
+        },
+        {
+          "line": 122,
+          "operation": "assert.match",
+          "subject": "thumbs"
+        },
+        {
+          "line": 122,
+          "operation": "assert.match",
+          "subject": "thumbs"
+        },
+        {
+          "line": 123,
+          "operation": "assert.match",
+          "subject": "nav"
+        },
+        {
+          "line": 124,
+          "operation": "assert.match",
+          "subject": "preview"
+        },
+        {
+          "line": 125,
+          "operation": "assert.match",
+          "subject": "css"
+        },
+        {
+          "line": 126,
+          "operation": "assert.match",
+          "subject": "css"
+        }
+      ],
+      "evaluations": [
+        {
+          "line": 18,
+          "expression": "new Function('document','E','V','state','key','record','locked','v83Guides','v83GuideBounds','v83MutateGuide','render',\n section(engine,'  let v83DraggingGuide=null;',\"  document.addEventListener('cli"
+        },
+        {
+          "line": 46,
+          "expression": "new Function('V','state','geOwner','v329CanMutate','v275Fingerprint','ge11FreezeHistoryValue','copy','objectSnapshot','history','v13SyncPages','v329PersistChange','v329AfterCommit','clearSelection','r"
+        },
+        {
+          "line": 68,
+          "expression": "new Function('V','state','tab','groups','templates','group','groupWithin',\n section(model,' function v210Current(',' function v210SetHover(')+'\\nreturn {v210Current,v210Candidate,setState:x=>state=x};"
+        },
+        {
+          "line": 81,
+          "expression": "new Function('state','V','optionToken',section(print,' const findPrintPortfolio=',' const renderScopedPrintPage=')+'\\nreturn {printContext,contextCurrent,assertPrintPages};')"
+        },
+        {
+          "line": 98,
+          "expression": "new Function('window','document','AbortController','setTimeout','clearTimeout',\n section(print,' async function waitForPrintAssets(',' V.waitForPrintAssets=waitForPrintAssets;')+'\\nreturn waitForPrint"
+        },
+        {
+          "line": 114,
+          "expression": "new Function('getComputedStyle','checkTypography','primaryFont',source+'\\nreturn documentFontIssues;')"
+        }
+      ],
+      "sourceSlicing": [
+        {
+          "line": 10,
+          "expression": "source.slice(start,end)"
+        }
+      ]
+    },
+    {
+      "file": "server/Editor/v355-query.test.cjs",
+      "sha256": "c019f0a945a723b574a857f1f79c15265c0af5cacd2f154afd4a13f4c81da7cb",
+      "totalLines": 477,
+      "declarations": [
+        {
+          "line": 7,
+          "name": "V355 query and hotel modules parse and the authoring copy matches"
+        },
+        {
+          "line": 13,
+          "name": "query round trip uses the central workspace transaction and portable references"
+        },
+        {
+          "line": 22,
+          "name": "live refresh is explicit and stale responses retain prior data"
+        },
+        {
+          "line": 29,
+          "name": "source credentials are not in the project payload and writes carry the CSRF header"
+        },
+        {
+          "line": 36,
+          "name": "query UI has explicit Connect, a generated name and a saved query grid"
+        },
+        {
+          "line": 43,
+          "name": "multi-source queries preserve filters and distinguish related and independent datasets"
+        },
+        {
+          "line": 62,
+          "name": "connection probe distinguishes authentication, schema and bounded read execution"
+        },
+        {
+          "line": 71,
+          "name": "V357 migration preserves all legacy definitions, handles collisions and is idempotent"
+        },
+        {
+          "line": 96,
+          "name": "V357 migration uses guarded startup persistence, portable export and import transactions"
+        },
+        {
+          "line": 104,
+          "name": "V357 number visibility is page-local, does not remove shared object identity, and respects print"
+        },
+        {
+          "line": 127,
+          "name": "V357 locked page snapshots exclude derived portfolio-number tokens and visibility control follows storage state"
+        },
+        {
+          "line": 226,
+          "name": "PB-AUD-01 locks the current interactive form while preserving the saved related query under deferred schema"
+        },
+        {
+          "line": 227,
+          "name": "PB-AUD-09 rejects changed-draft preview and invalidates completed output"
+        },
+        {
+          "line": 228,
+          "name": "PB-AUD-01 releases replacement view after an in-flight request"
+        },
+        {
+          "line": 286,
+          "name": "PB-AUD-07 schema and preview are isolated by the verified Office generation"
+        },
+        {
+          "line": 287,
+          "name": "PB-AUD-03 unverified and different-source snapshots remain cached; no image carryover"
+        },
+        {
+          "line": 288,
+          "name": "PB-AUD-03 source generation, legacy image guard and server response contracts"
+        },
+        {
+          "line": 416,
+          "name": "PB-AUD-04 distinct query IDs survive collisions and repeated imports reuse only their own alias"
+        },
+        {
+          "line": 417,
+          "name": "PB-AUD-04 reserves future IDs, preserves stale snapshot provenance, and fails closed on ambiguous revisions"
+        },
+        {
+          "line": 418,
+          "name": "PB-AUD-04 portable export retains conflicts and import cannot bind missing dependencies to the destination"
+        },
+        {
+          "line": 419,
+          "name": "PB-AUD-08 Restore atomically migrates the detached active/inactive backup before writing"
+        },
+        {
+          "line": 474,
+          "name": "PB-AUD-05/06 request contains independent projections and related sort; full snapshot remains unprojected"
+        },
+        {
+          "line": 475,
+          "name": "PB-AUD-05 rejects unrestricted or incomplete preview DTOs rather than silently accepting old server output"
+        },
+        {
+          "line": 476,
+          "name": "PB-AUD-05/06 server contract projects selected fields, orders before projection and preserves upstream v1 contract"
+        }
+      ],
+      "matches": [
+        {
+          "line": 14,
+          "operation": "assert.match",
+          "subject": "query"
+        },
+        {
+          "line": 15,
+          "operation": "assert.match",
+          "subject": "query"
+        },
+        {
+          "line": 16,
+          "operation": "assert.match",
+          "subject": "query"
+        },
+        {
+          "line": 18,
+          "operation": "assert.match",
+          "subject": "boot"
+        },
+        {
+          "line": 19,
+          "operation": "assert.match",
+          "subject": "boot"
+        },
+        {
+          "line": 20,
+          "operation": "assert.doesNotMatch",
+          "subject": "query"
+        },
+        {
+          "line": 23,
+          "operation": "assert.match",
+          "subject": "hotel"
+        },
+        {
+          "line": 24,
+          "operation": "assert.match",
+          "subject": "hotel"
+        },
+        {
+          "line": 25,
+          "operation": "assert.match",
+          "subject": "hotel"
+        },
+        {
+          "line": 26,
+          "operation": "assert.match",
+          "subject": "tray"
+        },
+        {
+          "line": 27,
+          "operation": "assert.match",
+          "subject": "hotel"
+        },
+        {
+          "line": 30,
+          "operation": "assert.match",
+          "subject": "query"
+        },
+        {
+          "line": 31,
+          "operation": "assert.match",
+          "subject": "query"
+        },
+        {
+          "line": 32,
+          "operation": "assert.doesNotMatch",
+          "subject": "query"
+        },
+        {
+          "line": 37,
+          "operation": "assert.match",
+          "subject": "query"
+        },
+        {
+          "line": 38,
+          "operation": "assert.match",
+          "subject": "query"
+        },
+        {
+          "line": 39,
+          "operation": "assert.match",
+          "subject": "query"
+        },
+        {
+          "line": 40,
+          "operation": "assert.match",
+          "subject": "query"
+        },
+        {
+          "line": 64,
+          "operation": "assert.match",
+          "subject": "connection"
+        },
+        {
+          "line": 65,
+          "operation": "assert.match",
+          "subject": "connection"
+        },
+        {
+          "line": 66,
+          "operation": "assert.match",
+          "subject": "connection"
+        },
+        {
+          "line": 67,
+          "operation": "assert.match",
+          "subject": "connection"
+        },
+        {
+          "line": 68,
+          "operation": "assert.match",
+          "subject": "query"
+        },
+        {
+          "line": 98,
+          "operation": "assert.match",
+          "subject": "storage"
+        },
+        {
+          "line": 99,
+          "operation": "assert.match",
+          "subject": "boot"
+        },
+        {
+          "line": 100,
+          "operation": "assert.match",
+          "subject": "repo"
+        },
+        {
+          "line": 101,
+          "operation": "assert.match",
+          "subject": "repo"
+        },
+        {
+          "line": 120,
+          "operation": "assert.match",
+          "subject": "read('parts/scripts/editor-engine.js')"
+        },
+        {
+          "line": 122,
+          "operation": "assert.match",
+          "subject": "inspector"
+        },
+        {
+          "line": 123,
+          "operation": "assert.match",
+          "subject": "read('parts/scripts/editor-engine.js')"
+        },
+        {
+          "line": 124,
+          "operation": "assert.doesNotMatch",
+          "subject": "tray"
+        },
+        {
+          "line": 128,
+          "operation": "assert.match",
+          "subject": "read('parts/scripts/page-renderer.js')"
+        },
+        {
+          "line": 129,
+          "operation": "assert.match",
+          "subject": "read('parts/scripts/editor-engine.js')"
+        },
+        {
+          "line": 207,
+          "operation": "assert.match",
+          "subject": "h.status(host).textContent"
+        },
+        {
+          "line": 213,
+          "operation": "assert.match",
+          "subject": "h.status(host).textContent"
+        },
+        {
+          "line": 274,
+          "operation": "assert.match",
+          "subject": "connection"
+        },
+        {
+          "line": 275,
+          "operation": "assert.match",
+          "subject": "connection"
+        },
+        {
+          "line": 276,
+          "operation": "assert.match",
+          "subject": "connection"
+        },
+        {
+          "line": 277,
+          "operation": "assert.match",
+          "subject": "connection"
+        },
+        {
+          "line": 278,
+          "operation": "assert.match",
+          "subject": "connection"
+        },
+        {
+          "line": 279,
+          "operation": "assert.match",
+          "subject": "querySource"
+        },
+        {
+          "line": 280,
+          "operation": "assert.match",
+          "subject": "querySource"
+        },
+        {
+          "line": 281,
+          "operation": "assert.match",
+          "subject": "hotelSource"
+        },
+        {
+          "line": 282,
+          "operation": "assert.match",
+          "subject": "hotelSource"
+        },
+        {
+          "line": 283,
+          "operation": "assert.match",
+          "subject": "programSource"
+        },
+        {
+          "line": 284,
+          "operation": "assert.match",
+          "subject": "programSource"
+        },
+        {
+          "line": 456,
+          "operation": "assert.match",
+          "subject": "h.status(host).textContent"
+        },
+        {
+          "line": 462,
+          "operation": "assert.match",
+          "subject": "source"
+        },
+        {
+          "line": 463,
+          "operation": "assert.match",
+          "subject": "source"
+        },
+        {
+          "line": 464,
+          "operation": "assert.match",
+          "subject": "source"
+        },
+        {
+          "line": 465,
+          "operation": "assert.match",
+          "subject": "source"
+        },
+        {
+          "line": 466,
+          "operation": "assert.match",
+          "subject": "source"
+        },
+        {
+          "line": 467,
+          "operation": "assert.match",
+          "subject": "source"
+        },
+        {
+          "line": 468,
+          "operation": "assert.match",
+          "subject": "source"
+        },
+        {
+          "line": 469,
+          "operation": "assert.match",
+          "subject": "source"
+        },
+        {
+          "line": 470,
+          "operation": "assert.match",
+          "subject": "source"
+        },
+        {
+          "line": 471,
+          "operation": "assert.match",
+          "subject": "source"
+        },
+        {
+          "line": 472,
+          "operation": "assert.match",
+          "subject": "read('../OfficeDataContract.cs')"
+        }
+      ],
+      "evaluations": [
+        {
+          "line": 8,
+          "expression": "new Function(source)"
+        },
+        {
+          "line": 48,
+          "expression": "new Function('V','state',query.slice(start,marker)+'\\nreturn {validateGlobalQueries,requestFor,portableProfiles};')"
+        },
+        {
+          "line": 74,
+          "expression": "new Function('V','state',query.slice(start,end)+'\\nreturn {planLegacyMigration,applyLegacyMigration,undoLegacyMigration,prepareImportedQueries};')"
+        },
+        {
+          "line": 106,
+          "expression": "new Function('window',read('parts/scripts/nsp-graphics-core-scene.js'))"
+        },
+        {
+          "line": 161,
+          "expression": "new Function('V','state','fetch','uid','v329CanMutate','confirm','alert',source.slice(start,end)+'\\nreturn {queryBuilder,adoptOfficeConnection,currentSnapshot};')"
+        },
+        {
+          "line": 266,
+          "expression": "new Function(hotelSource.slice(start,end)+'\\nreturn sameSnapshotSource;')"
+        },
+        {
+          "line": 296,
+          "expression": "new Function('V','state','uid',source.slice(start,end)+'\\nreturn {planLegacyMigration,applyLegacyMigration,undoLegacyMigration,prepareImportedQueries,portableProfiles'+(source.includes('function prepa"
+        },
+        {
+          "line": 370,
+          "expression": "new Function(boot.slice(scenesAt,scenesEnd)+'\\nreturn backupScenes;')"
+        },
+        {
+          "line": 374,
+          "expression": "new Function('V','initial','normalizeRestoreWorkspace','v78GlobalFields','v13Copy','backupScenes','hasUnsavedTemplateDraft','confirm','v290RestoreSummary','cover','document','save','createBrowserBacku"
+        },
+        {
+          "line": 427,
+          "expression": "new Function('V','state',source.slice(start,end)+'\\nreturn {requestFor};')"
+        }
+      ],
+      "sourceSlicing": [
+        {
+          "line": 48,
+          "expression": "query.slice(start,marker)"
+        },
+        {
+          "line": 74,
+          "expression": "query.slice(start,end)"
+        },
+        {
+          "line": 161,
+          "expression": "source.slice(start,end)"
+        },
+        {
+          "line": 266,
+          "expression": "hotelSource.slice(start,end)"
+        },
+        {
+          "line": 296,
+          "expression": "source.slice(start,end)"
+        },
+        {
+          "line": 366,
+          "expression": "storageSource.slice(confirmAt,confirmEnd)"
+        },
+        {
+          "line": 370,
+          "expression": "boot.slice(scenesAt,scenesEnd)"
+        },
+        {
+          "line": 376,
+          "expression": "storageSource.slice(storageSource.indexOf('function writeErrorCode('),storageSource.indexOf('function v136ErrorCode('))"
+        },
+        {
+          "line": 376,
+          "expression": "storageSource.slice(start,end)"
+        },
+        {
+          "line": 427,
+          "expression": "source.slice(start,end)"
+        }
+      ]
+    },
+    {
+      "file": "server/Editor/website-print.test.cjs",
+      "sha256": "016f35c4b7002c249c11f28ecbbe99d93388afdedce20fb3473d7488df265399",
+      "totalLines": 25,
+      "declarations": [
+        {
+          "line": 6,
+          "name": "WWW is for an automatic address label, never a custom caption"
+        },
+        {
+          "line": 16,
+          "name": "website print checks local positive and negative clipping on both axes"
+        }
+      ],
+      "matches": [
+        {
+          "line": 8,
+          "operation": "assert.match",
+          "subject": "show({showWWW:false})"
+        },
+        {
+          "line": 9,
+          "operation": "assert.match",
+          "subject": "show({showWWW:true})"
+        },
+        {
+          "line": 10,
+          "operation": "assert.match",
+          "subject": "show({displayText:'NSP Electronics',showWWW:true})"
+        },
+        {
+          "line": 11,
+          "operation": "assert.match",
+          "subject": "show({displayText:'وب‌سایت رسمی NSP',showWWW:true})"
+        },
+        {
+          "line": 12,
+          "operation": "assert.match",
+          "subject": "show({displayText:'www.Custom Label',showWWW:false})"
+        },
+        {
+          "line": 13,
+          "operation": "assert.match",
+          "subject": "show({displayText:'<NSP>',showWWW:true})"
+        },
+        {
+          "line": 14,
+          "operation": "assert.match",
+          "subject": "show({})"
+        }
+      ],
+      "evaluations": [],
+      "sourceSlicing": []
+    },
+    {
+      "file": "server/Editor/workspace-client.test.cjs",
+      "sha256": "a729124e64d4e3a9eaff00ebeb639601d69a7a55c9b92eb6d826911e01a02dda",
+      "totalLines": 78,
+      "declarations": [
+        {
+          "line": 9,
+          "name": "clean server start reads only API"
+        },
+        {
+          "line": 13,
+          "name": "existing snapshot and invalid snapshot rejection"
+        },
+        {
+          "line": 17,
+          "name": "CAS uses exact payload, revision, receipt and anti-CSRF header"
+        },
+        {
+          "line": 21,
+          "name": "conflict and explicit rejection never auto-retry"
+        },
+        {
+          "line": 27,
+          "name": "reauthenticated save retries the original request once with its original revision"
+        },
+        {
+          "line": 39,
+          "name": "a cancelled sign-in or second rejection does not replay another write"
+        },
+        {
+          "line": 48,
+          "name": "lost acknowledgement, 503, malformed ACK, wrong revision are uncertain"
+        },
+        {
+          "line": 53,
+          "name": "SQL unavailable never creates a fresh local workspace"
+        },
+        {
+          "line": 57,
+          "name": "backup metadata, lazy payload read and raw-only classification"
+        },
+        {
+          "line": 63,
+          "name": "disk receipt accepts only exact revision transition"
+        },
+        {
+          "line": 68,
+          "name": "explicit copy scope belongs only to that request and does not leak to a later workspace save"
+        }
+      ],
+      "matches": [],
+      "evaluations": [],
+      "sourceSlicing": []
+    }
+  ],
+  "totals": {
+    "files": 22,
+    "declaredTests": 144,
+    "regexAssertions": 138,
+    "newFunctionSites": 38,
+    "sliceSites": 36
+  }
+}

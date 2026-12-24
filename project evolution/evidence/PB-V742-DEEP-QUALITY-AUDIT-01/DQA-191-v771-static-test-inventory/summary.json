@@ -1,0 +1,30 @@
+{
+  "sourceSha": "46e4cabf5a6e404f86c7686b677d5ae5bd4d0597",
+  "auditedMain": "b62915ae462327a535fead951b564e6e93484759",
+  "version": "V771",
+  "counts": {
+    "files": 22,
+    "declaredTests": 144,
+    "regexAssertions": 138,
+    "newFunctionSites": 38,
+    "sliceSites": 36
+  },
+  "classification": [
+    {
+      "file": "server/Editor/data-control-tray.test.cjs",
+      "scope": "32 regex assertions over source/fixture text; tests 37,43,58 exercise event handlers or naming, test 122 exercises docking function via stub; source-only statements at 63-115 and 146-157 do not prove actual rendered behavior.",
+      "replacement": "real UI selection/right click/Set Data Source with Properties closed, hover/explicit open, page number selection, both locales; check focus, menu and persisted exact ownership."
+    },
+    {
+      "file": "server/Editor/v355-query.test.cjs",
+      "scope": "58 regex assertions, including 3 against rendered stub status text; 55 static rather than actual product traffic. 10 new Function sites include executable extracted code, not 10 full application tests. Maintain source architecture guards while supplementing behavioral API/browser tests.",
+      "replacement": "real query create, preview, stale response and cache, scope/connection renewal, import/export and restore on fresh synthetic SQLite, actual mock HTTP; retain exact filter/identity/revision checks."
+    },
+    {
+      "file": "server/Frontend/build/audit-language.mjs",
+      "scope": "dictionary validation and optional AST candidates; explicit comments say literal matching dictionary does not prove translation consumption, dynamic values and legacy fragments need review.",
+      "replacement": "DOM and accessibility tree after real route/dialog actions in both locales; no hiding user-facing controls."
+    }
+  ],
+  "limits": "Candidate inventory of the 22 .test.cjs files in scripts, Editor and Frontend at exact main source; other test formats and full behavioral replacement remain open. Detection lists include actual output assertions and source slicing unrelated to signatures; no blanket product defect or PASS inferred."
+}
