@@ -2002,6 +2002,40 @@
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F057-v795-typography/after-test.py",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F058",
+      "related_tasks": [
+        "DQA-052",
+        "DQA-058",
+        "DQA-060",
+        "DQA-233"
+      ],
+      "version": "V795",
+      "source_sha": "8a8fe130bdaad28fff638fce8101dad305f71433",
+      "file_line": [
+        "server/Frontend/src/legacy-surface.tsx:254",
+        "server/Editor/parts/fragments/editor-inspector.js:572"
+      ],
+      "expected": "Invalid or blank page margin must reject and restore prior value with warning; explicit valid zero and reset remain functional.",
+      "observed": "16/24 invalid/blank cases changed SQLite page style silently.",
+      "root_cause": "Root margins omitted from bounded Ant numeric draft path; writer coerced blank to 0 and clamped outside 0..200.",
+      "reproduction": "Set horizontal/vertical margin 37/45; input 201, -1, or blank and press Enter/Tab in EN/FA.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F058-v796-page-style-margin/before-page-style-margin-proof.json",
+      "repair_description": "Include only root margin controls in bounded commit path; reject blank/nonfinite/outside 0..200 at writer, preserve explicit reset.",
+      "fix_commit_sha": "93ae15d5c88629c3dc8ca67fc80da8494a1b218a",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V796",
+        "sha": "93ae15d5c88629c3dc8ca67fc80da8494a1b218a",
+        "result": "Exact V795 browser 24 page margin tests: 16 actual SQLite/page mutations on invalid Enter or blank Enter/Tab. V796 scopes Ant bounded draft commit to root horizontal and vertical margins and rejects invalid values in the actual root style writer instead of clamping; reset remains explicit. 24 invalid EN/FA inputs rejected with localized warning, exact prior page/SQLite, 8 valid 0/200 boundaries with exact Undo/Redo and unchanged other content, 4 reset inheritance cases. Actual shared Typography 30, group-font EN/FA 2, template-number margins 10 regressions. Build0, Node144, audit0. CI63 V794 all jobs successful; two corrective source commits after gate."
+      },
+      "regression": "Exact V795 browser 24 page margin tests: 16 actual SQLite/page mutations on invalid Enter or blank Enter/Tab. V796 scopes Ant bounded draft commit to root horizontal and vertical margins and rejects invalid values in the actual root style writer instead of clamping; reset remains explicit. 24 invalid EN/FA inputs rejected with localized warning, exact prior page/SQLite, 8 valid 0/200 boundaries with exact Undo/Redo and unchanged other content, 4 reset inheritance cases. Actual shared Typography 30, group-font EN/FA 2, template-number margins 10 regressions. Build0, Node144, audit0. CI63 V794 all jobs successful; two corrective source commits after gate.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F058-v796-page-style-margin/after-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

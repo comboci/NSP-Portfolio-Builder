@@ -1,0 +1,4086 @@
+{
+  "sourceSHA": "93ae15d5c88629c3dc8ca67fc80da8494a1b218a",
+  "baselineSHA": "8a8fe130bdaad28fff638fce8101dad305f71433",
+  "version": "V796",
+  "result": "Exact V795 browser 24 page margin tests: 16 actual SQLite/page mutations on invalid Enter or blank Enter/Tab. V796 scopes Ant bounded draft commit to root horizontal and vertical margins and rejects invalid values in the actual root style writer instead of clamping; reset remains explicit. 24 invalid EN/FA inputs rejected with localized warning, exact prior page/SQLite, 8 valid 0/200 boundaries with exact Undo/Redo and unchanged other content, 4 reset inheritance cases. Actual shared Typography 30, group-font EN/FA 2, template-number margins 10 regressions. Build0, Node144, audit0. CI63 V794 all jobs successful; two corrective source commits after gate.",
+  "before": {
+    "version": "V795",
+    "rows": [
+      {
+        "lang": "en",
+        "field": "margin",
+        "bad": "201",
+        "method": "Enter",
+        "objectExact": false,
+        "sqliteExact": false,
+        "display": "200",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 200,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "margin",
+        "bad": "201",
+        "method": "Tab",
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "margin",
+        "bad": "-1",
+        "method": "Enter",
+        "objectExact": false,
+        "sqliteExact": false,
+        "display": "0",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "margin",
+        "bad": "-1",
+        "method": "Tab",
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "margin",
+        "bad": "",
+        "method": "Enter",
+        "objectExact": false,
+        "sqliteExact": false,
+        "display": "0",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "margin",
+        "bad": "",
+        "method": "Tab",
+        "objectExact": false,
+        "sqliteExact": false,
+        "display": "0",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "bad": "201",
+        "method": "Enter",
+        "objectExact": false,
+        "sqliteExact": false,
+        "display": "200",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 200
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "bad": "201",
+        "method": "Tab",
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "bad": "-1",
+        "method": "Enter",
+        "objectExact": false,
+        "sqliteExact": false,
+        "display": "0",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 0
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "bad": "-1",
+        "method": "Tab",
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "bad": "",
+        "method": "Enter",
+        "objectExact": false,
+        "sqliteExact": false,
+        "display": "0",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 0
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "bad": "",
+        "method": "Tab",
+        "objectExact": false,
+        "sqliteExact": false,
+        "display": "0",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 0
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "bad": "201",
+        "method": "Enter",
+        "objectExact": false,
+        "sqliteExact": false,
+        "display": "200",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 200,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "bad": "201",
+        "method": "Tab",
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "bad": "-1",
+        "method": "Enter",
+        "objectExact": false,
+        "sqliteExact": false,
+        "display": "0",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "bad": "-1",
+        "method": "Tab",
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "bad": "",
+        "method": "Enter",
+        "objectExact": false,
+        "sqliteExact": false,
+        "display": "0",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "bad": "",
+        "method": "Tab",
+        "objectExact": false,
+        "sqliteExact": false,
+        "display": "0",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "bad": "201",
+        "method": "Enter",
+        "objectExact": false,
+        "sqliteExact": false,
+        "display": "200",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 200
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "bad": "201",
+        "method": "Tab",
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "bad": "-1",
+        "method": "Enter",
+        "objectExact": false,
+        "sqliteExact": false,
+        "display": "0",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 0
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "bad": "-1",
+        "method": "Tab",
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "bad": "",
+        "method": "Enter",
+        "objectExact": false,
+        "sqliteExact": false,
+        "display": "0",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 0
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "bad": "",
+        "method": "Tab",
+        "objectExact": false,
+        "sqliteExact": false,
+        "display": "0",
+        "before": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "14425292-0737-437e-b629-e1f2b8277529",
+          "createdAt": "2026-12-24T07:18:26.158Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "14425292-0737-437e-b629-e1f2b8277529",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 0,
+            "verticalMargin": 0
+          }
+        }
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "after": {
+    "version": "V796",
+    "rows": [
+      {
+        "lang": "en",
+        "field": "margin",
+        "bad": "201",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "margin",
+        "bad": "201",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "margin",
+        "bad": "-1",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "margin",
+        "bad": "-1",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "margin",
+        "bad": "",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "margin",
+        "bad": "",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "margin",
+        "valid": 0,
+        "undoRedoExact": true,
+        "objectExactExceptMargin": true,
+        "display": "0"
+      },
+      {
+        "lang": "en",
+        "field": "margin",
+        "valid": 200,
+        "undoRedoExact": true,
+        "objectExactExceptMargin": true,
+        "display": "200"
+      },
+      {
+        "lang": "en",
+        "field": "margin",
+        "reset": true,
+        "objectExactExceptMargin": true,
+        "display": "48"
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "bad": "201",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "bad": "201",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "bad": "-1",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "bad": "-1",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "bad": "",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "bad": "",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "valid": 0,
+        "undoRedoExact": true,
+        "objectExactExceptMargin": true,
+        "display": "0"
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "valid": 200,
+        "undoRedoExact": true,
+        "objectExactExceptMargin": true,
+        "display": "200"
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "reset": true,
+        "objectExactExceptMargin": true,
+        "display": "48"
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "bad": "201",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "bad": "201",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "bad": "-1",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "bad": "-1",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "bad": "",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "bad": "",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "valid": 0,
+        "undoRedoExact": true,
+        "objectExactExceptMargin": true,
+        "display": "0"
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "valid": 200,
+        "undoRedoExact": true,
+        "objectExactExceptMargin": true,
+        "display": "200"
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "reset": true,
+        "objectExactExceptMargin": true,
+        "display": "48"
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "bad": "201",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "bad": "201",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "bad": "-1",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "bad": "-1",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "bad": "",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "bad": "",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+          "createdAt": "2026-12-24T07:25:40.770Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "bd28e72b-875c-4eca-ae5c-448b44698859",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "valid": 0,
+        "undoRedoExact": true,
+        "objectExactExceptMargin": true,
+        "display": "0"
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "valid": 200,
+        "undoRedoExact": true,
+        "objectExactExceptMargin": true,
+        "display": "200"
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "reset": true,
+        "objectExactExceptMargin": true,
+        "display": "48"
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "typography": {
+    "version": "V796",
+    "rows": [
+      {
+        "lang": "en",
+        "field": "wordSpacing",
+        "bad": "31",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "5.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "field": "wordSpacing",
+        "bad": "31",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "5.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "field": "latinTracking",
+        "bad": "-3",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "2.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "field": "latinTracking",
+        "bad": "-3",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "2.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "field": "baselineStep",
+        "bad": "101",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "20.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "field": "baselineStep",
+        "bad": "101",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "20.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "field": "wordSpacing",
+        "bad": "",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "5.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "field": "wordSpacing",
+        "bad": "",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "5.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "field": "latinTracking",
+        "bad": "13",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "2.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "field": "latinTracking",
+        "bad": "13",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "2.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "field": "baselineStep",
+        "bad": "-1",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "20.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "field": "baselineStep",
+        "bad": "-1",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "20.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "valid": {
+          "wordSpacing": -2,
+          "latinTracking": 12,
+          "baselineStep": 100
+        },
+        "actual": {
+          "wordSpacing": -2,
+          "latinTracking": 12,
+          "baselineStep": 100
+        },
+        "geometryExact": true,
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "valid": {
+          "wordSpacing": 30,
+          "latinTracking": -2,
+          "baselineStep": 0
+        },
+        "actual": {
+          "wordSpacing": 30,
+          "latinTracking": -2
+        },
+        "geometryExact": true,
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "valid": {
+          "wordSpacing": 0,
+          "latinTracking": 0,
+          "baselineStep": 0
+        },
+        "actual": {},
+        "geometryExact": true,
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "field": "wordSpacing",
+        "bad": "31",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "5.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "wordSpacing",
+        "bad": "31",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "5.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "latinTracking",
+        "bad": "-3",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "2.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "latinTracking",
+        "bad": "-3",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "2.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "baselineStep",
+        "bad": "101",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "20.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "baselineStep",
+        "bad": "101",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "20.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "wordSpacing",
+        "bad": "",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "5.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "wordSpacing",
+        "bad": "",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "5.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "latinTracking",
+        "bad": "13",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "2.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "latinTracking",
+        "bad": "13",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "2.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "baselineStep",
+        "bad": "-1",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "20.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "baselineStep",
+        "bad": "-1",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "20.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "valid": {
+          "wordSpacing": -2,
+          "latinTracking": 12,
+          "baselineStep": 100
+        },
+        "actual": {
+          "wordSpacing": -2,
+          "latinTracking": 12,
+          "baselineStep": 100
+        },
+        "geometryExact": true,
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "valid": {
+          "wordSpacing": 30,
+          "latinTracking": -2,
+          "baselineStep": 0
+        },
+        "actual": {
+          "wordSpacing": 30,
+          "latinTracking": -2
+        },
+        "geometryExact": true,
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "valid": {
+          "wordSpacing": 0,
+          "latinTracking": 0,
+          "baselineStep": 0
+        },
+        "actual": {},
+        "geometryExact": true,
+        "undoRedoExact": true
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "group": {
+    "version": "V796",
+    "records": [
+      {
+        "locale": "fa",
+        "blankExact": true,
+        "outOfBoundsAtomic": true,
+        "validRecovery": 25,
+        "undoExact": true,
+        "sameValueNoHistory": true,
+        "localizedToast": true,
+        "unselectedExact": true
+      },
+      {
+        "locale": "en",
+        "blankExact": true,
+        "outOfBoundsAtomic": true,
+        "validRecovery": 35,
+        "undoExact": true,
+        "sameValueNoHistory": true,
+        "localizedToast": true,
+        "unselectedExact": true
+      }
+    ],
+    "selected": [
+      "e08d454a-4a3d-4315-b17d-1d234f77ee9d",
+      "77af2847-f70d-4de9-8fbb-bf10efff4aa0"
+    ],
+    "unselected": "9fbf90e8-4c44-417e-bf2c-bcb614c56c21",
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "margin": {
+    "version": "V796",
+    "records": [
+      {
+        "locale": "en",
+        "input": "untouched",
+        "initial": 12.0,
+        "visibleDraft": "12",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": []
+      },
+      {
+        "locale": "en",
+        "input": "blank",
+        "initial": 12.0,
+        "visibleDraft": "",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "en",
+        "input": "301",
+        "initial": 12.0,
+        "visibleDraft": "301",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "en",
+        "input": "-1",
+        "initial": 12.0,
+        "visibleDraft": "-1",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "en",
+        "input": "0",
+        "initial": 12.0,
+        "visibleDraft": "12",
+        "visibleResult": "0",
+        "persistedMargin": 0,
+        "objectUnchanged": false,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page",
+          "pageNumberMargin": 0
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "undoRedoExact": true
+          }
+        ]
+      },
+      {
+        "locale": "fa",
+        "input": "untouched",
+        "initial": 12.0,
+        "visibleDraft": "12",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": []
+      },
+      {
+        "locale": "fa",
+        "input": "blank",
+        "initial": 12.0,
+        "visibleDraft": "",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "fa",
+        "input": "301",
+        "initial": 12.0,
+        "visibleDraft": "301",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "fa",
+        "input": "-1",
+        "initial": 12.0,
+        "visibleDraft": "-1",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "fa",
+        "input": "300",
+        "initial": 12.0,
+        "visibleDraft": "12",
+        "visibleResult": "300",
+        "persistedMargin": 300,
+        "objectUnchanged": false,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page",
+          "pageNumberMargin": 300
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "undoRedoExact": true
+          }
+        ]
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  }
+}
