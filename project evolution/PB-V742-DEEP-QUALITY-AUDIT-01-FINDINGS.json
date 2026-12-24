@@ -2584,11 +2584,74 @@
       "severity": "MEDIUM",
       "priority": "HIGH",
       "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F073-v811-layout-error-visibility/columns-autolayout-columns-proof.json",
+      "repair_description": "Fully Persian layout error wording, canonical bidirectional dictionary and scoped system-owned live status translation; independent atomic guard unchanged.",
+      "fix_commit_sha": "5821437c4e57edaa07d74781807ae8beff77bfbc",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V812",
+        "sha": "5821437c4e57edaa07d74781807ae8beff77bfbc",
+        "result": "Exact V811 actual invalid grid status had mixed Persian/English terminology. V812 changed three real legacy error literals and canonical dictionary, plus both-direction mapping scoped to system-owned Auto Layout result. First unpushed V812 draft direct FA worked but active status stayed EN after live switch even after three seconds; retained failure and fixed translation sink. Exact final six live status rows (EN→FA→EN and FA→EN→FA) and 71 related browser rows (46 columns,16 limits,2 recovery,2 multiple error,5 history) passed, SQLite and page exact on invalid. Build0, Node134/native10/audit0. CI67 exact V810 succeeded, V812 is second corrective commit since gate."
+      },
+      "regression": "Exact V811 actual invalid grid status had mixed Persian/English terminology. V812 changed three real legacy error literals and canonical dictionary, plus both-direction mapping scoped to system-owned Auto Layout result. First unpushed V812 draft direct FA worked but active status stayed EN after live switch even after three seconds; retained failure and fixed translation sink. Exact final six live status rows (EN→FA→EN and FA→EN→FA) and 71 related browser rows (46 columns,16 limits,2 recovery,2 multiple error,5 history) passed, SQLite and page exact on invalid. Build0, Node134/native10/audit0. CI67 exact V810 succeeded, V812 is second corrective commit since gate.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F073-v811-layout-error-visibility/columns-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F075",
+      "related_tasks": [
+        "DQA-015",
+        "DQA-029",
+        "DQA-030",
+        "DQA-057",
+        "DQA-020",
+        "DQA-250"
+      ],
+      "version": "V812",
+      "source_sha": "5821437c4e57edaa07d74781807ae8beff77bfbc",
+      "file_line": [
+        "server/Editor/parts/fragments/editor-inspector.js:310",
+        "server/Frontend/src/language.tsx:2383"
+      ],
+      "expected": "Localized Persian display counters and correct actual plan counts; EN unaffected.",
+      "observed": "Exact V812 actual Preview status in FA displays Latin digits 1 عضو · 0 سرریز · 0 عضو قفل، چرخیده یا گروهی. EN is localized; preview actually present and SQLite/page exact. This is separate system-owned counter localization finding, not a document content defect. Three preview observations kept separately and not claimed as translation PASS.",
+      "root_cause": "Legacy plan status uses ASCII composed numbers; only English regex path exists.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F074-v812-layout-error-locale/preview-next-preview-locale-proof.json",
       "repair_description": null,
       "fix_commit_sha": null,
       "retest": null,
       "regression": null,
-      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F073-v811-layout-error-visibility/columns-test.py",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F074-v812-layout-error-locale/preview-next-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "REPRODUCED"
+    },
+    {
+      "id": "DQA-F076",
+      "related_tasks": [
+        "DQA-030",
+        "DQA-155",
+        "DQA-251"
+      ],
+      "version": "V812",
+      "source_sha": "5821437c4e57edaa07d74781807ae8beff77bfbc",
+      "file_line": [
+        "server/Frontend/src/legacy-surface.tsx:304",
+        "server/Frontend/src/runtime.ts:169",
+        "server/Frontend/src/PortfolioApp.tsx:197"
+      ],
+      "expected": "Temporary numeric error toast follows live locale or maintains equivalent localized content with same lifecycle.",
+      "observed": "Actual temporary Ant numeric validation toast remains in the previous language when locale switches both EN→FA and FA→EN. Persistent field and result correctly switch; no page/SQLite change. Separate notification lifecycle finding, not verified until corrected.",
+      "root_cause": "Static notification text localized at send time, not re-rendered with new locale.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F074-v812-layout-error-locale/toast-next-toast-locale-proof.json",
+      "repair_description": null,
+      "fix_commit_sha": null,
+      "retest": null,
+      "regression": null,
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F074-v812-layout-error-locale/toast-next-test.py",
       "category": "PRODUCT_BUG",
       "status": "REPRODUCED"
     }

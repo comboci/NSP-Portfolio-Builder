@@ -1,0 +1,17 @@
+{
+  "sourceSHA": "5821437c4e57edaa07d74781807ae8beff77bfbc",
+  "previousSHA": "14a6d644b5e4d8bd9fd27abdb049d156dd78573a",
+  "baselineSHA": "71ed60a79e686c4df0383e3fadd9ab5eb28ec610",
+  "version": "V812",
+  "result": "Exact V811 actual invalid grid status had mixed Persian/English terminology. V812 changed three real legacy error literals and canonical dictionary, plus both-direction mapping scoped to system-owned Auto Layout result. First unpushed V812 draft direct FA worked but active status stayed EN after live switch even after three seconds; retained failure and fixed translation sink. Exact final six live status rows (EN→FA→EN and FA→EN→FA) and 71 related browser rows (46 columns,16 limits,2 recovery,2 multiple error,5 history) passed, SQLite and page exact on invalid. Build0, Node134/native10/audit0. CI67 exact V810 succeeded, V812 is second corrective commit since gate.",
+  "verified_browser_rows": 77,
+  "new_finding_preview_observations": 3,
+  "CI": {
+    "id": 51577042047,
+    "number": 67,
+    "source": "b871086aa12c7aeb9e9398e60cebdb5d19f4c974",
+    "status": "success"
+  },
+  "new_finding": "Exact V812 actual Preview status in FA displays Latin digits 1 عضو · 0 سرریز · 0 عضو قفل، چرخیده یا گروهی. EN is localized; preview actually present and SQLite/page exact. This is separate system-owned counter localization finding, not a document content defect. Three preview observations kept separately and not claimed as translation PASS.",
+  "new_toast_finding": "Actual temporary Ant numeric validation toast remains in the previous language when locale switches both EN→FA and FA→EN. Persistent field and result correctly switch; no page/SQLite change. Separate notification lifecycle finding, not verified until corrected."
+}
