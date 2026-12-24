@@ -3,17 +3,17 @@
   "status": "OPEN",
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
-  "current_source_commit": "f78998a701918dca5ddeb8dd35a7559cdea62b74",
-  "last_verified_main": "38de892d9d91e90c1e7642b2cec9963496e641e6",
+  "current_source_commit": "46e4cabf5a6e404f86c7686b677d5ae5bd4d0597",
+  "last_verified_main": "eb0d93798ac8738cbb656c04fe0b81ded9c87a3e",
   "counts": {
     "registered_mothers": 20,
     "registered_microtasks": 206,
-    "examined": 165,
-    "PENDING": 41,
+    "examined": 166,
+    "PENDING": 40,
     "IN_PROGRESS": 79,
     "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 84,
+    "VERIFIED": 85,
     "BLOCKED": 2,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
@@ -44,21 +44,21 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA182 open performance verified; DQA183 save latency next",
+  "current_task": "DQA183 save latency verified; DQA184 soak next",
   "CI": {
-    "last_verified_run": 51425816087,
-    "last_verified_sha": "0407ac03efe001a48d7831143a4a04576eec0185",
-    "last_verified_version": "V766",
+    "last_verified_run": 51467426695,
+    "last_verified_sha": "36c429e04c5df9512af41eed9d545648a983807e",
+    "last_verified_version": "V771",
     "result": "success",
     "jobs": 3,
-    "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51425816087",
-    "corrective_source_commits_since_gate": 1,
+    "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51467426695",
+    "corrective_source_commits_since_gate": 0,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
-    "note": "CI57 exact published V766 green; V767 Build + 144 Node and targeted browser regression pass. Four further corrective source commits before next policy checkpoint; final CI remains open."
+    "note": "CI58 exact V771 main successful after fifth correction; final mission gate remains open."
   },
   "disk": {
-    "free_bytes": 691867648
+    "free_bytes": 688287744
   },
-  "notes": "Actual V771 two new synthetic projects containing 1 and 21 objects, page payloads 1104 and 13864 bytes; 5 paired open trials each. Median 1723.829ms small, 1869.541ms larger; ranges recorded, exact models and SQLite. No production or large-document performance extrapolation. Real normal Open action through visible UI.",
-  "last_checkpoint_utc": "2026-12-23T23:57:15.039198+00:00"
+  "notes": "Actual V771 ten normal visible inline text edits across EN/FA, measured commit activation to saved exact SQLite; median 642.5355ms, range298.871–1366.277ms, HTTP200 replies with actual payload bytes and increasing revisions, persisted after reload. Isolated synthetic test only. CI58 independently verified exact prior main source/evidence SHA 36c429e, three jobs all success; final release CI still open.",
+  "last_checkpoint_utc": "2026-12-23T23:59:49.061888+00:00"
 }

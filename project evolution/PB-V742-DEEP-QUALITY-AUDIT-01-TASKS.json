@@ -4971,7 +4971,7 @@
       "id": "DQA-183",
       "mother": "M19",
       "title": "اندازه‌گیری Save Latency",
-      "status": "PENDING",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -4979,10 +4979,14 @@
       "batch": 37,
       "acceptance_criteria": "زمان واقعی و اندازه payload/revision",
       "parent_scope_overlap": "I18N-FR-009,114,169,268,308",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-183-v771-save-latency/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-183-v771-save-latency/save-latency-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-183-v771-save-latency/visual-index.json"
+      ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است."
+      "verification_sha": "46e4cabf5a6e404f86c7686b677d5ae5bd4d0597",
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual V771 ten normal visible inline text edits across EN/FA, measured commit activation to saved exact SQLite; median 642.5355ms, range298.871–1366.277ms, HTTP200 replies with actual payload bytes and increasing revisions, persisted after reload. Isolated synthetic test only. CI58 independently verified exact prior main source/evidence SHA 36c429e, three jobs all success; final release CI still open."
     },
     {
       "id": "DQA-184",
@@ -5325,13 +5329,14 @@
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-199-v756-ci55/github-ci55-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/CI-56-v761/ci-proof.json",
         "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/CI57-v766/summary.json",
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/CI57-v766/ci57-proof.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/CI57-v766/ci57-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/CI58-v771/ci58-proof.json"
       ],
       "finding_ids": [
         "DQA-H002"
       ],
       "verification_sha": null,
-      "notes": "Official CI56 exact 91cd820 all 3 jobs success after 5 corrective source commits. Final broad release CI still pending.; Gate CI57 on exact V766 main 0407ac03efe001a48d7831143a4a04576eec0185 complete success all 3 jobs; final release gate still open."
+      "notes": "Official CI56 exact 91cd820 all 3 jobs success after 5 corrective source commits. Final broad release CI still pending.; Gate CI57 on exact V766 main 0407ac03efe001a48d7831143a4a04576eec0185 complete success all 3 jobs; final release gate still open. CI58 on exact V771 main 36c429e green 3 jobs; final gate remains open."
     },
     {
       "id": "DQA-200",
