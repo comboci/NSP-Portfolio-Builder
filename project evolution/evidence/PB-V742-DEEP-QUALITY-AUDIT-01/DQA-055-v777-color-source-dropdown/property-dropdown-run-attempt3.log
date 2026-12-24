@@ -1,0 +1,291 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+DROPDOWN en - tabpanel "Properties":
+  - strong: Properties
+  - button "Unpin and auto-hide — Properties" [pressed]
+  - button "Close Properties panel": ×
+  - strong: Text · New text
+  - tablist "Object properties":
+    - tab "General"
+    - tab "Specific" [selected]
+  - tabpanel "Specific":
+    - group: Paragraph style · Typography
+    - group: Element gradient
+    - button "Split / reflow text across pages"
+    - paragraph: The full text stays in the source after saving. To create continuation pages, use Split / reflow text across pages.
+    - text: Central text style
+    - combobox
+    - text: No style (independent properties) Canvas text
+    - paragraph: Double-click the text on the canvas to edit it.
+    - text: Font
+    - combobox "Text font"
+    - text: From page (Tahoma)
+    - button "System fonts…"
+    - text: Size (px)
+    - button "Increase Value"
+    - button "Decrease Value"
+    - 'spinbutton "Font size: choose from the list or enter a number"': "20"
+    - text: Text color source
+    - combobox
+    - text: Page text color Text color
+    - 'button "Choose text color; #152638"': "Choose color #152638"
+    - text: Horizontal alignment
+    - group "Horizontal alignment":
+      - radio "Right" [checked]
+      - text: Right
+      - radio "Center"
+      - text: Center
+      - radio "Left"
+      - text: Left
+      - radio "Justify"
+      - text: Justify
+    - text: Text direction
+    - group "Text direction":
+      - radio "Right to left" [checked]
+      - text: Right to left
+      - radio "Left to right"
+      - text: Left to right
+    - text: Vertical alignment
+    - group "Vertical alignment":
+      - radio "Top" [checked]
+      - text: Top
+      - radio "Middle"
+      - text: Middle
+      - radio "Bottom"
+      - text: Bottom
+    - text: Element background
+    - button "Choose object background color; Transparent": Choose color Transparent
+    - checkbox "Transparent background" [checked]
+    - text: Transparent background
+  - button "Delete"
+NATIVE HTML <section class="object-property-grid" id="object-panel-specific" role="tabpanel" aria-labelledby="object-tab-specific"><details class="ge07-paragraph no-print" data-ge07-id="a7131e81-76c2-4529-ae3c-771190874b2b"><summary>Paragraph style · Typography</summary><label>Preset <select data-ge07-paragraph="preset" data-pb-original="" style="display: none;"><option value="">Keep current preset</option><option value="body">Text</option><option value="caption">Caption</option><option value="heading">Heading</option></select><span class="pb-ant-island"><div class="ant-select ant-select-outlined css-aixxtf ant-select-single ant-select-show-arrow ant-select-show-search" aria-label="Preset Keep current presetTextCaptionHeadingKeep current preset" data-pb-visible-control="" style="min-width: 100px; width: 100%;"><div class="ant-select-selector"><span class="ant-select-selection-wrap"><span class="ant-select-selection-search"><input id="pb-bd2e93aa-96fb-4ab3-95b9-57aa0a39bcec-node-320" autocomplete="off" class="ant-select-selection-search-input" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-owns="pb-bd2e93aa-96fb-4ab3-95b9-57aa0a39bcec-node-320_list" aria-autocomplete="list" aria-controls="pb-bd2e93aa-96fb-4ab3-95b9-57aa0a39bcec-node-320_list" aria-label="Preset Keep current presetTextCaptionHeadingKeep current preset" type="search" value=""></span><span class="ant-select-selection-item" title="Keep current preset">Keep current preset</span></span></div><span class="ant-select-arrow" unselectable="on" aria-hidden="true" style="user-select: none;"><span role="img" aria-label="down" class="anticon anticon-down ant-select-suffix"><svg viewBox="64 64 896 896" focusable="false" data-icon="down" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"></path></svg></span></span></div></span></label><label>Word spacing (px) <input type="number" step="0.1" min="-2" max="30" data-ge07-paragraph="wordSpacing" value="0" data-pb-original="" style="display: none;"><span class="pb-ant-island"><span style="display: block; width: 100%; min-width: 0px;"><div class="ant-input-number css-aixxtf ant-input-number-outlined" data-pb-visible-control="" style="width: 100%;"><div class="ant-input-number-handler-wrap"><span unselectable="on" role="button" aria-label="Increase Value" aria-disabled="false" class="ant-input-number-handler ant-input-number-handler-up"><span role="img" aria-label="up" class="anticon anticon-up ant-input-number-handler-up-inner" aria-hidden="true"><svg viewBox="64 64 896 896" focusable="false" data-icon="up" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M890.5 755.3L537.9 269.2c-12.8-17.6-39-17.6-51.7 0L133.5 755.3A8 8 0 00140 768h75c5.1 0 9.9-2.5 12.9-6.6L512 369.8l284.1 391.6c3 4.1 7.8 6.6 12.9 6.6h75c6.5 0 10.3-7.4 6.5-12.7z"></path></svg></span></span><span unselectable="on" role="button" aria-label="Decrease Value" aria-disabled="false" class="ant-input-number-handler ant-input-number-handler-down"><span role="img" aria-label="down" class="anticon anticon-down ant-input-number-handler-down-inner" aria-hidden="true"><svg viewBox="64 64 896 896" focusable="false" data-icon="down" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"></path></svg></span></span></div><div class="ant-input-number-input-wrap"><input autocomplete="off" role="spinbutton" aria-valuemin="-2" aria-valuemax="30" aria-valuenow="0" step="0.1" id="pb-bd2e93aa-96fb-4ab3-95b9-57aa0a39bcec-node-321" placeholder="" aria-label="Word spacing (px)" class="ant-input-number-input" value="0.0"></div></div></span></span></label><
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release777-property-dropdown/test.py", line 141, in <module>
+    expect(dropdown).to_be_visible();dropdown.click()
+                                     ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 17876, in click
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_locator.py", line 165, in click
+    return await self._frame._click(self._selector, strict=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 593, in _click
+    await self._channel.send("click", self._timeout, locals_to_params(locals()))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("[data-v16-panel=properties]:visible").locator("select[data-v13-property=\"colorSource\"] + .pb-ant-island").get_by_role("combobox")
+    - locator resolved to <input value="" type="search" role="combobox" autocomplete="off" aria-expanded="false" aria-haspopup="listbox" aria-autocomplete="list" class="ant-select-selection-search-input" id="pb-bd2e93aa-96fb-4ab3-95b9-57aa0a39bcec-node-333" aria-owns="pb-bd2e93aa-96fb-4ab3-95b9-57aa0a39bcec-node-333_list" aria-controls="pb-bd2e93aa-96fb-4ab3-95b9-57aa0a39bcec-node-333_list"/>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <span data-pb-layer-generated-en="New text">New text</span> from <section role="tabpanel" aria-hidden="false" id="v16-panel-layers" data-v16-tone="layers" data-v16-panel="layers" aria-labelledby="v16-edge-layers" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section> subtree intercepts pointer events
+  - retrying click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <div class="v13-inspector v16-panel-body">…</div> from <section role="tabpanel" aria-hidden="false" id="v16-panel-layers" data-v16-tone="layers" data-v16-panel="layers" aria-labelledby="v16-edge-layers" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section> subtree intercepts pointer events
+  - retrying click action
+    - waiting 20ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <span data-pb-layer-generated-en="New text">New text</span> from <section role="tabpanel" aria-hidden="false" id="v16-panel-layers" data-v16-tone="layers" data-v16-panel="layers" aria-labelledby="v16-edge-layers" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section> subtree intercepts pointer events
+  - retrying click action
+    - waiting 100ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <div class="v20-layer-tools">…</div> from <section role="tabpanel" aria-hidden="false" id="v16-panel-layers" data-v16-tone="layers" data-v16-panel="layers" aria-labelledby="v16-edge-layers" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section> subtree intercepts pointer events
+  - retrying click action
+    - waiting 100ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <span title="Page text color" class="ant-select-selection-item">Page text color</span> intercepts pointer events
+  2 × retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="v13-inspector v16-panel-body">…</div> from <section role="tabpanel" aria-hidden="false" id="v16-panel-history" data-v16-tone="history" data-v16-panel="history" aria-labelledby="v16-edge-history" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <span title="Page text color" class="ant-select-selection-item">Page text color</span> intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <span title="Page text color" class="ant-select-selection-item">Page text color</span> intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <p data-pb-history-redo="0" class="v91-history-count" data-pb-history-applied="2">2 steps applied · 0 available to redo</p> from <section role="tabpanel" aria-hidden="false" id="v16-panel-history" data-v16-tone="history" data-v16-panel="history" aria-labelledby="v16-edge-history" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section> subtree intercepts pointer events
+  2 × retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="v13-inspector v16-panel-body">…</div> from <section role="tabpanel" aria-hidden="false" id="v16-panel-history" data-v16-tone="history" data-v16-panel="history" aria-labelledby="v16-edge-history" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <span title="Page text color" class="ant-select-selection-item">Page text color</span> intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <p data-pb-history-redo="0" class="v91-history-count" data-pb-history-applied="2">2 steps applied · 0 available to redo</p> from <section role="tabpanel" aria-hidden="false" id="v16-panel-history" data-v16-tone="history" data-v16-panel="history" aria-labelledby="v16-edge-history" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <p data-pb-history-redo="0" class="v91-history-count" data-pb-history-applied="2">2 steps applied · 0 available to redo</p> from <section role="tabpanel" aria-hidden="false" id="v16-panel-history" data-v16-tone="history" data-v16-panel="history" aria-labelledby="v16-edge-history" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section> subtree intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <div class="v13-inspector v16-panel-body">…</div> from <section role="tabpanel" aria-hidden="false" id="v16-panel-history" data-v16-tone="history" data-v16-panel="history" aria-labelledby="v16-edge-history" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section> subtree intercepts pointer events
+  2 × retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <span title="Page text color" class="ant-select-selection-item">Page text color</span> intercepts pointer events
+  2 × retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <p data-pb-history-redo="0" class="v91-history-count" data-pb-history-applied="2">2 steps applied · 0 available to redo</p> from <section role="tabpanel" aria-hidden="false" id="v16-panel-history" data-v16-tone="history" data-v16-panel="history" aria-labelledby="v16-edge-history" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="v13-inspector v16-panel-body">…</div> from <section role="tabpanel" aria-hidden="false" id="v16-panel-history" data-v16-tone="history" data-v16-panel="history" aria-labelledby="v16-edge-history" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <span data-pb-layer-generated-en="New text">New text</span> from <section role="tabpanel" aria-hidden="false" id="v16-panel-layers" data-v16-tone="layers" data-v16-panel="layers" aria-labelledby="v16-edge-layers" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <span title="Page text color" class="ant-select-selection-item">Page text color</span> intercepts pointer events
+  4 × retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <p data-pb-history-redo="0" class="v91-history-count" data-pb-history-applied="2">2 steps applied · 0 available to redo</p> from <section role="tabpanel" aria-hidden="false" id="v16-panel-history" data-v16-tone="history" data-v16-panel="history" aria-labelledby="v16-edge-history" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="v13-inspector v16-panel-body">…</div> from <section role="tabpanel" aria-hidden="false" id="v16-panel-history" data-v16-tone="history" data-v16-panel="history" aria-labelledby="v16-edge-history" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <span data-pb-layer-generated-en="New text">New text</span> from <section role="tabpanel" aria-hidden="false" id="v16-panel-layers" data-v16-tone="layers" data-v16-panel="layers" aria-labelledby="v16-edge-layers" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <p data-pb-history-redo="0" class="v91-history-count" data-pb-history-applied="2">2 steps applied · 0 available to redo</p> from <section role="tabpanel" aria-hidden="false" id="v16-panel-history" data-v16-tone="history" data-v16-panel="history" aria-labelledby="v16-edge-history" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section> subtree intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <p data-pb-history-redo="0" class="v91-history-count" data-pb-history-applied="2">2 steps applied · 0 available to redo</p> from <section role="tabpanel" aria-hidden="false" id="v16-panel-history" data-v16-tone="history" data-v16-panel="history" aria-labelledby="v16-edge-history" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section> subtree intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <div class="v13-inspector v16-panel-body">…</div> from <section role="tabpanel" aria-hidden="false" id="v16-panel-history" data-v16-tone="history" data-v16-panel="history" aria-labelledby="v16-edge-history" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section> subtree intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <span title="Page text color" class="ant-select-selection-item">Page text color</span> intercepts pointer events
+  2 × retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <p data-pb-history-redo="0" class="v91-history-count" data-pb-history-applied="2">2 steps applied · 0 available to redo</p> from <section role="tabpanel" aria-hidden="false" id="v16-panel-history" data-v16-tone="history" data-v16-panel="history" aria-labelledby="v16-edge-history" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section> subtree intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <div class="v13-inspector v16-panel-body">…</div> from <section role="tabpanel" aria-hidden="false" id="v16-panel-history" data-v16-tone="history" data-v16-panel="history" aria-labelledby="v16-edge-history" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section> subtree intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <span data-pb-layer-generated-en="New text">New text</span> from <section role="tabpanel" aria-hidden="false" id="v16-panel-layers" data-v16-tone="layers" data-v16-panel="layers" aria-labelledby="v16-edge-layers" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section> subtree intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+
