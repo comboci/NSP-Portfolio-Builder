@@ -12,13 +12,18 @@
  min-width:0!important;overflow-x:auto;overflow-y:hidden;align-items:stretch;
  direction:rtl;background:#f3f7fa;border-bottom:1px solid #cbd7e0
 }
+.v218-two-sided .v16-dock-tabs:lang(en){direction:ltr}
 .v218-two-sided .v17-dock-tab-group:not([hidden]){display:flex;align-items:center;flex:0 0 auto;min-width:65px;max-width:180px}
-/* An auto-hidden pane revealed beside pinned tabs must not cover the
-   tab strip (including its well border). Align its header with the pinned
-   frame below the strip. A dock without pinned tabs retains its full height. */
-.v218-two-sided>.v16-dock-root.v16-has-pinned-tabs>.v16-tool-window.v16-is-flyout{
- inset-block-start:calc(var(--v224-dock-tab-strip-height) + 1px);
+/* The pinned group has one full-height pane and a bottom tab selector.
+   Auto-hide opens over the entire group, including the selector. */
+.v218-two-sided>.v16-dock-root .v16-dock-well>.v16-dock-tabs{
+ order:2;border-top:1px solid #cbd7e0;border-bottom:0;
 }
+.v218-two-sided>.v16-dock-root.v16-has-pinned-tabs>.v16-tool-window.v16-is-flyout{
+ inset-block-start:0;
+}
+/* Pin, Close and Move belong to the active pane header; tabs are selectors. */
+.v218-two-sided .v16-dock-tabs .v17-dock-tab-group>:is(.v218-side-button,.v219-close,.v16-pin-button){display:none!important}
 /* Dock position and header reading order are independent. Registered dock
    panels follow the interface language in their floating and pinned headers. */
 .v218-two-sided :is(.v17-dock-tab-group[data-v16-tone],[data-v16-panel] > .v16-tool-title):lang(en){direction:ltr}
@@ -33,7 +38,7 @@
  flex:1 1 auto!important;min-height:0!important;max-height:none!important;
  border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden
 }
-.v218-two-sided>.v16-dock-root .v16-dock-well>.v16-tool-window.v16-is-pinned .v16-tool-title{display:none!important}
+.v218-two-sided>.v16-dock-root .v16-dock-well>.v16-tool-window.v16-is-pinned>.v16-tool-title{display:flex!important}
 .v218-two-sided>.v16-dock-root .v16-dock-well>.v16-tool-window.v16-is-pinned .v16-panel-body{
  flex:1 1 auto;min-height:0!important;max-height:none!important;overflow:auto
 }
@@ -41,4 +46,13 @@
 @media(max-width:900px){
  .v218-two-sided>.v16-dock-root .v16-dock-well:not([hidden]){height:100%!important}
  .v218-two-sided .v16-dock-tabs{flex-basis:var(--v224-dock-tab-strip-height)!important}
+}
+
+/* Preserve the viewport-relative tab strip in standalone editors with an
+   additional name/save bar. At narrow widths the existing stacked layout wins. */
+@media screen and (min-width:901px){
+ .v218-two-sided[data-v16-standalone=true]>.v16-dock-root{
+  min-height:0;
+  max-height:var(--v16-standalone-dock-height,calc(100vh - 212px));
+ }
 }

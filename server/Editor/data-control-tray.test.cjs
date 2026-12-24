@@ -97,9 +97,12 @@ test('ordinary selection, insertion and pointer gestures never force the Propert
 });
 
 
-test('Properties cannot open by hover and the portfolio Page Number action is explicit',()=>{
+test('Visible unpinned dock panels may open by hover; portfolio Page Number action is explicit',()=>{
  const dock=fs.readFileSync(path.join(__dirname,'parts/scripts/v16-docking-controller.js'),'utf8');
- assert.match(dock,/id==='properties'\|\|prefs\.pinned\[id\]/);
+ const hover=dock.slice(dock.indexOf('function scheduleHoverOpen(id)'),dock.indexOf('function showFrame'));
+ assert.match(hover,/prefs\.visible\[id\]===false\|\|prefs\.pinned\[id\]/);
+ assert.doesNotMatch(hover,/id==='properties'/);
+ assert.match(hover,/openPanel\(id,false\)/);
  assert.match(script,/trayButton\(item\.name,'pageNumber',\(\)=>void V\.editor\.openPageNumber\(\{numberId:item\.id\}\)/);
  assert.match(script,/V\.editor\.openPageNumber\(\{legacy:true\}\)/);
  const engine=require('./assemble-editor.cjs').readEditorPart(path.resolve(__dirname,'../..'),'parts/scripts/editor-engine.js');
