@@ -255,11 +255,12 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   const rootStyleNumber=node.hasAttribute('data-v18-style-property')&&['margin','verticalMargin'].includes(node.dataset.v18StyleProperty||'');
   const gradientNumber=node.dataset.gePaintField==='angle';
   const layoutNumber=node.hasAttribute('data-ge06-field');
+  const alignGapNumber=node.hasAttribute('data-v96-align-gap');
   const layoutField=node.dataset.ge06Field||'';
   // Blank member limits mean "default"; legacy block padding defaults to zero.
   // Grid columns and spacing fields require actual numbers.
   const layoutBlankAllowed=layoutNumber&&['minW','maxW','minH','maxH','top','right','bottom','left'].includes(layoutField);
-  const singleBounded=(node.hasAttribute('data-v13-property')||paragraphNumber||rootStyleNumber||gradientNumber||layoutNumber)&&(node.min!==''||node.max!=='');
+  const singleBounded=(node.hasAttribute('data-v13-property')||paragraphNumber||rootStyleNumber||gradientNumber||layoutNumber||alignGapNumber)&&(node.min!==''||node.max!=='');
   const grouped=node.hasAttribute('data-v13-multi-property')||singleEffect||singleBounded;
 
   const groupInput=(raw:string)=>{if(groupNumberGeneration.current===groupNumberReset)groupNumberDraft.current={node,raw,dirty:true};};
@@ -269,8 +270,9 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    groupNumberDraft.current={node,raw:null,dirty:false};setGroupNumberView(null);
    if(!node.isConnected||draft.node!==node||!draft.dirty||draft.raw===null)return;
    const blank=draft.raw.trim()==='';
-   if(blank&&layoutBlankAllowed){
+   if(blank&&(layoutBlankAllowed||alignGapNumber)){
     delete node.dataset.pbLayoutInvalid;
+    delete node.dataset.pbAlignGapInvalid;
     runtime.fire(node,'input','');runtime.fire(node,'change');return;
    }
    if(blank&&!paragraphNumber&&!rootStyleNumber&&!gradientNumber&&!layoutNumber)return;
@@ -287,6 +289,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
     if(paragraphNumber)node.dataset.pbParagraphInvalid='true';
     if(gradientNumber)node.dataset.pbGradientInvalid='true';
     if(layoutNumber)node.dataset.pbLayoutInvalid='true';
+    if(alignGapNumber)node.dataset.pbAlignGapInvalid='true';
     // rc-input-number can retain its clamped internal display on blur when
     // the controlled original is still null (mixed values). Reset this one
     // input instance; leave all nonnumeric/editor state mounted.
@@ -298,6 +301,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    if(paragraphNumber)delete node.dataset.pbParagraphInvalid;
    if(gradientNumber)delete node.dataset.pbGradientInvalid;
    if(layoutNumber)delete node.dataset.pbLayoutInvalid;
+   if(alignGapNumber)delete node.dataset.pbAlignGapInvalid;
    runtime.fire(node,'input',numeric);runtime.fire(node,'change');
   };
   return <span style={{display:'block',width:'100%',minWidth:0}} onKeyDown={numberKeyboard} onKeyUp={numberKeyboard}>

@@ -391,6 +391,14 @@
       top:Math.min(...units.map(u=>u.top)),bottom:Math.max(...units.map(u=>u.bottom))};
     bounds.width=bounds.right-bounds.left;bounds.height=bounds.bottom-bounds.top;
     if(operation==='distributeX'||operation==='distributeY'){
+      // An invalid raw Ant numeric draft has restored the prior field value.
+      // Refuse the requested distribution rather than applying a clamped or
+      // previous gap. A subsequent explicit valid edit or retry remains possible.
+      const rejectedGap=globalThis.document.querySelector('[data-v96-align-gap][data-pb-align-gap-invalid]');
+      if(rejectedGap){
+        delete rejectedGap.dataset.pbAlignGapInvalid;
+        alert('فاصلهٔ میلی‌متری باید عددی بین صفر و ۵۰۰ باشد.');return false;
+      }
       const isX=operation==='distributeX',start=isX?'left':'top',end=isX?'right':'bottom',
         extent=isX?'width':'height',coord=isX?'x':'y',pageExtent=isX?document.width:document.height,
         physicalExtent=isX?document.widthMm:document.heightMm;
