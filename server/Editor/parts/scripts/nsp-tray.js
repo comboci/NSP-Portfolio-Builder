@@ -155,16 +155,21 @@ function patch(){
   slot.querySelector('[data-nsp-builtins]')?.remove();
   slot.querySelector('[data-nsp-data-items]')?.remove();
   const host=make('div',{'data-nsp-builtins':''}),dataHost=make('div',{'data-nsp-data-items':''});
+  // Page insertion is forbidden while its template/content is locked; portfolio data controls remain independent.
+  const currentPage=p?.pages?.find(pg=>pg.id===V.editor.currentPage()?.pageId);
+  const pageInsertDisabled=!!(currentPage?.locked||currentPage?.contentLocked);
+  const applyPageLock=b=>{if(pageInsertDisabled){b.disabled=true;b.draggable=false;b.setAttribute('data-pb-page-lock-reason','');b.setAttribute('aria-description',document.body.lang==='en'?'This page is locked.':'صفحه قفل است.');}return b;};
+  if(pageInsertDisabled)slot.querySelectorAll('[data-nsp-general] [data-v13-action="add"],[data-nsp-general] [data-v13-action="add-once"]').forEach(applyPageLock);
   if(draft)N.definitionEditor?.mountTools?.(host);
   if(p){
    // Each visible NSP component occupies one row, like the General toolbox.
    for(const d of N.toolDefinitions?.()||[]){
     const kind=d.nspBase==='hotelGrid'?'systems':d.nspBase==='hotelView'?'logo':'hotels';
-    const b=toolboxButton(d.name,kind,()=>N.insert(d),{'data-nsp-insert':d.id,draggable:true});
-    b.ondragstart=e=>{e.dataTransfer?.setData(C,d.id);if(e.dataTransfer)e.dataTransfer.effectAllowed='copy';};
+    const b=applyPageLock(toolboxButton(d.name,kind,()=>N.insert(d),{'data-nsp-insert':d.id,draggable:true}));
+    b.ondragstart=e=>{if(b.disabled){e.preventDefault();return;}e.dataTransfer?.setData(C,d.id);if(e.dataTransfer)e.dataTransfer.effectAllowed='copy';};
     host.append(b);
    }
-   if(!draft){for(const [type,name,icon] of [['ourWebsite','Our Website','website'],['iranResume','Iran Resume','iranMap'],['worldResume','World Resume','worldMap']])host.append(toolboxButton(name,icon,null,{'data-v13-action':'add','data-v13-type':type,draggable:true}));}
+   if(!draft){for(const [type,name,icon] of [['ourWebsite','Our Website','website'],['iranResume','Iran Resume','iranMap'],['worldResume','World Resume','worldMap']])host.append(applyPageLock(toolboxButton(name,icon,null,{'data-v13-action':'add','data-v13-type':type,draggable:true})));}
    // Toolbox tools create nonvisual controls in the footer; the footer only manages existing controls.
    if(!draft){
     for(const [type,name] of [['hotels','Hotel Context'],['logo','Hotel Logos'],['systems','System Logos']]){

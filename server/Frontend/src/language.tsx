@@ -2795,7 +2795,15 @@ function translateTools(host:HTMLElement,en:boolean){
    if(desired!==current)el.textContent=desired;
   }
  }
+ const pageLockReason='button[data-pb-page-lock-reason][disabled]';
+ function translatePageLockReason(el:Element){
+  const fa='صفحه قفل است.',english='This page is locked.',current=el.getAttribute('aria-description');
+  const desired=en?english:fa;
+  if((current===fa||current===english)&&current!==desired)el.setAttribute('aria-description',desired);
+ }
  function update(el:Element){
+  if(el.matches(pageLockReason))translatePageLockReason(el);
+  el.querySelectorAll(pageLockReason).forEach(translatePageLockReason);
   if(el.matches(instanceChrome))translateInstanceChrome(el);
   el.querySelectorAll(instanceChrome).forEach(translateInstanceChrome);
   if(el.matches(canvasHotelWarning))translateCanvasHotelWarning(el);
