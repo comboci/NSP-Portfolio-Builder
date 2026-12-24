@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-110 concurrent save/disconnect data isolation and asset references",
+  "current_task": "DQA-104/105 real browser interrupted-save and reload recovery",
   "CI": {
     "last_verified_run": 51569640514,
     "last_verified_sha": "ee3defd570b4bd2e284b2db28616f58c53e01b33",
@@ -53,17 +53,17 @@
     "result": "success",
     "jobs": 3,
     "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51569640514",
-    "corrective_source_commits_since_gate": 5,
+    "corrective_source_commits_since_gate": 0,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
-    "note": "CI68 dispatched successfully on exact V815 source; running when evidence recorded. Previous CI67 passed.",
+    "note": "CI68 exact V815 all three jobs succeeded.",
     "run_id": 51585883298,
     "sha": "f922d911a9d18ee91121bc8e3695cde477cfa3c2",
-    "status": "in_progress"
+    "status": "success"
   },
   "disk": {
-    "free_bytes": 7733317632
+    "free_bytes": 7729229824
   },
-  "notes": "Exact V815 actual browser seven scenarios. Valid+corrupt batch in EN and FA shows localized unreadable-image diagnostic, no write, no partial assets; duplicate bytes under a different filename does not create another record or mutate SQLite. Through real UI public image independently granted to project A and B; unique library IDs and same verified original hash, duplicate grant rejected with unchanged DB, project C has no private copy. Full reload preserves A/B ownership and C isolation. First harness incorrectly expected PB_ProjectAsset table rows: actual library membership is in persisted workspace imageLibrary, so assertion corrected using read-only SQLite payload with exact per-project IDs/hash/addedFromPublic. Table observed empty, not presented as proving ownership. No product bug, no unhandled page error/native dialog, integrity_check ok. Broader data loss and client/permission isolation remain open.",
-  "last_checkpoint_utc": "2026-12-24T12:39:28.632531+00:00",
+  "notes": "Exact V815 actual isolated HTTP concurrent writes and real browser reload. Three independent races each at same base revision: exactly one HTTP200, second HTTP409; revision increments exactly once, losing image hash absent from asset table, repeated stale request remains 409 with exact unchanged SQLite, browser renders only winner after reload. Integrity check ok, no unhandled errors/native dialogs. CI #68 exact source succeeded all three jobs. No new product change. Broader concurrent editing/disconnect/fault scenarios remain open.",
+  "last_checkpoint_utc": "2026-12-24T12:41:44.200685+00:00",
   "current_version": "V815"
 }

@@ -1,0 +1,35 @@
+{
+  "version": "V815",
+  "sourceSHA": "f922d911a9d18ee91121bc8e3695cde477cfa3c2",
+  "previousSHA": "8b2fd50a7464fdc2b24e736009d1b53f85dd05c7",
+  "result": "Exact V815 actual isolated HTTP concurrent writes and real browser reload. Three independent races each at same base revision: exactly one HTTP200, second HTTP409; revision increments exactly once, losing image hash absent from asset table, repeated stale request remains 409 with exact unchanged SQLite, browser renders only winner after reload. Integrity check ok, no unhandled errors/native dialogs. CI #68 exact source succeeded all three jobs. No new product change. Broader concurrent editing/disconnect/fault scenarios remain open.",
+  "verified_actual_rows": 3,
+  "product_fixes": 0,
+  "CI": {
+    "id": 51585883298,
+    "number": 68,
+    "head": "f922d911a9d18ee91121bc8e3695cde477cfa3c2",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 159439042556,
+        "name": "sql-runtime",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 159439043119,
+        "name": "compile-and-publish",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 159439043332,
+        "name": "native-build-qualification",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  }
+}
