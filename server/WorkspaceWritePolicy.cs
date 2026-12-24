@@ -46,7 +46,7 @@ internal static class WorkspaceWritePolicy
             throw new ArgumentException("Invalid project registry flag.");
         return flag.GetBoolean();
     }
-    internal static void ValidatePage(JsonElement page)
+    internal static void ValidatePage(JsonElement page,bool validateSvg=false)
     {
         Object(page,"page");
         Identity(page,"id");
@@ -55,6 +55,7 @@ internal static class WorkspaceWritePolicy
         {
             Object(item,"visual object");
             if(!ids.Add(Identity(item,"id")))throw new ArgumentException("Duplicate visual object identity.");
+            if(validateSvg)StructuredSvgWritePolicy.ValidateVisualObject(item);
         }
     }
     // Mirror the editor's saved-query source relationship before the CAS.
@@ -105,9 +106,10 @@ internal static class WorkspaceWritePolicy
         }
     }
 
-    private static void ValidateProject(JsonElement data)
+    private static void ValidateProject(JsonElement data,bool validateSvg=false)
     {
         Object(data,"project data");
+        if(validateSvg)StructuredSvgWritePolicy.ValidateCatalogs(data);
         var portfolios=Array(data,"portfolios");
         var ids=new HashSet<string>(StringComparer.Ordinal);
         JsonElement? selected=null;
@@ -118,6 +120,7 @@ internal static class WorkspaceWritePolicy
         foreach(var portfolio in portfolios)
         {
             Object(portfolio,"portfolio");
+            if(validateSvg&&portfolio.TryGetProperty("pageNumberDefinition",out var number))StructuredSvgWritePolicy.ValidateVisualObject(number);
             ValidateSavedQueryRelations(portfolio,"nspDataProfiles",100);
             var id=Identity(portfolio,"id");
             if(!ids.Add(id))throw new ArgumentException("Duplicate portfolio identity.");
@@ -125,7 +128,7 @@ internal static class WorkspaceWritePolicy
             var pageIds=new HashSet<string>(StringComparer.Ordinal);
             foreach(var page in pages)
             {
-                ValidatePage(page);
+                ValidatePage(page,validateSvg);
                 if(!pageIds.Add(Identity(page,"id")))throw new ArgumentException("Duplicate page identity.");
             }
             if(id==active)selected=portfolio.GetProperty("pages");
@@ -139,9 +142,9 @@ internal static class WorkspaceWritePolicy
                 throw new ArgumentException("Page mirror does not match the active portfolio.");
         }
     }
-    internal static void ValidateWorkspace(JsonElement root)
+    internal static void ValidateWorkspace(JsonElement root,bool validateSvg=false)
     {
-        ValidateProject(root);
+        ValidateProject(root,validateSvg);
         ValidateSavedQueryRelations(root,"globalQueries",500);
         var registry=Array(root,"projectWorkspaces",false);
         var ids=new HashSet<string>(StringComparer.Ordinal);
@@ -157,7 +160,7 @@ internal static class WorkspaceWritePolicy
             Object(entry,"inactive project");
             if(!ids.Add(Identity(entry,"id")))throw new ArgumentException("Duplicate project identity.");
             if(!entry.TryGetProperty("data",out var data))throw new ArgumentException("Missing inactive project data.");
-            ValidateProject(data);
+            ValidateProject(data,validateSvg);
             if(Array(data,"projectWorkspaces",false).Length!=0)
                 throw new ArgumentException("Nested project registry is not supported.");
         }

@@ -91,7 +91,7 @@ public sealed class PortfolioRelationalStore(PortfolioDatabase database,Portfoli
         using(var pageDocument=JsonDocument.Parse(input.Payload,new JsonDocumentOptions{MaxDepth=256}))
         {
             var page=pageDocument.RootElement;
-            WorkspaceWritePolicy.ValidatePage(page);
+            WorkspaceWritePolicy.ValidatePage(page,validateSvg:true);
             if(Text(page,"id")!=input.PageId)throw new ArgumentException("Page identity mismatch.");
             title=Title(Text(page,"title"),"Page");
             compact=assets.PrepareInline(input.Payload,page,ct);
@@ -350,7 +350,7 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
         if(!input.RawOnly)
         {
             using var validated=JsonDocument.Parse(payload,new JsonDocumentOptions{MaxDepth=256});
-            WorkspaceWritePolicy.ValidateWorkspace(validated.RootElement);
+            WorkspaceWritePolicy.ValidateWorkspace(validated.RootElement,validateSvg:true);
             await assets.ValidateStoredImagesAsync(payload,ct);
         }
         long id;
@@ -431,7 +431,7 @@ FROM dbo.PB_Project p ORDER BY p.Position,p.Id;","\nSELECT p.Id,p.Name,p.Positio
         => string.IsNullOrWhiteSpace(value)?fallback:value[..Math.Min(value.Length,250)];
     private static List<IndexedProject> BuildIndex(JsonElement root)
     {
-        WorkspaceWritePolicy.ValidateWorkspace(root);
+        WorkspaceWritePolicy.ValidateWorkspace(root,validateSvg:true);
         if(root.ValueKind!=JsonValueKind.Object||!root.TryGetProperty("portfolios",out var rootPortfolios)
             ||rootPortfolios.ValueKind!=JsonValueKind.Array)
             throw new ArgumentException("Invalid page-first workspace.");
