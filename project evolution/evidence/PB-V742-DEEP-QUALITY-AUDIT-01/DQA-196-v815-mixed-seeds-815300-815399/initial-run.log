@@ -1,0 +1,144 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+HARNESS observed real Save page changes dialog
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261224/rerun-v815-mixed-simulation-batch4/test.py", line 192, in <module>
+    menu=p.locator('#v137-menu.v241-context:visible');expect(menu).to_be_visible()
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 23332, in to_be_visible
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 852, in to_be_visible
+    await self._expect_impl(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 128, in _expect_impl
+    _record_soft_or_raise(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 60, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be visible
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_visible" with timeout 5000ms
+  - waiting for locator("#v137-menu.v241-context:visible")
+
+Aria snapshot:
+- complementary:
+  - strong: منوی اصلی
+  - button "جمع‌شدن خودکار منو" [pressed]:
+    - img "pushpin"
+  - menu:
+    - menuitem "داشبورد"
+    - menuitem "فایل" [expanded]
+    - menu:
+      - menuitem "طراحی قالب‌ها"
+      - menuitem "پروژه‌ها"
+    - menuitem "عملیات" [expanded]
+    - menu:
+      - menuitem "کتابخانه تصاویر"
+      - menuitem "کتابخانه استایل مرکزی"
+      - menuitem "کامپوننت‌های من"
+      - menuitem "کتابخانه پژوهش"
+      - menuitem "تنظیمات و داده‌ها"
+      - menuitem "ویرایشگر کامپوننت"
+      - menuitem "عیب‌یابی گرافیک"
+      - menuitem "کوئری‌ها"
+    - menuitem "ساختار کاتالوگ" [expanded]
+    - menu:
+      - menuitem "سکشن‌ها"
+- banner:
+  - strong: Portfolio Builder
+  - text: V815 ذخیره‌شده loopback-dev
+  - button "زبان · فارسی ▾"
+  - button "ظاهر"
+- main:
+  - toolbar "ابزارهای طراحی":
+    - group
+    - group "نمایش و جابه‌جایی بوم":
+      - button "کوچک‌نمایی": −
+      - status "مقیاس بوم": 100%
+      - button "بزرگ‌نمایی": +
+      - group
+    - group: خط‌کش و راهنما
+    - group: تراز
+    - group: گروه و قفل
+    - group: ترتیب
+    - group: تبدیل
+    - group: ویرایش
+    - button "واگرد (Ctrl+Z)"
+    - button "انجام دوباره (Ctrl+Y)"
+    - text: "نمایش: 1 از 1"
+  - complementary "پنل‌های سمت چپ":
+    - button "ویژگی‌ها"
+    - button "لایه‌ها"
+    - button "تاریخچه"
+    - region "جعبه‌ابزار":
+      - strong: جعبه‌ابزار
+      - button "برداشتن سنجاق و جمع‌شدن خودکار — جعبه‌ابزار" [pressed]
+      - button "بستن پنل جعبه‌ابزار": ×
+      - group "General":
+        - text: عمومی
+        - group "افزودن عنصر":
+          - button "متن"
+          - button "خط"
+          - button "تصویر"
+          - button "مسیر برداری"
+          - button "متن (یک‌بار)"
+          - button "تصویر (یک‌بار)"
+        - button "بلوک ناحیه"
+        - button "شکل"
+        - button "شماره صفحه"
+      - group "NSP":
+        - text: NSP
+        - button "نام هتل‌ها"
+        - button "نمای هتل"
+        - button "جدول هتل‌ها"
+        - button "وب‌سایت ما"
+        - button "رزومه ایران"
+        - button "رزومه جهانی"
+        - button "ویرایشگر کامپوننت"
+      - group "Data Context":
+        - text: زمینه داده
+        - button "زمینه هتل"
+        - button "نشان هتل‌ها"
+        - button "نشان سیستم‌ها"
+  - region "1 — صفحه 1":
+    - article:
+      - text: متن نمونه
+      - button "چرخش انتخاب؛ Shift گام ۱۵ درجه": ↻
+      - text: mm
+  - complementary "پنل‌های سمت راست":
+    - region "صفحات":
+      - strong: صفحات
+      - button "افزودن صفحه": +
+      - button "برداشتن سنجاق و جمع‌شدن خودکار — صفحات" [pressed]
+      - button "بستن پنل صفحات": ×
+      - complementary "فهرست صفحات پورتفولیو":
+        - strong: صفحات «QA Timeline portfolio شاخه»
+        - text: 1 صفحه · جابه‌جایی با کشیدن یا فلش‌ها
+        - button "ویرایش صفحه 1، صفحه 1":
+          - text: 1. صفحه 1
+          - button "جابه‌جایی صفحه به بالا" [disabled]: ↑
+          - button "جابه‌جایی صفحه به پایین" [disabled]: ↓
+          - text: A4 · عمودی
+  - complementary "منابع داده":
+    - separator "تغییر اندازه پنل داده‌ها"
+    - button "جمع کردن نوار پایین" [expanded] [pressed]
+  - status: "SQLite: ذخیره‌شده"
+- menu "عملیات آبجکت":
+  - menuitem "کپی"
+  - menuitem "برش"
+  - menuitem "چسباندن" [disabled]
+  - menuitem "چسباندن متن"
+  - separator
+  - menuitem "انتقال به بالاترین ترتیب"
+  - menuitem "انتقال به پایین‌ترین ترتیب"
+  - menuitem "یک پله جلو"
+  - menuitem "یک پله عقب"
+  - separator
+  - menuitem "قفل"
+  - separator
+  - menuitem "تکثیر"
+  - menuitem "ساخت کامپوننت"
+  - separator
+  - menuitem "حذف"

@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-196/197 expanded mixed seed simulation with actual object clipboard and blank canvas",
+  "current_task": "DQA-196/197 expanded mixed seed simulation with page margins",
   "CI": {
     "last_verified_run": 51569640514,
     "last_verified_sha": "ee3defd570b4bd2e284b2db28616f58c53e01b33",
@@ -61,9 +61,9 @@
     "status": "success"
   },
   "disk": {
-    "free_bytes": 7637114880
+    "free_bytes": 7630118912
   },
-  "notes": "Exact V815 independent Chromium mixed batch three: 100 unique seeds 815200–815299, 606 verified actual operations. Random insert Text/Image/Line/Block/Once, optional live locale change, Undo/Redo/Undo, panel switch, 18 actual authored text edits and associated Undo/Redo plus 8 actual browser reloads; exact persisted page and independent protected project page checked after each action. No unhandled page errors/native dialogs, integrity_check ok. 11 CDP samples before/after explicit GC: initial retained JS 20409124 bytes, last 20875024 bytes; after warmup range 18867716–23590576; retained listener range 3943–4158. No general leak conclusion from this limited run; browser process total RAM not measured. Cumulative 300 unique V815 seeds / 1678 verified actions across three batches. No new product change; broad gate remains open.",
-  "last_checkpoint_utc": "2026-12-24T13:40:14.690672+00:00",
+  "notes": "Exact V815 independent Chromium mixed batch four: 100 unique seeds 815300–815399, 685 verified actual operations. In addition to insertion, locale, text edit, reload, panel switches and Undo/Redo, tested 26 actual context-menu copy/paste/undo sequences, unique IDs and preservation of original object and protected independent page. Per-action persisted model checks; every completed seed has no page errors or unexpected native dialogs. Final completed runner checks SQLite integrity. Resumed in fresh fixture after first harness selector targeted obsolete legacy object menu instead of live React menu; preserved run logs and completed unique seeds. Separate runs are not an uninterrupted soak. Cumulative 400 unique V815 seeds / 2363 verified actions. No new product change; broad gate remains open.",
+  "last_checkpoint_utc": "2026-12-24T13:52:41.670223+00:00",
   "current_version": "V815"
 }
