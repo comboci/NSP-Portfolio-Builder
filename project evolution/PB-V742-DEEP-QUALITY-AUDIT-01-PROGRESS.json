@@ -3,28 +3,28 @@
   "status": "OPEN",
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
-  "current_source_commit": "93ae15d5c88629c3dc8ca67fc80da8494a1b218a",
-  "last_verified_main": "93ae15d5c88629c3dc8ca67fc80da8494a1b218a",
+  "current_source_commit": "9c20eb6886edd55a92b166cc90ef56e4c54abd35",
+  "last_verified_main": "9c20eb6886edd55a92b166cc90ef56e4c54abd35",
   "counts": {
     "registered_mothers": 20,
-    "registered_microtasks": 233,
-    "examined": 231,
+    "registered_microtasks": 234,
+    "examined": 232,
     "PENDING": 2,
     "IN_PROGRESS": 107,
     "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 121,
+    "VERIFIED": 122,
     "BLOCKED": 3,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
-    "product_findings": 58,
-    "product_fixed": 58,
-    "product_verified": 58,
-    "test_harness_fixes": 66,
+    "product_findings": 59,
+    "product_fixed": 59,
+    "product_verified": 59,
+    "test_harness_fixes": 67,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
-    "follow_up_microtasks": 33,
+    "follow_up_microtasks": 34,
     "source_quality_fixes": 1
   },
   "parent_status_snapshot": {
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-233 verified; continue inspector coverage",
+  "current_task": "DQA-234 verified; continue inspector coverage",
   "CI": {
     "last_verified_run": 51530714562,
     "last_verified_sha": "a1fca64db8bb4e8485e079a527d7cc2a48ef9a0e",
@@ -53,14 +53,14 @@
     "result": "success",
     "jobs": 3,
     "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51530714562",
-    "corrective_source_commits_since_gate": 2,
+    "corrective_source_commits_since_gate": 3,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
-    "note": "CI63 all three jobs success exact V794; V796 second corrective source commit after gate; final CI remains open."
+    "note": "CI63 all three jobs success exact V794; V797 third corrective source commit after gate; final CI remains open."
   },
   "disk": {
-    "free_bytes": 289415168
+    "free_bytes": 234819584
   },
-  "notes": "Exact V795 browser 24 page margin tests: 16 actual SQLite/page mutations on invalid Enter or blank Enter/Tab. V796 scopes Ant bounded draft commit to root horizontal and vertical margins and rejects invalid values in the actual root style writer instead of clamping; reset remains explicit. 24 invalid EN/FA inputs rejected with localized warning, exact prior page/SQLite, 8 valid 0/200 boundaries with exact Undo/Redo and unchanged other content, 4 reset inheritance cases. Actual shared Typography 30, group-font EN/FA 2, template-number margins 10 regressions. Build0, Node144, audit0. CI63 V794 all jobs successful; two corrective source commits after gate.",
-  "last_checkpoint_utc": "2026-12-24T07:38:33.521333+00:00",
-  "current_version": "V796"
+  "notes": "Exact V796 real EN/FA keyboard insertion and clipboard 36: 12 ASCII correct, 16 Persian/Arabic valid numeric inputs rejected, 8 malformed comma inputs silently persisted 15/123. V797 grouped draft parser normalizes Persian/Arabic digits and explicit decimal/group marks; rejects malformed grouping before numeric conversion and retains bounds. 52 actual EN/FA root margin tests: 36 valid including digits, decimals, zero, grouping with Undo/Redo, 16 invalid including malformed comma/out-of-range warning, exact prior page/SQLite. Shared actual root 36, Typography 34 (4 localized staged), group 2, template 10. One test harness stale inspector after Apply corrected by reopening the real visible inspector, no product changes. Build0, Node144, audit0. CI63 exact V794 success; third corrective source commit after gate.",
+  "last_checkpoint_utc": "2026-12-24T08:13:42.383357+00:00",
+  "current_version": "V797"
 }

@@ -2036,6 +2036,39 @@
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F058-v796-page-style-margin/after-test.py",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F059",
+      "related_tasks": [
+        "DQA-029",
+        "DQA-052",
+        "DQA-058",
+        "DQA-234"
+      ],
+      "version": "V796",
+      "source_sha": "93ae15d5c88629c3dc8ca67fc80da8494a1b218a",
+      "file_line": [
+        "server/Frontend/src/legacy-surface.tsx:267"
+      ],
+      "expected": "Persian/Arabic digits and explicit decimal entered or pasted represent their actual numeric value; malformed grouping cannot change stored data.",
+      "observed": "16 localized valid inputs rejected; 8 malformed groups silently changed stored margin 37 to 15/123.",
+      "root_cause": "Number(raw.replace(/,/g, ...)) rejects non-ASCII digits and deletes all commas regardless of grouping.",
+      "reproduction": "Set margin37; enter/paste ۱۲, ۰, ۱۲٫۵, 1,5, 1,2,3, commit with Enter/Tab in EN/FA.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F059-v797-bilingual-numeric/before-persian-number-proof.json",
+      "repair_description": "Normalize Persian/Arabic digits and explicit separators; check complete grouping pattern before numeric conversion; retain bounds, warning and protected state.",
+      "fix_commit_sha": "9c20eb6886edd55a92b166cc90ef56e4c54abd35",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V797",
+        "sha": "9c20eb6886edd55a92b166cc90ef56e4c54abd35",
+        "result": "Exact V796 real EN/FA keyboard insertion and clipboard 36: 12 ASCII correct, 16 Persian/Arabic valid numeric inputs rejected, 8 malformed comma inputs silently persisted 15/123. V797 grouped draft parser normalizes Persian/Arabic digits and explicit decimal/group marks; rejects malformed grouping before numeric conversion and retains bounds. 52 actual EN/FA root margin tests: 36 valid including digits, decimals, zero, grouping with Undo/Redo, 16 invalid including malformed comma/out-of-range warning, exact prior page/SQLite. Shared actual root 36, Typography 34 (4 localized staged), group 2, template 10. One test harness stale inspector after Apply corrected by reopening the real visible inspector, no product changes. Build0, Node144, audit0. CI63 exact V794 success; third corrective source commit after gate."
+      },
+      "regression": "Exact V796 real EN/FA keyboard insertion and clipboard 36: 12 ASCII correct, 16 Persian/Arabic valid numeric inputs rejected, 8 malformed comma inputs silently persisted 15/123. V797 grouped draft parser normalizes Persian/Arabic digits and explicit decimal/group marks; rejects malformed grouping before numeric conversion and retains bounds. 52 actual EN/FA root margin tests: 36 valid including digits, decimals, zero, grouping with Undo/Redo, 16 invalid including malformed comma/out-of-range warning, exact prior page/SQLite. Shared actual root 36, Typography 34 (4 localized staged), group 2, template 10. One test harness stale inspector after Apply corrected by reopening the real visible inspector, no product changes. Build0, Node144, audit0. CI63 exact V794 success; third corrective source commit after gate.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F059-v797-bilingual-numeric/after-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

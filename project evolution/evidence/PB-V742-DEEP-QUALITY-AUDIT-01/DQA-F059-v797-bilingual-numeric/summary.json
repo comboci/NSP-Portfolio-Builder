@@ -1,0 +1,3959 @@
+{
+  "sourceSHA": "9c20eb6886edd55a92b166cc90ef56e4c54abd35",
+  "baselineSHA": "93ae15d5c88629c3dc8ca67fc80da8494a1b218a",
+  "version": "V797",
+  "result": "Exact V796 real EN/FA keyboard insertion and clipboard 36: 12 ASCII correct, 16 Persian/Arabic valid numeric inputs rejected, 8 malformed comma inputs silently persisted 15/123. V797 grouped draft parser normalizes Persian/Arabic digits and explicit decimal/group marks; rejects malformed grouping before numeric conversion and retains bounds. 52 actual EN/FA root margin tests: 36 valid including digits, decimals, zero, grouping with Undo/Redo, 16 invalid including malformed comma/out-of-range warning, exact prior page/SQLite. Shared actual root 36, Typography 34 (4 localized staged), group 2, template 10. One test harness stale inspector after Apply corrected by reopening the real visible inspector, no product changes. Build0, Node144, audit0. CI63 exact V794 success; third corrective source commit after gate.",
+  "before": {
+    "version": "V796",
+    "rows": [
+      {
+        "lang": "en",
+        "raw": "12",
+        "method": "insert",
+        "entered": "12",
+        "display": "12",
+        "expected": 12,
+        "actual": 12,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "12",
+        "method": "paste",
+        "entered": "12",
+        "display": "12",
+        "expected": 12,
+        "actual": 12,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "0",
+        "method": "insert",
+        "entered": "0",
+        "display": "0",
+        "expected": 0,
+        "actual": 0,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "0",
+        "method": "paste",
+        "entered": "0",
+        "display": "0",
+        "expected": 0,
+        "actual": 0,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "12.5",
+        "method": "insert",
+        "entered": "12.5",
+        "display": "12.5",
+        "expected": 12.5,
+        "actual": 12.5,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "12.5",
+        "method": "paste",
+        "entered": "12.5",
+        "display": "12.5",
+        "expected": 12.5,
+        "actual": 12.5,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "۱۲",
+        "method": "insert",
+        "entered": "۱۲",
+        "display": "37",
+        "expected": 12,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "en",
+        "raw": "۱۲",
+        "method": "paste",
+        "entered": "۱۲",
+        "display": "37",
+        "expected": 12,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "en",
+        "raw": "۰",
+        "method": "insert",
+        "entered": "۰",
+        "display": "37",
+        "expected": 0,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "en",
+        "raw": "۰",
+        "method": "paste",
+        "entered": "۰",
+        "display": "37",
+        "expected": 0,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "en",
+        "raw": "۱۲٫۵",
+        "method": "insert",
+        "entered": "۱۲٫۵",
+        "display": "37",
+        "expected": 12.5,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "en",
+        "raw": "۱۲٫۵",
+        "method": "paste",
+        "entered": "۱۲٫۵",
+        "display": "37",
+        "expected": 12.5,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "en",
+        "raw": "١٢٫٥",
+        "method": "insert",
+        "entered": "١٢٫٥",
+        "display": "37",
+        "expected": 12.5,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "en",
+        "raw": "١٢٫٥",
+        "method": "paste",
+        "entered": "١٢٫٥",
+        "display": "37",
+        "expected": 12.5,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "en",
+        "raw": "1,5",
+        "method": "insert",
+        "entered": "1,5",
+        "display": "15",
+        "expected": null,
+        "actual": 15,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "unexpected",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "1,5",
+        "method": "paste",
+        "entered": "1,5",
+        "display": "15",
+        "expected": null,
+        "actual": 15,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "unexpected",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "1,2,3",
+        "method": "insert",
+        "entered": "1,2,3",
+        "display": "123",
+        "expected": null,
+        "actual": 123,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "unexpected",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "1,2,3",
+        "method": "paste",
+        "entered": "1,2,3",
+        "display": "123",
+        "expected": null,
+        "actual": 123,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "unexpected",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "12",
+        "method": "insert",
+        "entered": "12",
+        "display": "12",
+        "expected": 12,
+        "actual": 12,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "12",
+        "method": "paste",
+        "entered": "12",
+        "display": "12",
+        "expected": 12,
+        "actual": 12,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "0",
+        "method": "insert",
+        "entered": "0",
+        "display": "0",
+        "expected": 0,
+        "actual": 0,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "0",
+        "method": "paste",
+        "entered": "0",
+        "display": "0",
+        "expected": 0,
+        "actual": 0,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "12.5",
+        "method": "insert",
+        "entered": "12.5",
+        "display": "12.5",
+        "expected": 12.5,
+        "actual": 12.5,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "12.5",
+        "method": "paste",
+        "entered": "12.5",
+        "display": "12.5",
+        "expected": 12.5,
+        "actual": 12.5,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "۱۲",
+        "method": "insert",
+        "entered": "۱۲",
+        "display": "37",
+        "expected": 12,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "fa",
+        "raw": "۱۲",
+        "method": "paste",
+        "entered": "۱۲",
+        "display": "37",
+        "expected": 12,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "fa",
+        "raw": "۰",
+        "method": "insert",
+        "entered": "۰",
+        "display": "37",
+        "expected": 0,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "fa",
+        "raw": "۰",
+        "method": "paste",
+        "entered": "۰",
+        "display": "37",
+        "expected": 0,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "fa",
+        "raw": "۱۲٫۵",
+        "method": "insert",
+        "entered": "۱۲٫۵",
+        "display": "37",
+        "expected": 12.5,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "fa",
+        "raw": "۱۲٫۵",
+        "method": "paste",
+        "entered": "۱۲٫۵",
+        "display": "37",
+        "expected": 12.5,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "fa",
+        "raw": "١٢٫٥",
+        "method": "insert",
+        "entered": "١٢٫٥",
+        "display": "37",
+        "expected": 12.5,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "fa",
+        "raw": "١٢٫٥",
+        "method": "paste",
+        "entered": "١٢٫٥",
+        "display": "37",
+        "expected": 12.5,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "fa",
+        "raw": "1,5",
+        "method": "insert",
+        "entered": "1,5",
+        "display": "15",
+        "expected": null,
+        "actual": 15,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "unexpected",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "1,5",
+        "method": "paste",
+        "entered": "1,5",
+        "display": "15",
+        "expected": null,
+        "actual": 15,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "unexpected",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "1,2,3",
+        "method": "insert",
+        "entered": "1,2,3",
+        "display": "123",
+        "expected": null,
+        "actual": 123,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "unexpected",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "1,2,3",
+        "method": "paste",
+        "entered": "1,2,3",
+        "display": "123",
+        "expected": null,
+        "actual": 123,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "unexpected",
+        "undoRedoExact": true
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "after": {
+    "version": "V797",
+    "rows": [
+      {
+        "lang": "en",
+        "raw": "12",
+        "method": "insert",
+        "entered": "12",
+        "display": "12",
+        "expected": 12,
+        "actual": 12,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "12",
+        "method": "paste",
+        "entered": "12",
+        "display": "12",
+        "expected": 12,
+        "actual": 12,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "0",
+        "method": "insert",
+        "entered": "0",
+        "display": "0",
+        "expected": 0,
+        "actual": 0,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "0",
+        "method": "paste",
+        "entered": "0",
+        "display": "0",
+        "expected": 0,
+        "actual": 0,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "12.5",
+        "method": "insert",
+        "entered": "12.5",
+        "display": "12.5",
+        "expected": 12.5,
+        "actual": 12.5,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "12.5",
+        "method": "paste",
+        "entered": "12.5",
+        "display": "12.5",
+        "expected": 12.5,
+        "actual": 12.5,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "۱۲",
+        "method": "insert",
+        "entered": "۱۲",
+        "display": "12",
+        "expected": 12,
+        "actual": 12,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "۱۲",
+        "method": "paste",
+        "entered": "۱۲",
+        "display": "12",
+        "expected": 12,
+        "actual": 12,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "۰",
+        "method": "insert",
+        "entered": "۰",
+        "display": "0",
+        "expected": 0,
+        "actual": 0,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "۰",
+        "method": "paste",
+        "entered": "۰",
+        "display": "0",
+        "expected": 0,
+        "actual": 0,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "۱۲٫۵",
+        "method": "insert",
+        "entered": "۱۲٫۵",
+        "display": "12.5",
+        "expected": 12.5,
+        "actual": 12.5,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "۱۲٫۵",
+        "method": "paste",
+        "entered": "۱۲٫۵",
+        "display": "12.5",
+        "expected": 12.5,
+        "actual": 12.5,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "١٢٫٥",
+        "method": "insert",
+        "entered": "١٢٫٥",
+        "display": "12.5",
+        "expected": 12.5,
+        "actual": 12.5,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "١٢٫٥",
+        "method": "paste",
+        "entered": "١٢٫٥",
+        "display": "12.5",
+        "expected": 12.5,
+        "actual": 12.5,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "1,5",
+        "method": "insert",
+        "entered": "1,5",
+        "display": "37",
+        "expected": null,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "en",
+        "raw": "1,5",
+        "method": "paste",
+        "entered": "1,5",
+        "display": "37",
+        "expected": null,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "en",
+        "raw": "1,2,3",
+        "method": "insert",
+        "entered": "1,2,3",
+        "display": "37",
+        "expected": null,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "en",
+        "raw": "1,2,3",
+        "method": "paste",
+        "entered": "1,2,3",
+        "display": "37",
+        "expected": null,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "en",
+        "raw": "۱٬۰۰۰",
+        "method": "insert",
+        "entered": "۱٬۰۰۰",
+        "display": "37",
+        "expected": null,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "en",
+        "raw": "۱٬۰۰۰",
+        "method": "paste",
+        "entered": "۱٬۰۰۰",
+        "display": "37",
+        "expected": null,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "en",
+        "raw": "۱۲٬۳",
+        "method": "insert",
+        "entered": "۱۲٬۳",
+        "display": "37",
+        "expected": null,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "en",
+        "raw": "۱۲٬۳",
+        "method": "paste",
+        "entered": "۱۲٬۳",
+        "display": "37",
+        "expected": null,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "en",
+        "raw": "0,012",
+        "method": "insert",
+        "entered": "0,012",
+        "display": "12",
+        "expected": 12,
+        "actual": 12,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "0,012",
+        "method": "paste",
+        "entered": "0,012",
+        "display": "12",
+        "expected": 12,
+        "actual": 12,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "۰٬۰۱۲",
+        "method": "insert",
+        "entered": "۰٬۰۱۲",
+        "display": "12",
+        "expected": 12,
+        "actual": 12,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "raw": "۰٬۰۱۲",
+        "method": "paste",
+        "entered": "۰٬۰۱۲",
+        "display": "12",
+        "expected": 12,
+        "actual": 12,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "12",
+        "method": "insert",
+        "entered": "12",
+        "display": "12",
+        "expected": 12,
+        "actual": 12,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "12",
+        "method": "paste",
+        "entered": "12",
+        "display": "12",
+        "expected": 12,
+        "actual": 12,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "0",
+        "method": "insert",
+        "entered": "0",
+        "display": "0",
+        "expected": 0,
+        "actual": 0,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "0",
+        "method": "paste",
+        "entered": "0",
+        "display": "0",
+        "expected": 0,
+        "actual": 0,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "12.5",
+        "method": "insert",
+        "entered": "12.5",
+        "display": "12.5",
+        "expected": 12.5,
+        "actual": 12.5,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "12.5",
+        "method": "paste",
+        "entered": "12.5",
+        "display": "12.5",
+        "expected": 12.5,
+        "actual": 12.5,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "۱۲",
+        "method": "insert",
+        "entered": "۱۲",
+        "display": "12",
+        "expected": 12,
+        "actual": 12,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "۱۲",
+        "method": "paste",
+        "entered": "۱۲",
+        "display": "12",
+        "expected": 12,
+        "actual": 12,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "۰",
+        "method": "insert",
+        "entered": "۰",
+        "display": "0",
+        "expected": 0,
+        "actual": 0,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "۰",
+        "method": "paste",
+        "entered": "۰",
+        "display": "0",
+        "expected": 0,
+        "actual": 0,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "۱۲٫۵",
+        "method": "insert",
+        "entered": "۱۲٫۵",
+        "display": "12.5",
+        "expected": 12.5,
+        "actual": 12.5,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "۱۲٫۵",
+        "method": "paste",
+        "entered": "۱۲٫۵",
+        "display": "12.5",
+        "expected": 12.5,
+        "actual": 12.5,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "١٢٫٥",
+        "method": "insert",
+        "entered": "١٢٫٥",
+        "display": "12.5",
+        "expected": 12.5,
+        "actual": 12.5,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "١٢٫٥",
+        "method": "paste",
+        "entered": "١٢٫٥",
+        "display": "12.5",
+        "expected": 12.5,
+        "actual": 12.5,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "1,5",
+        "method": "insert",
+        "entered": "1,5",
+        "display": "37",
+        "expected": null,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "fa",
+        "raw": "1,5",
+        "method": "paste",
+        "entered": "1,5",
+        "display": "37",
+        "expected": null,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "fa",
+        "raw": "1,2,3",
+        "method": "insert",
+        "entered": "1,2,3",
+        "display": "37",
+        "expected": null,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "fa",
+        "raw": "1,2,3",
+        "method": "paste",
+        "entered": "1,2,3",
+        "display": "37",
+        "expected": null,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "fa",
+        "raw": "۱٬۰۰۰",
+        "method": "insert",
+        "entered": "۱٬۰۰۰",
+        "display": "37",
+        "expected": null,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "fa",
+        "raw": "۱٬۰۰۰",
+        "method": "paste",
+        "entered": "۱٬۰۰۰",
+        "display": "37",
+        "expected": null,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "fa",
+        "raw": "۱۲٬۳",
+        "method": "insert",
+        "entered": "۱۲٬۳",
+        "display": "37",
+        "expected": null,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "fa",
+        "raw": "۱۲٬۳",
+        "method": "paste",
+        "entered": "۱۲٬۳",
+        "display": "37",
+        "expected": null,
+        "actual": 37,
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "otherContentExact": true,
+        "outcome": "safe_reject"
+      },
+      {
+        "lang": "fa",
+        "raw": "0,012",
+        "method": "insert",
+        "entered": "0,012",
+        "display": "12",
+        "expected": 12,
+        "actual": 12,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "0,012",
+        "method": "paste",
+        "entered": "0,012",
+        "display": "12",
+        "expected": 12,
+        "actual": 12,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "۰٬۰۱۲",
+        "method": "insert",
+        "entered": "۰٬۰۱۲",
+        "display": "12",
+        "expected": 12,
+        "actual": 12,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "raw": "۰٬۰۱۲",
+        "method": "paste",
+        "entered": "۰٬۰۱۲",
+        "display": "12",
+        "expected": 12,
+        "actual": 12,
+        "notificationObserved": false,
+        "objectExact": false,
+        "sqliteExact": false,
+        "otherContentExact": true,
+        "outcome": "correct",
+        "undoRedoExact": true
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "root": {
+    "version": "V797",
+    "rows": [
+      {
+        "lang": "en",
+        "field": "margin",
+        "bad": "201",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "margin",
+        "bad": "201",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "margin",
+        "bad": "-1",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "margin",
+        "bad": "-1",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "margin",
+        "bad": "",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "margin",
+        "bad": "",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "margin",
+        "valid": 0,
+        "undoRedoExact": true,
+        "objectExactExceptMargin": true,
+        "display": "0"
+      },
+      {
+        "lang": "en",
+        "field": "margin",
+        "valid": 200,
+        "undoRedoExact": true,
+        "objectExactExceptMargin": true,
+        "display": "200"
+      },
+      {
+        "lang": "en",
+        "field": "margin",
+        "reset": true,
+        "objectExactExceptMargin": true,
+        "display": "48"
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "bad": "201",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "bad": "201",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "bad": "-1",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "bad": "-1",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "bad": "",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "bad": "",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "valid": 0,
+        "undoRedoExact": true,
+        "objectExactExceptMargin": true,
+        "display": "0"
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "valid": 200,
+        "undoRedoExact": true,
+        "objectExactExceptMargin": true,
+        "display": "200"
+      },
+      {
+        "lang": "en",
+        "field": "verticalMargin",
+        "reset": true,
+        "objectExactExceptMargin": true,
+        "display": "48"
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "bad": "201",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "bad": "201",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "bad": "-1",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "bad": "-1",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "bad": "",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "bad": "",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "37",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "margin": 37,
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "valid": 0,
+        "undoRedoExact": true,
+        "objectExactExceptMargin": true,
+        "display": "0"
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "valid": 200,
+        "undoRedoExact": true,
+        "objectExactExceptMargin": true,
+        "display": "200"
+      },
+      {
+        "lang": "fa",
+        "field": "margin",
+        "reset": true,
+        "objectExactExceptMargin": true,
+        "display": "48"
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "bad": "201",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "bad": "201",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "bad": "-1",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "bad": "-1",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "bad": "",
+        "method": "Enter",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "bad": "",
+        "method": "Tab",
+        "notificationObserved": true,
+        "objectExact": true,
+        "sqliteExact": true,
+        "display": "45",
+        "before": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        },
+        "after": {
+          "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+          "createdAt": "2026-12-24T07:55:47.379Z",
+          "createdBy": "کاربر محلی",
+          "createdByKind": "local-default",
+          "title": "صفحه 1",
+          "body": "",
+          "image": "",
+          "chartLabels": "",
+          "chartValues": "",
+          "visualObjects": [],
+          "locked": false,
+          "contentLocked": false,
+          "snapshot": null,
+          "designMode": "independent",
+          "pbDefaultName": {
+            "v": 1,
+            "id": "3aca73ee-6555-42e8-a215-3269582a8ef9",
+            "kind": "page",
+            "ordinal": 1
+          },
+          "pageStyleOverrides": {
+            "verticalMargin": 45
+          }
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "valid": 0,
+        "undoRedoExact": true,
+        "objectExactExceptMargin": true,
+        "display": "0"
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "valid": 200,
+        "undoRedoExact": true,
+        "objectExactExceptMargin": true,
+        "display": "200"
+      },
+      {
+        "lang": "fa",
+        "field": "verticalMargin",
+        "reset": true,
+        "objectExactExceptMargin": true,
+        "display": "48"
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "typography": {
+    "version": "V797",
+    "rows": [
+      {
+        "lang": "en",
+        "field": "wordSpacing",
+        "bad": "31",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "5.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "field": "wordSpacing",
+        "bad": "31",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "5.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "field": "latinTracking",
+        "bad": "-3",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "2.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "field": "latinTracking",
+        "bad": "-3",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "2.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "field": "baselineStep",
+        "bad": "101",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "20.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "field": "baselineStep",
+        "bad": "101",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "20.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "field": "wordSpacing",
+        "bad": "",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "5.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "field": "wordSpacing",
+        "bad": "",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "5.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "field": "latinTracking",
+        "bad": "13",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "2.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "field": "latinTracking",
+        "bad": "13",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "2.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "field": "baselineStep",
+        "bad": "-1",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "20.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "field": "baselineStep",
+        "bad": "-1",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "20.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "en",
+        "localizedNumber": "۱۲٫۵",
+        "entered": "۱۲٫۵",
+        "actual": {
+          "wordSpacing": 12.5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "localizedNumber": "۰",
+        "entered": "۰",
+        "actual": {
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "valid": {
+          "wordSpacing": -2,
+          "latinTracking": 12,
+          "baselineStep": 100
+        },
+        "actual": {
+          "wordSpacing": -2,
+          "latinTracking": 12,
+          "baselineStep": 100
+        },
+        "geometryExact": true,
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "valid": {
+          "wordSpacing": 30,
+          "latinTracking": -2,
+          "baselineStep": 0
+        },
+        "actual": {
+          "wordSpacing": 30,
+          "latinTracking": -2
+        },
+        "geometryExact": true,
+        "undoRedoExact": true
+      },
+      {
+        "lang": "en",
+        "valid": {
+          "wordSpacing": 0,
+          "latinTracking": 0,
+          "baselineStep": 0
+        },
+        "actual": {},
+        "geometryExact": true,
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "field": "wordSpacing",
+        "bad": "31",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "5.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "wordSpacing",
+        "bad": "31",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "5.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "latinTracking",
+        "bad": "-3",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "2.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "latinTracking",
+        "bad": "-3",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "2.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "baselineStep",
+        "bad": "101",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "20.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "baselineStep",
+        "bad": "101",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "20.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "wordSpacing",
+        "bad": "",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "5.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "wordSpacing",
+        "bad": "",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "5.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "latinTracking",
+        "bad": "13",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "2.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "latinTracking",
+        "bad": "13",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "2.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "baselineStep",
+        "bad": "-1",
+        "method": "Apply",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "20.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "field": "baselineStep",
+        "bad": "-1",
+        "method": "Enter",
+        "objectExact": true,
+        "sqliteExact": true,
+        "nativeDialog": [],
+        "notificationObserved": true,
+        "restoredDisplay": "20.0",
+        "beforeTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "afterTypography": {
+          "wordSpacing": 5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        }
+      },
+      {
+        "lang": "fa",
+        "localizedNumber": "۱۲٫۵",
+        "entered": "۱۲٫۵",
+        "actual": {
+          "wordSpacing": 12.5,
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "localizedNumber": "۰",
+        "entered": "۰",
+        "actual": {
+          "latinTracking": 2,
+          "baselineStep": 20
+        },
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "valid": {
+          "wordSpacing": -2,
+          "latinTracking": 12,
+          "baselineStep": 100
+        },
+        "actual": {
+          "wordSpacing": -2,
+          "latinTracking": 12,
+          "baselineStep": 100
+        },
+        "geometryExact": true,
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "valid": {
+          "wordSpacing": 30,
+          "latinTracking": -2,
+          "baselineStep": 0
+        },
+        "actual": {
+          "wordSpacing": 30,
+          "latinTracking": -2
+        },
+        "geometryExact": true,
+        "undoRedoExact": true
+      },
+      {
+        "lang": "fa",
+        "valid": {
+          "wordSpacing": 0,
+          "latinTracking": 0,
+          "baselineStep": 0
+        },
+        "actual": {},
+        "geometryExact": true,
+        "undoRedoExact": true
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "group": {
+    "version": "V797",
+    "records": [
+      {
+        "locale": "fa",
+        "blankExact": true,
+        "outOfBoundsAtomic": true,
+        "validRecovery": 25,
+        "undoExact": true,
+        "sameValueNoHistory": true,
+        "localizedToast": true,
+        "unselectedExact": true
+      },
+      {
+        "locale": "en",
+        "blankExact": true,
+        "outOfBoundsAtomic": true,
+        "validRecovery": 35,
+        "undoExact": true,
+        "sameValueNoHistory": true,
+        "localizedToast": true,
+        "unselectedExact": true
+      }
+    ],
+    "selected": [
+      "7d0e86d2-d325-4f13-91b2-a09b47702bfc",
+      "7d5075cd-6271-473b-8127-8d5944a3107e"
+    ],
+    "unselected": "2ef95e58-ec80-43f4-bb1d-59a2051cc086",
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "margin": {
+    "version": "V797",
+    "records": [
+      {
+        "locale": "en",
+        "input": "untouched",
+        "initial": 12.0,
+        "visibleDraft": "12",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": []
+      },
+      {
+        "locale": "en",
+        "input": "blank",
+        "initial": 12.0,
+        "visibleDraft": "",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "en",
+        "input": "301",
+        "initial": 12.0,
+        "visibleDraft": "301",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "en",
+        "input": "-1",
+        "initial": 12.0,
+        "visibleDraft": "-1",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "en",
+        "input": "0",
+        "initial": 12.0,
+        "visibleDraft": "12",
+        "visibleResult": "0",
+        "persistedMargin": 0,
+        "objectUnchanged": false,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page",
+          "pageNumberMargin": 0
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "undoRedoExact": true
+          }
+        ]
+      },
+      {
+        "locale": "fa",
+        "input": "untouched",
+        "initial": 12.0,
+        "visibleDraft": "12",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": []
+      },
+      {
+        "locale": "fa",
+        "input": "blank",
+        "initial": 12.0,
+        "visibleDraft": "",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "fa",
+        "input": "301",
+        "initial": 12.0,
+        "visibleDraft": "301",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "fa",
+        "input": "-1",
+        "initial": 12.0,
+        "visibleDraft": "-1",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "fa",
+        "input": "300",
+        "initial": 12.0,
+        "visibleDraft": "12",
+        "visibleResult": "300",
+        "persistedMargin": 300,
+        "objectUnchanged": false,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page",
+          "pageNumberMargin": 300
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "undoRedoExact": true
+          }
+        ]
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  }
+}
