@@ -2103,6 +2103,40 @@
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F060-v798-gradient-angle/after-test.py",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F061",
+      "related_tasks": [
+        "DQA-138",
+        "DQA-052",
+        "DQA-058",
+        "DQA-236"
+      ],
+      "version": "V798",
+      "source_sha": "a144b0dcab5605089a622b99d18f15ed582a9eb9",
+      "file_line": [
+        "server/Frontend/src/legacy-surface.tsx:254",
+        "server/Editor/parts/fragments/editor-inspector.js:279"
+      ],
+      "expected": "Invalid Auto Layout numeric draft blocks command including staged valid siblings; proper locale, no preview/continuation or mutation; optional blanks retain prior contract.",
+      "observed": "Columns 0 silently clamped to 1 and persisted with staged gap 7 four times; invalid preview rendered twice; 41 clamped but overflow prevented mutation.",
+      "root_cause": "Auto Layout inputs were omitted from bounded Ant draft path; native validators received clamped or invalid values after mirror handling.",
+      "reproduction": "Set grid columns2/gap4; stage gap7, enter invalid columns, Apply/Preview in EN/FA.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F061-v799-autolayout-numerics/before-autolayout-columns-proof.json",
+      "repair_description": "Include bounded layout inputs, integer columns, valid optional blanks, reject whole command via marker before plan/storage, localize validation statuses.",
+      "fix_commit_sha": "bb76bfa2de6c35ab5f38f1b3147eb2d19a3addf9",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V799",
+        "sha": "bb76bfa2de6c35ab5f38f1b3147eb2d19a3addf9",
+        "result": "Exact V798 baseline24: four columns0→1 with staged gap7 silently persisted; two invalid Preview rendered plan; 41 clamped40 but geometry blocked Apply; fractional/blank rejected Persian status on EN. V799 bounded Auto Layout raw draft validates integer columns and min/max before staging, restores invalid field with bilingual notification, aborts entire Apply/Preview/Continue/limits command; preserves blank padding zero and optional member default. 46 primary actual EN/FA including 32 invalid commands, valid/localized grid, sibling bounds, optional clear; 16 member-limit scenarios including 12 invalid staged constraints and 2 relational rejections, geometry and SQLite exact. Shared regression154 (20 Gradient,52 bilingual numeric,36 margin,34 Typography,2 group,10 template). Two fixture corrections: General tab vs Specific and child selection via actual Layers instead of occluded resize handle; failed attempts preserved, not product defects; no duplicated partial counts. Build0, Node144, audit0. Fifth corrective source commit after CI63; official CI required on exact source."
+      },
+      "regression": "Exact V798 baseline24: four columns0→1 with staged gap7 silently persisted; two invalid Preview rendered plan; 41 clamped40 but geometry blocked Apply; fractional/blank rejected Persian status on EN. V799 bounded Auto Layout raw draft validates integer columns and min/max before staging, restores invalid field with bilingual notification, aborts entire Apply/Preview/Continue/limits command; preserves blank padding zero and optional member default. 46 primary actual EN/FA including 32 invalid commands, valid/localized grid, sibling bounds, optional clear; 16 member-limit scenarios including 12 invalid staged constraints and 2 relational rejections, geometry and SQLite exact. Shared regression154 (20 Gradient,52 bilingual numeric,36 margin,34 Typography,2 group,10 template). Two fixture corrections: General tab vs Specific and child selection via actual Layers instead of occluded resize handle; failed attempts preserved, not product defects; no duplicated partial counts. Build0, Node144, audit0. Fifth corrective source commit after CI63; official CI required on exact source.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F061-v799-autolayout-numerics/after-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
