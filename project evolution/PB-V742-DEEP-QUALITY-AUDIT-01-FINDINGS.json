@@ -1832,6 +1832,40 @@
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F052-v792-template-number-font/after-test.py",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F053",
+      "related_tasks": [
+        "DQA-052",
+        "DQA-058",
+        "DQA-068",
+        "DQA-228"
+      ],
+      "version": "V792",
+      "source_sha": "27b6280926d6eaf0522f7ed71510c38efddd245b",
+      "file_line": [
+        "server/Editor/parts/fragments/editor-inspector.js:451",
+        "server/Editor/parts/scripts/editor-engine.js:2383"
+      ],
+      "expected": "Blank draft does not alter template; invalid margin rejects and visible previous value restored; explicit 0..300 stored.",
+      "observed": "Blank saved0 instead of missing/default12; invalid301/-1 visibly remained even though not saved.",
+      "root_cause": "Generic page-number margin control lacked min/max; writer converted empty string to zero.",
+      "reproduction": "Create template, insert Page Number, Specific Edge Margin blank,301 or -1, Enter/Tab then save.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F053-v793-template-number-margin/baseline-normalized-comparison.json",
+      "repair_description": "Explicit min0/max300 bounds and reject blank before numeric conversion; retain dedicated page-number path.",
+      "fix_commit_sha": "e67359c7544f74bf4dfdd9979b8d4b036c7e00d9",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V793",
+        "sha": "e67359c7544f74bf4dfdd9979b8d4b036c7e00d9",
+        "result": "Exact V792 template pageNumberMargin: blank incorrectly saved 0; out-of-range 301/-1 remained falsely shown though writer rejected persistence. Both EN/FA incl independent untouched baseline. V793 adds explicit 0..300 bounds to generic page-number inspector and rejects blank before Number conversion in writer; actual EN/FA 12 invalid/incomplete Enter/Tab scenarios, display12 restored, DB exact before save, template semantic fields exact after save; explicit valid0/300 Undo/Redo and stored. Template font regression 8 invalid and valid6/200; dedicated pageNumber actual 0/300 margin and 250/300 font saved, no native/JS in relevant runs, SQLite healthy. Build0 errors/warnings, Node 144, audit0. Baseline independent layer IDs excluded only from semantic comparison; raw proof unchanged. CI62 V791 three jobs success, second corrective source commit after gate."
+      },
+      "regression": "Actual template margin, template font and dedicated number both languages; Build + 144 Node.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F053-v793-template-number-margin/after-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

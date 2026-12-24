@@ -3,28 +3,28 @@
   "status": "OPEN",
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
-  "current_source_commit": "27b6280926d6eaf0522f7ed71510c38efddd245b",
-  "last_verified_main": "27b6280926d6eaf0522f7ed71510c38efddd245b",
+  "current_source_commit": "e67359c7544f74bf4dfdd9979b8d4b036c7e00d9",
+  "last_verified_main": "e67359c7544f74bf4dfdd9979b8d4b036c7e00d9",
   "counts": {
     "registered_mothers": 20,
-    "registered_microtasks": 227,
-    "examined": 225,
+    "registered_microtasks": 228,
+    "examined": 226,
     "PENDING": 2,
     "IN_PROGRESS": 107,
     "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 115,
+    "VERIFIED": 116,
     "BLOCKED": 3,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
-    "product_findings": 52,
-    "product_fixed": 52,
-    "product_verified": 52,
+    "product_findings": 53,
+    "product_fixed": 53,
+    "product_verified": 53,
     "test_harness_fixes": 65,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
-    "follow_up_microtasks": 27,
+    "follow_up_microtasks": 28,
     "source_quality_fixes": 1
   },
   "parent_status_snapshot": {
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-227 verified; continue inspector coverage",
+  "current_task": "DQA-228 verified; continue inspector coverage",
   "CI": {
     "last_verified_run": 51521027255,
     "last_verified_sha": "c264bfe5104d3be4c6394c9d4427258227c6bb9d",
@@ -53,14 +53,14 @@
     "result": "success",
     "jobs": 3,
     "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51521027255",
-    "corrective_source_commits_since_gate": 1,
+    "corrective_source_commits_since_gate": 2,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
-    "note": "CI62 all three jobs success exact V791; V792 first corrective source commit after gate; final CI remains open."
+    "note": "CI62 all three jobs success exact V791; V793 second corrective source commit after gate; final CI remains open."
   },
   "disk": {
-    "free_bytes": 484519936
+    "free_bytes": 465686528
   },
-  "notes": "Exact V791 template pageNumber fontSize missing bounds in generic inspector: 201→200 and 5→6 persisted in four actual EN/FA independent templates. V792 adds bounds min6 max200 step1 to existing generic template inspector and rejects invalid generic fontSize in writeObjectProperty instead of cap. Dedicated page-number control remains unchanged (6..300); actual 250/300 stored and assigned independently in both locales. Actual four template invalid values with Enter+Tab (8) unchanged DB and visible restoration, save preserves 18, valid 6/200 Undo/Redo then save; protected independent templates. Text size eight invalid with exact revision and valid in both languages, group font size both locales and protected third object, SQLite healthy. Build0 errors/warnings, Node 144, audit0.",
-  "last_checkpoint_utc": "2026-12-24T05:59:44.312521+00:00",
-  "current_version": "V792"
+  "notes": "Exact V792 template pageNumberMargin: blank incorrectly saved 0; out-of-range 301/-1 remained falsely shown though writer rejected persistence. Both EN/FA incl independent untouched baseline. V793 adds explicit 0..300 bounds to generic page-number inspector and rejects blank before Number conversion in writer; actual EN/FA 12 invalid/incomplete Enter/Tab scenarios, display12 restored, DB exact before save, template semantic fields exact after save; explicit valid0/300 Undo/Redo and stored. Template font regression 8 invalid and valid6/200; dedicated pageNumber actual 0/300 margin and 250/300 font saved, no native/JS in relevant runs, SQLite healthy. Build0 errors/warnings, Node 144, audit0. Baseline independent layer IDs excluded only from semantic comparison; raw proof unchanged. CI62 V791 three jobs success, second corrective source commit after gate.",
+  "last_checkpoint_utc": "2026-12-24T06:08:33.147145+00:00",
+  "current_version": "V793"
 }

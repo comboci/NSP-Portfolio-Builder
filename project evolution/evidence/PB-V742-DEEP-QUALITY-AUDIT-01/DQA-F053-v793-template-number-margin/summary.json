@@ -1,0 +1,638 @@
+{
+  "sourceSHA": "e67359c7544f74bf4dfdd9979b8d4b036c7e00d9",
+  "baselineSHA": "27b6280926d6eaf0522f7ed71510c38efddd245b",
+  "version": "V793",
+  "result": "Exact V792 template pageNumberMargin: blank incorrectly saved 0; out-of-range 301/-1 remained falsely shown though writer rejected persistence. Both EN/FA incl independent untouched baseline. V793 adds explicit 0..300 bounds to generic page-number inspector and rejects blank before Number conversion in writer; actual EN/FA 12 invalid/incomplete Enter/Tab scenarios, display12 restored, DB exact before save, template semantic fields exact after save; explicit valid0/300 Undo/Redo and stored. Template font regression 8 invalid and valid6/200; dedicated pageNumber actual 0/300 margin and 250/300 font saved, no native/JS in relevant runs, SQLite healthy. Build0 errors/warnings, Node 144, audit0. Baseline independent layer IDs excluded only from semantic comparison; raw proof unchanged. CI62 V791 three jobs success, second corrective source commit after gate.",
+  "before": [
+    {
+      "locale": "en",
+      "input": "untouched",
+      "semanticDiff": {},
+      "display": "12",
+      "persisted": null
+    },
+    {
+      "locale": "en",
+      "input": "blank",
+      "semanticDiff": {
+        "pageNumberMargin": [
+          null,
+          0
+        ]
+      },
+      "display": "0",
+      "persisted": 0
+    },
+    {
+      "locale": "en",
+      "input": "301",
+      "semanticDiff": {},
+      "display": "301",
+      "persisted": null
+    },
+    {
+      "locale": "en",
+      "input": "-1",
+      "semanticDiff": {},
+      "display": "-1",
+      "persisted": null
+    },
+    {
+      "locale": "fa",
+      "input": "untouched",
+      "semanticDiff": {},
+      "display": "12",
+      "persisted": null
+    },
+    {
+      "locale": "fa",
+      "input": "blank",
+      "semanticDiff": {
+        "pageNumberMargin": [
+          null,
+          0
+        ]
+      },
+      "display": "0",
+      "persisted": 0
+    },
+    {
+      "locale": "fa",
+      "input": "301",
+      "semanticDiff": {},
+      "display": "301",
+      "persisted": null
+    },
+    {
+      "locale": "fa",
+      "input": "-1",
+      "semanticDiff": {},
+      "display": "-1",
+      "persisted": null
+    }
+  ],
+  "template": {
+    "version": "V793",
+    "records": [
+      {
+        "locale": "en",
+        "input": "untouched",
+        "initial": 12.0,
+        "visibleDraft": "12",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": []
+      },
+      {
+        "locale": "en",
+        "input": "blank",
+        "initial": 12.0,
+        "visibleDraft": "",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "en",
+        "input": "301",
+        "initial": 12.0,
+        "visibleDraft": "301",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "en",
+        "input": "-1",
+        "initial": 12.0,
+        "visibleDraft": "-1",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "en",
+        "input": "0",
+        "initial": 12.0,
+        "visibleDraft": "12",
+        "visibleResult": "0",
+        "persistedMargin": 0,
+        "objectUnchanged": false,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page",
+          "pageNumberMargin": 0
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "undoRedoExact": true
+          }
+        ]
+      },
+      {
+        "locale": "fa",
+        "input": "untouched",
+        "initial": 12.0,
+        "visibleDraft": "12",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": []
+      },
+      {
+        "locale": "fa",
+        "input": "blank",
+        "initial": 12.0,
+        "visibleDraft": "",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "fa",
+        "input": "301",
+        "initial": 12.0,
+        "visibleDraft": "301",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "fa",
+        "input": "-1",
+        "initial": 12.0,
+        "visibleDraft": "-1",
+        "visibleResult": "12",
+        "persistedMargin": null,
+        "objectUnchanged": true,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page"
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "fa",
+        "input": "300",
+        "initial": 12.0,
+        "visibleDraft": "12",
+        "visibleResult": "300",
+        "persistedMargin": 300,
+        "objectUnchanged": false,
+        "baselineMargin": null,
+        "objectData": {
+          "type": "pageNumber",
+          "name": "شماره صفحه",
+          "x": 493.16666666666663,
+          "y": 775.9797979797979,
+          "w": 62,
+          "h": 32,
+          "text": "",
+          "fontSize": 18,
+          "fontFamily": "",
+          "textAlign": "center",
+          "direction": "rtl",
+          "color": "#152638",
+          "colorSource": "template",
+          "background": "transparent",
+          "locked": false,
+          "visible": true,
+          "showOnFirstPage": false,
+          "once": false,
+          "layerId": "default",
+          "layerOrigin": "page",
+          "pageNumberMargin": 300
+        },
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "undoRedoExact": true
+          }
+        ]
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "font": {
+    "version": "V793",
+    "records": [
+      {
+        "locale": "en",
+        "invalid": "201",
+        "initial": 18.0,
+        "visibleResult": "18",
+        "persistedFontSize": 18,
+        "unchanged": true,
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "en",
+        "invalid": "5",
+        "initial": 18.0,
+        "visibleResult": "18",
+        "persistedFontSize": 18,
+        "unchanged": true,
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "en",
+        "explicit": "6",
+        "initial": 18.0,
+        "visibleResult": "6",
+        "persistedFontSize": 6,
+        "unchanged": false,
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "undoRedoExact": true
+          }
+        ]
+      },
+      {
+        "locale": "fa",
+        "invalid": "201",
+        "initial": 18.0,
+        "visibleResult": "18",
+        "persistedFontSize": 18,
+        "unchanged": true,
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "fa",
+        "invalid": "5",
+        "initial": 18.0,
+        "visibleResult": "18",
+        "persistedFontSize": 18,
+        "unchanged": true,
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "mode": "enter",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          },
+          {
+            "mode": "tab",
+            "visibleRestored": true,
+            "dbUnchanged": true
+          }
+        ]
+      },
+      {
+        "locale": "fa",
+        "explicit": "200",
+        "initial": 18.0,
+        "visibleResult": "200",
+        "persistedFontSize": 200,
+        "unchanged": false,
+        "protectedTemplatesExact": true,
+        "draftProof": [
+          {
+            "undoRedoExact": true
+          }
+        ]
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "dedicated": {
+    "version": "V793",
+    "records": [
+      {
+        "locale": "fa",
+        "validFontSize": 250,
+        "validMargin": 0,
+        "persistedExact": true,
+        "assignedExact": true,
+        "id": "37d73506-fe67-45a4-b1da-8d4e0bd2b374"
+      },
+      {
+        "locale": "en",
+        "validFontSize": 300,
+        "validMargin": 300,
+        "persistedExact": true,
+        "assignedExact": true,
+        "id": "0465424f-21c2-41ef-af82-9975f2bf1c57"
+      }
+    ],
+    "nativeDialogs": []
+  }
+}
