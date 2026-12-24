@@ -1,0 +1,48 @@
+{
+  "version": "V815",
+  "rows": [
+    {
+      "case": "save-committed-response-lost",
+      "serverCommitObserved": true,
+      "revisionExactlyOne": true,
+      "unsavedTextPreserved": true,
+      "recoveryRequired": true,
+      "exportedDraftHash": "73d4b974d60f18d0409b9ea1aaa7ef9407f2adfd9807ce5ac9ebe278dc21333a",
+      "reopenCommittedExact": true,
+      "aborted": [
+        {
+          "route": "/api/v1/pages",
+          "committedHTTP": 200,
+          "body": {
+            "revision": 5
+          }
+        }
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "nativeDialogs": [
+    {
+      "type": "beforeunload",
+      "message": "",
+      "default": ""
+    }
+  ],
+  "writes": [
+    {
+      "url": "/api/v1/workspace",
+      "status": 200,
+      "method": "PUT"
+    },
+    {
+      "url": "/api/v1/pages",
+      "status": 200,
+      "method": "PUT"
+    },
+    {
+      "url": "/api/v1/pages",
+      "status": 200,
+      "method": "PUT"
+    }
+  ]
+}

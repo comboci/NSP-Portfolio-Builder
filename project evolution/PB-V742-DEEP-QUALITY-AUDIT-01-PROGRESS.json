@@ -20,7 +20,7 @@
     "product_findings": 77,
     "product_fixed": 77,
     "product_verified": 77,
-    "test_harness_fixes": 90,
+    "test_harness_fixes": 93,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-104/105 real browser interrupted-save and reload recovery",
+  "current_task": "DQA-104/105 Persian and cancellation branches of browser recovery",
   "CI": {
     "last_verified_run": 51569640514,
     "last_verified_sha": "ee3defd570b4bd2e284b2db28616f58c53e01b33",
@@ -61,9 +61,9 @@
     "status": "success"
   },
   "disk": {
-    "free_bytes": 7729229824
+    "free_bytes": 7712796672
   },
-  "notes": "Exact V815 actual isolated HTTP concurrent writes and real browser reload. Three independent races each at same base revision: exactly one HTTP200, second HTTP409; revision increments exactly once, losing image hash absent from asset table, repeated stale request remains 409 with exact unchanged SQLite, browser renders only winner after reload. Integrity check ok, no unhandled errors/native dialogs. CI #68 exact source succeeded all three jobs. No new product change. Broader concurrent editing/disconnect/fault scenarios remain open.",
-  "last_checkpoint_utc": "2026-12-24T12:41:44.200685+00:00",
+  "notes": "Exact V815 actual Chromium paired network fault scenarios. Before-server route abort: SQLite exact during fault; visible unsaved text, recovery required; real two-step Ant confirmation with downloaded JSON containing exact unsaved text; browser beforeunload accepted only after export and both confirmations; reload automatically opens active designer with prior exact persisted page. Commit-before-response-loss: route.fetch receives actual HTTP200 revision5, then browser response withheld; SQLite confirms exactly one revision, edited text, no duplicate; same recovery/export safeguards and reopen exact committed page with same revision. Both no unhandled page error; only genuine beforeunload. Initial harness attempts expected ordinary error, dismissed legitimate browser protection, or unnecessarily navigated away after active designer reopened; harness corrections retained, no product defect counted. Scope English browser; Persian and close-window/cancel alternatives remain open.",
+  "last_checkpoint_utc": "2026-12-24T12:49:26.764563+00:00",
   "current_version": "V815"
 }
