@@ -289,7 +289,9 @@
       // never plan or persist other staged settings after that rejection.
       const rejected=[...panel.querySelectorAll('[data-pb-layout-invalid]')];
       if(rejected.length){
-        rejected.forEach(field=>delete field.dataset.pbLayoutInvalid);
+        // Do not consume the rejection on the first click: a double-click
+        // would otherwise commit other staged fields using the restored value.
+        // The numeric editor clears this marker only after a valid edit.
         if(result)result.textContent=V.ui?.recoveryText?.('تنظیم Auto Layout معتبر نیست.','Invalid Auto Layout setting.')||'تنظیم Auto Layout معتبر نیست.';
         return;
       }
