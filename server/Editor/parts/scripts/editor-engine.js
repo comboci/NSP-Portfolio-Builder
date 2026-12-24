@@ -477,7 +477,8 @@
       }
     }
     const before=objectSnapshot(c);
-    before.__v96Title=(operation==='distributeX'||operation==='distributeY'?'فاصله‌گذاری':'تراز')+' '+proposed.size+' عنصر';
+    const distributing=operation==='distributeX'||operation==='distributeY';
+    before.__v96Title=Object.freeze({action:distributing?'distribute':'align',description:(distributing?'فاصله‌گذاری':'تراز')+' '+proposed.size+' عنصر',count:proposed.size,name:''});
     for(const value of proposed.values())if(!writeObjectValues(c,value.object,{x:value.x,y:value.y})){
       restoreObjects(c,before);return false;
     }

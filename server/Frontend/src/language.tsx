@@ -2536,9 +2536,10 @@ function translateTools(host:HTMLElement,en:boolean){
    if(el.matches('.v91-history-index')&&/^\d+$/.test(label))return numberFormat.format(Number(label));
    if(action==='multi-property'&&fieldKey&&fieldLabel&&Object.hasOwn(multiFieldEnglish,fieldKey))
     return (en?'Group edit · ':'ویرایش گروهی · ')+multiPropertyCaption(fieldKey,fieldLabel,en);
-   if(action==='smart-duplicate'&&items&&/^\d+$/.test(items)&&Number.isSafeInteger(Number(items))){
-    const n=Number(items),count=numberFormat.format(n);
-    return en?'Smart duplicate · '+count+(n===1?' object':' objects'):'تکثیر هوشمند '+count+' عنصر';
+   const countedActions:Readonly<Record<string,readonly [string,string]>>={'smart-duplicate':['Smart duplicate','تکثیر هوشمند'],align:['Align','تراز'],distribute:['Distribute','فاصله‌گذاری']};
+   if(action&&Object.hasOwn(countedActions,action)&&items&&/^\d+$/.test(items)&&Number.isSafeInteger(Number(items))){
+    const n=Number(items),count=numberFormat.format(n),[enTitle,faTitle]=countedActions[action];
+    return en?enTitle+' · '+count+(n===1?' object':' objects'):faTitle+' '+count+' عنصر';
    }
    if(!en){
     if(el.hasAttribute('data-pb-history-label')&&label==='تغییر جهت صفحه (Portrait / Landscape)')return 'تغییر حالت کاغذ (عمودی / افقی)';
