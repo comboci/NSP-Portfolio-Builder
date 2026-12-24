@@ -448,7 +448,7 @@
       out+=numberPick('Position','pageNumberPosition',[['free','Free / existing'],['top-left','Top Left'],['top-center','Top Center'],['top-right','Top Right'],['bottom-left','Bottom Left'],['bottom-center','Bottom Center'],['bottom-right','Bottom Right']],o.pageNumberPosition||'free');
       out+=numberPick('Shape','pageNumberShape',Object.entries(v20PageNumberShapes),o.pageNumberShape||'plain');
       out+=input('Shape Color','pageNumberShapeColor',o.pageNumberShapeColor||'#202020','color');
-      out+=input('Edge Margin (px)','pageNumberMargin',o.pageNumberMargin??12,'number');
+      out+=input('Edge Margin (px)','pageNumberMargin',o.pageNumberMargin??12,'number','min="0" max="300" step="1"');
       out+='<label>چینش افقی</label><select data-v13-property="textAlign" '+disabled+'>'+[['right','راست'],['center','وسط'],['left','چپ']].map(([value,title])=>'<option value="'+value+'" '+((o.textAlign||'center')===value?'selected':'')+'>'+title+'</option>').join('')+'</select>';
     }else if(o.type==='image'){
       out+=V.nsp?.imagePanel(o,off)||'';out+=V.media.properties(o,off);

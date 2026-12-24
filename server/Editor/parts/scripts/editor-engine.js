@@ -2380,7 +2380,7 @@
       if(o.type!=='pageNumber'||!ownObject(c,o))return false;
       const choices={pageNumberDigits:['en','fa'],pageNumberShape:Object.keys(v20PageNumberShapes),pageNumberPosition:['free','top-left','top-center','top-right','bottom-left','bottom-center','bottom-right']};
       if(choices[k]&&!choices[k].includes(value))return false;
-      if(k==='pageNumberMargin'){value=Number(value);if(!Number.isFinite(value)||value<0||value>300)return false;}
+      if(k==='pageNumberMargin'){if(value==null||typeof value==='string'&&!value.trim())return false;value=Number(value);if(!Number.isFinite(value)||value<0||value>300)return false;}
       if(k==='pageNumberShapeColor'&&!/^#[0-9a-f]{6}$/i.test(value))return false;
       const patch={[k]:value};
       if(k==='pageNumberShape'&&v20PageNumberFillShape(value)&&!v20PageNumberFillShape(o.pageNumberShape)){
