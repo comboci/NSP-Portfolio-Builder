@@ -1,0 +1,196 @@
+{
+  "sourceSHA": "33112dcc2447acc83b388a5956684ed7b0f2b9ab",
+  "baselineSHA": "8f7282c672ff5b4cba73732302e36d688bccd1b8",
+  "version": "V787",
+  "result": "Exact V786 single opacity 150/-10 silently clamped to100/0 and changed page revision (10→13 and 15→16). V787 extends validated typed draft to single numeric effects only, commits once on Enter/blur, immediate valid steps preserved. Actual 8 invalid combinations both languages and Enter/Tab, exact page revision and data during/after draft, visible 42 restored; 4 explicit 0/100 controls Undo/Redo, immediate arrow step 43→42, protected project and SQLite integrity. F045 shadow focus/blur six fields, positive12/zero Undo; F046 group invalid/valid regression both locales passed. No JS/native; Build0 errors/warnings, Node144, audit0. CI61 success exact V786; one corrective source commit now, final release CI open.",
+  "single": {
+    "version": "V787",
+    "records": [
+      {
+        "locale": "en",
+        "invalid": "150",
+        "mode": "enter",
+        "visibleRestored": true,
+        "pageRevision": 10,
+        "unchanged": true
+      },
+      {
+        "locale": "en",
+        "invalid": "150",
+        "mode": "tab",
+        "visibleRestored": true,
+        "pageRevision": 10,
+        "unchanged": true
+      },
+      {
+        "locale": "en",
+        "invalid": "-10",
+        "mode": "enter",
+        "visibleRestored": true,
+        "pageRevision": 10,
+        "unchanged": true
+      },
+      {
+        "locale": "en",
+        "invalid": "-10",
+        "mode": "tab",
+        "visibleRestored": true,
+        "pageRevision": 10,
+        "unchanged": true
+      },
+      {
+        "locale": "en",
+        "explicit": 0,
+        "undoRedoExact": true
+      },
+      {
+        "locale": "en",
+        "explicit": 100,
+        "undoRedoExact": true
+      },
+      {
+        "locale": "en",
+        "arrowStepImmediate": true,
+        "protectedExact": true
+      },
+      {
+        "locale": "fa",
+        "invalid": "150",
+        "mode": "enter",
+        "visibleRestored": true,
+        "pageRevision": 20,
+        "unchanged": true
+      },
+      {
+        "locale": "fa",
+        "invalid": "150",
+        "mode": "tab",
+        "visibleRestored": true,
+        "pageRevision": 20,
+        "unchanged": true
+      },
+      {
+        "locale": "fa",
+        "invalid": "-10",
+        "mode": "enter",
+        "visibleRestored": true,
+        "pageRevision": 20,
+        "unchanged": true
+      },
+      {
+        "locale": "fa",
+        "invalid": "-10",
+        "mode": "tab",
+        "visibleRestored": true,
+        "pageRevision": 20,
+        "unchanged": true
+      },
+      {
+        "locale": "fa",
+        "explicit": 0,
+        "undoRedoExact": true
+      },
+      {
+        "locale": "fa",
+        "explicit": 100,
+        "undoRedoExact": true
+      },
+      {
+        "locale": "fa",
+        "arrowStepImmediate": true,
+        "protectedExact": true
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "shadow": {
+    "version": "V787",
+    "records": [
+      {
+        "locale": "en",
+        "untouchedFields": [
+          "shadowX",
+          "shadowY",
+          "shadowBlur",
+          "shadowStrength",
+          "borderWidth",
+          "cornerRadius"
+        ],
+        "focusBlurExact": true,
+        "positive": 12,
+        "explicitZero": 0,
+        "undoExact": true,
+        "protectedExact": true
+      },
+      {
+        "locale": "fa",
+        "untouchedFields": [
+          "shadowX",
+          "shadowY",
+          "shadowBlur",
+          "shadowStrength",
+          "borderWidth",
+          "cornerRadius"
+        ],
+        "focusBlurExact": true,
+        "positive": 12,
+        "explicitZero": 0,
+        "undoExact": true,
+        "protectedExact": true
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "group": {
+    "version": "V787",
+    "records": [
+      {
+        "locale": "fa",
+        "blankExact": true,
+        "raw": "150",
+        "hidden": {
+          "value": "",
+          "max": "100",
+          "min": "0",
+          "valid": true
+        },
+        "invalidInputUnchanged": true,
+        "invalidCommittedValues": [
+          0.2,
+          0.42
+        ],
+        "explicit": 0,
+        "undoRedoExact": true,
+        "unselectedExact": true
+      },
+      {
+        "locale": "en",
+        "blankExact": true,
+        "raw": "-10",
+        "hidden": {
+          "value": "",
+          "max": "100",
+          "min": "0",
+          "valid": true
+        },
+        "invalidInputUnchanged": true,
+        "invalidCommittedValues": [
+          0.2,
+          0.42
+        ],
+        "explicit": 100,
+        "undoRedoExact": true,
+        "unselectedExact": true
+      }
+    ],
+    "selected": [
+      "318f75f7-320f-4a47-804a-f968fc9d7a8c",
+      "137caeb2-c73a-43bc-9fd4-95ff8743ebdf"
+    ],
+    "unselected": "e4cffe9f-dd9d-4af4-b564-f73c5e54f2d0",
+    "pageErrors": [],
+    "nativeDialogs": []
+  }
+}

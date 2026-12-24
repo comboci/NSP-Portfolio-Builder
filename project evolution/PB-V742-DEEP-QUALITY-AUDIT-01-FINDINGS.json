@@ -1634,6 +1634,39 @@
         "result": "Exact V785 group opacity 150/-10 silently clamped to100/0 and changed both selected objects. V786 initial candidates rejected storage mutation but Tab-only retained stale visible100. Final V786 isolates actual typed draft, disables group automatic blur clamping, generation-guards stale callbacks and resets only rejected input. Actual 8 cases (both locales, both invalid bounds, Enter/Tab) reject with localized toast, restore mixed blank, exact PageRevision and page payload, no unintended history. 4 explicit 0/100 positive controls with Undo/Redo, actual width550 geometry rejection and recovery210/260, group keyboard step ±0.1 and Undo, protected third/project and SQLite integrity. No JS/native. Build 0 errors/warnings, Node 144 PASS, audit zero. Fifth-commit official CI61 exact source in progress, not final-release acceptance."
       },
       "regression": "12 actual cross controls, width and step both languages, protected project and SQLite, Build and 144 Node."
+    },
+    {
+      "id": "DQA-F047",
+      "related_tasks": [
+        "DQA-052",
+        "DQA-058",
+        "DQA-222"
+      ],
+      "version": "V786",
+      "source_sha": "8f7282c672ff5b4cba73732302e36d688bccd1b8",
+      "file_line": [
+        "server/Frontend/src/legacy-surface.tsx:253-272",
+        "server/Editor/parts/scripts/editor-engine.js:3545-3550"
+      ],
+      "expected": "Invalid typed effect does not mutate document or revision; valid bounds and steps still work.",
+      "observed": "Single opacity150→100 and -10→0 silently changed data and page revision.",
+      "root_cause": "Single numeric effect hook forwards partial typed values to live persistent handler and Ant flush clamps invalid input.",
+      "reproduction": "One shape opacity42, type150 EN or -10 FA, Enter/Tab.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F047-v787-single-effect-range/before-single-opacity-proof.json",
+      "repair_description": "Reuse isolated validated draft for typed single effects, commit once after valid input, preserve immediate discrete step.",
+      "fix_commit_sha": "33112dcc2447acc83b388a5956684ed7b0f2b9ab",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V787",
+        "sha": "33112dcc2447acc83b388a5956684ed7b0f2b9ab",
+        "result": "Exact V786 single opacity 150/-10 silently clamped to100/0 and changed page revision (10→13 and 15→16). V787 extends validated typed draft to single numeric effects only, commits once on Enter/blur, immediate valid steps preserved. Actual 8 invalid combinations both languages and Enter/Tab, exact page revision and data during/after draft, visible 42 restored; 4 explicit 0/100 controls Undo/Redo, immediate arrow step 43→42, protected project and SQLite integrity. F045 shadow focus/blur six fields, positive12/zero Undo; F046 group invalid/valid regression both locales passed. No JS/native; Build0 errors/warnings, Node144, audit0. CI61 success exact V786; one corrective source commit now, final release CI open."
+      },
+      "regression": "14 actual single records, shadow focus and group opacity, Build and 144 Node.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F047-v787-single-effect-range/after-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
