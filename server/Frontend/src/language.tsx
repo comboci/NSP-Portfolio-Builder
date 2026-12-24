@@ -2531,7 +2531,7 @@ function translateTools(host:HTMLElement,en:boolean){
    if(Number.isSafeInteger(n))return imageCountFormat.format(n)+(en?(n===1?' image':' images'):' تصویر')+(selected?(en?' selected':' انتخاب‌شده'):'');
   }
   if(el instanceof HTMLElement&&el.matches(historyChrome)){
-   const {pbHistoryScope:scope,pbHistoryApplied:applied,pbHistoryRedo:redo,pbHistoryAction:action,pbHistoryItems:items,pbHistoryName:name}=el.dataset;
+   const {pbHistoryScope:scope,pbHistoryApplied:applied,pbHistoryRedo:redo,pbHistoryAction:action,pbHistoryItems:items,pbHistoryName:name,pbHistoryNameEn:nameEn}=el.dataset;
    const numberFormat=new Intl.NumberFormat(en?'en':'fa-IR',{useGrouping:false});
    if(el.matches('.v91-history-index')&&/^\d+$/.test(label))return numberFormat.format(Number(label));
    if(!en){
@@ -2545,8 +2545,8 @@ function translateTools(host:HTMLElement,en:boolean){
    if(action&&Object.hasOwn(verbs,action)&&items&&/^\d+$/.test(items))
     return verbs[action]+' '+(items==='1'?(action==='add'&&el.dataset.pbHistoryGeneratedText==='1'?'text':
       action==='add'&&el.dataset.pbHistoryGeneratedBuiltin==='shape'?'rectangle':
-      action==='add'&&el.dataset.pbHistoryGeneratedBuiltin==='line'?'line':name||'object'):items+' objects');
-   const labels:Readonly<Record<string,string>>={'آغاز تاریخچه':'Start of history','چسباندن با حفظ هندسه':'Paste preserving geometry','تغییر لایه‌ها':'Change layers','تغییر ترتیب عناصر':'Reorder objects','تغییر جهت صفحه (Portrait / Landscape)':'Change paper orientation','تغییر اندازه کاغذ':'Change paper size','تغییر جهت نوشتار صفحه':'Change page direction','تغییر پس‌زمینه صفحه':'Change page background','تغییر تنظیمات صفحه':'Change page settings','تغییر عنوان صفحه':'Rename page','تغییر خطوط راهنمای صفحه':'Change page guides','ویرایش ویژگی‌ها یا ارث‌بری':'Edit properties or inheritance'};
+      action==='add'&&el.dataset.pbHistoryGeneratedBuiltin==='line'?'line':nameEn||name||'object'):items+' objects');
+   const labels:Readonly<Record<string,string>>={'آغاز تاریخچه':'Start of history','تغییر اندازهٔ گروه':'Resize group','چرخش انتخاب':'Rotate selection','چسباندن با حفظ هندسه':'Paste preserving geometry','تغییر لایه‌ها':'Change layers','تغییر ترتیب عناصر':'Reorder objects','تغییر جهت صفحه (Portrait / Landscape)':'Change paper orientation','تغییر اندازه کاغذ':'Change paper size','تغییر جهت نوشتار صفحه':'Change page direction','تغییر پس‌زمینه صفحه':'Change page background','تغییر تنظیمات صفحه':'Change page settings','تغییر عنوان صفحه':'Rename page','تغییر خطوط راهنمای صفحه':'Change page guides','ویرایش ویژگی‌ها یا ارث‌بری':'Edit properties or inheritance'};
    if(Object.hasOwn(labels,label))return labels[label];
    const fallback=/^تغییر (آینده )?(\d+)$/.exec(label);
    if(fallback)return (fallback[1]?'Future change ':'Change ')+fallback[2];

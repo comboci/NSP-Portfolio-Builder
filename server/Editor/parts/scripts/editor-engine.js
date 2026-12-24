@@ -761,7 +761,9 @@
   function v91HistoryTitle(before,after) {
     const a=before.objects||[],b=after.objects||[],oldIds=new Set(a.map(o=>o.id)),newIds=new Set(b.map(o=>o.id));
     const added=b.filter(o=>!oldIds.has(o.id)),removed=a.filter(o=>!newIds.has(o.id));
-    const accepted=(action,description,items)=>Object.freeze({action,description,count:items.length,name:items.length===1?String(items[0].name||''):''});
+    const accepted=(action,description,items)=>Object.freeze({action,description,count:items.length,name:items.length===1?String(items[0].name||''):'',
+      // Only a verified ID-bound system name gets a localized alias in session history.
+      nameEn:items.length===1?(pbGeneratedTextNameEn(items[0])||pbGeneratedBuiltinNameEn(items[0])):''});
     if(added.length)return accepted('add','افزودن '+(added.length===1?(added[0].name||'عنصر'):added.length+' عنصر'),added);
     if(removed.length)return accepted('remove','حذف '+(removed.length===1?(removed[0].name||'عنصر'):removed.length+' عنصر'),removed);
     if(JSON.stringify(before.layers)!==JSON.stringify(after.layers)||JSON.stringify(before.layerOrder)!==JSON.stringify(after.layerOrder))return 'تغییر لایه‌ها';
@@ -784,7 +786,7 @@
       .concat(h.future.slice().reverse().map((s,i)=>s.__v91Transition||'تغییر آینده '+(i+1)));
     const items=['آغاز تاریخچه'].concat(labels);
     const stageLabel=entry=>typeof entry==='string'?'<span data-pb-history-label>'+html(entry)+'</span>':
-      '<span data-pb-history-action="'+html(entry.action)+'" data-pb-history-items="'+entry.count+'" data-pb-history-name="'+html(entry.name)+'"'+(entry.generatedText?' data-pb-history-generated-text="1"':'')+(entry.generatedBuiltin?' data-pb-history-generated-builtin="'+html(entry.generatedBuiltin)+'"':'')+'>'+html(entry.description)+'</span>';
+      '<span data-pb-history-action="'+html(entry.action)+'" data-pb-history-items="'+entry.count+'" data-pb-history-name="'+html(entry.name)+'"'+(entry.nameEn?' data-pb-history-name-en="'+html(entry.nameEn)+'"':'')+(entry.generatedText?' data-pb-history-generated-text="1"':'')+(entry.generatedBuiltin?' data-pb-history-generated-builtin="'+html(entry.generatedBuiltin)+'"':'')+'>'+html(entry.description)+'</span>';
     return '<p class="v91-history-info" data-pb-history-scope="'+html(c.type)+'">تاریخچهٔ همین '+html(label(c.type))+' فقط تا پایان جلسهٔ جاری نگهداری می‌شود. ۱۰۰ تغییر اخیر؛ Zoom و Pan ثبت نمی‌شوند.</p>'+
       '<p class="v91-history-count" data-pb-history-applied="'+current+'" data-pb-history-redo="'+h.future.length+'">'+current+' مرحله انجام‌شده · '+h.future.length+' مرحله قابل انجام دوباره</p>'+
       '<ol class="v91-history-list">'+items.map((name,index)=>'<li><button type="button" class="v91-history-step'+(index===current?' is-current':'')+(index>current?' is-future':'')+
