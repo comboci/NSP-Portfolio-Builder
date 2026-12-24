@@ -3,28 +3,28 @@
   "status": "OPEN",
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
-  "current_source_commit": "b871086aa12c7aeb9e9398e60cebdb5d19f4c974",
-  "last_verified_main": "b871086aa12c7aeb9e9398e60cebdb5d19f4c974",
+  "current_source_commit": "71ed60a79e686c4df0383e3fadd9ab5eb28ec610",
+  "last_verified_main": "71ed60a79e686c4df0383e3fadd9ab5eb28ec610",
   "counts": {
     "registered_mothers": 20,
-    "registered_microtasks": 248,
-    "examined": 246,
+    "registered_microtasks": 249,
+    "examined": 247,
     "PENDING": 2,
     "IN_PROGRESS": 107,
     "REPRODUCED": 1,
     "FIXED": 0,
-    "VERIFIED": 135,
+    "VERIFIED": 136,
     "BLOCKED": 3,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
-    "product_findings": 73,
-    "product_fixed": 72,
-    "product_verified": 72,
+    "product_findings": 74,
+    "product_fixed": 73,
+    "product_verified": 73,
     "test_harness_fixes": 83,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
-    "follow_up_microtasks": 48,
+    "follow_up_microtasks": 49,
     "source_quality_fixes": 1
   },
   "parent_status_snapshot": {
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-248/F073 reproduced; verify persistent invalid-field feedback",
+  "current_task": "DQA-249/F074 reproduced; complete Persian Auto Layout errors",
   "CI": {
     "last_verified_run": 51569640514,
     "last_verified_sha": "ee3defd570b4bd2e284b2db28616f58c53e01b33",
@@ -53,16 +53,17 @@
     "result": "success",
     "jobs": 3,
     "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51569640514",
-    "corrective_source_commits_since_gate": 5,
+    "corrective_source_commits_since_gate": 1,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
-    "note": "CI67 exact V810 source in progress, no final conclusion yet.",
+    "note": "CI67 exact V810 all three jobs successful. V811 first correction after gate.",
     "run_id": 51577042047,
-    "sha": "b871086aa12c7aeb9e9398e60cebdb5d19f4c974"
+    "sha": "b871086aa12c7aeb9e9398e60cebdb5d19f4c974",
+    "status": "success"
   },
   "disk": {
-    "free_bytes": 9198977024
+    "free_bytes": 8846000128
   },
-  "notes": "V808 real History displayed hybrid untranslated Auto Layout labels. V810 structured session-only actions and localized labels; EN→FA→EN plus exact Undo/Redo (5 rows), member limits (16), columns (46), explicit field correction and blank padding (2). Total 69 final actual rows successful, no page errors or native dialogs; Build0 Node134/native10/audit0. Initial columns lane retained a prior intended invalid-field marker; isolated V809/V810 blank padding comparison and explicit user correction prove blank accepted when valid, atomic guard retained. CI67 requested on exact source and in progress, not PASS. V810 real rejected columnGap input reverted display to previous 8.0, retained guard and blocked retry, but aria-invalid and aria-describedby absent and no persistent field-level indicator. EN/FA reproduction in recovery log/screens. This is separate product UX/accessibility finding, still open.",
-  "last_checkpoint_utc": "2026-12-24T11:39:38.639268+00:00",
-  "current_version": "V810"
+  "notes": "V810 existing rejected field displayed prior value without persistent visible or accessible indication. V811 exact source adds Ant status and localized compact hint with aria-invalid/aria-describedby; stable hint geometry prevents pointer target moving during blur. First unpushed draft introduced a direct-Apply miss (rejected atomic but result empty); retained failure and fixed layout reservation. Final exact V811 browser 73 rows: 2 single correction with locale switch, 4 multi-field EN/FA at 1920 and 1366, 16 limits, 46 columns, 5 history. Multi-field correction clears only corrected input, no write until both repaired, final revision +1, Tab exits. Build0 Node134/native10/audit0. CI67 exact V810 passed all three jobs; V811 first corrective source after gate, not claiming CI on V811. Exact V811 Persian invalid grid command banner still renders mixed-language text تنظیم Auto Layout معتبر نیست. in actual Chromium; visible source recovery branch in editor-inspector.js and workspace-model.js errors/translation dictionary. Existing separate localization finding, not caused by V811. Must use Persian display terminology without changing technical fields or guard.",
+  "last_checkpoint_utc": "2026-12-24T11:50:34.460191+00:00",
+  "current_version": "V811"
 }

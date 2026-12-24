@@ -2548,11 +2548,47 @@
       "severity": "MEDIUM",
       "priority": "HIGH",
       "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F072-v810-layout-history/recovery-run.log",
+      "repair_description": "Visible localized field-specific Ant validation; aria-invalid, aria-describedby; stable compact reserved hint geometry; unchanged atomic guards.",
+      "fix_commit_sha": "71ed60a79e686c4df0383e3fadd9ab5eb28ec610",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V811",
+        "sha": "71ed60a79e686c4df0383e3fadd9ab5eb28ec610",
+        "result": "V810 existing rejected field displayed prior value without persistent visible or accessible indication. V811 exact source adds Ant status and localized compact hint with aria-invalid/aria-describedby; stable hint geometry prevents pointer target moving during blur. First unpushed draft introduced a direct-Apply miss (rejected atomic but result empty); retained failure and fixed layout reservation. Final exact V811 browser 73 rows: 2 single correction with locale switch, 4 multi-field EN/FA at 1920 and 1366, 16 limits, 46 columns, 5 history. Multi-field correction clears only corrected input, no write until both repaired, final revision +1, Tab exits. Build0 Node134/native10/audit0. CI67 exact V810 passed all three jobs; V811 first corrective source after gate, not claiming CI on V811."
+      },
+      "regression": "V810 existing rejected field displayed prior value without persistent visible or accessible indication. V811 exact source adds Ant status and localized compact hint with aria-invalid/aria-describedby; stable hint geometry prevents pointer target moving during blur. First unpushed draft introduced a direct-Apply miss (rejected atomic but result empty); retained failure and fixed layout reservation. Final exact V811 browser 73 rows: 2 single correction with locale switch, 4 multi-field EN/FA at 1920 and 1366, 16 limits, 46 columns, 5 history. Multi-field correction clears only corrected input, no write until both repaired, final revision +1, Tab exits. Build0 Node134/native10/audit0. CI67 exact V810 passed all three jobs; V811 first corrective source after gate, not claiming CI on V811.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F072-v810-layout-history/recovery-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F074",
+      "related_tasks": [
+        "DQA-014",
+        "DQA-015",
+        "DQA-058",
+        "DQA-018",
+        "DQA-020",
+        "DQA-249"
+      ],
+      "version": "V811",
+      "source_sha": "71ed60a79e686c4df0383e3fadd9ab5eb28ec610",
+      "file_line": [
+        "server/Editor/parts/fragments/editor-inspector.js:295,323",
+        "server/Editor/parts/fragments/workspace-model.js:75",
+        "server/Frontend/src/editor-messages.ts:274"
+      ],
+      "expected": "Completely localized Persian error status including Auto Layout terminology.",
+      "observed": "Exact V811 Persian invalid grid command banner still renders mixed-language text تنظیم Auto Layout معتبر نیست. in actual Chromium; visible source recovery branch in editor-inspector.js and workspace-model.js errors/translation dictionary. Existing separate localization finding, not caused by V811. Must use Persian display terminology without changing technical fields or guard.",
+      "root_cause": "Mixed-language legacy user-facing string passed as Persian recovery message.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F073-v811-layout-error-visibility/columns-autolayout-columns-proof.json",
       "repair_description": null,
       "fix_commit_sha": null,
       "retest": null,
       "regression": null,
-      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F072-v810-layout-history/recovery-test.py",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F073-v811-layout-error-visibility/columns-test.py",
       "category": "PRODUCT_BUG",
       "status": "REPRODUCED"
     }
