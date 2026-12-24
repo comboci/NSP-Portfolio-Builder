@@ -1968,6 +1968,40 @@
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/PB-DOCK-VS-01-v794/overlay-focus-test.py",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F057",
+      "related_tasks": [
+        "DQA-052",
+        "DQA-058",
+        "DQA-060",
+        "DQA-232"
+      ],
+      "version": "V794",
+      "source_sha": "a1fca64db8bb4e8485e079a527d7cc2a48ef9a0e",
+      "file_line": [
+        "server/Frontend/src/legacy-surface.tsx:254",
+        "server/Editor/parts/scripts/editor-engine.js:2925"
+      ],
+      "expected": "Invalid paragraph draft cannot silently clamp or commit other staged fields; localized warning and prior value retained. Valid values and explicit zero remain functional.",
+      "observed": "Six invalid fields silently clamped and stored rather than rejected; blank no warning.",
+      "root_cause": "Non-bounded legacy Ant numeric mirror default changeOnBlur clamps values; paragraph Apply read clamped hidden originals.",
+      "reproduction": "Create text, open Typography; valid values 5/2/20, then enter 31/-3/101 respectively and Apply.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F057-v795-typography/before-typography-proof.json",
+      "repair_description": "Use bounded draft commit path for paragraph controls; mark invalid draft and reject full pending Apply before serialization.",
+      "fix_commit_sha": "8a8fe130bdaad28fff638fce8101dad305f71433",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V795",
+        "sha": "8a8fe130bdaad28fff638fce8101dad305f71433",
+        "result": "Exact V794 EN/FA six actual silent clamp mutations: wordSpacing31->30 (old5), latinTracking -3->-2 (old2), baselineStep101->100 (old20), blank preserved without warning. V795 bounded paragraph controls use staged invalid guard in Ant numeric mirror, reject entire Apply (including another valid draft), restore old value and localized warning; 24 invalid/blank Apply/Enter actual EN/FA exact SQLite/object, six valid bounds/zero and Undo/Redo exact. Group-font regression EN/FA (blank, invalid, valid recovery, Undo, same value no history, unselected exact) and ten template page-number margin cases, no JS/native. Build0, Node144, audit0. CI63 exact V794 success; one corrective source since gate."
+      },
+      "regression": "Exact V794 EN/FA six actual silent clamp mutations: wordSpacing31->30 (old5), latinTracking -3->-2 (old2), baselineStep101->100 (old20), blank preserved without warning. V795 bounded paragraph controls use staged invalid guard in Ant numeric mirror, reject entire Apply (including another valid draft), restore old value and localized warning; 24 invalid/blank Apply/Enter actual EN/FA exact SQLite/object, six valid bounds/zero and Undo/Redo exact. Group-font regression EN/FA (blank, invalid, valid recovery, Undo, same value no history, unselected exact) and ten template page-number margin cases, no JS/native. Build0, Node144, audit0. CI63 exact V794 success; one corrective source since gate.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F057-v795-typography/after-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
