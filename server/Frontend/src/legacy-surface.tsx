@@ -251,7 +251,8 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    keyboard(event);
   };
   const singleEffect=node.hasAttribute('data-v103-effect-number');
-  const singleBounded=node.hasAttribute('data-v13-property')&&(node.min!==''||node.max!=='');
+  const paragraphNumber=node.hasAttribute('data-ge07-paragraph')&&(node.min!==''||node.max!=='');
+  const singleBounded=(node.hasAttribute('data-v13-property')||paragraphNumber)&&(node.min!==''||node.max!=='');
   const grouped=node.hasAttribute('data-v13-multi-property')||singleEffect||singleBounded;
 
   const groupInput=(raw:string)=>{if(groupNumberGeneration.current===groupNumberReset)groupNumberDraft.current={node,raw,dirty:true};};
@@ -259,9 +260,15 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    if(groupNumberGeneration.current!==groupNumberReset)return;
    const draft=groupNumberDraft.current;
    groupNumberDraft.current={node,raw:null,dirty:false};setGroupNumberView(null);
-   if(!node.isConnected||draft.node!==node||!draft.dirty||draft.raw===null||draft.raw.trim()==='')return;
+   if(!node.isConnected||draft.node!==node||!draft.dirty||draft.raw===null)return;
+   const blank=draft.raw.trim()==='';
+   if(blank&&!paragraphNumber)return;
    const numeric=Number(draft.raw.replace(/,/g,''));
-   if(!Number.isFinite(numeric)||(node.min!==''&&numeric<Number(node.min))||(node.max!==''&&numeric>Number(node.max))){
+   if(blank||!Number.isFinite(numeric)||(node.min!==''&&numeric<Number(node.min))||(node.max!==''&&numeric>Number(node.max))){
+    // Paragraph fields are staged together until Apply. Reject the entire
+    // pending Apply after an invalid field, instead of silently clamping
+    // that field or committing the other drafts in the same click.
+    if(paragraphNumber)node.dataset.pbParagraphInvalid='true';
     // rc-input-number can retain its clamped internal display on blur when
     // the controlled original is still null (mixed values). Reset this one
     // input instance; leave all nonnumeric/editor state mounted.
@@ -270,6 +277,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
     runtime.notify(isEnglish()?'Enter a number within the allowed range.':'عددی در محدوده مجاز وارد کنید.');
     return;
    }
+   if(paragraphNumber)delete node.dataset.pbParagraphInvalid;
    runtime.fire(node,'input',numeric);runtime.fire(node,'change');
   };
   return <span style={{display:'block',width:'100%',minWidth:0}} onKeyDown={numberKeyboard} onKeyUp={numberKeyboard}>

@@ -2923,6 +2923,13 @@
     event.preventDefault();event.stopPropagation();
     try{
       const view=b.closest('[data-ge07-id]'),read=k=>view.querySelector('[data-ge07-paragraph="'+k+'"]');
+      const rejected=view.querySelectorAll('input[data-ge07-paragraph][data-pb-paragraph-invalid]');
+      if(rejected.length){
+        // The Ant numeric mirror has already restored and reported the
+        // invalid field. Do not apply any other staged values on this click.
+        for(const field of rejected)delete field.dataset.pbParagraphInvalid;
+        return;
+      }
       const preset=read('preset').value,computed={wordSpacing:read('wordSpacing').valueAsNumber,latinTracking:read('latinTracking').valueAsNumber,baselineStep:read('baselineStep').valueAsNumber};
       const next={geTypography:vGe07TextSettings(computed)},before=objectSnapshot(c);
       if(preset==='body')Object.assign(next,{lineHeight:1.5,textAlign:'justify',verticalAlign:'top'});
