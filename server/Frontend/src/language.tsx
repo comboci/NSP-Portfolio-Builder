@@ -2381,9 +2381,15 @@ function translateTools(host:HTMLElement,en:boolean){
     if(en&&Object.hasOwn(editorEnglish,label))return editorEnglish[label];
     if(!en&&Object.hasOwn(editorPersian,label))return editorPersian[label];
    }
-   if(en&&el.matches('[data-ge06-result]')){
-    const counts=/^(\d+) عضو · (\d+) سرریز · (\d+) عضو قفل، چرخیده یا گروهی$/.exec(label);
-    if(counts)return `${counts[1]} ${counts[1]==='1'?'member':'members'} · ${counts[2]} overflow · ${counts[3]} locked, rotated or grouped`;
+   if(el.matches('[data-ge06-result]')){
+    const raw=el.getAttribute('data-pb-ge06-counts')||'';
+    const counts=/^(\d+),(\d+),(\d+)$/.exec(raw);
+    if(counts&&counts.slice(1).every(n=>Number.isSafeInteger(Number(n)))){
+     const [members,overflow,blocked]=counts.slice(1).map(Number);
+     if(en)return `${members} ${members===1?'member':'members'} · ${overflow} overflow · ${blocked} locked, rotated or grouped`;
+     const fmt=new Intl.NumberFormat('fa-IR',{useGrouping:false});
+     return `${fmt.format(members)} عضو · ${fmt.format(overflow)} سرریز · ${fmt.format(blocked)} عضو قفل، چرخیده یا گروهی`;
+    }
    }
   }
 

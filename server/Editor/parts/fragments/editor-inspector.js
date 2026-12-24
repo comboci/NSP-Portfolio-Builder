@@ -283,6 +283,7 @@
     event.preventDefault();event.stopPropagation();
     try{
       const action=button.dataset.ge06Action;
+      if(result)delete result.dataset.pbGe06Counts;
       document.querySelector('[data-v13-canvas-host] [data-ge06-preview]')?.remove();
       // A rejected Ant numeric draft has restored its prior visible value.
       // Abort this whole command (including Preview/Continue/member limits);
@@ -308,7 +309,13 @@
       const config=vGe06LayoutConfig({...options,padding:{top:top??0,right:right??0,bottom:bottom??0,left:left??0}});
       const children=ge06Children(c,selected,documentFor(c),config);
       const plan=ge06Propose(c,selected,children,config);
-      if(result)result.textContent=children.length+' عضو · '+plan.overflow.size+' سرریز · '+plan.blocked.length+' عضو قفل، چرخیده یا گروهی';
+      if(result){
+        // Presentation-only counts, never persisted with the document or
+        // inferred from a translated label after a locale switch.
+        const counts=[children.length,plan.overflow.size,plan.blocked.length];
+        result.dataset.pbGe06Counts=counts.join(',');
+        result.textContent=counts[0]+' عضو · '+counts[1]+' سرریز · '+counts[2]+' عضو قفل، چرخیده یا گروهی';
+      }
       if(action==='preview'){ge06Preview(c,selected,plan);return;}
       if(action==='continue'){await ge06Continue(c,selected,children,plan);return;}
       if(action!=='apply'||plan.blocked.length||plan.overflow.size||V.saveBlocked||V.saveError||V.persistencePending)return;
@@ -324,7 +331,10 @@
         'مقدار قید چیدمان خودکار معتبر نیست.':'Invalid Auto Layout constraint.',
         'حداقل نمی‌تواند از حداکثر بزرگ‌تر باشد.':'Minimum exceeds maximum.'
       }[message];
-      if(result?.isConnected)result.textContent=english?(V.ui?.recoveryText?.(message,english)||message):message;
+      if(result?.isConnected){
+        delete result.dataset.pbGe06Counts;
+        result.textContent=english?(V.ui?.recoveryText?.(message,english)||message):message;
+      }
       else alert(message);
     }
   },true);
