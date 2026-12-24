@@ -1175,8 +1175,6 @@ const words:Record<string,string>={
  "خاموش": "Off",
  "پانچ فقط هشدار داخل کادر برش است و پس‌زمینه را سفید نمی‌کند. اضافه‌برش اختیاری فقط رنگ تخت را امتداد می‌دهد و اندازهٔ برگه را بزرگ‌تر می‌کند. چاپ روی ۱۰۰٪ و بدون سربرگ/پابرگ؛ خروجی مرورگر PDF/X و TrimBox/BleedBox تأییدشده نیست.": "Punch clearance only warns inside the trim area; it does not whiten the background. Optional bleed extends only the solid background and enlarges the sheet. Print at 100% with browser headers and footers off; browser output is not certified PDF/X or TrimBox/BleedBox.",
  "خطای قابل‌تشخیصی در این بررسی پیدا نشد. بررسی نتیجه چاپ در نرم‌افزار مقصد همچنان لازم است.": "No detectable issues were found. Check the printed result in the destination application.",
- "در حال بررسی فونت‌ها و طرح چاپ…": "Checking fonts and print layout…",
- "ابتدا ذخیرهٔ پروژه و پیش‌نمایش را تأیید کنید.": "Confirm that the project is saved and the preview is ready first.",
  "چیدمان، اندازه و عناصر صفحه از همان موتور طراح نمایش داده می‌شوند. برای خروجی PDF، مقیاس چاپ را روی ۱۰۰٪ بگذارید و سربرگ و پابرگ مرورگر را خاموش کنید.": "Layout, dimensions and page elements use the same designer engine. For PDF output, print at 100% with browser headers and footers off.",
 
  "حاشیهٔ امن چاپ (میلی‌متر)": "Safe print margin (mm)",
@@ -1273,6 +1271,8 @@ const words:Record<string,string>={
 // in the chrome dictionary. Keep exactly the existing chrome key allowlist,
 // but use the canonical editorEnglish wording already used by t().
 const sharedEditorControlKeys=[
+ "در حال بررسی فونت‌ها و طرح چاپ…",
+ "ابتدا ذخیرهٔ پروژه و پیش‌نمایش را تأیید کنید.",
  "گروه معتبر نیست.",
  "نام قالب را وارد کنید.",
  "صفحه یا قالب انتخاب نشده است.",

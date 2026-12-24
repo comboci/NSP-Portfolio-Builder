@@ -93,7 +93,7 @@ export const editorEnglish:Record<string,string> = {
   "ویرایش کنترل ثبت نشد؛ پروژه یا وضعیت ذخیره تغییر کرده است.": "Control edit not saved. Project or save state changed.",
   "ابتدا یک صفحه به پورتفولیو اضافه کنید.": "Add a page to the portfolio first.",
   "در حال بررسی فونت‌ها و طرح چاپ…": "Checking fonts and print layout…",
-  "ابتدا ذخیرهٔ پروژه و پیش‌نمایش را تأیید کنید.": "Confirm the project save and preview first.",
+  "ابتدا ذخیرهٔ پروژه و پیش‌نمایش را تأیید کنید.": "Confirm that the project is saved and the preview is ready first.",
   "بازیابی چاپ بلاتکلیف": "Recover unresolved print",
   "تا پایان پنجره چاپ، بازیابی مجاز نیست.": "Recovery unavailable during printing.",
   "فقط اگر پنجره چاپ یا ذخیره PDF را کاملاً بسته‌اید، بازیابی را تأیید کنید. آیا پنجره چاپ بسته شده است؟": "Confirm recovery only after closing the print or Save PDF dialog completely. Is it closed?",
