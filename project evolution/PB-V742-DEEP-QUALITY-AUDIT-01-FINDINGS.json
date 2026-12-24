@@ -2367,12 +2367,22 @@
       ],
       "expected": "Keyboard resize/rotate keeps same handle focused after render; Undo shortcut remains usable.",
       "observed": "Real ArrowRight resizes selected objects; focus lost to outer body on V804/V805; subsequent global Ctrl+Z timed out. Manually focusing actual handle restores Undo.",
-      "root_cause": "Immediate focus attempted before React reattaches replacement canvas; robust ownership-aware restore pending investigation.",
+      "root_cause": "Immediate focused legacy handle was replaced when React reattached the canvas after full render.",
       "severity": "MEDIUM",
       "priority": "HIGH",
       "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F067-v805-group-handle-locale/initial-focus-loss.log",
       "category": "PRODUCT_BUG",
-      "status": "REPRODUCED"
+      "status": "VERIFIED",
+      "repair_description": "Lifecycle-aware scoped transform handle focus restoration following reattachment, with same state/project/portfolio/context/epoch/selection guards and no focus stealing.",
+      "fix_commit_sha": "479572ce328c99cccaa3b2ee56641bab08447208",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V806",
+        "sha": "479572ce328c99cccaa3b2ee56641bab08447208",
+        "result": "Exact V804 and V805 group ArrowRight changed geometry but focus moved to outer document body, so direct Ctrl+Z could not reach Designer. Explicit manual refocus or toolbar Undo worked. V806 restores actual generated transform handle after reattachment using runtime lifecycle checks and same state, workspace, portfolio, context, epoch and selection; does not steal focus after user moves it. 10 actual EN/FA tests (4 corners and rotation) all two consecutive global key ArrowRight without explicit refocus, actual retained focus, real Ctrl+Z twice restoring exact geometry and unrelated object. 2 deliberate actual focus moves to distinct controls, no geometry change and Undo exact. Related: 2 group numeric, 3 language states/12 handle labels, 3 Image Tiles; total 20 scenario rows. No JS exceptions/native dialogs; Build0, Node134/native10/audit0. CI66 exact V805 in_progress, compile/publish and SQL successful, native pending; not V806 CI."
+      },
+      "regression": "Exact V804 and V805 group ArrowRight changed geometry but focus moved to outer document body, so direct Ctrl+Z could not reach Designer. Explicit manual refocus or toolbar Undo worked. V806 restores actual generated transform handle after reattachment using runtime lifecycle checks and same state, workspace, portfolio, context, epoch and selection; does not steal focus after user moves it. 10 actual EN/FA tests (4 corners and rotation) all two consecutive global key ArrowRight without explicit refocus, actual retained focus, real Ctrl+Z twice restoring exact geometry and unrelated object. 2 deliberate actual focus moves to distinct controls, no geometry change and Undo exact. Related: 2 group numeric, 3 language states/12 handle labels, 3 Image Tiles; total 20 scenario rows. No JS exceptions/native dialogs; Build0, Node134/native10/audit0. CI66 exact V805 in_progress, compile/publish and SQL successful, native pending; not V806 CI.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F068-v806-transform-focus/after-test.py"
     }
   ],
   "required_fields": [

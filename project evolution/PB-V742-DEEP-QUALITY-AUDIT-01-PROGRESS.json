@@ -3,23 +3,23 @@
   "status": "OPEN",
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
-  "current_source_commit": "ee3defd570b4bd2e284b2db28616f58c53e01b33",
-  "last_verified_main": "ee3defd570b4bd2e284b2db28616f58c53e01b33",
+  "current_source_commit": "479572ce328c99cccaa3b2ee56641bab08447208",
+  "last_verified_main": "479572ce328c99cccaa3b2ee56641bab08447208",
   "counts": {
     "registered_mothers": 20,
     "registered_microtasks": 243,
     "examined": 241,
     "PENDING": 2,
     "IN_PROGRESS": 107,
-    "REPRODUCED": 1,
+    "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 130,
+    "VERIFIED": 131,
     "BLOCKED": 3,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
     "product_findings": 68,
-    "product_fixed": 67,
-    "product_verified": 67,
+    "product_fixed": 68,
+    "product_verified": 68,
     "test_harness_fixes": 78,
     "tests_passed": 144,
     "tests_failed": 0,
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-243/F068 reproduced, next fix focus",
+  "current_task": "DQA-243/F068 VERIFIED, continue deep quality audit",
   "CI": {
     "last_verified_run": 51556315910,
     "last_verified_sha": "bb76bfa2de6c35ab5f38f1b3147eb2d19a3addf9",
@@ -53,14 +53,14 @@
     "result": "success",
     "jobs": 3,
     "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51556315910",
-    "corrective_source_commits_since_gate": 6,
+    "corrective_source_commits_since_gate": 7,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
-    "note": "CI65 failed compile-and-publish; SQL/native passed. Harness-only fix e65ae077e, 210 local policy assertions. CI66 exact V805 source run 51569640514 in progress. Do not count as final success."
+    "note": "CI65 failed compile-and-publish; independent test harness fix committed; CI66 V805 compile/publish and SQL passed, native pending; V806 one corrective commit after CI66 dispatch."
   },
   "disk": {
-    "free_bytes": 10224590848
+    "free_bytes": 10057216000
   },
-  "notes": "Exact V804 generated group handle ARIA and title Persian in EN (eight English handles in EN→FA→EN), FA corners technical IDs. V805 localizes exact nonprinting generated attributes only; 12 handle cases over 3 states, content exact. Two actual keyboard resize/toolbar Undo results and two explicit-focus keyboard Undo results, 5 related group/image cases. Existing post-rebuild focus loss separately reproduced on V804 and V805; explicit refocus makes Ctrl+Z work and no document data loss. No claim focus fixed. Build0, Node134/native10/audit0. CI65 compile-and-publish failed CS0103 due missing two linked source files in DeploymentPolicy project, other two jobs successful. Independent harness-only commit links validators and adds 5 real policy assertions; local 210 pass. CI66 exact V805 dispatched, result pending.",
-  "last_checkpoint_utc": "2026-12-24T10:53:21.283726+00:00",
-  "current_version": "V805"
+  "notes": "Exact V804 and V805 group ArrowRight changed geometry but focus moved to outer document body, so direct Ctrl+Z could not reach Designer. Explicit manual refocus or toolbar Undo worked. V806 restores actual generated transform handle after reattachment using runtime lifecycle checks and same state, workspace, portfolio, context, epoch and selection; does not steal focus after user moves it. 10 actual EN/FA tests (4 corners and rotation) all two consecutive global key ArrowRight without explicit refocus, actual retained focus, real Ctrl+Z twice restoring exact geometry and unrelated object. 2 deliberate actual focus moves to distinct controls, no geometry change and Undo exact. Related: 2 group numeric, 3 language states/12 handle labels, 3 Image Tiles; total 20 scenario rows. No JS exceptions/native dialogs; Build0, Node134/native10/audit0. CI66 exact V805 in_progress, compile/publish and SQL successful, native pending; not V806 CI.",
+  "last_checkpoint_utc": "2026-12-24T11:00:22.256089+00:00",
+  "current_version": "V806"
 }
