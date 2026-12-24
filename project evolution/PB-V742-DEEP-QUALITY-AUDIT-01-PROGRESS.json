@@ -4,14 +4,14 @@
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
   "current_source_commit": "46e4cabf5a6e404f86c7686b677d5ae5bd4d0597",
-  "last_verified_main": "b62915ae462327a535fead951b564e6e93484759",
+  "last_verified_main": "5ae650d0a66615966c655c0e4544ef246ac97b43",
   "counts": {
     "registered_mothers": 20,
-    "registered_microtasks": 206,
-    "examined": 171,
+    "registered_microtasks": 207,
+    "examined": 172,
     "PENDING": 35,
     "IN_PROGRESS": 84,
-    "REPRODUCED": 0,
+    "REPRODUCED": 1,
     "FIXED": 0,
     "VERIFIED": 85,
     "BLOCKED": 2,
@@ -24,7 +24,7 @@
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
-    "follow_up_microtasks": 6
+    "follow_up_microtasks": 7
   },
   "parent_status_snapshot": {
     "mission": "PB-I18N-FULL-RECOVERY-01",
@@ -44,7 +44,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-184/185/186/196/197 live soak; DQA-191 static test inventory",
+  "current_task": "DQA-207 reproduce resource retention; heap retainer diagnosis",
   "CI": {
     "last_verified_run": 51467426695,
     "last_verified_sha": "36c429e04c5df9512af41eed9d545648a983807e",
@@ -57,8 +57,8 @@
     "note": "CI58 exact V771 main successful after fifth correction; final mission gate remains open."
   },
   "disk": {
-    "free_bytes": 682909696
+    "free_bytes": 675794944
   },
-  "notes": "Candidate inventory of the 22 .test.cjs files in scripts, Editor and Frontend at exact main source; other test formats and full behavioral replacement remain open. Detection lists include actual output assertions and source slicing unrelated to signatures; no blanket product defect or PASS inferred.",
-  "last_checkpoint_utc": "2026-12-24T00:05:11.763904+00:00"
+  "notes": "12 exact repeated V771 history/edit/locale seeds, 67 real visible operations with independent synthetic SQLite; all page/other-project invariants, no raw dialogs or page errors; CDP two explicit GCs at 0/4/8/12 checkpoints. After GC, DOM nodes 12084 to 123813, listener counts 8999 to 23785. Significant reproducible retained resources; product vs harness attribution and root cause still under investigation. Repeat seeds not added to 1000 unique acceptance denominator. Not a PASS for no leak.",
+  "last_checkpoint_utc": "2026-12-24T00:10:49.905381+00:00"
 }

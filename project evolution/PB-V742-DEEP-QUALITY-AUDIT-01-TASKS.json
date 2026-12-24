@@ -5000,10 +5000,12 @@
       "batch": 37,
       "acceptance_criteria": "soak با نمونه‌برداری و محدودیت مشخص",
       "parent_scope_overlap": "I18N-FR-009,114,169,268,308",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-207-v771-renderer-retention/summary.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual V771 synthetic Chromium soak started; ongoing real sequence invariants and CDP counters recorded at each 10 completed seeds; not a final result."
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual V771 synthetic Chromium soak started; ongoing real sequence invariants and CDP counters recorded at each 10 completed seeds; not a final result. DQA-207 reproduced: 12 exact repeated V771 history/edit/locale seeds, 67 real visible operations with independent synthetic SQLite; all page/other-project invariants, no raw dialogs or page errors; CDP two explicit GCs at 0/4/8/12 checkpoints. After GC, DOM nodes 12084 to 123813, listener counts 8999 to 23785. Significant reproducible retained resources; product vs harness attribution and root cause still under investigation. Repeat seeds not added to 1000 unique acceptance denominator. Not a PASS for no leak."
     },
     {
       "id": "DQA-185",
@@ -5017,10 +5019,12 @@
       "batch": 37,
       "acceptance_criteria": "اندازه‌گیری و lifecycle، no leak",
       "parent_scope_overlap": "I18N-FR-009,114,169,268,308",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-207-v771-renderer-retention/summary.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual V771 synthetic Chromium soak started; ongoing real sequence invariants and CDP counters recorded at each 10 completed seeds; not a final result."
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual V771 synthetic Chromium soak started; ongoing real sequence invariants and CDP counters recorded at each 10 completed seeds; not a final result. DQA-207 reproduced: 12 exact repeated V771 history/edit/locale seeds, 67 real visible operations with independent synthetic SQLite; all page/other-project invariants, no raw dialogs or page errors; CDP two explicit GCs at 0/4/8/12 checkpoints. After GC, DOM nodes 12084 to 123813, listener counts 8999 to 23785. Significant reproducible retained resources; product vs harness attribution and root cause still under investigation. Repeat seeds not added to 1000 unique acceptance denominator. Not a PASS for no leak."
     },
     {
       "id": "DQA-186",
@@ -5034,10 +5038,12 @@
       "batch": 38,
       "acceptance_criteria": "تعداد واقعی در چرخه‌ها و teardown",
       "parent_scope_overlap": "I18N-FR-009,114,169,268,308",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-207-v771-renderer-retention/summary.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual V771 synthetic Chromium soak started; ongoing real sequence invariants and CDP counters recorded at each 10 completed seeds; not a final result."
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual V771 synthetic Chromium soak started; ongoing real sequence invariants and CDP counters recorded at each 10 completed seeds; not a final result. DQA-207 reproduced: 12 exact repeated V771 history/edit/locale seeds, 67 real visible operations with independent synthetic SQLite; all page/other-project invariants, no raw dialogs or page errors; CDP two explicit GCs at 0/4/8/12 checkpoints. After GC, DOM nodes 12084 to 123813, listener counts 8999 to 23785. Significant reproducible retained resources; product vs harness attribution and root cause still under investigation. Repeat seeds not added to 1000 unique acceptance denominator. Not a PASS for no leak."
     },
     {
       "id": "DQA-187",
@@ -5286,10 +5292,12 @@
       "batch": 40,
       "acceptance_criteria": "مدت ثبت شده و منابع/پایداری/داده",
       "parent_scope_overlap": "I18N-FR-171..180,310",
-      "evidence": [],
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-207-v771-renderer-retention/summary.json"
+      ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual V771 synthetic Chromium soak started; ongoing real sequence invariants and CDP counters recorded at each 10 completed seeds; not a final result."
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual V771 synthetic Chromium soak started; ongoing real sequence invariants and CDP counters recorded at each 10 completed seeds; not a final result. DQA-207 reproduced: 12 exact repeated V771 history/edit/locale seeds, 67 real visible operations with independent synthetic SQLite; all page/other-project invariants, no raw dialogs or page errors; CDP two explicit GCs at 0/4/8/12 checkpoints. After GC, DOM nodes 12084 to 123813, listener counts 8999 to 23785. Significant reproducible retained resources; product vs harness attribution and root cause still under investigation. Repeat seeds not added to 1000 unique acceptance denominator. Not a PASS for no leak."
     },
     {
       "id": "DQA-198",
@@ -5506,6 +5514,29 @@
       ],
       "verification_sha": "46e4cabf5a6e404f86c7686b677d5ae5bd4d0597",
       "notes": "V770 actual Website caption overflow correctly blocked print but English notification had Persian detail. V771 anchored typed websiteOverflow presentation mapping (caption/globe/both), no safety-check changes. Actual EN and FA hard error localized, zero print calls and SQLite unchanged on refusal; correction through visible website properties (font14/icon16/spacing6) yielded actual A4 1-page PDFs in both locales with pixel-identical output, extracted mixed text, exact synthetic URL annotation and rect, SQLite unchanged. All 13 website properties also repeated V771. OS print dialog NOT_RUN. Initial harness did not catch short-lived toast and shadowed page-ID variable; corrected separately. 144 Node and Build pass. Other overflow part combinations, print page types and graphics diagnostics remain open."
+    },
+    {
+      "id": "DQA-207",
+      "mother": "M19",
+      "title": "بازتولید و رفع نگهداری منابع DOM و Listener بعد از GC",
+      "status": "REPRODUCED",
+      "priority": "HIGH",
+      "dependencies": [
+        "DQA-184",
+        "DQA-185",
+        "DQA-186"
+      ],
+      "batch": 42,
+      "acceptance_criteria": "تعیین مسیر مالکیت واقعی DOM/Listener با Heap و کنترل مستقل Harness، اصلاح علت محصول در صورت اثبات، بازآزمایی همان توالی‌ها و آزمون بلندمدت بدون رشد غیرموجه، حفظ داده و عملکرد",
+      "parent_scope_overlap": "I18N-FR-169,268,310",
+      "evidence": [
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-207-v771-renderer-retention/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-207-v771-renderer-retention/random-sequences-proof.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-207-v771-renderer-retention/final-diagnostic.png.json"
+      ],
+      "finding_ids": [],
+      "verification_sha": null,
+      "notes": "12 exact repeated V771 history/edit/locale seeds, 67 real visible operations with independent synthetic SQLite; all page/other-project invariants, no raw dialogs or page errors; CDP two explicit GCs at 0/4/8/12 checkpoints. After GC, DOM nodes 12084 to 123813, listener counts 8999 to 23785. Significant reproducible retained resources; product vs harness attribution and root cause still under investigation. Repeat seeds not added to 1000 unique acceptance denominator. Not a PASS for no leak."
     }
   ]
 }

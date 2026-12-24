@@ -1,0 +1,91 @@
+{
+  "sourceSha": "46e4cabf5a6e404f86c7686b677d5ae5bd4d0597",
+  "auditedMain": "5ae650d0a66615966c655c0e4544ef246ac97b43",
+  "version": "V771",
+  "scope": "12 exact repeated V771 history/edit/locale seeds, 67 real visible operations with independent synthetic SQLite; all page/other-project invariants, no raw dialogs or page errors; CDP two explicit GCs at 0/4/8/12 checkpoints. After GC, DOM nodes 12084 to 123813, listener counts 8999 to 23785. Significant reproducible retained resources; product vs harness attribution and root cause still under investigation. Repeat seeds not added to 1000 unique acceptance denominator. Not a PASS for no leak.",
+  "resourceSamples": [
+    {
+      "completedSequences": 0,
+      "operations": 0,
+      "elapsedSeconds": 0.365,
+      "domBeforeGC": {
+        "documents": 2,
+        "nodes": 12194,
+        "jsEventListeners": 10688
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 12084,
+        "jsEventListeners": 8999
+      },
+      "rendererJsHeapUsedBytes": 22642232,
+      "rendererJsHeapTotalBytes": 23859200,
+      "aggregateTestChildRssBytes": 699510784,
+      "serverRssBytes": 138952704,
+      "databaseBytes": 90112
+    },
+    {
+      "completedSequences": 4,
+      "operations": 22,
+      "elapsedSeconds": 61.945,
+      "domBeforeGC": {
+        "documents": 2,
+        "nodes": 51415,
+        "jsEventListeners": 16309
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 50856,
+        "jsEventListeners": 14299
+      },
+      "rendererJsHeapUsedBytes": 25968248,
+      "rendererJsHeapTotalBytes": 27267072,
+      "aggregateTestChildRssBytes": 753946624,
+      "serverRssBytes": 144252928,
+      "databaseBytes": 90112
+    },
+    {
+      "completedSequences": 8,
+      "operations": 45,
+      "elapsedSeconds": 124.899,
+      "domBeforeGC": {
+        "documents": 2,
+        "nodes": 91127,
+        "jsEventListeners": 20002
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 91126,
+        "jsEventListeners": 19600
+      },
+      "rendererJsHeapUsedBytes": 27712272,
+      "rendererJsHeapTotalBytes": 28839936,
+      "aggregateTestChildRssBytes": 819404800,
+      "serverRssBytes": 147288064,
+      "databaseBytes": 90112
+    },
+    {
+      "completedSequences": 12,
+      "operations": 67,
+      "elapsedSeconds": 181.288,
+      "domBeforeGC": {
+        "documents": 2,
+        "nodes": 124643,
+        "jsEventListeners": 31510
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 123813,
+        "jsEventListeners": 23785
+      },
+      "rendererJsHeapUsedBytes": 28922916,
+      "rendererJsHeapTotalBytes": 30674944,
+      "aggregateTestChildRssBytes": 852340736,
+      "serverRssBytes": 149917696,
+      "databaseBytes": 90112
+    }
+  ],
+  "visualSha256": "c7b3d65b8d96ba5a0108251101b7a5e8b62b4bdf7499635a01c89d66f7c2af52",
+  "rootCause": "UNDETERMINED; heap retainer analysis ongoing",
+  "status": "REPRODUCED"
+}
