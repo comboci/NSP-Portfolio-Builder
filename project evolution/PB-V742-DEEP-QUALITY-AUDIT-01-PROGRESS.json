@@ -3,28 +3,28 @@
   "status": "OPEN",
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
-  "current_source_commit": "001b60e6e4a11479c77604ccce8b1d51050879d0",
-  "last_verified_main": "001b60e6e4a11479c77604ccce8b1d51050879d0",
+  "current_source_commit": "b871086aa12c7aeb9e9398e60cebdb5d19f4c974",
+  "last_verified_main": "b871086aa12c7aeb9e9398e60cebdb5d19f4c974",
   "counts": {
     "registered_mothers": 20,
-    "registered_microtasks": 246,
-    "examined": 244,
+    "registered_microtasks": 248,
+    "examined": 246,
     "PENDING": 2,
     "IN_PROGRESS": 107,
-    "REPRODUCED": 0,
+    "REPRODUCED": 1,
     "FIXED": 0,
-    "VERIFIED": 134,
+    "VERIFIED": 135,
     "BLOCKED": 3,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
-    "product_findings": 71,
-    "product_fixed": 71,
-    "product_verified": 71,
-    "test_harness_fixes": 81,
+    "product_findings": 73,
+    "product_fixed": 72,
+    "product_verified": 72,
+    "test_harness_fixes": 83,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
-    "follow_up_microtasks": 46,
+    "follow_up_microtasks": 48,
     "source_quality_fixes": 1
   },
   "parent_status_snapshot": {
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-246/F071 verified; continue History command audit",
+  "current_task": "DQA-248/F073 reproduced; verify persistent invalid-field feedback",
   "CI": {
     "last_verified_run": 51569640514,
     "last_verified_sha": "ee3defd570b4bd2e284b2db28616f58c53e01b33",
@@ -53,14 +53,16 @@
     "result": "success",
     "jobs": 3,
     "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51569640514",
-    "corrective_source_commits_since_gate": 4,
+    "corrective_source_commits_since_gate": 5,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
-    "note": "CI66 exact V805 successful; V806–V809 verified corrective source commits after gate; final CI not run."
+    "note": "CI67 exact V810 source in progress, no final conclusion yet.",
+    "run_id": 51577042047,
+    "sha": "b871086aa12c7aeb9e9398e60cebdb5d19f4c974"
   },
   "disk": {
-    "free_bytes": 9368354816
+    "free_bytes": 9198977024
   },
-  "notes": "Exact V807 two actual alignment/distribution history fixtures displayed Persian command and Latin counts in EN/FA; successful real page alignment of two objects, distribution of three or one objects actually moved as counted. V808 did not change this sink. V809 uses structured session-only actions and shared locale-aware count formatter including English singular/plural. Six actual primary EN→FA→EN rows, five independent rows including two exact Undo/Redo cycles, seven related rows. Total 18 scenario rows successful; document page exact across language, Undo/Redo exact. Build0 Node134/native10/audit0. Initial baseline fixture failed due wrong Align selector, Ant dropdown interaction, collapsed nested menu and three wide objects not fitting horizontal distribution. Corrected real interaction to vertical distribution and independent narrow-shape test; no product defect claimed in those attempts. CI66 exact V805 success; V809 fourth correction after gate.",
-  "last_checkpoint_utc": "2026-12-24T11:28:55.690237+00:00",
-  "current_version": "V809"
+  "notes": "V808 real History displayed hybrid untranslated Auto Layout labels. V810 structured session-only actions and localized labels; EN→FA→EN plus exact Undo/Redo (5 rows), member limits (16), columns (46), explicit field correction and blank padding (2). Total 69 final actual rows successful, no page errors or native dialogs; Build0 Node134/native10/audit0. Initial columns lane retained a prior intended invalid-field marker; isolated V809/V810 blank padding comparison and explicit user correction prove blank accepted when valid, atomic guard retained. CI67 requested on exact source and in progress, not PASS. V810 real rejected columnGap input reverted display to previous 8.0, retained guard and blocked retry, but aria-invalid and aria-describedby absent and no persistent field-level indicator. EN/FA reproduction in recovery log/screens. This is separate product UX/accessibility finding, still open.",
+  "last_checkpoint_utc": "2026-12-24T11:39:38.639268+00:00",
+  "current_version": "V810"
 }

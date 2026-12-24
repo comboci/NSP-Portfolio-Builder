@@ -2491,6 +2491,70 @@
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F071-v809-align-history/after-align-history-test.py",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F072",
+      "related_tasks": [
+        "DQA-015",
+        "DQA-087",
+        "DQA-088",
+        "DQA-052",
+        "DQA-058",
+        "DQA-247"
+      ],
+      "version": "V808",
+      "source_sha": "8df130fd1f5ea5eac7eb853fc6455e205907623f",
+      "file_line": [
+        "server/Editor/parts/scripts/editor-engine.js",
+        "server/Frontend/src/language.tsx"
+      ],
+      "expected": "Localized Auto Layout history action labels.",
+      "observed": "Actual mixed-language history labels.",
+      "root_cause": "Unstructured legacy history titles without explicit localized mapping.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F072-v810-layout-history/before-autolayout-history-proof.json",
+      "repair_description": "Structured actions and locale-aware presentation.",
+      "fix_commit_sha": "b871086aa12c7aeb9e9398e60cebdb5d19f4c974",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V810",
+        "sha": "b871086aa12c7aeb9e9398e60cebdb5d19f4c974",
+        "result": "V808 real History displayed hybrid untranslated Auto Layout labels. V810 structured session-only actions and localized labels; EN→FA→EN plus exact Undo/Redo (5 rows), member limits (16), columns (46), explicit field correction and blank padding (2). Total 69 final actual rows successful, no page errors or native dialogs; Build0 Node134/native10/audit0. Initial columns lane retained a prior intended invalid-field marker; isolated V809/V810 blank padding comparison and explicit user correction prove blank accepted when valid, atomic guard retained. CI67 requested on exact source and in progress, not PASS."
+      },
+      "regression": "V808 real History displayed hybrid untranslated Auto Layout labels. V810 structured session-only actions and localized labels; EN→FA→EN plus exact Undo/Redo (5 rows), member limits (16), columns (46), explicit field correction and blank padding (2). Total 69 final actual rows successful, no page errors or native dialogs; Build0 Node134/native10/audit0. Initial columns lane retained a prior intended invalid-field marker; isolated V809/V810 blank padding comparison and explicit user correction prove blank accepted when valid, atomic guard retained. CI67 requested on exact source and in progress, not PASS.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F072-v810-layout-history/after-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F073",
+      "related_tasks": [
+        "DQA-015",
+        "DQA-087",
+        "DQA-088",
+        "DQA-052",
+        "DQA-058",
+        "DQA-248"
+      ],
+      "version": "V810",
+      "source_sha": "b871086aa12c7aeb9e9398e60cebdb5d19f4c974",
+      "file_line": [
+        "server/Frontend/src/legacy-surface.tsx"
+      ],
+      "expected": "Persistent visible and accessible localized indication of the exact invalid field until corrected.",
+      "observed": "V810 real rejected columnGap input reverted display to previous 8.0, retained guard and blocked retry, but aria-invalid and aria-describedby absent and no persistent field-level indicator. EN/FA reproduction in recovery log/screens. This is separate product UX/accessibility finding, still open.",
+      "root_cause": "Invalid-draft guard marker is retained in native control but not projected to field error presentation.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F072-v810-layout-history/recovery-run.log",
+      "repair_description": null,
+      "fix_commit_sha": null,
+      "retest": null,
+      "regression": null,
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F072-v810-layout-history/recovery-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "REPRODUCED"
     }
   ],
   "required_fields": [
