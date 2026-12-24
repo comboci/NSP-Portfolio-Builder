@@ -1718,9 +1718,18 @@
       "severity": "HIGH",
       "priority": "HIGH",
       "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F048-v788-single-geometry/aspect-baseline-before-rotation.json",
-      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F048-v788-single-geometry/aspect-baseline-test.py",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F049-v789-companion-geometry/after-test.py",
       "category": "PRODUCT_BUG",
-      "status": "REPRODUCED"
+      "status": "VERIFIED",
+      "repair_description": "Guard disconnected/stale current object and synchronize geometry companions in same inspector after accepted change.",
+      "fix_commit_sha": "d6c4f7da607c789d1279bf93ec25d5ee0999e786",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V789",
+        "sha": "d6c4f7da607c789d1279bf93ec25d5ee0999e786",
+        "result": "Exact V787 baseline and V788 candidate: aspect-locked width220→260 persisted h88.636 but raw companion height remained75; blur before unrelated rotation10 reverts width220/h75. V789 same live control/context/object ownership guard and synchronize accepted X,Y,W,H,rotation in existing inspector. Actual EN/FA proportional resize visible H and persisted exact, subsequent rotation preserves dimensions, pivot top-left updates X/Y and keeps rendered bounding rectangle, Undo exact; protected page and SQLite intact. Actual single width8 bad+2 valid, group width both locales, six single-effect focus/blur and positive12/zero regression, no JS/native. First pivot attempt clicked Ant input intercepted by selection span (harness), real keyboard Enter/Down/Enter worked. Build 0 errors/warnings, Node144, audit0. CI61 last success exact V786, third corrective source commit now."
+      },
+      "regression": "EN/FA aspect lock, rotate10, pivot, width reject/accept, group and shadow, Build144 Node."
     }
   ],
   "required_fields": [

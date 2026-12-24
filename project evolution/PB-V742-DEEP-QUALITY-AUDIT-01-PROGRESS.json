@@ -3,24 +3,24 @@
   "status": "OPEN",
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
-  "current_source_commit": "35784fab4faf9f0665611c61a937d5b0414b4c5d",
-  "last_verified_main": "35784fab4faf9f0665611c61a937d5b0414b4c5d",
+  "current_source_commit": "d6c4f7da607c789d1279bf93ec25d5ee0999e786",
+  "last_verified_main": "d6c4f7da607c789d1279bf93ec25d5ee0999e786",
   "counts": {
     "registered_mothers": 20,
     "registered_microtasks": 224,
     "examined": 222,
     "PENDING": 2,
     "IN_PROGRESS": 107,
-    "REPRODUCED": 1,
+    "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 111,
+    "VERIFIED": 112,
     "BLOCKED": 3,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
     "product_findings": 49,
-    "product_fixed": 48,
-    "product_verified": 48,
-    "test_harness_fixes": 62,
+    "product_fixed": 49,
+    "product_verified": 49,
+    "test_harness_fixes": 63,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-223 verified; DQA-224 reproduced, correct inspector dependent geometry",
+  "current_task": "DQA-224 verified; continue other inspector controls",
   "CI": {
     "last_verified_run": 51512423109,
     "last_verified_sha": "8f7282c672ff5b4cba73732302e36d688bccd1b8",
@@ -53,14 +53,14 @@
     "result": "success",
     "jobs": 3,
     "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51512423109",
-    "corrective_source_commits_since_gate": 2,
+    "corrective_source_commits_since_gate": 3,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
-    "note": "CI61 success on V786, two corrective source commits V787/V788 since gate. Final release CI open."
+    "note": "CI61 success on V786, three corrective source commits through V789 since gate. Final release CI open."
   },
   "disk": {
-    "free_bytes": 452329472
+    "free_bytes": 426176512
   },
-  "notes": "Exact V787 single width550 silently clamped535, -10→1, revisions changed. V788 reject impossible explicit geometry x/y/w/h in writer rather than silently clamp, keep pointer movement independent and group rollback. Actual 8 width invalid both languages Enter/Tab, restored visible220, no revision change, 2 explicit260 Undo/Redo, 6 x/y/h invalid+valid controls, protected data, group width rejection/recovery and SQLite integral. Build 0 errors/warnings, Node144, audit0. Separate F049 aspect lock companion field stale in V787 baseline and V788 candidate; resizing260 updates persisted h88.636 but inspector still75, blur before rotation reverts width220. Not a V788 regression; F049 reproduced and open. Historical V772 same SHA 1000 unique seeds, 5499 actual operations, two segments, zero JS/native and SQLite integrity; continuation final assertion incorrectly expected 1000 local rather than910, independently verified. Not broad current candidate release gate.",
-  "last_checkpoint_utc": "2026-12-24T05:17:06.545188+00:00",
-  "current_version": "V788"
+  "notes": "Exact V787 baseline and V788 candidate: aspect-locked width220→260 persisted h88.636 but raw companion height remained75; blur before unrelated rotation10 reverts width220/h75. V789 same live control/context/object ownership guard and synchronize accepted X,Y,W,H,rotation in existing inspector. Actual EN/FA proportional resize visible H and persisted exact, subsequent rotation preserves dimensions, pivot top-left updates X/Y and keeps rendered bounding rectangle, Undo exact; protected page and SQLite intact. Actual single width8 bad+2 valid, group width both locales, six single-effect focus/blur and positive12/zero regression, no JS/native. First pivot attempt clicked Ant input intercepted by selection span (harness), real keyboard Enter/Down/Enter worked. Build 0 errors/warnings, Node144, audit0. CI61 last success exact V786, third corrective source commit now.",
+  "last_checkpoint_utc": "2026-12-24T05:25:30.898572+00:00",
+  "current_version": "V789"
 }
