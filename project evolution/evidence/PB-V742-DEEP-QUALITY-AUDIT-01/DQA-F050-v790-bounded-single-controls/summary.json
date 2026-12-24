@@ -1,0 +1,398 @@
+{
+  "sourceSHA": "5e23d76ca57fe84103b3e19a288a69a697c09705",
+  "baselineSHA": "d6c4f7da607c789d1279bf93ec25d5ee0999e786",
+  "version": "V790",
+  "result": "Exact V789 rotation ±361 silently clamps to ±360 and changes revision; keyboard step only writes on blur. V790 bounded single inspector numeric drafts are validated on Enter/blur (data-v13-property controls with explicit min/max); actual EN/FA 8 rotation + 8 line stroke-width invalid combinations no mutation or revision change; display restored, each locale valid rotation/line width, exact Undo/Redo, protected page, SQLite integrity, group width and single shadow regression, no JS/native. Build 0 errors/warnings, Node 144, audit0. V789 baseline and first unpushed V790 candidate both delayed keyboard step writes until blur; this is pre-existing, not a candidate regression. Final candidate keeps single-effect behavior and commits bounded single rotation and line step immediately, with baseline and final comparison and no second line revision on blur. Two test-harness-only corrections: baseline V789 selector initially expected V790, and boundary at existing value 1 incorrectly attempted Undo of a no-op; corrected to require no revision or Undo only on actual change. CI61 last success exact V786; four corrective source commits through V790.",
+  "before": {
+    "version": "V789",
+    "records": [
+      {
+        "locale": "en",
+        "invalid": "361",
+        "visibleDraft": "361",
+        "storedBefore": 0,
+        "storedAfter": 360,
+        "pageRevisionBefore": 9,
+        "pageRevisionAfter": 10,
+        "unchanged": false,
+        "protectedExact": true
+      },
+      {
+        "locale": "fa",
+        "invalid": "-361",
+        "visibleDraft": "-361",
+        "storedBefore": 0,
+        "storedAfter": -360,
+        "pageRevisionBefore": 11,
+        "pageRevisionAfter": 12,
+        "unchanged": false,
+        "protectedExact": true
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "rotation": {
+    "version": "V790",
+    "records": [
+      {
+        "locale": "en",
+        "invalid": "361",
+        "mode": "enter",
+        "visibleRestored": true,
+        "pageRevision": 9,
+        "unchanged": true
+      },
+      {
+        "locale": "en",
+        "invalid": "361",
+        "mode": "tab",
+        "visibleRestored": true,
+        "pageRevision": 9,
+        "unchanged": true
+      },
+      {
+        "locale": "en",
+        "invalid": "-361",
+        "mode": "enter",
+        "visibleRestored": true,
+        "pageRevision": 9,
+        "unchanged": true
+      },
+      {
+        "locale": "en",
+        "invalid": "-361",
+        "mode": "tab",
+        "visibleRestored": true,
+        "pageRevision": 9,
+        "unchanged": true
+      },
+      {
+        "locale": "en",
+        "explicit": 10,
+        "undoRedoExact": true,
+        "protectedExact": true
+      },
+      {
+        "locale": "fa",
+        "invalid": "361",
+        "mode": "enter",
+        "visibleRestored": true,
+        "pageRevision": 13,
+        "unchanged": true
+      },
+      {
+        "locale": "fa",
+        "invalid": "361",
+        "mode": "tab",
+        "visibleRestored": true,
+        "pageRevision": 13,
+        "unchanged": true
+      },
+      {
+        "locale": "fa",
+        "invalid": "-361",
+        "mode": "enter",
+        "visibleRestored": true,
+        "pageRevision": 13,
+        "unchanged": true
+      },
+      {
+        "locale": "fa",
+        "invalid": "-361",
+        "mode": "tab",
+        "visibleRestored": true,
+        "pageRevision": 13,
+        "unchanged": true
+      },
+      {
+        "locale": "fa",
+        "explicit": -10,
+        "undoRedoExact": true,
+        "protectedExact": true
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "line": {
+    "version": "V790",
+    "records": [
+      {
+        "locale": "en",
+        "invalid": "51",
+        "mode": "enter",
+        "visibleRestored": true,
+        "pageRevision": 9,
+        "unchanged": true
+      },
+      {
+        "locale": "en",
+        "invalid": "51",
+        "mode": "tab",
+        "visibleRestored": true,
+        "pageRevision": 9,
+        "unchanged": true
+      },
+      {
+        "locale": "en",
+        "invalid": "0",
+        "mode": "enter",
+        "visibleRestored": true,
+        "pageRevision": 9,
+        "unchanged": true
+      },
+      {
+        "locale": "en",
+        "invalid": "0",
+        "mode": "tab",
+        "visibleRestored": true,
+        "pageRevision": 9,
+        "unchanged": true
+      },
+      {
+        "locale": "en",
+        "explicit": 5,
+        "undoRedoExact": true,
+        "protectedExact": true
+      },
+      {
+        "locale": "fa",
+        "invalid": "51",
+        "mode": "enter",
+        "visibleRestored": true,
+        "pageRevision": 13,
+        "unchanged": true
+      },
+      {
+        "locale": "fa",
+        "invalid": "51",
+        "mode": "tab",
+        "visibleRestored": true,
+        "pageRevision": 13,
+        "unchanged": true
+      },
+      {
+        "locale": "fa",
+        "invalid": "0",
+        "mode": "enter",
+        "visibleRestored": true,
+        "pageRevision": 13,
+        "unchanged": true
+      },
+      {
+        "locale": "fa",
+        "invalid": "0",
+        "mode": "tab",
+        "visibleRestored": true,
+        "pageRevision": 13,
+        "unchanged": true
+      },
+      {
+        "locale": "fa",
+        "explicit": 5,
+        "undoRedoExact": true,
+        "protectedExact": true
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "group": {
+    "version": "V790",
+    "records": [
+      {
+        "locale": "fa",
+        "blankExact": true,
+        "outOfBoundsAtomic": true,
+        "validRecovery": 210,
+        "undoExact": true,
+        "sameValueNoHistory": true,
+        "localizedToast": true,
+        "unselectedExact": true
+      },
+      {
+        "locale": "en",
+        "blankExact": true,
+        "outOfBoundsAtomic": true,
+        "validRecovery": 260,
+        "undoExact": true,
+        "sameValueNoHistory": true,
+        "localizedToast": true,
+        "unselectedExact": true
+      }
+    ],
+    "selected": [
+      "280369b5-52f2-47db-b8c1-e12f86eb1a3d",
+      "a70d54a9-afb7-4e01-a030-a57a3babe348"
+    ],
+    "unselected": "361e6700-b634-4004-b48f-048bbf261132",
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "shadow": {
+    "version": "V790",
+    "records": [
+      {
+        "locale": "en",
+        "untouchedFields": [
+          "shadowX",
+          "shadowY",
+          "shadowBlur",
+          "shadowStrength",
+          "borderWidth",
+          "cornerRadius"
+        ],
+        "focusBlurExact": true,
+        "positive": 12,
+        "explicitZero": 0,
+        "undoExact": true,
+        "protectedExact": true
+      },
+      {
+        "locale": "fa",
+        "untouchedFields": [
+          "shadowX",
+          "shadowY",
+          "shadowBlur",
+          "shadowStrength",
+          "borderWidth",
+          "cornerRadius"
+        ],
+        "focusBlurExact": true,
+        "positive": 12,
+        "explicitZero": 0,
+        "undoExact": true,
+        "protectedExact": true
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "stepBaseline": {
+    "version": "V789",
+    "records": [
+      {
+        "locale": "en",
+        "visibleAfterStep": 1.0,
+        "storedBeforeBlur": null,
+        "immediate": false,
+        "afterBlur": 1,
+        "undoExact": true
+      },
+      {
+        "locale": "fa",
+        "visibleAfterStep": 1.0,
+        "storedBeforeBlur": null,
+        "immediate": false,
+        "afterBlur": 1,
+        "undoExact": true
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "stepFirstCandidate": {
+    "version": "V790",
+    "records": [
+      {
+        "locale": "en",
+        "visibleAfterStep": 1.0,
+        "storedBeforeBlur": null,
+        "immediate": false,
+        "afterBlur": 1,
+        "undoExact": true
+      },
+      {
+        "locale": "fa",
+        "visibleAfterStep": 1.0,
+        "storedBeforeBlur": null,
+        "immediate": false,
+        "afterBlur": 1,
+        "undoExact": true
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "stepFinal": {
+    "version": "V790",
+    "records": [
+      {
+        "locale": "en",
+        "visibleAfterStep": 1.0,
+        "storedBeforeBlur": 1,
+        "immediate": true,
+        "afterBlur": 1,
+        "undoExact": true
+      },
+      {
+        "locale": "fa",
+        "visibleAfterStep": 1.0,
+        "storedBeforeBlur": 1,
+        "immediate": true,
+        "afterBlur": 1,
+        "undoExact": true
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  },
+  "lineStep": {
+    "version": "V790",
+    "records": [
+      {
+        "locale": "en",
+        "initial": 1.0,
+        "storedBeforeBlur": 2.0,
+        "immediate": true,
+        "noSecondWrite": true,
+        "undoExact": true,
+        "protectedExact": true,
+        "boundaryRecords": [
+          {
+            "limit": 50,
+            "key": "ArrowUp",
+            "revisionUnchanged": true,
+            "undoExact": true,
+            "undoApplicable": true
+          },
+          {
+            "limit": 1,
+            "key": "ArrowDown",
+            "revisionUnchanged": true,
+            "undoExact": true,
+            "undoApplicable": false
+          }
+        ]
+      },
+      {
+        "locale": "fa",
+        "initial": 1.0,
+        "storedBeforeBlur": 2.0,
+        "immediate": true,
+        "noSecondWrite": true,
+        "undoExact": true,
+        "protectedExact": true,
+        "boundaryRecords": [
+          {
+            "limit": 50,
+            "key": "ArrowUp",
+            "revisionUnchanged": true,
+            "undoExact": true,
+            "undoApplicable": true
+          },
+          {
+            "limit": 1,
+            "key": "ArrowDown",
+            "revisionUnchanged": true,
+            "undoExact": true,
+            "undoApplicable": false
+          }
+        ]
+      }
+    ],
+    "pageErrors": [],
+    "nativeDialogs": []
+  }
+}

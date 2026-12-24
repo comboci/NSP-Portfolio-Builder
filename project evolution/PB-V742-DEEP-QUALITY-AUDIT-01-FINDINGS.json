@@ -1730,6 +1730,40 @@
         "result": "Exact V787 baseline and V788 candidate: aspect-locked width220→260 persisted h88.636 but raw companion height remained75; blur before unrelated rotation10 reverts width220/h75. V789 same live control/context/object ownership guard and synchronize accepted X,Y,W,H,rotation in existing inspector. Actual EN/FA proportional resize visible H and persisted exact, subsequent rotation preserves dimensions, pivot top-left updates X/Y and keeps rendered bounding rectangle, Undo exact; protected page and SQLite intact. Actual single width8 bad+2 valid, group width both locales, six single-effect focus/blur and positive12/zero regression, no JS/native. First pivot attempt clicked Ant input intercepted by selection span (harness), real keyboard Enter/Down/Enter worked. Build 0 errors/warnings, Node144, audit0. CI61 last success exact V786, third corrective source commit now."
       },
       "regression": "EN/FA aspect lock, rotate10, pivot, width reject/accept, group and shadow, Build144 Node."
+    },
+    {
+      "id": "DQA-F050",
+      "related_tasks": [
+        "DQA-052",
+        "DQA-058",
+        "DQA-074",
+        "DQA-078",
+        "DQA-225"
+      ],
+      "version": "V789",
+      "source_sha": "d6c4f7da607c789d1279bf93ec25d5ee0999e786",
+      "file_line": [
+        "server/Frontend/src/legacy-surface.tsx:54-60,260-282"
+      ],
+      "expected": "Reject typed out-of-range numbers and restore previous value with no writes.",
+      "observed": "Rotation typed ±361 committed ±360 and new revision; a keyboard step displayed 1 but did not write until blur.",
+      "root_cause": "Ant InputNumber implicitly clamps single bounded fields on commit; existing explicit draft guard was limited to group controls.",
+      "reproduction": "One shape rotation0, type361 EN or -361 FA, Enter/Tab.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F050-v790-bounded-single-controls/before-single-rotation-proof.json",
+      "repair_description": "Extend existing validated numeric draft to single property with explicit bounds, preserve existing single effect path and commit valid bounded keyboard steps immediately.",
+      "fix_commit_sha": "5e23d76ca57fe84103b3e19a288a69a697c09705",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V790",
+        "sha": "5e23d76ca57fe84103b3e19a288a69a697c09705",
+        "result": "Exact V789 rotation ±361 silently clamps to ±360 and changes revision; keyboard step only writes on blur. V790 bounded single inspector numeric drafts are validated on Enter/blur (data-v13-property controls with explicit min/max); actual EN/FA 8 rotation + 8 line stroke-width invalid combinations no mutation or revision change; display restored, each locale valid rotation/line width, exact Undo/Redo, protected page, SQLite integrity, group width and single shadow regression, no JS/native. Build 0 errors/warnings, Node 144, audit0. V789 baseline and first unpushed V790 candidate both delayed keyboard step writes until blur; this is pre-existing, not a candidate regression. Final candidate keeps single-effect behavior and commits bounded single rotation and line step immediately, with baseline and final comparison and no second line revision on blur. Two test-harness-only corrections: baseline V789 selector initially expected V790, and boundary at existing value 1 incorrectly attempted Undo of a no-op; corrected to require no revision or Undo only on actual change. CI61 last success exact V786; four corrective source commits through V790."
+      },
+      "regression": "Actual rotation/line, group width and single shadow both locales; build and 144 Node.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F050-v790-bounded-single-controls/rotation-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
