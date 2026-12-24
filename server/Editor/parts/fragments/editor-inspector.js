@@ -611,6 +611,8 @@
     const title=inspectorTargetName(c),delimiter=title.indexOf(' · ');
     // Localize a name only when the stored object carries valid system provenance.
     // The independently escaped name of an authored object remains untouched.
+    const selectedCount=selectedTokens(c).length;
+    if(selectedCount>1)return '<span data-pb-multi-group-count="'+selectedCount+'">'+selectedCount+' عنصر انتخاب‌شده</span>';
     const layer=selectedLayer(c);
     if(layer){
       // Keep the authored name separate from the localized inspector kind.

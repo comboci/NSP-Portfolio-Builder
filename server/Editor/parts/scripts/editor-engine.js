@@ -612,10 +612,12 @@
       }
       if(type==='color'){
         const description=mixed?mixedLabel:first==='transparent'?'شفاف':'';
-        return label+'<div class="multi-property-color">'+(description?'<small>'+description+'</small>':'')+
+        return label+'<div class="multi-property-color">'+(description?'<small data-pb-multi-color-state="'+(mixed?'mixed':'transparent')+'">'+description+'</small>':'')+
           '<input type="color"'+attr+' value="'+html(mixed||first==='transparent'?'#ffffff':first)+'"></div>';
       }
-      return label+'<input type="'+type+'"'+attr+' value="'+html(mixed?'':first)+'"'+(mixed?' placeholder="'+mixedLabel+'"':'')+
+      const commonAlias=key==='name'&&!mixed&&list.map(o=>pbGeneratedTextNameEn(o)||pbGeneratedBuiltinNameEn(o)).every((alias,_,all)=>alias&&alias===all[0])?(pbGeneratedTextNameEn(list[0])||pbGeneratedBuiltinNameEn(list[0])):'';
+      const aliasAttrs=commonAlias?' data-pb-generated-object-name="'+html(first)+'" data-pb-generated-object-name-en="'+html(commonAlias)+'"':'';
+      return label+'<input type="'+type+'"'+attr+aliasAttrs+' value="'+html(mixed?'':first)+'"'+(mixed?' placeholder="'+mixedLabel+'"':'')+
         (type==='number'?' min="'+field.min+'" max="'+field.max+'" step="any"':'')+'>';
     };
     const geometry=geometryPropertyPairs((key,name)=>{

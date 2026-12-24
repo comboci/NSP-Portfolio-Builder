@@ -912,6 +912,7 @@ const words:Record<string,string>={
  "پیش‌نمایش کل سند": "Preview entire document",
  "چاپ A4 / ذخیره PDF": "Print A4 / Save PDF",
  "ضخامت": "Weight",
+ "مقادیر متفاوت": "Mixed values",
  "معمولی": "Regular",
  "ضخیم": "Bold",
  "استایل جدید": "New style",
@@ -1509,6 +1510,44 @@ export function hotelPropertyCaption(value:string,en=isEnglish()){
  if(value==='نمایش ستاره')return en?'Star display':value;
  return t(value);
 }
+// Group inspector captions/options are system chrome. Keep values and user
+// authored style/font names untouched, including text that resembles a label.
+const multiFieldEnglish:Readonly<Record<string,string>>={
+ name:'Element name',x:'Left (px)',y:'Top (px)',w:'Width (px)',h:'Height (px)',aspectRatioLocked:'Lock aspect ratio',
+ rotation:'Rotation (degrees)',flipH:'Flip horizontally',flipV:'Flip vertically',transformPivot:'Rotation origin',
+ styleId:'Central text style',fontFamily:'Font',fontWeight:'Text weight',fontStyle:'Text style',colorSource:'Text color source',
+ direction:'Text direction',verticalAlign:'Vertical alignment',wordSpacing:'Word spacing (px)',latinTracking:'Latin tracking (px)',baselineStep:'Baseline step (px)',
+ fontSize:'Font size (px)',color:'Text color',textAlign:'Horizontal alignment',background:'Element background',
+ transparentBackground:'Transparent background',opacity:'Opacity (%)',shadowX:'Horizontal shadow (px)',shadowY:'Vertical shadow (px)',
+ shadowBlur:'Shadow blur (px)',shadowStrength:'Shadow strength (%)',borderWidth:'Border width (px)',borderColor:'Border color',cornerRadius:'Corner radius (px)',
+ strokeColor:'Stroke color',strokeWidth:'Stroke width (px)',strokeStyle:'Stroke style',objectFit:'Image fit',showOnFirstPage:'Show on first page',
+ blockResizeMode:'Region Block resize',pathFill:'Fill',pathStroke:'Stroke',vectorClipEnabled:'Preserve vector clip'
+};
+export function multiPropertyCaption(key:string,source:string,en=isEnglish()){
+ return en&&Object.hasOwn(multiFieldEnglish,key)?multiFieldEnglish[key]:source;
+}
+const multiOptionEnglish:Readonly<Record<string,Readonly<Record<string,string>>>>={
+ fontWeight:{normal:'Regular',bold:'Bold'},fontStyle:{normal:'Regular',italic:'Italic'},
+ colorSource:{template:'Page text color',custom:'Local text color'},direction:{ltr:'Left to right',rtl:'Right to left'},
+ verticalAlign:{top:'Top',middle:'Middle',bottom:'Bottom'},textAlign:{left:'Left',right:'Right',center:'Center',justify:'Justify'},
+ transformPivot:{center:'Center','top-left':'Top left','top-center':'Top center','top-right':'Top right','middle-left':'Middle left','middle-right':'Middle right','bottom-left':'Bottom left','bottom-center':'Bottom center','bottom-right':'Bottom right'},
+ strokeStyle:{solid:'Solid',dashed:'Dashed',dotted:'Dotted'},objectFit:{contain:'Fit',cover:'Fill frame',fill:'Stretch',none:'Original size'},
+ blockResizeMode:{frame:'Frame only',proportional:'Scale frame and members'}
+};
+const multiBooleanKeys=new Set(['aspectRatioLocked','flipH','flipV','transparentBackground','showOnFirstPage','pathFill','pathStroke','vectorClipEnabled']);
+export function multiPropertyOptionLabel(key:string,value:string,source:string,en=isEnglish()){
+ if(!en)return source;
+ if(value==='__mixed__')return 'Mixed values';
+ if(key==='fontFamily'){
+  if(value!=='')return source;
+  const pageFont=/^از صفحه \((.+)\)$/.exec(source);
+  return pageFont?'From page ('+pageFont[1]+')':source;
+ }
+ if(key==='styleId')return value===''?'No style':source;
+ if(multiBooleanKeys.has(key))return value==='true'?'Yes':value==='false'?'No':source;
+ const labels=multiOptionEnglish[key];
+ return labels&&Object.hasOwn(labels,value)?labels[value]:source;
+}
 export function t(value:string){
  if(typeof value!=='string')return value;
  const mutationMessage=storageMutationMessage(value,english);
@@ -2076,6 +2115,7 @@ function translateTools(host:HTMLElement,en:boolean){
   '[data-v18-reset-style]','.v20-orientation span','.nsp-map-section p.muted','[data-nsp-map-refresh]','label > span:first-child','h4','.nsp-map-section > summary','.nsp-property > button','button[data-v13-action]',
   'button[data-v137-action]','[data-nsp-control-properties] button','[data-nsp-control-properties] p.muted',
   '[data-nsp-control-properties] select[data-nsp-entry-field="assetId"]',
+  '[data-pb-multi-group-count]','[data-pb-multi-color-state]','label[for^=multi-prop-]',
   '[data-v13-property]','[data-nsp-hprop]','[data-nsp-website-capture-policy]',
   'select[data-v13-property^="map."]:not([data-v13-property="map.hotelContext"]) option[value]',
   'select[data-v13-property="map.hotelContext"] option[value=""]',
@@ -2188,6 +2228,16 @@ function translateTools(host:HTMLElement,en:boolean){
   pin:'Pin',dot:'Dot',circle:'Circle',inside:'Inside',beside:'Beside',city:'City',province:'Province',country:'Country',hotels:'Hotels',projects:'Projects',
  };
  function uiText(el:Element,label:string){
+  if(el.matches('label[for^="multi-prop-"]'))return multiPropertyCaption((el.getAttribute('for')||'').slice(11),label,en);
+  if(el.matches('[data-pb-multi-group-count]')){
+   const count=Number(el.getAttribute('data-pb-multi-group-count'));
+   if(Number.isSafeInteger(count)&&count>1)return en?count+' objects selected':count+' عنصر انتخاب‌شده';
+  }
+  if(el.matches('[data-pb-multi-color-state]')){
+   const state=el.getAttribute('data-pb-multi-color-state');
+   if(state==='mixed')return en?'Mixed values':'مقادیر متفاوت';
+   if(state==='transparent')return en?'Transparent':'شفاف';
+  }
   const hotelCaption=el.getAttribute('data-pb-hotel-caption');
   if(hotelCaption!==null&&el.matches('select[data-nsp-hprop]'))return hotelPropertyCaption(hotelCaption,en);
 

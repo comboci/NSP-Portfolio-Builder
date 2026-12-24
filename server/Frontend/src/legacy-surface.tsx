@@ -1,4 +1,4 @@
-import {t,isEnglish,officeText,LanguageSettings,portfolioPageCount,systemChromeText,systemDataControlDisplay,bundledCatalogEnglish,diagnosticGeometryOrTextEn,hotelPropertyCaption} from './language';
+import {t,isEnglish,officeText,LanguageSettings,portfolioPageCount,systemChromeText,systemDataControlDisplay,bundledCatalogEnglish,diagnosticGeometryOrTextEn,hotelPropertyCaption,multiPropertyCaption,multiPropertyOptionLabel} from './language';
 import React,{useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {createPortal} from 'react-dom';
 import {Alert,AutoComplete,Button,Checkbox,Collapse,Form,Input,InputNumber,Menu,Modal,Radio,Select,Slider,Table,Tag,Typography} from 'antd';
@@ -126,7 +126,9 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
  },[node,mirrorRadioName]);
  const disabled=(field.disabled||runtime.services.permissions?.canWrite?.()===false&&node.matches('button.danger,button.primary'));
  const hotelCaption=node instanceof HTMLSelectElement?node.getAttribute('data-pb-hotel-caption'):null;
- const title=node.matches('.v18-color-hex')?(isEnglish()?'Hex color code':'کد رنگ'):hotelCaption!==null?hotelPropertyCaption(hotelCaption):t(node.hasAttribute('data-work-download-scope')?'منابع':node.getAttribute('aria-label')||node.title||node.closest('label')?.textContent?.trim()||'')||undefined;
+ const multiKey=node.getAttribute('data-v13-multi-property');
+ const multiCaption=multiKey!==null&&node.id?Array.from(node.parentElement?.querySelectorAll('label[for]')??[]).find(label=>label.getAttribute('for')===node.id)?.textContent?.trim()||'':'';
+ const title=multiKey!==null?multiPropertyCaption(multiKey,node.getAttribute('aria-label')||multiCaption):node.matches('.v18-color-hex')?(isEnglish()?'Hex color code':'کد رنگ'):hotelCaption!==null?hotelPropertyCaption(hotelCaption):t(node.hasAttribute('data-work-download-scope')?'منابع':node.getAttribute('aria-label')||node.title||node.closest('label')?.textContent?.trim()||'')||undefined;
  const visibleId='pb-'+runtime.id+'-'+nodeKey(node);
  const input=(v:unknown)=>runtime.fire(node,'input',v);
  const textInput=(value:string)=>{input(value);mirroredText.current=originalText();};
@@ -193,7 +195,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
  if(node instanceof HTMLSelectElement){
   return <Select ref={ref} id={visibleId} aria-label={title} disabled={node.disabled} showSearch optionFilterProp="label" mode={node.multiple?'multiple':undefined}
    value={node.multiple?[...node.selectedOptions].map(x=>x.value):node.value} style={{minWidth:100,width:'100%'}}
-   options={[...node.options].map(o=>({value:o.value,label:node.hasAttribute('data-v20-layer-destination')?layerDestinationLabel(o):node.dataset.nspEntryField==='assetId'&&o.value===''?t('— بدون تصویر —'):(node.hasAttribute('data-nsp-image-control')&&o.hasAttribute('data-pb-system-image-logo')||node.dataset.v13Property==='map.hotelContext'&&o.hasAttribute('data-pb-system-map-control-name'))?systemDataControlDisplay(o.text):isEnglish()&&node.hasAttribute('data-ge04-component-version')&&/^\d+$/.test(o.value)&&(o.dataset.pbRevisionState==='current'||o.dataset.pbRevisionState==='archived')?
+   options={[...node.options].map(o=>({value:o.value,label:multiKey!==null?multiPropertyOptionLabel(multiKey,o.value,o.text):node.hasAttribute('data-v20-layer-destination')?layerDestinationLabel(o):node.dataset.nspEntryField==='assetId'&&o.value===''?t('— بدون تصویر —'):(node.hasAttribute('data-nsp-image-control')&&o.hasAttribute('data-pb-system-image-logo')||node.dataset.v13Property==='map.hotelContext'&&o.hasAttribute('data-pb-system-map-control-name'))?systemDataControlDisplay(o.text):isEnglish()&&node.hasAttribute('data-ge04-component-version')&&/^\d+$/.test(o.value)&&(o.dataset.pbRevisionState==='current'||o.dataset.pbRevisionState==='archived')?
     'v'+o.value+(o.dataset.pbRevisionState==='archived'?' · Archived':' · Current'):isEnglish()&&node.hasAttribute('data-ge09-filter')&&Object.hasOwn(diagnosticsLabels,o.value)?diagnosticsLabels[o.value]:node.hasAttribute('data-ge09-scan-page')?(!o.value?t(o.text):isEnglish()?(o.dataset.ge09PageOptionEn??o.text):o.text):node.matches('[data-pb-print-option],[onchange*="V13.media.adjust"],[onchange*="V13.media.fit"],[data-ge09-filter],[data-ge08-field="preset"],[data-nsp-page-number-visibility],[data-work-download-scope],[data-v18-style-property="writingDirection"]')?t(o.text):o.text,disabled:o.disabled||o.hidden}))} onChange={commit}/>;
  }
  if(node instanceof HTMLTextAreaElement)return <Input.TextArea ref={ref} dir={node.matches('textarea[data-v13-property="pathData"]')?'ltr':undefined} defaultValue={originalText()} disabled={node.disabled} readOnly={node.readOnly} rows={node.rows||3} maxLength={node.maxLength>0?node.maxLength:undefined} placeholder={t(node.placeholder)} aria-label={title} onChange={e=>textInput(e.target.value)} onBlur={()=>runtime.fire(node,'change')} onKeyDown={keyboard} onKeyUp={keyboard}/>;
