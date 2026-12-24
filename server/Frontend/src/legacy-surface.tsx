@@ -264,7 +264,12 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    if(!node.isConnected||draft.node!==node||!draft.dirty||draft.raw===null)return;
    const blank=draft.raw.trim()==='';
    if(blank&&!paragraphNumber&&!rootStyleNumber)return;
-   const numeric=Number(draft.raw.replace(/,/g,''));
+   // The visible numeric draft may come from a Persian/Arabic keyboard or
+   // clipboard. Normalize digits and the explicit Unicode decimal/group marks
+   // before validation, but never silently concatenate malformed comma groups.
+   const normalized=draft.raw.trim().replace(/[۰-۹٠-٩]/g,digit=>String(digit.charCodeAt(0)-(digit.charCodeAt(0)>=0x06f0?0x06f0:0x0660))).replace(/٫/g,'.').replace(/٬/g,',');
+   const malformedGrouping=normalized.includes(',')&&!/^[+-]?\d{1,3}(?:,\d{3})+(?:\.\d*)?(?:[eE][+-]?\d+)?$/.test(normalized);
+   const numeric=malformedGrouping?NaN:Number(normalized.replace(/,/g,''));
    if(blank||!Number.isFinite(numeric)||(node.min!==''&&numeric<Number(node.min))||(node.max!==''&&numeric>Number(node.max))){
     // Paragraph fields are staged together until Apply. Reject the entire
     // pending Apply after an invalid field, instead of silently clamping
