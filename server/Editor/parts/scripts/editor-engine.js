@@ -3577,7 +3577,30 @@
     if(el.matches('[data-v89-parent]')){assignBlock(c,el.value);return;}
     if(el.matches('[data-v13-page-style="background"]')){pageBackground(c,el.value);return;}
     if(el.matches('[data-v13-object-transparent]')){property(c,'background',el.checked?'transparent':document.querySelector('[data-v13-property="background"]')?.value||'#ffffff');return;}
-    if(el.matches('[data-v13-property]')){property(c,el.dataset.v13Property,el.type==='checkbox'?el.checked:el.value);const current=currentObject(c);if(current && el.dataset.v13Property in current){if(el.type==='checkbox')el.checked=!!current[el.dataset.v13Property];else if(el.dataset.v13Property==='opacity')el.value=Math.round(Number(current.opacity)*100);else el.value=current[el.dataset.v13Property];}return;}
+    if(el.matches('[data-v13-property]')){
+      if(!el.isConnected)return;
+      const k=el.dataset.v13Property,owner=currentObject(c),token=owner&&objectToken(owner);
+      property(c,k,el.type==='checkbox'?el.checked:el.value);
+      const current=currentObject(c);
+      if(!current||!token||objectToken(current)!==token||!E.current||key(E.current)!==key(c)||!el.isConnected)return;
+      if(k in current){
+        if(el.type==='checkbox')el.checked=!!current[k];
+        else if(k==='opacity')el.value=Math.round(Number(current.opacity)*100);
+        else el.value=current[k];
+      }
+      // A paired dimension or pivot edit may also change another geometry
+      // value. Keep the existing inspector's mirrors in sync with the
+      // accepted model so a later focus/blur cannot commit stale geometry.
+      if(['x','y','w','h','rotation','transformPivot','aspectRatioLocked','flipH','flipV'].includes(k)){
+        const panel=el.closest('.object-inspector');
+        for(const input of panel?.querySelectorAll('input[type="number"][data-v13-property]')||[]){
+          const field=input.dataset.v13Property;
+          if(['x','y','w','h','rotation'].includes(field)&&Number.isFinite(current[field]))
+            input.value=String(current[field]);
+        }
+      }
+      return;
+    }
     if(el.matches('[data-v13-image-input]')){
       const request=E.imageRequest,file=el.files&&el.files[0];el.value='';
       if(!request||request.input!==el)return;
