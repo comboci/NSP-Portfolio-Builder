@@ -28,6 +28,20 @@ internal static class WorkspaceWritePolicyTests
         Bad(root=>root["projectWorkspaces"]![0]!["data"]!["projectWorkspaces"]=new JsonArray(new JsonObject()),"nested registry rejected");
         Reject(()=>{using var doc=JsonDocument.Parse("""{"id":"p"}""");WorkspaceWritePolicy.ValidatePage(doc.RootElement);},"incomplete scoped page rejected");
 
+        // Exercise the same linked validators used by the production save policy.
+        void ValidateVisual(string json)
+        {
+            using var doc=JsonDocument.Parse(json);
+            WorkspaceWritePolicy.ValidatePage(doc.RootElement,validateSvg:true);
+        }
+        ValidateVisual("""{"id":"p","visualObjects":[{"id":"i","type":"image","imageEdit":"{\"hueRotate\":180}"}]}""");
+        check(true,"valid structured image edit accepted");
+        Reject(()=>ValidateVisual("""{"id":"p","visualObjects":[{"id":"i","type":"image","imageEdit":"{\"hueRotate\":181}"}]}"""),"invalid image hue rejected");
+        Reject(()=>ValidateVisual("""{"id":"p","visualObjects":[{"id":"i","type":"image","tilesJson":"{\"rows\":0,\"cols\":1,\"cells\":[]}"}]}"""),"invalid image grid rejected");
+        ValidateVisual("""{"id":"p","visualObjects":[{"id":"v","type":"vectorPath","svgData":{"version":1,"viewBox":[0,0,10,10],"nodes":[{"tag":"rect","attrs":{"width":"10","height":"10"},"children":[]}]}}]}""");
+        check(true,"valid structured SVG accepted");
+        Reject(()=>ValidateVisual("""{"id":"p","visualObjects":[{"id":"v","type":"vectorPath","svgData":{"version":1,"viewBox":[0,0,10,10],"nodes":[{"tag":"script","attrs":{},"children":[]}]}}]}"""),"invalid SVG element rejected");
+
         var inactive=Copy(prior);inactive["projectWorkspaces"]=new JsonArray();
         inactive["savedAt"]="new save time";
         WorkspaceWritePolicy.ValidateDeletion(prior,inactive.ToJsonString(),"b");
