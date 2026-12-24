@@ -2425,10 +2425,17 @@
       value=Number(value);if(!Number.isFinite(value))return;
       const cap=(v,a,b)=>Math.max(a,Math.min(b,v));
       if(k==='rotation'&&(value< -360||value>360)){alert('زاویه باید بین ۳۶۰- و ۳۶۰ درجه باشد.');return;}
-      if(k==='x')value=cap(value,0,Math.max(0,doc.width-o.w));
-      if(k==='y')value=cap(value,0,Math.max(0,doc.height-o.h));
-      if(k==='w')value=cap(value,1,doc.width-o.x);
-      if(k==='h')value=cap(value,1,doc.height-o.y);
+      // Inspector text is an explicit request, unlike constrained pointer
+      // movement. Reject an impossible geometry instead of saving a different
+      // value from the one requested. Group rollback remains atomic.
+      const limits={x:[0,Math.max(0,doc.width-o.w)],y:[0,Math.max(0,doc.height-o.h)],w:[1,doc.width-o.x],h:[1,doc.height-o.y]};
+      if(Object.hasOwn(limits,k)){
+        const [min,max]=limits[k];
+        if(value<min||value>max){
+          alert(selectedTokens(c).length>1?'این مقدار برای همهٔ عناصر انتخاب‌شده در محدودهٔ صفحه و بلوک قابل اعمال نیست.':'تبدیل انجام نشد: گوشه‌ها باید داخل صفحه و Region Block باقی بمانند.');
+          return false;
+        }
+      }
       if(k==='fontSize')value=cap(value,6,200);
       if(k==='strokeWidth')value=cap(value,o.type==='vectorPath' ? 0.01 : 1,50);
       if(k==='opacity')value=cap(value,0,100)/100;
