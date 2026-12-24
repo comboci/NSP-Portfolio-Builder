@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-188 access revocation and DQA-190 sensitive-data redaction",
+  "current_task": "DQA-190 redacted diagnostic JSON and sensitive log boundaries",
   "CI": {
     "last_verified_run": 51569640514,
     "last_verified_sha": "ee3defd570b4bd2e284b2db28616f58c53e01b33",
@@ -61,9 +61,9 @@
     "status": "success"
   },
   "disk": {
-    "free_bytes": 7680602112
+    "free_bytes": 7676710912
   },
-  "notes": "Exact V815 fresh isolated SQLite local accounts (anonymous loopback disabled; synthetic Reader seeded only as setup, actual authentication and permissions via real browser/API). Manager login and workspace HTTP200, anonymous snapshot HTTP401; Reader sees only summary with full EN/FA locale and no editor mount. Second run covers 21 distinct forbidden method/resource combinations including actual existing asset global/scoped GET and HEAD, asset upload, Office connection/schema/query, ZIP import, workspace and pages, backups and project deletion. Manager positive control retrieves identical actual PNG via both asset routes. Every forbidden call HTTP403 and SQLite exact. Password rotation with two separate authenticated sessions revokes older session; current role remains Reader and asset blocked. Logout prevents replay of the copied synthetic cookie, manager session unaffected. Final lane 25 distinct actual recorded outcomes, first 13 baseline results not double counted; no product fixes, no unhandled page errors/native dialogs, integrity_check ok. Windows integrated authentication and group membership not tested in this Linux isolated lane; DQA188 broad gate remains open.",
-  "last_checkpoint_utc": "2026-12-24T12:56:58.882752+00:00",
+  "notes": "Exact V815 fresh isolated SQLite/authenticated Chromium/API. Six manager-origin/anti-CSRF negatives: absent or wrong marker 400, foreign/null origin, cross-site metadata and other port 403, each business database unchanged. Three forwarded-IP header variants denied 403 even with authenticated local session. Synthetic account fixture role changed from Reader to manager and back while session active: next real API identifies current role, manager read permitted, downgraded write denied 403, reload only Reader summary. Disabling synthetic account denies API; reenabling does not resurrect old cookie, manager remains unaffected, business data unchanged. 13 recorded actual outcomes including prior positive control, 12 new cases; no product fixes. Account changes direct SQL only synthetic fault fixtures, not a claimed product management UI. Windows integrated groups remain untested; no production mutation.",
+  "last_checkpoint_utc": "2026-12-24T13:04:44.888169+00:00",
   "current_version": "V815"
 }

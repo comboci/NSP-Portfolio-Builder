@@ -1,0 +1,83 @@
+{
+  "version": "V815",
+  "rows": [
+    {
+      "case": "unauth-and-manager",
+      "anonymousStatus": 401,
+      "managerStatus": 200
+    },
+    {
+      "case": "missing-marker",
+      "http": 400,
+      "expected": 400,
+      "dbExact": true
+    },
+    {
+      "case": "wrong-marker",
+      "http": 400,
+      "expected": 400,
+      "dbExact": true
+    },
+    {
+      "case": "foreign-origin",
+      "http": 403,
+      "expected": 403,
+      "dbExact": true
+    },
+    {
+      "case": "null-origin",
+      "http": 403,
+      "expected": 403,
+      "dbExact": true
+    },
+    {
+      "case": "cross-site-fetch",
+      "http": 403,
+      "expected": 403,
+      "dbExact": true
+    },
+    {
+      "case": "different-port",
+      "http": 403,
+      "expected": 403,
+      "dbExact": true
+    },
+    {
+      "case": "forwarded-local-denied",
+      "header": "X-Forwarded-For",
+      "http": 403
+    },
+    {
+      "case": "forwarded-local-denied",
+      "header": "Forwarded",
+      "http": 403
+    },
+    {
+      "case": "forwarded-local-denied",
+      "header": "X-Real-IP",
+      "http": 403
+    },
+    {
+      "case": "role-promotion-next-request",
+      "role": "manager",
+      "workspaceStatus": 200,
+      "businessExact": true
+    },
+    {
+      "case": "role-downgrade-next-request",
+      "role": "reader",
+      "writeStatus": 403,
+      "reloadSummaryOnly": true,
+      "businessExact": true
+    },
+    {
+      "case": "account-disable-and-reenable",
+      "disabledDenied": true,
+      "oldCookieStillDenied": true,
+      "adminUnchanged": true,
+      "businessExact": true
+    }
+  ],
+  "pageErrors": [],
+  "nativeDialogs": []
+}
