@@ -51,6 +51,16 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
  const originalText=()=>node instanceof HTMLInputElement||node instanceof HTMLTextAreaElement?node.value:'';
  const visibleText=useRef<HTMLInputElement|HTMLTextAreaElement|null>(null);
  const mirroredText=useRef(originalText());
+ // A newly generated object name may have a display alias, but the native
+ // field remains the canonical stored value. Track explicit edits per node.
+ const generatedObjectName=node.getAttribute('data-pb-generated-object-name');
+ const generatedObjectNameEn=node.getAttribute('data-pb-generated-object-name-en');
+ const generatedObjectEdit=useRef({node,edited:false});
+ if(generatedObjectEdit.current.node!==node)generatedObjectEdit.current={node,edited:false};
+ const englishObjectName=isEnglish();
+ const [generatedObjectDraft,setGeneratedObjectDraft]=useState(originalText);
+ const objectNameDisplay=(value:string)=>generatedObjectName!==null&&generatedObjectNameEn!==null&&
+  !generatedObjectEdit.current.edited&&value===generatedObjectName&&englishObjectName?generatedObjectNameEn:value;
  const defaultControlName=node instanceof HTMLInputElement?node.getAttribute('data-pb-default-control-name'):null;
  const [controlNameDraft,setControlNameDraft]=useState(originalText);
  useLayoutEffect(()=>{
@@ -73,8 +83,14 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   if(value===mirroredText.current)return;
   mirroredText.current=value;
   if(node instanceof HTMLInputElement&&node.type==='password')setCredentialMirror(previous=>({...previous,value}));
+  if(generatedObjectName!==null){setGeneratedObjectDraft(value);return;}
   const control=visibleText.current;if(control&&control.value!==value)control.value=value;
  },[node,epoch]);
+ // The marked input is controlled by its draft, with a derived locale alias.
+ // Avoid writing to the visible DOM value during native selection/focus.
+ useLayoutEffect(()=>{
+  if(generatedObjectName!==null)setGeneratedObjectDraft(originalText());
+ },[node,generatedObjectName]);
  // The picker updates the source field by property when choosing a family.
  const fontPickerField=node instanceof HTMLInputElement&&node.hasAttribute('data-pb-font-family-entry');
  const [fontPickerText,setFontPickerText]=useState(originalText);
@@ -252,6 +268,14 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
  }
  const list=node.getAttribute('list'),datalist=list?runtime.shadow.getElementById(list):null;
  if(datalist)return <AutoComplete value={node.value} options={[...datalist.querySelectorAll('option')].map(o=>({value:o.value,label:o.label||o.value}))} onChange={input} onSelect={commit} filterOption={(term,option)=>String(option?.label).toLocaleLowerCase().includes(term.toLocaleLowerCase())}><Input {...common} onBlur={()=>runtime.fire(node,'change')}/></AutoComplete>;
+ if(generatedObjectName!==null)return <Input ref={ref} {...common} value={objectNameDisplay(generatedObjectDraft)} maxLength={node.maxLength>0?node.maxLength:undefined} autoComplete={node.autocomplete} onChange={e=>{
+  const value=e.target.value;
+  if(!generatedObjectEdit.current.edited&&originalText()===generatedObjectName){
+   if(value===objectNameDisplay(generatedObjectName))return;
+   generatedObjectEdit.current.edited=true;
+  }
+  textInput(value);setGeneratedObjectDraft(originalText());
+ }} onBlur={()=>runtime.fire(node,'change')} onPressEnter={()=>{runtime.fire(node,'change');if(node.form)node.form.requestSubmit();}}/>;
  return <Input ref={ref} {...common} type={['color','date','time','email','url','search'].includes(node.type)?node.type:'text'} defaultValue={originalText()} maxLength={node.maxLength>0?node.maxLength:undefined} autoComplete={node.autocomplete} onChange={e=>textInput(e.target.value)} onBlur={()=>runtime.fire(node,'change')} onPressEnter={()=>{runtime.fire(node,'change');if(node.form)node.form.requestSubmit();}}/>;
 }
 

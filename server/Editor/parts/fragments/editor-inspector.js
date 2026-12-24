@@ -378,11 +378,13 @@
     const off=locked(c)||objectLocked(c,o),disabled=off?'disabled':'';
     const labelFor=(title,property)=>'<div class="v18-property-label">'+(property?
       '<label for="object-prop-'+property+'">'+title+'</label>':'<span>'+title+'</span>')+'</div>';
-    const input=(title,property,value,type)=>labelFor(title,property)+'<input id="object-prop-'+property+'" data-v13-property="'+property+'" type="'+(type||'text')+'" value="'+html(value)+'" '+disabled+'>';
+    const input=(title,property,value,type,attributes='')=>labelFor(title,property)+'<input id="object-prop-'+property+'" data-v13-property="'+property+'" type="'+(type||'text')+'" value="'+html(value)+'" '+attributes+' '+disabled+'>';
     const geometry=geometryPropertyPairs((key,name)=>'<input type="number" dir="ltr" data-v13-property="'+key+
       '" aria-label="'+name+' (px)" value="'+html(o[key])+'" '+disabled+'>');
     let out='<div class="object-inspector">'+objectPropertyTabs()+propertyTabPanel('general')+ge12RecoveryPanel(c);
-    out+=input('نام عنصر','name',o.name,'text')+
+    const generatedName=pbGeneratedTextNameEn(o)||pbGeneratedBuiltinNameEn(o);
+    const generatedNameAttrs=generatedName?'data-pb-generated-object-name="'+html(o.name)+'" data-pb-generated-object-name-en="'+html(generatedName)+'"':'';
+    out+=input('نام عنصر','name',o.name,'text',generatedNameAttrs)+
       '<h4>مکان و اندازه <small>(px)</small></h4>'+
       geometry;
     const v98Pivots=[['center','مرکز'],['top-left','بالا چپ'],['top-center','بالا وسط'],['top-right','بالا راست'],['middle-left','میانه چپ'],['middle-right','میانه راست'],['bottom-left','پایین چپ'],['bottom-center','پایین وسط'],['bottom-right','پایین راست']];
