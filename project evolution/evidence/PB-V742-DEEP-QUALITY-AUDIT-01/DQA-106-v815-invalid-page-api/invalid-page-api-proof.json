@@ -1,0 +1,82 @@
+{
+  "version": "V815",
+  "rows": [
+    {
+      "case": "duplicate-object-id",
+      "http": 400,
+      "expectedStatus": 400,
+      "response": "{\"error\":\"INVALID_PAGE\",\"message\":\"Duplicate visual object identity.\"}",
+      "sqliteExact": true
+    },
+    {
+      "case": "mismatched-page-id",
+      "http": 400,
+      "expectedStatus": 400,
+      "response": "{\"error\":\"INVALID_PAGE\",\"message\":\"Page identity mismatch.\"}",
+      "sqliteExact": true
+    },
+    {
+      "case": "foreign-project-id",
+      "http": 400,
+      "expectedStatus": 400,
+      "response": "{\"error\":\"INVALID_PAGE\",\"message\":\"Page not found in the specified project/portfolio.\"}",
+      "sqliteExact": true
+    },
+    {
+      "case": "foreign-portfolio-id",
+      "http": 400,
+      "expectedStatus": 400,
+      "response": "{\"error\":\"INVALID_PAGE\",\"message\":\"Page not found in the specified project/portfolio.\"}",
+      "sqliteExact": true
+    },
+    {
+      "case": "stale-revision",
+      "http": 409,
+      "expectedStatus": 409,
+      "response": "{\"error\":\"WRITE_CONFLICT\",\"message\":\"WRITE_CONFLICT: workspace revision changed.\"}",
+      "sqliteExact": true
+    },
+    {
+      "case": "truncated-json",
+      "http": 400,
+      "expectedStatus": 400,
+      "response": "{\"error\":\"INVALID_JSON\",\"message\":\"Expected depth to be zero at the end of the JSON payload. There is an open JSON object or array that should be closed. LineNumber: 0 | BytePositionInLine: 1.\"}",
+      "sqliteExact": true
+    },
+    {
+      "case": "bad-visualObjects",
+      "http": 400,
+      "expectedStatus": 400,
+      "response": "{\"error\":\"INVALID_PAGE\",\"message\":\"Invalid collection: visualObjects\"}",
+      "sqliteExact": true
+    },
+    {
+      "case": "reserved-image-marker",
+      "http": 400,
+      "expectedStatus": 400,
+      "response": "{\"error\":\"INVALID_PAGE\",\"message\":\"Reserved internal asset marker.\"}",
+      "sqliteExact": true
+    },
+    {
+      "case": "malformed-image-base64",
+      "http": 400,
+      "expectedStatus": 400,
+      "response": "{\"error\":\"INVALID_PAGE\",\"message\":\"Invalid image base64.\"}",
+      "sqliteExact": true
+    },
+    {
+      "case": "incorrect-image-signature",
+      "http": 400,
+      "expectedStatus": 400,
+      "response": "{\"error\":\"INVALID_PAGE\",\"message\":\"Invalid inline image signature or size.\"}",
+      "sqliteExact": true
+    },
+    {
+      "case": "reopen-after-invalid",
+      "dbExact": true,
+      "pageExact": true
+    }
+  ],
+  "pageErrors": [],
+  "nativeDialogs": []
+}

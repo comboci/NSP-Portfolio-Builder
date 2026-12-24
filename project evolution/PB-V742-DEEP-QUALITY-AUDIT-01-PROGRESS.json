@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-106 malformed logical JSON payload and ownership boundaries",
+  "current_task": "DQA-188 authenticate and session permissions with synthetic accounts",
   "CI": {
     "last_verified_run": 51569640514,
     "last_verified_sha": "ee3defd570b4bd2e284b2db28616f58c53e01b33",
@@ -61,9 +61,9 @@
     "status": "success"
   },
   "disk": {
-    "free_bytes": 7690117120
+    "free_bytes": 7686381568
   },
-  "notes": "Exact V815 actual Chromium upload of 12,598,425-byte PNG and actual isolated HTTP backup/restore. Named backup recovered the exact original bytes and ID. Later small image added; unconfirmed restore rejected HTTP400 and stale restore rejected 409, both exact unchanged SQLite. Confirmed restore revision incremented once, original large image and original hash retained, later small image absent from restored catalog; browser reload and original download exact, integrity_check ok. Three scoped actual scenarios, no unexpected native dialogs or unhandled page error. No product change, no production data used.",
-  "last_checkpoint_utc": "2026-12-24T12:52:20.758263+00:00",
+  "notes": "Exact V815 actual isolated page API 10 invalid requests: duplicate visual-object ID, page identity mismatch, wrong project/portfolio scope, stale revision, truncated JSON, invalid visualObjects shape, reserved internal image marker, bad base64 and invalid image signature. Nine HTTP400 and one HTTP409, each exact unchanged SQLite and page/revision. Actual Chromium reload confirms exact page model, no native dialog/unhandled error; integrity_check ok. 11 actual outcomes; no new product change. No unauthorized external access.",
+  "last_checkpoint_utc": "2026-12-24T12:54:22.594861+00:00",
   "current_version": "V815"
 }
