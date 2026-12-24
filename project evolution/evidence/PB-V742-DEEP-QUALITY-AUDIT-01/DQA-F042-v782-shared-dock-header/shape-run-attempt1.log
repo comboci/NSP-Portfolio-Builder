@@ -1,0 +1,108 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+MIXED AX en - tabpanel "Properties":
+  - strong: Properties
+  - button "Unpin and auto-hide — Properties" [pressed]
+  - button "Close Properties panel": ×
+  - strong: 3 objects selected
+  - tablist "Object properties":
+    - tab "General"
+    - tab "Specific" [selected]
+  - tabpanel "Specific":
+    - text: Element background
+    - 'button "Choose color; #e4f3f3"': "Choose color #E4F3F3"
+    - text: Opacity (%)
+    - button "Increase Value" [disabled]
+    - button "Decrease Value"
+    - spinbutton "Opacity (%)": "100.0"
+    - text: Horizontal shadow (px)
+    - button "Increase Value"
+    - button "Decrease Value"
+    - spinbutton "Horizontal shadow (px)": "0.0"
+    - text: Vertical shadow (px)
+    - button "Increase Value"
+    - button "Decrease Value"
+    - spinbutton "Vertical shadow (px)": "0.0"
+    - text: Shadow blur (px)
+    - button "Increase Value"
+    - button "Decrease Value" [disabled]
+    - spinbutton "Shadow blur (px)": "0.0"
+    - text: Shadow strength (%)
+    - button "Increase Value"
+    - button "Decrease Value" [disabled]
+    - spinbutton "Shadow strength (%)": "0.0"
+    - text: Border width (px)
+    - button "Increase Value"
+    - button "Decrease Value" [disabled]
+    - spinbutton "Border width (px)": "0.0"
+    - text: Border color
+    - 'button "Choose color; #152638"': "Choose color #152638"
+    - text: Corner radius (px)
+    - button "Increase Value"
+    - button "Decrease Value" [disabled]
+    - spinbutton "Corner radius (px)": "0.0"
+  - button "Delete selection"
+MIXED AX fa - tabpanel "ویژگی‌ها":
+  - strong: ویژگی‌ها
+  - button "برداشتن سنجاق و جمع‌شدن خودکار — ویژگی‌ها" [pressed]
+  - button "بستن پنل ویژگی‌ها": ×
+  - strong: 3 عنصر انتخاب‌شده
+  - tablist "ویژگی‌های عنصر":
+    - tab "عمومی"
+    - tab "اختصاصی" [selected]
+  - tabpanel "اختصاصی":
+    - text: رنگ پس‌زمینه
+    - 'button "انتخاب رنگ؛ #e4f3f3"': "انتخاب رنگ #E4F3F3"
+    - text: شفافیت (%)
+    - button "افزایش مقدار"
+    - button "کاهش مقدار"
+    - spinbutton "شفافیت (%)": "42.0"
+    - text: سایهٔ افقی (px)
+    - button "افزایش مقدار"
+    - button "کاهش مقدار"
+    - spinbutton "سایهٔ افقی (px)": "0.0"
+    - text: سایهٔ عمودی (px)
+    - button "افزایش مقدار"
+    - button "کاهش مقدار"
+    - spinbutton "سایهٔ عمودی (px)": "0.0"
+    - text: محو سایه (px)
+    - button "افزایش مقدار"
+    - button "کاهش مقدار" [disabled]
+    - spinbutton "محو سایه (px)": "0.0"
+    - text: قدرت سایه (%)
+    - button "افزایش مقدار"
+    - button "کاهش مقدار" [disabled]
+    - spinbutton "قدرت سایه (%)": "0.0"
+    - text: ضخامت حاشیه (px)
+    - button "افزایش مقدار"
+    - button "کاهش مقدار" [disabled]
+    - spinbutton "ضخامت حاشیه (px)": "0.0"
+    - text: رنگ حاشیه
+    - 'button "انتخاب رنگ؛ #152638"': "انتخاب رنگ #152638"
+    - text: گردی گوشه‌ها (px)
+    - button "افزایش مقدار"
+    - button "کاهش مقدار" [disabled]
+    - spinbutton "گردی گوشه‌ها (px)": "0.0"
+  - button "حذف انتخاب"
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release781-dqa056-shape-group/test.py", line 163, in <module>
+    p.get_by_role('menuitem',name='Select all' if lang=='en' else 'انتخاب همه',exact=True).click();expect(selected).to_have_count(3)
+                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 22365, in to_have_count
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 465, in to_have_count
+    await self._expect_impl(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 128, in _expect_impl
+    _record_soft_or_raise(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 60, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to have count '3'
+Actual value: 0 
+Call log:
+  - Expect "to_have_count" with timeout 5000ms
+  - waiting for locator("[data-v13-canvas-host]:visible").locator("article[data-v13-page-id]:visible").first.locator("[data-v13-object-id].v13-is-selected:visible")
+    14 × locator resolved to 0 elements
+       - unexpected value "0"
+

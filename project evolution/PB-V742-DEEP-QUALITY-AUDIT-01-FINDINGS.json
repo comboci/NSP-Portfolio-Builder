@@ -1466,6 +1466,42 @@
       "fix_commit_sha": "a36d3081c8fae4f13d04537a05b308d63f246ab4",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F042",
+      "related_tasks": [
+        "DQA-041",
+        "DQA-042",
+        "DQA-045",
+        "DQA-049",
+        "DQA-217"
+      ],
+      "version": "V781",
+      "source_sha": "a36d3081c8fae4f13d04537a05b308d63f246ab4",
+      "file_line": [
+        "server/Editor/parts/scripts/v16-docking-controller.js:177-242",
+        "server/Frontend/src/portfolio.css:139-145",
+        "server/Editor/parts/styles/v224-tabbed-dock.css:10-23"
+      ],
+      "expected": "One visible active title next to pin/close, Pages Add; preserve alternate pinned navigation and data.",
+      "observed": "Single pinned Pages duplicates tab and heading (40 px); user also identified active Properties/Toolbox duplicate in multi-pinned layout.",
+      "root_cause": "Shared dock sync rendered active pinned tab caption and frame header simultaneously even when no alternative navigation existed.",
+      "reproduction": "Open portfolio with default Pages pinned, then pin Toolbox and Properties on same side, switch EN/FA.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F042-v782-shared-dock-header/before-browser-proof.json",
+      "repair_description": "Shared controller hides single-pane strip, shows only alternate pinned switch buttons in multi case, active header owns visible title and ARIA label. CSS supports hidden strip and flyout offset only when alternatives present.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F042-v782-shared-dock-header/matrix-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V782",
+        "sha": "a9adb203b15c91cd4932c8b02eacce74ac27d078",
+        "result": "Exact V781 real browser reproduced duplicate single Pages title and 40 CSS px redundant strip in EN/FA; owner also reported Properties/Toolbox multi-pinned duplication. V782 shared controller presents active title once in full-width draggable header with pin/close and Pages Add. Alternate pinned panes retain switch buttons and close; single pinned strip absent, 1px top offset, multi alternative strip contains only inactive pane; actual region labelled by visible title, keyboard switching restores focus to active pin. 28 real states across five panels, both physical sides and EN/FA including drag, single/multi, close/show; 10 targeted additional states for Pages and Properties/Toolbox. Exact SQLite, no JS/native. First candidate drag pointer sometimes crossed auto-hide flyout; actual hit-target precondition and Escape validated subsequent real moves. No product claim for pointer-harness adjustment. Build 0 errors/warnings, Node 134+10 and audit zero. Final empty-project and broader dock regression remain open; current CI not yet run."
+      },
+      "regression": "28 actual matrix and 10 targeted; build, 144 Node and zero audit issues. Empty-project separate follow-up remains open.",
+      "fix_commit_sha": "a9adb203b15c91cd4932c8b02eacce74ac27d078",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

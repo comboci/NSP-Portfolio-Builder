@@ -3,28 +3,28 @@
   "status": "OPEN",
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
-  "current_source_commit": "a36d3081c8fae4f13d04537a05b308d63f246ab4",
-  "last_verified_main": "a36d3081c8fae4f13d04537a05b308d63f246ab4",
+  "current_source_commit": "a9adb203b15c91cd4932c8b02eacce74ac27d078",
+  "last_verified_main": "a9adb203b15c91cd4932c8b02eacce74ac27d078",
   "counts": {
     "registered_mothers": 20,
-    "registered_microtasks": 216,
-    "examined": 214,
+    "registered_microtasks": 217,
+    "examined": 215,
     "PENDING": 2,
     "IN_PROGRESS": 108,
     "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 103,
+    "VERIFIED": 104,
     "BLOCKED": 3,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
-    "product_findings": 41,
-    "product_fixed": 41,
-    "product_verified": 41,
+    "product_findings": 42,
+    "product_fixed": 42,
+    "product_verified": 42,
     "test_harness_fixes": 62,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
-    "follow_up_microtasks": 16,
+    "follow_up_microtasks": 17,
     "source_quality_fixes": 1
   },
   "parent_status_snapshot": {
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-056 further object combinations; DQA-187 verified",
+  "current_task": "DQA-217 verified; empty project and auto-hide interaction regression; further DQA056 combinations",
   "CI": {
     "last_verified_run": 51499271148,
     "last_verified_sha": "a36d3081c8fae4f13d04537a05b308d63f246ab4",
@@ -53,14 +53,14 @@
     "result": "success",
     "jobs": 3,
     "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51499271148",
-    "corrective_source_commits_since_gate": 0,
+    "corrective_source_commits_since_gate": 1,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
-    "note": "Official GitHub workflow #60, exact main source a36d3081c8fae4f13d04537a05b308d63f246ab4 (V781), manually dispatched; completed 03:27:08 UTC, all 3 jobs success. Compile/publish package, isolated SQL Server runtime and isolated cold/warm native build qualification; not production deployment and not complete final browser release gate. Corrective count since this CI reset to zero; final mission CI remains open."
+    "note": "CI60 verified exact V781; V782 has one corrective source commit since gate, final exact release CI open."
   },
   "disk": {
-    "free_bytes": 831713280
+    "free_bytes": 654774272
   },
-  "notes": "Exact V781 real Chromium heterogeneous Text/Shape/Line selection: live EN/FA/EN, widths 200/230/260, three exact undo/redo cycles, original object IDs, text, positions and heights unchanged, unrelated project protected. First reload timed out (retained); fresh browser reopening same persisted isolated SQLite fixture displayed all three IDs and exact database page payloads; two locator assumptions documented as harness-only. Other combinations remain open; DQA-056 IN_PROGRESS. Exact V781 controlled disk observation: free 825 MiB before build, 680 MiB after compilation, 657 MiB after browser evidence, 800 MiB after verified generated-only cleanup; 92-file hashes each for inactive bin777/bin778, manifests/receipts retained; active V781 and historical soak preserved. No user or source files removed. DQA-187 verified scoped measured disk and disposable build output management; long-running resource gate separately open.",
-  "last_checkpoint_utc": "2026-12-24T03:35:37.100353+00:00",
-  "current_version": "V781"
+  "notes": "Exact V781 real browser reproduced duplicate single Pages title and 40 CSS px redundant strip in EN/FA; owner also reported Properties/Toolbox multi-pinned duplication. V782 shared controller presents active title once in full-width draggable header with pin/close and Pages Add. Alternate pinned panes retain switch buttons and close; single pinned strip absent, 1px top offset, multi alternative strip contains only inactive pane; actual region labelled by visible title, keyboard switching restores focus to active pin. 28 real states across five panels, both physical sides and EN/FA including drag, single/multi, close/show; 10 targeted additional states for Pages and Properties/Toolbox. Exact SQLite, no JS/native. First candidate drag pointer sometimes crossed auto-hide flyout; actual hit-target precondition and Escape validated subsequent real moves. No product claim for pointer-harness adjustment. Build 0 errors/warnings, Node 134+10 and audit zero. Final empty-project and broader dock regression remain open; current CI not yet run. Exact V781 three homogeneous shape objects selected, opacity 42/0/85 EN/FA/EN, three exact Undo/Redo cycles and unrelated project protected. Zero opacity intentionally removes painted canvas elements, but inspector still retains three selections and restores opacity. Initial test wrongly required painted DOM at zero; second wrong selector; both logs retained. Third succeeded with correct inspector and SQLite evidence. Broader DQA056 remains IN_PROGRESS.",
+  "last_checkpoint_utc": "2026-12-24T03:49:00.358741+00:00",
+  "current_version": "V782"
 }
