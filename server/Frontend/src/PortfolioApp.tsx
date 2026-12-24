@@ -235,7 +235,7 @@ export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
  const navigation=<Menu mode="inline" onKeyDownCapture={onMainMenuKeyDown} selectedKeys={[route]} items={items} inlineCollapsed={collapsed} onClick={({key})=>void navigate(key)}/>;
  // The thumbnail popup already lives in the shadow host and owns native key/pointer handling.
  const auxiliary=runtime.auxiliary.filter(node=>!(node instanceof HTMLDialogElement)&&!node.matches('.v235-page-context,.v222-lightbox,.v222-context,[role=dialog],.v13-modal-overlay,.v13-review-overlay,.v13-dialog-backdrop,#v37-print-snapshot,#nsp-unchecked-print-notice,#v137-menu,.v211-context-menu,[data-pb-template-menu-items]'));
- return <Layout className="pb-app" data-pb-main-menu-layout={menuLayout} style={{'--pb-side-menu-width':occupiedSideWidth+'px'} as CSSProperties}>
+ return <Layout className="pb-app" data-pb-main-menu-layout={menuLayout} data-pb-embedded={runtime.services.standalone===true?undefined:"true"} style={{'--pb-side-menu-width':occupiedSideWidth+'px'} as CSSProperties}>
   {menuLayout==='side'&&<Layout.Sider width={sideWidth} collapsedWidth={collapsedSideWidth} collapsed={collapsed} collapsible trigger={null} className="pb-sidebar"
    onMouseEnter={()=>{if(!navPinned)setPeek(true);}}
    onMouseLeave={event=>{if(!event.currentTarget.querySelector(':focus-visible'))setPeek(false);}}

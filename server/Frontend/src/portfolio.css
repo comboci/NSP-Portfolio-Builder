@@ -242,6 +242,10 @@
  .pb-app{--pb-tray-menu-space:var(--pb-side-menu-width,0px)}
  .pb-runtime-body[dir=ltr] .pb-app .pb-imperative .nsp-tray[data-nsp-tray]{left:var(--pb-tray-menu-space,0px);right:0}
  .pb-runtime-body[dir=rtl] .pb-app .pb-imperative .nsp-tray[data-nsp-tray]{left:0;right:var(--pb-tray-menu-space,0px)}
+ /* In a host application the module cannot own the viewport. Anchor its
+    tray to the existing relative editor surface and reserved bottom space;
+    the standalone fixed-tray contract is unchanged. */
+ .pb-runtime-body[dir] .pb-app[data-pb-embedded="true"] .pb-imperative .nsp-tray[data-nsp-tray]{position:absolute;left:0;right:0;bottom:0}
  .pb-imperative .nsp-tray[data-nsp-tray]{padding-right:46px;grid-template-rows:minmax(0,1fr)}
  .pb-imperative .nsp-tray .nsp-tray-row{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;box-sizing:border-box}
  .v16-panel-body select[data-nsp-page-number-visibility]{width:100%;min-width:0;height:32px;direction:rtl}
