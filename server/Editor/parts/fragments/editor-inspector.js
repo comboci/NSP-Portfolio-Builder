@@ -282,8 +282,18 @@
     if(!selected||selected.id!==panel.dataset.ge06Id||objectLocked(c,selected)||!ownObject(c,selected)||catalogContext(c))return;
     event.preventDefault();event.stopPropagation();
     try{
-      const fields=ge06Read(panel),action=button.dataset.ge06Action;
+      const action=button.dataset.ge06Action;
       document.querySelector('[data-v13-canvas-host] [data-ge06-preview]')?.remove();
+      // A rejected Ant numeric draft has restored its prior visible value.
+      // Abort this whole command (including Preview/Continue/member limits);
+      // never plan or persist other staged settings after that rejection.
+      const rejected=[...panel.querySelectorAll('[data-pb-layout-invalid]')];
+      if(rejected.length){
+        rejected.forEach(field=>delete field.dataset.pbLayoutInvalid);
+        if(result)result.textContent=V.ui?.recoveryText?.('تنظیم Auto Layout معتبر نیست.','Invalid Auto Layout setting.')||'تنظیم Auto Layout معتبر نیست.';
+        return;
+      }
+      const fields=ge06Read(panel);
       if(action==='limits'){
         const limits=vGe06LayoutLimits(Object.fromEntries(Object.entries(fields).filter(([,v])=>v!==undefined)));
         const before=objectSnapshot(c),raw=objects(c,true).find(o=>o.id===selected.id);
@@ -306,7 +316,15 @@
       before.__v96Title='اعمال Auto Layout';before.__ge06Explicit=true;
       if(commit(c,before,true))plan.changes.filter(([o,g])=>o.type==='text'&&(g.w!==o.w||g.h!==o.h))
         .forEach(([o])=>V.textFlow?.schedule?.(c,o.id));
-    }catch(error){if(result?.isConnected)result.textContent=String(error.message||error);else alert(String(error.message||error));}
+    }catch(error){
+      const message=String(error.message||error),english={
+        'تنظیم Auto Layout معتبر نیست.':'Invalid Auto Layout setting.',
+        'مقدار قید Auto Layout معتبر نیست.':'Invalid Auto Layout constraint.',
+        'حداقل نمی‌تواند از حداکثر بزرگ‌تر باشد.':'Minimum exceeds maximum.'
+      }[message];
+      if(result?.isConnected)result.textContent=english?(V.ui?.recoveryText?.(message,english)||message):message;
+      else alert(message);
+    }
   },true);
 
   function gePaintPanel(c,o,off){

@@ -254,7 +254,12 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   const paragraphNumber=node.hasAttribute('data-ge07-paragraph')&&(node.min!==''||node.max!=='');
   const rootStyleNumber=node.hasAttribute('data-v18-style-property')&&['margin','verticalMargin'].includes(node.dataset.v18StyleProperty||'');
   const gradientNumber=node.dataset.gePaintField==='angle';
-  const singleBounded=(node.hasAttribute('data-v13-property')||paragraphNumber||rootStyleNumber||gradientNumber)&&(node.min!==''||node.max!=='');
+  const layoutNumber=node.hasAttribute('data-ge06-field');
+  const layoutField=node.dataset.ge06Field||'';
+  // Blank member limits mean "default"; legacy block padding defaults to zero.
+  // Grid columns and spacing fields require actual numbers.
+  const layoutBlankAllowed=layoutNumber&&['minW','maxW','minH','maxH','top','right','bottom','left'].includes(layoutField);
+  const singleBounded=(node.hasAttribute('data-v13-property')||paragraphNumber||rootStyleNumber||gradientNumber||layoutNumber)&&(node.min!==''||node.max!=='');
   const grouped=node.hasAttribute('data-v13-multi-property')||singleEffect||singleBounded;
 
   const groupInput=(raw:string)=>{if(groupNumberGeneration.current===groupNumberReset)groupNumberDraft.current={node,raw,dirty:true};};
@@ -264,19 +269,24 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    groupNumberDraft.current={node,raw:null,dirty:false};setGroupNumberView(null);
    if(!node.isConnected||draft.node!==node||!draft.dirty||draft.raw===null)return;
    const blank=draft.raw.trim()==='';
-   if(blank&&!paragraphNumber&&!rootStyleNumber&&!gradientNumber)return;
+   if(blank&&layoutBlankAllowed){
+    delete node.dataset.pbLayoutInvalid;
+    runtime.fire(node,'input','');runtime.fire(node,'change');return;
+   }
+   if(blank&&!paragraphNumber&&!rootStyleNumber&&!gradientNumber&&!layoutNumber)return;
    // The visible numeric draft may come from a Persian/Arabic keyboard or
    // clipboard. Normalize digits and the explicit Unicode decimal/group marks
    // before validation, but never silently concatenate malformed comma groups.
    const normalized=draft.raw.trim().replace(/[۰-۹٠-٩]/g,digit=>String(digit.charCodeAt(0)-(digit.charCodeAt(0)>=0x06f0?0x06f0:0x0660))).replace(/٫/g,'.').replace(/٬/g,',');
    const malformedGrouping=normalized.includes(',')&&!/^[+-]?\d{1,3}(?:,\d{3})+(?:\.\d*)?(?:[eE][+-]?\d+)?$/.test(normalized);
    const numeric=malformedGrouping?NaN:Number(normalized.replace(/,/g,''));
-   if(blank||!Number.isFinite(numeric)||(node.min!==''&&numeric<Number(node.min))||(node.max!==''&&numeric>Number(node.max))){
+   if(blank||!Number.isFinite(numeric)||(layoutNumber&&layoutField==='columns'&&!Number.isInteger(numeric))||(node.min!==''&&numeric<Number(node.min))||(node.max!==''&&numeric>Number(node.max))){
     // Paragraph fields are staged together until Apply. Reject the entire
     // pending Apply after an invalid field, instead of silently clamping
     // that field or committing the other drafts in the same click.
     if(paragraphNumber)node.dataset.pbParagraphInvalid='true';
     if(gradientNumber)node.dataset.pbGradientInvalid='true';
+    if(layoutNumber)node.dataset.pbLayoutInvalid='true';
     // rc-input-number can retain its clamped internal display on blur when
     // the controlled original is still null (mixed values). Reset this one
     // input instance; leave all nonnumeric/editor state mounted.
@@ -287,6 +297,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    }
    if(paragraphNumber)delete node.dataset.pbParagraphInvalid;
    if(gradientNumber)delete node.dataset.pbGradientInvalid;
+   if(layoutNumber)delete node.dataset.pbLayoutInvalid;
    runtime.fire(node,'input',numeric);runtime.fire(node,'change');
   };
   return <span style={{display:'block',width:'100%',minWidth:0}} onKeyDown={numberKeyboard} onKeyUp={numberKeyboard}>
