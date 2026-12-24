@@ -1214,6 +1214,41 @@
       "fix_commit_sha": "cf1cb04c1ffb6c98308f2508c9f36ec7b824aee4",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F035",
+      "related_tasks": [
+        "DQA-032",
+        "DQA-040",
+        "DQA-068",
+        "DQA-150",
+        "DQA-209"
+      ],
+      "version": "V774",
+      "source_sha": "cf1cb04c1ffb6c98308f2508c9f36ec7b824aee4",
+      "file_line": [
+        "server/Editor/parts/scripts/editor-engine.js:1607,2062,2534",
+        "server/Editor/parts/scripts/nsp-editor.js:11,232-260"
+      ],
+      "expected": "Page Number only where persistence supports it; no impossible NSP save.",
+      "observed": "Actual component 6→7 objects then save refused, original definition preserved.",
+      "root_cause": "Generic temporary page toolbox offers Page Number but persistent NSP slot whitelist excludes pageNumber.",
+      "reproduction": "Duplicate Hotel Grid, open Edit, click Page Number, Save and return; refusal leaves original definition exact.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F035-v775-number-context/pb-release774-component-number-component-number-proof.json",
+      "repair_description": "Scoped context filter and add guard; reject copied pageNumber into NSP component definition with bilingual notice. Preserve actual page and template Page Number.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F035-v775-number-context/pb-release774-component-number-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V775",
+        "sha": "bb40615cce5c5aa20cf1dc6856d892a4b69f470b",
+        "result": "Actual V774 NSP Hotel Grid duplicate designer: Page Number offered, adds seventh draft object, Save and return refuses Only basic elements allowed in definition; draft and original revision remain intact. Root: temporary draft treated as page by generic toolbox, persistent NSP primitive whitelist excludes pageNumber. V775 hides only Page Number in NSP draft, guards add (including drag entry), bilingual clipboard refusal; template and real project Page Number unchanged. Actual EN/FA/EN template number persisted, component tools absent both locales (Once still absent), actual copied page number rejected with localized notice and no mutation, ordinary Text saves revision2. 13 real context records. Separate actual project number regression: two distinct definitions, per-page assignment, used deletion blocked, detach, EN Escape and FA cancel preserve exact SQLite/focus, confirmed FA deletes only unreferenced B. Build zero warnings/errors, 144 Node, audit-language zero issues; no native dialogs. Broader object context coverage remains open."
+      },
+      "regression": "13 actual context records; separate real page-number operations incl used delete block, Cancel/Escape and confirmed deletion; SQLite exact scope; 144 Node, Build and audit.",
+      "fix_commit_sha": "bb40615cce5c5aa20cf1dc6856d892a4b69f470b",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
