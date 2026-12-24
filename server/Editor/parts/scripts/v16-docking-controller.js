@@ -52,7 +52,9 @@
   if(dock?.hoverTimer){clearTimeout(dock.hoverTimer);dock.hoverTimer=null;}
  }
  function scheduleHoverOpen(id){
-  if(!dock||id==='properties'||prefs.pinned[id]||dock.flyout===id)return;
+  if(!dock||prefs.visible[id]===false||prefs.pinned[id])return;
+  clearTimer();
+  if(dock.flyout===id)return;
   clearHoverTimer();
   const owner=dock;
   owner.hoverTimer=setTimeout(()=>{
@@ -102,7 +104,7 @@
  function closeFlyout(force){
   if(!dock?.flyout)return;
   const frame=dock.frames[dock.flyout];
-  if(!force&&(pageMenuOpen(frame)||belongsToFrame(frame,document.activeElement)||frame.matches(':hover')||!document.hasFocus()))return;
+  if(!force&&(pageMenuOpen(frame)||belongsToFrame(frame,document.activeElement)||frame.matches(':hover')||dock.edges[dock.flyout]?.matches(':hover')||!document.hasFocus()))return;
   if(force)commitFocusBeforeHiding(frame);
   dock.flyout=null;clearTimer();syncDock();
  }
@@ -112,7 +114,7 @@
   owner.timer=setTimeout(()=>{if(dock===owner)closeFlyout(false);},350);
  }
  function openPanel(id,explicit){
-  if(!dock||!ids.includes(id)||(id==='properties'&&!explicit))return;
+  if(!dock||!ids.includes(id)||(!explicit&&prefs.visible[id]===false))return;
   if(prefs.visible[id]===false){prefs.visible[id]=true;savePrefs();}
   clearHoverTimer();clearTimer();
   if(prefs.pinned[id]){
@@ -123,7 +125,8 @@
    savePrefs();
   }else{
    const current=dock.flyout&&dock.frames[dock.flyout];
-   if(!explicit&&current&&dock.flyout!==id&&current.contains(document.activeElement))return;
+   // Hovering another rail tab replaces the previous flyout. Commit an active
+   // field before hiding it; never leave two flyouts visible during animation.
    if(current&&dock.flyout!==id)commitFocusBeforeHiding(current);
    dock.flyout=id;
   }
@@ -207,14 +210,15 @@
    const wasFlyout=frame.classList.contains('v16-is-flyout');
    frame.classList.toggle('v16-is-pinned',isPinned);
    frame.classList.toggle('v16-is-flyout',!isPinned);
-   showFrame(frame,active,!isPinned&&wasFlyout);
-   // The active pane's header owns its sole visible title and controls.
-   // The strip offers only alternate pinned panes, never a duplicate active caption.
-   const navigable=isVisible&&isPinned&&!active&&!area.tabsBar.hidden;
+   showFrame(frame,active,!isPinned&&wasFlyout&&(active||!dock.flyout));
+   // The strip is a persistent tab selector, not a second panel header.
+   // Keep the active tab visible beside all other pinned tabs.
+   const navigable=isVisible&&isPinned&&!area.tabsBar.hidden;
    frame.setAttribute('aria-labelledby',heading.querySelector('strong').id);
-   group.hidden=!navigable;group.dataset.active='false';
-   tab.hidden=!navigable;tab.tabIndex=navigable?0:-1;
-   tab.setAttribute('aria-expanded','false');
+   group.hidden=!navigable;group.dataset.active=String(navigable&&active);
+   tab.hidden=!navigable;tab.tabIndex=navigable&&active?0:-1;
+   tab.setAttribute('aria-selected',String(navigable&&active));
+   tab.setAttribute('aria-expanded',String(navigable&&active));
    // The full-width active header remains independent of switcher overflow.
    heading.hidden=false;pin.hidden=false;
    const pinHost=heading;
@@ -250,7 +254,7 @@
   rail.className='v16-auto-tabs';rail.setAttribute('aria-label','پنل‌های جمع‌شونده');
   const well=document.createElement('div');well.className='v16-dock-well';
   const tabsBar=document.createElement('div');tabsBar.className='v16-dock-tabs';
-  tabsBar.setAttribute('role','group');
+  tabsBar.setAttribute('role','tablist');
   tabsBar.setAttribute('aria-label','پنل‌های سنجاق‌شده');
   well.appendChild(tabsBar);root.append(rail,well);
   return {root,rail,well,tabsBar};
@@ -303,6 +307,7 @@
    tab.dataset.v16Tab=id;tab.dataset.v218DragPane=id;tab.draggable=true;
    tab.textContent=shortNames[id];
    tab.setAttribute('aria-controls','v16-panel-'+id);
+   tab.setAttribute('role','tab');
    tab.title='برای جابه‌جایی پنل بکشید — '+name;
    const group=document.createElement('div');
    group.className='v17-dock-tab-group';group.dataset.v16Tone=id;group.dataset.pbDockPanelHeader=id;
@@ -352,7 +357,7 @@
    edge.addEventListener('pointerenter',event=>{
     if(event.pointerType==='mouse'||event.pointerType==='pen')scheduleHoverOpen(id);
    });
-   edge.addEventListener('pointerleave',clearHoverTimer);
+   edge.addEventListener('pointerleave',()=>{clearHoverTimer();if(dock?.flyout===id)scheduleClose();});
    frame.addEventListener('pointerenter',()=>{clearHoverTimer();clearTimer();});
    frame.addEventListener('pointerleave',scheduleClose);
    frame.addEventListener('focusin',clearTimer);
@@ -391,7 +396,7 @@
     else return;
     event.preventDefault();
     const id=available[index];openPanel(id,true);
-    (pinned?dock.pins[id]:dock.edges[id]).focus({preventScroll:true});
+    (pinned?dock.tabs[id]:dock.edges[id]).focus({preventScroll:true});
    });
   }
   for(const side of sides){
