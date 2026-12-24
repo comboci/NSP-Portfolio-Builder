@@ -3,28 +3,28 @@
   "status": "OPEN",
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
-  "current_source_commit": "a9adb203b15c91cd4932c8b02eacce74ac27d078",
-  "last_verified_main": "a9adb203b15c91cd4932c8b02eacce74ac27d078",
+  "current_source_commit": "3a73990458c132a5b8fd5d27e5ed72e4fdaeb91b",
+  "last_verified_main": "3a73990458c132a5b8fd5d27e5ed72e4fdaeb91b",
   "counts": {
     "registered_mothers": 20,
-    "registered_microtasks": 217,
-    "examined": 215,
+    "registered_microtasks": 218,
+    "examined": 216,
     "PENDING": 2,
     "IN_PROGRESS": 108,
     "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 104,
+    "VERIFIED": 105,
     "BLOCKED": 3,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
-    "product_findings": 42,
-    "product_fixed": 42,
-    "product_verified": 42,
+    "product_findings": 43,
+    "product_fixed": 43,
+    "product_verified": 43,
     "test_harness_fixes": 62,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
-    "follow_up_microtasks": 17,
+    "follow_up_microtasks": 18,
     "source_quality_fixes": 1
   },
   "parent_status_snapshot": {
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-217 verified; empty project and auto-hide interaction regression; further DQA056 combinations",
+  "current_task": "DQA-218 verified; continue DQA056 line/object combinations",
   "CI": {
     "last_verified_run": 51499271148,
     "last_verified_sha": "a36d3081c8fae4f13d04537a05b308d63f246ab4",
@@ -53,14 +53,14 @@
     "result": "success",
     "jobs": 3,
     "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51499271148",
-    "corrective_source_commits_since_gate": 1,
+    "corrective_source_commits_since_gate": 2,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
-    "note": "CI60 verified exact V781; V782 has one corrective source commit since gate, final exact release CI open."
+    "note": "CI60 verified exact V781; V782/V783 two corrective source commits since gate, final exact release CI open."
   },
   "disk": {
-    "free_bytes": 654774272
+    "free_bytes": 638357504
   },
-  "notes": "Exact V781 real browser reproduced duplicate single Pages title and 40 CSS px redundant strip in EN/FA; owner also reported Properties/Toolbox multi-pinned duplication. V782 shared controller presents active title once in full-width draggable header with pin/close and Pages Add. Alternate pinned panes retain switch buttons and close; single pinned strip absent, 1px top offset, multi alternative strip contains only inactive pane; actual region labelled by visible title, keyboard switching restores focus to active pin. 28 real states across five panels, both physical sides and EN/FA including drag, single/multi, close/show; 10 targeted additional states for Pages and Properties/Toolbox. Exact SQLite, no JS/native. First candidate drag pointer sometimes crossed auto-hide flyout; actual hit-target precondition and Escape validated subsequent real moves. No product claim for pointer-harness adjustment. Build 0 errors/warnings, Node 134+10 and audit zero. Final empty-project and broader dock regression remain open; current CI not yet run. Exact V781 three homogeneous shape objects selected, opacity 42/0/85 EN/FA/EN, three exact Undo/Redo cycles and unrelated project protected. Zero opacity intentionally removes painted canvas elements, but inspector still retains three selections and restores opacity. Initial test wrongly required painted DOM at zero; second wrong selector; both logs retained. Third succeeded with correct inspector and SQLite evidence. Broader DQA056 remains IN_PROGRESS.",
-  "last_checkpoint_utc": "2026-12-24T03:49:00.358741+00:00",
-  "current_version": "V782"
+  "notes": "Exact V782 real empty portfolio: closing Pages exposes Show pages but keyboard focus remains unset because Ant enhancement hides original button then legacy controller focuses hidden original. Actual visible Ant button recorded unfocused, after two harness clarifications distinguishing hidden raw and rendered control. V783 exempts only structural empty-dock restore button from replacement, like other dock controls; native element focus true in EN and FA. Real keyboard close/restore, Pin/unpin, Escape, edge reopen, re-pin, exact SQLite before first Add page; then actual Add Page opens editor with all 5 panels and expected new SQLite data; integrity OK, zero JS/native. Build 0 errors/warnings, Node 134+10 and audit zero. Full final CI remains open.",
+  "last_checkpoint_utc": "2026-12-24T03:54:10.354846+00:00",
+  "current_version": "V783"
 }

@@ -1502,6 +1502,41 @@
       "fix_commit_sha": "a9adb203b15c91cd4932c8b02eacce74ac27d078",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F043",
+      "related_tasks": [
+        "DQA-045",
+        "DQA-046",
+        "DQA-059",
+        "DQA-217",
+        "DQA-218"
+      ],
+      "version": "V782",
+      "source_sha": "a9adb203b15c91cd4932c8b02eacce74ac27d078",
+      "file_line": [
+        "server/Frontend/src/legacy-surface.tsx:347-355",
+        "server/Editor/parts/scripts/v16-docking-controller.js:156,368"
+      ],
+      "expected": "Closing Pages in an empty portfolio focuses actual visible reopen button and Enter reopens without data mutation.",
+      "observed": "Actual Ant button Show pages is visible but unfocused after close; native original hidden by enhancement.",
+      "root_cause": "Structural restore control outside dock root was treated as ordinary enhancement target; legacy focus method targeted hidden original.",
+      "reproduction": "Empty portfolio, keyboard activate close in Pages pinned header, inspect focus on visible Show pages.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F043-v783-empty-restore-focus/before-run.log",
+      "repair_description": "Exempt the exact [data-v16-empty-restore] structural button from enhancement and preserve original focus/keyboard/hidden semantics.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F043-v783-empty-restore-focus/after-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V783",
+        "sha": "3a73990458c132a5b8fd5d27e5ed72e4fdaeb91b",
+        "result": "Exact V782 real empty portfolio: closing Pages exposes Show pages but keyboard focus remains unset because Ant enhancement hides original button then legacy controller focuses hidden original. Actual visible Ant button recorded unfocused, after two harness clarifications distinguishing hidden raw and rendered control. V783 exempts only structural empty-dock restore button from replacement, like other dock controls; native element focus true in EN and FA. Real keyboard close/restore, Pin/unpin, Escape, edge reopen, re-pin, exact SQLite before first Add page; then actual Add Page opens editor with all 5 panels and expected new SQLite data; integrity OK, zero JS/native. Build 0 errors/warnings, Node 134+10 and audit zero. Full final CI remains open."
+      },
+      "regression": "Actual EN/FA empty dock, focus, repin, restore, first Add; SQLite integrity. Build, 144 Node and language audit 0.",
+      "fix_commit_sha": "3a73990458c132a5b8fd5d27e5ed72e4fdaeb91b",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
