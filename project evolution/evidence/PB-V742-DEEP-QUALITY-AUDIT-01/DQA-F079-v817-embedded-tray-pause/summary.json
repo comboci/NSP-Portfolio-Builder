@@ -1,0 +1,13 @@
+{
+  "version": "V817",
+  "sourceSHA": "78fa456eac8cfb4350c1777a4aad46f5c69038e7",
+  "previousSHA": "17da3ebd8870ed56aa417a5b8cc4762adcf81f67",
+  "baselineSHA": "4d04105ff958b0295e01e45a4528ef49ce6be859",
+  "result": "Exact V816 module in a synthetic host had a fixed tray escaping the module, covering the independent host action; pointer blocked. V817 marks embedded mode only and anchors tray to existing relative editor surface with reserved space. Four real EN/FA 768/766 embedded cases: host pointer and keyboard actions, drawer focus, SQLite exact. 270 standalone pointer trials,18 layout transitions,18 populated controls,4 PDFs (zero pixel delta) passed. Build0 and 144 Node/native tests, audit0. Embedded narrow module tray scroll accessibility remains a follow-up check; do not infer all UI contexts verified. Original V816 soak interrupted after 203 seeds/2993 operations/3238s; restart stopped by explicit owner pause after 29 seeds/403 operations/575.597s; neither one-hour gate completed. V816 separate 24-seed/360 operation retention run completed and evidence preserved, not proof of zero memory leaks. Parent remains OPEN, PAUSED_BY_OWNER until explicit resume. No source change beyond already-published V817.",
+  "embedded_rows": 4,
+  "standalone_rows": 306,
+  "pdf_rows": 4,
+  "total": 314,
+  "status": "PAUSED_BY_OWNER",
+  "next": "Record/inspect retention analysis; test embedded scroll accessibility; resume exact-version full regression and one-hour soak after explicit owner instruction."
+}

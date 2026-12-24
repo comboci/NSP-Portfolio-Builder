@@ -3,28 +3,28 @@
   "status": "OPEN",
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
-  "current_source_commit": "4d04105ff958b0295e01e45a4528ef49ce6be859",
-  "last_verified_main": "4d04105ff958b0295e01e45a4528ef49ce6be859",
+  "current_source_commit": "78fa456eac8cfb4350c1777a4aad46f5c69038e7",
+  "last_verified_main": "78fa456eac8cfb4350c1777a4aad46f5c69038e7",
   "counts": {
     "registered_mothers": 20,
-    "registered_microtasks": 253,
-    "examined": 251,
+    "registered_microtasks": 254,
+    "examined": 252,
     "PENDING": 2,
     "IN_PROGRESS": 107,
     "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 141,
+    "VERIFIED": 142,
     "BLOCKED": 3,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
-    "product_findings": 78,
-    "product_fixed": 78,
-    "product_verified": 78,
+    "product_findings": 79,
+    "product_fixed": 79,
+    "product_verified": 79,
     "test_harness_fixes": 98,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
-    "follow_up_microtasks": 53,
+    "follow_up_microtasks": 54,
     "source_quality_fixes": 1
   },
   "parent_status_snapshot": {
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-197 V816 continuous real user simulation, normal GC",
+  "current_task": "PAUSED_BY_OWNER: DQA-197 interrupted; inspect controlled retention and embedded scroll accessibility before final regression after explicit resume",
   "CI": {
     "last_verified_run": 51569640514,
     "last_verified_sha": "ee3defd570b4bd2e284b2db28616f58c53e01b33",
@@ -53,17 +53,23 @@
     "result": "success",
     "jobs": 3,
     "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51569640514",
-    "corrective_source_commits_since_gate": 1,
+    "corrective_source_commits_since_gate": 2,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
-    "note": "CI68 exact V815 passed; V816 source first corrective commit since previous CI; final release CI pending.",
+    "note": "CI68 exact V815 passed; V816 and V817 corrective commits; final CI not run.",
     "run_id": 51585883298,
     "sha": "f922d911a9d18ee91121bc8e3695cde477cfa3c2",
     "status": "not_run_current_source"
   },
   "disk": {
-    "free_bytes": 7395852288
+    "free_bytes": 7173398528
   },
-  "notes": "Exact V815 browser showed Data Tray overlapping sidebar (38 of 270 real pointer actionability trials across EN/FA, default and max tray, three desktop sizes). Legacy fixed inset spans full viewport and intercepts sidebar. V816 shares actual React Sider width for pinned/compact/peek and zeros for top/mobile, uses physical locale-aware inset within React scope only. Same 270 pointer trials pass, 18 actual layout/hover/mobile transitions pass, 18 populated tray selections/context-menu dismissals pass across EN/FA and three resolutions. Actual formerly blocked Sections route clicked successfully; protected independent page and persisted current page retained, SQLite integrity passes. Build 0 errors/warnings; 134 Node + 10 native tests, language audit 0. No document/PDF/storage source changes; PDF behavior on V816 not yet independently exercised. V815 numerical 1000 unique seeds/9456 operations remains exact-V815 witness, not V816 full regression. DQA197 one-hour continuous separate run started on V816; broad DQA110/196/198/200 remain open.",
-  "last_checkpoint_utc": "2026-12-24T16:09:15.247461+00:00",
-  "current_version": "V816"
+  "notes": "Exact V816 module in a synthetic host had a fixed tray escaping the module, covering the independent host action; pointer blocked. V817 marks embedded mode only and anchors tray to existing relative editor surface with reserved space. Four real EN/FA 768/766 embedded cases: host pointer and keyboard actions, drawer focus, SQLite exact. 270 standalone pointer trials,18 layout transitions,18 populated controls,4 PDFs (zero pixel delta) passed. Build0 and 144 Node/native tests, audit0. Embedded narrow module tray scroll accessibility remains a follow-up check; do not infer all UI contexts verified. Original V816 soak interrupted after 203 seeds/2993 operations/3238s; restart stopped by explicit owner pause after 29 seeds/403 operations/575.597s; neither one-hour gate completed. V816 separate 24-seed/360 operation retention run completed and evidence preserved, not proof of zero memory leaks. Parent remains OPEN, PAUSED_BY_OWNER until explicit resume. No source change beyond already-published V817.",
+  "last_checkpoint_utc": "2026-12-24T17:45:40.092687+00:00",
+  "current_version": "V817",
+  "pause": {
+    "at_utc": "2026-12-24T17:45:40.092687+00:00",
+    "owner_message": "Sentinel_7b7cfa3e431c8191b7d32bf2b2a5539c",
+    "status": "PAUSED_BY_OWNER",
+    "resume_requires_explicit_owner_instruction": true
+  }
 }

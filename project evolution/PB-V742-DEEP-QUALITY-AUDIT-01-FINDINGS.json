@@ -2743,6 +2743,45 @@
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F078-v816-tray-navigation-overlap/before-test.py",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F079",
+      "related_tasks": [
+        "DQA-030",
+        "DQA-041",
+        "DQA-045",
+        "DQA-046",
+        "DQA-049",
+        "DQA-110",
+        "DQA-154",
+        "DQA-180",
+        "DQA-254"
+      ],
+      "version": "V816",
+      "source_sha": "4d04105ff958b0295e01e45a4528ef49ce6be859",
+      "file_line": [
+        "server/Editor/parts/styles/nsp-tray.css:18",
+        "server/Frontend/src/portfolio.css:243-244",
+        "server/Frontend/src/PortfolioApp.tsx:238"
+      ],
+      "expected": "Embedded tray contained by its host editor, host controls remain usable.",
+      "observed": "Real pointer on independent host action intercepted by tray outside host.",
+      "root_cause": "Viewport-fixed legacy tray assumes standalone viewport ownership.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F079-v817-embedded-tray-pause/before-en-768-before-host-click.png",
+      "repair_description": "Embedded-only tray position absolute within existing editor surface; standalone unchanged.",
+      "fix_commit_sha": "78fa456eac8cfb4350c1777a4aad46f5c69038e7",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V817",
+        "sha": "78fa456eac8cfb4350c1777a4aad46f5c69038e7",
+        "result": "Exact V816 module in a synthetic host had a fixed tray escaping the module, covering the independent host action; pointer blocked. V817 marks embedded mode only and anchors tray to existing relative editor surface with reserved space. Four real EN/FA 768/766 embedded cases: host pointer and keyboard actions, drawer focus, SQLite exact. 270 standalone pointer trials,18 layout transitions,18 populated controls,4 PDFs (zero pixel delta) passed. Build0 and 144 Node/native tests, audit0. Embedded narrow module tray scroll accessibility remains a follow-up check; do not infer all UI contexts verified. Original V816 soak interrupted after 203 seeds/2993 operations/3238s; restart stopped by explicit owner pause after 29 seeds/403 operations/575.597s; neither one-hour gate completed. V816 separate 24-seed/360 operation retention run completed and evidence preserved, not proof of zero memory leaks. Parent remains OPEN, PAUSED_BY_OWNER until explicit resume. No source change beyond already-published V817."
+      },
+      "regression": "Exact V816 module in a synthetic host had a fixed tray escaping the module, covering the independent host action; pointer blocked. V817 marks embedded mode only and anchors tray to existing relative editor surface with reserved space. Four real EN/FA 768/766 embedded cases: host pointer and keyboard actions, drawer focus, SQLite exact. 270 standalone pointer trials,18 layout transitions,18 populated controls,4 PDFs (zero pixel delta) passed. Build0 and 144 Node/native tests, audit0. Embedded narrow module tray scroll accessibility remains a follow-up check; do not infer all UI contexts verified. Original V816 soak interrupted after 203 seeds/2993 operations/3238s; restart stopped by explicit owner pause after 29 seeds/403 operations/575.597s; neither one-hour gate completed. V816 separate 24-seed/360 operation retention run completed and evidence preserved, not proof of zero memory leaks. Parent remains OPEN, PAUSED_BY_OWNER until explicit resume. No source change beyond already-published V817.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F079-v817-embedded-tray-pause/before-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
