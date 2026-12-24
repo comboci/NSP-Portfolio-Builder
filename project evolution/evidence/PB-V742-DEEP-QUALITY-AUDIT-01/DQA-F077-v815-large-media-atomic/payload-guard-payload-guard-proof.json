@@ -1,0 +1,35 @@
+{
+  "version": "V815",
+  "rows": [
+    {
+      "scope": "workspace",
+      "case": "logical-size-still-rejected",
+      "status": 400,
+      "message": "{\"error\":\"INVALID_WORKSPACE\",\"message\":\"Workspace after image compaction exceeds 16 million UTF-16 characters.\"}",
+      "sqliteExact": true
+    },
+    {
+      "scope": "workspace",
+      "case": "transport-size-rejected",
+      "status": 400,
+      "message": "{\"error\":\"INVALID_WORKSPACE\",\"message\":\"Workspace transport must be nonempty and <=60 million UTF-16 characters.\"}",
+      "sqliteExact": true
+    },
+    {
+      "scope": "page",
+      "case": "logical-size-still-rejected",
+      "status": 400,
+      "message": "{\"error\":\"INVALID_PAGE\",\"message\":\"Page after image compaction exceeds 16 million UTF-16 characters.\"}",
+      "sqliteExact": true
+    },
+    {
+      "scope": "page",
+      "case": "transport-size-rejected",
+      "status": 400,
+      "message": "{\"error\":\"INVALID_PAGE\",\"message\":\"Invalid page write.\"}",
+      "sqliteExact": true
+    }
+  ],
+  "pageErrors": [],
+  "nativeDialogs": []
+}

@@ -1,0 +1,42 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+HTTP ('PUT', '/api/v1/workspace', 200)
+UPLOAD ['qa-large-valid.png'] False
+ANT MODAL Confirm action
+Add these images to the shared library?
+Cancel
+Confirm
+UPLOAD SELECTED ['qa-large-valid.png'] False dialogs []
+UPLOAD ['qa-large-valid.png'] True
+ANT MODAL Confirm action
+Add these images to the shared library?
+Cancel
+Confirm
+UPLOAD SELECTED ['qa-large-valid.png'] True dialogs []
+HTTP ('PUT', '/api/v1/workspace', 200)
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261224/rerun-v815-media-large-atomic/test.py", line 71, in <module>
+    img=card('qa-large-valid.png').locator('img');expect(img).to_be_visible();p.wait_for_function("(name)=>{const find=(root)=>{let item=root.querySelector?.('[data-v222-image-name="'+name+'"] img');if(item)return item;for(const e of root.querySelectorAll?.('*')||[])if(e.shadowRoot){const a=find(e.shadowRoot);if(a)return a}return null}; const i=find(document);return i&&i.complete&&i.naturalWidth>0}",arg='qa-large-valid.png',timeout=20000)
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 12761, in wait_for_function
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_page.py", line 1151, in wait_for_function
+    return await self._main_frame.wait_for_function(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 940, in wait_for_function
+    await self._channel.send("waitForFunction", self._timeout, params)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.wait_for_function: SyntaxError: Failed to execute 'querySelector' on 'Document': '[data-v222-image-name=+name+] img' is not a valid selector.
+    at find (eval at predicate (eval at evaluate (:311:30)), <anonymous>:1:59)
+    at eval (eval at predicate (eval at evaluate (:311:30)), <anonymous>:1:245)
+    at predicate (eval at evaluate (:311:30), <anonymous>:13:29)
+    at next (eval at evaluate (:311:30), <anonymous>:29:33)
+    at eval (eval at evaluate (:311:30), <anonymous>:42:13)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)

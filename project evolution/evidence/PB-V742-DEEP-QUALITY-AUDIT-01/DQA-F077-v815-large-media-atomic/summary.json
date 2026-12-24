@@ -1,0 +1,17 @@
+{
+  "sourceSHA": "f922d911a9d18ee91121bc8e3695cde477cfa3c2",
+  "previousSHA": "2d0c79a4362962439fc9055b48b4197b821dfc92",
+  "baselineSHA": "f36ad8b86f85ac50041002c33b420fba95ad819d",
+  "version": "V815",
+  "result": "V814 real public image upload of a valid 12,598,425-byte PNG resulted in workspace HTTP 400 because raw base64 JSON exceeded the logical 16-million-character limit, despite the advertised 24 MiB image limit. V815 separates the raw 60-million-character safety bound (existing HTTP body limit unchanged) from logical 16-million-character limit after pure compaction before SQL writes; retains image cap, CAS and data validation. Bilingual client preflight rejects empty or >24 MiB files before batch mutation. Real GUI: Cancel exact DB; 12.6 MB accepted, thumbnail and download exact, mixed over-limit batch rejected before PUT, reload stable; exact 24 MiB accepted and +1 byte rejected. Actual isolated page/workspace API: accepted compact inline image expands to exact original SHA and revision+1; oversized image, excessive logical payload and excessive raw payload rejected atomically. 12 primary GUI/API cases plus 35 related SVG/group/toast cases; 47 total, no native dialogs or unhandled page errors; Build zero errors/warnings, Node 134/native 10, language audit 0. Fixture selector/confirmation timing and object-ID selection corrections separately retained, not counted as product findings. Aggregate transport cap remains; no claim of unlimited batch size. DQA-110 broader integrity remains open.",
+  "verified_actual_rows": 47,
+  "primary_rows": 12,
+  "related_rows": 35,
+  "CI": {
+    "id": 51585883298,
+    "number": 68,
+    "source": "f922d911a9d18ee91121bc8e3695cde477cfa3c2",
+    "status": "in_progress"
+  },
+  "next_task": "DQA-110 cross-project media ownership and corruption scenarios"
+}

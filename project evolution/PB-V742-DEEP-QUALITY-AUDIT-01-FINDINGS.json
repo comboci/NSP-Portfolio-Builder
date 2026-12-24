@@ -2664,6 +2664,44 @@
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F074-v812-layout-error-locale/toast-next-test.py",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F077",
+      "related_tasks": [
+        "DQA-101",
+        "DQA-106",
+        "DQA-110",
+        "DQA-135",
+        "DQA-136",
+        "DQA-138",
+        "DQA-139",
+        "DQA-252"
+      ],
+      "version": "V814",
+      "source_sha": "f36ad8b86f85ac50041002c33b420fba95ad819d",
+      "file_line": [
+        "server/PortfolioSqlStore.cs",
+        "server/Editor/parts/scripts/v72-media-upgrade.js",
+        "server/Frontend/src/editor-messages.ts"
+      ],
+      "expected": "Within-limit image saves with byte integrity; invalid images and oversized payloads do not partially mutate data.",
+      "observed": "Actual valid 12.6 MB public image rejected HTTP400 on V814; raw base64 inflated logical JSON limit.",
+      "root_cause": "Logical JSON character cap checked before image compaction; no atomic upload batch size preflight.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F077-v815-large-media-atomic/before-partial-proof.json",
+      "repair_description": "Separate raw guard and post-compaction logical guard; validate upload batch size before mutation with bilingual feedback.",
+      "fix_commit_sha": "f922d911a9d18ee91121bc8e3695cde477cfa3c2",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V815",
+        "sha": "f922d911a9d18ee91121bc8e3695cde477cfa3c2",
+        "result": "V814 real public image upload of a valid 12,598,425-byte PNG resulted in workspace HTTP 400 because raw base64 JSON exceeded the logical 16-million-character limit, despite the advertised 24 MiB image limit. V815 separates the raw 60-million-character safety bound (existing HTTP body limit unchanged) from logical 16-million-character limit after pure compaction before SQL writes; retains image cap, CAS and data validation. Bilingual client preflight rejects empty or >24 MiB files before batch mutation. Real GUI: Cancel exact DB; 12.6 MB accepted, thumbnail and download exact, mixed over-limit batch rejected before PUT, reload stable; exact 24 MiB accepted and +1 byte rejected. Actual isolated page/workspace API: accepted compact inline image expands to exact original SHA and revision+1; oversized image, excessive logical payload and excessive raw payload rejected atomically. 12 primary GUI/API cases plus 35 related SVG/group/toast cases; 47 total, no native dialogs or unhandled page errors; Build zero errors/warnings, Node 134/native 10, language audit 0. Fixture selector/confirmation timing and object-ID selection corrections separately retained, not counted as product findings. Aggregate transport cap remains; no claim of unlimited batch size. DQA-110 broader integrity remains open."
+      },
+      "regression": "V814 real public image upload of a valid 12,598,425-byte PNG resulted in workspace HTTP 400 because raw base64 JSON exceeded the logical 16-million-character limit, despite the advertised 24 MiB image limit. V815 separates the raw 60-million-character safety bound (existing HTTP body limit unchanged) from logical 16-million-character limit after pure compaction before SQL writes; retains image cap, CAS and data validation. Bilingual client preflight rejects empty or >24 MiB files before batch mutation. Real GUI: Cancel exact DB; 12.6 MB accepted, thumbnail and download exact, mixed over-limit batch rejected before PUT, reload stable; exact 24 MiB accepted and +1 byte rejected. Actual isolated page/workspace API: accepted compact inline image expands to exact original SHA and revision+1; oversized image, excessive logical payload and excessive raw payload rejected atomically. 12 primary GUI/API cases plus 35 related SVG/group/toast cases; 47 total, no native dialogs or unhandled page errors; Build zero errors/warnings, Node 134/native 10, language audit 0. Fixture selector/confirmation timing and object-ID selection corrections separately retained, not counted as product findings. Aggregate transport cap remains; no claim of unlimited batch size. DQA-110 broader integrity remains open.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F077-v815-large-media-atomic/media-large-atomic-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
