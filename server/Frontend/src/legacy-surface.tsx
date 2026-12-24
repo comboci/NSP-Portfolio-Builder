@@ -51,7 +51,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
  const originalText=()=>node instanceof HTMLInputElement||node instanceof HTMLTextAreaElement?node.value:'';
  const visibleText=useRef<HTMLInputElement|HTMLTextAreaElement|null>(null);
  const mirroredText=useRef(originalText());
- // Group and typed single-effect numeric edits are drafts until Enter/blur. Keep the actual typed
+ // Group and bounded single numeric edits are drafts until Enter/blur. Keep the actual typed
  // text separate from rc-input-number's automatic range adjustment.
  const groupNumberDraft=useRef<{node:HTMLElement;raw:string|null;dirty:boolean}>({node,raw:null,dirty:false});
  const [groupNumberView,setGroupNumberView]=useState<{node:HTMLElement;value:number|null;generation:number}|null>(null);
@@ -251,7 +251,8 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    keyboard(event);
   };
   const singleEffect=node.hasAttribute('data-v103-effect-number');
-  const grouped=node.hasAttribute('data-v13-multi-property')||singleEffect;
+  const singleBounded=node.hasAttribute('data-v13-property')&&(node.min!==''||node.max!=='');
+  const grouped=node.hasAttribute('data-v13-multi-property')||singleEffect||singleBounded;
 
   const groupInput=(raw:string)=>{if(groupNumberGeneration.current===groupNumberReset)groupNumberDraft.current={node,raw,dirty:true};};
   const groupCommit=(enter:boolean)=>{
@@ -272,7 +273,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    runtime.fire(node,'input',numeric);runtime.fire(node,'change');
   };
   return <span style={{display:'block',width:'100%',minWidth:0}} onKeyDown={numberKeyboard} onKeyUp={numberKeyboard}>
-   <InputNumber key={grouped?groupNumberReset:0} ref={numberRef} {...common} onKeyDown={undefined} onKeyUp={undefined} value={grouped&&groupNumberView?.node===node&&groupNumberView.generation===groupNumberReset?groupNumberView.value:node.value===''?null:Number(node.value)} min={node.min?Number(node.min):undefined} max={node.max?Number(node.max):undefined} step={node.step==='any'?0.1:Number(node.step)||1} style={{width:'100%'}} changeOnBlur={grouped?false:undefined} onChange={grouped?v=>{if(groupNumberGeneration.current===groupNumberReset)setGroupNumberView({node,value:v,generation:groupNumberReset});}:input} onInput={grouped?groupInput:undefined} onStep={grouped?v=>{groupInput(String(v));if(singleEffect)groupCommit(false);}:undefined} onPressEnter={grouped?()=>groupCommit(true):()=>runtime.fire(node,'change')} onBlur={grouped?()=>groupCommit(false):()=>runtime.fire(node,'change')}/>
+   <InputNumber key={grouped?groupNumberReset:0} ref={numberRef} {...common} onKeyDown={undefined} onKeyUp={undefined} value={grouped&&groupNumberView?.node===node&&groupNumberView.generation===groupNumberReset?groupNumberView.value:node.value===''?null:Number(node.value)} min={node.min?Number(node.min):undefined} max={node.max?Number(node.max):undefined} step={node.step==='any'?0.1:Number(node.step)||1} style={{width:'100%'}} changeOnBlur={grouped?false:undefined} onChange={grouped?v=>{if(groupNumberGeneration.current===groupNumberReset)setGroupNumberView({node,value:v,generation:groupNumberReset});}:input} onInput={grouped?groupInput:undefined} onStep={grouped?v=>{groupInput(String(v));if(singleEffect||singleBounded)groupCommit(false);}:undefined} onPressEnter={grouped?()=>groupCommit(true):()=>runtime.fire(node,'change')} onBlur={grouped?()=>groupCommit(false):()=>runtime.fire(node,'change')}/>
   </span>;
  }
  if(node.type==='password')return <Input.Password iconRender={visible=><LegacyPasswordVisibility visible={visible} disabled={node.disabled} aria-label={visible?(isEnglish()?'Hide password':'پنهان کردن رمز عبور'):(isEnglish()?'Show password':'نمایش رمز عبور')}/>} key={credentialMirror.reset} ref={ref} {...common} autoComplete={node.autocomplete} value={credentialMirror.value} maxLength={node.maxLength>0?node.maxLength:undefined} onChange={e=>{textInput(e.target.value);setCredentialMirror(previous=>({...previous,value:originalText()}));}} onBlur={()=>runtime.fire(node,'change')}/>;
