@@ -2701,6 +2701,20 @@ function translateTools(host:HTMLElement,en:boolean){
   const current=el.getAttribute('title'),desired=en?translated:source;
   if((current===source||current===translated)&&current!==desired)el.setAttribute('title',desired);
  }
+ // Group handles also live within protected document content. Translate
+ // only exact generated chrome attributes, including physical corner labels.
+ const groupResizeHandle='[data-ge03-tools].no-print > [data-ge03-group-box] > button.ge03-group-handle[data-ge03-mode="group-resize"][data-ge03-corner]';
+ function translateGroupResizeHandle(el:Element){
+  const corner=el.getAttribute('data-ge03-corner')??'';
+  if(!['nw','ne','se','sw'].includes(corner))return;
+  const [fa,english]=resizeHandleLabels[corner];
+  const oldAria='تغییر اندازهٔ گروه از '+corner,faAria='تغییر اندازهٔ گروه از '+fa,enAria='Resize group from '+english;
+  const aria=el.getAttribute('aria-label'),desired=en?enAria:faAria;
+  if((aria===oldAria||aria===faAria||aria===enAria)&&aria!==desired)el.setAttribute('aria-label',desired);
+  const faTitle='تغییر اندازهٔ متناسب گروه؛ Ctrl/Cmd از مرکز',enTitle='Resize group proportionally; Ctrl/Cmd from center';
+  const title=el.getAttribute('title'),desiredTitle=en?enTitle:faTitle;
+  if((title===faTitle||title===enTitle)&&title!==desiredTitle)el.setAttribute('title',desiredTitle);
+ }
  // Localize only the renderer's generated non-printing tile controls.
  const tileAdd='.v13-editor-document .v13-object.v13-editable.v13-is-selected[data-v13-object-id] > button.v72-tile-plus.no-print[data-v72-add]:is([data-v72-add="cols"],[data-v72-add="rows"])';
  function translateTileAdd(el:Element){
@@ -2891,6 +2905,8 @@ function translateTools(host:HTMLElement,en:boolean){
   el.querySelectorAll(rotationHandle).forEach(translateRotationHandle);
   if(el.matches(resizeHandle))translateResizeHandle(el);
   el.querySelectorAll(resizeHandle).forEach(translateResizeHandle);
+  if(el.matches(groupResizeHandle))translateGroupResizeHandle(el);
+  el.querySelectorAll(groupResizeHandle).forEach(translateGroupResizeHandle);
   if(el.matches(tileAdd))translateTileAdd(el);
   el.querySelectorAll(tileAdd).forEach(translateTileAdd);
   if(el.closest(skip)&&!el.closest("[data-nsp-tray]"))return;
@@ -2907,6 +2923,7 @@ function translateTools(host:HTMLElement,en:boolean){
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(canvasGuide))translateCanvasGuide(rec.target);
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(rotationHandle))translateRotationHandle(rec.target);
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(resizeHandle))translateResizeHandle(rec.target);
+   if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(groupResizeHandle))translateGroupResizeHandle(rec.target);
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(tileAdd))translateTileAdd(rec.target);
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(canvasTextEditor))translateCanvasTextEditor(rec.target);
    if(rec.type==='attributes'&&rec.target instanceof Element&&rec.target.matches(canvasPageRegion))translateCanvasPageRegion(rec.target);
