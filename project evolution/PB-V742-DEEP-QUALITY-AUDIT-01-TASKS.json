@@ -1041,17 +1041,18 @@
       "acceptance_criteria": "ابتدا/انتها و ترتیب ستون‌ها و کنترل‌ها در هر دو زبان",
       "parent_scope_overlap": "I18N-FR-031..040",
       "evidence": [
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-028-v779-query-tables/summary.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-028-v779-query-tables/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-028-029-v779-query-counter/summary.json"
       ],
       "finding_ids": [],
       "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Exact V779 real Chromium Query condition table and result body EN→FA→EN. Conditional headings localized and x ordering mirrored; result table direction correct and exact 40 IDs persisted across live language switching; SQLite exact and no JS/native dialogs. Other tables and result header visual coverage remain open. Not blanket DQA-028 VERIFIED."
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Exact V779 real Chromium Query condition table and result body EN→FA→EN. Conditional headings localized and x ordering mirrored; result table direction correct and exact 40 IDs persisted across live language switching; SQLite exact and no JS/native dialogs. Other tables and result header visual coverage remain open. Not blanket DQA-028 VERIFIED. V779 real Chromium, fresh synthetic 115 eligible Office rows. Navigate to page two, switch EN→FA→EN with exact localized page counter Page 2 / صفحه ۲ / Page 2, exact 50 IDs 1111–1160 and preserved mixed authored name QA هتل 1111 (۱۲۳). Header labels and physical column order mirror correctly. SQLite exact, integrity ok, no JS or native dialogs. Together with prior exact V779 mixed PDF and UI proof, DQA-029 acceptance evidence complete for tested numeric and mixed text surfaces; final release regression still open. DQA-028 Query result header/controls now additionally witnessed, other tables remain open. One prior run failed because harness had unquoted numeric CSS attribute; retained log, not product bug."
     },
     {
       "id": "DQA-029",
       "mother": "M03",
       "title": "بررسی اعداد و متن ترکیبی",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "priority": "HIGH",
       "dependencies": [
         "DQA-001"
@@ -1060,11 +1061,12 @@
       "acceptance_criteria": "نمایش شمارنده و متن دو جهته؛ ID و داده تغییر نکند",
       "parent_scope_overlap": "I18N-FR-031..040",
       "evidence": [
-        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-029-190-v779-mixed-redaction/summary.json"
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-029-190-v779-mixed-redaction/summary.json",
+        "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-028-029-v779-query-counter/summary.json"
       ],
       "finding_ids": [],
-      "verification_sha": null,
-      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual exact V779 Chromium from a fresh synthetic portfolio to EN/FA preview and PDF with authored mixed Persian/English text and Persian/Latin digits, A5 portrait, A3 landscape, A4 portrait, independent page writing direction and order. Zero pixel difference on all three rendered pages, exact SQLite and IDs, no page errors/native dialogs. UI numeric counters still require broader verification. The PDF script was run with actual application snapshot; headless print interception is disclosed, no OS dialog claimed."
+      "verification_sha": "6ee727cd7b3988613f1be23d1d0746af6dd16d0e",
+      "notes": "ثبت اولیه؛ هیچ اجرای قبلی خودکار VERIFIED نشده است. Actual exact V779 Chromium from a fresh synthetic portfolio to EN/FA preview and PDF with authored mixed Persian/English text and Persian/Latin digits, A5 portrait, A3 landscape, A4 portrait, independent page writing direction and order. Zero pixel difference on all three rendered pages, exact SQLite and IDs, no page errors/native dialogs. UI numeric counters still require broader verification. The PDF script was run with actual application snapshot; headless print interception is disclosed, no OS dialog claimed. V779 real Chromium, fresh synthetic 115 eligible Office rows. Navigate to page two, switch EN→FA→EN with exact localized page counter Page 2 / صفحه ۲ / Page 2, exact 50 IDs 1111–1160 and preserved mixed authored name QA هتل 1111 (۱۲۳). Header labels and physical column order mirror correctly. SQLite exact, integrity ok, no JS or native dialogs. Together with prior exact V779 mixed PDF and UI proof, DQA-029 acceptance evidence complete for tested numeric and mixed text surfaces; final release regression still open. DQA-028 Query result header/controls now additionally witnessed, other tables remain open. One prior run failed because harness had unquoted numeric CSS attribute; retained log, not product bug."
     },
     {
       "id": "DQA-030",
