@@ -252,7 +252,8 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   };
   const singleEffect=node.hasAttribute('data-v103-effect-number');
   const paragraphNumber=node.hasAttribute('data-ge07-paragraph')&&(node.min!==''||node.max!=='');
-  const singleBounded=(node.hasAttribute('data-v13-property')||paragraphNumber)&&(node.min!==''||node.max!=='');
+  const rootStyleNumber=node.hasAttribute('data-v18-style-property')&&['margin','verticalMargin'].includes(node.dataset.v18StyleProperty||'');
+  const singleBounded=(node.hasAttribute('data-v13-property')||paragraphNumber||rootStyleNumber)&&(node.min!==''||node.max!=='');
   const grouped=node.hasAttribute('data-v13-multi-property')||singleEffect||singleBounded;
 
   const groupInput=(raw:string)=>{if(groupNumberGeneration.current===groupNumberReset)groupNumberDraft.current={node,raw,dirty:true};};
@@ -262,7 +263,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    groupNumberDraft.current={node,raw:null,dirty:false};setGroupNumberView(null);
    if(!node.isConnected||draft.node!==node||!draft.dirty||draft.raw===null)return;
    const blank=draft.raw.trim()==='';
-   if(blank&&!paragraphNumber)return;
+   if(blank&&!paragraphNumber&&!rootStyleNumber)return;
    const numeric=Number(draft.raw.replace(/,/g,''));
    if(blank||!Number.isFinite(numeric)||(node.min!==''&&numeric<Number(node.min))||(node.max!==''&&numeric>Number(node.max))){
     // Paragraph fields are staged together until Apply. Reject the entire

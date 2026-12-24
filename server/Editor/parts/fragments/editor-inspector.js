@@ -569,8 +569,9 @@
   }
   function rootStyle(c,k,value,liveElement,reset) {
     if(!c||locked(c)||!V.pageScene.styleKeys.includes(k))return;
-    if(['margin','verticalMargin'].includes(k)){
-      value=Number(value);if(!Number.isFinite(value))return;value=Math.max(0,Math.min(200,value));
+    if(!reset&&['margin','verticalMargin'].includes(k)){
+      if(value==null||String(value).trim()==='')return;
+      value=Number(value);if(!Number.isFinite(value)||value<0||value>200)return;
     }
     const before=objectSnapshot(c),r=record(c,true);
     if(reset){if(!V.pageScene.resetStyle(r,k))return;}
