@@ -245,7 +245,7 @@
         }
       }
     }
-    const before=objectSnapshot(c);before.__v96Title='تکثیر هوشمند '+list.length+' عنصر';before.__ge06Explicit=true;
+    const before=objectSnapshot(c);before.__v96Title=Object.freeze({action:'smart-duplicate',description:'تکثیر هوشمند '+list.length+' عنصر',count:list.length,name:''});before.__ge06Explicit=true;
     const groupIds=new Map(),clones=[];
     list.forEach(o=>{
       const clone=copy(o);
@@ -786,7 +786,7 @@
       .concat(h.future.slice().reverse().map((s,i)=>s.__v91Transition||'تغییر آینده '+(i+1)));
     const items=['آغاز تاریخچه'].concat(labels);
     const stageLabel=entry=>typeof entry==='string'?'<span data-pb-history-label>'+html(entry)+'</span>':
-      '<span data-pb-history-action="'+html(entry.action)+'" data-pb-history-items="'+entry.count+'" data-pb-history-name="'+html(entry.name)+'"'+(entry.nameEn?' data-pb-history-name-en="'+html(entry.nameEn)+'"':'')+(entry.generatedText?' data-pb-history-generated-text="1"':'')+(entry.generatedBuiltin?' data-pb-history-generated-builtin="'+html(entry.generatedBuiltin)+'"':'')+'>'+html(entry.description)+'</span>';
+      '<span data-pb-history-action="'+html(entry.action)+'" data-pb-history-items="'+entry.count+'" data-pb-history-name="'+html(entry.name)+'"'+(entry.fieldKey?' data-pb-history-field="'+html(entry.fieldKey)+'" data-pb-history-field-label="'+html(entry.fieldLabel)+'"':'')+(entry.nameEn?' data-pb-history-name-en="'+html(entry.nameEn)+'"':'')+(entry.generatedText?' data-pb-history-generated-text="1"':'')+(entry.generatedBuiltin?' data-pb-history-generated-builtin="'+html(entry.generatedBuiltin)+'"':'')+'>'+html(entry.description)+'</span>';
     return '<p class="v91-history-info" data-pb-history-scope="'+html(c.type)+'">تاریخچهٔ همین '+html(label(c.type))+' فقط تا پایان جلسهٔ جاری نگهداری می‌شود. ۱۰۰ تغییر اخیر؛ Zoom و Pan ثبت نمی‌شوند.</p>'+
       '<p class="v91-history-count" data-pb-history-applied="'+current+'" data-pb-history-redo="'+h.future.length+'">'+current+' مرحله انجام‌شده · '+h.future.length+' مرحله قابل انجام دوباره</p>'+
       '<ol class="v91-history-list">'+items.map((name,index)=>'<li><button type="button" class="v91-history-step'+(index===current?' is-current':'')+(index>current?' is-future':'')+
@@ -2376,7 +2376,7 @@
         throw Error('این مقدار برای همهٔ عناصر انتخاب‌شده در محدودهٔ صفحه و بلوک قابل اعمال نیست.');
     }catch(error){restoreObjects(c,before);render();alert(String(error.message||error));return;}
     E.propertyEdit=null;
-    before.__v96Title='ویرایش گروهی · '+field.title;
+    before.__v96Title=Object.freeze({action:'multi-property',description:'ویرایش گروهی · '+field.title,count:targets.length,name:'',fieldKey:k,fieldLabel:field.title});
     const saved=commit(c,before,false);
     const panel=control.closest('.object-inspector');
     if(panel?.isConnected&&E.current&&key(E.current)===key(c))panel.outerHTML=multiPropertyPanel(c);

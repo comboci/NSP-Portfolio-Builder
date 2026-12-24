@@ -2531,9 +2531,15 @@ function translateTools(host:HTMLElement,en:boolean){
    if(Number.isSafeInteger(n))return imageCountFormat.format(n)+(en?(n===1?' image':' images'):' تصویر')+(selected?(en?' selected':' انتخاب‌شده'):'');
   }
   if(el instanceof HTMLElement&&el.matches(historyChrome)){
-   const {pbHistoryScope:scope,pbHistoryApplied:applied,pbHistoryRedo:redo,pbHistoryAction:action,pbHistoryItems:items,pbHistoryName:name,pbHistoryNameEn:nameEn}=el.dataset;
+   const {pbHistoryScope:scope,pbHistoryApplied:applied,pbHistoryRedo:redo,pbHistoryAction:action,pbHistoryItems:items,pbHistoryName:name,pbHistoryNameEn:nameEn,pbHistoryField:fieldKey,pbHistoryFieldLabel:fieldLabel}=el.dataset;
    const numberFormat=new Intl.NumberFormat(en?'en':'fa-IR',{useGrouping:false});
    if(el.matches('.v91-history-index')&&/^\d+$/.test(label))return numberFormat.format(Number(label));
+   if(action==='multi-property'&&fieldKey&&fieldLabel&&Object.hasOwn(multiFieldEnglish,fieldKey))
+    return (en?'Group edit · ':'ویرایش گروهی · ')+multiPropertyCaption(fieldKey,fieldLabel,en);
+   if(action==='smart-duplicate'&&items&&/^\d+$/.test(items)&&Number.isSafeInteger(Number(items))){
+    const n=Number(items),count=numberFormat.format(n);
+    return en?'Smart duplicate · '+count+(n===1?' object':' objects'):'تکثیر هوشمند '+count+' عنصر';
+   }
    if(!en){
     if(el.hasAttribute('data-pb-history-label')&&label==='تغییر جهت صفحه (Portrait / Landscape)')return 'تغییر حالت کاغذ (عمودی / افقی)';
     if(applied!==undefined&&redo!==undefined&&/^\d+$/.test(applied)&&/^\d+$/.test(redo))return numberFormat.format(Number(applied))+' مرحله انجام‌شده · '+numberFormat.format(Number(redo))+' مرحله قابل انجام دوباره';
