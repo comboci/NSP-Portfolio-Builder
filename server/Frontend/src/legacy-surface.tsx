@@ -345,7 +345,7 @@ export function ImperativeSurface({node,runtime}:{node:HTMLElement;runtime:Portf
     // Structural buttons carry their own SVG, drag handlers and ARIA state.
     // Replacing them with a portal also breaks direct-child and hidden rules.
     if(original instanceof HTMLButtonElement &&
-       original.closest('.v16-dock-root,.v283-pages-slot,.v85-sidebar,.v284-toolbar,.nsp-tray') &&
+       (original.matches('[data-v16-empty-restore]')||original.closest('.v16-dock-root,.v283-pages-slot,.v85-sidebar,.v284-toolbar,.nsp-tray')) &&
        !(runtime.services.permissions?.canWrite?.()===false && original.matches('.danger,.primary')))continue;
     // These tiny authored palette buttons already own their visual, keyboard and pressed state.
     if(original.matches('.v18-color-presets > button.v18-color-swatch[data-v18-color]'))continue;
