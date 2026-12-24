@@ -1,0 +1,60 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+MIXED AX en - region "Properties":
+  - strong: Properties
+  - button "Unpin and auto-hide — Properties" [pressed]
+  - button "Close Properties panel": ×
+  - strong: 3 objects selected
+  - tablist "Object properties":
+    - tab "General"
+    - tab "Specific" [selected]
+  - tabpanel "Specific":
+    - text: Element background Transparent
+    - 'button "Choose color; #ffffff"': "Choose color #FFFFFF"
+    - text: Transparent background
+    - combobox "Transparent background"
+    - text: Yes Opacity (%)
+    - button "Increase Value" [disabled]
+    - button "Decrease Value"
+    - spinbutton "Opacity (%)": "100.0"
+    - text: Horizontal shadow (px)
+    - button "Increase Value"
+    - button "Decrease Value"
+    - spinbutton "Horizontal shadow (px)": "0.0"
+    - text: Vertical shadow (px)
+    - button "Increase Value"
+    - button "Decrease Value"
+    - spinbutton "Vertical shadow (px)": "0.0"
+    - text: Shadow blur (px)
+    - button "Increase Value"
+    - button "Decrease Value" [disabled]
+    - spinbutton "Shadow blur (px)": "0.0"
+    - text: Shadow strength (%)
+    - button "Increase Value"
+    - button "Decrease Value" [disabled]
+    - spinbutton "Shadow strength (%)": "0.0"
+    - text: Border width (px)
+    - button "Increase Value"
+    - button "Decrease Value" [disabled]
+    - spinbutton "Border width (px)": "0.0"
+    - text: Border color
+    - 'button "Choose color; #152638"': "Choose color #152638"
+    - text: Corner radius (px)
+    - button "Increase Value"
+    - button "Decrease Value" [disabled]
+    - spinbutton "Corner radius (px)": "0.0"
+    - text: Image fit
+    - combobox "Image fit"
+    - text: Fill frame
+  - button "Delete selection"
+IMAGE FIT OPTIONS en - listbox:
+  - option "Fit": contain
+  - option "Fill frame" [selected]: cover
+  - option "Stretch": fill
+- text: Fit Fill frame Stretch Original size
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release783-dqa056-image-group/test.py", line 193, in <module>
+    undo.press('Enter');check(lambda w:page_at(pageB) if page_at(pageB)==after else None)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release783-dqa056-image-group/test.py", line 50, in check
+    raise AssertionError((x.get('activePortfolioId'),[(k.get('name'),len(k.get('pages',[]))) for k in x.get('portfolios',[])]))
+AssertionError: ('e15ee6e2-694c-4ec3-ab8c-ba62bbfbf7b1', [('QA Timeline portfolio شاخه', 1)])
