@@ -260,6 +260,12 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
   // Blank member limits mean "default"; legacy block padding defaults to zero.
   // Grid columns and spacing fields require actual numbers.
   const layoutBlankAllowed=layoutNumber&&['minW','maxW','minH','maxH','top','right','bottom','left'].includes(layoutField);
+  // The rejected draft has been restored to the last good display value, but
+  // the containing layout command intentionally remains blocked until repair.
+  // Show that exact field's persistent state through Ant and assistive tech.
+  const layoutRejected=layoutNumber&&node.dataset.pbLayoutInvalid==='true';
+  const layoutErrorId=visibleId+'-layout-error';
+  const layoutErrorText=isEnglish()?'Correct this value.':'این مقدار را اصلاح کنید.';
   const singleBounded=(node.hasAttribute('data-v13-property')||paragraphNumber||rootStyleNumber||gradientNumber||layoutNumber||alignGapNumber)&&(node.min!==''||node.max!=='');
   const grouped=node.hasAttribute('data-v13-multi-property')||singleEffect||singleBounded;
 
@@ -305,7 +311,10 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
    runtime.fire(node,'input',numeric);runtime.fire(node,'change');
   };
   return <span style={{display:'block',width:'100%',minWidth:0}} onKeyDown={numberKeyboard} onKeyUp={numberKeyboard}>
-   <InputNumber key={grouped?groupNumberReset:0} ref={numberRef} {...common} onKeyDown={undefined} onKeyUp={undefined} value={grouped&&groupNumberView?.node===node&&groupNumberView.generation===groupNumberReset?groupNumberView.value:node.value===''?null:Number(node.value)} min={node.min?Number(node.min):undefined} max={node.max?Number(node.max):undefined} step={node.step==='any'?0.1:Number(node.step)||1} style={{width:'100%'}} changeOnBlur={grouped?false:undefined} onChange={grouped?v=>{if(groupNumberGeneration.current===groupNumberReset)setGroupNumberView({node,value:v,generation:groupNumberReset});}:input} onInput={grouped?groupInput:undefined} onStep={grouped?v=>{groupInput(String(v));if(singleEffect||singleBounded)groupCommit(false);}:undefined} onPressEnter={grouped?()=>groupCommit(true):()=>runtime.fire(node,'change')} onBlur={grouped?()=>groupCommit(false):()=>runtime.fire(node,'change')}/>
+   <InputNumber key={grouped?groupNumberReset:0} ref={numberRef} {...common} status={layoutRejected?'error':undefined} aria-invalid={layoutRejected?true:undefined} aria-describedby={layoutRejected?layoutErrorId:undefined} onKeyDown={undefined} onKeyUp={undefined} value={grouped&&groupNumberView?.node===node&&groupNumberView.generation===groupNumberReset?groupNumberView.value:node.value===''?null:Number(node.value)} min={node.min?Number(node.min):undefined} max={node.max?Number(node.max):undefined} step={node.step==='any'?0.1:Number(node.step)||1} style={{width:'100%'}} changeOnBlur={grouped?false:undefined} onChange={grouped?v=>{if(groupNumberGeneration.current===groupNumberReset)setGroupNumberView({node,value:v,generation:groupNumberReset});}:input} onInput={grouped?groupInput:undefined} onStep={grouped?v=>{groupInput(String(v));if(singleEffect||singleBounded)groupCommit(false);}:undefined} onPressEnter={grouped?()=>groupCommit(true):()=>runtime.fire(node,'change')} onBlur={grouped?()=>groupCommit(false):()=>runtime.fire(node,'change')}/>
+   {/* Reserve the exact same help geometry before and after rejection: a blur
+        during pointer-down must not shift Apply/Preview under the pointer. */}
+   {layoutNumber&&<Typography.Text id={layoutErrorId} type="danger" aria-hidden={!layoutRejected} style={{display:'block',fontSize:12,marginTop:4,visibility:layoutRejected?'visible':'hidden'}}>{layoutErrorText}</Typography.Text>}
   </span>;
  }
  if(node.type==='password')return <Input.Password iconRender={visible=><LegacyPasswordVisibility visible={visible} disabled={node.disabled} aria-label={visible?(isEnglish()?'Hide password':'پنهان کردن رمز عبور'):(isEnglish()?'Show password':'نمایش رمز عبور')}/>} key={credentialMirror.reset} ref={ref} {...common} autoComplete={node.autocomplete} value={credentialMirror.value} maxLength={node.maxLength>0?node.maxLength:undefined} onChange={e=>{textInput(e.target.value);setCredentialMirror(previous=>({...previous,value:originalText()}));}} onBlur={()=>runtime.fire(node,'change')}/>;
