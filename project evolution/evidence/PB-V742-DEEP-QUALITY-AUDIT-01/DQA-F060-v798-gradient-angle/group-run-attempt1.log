@@ -1,0 +1,106 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261224/rerun-v798-group/test.py", line 86, in <module>
+    expect(main.get_by_role('heading',name='Projects and portfolios',exact=True)).to_be_visible()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 23332, in to_be_visible
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 852, in to_be_visible
+    await self._expect_impl(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 128, in _expect_impl
+    _record_soft_or_raise(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 60, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be visible
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_visible" with timeout 5000ms
+  - waiting for locator("main.pb-content").get_by_role("heading", name="Projects and portfolios", exact=True)
+
+Aria snapshot:
+- complementary:
+  - strong: Main menu
+  - button "Auto-hide menu" [pressed]:
+    - img "pushpin"
+  - menu:
+    - menuitem "Dashboard"
+    - menuitem "File" [expanded]
+    - menu:
+      - menuitem "Template designer"
+      - menuitem "Projects"
+    - menuitem "Actions" [expanded]
+    - menu:
+      - menuitem "Image library"
+      - menuitem "Central style library"
+      - menuitem "My components"
+      - menuitem "Work research library"
+      - menuitem "Settings and data"
+      - menuitem "Component editor"
+      - menuitem "Graphics diagnostics"
+      - menuitem "Queries"
+    - menuitem "Catalog structure" [expanded]
+    - menu:
+      - menuitem "Sections"
+- banner:
+  - strong: Portfolio Builder
+  - text: V798 Saved loopback-dev
+  - button "Language · EN ▾"
+  - button "Appearance"
+- main:
+  - toolbar "Design tools":
+    - group: Rulers and guides
+    - group: Align
+    - group: Group and lock
+    - group: Arrange
+    - group: Transform
+    - group: Edit
+    - group
+    - group "Canvas view and navigation":
+      - button "Zoom out": −
+      - status "Canvas zoom": 100%
+      - button "Zoom in": +
+      - group
+    - button "Undo (Ctrl+Z)"
+    - button "Redo (Ctrl+Y)" [disabled]
+    - text: Viewing 1 of 1
+  - complementary "Left dock panels":
+    - button "Properties"
+    - button "Layers"
+    - button "History"
+    - button "Toolbox"
+  - region "1 — Page 1":
+    - article:
+      - text: QA Protected unrelated متن پورتفولیو دیگر
+      - 'button "Rotate selection; Shift: 15° steps"': ↻
+      - text: mm
+  - complementary "Right dock panels":
+    - region "Pages":
+      - strong: Pages
+      - button "Add page": +
+      - button "Unpin and auto-hide — Pages" [pressed]
+      - button "Close Pages panel": ×
+      - complementary "Portfolio pages":
+        - strong: Pages “Main Portfolio”
+        - text: 1 page · Drag or use arrows to reorder
+        - button "Edit page 1, Page 1":
+          - text: 1. Page 1
+          - button "Move page up" [disabled]: ↑
+          - button "Move page down" [disabled]: ↓
+          - text: A4 · Portrait
+  - complementary "Data Contexts":
+    - separator "Resize Data Context panel"
+    - button "Collapse bottom panel" [expanded] [pressed]
+  - status: "SQLite: Saved"
+- dialog "Save page changes":
+  - button "Close":
+    - img "close"
+  - text: Save page changes
+  - heading "Save page changes" [level=3]
+  - paragraph: You changed “Page 1”. Save your changes?
+  - paragraph: Returning without saving restores this page and its automatically generated continuation pages to their last confirmed state.
+  - button "Save and return"
+  - button "Return without saving"
+  - button "Continue editing"

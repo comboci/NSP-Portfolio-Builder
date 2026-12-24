@@ -2069,6 +2069,40 @@
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F059-v797-bilingual-numeric/after-test.py",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F060",
+      "related_tasks": [
+        "DQA-135",
+        "DQA-052",
+        "DQA-058",
+        "DQA-235"
+      ],
+      "version": "V797",
+      "source_sha": "9c20eb6886edd55a92b166cc90ef56e4c54abd35",
+      "file_line": [
+        "server/Frontend/src/legacy-surface.tsx:254",
+        "server/Editor/parts/fragments/editor-inspector.js:321"
+      ],
+      "expected": "Invalid or blank Gradient angle rejected before Apply; other staged Gradient edits not committed; valid angle and explicit Clear remain functional.",
+      "observed": "Eight ±361 values clamped to ±360 and stored, and blank did not notify.",
+      "root_cause": "Gradient angle excluded from bounded Ant draft path; default mirror clamps before actual gradient validator receives the value.",
+      "reproduction": "Set linear angle90; enter 361/-361/blank then Apply or Enter+Apply both EN/FA.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F060-v798-gradient-angle/before-gradient-angle-proof.json",
+      "repair_description": "Include only gradient angle in validated numeric draft and mark rejected field; Apply consumes marker and aborts staged edits, Clear unaffected.",
+      "fix_commit_sha": "a144b0dcab5605089a622b99d18f15ed582a9eb9",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V798",
+        "sha": "a144b0dcab5605089a622b99d18f15ed582a9eb9",
+        "result": "Exact V797 browser 18: eight outside ±360 silently clamped and stored (EN/FA Apply or Enter+Apply), four blanks preserved prior angle; six valid boundaries passed. V798 includes only gradient angle in bounded Ant draft, rejects blank and invalid with localized warning, marks invalid and blocks full pending Apply while preserving explicit Clear. 12 invalid EN/FA with staged radial type keep prior linear angle90 and exact page/SQLite, six valid angle bounds Undo/Redo, two valid radial/Clear Undo. Shared actual 36 page margin,34 Typography,2 group,10 template,52 bilingual numeric all pass. Cloud reset interrupted former evidence; all proofs here rerun from exact restored candidate source. Recovery environment failure (ICU) separately recorded, not product change. Typography 20-row interrupted attempt preserved; harness now rechecks and reopens actual details after inspector replacement rather than using a selector determined before rerender. No prior partial rows counted in final gate. Group fixture initial attempt missed asynchronous Save page changes dialog; exact dialog now awaited and Save and return invoked, preserving unrelated synthetic portfolio; no product change. Build0, Node144, audit0. CI63 V794 all3 success; fourth corrective source commit after gate."
+      },
+      "regression": "Exact V797 browser 18: eight outside ±360 silently clamped and stored (EN/FA Apply or Enter+Apply), four blanks preserved prior angle; six valid boundaries passed. V798 includes only gradient angle in bounded Ant draft, rejects blank and invalid with localized warning, marks invalid and blocks full pending Apply while preserving explicit Clear. 12 invalid EN/FA with staged radial type keep prior linear angle90 and exact page/SQLite, six valid angle bounds Undo/Redo, two valid radial/Clear Undo. Shared actual 36 page margin,34 Typography,2 group,10 template,52 bilingual numeric all pass. Cloud reset interrupted former evidence; all proofs here rerun from exact restored candidate source. Recovery environment failure (ICU) separately recorded, not product change. Typography 20-row interrupted attempt preserved; harness now rechecks and reopens actual details after inspector replacement rather than using a selector determined before rerender. No prior partial rows counted in final gate. Group fixture initial attempt missed asynchronous Save page changes dialog; exact dialog now awaited and Save and return invoked, preserving unrelated synthetic portfolio; no product change. Build0, Node144, audit0. CI63 V794 all3 success; fourth corrective source commit after gate.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F060-v798-gradient-angle/after-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
