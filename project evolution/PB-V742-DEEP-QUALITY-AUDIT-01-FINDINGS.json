@@ -1866,6 +1866,108 @@
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F053-v793-template-number-margin/after-test.py",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F054",
+      "related_tasks": [
+        "DQA-046",
+        "DQA-049",
+        "DQA-059",
+        "DQA-229"
+      ],
+      "version": "V794 pre-merge candidate",
+      "source_sha": "41d3d9f3760ca4fbdee1542bb422e69f2f9ecb30",
+      "file_line": [
+        "server/Editor/parts/scripts/v16-docking-controller.js:192",
+        "server/Editor/parts/styles/v224-tabbed-dock.css"
+      ],
+      "expected": "Active dock tab visible and only designated layout changes; preserve canvas geometry.",
+      "observed": "Original branch candidate viewport: bottom tab strip outside viewport in Template Designer; clicking Properties shifts whole viewport 8px (y265 to257).",
+      "root_cause": "Original branch candidate viewport: bottom tab strip outside viewport in Template Designer; clicking Properties shifts whole viewport 8px (y265 to257).",
+      "reproduction": "Original branch candidate viewport: bottom tab strip outside viewport in Template Designer; clicking Properties shifts whole viewport 8px (y265 to257).",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/PB-DOCK-VS-01-v794/baseline-context-debug-run.log",
+      "repair_description": "Fixed standalone scope dock height from actual viewport and grid top, preserving canvas geometry and responsive dock placement.",
+      "fix_commit_sha": "a1fca64db8bb4e8485e079a527d7cc2a48ef9a0e",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V794",
+        "sha": "a1fca64db8bb4e8485e079a527d7cc2a48ef9a0e",
+        "result": "Exact V794 source a1fca64db8bb4e8485e079a527d7cc2a48ef9a0e, merge parents bc92dcca5e2b4bb3d89f8dfca231f22c9a935635 and 41d3d9f3760ca4fbdee1542bb422e69f2f9ecb30; page/standalone Template/Component (Pages absent by design), empty Pages, both EN/FA and sides. 583 final observed browser outcomes incl video and focus; 144 Node/native, language audit 0, build 0 warnings/errors. Three candidate product findings repaired and retested; no unrelated engine/DB/PDF/storage. CI63 exact V794 merge completed; all 3 jobs success."
+      },
+      "regression": "Exact V794 source a1fca64db8bb4e8485e079a527d7cc2a48ef9a0e, merge parents bc92dcca5e2b4bb3d89f8dfca231f22c9a935635 and 41d3d9f3760ca4fbdee1542bb422e69f2f9ecb30; page/standalone Template/Component (Pages absent by design), empty Pages, both EN/FA and sides. 583 final observed browser outcomes incl video and focus; 144 Node/native, language audit 0, build 0 warnings/errors. Three candidate product findings repaired and retested; no unrelated engine/DB/PDF/storage. CI63 exact V794 merge completed; all 3 jobs success.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/PB-DOCK-VS-01-v794/contexts-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F055",
+      "related_tasks": [
+        "DQA-046",
+        "DQA-049",
+        "DQA-059",
+        "DQA-230"
+      ],
+      "version": "V794 pre-merge candidate",
+      "source_sha": "41d3d9f3760ca4fbdee1542bb422e69f2f9ecb30",
+      "file_line": [
+        "server/Editor/parts/scripts/v16-docking-controller.js:116",
+        "server/Editor/parts/styles/v224-tabbed-dock.css:15"
+      ],
+      "expected": "Active dock tab visible and only designated layout changes; preserve canvas geometry.",
+      "observed": "Viewport-fixed candidate: End selected Pages but clipped outside tab strip at 1024x740, x13..97 versus strip x243..471.",
+      "root_cause": "Viewport-fixed candidate: End selected Pages but clipped outside tab strip at 1024x740, x13..97 versus strip x243..471.",
+      "reproduction": "Viewport-fixed candidate: End selected Pages but clipped outside tab strip at 1024x740, x13..97 versus strip x243..471.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/PB-DOCK-VS-01-v794/baseline-keyboard-keyboard-proof-failure.json",
+      "repair_description": "Scroll only dock tab strip by actual clipping delta after pinned selection/pin/close/move/mount/resize; English LTR, Persian RTL.",
+      "fix_commit_sha": "a1fca64db8bb4e8485e079a527d7cc2a48ef9a0e",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V794",
+        "sha": "a1fca64db8bb4e8485e079a527d7cc2a48ef9a0e",
+        "result": "Exact V794 source a1fca64db8bb4e8485e079a527d7cc2a48ef9a0e, merge parents bc92dcca5e2b4bb3d89f8dfca231f22c9a935635 and 41d3d9f3760ca4fbdee1542bb422e69f2f9ecb30; page/standalone Template/Component (Pages absent by design), empty Pages, both EN/FA and sides. 583 final observed browser outcomes incl video and focus; 144 Node/native, language audit 0, build 0 warnings/errors. Three candidate product findings repaired and retested; no unrelated engine/DB/PDF/storage. CI63 exact V794 merge completed; all 3 jobs success."
+      },
+      "regression": "Exact V794 source a1fca64db8bb4e8485e079a527d7cc2a48ef9a0e, merge parents bc92dcca5e2b4bb3d89f8dfca231f22c9a935635 and 41d3d9f3760ca4fbdee1542bb422e69f2f9ecb30; page/standalone Template/Component (Pages absent by design), empty Pages, both EN/FA and sides. 583 final observed browser outcomes incl video and focus; 144 Node/native, language audit 0, build 0 warnings/errors. Three candidate product findings repaired and retested; no unrelated engine/DB/PDF/storage. CI63 exact V794 merge completed; all 3 jobs success.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/PB-DOCK-VS-01-v794/keyboard-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F056",
+      "related_tasks": [
+        "DQA-046",
+        "DQA-049",
+        "DQA-059",
+        "DQA-231"
+      ],
+      "version": "V794 pre-merge candidate",
+      "source_sha": "41d3d9f3760ca4fbdee1542bb422e69f2f9ecb30",
+      "file_line": [
+        "server/Editor/parts/scripts/v16-docking-controller.js:400",
+        "server/Editor/parts/scripts/v16-docking-controller.js:242"
+      ],
+      "expected": "Active dock tab visible and only designated layout changes; preserve canvas geometry.",
+      "observed": "All four side/language cases reproduced eleven occluded focus steps each after keyboard open of Layers over pinned Properties and Toolbox; Escape, SQLite and canvas unchanged.",
+      "root_cause": "All four side/language cases reproduced eleven occluded focus steps each after keyboard open of Layers over pinned Properties and Toolbox; Escape, SQLite and canvas unchanged.",
+      "reproduction": "All four side/language cases reproduced eleven occluded focus steps each after keyboard open of Layers over pinned Properties and Toolbox; Escape, SQLite and canvas unchanged.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/PB-DOCK-VS-01-v794/baseline-overlay-focus-overlay-focus-proof-before-fix.json",
+      "repair_description": "Scoped focusin/keydown reveals pinned well by closing overlay, no saved pin selection change; proper controlled tabpanel relationship for pinned groups.",
+      "fix_commit_sha": "a1fca64db8bb4e8485e079a527d7cc2a48ef9a0e",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V794",
+        "sha": "a1fca64db8bb4e8485e079a527d7cc2a48ef9a0e",
+        "result": "Exact V794 source a1fca64db8bb4e8485e079a527d7cc2a48ef9a0e, merge parents bc92dcca5e2b4bb3d89f8dfca231f22c9a935635 and 41d3d9f3760ca4fbdee1542bb422e69f2f9ecb30; page/standalone Template/Component (Pages absent by design), empty Pages, both EN/FA and sides. 583 final observed browser outcomes incl video and focus; 144 Node/native, language audit 0, build 0 warnings/errors. Three candidate product findings repaired and retested; no unrelated engine/DB/PDF/storage. CI63 exact V794 merge completed; all 3 jobs success."
+      },
+      "regression": "Exact V794 source a1fca64db8bb4e8485e079a527d7cc2a48ef9a0e, merge parents bc92dcca5e2b4bb3d89f8dfca231f22c9a935635 and 41d3d9f3760ca4fbdee1542bb422e69f2f9ecb30; page/standalone Template/Component (Pages absent by design), empty Pages, both EN/FA and sides. 583 final observed browser outcomes incl video and focus; 144 Node/native, language audit 0, build 0 warnings/errors. Three candidate product findings repaired and retested; no unrelated engine/DB/PDF/storage. CI63 exact V794 merge completed; all 3 jobs success.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/PB-DOCK-VS-01-v794/overlay-focus-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

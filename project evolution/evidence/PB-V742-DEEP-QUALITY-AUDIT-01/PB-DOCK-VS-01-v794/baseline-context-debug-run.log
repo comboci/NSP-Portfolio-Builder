@@ -1,0 +1,7 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+TAB RECT template left en properties {'x': 917.5, 'y': 265, 'width': 595, 'height': 842} {'x': 917.5, 'y': 257, 'width': 595, 'height': 842}
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261223/pb-release794-dock-vs-context-debug/test.py", line 108, in <module>
+    p.screenshot(path=str(out/'before-tab-debug.png'));tab(id).click();state([id]);expect(tab(id)).to_have_attribute('aria-selected','true');p.screenshot(path=str(out/'after-tab-debug.png'));print('TAB RECT',scope,side,lang,id,ref,canvasRect(),flush=True);assert stable(ref,canvasRect()),(scope,side,lang,id,ref,canvasRect())
+                                                                                                                                                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('template', 'left', 'en', 'properties', {'x': 917.5, 'y': 265, 'width': 595, 'height': 842}, {'x': 917.5, 'y': 257, 'width': 595, 'height': 842})
