@@ -3,28 +3,28 @@
   "status": "OPEN",
   "registered_utc": "2026-12-23T06:23:46.754089+00:00",
   "baseline": "V742",
-  "current_source_commit": "479572ce328c99cccaa3b2ee56641bab08447208",
-  "last_verified_main": "479572ce328c99cccaa3b2ee56641bab08447208",
+  "current_source_commit": "20eb593106f0032c7fc16937b3e198fa19552f9e",
+  "last_verified_main": "20eb593106f0032c7fc16937b3e198fa19552f9e",
   "counts": {
     "registered_mothers": 20,
-    "registered_microtasks": 243,
-    "examined": 241,
+    "registered_microtasks": 244,
+    "examined": 242,
     "PENDING": 2,
     "IN_PROGRESS": 107,
     "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 131,
+    "VERIFIED": 132,
     "BLOCKED": 3,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
-    "product_findings": 68,
-    "product_fixed": 68,
-    "product_verified": 68,
-    "test_harness_fixes": 78,
+    "product_findings": 69,
+    "product_fixed": 69,
+    "product_verified": 69,
+    "test_harness_fixes": 79,
     "tests_passed": 144,
     "tests_failed": 0,
     "original_microtasks": 200,
-    "follow_up_microtasks": 43,
+    "follow_up_microtasks": 44,
     "source_quality_fixes": 1
   },
   "parent_status_snapshot": {
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-243/F068 VERIFIED, continue deep quality audit",
+  "current_task": "DQA-244/F069 verified; continue History command audit",
   "CI": {
     "last_verified_run": 51569640514,
     "last_verified_sha": "ee3defd570b4bd2e284b2db28616f58c53e01b33",
@@ -53,14 +53,14 @@
     "result": "success",
     "jobs": 3,
     "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51569640514",
-    "corrective_source_commits_since_gate": 1,
+    "corrective_source_commits_since_gate": 2,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
-    "note": "CI66 exact V805: all three jobs success, CI65 compile failure corrected. V806 is one verified corrective source commit after gate; final CI not run."
+    "note": "CI66 exact V805 successful; V806 and V807 verified corrective source commits after gate; final CI not run."
   },
   "disk": {
-    "free_bytes": 10057216000
+    "free_bytes": 9881976832
   },
-  "notes": "Exact V804 and V805 group ArrowRight changed geometry but focus moved to outer document body, so direct Ctrl+Z could not reach Designer. Explicit manual refocus or toolbar Undo worked. V806 restores actual generated transform handle after reattachment using runtime lifecycle checks and same state, workspace, portfolio, context, epoch and selection; does not steal focus after user moves it. 10 actual EN/FA tests (4 corners and rotation) all two consecutive global key ArrowRight without explicit refocus, actual retained focus, real Ctrl+Z twice restoring exact geometry and unrelated object. 2 deliberate actual focus moves to distinct controls, no geometry change and Undo exact. Related: 2 group numeric, 3 language states/12 handle labels, 3 Image Tiles; total 20 scenario rows. No JS exceptions/native dialogs; Build0, Node134/native10/audit0. CI66 exact V805 in_progress, compile/publish and SQL successful, native pending; not V806 CI.",
-  "last_checkpoint_utc": "2026-12-24T11:00:22.256089+00:00",
-  "current_version": "V806"
+  "notes": "Exact V806 actual History EN→FA→EN: group resize and rotation labels Persian even in EN; generated default text name shown in English history as Edit متن جدید. V807 exact system command labels and ID-bound generated name alias in session history only, no document mutation. Actual EN→FA→EN three rows preserve page and authored Persian names, including explicitly renamed literal identical to default (marker removed). Three actual generated shape, line and text deletion histories localized both languages with expected object removal. 15 related scenario rows: group 2, group-a11y 3 states/12 labels, transform-focus 10. Total 21 rows, all success, Build0 Node134/native10/audit0. Initial deletion lane history overlay intercepted a click after first pass; real Close and move outside corrected fixture, no product bug claim. CI66 exact V805 success; V807 second correction after gate. Other explicit batch/history labels remain open.",
+  "last_checkpoint_utc": "2026-12-24T11:10:54.176760+00:00",
+  "current_version": "V807"
 }

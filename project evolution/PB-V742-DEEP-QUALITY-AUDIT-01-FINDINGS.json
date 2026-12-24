@@ -2383,6 +2383,42 @@
       },
       "regression": "Exact V804 and V805 group ArrowRight changed geometry but focus moved to outer document body, so direct Ctrl+Z could not reach Designer. Explicit manual refocus or toolbar Undo worked. V806 restores actual generated transform handle after reattachment using runtime lifecycle checks and same state, workspace, portfolio, context, epoch and selection; does not steal focus after user moves it. 10 actual EN/FA tests (4 corners and rotation) all two consecutive global key ArrowRight without explicit refocus, actual retained focus, real Ctrl+Z twice restoring exact geometry and unrelated object. 2 deliberate actual focus moves to distinct controls, no geometry change and Undo exact. Related: 2 group numeric, 3 language states/12 handle labels, 3 Image Tiles; total 20 scenario rows. No JS exceptions/native dialogs; Build0, Node134/native10/audit0. CI66 exact V805 in_progress, compile/publish and SQL successful, native pending; not V806 CI.",
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F068-v806-transform-focus/after-test.py"
+    },
+    {
+      "id": "DQA-F069",
+      "related_tasks": [
+        "DQA-015",
+        "DQA-018",
+        "DQA-078",
+        "DQA-087",
+        "DQA-088",
+        "DQA-090",
+        "DQA-244"
+      ],
+      "version": "V806",
+      "source_sha": "479572ce328c99cccaa3b2ee56641bab08447208",
+      "file_line": [
+        "server/Editor/parts/scripts/editor-engine.js:761",
+        "server/Frontend/src/language.tsx:2534"
+      ],
+      "expected": "System transform history and verified generated names are bilingual while authored names unchanged.",
+      "observed": "Actual EN history Persian transform labels and generated edit name; no translation path for exact commands or provenance alias.",
+      "root_cause": "Static history translation table omitted transform labels and ordinary history operation did not retain generated-name provenance.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F069-v807-history-locale/before-history-proof.json",
+      "repair_description": "Translate exact command strings; pass only validated ID-bound alias to dedicated history data attribute. Do not modify persisted names or infer from text.",
+      "fix_commit_sha": "20eb593106f0032c7fc16937b3e198fa19552f9e",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V807",
+        "sha": "20eb593106f0032c7fc16937b3e198fa19552f9e",
+        "result": "Exact V806 actual History EN→FA→EN: group resize and rotation labels Persian even in EN; generated default text name shown in English history as Edit متن جدید. V807 exact system command labels and ID-bound generated name alias in session history only, no document mutation. Actual EN→FA→EN three rows preserve page and authored Persian names, including explicitly renamed literal identical to default (marker removed). Three actual generated shape, line and text deletion histories localized both languages with expected object removal. 15 related scenario rows: group 2, group-a11y 3 states/12 labels, transform-focus 10. Total 21 rows, all success, Build0 Node134/native10/audit0. Initial deletion lane history overlay intercepted a click after first pass; real Close and move outside corrected fixture, no product bug claim. CI66 exact V805 success; V807 second correction after gate. Other explicit batch/history labels remain open."
+      },
+      "regression": "Exact V806 actual History EN→FA→EN: group resize and rotation labels Persian even in EN; generated default text name shown in English history as Edit متن جدید. V807 exact system command labels and ID-bound generated name alias in session history only, no document mutation. Actual EN→FA→EN three rows preserve page and authored Persian names, including explicitly renamed literal identical to default (marker removed). Three actual generated shape, line and text deletion histories localized both languages with expected object removal. 15 related scenario rows: group 2, group-a11y 3 states/12 labels, transform-focus 10. Total 21 rows, all success, Build0 Node134/native10/audit0. Initial deletion lane history overlay intercepted a click after first pass; real Close and move outside corrected fixture, no product bug claim. CI66 exact V805 success; V807 second correction after gate. Other explicit batch/history labels remain open.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F069-v807-history-locale/after-test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
