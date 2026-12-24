@@ -45,24 +45,22 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA-221 verified; continue other inspector invalid inputs while CI61 runs",
+  "current_task": "CI61 verified; F047 single effect numeric local candidate",
   "CI": {
-    "last_verified_run": 51499271148,
-    "last_verified_sha": "a36d3081c8fae4f13d04537a05b308d63f246ab4",
-    "last_verified_version": "V781",
+    "last_verified_run": 51512423109,
+    "last_verified_sha": "8f7282c672ff5b4cba73732302e36d688bccd1b8",
+    "last_verified_version": "V786",
     "result": "success",
     "jobs": 3,
-    "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51499271148",
-    "corrective_source_commits_since_gate": 5,
+    "url": "https://github.com/comboci/NSP-Portfolio-Builder/actions/runs/51512423109",
+    "corrective_source_commits_since_gate": 0,
     "final_main_ci": "NOT_RUN_FINAL_RELEASE",
-    "note": "CI61 requested on exact V786 source, in progress; CI60 last completed exact V781. No duplicate, final release CI open.",
-    "pending_run": 51512423109,
-    "pending_sha": "8f7282c672ff5b4cba73732302e36d688bccd1b8"
+    "note": "Official fifth corrective source commit CI61 exact V786 source SHA complete success in compile-and-publish, sql-runtime and native-build-qualification. Not final-release CI; DQA199 final scope remains in progress."
   },
   "disk": {
-    "free_bytes": 351858688
+    "free_bytes": 339275776
   },
   "notes": "Exact V785 group opacity 150/-10 silently clamped to100/0 and changed both selected objects. V786 initial candidates rejected storage mutation but Tab-only retained stale visible100. Final V786 isolates actual typed draft, disables group automatic blur clamping, generation-guards stale callbacks and resets only rejected input. Actual 8 cases (both locales, both invalid bounds, Enter/Tab) reject with localized toast, restore mixed blank, exact PageRevision and page payload, no unintended history. 4 explicit 0/100 positive controls with Undo/Redo, actual width550 geometry rejection and recovery210/260, group keyboard step ±0.1 and Undo, protected third/project and SQLite integrity. No JS/native. Build 0 errors/warnings, Node 144 PASS, audit zero. Fifth-commit official CI61 exact source in progress, not final-release acceptance.",
-  "last_checkpoint_utc": "2026-12-24T04:51:00.675466+00:00",
+  "last_checkpoint_utc": "2026-12-24T04:59:18.923456+00:00",
   "current_version": "V786"
 }
