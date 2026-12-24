@@ -1353,11 +1353,13 @@ function v285PortfolioPageTable(projectId,portfolioId,pages){
  const records=pages.map(pg=>{
   const templateName=pg.pageTemplateId?(state.templates||[]).find(t=>t.id===pg.pageTemplateId)?.name:'';
   const template=templateName||(pg.pageTemplateId?'قالب ناموجود':'بدون قالب');
+  const creatorKind=!pg.createdBy?'missing':pg.createdByKind==='local-default'&&pg.createdBy==='کاربر محلی'?'local-default':'data';
+  const createdMillis=pg.createdAt?new Date(pg.createdAt).getTime():NaN;
   return '<tr class="v232-page-row" tabindex="0" role="button" title="دوبار کلیک برای بازکردن همین صفحه" '+
    'data-v232-project="'+esc(projectId)+'" data-v232-portfolio="'+esc(portfolioId)+'" data-v232-page="'+esc(pg.id)+'"><td>'+
    '<span class="v225-page-link">'+v225Icon('page')+'<span'+pbDefaultNameAttr('page',pg.id,pg.title,pg.pbDefaultName)+'>'+esc(pg.title||'صفحه')+'</span></span>'+
    '<button type="button" class="v232-open-page btn" data-v232-single-open title="بازکردن صفحه">بازکردن</button></td>'+
-   '<td>'+esc(pg.createdBy||'ثبت نشده')+'</td><td><time>'+esc(v225Date(pg.createdAt))+'</time></td><td'+(templateName?'':' data-pb-page-template-status')+'>'+esc(template)+'</td></tr>';
+   '<td><bdi data-pb-page-creator="'+creatorKind+'">'+esc(pg.createdBy||'ثبت نشده')+'</bdi></td><td><time data-pb-page-created-date="'+(Number.isFinite(createdMillis)?createdMillis:'')+'">'+esc(v225Date(pg.createdAt))+'</time></td><td'+(templateName?'':' data-pb-page-template-status')+'>'+esc(template)+'</td></tr>';
  }).join('');
  return '<div class="v225-page-grid-scroll"><table class="v225-page-grid"><thead><tr>'+
   '<th scope="col">نام صفحه</th><th scope="col">ایجادکننده</th><th scope="col">تاریخ ایجاد</th><th scope="col">قالب صفحه</th>'+
@@ -1507,7 +1509,9 @@ function v100CloneScene(source,preserveFlow=false,reuse=null){
  clone.id=newOwner;
  if(newOwner!==oldOwner)delete clone.pbDefaultName;
  clone.createdAt=reuse?.createdAt||new Date().toISOString();
- clone.createdBy=reuse?.createdBy||v225CurrentAuthor();
+ const author=reuse?.createdBy?{value:reuse.createdBy,kind:reuse.createdByKind==='local-default'&&reuse.createdBy==='کاربر محلی'?'local-default':reuse.createdByKind==='custom'?'custom':undefined}:v225AuthorPreference();
+ clone.createdBy=author.value;
+ if(author.kind)clone.createdByKind=author.kind;else delete clone.createdByKind;
  if(!preserveFlow){delete clone.flowGenerated;delete clone.flowFingerprint;delete clone.nspRepeat;}
  for(const item of Array.isArray(clone.visualObjects)?clone.visualObjects:[]){
   if(preserveFlow)continue;

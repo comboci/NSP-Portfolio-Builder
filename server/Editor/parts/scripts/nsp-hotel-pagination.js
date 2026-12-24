@@ -45,7 +45,7 @@
    for(let i=1;i<chunks.length;i++){
     const previous=old[i-1],identity=previous?.nspRepeat?.identities;
     if(identity){for(const id of Object.values(identity.objects||{}))if(!previous.visualObjects.some(o=>o.id===id))throw Error('مرجع شناسهٔ صفحهٔ ادامه معتبر نیست.');for(const id of Object.values(identity.layers||{}))if(!previous.layers?.some(l=>l.id===id))throw Error('مرجع لایهٔ ادامه معتبر نیست.');}
-    const pg=v100CloneScene(source,false,previous?{...identity,pageId:previous.id,createdAt:previous.createdAt,createdBy:previous.createdBy}:null),target=pg.visualObjects[index];target.nspOptions={...target.nspOptions,paginate:false,contextRecordIds:chunks[i]};
+    const pg=v100CloneScene(source,false,previous?{...identity,pageId:previous.id,createdAt:previous.createdAt,createdBy:previous.createdBy,createdByKind:previous.createdByKind}:null),target=pg.visualObjects[index];target.nspOptions={...target.nspOptions,paginate:false,contextRecordIds:chunks[i]};
     pg.title=String(page.title||'صفحه')+' — '+(i+1);
     const identities={objects:Object.fromEntries(source.visualObjects.map((o,i)=>[o.id,pg.visualObjects[i].id])),layers:Object.fromEntries((source.layers||[]).map((l,i)=>[l.id,pg.layers[i].id])),groups:{}};
     source.visualObjects.forEach((o,i)=>{if(o.groupId&&o.groupId!==pg.visualObjects[i].groupId)identities.groups[o.groupId]=pg.visualObjects[i].groupId;});

@@ -74,7 +74,8 @@
   if(templateId&&!initial)return false;
   const ordinal=state.pages.length+1;
   const title='صفحه '+ordinal;
-  const p={id:uid(),createdAt:new Date().toISOString(),createdBy:state.activeWorkspaceCreator||v225CurrentAuthor(),title,
+  const author=state.activeWorkspaceCreator?{value:state.activeWorkspaceCreator,kind:state.activeWorkspaceCreatorKind==='local-default'&&state.activeWorkspaceCreator==='کاربر محلی'?'local-default':'custom'}:v225AuthorPreference();
+  const p={id:uid(),createdAt:new Date().toISOString(),createdBy:author.value,createdByKind:author.kind,title,
    body:'',image:'',chartLabels:'',chartValues:'',visualObjects:[],locked:false,contentLocked:false,snapshot:null};
   p.designMode='independent';
   p.pbDefaultName=pbMakeDefaultName('page',p.id,title,true,ordinal);

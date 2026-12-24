@@ -2176,6 +2176,8 @@ function translateTools(host:HTMLElement,en:boolean){
  const portfolioCommands='.v223-pf-tree .v258-pf-actions > button,.v223-pf-tree .v223-pf-menu > button';
  const portfolioCardChrome='.v223-pf-tree .v223-pf-open,.v223-pf-tree [data-pb-portfolio-more],.v223-pf-tree [data-pb-portfolio-empty]';
  const portfolioPageHeadings='.v223-pf-tree .v225-page-grid > thead th[scope=col]';
+ const portfolioPageMeta='.v223-pf-tree .v225-page-grid :is([data-pb-page-creator=missing],[data-pb-page-creator=local-default],[data-pb-page-created-date])';
+ const pageCreatedFormat=new Intl.DateTimeFormat(en?'en-US-u-ca-gregory':'fa-IR-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
  const portfolioPageControls='.v223-pf-tree .v225-no-pages,.v223-pf-tree .v232-page-row,.v223-pf-tree .v232-open-page,.v223-pf-tree [data-pb-page-template-status]';
  const portfolioCounts='.v223-pf-tree .v243-pf-count[data-pb-portfolio-page-count]';
  const dictionary=en?englishControlDictionary:faControls;
@@ -2185,7 +2187,7 @@ function translateTools(host:HTMLElement,en:boolean){
  const layerEye='[data-v20-layer-header] [data-pb-layer-caption]';
  const layerChrome='[data-v13-layer-list] :is([data-pb-layer-root],[data-pb-layer-count],span[data-pb-layer-system-default],span[data-pb-layer-generated-en],.v20-layer-tools button span,.v20-layer-hint,.v20-layer-heading button.danger)';
  const layerObjectControl='[data-v20-object-row] [data-pb-layer-object-name]';
- const selectors=en?[contextGapLabel,controlType,systemControlName,tools,workChrome,historyChrome,layerChrome,layerEye,layerObjectControl,templateSearch,imageEditor,imageLibraryPicker,imageCount,styleLibraryGuide,styleLibraryUses,styleLibraryField,styleWeightOptions,styleLibraryActions,styleEmpty,styleNameExample,fontPicker,componentLifecycle,nspEditorLabel,componentCardTooltip,componentHelp,componentCompare,componentActions,componentStatuses,'.v353-components-library [data-library-copy-status]',componentsCount,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageControls,'button[data-v268-import-zip]', '.v275-leave-dialog :is([data-v275-leave-message][data-pb-leave-name-en],p.muted)', '.v88-empty-pages > p,.v88-empty-pages > button[data-v13-action=project-pages-back],.v88-empty-pages > button[data-v16-empty-restore]','.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):contextGapLabel+','+controlType+','+systemControlName+','+tools+','+imageCount+','+imageEditor+','+styleLibraryUses+','+builtinComponentName+','+nspEditorBase+','+historyChrome+',[data-v13-layer-list] [data-pb-layer-count]';
+ const selectors=en?[contextGapLabel,controlType,systemControlName,tools,workChrome,historyChrome,layerChrome,layerEye,layerObjectControl,templateSearch,imageEditor,imageLibraryPicker,imageCount,styleLibraryGuide,styleLibraryUses,styleLibraryField,styleWeightOptions,styleLibraryActions,styleEmpty,styleNameExample,fontPicker,componentLifecycle,nspEditorLabel,componentCardTooltip,componentHelp,componentCompare,componentActions,componentStatuses,'.v353-components-library [data-library-copy-status]',componentsCount,portfolioCommands,portfolioCounts,portfolioCardChrome,portfolioPageHeadings,portfolioPageMeta,portfolioPageControls,'button[data-v268-import-zip]', '.v275-leave-dialog :is([data-v275-leave-message][data-pb-leave-name-en],p.muted)', '.v88-empty-pages > p,.v88-empty-pages > button[data-v13-action=project-pages-back],.v88-empty-pages > button[data-v16-empty-restore]','.v284-toolbar button span','[data-v16-panel] button','[data-v16-panel] small','[data-v16-panel] p','[data-v16-panel] h3','[role="menuitem"]','[role="menuitem"] span','.v18-field-caption span','.v16-tool-tab','.v16-edge-tab','[data-v218-drag-pane]','.v16-tool-title strong','.v16-tool-title span','.v284-toolbar button','.v85-pages-bar strong','.v18-field-caption label','[data-v16-panel] label[for]','[data-number-source] option:not([value^="id:"])','[data-nsp-page-number-visibility] option','.v223-project-buttons button','.v223-projects-bar button','.pb-imperative h2','.pb-imperative h3'].join(','):contextGapLabel+','+controlType+','+systemControlName+','+tools+','+imageCount+','+imageEditor+','+styleLibraryUses+','+builtinComponentName+','+nspEditorBase+','+historyChrome+','+portfolioPageMeta+',[data-v13-layer-list] [data-pb-layer-count]';
  // Treat every authored editing subtree as content, including empty and
  // plaintext-only contenteditable. Inherited editing can start at the host.
  const protectedContent='.v13-page-surface,.v13-document,.paper,.print-zone,[contenteditable],.pb-source';
@@ -2573,6 +2575,14 @@ function translateTools(host:HTMLElement,en:boolean){
      el.matches('[data-number-properties] select[name="pageNumberShape"] option,[data-v16-panel] select[data-v13-property="pageNumberShape"] option')&&
      Object.hasOwn(pageNumberShapeLabels,el.value))return pageNumberShapeLabels[el.value];
   if(el.matches(portfolioCounts)&&el instanceof HTMLElement)return portfolioPageCount(el.dataset.pbPortfolioPageCount)??label;
+  if(el.matches(portfolioPageMeta)){
+   const creator=el.getAttribute('data-pb-page-creator');
+   if(creator==='missing')return en?'Not recorded':'ثبت نشده';
+   if(creator==='local-default')return en?'Local user':'کاربر محلی';
+   const raw=el.getAttribute('data-pb-page-created-date')??'';
+   const ms=raw?Number(raw):NaN;
+   return Number.isSafeInteger(ms)&&Number.isFinite(new Date(ms).getTime())?pageCreatedFormat.format(ms):(en?'Not recorded':'ثبت نشده');
+  }
   if(en&&el.matches('[data-v18-reset-style]')){
    const reset=/^بازگشت (.+) به پیش‌فرض$/.exec(label);
    if(reset)return 'Reset '+t(reset[1])+' to default';
