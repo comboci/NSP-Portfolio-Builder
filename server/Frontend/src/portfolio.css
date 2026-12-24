@@ -237,6 +237,11 @@
 }
 
 @media screen {
+ /* The fixed legacy tray belongs to the React workspace, not the side menu.
+    Keep the physical inset in sync with the same Sider width used by React. */
+ .pb-app{--pb-tray-menu-space:var(--pb-side-menu-width,0px)}
+ .pb-runtime-body[dir=ltr] .pb-app .pb-imperative .nsp-tray[data-nsp-tray]{left:var(--pb-tray-menu-space,0px);right:0}
+ .pb-runtime-body[dir=rtl] .pb-app .pb-imperative .nsp-tray[data-nsp-tray]{left:0;right:var(--pb-tray-menu-space,0px)}
  .pb-imperative .nsp-tray[data-nsp-tray]{padding-right:46px;grid-template-rows:minmax(0,1fr)}
  .pb-imperative .nsp-tray .nsp-tray-row{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;box-sizing:border-box}
  .v16-panel-body select[data-nsp-page-number-visibility]{width:100%;min-width:0;height:32px;direction:rtl}
@@ -396,3 +401,5 @@ button[data-pb-password-visibility]:disabled{cursor:default;}
  .pb-runtime-body[dir] .v284-toolbar .v284-zoom-menu>.v284-menu-body button{text-align:start}
  .pb-runtime-body[dir] .v284-toolbar .v284-menu-body .v284-action-label{text-align:start}
 }
+
+@container portfolio (max-width:767px){.pb-app{--pb-tray-menu-space:0px}}

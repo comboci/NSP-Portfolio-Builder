@@ -1,7 +1,7 @@
 import {createPortal} from 'react-dom';
 import {t,isEnglish,LanguageButton,LiveLocalizedMessage,projectPortfolioCount} from './language';
 import {cloneElement,Component,isValidElement,useEffect,useRef,useState,useSyncExternalStore} from 'react';
-import type {KeyboardEvent,ReactNode,ReactElement} from 'react';
+import type {CSSProperties,KeyboardEvent,ReactNode,ReactElement} from 'react';
 import {App,Alert,Button,Drawer,Input,Layout,Menu,Modal,Popconfirm,Space,Spin,Statistic,Table,Tag,Typography} from 'antd';
 import {CloseOutlined,SearchOutlined,FolderOpenOutlined,PushpinOutlined,PushpinFilled,MenuOutlined,SettingOutlined} from '@ant-design/icons';
 import type {PortfolioRuntime} from './runtime';
@@ -221,6 +221,8 @@ export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
   });
  };
  const collapsed=!navPinned&&!peek;
+ const sideWidth=230,collapsedSideWidth=60;
+ const occupiedSideWidth=menuLayout==='side'?(collapsed?collapsedSideWidth:sideWidth):0;
  const pinLabel=navPinned?t('جمع‌شدن خودکار منو'):t('ثابت کردن منو');
  const toggleMenu=()=>{setPeek(false);setNavPinned(!navPinned);
   try{localStorage.setItem('nsp-portfolio:menu-pinned',String(!navPinned));}catch{/* Session only. */}
@@ -233,8 +235,8 @@ export function PortfolioApp({runtime}:{runtime:PortfolioRuntime}){
  const navigation=<Menu mode="inline" onKeyDownCapture={onMainMenuKeyDown} selectedKeys={[route]} items={items} inlineCollapsed={collapsed} onClick={({key})=>void navigate(key)}/>;
  // The thumbnail popup already lives in the shadow host and owns native key/pointer handling.
  const auxiliary=runtime.auxiliary.filter(node=>!(node instanceof HTMLDialogElement)&&!node.matches('.v235-page-context,.v222-lightbox,.v222-context,[role=dialog],.v13-modal-overlay,.v13-review-overlay,.v13-dialog-backdrop,#v37-print-snapshot,#nsp-unchecked-print-notice,#v137-menu,.v211-context-menu,[data-pb-template-menu-items]'));
- return <Layout className="pb-app" data-pb-main-menu-layout={menuLayout}>
-  {menuLayout==='side'&&<Layout.Sider width={230} collapsedWidth={60} collapsed={collapsed} collapsible trigger={null} className="pb-sidebar"
+ return <Layout className="pb-app" data-pb-main-menu-layout={menuLayout} style={{'--pb-side-menu-width':occupiedSideWidth+'px'} as CSSProperties}>
+  {menuLayout==='side'&&<Layout.Sider width={sideWidth} collapsedWidth={collapsedSideWidth} collapsed={collapsed} collapsible trigger={null} className="pb-sidebar"
    onMouseEnter={()=>{if(!navPinned)setPeek(true);}}
    onMouseLeave={event=>{if(!event.currentTarget.querySelector(':focus-visible'))setPeek(false);}}
    onFocus={()=>{if(!navPinned)setPeek(true);}}
