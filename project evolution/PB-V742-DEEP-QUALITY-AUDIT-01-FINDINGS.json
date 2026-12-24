@@ -2652,13 +2652,18 @@
       "severity": "MEDIUM",
       "priority": "HIGH",
       "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F074-v812-layout-error-locale/toast-next-toast-locale-proof.json",
-      "repair_description": null,
-      "fix_commit_sha": null,
-      "retest": null,
-      "regression": null,
+      "repair_description": "Reuse existing LiveLocalizedMessage for default runtime errors; canonical numeric message; custom notification contract and timer preserved.",
+      "fix_commit_sha": "f36ad8b86f85ac50041002c33b420fba95ad819d",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V814",
+        "sha": "f36ad8b86f85ac50041002c33b420fba95ad819d",
+        "result": "Exact V812 actual Ant error toast remained in original language when the interface switched in both directions. V814 default runtime error uses existing LiveLocalizedMessage subscription; numeric validation retains canonical source message and dictionary; custom notification string API and pre-provider startup semantics unchanged. Four actual primary rows: EN→FA/FA→EN same notice identity, one visible notice, unchanged SQLite/page and normal expiry about 3.72s/3.39s. First fixture tried three switches in same short-lived notice; screenshot I/O allowed natural expiry before redundant text read. Preserved failure, corrected to one real switch per notice and recorded text before screenshot. No product defect counted for harness. 93 layout-related +122 independent numeric/gradient/typography/alignment rows passed; total 219 actual; no page errors or native dialogs; Build0 Node134/native10/audit0. CI67 exact V810 succeeded, V814 fourth correction since gate. No production changes."
+      },
+      "regression": "Exact V812 actual Ant error toast remained in original language when the interface switched in both directions. V814 default runtime error uses existing LiveLocalizedMessage subscription; numeric validation retains canonical source message and dictionary; custom notification string API and pre-provider startup semantics unchanged. Four actual primary rows: EN→FA/FA→EN same notice identity, one visible notice, unchanged SQLite/page and normal expiry about 3.72s/3.39s. First fixture tried three switches in same short-lived notice; screenshot I/O allowed natural expiry before redundant text read. Preserved failure, corrected to one real switch per notice and recorded text before screenshot. No product defect counted for harness. 93 layout-related +122 independent numeric/gradient/typography/alignment rows passed; total 219 actual; no page errors or native dialogs; Build0 Node134/native10/audit0. CI67 exact V810 succeeded, V814 fourth correction since gate. No production changes.",
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F074-v812-layout-error-locale/toast-next-test.py",
       "category": "PRODUCT_BUG",
-      "status": "REPRODUCED"
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
