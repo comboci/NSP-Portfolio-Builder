@@ -1,0 +1,179 @@
+diff --git a/server/Editor/parts/scripts/v288-continuous-canvas.js b/server/Editor/parts/scripts/v288-continuous-canvas.js
+index 9747d57..dea60e0 100644
+--- a/server/Editor/parts/scripts/v288-continuous-canvas.js
++++ b/server/Editor/parts/scripts/v288-continuous-canvas.js
+@@ -267,8 +267,15 @@
+   const m=mounted;if(!m||!m.scroll.isConnected)return null;
+   return {scope:m.scope,owner:m.owner,active:m.active,top:m.scroll.scrollTop,left:m.scroll.scrollLeft,slots:m.slots,pages:m.pages,sidebarTop:m.sidebar?.scrollTop||0,sidebarManualUntil:m.sidebarManualUntil};
+  }
++ function disposeMounted(){
++  if(frame)cancelAnimationFrame(frame);frame=0;
++  mounted?.listeners.abort();mounted=null;
++ }
++ V.v288DisposeContinuous=disposeMounted;
+  function mount(old){
+-  if(frame)cancelAnimationFrame(frame);frame=0;mounted=null;
++  // A render retires the previous stack/listeners before React removes the
++  // old imperative surface. Do not retain its model through event closures.
++  disposeMounted();
+   if(!eligible())return;
+   const c=V.mediaContext.current(),editor=document.querySelector('[data-v13-editor]'),
+     scroll=editor?.querySelector('.v13-canvas-scroll'),host=scroll?.querySelector('[data-v13-canvas-host]');
+@@ -306,13 +313,14 @@
+    stack.appendChild(slot);return slot;
+   });
+   const sidebar=scroll.closest('.v85-portfolio-layout')?.querySelector('.v85-page-stack');
+-  const m={scroll,stack,slots,pages,active,visible:null,scope:scope(),owner:state,sidebar,
++  const m={scroll,stack,slots,pages,active,visible:null,scope:scope(),owner:state,sidebar,listeners:new AbortController(),
+    sidebarManualUntil:same?old.sidebarManualUntil||0:0,
+    slotById:new Map(slots.map(slot=>[slot.dataset.v287Page,slot])),
+    indexById:new Map(pages.map((page,i)=>[page.id,i])),
+    rowById:new Map([...sidebar?.querySelectorAll('[data-v85-page]')||[]].map(row=>[row.dataset.v85Page,row])),
+    hydrated:new Set(slots.filter(slot=>slot.dataset.v287Ready==='true'))};
+   mounted=m;
++  const signal=m.listeners.signal;
+   if(preserve){scroll.scrollLeft=transition.left;scroll.scrollTop=transition.top;}
+   else if(same&&old.active===active){scroll.scrollLeft=old.left;scroll.scrollTop=old.top;}
+   else scrollTo(m,active,true);
+@@ -324,10 +332,10 @@
+     row.classList.toggle('v288-editing',row.dataset.v85Page===active);
+    }
+    const manual=()=>{m.sidebarManualUntil=Date.now()+1000;};
+-   sidebar.addEventListener('wheel',manual,{passive:true});
+-   sidebar.addEventListener('touchstart',manual,{passive:true});
+-   sidebar.addEventListener('pointerdown',manual,{passive:true});
+-   sidebar.addEventListener('keydown',manual);
++   sidebar.addEventListener('wheel',manual,{passive:true,signal});
++   sidebar.addEventListener('touchstart',manual,{passive:true,signal});
++   sidebar.addEventListener('pointerdown',manual,{passive:true,signal});
++   sidebar.addEventListener('keydown',manual,{signal});
+   }
+   const bar=editor.querySelector('.v13-tools');
+   if(bar){
+@@ -335,26 +343,26 @@
+    const indicator=document.createElement('span');indicator.setAttribute('aria-live','off');
+    const button=document.createElement('button');button.type='button';button.className='v288-edit-visible';button.hidden=true;
+    button.title='انتقال ویرایشگر به صفحه‌ای که اکنون در دید است';
+-   button.addEventListener('click',event=>{event.stopPropagation();activate(m,choose(m));});
++   button.addEventListener('click',event=>{event.stopPropagation();activate(m,choose(m));},{signal});
+    wrap.append(indicator,button);bar.appendChild(wrap);m.indicator=indicator;m.editButton=button;
+   }
+   syncVisible(m,true);
+   const view=viewport(m);
+   m.slots.filter(slot=>slot.dataset.v287Active==='false'&&distanceTo(slot,view)===0).slice(0,2).forEach(slot=>paint(m,slot));
+   // Scroll ONLY updates view state and lazy previews, never the editing context.
+-  scroll.addEventListener('scroll',()=>scheduleFrame(m),{passive:true});
+-  scroll.addEventListener('wheel',()=>{historyReveal=null;},{passive:true});
+-  scroll.addEventListener('touchstart',()=>{historyReveal=null;},{passive:true});
+-  scroll.addEventListener('pointerdown',()=>{historyReveal=null;},{passive:true});
++  scroll.addEventListener('scroll',()=>scheduleFrame(m),{passive:true,signal});
++  scroll.addEventListener('wheel',()=>{historyReveal=null;},{passive:true,signal});
++  scroll.addEventListener('touchstart',()=>{historyReveal=null;},{passive:true,signal});
++  scroll.addEventListener('pointerdown',()=>{historyReveal=null;},{passive:true,signal});
+   stack.addEventListener('click',event=>{
+    const slot=event.target.closest?.('.v287-page-slot[data-v287-active="false"]');if(!slot)return;
+    event.preventDefault();event.stopPropagation();activate(m,slot.dataset.v287Page);
+-  });
++  },{signal});
+   stack.addEventListener('keydown',event=>{
+    const slot=event.target.closest?.('.v287-page-slot[data-v287-active="false"]');
+    if(!slot||!['Enter',' '].includes(event.key))return;
+    event.preventDefault();event.stopPropagation();activate(m,slot.dataset.v287Page);
+-  });
++  },{signal});
+   scheduleFrame(m);
+  }
+  V.v287CanvasRefreshed=function(c,only=null){
+diff --git a/server/Frontend/build/engine-plugin.mjs b/server/Frontend/build/engine-plugin.mjs
+index d74a58a..76a0d15 100644
+--- a/server/Frontend/build/engine-plugin.mjs
++++ b/server/Frontend/build/engine-plugin.mjs
+@@ -105,7 +105,7 @@ export function boot(env){
+  const engine={bindings,get workspace(){return state},get route(){return tab},get menu(){return menuGroups},
+   get storage(){return V13},navigate:destination=>go(destination),refresh:()=>render(),
+   async close(){if(V13.printPending||V13.printCheckPending||V13.diskOperationActive)return false;if(V13.persistencePending)await V13.flushStorage();if(V13.saveBlocked||V13.saveError){if(V13.canRetireFailedStartupRead?.())return env.canNavigate('dashboard');return false;}return await go('dashboard')!==false;},
+-  dispose(){V13.editor?.resetAll?.();V13.nsp?.disposeQueryUi?.();}
++  dispose(){V13.v288DisposeContinuous?.();V13.editor?.resetAll?.();V13.nsp?.disposeQueryUi?.();}
+  };
+  env.changed();return engine;
+ }`;
+diff --git a/server/Frontend/src/legacy-surface.tsx b/server/Frontend/src/legacy-surface.tsx
+index 4c9a3a5..3834527 100644
+--- a/server/Frontend/src/legacy-surface.tsx
++++ b/server/Frontend/src/legacy-surface.tsx
+@@ -98,6 +98,16 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
+   visibleText.current=control instanceof HTMLInputElement||control instanceof HTMLTextAreaElement?control:null;
+   runtime.bindFocus(node,control);
+  };
++ // Chromium's ShadowRoot radio registry can retain removed named inputs.
++ // Release the visible mirror while it is still attached; restore the name
++ // during a repeated effect setup so a surviving control keeps normal grouping.
++ const mirrorRadioName=node instanceof HTMLInputElement&&node.type==='radio'&&node.name?'pb-visible-'+runtime.id+'-'+node.name:undefined;
++ useLayoutEffect(()=>{
++  const input=visibleText.current;
++  if(!(input instanceof HTMLInputElement)||input.type!=='radio'||!mirrorRadioName)return;
++  if(input.name!==mirrorRadioName)input.name=mirrorRadioName;
++  return()=>{if(input.name===mirrorRadioName)input.removeAttribute('name');};
++ },[node,mirrorRadioName]);
+  const disabled=(field.disabled||runtime.services.permissions?.canWrite?.()===false&&node.matches('button.danger,button.primary'));
+  const hotelCaption=node instanceof HTMLSelectElement?node.getAttribute('data-pb-hotel-caption'):null;
+  const title=node.matches('.v18-color-hex')?(isEnglish()?'Hex color code':'کد رنگ'):hotelCaption!==null?hotelPropertyCaption(hotelCaption):t(node.hasAttribute('data-work-download-scope')?'منابع':node.getAttribute('aria-label')||node.title||node.closest('label')?.textContent?.trim()||'')||undefined;
+@@ -183,7 +193,7 @@ export function LegacyControl({node,runtime}:{node:HTMLElement;runtime:Portfolio
+  if(node.type==='checkbox')return <Checkbox ref={ref} checked={node.checked} disabled={node.disabled} aria-label={title} onChange={()=>runtime.fire(node,'click')}/>;
+  // The visual and hidden original radio groups must not share an HTML name:
+  // checking the mirror otherwise unchecks the authoritative original (and vice versa).
+- if(node.type==='radio')return <Radio ref={ref} name={node.name?'pb-visible-'+runtime.id+'-'+node.name:undefined} value={node.value} checked={node.checked} disabled={node.disabled} aria-label={title} onChange={()=>runtime.fire(node,'click')}/>;
++ if(node.type==='radio')return <Radio ref={ref} name={mirrorRadioName} value={node.value} checked={node.checked} disabled={node.disabled} aria-label={title} onChange={()=>runtime.fire(node,'click')}/>;
+  if(node.type==='range')return <Slider ariaLabelForHandle={node.matches('.v18-color-hue')?(isEnglish()?'Hue':'طیف رنگ'):title} min={Number(node.min)||0} max={Number(node.max)||100} step={node.step==='any'?0.1:Number(node.step)||1} value={Number(node.value)} disabled={node.disabled} onChange={input} onChangeComplete={()=>runtime.fire(node,'change')}/>;
+  // rc-input-number's current StepHandler hardcodes its two accessible
+  // names and offers no locale prop. Localize only this Ant number control,
+@@ -272,6 +282,15 @@ export function ImperativeSurface({node,runtime}:{node:HTMLElement;runtime:Portf
+   const target=mount.current;if(!target)return;
+   const marker=document.createComment('portfolio imperative surface');nativeMarkers.set(marker,node);
+   const parent=node.parentNode;parent?.insertBefore(marker,node);
++  // A normal migration back to a connected source marker preserves the
++  // authored group. A destroyed marker denotes disposal: unregister native
++  // radios before moving/removing the old subtree from this ShadowRoot.
++  const releaseRadioGroups=(root:ParentNode)=>root.querySelectorAll<HTMLInputElement>('input[type=radio][name]').forEach(input=>input.removeAttribute('name'));
++  const removeSlot=(slot:HTMLElement)=>{releaseRadioGroups(slot);slot.remove();};
++  const restoreOrDiscard=()=>{
++   if(!marker.isConnected)releaseRadioGroups(node);
++   if(marker.parentNode)marker.replaceWith(node);else node.remove();
++  };
+   // Chromium can clear the current canvas offset while the same editor is reparented.
+   const route=runtime.engine.route;
+   const editor=route==='visual'&&node.isConnected&&runtime.source.contains(node)&&runtime.reactHost.contains(target)
+@@ -290,7 +309,7 @@ export function ImperativeSurface({node,runtime}:{node:HTMLElement;runtime:Portf
+     if(records.some(r=>r.addedNodes.length))runtime.changed();
+    });
+    changes.observe(node,{childList:true,subtree:true});
+-   return ()=>{changes.disconnect();if(marker.parentNode)marker.replaceWith(node);else node.remove();};
++   return ()=>{changes.disconnect();restoreOrDiscard();};
+   }
+   const slots=new Map<HTMLElement,HTMLElement>();let scheduled=false;
+   function enhance(){
+@@ -310,7 +329,7 @@ export function ImperativeSurface({node,runtime}:{node:HTMLElement;runtime:Portf
+      original.setAttribute('data-pb-original','');original.style.display='none';
+     }
+    }
+-   for(const [original,slot] of slots)if(!node.contains(original)){slot.remove();slots.delete(original);}
++   for(const [original,slot] of slots)if(!node.contains(original)){removeSlot(slot);slots.delete(original);}
+    setControls([...slots].map(([original,slot])=>({node:original,mount:slot})));
+   }
+   const observer=new MutationObserver(records=>{
+@@ -319,7 +338,14 @@ export function ImperativeSurface({node,runtime}:{node:HTMLElement;runtime:Portf
+   });
+   enhance();observer.observe(node,{subtree:true,childList:true,attributes:true,characterData:true});
+   const layout=requestAnimationFrame(()=>runtime.layout());
+-  return()=>{cancelAnimationFrame(layout);observer.disconnect();for(const [original,slot] of slots){original.style.removeProperty('display');original.removeAttribute('data-pb-original');slot.remove();}if(marker.parentNode){marker.replaceWith(node);}else node.remove();};
++  return()=>{cancelAnimationFrame(layout);observer.disconnect();
++   // Portal containers are explicitly removed before React's child layout
++   // effects. Clear their radio names while connected, not in the later child
++   // cleanup. Keep native names only when returning to a surviving marker.
++   if(!marker.isConnected)releaseRadioGroups(node);
++   for(const [original,slot] of slots){original.style.removeProperty('display');original.removeAttribute('data-pb-original');removeSlot(slot);}
++   restoreOrDiscard();
++  };
+  },[node,runtime]);
+  return <div ref={mount} className={'pb-imperative '+runtime.body.className} data-native-route={runtime.engine.route}>{controls.map(x=>createPortal(<LegacyControl node={x.node} runtime={runtime}/>,x.mount,nodeKey(x.node)))}</div>;
+ }

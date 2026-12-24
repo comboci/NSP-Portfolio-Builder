@@ -1162,23 +1162,23 @@
       ],
       "expected": "Detached radio/control subtree resources are released; live native and visible mirrored radio checkout stays independent and correct.",
       "observed": "Actual V771 post-GC nodes 12084→123813, listeners8999→23785 after12 seeds/67 ops. Native minimal browser isolation 8→1208 on 200 removals; clearing name before detach stays8.",
-      "root_cause": "Native Chromium ShadowRoot registry retains detached named radio groups. In actual product, ImperativeSurface owns and explicitly removes portal slot containers before child layout cleanup; mounted visible mirror references original native control. Candidate A cleared native radio names but not 112 mirror names at disposal, so no retention improvement. Correctness needs unregistering mirror at explicit container removal, and native group before destroyed surface removal. Candidate B local/in build, not verified.",
+      "root_cause": "Confirmed two reinforcing retention paths: native ShadowRoot radio groups and old continuous canvas mount event closures. Candidate A cleared native groups only (112 mirror remained); B cleared both but old canvas closures kept detached surfaces. C per-mount listener disposal reduced scoped retained resources.",
       "reproduction": "Repeat actual text edit/undo/redo/language workflows on isolated V771; compare CDP counters after forced GC, inspect native radio group retainers. Trace 112 native and 112 mirror names being removed from connected subtree.",
       "severity": "HIGH",
       "priority": "HIGH",
       "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F033-radio-retention-root/summary.json",
-      "repair_description": "Candidate A did not release portal radio group before parent removes container. Candidate B moves release to explicit ownership disposal for portal containers; not yet verified.",
+      "repair_description": "Unregister connected radio names at real surface and portal disposal; Engine mount-scoped AbortController + cancellation at each retirement and runtime disposal; no mutation to active documents or navigation policy.",
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F033-radio-retention-root/native-radio-test.py",
       "retest": {
-        "status": "REPRODUCED",
-        "version": "V772 candidate A",
-        "sha": null,
-        "result": "12 actual sequences same 123813 nodes and 23785 listeners after GC; 6 radio functional controls and 144 Node tests pass but resource acceptance FAILED; not pushed."
+        "status": "VERIFIED",
+        "version": "V772",
+        "sha": "036b8944dace02108d8fcb1b68de18c3530b0a4e",
+        "result": "Actual same12/67 seeds: post-GC nodes5153→5540 vs V771 12084→123813; listeners8061→8060 vs8999→23785; candidate B radio trace zero but still 6628→116449 and8247→21603. Per-mount AbortController scoped to 11 continuous canvas UI listeners plus frame cancel and module dispose; preserve native group when returning connected marker, clear radio grouping before actual portal/surface removal. Three browser six continuous scenarios each and six Chromium EN/FA radio property changes exact data/other project; 144 Node and build pass. Independent 4-seed heap comparison detached count28591→1310 (B23954), reflects observed scoped reduction, not global no-leak proof. Main source verified; 1000 current-version soak started, final mission gate open."
       },
-      "regression": "Candidate A actual UI 6 property changes and Node 144 plus Build pass; retention unchanged. Candidate B pending.",
-      "fix_commit_sha": null,
+      "regression": "Build zero errors/warnings, 144 Node, six radio and 18 continuous-canvas cases actual; SQLite integrity and cross-project invariants. Long 1000 seeds and full release gate open.",
+      "fix_commit_sha": "036b8944dace02108d8fcb1b68de18c3530b0a4e",
       "category": "PRODUCT_BUG",
-      "status": "REPRODUCED"
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
