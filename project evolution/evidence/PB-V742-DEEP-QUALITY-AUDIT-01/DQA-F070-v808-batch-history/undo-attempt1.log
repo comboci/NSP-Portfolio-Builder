@@ -1,0 +1,156 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+HARNESS observed real Save page changes dialog
+en ['Start of history'] [{'label': 'Add text', 'action': 'add', 'field': None, 'count': '1'}, {'label': 'Add text', 'action': 'add', 'field': None, 'count': '1'}, {'label': 'Edit New text', 'action': 'edit', 'field': None, 'count': '1'}, {'label': 'Add text', 'action': 'add', 'field': None, 'count': '1'}, {'label': 'Edit New text', 'action': 'edit', 'field': None, 'count': '1'}, {'label': 'Group edit · Font size (px)', 'action': 'multi-property', 'field': 'fontSize', 'count': '2'}, {'label': 'Smart duplicate · 2 objects', 'action': 'smart-duplicate', 'field': None, 'count': '2'}]
+fa ['آغاز تاریخچه'] [{'label': 'افزودن متن جدید', 'action': 'add', 'field': None, 'count': '1'}, {'label': 'افزودن متن جدید', 'action': 'add', 'field': None, 'count': '1'}, {'label': 'ویرایش متن جدید', 'action': 'edit', 'field': None, 'count': '1'}, {'label': 'افزودن متن جدید', 'action': 'add', 'field': None, 'count': '1'}, {'label': 'ویرایش متن جدید', 'action': 'edit', 'field': None, 'count': '1'}, {'label': 'ویرایش گروهی · اندازهٔ فونت (px)', 'action': 'multi-property', 'field': 'fontSize', 'count': '2'}, {'label': 'تکثیر هوشمند ۲ عنصر', 'action': 'smart-duplicate', 'field': None, 'count': '2'}]
+en ['Start of history'] [{'label': 'Add text', 'action': 'add', 'field': None, 'count': '1'}, {'label': 'Add text', 'action': 'add', 'field': None, 'count': '1'}, {'label': 'Edit New text', 'action': 'edit', 'field': None, 'count': '1'}, {'label': 'Add text', 'action': 'add', 'field': None, 'count': '1'}, {'label': 'Edit New text', 'action': 'edit', 'field': None, 'count': '1'}, {'label': 'Group edit · Font size (px)', 'action': 'multi-property', 'field': 'fontSize', 'count': '2'}, {'label': 'Smart duplicate · 2 objects', 'action': 'smart-duplicate', 'field': None, 'count': '2'}]
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261224/rerun-v808-batch-history-undo/test.py", line 206, in <module>
+    expect(dup).to_have_text('Smart duplicate · 2 objects' if lang=='en' else 'تکثیر هوشمند ۲ عنصر')
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 22839, in to_have_text
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 648, in to_have_text
+    await self._expect_impl(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 128, in _expect_impl
+    _record_soft_or_raise(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 60, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to have text 'Smart duplicate · 2 objects'
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_have_text" with timeout 5000ms
+  - waiting for locator("[data-v16-panel=history]:visible").locator("[data-pb-history-action=smart-duplicate]:visible")
+
+Aria snapshot:
+- complementary:
+  - strong: Main menu
+  - button "Auto-hide menu" [pressed]:
+    - img "pushpin"
+  - menu:
+    - menuitem "Dashboard"
+    - menuitem "File" [expanded]
+    - menu:
+      - menuitem "Template designer"
+      - menuitem "Projects"
+    - menuitem "Actions" [expanded]
+    - menu:
+      - menuitem "Image library"
+      - menuitem "Central style library"
+      - menuitem "My components"
+      - menuitem "Work research library"
+      - menuitem "Settings and data"
+      - menuitem "Component editor"
+      - menuitem "Graphics diagnostics"
+      - menuitem "Queries"
+    - menuitem "Catalog structure" [expanded]
+    - menu:
+      - menuitem "Sections"
+- banner:
+  - strong: Portfolio Builder
+  - text: V808 Saved loopback-dev
+  - button "Language · EN ▾"
+  - button "Appearance"
+- main:
+  - toolbar "Design tools":
+    - group: Rulers and guides
+    - group: Align
+    - group: Group and lock
+    - group: Arrange
+    - group: Transform
+    - group: Edit
+    - group
+    - group "Canvas view and navigation":
+      - button "Zoom out": −
+      - status "Canvas zoom": 100%
+      - button "Zoom in": +
+      - group
+    - button "Undo (Ctrl+Z)"
+    - button "Redo (Ctrl+Y)"
+    - text: Viewing 1 of 1
+  - complementary "Left dock panels":
+    - button "Layers"
+    - button "History"
+    - tablist "Pinned panels":
+      - tab "Properties" [expanded] [selected]
+      - tab "Toolbox"
+    - tabpanel "Properties":
+      - strong: Properties
+      - button "Unpin and auto-hide — Properties" [pressed]
+      - button "Close Properties panel": ×
+      - strong: 2 objects selected
+      - tablist "Object properties":
+        - tab "General"
+        - tab "Specific" [selected]
+      - tabpanel "Specific":
+        - text: Central text style
+        - combobox "Central text style"
+        - text: No style Font
+        - combobox "Font"
+        - text: From page (Tahoma)
+        - button "System fonts…"
+        - text: Text weight
+        - combobox "Text weight"
+        - text: Regular Text style
+        - combobox "Text style"
+        - text: Regular Text color source
+        - combobox "Text color source"
+        - text: Page text color Text direction
+        - combobox "Text direction"
+        - text: Right to left Vertical alignment
+        - combobox "Vertical alignment"
+        - text: Top Word spacing (px)
+        - button "Increase Value"
+        - button "Decrease Value"
+        - spinbutton "Word spacing (px)": "0.0"
+        - text: Latin tracking (px)
+        - button "Increase Value"
+        - button "Decrease Value"
+        - spinbutton "Latin tracking (px)": "0.0"
+        - text: Baseline step (px)
+        - button "Increase Value"
+        - button "Decrease Value" [disabled]
+        - spinbutton "Baseline step (px)": "0.0"
+        - text: Font size (px)
+        - button "Increase Value"
+        - button "Decrease Value"
+        - spinbutton "Font size (px)": "35.0"
+        - text: Text color
+        - 'button "Choose color; #152638"': "Choose color #152638"
+        - text: Horizontal alignment
+        - combobox "Horizontal alignment"
+        - text: Right Element background Transparent
+        - 'button "Choose color; #ffffff"': "Choose color #FFFFFF"
+        - text: Transparent background
+        - combobox "Transparent background"
+        - text: "Yes"
+      - button "Delete selection"
+  - region "1 — Page 1":
+    - article:
+      - text: متن نمونه متن نمونه متن نمونه
+      - button "Resize group from top left"
+      - button "Resize group from top right"
+      - button "Resize group from bottom right"
+      - button "Resize group from bottom left"
+      - 'button "Rotate selection; Shift: 15° steps"': ↻
+      - text: mm
+  - complementary "Right dock panels":
+    - region "Pages":
+      - strong: Pages
+      - button "Add page": +
+      - button "Unpin and auto-hide — Pages" [pressed]
+      - button "Close Pages panel": ×
+      - complementary "Portfolio pages":
+        - strong: Pages “QA Timeline portfolio شاخه”
+        - text: 1 page · Drag or use arrows to reorder
+        - button "Edit page 1, Page 1":
+          - text: 1. Page 1
+          - button "Move page up" [disabled]: ↑
+          - button "Move page down" [disabled]: ↓
+          - text: A4 · Portrait
+  - complementary "Data Contexts":
+    - separator "Resize Data Context panel"
+    - button "Collapse bottom panel" [expanded] [pressed]
+  - status: "SQLite: Saved"
