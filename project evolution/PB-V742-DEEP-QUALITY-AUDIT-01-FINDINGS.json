@@ -1179,6 +1179,41 @@
       "fix_commit_sha": "036b8944dace02108d8fcb1b68de18c3530b0a4e",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F034",
+      "related_tasks": [
+        "DQA-032",
+        "DQA-037",
+        "DQA-040",
+        "DQA-150",
+        "DQA-208"
+      ],
+      "version": "V773",
+      "source_sha": "d1b26cae1a07c37311450e04651db822124f92f1",
+      "file_line": [
+        "server/Editor/parts/scripts/editor-engine.js:1604,2070,3456",
+        "server/Editor/parts/scripts/nsp-editor.js:12,232-260,340-355"
+      ],
+      "expected": "Once is offered and persisted only where supported; unsupported component semantics are not silently discarded.",
+      "observed": "Actual component 6→7 objects; revision2 saved new text with once absent.",
+      "root_cause": "NSP editor uses temporary page context; persistent NSP slot whitelist excludes once.",
+      "reproduction": "Duplicate Hotel Grid, open Edit, click Text Once, Save and return; compare persisted new object.",
+      "severity": "HIGH",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F034-v774-once-context/pb-release773-component-once-save-component-once-save-proof.json",
+      "repair_description": "Scoped supportsOnce and direct add guard; reject page-only clipboard into NSP draft with bilingual message and stale/recovered draft save guard. Preserve page/template behavior and regular component Text.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F034-v774-once-context/pb-release773-component-once-save-test.py",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V774",
+        "sha": "cf1cb04c1ffb6c98308f2508c9f36ec7b824aee4",
+        "result": "V773 actual NSP Hotel Grid duplicate editor offered Text Once and accepted it into temporary page (6→7 objects); Save and return saved revision 2 with seventh text but Once property absent. Root: generic editor treats NSP draft as page, slot whitelist excludes Once. V774 removes only unsupported Once action from this specific draft, guards direct add, bilingual refusal of Once clipboard and save guard on recovered/foreign draft. Actual EN/FA/EN component controls omit Once; actual template repeated three Once persisted true, clipboard refusal both languages with exact unchanged draft/SQLite; normal text saves revision 2 with seven primitives, no errors/native dialogs. 14 actual normal page Toolbox actions replay and exact protected project/reopen, SQLite integrity; Build zero warning/error, 144 Node, language audit zero issues. First paste replay had no proper canvas selection/focus, corrected actual click and focus; harness issue separate. Recovered/foreign draft save guard source reviewed but not directly runtime-injected; broader context/permissions still open."
+      },
+      "regression": "14 actual page actions, 15 context records, 144 Node, Build, language audit, SQLite exact scoped; recovered guard not runtime injected.",
+      "fix_commit_sha": "cf1cb04c1ffb6c98308f2508c9f36ec7b824aee4",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [
