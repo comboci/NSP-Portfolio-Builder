@@ -2782,6 +2782,40 @@
       "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F079-v817-embedded-tray-pause/before-test.py",
       "category": "PRODUCT_BUG",
       "status": "VERIFIED"
+    },
+    {
+      "id": "DQA-F080",
+      "related_tasks": [
+        "DQA-049",
+        "DQA-046",
+        "DQA-050",
+        "DQA-255"
+      ],
+      "version": "V817",
+      "source_sha": "78fa456eac8cfb4350c1777a4aad46f5c69038e7",
+      "file_line": [
+        "server/Editor/parts/scripts/v16-docking-controller.js:44",
+        "server/Editor/parts/scripts/v16-docking-controller.js:172",
+        "server/Editor/parts/scripts/v16-docking-controller.js:207"
+      ],
+      "expected": "Persisted active pinned ID matches actual visible pinned fallback.",
+      "observed": "After closing active Toolbox, visible Pages but stored right active Toolbox (hidden).",
+      "root_cause": "Save occurs before renderer normalizes active member; corrected in-memory state not persisted.",
+      "severity": "MEDIUM",
+      "priority": "HIGH",
+      "before_evidence": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F080-v818-active-dock-preference/before-resume-active-mismatch.png",
+      "repair_description": "Normalize active member before saving and persist repaired state during sync; no document code changes.",
+      "fix_commit_sha": "e7914a6a8867987505d5e2b3b61af488847a62ec",
+      "retest": {
+        "status": "VERIFIED",
+        "version": "V818",
+        "sha": "e7914a6a8867987505d5e2b3b61af488847a62ec",
+        "result": "V817 reproduced three times after restart: FA placement23 states [0,1,1,2,2], actual right Pages, localStorage activeBySide right hidden Toolbox, including after 500ms. savePrefs ran before syncDock corrected active in memory. V818 normalizes visible pinned selection before save and on initialization/sync, preserves prior preference on side with no pinned panel. 36/36 actual target states in EN/FA mirror placements, incl exact repro, protected two pages, SQLite healthy/no page errors or native dialogs. First partial 27 rows had intended auto-hide flyout intercept a pinned-tab pointer; harness dismisses flyout before selecting pinned tab, preserved old log, remaining cases verified without weakening assertions. Build0, Node144/144 and audit0. Fresh full 15,552 mixed states in progress separately on identical V818 source; prior V817 14,292 historical only, not counted toward final gate. CI NOT_RUN for this source at time of record."
+      },
+      "regression": "V817 reproduced three times after restart: FA placement23 states [0,1,1,2,2], actual right Pages, localStorage activeBySide right hidden Toolbox, including after 500ms. savePrefs ran before syncDock corrected active in memory. V818 normalizes visible pinned selection before save and on initialization/sync, preserves prior preference on side with no pinned panel. 36/36 actual target states in EN/FA mirror placements, incl exact repro, protected two pages, SQLite healthy/no page errors or native dialogs. First partial 27 rows had intended auto-hide flyout intercept a pinned-tab pointer; harness dismisses flyout before selecting pinned tab, preserved old log, remaining cases verified without weakening assertions. Build0, Node144/144 and audit0. Fresh full 15,552 mixed states in progress separately on identical V818 source; prior V817 14,292 historical only, not counted toward final gate. CI NOT_RUN for this source at time of record.",
+      "reproduction_test": "project evolution/evidence/PB-V742-DEEP-QUALITY-AUDIT-01/DQA-F080-v818-active-dock-preference/test.py",
+      "category": "PRODUCT_BUG",
+      "status": "VERIFIED"
     }
   ],
   "required_fields": [

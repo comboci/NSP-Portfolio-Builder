@@ -1,0 +1,12 @@
+{
+  "version": "V818",
+  "sourceSHA": "e7914a6a8867987505d5e2b3b61af488847a62ec",
+  "previousSHA": "1b89c9726349b9cf42406adffdcb9ab4d9be844a",
+  "baselineSHA": "78fa456eac8cfb4350c1777a4aad46f5c69038e7",
+  "result": "V817 reproduced three times after restart: FA placement23 states [0,1,1,2,2], actual right Pages, localStorage activeBySide right hidden Toolbox, including after 500ms. savePrefs ran before syncDock corrected active in memory. V818 normalizes visible pinned selection before save and on initialization/sync, preserves prior preference on side with no pinned panel. 36/36 actual target states in EN/FA mirror placements, incl exact repro, protected two pages, SQLite healthy/no page errors or native dialogs. First partial 27 rows had intended auto-hide flyout intercept a pinned-tab pointer; harness dismisses flyout before selecting pinned tab, preserved old log, remaining cases verified without weakening assertions. Build0, Node144/144 and audit0. Fresh full 15,552 mixed states in progress separately on identical V818 source; prior V817 14,292 historical only, not counted toward final gate. CI NOT_RUN for this source at time of record.",
+  "browserTargeted": 36,
+  "node": 144,
+  "fullMixedGate": "IN_PROGRESS",
+  "status": "VERIFIED_TARGETED",
+  "next": "Complete exact V818 15552 states; CI per five change policy."
+}
