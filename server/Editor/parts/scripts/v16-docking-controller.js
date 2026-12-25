@@ -41,7 +41,21 @@
  }catch(error){}
  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
  const pinIcon='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 3h8l-1 6 3 3v2H6v-2l3-3-1-6zm4 11v7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ // Keep the stored active pinned tab identical to the tab rendered by syncDock.
+ // Hidden, unpinned or moved panels cannot remain active when a visible pinned
+ // fallback exists. Retain the prior preference if the side has no pinned tabs.
+ function normalizeActivePinnedTabs(){
+  let changed=false;
+  for(const side of sides){
+   const pinned=ids.filter(id=>prefs.side[id]===side&&prefs.visible[id]!==false&&prefs.pinned[id]);
+   if(pinned.length&&!pinned.includes(prefs.activeBySide[side])){
+    prefs.activeBySide[side]=pinned[0];changed=true;
+   }
+  }
+  return changed;
+ }
  function savePrefs(){
+  normalizeActivePinnedTabs();
   try{localStorage.setItem(PREF_KEY,JSON.stringify({version:4,profiles}));}
   catch(error){console.warn('[NSP] Dock layout could not be saved',error);}
  }
@@ -201,10 +215,11 @@
   }
   const focusedSwitchSide=sides.find(side=>dock.sides[side].tabsBar.contains(document.activeElement));
   const formerlyFocused=document.activeElement;
+  // Repair a stale persisted tab on initialization as well as on mutation.
+  if(normalizeActivePinnedTabs())savePrefs();
   for(const side of sides){
    const area=dock.sides[side],available=ids.filter(id=>prefs.side[id]===side&&prefs.visible[id]!==false);
    const pinned=available.filter(id=>prefs.pinned[id]),auto=available.filter(id=>!prefs.pinned[id]);
-   if(pinned.length&&!pinned.includes(prefs.activeBySide[side]))prefs.activeBySide[side]=pinned[0];
    const railWidth=auto.length?36:0,pinnedWidth=pinned.length?panelWidth:0;
    dock.grid.style.setProperty('--v218-'+side+'-width',(pinnedWidth+railWidth)+'px');
    area.root.style.setProperty('--v16-pinned-width',pinnedWidth+'px');
