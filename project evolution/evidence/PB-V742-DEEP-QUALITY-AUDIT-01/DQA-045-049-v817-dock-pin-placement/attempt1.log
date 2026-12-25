@@ -1,0 +1,10 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+HARNESS observed real Save page changes dialog
+DRAG en pages left
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261224/rerun-v817-dock-pin-placement-matrix/test.py", line 256, in <module>
+    verifyState(locale,place,mask)
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261224/rerun-v817-dock-pin-placement-matrix/test.py", line 240, in verifyState
+    expectedTop=r['wellTop'] if r['tabsHidden'] else r['tabsBottom'];assert abs(r['y']-expectedTop)<=2 and r['h']>0 and abs(r['y']+r['h']-r['wellBottom'])<=2,(side,place,mask,r,expectedTop)
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('left', 0, 31, {'id': 'pages', 'side': 'left', 'pinned': True, 'visible': True, 'x': 243, 'y': 54, 'w': 278, 'h': 515, 'wellTop': 53, 'wellBottom': 609, 'tabsBottom': 608, 'tabsHidden': False, 'tabCount': 5, 'heading': 1}, 608)
