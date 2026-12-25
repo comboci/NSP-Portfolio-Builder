@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA049 mixed hidden and pinned/auto-hide combinations",
+  "current_task": "DQA049 remaining 29 placements; mixed hidden and pinned/auto-hide combinations",
   "CI": {
     "last_verified_run": 51569640514,
     "last_verified_sha": "ee3defd570b4bd2e284b2db28616f58c53e01b33",
@@ -61,10 +61,10 @@
     "status": "not_run_current_source"
   },
   "disk": {
-    "free_bytes": 5642022912
+    "free_bytes": 5626277888
   },
-  "notes": "Exact V817 actual Chromium: 60 keyboard/outside interactions (five panels x2 sides x2 locales; Tab below overlay, Escape with edge focus restore, outside close); eight real font picker Cancel and page context successive Escape in EN/FA and both sides. Protected pages and geometry within 2px, SQLite integrity ok, zero native dialogs/page errors. Keyboard attempt1 required real pointer leave. Popovers attempt1 immediate Escape did not close during transition/focus, attempt2 FA left canvas rect assertion failed without values; fresh FA left and final full matrix reproduced neither failure, final logs print exact rect and scroll before/after each Escape. Earlier failure retained and not classified as confirmed product defect. No OS font enumeration permission; DQA214 stays blocked. DQA048 scoped VERIFIED. DQA049 remains open broader hidden combinations.",
-  "last_checkpoint_utc": "2026-12-25T04:09:20.877151+00:00",
+  "notes": "Exact V817 actual Chromium: 1458 distinct hidden/unpinned/pinned combinations, 243 per placement for all-left, all-right and split mask21, EN/FA. Actual Close, show, pin and unpin controls, one active pinned pane per side, hidden rails absent, unpinned rail present, correct active header, two independent pages exact per row, SQLite integrity ok, zero page errors/native dialogs. First harness preference null corrected by real pin initialization, retained. DQA049 remains in progress: 29 remaining placements x243 x2, and hidden saved pin preference not independently enumerated. Existing 2048 visible-only matrix is overlapping subset, do not add as unique mixed states.",
+  "last_checkpoint_utc": "2026-12-25T04:24:55.691176+00:00",
   "current_version": "V817",
   "pause": {
     "at_utc": "2026-12-24T17:45:40.092687+00:00",
