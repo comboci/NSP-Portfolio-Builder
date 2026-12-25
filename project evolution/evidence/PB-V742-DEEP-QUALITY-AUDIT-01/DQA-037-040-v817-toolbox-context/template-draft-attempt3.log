@@ -1,0 +1,97 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+HARNESS observed real Save page changes dialog
+GROUP DOM <div class="v206-tree-row " data-v210-drop-kind="group" data-v210-drop-id="cover" style="--v206-depth:0"><span class="v206-tree-toggle v206-tree-nochildren">·</span><span class="v210-drag-grip" draggable="true" data-v210-drag-kind="group" data-v210-drag-id="cover" title="Drag to move this group and all its subgroups" aria-hidden="true">⠿</span><button type="button" class="v206-tree-title" draggable="true" data-v210-drag-kind="group" data-v210-drag-id="cover" data-v137-action="select-group" data-v137-id="cover"><svg class="v213-tree-icon v213-folder-icon" aria-hidden="true" width="28" height="24" viewBox="0 0 28 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.8 6.5V4.9A2.1 2.1 0 0 1 4.9 2.8h7.2l2.7 3H24a2 2 0 0 1 2 2v11.6a2.3 2.3 0 0 1-2.3 2.3H4.5a2 2 0 0 1-2-2V7.1" fill="#F9BD34" stroke="#B6781A" stroke-width="1.3"></path><path d="M3.5 7.1h21.7v2.3H3.5z" fill="#FFE89A"></path><path d="M4.2 10.1h20.2v10.2H4.2z" fill="#FDD45A"></path><path d="M4.6 19.7h19.4" stroke="#C1852B" stroke-width="1.1" opacity=".75"></path></svg><span data-pb-template-group-name-en="Cover">Cover</span></button><details class="v206-small-menu"><summary data-pb-template-menu-trigger="" data-pb-menu-aria-en="Group actions: Cover" title="Group actions" aria-label="Group actions: Cover">•••</summary><div class="v206-pop" data-pb-template-menu-items=""><button type="button" data-v137-action="add-group" data-v137-id="cover">＋ New subgroup</button><button type="button" data-v137-action="create-template" data-v137-id="cover">＋ New template</button><button type="button" data-v137-action="rename-group" data-v137-id="cover">Rename</button><button type="button" data-v137-action="move-group" data-v137-id="cover">Move group</button><button type="button" class="v206-danger" data-v137-action="delete-group" data-v137-id="cover">Delete empty group</button></div></details></div>
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261224/rerun-v817-toolbox-template-draft/test.py", line 141, in <module>
+    expect(create).to_be_visible();answers.append('QA template fixture');create.click()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 23332, in to_be_visible
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 852, in to_be_visible
+    await self._expect_impl(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 128, in _expect_impl
+    _record_soft_or_raise(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 60, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be visible
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_visible" with timeout 5000ms
+  - waiting for locator("[data-v137-action=create-template]:visible").first
+
+Aria snapshot:
+- complementary:
+  - strong: Main menu
+  - button "Auto-hide menu" [pressed]:
+    - img "pushpin"
+  - menu:
+    - menuitem "Dashboard"
+    - menuitem "File" [expanded]
+    - menu:
+      - menuitem "Template designer"
+      - menuitem "Projects"
+    - menuitem "Actions" [expanded]
+    - menu:
+      - menuitem "Image library"
+      - menuitem "Central style library"
+      - menuitem "My components"
+      - menuitem "Work research library"
+      - menuitem "Settings and data"
+      - menuitem "Component editor"
+      - menuitem "Graphics diagnostics"
+      - menuitem "Queries"
+    - menuitem "Catalog structure" [expanded]
+    - menu:
+      - menuitem "Sections"
+- banner:
+  - strong: Portfolio Builder
+  - text: V817 Saved loopback-dev
+  - button "Language · EN ▾"
+  - button "Appearance"
+- main:
+  - region "Page template library":
+    - heading "Template designer" [level=2]
+    - paragraph: To create a group or template, use the group’s ⋮ menu or right-click. Drag and drop to rearrange the tree.
+    - text: Search groups and templates
+    - searchbox "Search groups and templates"
+    - complementary "Template group tree":
+      - strong: Template groups
+      - group: •••
+      - button "All templates 0"
+      - text: ·
+      - button "Cover"
+      - group: •••
+      - text: ·
+      - button "Table of Contents"
+      - group: •••
+      - text: ·
+      - button "Introduction"
+      - group: •••
+      - text: ·
+      - button "Projects"
+      - group: •••
+      - text: ·
+      - button "Gallery"
+      - group: •••
+      - text: ·
+      - button "Closing Page"
+      - group: •••
+      - text: ·
+      - button "Other"
+      - group: •••
+    - main "Templates in selected group":
+      - strong: All templates
+      - paragraph: 0 templates in the library
+      - strong: No templates in the library.
+      - paragraph: Choose New template from the group’s ⋮ menu or context menu.
+  - status: "SQLite: Saved"
+- menu:
+  - menuitem "＋ New subgroup"
+  - menuitem "＋ New template"
+  - menuitem "Rename"
+  - menuitem "Move group"
+  - menuitem "Delete empty group"
