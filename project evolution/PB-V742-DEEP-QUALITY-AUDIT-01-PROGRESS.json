@@ -10,10 +10,10 @@
     "registered_microtasks": 254,
     "examined": 252,
     "PENDING": 2,
-    "IN_PROGRESS": 94,
+    "IN_PROGRESS": 93,
     "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 155,
+    "VERIFIED": 156,
     "BLOCKED": 3,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA041-049 five-panel pinned groups, actual drag, Pages and both sides",
+  "current_task": "DQA041-049 five-panel hover pair matrix; mixed state coverage",
   "CI": {
     "last_verified_run": 51569640514,
     "last_verified_sha": "ee3defd570b4bd2e284b2db28616f58c53e01b33",
@@ -61,10 +61,10 @@
     "status": "not_run_current_source"
   },
   "disk": {
-    "free_bytes": 5708017664
+    "free_bytes": 5699751936
   },
-  "notes": "Exact V817 actual Chromium: four default-left panels Toolbox, Properties, Layers, History, all 12 ordered pairs x 2 languages x 2 states (both unpinned and pinned+overlay), 48 rows. Actual hover transitions collapse previous flyout, mouse leave to neutral header collapses flyout and reveals pinned pane, canvas rectangle stable within 2 CSS px and both independent pages exact after each operation. SQLite healthy, no native or page errors. First attempt mouse-away point could be inside panel; neutral point correct and pinned state based on frame, not intentionally hidden single tab; raw harness attempt preserved. Pages, physical sides, grouped pinned tabs, actual move and larger combinations remain open; no broad DQA041-049 closure.",
-  "last_checkpoint_utc": "2026-12-25T03:29:56.014291+00:00",
+  "notes": "Exact V817 actual Chromium: 21 pointer-driven HTML5 panel drag movements across left/right (all five panels, Pages included), 76 pinned group active-tab selections in groups 2–5, EN/FA and both sides. Active tab fully inside scroll strip to 2px tolerance, only active pane visible per side, single title with one Pin control, active page and independent page exact after operations. Reload retained complete page profile exactly in both locales. SQLite healthy, no native or page errors. This verifies actual physical drag DQA047 in exact V817 with both directions and all panels. Other all-panel hover combinations, mixed placement/pin/visibility matrix and full final gate remain open.",
+  "last_checkpoint_utc": "2026-12-25T03:34:56.955515+00:00",
   "current_version": "V817",
   "pause": {
     "at_utc": "2026-12-24T17:45:40.092687+00:00",
