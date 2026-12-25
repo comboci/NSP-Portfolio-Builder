@@ -1,0 +1,74 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+HARNESS observed real Save page changes dialog
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261224/rerun-v817-dock-hover-pair/test.py", line 199, in <module>
+    hover(a);assert not visible(bk);hover(bk);expect(frame(a)).to_have_attribute('aria-hidden','true');assert equal(initial,canvasRect()),(initial,canvasRect());mouseaway();assert equal(initial,canvasRect());same(baseline)
+                                                                                                                                                                 ^^^^^^^^^^^
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261224/rerun-v817-dock-hover-pair/test.py", line 192, in mouseaway
+    if openEdge(k).is_visible():expect(frame(k)).to_have_attribute('aria-hidden','true',timeout=8000)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 22107, in to_have_attribute
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 349, in to_have_attribute
+    await self._expect_impl(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 128, in _expect_impl
+    _record_soft_or_raise(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 60, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to have attribute 'true'
+Actual value: false 
+Call log:
+  - Expect "to_have_attribute" with timeout 8000ms
+  - waiting for locator("[data-v16-panel=properties]")
+    19 × locator resolved to <section role="region" aria-hidden="false" id="v16-panel-properties" data-v16-tone="properties" data-v16-panel="properties" aria-labelledby="v221-dock-heading-properties" class="v16-tool-window v16-is-flyout v17-flyout-active">…</section>
+       - unexpected value "false"
+
+Aria snapshot:
+- region "Properties":
+  - strong: Properties
+  - button "Pin panel — Properties"
+  - button "Close Properties panel": ×
+  - strong: صفحه · صفحه 1
+  - paragraph: Inherited values follow the defaults. Editing a setting overrides only that property.
+  - text: Page Number
+  - combobox
+  - text: Portfolio default Show number on this page
+  - combobox "Show number on this page"
+  - text: Page font Use default
+  - button "Reset Page font to default" [disabled]: ↶
+  - combobox
+  - text: Tahoma
+  - button "System fonts…"
+  - text: Background Use default
+  - button "Reset Background to default" [disabled]: ↶
+  - 'button "انتخاب پس‌زمینه؛ #ffffff"': "انتخاب رنگ #FFFFFF"
+  - text: Text color Use default
+  - button "Reset Text color to default" [disabled]: ↶
+  - 'button "انتخاب رنگ متن؛ #152638"': "انتخاب رنگ #152638"
+  - paragraph: Default text color for this page.
+  - text: Horizontal margin Use default
+  - button "Reset Horizontal margin to default" [disabled]: ↶
+  - button "Increase Value"
+  - button "Decrease Value"
+  - spinbutton "پیکسل": "48"
+  - text: Vertical margin Use default
+  - button "Reset Vertical margin to default" [disabled]: ↶
+  - button "Increase Value"
+  - button "Decrease Value"
+  - spinbutton "پیکسل": "48"
+  - text: Orientation Use default
+  - button "Reset Orientation to default" [disabled]: ↶
+  - group "Orientation"
+  - text: Page direction Use default
+  - button "Reset Page direction to default" [disabled]: ↶
+  - combobox
+  - text: Right to left
+  - paragraph: Default direction for new text; existing text direction and coordinates stay unchanged.
+  - text: Paper size Use default
+  - button "Reset Paper size to default" [disabled]: ↶
+  - combobox
+  - text: A4
+  - paragraph: Page changes are saved automatically.

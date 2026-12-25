@@ -1,0 +1,17 @@
+import json,pathlib as P,hashlib,datetime,shutil,subprocess
+from collections import Counter
+p=P.Path;prefix='PB-V742-DEEP-QUALITY-AUDIT-01';old=p('dqa-v817-toolbox-draft-actions-evidence/project evolution');out=p('dqa-v817-dock-hover-evidence');dest=out/'project evolution';E=dest/'evidence'/prefix/'DQA-041-049-v817-dock-hover';E.mkdir(parents=True,exist_ok=True)
+source='78fa456eac8cfb4350c1777a4aad46f5c69038e7';parent='59227f20acfcb71d4a5b955c2807edd3ddf813a1';tree='68c662eac639f64a274231d35d1804f9f201cacf';now=datetime.datetime.now(datetime.timezone.utc).isoformat();d=p('rerun-v817-dock-hover-pair');proof=d/'dock-hover-proof.json';x=json.loads(proof.read_text());assert x['version']=='V817' and x['sqliteIntegrity']=='ok' and not x['pageErrors'] and not x['nativeDialogs'];rows=x['rows'];assert len(rows)==48 and all(r['geometryExact'] for r in rows) and len({(r['locale'],r['first'],r['second'],r['state']) for r in rows})==48
+for f in [proof,d/'test.py',d/'run.sh',d/'run.log',d/'attempt1.py',d/'attempt1.log']+sorted(d.glob('*.png')):shutil.copyfile(f,E/f.name)
+s='Exact V817 actual Chromium: four default-left panels Toolbox, Properties, Layers, History, all 12 ordered pairs x 2 languages x 2 states (both unpinned and pinned+overlay), 48 rows. Actual hover transitions collapse previous flyout, mouse leave to neutral header collapses flyout and reveals pinned pane, canvas rectangle stable within 2 CSS px and both independent pages exact after each operation. SQLite healthy, no native or page errors. First attempt mouse-away point could be inside panel; neutral point correct and pinned state based on frame, not intentionally hidden single tab; raw harness attempt preserved. Pages, physical sides, grouped pinned tabs, actual move and larger combinations remain open; no broad DQA041-049 closure.'
+def w(f,x): f.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
+def r(n):return json.loads((old/(prefix+'-'+n+'.json')).read_text())
+def ev(n):return str((E/n).relative_to(out))
+w(E/'summary.json',dict(version='V817',sourceSHA=source,previousSHA=parent,scope=s,rows=48));shutil.copyfile(__file__,E/'record-v817-dock-hover.py');T=r('TASKS');related=[f'DQA-{i:03d}'for i in [41,42,43,44,46,48,49]]
+for q in T['tasks']:
+ if q['id'] in related:q['evidence'].append(ev('summary.json'));q['notes']+=' '+s
+w(dest/(prefix+'-TASKS.json'),T);I=r('EVIDENCE-INDEX');I['records'].append(dict(task_ids=related,outcome='SCOPED_VERIFIED',version='V817',audited_main=source,at_utc=now,summary=ev('summary.json'),file_sha256={f.name:hashlib.sha256(f.read_bytes()).hexdigest()for f in E.iterdir()}));w(dest/(prefix+'-EVIDENCE-INDEX.json'),I);R=r('PROGRESS');counts=Counter(a['status']for a in T['tasks']);R['counts'].update({k:counts[k]for k in ['PENDING','IN_PROGRESS','REPRODUCED','FIXED','VERIFIED','BLOCKED','REGRESSION_FAILED','NOT_APPLICABLE']});R.update(last_checkpoint_utc=now,current_task='DQA041-049 five-panel pinned groups, actual drag, Pages and both sides',notes=s,disk={'free_bytes':shutil.disk_usage('.').free});w(dest/(prefix+'-PROGRESS.json'),R)
+entries=[]
+for f in sorted(dest.rglob('*')):
+ if f.is_file():entries.append(dict(path=str(f.relative_to(out)),mode='100644',type='blob',sha=subprocess.check_output(['git','hash-object',str(f)],text=True).strip(),local=str(f.resolve()),size=f.stat().st_size))
+w(p('dqa-v817-dock-hover.entries.json'),dict(base_tree=tree,entries=entries));print(len(entries),counts)
