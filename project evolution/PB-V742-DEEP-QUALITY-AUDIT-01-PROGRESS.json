@@ -10,10 +10,10 @@
     "registered_microtasks": 254,
     "examined": 252,
     "PENDING": 2,
-    "IN_PROGRESS": 87,
+    "IN_PROGRESS": 86,
     "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 162,
+    "VERIFIED": 163,
     "BLOCKED": 3,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA048 focus/popover, DQA049 remaining mixed hidden combinations",
+  "current_task": "DQA049 mixed hidden and pinned/auto-hide combinations",
   "CI": {
     "last_verified_run": 51569640514,
     "last_verified_sha": "ee3defd570b4bd2e284b2db28616f58c53e01b33",
@@ -61,10 +61,10 @@
     "status": "not_run_current_source"
   },
   "disk": {
-    "free_bytes": 5662314496
+    "free_bytes": 5642022912
   },
-  "notes": "Exact V817 actual Chromium: all 32 visibility masks x2 locales for all-pinned panels at three placements (all left, all right and split 3/2), 192 distinct real close/header and menu restore states. Actual active pane count per side and visibility preference exact, closed tabs not exposed, two independent pages exact, SQLite ok, zero native dialogs/page errors. First harness click toggled closed because pointerenter had already opened Menus; corrected real hover and click, raw attempt retained. Together with 2048 real visible pin/placement states and 160 ordered hover pair rows, five-panel Pin/Unpin DQA046 verified in its stated scope. Full cross-product of hidden+unpinned+active focus and other layouts still open under DQA049, keyboard/popover under DQA048.",
-  "last_checkpoint_utc": "2026-12-25T04:00:04.215728+00:00",
+  "notes": "Exact V817 actual Chromium: 60 keyboard/outside interactions (five panels x2 sides x2 locales; Tab below overlay, Escape with edge focus restore, outside close); eight real font picker Cancel and page context successive Escape in EN/FA and both sides. Protected pages and geometry within 2px, SQLite integrity ok, zero native dialogs/page errors. Keyboard attempt1 required real pointer leave. Popovers attempt1 immediate Escape did not close during transition/focus, attempt2 FA left canvas rect assertion failed without values; fresh FA left and final full matrix reproduced neither failure, final logs print exact rect and scroll before/after each Escape. Earlier failure retained and not classified as confirmed product defect. No OS font enumeration permission; DQA214 stays blocked. DQA048 scoped VERIFIED. DQA049 remains open broader hidden combinations.",
+  "last_checkpoint_utc": "2026-12-25T04:09:20.877151+00:00",
   "current_version": "V817",
   "pause": {
     "at_utc": "2026-12-24T17:45:40.092687+00:00",

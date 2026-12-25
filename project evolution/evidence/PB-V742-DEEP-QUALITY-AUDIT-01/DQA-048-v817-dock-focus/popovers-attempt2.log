@@ -1,0 +1,25 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+HARNESS observed real Save page changes dialog
+DRAG en pages left
+FONT CLOSED {'active': None, 'hidden': 'false'}
+ESCAPE AFTER FONT {'active': None, 'hidden': 'false'}
+POPUP en left font
+POPUP en left page-context
+DRAG en toolbox right
+DRAG en properties right
+DRAG en pages right
+FONT CLOSED {'active': None, 'hidden': 'false'}
+ESCAPE AFTER FONT {'active': None, 'hidden': 'false'}
+POPUP en right font
+POPUP en right page-context
+DRAG fa toolbox left
+DRAG fa properties left
+DRAG fa pages left
+FONT CLOSED {'active': None, 'hidden': 'false'}
+ESCAPE AFTER FONT {'active': None, 'hidden': 'false'}
+POPUP fa left font
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261224/rerun-v817-dock-popovers/test.py", line 241, in <module>
+    p.keyboard.press('Escape');expect(menu).not_to_be_visible();p.keyboard.press('Escape');expect(frame('pages')).to_have_attribute('aria-hidden','true');assert equal(stable,canvasRect());same(baseline)
+                                                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
