@@ -1,0 +1,20 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+HTTP ('PUT', '/api/v1/workspace', 200)
+UPLOAD ['qa-large-valid.png'] True
+ANT MODAL Confirm action
+Add these images to the shared library?
+Cancel
+Confirm
+UPLOAD SELECTED ['qa-large-valid.png'] True dialogs []
+HTTP ('PUT', '/api/v1/workspace', 200)
+UPLOAD ['qa-batch-small.png'] True
+ANT MODAL Confirm action
+Add these images to the shared library?
+Cancel
+Confirm
+UPLOAD SELECTED ['qa-batch-small.png'] True dialogs []
+HTTP ('PUT', '/api/v1/workspace', 200)
+UNCONFIRMED 400 {"error":"INVALID_RESTORE","message":"Explicit restore confirmation and revision required."}
+STALE 409 {"error":"WRITE_CONFLICT","message":"WRITE_CONFLICT: expected 2, actual 3."}
+RESTORE 200 {"revision":4}
+MEDIA BACKUP [{'case': 'large-image-named-backup', 'id': 1, 'exactOriginalHash': '98746d8932452ceaa0cb80fd4e81f58ddf933c6af5214c7039d04d002478db00', 'sameId': True, 'backupRevision': 2}, {'case': 'restore-protected', 'unconfirmed': 400, 'stale': 409, 'exactDB': True}, {'case': 'large-image-restore-reopen', 'revisionDelta': 1, 'exactOriginalHash': '98746d8932452ceaa0cb80fd4e81f58ddf933c6af5214c7039d04d002478db00', 'sameId': True, 'secondNotInCatalog': True, 'downloadExact': True}]

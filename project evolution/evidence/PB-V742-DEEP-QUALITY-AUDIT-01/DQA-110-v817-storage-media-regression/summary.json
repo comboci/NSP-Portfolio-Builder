@@ -1,0 +1,226 @@
+{
+  "version": "V817",
+  "sourceSHA": "78fa456eac8cfb4350c1777a4aad46f5c69038e7",
+  "previousSHA": "0c0982049743f21f9cb07b158aacf082cd75c31d",
+  "rows": [
+    {
+      "testLane": "save-interrupt",
+      "case": "save-disconnect-before-server",
+      "dbExactDuringFailure": true,
+      "unsavedTextPreserved": true,
+      "recoveryRequired": true,
+      "exportedDraftHash": "60b9978961f0bd12b2374ebf886b31e8a8e8fdc52c2be0fc00e052ea262ba05b",
+      "reopenOriginalExact": true,
+      "aborted": [
+        "/api/v1/pages"
+      ]
+    },
+    {
+      "testLane": "save-lost-ack",
+      "case": "save-committed-response-lost",
+      "serverCommitObserved": true,
+      "revisionExactlyOne": true,
+      "unsavedTextPreserved": true,
+      "recoveryRequired": true,
+      "exportedDraftHash": "548cb552f563aff82a7ae1dde01462c18d0256a87e087c57e12eaccbb36afb19",
+      "reopenCommittedExact": true,
+      "aborted": [
+        {
+          "route": "/api/v1/pages",
+          "committedHTTP": 200,
+          "body": {
+            "revision": 5
+          }
+        }
+      ]
+    },
+    {
+      "testLane": "save-interrupt-fa",
+      "case": "save-disconnect-before-server",
+      "dbExactDuringFailure": true,
+      "unsavedTextPreserved": true,
+      "recoveryRequired": true,
+      "locale": "fa",
+      "cancelFirstExact": true,
+      "cancelSecondExact": true,
+      "exportedDraftHash": "230db22de3db1e38456e6517ba34e5b2bac3b7a8611f4161f33466a97d06f7b7",
+      "reopenOriginalExact": true,
+      "aborted": [
+        "/api/v1/pages"
+      ]
+    },
+    {
+      "testLane": "save-lost-ack-fa",
+      "case": "save-committed-response-lost",
+      "serverCommitObserved": true,
+      "revisionExactlyOne": true,
+      "unsavedTextPreserved": true,
+      "recoveryRequired": true,
+      "locale": "fa",
+      "cancelFirstExact": true,
+      "cancelSecondExact": true,
+      "exportedDraftHash": "4feb063cdec9688c30a478f719038a7a6c92779d7b9c8a9a1c8448d89cd71f26",
+      "reopenCommittedExact": true,
+      "aborted": [
+        {
+          "route": "/api/v1/pages",
+          "committedHTTP": 200,
+          "body": {
+            "revision": 5
+          }
+        }
+      ]
+    },
+    {
+      "testLane": "media-backup",
+      "case": "large-image-named-backup",
+      "id": 1,
+      "exactOriginalHash": "98746d8932452ceaa0cb80fd4e81f58ddf933c6af5214c7039d04d002478db00",
+      "sameId": true,
+      "backupRevision": 2
+    },
+    {
+      "testLane": "media-backup",
+      "case": "restore-protected",
+      "unconfirmed": 400,
+      "stale": 409,
+      "exactDB": true
+    },
+    {
+      "testLane": "media-backup",
+      "case": "large-image-restore-reopen",
+      "revisionDelta": 1,
+      "exactOriginalHash": "98746d8932452ceaa0cb80fd4e81f58ddf933c6af5214c7039d04d002478db00",
+      "sameId": true,
+      "secondNotInCatalog": true,
+      "downloadExact": true
+    },
+    {
+      "testLane": "media-concurrency",
+      "case": "concurrent-workspace-asset-CAS",
+      "lane": 0,
+      "revisionBefore": 1,
+      "revisionAfter": 2,
+      "status": [
+        200,
+        409
+      ],
+      "winningHash": "906441b3ce7d055eb2ff35fd0d8ebd0761cd872e9d5ce6340334afc3f14593b3",
+      "losingHash": "ca35ff58bcdffda098a381068719cd0d98e6607194fddf3448ebbb62db694e87",
+      "noLosingAsset": true,
+      "retryStatus": 409,
+      "reloadExact": true
+    },
+    {
+      "testLane": "media-concurrency",
+      "case": "concurrent-workspace-asset-CAS",
+      "lane": 1,
+      "revisionBefore": 2,
+      "revisionAfter": 3,
+      "status": [
+        200,
+        409
+      ],
+      "winningHash": "59c3bb90aa0e8846a56526d1bbd5f8a13a80e08a2b4788ed9918ab93964ee932",
+      "losingHash": "fee6c32f5b5d3e803377e12b5f480c72c5957c63b1a86b4d2323493acea2b7d7",
+      "noLosingAsset": true,
+      "retryStatus": 409,
+      "reloadExact": true
+    },
+    {
+      "testLane": "media-concurrency",
+      "case": "concurrent-workspace-asset-CAS",
+      "lane": 2,
+      "revisionBefore": 3,
+      "revisionAfter": 4,
+      "status": [
+        200,
+        409
+      ],
+      "winningHash": "d8b64c6583e162ffcbbda0d8f1b66f039c8f2af91ae853aab78023fe6192324d",
+      "losingHash": "ff50cb377840c62a92c4615dbad34784a28a3d3004acd01bbe6f93a0250d364e",
+      "noLosingAsset": true,
+      "retryStatus": 409,
+      "reloadExact": true
+    },
+    {
+      "testLane": "media-large-atomic",
+      "case": "cancel-large-public",
+      "dbExact": true,
+      "nativeDialog": null
+    },
+    {
+      "testLane": "media-large-atomic",
+      "case": "large-original",
+      "assetHash": "98746d8932452ceaa0cb80fd4e81f58ddf933c6af5214c7039d04d002478db00",
+      "size": 12598425,
+      "thumbnail": [
+        192,
+        192
+      ],
+      "downloadExact": true,
+      "nativeDialog": null
+    },
+    {
+      "testLane": "media-large-atomic",
+      "case": "mixed-large-batch",
+      "dbExact": true,
+      "assetsExact": true,
+      "projectAssetsExact": true,
+      "smallVisible": false,
+      "oversizedVisible": false,
+      "storageState": "saved",
+      "lastWrites": [
+        [
+          "PUT",
+          "/api/v1/workspace",
+          200
+        ],
+        [
+          "PUT",
+          "/api/v1/workspace",
+          200
+        ]
+      ]
+    },
+    {
+      "testLane": "media-large-atomic",
+      "case": "reload-after-rejection",
+      "dbExact": true,
+      "assetHash": "98746d8932452ceaa0cb80fd4e81f58ddf933c6af5214c7039d04d002478db00"
+    },
+    {
+      "testLane": "media-ownership",
+      "case": "public-grant-A",
+      "A": "7e53feff-db4d-4e9e-aad0-57e5cde50fcb",
+      "publicId": "public-4c7a7f84-302c-4378-b45b-59190ff5ba73",
+      "ownedId": "48afb020-c292-4558-91bd-55c39444dd98",
+      "hash": "0045e1b64ea17edc161b01d14d5113423c0e4f47a1c4f8f9f8bb9a6802b063e8",
+      "ownership": []
+    },
+    {
+      "testLane": "media-ownership",
+      "case": "duplicate-grant-A",
+      "notice": "Image already in project library.",
+      "dbExact": true
+    },
+    {
+      "testLane": "media-ownership",
+      "case": "separate-grant-B",
+      "B": "1c5d5966-6521-4d4c-9995-547a24701474",
+      "ownedId": "611944a1-1f02-4999-831d-18ebc4fcd7e3",
+      "ownership": [],
+      "AExact": true
+    },
+    {
+      "testLane": "media-ownership",
+      "case": "third-project-reload-isolation",
+      "C": "48112ffa-d37b-4876-803b-94fb4ce89d71",
+      "ownership": [],
+      "AExact": true,
+      "BExact": true,
+      "CEmpty": true
+    }
+  ],
+  "scope": "Exact V817 eight independent isolated browser/API lanes and 18 result rows: four English/Persian interrupted save and committed-lost-response cases, preserved draft and exact persisted page, revision once after commit, four Persian cancellation branches, genuine beforeunload expected. Media: named backup/restore preserving 12,598,425-byte PNG SHA and image identity, unconfirmed/stale restore blocked, three ordinary concurrent CAS races each 200/409 with winner persisted and loser absent, large/mixed upload cancel and atomic rejection, original bytes verified after reload; three-project public image grants separately identified, duplicate grant leaves DB unchanged, independent workspace JSON ownership A/B preserved and C empty after reload. Relational PB_ProjectAsset was empty in this test, so no relational grant-row proof is claimed. SQLite integrity checked in completed lanes, no unhandled page errors. Scope supports DQA110 but does not close every remaining cross-project and whole-product acceptance; no source changes."
+}
