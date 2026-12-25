@@ -10,10 +10,10 @@
     "registered_microtasks": 254,
     "examined": 252,
     "PENDING": 2,
-    "IN_PROGRESS": 88,
+    "IN_PROGRESS": 87,
     "REPRODUCED": 0,
     "FIXED": 0,
-    "VERIFIED": 161,
+    "VERIFIED": 162,
     "BLOCKED": 3,
     "REGRESSION_FAILED": 0,
     "NOT_APPLICABLE": 0,
@@ -45,7 +45,7 @@
     "DQA-014",
     "DQA-170"
   ],
-  "current_task": "DQA046/048/049 hidden and focus variants; remaining gates",
+  "current_task": "DQA048 focus/popover, DQA049 remaining mixed hidden combinations",
   "CI": {
     "last_verified_run": 51569640514,
     "last_verified_sha": "ee3defd570b4bd2e284b2db28616f58c53e01b33",
@@ -61,10 +61,10 @@
     "status": "not_run_current_source"
   },
   "disk": {
-    "free_bytes": 5676797952
+    "free_bytes": 5662314496
   },
-  "notes": "Exact V817 actual Chromium: exhaustive visible-panel position and pinned-state subspace, 32 side assignments x32 pinned masks x2 locales =2048 unique real UI states through Gray-code transitions; genuine pin/drag operations (no injected document state), each state captures five frame registry entries, active pinned member count per side, strip count, top and bottom alignment within 2 CSS px, exact two independent pages and canvas rectangle. SQLite ok, zero native dialogs/page errors. Raw rows stored losslessly gzip, verified decompression and SHA. First oracle assumed top tab strip; v224-tabbed-dock.css order:2 and observed geometry show intentional bottom tab strip, fixed harness only. Pages shares v16 panel registry, both sides, no separate Pages slot (v16-docking-controller.js mounts Pages then removes old slot and marks v16-pages-integrated); DQA045 scoped verified in exact V817 together with real Pages drag and group evidence. Hidden/active focus variants, full mixed 3-state combinations and release gate not claimed; DQA046/049 remain open pending additional coverage.",
-  "last_checkpoint_utc": "2026-12-25T03:55:23.420967+00:00",
+  "notes": "Exact V817 actual Chromium: all 32 visibility masks x2 locales for all-pinned panels at three placements (all left, all right and split 3/2), 192 distinct real close/header and menu restore states. Actual active pane count per side and visibility preference exact, closed tabs not exposed, two independent pages exact, SQLite ok, zero native dialogs/page errors. First harness click toggled closed because pointerenter had already opened Menus; corrected real hover and click, raw attempt retained. Together with 2048 real visible pin/placement states and 160 ordered hover pair rows, five-panel Pin/Unpin DQA046 verified in its stated scope. Full cross-product of hidden+unpinned+active focus and other layouts still open under DQA049, keyboard/popover under DQA048.",
+  "last_checkpoint_utc": "2026-12-25T04:00:04.215728+00:00",
   "current_version": "V817",
   "pause": {
     "at_utc": "2026-12-24T17:45:40.092687+00:00",

@@ -1,0 +1,109 @@
+SQLite schema 3 initialized in dedicated DataRoot.
+HARNESS observed real Save page changes dialog
+DRAG en pages left
+VISIBILITY en 31
+VISIBILITY en 30
+VISIBILITY en 28
+TOOLBAR 1 1
+Traceback (most recent call last):
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261224/rerun-v817-dock-visibility/test.py", line 247, in <module>
+    if wanted and not pref()['visible'][k]:show(k)
+                                           ^^^^^^^
+  File "/workspace/scratch/00df90d88790/pb-recovery-20261224/rerun-v817-dock-visibility/test.py", line 233, in show
+    expect(t).to_be_visible(timeout=5000);t.click();expect(frame(k)).to_have_attribute('aria-hidden','false');assert pref()['visible'][k]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 23332, in to_be_visible
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 852, in to_be_visible
+    await self._expect_impl(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 128, in _expect_impl
+    _record_soft_or_raise(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 60, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be visible
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_visible" with timeout 5000ms
+  - waiting for get_by_role("menuitem", name="Toolbox", exact=True)
+
+Aria snapshot:
+- complementary:
+  - strong: Main menu
+  - button "Auto-hide menu" [pressed]:
+    - img "pushpin"
+  - menu:
+    - menuitem "Dashboard"
+    - menuitem "File" [expanded]
+    - menu:
+      - menuitem "Template designer"
+      - menuitem "Projects"
+    - menuitem "Actions" [expanded]
+    - menu:
+      - menuitem "Image library"
+      - menuitem "Central style library"
+      - menuitem "My components"
+      - menuitem "Work research library"
+      - menuitem "Settings and data"
+      - menuitem "Component editor"
+      - menuitem "Graphics diagnostics"
+      - menuitem "Queries"
+    - menuitem "Catalog structure" [expanded]
+    - menu:
+      - menuitem "Sections"
+- banner:
+  - strong: Portfolio Builder
+  - text: V817 Saved loopback-dev
+  - button "Language · EN ▾"
+  - button "Appearance"
+- main:
+  - toolbar "Design tools":
+    - text: Viewing 1 of 1
+    - group: Rulers and guides
+    - group: Align
+    - group: Group and lock
+    - group: Arrange
+    - group: Transform
+    - group: Edit
+    - group:
+      - button "Save and return"
+      - button "Back"
+      - button "Full screen"
+      - button "Preview all pages as PDF"
+      - checkbox "Show object names" [checked]
+      - text: Show object names
+      - group: Menus ⌄
+    - group "Canvas view and navigation":
+      - button "Zoom out": −
+      - status "Canvas zoom": 100%
+      - button "Zoom in": +
+      - group
+    - button "Undo (Ctrl+Z)" [disabled]
+    - button "Redo (Ctrl+Y)" [disabled]
+  - complementary "Left dock panels":
+    - tablist "Pinned panels":
+      - tab "Layers" [expanded] [selected]
+      - tab "History"
+      - tab "Pages"
+    - tabpanel "Layers":
+      - strong: Layers
+      - button "Unpin and auto-hide — Layers" [pressed]
+      - button "Close Layers panel": ×
+      - button "Page · Page 1"
+      - button "New layer"
+      - text: 1 layer
+      - button "Hide default layer" [pressed]
+      - button "Default layer"
+      - text: "0"
+      - button "Delete"
+      - paragraph: Empty layer. Drop an element here.
+      - paragraph: Move local objects and layers. Use Ctrl or Shift to select multiple items.
+  - region "1 — Page 1":
+    - article: mm
+  - complementary "Data Contexts":
+    - separator "Resize Data Context panel"
+    - button "Collapse bottom panel" [expanded] [pressed]
+  - status: "SQLite: Saved"
