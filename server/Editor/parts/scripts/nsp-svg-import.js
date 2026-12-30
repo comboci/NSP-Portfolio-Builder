@@ -38,11 +38,13 @@
   if(doc.querySelector('parsererror')||svg.localName!=='svg'||svg.namespaceURI!=='http://www.w3.org/2000/svg')throw Error('ساختار فایل SVG معتبر نیست.');
   const unsupported=new Set();let count=0;
   function read(el,depth=0){if(++count>2000||depth>32)throw Error('پیچیدگی SVG از سقف پشتیبانی عبور کرده است.');const tag=el.localName;if(!allowed.has(tag)||el.namespaceURI!==svg.namespaceURI){unsupported.add(tag);return null;}
-   const attrs={};for(const a of el.attributes){
+   const attrs={},inlineStyle={};for(const a of el.attributes){
     if(['id','xmlns'].includes(a.name))continue;
-    if(a.name==='style'){for(const rule of a.value.split(';').filter(x=>x.trim())){const colon=rule.indexOf(':'),k=rule.slice(0,colon).trim(),v=rule.slice(colon+1).trim();if(colon<0||!common.has(k)||k==='transform')unsupported.add('style:'+k);else attrs[k]=v;}continue;}
+    if(a.name==='style'){for(const rule of a.value.split(';').filter(x=>x.trim())){const colon=rule.indexOf(':'),k=rule.slice(0,colon).trim(),v=rule.slice(colon+1).trim();if(colon<0||!common.has(k)||k==='transform')unsupported.add('style:'+k);else inlineStyle[k]=v;}continue;}
     if(common.has(a.name)||geometry[tag].includes(a.name))attrs[a.name]=a.value;else unsupported.add(a.name);
    }
+   // Inline styles override presentation attributes regardless of XML order.
+   Object.assign(attrs,inlineStyle);
    if([...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))unsupported.add('text');
    return {tag,attrs,children:[...el.children].map(child=>read(child,depth+1)).filter(Boolean)};
   }
